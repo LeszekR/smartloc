@@ -1,0 +1,101 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 2016-10-26, 19:32:48
+    Author     : LR
+*/
+
+/*:root {
+    --jednostka: 20px;
+}*/
+
+.ramka {
+    /*border: solid black 1px;*/
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+    min-width: 1000px;
+    min-height: 500px;
+    overflow: auto;
+    margin: 0;
+    padding: 0;
+    padding-top: 3px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body > div {
+    /*position: absolute;*/
+    height: 100%;
+    width: 100%;
+    /*border: solid red 5px;*/
+}
+
+#samoch_lewa, #samoch_prawa {
+    margin: 0;
+    width: 49%;
+    height: 99%;
+    display: inline-block;
+    /*border: solid green 2px;*/
+}
+
+#samoch_lewa {
+    width: 48%;
+    border-right: 2px solid grey;
+    padding-left: 3px;
+    padding-right: 4px;
+}
+
+#samoch_lista {
+    height: 93%;
+}
+
+#samoch_przyciski {
+    padding: 0.2rem;
+    width: 99%;
+    height: 2.4rem;
+    border-top: 2px solid grey;
+}
+
+#samoch_mapa {
+    position: absolute;
+    width: 49%;
+    height: 100%;
+}
+
+.przycisk {
+    position: static;
+    margin: 0.2rem;
+    padding: 0.2rem;
+    margin-right: 0.5%;
+    margin-left: 0.5%;
+    width: 24%;
+    max-width: 30%;
+    height: 1.7rem;
+    /*position: absolute;*/
+    /*display: inline-block;*/
+    float: right;
+
+    background-color: #4CAF10;
+    border: none;
+    /*color: white;*/
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 80%;
+    font-weight: bold;
+}
+
+.przycisk:hover {
+    background-color: #4CB000;
+    color: white;
+}
