@@ -49,11 +49,60 @@ body > div {
 }
 
 #samoch_lewa {
-    width: 48%;
-    border-right: 2px solid grey;
+    /*border-right: 1px solid grey;*/
     padding-left: 3px;
     padding-right: 4px;
 }
+
+
+#naglowki {
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    font-size: 0.5rem;
+    /*height: 2rem;*/
+}
+
+.naglowek {
+    float: left;
+
+    margin: 0;
+    padding: 0;
+    padding-bottom: 1%;
+    padding-top: 1%;
+
+    border-top: 1px solid black;
+    border-left: 1px solid black;
+    border-bottom: 1px solid black;
+
+    height: 1.8rem;
+    font-size: 0.8rem;
+    text-align: center;
+    vertical-align: length;
+    
+    font-family: "Arial Narrow", serif;
+    font-weight: bold;
+/*    line-break: strict;*/
+}
+
+.naglowek:hover {
+    /*background-color: lightgrey;*/
+    background-color: #4CB000;
+    color: white;
+}
+    
+#nag_wybierz {width: 2%;}
+#nag_ost_odpyt {width: 5%;}
+#nag_nr_zlec_naszego {width: 13%;}
+#nag_klient {width: 13%;}
+#nag_nr_zlec_klienta {width: 13%;}
+#nag_przewoźnik {width: 13%;}
+#nag_kierowca {width: 13%;}
+#nag_samochod {width: 12%;}
+#nag_czas_dojazdu {width: 7%;}
+#nag_status {width: 2.5%;}
+#nag_nowa_wiadom {width: 2.5%;}
+#nag_tel_aktywny {width: 2.5%; border-right: 1px solid grey;}
 
 #samoch_lista {
     height: 93%;
@@ -63,13 +112,7 @@ body > div {
     padding: 0.2rem;
     width: 99%;
     height: 2.4rem;
-    border-top: 2px solid grey;
-}
-
-#samoch_mapa {
-    position: absolute;
-    width: 49%;
-    height: 100%;
+    border-top: 1px solid grey;
 }
 
 .przycisk {
@@ -85,7 +128,7 @@ body > div {
     /*display: inline-block;*/
     float: right;
 
-    background-color: #4CAF10;
+    background-color: lightgrey;
     border: none;
     /*color: white;*/
     text-align: center;
@@ -98,4 +141,12 @@ body > div {
 .przycisk:hover {
     background-color: #4CB000;
     color: white;
+}
+
+
+#samoch_mapa {
+    position: absolute;
+    width: 49%;
+    height: 98%;
+    border: 1px solid black;
 }

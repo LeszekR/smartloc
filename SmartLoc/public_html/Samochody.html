@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!--
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+-->
+<html>
+    <head>
+        <title>SmartLoc</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="Samochody.css"> 
+        <script src="Samochody.js"></script>
+        <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>
+    </head>
+    <body onload="wstawMape()">
+        <script>WstawMape()</script>
+        <div id="samochody">
+            
+            <div id="samoch_lewa">
+
+                <div id="samoch_lista" class="ramka">
+                    <div id="naglowki">
+                        <div id="nag_wybierz" class="naglowek"></div>
+                        <div id="nag_ost_odpyt" class="naglowek">ost.</div>
+                        <div id="nag_nr_zlec_naszego" class="naglowek">nr zlecenia naszego</div>
+                        <div id="nag_klient" class="naglowek">klient</div>
+                        <div id="nag_nr_zlec_klienta" class="naglowek">nr zlecenia klienta</div>
+                        <div id="nag_przewoźnik" class="naglowek">przewoźnik</div>
+                        <div id="nag_kierowca" class="naglowek">kierowca</div>
+                        <div id="nag_samochod" class="naglowek">samochod</div>
+                        <div id="nag_czas_dojazdu" class="naglowek">czas dojazdu</div>
+                        <div id="nag_status" class="naglowek"></div>
+                        <div id="nag_nowa_wiadom" class="naglowek"></div>
+                        <div id="nag_tel_aktywny" class="naglowek"></div>
+                    </div>
+                </div>
+                
+                <div id="lis_samoch">
+                </div>
+
+                <div id="samoch_przyciski" class="ramka">
+                    <input type="button" class="przycisk" value="sprawdź pozycję">
+                    <input type="button" class="przycisk" value="wyślij wiadomość">
+                    <input type="button" class="przycisk" value="przydziel zlecenia">
+                    <input type="button" class="przycisk" value="odśwież dane">
+                </div>
+
+            </div>
+            
+            <div id="samoch_prawa">
+                
+                <div id="samoch_mapa" class="ramka">
+                    mapa_samochodow
+                </div>
+            </div>
+            
+        </div>
+    </body>
+</html>
