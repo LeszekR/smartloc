@@ -1,45 +1,50 @@
-<!DOCTYPE html>
 <!--
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
+    Created on : 2016-10-26, 19:32:48
+    Author     : LR
 -->
+<!DOCTYPE html>
 <html>
     <head>
         <title>SmartLoc</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" type="text/css" href="Samochody.css"> 
+        <link rel="stylesheet" type="text/css" href="samoch_lista.css"> 
+        <link rel="stylesheet" type="text/css" href="samoch_przyciski.css"> 
+        <link rel="stylesheet" type="text/css" href="samoch_mapa.css"> 
         <script src="Samochody.js"></script>
-        <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>
     </head>
-    <body onload="wstawMape()">
-        <script>WstawMape()</script>
+
+    <body>
         <div id="samochody">
-            
+
             <div id="samoch_lewa">
 
-                <div id="samoch_lista" class="ramka">
-                    <div id="naglowki">
-                        <div id="nag_wybierz" class="naglowek"></div>
-                        <div id="nag_ost_odpyt" class="naglowek">ost.</div>
-                        <div id="nag_nr_zlec_naszego" class="naglowek">nr zlecenia naszego</div>
-                        <div id="nag_klient" class="naglowek">klient</div>
-                        <div id="nag_nr_zlec_klienta" class="naglowek">nr zlecenia klienta</div>
-                        <div id="nag_przewoźnik" class="naglowek">przewoźnik</div>
-                        <div id="nag_kierowca" class="naglowek">kierowca</div>
-                        <div id="nag_samochod" class="naglowek">samochod</div>
-                        <div id="nag_czas_dojazdu" class="naglowek">czas dojazdu</div>
-                        <div id="nag_status" class="naglowek"></div>
-                        <div id="nag_nowa_wiadom" class="naglowek"></div>
-                        <div id="nag_tel_aktywny" class="naglowek"></div>
-                    </div>
-                </div>
-                
-                <div id="lis_samoch">
+                <div id="samoch_lista">
+                     <table id="samoch_tab">
+                        <tr id="naglowki">
+                            <th id="nag_wybierz"></th>
+                            <th id="nag_ost_odpyt">ost.</th>
+                            <th id="nag_nr_zlec_naszego">nr zlecenia naszego</th>
+                            <th id="nag_klient">klient</th>
+                            <th id="nag_nr_zlec_klienta">nr zlecenia klienta</th>
+                            <th id="nag_przewoznik">przewoźnik</th>
+                            <th id="nag_kierowca">kierowca</th>
+                            <th id="nag_samochod">samochod</th>
+                            <th id="nag_czas_dojazdu">czas dojazdu</th>
+                            <th id="nag_status"></th>
+                            <th id="nag_nowa_wiadom"></th>
+                            <th id="nag_tel_aktywny"></th>
+                        </tr>
+                    </table>
                 </div>
 
-                <div id="samoch_przyciski" class="ramka">
+                <script>
+                    tworzListe();
+                </script>
+
+
+                <div id="samoch_przyciski">
                     <input type="button" class="przycisk" value="sprawdź pozycję">
                     <input type="button" class="przycisk" value="wyślij wiadomość">
                     <input type="button" class="przycisk" value="przydziel zlecenia">
@@ -47,14 +52,30 @@ and open the template in the editor.
                 </div>
 
             </div>
-            
+
             <div id="samoch_prawa">
-                
-                <div id="samoch_mapa" class="ramka">
-                    mapa_samochodow
-                </div>
+                <div id="samoch_mapa"></div>
+                <script>
+                    function wstawMape() {
+                        var mapaOkno = document.getElementById("samoch_mapa");
+                        var mapaOpcje = {
+                            center: new google.maps.LatLng(51.508742, -0.120850),
+                            zoom: 8,
+                            mapTypeId: google.maps.MapTypeId.ROADMAP,
+                            panControl: true,
+                            zoomControl: true,
+                            mapTypeControl: true,
+                            scaleControl: true,
+                            streetViewControl: true,
+                            overviewMapControl: true,
+                            rotateControl: true
+                        };
+                        var mapaSamochody = new google.maps.Map(mapaOkno, mapaOpcje);
+                    }
+                </script>
+                <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>
             </div>
-            
+
         </div>
     </body>
 </html>

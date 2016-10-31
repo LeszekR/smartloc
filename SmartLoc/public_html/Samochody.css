@@ -1,20 +1,7 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
 /* 
     Created on : 2016-10-26, 19:32:48
     Author     : LR
 */
-
-/*:root {
-    --jednostka: 20px;
-}*/
-
-.ramka {
-    /*border: solid black 1px;*/
-}
 
 html, body {
     height: 100%;
@@ -30,21 +17,22 @@ html, body {
 * {
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    /*overflow: hidden;*/
 }
 
 body > div {
-    /*position: absolute;*/
+    position: absolute;
     height: 100%;
     width: 100%;
     /*border: solid red 5px;*/
 }
 
 #samoch_lewa, #samoch_prawa {
-    margin: 0;
+    /*margin: 0;*/
     width: 49%;
     height: 99%;
-    display: inline-block;
+    /*display: inline-block;*/
+    float: left;
     /*border: solid green 2px;*/
 }
 
@@ -54,99 +42,8 @@ body > div {
     padding-right: 4px;
 }
 
-
-#naglowki {
-    padding: 0;
-    margin: 0;
-    width: 100%;
-    font-size: 0.5rem;
-    /*height: 2rem;*/
-}
-
-.naglowek {
-    float: left;
-
-    margin: 0;
-    padding: 0;
-    padding-bottom: 1%;
-    padding-top: 1%;
-
-    border-top: 1px solid black;
-    border-left: 1px solid black;
-    border-bottom: 1px solid black;
-
-    height: 1.8rem;
-    font-size: 0.8rem;
-    text-align: center;
-    vertical-align: length;
-    
-    font-family: "Arial Narrow", serif;
-    font-weight: bold;
-/*    line-break: strict;*/
-}
-
-.naglowek:hover {
-    /*background-color: lightgrey;*/
-    background-color: #4CB000;
-    color: white;
-}
-    
-#nag_wybierz {width: 2%;}
-#nag_ost_odpyt {width: 5%;}
-#nag_nr_zlec_naszego {width: 13%;}
-#nag_klient {width: 13%;}
-#nag_nr_zlec_klienta {width: 13%;}
-#nag_przewoźnik {width: 13%;}
-#nag_kierowca {width: 13%;}
-#nag_samochod {width: 12%;}
-#nag_czas_dojazdu {width: 7%;}
-#nag_status {width: 2.5%;}
-#nag_nowa_wiadom {width: 2.5%;}
-#nag_tel_aktywny {width: 2.5%; border-right: 1px solid grey;}
-
 #samoch_lista {
-    height: 93%;
-}
-
-#samoch_przyciski {
-    padding: 0.2rem;
-    width: 99%;
-    height: 2.4rem;
-    border-top: 1px solid grey;
-}
-
-.przycisk {
-    position: static;
-    margin: 0.2rem;
-    padding: 0.2rem;
-    margin-right: 0.5%;
-    margin-left: 0.5%;
-    width: 24%;
-    max-width: 30%;
-    height: 1.7rem;
-    /*position: absolute;*/
-    /*display: inline-block;*/
-    float: right;
-
-    background-color: lightgrey;
-    border: none;
-    /*color: white;*/
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 80%;
-    font-weight: bold;
-}
-
-.przycisk:hover {
-    background-color: #4CB000;
-    color: white;
-}
-
-
-#samoch_mapa {
-    position: absolute;
-    width: 49%;
-    height: 98%;
-    border: 1px solid black;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 }

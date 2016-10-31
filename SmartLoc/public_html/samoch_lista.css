@@ -1,0 +1,70 @@
+/* 
+    Created on : 2016-10-31, 12:49:40
+    Author     : LR
+*/
+
+
+
+table, th, td {
+    margin: 0;
+    padding: 0%;
+ 
+    border: 1px solid grey;
+    border-collapse: collapse;
+}
+
+th {
+    height: 2rem;
+    max-height: 2rem;
+
+    border-top: 1px solid grey;
+    border-bottom: 2px solid grey;
+    background-color: lightgrey;
+
+    font-family: "Arial Narrow", serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    
+    vertical-align: length;
+    text-align: center;
+}
+    
+td {
+    padding-left: 0.3%;
+    padding-right: 0.3%;
+    
+    height: 1.8rem;
+    max-height: 1.8rem;
+    font-size: 0.7rem;
+    
+    border-top: none;
+    background-color: white;
+
+    font-family: "Arial Narrow", serif;
+}
+
+#nag_wybierz {width: 2%;}
+#nag_ost_odpyt {width: 5%;}
+#nag_nr_zlec_naszego {width: 13%;}
+#nag_klient {width: 13%;}
+#nag_nr_zlec_klienta {width: 13%;}
+#nag_przewoznik {width: 13%;}
+#nag_kierowca {width: 13%;}
+#nag_samochod {width: 12%;}
+#nag_czas_dojazdu {width: 7%;}
+#nag_status {width: 2.5%;}
+#nag_nowa_wiadom {width: 2.5%;}
+#nag_tel_aktywny {width: 2.5%; border-right: 1px solid grey;}
+
+#samoch_lista {
+    height: 93%;
+}
+
+th:hover {
+    background-color: #4CB000;
+    color: white;
+}
+
+tr:hover {
+    background-color: lightsteelblue;
+}
