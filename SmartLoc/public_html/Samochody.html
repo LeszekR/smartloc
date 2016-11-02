@@ -21,28 +21,33 @@
             <div id="samoch_lewa">
 
                 <div id="samoch_lista">
-                     <table id="samoch_tab">
-                        <tr id="naglowki">
-                            <th id="nag_wybierz"></th>
-                            <th id="nag_ost_odpyt">odp.</th>
-                            <th id="nag_nr_zlec_naszego">nr zlecenia naszego</th>
-                            <th id="nag_klient">klient</th>
-                            <th id="nag_nr_zlec_klienta">nr zlecenia klienta</th>
-                            <th id="nag_przewoznik">przewoźnik</th>
-                            <th id="nag_kierowca">kierowca</th>
-                            <th id="nag_sam_nr_rej">samochod</th>
-                            <th id="status"></th>
-                            <th id="nag_czas_dojazdu">dojz.</th>
-                            <th id="nag_spedytorzy">spd.</th>
-                            <th id="nag_nowa_wiadom"></th>
-                            <th id="nag_tel_aktywny"></th>
-                        </tr>
-                    </table>
-                </div>
-
+                     <table id="samoch_lista_tab">
+                             <thead id="samoch_lista_tab_head">
+                             <tr id="naglowki">
+                                 <th id="nag_wybierz"></th>
+                                 <th id="nag_ost_odpyt">odp.</th>
+                                 <th id="nag_nr_zlec_naszego">nr zlecenia<br>naszego</th>
+                                 <th id="nag_klient">klient</th>
+                                 <th id="nag_nr_zlec_klienta">nr zlecenia<br>klienta</th>
+                                 <th id="nag_przewoznik">przewoźnik</th>
+                                 <th id="nag_kierowca">kierowca</th>
+                                 <th id="nag_sam_nr_rej">samochod</th>
+                                 <th id="nag_status"></th>
+                                 <th id="nag_czas_dojazdu">dojz.</th>
+                                 <th id="nag_spedytorzy">spd.</th>
+                                 <th id="nag_nowa_wiadom">w</th>
+                                 <th id="nag_tel_aktywny">a</th>
+                                 <th id="nag_ostatni"></th>
+                             </tr>
+                         </thead>
+                         
+                         <tbody id="samoch_lista_tab_body"></tbody>
                 <script>
                     tworzListe();
                 </script>
+                    </table>
+                </div>
+
 
 
                 <div id="samoch_przyciski">

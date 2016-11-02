@@ -1,31 +1,47 @@
 /* 
-    Created on : 2016-10-31, 12:49:40
+    Created on : 2016-10-21, 12:49:40
     Author     : LR
 */
 
-
-table {
-    max-height: 100%;
-    /*overflow: scroll;*/
-    /*table-layut: fixed;*/
+#samoch_lista {
+    width: 100%;
+    height: 95%;
 }
 
+#samoch_lista_tab {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+#samoch_lista_tab_head, #samoch_lista_tab_body {
+    width: 100%;
+    display: block;
+}
+
+#samoch_lista_tab_body {
+    height: 94.5%;
+    overflow-x: hidden;
+}
 
 table, th, td {
     margin: 0;
     padding: 0%;
  
     border: 1px solid grey;
-    border-collapse: collapse;
     border-left: none;
     border-right: none;
+    border-collapse: collapse;
 }
 
-th {
+thead th {
     height: 2rem;
     max-height: 2rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 
-    border-top: 1px solid grey;
+    /*border-top: 1px solid grey;*/
     border-bottom: 2px solid grey;
     background-color: lightgrey;
 
@@ -37,50 +53,47 @@ th {
     text-align: center;
 }
     
-td {
-    padding-left: 0.3%;
-    padding-right: 0.3%;
-    
+tbody td {
     height: 1.8rem;
-    max-height: 1.8rem;
     font-size: 0.7rem;
     
     border-top: none;
     background-color: white;
-
+    
     font-family: "Arial Narrow", serif;
+    /*font-family: "Trebuchet MS", Arial, Helvetica, sans-serif;*/
 }
 
-#nag_wybierz, wybierz {width: 3%; border-left: none;}
-#nag_ost_odpyt, ost_odpyt {width: 5%;}
-#nag_nr_zlec_naszego, nr_zlec_naszego {width: 12%;}
-#nag_klient, klient {width: 12%;}
-#nag_nr_zlec_klienta, nr_zlec_klienta {width: 12%;}
-#nag_przewoznik, przewoznik {width: 12%;}
-#nag_kierowca, kierowca {width: 25%;}
-#nag_samochod, samochod {width: 12%;}
-#nag_status, status {width: 3%;}
-#nag_czas_dojazdu, czas_dojazdu {width: 5%;}
-#nag_spedytorzy, spedytorzy {width: 5%;}
-#nag_nowa_wiadom, nowa_wiadom {width: 2%;}
-#nag_tel_aktywny, tel_aktywny {width: 2%; border-right: 1px solid grey;}
+[id*="_wybierz"]        {width: 2.5%; border-left: none;}
+[id*="_ost_odpyt"]      {width: 5%;}
+[id*="_nr_zlec_naszego"]{width: 10%;}
+[id*="_klient"]         {width: 11%;}
+[id*="_nr_zlec_klienta"]{width: 15%;}
+[id*="_przewoznik"]     {width: 11%;}
+[id*="_kierowca"]       {width: 15%;}
+[id*="_sam"]            {width: 10%;}
+[id*="_status"]         {width: 1.5%;}
+[id*="_czas_dojazdu"]   {width: 6%;}
+[id*="_spedytorzy"]     {width: 3.5%;}
+[id*="_nowa_wiadom"]    {width: 3%;}
+[id*="_tel_aktywny"]    {width: 3%;}
+#nag_ostatni            {width: 2.5%; border-right: 1px solid grey;}
 
-
-/*
-#klient, 
-#nr_zlec_klienta, 
-#przewoznik, 
-#kierowca, */
-
-#nr_zlec_naszego, 
+[id*="nr_zlec_naszego"], 
 #ost_odpyt, 
 #wybierz, 
-#samochod, 
-#czas_dojazdu, 
-#spedytorzy, 
-#nowa_wiadom, 
-#tel_aktywny {
+[id*="sam_"], 
+[id*="czas_dojazdu"], 
+[id*="spedytorzy"] {
     text-align: center;
+}
+
+td div {
+    height: 90%;
+    width: 80%;
+    vertical-align: middle;
+    text-align: center;
+    /*display: table-cell;*/
 }
 
 th:hover {
@@ -97,41 +110,7 @@ tr:hover {
     background: green;
 }
 
-.chk_false {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    vertical-align: center;
-    align-content: center;
-    background-color: pink;
-}
-
-/*checkbox {
-    width: 25px;
-    height: 40px;
-    margin: 0;
-    padding: 0;
-    vertical-align: center;
-    align-content: center;
-    background-color: lightred;
-}*/
-
-.chk_true {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    vertical-align: center;
-    align-content: center;
-    background-color: lightgreen;
-}
-
-
-.tloCzerwone, tloZolte {
-    padding: 0px;
-    text-align: center;
-}
-
+.tloZielone {background-color: lightgreen;}
 .tloZolte {background-color: yellow;}
 .tloCzerwone {background-color: pink; font-weight: bold;}
+
