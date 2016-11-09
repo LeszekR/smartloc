@@ -1,5 +1,2 @@
-.metadata
-Backup
-Limity/*
-!/Limity/*.c
-RemoteSystemsTempFiles
+SmartLoc
+!/SmartLoc/public_html
