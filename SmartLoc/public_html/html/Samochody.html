@@ -8,27 +8,27 @@
         <title>SmartLoc</title>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <link rel="stylesheet" type="text/css" href="Samochody.css"> 
-        <link rel="stylesheet" type="text/css" href="wiadom_naglowek.css"> 
-        <link rel="stylesheet" type="text/css" href="wiadom_lista.css"> 
-        <link rel="stylesheet" type="text/css" href="wiadom_przyciski.css"> 
-        <link rel="stylesheet" type="text/css" href="samoch_lista.css"> 
-        <link rel="stylesheet" type="text/css" href="samoch_przyciski.css"> 
-        <link rel="stylesheet" type="text/css" href="samoch_mapa.css"> 
-        <script src="Samochody.js"></script>
+        <link rel="stylesheet" type="text/css" href="../css/Samochody.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/wiadom_naglowek.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/wiadom_lista.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/wiadom_przyciski.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/samoch_lista.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/samoch_przyciski.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/samoch_mapa.css"> 
+        <script src="../js/samoch_dane.js"></script>
+        <script src="../js/samoch_przyciski.js"></script>
     </head>
 
-    <body>
+    <body onload="samoch_init()">
 
         <div id="samochody">
 
             <div id="samoch_lewa">
 
 
-                <!--=========================================================-->
                 <!------------------------------------------------------------->
                 <!--<div id="wiadom_naglowek"  style="display: block;">-->
-                <div id="wiadom_naglowek"  style="display: none;">
+                <div id="wiadom_naglowek"  class="ukryj">
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2>zlecenie</h2>
                         <h3 id="nr_zlec_naszego">1600002</h3>
@@ -68,7 +68,7 @@
 
 
                 <!--<div id="wiadom_lista" style="display: block;">-->
-                <div id="wiadom_lista" style="display: none;">
+                <div id="wiadom_lista" class="ukryj">
                     <div class="wiadomosc">
                         <div id="wiad_1" class="wiadom_wych">
                             <div class="wiadom_czasy_0">
@@ -187,7 +187,7 @@
 
                 </div>
 
-            <div id="wiad_przyciski" style="display: none;">
+            <div id="wiadom_przyciski" style="display: none;">
 
 
         </div>
@@ -196,7 +196,7 @@
                 <!--=========================================================-->
                 <!------------------------------------------------------------->
                 <!--<div id="samoch_lista" style="display: none;">-->
-                <div id="samoch_lista" style="display: block;">
+                <div id="samoch_lista" class="pokaz">
                 <!--<div id="samoch_lista">-->
                     <table id="samoch_lista_tab">
                         <thead id="samoch_lista_tab_head">
@@ -227,7 +227,7 @@
 
                 <!------------------------------------------------------------->
                 <!--<div id="samoch_przyciski" style="display: none;">-->
-                <div id="samoch_przyciski" style="display: block;">
+                <div id="samoch_przyciski" class="pokaz">
                     <input type="button" class="przycisk" value="sprawdź pozycję">
                     <input type="button" class="przycisk" value="wyślij wiadomość">
                     <input type="button" class="przycisk" value="przydziel zlecenia">
