@@ -1,0 +1,267 @@
+<!--
+    Created on : 2016-10-26, 19:32:48
+    Author     : LR
+-->
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>SmartLoc</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="../css/Samochody.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/wiadom_naglowek.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/wiadom_lista.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/wiadom_przyciski.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/samoch_lista.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/samoch_przyciski.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/samoch_mapa.css"> 
+        <script src="../js/samoch_dane.js"></script>
+        <script src="../js/samoch_przyciski.js"></script>
+    </head>
+
+    <body onload="samoch_init()">
+
+        <div id="samochody">
+
+            <div id="samoch_lewa">
+
+
+                <!------------------------------------------------------------->
+                <!--<div id="wiadom_naglowek"  style="display: block;">-->
+                <div id="wiadom_naglowek"  class="ukryj">
+                    <div id="wiadom_zlec_nasze" class="wiadom_naglow">
+                        <h2>zlecenie</h2>
+                        <h3 id="nr_zlec_naszego">1600002</h3>
+                        <h3 id="przewoznik">Meble Sosnowe</h3>
+                    </div>
+                    <div id="wiadom_klient" class="wiadom_naglow">
+                        <h2>klient</h2>
+                        <h3  id="klient">Magetralux SA</h3>
+                        <h3 id="nr_zlec_klienta">500/800/99HH 999/4</h3>
+                    </div>
+                    <div id="wiadom_kierowca" class="wiadom_naglow">
+                        <h2>kierowca</h2>
+                        <h3 id="kierowca">Zbysławiec Mączykowski-Górka</h3>
+                    </div>
+                    <div id="wiadom_samochod" class="wiadom_naglow">
+                        <h2>samochód</h2>
+                        <h3 id="sam_nr_rej">WAW0099H</h3>
+                        <h3 id="nacz_nr_rej">HU18900C</h3>
+                    </div>
+                    <div id="wiadom_zalad" class="wiadom_naglow">
+                        <h2>załadunek</h2>
+                        <h3 id="zal_termin">2016-10-28 23:55</h3>
+                        <div>
+                            <h3 id="zal_kod" style="float: left;">GBY-WAM</h3>
+                            <h3 id="zal_miasto" style="float: left;">Middlesborough West</h3>
+                        </div>
+                    </div>
+                    <div id="wiadom_rozlad" class="wiadom_naglow">
+                        <h2>rozładunek</h2>
+                        <h3 id="rozl_termin">2016-11-03 07:33</h3>
+                        <div>
+                            <h3 id="rozl_kod" style="float: left;">PL-99</h3>
+                            <h3 id="rozl_miasto" style="float: left;">Dąbrowa Górnicza Południe</h3>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!--<div id="wiadom_lista" style="display: block;">-->
+                <div id="wiadom_lista" class="ukryj">
+                    <div class="wiadomosc">
+                        <div id="wiad_1" class="wiadom_wych">
+                            <div class="wiadom_czasy_0">
+                                <div class="wiadom_czasy_1">
+                                    <h4>2016-10-30 02:05</h4>
+                                    <h5>przeczytana:</h5>
+                                    <h4>2016-10-29 10:55</h4>
+                                    <h5>odebrana:</h5>
+                                    <h4>2016-10-29 10:00</h4>
+                                    <h5>wysłana:</h5>
+                                </div>
+                            </div>
+                            <div class="wiadom_tresc">
+                                Jakaś treść nie za długa, ale w gruncie rzeczy dość
+                                niekrótka. Dlatego konieczne jest aby zawinąć, zmiąć 
+                                poskładać ją, bo inaczej nie wejdzie. Jak wiadomo,
+                                gdy za długie to nie wchodzi i trzeba poszerzać, 
+                                aby się zmieściło.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="wiadomosc">
+                        <div id="wiad_2" class="wiadom_przych">
+                            <div class="wiadom_czasy_0">
+                                <div class="wiadom_czasy_1">
+                                    <h4>2016-10-30 02:05</h4>
+                                    <h5>przeczytana:</h5>
+                                    <h4>2016-10-29 10:55</h4>
+                                    <h5>odebrana:</h5>
+                                    <h4>2016-10-29 10:00</h4>
+                                    <h5>wysłana:</h5>
+                                </div>
+                                <div class="wiadom_tresc">
+                                    Odpowiedź krótka.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wiadomosc">
+                        <div id="wiad_3" class="wiadom_przych">
+                            <div class="wiadom_czasy_0">
+                                <div class="wiadom_czasy_1">
+                                    <h4>2016-10-30 02:05</h4>
+                                    <h5>przeczytana:</h5>
+                                    <h4>2016-10-29 10:55</h4>
+                                    <h5>odebrana:</h5>
+                                    <h4>2016-10-29 10:00</h4>
+                                    <h5>wysłana:</h5>
+                                </div>
+                            </div>
+                            <div class="wiadom_tresc">
+                                Odpowiedź dłuższa trochę choć, w sumie, bez przesady.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wiadomosc">
+                        <div id="wiad_3" class="wiadom_przych">
+                            <div class="wiadom_czasy_0">
+                                <div class="wiadom_czasy_1">
+                                    <h4>2016-10-30 02:05</h4>
+                                    <h5>przeczytana:</h5>
+                                    <h4>2016-10-29 10:55</h4>
+                                    <h5>odebrana:</h5>
+                                    <h4>2016-10-29 10:00</h4>
+                                    <h5>wysłana:</h5>
+                                </div>
+                            </div>
+                            <div class="wiadom_tresc">
+                                Tu ponaglenie. Ale znów krótkie.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wiadomosc">
+                        <div id="wiad_4" class="wiadom_wych">
+                            <div class="wiadom_czasy_0">
+                                <div class="wiadom_czasy_1">
+                                    <h4>2016-10-30 02:05</h4>
+                                    <h5>przeczytana:</h5>
+                                    <h4>2016-10-29 10:55</h4>
+                                    <h5>odebrana:</h5>
+                                    <h4>2016-10-29 10:00</h4>
+                                    <h5>wysłana:</h5>
+                                </div>
+                            </div>
+                            <div class="wiadom_tresc">
+                                No i prosze, doczekaliśmy się naprawdę długiej odpowiedzi.
+                                Co jak co ale porządny tekst do poczytania przy kawi
+                                zawsze przez spedytora mile widziy. Parę takich 
+                                tekstów dziennie i już szczęśliwy, i już czyta, i o
+                                bożym świecie zapomni. Aż go w końcu odwiozą na Srebrzysko.
+                            </div>
+                        </div>
+                    </div>
+                    
+                                        <div class="wiadomosc">
+                        <div id="wiad_3" class="wiadom_przych">
+                            <div class="wiadom_czasy_0">
+                                <div class="wiadom_czasy_1">
+                                    <h4>2016-10-30 02:05</h4>
+                                    <h5>przeczytana:</h5>
+                                    <h4>2016-10-29 10:55</h4>
+                                    <h5>odebrana:</h5>
+                                    <h4>2016-10-29 10:00</h4>
+                                    <h5>wysłana:</h5>
+                                </div>
+                            </div>
+                            <div class="wiadom_tresc">
+                                Odpowiedź dłuższa trochę choć, w sumie, bez przesady.
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+            <div id="wiadom_przyciski" style="display: none;">
+
+
+        </div>
+
+
+                <!--=========================================================-->
+                <!------------------------------------------------------------->
+                <!--<div id="samoch_lista" style="display: none;">-->
+                <div id="samoch_lista" class="pokaz">
+                <!--<div id="samoch_lista">-->
+                    <table id="samoch_lista_tab">
+                        <thead id="samoch_lista_tab_head">
+                            <tr id="naglowki">
+                                <th id="nag_wybierz"></th>
+                                <th id="nag_ost_odpyt">odp.</th>
+                                <th id="nag_nr_zlec_naszego">nr zlecenia<br>naszego</th>
+                                <th id="nag_klient">klient</th>
+                                <th id="nag_nr_zlec_klienta">nr zlecenia<br>klienta</th>
+                                <th id="nag_przewoznik">przewoźnik</th>
+                                <th id="nag_kierowca">kierowca</th>
+                                <th id="nag_sam_nr_rej">samochod</th>
+                                <th id="nag_status"></th>
+                                <th id="nag_czas_dojazdu">dojz.</th>
+                                <th id="nag_spedytorzy">spd.</th>
+                                <th id="nag_nowa_wiadom">w</th>
+                                <th id="nag_tel_aktywny">a</th>
+                                <th id="nag_ostatni"></th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="samoch_lista_tab_body"></tbody>
+                        <script>
+                            tworzListe();
+                        </script>
+                    </table>
+                </div>
+
+                <!------------------------------------------------------------->
+                <!--<div id="samoch_przyciski" style="display: none;">-->
+                <div id="samoch_przyciski" class="pokaz">
+                    <input type="button" class="przycisk" value="sprawdź pozycję">
+                    <input type="button" class="przycisk" value="wyślij wiadomość">
+                    <input type="button" class="przycisk" value="przydziel zlecenia">
+                    <input type="button" class="przycisk" value="odśwież dane">
+                </div>
+
+            </div>
+
+
+            <!--=============================================================-->
+            <!----------------------------------------------------------------->
+           <div id="samoch_prawa">
+                <div id="samoch_mapa"></div>
+                <script>
+                    function wstawMape() {
+                        var mapaOkno = document.getElementById("samoch_mapa");
+                        var mapaOpcje = {
+                            center: new google.maps.LatLng(51.508742, -0.120850),
+                            zoom: 8,
+                            mapTypeId: google.maps.MapTypeId.ROADMAP,
+                            panControl: true,
+                            zoomControl: true,
+                            mapTypeControl: true,
+                            scaleControl: true,
+                            streetViewControl: true,
+                            overviewMapControl: true,
+                            rotateControl: true
+                        };
+                        var mapaSamochody = new google.maps.Map(mapaOkno, mapaOpcje);
+                    }
+                </script>
+                <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>
+            </div>
+
+        </div>
+    </body>
+</html>

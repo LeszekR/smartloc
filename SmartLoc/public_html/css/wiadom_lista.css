@@ -1,0 +1,90 @@
+/*
+To change this license header, choose License Headers in Project Properties.
+To change this template file, choose Tools | Templates
+and open the template in the editor.
+*/
+/* 
+    Created on : 2016-11-09, 09:29:46
+    Author     : LR
+*/
+
+.wiadom_lista {
+    width: 100%;
+    height: 80%;
+    overflow-x: hidden;
+}
+
+.wiadomosc {
+    display: block;
+}
+
+.wiadomosc * {
+    font-family: "Arial Narrow", serif;
+    text-align: left;
+}
+
+.wiadom_wych, .wiadom_przych {
+    width: 95%;
+    border-radius: 0.3rem;
+    margin-top: 0.3rem;
+    margin-bottom: 0.3rem;
+    margin-bottom: 0;
+    padding: 0.2rem;
+}
+
+.wiadom_wych {
+    background-color: lightgreen;
+    float: left;
+}
+
+.wiadom_przych {
+    background-color: lightyellow;
+    float: right;
+}
+
+.wiadom_czasy, .wiadom_tresc {
+    display: block;
+}
+
+.wiadom_czasy_0 {
+    width: 100%;
+    height: 0.9rem;
+    /*border: 1px solid blue;*/
+}
+
+.wiadom_czasy_1 {
+    float: right;
+    /*height: 80%;*/
+    padding-bottom: 0.1rem;
+    border-bottom: 1px solid grey;
+    margin-bottom: 0.2rem;
+    /*border: 1px solid red;*/
+}
+
+h4, h5 {
+    float: right;
+    font-weight: normal;
+}
+
+h4 {
+    font-size: 0.6rem;
+}
+
+h5 {
+    margin-left: 1.0rem;
+    margin-right: 0.2rem;
+    font-size: 0.58rem;
+}
+
+.wiadom_czasy, .wiadom_tresc {
+    display: block;
+    font-size: 0.9rem;
+}
+
+/*===========*/
+.wiadom_tresc {
+    /*border: 1px solid green;*/
+}
+/*===========*/
+
+
