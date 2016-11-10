@@ -1,0 +1,25 @@
+/* 
+    Created on : 2016-11-10, 12:02:57
+    Author     : LR
+*/
+
+#wiadom_naglowki {
+    background-color: lightgray;
+    padding: 0.2rem;
+    border-bottom: 1px solid gray;
+    min-height: 4.5rem;
+}
+
+.wiadom_lista {
+    width: 100%;
+    height: 80%;
+    min-height: 80%;
+    overflow-x: hidden;
+}
+
+#wiadom_przyciski {
+    width: 99%;
+    height: 2.4rem;
+    padding: 0.2rem;
+    border-top: 1px solid grey;
+}

@@ -1,18 +1,7 @@
-/*
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
-*/
 /* 
     Created on : 2016-11-09, 09:29:46
     Author     : LR
 */
-
-.wiadom_lista {
-    width: 100%;
-    height: 80%;
-    overflow-x: hidden;
-}
 
 .wiadomosc {
     display: block;
@@ -34,12 +23,12 @@ and open the template in the editor.
 
 .wiadom_wych {
     background-color: lightgreen;
-    float: left;
+    float: right;
 }
 
 .wiadom_przych {
     background-color: lightyellow;
-    float: right;
+    float: left;
 }
 
 .wiadom_czasy, .wiadom_tresc {
@@ -56,8 +45,8 @@ and open the template in the editor.
     float: right;
     /*height: 80%;*/
     padding-bottom: 0.1rem;
-    border-bottom: 1px solid grey;
-    margin-bottom: 0.2rem;
+    border-top: 1px solid grey;
+    /*margin-bottom: 0.2rem;*/
     /*border: 1px solid red;*/
 }
 

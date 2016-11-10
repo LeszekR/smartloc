@@ -3,13 +3,6 @@
     Author     : LR
 */
 
-#wiadom_naglowek {
-    background-color: lightgray;
-    padding: 0.2rem;
-    border-bottom: 1px solid gray;
-    min-height: 4.5rem;
-}
-
 .wiadom_naglow {
     float: left;
     border-right: 1px solid gray;

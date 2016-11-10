@@ -1,14 +1,7 @@
 /* 
-    Created on : 2016-10-31, 12:52:07
+    Created on : 2016-11-10, 11:57:30
     Author     : LR
 */
-
-#samoch_przyciski {
-    width: 99%;
-    height: 2.4rem;
-    padding: 0.2rem;
-    border-top: 1px solid grey;
-}
 
 .przycisk {
     width: 24%;
@@ -36,4 +29,5 @@
     background-color: #4CB000;
     color: white;
 }
+
 
