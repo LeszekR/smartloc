@@ -4,9 +4,8 @@
 */
 
 .przycisk {
-    width: 24%;
-    max-width: 30%;
-    height: 1.7rem;
+    min-width: 8rem;
+    height: 1.3rem;
 
     margin: 0.2rem;
     padding: 0.2rem;

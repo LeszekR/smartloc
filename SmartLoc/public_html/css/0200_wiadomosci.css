@@ -8,18 +8,20 @@
     padding: 0.2rem;
     border-bottom: 1px solid gray;
     min-height: 4.5rem;
+    height: 4.5rem;
 }
 
-.wiadom_lista {
+#wiadom_lista {
     width: 100%;
-    height: 80%;
+    height: 84%;
     min-height: 80%;
     overflow-x: hidden;
+    overflow-y: scroll;
 }
 
 #wiadom_przyciski {
     width: 99%;
-    height: 2.4rem;
+    height: 1.8rem;
     padding: 0.2rem;
     border-top: 1px solid grey;
 }

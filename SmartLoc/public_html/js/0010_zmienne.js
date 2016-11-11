@@ -1,5 +1,12 @@
 // dane
-var dane_samoch = JSON.parse(dane_samoch_JSON).samochody_z_bazy;
+var dane_sam = JSON.parse(dane_samoch_JSON).samochody_z_bazy;
+
+// dane wiadomości
+var dane_wiad;
+
+// dane mapy
+var dane_poz;
+
 
 // elementy do ukrycia lub odkrycia przy przełączaniu ekranu na różne tryby
 var samoch_html = ["samoch_lista", "samoch_przyciski"];

@@ -10,3 +10,10 @@ function pokazElement(nazwa) {
 }
 
 //------------------------------------------------------------------------------
+function DajTekstDaty(data) {
+    var czas;
+    czas = new Date(parseInt(data) * 60000);
+    czas = czas.toLocaleString(parseInt(czas));
+    czas = czas.replace(/:..$/,'');
+    return czas;
+}

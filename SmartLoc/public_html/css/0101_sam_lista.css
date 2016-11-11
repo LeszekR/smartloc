@@ -7,11 +7,6 @@
 .ukryj {display: none;}
 .pokaz {display: 'block'}
 
-#samoch_lista {
-    width: 100%;
-    height: 95%;
-}
-
 #samoch_lista_tab {
     width: 100%;
     height: 100%;

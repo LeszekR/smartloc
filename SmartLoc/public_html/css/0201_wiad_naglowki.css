@@ -32,7 +32,7 @@ h3 {
 
 #wiadom_zlec_nasze {width: 14%;}
 #wiadom_klient {width: 16%;}
-#wiadom_kierowca {width: 15%;}
+#wiadom_kierowca {width: 16%;}
 #wiadom_samochod {width: 13%;}
 #wiadom_zalad {width: 20%;}
-#wiadom_rozlad {width: 20%;}
+#wiadom_rozlad {width: 20%; border: none;}

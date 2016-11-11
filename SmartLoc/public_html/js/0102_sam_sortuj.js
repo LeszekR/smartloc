@@ -15,8 +15,8 @@ function sortuj(e) {
         sortFunc = sortCzasDojazdu;
     }
     
-    dane_samoch.sort(sortFunc);
-    tworzListe();
+    dane_sam.sort(sortFunc);
+    tworzListeSamoch();
     dodajPokazPrzebiegZlec();
 }
 

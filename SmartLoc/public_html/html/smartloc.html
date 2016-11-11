@@ -14,27 +14,29 @@
 
         <link rel="stylesheet" type="text/css" href="../css/0100_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0101_sam_lista.css"> 
-        <link rel="stylesheet" type="text/css" href="../css/0102_sam_przyciski.css"> 
-
+ 
         <link rel="stylesheet" type="text/css" href="../css/0200_wiadomosci.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0201_wiad_naglowki.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0202_wiad_lista.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0300_mapa.css"> 
 
-        <script src="../js/0000_lib_akcje.js"></script>
+        <script src="../js/0011_akcje.js"></script>
+        <script src="../js/0001_dane_sam.js"></script>
+        <script src="../js/0002_dane_wiad.js"></script>
+        <script src="../js/0003_dane_mapa.js"></script>
+        <script src="../js/0010_zmienne.js"></script>
         
-        <script src="../js/0100_sam_dane.js"></script>
-        <script src="../js/0101_sam_zmienne.js"></script>
         <script src="../js/0102_sam_sortuj.js"></script>
         <script src="../js/0150_sam_akcje.js"></script>
         
         <script src="../js/0250_wiad_akcje.js"></script>
 
-        <script src="../js/6000_html.js"></script>
+        <script src="../js/6001_html_sam.js"></script>
+        <script src="../js/6002_html_wiad.js"></script>
     </head>
 
-    <body onload="samoch_init()">
+    <body onload="smartloc_init()">
 
         <div id="samochody">
 
@@ -64,7 +66,7 @@
 
                         <tbody id="samoch_lista_tab_body"></tbody>
                         <script>
-                            tworzListe();
+                            tworzListeSamoch();
                         </script>
                     </table>
                 </div>
@@ -119,116 +121,6 @@
 
                 <!------------------------------------------------------------->
                 <div id="wiadom_lista" class="ukryj">
-                    <div class="wiadomosc">
-                        <div id="wiad_1" class="wiadom_wych">
-                            <div class="wiadom_tresc">
-                                Jakaś treść nie za długa, ale w gruncie rzeczy dość
-                                niekrótka. Dlatego konieczne jest aby zawinąć, zmiąć 
-                                poskładać ją, bo inaczej nie wejdzie. Jak wiadomo,
-                                gdy za długie to nie wchodzi i trzeba poszerzać, 
-                                aby się zmieściło.
-                            </div>
-                            <div class="wiadom_czasy_0">
-                                <div class="wiadom_czasy_1">
-                                    <h4>2016-10-30 02:05</h4>
-                                    <h5>przeczytana:</h5>
-                                    <h4>2016-10-29 10:55</h4>
-                                    <h5>odebrana:</h5>
-                                    <h4>2016-10-29 10:00</h4>
-                                    <h5>wysłana:</h5>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="wiadomosc">
-                        <div id="wiad_2" class="wiadom_przych">
-                            <div class="wiadom_czasy_0">
-                                <div class="wiadom_czasy_1">
-                                    <h4>2016-10-30 02:05</h4>
-                                    <h5>przeczytana:</h5>
-                                    <h4>2016-10-29 10:55</h4>
-                                    <h5>odebrana:</h5>
-                                    <h4>2016-10-29 10:00</h4>
-                                    <h5>wysłana:</h5>
-                                </div>
-                                <div class="wiadom_tresc">
-                                    Odpowiedź krótka.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="wiadomosc">
-                        <div id="wiad_3" class="wiadom_przych">
-                            <div class="wiadom_czasy_0">
-                                <div class="wiadom_czasy_1">
-                                    <h4>2016-10-30 02:05</h4>
-                                    <h5>przeczytana:</h5>
-                                    <h4>2016-10-29 10:55</h4>
-                                    <h5>odebrana:</h5>
-                                    <h4>2016-10-29 10:00</h4>
-                                    <h5>wysłana:</h5>
-                                </div>
-                            </div>
-                            <div class="wiadom_tresc">
-                                Odpowiedź dłuższa trochę choć, w sumie, bez przesady.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="wiadomosc">
-                        <div id="wiad_3" class="wiadom_przych">
-                            <div class="wiadom_czasy_0">
-                                <div class="wiadom_czasy_1">
-                                    <h4>2016-10-30 02:05</h4>
-                                    <h5>przeczytana:</h5>
-                                    <h4>2016-10-29 10:55</h4>
-                                    <h5>odebrana:</h5>
-                                    <h4>2016-10-29 10:00</h4>
-                                    <h5>wysłana:</h5>
-                                </div>
-                            </div>
-                            <div class="wiadom_tresc">
-                                Tu ponaglenie. Ale znów krótkie.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="wiadomosc">
-                        <div id="wiad_4" class="wiadom_wych">
-                            <div class="wiadom_czasy_0">
-                                <div class="wiadom_czasy_1">
-                                    <h4>2016-10-30 02:05</h4>
-                                    <h5>przeczytana:</h5>
-                                    <h4>2016-10-29 10:55</h4>
-                                    <h5>odebrana:</h5>
-                                    <h4>2016-10-29 10:00</h4>
-                                    <h5>wysłana:</h5>
-                                </div>
-                            </div>
-                            <div class="wiadom_tresc">
-                                No i prosze, doczekaliśmy się naprawdę długiej odpowiedzi.
-                                Co jak co ale porządny tekst do poczytania przy kawi
-                                zawsze przez spedytora mile widziy. Parę takich 
-                                tekstów dziennie i już szczęśliwy, i już czyta, i o
-                                bożym świecie zapomni. Aż go w końcu odwiozą na Srebrzysko.
-                            </div>
-                        </div>
-                    </div>
-                    <div class="wiadomosc">
-                        <div id="wiad_3" class="wiadom_przych">
-                            <div class="wiadom_czasy_0">
-                                <div class="wiadom_czasy_1">
-                                    <h4>2016-10-30 02:05</h4>
-                                    <h5>przeczytana:</h5>
-                                    <h4>2016-10-29 10:55</h4>
-                                    <h5>odebrana:</h5>
-                                    <h4>2016-10-29 10:00</h4>
-                                    <h5>wysłana:</h5>
-                                </div>
-                            </div>
-                            <div class="wiadom_tresc">
-                                Odpowiedź dłuższa trochę choć, w sumie, bez przesady.
-                            </div>
-                        </div>
-                    </div>
                 </div>
 
                 <!------------------------------------------------------------->
