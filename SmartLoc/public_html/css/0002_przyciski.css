@@ -14,9 +14,9 @@
 
     float: right;
 
-    background-color: lightgrey;
+/*    background-color: lightgrey;
     border: 1px solid black;
-    color: black;
+    color: black;*/
 
     text-align: center;
     text-decoration: none;
@@ -24,9 +24,9 @@
     font-weight: bold;
 }
 
-.przycisk:hover {
+/*.przycisk:hover {
     background-color: #4CB000;
     color: white;
-}
+}*/
 
 

@@ -1,16 +1,9 @@
 function smartloc_init() {
-//    console.log("start init");
     dodajAkcje();
 }
 
 //------------------------------------------------------------------------------
 function dodajAkcje() {
-//    Array.from(document.getElementsByTagName("th")).forEach(
-//            function() {console.log(this); this.addEventListener('click', sortuj);});
-
-//    Array.from(document.getElementById("samoch_lista_tab_body").children).forEach(
-//            function(){console.log(this); this.addEventListener('dblclick', pokazPrzebiegZlecenia);});
-
     Array.from(document.getElementsByTagName("th")).forEach(dodajSortowanie);
     dodajPokazPrzebiegZlec();
     document.getElementById("prz_wiad_samochody").addEventListener('click', pokazSamochody);
@@ -89,8 +82,7 @@ function tworzWiersz(i, teraz) {
 //------------------------------------------------------------------------------
 function wstawTekst(id, i, tekst) {
     var pole = "";
-//    pole = pole + "<td id=\"td_" + id + "_" + i + "\">";
-    pole = pole + "<td name=\"td_" + id + "\">";
+    pole = pole + "<td id=\"td_" + id + "\">";
     pole = pole + tekst;
     pole = pole + "</td>\n";
     return pole;
@@ -99,7 +91,7 @@ function wstawTekst(id, i, tekst) {
 //------------------------------------------------------------------------------
 function wstawPoleKolor(id, i, tekst) {
     var pole = "";
-    pole = pole + "<td  id=\"td_" + id + "_" + i + "\">";
+    pole = pole + "<td  id=\"td_" + id + "\">";
     pole = pole + "<div id=\"" + id + "_" + i + "\">";
     pole = pole + tekst;
     pole = pole + "</div></td>\n";
@@ -109,9 +101,9 @@ function wstawPoleKolor(id, i, tekst) {
 //------------------------------------------------------------------------------
 function wstawChkb(id, i) {
     var chk = "";
-    chk = chk + "<td  id=\"td_" + id + "_" + i + "\">";
-    chk = chk + "<div id=\"div_" + id + "_" + i + "\">";
-    chk = chk + "<input id=\"" + id + "_" + i + "\" type=\"checkbox\"></input>";
+    chk = chk + "<td  id=\"td_" + id + "\">";
+    chk = chk + "<div id=\"div_" + id + "\">";
+    chk = chk + "<input id=\"" + id + "\" type=\"checkbox\"></input>";
     chk = chk + "</div></td>\n";
     return chk;
 }

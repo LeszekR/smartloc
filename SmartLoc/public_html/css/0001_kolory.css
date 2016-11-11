@@ -1,0 +1,76 @@
+/*  Created on : 2016-11-11, 20:33:59
+    Author     : LR
+*/
+
+/*----------------------------------------------------------------------------*/
+/* 0002_przyciski */
+
+.przycisk {
+    background-color: lightgray;
+    border: 1px solid gray;
+    color: black;
+}
+
+.przycisk:hover {
+    background-color: #4CB000;
+    color: white;
+}
+
+/*----------------------------------------------------------------------------*/
+/* 0100_sam_lista */
+
+table, th, td {
+    border: 1px solid grey;
+    border-left: none;
+    border-right: none;
+    border-collapse: collapse;
+}
+
+thead th {
+    border-bottom: 2px solid grey;
+    background-color: lightgrey;
+}
+    
+tbody td {
+    border-top: none;
+    background-color: white;
+}
+[id*="_wybierz"]        {border-left: none;}
+#nag_ostatni            {border-right: 1px solid grey;}
+
+th:hover {
+    background-color: #4CB000;
+    color: white;
+}
+
+tbody > tr:hover > * {background-color: rgb(202,236,205);}
+
+.wrsz_wybrany {background-color: lightgray;}
+
+.tabCheck {
+    border: none;
+    background: green;
+}
+
+.tloZielone  {background-color: lightgreen;}
+.tloZolte    {background-color: yellow;}
+.tloCzerwone {background-color: pink; font-weight: bold;}
+
+/*----------------------------------------------------------------------------*/
+/* 0200_wiadomosci */
+#wiadom_przyciski {border-top: 1px solid grey;}
+
+/*----------------------------------------------------------------------------*/
+/* 0201_wiad_naglowki */
+.wiadom_naglow {border-right: 1px solid gray;}
+
+/*----------------------------------------------------------------------------*/
+/* 0202_wiad_lista */
+.wiadomosc:hover *  {background-color: lightgray;}
+.wiadom_wych        {background-color: rgb(202,236,205);}
+.wiadom_przych      {background-color: rgb(236,253,195);}
+.wiadom_czasy, .wiadom_autor {border-top: 1px solid grey;}
+
+/*----------------------------------------------------------------------------*/
+/* 0300_mapa */
+#samoch_mapa {border: 1px solid black;}

@@ -5,9 +5,7 @@
 
 .wiadom_naglow {
     float: left;
-    border-right: 1px solid gray;
     min-height: inherit;
-    /*text-align: left*/
 }
 
 h2, h3 {
@@ -28,11 +26,13 @@ h3 {
     text-align: left;
 }
 
-#sam_nr_rej, #nr_zlec_naszego {text-align: left;}
+#sam_nr_rej, #nr_zlec_naszego {
+    text-align: left;
+}
 
-#wiadom_zlec_nasze {width: 14%;}
-#wiadom_klient {width: 16%;}
-#wiadom_kierowca {width: 16%;}
-#wiadom_samochod {width: 13%;}
-#wiadom_zalad {width: 20%;}
-#wiadom_rozlad {width: 20%; border: none;}
+#wiadom_zlec_nasze  {width: 14%;}
+#wiadom_klient      {width: 16%;}
+#wiadom_kierowca    {width: 16%;}
+#wiadom_samochod    {width: 13%;}
+#wiadom_zalad       {width: 20%;}
+#wiadom_rozlad      {width: 20%; border: none;}
