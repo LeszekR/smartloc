@@ -3,7 +3,12 @@
     Author     : LR
 */
 
+#prawa_menu {
+    display: block;
+}
+#prawa_menu > input {
+    float: right;
+}
 #samoch_mapa {
-    width: 100%;
-    height: 100%;
+    display: block;
 }

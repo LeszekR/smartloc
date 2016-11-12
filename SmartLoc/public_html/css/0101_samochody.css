@@ -1,0 +1,58 @@
+/* 
+    Created on : 2016-10-21, 12:49:40
+    Author     : LR
+*/
+
+
+html, body {
+    overflow: hidden;
+}
+body > div {
+    position: absolute;
+    overflow: hidden;
+}
+#lewa, #prawa {
+    float: left;
+}
+lewa_przyciski {
+    border-top: 1px solid grey;
+}
+#samoch_lista_tab {
+    /*table-layout: fixed;*/
+    overflow: hidden;
+}
+#samoch_lista_tab_head, #samoch_lista_tab_body {
+    display: block;
+}
+#samoch_lista_tab_body {
+    overflow-x: hidden;
+}
+thead th {
+    overflow: hidden;
+    font-family: "Arial Narrow", serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    vertical-align: length;
+    text-align: center;
+}   
+tbody td {
+    font-size: 0.7rem;
+    font-family: "Arial Narrow", serif;
+}
+#div_wybierz {display: table-cell;}
+
+[id*="nr_zlec_naszego"], 
+#ost_odpyt, 
+#wybierz, 
+[id*="sam_"], 
+[id*="czas_dojazdu"], 
+[id*="spedytorzy"] {
+    text-align: center;
+}
+td div {
+    vertical-align: middle;
+    text-align: center;
+}
+#lewa_przyciski > input {
+    float: left;
+}

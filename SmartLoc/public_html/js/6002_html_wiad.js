@@ -38,10 +38,10 @@ function tworzListeWiadomosci (nr_zlecenia) {
     dane_wiad = DajWiadomosci(nr_zlecenia);
     dane_poz = DajHistoriePozycji(nr_zlecenia);
     
-    var txAutor = "napisał";
-    var txNad = "wysłano";
-    var txOdb = "odebrano";
-    var txPrzecz = "przeczytano";
+//    var txAutor = slownik["autor"] + ":";
+//    var txNad = slownik["nadana"] + ":";
+//    var txOdb = slownik["odebrana"] + ":";
+//    var txPrzecz = slownik["przeczytana"] + ":";
     
     var w;
     
@@ -78,23 +78,23 @@ function tworzListeWiadomosci (nr_zlecenia) {
                 html = html + '<div class=\"wiadom_info\">\n';
                 
                     html = html + '<div class=\"wiadom_czasy\">\n';
-                        html = html + '<h5>' + txPrzecz + '</h5>\n';
-                        html = html + '<h4 class="wiad_czas_tx">' + c_czas + '</h4 class="wiad_czas">\n';
+                        html = html + '<h5 data-tx=\"przeczytana\"></h5>\n';
+                        html = html + '<h4 class="wiad_czas_tx">' + c_czas + '</h4>\n';
                     html = html + '</div>\n';
                     
                     html = html + '<div class=\"wiadom_czasy\">\n';
-                        html = html + '<h5>' + txOdb + '</h5>\n';
-                        html = html + '<h4 class="wiad_czas_tx">' + o_czas + '</h4 class="wiad_czas">\n';
+                        html = html + '<h5 data-tx=\"odebrana\"></h5>\n';
+                        html = html + '<h4 class="wiad_czas_tx">' + o_czas + '</h4>\n';
                     html = html + '</div>\n';
                     
                     html = html + '<div class=\"wiadom_czasy\">\n';
-                        html = html + '<h5>' + txNad + '</h5>\n';
-                        html = html + '<h4 class="wiad_czas_tx">' + n_czas + '</h4 class="wiad_czas">\n';
+                        html = html + '<h5 data-tx=\"nadana\"></h5>\n';
+                        html = html + '<h4 class="wiad_czas_tx">' + n_czas + '</h4>\n';
                     html = html + '</div>\n';
                     
                     html = html + '<div class=\"wiadom_autor\">\n';
-                        html = html + '<h5>' + txAutor + '</h5>\n';
-                        html = html + '<h4 class="wiad_autor_tx">' + autor + '</h4 class="wiad_czas">\n';
+                        html = html + '<h5 data-tx=\"autor\"></h5>\n';
+                        html = html + '<h4 class="wiad_autor_tx">' + autor + '</h4>\n';
                     html = html + '</div>\n';
                     
                 html = html + '</div>\n';
@@ -102,7 +102,13 @@ function tworzListeWiadomosci (nr_zlecenia) {
         html = html + '</div>\n';
     }
     
-    document.getElementById("wiadom_lista").innerHTML = html;
+    var wiad_lista = document.getElementById("wiadom_lista");
+    wiad_lista.innerHTML = html;
+    wstawOpisyElementu(wiad_lista);
+    
+//    var n = document.createNode("h5");
+//    n.addChild.document.createTextxNode ....
+// wszystko ustawić we właściwościch tego węzła
 }
 
 

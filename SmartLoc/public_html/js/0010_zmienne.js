@@ -7,10 +7,12 @@ var dane_wiad;
 // dane mapy
 var dane_poz;
 
+// słownik
+var slownik;
 
 // elementy do ukrycia lub odkrycia przy przełączaniu ekranu na różne tryby
-var samoch_html = ["samoch_lista", "samoch_przyciski"];
-var wiad_html = ["wiadom_naglowki", "wiadom_lista", "wiadom_przyciski"];
+var samoch_html = ["samoch_lista", "prz_sam_pozycja", "prz_sam_wiadomosc", "prz_sam_przydz_zlec", "prz_sam_odswiez"];
+var wiad_html = ["wiadom_naglowki", "wiadom_lista", "prz_wiad_akcje", "prz_wiad_mapa", "prz_wiad_samochody"];
 
 // wielkość liter
 var wielkosc_liter_skok = 0;

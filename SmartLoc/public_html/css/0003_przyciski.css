@@ -1,0 +1,34 @@
+/* 
+    Created on : 2016-11-10, 11:57:30
+    Author     : LR
+*/
+
+.przycisk, .przyc_sredni, .przyc_maly {
+    margin: 0.2rem;
+    padding: 0.2rem;
+    margin-right: 0.5%;
+    margin-left: 0.5%;
+
+    text-align: center;
+    text-decoration: none;
+    font-size: 80%;
+    font-weight: bold;
+}
+
+.przycisk {
+    min-width: 8rem;
+}
+
+.przyc_sredni {
+    width: 5rem;
+    /*display: table-cell;*/
+}
+
+.przyc_maly {
+    width: 1.5rem;
+    /*display: table-cell;*/
+}
+
+[data-tx=fr], [data-tx=A] {
+    margin-right: 1rem;
+}

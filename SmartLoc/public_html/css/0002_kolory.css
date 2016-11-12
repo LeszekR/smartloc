@@ -1,0 +1,111 @@
+/*  Created on : 2016-11-11, 20:33:59
+    Author     : LR
+*/
+
+/*============================================================================*/
+.tloZielone  {background-color: lightgreen;}
+.tloZolte    {background-color: yellow;}
+.tloCzerwone {background-color: pink; font-weight: bold;}
+
+
+/*============================================================================*/
+/* przyciski */
+
+.przycisk, .przyc_sredni, .przyc_maly {
+    background-color: white;
+    border: 1px solid gray;
+    color: black;
+}
+.przycisk:hover, .przyc_sredni:hover , .przyc_maly:hover {
+    background-color: #4CB000;
+    color: white;
+}
+
+/*============================================================================*/
+/* ramka przyciski na dole po lewej */
+
+#lewa_przyciski {
+    background-color: lightgrey;
+    border-top: 1px solid gray;
+    border-left: none;
+    border-bottom: 2px solid grey;
+    border-right: none;
+}
+
+/*============================================================================*/
+/* samochody */
+
+table, th, td {
+    border: 1px solid grey;
+    border-left: none;
+    border-right: none;
+    border-collapse: collapse;
+}
+th {
+    border-top: 1px solid gray;
+    border-bottom: 2px solid grey;
+    background-color: lightgrey;
+    /*border-right: 1px solid black;*/
+}    
+#nag_ostatni {
+    border-right: 1px solid grey;
+}
+th:hover {
+    background-color: #4CB000;
+    color: white;
+}
+
+/*-----------------------------------*/
+tbody td {
+    border-top: none;
+    background-color: white;
+}
+[id*="_wybierz"] {
+    border-left: none;
+}
+tbody > tr:hover > * {
+    background-color: rgb(202,236,205);
+}
+.wrsz_wybrany {
+    background-color: lightgray;
+}
+.tabCheck {
+    border: none;
+    background: green;
+}
+
+/*============================================================================*/
+/* wiadomosci */
+
+#wiadom_naglowki {
+    border-top: 2px solid gray;
+    border-bottom: 2px solid gray;
+    background-color: lightgray;
+}
+.wiadom_naglow {
+    border-right: 1px solid gray;
+}
+#wiadom_rozlad {
+    border: none;
+}
+#wiadom_lista {
+    border-right: 1px solid gray;
+}
+.wiadom_wych        {background-color: rgb(202,236,205);}
+.wiadom_przych      {background-color: rgb(236,253,195);}
+.wiadom_czasy, .wiadom_autor {border-top: 1px solid grey;}
+.wiadomosc:hover *  {background-color: rgb(234,234,234)}
+.wiadomosc:hover > *  {border: 2px solid grey;}
+
+
+/*============================================================================*/
+/* prawa */
+
+#prawa_menu {
+    border-top: 2px solid grey;
+    border-bottom: 2px solid grey;
+    background-color: lightgrey;
+}
+#samoch_mapa {
+    border-bottom: 2px solid gray;
+}

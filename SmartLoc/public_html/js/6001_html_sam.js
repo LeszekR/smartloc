@@ -1,26 +1,3 @@
-function smartloc_init() {
-    dodajAkcje();
-}
-
-//------------------------------------------------------------------------------
-function dodajAkcje() {
-    Array.from(document.getElementsByTagName("th")).forEach(dodajSortowanie);
-    dodajPokazPrzebiegZlec();
-    document.getElementById("prz_wiad_samochody").addEventListener('click', pokazSamochody);
-}
-
-function dodajSortowanie(nag) {
-    nag.addEventListener('click', sortuj);
-}
-
-function dodajPokazPrzebiegZlec() {
-    Array.from(document.getElementById("samoch_lista_tab_body").children).forEach(dodajPokazPrzebieg);
-}
-
-function dodajPokazPrzebieg(wrsz) {
-    wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
-}
-
 //------------------------------------------------------------------------------
 function tworzListeSamoch() {
 
