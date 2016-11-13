@@ -32,23 +32,52 @@ function dajHistoriePozycji(nr_zlecenia) {
     return JSON.parse(pozTest[nr_zlecenia]).pozycje;
 }
 
+
 //------------------------------------------------------------------------------
-function dajDaneZlecenia(nr_zlecenia) {
-    var dane;
-    
+// ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
+function dajAdresyZlecenia(nr_zlecenia) {
+    var pozTest = {
+        1600059: adresy_1600059,
+        1600078: adresy_1600078,
+        1600084: adresy_1600084,
+        1600118: adresy_1600118,
+        1600132: adresy_1600132,
+        1600158: adresy_1600158,
+        1600153: adresy_1600153,
+        1600160: adresy_1600160,
+        1600155: adresy_1600155
+    }
+    return JSON.parse(pozTest[nr_zlecenia]).adresy;
 }
+
 //------------------------------------------------------------------------------
 function tworzListeWiadomosci (nr_zlecenia) {
 
     var zlec;
-    dane_sam.forEach(function (zlecenie) {
-        if (zlecenie["nr_zlec_naszego"] == nr_zlecenia) {
-            zlec = zlecenie; 
-//            break;
+    for (var i = 0; i < dane_sam.length; i++) {
+        zlec = dane_sam[i]; 
+        if (zlec["nr_zlec_naszego"] == nr_zlecenia) {
+            break;
         }
+    }
+
+    dane_wiad = dajWiadomosci(nr_zlecenia);
+    dane_poz = dajHistoriePozycji(nr_zlecenia);
+    dane_adr = dajAdresyZlecenia(nr_zlecenia);
+    
+    var zalad = "";
+    var rozlad = "";
+    
+    dane_adr.forEach(function(miejsce) {
+        if (miejsce["zal_rozl"] == "zal")
+            zalad = zalad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";        
+        else
+            rozlad = rozlad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";        
     });
-    
-    
+    zalad.slice(1, zalad.length - 4);
+    rozlad.slice(1, rozlad.length - 4);
+  
+  
     var zalad_termin = zlec["zalad_termin"];
     if (zalad_termin != "") zalad_termin = dajTekstDaty(zalad_termin);
  
@@ -56,8 +85,8 @@ function tworzListeWiadomosci (nr_zlecenia) {
     if (rozlad_termin != "") rozlad_termin = dajTekstDaty(rozlad_termin);
     
     
+    document.getElementById("nr_zlec_naszego").innerHtml = nr_zlecenia;
     document.getElementById("przewoznik").innerHTML = zlec["przewoznik"];
-    document.getElementById("nr_zlec_naszego").innerHtml = zlec[nr_zlecenia];
     document.getElementById("klient").innerHTML = zlec["klient"];
     document.getElementById("nr_zlec_klienta").innerHTML = zlec["nr_zlec_klienta"];
     document.getElementById("kierowca").innerHTML = zlec["kierowca"];
@@ -65,14 +94,11 @@ function tworzListeWiadomosci (nr_zlecenia) {
     document.getElementById("nacz_nr_rej").innerHTML = zlec["sam_nr_rej"];
     document.getElementById("zal_termin").innerHTML = zalad_termin;
     document.getElementById("rozl_termin").innerHTML = rozlad_termin;
+//    document.getElementById("zal_kod").innerHTML = zalad;
+    document.getElementById("zal_miasto").innerHTML = zalad;
+//    document.getElementById("rozl_kod").innerHTML = rozlad;
+    document.getElementById("rozl_miasto").innerHTML = rozlad;
 
-//    document.getElementById("zal_kod").innerHTML = zlec[];
-//            document.getElementById("zal_miasto").innerHTML = zlec[];
-//            document.getElementById("rozl_kod").innerHTML = zlec[];
-//            document.getElementById("rozl_miasto").innerHTML = zlec[];
-
-    dane_wiad = dajWiadomosci(nr_zlecenia);
-    dane_poz = dajHistoriePozycji(nr_zlecenia);
     
     var w;
     

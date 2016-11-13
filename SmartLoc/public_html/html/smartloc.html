@@ -26,13 +26,14 @@
         <script src="../js/0001_dane_sam.js"></script>
         <script src="../js/0002_dane_wiad.js"></script>
         <script src="../js/0003_dane_mapa.js"></script>
+        <script src="../js/0004_dane_adresy.js"></script>
 
         <script src="../js/0010_zmienne.js"></script>
         <script src="../js/0011_akcje.js"></script>
-        
+
         <script src="../js/0102_sam_sortuj.js"></script>
         <script src="../js/0150_sam_akcje.js"></script>
-        
+
         <script src="../js/0250_wiad_akcje.js"></script>
 
         <script src="../js/6001_html_sam.js"></script>
@@ -101,18 +102,12 @@
                     <div id="wiadom_zalad" class="wiadom_naglow">
                         <h2 data-tx="zaladunek"></h2>
                         <h3 id="zal_termin">2</h3>
-                        <div>
-                            <h3 id="zal_kod" style="float: left;">==>TEST kodu<==</</h3>
-                            <h3 id="zal_miasto" style="float: left;">==>TEST maiasta załadunku<==</</h3>
-                        </div>
+                        <h3 id="zal_miasto" style="float: left;"></</h3>
                     </div>
                     <div id="wiadom_rozlad" class="wiadom_naglow">
                         <h2 data-tx="rozladunek"></h2>
                         <h3 id="rozl_termin"></h3>
-                        <div>
-                            <h3 id="rozl_kod" style="float: left;">==>TEST kodu<==</h3>
-                            <h3 id="rozl_miasto" style="float: left;">==>TEST miasta rozładunku<==</</h3>
-                        </div>
+                        <h3 id="rozl_miasto" style="float: left;"></</h3>
                     </div>
                 </div>
 
@@ -137,7 +132,7 @@
 
             <!--=============================================================-->
             <div id="prawa">
-                
+
                 <!--=========================================================-->
                 <div id="prawa_menu">
                     <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij">
@@ -151,10 +146,10 @@
                     <input id="prz_pl" type="button" class="przyc_maly" data-tx="pl">
 
                 </div>
-                
+
                 <!------------------------------------------------------------->
                 <div id="samoch_mapa"></div>
-<!--                <script>
+                <script>
                     function wstawMape() {
                         var mapaOkno = document.getElementById("samoch_mapa");
                         var mapaOpcje = {
@@ -172,7 +167,7 @@
                         var mapaSamochody = new google.maps.Map(mapaOkno, mapaOpcje);
                     }
                 </script>
-                <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>-->
+                <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>
             </div>
 
 
