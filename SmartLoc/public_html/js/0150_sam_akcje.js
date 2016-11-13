@@ -14,8 +14,11 @@ function dajNrZlecenia(e) {
 
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
-    tworzListeWiadomosci(dajNrZlecenia(e));
+	var nrZlecenia = dajNrZlecenia(e);
+	
+    tworzListeWiadomosci(nrZlecenia);
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
+	pokazMapeTrasy(nrZlecenia);
 }
 

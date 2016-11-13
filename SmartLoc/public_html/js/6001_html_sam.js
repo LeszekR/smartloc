@@ -15,6 +15,8 @@ function tworzListeSamoch() {
     document.getElementById("samoch_lista_tab_body").innerHTML = lista;
 
     ustawKolory(teraz);
+    ustawZdarzenia();
+	pokazMapeSamochodow();
 }
 
 //------------------------------------------------------------------------------
@@ -80,7 +82,7 @@ function wstawChkb(id, i) {
     var chk = "";
     chk = chk + "<td  id=\"td_" + id + "\">";
     chk = chk + "<div id=\"div_" + id + "\">";
-    chk = chk + "<input id=\"" + id + "\" type=\"checkbox\"></input>";
+    chk = chk + "<input id=\"" + id + "_" + i + "\" type=\"checkbox\"></input>";
     chk = chk + "</div></td>\n";
     return chk;
 }
@@ -145,6 +147,13 @@ function ustawKolory(teraz) {
             pole.classList.remove("tloZielone");
         }
     }
+}
+
+//------------------------------------------------------------------------------
+function ustawZdarzenia() {
+	$("#samoch_lista_tab_body tr input[type=checkbox]").change(function(){
+		odswiezMapeSamochodow();
+	});
 }
 
 //------------------------------------------------------------------------------
