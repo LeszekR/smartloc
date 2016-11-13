@@ -11,72 +11,62 @@
 }
 
 /*----------------------------------------------------------------------------*/
-html, body {
-    width: 100%;
-    height: 100%;
-    padding-top: 3px;
-}
+html, 
+body,
 body > div {
     width: 100%;
-    height: 100%;
+    height: 101%;
 }
 #lewa, #prawa {
-    width: 49%;
-    height: 98%;
+    width: 50%;
+    height: 100%;
 }
 
 /*----------------------------------------------------------------------------*/
 #lewa_przyciski {
     width: 100%;
-    height: 1.8rem;
+    height: 2rem;
     padding-top: 0.2rem;
 }
 /*----------------------------------------------------------------------------*/
-#samoch_lista {
+#samochody,
+#samoch_nag, 
+#samoch_nag_body,
+#samoch_lista, 
+#samoch_lista_body {
     width: 100%;
-    height: 96%;
 }
-#samoch_lista_tab {
+#samochody {
+    height: 94%;
+}
+/*-------------------------------*/
+#samoch_nag, 
+#samoch_nag_body,
+#samoch_nag_body td,
+#prawa_menu {
+    min-height: 2rem;
+    height: 2rem;
+    max-height: 2rem;
+}
+#prawa_menu {
     width: 100%;
+    height: 2rem;
+    padding-top: 0.2rem;
+}
+/*-------------------------------*/
+#lista,
+#samoch_lista ,
+#samoch_lista_body {
     height: 100%;
 }
-#samoch_lista_tab_head, #samoch_lista_tab_body {
-    width: 100%;
+#samoch_lista_body  td {
+    min-height: 1.8rem;
 }
-#naglowki {
-    width: 100%;
-}
-#samoch_lista_tab_body {
-    height: 94.5%;
-}
-thead th {
-    /*width: 100%;*/
-    height: 2rem;
-    max-height: 1.8rem;
-}  
-tbody td {
-    height: 1.8rem;
-}
-/*[id*="_wybierz"]        {width: 2.5%;}
-[id*="_ost_odpyt"]      {width: 5%;}
-[id*="_nr_zlec_naszego"]{width: 10%;}
-[id*="_klient"]         {width: 11%;}
-[id*="_nr_zlec_klienta"]{width: 15%;}
-[id*="_przewoznik"]     {width: 11%;}
-[id*="_kierowca"]       {width: 15%;}
-[id*="_sam"]            {width: 10%;}
-[id*="_status"]         {width: 1.5%;}
-[id*="_czas_dojazdu"]   {width: 6%;}
-[id*="_spedytorzy"]     {width: 3.5%;}
-[id*="_nowa_wiadom"]    {width: 3%;}
-[id*="_tel_aktywny"]    {width: 3%;}
-#nag_ostatni            {width: 2.5%;}*/
-
 [id*="_wybierz"]        {width: 3%;}
 [id*="_ost_odpyt"]      {width: 5%;}
 [id*="_nr_zlec_naszego"]{width: 10%;}
 [id*="_klient"]         {width: 11%;}
-[id*="_nr_zlec_klienta"]{width: 15%;}
+[id*="_nr_zlec_klienta"]{width: 16%;}
 [id*="_przewoznik"]     {width: 11%;}
 [id*="_kierowca"]       {width: 15%;}
 [id*="_sam"]            {width: 10%;}
@@ -85,11 +75,11 @@ tbody td {
 [id*="_spedytorzy"]     {width: 3.5%;}
 [id*="_nowa_wiadom"]    {width: 3%;}
 [id*="_tel_aktywny"]    {width: 3%;}
-#nag_ostatni            {width: 2.5%;}
+#nag_ostatni            {width: 3%;}
 
 td div {
     width: 80%;
-    height: 90%;
+    height: 85%;
 }
                                 
 /*----------------------------------------------------------------------------*/
@@ -105,13 +95,8 @@ td div {
 }
 #wiadom_lista {
     width: 100%;
-    height: 84%;
+    height: 82%;
     min-height: 80%;
-}
-#wiadom_przyciski {
-    width: 99%;
-    height: 1.8rem;
-    padding: 0.2rem;
 }
 h2, h3 {
     padding-left: 0.2rem;
@@ -168,7 +153,6 @@ h3 {
 /* ---------------------------------------------------------------------------*/
 .wiadom_wych, .wiadom_przych {
     margin-top: 0.3rem;
-    /*margin-bottom: 0.3rem;*/
     margin-bottom: 0;
 }
 .wiadom_tresc {
@@ -185,12 +169,7 @@ h4 {
 }
 
 /* ---------------------------------------------------------------------------*/
-#prawa_menu {
-    width: 100%;
-    height: 2rem;
-    padding-top: 0.2rem;
-}
 #samoch_mapa {
     width: 100%;
-    height: 95.2%;
+    height: 93.8%;
 }

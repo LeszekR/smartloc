@@ -18,7 +18,7 @@ function pokazElement(nazwa) {
 
 //------------------------------------------------------------------------------
 function dodajAkcje() {
-    Array.from(document.getElementsByTagName("th")).forEach(dodajSortowanie);
+    Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajSortowanie);
     dodajPokazPrzebiegZlec();
     dodajAkcjePrzyciskow();
 }
@@ -30,7 +30,7 @@ function dodajSortowanie(nag) {
 
 //------------------------------------------------------------------------------
 function dodajPokazPrzebiegZlec() {
-    Array.from(document.getElementById("samoch_lista_tab_body").children).forEach(dodajPokazPrzebieg);
+    Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajPokazPrzebieg);
 }
 function dodajPokazPrzebieg(wrsz) {
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);

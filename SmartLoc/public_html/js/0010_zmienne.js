@@ -8,8 +8,16 @@ var dane_adr;
 var slownik;
 
 // elementy do ukrycia lub odkrycia przy przełączaniu ekranu na różne tryby
-var samoch_html = ["samoch_lista", "prz_sam_pozycja", "prz_sam_wiadomosc", "prz_sam_przydz_zlec", "prz_sam_odswiez"];
-var wiad_html = ["wiadom_naglowki", "wiadom_lista", "prz_wiad_akcje", "prz_wiad_mapa", "prz_wiad_samochody"];
+var samoch_html = ["samochody", 
+                    "prz_sam_pozycja", 
+                    "prz_sam_wiadomosc", 
+                    "prz_sam_przydz_zlec", 
+                    "prz_sam_odswiez"];
+
+var wiad_html = ["wiadom_naglowki", "wiadom_lista", 
+                    "prz_wiad_akcje", 
+                    "prz_wiad_mapa", 
+                    "prz_wiad_samochody"];
 
 // wielkość liter
 var wielkosc_liter_skok = 0;
