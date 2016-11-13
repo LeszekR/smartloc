@@ -1,6 +1,7 @@
 
 var mapa;
 var markery = [];
+var zbiorMarkerow;
 
 function pokazMapeSamochodow() {	
 	var mapaElement = $("#samoch_mapa");
@@ -58,6 +59,8 @@ function pokazSamochodyNaMapie(filtruj){
 	
 	var ilosc = 0;
 	
+	var listaAktywnychMarkerow = [];
+	
     for (i in markery){
 		var marker = markery[i].marker;
 		var zaznaczony = $("input[type=checkbox]", markery[i].rekordTabeli).prop("checked");
@@ -65,6 +68,7 @@ function pokazSamochodyNaMapie(filtruj){
 		if (!filtruj || zaznaczony){
 			graniceMapy.extend(marker.getPosition());
 			marker.setMap(mapa);
+			listaAktywnychMarkerow[listaAktywnychMarkerow.length] = markery[i].marker;
 			ilosc++;
 		}
 		else {
@@ -81,8 +85,16 @@ function pokazSamochodyNaMapie(filtruj){
 			
 			graniceMapy.extend(marker.getPosition());
 			marker.setMap(mapa);
+			listaAktywnychMarkerow[listaAktywnychMarkerow.length] = markery[i].marker;
 		}
 	}
+	
+	if (zbiorMarkerow !== undefined){
+		zbiorMarkerow.clearMarkers();
+	}
+	zbiorMarkerow = new MarkerClusterer(mapa, listaAktywnychMarkerow,
+		{imagePath: 'https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/m'});
+
 	
 	mapa.fitBounds(graniceMapy);
 }
