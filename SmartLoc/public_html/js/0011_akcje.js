@@ -63,7 +63,7 @@ function wstawOpisyElementu(element) {
 }
 function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
-    console.log(indexTekstu);
+//    console.log(indexTekstu);
     
     var tekst = slownik[indexTekstu].replace("~","<br>");
 
@@ -75,7 +75,7 @@ function wstawOpis(element) {
 
 //==============================================================================
 //------------------------------------------------------------------------------
-function DajTekstDaty(data) {
+function dajTekstDaty(data) {
     var czas;
     czas = new Date(parseInt(data) * 60000);
     czas = czas.toLocaleString(parseInt(czas));

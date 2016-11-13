@@ -88,14 +88,7 @@ function wstawChkb(id, i) {
 //------------------------------------------------------------------------------
 function ustawKolory(teraz) {
 
-    var kolor;
-
     var czasOdpytania;
-
-    var wartosc;
-    var check;
-    var pole;
-
 
     for (var i = 0; i < dane_sam.length; i++) {
 

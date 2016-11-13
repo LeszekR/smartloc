@@ -1,8 +1,13 @@
 /*  Created on : 2016-11-10, 12:02:57
     Author     : LR                     */
 
+.wiadom_naglowki {
+    overflow: hidden;
+}
+
 .wiadom_naglow {
     float: left;
+    overflow: auto;
 }
 #sam_nr_rej, #nr_zlec_naszego {
     text-align: left;
@@ -33,6 +38,7 @@ h3 {
 .wiadomosc * {
     font-family: "Arial Narrow", serif;
     text-align: left;
+    /*font-size: 1*/
 }
 .wiadom_wych, .wiadom_przych {
     border-radius: 0.3rem;
@@ -53,6 +59,9 @@ h3 {
 }
 .wiadom_czasy, .wiadom_autor {
     float: right;
+}
+h4, h5 {
+    display: inline-block;
 }
 h4 {
     font-size: 0.65rem;

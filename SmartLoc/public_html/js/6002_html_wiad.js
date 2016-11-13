@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 // ==> TU WSTAWIĆ POBRANIE WIADOMOŚCI JSON Z SERWERA
-function DajWiadomosci(nr_zlecenia) {
+function dajWiadomosci(nr_zlecenia) {
     var wiadTest = {
         1600059: wiadomosci_1600059,
         1600078: wiadomosci_1600078,
@@ -17,7 +17,7 @@ function DajWiadomosci(nr_zlecenia) {
 
 //------------------------------------------------------------------------------
 // ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
-function DajHistoriePozycji(nr_zlecenia) {
+function dajHistoriePozycji(nr_zlecenia) {
     var pozTest = {
         1600059: pozycje_1600059,
         1600078: pozycje_1600078,
@@ -33,15 +33,46 @@ function DajHistoriePozycji(nr_zlecenia) {
 }
 
 //------------------------------------------------------------------------------
+function dajDaneZlecenia(nr_zlecenia) {
+    var dane;
+    
+}
+//------------------------------------------------------------------------------
 function tworzListeWiadomosci (nr_zlecenia) {
 
-    dane_wiad = DajWiadomosci(nr_zlecenia);
-    dane_poz = DajHistoriePozycji(nr_zlecenia);
+    var zlec;
+    dane_sam.forEach(function (zlecenie) {
+        if (zlecenie["nr_zlec_naszego"] == nr_zlecenia) {
+            zlec = zlecenie; 
+//            break;
+        }
+    });
     
-//    var txAutor = slownik["autor"] + ":";
-//    var txNad = slownik["nadana"] + ":";
-//    var txOdb = slownik["odebrana"] + ":";
-//    var txPrzecz = slownik["przeczytana"] + ":";
+    
+    var zalad_termin = zlec["zalad_termin"];
+    if (zalad_termin != "") zalad_termin = dajTekstDaty(zalad_termin);
+ 
+    var rozlad_termin = zlec["zalad_termin"];
+    if (rozlad_termin != "") rozlad_termin = dajTekstDaty(rozlad_termin);
+    
+    
+    document.getElementById("przewoznik").innerHTML = zlec["przewoznik"];
+    document.getElementById("nr_zlec_naszego").innerHtml = zlec[nr_zlecenia];
+    document.getElementById("klient").innerHTML = zlec["klient"];
+    document.getElementById("nr_zlec_klienta").innerHTML = zlec["nr_zlec_klienta"];
+    document.getElementById("kierowca").innerHTML = zlec["kierowca"];
+    document.getElementById("sam_nr_rej").innerHTML = zlec["sam_nr_rej"];
+    document.getElementById("nacz_nr_rej").innerHTML = zlec["sam_nr_rej"];
+    document.getElementById("zal_termin").innerHTML = zalad_termin;
+    document.getElementById("rozl_termin").innerHTML = rozlad_termin;
+
+//    document.getElementById("zal_kod").innerHTML = zlec[];
+//            document.getElementById("zal_miasto").innerHTML = zlec[];
+//            document.getElementById("rozl_kod").innerHTML = zlec[];
+//            document.getElementById("rozl_miasto").innerHTML = zlec[];
+
+    dane_wiad = dajWiadomosci(nr_zlecenia);
+    dane_poz = dajHistoriePozycji(nr_zlecenia);
     
     var w;
     
@@ -63,9 +94,9 @@ function tworzListeWiadomosci (nr_zlecenia) {
         o_poz = w.o_poz;
         c_poz = w.c_poz;
         
-        if (n_poz != "") n_czas = DajTekstDaty(dane_poz[parseInt(w.n_poz)].t);
-        if (o_poz != "") o_czas = DajTekstDaty(dane_poz[parseInt(w.o_poz)].t);
-        if (c_poz != "") c_czas = DajTekstDaty(dane_poz[parseInt(w.c_poz)].t);
+        if (n_poz != "") n_czas = dajTekstDaty(dane_poz[parseInt(w.n_poz)].t);
+        if (o_poz != "") o_czas = dajTekstDaty(dane_poz[parseInt(w.o_poz)].t);
+        if (c_poz != "") c_czas = dajTekstDaty(dane_poz[parseInt(w.c_poz)].t);
         
         
         html = html + '<div class=\"wiadomosc\">\n';

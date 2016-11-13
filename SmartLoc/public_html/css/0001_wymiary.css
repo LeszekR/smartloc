@@ -101,6 +101,7 @@ td div {
 }
 .wiadom_naglow {
     min-height: inherit;
+    height: inherit;
 }
 #wiadom_lista {
     width: 100%;
@@ -138,18 +139,16 @@ h3 {
 /* ---------------------------------------------------------------------------*/
 .wiadomosc {
     width: 99%;
-    min-height: 3rem;
-    max-height: 5.2rem;
-    overflow: hidden;
+    /*min-height: 3rem;*/
+    max-height: 5.5rem;
 }
 .wiadom_wych, .wiadom_przych {
-    max-height: 5rem;
-    width: 93%;
-    overflow: hidden;
+    width: 95%;
+    height: 100%;
+    padding: 0.2rem;
 }
 .wiadom_tresc {
     max-height: 3.5rem;
-    overflow-y: auto;
 }
 .wiadom_info {
     height: 1rem;
@@ -169,11 +168,11 @@ h3 {
 /* ---------------------------------------------------------------------------*/
 .wiadom_wych, .wiadom_przych {
     margin-top: 0.3rem;
-    margin-bottom: 0.3rem;
+    /*margin-bottom: 0.3rem;*/
     margin-bottom: 0;
 }
 .wiadom_tresc {
-    padding: 0.2rem;
+    /*padding: 0.2rem;*/
 }
 .wiadom_info {
     padding-top: 0.1rem;

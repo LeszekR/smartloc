@@ -1,11 +1,8 @@
 // dane
 var dane_sam = JSON.parse(dane_samoch_JSON).samochody_z_bazy;
-
-// dane wiadomości
 var dane_wiad;
-
-// dane mapy
 var dane_poz;
+var dane_adr;
 
 // słownik
 var slownik;
