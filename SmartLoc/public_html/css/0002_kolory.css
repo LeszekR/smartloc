@@ -84,7 +84,7 @@
 /* wiadomosci */
 
 #wiadom_naglowki {
-    border-top: 2px solid gray;
+    border-top: 1px solid gray;
     border-bottom: 2px solid gray;
     background-color: lightgray;
 }
@@ -107,11 +107,6 @@
 /*============================================================================*/
 /* prawa */
 
-/*#prawa_menu {
-    border-top: 2px solid grey;
-    border-bottom: 2px solid grey;
-    background-color: lightgrey;
-}*/
 #samoch_mapa {
     border-bottom: 2px solid gray;
 }

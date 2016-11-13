@@ -21,6 +21,8 @@
 
 
         <!--------------------------------------------------------------------->
+        <script src="../js/lib/jquery-3.1.1.min.js"></script>
+		
         <script src="../js/0000_slownik.js"></script>
 
         <script src="../js/0001_dane_sam.js"></script>
@@ -33,6 +35,10 @@
 
         <script src="../js/0102_sam_sortuj.js"></script>
         <script src="../js/0150_sam_akcje.js"></script>
+        <script src="../js/0151_sam_mapa.js"></script>
+
+        <script src="https://maps.googleapis.com/maps/api/js"></script>
+        <script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
 
         <script src="../js/0250_wiad_akcje.js"></script>
 
@@ -49,7 +55,7 @@
             <div id="lewa">
 
                 <!--=========================================================-->
-                <div id="samochody" class="pokaz">
+          <div id="samochody" class="pokaz">
                     <div id="naglowki">
                         <table id="samoch_nag">
                             <tbody id="samoch_nag_body">                       
@@ -171,13 +177,13 @@
                                     }
                                 </script>
                                 <script src="https://maps.googleapis.com/maps/api/js?callback=wstawMape"></script>
+<!-->>>>>>> 60a2dcab28bda1f2524656ab6e923cb9e792e176-->-->
             </div>
 
 
 
             <!--=============================================================-->
             <div id="okno" class="pokaz">
-                <!--test okna-->
             </div>
 
         </div>

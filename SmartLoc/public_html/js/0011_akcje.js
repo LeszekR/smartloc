@@ -2,6 +2,7 @@ function smartloc_init() {
     slownik = slownik_pl;
     wstawOpisy();
     dodajAkcje();
+    tworzListeSamoch();
 }
 
 //==============================================================================
