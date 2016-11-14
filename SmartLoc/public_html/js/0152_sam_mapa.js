@@ -110,8 +110,8 @@ function samochodClick(){
 	
 	zaznaczonySamochod = index;
 	
-	$("#samoch_lista_body tr.selected").removeClass("selected");	
-	$(this).addClass("selected");
+	$("#samoch_lista_body tr.wybrany").removeClass("wybrany");	
+	$(this).addClass("wybrany");
 	
 	pokazSamochodyNaMapie(false);
 }
@@ -143,8 +143,8 @@ function klikniecieMarkeraSamochodu(){
 		return;
 	}
 	
-	$("#samoch_lista_body tr.selected").removeClass("selected");	
-	$($("#samoch_lista_body tr")[index]).addClass("selected");
+	$("#samoch_lista_body tr.wybrany").removeClass("wybrany");	
+	$($("#samoch_lista_body tr")[index]).addClass("wybrany");
 	
 	$("#samoch_lista_body tr")[index].scrollIntoView();
 	$(">*", $("#samoch_lista_body tr")[index]).animate({
