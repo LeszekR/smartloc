@@ -1,7 +1,7 @@
 function sortuj(e) {
     var naglowek = e.target.id;
 
-    sortMem.kolumna = naglowek.replace("nag_","");
+    sortMem.kolumna = naglowek.replace("nag_","").replace("td_",""); // Zdarza się kliknąć nie w samego diva z tekstem, ale w td
     sortMem.kierunek = sortMem[naglowek];
     sortMem[naglowek] = -sortMem[naglowek];
     

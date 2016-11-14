@@ -9,6 +9,6 @@
 #prawa_menu > input {
     float: right;
 }
-#samoch_mapa {
+#samoch_mapa, #trasa_mapa {
     display: block;
 }
