@@ -83,11 +83,9 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 		if (starySymbol == "samochod" && symbol != "samochod"){
 			zbiorMarkerowSamochodow.removeMarker(marker);
 			marker.setMap(mapaSamochodow); // Nie chciałem usuwać z mapy.....
-			console.log("remove");
 		}
 		if (starySymbol !== undefined && starySymbol != "samochod" && symbol == "samochod"){
 			zbiorMarkerowSamochodow.addMarker(marker);
-			console.log("add");
 		}
 		
 		if (marker.getIcon() != nowaIkona){
