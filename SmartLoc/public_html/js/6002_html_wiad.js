@@ -51,6 +51,17 @@ function dajAdresyZlecenia(nr_zlecenia) {
 }
 
 //------------------------------------------------------------------------------
+function dajPozycje(nr_zlecenia, nr_pozycji, dane_poz) {
+	for(i in dane_poz){
+		var pozycja = dane_poz[i];
+		if (pozycja.id == nr_pozycji){
+			return pozycja;
+		}
+	}
+	return null;
+}
+
+//------------------------------------------------------------------------------
 function tworzListeWiadomosci (nr_zlecenia) {
 
     var zlec;

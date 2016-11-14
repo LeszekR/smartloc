@@ -43,7 +43,7 @@ function pokazMapeSamochodow() {
 				clickable: true,
 			});
 			   
-			marker.addListener('click', klikniecieMarkera);
+			marker.addListener('click', klikniecieMarkeraSamochodu);
 			   
 			daneMarkerowSamochodow[daneMarkerowSamochodow.length] = {
 				marker: marker,
@@ -78,7 +78,7 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 			symbol = "samochod_najechany";
 		}
 		
-		var nowaIkona = "../graphics/" + symbol + ".png";
+		var nowaIkona = "../graphics/samochody/" + symbol + ".png";
 		
 		if (starySymbol == "samochod" && symbol != "samochod"){
 			zbiorMarkerowSamochodow.removeMarker(marker);
@@ -105,34 +105,34 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 	}
 }
 
-function samochodClick(rekordTabeli){
-	var index = $(rekordTabeli).index();
+function samochodClick(){
+	var index = $(this).index();
 	
 	zaznaczonySamochod = index;
 	
 	$("#samoch_lista_body tr.selected").removeClass("selected");	
-	$(rekordTabeli).addClass("selected");
+	$(this).addClass("selected");
 	
 	pokazSamochodyNaMapie(false);
 }
 
-function samochodMouseOver(rekordTabeli){
-	var index = $(rekordTabeli).index();
+function samochodMouseOver(){
+	var index = $(this).index();
 	
 	najechanySamochod = index;
 	
 	pokazSamochodyNaMapie(false);
 }
 
-function samochodMouseOut(rekordTabeli){
-	var index = $(rekordTabeli).index();
+function samochodMouseOut(){
+	var index = $(this).index();
 	
 	najechanySamochod = null;
 	
 	pokazSamochodyNaMapie(false);
 }
 
-function klikniecieMarkera(){	
+function klikniecieMarkeraSamochodu(){	
 	var index;
 	for(i in daneMarkerowSamochodow){
 		if (daneMarkerowSamochodow[i].marker == this){
@@ -163,7 +163,7 @@ function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
 	}
 	
 	zbiorMarkerowSamochodow = new MarkerClusterer(mapaSamochodow, listaMarkerow, {
-		imagePath: "../graphics/" + prefiks + "_",
+		imagePath: "../graphics/grupy/" + prefiks + "_",
 		averageCenter: true,
 	});
 }
@@ -181,8 +181,8 @@ function samochodObiektLatLng(samochod){
 }
 
 function samochodLatLng(samochod){
-	var lat = samochod.ost_poz_x;
-	var lng = samochod.ost_poz_y;
+	var lat = samochod.ost_poz_y;
+	var lng = samochod.ost_poz_x;
 	
 	if (lat === undefined || lng === undefined){
 		return null;

@@ -110,6 +110,6 @@
 /*============================================================================*/
 /* prawa */
 
-#samoch_mapa {
+#samoch_mapa, #trasa_mapa {
     border-bottom: 2px solid gray;
 }
