@@ -5,6 +5,7 @@ var kolorTrasyNieprzejechanej = "#FF0000";
 
 var mapaTrasy;
 var daneMarkerowTrasy = [];
+var zaznaczonaWiadomosc = null;
 
 function pokazMapeTrasy(zlecenie) {
 	$("#samoch_mapa").css('display', 'none');
@@ -64,22 +65,21 @@ function pokazMapeTrasy(zlecenie) {
 			clickable: true,
 		});
 		graniceMapy.extend(marker.getPosition());
-		
-		if (wiadomosc.do_kier == "0"){
-			marker.setIcon("../graphics/trasa/wiadomosc_kierowca.png");
-		}
-		else {
-			marker.setIcon("../graphics/trasa/wiadomosc_spedytor.png");
-		}
-			   
+					   
 		marker.addListener('click', klikniecieMarkeraWiadomosci);
 		
-		daneMarkerowTrasy[daneMarkerowTrasy.length] = {
+		dane = {
 			marker: marker,
 			typ: "wiadomosc",
 			index: w,
 			wiadomosc: wiadomosc,
+			najechany: false,
+			zaznaczony: false,
 		};
+		
+		aktualizujIkoneWiadomosci(dane);
+		
+		daneMarkerowTrasy[daneMarkerowTrasy.length] = dane;
 	}
 	
 
@@ -172,28 +172,62 @@ function pokazMapeTrasy(zlecenie) {
 	graniceMapy.extend(marker.getPosition());
 	mapaTrasy.fitBounds(graniceMapy);
 	
+	$(".wiadomosc").click(klikniecieWiadomosci);
 	$(".wiadomosc").mouseenter(wiadomoscMouseEnter);
 	$(".wiadomosc").mouseleave(wiadomoscMouseLeave);
 }
 
 function klikniecieMarkeraWiadomosci(){
-	
+	var index = $(this).index();
 }
 
 function klikniecieMarkeraPunktuTrasy(){
+	var ikona = daneMarkerowTrasy[index].marker.getIcon().replace(".png", "_najechana.png");
 	
+	if(zaznaczonaWiadomosc != null){
+		daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
+	}
+	
+	daneMarkerowTrasy[index].zaznaczony = true;
+	zaznaczonaWiadomosc = index;
+	
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
+}
+
+function klikniecieWiadomosci(){
+	var index = $(this).index();
 }
 
 function wiadomoscMouseEnter(){
 	var index = $(this).index();
-	var ikona = daneMarkerowTrasy[index].marker.getIcon().replace(".png", "_najechana.png");
-	daneMarkerowTrasy[index].marker.setIcon(ikona);
+	daneMarkerowTrasy[index].najechany = true;
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
 function wiadomoscMouseLeave(){
 	var index = $(this).index();
-	var ikona = daneMarkerowTrasy[index].marker.getIcon().replace("_najechana", "");
-	daneMarkerowTrasy[index].marker.setIcon(ikona);
+	daneMarkerowTrasy[index].najechany = false;
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
+}
+
+function aktualizujIkoneWiadomosci(dane){
+	var symbol = "wiadomosc_";
+	if (dane.do_kier = "0"){
+		symbol += "kierowca";
+	}
+	else {
+		symbol += "spedytor";
+	}
+	if (dane.zaznaczony){
+		symbol += "_zaznaczona";
+	}
+	else {
+		if (dane.najechany){
+			symbol += "_najechana";
+		}
+	}
+	
+	dane.marker.setIcon("../graphics/trasa/" + symbol + ".png");
 }
 
 function obiektPozycji(zlecenie, idPozycji, pozycje){
