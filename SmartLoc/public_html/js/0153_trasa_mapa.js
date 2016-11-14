@@ -1,6 +1,6 @@
 
-var punktyNaTrase = 10; // Ograniczenie Google Maps API
-
+var kolorTrasyPrzejechanej = "#00FF00";
+var kolorTrasyNieprzejechanej = "#FF0000";
 
 
 var mapaTrasy;
@@ -84,10 +84,13 @@ function pokazMapeTrasy(zlecenie) {
 	
 
     adresy = dajAdresyZlecenia(zlecenie);
+	
+    adresy.sort(sortujDataIId);
+	
 	for(a in adresy){
 		var adres = adresy[a];
 				
-		var pozycja = obiektLatLng(zlecenie, adres);
+		var pozycja = obiektLatLng(adres);
 		if (pozycja == null){
 			continue;
 		}
@@ -116,46 +119,55 @@ function pokazMapeTrasy(zlecenie) {
 		};
 	}
 	
-	directionsService = new google.maps.DirectionsService();
-	
-	directionsRenderer = new google.maps.DirectionsRenderer();
-	directionsRenderer.setMap(mapaTrasy);
-	
 	var prawidlowePozycje = [];
 	for(i in pozycje){
 		if (obiektLatLng(pozycje[i]) != null){
 			prawidlowePozycje[prawidlowePozycje.length] = pozycje[i];
 		}
 	}
+      
+	  
+	var trasa = [];
 	
-	for(i = 0; i < (prawidlowePozycje.length - 2) / (punktyNaTrase - 1) + 1; i++){
-		var punkty = [];
-		
-		for(j = i * punktyNaTrase; j < punktyNaTrase && j < prawidlowePozycje.length; j++){
-			var pozycja = prawidlowePozycje[j];
-			punkty[j - i * punktyNaTrase] = {
-				location: obiektLatLng(pozycja),
-				stopover: false,
-			};
-		}
-		
-		punktyPosrednie = [];
-		for(j = 1; j < punkty.length - 1; j++){
-			punktyPosrednie[j - 1] = punkty[j];
-		}
-		
-		var dane = {
-			origin: punkty[0].location,
-			waypoints: punktyPosrednie,
-			destination: punkty[punkty.length - 1].location,
-			travelMode: 'DRIVING'
-		};
-		console.log(dane);
-		directionsService.route(dane, function(result, status) {
-			directionsRenderer.setDirections(result);
-		});
+	for(i in prawidlowePozycje){
+		var pozycja = prawidlowePozycje[i];
+		trasa[trasa.length] = obiektLatLng(pozycja);
 	}
+	
+	var widokTrasy = new google.maps.Polyline({
+		path: trasa,
+		geodesic: true,
+		strokeColor: kolorTrasyPrzejechanej,
+		strokeOpacity: 1.0,
+		strokeWeight: 3
+	});
 
+	widokTrasy.setMap(mapaTrasy);	
+	
+	
+	directionsService = new google.maps.DirectionsService();
+	
+	directionsRenderer = new google.maps.DirectionsRenderer(
+		{
+			polylineOptions: {
+				strokeColor: kolorTrasyNieprzejechanej,
+				strokeOpacity: 1.0,
+				strokeWeight: 3
+			}
+		}
+	);
+	directionsRenderer.setMap(mapaTrasy);
+		
+	var dane = {
+		origin: obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]),
+		destination: obiektLatLng(adresy[adresy.length - 1]),
+		travelMode: 'DRIVING'
+	};
+	console.log(dane);
+	directionsService.route(dane, function(result, status) {
+		directionsRenderer.setDirections(result);
+	});
+	
 	
 	graniceMapy.extend(marker.getPosition());
 	mapaTrasy.fitBounds(graniceMapy);
@@ -201,4 +213,11 @@ function obiektLatLng(obiekt){
 	lng = parseFloat(lng.replace(",", "."));
 	
 	return {"lat": lat, "lng": lng};
+}
+
+function sortujDataIId(a, b){
+	if (a.t != b.t){
+		return parseInt(a.t) - parseInt(b.t);
+	}
+	return parseInt(a.id) - parseInt(b.id);
 }
