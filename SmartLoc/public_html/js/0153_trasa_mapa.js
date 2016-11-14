@@ -40,6 +40,14 @@ function pokazMapeTrasy(zlecenie) {
 		directionsRenderer.setMap(mapaTrasy);
 	}
 	
+	if (widokTrasy != null){
+		for(i in daneMarkerowTrasy){
+			daneMarkerowTrasy[i].marker.setMap(null);
+		}
+		directionsRenderer.setMap(null);
+		widokTrasy.setMap(null);
+	}
+	
 	var pozycje = dajHistoriePozycji(zlecenie);
 	
 	daneMarkerowTrasy = [];
@@ -97,20 +105,12 @@ function pokazMapeTrasy(zlecenie) {
 			wiadomosc: wiadomosc,
 			najechany: false,
 			zaznaczony: false,
-			element: $($("wiadomosc")[w]),
+			element: $($(".wiadomosc")[w]),
 		};
 		
 		aktualizujIkoneWiadomosci(dane);
 		
 		daneMarkerowTrasy[daneMarkerowTrasy.length] = dane;
-	}
-	
-	if (widokTrasy != null){
-		for(i in daneMarkerowTrasy){
-			daneMarkerowTrasy[i].marker.setMap(null);
-		}
-		directionsRenderer.setMap(null);
-		widokTrasy.setMap(null);
 	}
 
     adresy = dajAdresyZlecenia(zlecenie);
@@ -179,7 +179,7 @@ function pokazMapeTrasy(zlecenie) {
 		destination: obiektLatLng(adresy[adresy.length - 1]),
 		travelMode: 'DRIVING'
 	};
-	console.log(dane);
+	
 	directionsService.route(dane, function(result, status) {
 		directionsRenderer.setDirections(result);
 	});
@@ -200,6 +200,7 @@ function klikniecieMarkeraWiadomosci(){
 			index = i;
 		}
 	}
+	
 	if (index == undefined){
 		return;
 	}
