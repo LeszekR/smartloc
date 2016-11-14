@@ -13,7 +13,7 @@ function pokazMapeSamochodow() {
 		var mapaElement = $("#samoch_mapa");
 		
 		var mapaOpcje = {
-			center: new google.maps.LatLng(51.508742, -0.120850), //- Bez znaczenia, i tak potem jest fitBounds
+			center: new google.maps.LatLng(51.508742, -0.120850), // Bez znaczenia, i tak potem jest fitBounds
 			zoom: 8,
 			mapTypeId: google.maps.MapTypeId.ROADMAP,
 			panControl: true,
@@ -49,7 +49,7 @@ function pokazMapeSamochodow() {
 			daneMarkerowSamochodow[daneMarkerowSamochodow.length] = {
 				marker: marker,
 				samochod: samochod,
-				rekordTabeli: $("#samoch_lista_tab_body tr")[i],
+				rekordTabeli: $("#samoch_lista_body tr")[i],
 			};
 			markerySamochodow[markerySamochodow.length] = marker;
 		}
@@ -87,8 +87,11 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 			markeryGrupaZaznaczone[markeryGrupaZaznaczone.length] = marker;
 		}
 		
-		marker.setIcon("../graphics/" + symbol + ".png");
-		console.log(symbol);
+		var nowaIkona = "../graphics/" + symbol + ".png";
+		
+		if (marker.getIcon() != nowaIkona){
+			marker.setIcon(nowaIkona);
+		}
 		
 		graniceMapy.extend(marker.getPosition());
 	}
@@ -140,15 +143,15 @@ function klikniecieMarkera(){
 		return;
 	}
 	
-	$("#samoch_lista_tab_body tr")[index].scrollIntoView();
-	$(">*", $("#samoch_lista_tab_body tr")[index]).animate({
+	$("#samoch_lista_body tr")[index].scrollIntoView();
+	$(">*", $("#samoch_lista_body tr")[index]).animate({
 		backgroundColor: 'rgba(255, 0, 0, 0.5)'
 	}, 250, "swing").delay(200).animate({
 		backgroundColor: 'white'
 	}, 300, "swing", function(){
 		$(this).css("background-color", "");
 	});
-	//$(">*", $("#samoch_lista_tab_body tr")[index]).css("background-color", "red");
+	//$(">*", $("#samoch_lista_body tr")[index]).css("background-color", "red");
 }
 
 function odswiezZbioryMarkerowSamochodow(zbior, listaMarkerow, prefiks = 'grupa'){

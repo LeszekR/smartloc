@@ -151,13 +151,13 @@ function ustawKolory(teraz) {
 
 //------------------------------------------------------------------------------
 function ustawZdarzenia() {
-	$("#samoch_lista_tab_body tr").click(function(){
+	$("#samoch_lista_body tr").click(function(){
 		samochodClick(this);
 	});
-	$("#samoch_lista_tab_body tr").mouseover(function(){
+	$("#samoch_lista_body tr").mouseover(function(){
 		samochodMouseOver(this);
 	});
-	$("#samoch_lista_tab_body tr").mouseout(function(){
+	$("#samoch_lista_body tr").mouseout(function(){
 		samochodMouseOut(this);
 	});
 }
