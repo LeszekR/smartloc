@@ -3,16 +3,22 @@
     Author     : LR
 */
 
-div#okno {
+.okno {
     position: absolute;
+    z-index: 100;
     top: 25%;
     left: 25%;
-    z-index: 100;
+    
+    width: 50%;
+    height: 50%;
+}
+
+#filtr_samochodow {
+    top: 25%;
+    left: 25%;
     
     width: 50%;
     height: 50%;
     
-    background-color: lightblue;
-    border: 2px solid red;
 }
 
