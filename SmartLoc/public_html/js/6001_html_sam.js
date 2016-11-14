@@ -151,8 +151,14 @@ function ustawKolory(teraz) {
 
 //------------------------------------------------------------------------------
 function ustawZdarzenia() {
-	$("#samoch_lista_tab_body tr input[type=checkbox]").change(function(){
-		odswiezMapeSamochodow();
+	$("#samoch_lista_tab_body tr").click(function(){
+		samochodClick(this);
+	});
+	$("#samoch_lista_tab_body tr").mouseover(function(){
+		samochodMouseOver(this);
+	});
+	$("#samoch_lista_tab_body tr").mouseout(function(){
+		samochodMouseOut(this);
 	});
 }
 

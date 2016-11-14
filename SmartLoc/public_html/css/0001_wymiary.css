@@ -190,7 +190,7 @@ h4 {
     height: 2rem;
     padding-top: 0.2rem;
 }
-#samoch_mapa {
+#samoch_mapa, #trasa_mapa {
     width: 100%;
     height: 95.2%;
 }
