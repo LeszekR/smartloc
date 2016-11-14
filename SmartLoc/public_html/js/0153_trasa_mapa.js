@@ -1,8 +1,4 @@
 
-var kolorTrasyPrzejechanej = "#00FF00";
-var kolorTrasyNieprzejechanej = "#FF0000";
-
-
 var mapaTrasy;
 var daneMarkerowTrasy = [];
 var zaznaczonaWiadomosc = null;
@@ -138,8 +134,8 @@ function pokazMapeTrasy(zlecenie) {
 		path: trasa,
 		geodesic: true,
 		strokeColor: kolorTrasyPrzejechanej,
-		strokeOpacity: 1.0,
-		strokeWeight: 3
+		strokeOpacity: nieprzezroczystoscTrasyPrzejechanej,
+		strokeWeight: gruboscTrasyPrzejechanej
 	});
 
 	widokTrasy.setMap(mapaTrasy);	
@@ -151,8 +147,8 @@ function pokazMapeTrasy(zlecenie) {
 		{
 			polylineOptions: {
 				strokeColor: kolorTrasyNieprzejechanej,
-				strokeOpacity: 1.0,
-				strokeWeight: 3
+				strokeOpacity: nieprzezroczystoscTrasyNieprzejechanej,
+				strokeWeight: gruboscTrasyNieprzejechanej
 			}
 		}
 	);

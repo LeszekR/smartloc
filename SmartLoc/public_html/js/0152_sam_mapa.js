@@ -82,7 +82,7 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 		
 		if (starySymbol == "samochod" && symbol != "samochod"){
 			zbiorMarkerowSamochodow.removeMarker(marker);
-			marker.setMap(mapaSamochodow); // Nie chciałem usuwać z mapy.....
+			marker.setMap(mapaSamochodow); // Nie chciałem usuwać z mapym, ale MarkerClusterer wie lepiej.....
 		}
 		if (starySymbol !== undefined && starySymbol != "samochod" && symbol == "samochod"){
 			zbiorMarkerowSamochodow.addMarker(marker);
@@ -148,10 +148,10 @@ function klikniecieMarkeraSamochodu(){
 	
 	$("#samoch_lista_body tr")[index].scrollIntoView();
 	$(">*", $("#samoch_lista_body tr")[index]).animate({
-		backgroundColor: 'rgba(255, 0, 0, 0.5)'
-	}, 250, "swing").delay(200).animate({
+		backgroundColor: klikniecieSamochoduKolorChwilowegoPodswietlenia
+	}, 0.3 * klikniecieSamochoduCzasAnimacji, "swing").delay(0.3 * klikniecieSamochoduCzasAnimacji).animate({
 		backgroundColor: 'white'
-	}, 300, "swing", function(){
+	}, 0.4 * klikniecieSamochoduCzasAnimacji, "swing", function(){
 		$(this).css("background-color", "");
 	});
 	//$(">*", $("#samoch_lista_body tr")[index]).css("background-color", "red");
