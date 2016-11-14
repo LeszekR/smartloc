@@ -23,6 +23,9 @@
         <!--------------------------------------------------------------------->
         <script src="../js/lib/jquery-3.1.1.min.js"></script>
         <script src="../js/lib/jquery-ui.min.js"></script>
+        <script src="https://maps.googleapis.com/maps/api/js"></script>
+        <script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
+
 		
         <script src="../js/0000_slownik.js"></script>
 
@@ -38,8 +41,6 @@
         <script src="../js/0150_sam_akcje.js"></script>
         <script src="../js/0151_sam_mapa.js"></script>
         <script src="../js/0152_trasa_mapa.js"></script>
-		<script src="https://maps.googleapis.com/maps/api/js"></script>
-		<script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
 
         <script src="../js/0250_wiad_akcje.js"></script>
 
@@ -50,37 +51,42 @@
 
     <body onload="smartloc_init()">
 
-        <div id="samochody">
+        <div id="smartloc">
 
             <!--=============================================================-->
             <div id="lewa">
 
                 <!--=========================================================-->
-                <div id="samoch_lista" class="pokaz">
-                    <table id="samoch_lista_tab">
-                        <thead id="samoch_lista_tab_head">
-                            <tr id="naglowki">
-                                <th id="nag_wybierz"></th>
-                                <th id="nag_ost_odpyt" data-tx="czas_od_odpyt"></th>
-                                <th id="nag_nr_zlec_naszego" data-tx="nr_zlec_naszego"></th>
-                                <th id="nag_klient" data-tx="klient"></th>
-                                <th id="nag_nr_zlec_klienta" data-tx="nr_zlec_klienta"></th>
-                                <th id="nag_przewoznik" data-tx="przewoznik"></th>
-                                <th id="nag_kierowca" data-tx="kierowca"></th>
-                                <th id="nag_sam_nr_rej" data-tx="samochod"></th>
-                                <th id="nag_status" data-tx="status_zalad_rozlad"></th>
-                                <th id="nag_czas_dojazdu" data-tx="czas_dojazdu"></th>
-                                <th id="nag_spedytorzy" data-tx="spedytor"></th>
-                                <th id="nag_nowa_wiadom" data-tx="wiadom_nieodczyt"></th>
-                                <th id="nag_tel_aktywny" data-tx="apk_tel_aktywna"></th>
-                                <th id="nag_ostatni"></th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="samoch_lista_tab_body"></tbody>
-                    </table>
+                <div id="samochody" class="pokaz">
+                    <div id="naglowki">
+                        <table id="samoch_nag">
+                            <tbody id="samoch_nag_body">                       
+                            <td id="td_wybierz"><div id="nag_wybierz"></div></td>
+                            <td id="td_ost_odpyt"><div id="nag_ost_odpyt" data-tx="czas_od_odpyt"></div></td>
+                            <td id="td_nr_zlec_naszego"><div id="nag_nr_zlec_naszego" data-tx="nr_zlec_naszego"></div></td>
+                            <td id="td_klient"><div id="nag_klient" data-tx="klient"></div></td>
+                            <td id="td_nr_zlec_klienta"><div id="nag_nr_zlec_klienta" data-tx="nr_zlec_klienta"></div></td>
+                            <td id="td_przewoznik"><div id="nag_przewoznik" data-tx="przewoznik"></div></td>
+                            <td id="td_kierowca"><div id="nag_kierowca" data-tx="kierowca"></div></td>
+                            <td id="td_sam_nr_rej"><div id="nag_sam_nr_rej" data-tx="samochod"></div></td>
+                            <td id="td_status"><div id="nag_status" data-tx="status_zalad_rozlad"></div></td>
+                            <td id="td_czas_dojazdu"><div id="nag_czas_dojazdu" data-tx="czas_dojazdu"></div></td>
+                            <td id="td_spedytorzy"><div id="nag_spedytorzy" data-tx="spedytor"></div></td>
+                            <td id="td_nowa_wiadom"><div id="nag_nowa_wiadom" data-tx="wiadom_nieodczyt"></div></td>
+                            <td id="td_tel_aktywny"><div id="nag_tel_aktywny" data-tx="apk_tel_aktywna"></div></td>
+                            <td id="td_ostatni"><div id="nag_ostatni"></div></td>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="lista">
+                        <table id="samoch_lista">
+                            <tbody id="samoch_lista_body"></tbody>
+                            <script>
+                                tworzListeSamoch();
+                            </script>
+                        </table>
+                    </div>
                 </div>
-
 
                 <!--=========================================================-->
                 <div id="wiadom_naglowki"  class="ukryj">
@@ -116,8 +122,7 @@
                 </div>
 
                 <!------------------------------------------------------------->
-                <div id="wiadom_lista" class="ukryj">
-                </div>
+                <div id="wiadom_lista" class="ukryj"></div>
 
                 <!--=========================================================-->
                 <div id="lewa_przyciski" class="pokaz">
@@ -156,12 +161,8 @@
                 <div id="trasa_mapa"></div>
             </div>
 
-
-
             <!--=============================================================-->
-            <div id="okno" class="pokaz">
-                <!--test okna-->
-            </div>
+            <div id="okno" class="pokaz"></div>
 
         </div>
     </body>

@@ -12,7 +12,7 @@ function tworzListeSamoch() {
     for (i = 0; i < dane_sam.length; i++)
         lista = lista + tworzWiersz(i, teraz);
 
-    document.getElementById("samoch_lista_tab_body").innerHTML = lista;
+    document.getElementById("samoch_lista_body").innerHTML = lista;
 
     ustawKolory(teraz);
     ustawZdarzenia();

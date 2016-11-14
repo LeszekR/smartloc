@@ -3,7 +3,7 @@
     Author     : LR
 */
 
-
+/*----------------------------------------------------------------------------*/
 html, body {
     overflow: hidden;
 }
@@ -13,29 +13,39 @@ body > div {
 }
 #lewa, #prawa {
     float: left;
-}
-lewa_przyciski {
-    border-top: 1px solid grey;
-}
-#samoch_lista_tab {
-    /*table-layout: fixed;*/
     overflow: hidden;
 }
-#samoch_lista_tab_head, #samoch_lista_tab_body {
-    display: block;
-}
-#samoch_lista_tab_body {
-    overflow-x: hidden;
-}
-thead th {
+/*----------------------------------------------------------------------------*/
+#samochody, 
+#naglowki,
+#samoch_nag {
     overflow: hidden;
+}
+#lista,
+#samoch_lista,
+#samoch_lista_body {
+    overflow: scroll;
+}
+/*-------------------------------*/
+#samoch_nag_body td {
+    display: table-cell;
+    overflow: hidden;
+
     font-family: "Arial Narrow", serif;
     font-size: 0.8rem;
     font-weight: bold;
-    vertical-align: length;
     text-align: center;
-}   
-tbody td {
+}
+#samoch_nag_body td > div {
+    display: table-cell;
+    height: 100%;
+}
+/*-------------------------------*/
+#samoch_lista_body {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+#samoch_lista_body td {
     font-size: 0.7rem;
     font-family: "Arial Narrow", serif;
 }
@@ -52,6 +62,10 @@ tbody td {
 td div {
     vertical-align: middle;
     text-align: center;
+}
+/*----------------------------------------------------------------------------*/
+lewa_przyciski {
+    border-top: 1px solid grey;
 }
 #lewa_przyciski > input {
     float: left;
