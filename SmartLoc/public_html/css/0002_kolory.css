@@ -69,7 +69,7 @@
 [id*="_wybierz"] {
     border-left: none;
 }
-#samoch_lista_body > tr.selected > * {
+#samoch_lista_body > tr.wybrany > * {
     background-color: rgb(222,255,225);
 }
 #samoch_lista_body > tr:hover > * {
@@ -104,6 +104,7 @@
 .wiadom_przych      {background-color: rgb(236,253,195);}
 .wiadom_czasy, .wiadom_autor {border-top: 1px solid grey;}
 .wiadomosc:hover *  {background-color: rgb(234,234,234)}
+.wiadomosc.wybrany > *  {border: 1px solid grey;}
 .wiadomosc:hover > *  {border: 2px solid grey;}
 
 

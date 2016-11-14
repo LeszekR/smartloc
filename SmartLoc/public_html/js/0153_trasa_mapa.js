@@ -1,8 +1,4 @@
 
-var kolorTrasyPrzejechanej = "#00FF00";
-var kolorTrasyNieprzejechanej = "#FF0000";
-
-
 var mapaTrasy;
 var daneMarkerowTrasy = [];
 var zaznaczonaWiadomosc = null;
@@ -75,6 +71,7 @@ function pokazMapeTrasy(zlecenie) {
 			wiadomosc: wiadomosc,
 			najechany: false,
 			zaznaczony: false,
+			element: $($("wiadomosc")[w]),
 		};
 		
 		aktualizujIkoneWiadomosci(dane);
@@ -109,7 +106,7 @@ function pokazMapeTrasy(zlecenie) {
 			marker.setIcon("../graphics/trasa/rozladunek.png");
 		}
 			   
-		marker.addListener('click', klikniecieMarkeraWiadomosci);
+		marker.addListener('click', klikniecieMarkeraPunktuTrasy);
 		
 		daneMarkerowTrasy[daneMarkerowTrasy.length] = {
 			marker: marker,
@@ -138,8 +135,8 @@ function pokazMapeTrasy(zlecenie) {
 		path: trasa,
 		geodesic: true,
 		strokeColor: kolorTrasyPrzejechanej,
-		strokeOpacity: 1.0,
-		strokeWeight: 3
+		strokeOpacity: nieprzezroczystoscTrasyPrzejechanej,
+		strokeWeight: gruboscTrasyPrzejechanej
 	});
 
 	widokTrasy.setMap(mapaTrasy);	
@@ -151,8 +148,8 @@ function pokazMapeTrasy(zlecenie) {
 		{
 			polylineOptions: {
 				strokeColor: kolorTrasyNieprzejechanej,
-				strokeOpacity: 1.0,
-				strokeWeight: 3
+				strokeOpacity: nieprzezroczystoscTrasyNieprzejechanej,
+				strokeWeight: gruboscTrasyNieprzejechanej
 			}
 		}
 	);
@@ -178,24 +175,46 @@ function pokazMapeTrasy(zlecenie) {
 }
 
 function klikniecieMarkeraWiadomosci(){
-	var index = $(this).index();
-}
-
-function klikniecieMarkeraPunktuTrasy(){
-	var ikona = daneMarkerowTrasy[index].marker.getIcon().replace(".png", "_najechana.png");
+	var index;
+	for(i in daneMarkerowTrasy){
+		if (daneMarkerowTrasy[i].marker == this){
+			index = i;
+		}
+	}
+	if (index == undefined){
+		return;
+	}
 	
 	if(zaznaczonaWiadomosc != null){
 		daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
+		aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
 	}
-	
 	daneMarkerowTrasy[index].zaznaczony = true;
 	zaznaczonaWiadomosc = index;
+	
+	$(".wiadomosc.wybrany").removeClass("wybrany");	
+	daneMarkerowTrasy[index].element.addClass("wybrany");
 	
 	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
+function klikniecieMarkeraPunktuTrasy(){
+}
+
 function klikniecieWiadomosci(){
 	var index = $(this).index();
+	
+	if(zaznaczonaWiadomosc != null){
+		daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
+		aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
+	}
+	daneMarkerowTrasy[index].zaznaczony = true;
+	zaznaczonaWiadomosc = index;
+	
+	$(".wiadomosc.wybrany").removeClass("wybrany");	
+	$(this).addClass("wybrany");
+	
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
 function wiadomoscMouseEnter(){
