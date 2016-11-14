@@ -69,6 +69,9 @@
 [id*="_wybierz"] {
     border-left: none;
 }
+#samoch_lista_body > tr.selected > * {
+    background-color: rgb(222,255,225);
+}
 #samoch_lista_body > tr:hover > * {
     background-color: rgb(202,236,205);
 }

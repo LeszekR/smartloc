@@ -3,7 +3,6 @@ var mapaSamochodow;
 var daneMarkerowSamochodow = [];
 var markerySamochodow = [];
 var zbiorMarkerowSamochodow;
-var zbiorMarkerowSamochodowZaznaczone;
 
 var zaznaczonySamochod = null;
 var najechanySamochod = null;
@@ -54,6 +53,7 @@ function pokazMapeSamochodow() {
 			markerySamochodow[markerySamochodow.length] = marker;
 		}
 		
+		odswiezZbioryMarkerowSamochodow(markerySamochodow);
 		pokazSamochodyNaMapie();
 	}
 	$("#samoch_mapa").css('display', 'block');
@@ -65,11 +65,9 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 	
 	var ilosc = 0;
 	
-	var markeryGrupaZwykla = [];
-	var markeryGrupaZaznaczone = [];
-	
     for (i in daneMarkerowSamochodow){
 		var marker = daneMarkerowSamochodow[i].marker;
+		var starySymbol = daneMarkerowSamochodow[i].symbolMarkera;
 		//var checkboxZaznaczony = $("input[type=checkbox]", daneMarkerowSamochodow[i].rekordTabeli).prop("checked");
 		
 		var symbol = "samochod";
@@ -80,17 +78,21 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 			symbol = "samochod_najechany";
 		}
 		
-		if (symbol == "samochod"){
-			markeryGrupaZwykla[markeryGrupaZwykla.length] = marker;
-		}
-		else {
-			markeryGrupaZaznaczone[markeryGrupaZaznaczone.length] = marker;
-		}
-		
 		var nowaIkona = "../graphics/" + symbol + ".png";
+		
+		if (starySymbol == "samochod" && symbol != "samochod"){
+			zbiorMarkerowSamochodow.removeMarker(marker);
+			marker.setMap(mapaSamochodow); // Nie chciałem usuwać z mapy.....
+			console.log("remove");
+		}
+		if (starySymbol !== undefined && starySymbol != "samochod" && symbol == "samochod"){
+			zbiorMarkerowSamochodow.addMarker(marker);
+			console.log("add");
+		}
 		
 		if (marker.getIcon() != nowaIkona){
 			marker.setIcon(nowaIkona);
+			daneMarkerowSamochodow[i].symbolMarkera = symbol;
 		}
 		
 		graniceMapy.extend(marker.getPosition());
@@ -103,15 +105,15 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 	if (ilosc == 1){
 		mapaSamochodow.setZoom(8);
 	}
-		
-	zbiorMarkerowSamochodow = odswiezZbioryMarkerowSamochodow(zbiorMarkerowSamochodow, markeryGrupaZwykla);
-	zbiorMarkerowSamochodowZaznaczone = odswiezZbioryMarkerowSamochodow(zbiorMarkerowSamochodowZaznaczone, markeryGrupaZaznaczone, "grupa_zaznaczenie");
 }
 
 function samochodClick(rekordTabeli){
 	var index = $(rekordTabeli).index();
 	
 	zaznaczonySamochod = index;
+	
+	$("#samoch_lista_body tr.selected").removeClass("selected");	
+	$(rekordTabeli).addClass("selected");
 	
 	pokazSamochodyNaMapie(false);
 }
@@ -143,6 +145,9 @@ function klikniecieMarkera(){
 		return;
 	}
 	
+	$("#samoch_lista_body tr.selected").removeClass("selected");	
+	$($("#samoch_lista_body tr")[index]).addClass("selected");
+	
 	$("#samoch_lista_body tr")[index].scrollIntoView();
 	$(">*", $("#samoch_lista_body tr")[index]).animate({
 		backgroundColor: 'rgba(255, 0, 0, 0.5)'
@@ -154,12 +159,15 @@ function klikniecieMarkera(){
 	//$(">*", $("#samoch_lista_body tr")[index]).css("background-color", "red");
 }
 
-function odswiezZbioryMarkerowSamochodow(zbior, listaMarkerow, prefiks = 'grupa'){
-	if (zbior !== undefined){
-		zbior.clearMarkers();
+function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
+	if (zbiorMarkerowSamochodow !== undefined){
+		zbiorMarkerowSamochodow.clearMarkers();
 	}
 	
-	return new MarkerClusterer(mapaSamochodow, listaMarkerow, {imagePath: "../graphics/" + prefiks + "_"});
+	zbiorMarkerowSamochodow = new MarkerClusterer(mapaSamochodow, listaMarkerow, {
+		imagePath: "../graphics/" + prefiks + "_",
+		averageCenter: true,
+	});
 }
 
 

@@ -154,10 +154,10 @@ function ustawZdarzenia() {
 	$("#samoch_lista_body tr").click(function(){
 		samochodClick(this);
 	});
-	$("#samoch_lista_body tr").mouseover(function(){
+	$("#samoch_lista_body tr").mouseenter(function(){
 		samochodMouseOver(this);
 	});
-	$("#samoch_lista_body tr").mouseout(function(){
+	$("#samoch_lista_body tr").mouseleave(function(){
 		samochodMouseOut(this);
 	});
 }
