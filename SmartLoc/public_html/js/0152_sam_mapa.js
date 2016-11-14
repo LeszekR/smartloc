@@ -60,7 +60,7 @@ function pokazMapeSamochodow() {
 	$("#trasa_mapa").css('display', 'none');
 }
 
-function pokazSamochodyNaMapie(wysrodkuj = true){
+function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 	var graniceMapy = new google.maps.LatLngBounds();
 	
 	var ilosc = 0;
@@ -99,6 +99,15 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 	if (wysrodkuj){
 		mapaSamochodow.fitBounds(graniceMapy);
 	}
+	else {
+		if (wysrodkujZaznaczony && zaznaczonySamochod != null){
+			var marker = daneMarkerowSamochodow[zaznaczonySamochod].marker;
+			if (!mapaSamochodow.getBounds().contains(marker.getPosition())){
+				mapaSamochodow.setCenter(marker.getPosition());
+				mapaSamochodow.setZoom(mapaSamochodow_zoomNaJeden);
+			}
+		}
+	}
 	
 	if (ilosc == 1){
 		mapaSamochodow.setZoom(8);
@@ -113,7 +122,7 @@ function samochodClick(){
 	$("#samoch_lista_body tr.wybrany").removeClass("wybrany");	
 	$(this).addClass("wybrany");
 	
-	pokazSamochodyNaMapie(false);
+	pokazSamochodyNaMapie(false, true);
 }
 
 function samochodMouseOver(){
