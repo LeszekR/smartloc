@@ -113,3 +113,8 @@
 #samoch_mapa, #trasa_mapa {
     border-bottom: 2px solid gray;
 }
+
+.okno {
+    background-color: lightblue;
+    border: 2px solid red;
+}

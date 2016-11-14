@@ -24,7 +24,7 @@ body > div {
 #lista,
 #samoch_lista,
 #samoch_lista_body {
-    overflow: scroll;
+    overflow-y: scroll;
 }
 /*-------------------------------*/
 #samoch_nag_body td {
