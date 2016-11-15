@@ -51,7 +51,7 @@ function dajAdresyZlecenia(nr_zlecenia) {
 }
 
 //------------------------------------------------------------------------------
-function dajPozycje(nr_zlecenia, nr_pozycji, dane_poz) {
+function dajPozycje(nr_pozycji, dane_poz) {
 	for(i in dane_poz){
 		var pozycja = dane_poz[i];
 		if (pozycja.id == nr_pozycji){
@@ -131,9 +131,9 @@ function tworzListeWiadomosci (nr_zlecenia) {
         o_poz = w.o_poz;
         c_poz = w.c_poz;
         
-        if (n_poz != "") n_czas = dajTekstDaty(dane_poz[parseInt(w.n_poz)].t);
-        if (o_poz != "") o_czas = dajTekstDaty(dane_poz[parseInt(w.o_poz)].t);
-        if (c_poz != "") c_czas = dajTekstDaty(dane_poz[parseInt(w.c_poz)].t);
+        if (n_poz != "") n_czas = dajTekstDaty(dajPozycje(parseInt(w.n_poz), dane_poz).t);
+        if (o_poz != "") o_czas = dajTekstDaty(dajPozycje(parseInt(w.o_poz), dane_poz).t);
+        if (c_poz != "") c_czas = dajTekstDaty(dajPozycje(parseInt(w.c_poz), dane_poz).t);
         
         
         html = html + '<div class=\"wiadomosc\">\n';

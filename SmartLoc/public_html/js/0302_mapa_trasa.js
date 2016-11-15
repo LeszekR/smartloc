@@ -5,7 +5,7 @@ var zaznaczonaWiadomosc = null;
 
 var directionsService;
 var directionsRenderer;
-var widokTrasy;
+var widokTrasy = null;
 
 function pokazMapeTrasy(zlecenie) {
 	$("#samoch_mapa").css('display', 'none');
@@ -102,7 +102,7 @@ function pokazMapeTrasy(zlecenie) {
 
     adresy = dajAdresyZlecenia(zlecenie);
 	
-    adresy.sort(sortujDataIId);
+    adresy.sort(sortujDataId);
 	
 	for(a in adresy){
 		var adres = adresy[a];
@@ -170,7 +170,6 @@ function pokazMapeTrasy(zlecenie) {
 	directionsService.route(dane, function(result, status) {
 		directionsRenderer.setDirections(result);
 	});
-	
 	
 	graniceMapy.extend(marker.getPosition());
 	mapaTrasy.fitBounds(graniceMapy);
@@ -276,7 +275,7 @@ function aktualizujIkoneWiadomosci(dane){
 	dane.marker.setIcon("../graphics/trasa/" + symbol + ".png");
 }
 
-function sortujDataIId(a, b){
+function sortujDataId(a, b){
 	if (a.t != b.t){
 		return parseInt(a.t) - parseInt(b.t);
 	}
