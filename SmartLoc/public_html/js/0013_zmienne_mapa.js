@@ -1,11 +1,11 @@
 // rysowanie mapy
 var trasaPrzejKolor = "#00FF00";
 var trasaPrzejGrubosc = 5;
-var trasaPrzejPrzezrocz = 5;
+var trasaPrzejPrzezrocz = 1.0;
 
 var trasaNiePrzejKolor = "#FF0000";
 var trasaNiePrzejGrubosc = 5;
-var trasaNiePrzejPrzezrocz = 5;
+var trasaNiePrzejPrzezrocz = 1.0;
 
 
 //var klikniecieSamochoduKolorChwilowegoPodswietlenia = "rgba(255, 0, 0, 0.5)";

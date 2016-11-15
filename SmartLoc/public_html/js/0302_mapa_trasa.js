@@ -31,9 +31,9 @@ function pokazMapeTrasy(zlecenie) {
 		directionsRenderer = new google.maps.DirectionsRenderer(
 			{
 				polylineOptions: {
-					strokeColor: kolorTrasyNieprzejechanej,
-					strokeOpacity: nieprzezroczystoscTrasyNieprzejechanej,
-					strokeWeight: gruboscTrasyNieprzejechanej
+					strokeColor: trasaNiePrzejKolor,
+					strokeOpacity: trasaNiePrzejPrzezrocz,
+					strokeWeight: trasaNiePrzejGrubosc
 				}
 			}
 		);
@@ -166,9 +166,9 @@ function pokazMapeTrasy(zlecenie) {
 	widokTrasy = new google.maps.Polyline({
 		path: trasa,
 		geodesic: true,
-		strokeColor: kolorTrasyPrzejechanej,
-		strokeOpacity: nieprzezroczystoscTrasyPrzejechanej,
-		strokeWeight: gruboscTrasyPrzejechanej
+		strokeColor: trasaPrzejKolor,
+		strokeOpacity: trasaPrzejPrzezrocz,
+		strokeWeight: trasaPrzejGrubosc
 	});
 
 	widokTrasy.setMap(mapaTrasy);	
@@ -270,19 +270,19 @@ function wiadomoscMouseLeave(){
 }
 
 function aktualizujIkoneWiadomosci(dane){
-	var symbol = "wiadomosc_";
+	var symbol = "wiad_";
 	if (dane.do_kier = "0"){
-		symbol += "kierowca";
+		symbol += "kier";
 	}
 	else {
-		symbol += "spedytor";
+		symbol += "sped";
 	}
 	if (dane.zaznaczony){
-		symbol += "_zaznaczona";
+		symbol += "_zazn";
 	}
 	else {
 		if (dane.najechany){
-			symbol += "_najechana";
+			symbol += "_hover";
 		}
 	}
 	
