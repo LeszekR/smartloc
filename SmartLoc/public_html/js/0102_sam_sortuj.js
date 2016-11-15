@@ -1,7 +1,7 @@
 function sortuj(e) {
     var naglowek = e.target.id;
 
-    sortMem.kolumna = naglowek.replace("nag_","").replace("td_",""); // Zdarza się kliknąć nie w samego diva z tekstem, ale w td
+    sortMem.kolumna = naglowek.replace("nag_","").replace("td_","");
     sortMem.kierunek = sortMem[naglowek];
     sortMem[naglowek] = -sortMem[naglowek];
     
@@ -33,10 +33,8 @@ function sortTekst(wiersz_1, wiersz_2) {
     
     else {
         if (sortMem.kierunek == 1) {
-//            console.log(tekst1 + " / " + tekst2);
             return tekst1.toLowerCase().localeCompare(tekst2.toLowerCase());
         } else {
-//            console.log(tekst1 + " / " + tekst2);
             return tekst2.toLowerCase().localeCompare(tekst1.toLowerCase());
         }
     }

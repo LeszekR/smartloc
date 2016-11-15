@@ -27,7 +27,5 @@ function pokazPrzebiegZlecenia(e) {
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);
-    
-//    console.log(dajNrRejNrZlec(e));
 }
 
