@@ -11,20 +11,7 @@ function pokazMapeTrasy(zlecenie) {
 	$("#samoch_mapa").css('display', 'none');
 	$("#trasa_mapa").css('display', 'block');
 	if (mapaTrasy == undefined){
-		var mapaOpcje2 = {
-			center: new google.maps.LatLng(51.508742, -0.120850), // Bez znaczenia, i tak potem jest fitBounds
-			zoom: 8,
-			mapTypeId: google.maps.MapTypeId.ROADMAP,
-			panControl: true,
-			zoomControl: true,
-			mapTypeControl: true,
-			scaleControl: true,
-			streetViewControl: true,
-			overviewMapControl: true,
-			rotateControl: true
-		};
-		
-		mapaTrasy = new google.maps.Map($("#trasa_mapa").get(0), mapaOpcje2);
+		mapaTrasy = utworzMape($("#trasa_mapa"));
 		
 		directionsService = new google.maps.DirectionsService();
 		
