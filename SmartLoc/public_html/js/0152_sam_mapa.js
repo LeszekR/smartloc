@@ -60,7 +60,7 @@ function pokazMapeSamochodow() {
 	$("#trasa_mapa").css('display', 'none');
 }
 
-function pokazSamochodyNaMapie(wysrodkuj = true){
+function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 	var graniceMapy = new google.maps.LatLngBounds();
 	
 	var ilosc = 0;
@@ -82,7 +82,7 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 		
 		if (starySymbol == "samochod" && symbol != "samochod"){
 			zbiorMarkerowSamochodow.removeMarker(marker);
-			marker.setMap(mapaSamochodow); // Nie chciałem usuwać z mapy.....
+			marker.setMap(mapaSamochodow); // Nie chciałem usuwać z mapym, ale MarkerClusterer wie lepiej.....
 		}
 		if (starySymbol !== undefined && starySymbol != "samochod" && symbol == "samochod"){
 			zbiorMarkerowSamochodow.addMarker(marker);
@@ -99,6 +99,15 @@ function pokazSamochodyNaMapie(wysrodkuj = true){
 	if (wysrodkuj){
 		mapaSamochodow.fitBounds(graniceMapy);
 	}
+	else {
+		if (wysrodkujZaznaczony && zaznaczonySamochod != null){
+			var marker = daneMarkerowSamochodow[zaznaczonySamochod].marker;
+			if (!mapaSamochodow.getBounds().contains(marker.getPosition())){
+				mapaSamochodow.setCenter(marker.getPosition());
+				mapaSamochodow.setZoom(mapaSamochodow_zoomNaJeden);
+			}
+		}
+	}
 	
 	if (ilosc == 1){
 		mapaSamochodow.setZoom(8);
@@ -110,10 +119,10 @@ function samochodClick(){
 	
 	zaznaczonySamochod = index;
 	
-	$("#samoch_lista_body tr.selected").removeClass("selected");	
-	$(this).addClass("selected");
+	$("#samoch_lista_body tr.wybrany").removeClass("wybrany");	
+	$(this).addClass("wybrany");
 	
-	pokazSamochodyNaMapie(false);
+	pokazSamochodyNaMapie(false, true);
 }
 
 function samochodMouseOver(){
@@ -143,15 +152,15 @@ function klikniecieMarkeraSamochodu(){
 		return;
 	}
 	
-	$("#samoch_lista_body tr.selected").removeClass("selected");	
-	$($("#samoch_lista_body tr")[index]).addClass("selected");
+	$("#samoch_lista_body tr.wybrany").removeClass("wybrany");	
+	$($("#samoch_lista_body tr")[index]).addClass("wybrany");
 	
 	$("#samoch_lista_body tr")[index].scrollIntoView();
 	$(">*", $("#samoch_lista_body tr")[index]).animate({
-		backgroundColor: 'rgba(255, 0, 0, 0.5)'
-	}, 250, "swing").delay(200).animate({
+		backgroundColor: klikniecieSamochoduKolorChwilowegoPodswietlenia
+	}, 0.3 * klikniecieSamochoduCzasAnimacji, "swing").delay(0.3 * klikniecieSamochoduCzasAnimacji).animate({
 		backgroundColor: 'white'
-	}, 300, "swing", function(){
+	}, 0.4 * klikniecieSamochoduCzasAnimacji, "swing", function(){
 		$(this).css("background-color", "");
 	});
 	//$(">*", $("#samoch_lista_body tr")[index]).css("background-color", "red");
