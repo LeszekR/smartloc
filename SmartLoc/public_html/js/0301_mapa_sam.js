@@ -5,7 +5,6 @@ var markerySamochodow = [];
 var zbiorMarkerowSamochodow;
 
 var zaznaczonySamochod = null;
-var najechanySamochod = null;
 
 function pokazMapeSamochodow() {	
 	if (mapaSamochodow == undefined){
@@ -59,9 +58,6 @@ function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 		var symbol = "samochod";
 		if (zaznaczonySamochod == i){
 			symbol = "samochod_zaznaczony";
-		}
-		if (najechanySamochod == i){
-			symbol = "samochod_najechany";
 		}
 		
 		var nowaIkona = "../graphics/samochody/" + symbol + ".png";

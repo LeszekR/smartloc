@@ -242,11 +242,6 @@ function aktualizujIkoneWiadomosci(dane){
 	if (dane.zaznaczony){
 		symbol += "_zazn";
 	}
-	else {
-		if (dane.najechany){
-			symbol += "_hover";
-		}
-	}
 	
 	dane.marker.setIcon("../graphics/trasa/" + symbol + ".png");
 }
@@ -258,7 +253,6 @@ function daneMarkeraWiad(marker, index, wiadomosc){
 		typ: "wiadomosc",
 		index: index,
 		wiadomosc: wiadomosc,
-		najechany: false,
 		zaznaczony: false,
 		element: $($(".wiadomosc")[w]),
 	};
