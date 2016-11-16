@@ -9,9 +9,6 @@
     float: left;
     overflow: auto;
 }
-#sam_nr_rej, #nr_zlec_naszego {
-    text-align: left;
-}
 h2, h3 {
     font-family: "Arial Narrow", serif;
     text-align: left;

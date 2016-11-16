@@ -76,10 +76,15 @@ function wstawOpis(element) {
 //==============================================================================
 //------------------------------------------------------------------------------
 function dajTekstDaty(data) {
-    var czas;
-    czas = new Date(parseInt(data) * 60000);
-    czas = czas.toLocaleString(parseInt(czas));
-    czas = czas.replace(/:..$/,'');
-    return czas;
+    if (data == "")
+        return "";
+    else {
+        var czas;
+        czas = new Date(parseInt(data) * 60000);
+        czas = czas.toLocaleString(parseInt(czas));
+        czas = czas.replace(/:..$/, '');
+        return czas;
+    }
 }
+
 
