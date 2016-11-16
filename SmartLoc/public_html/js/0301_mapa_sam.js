@@ -114,13 +114,8 @@ function samochodClick(){
 
 //------------------------------------------------------------------------------
 function klikniecieMarkeraSamochodu(){	
-	var index;
-	for(i in daneMarkerowSamochodow){
-		if (daneMarkerowSamochodow[i].marker == this){
-			index = i;
-		}
-	}
-	if (index == undefined){
+	var index = indeksMarkera(daneMarkerowSamochodow, this);
+	if (index == null){
 		return;
 	}
 	
@@ -128,6 +123,7 @@ function klikniecieMarkeraSamochodu(){
 	$($("#samoch_lista_body tr")[index]).addClass("wybrany");
 	
 	$("#samoch_lista_body tr")[index].scrollIntoView();
+	
 	$(">*", $("#samoch_lista_body tr")[index]).animate({
 		backgroundColor: klikSamTmpPodswietlKolor
 	}, 0.3 * klikSamAnimacjaCzas, "swing").delay(0.3 * klikSamAnimacjaCzas).animate({
@@ -135,7 +131,6 @@ function klikniecieMarkeraSamochodu(){
 	}, 0.4 * klikSamAnimacjaCzas, "swing", function(){
 		$(this).css("background-color", "");
 	});
-	//$(">*", $("#samoch_lista_body tr")[index]).css("background-color", "red");
 }
 
 //------------------------------------------------------------------------------
@@ -152,14 +147,15 @@ function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
 
 //------------------------------------------------------------------------------
 function ustawKolorMarkera(marker, kolor){
-	var ikona = MapIconMaker.createMarkerIcon({width: 20, height: 34, primaryColor: kolor, cornercolor:kolor});
+	var opcje = {
+		width: mark_ik_szer,
+		height: mark_ik_wys,
+		primaryColor: kolor, cornercolor:kolor
+	};
+	
+	var ikona = MapIconMaker.createMarkerIcon(opcje);
+		
     marker.setImage(getIcon(kolor).image);
-}
-
-//------------------------------------------------------------------------------
-function samochodObiektLatLng(samochod){
-	var pozycja = samochodLatLng(samochod);
-	return new google.maps.LatLng(pozycja.lat, pozycja.lng);
 }
 
 //------------------------------------------------------------------------------

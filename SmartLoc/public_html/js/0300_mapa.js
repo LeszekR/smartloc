@@ -17,8 +17,8 @@ function utworzMape(kontener){
 }
 
 //------------------------------------------------------------------------------
-function obiektPozycji(zlecenie, idPozycji, pozycje){
-	var pozycja = dajPozycje(idPozycji, pozycje);
+function obiektPozycji(idPozycji){
+	var pozycja = dajPozycje(idPozycji);
 	return obiektLatLng(pozycja);
 }
 
@@ -35,4 +35,14 @@ function obiektLatLng(obiekt){
 	lng = parseFloat(lng.replace(",", "."));
 	
 	return {"lat": lat, "lng": lng};
+}
+
+//------------------------------------------------------------------------------
+function indeksMarkera(markery, marker){
+	for(i in daneMarkerowTrasy){
+		if (daneMarkerowTrasy[i].marker == marker){
+			return i;
+		}
+	}
+	return null;
 }

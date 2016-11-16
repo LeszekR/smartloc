@@ -107,7 +107,3 @@ var wiadomosci_1600155 = '{ "wiadomosci": [' +
 '{"id_wiad":"67","nadaw":"Jabłkówka-Ziarno Henia","do_kier":"0","n_poz":"243","o_poz":"","c_poz":"","tresc":" kierowcą być.."}' +
 ']}';
 
-
-var wiadomosci_15078 = '{ "wiadomosci": [{"id_wiad":"395","nadaw":"Nadawca","do_kier":"0","n_poz":"117","o_poz":"165","c_poz":"177","tresc":"PPWQAJMS"},{"id_wiad":"396","nadaw":"Nadawca","do_kier":"0","n_poz":"116","o_poz":"119","c_poz":"175","tresc":"LLOJOSKA"}]}';
-var wiadomosci_15118 = '{ "wiadomosci": [{"id_wiad":"595","nadaw":"Nadawca","do_kier":"0","n_poz":"226","o_poz":"255","c_poz":"281","tresc":"UTTVFNIM"},{"id_wiad":"596","nadaw":"Nadawca","do_kier":"1","n_poz":"216","o_poz":"255","c_poz":"297","tresc":"QOUUKDLX"}]}';
-var wiadomosci_15160 = '{ "wiadomosci": [{"id_wiad":"805","nadaw":"Nadawca","do_kier":"0","n_poz":"330","o_poz":"338","c_poz":"387","tresc":"WMFWCATS"},{"id_wiad":"806","nadaw":"Nadawca","do_kier":"0","n_poz":"306","o_poz":"322","c_poz":"393","tresc":"RJOCPLFB"}]}';

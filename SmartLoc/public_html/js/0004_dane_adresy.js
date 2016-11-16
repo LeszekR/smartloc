@@ -62,6 +62,3 @@ var adresy_1600155 = '{ "adresy": [' +
 '{"zal_rozl":"rozl","kolejn":"1","kod":"FR-38","miasto":"Calais","x":"6,62123","y":"51,212731"}' +
 ']}';
 
-var adresy_15078 = '{ "adresy": [{"zal_rozl":"zal","kolejn":"2","kod":"PL-91","miasto":"Kamieniec Pomorski","x":"20,35218","y":"52,191401"},{"zal_rozl":"rozl","kolejn":"1","kod":"PL-14","miasto":"Gruba Kołobrzeska Górna","x":"14,926506","y":"53,376385"},{"zal_rozl":"rozl","kolejn":"1","kod":"FR-16","miasto":"Bordeaux","x":"24,465365","y":"43,589484"}]}';
-var adresy_15118 = '{ "adresy": [{"zal_rozl":"rozl","kolejn":"1","kod":"FR-16","miasto":"Bordeaux","x":"24,465365","y":"43,589484"},{"zal_rozl":"zal","kolejn":"5","kod":"PL-93","miasto":"Lubiań Miękki Dln.","x":"20,850664","y":"54,243965"},{"zal_rozl":"zal","kolejn":"4","kod":"PL-14","miasto":"Gruba Kołobrzeska Górna","x":"22,270791","y":"52,836268"}]}';
-var adresy_15160 = '{ "adresy": [{"zal_rozl":"zal","kolejn":"2","kod":"PL-53","miasto":"Warszawa","x":"20,973028","y":"53,710907"},{"zal_rozl":"rozl","kolejn":"1","kod":"PL-54","miasto":"Gdańsk","x":"-3,03316","y":"55,611777"},{"zal_rozl":"zal","kolejn":"2","kod":"PL-91","miasto":"Kamieniec Pomorski","x":"20,35218","y":"52,191401"}]}';
