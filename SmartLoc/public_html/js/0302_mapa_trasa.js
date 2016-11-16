@@ -1,263 +1,282 @@
-var markeryTrasy = [];
+var mapaTrasy;
+var daneMarkerowTrasy = [];
 var zaznaczonaWiadomosc = null;
-var widokTrasy;
-var graniceMapy;
 
-//------------------------------------------------------------------------------
+var directionsService;
+var directionsRenderer;
+var widokTrasy = null;
+
 function pokazMapeTrasy(zlecenie) {
-    pokazMape("trasa");
-    tworzMapeTrasy();
+	$("#samoch_mapa").css('display', 'none');
+	$("#trasa_mapa").css('display', 'block');
+	if (mapaTrasy == undefined){
+		mapaTrasy = utworzMape($("#trasa_mapa"));
+		
+		directionsService = new google.maps.DirectionsService();
+		
+		directionsRenderer = new google.maps.DirectionsRenderer(
+			{
+				polylineOptions: {
+					strokeColor: trasaNiePrzejKolor,
+					strokeOpacity: trasaNiePrzejPrzezrocz,
+					strokeWeight: trasaNiePrzejGrubosc
+				}
+			}
+		);
+		directionsRenderer.setMap(mapaTrasy);
+	}
+	
+	if (widokTrasy != null){
+		for(i in daneMarkerowTrasy){
+			daneMarkerowTrasy[i].marker.setMap(null);
+		}
+		directionsRenderer.setMap(null);
+		widokTrasy.setMap(null);
+	}
+	
+	var pozycje = dajHistoriePozycji(zlecenie);
+	
+	daneMarkerowTrasy = [];
+	var graniceMapy = new google.maps.LatLngBounds();
+	
+    wiadomosci = dajWiadomosci(zlecenie);
+	for(w in wiadomosci){
+		var wiadomosc = wiadomosci[w];
+		
+		var idPozycji = null;
+		if (wiadomosc.c_poz != ""){
+			idPozycji = wiadomosc.c_poz;
+		}
+		else {
+			if (wiadomosc.o_poz != ""){
+				idPozycji = wiadomosc.o_poz;
+			}
+			else {
+				if (wiadomosc.n_poz != ""){
+					idPozycji = wiadomosc.n_poz;
+				}
+				else {
+					continue;
+				}
+			}
+		}
+		
+		var pozycja = obiektPozycji(zlecenie, idPozycji, pozycje);
+		if (pozycja == null){
+			daneMarkerowTrasy[daneMarkerowTrasy.length] = {
+				marker: null,
+				typ: "wiadomosc",
+				index: w,
+				wiadomosc: wiadomosc,
+				najechany: false,
+				zaznaczony: false,
+			};
+			
+			continue;
+		}
+			
+		var marker = new google.maps.Marker({
+			position: pozycja,
+			map: mapaTrasy,
+			clickable: true,
+		});
+		graniceMapy.extend(marker.getPosition());
+					   
+		marker.addListener('click', klikniecieMarkeraWiadomosci);
+		
+		dane = {
+			marker: marker,
+			typ: "wiadomosc",
+			index: w,
+			wiadomosc: wiadomosc,
+			najechany: false,
+			zaznaczony: false,
+			element: $($(".wiadomosc")[w]),
+		};
+		
+		aktualizujIkoneWiadomosci(dane);
+		
+		daneMarkerowTrasy[daneMarkerowTrasy.length] = dane;
+	}
 
-    // wyczyszczenie markerów poprzednio wyświetlonej trasy
-    if (widokTrasy != null) {
-        for (var i in markeryTrasy) {
-            marker = markeryTrasy[i].marker;
-            if (marker != null)
-                marker.setMap(null);
-        }
-        directionsRenderer.setMap(null);
-        widokTrasy.setMap(null);
-    }
-
-    // utworzenie markerów przebiegu jazdy samochodu i ustawienie granic wyświetlonej mapy
-    var pozycje = dajHistoriePozycji(zlecenie);
-    var wiadomosci = dajWiadomosci(zlecenie);
-    var wiadomosc, idPozycji, pozycja, marker, markerTr;
-    graniceMapy = new google.maps.LatLngBounds();
-
-    for (var w in wiadomosci) {
-        wiadomosc = wiadomosci[w];
-
-        idPozycji = null;
-        if (wiadomosc.c_poz != "")
-            idPozycji = wiadomosc.c_poz;
-        else if (wiadomosc.o_poz != "")
-            idPozycji = wiadomosc.o_poz;
-        else if (wiadomosc.n_poz != "")
-            idPozycji = wiadomosc.n_poz;
-        else
-            continue;
-
-        pozycja = obiektLatLng(dajPozycje(zlecenie, idPozycji, pozycje));
-
-        // brak pozycji
-        if (pozycja == null) {
-            markeryTrasy[markeryTrasy.length] = {
-                marker: null,
-                typ: "wiadomosc",
-                index: w,
-                wiadomosc: wiadomosc,
-                najechany: false,
-                zaznaczony: false,
-            };
-            continue;
-        }
-
-        // jest pozycja
-        marker = nowyMarker(pozycja, mapaTrasy, true, 'click', klikMarkerWiad);
-        markerTr = {
-            marker: marker,
-            typ: "wiadomosc",
-            index: w,
-            wiadomosc: wiadomosc,
-            najechany: false,
-            zaznaczony: false,
-            element: $($(".wiadomosc")[w]),
-        };
-        markeryTrasy[markeryTrasy.length] = markerTr;
-        zmienIkone(markerTr);
-    }
-
-
-    // utworzenie markerów adresów zlecenia
     adresy = dajAdresyZlecenia(zlecenie);
+	
     adresy.sort(sortujDataId);
+	
+	for(a in adresy){
+		var adres = adresy[a];
+				
+		var pozycja = obiektLatLng(adres);
+		if (pozycja == null){			
+			continue;
+		}
+			
+		var marker = new google.maps.Marker({
+			position: pozycja,
+			map: mapaTrasy,
+			clickable: true,
+		});
+		graniceMapy.extend(marker.getPosition());
+		
+		if (adres.zal_rozl == "zal"){
+			marker.setIcon("../graphics/trasa/zaladunek.png");
+		}
+		else {
+			marker.setIcon("../graphics/trasa/rozladunek.png");
+		}
+			   
+		marker.addListener('click', klikniecieMarkeraPunktuTrasy);
+		
+		daneMarkerowTrasy[daneMarkerowTrasy.length] = {
+			marker: marker,
+			typ: "punktTrasy",
+			index: a,
+			adres: adres,
+		};
+	}
+	
+	var prawidlowePozycje = [];
+	for(i in pozycje){
+		if (obiektLatLng(pozycje[i]) != null){
+			prawidlowePozycje[prawidlowePozycje.length] = pozycje[i];
+		}
+	}
+	  
+	var trasa = [];
+	
+	for(i in prawidlowePozycje){
+		var pozycja = prawidlowePozycje[i];
+		trasa[trasa.length] = obiektLatLng(pozycja);
+	}
+	
+	widokTrasy = new google.maps.Polyline({
+		path: trasa,
+		geodesic: true,
+		strokeColor: trasaPrzejKolor,
+		strokeOpacity: trasaPrzejPrzezrocz,
+		strokeWeight: trasaPrzejGrubosc
+	});
 
-    var adres;
-    for (var a in adresy) {
-        adres = adresy[a];
-
-        pozycja = obiektLatLng(adres);
-        if (pozycja == null)
-            continue;
-
-        marker = nowyMarker(pozycja, mapaTrasy, true, 'click', klimMarkerPunktu);
-
-        if (adres.zal_rozl == "zal")
-            marker.setIcon("../graphics/trasa/zaladunek.png");
-        else
-            marker.setIcon("../graphics/trasa/rozladunek.png");
-
-        markeryTrasy[markeryTrasy.length] = {
-            marker: marker,
-            typ: "punktTrasy",
-            index: a,
-            adres: adres,
-        };
-    }
-
-    var trasa = [];
-    var poz;
-    for (var i in pozycje) {
-        poz = obiektLatLng(pozycje[i]);
-        if (poz != null)
-            trasa[trasa.length] = poz;
-    }
-
-
-    // narysowanie całej trasy przejechanej przez samochód
-    widokTrasy = new google.maps.Polyline({
-        path: trasa,
-        geodesic: true,
-        strokeColor: trasaPrzejKolor,
-        strokeOpacity: trasaPrzejPrzezrocz,
-        strokeWeight: trasaPrzejGrubosc
-    });
-    widokTrasy.setMap(mapaTrasy);
-
-
-    // narysowanie drogi od załadunku do rozładunku sugerowanej przez Google
-    var trasaWgGoogle = {
-        origin: trasa[trasa.length - 1],
-        destination: obiektLatLng(adresy[adresy.length - 1]),
-        travelMode: 'DRIVING'
-    };
-    directionsService.route(trasaWgGoogle, function (result, status) {
-        directionsRenderer.setDirections(result);
-    });
-
-
-    // dopasowanie prostokąta mapy
-    mapaTrasy.fitBounds(graniceMapy);
-
-
-    // akcja kliknięcia wiadommości
-    $(".wiadomosc").click(klikWiadomosc);
+	widokTrasy.setMap(mapaTrasy);	
+	
+		
+	var dane = {
+		origin: obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]),
+		destination: obiektLatLng(adresy[adresy.length - 1]),
+		travelMode: 'DRIVING'
+	};
+	
+	directionsService.route(dane, function(result, status) {
+		directionsRenderer.setDirections(result);
+	});
+	
+	graniceMapy.extend(marker.getPosition());
+	mapaTrasy.fitBounds(graniceMapy);
+	
+	$(".wiadomosc").click(klikniecieWiadomosci);
+	$(".wiadomosc").mouseenter(wiadomoscMouseEnter);
+	$(".wiadomosc").mouseleave(wiadomoscMouseLeave);
 }
 
-//------------------------------------------------------------------------------
-function klikMarkerWiad() {
-    var index;
-    for (var i in markeryTrasy) {
-        if (markeryTrasy[i].marker == this) {
-            index = i;
-        }
-    }
-
-    if (index == undefined) {
-        return;
-    }
-
-    if (zaznaczonaWiadomosc != null) {
-        markeryTrasy[zaznaczonaWiadomosc].zaznaczony = false;
-        zmienIkone(markeryTrasy[zaznaczonaWiadomosc]);
-    }
-    markeryTrasy[index].zaznaczony = true;
-    zaznaczonaWiadomosc = index;
-
-    $(".wiadomosc.wybrany").removeClass("wybrany");
-    markeryTrasy[index].element.addClass("wybrany");
-
-    zmienIkone(markeryTrasy[index]);
+function klikniecieMarkeraWiadomosci(){
+	var index;
+	for(i in daneMarkerowTrasy){
+		if (daneMarkerowTrasy[i].marker == this){
+			index = i;
+		}
+	}
+	
+	if (index == undefined){
+		return;
+	}
+	
+	if(zaznaczonaWiadomosc != null){
+		daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
+		aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
+	}
+	daneMarkerowTrasy[index].zaznaczony = true;
+	zaznaczonaWiadomosc = index;
+	
+	$(".wiadomosc.wybrany").removeClass("wybrany");	
+	daneMarkerowTrasy[index].element.addClass("wybrany");
+	
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
-//------------------------------------------------------------------------------
-function klimMarkerPunktu() {
+function klikniecieMarkeraPunktuTrasy(){
 }
 
-//------------------------------------------------------------------------------
-function klikWiadomosc() {
-    var index = $(this).index();
-
-    if (markeryTrasy[index].marker == null) {
-        return;
-    }
-
-    if (zaznaczonaWiadomosc != null) {
-        markeryTrasy[zaznaczonaWiadomosc].zaznaczony = false;
-        zmienIkone(markeryTrasy[zaznaczonaWiadomosc]);
-    }
-    markeryTrasy[index].zaznaczony = true;
-    zaznaczonaWiadomosc = index;
-
-    $(".wiadomosc.wybrany").removeClass("wybrany");
-    $(this).addClass("wybrany");
-
-//    var marker = markeryTrasy[index].marker;
-//    if (!mapaTrasy.getBounds().contains(marker.getPosition())) {
-//        mapaTrasy.setCenter(marker.getPosition());
-//        mapaTrasy.setZoom(mapaTrasy_zoomNaWiadomosc);
-//    }
-
-    zmienIkone(markeryTrasy[index]);
+function klikniecieWiadomosci(){
+	var index = $(this).index();
+	
+	if (daneMarkerowTrasy[index].marker == null){
+		return;
+	}
+	
+	if(zaznaczonaWiadomosc != null){
+		daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
+		aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
+	}
+	daneMarkerowTrasy[index].zaznaczony = true;
+	zaznaczonaWiadomosc = index;
+	
+	$(".wiadomosc.wybrany").removeClass("wybrany");	
+	$(this).addClass("wybrany");
+	
+	var marker = daneMarkerowTrasy[index].marker;
+	if (!mapaTrasy.getBounds().contains(marker.getPosition())){
+		mapaTrasy.setCenter(marker.getPosition());
+		mapaTrasy.setZoom(mapaTrasy_zoomNaWiadomosc);
+	}
+	
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
-////------------------------------------------------------------------------------
-//function wiadomoscMouseEnter() {
-//    var index = $(this).index();
-//    if (markeryTrasy[index].marker == null)
-//        return;
-//    markeryTrasy[index].najechany = true;
-//    aktualizujIkoneWiadomosci(markeryTrasy[index]);
-//}
-//function wiadomoscMouseLeave() {
-//    var index = $(this).index();
-//    if (markeryTrasy[index].marker == null)
-//        return;
-//    markeryTrasy[index].najechany = false;
-//    aktualizujIkoneWiadomosci(markeryTrasy[index]);
-//}
-
-//------------------------------------------------------------------------------
-function zmienIkone(markerTrasy) {
-
-    var ikona = "wiad_";
-
-    if (markerTrasy.do_kier = "0")
-        ikona += "kier";
-    else
-        ikona += "sped";
-
-    if (markerTrasy.zaznaczony)
-        ikona = ikona + "_zazn"
- 
-//     else if (marker.najechany) 
-//            ikona += "hover";
-
-    markerTrasy.marker.setIcon("../graphics/trasa/" + ikona + ".png");
+function wiadomoscMouseEnter(){
+	var index = $(this).index();
+	
+	if (daneMarkerowTrasy[index].marker == null){
+		return;
+	}
+	
+	daneMarkerowTrasy[index].najechany = true;
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
-//------------------------------------------------------------------------------
-function obiektLatLng(obiekt) {
-    var lat = obiekt.y;
-    var lng = obiekt.x;
-
-    if (lat === undefined || lng === undefined || lat === "" || lng === "") {
-        return null;
-    }
-
-    lat = parseFloat(lat.replace(",", "."));
-    lng = parseFloat(lng.replace(",", "."));
-
-    return {"lat": lat, "lng": lng};
+function wiadomoscMouseLeave(){
+	var index = $(this).index();
+	
+	if (daneMarkerowTrasy[index].marker == null){
+		return;
+	}
+	
+	daneMarkerowTrasy[index].najechany = false;
+	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
-//------------------------------------------------------------------------------
-function sortujDataId(a, b) {
-    if (a.t != b.t) {
-        return parseInt(a.t) - parseInt(b.t);
-    }
-    return parseInt(a.id) - parseInt(b.id);
+function aktualizujIkoneWiadomosci(dane){
+	var symbol = "wiad_";
+	if (dane.do_kier = "0"){
+		symbol += "kier";
+	}
+	else {
+		symbol += "sped";
+	}
+	if (dane.zaznaczony){
+		symbol += "_zazn";
+	}
+	else {
+		if (dane.najechany){
+			symbol += "_hover";
+		}
+	}
+	
+	dane.marker.setIcon("../graphics/trasa/" + symbol + ".png");
 }
 
-//------------------------------------------------------------------------------
-function nowyMarker(pozycja, mapa, klik, zdarzenie, funkcja) {
-    var marker = new google.maps.Marker({
-        position: pozycja,
-        map: mapa,
-        clickable: klik,
-    });
-    marker.addListener(zdarzenie, funkcja);
-    graniceMapy.extend(pozycja);
-    return marker;
+function sortujDataId(a, b){
+	if (a.t != b.t){
+		return parseInt(a.t) - parseInt(b.t);
+	}
+	return parseInt(a.id) - parseInt(b.id);
 }

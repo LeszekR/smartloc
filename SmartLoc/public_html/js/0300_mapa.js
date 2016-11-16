@@ -1,31 +1,22 @@
-var mapaSamochodow;
-var mapaTrasy;
 
-var directionsService;
-var directionsRenderer;
-
-//------------------------------------------------------------------------------
-function tworzMapeSamochodow() {
-
-    if (mapaSamochodow == undefined) {
-
-        var mapaOpcje = {
-            center: new google.maps.LatLng(51.508742, -0.120850), // Bez znaczenia, i tak potem jest fitBounds
-            zoom: 8,
-            mapTypeId: google.maps.MapTypeId.ROADMAP,
-            panControl: true,
-            zoomControl: true,
-            mapTypeControl: true,
-            scaleControl: true,
-            streetViewControl: true,
-            overviewMapControl: true,
-            rotateControl: true
-        };
-
-        mapaSamochodow = new google.maps.Map($("#samoch_mapa").get(0), mapaOpcje);
-    }
+function utworzMape(kontener){	
+	var mapaOpcje = {
+		center: new google.maps.LatLng(51.508742, -0.120850), // Londyn
+		zoom: 8,
+		mapTypeId: google.maps.MapTypeId.ROADMAP,
+		panControl: true,
+		zoomControl: true,
+		mapTypeControl: true,
+		scaleControl: true,
+		streetViewControl: true,
+		overviewMapControl: true,
+		rotateControl: true
+	};
+	
+	return new google.maps.Map(kontener.get(0), mapaOpcje);
 }
 
+<<<<<<< HEAD
 //------------------------------------------------------------------------------
 function tworzMapeTrasy() {
 
@@ -60,15 +51,23 @@ function tworzMapeTrasy() {
         directionsRenderer.setMap(mapaTrasy);
 
     }
+=======
+function obiektPozycji(zlecenie, idPozycji, pozycje){
+	var pozycja = dajPozycje(idPozycji, pozycje);
+	return obiektLatLng(pozycja);
+>>>>>>> 971580746d76f14420b95e499505c821a0178bfc
 }
 
-//------------------------------------------------------------------------------
-function pokazMape(mapa) {
-    if (mapa == "samochody") {
-        $("#samoch_mapa").css('display', 'block');
-        $("#trasa_mapa").css('display', 'none');
-    } else if (mapa == "trasa") {
-        $("#samoch_mapa").css('display', 'none');
-        $("#trasa_mapa").css('display', 'block');
-    }
+function obiektLatLng(obiekt){	
+	var lat = obiekt.y;
+	var lng = obiekt.x;
+	
+	if (lat === undefined || lng === undefined || lat === "" || lng === ""){
+		return null;
+	}
+	
+	lat = parseFloat(lat.replace(",", "."));
+	lng = parseFloat(lng.replace(",", "."));
+	
+	return {"lat": lat, "lng": lng};
 }
