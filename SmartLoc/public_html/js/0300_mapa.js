@@ -16,11 +16,13 @@ function utworzMape(kontener){
 	return new google.maps.Map(kontener.get(0), mapaOpcje);
 }
 
+//------------------------------------------------------------------------------
 function obiektPozycji(zlecenie, idPozycji, pozycje){
 	var pozycja = dajPozycje(idPozycji, pozycje);
 	return obiektLatLng(pozycja);
 }
 
+//------------------------------------------------------------------------------
 function obiektLatLng(obiekt){	
 	var lat = obiekt.y;
 	var lng = obiekt.x;

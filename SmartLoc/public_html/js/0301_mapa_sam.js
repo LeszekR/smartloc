@@ -45,6 +45,7 @@ function pokazMapeSamochodow() {
 	$("#trasa_mapa").css('display', 'none');
 }
 
+//------------------------------------------------------------------------------
 function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 	var graniceMapy = new google.maps.LatLngBounds();
 	
@@ -99,6 +100,7 @@ function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 	}
 }
 
+//------------------------------------------------------------------------------
 function samochodClick(){
 	var index = $(this).index();
 	
@@ -110,22 +112,7 @@ function samochodClick(){
 	pokazSamochodyNaMapie(false, true);
 }
 
-function samochodMouseOver(){
-	var index = $(this).index();
-	
-	najechanySamochod = index;
-	
-	pokazSamochodyNaMapie(false);
-}
-
-function samochodMouseOut(){
-	var index = $(this).index();
-	
-	najechanySamochod = null;
-	
-	pokazSamochodyNaMapie(false);
-}
-
+//------------------------------------------------------------------------------
 function klikniecieMarkeraSamochodu(){	
 	var index;
 	for(i in daneMarkerowSamochodow){
@@ -151,6 +138,7 @@ function klikniecieMarkeraSamochodu(){
 	//$(">*", $("#samoch_lista_body tr")[index]).css("background-color", "red");
 }
 
+//------------------------------------------------------------------------------
 function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
 	if (zbiorMarkerowSamochodow !== undefined){
 		zbiorMarkerowSamochodow.clearMarkers();
@@ -162,18 +150,19 @@ function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
 	});
 }
 
-
+//------------------------------------------------------------------------------
 function ustawKolorMarkera(marker, kolor){
 	var ikona = MapIconMaker.createMarkerIcon({width: 20, height: 34, primaryColor: kolor, cornercolor:kolor});
     marker.setImage(getIcon(kolor).image);
 }
 
-
+//------------------------------------------------------------------------------
 function samochodObiektLatLng(samochod){
 	var pozycja = samochodLatLng(samochod);
 	return new google.maps.LatLng(pozycja.lat, pozycja.lng);
 }
 
+//------------------------------------------------------------------------------
 function samochodLatLng(samochod){
 	var lat = samochod.ost_poz_y;
 	var lng = samochod.ost_poz_x;

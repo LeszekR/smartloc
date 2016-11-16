@@ -175,10 +175,9 @@ function pokazMapeTrasy(zlecenie) {
 	mapaTrasy.fitBounds(graniceMapy);
 	
 	$(".wiadomosc").click(klikniecieWiadomosci);
-	$(".wiadomosc").mouseenter(wiadomoscMouseEnter);
-	$(".wiadomosc").mouseleave(wiadomoscMouseLeave);
 }
 
+//------------------------------------------------------------------------------
 function klikniecieMarkeraWiadomosci(){
 	var index;
 	for(i in daneMarkerowTrasy){
@@ -204,9 +203,11 @@ function klikniecieMarkeraWiadomosci(){
 	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
+//------------------------------------------------------------------------------
 function klikniecieMarkeraPunktuTrasy(){
 }
 
+//------------------------------------------------------------------------------
 function klikniecieWiadomosci(){
 	var index = $(this).index();
 	
@@ -233,28 +234,7 @@ function klikniecieWiadomosci(){
 	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
 }
 
-function wiadomoscMouseEnter(){
-	var index = $(this).index();
-	
-	if (daneMarkerowTrasy[index].marker == null){
-		return;
-	}
-	
-	daneMarkerowTrasy[index].najechany = true;
-	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
-}
-
-function wiadomoscMouseLeave(){
-	var index = $(this).index();
-	
-	if (daneMarkerowTrasy[index].marker == null){
-		return;
-	}
-	
-	daneMarkerowTrasy[index].najechany = false;
-	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
-}
-
+//------------------------------------------------------------------------------
 function aktualizujIkoneWiadomosci(dane){
 	var symbol = "wiad_";
 	if (dane.do_kier = "0"){
@@ -275,6 +255,7 @@ function aktualizujIkoneWiadomosci(dane){
 	dane.marker.setIcon("../graphics/trasa/" + symbol + ".png");
 }
 
+//------------------------------------------------------------------------------
 function sortujDataId(a, b){
 	if (a.t != b.t){
 		return parseInt(a.t) - parseInt(b.t);
