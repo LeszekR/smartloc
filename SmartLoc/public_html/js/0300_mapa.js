@@ -46,3 +46,11 @@ function indeksMarkera(markery, marker){
 	}
 	return null;
 }
+
+//------------------------------------------------------------------------------
+function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
+	return new MarkerClusterer(mapa, markery, {
+		imagePath: sciezkaIkon,
+		averageCenter: true,
+	});
+}
