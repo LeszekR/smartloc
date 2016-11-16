@@ -10,7 +10,11 @@ function dajWiadomosci(nr_zlecenia) {
         1600158: wiadomosci_1600158,
         1600153: wiadomosci_1600153,
         1600160: wiadomosci_1600160,
-        1600155: wiadomosci_1600155
+        1600155: wiadomosci_1600155,
+		
+        15078: wiadomosci_15078,
+        15118: wiadomosci_15118,
+        15160: wiadomosci_15160,
     }
     return JSON.parse(wiadTest[nr_zlecenia]).wiadomosci;    
 }
@@ -27,7 +31,11 @@ function dajHistoriePozycji(nr_zlecenia) {
         1600158: pozycje_1600158,
         1600153: pozycje_1600153,
         1600160: pozycje_1600160,
-        1600155: pozycje_1600155
+        1600155: pozycje_1600155,
+		
+        15078: pozycje_15078,
+        15118: pozycje_15118,
+        15160: pozycje_15160,
     }
     return JSON.parse(pozTest[nr_zlecenia]).pozycje;
 }
@@ -45,7 +53,11 @@ function dajAdresyZlecenia(nr_zlecenia) {
         1600158: adresy_1600158,
         1600153: adresy_1600153,
         1600160: adresy_1600160,
-        1600155: adresy_1600155
+        1600155: adresy_1600155,
+		
+        15078: adresy_15078,
+        15118: adresy_15118,
+        15160: adresy_15160,
     }
     return JSON.parse(pozTest[nr_zlecenia]).adresy;
 }
