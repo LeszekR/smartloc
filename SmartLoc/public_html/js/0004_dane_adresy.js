@@ -61,3 +61,4 @@ var adresy_1600155 = '{ "adresy": [' +
 '{"zal_rozl":"zal","kolejn":"1","kod":"PL-93","miasto":"Lubiań Miękki Dln.","x":"21,405707","y":"52,987916"},' +
 '{"zal_rozl":"rozl","kolejn":"1","kod":"FR-38","miasto":"Calais","x":"6,62123","y":"51,212731"}' +
 ']}';
+

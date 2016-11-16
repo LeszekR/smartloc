@@ -17,4 +17,4 @@ var mapaSamochodow_zoomNaJeden = 8; // W przypadku kliknięcia na samochód któ
 var mapaTrasy_zoomNaWiadomosc = 8; // W przypadku kliknięcia na wiadomość która jest poza widocznym fragmentem mapy
 
 var mark_ik_szer = 20;
-var mark_ik_wys= 34;
+var mark_ik_wys = 34;

@@ -106,3 +106,4 @@ var wiadomosci_1600155 = '{ "wiadomosci": [' +
 '{"id_wiad":"66","nadaw":"Jabłkówka-Ziarno Henia","do_kier":"false","n_poz":"240","o_poz":"","c_poz":"","tresc":"rzydzać on raczej nie będzi"},' +
 '{"id_wiad":"67","nadaw":"Jabłkówka-Ziarno Henia","do_kier":"false","n_poz":"243","o_poz":"","c_poz":"","tresc":" kierowcą być.."}' +
 ']}';
+

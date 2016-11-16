@@ -152,8 +152,6 @@ function ustawKolory(teraz) {
 //------------------------------------------------------------------------------
 function ustawZdarzenia() {
 	$("#samoch_lista_body tr").click(samochodClick);
-	$("#samoch_lista_body tr").mouseenter(samochodMouseOver);
-	$("#samoch_lista_body tr").mouseleave(samochodMouseOut);
 }
 
 //------------------------------------------------------------------------------
