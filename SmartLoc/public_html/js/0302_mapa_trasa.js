@@ -1,4 +1,3 @@
-
 var mapaTrasy;
 var daneMarkerowTrasy = [];
 var zaznaczonaWiadomosc = null;
