@@ -219,7 +219,11 @@ function zmienWybranaWiadomosc(index){
 //------------------------------------------------------------------------------
 function wylaczZaznaczenie(e){
 	if ($(e.target).is("#wiadom_lista")){
-		$(".wiadomosc.wybrany").removeClass("wybrany");	
+		if(zaznaczonaWiadomosc != null){
+			$(".wiadomosc.wybrany").removeClass("wybrany");
+			daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
+			aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
+		}
 	}
 }
 

@@ -140,7 +140,7 @@ function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
 	}
 	
 	zbiorMarkerowSamochodow = new MarkerClusterer(mapaSamochodow, listaMarkerow, {
-		imagePath: "../graphics/grupy/" + prefiks + "_",
+		imagePath: "../graphics/samochody/grupy/" + prefiks + "_",
 		averageCenter: true,
 	});
 }
