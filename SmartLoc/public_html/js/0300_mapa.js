@@ -5,34 +5,33 @@ var directionsService;
 var directionsRenderer;
 
 //------------------------------------------------------------------------------
-function tworzMapeSamochodow() {
-
-    if (mapaSamochodow == undefined) {
-
-        var mapaOpcje = {
-            center: new google.maps.LatLng(51.508742, -0.120850), // Bez znaczenia, i tak potem jest fitBounds
-            zoom: 8,
-            mapTypeId: google.maps.MapTypeId.ROADMAP,
-            panControl: true,
-            zoomControl: true,
-            mapTypeControl: true,
-            scaleControl: true,
-            streetViewControl: true,
-            overviewMapControl: true,
-            rotateControl: true
-        };
-
-        mapaSamochodow = new google.maps.Map($("#samoch_mapa").get(0), mapaOpcje);
-    }
+function tworzMapeSamochodow(html) {
+    if (mapaSamochodow == undefined)
+        mapaSamochodow = tworzMape("#samoch_mapa");
 }
 
 //------------------------------------------------------------------------------
 function tworzMapeTrasy() {
-
     if (mapaTrasy == undefined) {
+        mapaTrasy = tworzMape("#trasa_mapa");
+        directionsService = new google.maps.DirectionsService();
+        directionsRenderer = new google.maps.DirectionsRenderer(
+                {
+                    polylineOptions: {
+                        strokeColor: trasaNiePrzejKolor,
+                        strokeWeight: trasaNiePrzejGrubosc,
+                        strokeOpacity: trasaNiePrzejPrzezrocz
+                    }
+                }
+        );
+        directionsRenderer.setMap(mapaTrasy);
+    }
+}
 
-    var mapaOpcje2 = {
-        center: new google.maps.LatLng(51.508742, -0.120850),
+//------------------------------------------------------------------------------
+function tworzMape(html) {
+    var mapaOpcje = {
+        center: new google.maps.LatLng(51.508742, -0.120850), // Bez znaczenia, i tak potem jest fitBounds
         zoom: 8,
         mapTypeId: google.maps.MapTypeId.ROADMAP,
         panControl: true,
@@ -43,23 +42,7 @@ function tworzMapeTrasy() {
         overviewMapControl: true,
         rotateControl: true
     };
-
-    mapaTrasy = new google.maps.Map($("#trasa_mapa").get(0), mapaOpcje2);
-
-    directionsService = new google.maps.DirectionsService();
-
-    directionsRenderer = new google.maps.DirectionsRenderer(
-            {
-                polylineOptions: {
-                    strokeColor: trasaNiePrzejKolor,
-                    strokeWeight: trasaNiePrzejGrubosc,
-                    strokeOpacity: trasaNiePrzejPrzezrocz
-                }
-            }
-    );
-    directionsRenderer.setMap(mapaTrasy);
-
-        }
+    return new google.maps.Map($(html).get(0), mapaOpcje);
 }
 
 //------------------------------------------------------------------------------

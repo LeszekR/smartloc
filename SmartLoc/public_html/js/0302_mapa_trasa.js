@@ -38,7 +38,7 @@ function pokazMapeTrasy(zlecenie) {
         else
             continue;
 
-        pozycja = obiektLatLng(dajPozycje(zlecenie, idPozycji, pozycje));
+        pozycja = obiektLatLng(dajPozycje(idPozycji));
 
         // brak pozycji
         if (pozycja == null) {
@@ -81,7 +81,7 @@ function pokazMapeTrasy(zlecenie) {
         if (pozycja == null)
             continue;
 
-        marker = nowyMarker(pozycja, mapaTrasy, true, 'click', klimMarkerPunktu);
+        marker = nowyMarker(pozycja, mapaTrasy, true, 'click', klikMarkerPunktu);
 
         if (adres.zal_rozl == "zal")
             marker.setIcon("../graphics/trasa/zaladunek.png");
@@ -162,7 +162,7 @@ function klikMarkerWiad() {
 }
 
 //------------------------------------------------------------------------------
-function klimMarkerPunktu() {
+function klikMarkerPunktu() {
 }
 
 //------------------------------------------------------------------------------
@@ -191,22 +191,6 @@ function klikWiadomosc() {
 
     zmienIkone(markeryTrasy[index]);
 }
-
-////------------------------------------------------------------------------------
-//function wiadomoscMouseEnter() {
-//    var index = $(this).index();
-//    if (markeryTrasy[index].marker == null)
-//        return;
-//    markeryTrasy[index].najechany = true;
-//    aktualizujIkoneWiadomosci(markeryTrasy[index]);
-//}
-//function wiadomoscMouseLeave() {
-//    var index = $(this).index();
-//    if (markeryTrasy[index].marker == null)
-//        return;
-//    markeryTrasy[index].najechany = false;
-//    aktualizujIkoneWiadomosci(markeryTrasy[index]);
-//}
 
 //------------------------------------------------------------------------------
 function zmienIkone(markerTrasy) {
@@ -261,3 +245,19 @@ function nowyMarker(pozycja, mapa, klik, zdarzenie, funkcja) {
     graniceMapy.extend(pozycja);
     return marker;
 }
+
+////------------------------------------------------------------------------------
+//function wiadomoscMouseEnter() {
+//    var index = $(this).index();
+//    if (markeryTrasy[index].marker == null)
+//        return;
+//    markeryTrasy[index].najechany = true;
+//    aktualizujIkoneWiadomosci(markeryTrasy[index]);
+//}
+//function wiadomoscMouseLeave() {
+//    var index = $(this).index();
+//    if (markeryTrasy[index].marker == null)
+//        return;
+//    markeryTrasy[index].najechany = false;
+//    aktualizujIkoneWiadomosci(markeryTrasy[index]);
+//}
