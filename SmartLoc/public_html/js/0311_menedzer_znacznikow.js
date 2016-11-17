@@ -1,7 +1,4 @@
 
-// Moze byc tylko jeden na mape!
-var menedzeryZnacznikow = {};
-
 function MenedzerZnacznikow(mapa){
 	// Przepisanie danych
 	this.mapa = mapa;
