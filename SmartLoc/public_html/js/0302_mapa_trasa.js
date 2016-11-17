@@ -6,6 +6,10 @@ var directionsService;
 var directionsRenderer;
 var widokTrasy = null;
 
+var grupaWiadomosci;
+var grupaZaladunki;
+var grupaRozladunki;
+
 function pokazMapeTrasy(zlecenie) {
 	$("#samoch_mapa").css('display', 'none');
 	$("#trasa_mapa").css('display', 'block');
@@ -29,6 +33,7 @@ function pokazMapeTrasy(zlecenie) {
 	
 	narysujTrase(zlecenie);
 	
+	
 	$(".wiadomosc").click(klikniecieWiadomosci);
 	$("#wiadom_lista").click(wylaczZaznaczenie);
 }
@@ -41,6 +46,10 @@ function zresetujMapeTrasy(){
 		}
 		directionsRenderer.setMap(null);
 		widokTrasy.setMap(null);
+		
+		grupaWiadomosci.clearMarkers();
+		grupaZaladunki.clearMarkers();
+		grupaRozladunki.clearMarkers();
 	}
 }
 
@@ -49,6 +58,10 @@ function narysujTrase(zlecenie){
 	var pozycje = dajHistoriePozycji(zlecenie);
 	
 	zresetujMapeTrasy();
+	
+	grupaWiadomosci = utworzGrupeMarkerow(mapaTrasy, [], "../graphics/trasa/grupy/wiadomosci/grupa_");
+	grupaZaladunki = utworzGrupeMarkerow(mapaTrasy, [], "../graphics/trasa/grupy/zaladunki/grupa_");
+	grupaRozladunki = utworzGrupeMarkerow(mapaTrasy, [], "../graphics/trasa/grupy/rozladunki/grupa_");
 	
 	narysujPunktyTrasy(pozycje, zlecenie);
 	narysujPrzebiegTrasy(pozycje, zlecenie);
@@ -59,7 +72,7 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 	daneMarkerowTrasy = [];
 	var graniceMapy = new google.maps.LatLngBounds();
 	
-    wiadomosci = dajWiadomosci(zlecenie);
+	wiadomosci = dajWiadomosci(zlecenie);
 	for(w in wiadomosci){
 		var wiadomosc = wiadomosci[w];
 		
@@ -82,6 +95,7 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 		});
 		marker.addListener('click', klikniecieMarkeraWiadomosci);
 		graniceMapy.extend(marker.getPosition());
+		grupaWiadomosci.addMarker(marker);
 		
 		dane = daneMarkeraWiad(marker, w, wiadomosc);
 		
@@ -90,9 +104,9 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 		daneMarkerowTrasy[daneMarkerowTrasy.length] = dane;
 	}
 
-    adresy = dajAdresyZlecenia(zlecenie);
+	adresy = dajAdresyZlecenia(zlecenie);
 	
-    adresy.sort(sortujDataId);
+	adresy.sort(sortujDataId);
 	
 	for(a in adresy){
 		var adres = adresy[a];
@@ -111,9 +125,11 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 		
 		if (adres.zal_rozl == "zal"){
 			marker.setIcon("../graphics/trasa/zaladunek.png");
+			grupaZaladunki.addMarker(marker);
 		}
 		else {
 			marker.setIcon("../graphics/trasa/rozladunek.png");
+			grupaRozladunki.addMarker(marker);
 		}
 			   
 		marker.addListener('click', klikniecieMarkeraPunktuTrasy);
@@ -197,31 +213,47 @@ function zmienWybranaWiadomosc(index){
 	}
 	
 	if(zaznaczonaWiadomosc != null){
-		daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
-		aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
+		var daneZazn = daneMarkerowTrasy[zaznaczonaWiadomosc];
+		
+		daneZazn.zaznaczony = false;
+		aktualizujIkoneWiadomosci(daneZazn);
+		grupaWiadomosci.addMarker(daneZazn.marker);
 	}
-	daneMarkerowTrasy[index].zaznaczony = true;
+	
+	var dane = daneMarkerowTrasy[index];
+	
+	dane.zaznaczony = true;
 	zaznaczonaWiadomosc = index;
 	
 	$(".wiadomosc.wybrany").removeClass("wybrany");	
-	daneMarkerowTrasy[zaznaczonaWiadomosc].element.addClass("wybrany");
+	dane.element.addClass("wybrany");
 	
-	var marker = daneMarkerowTrasy[index].marker;
+	var marker = dane.marker;
+	
+	grupaWiadomosci.removeMarker(marker);
+	marker.setMap(mapaTrasy); // Nie chciałem usuwać z mapy, ale MarkerClusterer wie lepiej....
+	
 	if (!mapaTrasy.getBounds().contains(marker.getPosition())){
 		mapaTrasy.setCenter(marker.getPosition());
 		mapaTrasy.setZoom(mapaTrasy_zoomNaWiadomosc);
 	}
 	
-	aktualizujIkoneWiadomosci(daneMarkerowTrasy[index]);
+	aktualizujIkoneWiadomosci(dane);
 }
 
 //------------------------------------------------------------------------------
 function wylaczZaznaczenie(e){
 	if ($(e.target).is("#wiadom_lista")){
 		if(zaznaczonaWiadomosc != null){
+			var dane = daneMarkerowTrasy[zaznaczonaWiadomosc];
+			
 			$(".wiadomosc.wybrany").removeClass("wybrany");
-			daneMarkerowTrasy[zaznaczonaWiadomosc].zaznaczony = false;
-			aktualizujIkoneWiadomosci(daneMarkerowTrasy[zaznaczonaWiadomosc]);
+			dane.zaznaczony = false;
+			aktualizujIkoneWiadomosci(dane);
+			
+			grupaWiadomosci.addMarker(dane.marker);
+			
+			zaznaczonaWiadomosc = null;
 		}
 	}
 }
@@ -242,11 +274,6 @@ function aktualizujIkoneWiadomosci(dane){
 	if (dane.zaznaczony){
 		symbol += "_zazn";
 	}
-	else {
-		if (dane.najechany){
-			symbol += "_hover";
-		}
-	}
 	
 	dane.marker.setIcon("../graphics/trasa/" + symbol + ".png");
 }
@@ -258,7 +285,6 @@ function daneMarkeraWiad(marker, index, wiadomosc){
 		typ: "wiadomosc",
 		index: index,
 		wiadomosc: wiadomosc,
-		najechany: false,
 		zaznaczony: false,
 		element: $($(".wiadomosc")[w]),
 	};

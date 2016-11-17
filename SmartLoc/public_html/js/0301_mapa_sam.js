@@ -5,7 +5,6 @@ var markerySamochodow = [];
 var zbiorMarkerowSamochodow;
 
 var zaznaczonySamochod = null;
-var najechanySamochod = null;
 
 function pokazMapeSamochodow() {	
 	if (mapaSamochodow == undefined){
@@ -51,7 +50,7 @@ function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 	
 	var ilosc = 0;
 	
-    for (i in daneMarkerowSamochodow){
+	for (i in daneMarkerowSamochodow){
 		var marker = daneMarkerowSamochodow[i].marker;
 		var starySymbol = daneMarkerowSamochodow[i].symbolMarkera;
 		//var checkboxZaznaczony = $("input[type=checkbox]", daneMarkerowSamochodow[i].rekordTabeli).prop("checked");
@@ -59,9 +58,6 @@ function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 		var symbol = "samochod";
 		if (zaznaczonySamochod == i){
 			symbol = "samochod_zaznaczony";
-		}
-		if (najechanySamochod == i){
-			symbol = "samochod_najechany";
 		}
 		
 		var nowaIkona = "../graphics/samochody/" + symbol + ".png";
@@ -139,10 +135,7 @@ function odswiezZbioryMarkerowSamochodow(listaMarkerow, prefiks = 'grupa'){
 		zbiorMarkerowSamochodow.clearMarkers();
 	}
 	
-	zbiorMarkerowSamochodow = new MarkerClusterer(mapaSamochodow, listaMarkerow, {
-		imagePath: "../graphics/samochody/grupy/" + prefiks + "_",
-		averageCenter: true,
-	});
+	zbiorMarkerowSamochodow = utworzGrupeMarkerow(mapaSamochodow, listaMarkerow, "../graphics/samochody/grupy/" + prefiks + "_");
 }
 
 //------------------------------------------------------------------------------
@@ -155,7 +148,7 @@ function ustawKolorMarkera(marker, kolor){
 	
 	var ikona = MapIconMaker.createMarkerIcon(opcje);
 		
-    marker.setImage(getIcon(kolor).image);
+	marker.setImage(getIcon(kolor).image);
 }
 
 //------------------------------------------------------------------------------
