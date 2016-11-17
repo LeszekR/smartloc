@@ -72,7 +72,21 @@ var slownik_pl = {
     przewoznik:"przewoźnik",
     kierowca:"kierowca",
     zestaw:"zestaw",
- }
+
+    moje:"moje",
+    wszystkie:"wszystkie",
+    niepuste:"niepuste",
+    puste:"puste",
+    kryteria:"wybierz kryteria",
+    rowna_sie:"równa się",
+    nie_rowna_sie:"nie równa się",
+    zawiera:"zawiera",
+    nie_zawiera:"nie zawiera",
+    zaczyna_sie:"zaczyna się",
+    konczy_sie:"kończy się",
+    mniejszy_niz:"mniejszy niż",
+    wiekszy_niz:"większy niż",
+}
 
 
 var slownik_en = {
@@ -134,5 +148,20 @@ var slownik_en = {
     przewoznik:"carrier",
     kierowca:"driver",
     zestaw:"truck and trailor",
+
+    moje:"mine",
+    wszystkie:"all",
+    niepuste:"not empty",
+    puste:"empty",
+    kryteria:"define other criteria",
+    rowna_sie:"equals",
+    nie_rowna_sie:"not equal",
+    zawiera:"contains",
+    nie_zawiera:"does not contain",
+    zaczyna_sie:"begins with",
+    konczy_sie:"ends with",
+    mniejszy_niz:"smaller than",
+    wiekszy_niz:"bigger than",
 }
+
 
