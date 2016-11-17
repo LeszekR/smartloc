@@ -17,7 +17,7 @@ function sortuj(e) {
     
     dane_sam.sort(sortFunc);
     tworzListeSamoch();
-    dodajPokazPrzebiegZlec();
+    dodajAkcje("listaSamochodow");
 }
 
 //------------------------------------------------------------------------------
