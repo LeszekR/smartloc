@@ -48,8 +48,6 @@ function pokazMapeSamochodow() {
 function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 	var graniceMapy = new google.maps.LatLngBounds();
 	
-	var ilosc = 0;
-	
 	for (i in daneMarkerowSamochodow){
 		var marker = daneMarkerowSamochodow[i].marker;
 		var starySymbol = daneMarkerowSamochodow[i].symbolMarkera;
@@ -86,13 +84,11 @@ function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 			var marker = daneMarkerowSamochodow[zaznaczonySamochod].marker;
 			if (!mapaSamochodow.getBounds().contains(marker.getPosition())){
 				mapaSamochodow.setCenter(marker.getPosition());
-				mapaSamochodow.setZoom(mapaSamochodow_zoomNaJeden);
+				if (mapaSamochodow_zoomNaJeden != null){
+					mapaSamochodow.setZoom(mapaSamochodow_zoomNaJeden);
+				}
 			}
 		}
-	}
-	
-	if (ilosc == 1){
-		mapaSamochodow.setZoom(8);
 	}
 }
 

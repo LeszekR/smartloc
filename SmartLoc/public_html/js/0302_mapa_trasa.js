@@ -232,7 +232,9 @@ function zmienWybranaWiadomosc(index){
 	
 	if (!mapaTrasy.getBounds().contains(marker.getPosition())){
 		mapaTrasy.setCenter(marker.getPosition());
-		mapaTrasy.setZoom(mapaTrasy_zoomNaWiadomosc);
+		if (mapaTrasy_zoomNaWiadomosc != null){
+			mapaTrasy.setZoom(mapaTrasy_zoomNaWiadomosc);
+		}
 	}
 	
 	aktualizujIkoneWiadomosci(dane);
