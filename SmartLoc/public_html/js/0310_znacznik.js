@@ -1,0 +1,101 @@
+
+
+function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyElement = null){
+	// Przepisanie danych
+	this.id = id;
+	this.mapa = mapa;
+	this.ikonaGlowna = ikonaGlowna;
+	this.ikonaZaznaczenie = ikonaZaznaczenie;
+	this.powiazanyElement = powiazanyElement;
+	this.dane = {};
+	
+	// Inicjalizacja znacznika
+	this.znacznik = new google.maps.Marker({
+		position: pozycja,
+		map: mapaSamochodow,
+		clickable: false,
+	});
+	this.znacznik.setIcon(ikonaGlowna);
+	
+	// Inicjalizacja danych
+	this.widoczny = true;
+	this.zaznaczony = false;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.ustawDane = function(dane){
+	this.dane = dane;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.pobierzDane = function(){
+	return this.dane;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.pobierzId = function(){
+	return this.id;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.pobierzPozycje = function(){
+	return this.znacznik.getPosition();
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.ustawElement = function(element){
+	this.powiazanyElement = element;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.pobierzElement = function(){
+	return this.powiazanyElement;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.pobierzZnacznik = function(){
+	return this.znacznik;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.ustawZaznaczenie = function(zaznaczony){
+	this.zaznaczony = zaznaczony;
+	
+	if (zaznaczony){
+		this.znacznik.setIcon(this.ikonaZaznaczenie);
+	}
+	else {
+		this.znacznik.setIcon(this.ikonaGlowna)
+	}
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.czyZaznaczony = function(){
+	return this.zaznaczony;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.ustawWidocznosc = function(widoczny){
+	if (widoczny){
+		this.znacznik.setMap(this.mapa);
+	}
+	else {
+		this.znacznik.setMap(null);
+	}
+	this.widoczny = widoczny;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
+	if (zdarzenie == "click"){
+		this.znacznik.setClickable(true);
+		
+		this.znacznik.addListener("click", funkcja);
+		
+		if (this.powiazanyElement != null){
+			$(this.powiazanyElement).click(funkcja);
+		}
+	}
+	
+}
+

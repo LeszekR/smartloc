@@ -54,3 +54,16 @@ function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
 		averageCenter: true,
 	});
 }
+
+//------------------------------------------------------------------------------
+function ustawKolorMarkera(marker, kolor){
+	var opcje = {
+		width: mark_ik_szer,
+		height: mark_ik_wys,
+		primaryColor: kolor, cornercolor:kolor
+	};
+	
+	var ikona = MapIconMaker.createMarkerIcon(opcje);
+		
+	marker.setImage(getIcon(kolor).image);
+}
