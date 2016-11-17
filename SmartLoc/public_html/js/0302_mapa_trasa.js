@@ -1,10 +1,11 @@
 var mapaTrasy;
+var graniceMapyTrasy;
 var daneMarkerowTrasy = [];
 var zaznaczonaWiadomosc = null;
 
 var directionsService;
-var directionsRenderer;
 var widokTrasy = null;
+var widokPozostalejTrasy = null;
 
 var grupaWiadomosci;
 var grupaZaladunki;
@@ -18,17 +19,6 @@ function pokazMapeTrasy(zlecenie) {
 		mapaTrasy = utworzMape($("#trasa_mapa"));
 		
 		directionsService = new google.maps.DirectionsService();
-		
-		directionsRenderer = new google.maps.DirectionsRenderer(
-			{
-				polylineOptions: {
-					strokeColor: trasaNiePrzejKolor,
-					strokeOpacity: trasaNiePrzejPrzezrocz,
-					strokeWeight: trasaNiePrzejGrubosc
-				}
-			}
-		);
-		directionsRenderer.setMap(mapaTrasy);
 	}
 	
 	narysujTrase(zlecenie);
@@ -44,8 +34,8 @@ function zresetujMapeTrasy(){
 		for(i in daneMarkerowTrasy){
 			daneMarkerowTrasy[i].marker.setMap(null);
 		}
-		directionsRenderer.setMap(null);
 		widokTrasy.setMap(null);
+		widokPozostalejTrasy.setMap(null);
 		
 		grupaWiadomosci.clearMarkers();
 		grupaZaladunki.clearMarkers();
@@ -56,6 +46,9 @@ function zresetujMapeTrasy(){
 //------------------------------------------------------------------------------
 function narysujTrase(zlecenie){
 	var pozycje = dajHistoriePozycji(zlecenie);
+
+	var adresy = dajAdresyZlecenia(zlecenie);
+	adresy.sort(sortujDataId);
 	
 	zresetujMapeTrasy();
 	
@@ -63,14 +56,14 @@ function narysujTrase(zlecenie){
 	grupaZaladunki = utworzGrupeMarkerow(mapaTrasy, [], "../graphics/trasa/grupy/zaladunki/grupa_");
 	grupaRozladunki = utworzGrupeMarkerow(mapaTrasy, [], "../graphics/trasa/grupy/rozladunki/grupa_");
 	
-	narysujPunktyTrasy(pozycje, zlecenie);
-	narysujPrzebiegTrasy(pozycje, zlecenie);
+	narysujPrzebiegTrasy(pozycje, adresy, zlecenie);
+	narysujPunktyTrasy(pozycje, adresy, zlecenie);
 }
 
 //------------------------------------------------------------------------------
-function narysujPunktyTrasy(pozycje, zlecenie){
+function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 	daneMarkerowTrasy = [];
-	var graniceMapy = new google.maps.LatLngBounds();
+	graniceMapyTrasy = new google.maps.LatLngBounds();
 	
 	wiadomosci = dajWiadomosci(zlecenie);
 	for(w in wiadomosci){
@@ -94,7 +87,7 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 			clickable: true,
 		});
 		marker.addListener('click', klikniecieMarkeraWiadomosci);
-		graniceMapy.extend(marker.getPosition());
+		graniceMapyTrasy.extend(marker.getPosition());
 		grupaWiadomosci.addMarker(marker);
 		
 		dane = daneMarkeraWiad(marker, w, wiadomosc);
@@ -103,10 +96,6 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 		
 		daneMarkerowTrasy[daneMarkerowTrasy.length] = dane;
 	}
-
-	adresy = dajAdresyZlecenia(zlecenie);
-	
-	adresy.sort(sortujDataId);
 	
 	for(a in adresy){
 		var adres = adresy[a];
@@ -121,7 +110,7 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 			map: mapaTrasy,
 			clickable: true,
 		});
-		graniceMapy.extend(marker.getPosition());
+		graniceMapyTrasy.extend(marker.getPosition());
 		
 		if (adres.zal_rozl == "zal"){
 			marker.setIcon("../graphics/trasa/zaladunek.png");
@@ -137,11 +126,11 @@ function narysujPunktyTrasy(pozycje, zlecenie){
 		daneMarkerowTrasy[daneMarkerowTrasy.length] = daneMarkeraPunktuTrasy(marker, a, adres);
 	}
 	
-	mapaTrasy.fitBounds(graniceMapy);
+	mapaTrasy.fitBounds(graniceMapyTrasy);
 }
 
 //------------------------------------------------------------------------------
-function narysujPrzebiegTrasy(pozycje, zlecenie){
+function narysujPrzebiegTrasy(pozycje, adresy, zlecenie){
 	var prawidlowePozycje = [];
 	for(i in pozycje){
 		if (obiektLatLng(pozycje[i]) != null){
@@ -173,7 +162,15 @@ function narysujPrzebiegTrasy(pozycje, zlecenie){
 	};
 	
 	directionsService.route(dane, function(result, status) {
-		directionsRenderer.setDirections(result);
+		widokPozostalejTrasy = new google.maps.Polyline({
+			path: result.routes[0].overview_path,
+			geodesic: true,
+			strokeColor: trasaNiePrzejKolor,
+			strokeOpacity: trasaNiePrzejPrzezrocz,
+			strokeWeight: trasaNiePrzejGrubosc
+		});
+
+		widokPozostalejTrasy.setMap(mapaTrasy);	
 	});
 }
 
