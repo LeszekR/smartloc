@@ -26,8 +26,8 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik_, grupa){
-	var znacznik = this.pobierzZnacznik(znacznik_);
+MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa){
+	var znacznik = this.pobierzZnacznik(znacznik);
 	
 	if (znacznik == null || this.grupy[grupa] == undefined){
 		return false;
@@ -64,7 +64,7 @@ MenedzerZnacznikow.prototype.utworzGrupe = function(id, sciezkaIkon){
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.usun = function(znacznik){
-	var indeks = this.pobierzIndeksZnacznika(id);
+	var indeks = this.pobierzIndeksZnacznika(znacznik);
 	if (indeks == null){
 		return false;
 	}
@@ -83,9 +83,9 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.usunWsystkie = function(znacznik){
+MenedzerZnacznikow.prototype.usunWszystkie = function(znacznik){
 	for(i in this.znaczniki){
-		var znacznik = this.znaczniki[id];
+		var znacznik = this.znaczniki[znacznik];
 	
 		if (this.grupyZnacznikow[znacznik.pobierzId()] !== undefined){
 			this.grupyZnacznikow[znacznik.pobierzId()].removeMarker(znacznik.pobierzZnacznik());
@@ -196,11 +196,11 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.wycentrujJeden = function(marker){
+MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
 	var znacznik = pobierzZnacznik(znacznik);
 	
 	if (!this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
-		this.mapa.setCenter(marker.getPosition());
+		this.mapa.setCenter(znacznik.getPosition());
 	}
 }
 
