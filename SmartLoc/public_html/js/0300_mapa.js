@@ -39,8 +39,8 @@ function obiektLatLng(obiekt){
 
 //------------------------------------------------------------------------------
 function indeksMarkera(markery, marker){
-	for(i in daneMarkerowTrasy){
-		if (daneMarkerowTrasy[i].marker == marker){
+	for(i in markery){
+		if (markery[i].marker == marker){
 			return i;
 		}
 	}
