@@ -208,7 +208,7 @@ function ustawZaznaczenieTrasa(znacznik){
 	znacznik.pobierzElement().addClass("wybrany");
 	znacznik.pobierzElement().get(0).scrollIntoView();
 	
-	menedzerZnacznikowTrasy.usunZGrupy(znacznik, "wiadomosci");
+	menedzerZnacznikowTrasy.usunZGrupy(znacznik);
 }
 
 //------------------------------------------------------------------------------

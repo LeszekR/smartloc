@@ -40,10 +40,11 @@ MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik, grupa){
+MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
 	var znacznik = this.pobierzZnacznik(znacznik);
+	var grupa = this.grupyZnacznikow[znacznik.pobierzId()];
 	
-	if (znacznik == null || this.grupy[grupa] == undefined){
+	if (znacznik == null || grupa === undefined){
 		return false;
 	}
 	
@@ -69,14 +70,11 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 		return false;
 	}
 	
-	this.znaczniki[indeks].pobierzZnacznik().setMap(null);
+	this.usunZGrupy(this.znaczniki[indeks]);
+	this.znaczniki[indeks].ustawWidocznosc(false);
 	
 	for(i = indeks; i < this.znaczniki.length - 1; i++){
 		this.znaczniki[i] = this.znaczniki[i + 1];
-	}
-	
-	if (this.grupyZnacznikow[znacznik.pobierzId()] !== undefined){
-		this.grupyZnacznikow[znacznik.pobierzId()].removeMarker(znacznik.pobierzZnacznik());
 	}
 	
 	return true;
@@ -85,14 +83,12 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.usunWszystkie = function(znacznik){
 	for(i in this.znaczniki){
-		var znacznik = this.znaczniki[znacznik];
+		var znacznik = this.znaczniki[i];
 	
-		if (this.grupyZnacznikow[znacznik.pobierzId()] !== undefined){
-			this.grupyZnacznikow[znacznik.pobierzId()].removeMarker(znacznik.pobierzZnacznik());
-		}
-		
-		znacznik.pobierzZnacznik().setMap(null);
+		this.usunZGrupy(znacznik);
+		znacznik.ustawWidocznosc(false);
 	}
+	this.znaczniki = [];
 	
 	return true;
 }

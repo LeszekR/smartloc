@@ -64,7 +64,7 @@ function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
 	znacznik.pobierzElement().get(0).scrollIntoView();
 	
-	menedzerZnacznikowAut.usunZGrupy(znacznik, 1);
+	menedzerZnacznikowAut.usunZGrupy(znacznik);
 }
 
 //------------------------------------------------------------------------------
