@@ -16,7 +16,7 @@ function tworzListeSamoch() {
 
     ustawKolory(teraz);
     ustawZdarzenia();
-	pokazMapeSamochodow();
+    pokazMapeSamochodow();
 }
 
 //------------------------------------------------------------------------------
@@ -151,7 +151,7 @@ function ustawKolory(teraz) {
 
 //------------------------------------------------------------------------------
 function ustawZdarzenia() {
-	$("#samoch_lista_body tr").click(samochodClick);
+    $("#samoch_lista_body tr").click(samochodClick);
 }
 
 //------------------------------------------------------------------------------

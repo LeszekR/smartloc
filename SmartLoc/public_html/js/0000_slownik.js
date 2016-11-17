@@ -61,7 +61,18 @@ var slownik_pl = {
     nadana: "nadana",
     odebrana: "odebrana",
     przeczytana: "przeczytana",
-}
+
+    Akcje_samochodu: "Akcje samochodu",
+    zadzwon_kierowca: "zadzwoń do kierowcy",
+    zadzwon_przewoznik: "zadzwoń do przewoźnika",
+    monitoruj_start: "rozpocznij monitorowanie samochodu",
+    monitoruj_stop: "odłącz samochód z monitorowania",
+    sms_aktywacja: "wyślij sms aktywujący",
+
+    przewoznik:"przewoźnik",
+    kierowca:"kierowca",
+    zestaw:"zestaw",
+ }
 
 
 var slownik_en = {
@@ -111,6 +122,17 @@ var slownik_en = {
     autor: "author",
     nadana: "sent",
     odebrana: "received",
-    przeczytana: "read"
+    przeczytana: "read",
+
+    Akcje_samochodu: "Truck menu",
+    zadzwon_kierowca: "call the driver",
+    zadzwon_przewoznik: "call the carrier's office",
+    monitoruj_start: "start tracking",
+    monitoruj_stop: "stop tracking",
+    sms_aktywacja: "send activation message",
+
+    przewoznik:"carrier",
+    kierowca:"driver",
+    zestaw:"truck and trailor",
 }
 

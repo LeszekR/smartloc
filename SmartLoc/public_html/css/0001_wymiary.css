@@ -91,7 +91,7 @@ td div {
     height: 2rem;
     padding-top: 0.2rem;
 }
-                                
+
 
 /*============================================================================*/
 #wiadom_naglowki {
@@ -187,4 +187,53 @@ h4 {
 #samoch_mapa, #trasa_mapa {
     width: 100%;
     height: 93.8%;
+}
+
+
+/*============================================================================*/
+#okno_akcje_samochodu {
+    position: absolute;
+    z-index: 100;
+
+    top: 27%;
+    left: 35%;
+
+    width: 30%;
+    height: 46%;
+
+    padding-top: 1rem;
+    /*align-content: center;*/
+}
+#div_akc_sam_nagl,
+.prz_akcje_samoch,
+#div_akc_sam_anuluj {
+    width: 80%;
+    margin-left: 10%;
+}
+#div_akc_sam_nagl {
+    height: 4rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    margin-bottom: 10%;
+}
+.opis_akc_sam,
+.tx_akc_sam {
+    height: 1.2rem;
+    /*border: 1px solid blue;*/
+}
+.opis_akc_sam{
+    width:30%;
+}
+.tx_akc_sam {
+    width: 68%;
+}
+#div_akc_sam_anuluj {
+    width: 80%;
+    height: 2rem;
+    margin-left: 10%;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+}
+#prz_akc_sam_anuluj {
+    float: right;
 }

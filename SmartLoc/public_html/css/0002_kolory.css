@@ -115,7 +115,14 @@
     border-bottom: 2px solid gray;
 }
 
-.okno {
-    background-color: lightblue;
-    border: 2px solid red;
+
+
+/*============================================================================*/
+#okno_akcje_samochodu {
+    background-color: lightgray;
+    border: 2px solid gray;
 }
+#div_akc_sam_anuluj {
+    /*border-top: 1px solid gray;*/
+}
+

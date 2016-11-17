@@ -1,8 +1,8 @@
 function smartloc_init() {
     slownik = slownik_pl;
     wstawOpisy();
-    dodajAkcje();
     tworzListeSamoch();
+    dodajAkcje("init");
 }
 
 //==============================================================================
@@ -18,32 +18,39 @@ function pokazElement(nazwa) {
 }
 
 //------------------------------------------------------------------------------
-function dodajAkcje() {
-    Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajSortowanie);
-    dodajPokazPrzebiegZlec();
-    dodajAkcjePrzyciskow();
+function dodajAkcje(typ) {
+    switch (typ) {
+        case "init":
+        {
+            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            dodajAkcjePrzyciskow();
+            break;
+        }
+        case "listaSamochodow":
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+    }
 }
 
 //------------------------------------------------------------------------------
-function dodajSortowanie(nag) {
+function dodajAkcjeNagSamochodow(nag) {
     nag.addEventListener('click', sortuj);
 }
 
 //------------------------------------------------------------------------------
-function dodajPokazPrzebiegZlec() {
-    Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajPokazPrzebieg);
-}
-function dodajPokazPrzebieg(wrsz) {
+function dodajAkcjeListySamochodow(wrsz) {
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
+    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
 }
 
-//------------------------------------------------------------------------------
+//------------------------------------------------------------------------------//------------------------------------------------------------------------------
 function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
-        ["prz_fr", jezykFr]
+        ["prz_fr", jezykFr],
+        ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu]
     ];
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
@@ -51,9 +58,18 @@ function dodajAkcjePrzyciskow() {
 }
 
 //------------------------------------------------------------------------------
-function jezykPl() {slownik = slownik_pl; wstawOpisy();}
-function jezykEn() {slownik = slownik_en; wstawOpisy();}
-function jezykFr() {slownik = slownik_fr; wstawOpisy();}
+function jezykPl() {
+    slownik = slownik_pl;
+    wstawOpisy();
+}
+function jezykEn() {
+    slownik = slownik_en;
+    wstawOpisy();
+}
+function jezykFr() {
+    slownik = slownik_fr;
+    wstawOpisy();
+}
 
 //------------------------------------------------------------------------------
 function wstawOpisy() {
@@ -64,8 +80,8 @@ function wstawOpisyElementu(element) {
 }
 function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
-    
-    var tekst = slownik[indexTekstu].replace("~","<br>");
+
+    var tekst = slownik[indexTekstu].replace("~", "<br>");
 
     if (element.tagName == "INPUT")
         element.setAttribute("value", tekst);
