@@ -14,31 +14,22 @@ var klikSamAnimacjaCzas = 750;
 var mark_ik_szer = 20;
 var mark_ik_wys = 34;
 
+
+function daneZnacznika(domyslny, zaznaczony){
+	return {domyslny: domyslny, zaznaczony: zaznaczony};
+}
+
+// Zamiast koloruy może być ścieżka, np "../graphics/samochody/samochod.png"
 var opcjeZnacznikow = {
 	samochody: {
-		samochod: {
-			domyslny: "#FF0000", // "../graphics/samochody/samochod.png"
-			zaznaczony: "#FFFF00", // "../graphics/samochody/samochod_zaznaczony.png"
-		},
+		samochod: daneZnacznika("#FF0000", "#FFFF00"),
 	},
 	trasa: {
 		wiadomosc: {
-			kierowca: {
-				domyslny: "#0000FF", // "../graphics/trasa/wiad_kier.png"
-				zaznaczony: "#FFFFFF", // "../graphics/trasa/wiad_kier_zazn.png"
-			},
-			spedytor: {
-				domyslny: "#00AAFF", // "../graphics/trasa/wiad_sped.png"
-				zaznaczony: "#FFFFFF", // "../graphics/trasa/wiad_sped_zazn.png"
-			},
+			kierowca: daneZnacznika("#0000FF", "#FF00FF"),
+			spedytor: daneZnacznika("#00AAFF", "#FFAAFF"),
 		},
-		zaladunek: {
-			domyslny: "#FF0000", // "../graphics/trasa/zaladunek.png"
-			zaznaczony: "#FFFF00", // "../graphics/trasa/zaladunek.png"
-		},
-		rozladunek: { 
-			domyslny: "#00FF00", // "../graphics/trasa/rozladunek.png"
-			zaznaczony: "#00FFFF", // "../graphics/trasa/rozladunek.png"
-		},
+		zaladunek: daneZnacznika("#FF0000", "#FFFF00"),
+		rozladunek: daneZnacznika("#00FF00", "#00FFFF"),
 	}
 }
