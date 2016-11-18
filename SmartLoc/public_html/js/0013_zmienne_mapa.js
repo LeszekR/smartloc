@@ -33,7 +33,7 @@ function zncz2(domyslneOzn, domyslnyKlr, zaznOzn, zaznKlr){
 	};
 }
 
-// Zamiast danych znacznika może być ścieżka do obrazka, np "../graphics/samochody/samochod.png"
+// Zamiast danych znacznika (zncz(...)) może być ścieżka do obrazka, np {domyslny: "../graphics/samochody/samochod.png", zaznaczony: "../graphics/samochody/samochod_zaznaczony.png"}
 var opcjeZnacznikow = {
 	samochody: {
 		samochod: zncz("#FF0000", "#FFFF00"),
@@ -41,8 +41,8 @@ var opcjeZnacznikow = {
 	trasa: {
 		wiadomosc: {
 			kierowca: {
-				nadana: zncz2("N", "#0000FF", "N", "#FF00FF"),
-				odebrana: zncz2("O", "#0000FF", "O", "#FF00FF"),
+				nadana: zncz("#0000FF", "#FF00FF"),
+				odebrana: zncz("#0000FF", "#FF00FF"),
 				przeczytana: zncz("#0000FF", "#FF00FF"),
 			},
 			spedytor: {
