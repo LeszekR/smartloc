@@ -206,7 +206,8 @@ function ustawZaznaczenieTrasa(znacznik){
 		return;
 	}
 	znacznik.pobierzElement().addClass("wybrany");
-	$(znacznik.pobierzElement()).get(0).scrollIntoView();
+	przewinDoElementu(znacznik.pobierzElement(), $("#wiadom_lista"));
+	menedzerZnacznikowTrasy.wycentrujJeden(znacznik);
 	
 	menedzerZnacznikowTrasy.usunZGrupy(znacznik);
 }

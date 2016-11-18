@@ -67,3 +67,26 @@ function ustawKolorMarkera(marker, kolor){
 		
 	marker.setImage(getIcon(kolor).image);
 }
+
+//------------------------------------------------------------------------------
+function moznaPrzewinac(elem){
+	return $(elem).get(0).scrollHeight > $(elem).height();
+}
+
+//------------------------------------------------------------------------------
+function czyWidocznyNaEkranie(element, rodzic){	
+    var goraWidoku = $(rodzic).scrollTop();
+    var dolWidoku = goraWidoku + $(rodzic).height();
+
+    var goraElementu = $(element).offset().top;
+    var dolElementu = goraElementu + $(element).height();
+
+    return ((dolElementu <= dolWidoku) && (goraElementu >= goraWidoku));
+}
+
+//------------------------------------------------------------------------------
+function przewinDoElementu(element, rodzic){
+	if (!czyWidocznyNaEkranie(element, rodzic)){
+		$(element).get(0).scrollIntoView();
+	}
+}

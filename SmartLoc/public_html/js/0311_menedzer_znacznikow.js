@@ -193,10 +193,10 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(){
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
-	var znacznik = pobierzZnacznik(znacznik);
+	var znacznik = this.pobierzZnacznik(znacznik);
 	
 	if (!this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
-		this.mapa.setCenter(znacznik.getPosition());
+		this.mapa.setCenter(znacznik.pobierzPozycje());
 	}
 }
 

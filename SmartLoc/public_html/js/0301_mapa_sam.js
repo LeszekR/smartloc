@@ -33,7 +33,7 @@ function pokazMapeSamochodow() {
 			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 		}
 		
-		pokazSamochodyNaMapie();
+		menedzerZnacznikowAut.wycentrujWszystko();
 	}
 	
 	for (i in dane_sam){
@@ -47,22 +47,10 @@ function pokazMapeSamochodow() {
 }
 
 //------------------------------------------------------------------------------
-function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
-	if (wysrodkuj){
-		menedzerZnacznikowAut.wycentrujWszystko();
-	}
-	else {
-		var zaznaczone = menedzerZnacznikowAut.pobierzZaznaczone();
-		if (wysrodkujZaznaczony && zaznaczone[0] !== undefined){
-			menedzerZnacznikowAut.wycentrujJeden(zaznaczone[0]);
-		}
-	}
-}
-
-//------------------------------------------------------------------------------
 function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
-	$(znacznik.pobierzElement()).get(0).scrollIntoView();
+	przewinDoElementu(znacznik.pobierzElement(), $("#lista"));
+	menedzerZnacznikowAut.wycentrujJeden(znacznik);
 	
 	menedzerZnacznikowAut.usunZGrupy(znacznik);
 }

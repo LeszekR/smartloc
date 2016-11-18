@@ -16,6 +16,9 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	});
 	this.znacznik.setIcon(ikonaGlowna);
 	
+	// Zdarzenia
+	this.sluchacze = [];
+	
 	// Inicjalizacja danych
 	this.zaznaczony = false;
 }
@@ -43,6 +46,12 @@ Znacznik.prototype.pobierzPozycje = function(){
 //------------------------------------------------------------------------------
 Znacznik.prototype.ustawElement = function(element){
 	this.powiazanyElement = element;
+	
+	google.maps.event.clearListeners(this.znacznik, "click");
+	for(i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		this.sluchajZdarzenia(sluchacz.zdarzenie, sluchacz.funkcja);
+	}
 }
 
 //------------------------------------------------------------------------------
@@ -93,6 +102,5 @@ Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
 			$(this.powiazanyElement).click(funkcja);
 		}
 	}
-	
+	this.sluchacze[this.sluchacze.length] = {zdarzenie: zdarzenie, funkcja: funkcja};
 }
-
