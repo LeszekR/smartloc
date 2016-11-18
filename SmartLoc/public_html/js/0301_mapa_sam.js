@@ -24,6 +24,13 @@ function pokazMapeSamochodow() {
 			
 			var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
 			
+			if (samochod.nowa_wiadom == "true"){
+				opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
+			}
+			else {
+				opcjeZnacznika = opcjeZnacznika.domyslny;
+			}
+			
 			var ikonaGlowna = opcjeZnacznika.domyslny;
 			var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
 			
@@ -39,12 +46,15 @@ function pokazMapeSamochodow() {
 		
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
-	
-	for (i in dane_sam){
-		var samochod = dane_sam[i];
-		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-		znacznik.ustawElement($($("#samoch_lista_body tr")[i]));
+	else {
+		for (i in dane_sam){
+			var samochod = dane_sam[i];
+			var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
+			znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
+		}
 	}
+
+	
 	
 	$("#samoch_mapa").css('display', 'block');
 	$("#trasa_mapa").css('display', 'none');

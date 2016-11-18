@@ -19,6 +19,10 @@ function daneZnacznika(oznaczenie, kolor){
 	return {oznaczenie: oznaczenie, kolor: kolor};
 }
 
+function daneZnacznika(oznaczenie, kolor, gwiazdka=null){
+	return {oznaczenie: oznaczenie, kolor: kolor, gwiazdka: gwiazdka};
+}
+
 function zncz(domyslnyKlr, zaznKlr){
 	return {
 		domyslny: daneZnacznika("", domyslnyKlr),
@@ -33,10 +37,20 @@ function zncz2(domyslneOzn, domyslnyKlr, zaznOzn, zaznKlr){
 	};
 }
 
+function zncz3(domyslneOzn, domyslnyKlr, domyslnyGwzd, zaznOzn, zaznKlr, zaznGwzd){
+	return {
+		domyslny: daneZnacznika(domyslneOzn, domyslnyKlr, domyslnyGwzd),
+		zaznaczony: daneZnacznika(zaznOzn, zaznKlr, zaznGwzd),
+	};
+}
+
 // Zamiast danych znacznika (zncz(...)) może być ścieżka do obrazka, np {domyslny: "../graphics/samochody/samochod.png", zaznaczony: "../graphics/samochody/samochod_zaznaczony.png"}
 var opcjeZnacznikow = {
 	samochody: {
-		samochod: zncz("#FF0000", "#FFFF00"),
+		samochod: {
+			domyslny: zncz("#FF0000", "#FFFF00"),
+			nowaWiadomosc: zncz3("", "#FF0000", "#FF0000", "", "#FFFF00", "#FF0000"),
+		}
 	},
 	trasa: {
 		wiadomosc: {
