@@ -14,21 +14,24 @@
     font-size: 80%;
     font-weight: bold;
 }
-
 .przycisk {
     min-width: 8rem;
 }
-
 .przyc_sredni {
     width: 5rem;
-    /*display: table-cell;*/
 }
-
 .przyc_maly {
     width: 1.5rem;
-    /*display: table-cell;*/
 }
-
 [data-tx=fr], [data-tx=A] {
     margin-right: 1rem;
 }
+.radio_oraz, .radio_lub {
+    text-decoration: none;
+    font-size: 100%;
+    font-family: "Arial Narrow", serif;
+    display: inline-block;
+}
+/*#prz_pl, #prz_fr, #prz_en, #prz_zamknij {
+    z-index: 200;
+}*/
