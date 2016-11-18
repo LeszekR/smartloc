@@ -25,9 +25,10 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 
 //------------------------------------------------------------------------------
 Znacznik.prototype.stworzIkone = function(dane){
-	if (dane.length == 6 || (dane.indexOf("#") == 0 && dane.length == 7)){ // Kolor
-		kolor = dane.replace("#", "");
-		return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=|" + kolor
+	if (dane instanceof Object){
+		var oznaczenie = dane.oznaczenie;
+		var kolor = dane.kolor.replace("#", "");
+		return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
 	}
 	
 	// Link

@@ -21,8 +21,12 @@ function pokazMapeSamochodow() {
 			}
 			
 			var id = samochod.nr_zlec_naszego;
-			var ikonaGlowna = opcjeZnacznikow.samochody.samochod.domyslny;
-			var ikonaZaznaczenie = opcjeZnacznikow.samochody.samochod.zaznaczony;
+			
+			var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
+			
+			var ikonaGlowna = opcjeZnacznika.domyslny;
+			var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
+			
 			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, $($("#samoch_lista_body tr")[i]));
 			
 			znacznik.ustawDane({
