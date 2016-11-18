@@ -76,12 +76,12 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 		var ikonaGlowna;
 		var ikonaZaznaczenie;
 		if (wiadomosc.do_kier == "1"){
-			ikonaGlowna = "../graphics/trasa/wiad_sped.png";
-			ikonaZaznaczenie = "../graphics/trasa/wiad_sped_zazn.png";
+			ikonaGlowna = opcjeZnacznikow.trasa.wiadomosc.kierowca.domyslny;
+			ikonaZaznaczenie = opcjeZnacznikow.trasa.wiadomosc.kierowca.zaznaczony;
 		}
 		else {
-			ikonaGlowna = "../graphics/trasa/wiad_kier.png";
-			ikonaZaznaczenie = "../graphics/trasa/wiad_kier_zazn.png";
+			ikonaGlowna = opcjeZnacznikow.trasa.wiadomosc.spedytor.domyslny;
+			ikonaZaznaczenie = opcjeZnacznikow.trasa.wiadomosc.spedytor.zaznaczony;
 		}
 		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, $($(".wiadomosc")[w]));
 		
@@ -108,12 +108,12 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 		var ikonaGlowna;
 		var ikonaZaznaczenie;
 		if (adres.zal_rozl == "zal"){
-			ikonaGlowna = "../graphics/trasa/zaladunek.png";
-			ikonaZaznaczenie = "../graphics/trasa/zaladunek.png";
+			ikonaGlowna = opcjeZnacznikow.trasa.zaladunek.domyslny;
+			ikonaZaznaczenie = opcjeZnacznikow.trasa.zaladunek.zaznaczony;
 		}
 		else {
-			ikonaGlowna = "../graphics/trasa/rozladunek.png";
-			ikonaZaznaczenie = "../graphics/trasa/rozladunek.png";
+			ikonaGlowna = opcjeZnacznikow.trasa.rozladunek.domyslny;
+			ikonaZaznaczenie = opcjeZnacznikow.trasa.rozladunek.zaznaczony;
 		}
 		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, null);
 		

@@ -3,8 +3,8 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Przepisanie danych
 	this.id = id;
 	this.mapa = mapa;
-	this.ikonaGlowna = ikonaGlowna;
-	this.ikonaZaznaczenie = ikonaZaznaczenie;
+	this.ikonaGlowna = this.stworzIkone(ikonaGlowna);
+	this.ikonaZaznaczenie = this.stworzIkone(ikonaZaznaczenie);
 	this.powiazanyElement = powiazanyElement;
 	this.dane = {};
 	
@@ -14,13 +14,24 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 		map: mapaSamochodow,
 		clickable: false,
 	});
-	this.znacznik.setIcon(ikonaGlowna);
+	this.znacznik.setIcon(this.ikonaGlowna);
 	
 	// Zdarzenia
 	this.sluchacze = [];
 	
 	// Inicjalizacja danych
 	this.zaznaczony = false;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.stworzIkone = function(dane){
+	if (dane.length == 6 || (dane.indexOf("#") == 0 && dane.length == 7)){ // Kolor
+		kolor = dane.replace("#", "");
+		return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=|" + kolor
+	}
+	
+	// Link
+	return dane;
 }
 
 //------------------------------------------------------------------------------
