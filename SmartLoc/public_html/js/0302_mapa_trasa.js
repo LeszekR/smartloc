@@ -179,9 +179,28 @@ function narysujPrzebiegTrasy(pozycje, adresy, zlecenie){
 
 	widokTrasy.setMap(mapaTrasy);	
 	
+	var pozostaleAdresy = [];
+	for(i in adresy){
+		if (adresy[i].t == ""){
+			pozostaleAdresy[pozostaleAdresy.length] = adresy[i];
+		}
+	}
+	pozostaleAdresy.sort(sortujAdresy);
+	
+	var ostatniaZnanaPozycja = obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]);
+	
+	var punktyPosrednie = pozostaleAdresy.slice(0, pozostaleAdresy.length - 1)
+	for(i in punktyPosrednie){
+		punktyPosrednie[i] = {
+			location: obiektLatLng(punktyPosrednie[i]),
+			stopover: true,
+		};
+	}
+	
 	var dane = {
-		origin: obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]),
-		destination: obiektLatLng(adresy[adresy.length - 1]),
+		origin: ostatniaZnanaPozycja,
+		waypoints: punktyPosrednie,
+		destination: obiektLatLng(pozostaleAdresy[pozostaleAdresy.length - 1]),
 		travelMode: 'DRIVING'
 	};
 	
@@ -253,4 +272,9 @@ function sortujDataId(a, b){
 		return parseInt(a.t) - parseInt(b.t);
 	}
 	return parseInt(a.id) - parseInt(b.id);
+}
+
+//------------------------------------------------------------------------------
+function sortujAdresy(a, b){
+	return parseInt(a.kolejn) - parseInt(b.kolejn);
 }
