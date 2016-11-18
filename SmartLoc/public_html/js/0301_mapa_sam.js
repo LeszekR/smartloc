@@ -39,7 +39,7 @@ function pokazMapeSamochodow() {
 	for (i in dane_sam){
 		var samochod = dane_sam[i];
 		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-		znacznik.ustawElement($("#samoch_lista_body tr")[i]);
+		znacznik.ustawElement($($("#samoch_lista_body tr")[i]));
 	}
 	
 	$("#samoch_mapa").css('display', 'block');
@@ -62,7 +62,7 @@ function pokazSamochodyNaMapie(wysrodkuj = true, wysrodkujZaznaczony = false){
 //------------------------------------------------------------------------------
 function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
-	znacznik.pobierzElement().get(0).scrollIntoView();
+	$(znacznik.pobierzElement()).get(0).scrollIntoView();
 	
 	menedzerZnacznikowAut.usunZGrupy(znacznik);
 }

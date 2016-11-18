@@ -206,7 +206,7 @@ function ustawZaznaczenieTrasa(znacznik){
 		return;
 	}
 	znacznik.pobierzElement().addClass("wybrany");
-	znacznik.pobierzElement().get(0).scrollIntoView();
+	$(znacznik.pobierzElement()).get(0).scrollIntoView();
 	
 	menedzerZnacznikowTrasy.usunZGrupy(znacznik);
 }
