@@ -22,6 +22,10 @@ function tworzListeSamoch() {
 function tworzWiersz(i, teraz) {
 
     var wrsz = dane_sam[i];
+    
+    var widoczny = "pokaz";
+    if (!pokazWiersz(dane_sam, i))
+        widoczny = "ukryj";
 
     // czas odpytania ostatniej pozycji
     // zakładam, ze czas odpytania będzie rejestrowany w bazie w minutach
@@ -38,8 +42,11 @@ function tworzWiersz(i, teraz) {
             czasDojazdu = wrsz["czas_do_rozl"];
         czasDojazdu = dajCzasTxt(czasDojazdu);
     }
+    
+    // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
+    dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-    var wr = "<tr id=\"wiersz_" + i + "\">\n";
+    var wr = "<tr id=\"wiersz_" + i + "\" class=\"" + widoczny + "\">\n";
     wr = wr + wstawChkb("wybierz", i);
     wr = wr + wstawPoleKolor("ost_odpyt", i, czasOdpyt);
     wr = wr + wstawTekst("nr_zlec_naszego", i, wrsz["nr_zlec_naszego"]);
@@ -54,6 +61,7 @@ function tworzWiersz(i, teraz) {
     wr = wr + wstawPoleKolor("nowa_wiadom", i, "");
     wr = wr + wstawPoleKolor("tel_aktywny", i, "");
     wr = wr + "</tr>\n\n";
+
     return wr;
 }
 

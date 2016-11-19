@@ -45,6 +45,7 @@ function zncz3(domyslneOzn, domyslnyKlr, domyslnyGwzd, zaznOzn, zaznKlr, zaznGwz
 }
 
 // Zamiast danych znacznika (zncz(...)) może być ścieżka do obrazka, np {domyslny: "../graphics/samochody/samochod.png", zaznaczony: "../graphics/samochody/samochod_zaznaczony.png"}
+// Za malo opcji? Mogę dorobić więcej na podstawie https://developers.google.com/chart/image/docs/gallery/dynamic_icons#pins
 var opcjeZnacznikow = {
 	samochody: {
 		samochod: {

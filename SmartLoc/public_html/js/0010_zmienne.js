@@ -1,3 +1,19 @@
+// te kolumny są różne dla różnych użytkowników - spedytor, klient, przewoźnik
+var kolumnyListySamochodow = {
+    czas_od_odpyt: 0,
+    nr_zlec_naszego: 1,
+    klient: 2,
+    nr_zlec_klienta: 3,
+    przewoznik: 4,
+    kierowca: 5,
+    samochod: 6,
+    status_zalad_rozlad: 8,
+    czas_dojazdu: 7,
+    spedytor: 9,
+    wiadom_nieodczyt: 11,
+    apk_tel_aktywna: 12,
+}
+
 // dane
 var dane_sam = JSON.parse(dane_samoch_JSON).samochody_z_bazy;
 var dane_wiad;

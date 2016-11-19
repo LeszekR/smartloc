@@ -118,11 +118,14 @@
 
 
 /*============================================================================*/
-#okno_akcje_samochodu {
+.okno {
     background-color: lightgray;
     border: 2px solid gray;
 }
-#div_akc_sam_anuluj {
-    /*border-top: 1px solid gray;*/
+/*----------------------------------------------------------------------------*/
+#div_filtr_sam_lewa {
+    border-right: 1px solid gray;
 }
-
+#div_filtr_sam_dol {
+    border-top: 1px solid gray;
+}

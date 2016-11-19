@@ -1,0 +1,162 @@
+/*============================================================================*/
+.okno {
+    position: absolute;
+    z-index: 100;
+}
+[id*="szyba"] {
+    position: absolute;
+    z-index: 99;
+    width: 100%;
+    height: 100%;
+}
+
+/*============================================================================*/
+#okno_akcje_samochodu {
+    top: 27%;
+    left: 35%;
+    width: 30%;
+    height: 46%;
+    padding-top: 1rem;
+}
+#div_akc_sam_nagl,
+.prz_akcje_samoch,
+#div_akc_sam_anuluj {
+    width: 80%;
+    margin-left: 10%;
+}
+#div_akc_sam_nagl {
+    height: 4rem;
+    padding-top: 0.2rem;
+    padding-bottom: 0.2rem;
+    margin-bottom: 10%;
+}
+.opis_akc_sam,
+.tx_akc_sam {
+    height: 1.2rem;
+    /*border: 1px solid blue;*/
+}
+.opis_akc_sam{
+    width:30%;
+}
+.tx_akc_sam {
+    width: 68%;
+}
+#div_akc_sam_anuluj {
+    height: 2rem;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+}
+#prz_akc_sam_anuluj {
+    float: right;
+}
+
+
+/*============================================================================*/
+#okno_filtr_samochodow {
+    position: absolute;
+    display: block;
+    width: 50%;
+    height: 50%;
+}
+#div_filtr_sam_lewa {
+    width: 30%;
+}
+#div_filtr_sam_prawa {
+    width: 59.5%;
+}
+#div_filtr_sam_lewa, 
+#div_filtr_sam_prawa {
+    height: 73%;  
+    float: left;
+}
+#div_filtr_sam_dol {
+    width: 95%;
+    height: 10%;
+    display: inline-block;
+}
+#div_filtr_sam_lewa, 
+#div_filtr_sam_prawa,
+#div_filtr_sam_dol {
+    padding: 2.5%;
+}
+#div_filtr_sam_prawa {
+    padding-top: 3%;
+}
+/*-------------------------------------*/
+.prz_filtr_samoch,
+.div_filtr_sam_kryteria,
+.div_filtr_sam_spojnik,
+.div_filtr_sam_ok {
+    width: 100%;
+}
+.div_filtr_sam_kryteria, 
+.div_filtr_sam_spojnik {
+    height: 1.4rem;
+}
+.div_filtr_sam_spojnik {
+    margin-top: 1.5rem;
+    margin-bottom: 0.3rem;
+}
+#div_blad_filtra {
+    width: 90%;
+    margin-left: 5%;
+    margin-right: 5%;
+    height: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+}
+.div_filtr_sam_ok {
+    height: 5rem;
+}
+[id*="combo_filtr_sam"],
+[name*="radio_filtr_sam"] {
+    float: left;
+    height: 100%;
+}
+/*-------------------------------------*/
+[id*="combo_filtr_sam_operator"] {
+    width: 24%;
+}
+[id*="combo_filtr_sam_elementy"] {
+    width: 56%;
+    height: 100%;
+}
+[id*="txt_filtr_sam_elementy"] {
+    width: 55%;
+    height: 87%;
+    text-align: left;
+    float: left;
+}
+.prz_regex {
+    width: 13%;
+    height: 55%;
+    float:left;
+    font-size: 0.6rem;
+}
+/*-------------------------------------*/
+[class*="oraz"], [class*="lub"] {
+    vertical-align: middle;
+    float: left;
+}
+[name*="radio_filtr_sam"] {
+    width: 1.0rem;
+    height: 1.0rem;
+}
+.radio_oraz, .radio_lub {
+    margin-left: 3rem;
+}
+.label_oraz, .label_lub {
+    margin-left: 0.8rem;
+    font-family: "Arial", serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+/*-------------------------------------*/
+#prz_filtr_wyczysc_wszystkie {
+    width: 12rem;
+    float: left;
+}
+#prz_filtr_sam_ok,
+#prz_filtr_sam_anuluj {
+    float: right;
+}

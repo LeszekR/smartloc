@@ -11,15 +11,18 @@
 
         <!--------------------------------------------------------------------->
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
-        <link rel="stylesheet" type="text/css" href="../css/0002_kolory.css"> 
+
+        <link rel="stylesheet" type="text/css" href="../css/0010_kolory.css"> 
+
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
+
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0200_wiadomosci.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0300_mapa.css"> 
 
-        <link rel="stylesheet" type="text/css" href="../css/0400_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0401_akcje_samoch.css"> 
 
 
@@ -52,7 +55,8 @@
         <script src="../js/0310_znacznik.js"></script>
         <script src="../js/0311_menedzer_znacznikow.js"></script>
 
-        <script src="../js/0421_okno_akcje_sam.js"></script>
+        <script src="../js/0421_okno_sam_akcje.js"></script>
+        <script src="../js/0422_okno_sam_filtr.js"></script>
 
         <script src="../js/6001_html_sam.js"></script>
         <script src="../js/6002_html_wiad.js"></script>
@@ -169,28 +173,98 @@
             </div>
 
             <!--=============================================================-->
-            <div id="okno_filtr_samochodow" class="ukryj"></div>
+            <div id="szyba_filtr_samochodow" class="ukryj">
+
+                <!------------------------------------------------------------->
+                <div id="okno_filtr_samochodow" class="okno">
+
+                    <!--------------------------------------------------------->
+                    <div id="div_filtr_sam_lewa">
+                        <input id="prz_wszystkie" type="button" class="przycisk prz_filtr_samoch" data-tx="wszystkie">
+                        <input id="prz_moje" type="button" class="przycisk prz_filtr_samoch" data-tx="moje">
+                        <input id="prz_niepuste" type="button" class="przycisk prz_filtr_samoch" data-tx="niepuste">
+                        <input id="prz_puste" type="button" class="przycisk prz_filtr_samoch" data-tx="puste">
+                    </div>
+
+                    <!--------------------------------------------------------->
+                    <div id="div_filtr_sam_prawa">
+
+                        <div class="div_filtr_sam_kryteria">
+                            <select id="combo_filtr_sam_operator_1"></select>
+                            <select id="combo_filtr_sam_elementy_1"></select>
+                            <input id="txt_filtr_sam_elementy_1" class="ukryj" type="text">
+                            <input id="prz_text_combo_1" class="prz_regex przyc_sredni" data-tx="pole_tekst">
+                        </div>
+
+                        <div class="div_filtr_sam_spojnik">
+                            <input id="radio_filtr_sam_oraz_1" name="radio_filtr_sam_1" type="radio" class="radio_oraz" value="oraz">
+                            <label for="radio_filtr_sam_oraz_1" class="label_oraz" data-tx="oraz"></label>
+                            <input id="radio_filtr_sam_lub_1" name="radio_filtr_sam_1" type="radio" class="radio_lub" value="lub">
+                            <label for="radio_filtr_sam_lub_1" class="label_lub"  data-tx="lub"></label>
+                        </div>
+
+                        <div class="div_filtr_sam_kryteria">
+                            <select id="combo_filtr_sam_operator_2"></select>
+                            <select id="combo_filtr_sam_elementy_2"></select>
+                            <input id="txt_filtr_sam_elementy_2" class="ukryj" type="text">
+                            <input id="prz_text_combo_2" class="prz_regex przyc_sredni" data-tx="pole_tekst">
+                        </div>
+
+                        <div class="div_filtr_sam_spojnik">
+                            <input id="radio_filtr_sam_oraz_2" name="radio_filtr_sam_2" type="radio" class="radio_oraz" value="oraz">
+                            <label for="radio_filtr_sam_oraz_2" class="label_oraz" data-tx="oraz"></label>
+                            <input id="radio_filtr_sam_lub_2" name="radio_filtr_sam_2" type="radio" class="radio_lub" value="lub">
+                            <label for="radio_filtr_sam_lub_2" class="label_lub"  data-tx="lub"></label>
+                        </div>
+
+                        <div class="div_filtr_sam_kryteria">
+                            <select id="combo_filtr_sam_operator_3"></select>
+                            <select id="combo_filtr_sam_elementy_3"></select>
+                            <input id="txt_filtr_sam_elementy_3" class="ukryj" type="text">
+                            <input id="prz_text_combo_3" class="prz_regex przyc_sredni" data-tx="pole_tekst">
+                        </div>
+
+
+                        <div class="div_filtr_sam_ok">
+                            <div id="div_blad_filtra"><h2 data-tx="podaj_kryt_filtra"></h2></div>
+                            <input id="prz_filtr_sam_ok" type="button" class="przycisk" data-tx="ok">
+                        </div>
+                    </div>
+
+                    <!--------------------------------------------------------->
+                    <div id="div_filtr_sam_dol">
+                        <input id="prz_filtr_sam_anuluj" type="button" class="przycisk" data-tx="anuluj">
+                        <input id="prz_filtr_wyczysc_wszystkie" type="button" class="przycisk" data-tx="filtr_wyczysc_wszystkie">
+                    </div>
+                </div>
+            </div>
 
             <!--=============================================================-->
-            <div id="okno_akcje_samochodu" class="ukryj">
-                <div id="div_akc_sam_nagl">
-                    <div class="opis_akc_sam"><h3 data-tx="przewoznik"></h3></div>
-                    <div class="tx_akc_sam" id="akc_sam_przewoznik"><h2>przewoźnik</h2></div>
-                    <div class="opis_akc_sam"><h3 data-tx="kierowca"></h3></div>
-                    <div class="tx_akc_sam" id="akc_sam_kierowca"><h2>Stefan Miękkiczubek</h2></div>
-                    <div class="opis_akc_sam"><h3 data-tx="zestaw"></h3></div>
-                    <div class="tx_akc_sam" id="akc_sam_zestaw"><h2>WDA5555 / CCC0099</h2></div>
-                </div>
-                <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca">
-                <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik">
-                <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start">
-                <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop">
-                <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja">
-                <div id="div_akc_sam_anuluj">
-                    <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj">
+            <div id="szyba_akcje_samochodu" class="ukryj">
+
+                <!------------------------------------------------------------->
+                <div id="okno_akcje_samochodu" class="okno">
+                    <div id="div_akc_sam_nagl">
+                        <div class="opis_akc_sam"><h3 data-tx="przewoznik"></h3></div>
+                        <div class="tx_akc_sam" id="akc_sam_przewoznik"><h2>przewoźnik</h2></div>
+                        <div class="opis_akc_sam"><h3 data-tx="kierowca"></h3></div>
+                        <div class="tx_akc_sam" id="akc_sam_kierowca"><h2>Stefan Miękkiczubek</h2></div>
+                        <div class="opis_akc_sam"><h3 data-tx="zestaw"></h3></div>
+                        <div class="tx_akc_sam" id="akc_sam_zestaw"><h2>WDA5555 / CCC0099</h2></div>
+                    </div>
+                    <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca">
+                    <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik">
+                    <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start">
+                    <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop">
+                    <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja">
+                    <div id="div_akc_sam_anuluj">
+                        <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj">
+                    </div>
                 </div>
             </div>
 
         </div>
-    </body>
+
+    </div>
+</body>
 </html>
