@@ -81,6 +81,20 @@ function pokazFiltrSamochodow() {
 }
 
 //==============================================================================
+function zamknijOknoIFiltruj() {
+    ukryjFiltrSamochodow();
+    
+    for (var i in dane_sam)
+        if (pokazWiersz(dane_sam, i))
+            pokazElement("wiersz_" + i);
+        else
+            ukryjElement("wiersz_" + i);
+    
+    // obsłużyć usunięcie z mapy znaczników dla ukrytych wierszy listy
+//    pokazMapeSamochodow();
+}
+
+//------------------------------------------------------------------------------
 function odkryjFiltryAllSamoch() {
     for (var i in dane_sam)
         dane_sam[i]["filtry"] = "1111111111111";
@@ -251,19 +265,6 @@ function wypelnijComboOperatory() {
 }
 
 //==============================================================================
-function zamknijOknoIFiltruj() {
-    ukryjFiltrSamochodow();
-    
-    for (var i in dane_sam)
-        if (pokazWiersz(dane_sam, i))
-            pokazElement("wiersz_" + i);
-        else
-            ukryjElement("wiersz_" + i);
-    
-    // obsłużyć usunięcie z mapy znaczników dla ukrytych wierszy listy
-//    pokazMapeSamochodow();
-}
-
 //------------------------------------------------------------------------------
 function filtruj() {
 
@@ -417,7 +418,7 @@ function pokazWiersz(tablica, i, pominKolumne) {
     if (stanFiltrow == undefined)
         return true;
     
-    // pobranie wiersza, którego filtr ma NIE wpływać na wynik
+    // pobranie wiersza, którego filtr ma NIE wpływać na wynik (dla tworzenia list do comboboxów)
     else if (pominKolumne != undefined) {
         var poz = dajIndeksKolumny(tablica, pominKolumne);
         stanFiltrow = zmienStanFiltra(stanFiltrow, true, poz);
