@@ -137,7 +137,7 @@ function statusWiadomosci(wiadomosc){
 	if (wiadomosc.c_poz != ""){
 		return "przeczytana";
 	}
-	if (wiadomosc.c_poz != ""){
+	if (wiadomosc.o_poz != ""){
 		return "odebrana";
 	}
 	return "nadana";
