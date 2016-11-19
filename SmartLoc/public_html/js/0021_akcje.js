@@ -5,6 +5,36 @@ function smartloc_init() {
     dodajAkcje("init");
 }
 
+//------------------------------------------------------------------------------
+function dodajAkcjePrzyciskow() {
+    var akcje_przyciskow = [
+        ["prz_wiad_samochody", pokazSamochody],
+        ["prz_pl", jezykPl],
+        ["prz_en", jezykEn],
+        ["prz_fr", jezykFr],
+        ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
+//        ["szyba_akcje_samochodu", ukryjAkcjeSamochodu],
+        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
+//        ["szyba_filtr_samochodow", ukryjFiltrSamochodow],
+        ["prz_text_combo_1", zamienTekstCombo],
+        ["prz_text_combo_2", zamienTekstCombo],
+        ["prz_text_combo_3", zamienTekstCombo],
+        ["prz_filtr_sam_ok", filtruj],
+        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
+        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
+        ["prz_niepuste", ukryjPusteSamoch],
+        ["prz_puste", ukryjPelneSamoch],
+    ];
+    akcje_przyciskow.forEach(function (p) {
+        document.getElementById(p[0]).addEventListener('click', p[1]);
+    });
+}
+
+//==============================================================================
+function dajElemPoId(id) {
+    return document.getElementById(id);
+}
+
 //==============================================================================
 function pokazElement(nazwa) {
     var elem = document.getElementById(nazwa);
@@ -42,26 +72,6 @@ function dodajAkcjeNagSamochodow(nag) {
 function dodajAkcjeListySamochodow(wrsz) {
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
     wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
-}
-
-//------------------------------------------------------------------------------//------------------------------------------------------------------------------
-function dodajAkcjePrzyciskow() {
-    var akcje_przyciskow = [
-        ["prz_wiad_samochody", pokazSamochody],
-        ["prz_pl", jezykPl],
-        ["prz_en", jezykEn],
-        ["prz_fr", jezykFr],
-        ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
-//        ["szyba_akcje_samochodu", ukryjAkcjeSamochodu],
-        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-//        ["szyba_filtr_samochodow", ukryjFiltrSamochodow],
-        ["prz_text_combo_1", zamienTekstCombo],
-        ["prz_text_combo_2", zamienTekstCombo],
-        ["prz_text_combo_3", zamienTekstCombo]
-    ];
-    akcje_przyciskow.forEach(function (p) {
-        document.getElementById(p[0]).addEventListener('click', p[1]);
-    });
 }
 
 //------------------------------------------------------------------------------
