@@ -15,7 +15,6 @@ function tworzListeSamoch() {
     document.getElementById("samoch_lista_body").innerHTML = lista;
 
     ustawKolory(teraz);
-    ustawZdarzenia();
     pokazMapeSamochodow();
 }
 
@@ -155,11 +154,6 @@ function ustawKolory(teraz) {
             pole.classList.remove("tloZielone");
         }
     }
-}
-
-//------------------------------------------------------------------------------
-function ustawZdarzenia() {
-    $("#samoch_lista_body tr").click(samochodClick);
 }
 
 //------------------------------------------------------------------------------

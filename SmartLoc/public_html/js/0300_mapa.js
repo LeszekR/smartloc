@@ -54,3 +54,39 @@ function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
 		averageCenter: true,
 	});
 }
+
+//------------------------------------------------------------------------------
+function ustawKolorMarkera(marker, kolor){
+	var opcje = {
+		width: mark_ik_szer,
+		height: mark_ik_wys,
+		primaryColor: kolor, cornercolor:kolor
+	};
+	
+	var ikona = MapIconMaker.createMarkerIcon(opcje);
+		
+	marker.setImage(getIcon(kolor).image);
+}
+
+//------------------------------------------------------------------------------
+function moznaPrzewinac(elem){
+	return $(elem).get(0).scrollHeight > $(elem).height();
+}
+
+//------------------------------------------------------------------------------
+function czyWidocznyNaEkranie(element, rodzic){	
+    var goraWidoku = $(rodzic).scrollTop();
+    var dolWidoku = goraWidoku + $(rodzic).height();
+
+    var goraElementu = $(element).offset().top;
+    var dolElementu = goraElementu + $(element).height();
+
+    return ((dolElementu <= dolWidoku) && (goraElementu >= goraWidoku));
+}
+
+//------------------------------------------------------------------------------
+function przewinDoElementu(element, rodzic){
+	if (!czyWidocznyNaEkranie(element, rodzic)){
+		$(element).get(0).scrollIntoView();
+	}
+}
