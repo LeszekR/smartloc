@@ -15,21 +15,64 @@ var mark_ik_szer = 20;
 var mark_ik_wys = 34;
 
 
-function daneZnacznika(domyslny, zaznaczony){
-	return {domyslny: domyslny, zaznaczony: zaznaczony};
+function daneZnacznika(oznaczenie, kolor){
+	return {oznaczenie: oznaczenie, kolor: kolor};
 }
 
-// Zamiast koloruy może być ścieżka, np "../graphics/samochody/samochod.png"
+function daneZnacznika(oznaczenie, kolor, gwiazdka=null){
+	return {oznaczenie: oznaczenie, kolor: kolor, gwiazdka: gwiazdka};
+}
+
+function zncz(domyslnyKlr, zaznKlr){
+	return {
+		domyslny: daneZnacznika("", domyslnyKlr),
+		zaznaczony: daneZnacznika("", zaznKlr),
+	};
+}
+
+function zncz2(domyslneOzn, domyslnyKlr, zaznOzn, zaznKlr){
+	return {
+		domyslny: daneZnacznika(domyslneOzn, domyslnyKlr),
+		zaznaczony: daneZnacznika(zaznOzn, zaznKlr),
+	};
+}
+
+function zncz3(domyslneOzn, domyslnyKlr, domyslnyGwzd, zaznOzn, zaznKlr, zaznGwzd){
+	return {
+		domyslny: daneZnacznika(domyslneOzn, domyslnyKlr, domyslnyGwzd),
+		zaznaczony: daneZnacznika(zaznOzn, zaznKlr, zaznGwzd),
+	};
+}
+
+// Zamiast danych znacznika (zncz(...)) może być ścieżka do obrazka, np {domyslny: "../graphics/samochody/samochod.png", zaznaczony: "../graphics/samochody/samochod_zaznaczony.png"}
+// Za malo opcji? Mogę dorobić więcej na podstawie https://developers.google.com/chart/image/docs/gallery/dynamic_icons#pins
 var opcjeZnacznikow = {
 	samochody: {
-		samochod: daneZnacznika("#FF0000", "#FFFF00"),
+		samochod: {
+			domyslny: zncz("#FF0000", "#FFFF00"),
+			nowaWiadomosc: zncz3("", "#FF0000", "#FF0000", "", "#FFFF00", "#FF0000"),
+		}
 	},
 	trasa: {
 		wiadomosc: {
-			kierowca: daneZnacznika("#0000FF", "#FF00FF"),
-			spedytor: daneZnacznika("#00AAFF", "#FFAAFF"),
+			kierowca: {
+				nadana: zncz("#0000FF", "#FF00FF"),
+				odebrana: zncz("#0000FF", "#FF00FF"),
+				przeczytana: zncz("#0000FF", "#FF00FF"),
+			},
+			spedytor: {
+				nadana: zncz2("N", "#00AAFF", "N", "#FFAAFF"),
+				odebrana: zncz2("O", "#00AAFF", "O", "#FFAAFF"),
+				przeczytana: zncz("#00AAFF", "#FFAAFF"),
+			},
 		},
-		zaladunek: daneZnacznika("#FF0000", "#FFFF00"),
-		rozladunek: daneZnacznika("#00FF00", "#00FFFF"),
+		zaladunek: {
+			domyslny: zncz2("!", "#FF0000", "!", "#FFFF00"),
+			odwiedzony: zncz("#FF0000", "#FFFF00"),
+		},
+		rozladunek: {
+			domyslny: zncz2("!", "#00FF00", "!", "#00FFFF"),
+			odwiedzony: zncz("#00FF00", "#00FFFF"),
+		},
 	}
 }

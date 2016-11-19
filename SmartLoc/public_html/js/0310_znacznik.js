@@ -25,9 +25,19 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 
 //------------------------------------------------------------------------------
 Znacznik.prototype.stworzIkone = function(dane){
-	if (dane.length == 6 || (dane.indexOf("#") == 0 && dane.length == 7)){ // Kolor
-		kolor = dane.replace("#", "");
-		return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=|" + kolor
+	if (dane instanceof Object){
+		var oznaczenie = dane.oznaczenie;
+		var kolor = dane.kolor.replace("#", "");
+		var gwiazdka = dane.gwiazdka;
+		
+		if (gwiazdka != null){
+			gwiazdka = gwiazdka.replace("#", "");
+		
+			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + oznaczenie + "|" + kolor + "|000000|" + gwiazdka
+		}
+		else {
+			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
+		}
 	}
 	
 	// Link
@@ -61,7 +71,7 @@ Znacznik.prototype.ustawElement = function(element){
 	google.maps.event.clearListeners(this.znacznik, "click");
 	for(i in this.sluchacze){
 		var sluchacz = this.sluchacze[i];
-		this.sluchajZdarzenia(sluchacz.zdarzenie, sluchacz.funkcja);
+		this.sluchajZdarzeniaPriv(sluchacz.zdarzenie, sluchacz.funkcja);
 	}
 }
 
@@ -104,6 +114,12 @@ Znacznik.prototype.ustawWidocznosc = function(widoczny){
 
 //------------------------------------------------------------------------------
 Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
+	this.sluchajZdarzeniaPriv(zdarzenie, funkcja);
+	this.sluchacze[this.sluchacze.length] = {zdarzenie: zdarzenie, funkcja: funkcja};
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja){
 	if (zdarzenie == "click"){
 		this.znacznik.setClickable(true);
 		
@@ -113,5 +129,4 @@ Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
 			$(this.powiazanyElement).click(funkcja);
 		}
 	}
-	this.sluchacze[this.sluchacze.length] = {zdarzenie: zdarzenie, funkcja: funkcja};
 }

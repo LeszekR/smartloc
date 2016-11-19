@@ -73,16 +73,12 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 		}
 			
 		var id = "W" + w;
-		var ikonaGlowna;
-		var ikonaZaznaczenie;
-		if (wiadomosc.do_kier == "1"){
-			ikonaGlowna = opcjeZnacznikow.trasa.wiadomosc.kierowca.domyslny;
-			ikonaZaznaczenie = opcjeZnacznikow.trasa.wiadomosc.kierowca.zaznaczony;
-		}
-		else {
-			ikonaGlowna = opcjeZnacznikow.trasa.wiadomosc.spedytor.domyslny;
-			ikonaZaznaczenie = opcjeZnacznikow.trasa.wiadomosc.spedytor.zaznaczony;
-		}
+		
+		var opcjeZnacznika = opcjeZnacznikow.trasa.wiadomosc[nadawcaWiadomosci(wiadomosc)][statusWiadomosci(wiadomosc)];
+		
+		var ikonaGlowna = opcjeZnacznika.domyslny;
+		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
+			
 		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, $($(".wiadomosc")[w]));
 		
 		znacznik.ustawDane({
@@ -105,16 +101,12 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 		var typ = (adres.zal_rozl == "zal" ? "zaladunek" : "rozladunek");
 			
 		var id = "A" + a;
-		var ikonaGlowna;
-		var ikonaZaznaczenie;
-		if (adres.zal_rozl == "zal"){
-			ikonaGlowna = opcjeZnacznikow.trasa.zaladunek.domyslny;
-			ikonaZaznaczenie = opcjeZnacznikow.trasa.zaladunek.zaznaczony;
-		}
-		else {
-			ikonaGlowna = opcjeZnacznikow.trasa.rozladunek.domyslny;
-			ikonaZaznaczenie = opcjeZnacznikow.trasa.rozladunek.zaznaczony;
-		}
+		
+		var opcjeZnacznika = opcjeZnacznikow.trasa[typAdresu(adres)][statusAdresu(adres)];
+		
+		var ikonaGlowna = opcjeZnacznika.domyslny;
+		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
+		
 		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, null);
 		
 		znacznik.ustawDane({
@@ -133,6 +125,32 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 	}
 	
 	menedzerZnacznikowTrasy.wycentrujWszystko();
+}
+
+//------------------------------------------------------------------------------
+function nadawcaWiadomosci(wiadomosc){
+	return (wiadomosc.do_kier == "1" ? "spedytor" : "kierowca");
+}
+
+//------------------------------------------------------------------------------
+function statusWiadomosci(wiadomosc){
+	if (wiadomosc.c_poz != ""){
+		return "przeczytana";
+	}
+	if (wiadomosc.c_poz != ""){
+		return "odebrana";
+	}
+	return "nadana";
+}
+
+//------------------------------------------------------------------------------
+function typAdresu(adres){
+	return (adres.zal_rozl == "zal" ? "zaladunek" : "rozladunek");
+}
+
+//------------------------------------------------------------------------------
+function statusAdresu(adres){
+	return (adres.t == "" ? "domyslny" : "odwiedzony");
 }
 
 //------------------------------------------------------------------------------
@@ -161,9 +179,28 @@ function narysujPrzebiegTrasy(pozycje, adresy, zlecenie){
 
 	widokTrasy.setMap(mapaTrasy);	
 	
+	var pozostaleAdresy = [];
+	for(i in adresy){
+		if (adresy[i].t == ""){
+			pozostaleAdresy[pozostaleAdresy.length] = adresy[i];
+		}
+	}
+	pozostaleAdresy.sort(sortujAdresy);
+	
+	var ostatniaZnanaPozycja = obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]);
+	
+	var punktyPosrednie = pozostaleAdresy.slice(0, pozostaleAdresy.length - 1)
+	for(i in punktyPosrednie){
+		punktyPosrednie[i] = {
+			location: obiektLatLng(punktyPosrednie[i]),
+			stopover: true,
+		};
+	}
+	
 	var dane = {
-		origin: obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]),
-		destination: obiektLatLng(adresy[adresy.length - 1]),
+		origin: ostatniaZnanaPozycja,
+		waypoints: punktyPosrednie,
+		destination: obiektLatLng(pozostaleAdresy[pozostaleAdresy.length - 1]),
 		travelMode: 'DRIVING'
 	};
 	
@@ -235,4 +272,9 @@ function sortujDataId(a, b){
 		return parseInt(a.t) - parseInt(b.t);
 	}
 	return parseInt(a.id) - parseInt(b.id);
+}
+
+//------------------------------------------------------------------------------
+function sortujAdresy(a, b){
+	return parseInt(a.kolejn) - parseInt(b.kolejn);
 }
