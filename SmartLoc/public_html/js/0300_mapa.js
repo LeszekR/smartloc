@@ -75,12 +75,12 @@ function moznaPrzewinac(elem){
 
 //------------------------------------------------------------------------------
 function czyWidocznyNaEkranie(element, rodzic){	
-    var goraWidoku = $(rodzic).scrollTop();
-    var dolWidoku = goraWidoku + $(rodzic).height();
+    var goraWidoku = 0;
+    var dolWidoku = $(rodzic).height();
 
     var goraElementu = $(element).offset().top;
     var dolElementu = goraElementu + $(element).height();
-
+	
     return ((dolElementu <= dolWidoku) && (goraElementu >= goraWidoku));
 }
 
