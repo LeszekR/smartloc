@@ -34,7 +34,7 @@ function pokazMapeSamochodow() {
 			var ikonaGlowna = opcjeZnacznika.domyslny;
 			var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
 			
-			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, $($("#samoch_lista_body tr")[i]));
+			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, null); // Element będzie dopisany później
 			
 			znacznik.ustawDane({
 				samochod: samochod,
@@ -46,15 +46,27 @@ function pokazMapeSamochodow() {
 		
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
-	else {
-		for (i in dane_sam){
-			var samochod = dane_sam[i];
-			var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-			znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
+	
+	menedzerZnacznikowAut.odznaczWszystko();
+	
+	for (i in dane_sam){
+		var samochod = dane_sam[i];
+		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
+		znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
+		
+		var widocznyTeraz = znacznik.czyWidoczny();
+		var widoczny = !znacznik.pobierzElement().hasClass("ukryj"); // pokazWiersz(dane_sam, i);
+		
+		if (widocznyTeraz != widoczny){
+			znacznik.ustawWidocznosc(widoczny);
+			if (widoczny){
+				menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+			}
+			else {
+				menedzerZnacznikowAut.usunZGrupy(znacznik);
+			}
 		}
 	}
-
-	
 	
 	$("#samoch_mapa").css('display', 'block');
 	$("#trasa_mapa").css('display', 'none');
