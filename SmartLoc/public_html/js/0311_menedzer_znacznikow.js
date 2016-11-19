@@ -48,9 +48,12 @@ MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
 		return false;
 	}
 	
+	var widocznyPrzed = znacznik.czyWidoczny();
+	
 	this.grupy[grupa].removeMarker(znacznik.pobierzZnacznik());
 	delete this.grupyZnacznikow[znacznik.pobierzId()];
-	znacznik.ustawWidocznosc(true);
+	
+	znacznik.ustawWidocznosc(widocznyPrzed);
 	
 	return true;
 }

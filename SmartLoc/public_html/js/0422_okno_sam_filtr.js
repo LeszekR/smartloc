@@ -260,8 +260,7 @@ function zamknijOknoIFiltruj() {
         else
             ukryjElement("wiersz_" + i);
     
-    // obsłużyć usunięcie z mapy znaczników dla ukrytych wierszy listy
-//    pokazMapeSamochodow();
+    pokazMapeSamochodow();
 }
 
 //------------------------------------------------------------------------------

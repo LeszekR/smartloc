@@ -20,6 +20,7 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	this.sluchacze = [];
 	
 	// Inicjalizacja danych
+	this.widoczny = true;
 	this.zaznaczony = false;
 }
 
@@ -110,6 +111,12 @@ Znacznik.prototype.ustawWidocznosc = function(widoczny){
 	else {
 		this.znacznik.setMap(null);
 	}
+	this.widoczny = widoczny;
+}
+
+//------------------------------------------------------------------------------
+Znacznik.prototype.czyWidoczny = function(){
+	return this.widoczny;
 }
 
 //------------------------------------------------------------------------------
