@@ -30,7 +30,7 @@ function pokazMapeSamochodow() {
 			
 			var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
 			
-			if (samochod.nowa_wiadom == "true"){
+			if (samochod.nowa_wiadom == "1"){
 				opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
 			}
 			else {
