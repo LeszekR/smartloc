@@ -96,12 +96,13 @@ function usunZaznaczenieSamochod(znacznik){
 
 //------------------------------------------------------------------------------
 function akcjeSamochodu(znacznik){
-	pokazAkcjeSamochodu([znacznik]);
+	tworzAkcjeSamochodu($(znacznik.pobierzElement()).get(0));
+    pokazElement("szyba_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------
 function pokazDymekSamochodu(znacznik){
-	var okno = tworzOknoDaneSamochodu(znacznik.pobierzDane().samochod);
+	var okno = tworzOknoDaneSamochodow([znacznik.pobierzDane().samochod]);
 
 	oknoDaneSamochodu = new google.maps.InfoWindow({
 		content: okno,
