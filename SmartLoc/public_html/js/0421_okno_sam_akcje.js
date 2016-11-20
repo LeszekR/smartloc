@@ -28,14 +28,14 @@ function dajNaglowek(evn) {
 function tworzAkcjeSamochodu(powiazanyWrsz) {
     var wezly = powiazanyWrsz.children;
     
-    var przewoznik = wezly["td_przewoznik"].innerHTML;
+    var przewoznik = wezly["przewoznik"].innerHTML;
     dajElemPoId("akc_sam_przewoznik").children[0].innerHTML = przewoznik;
 
-    var kierowca = wezly["td_kierowca"].innerHTML;
+    var kierowca = wezly["kierowca"].innerHTML;
     dajElemPoId("akc_sam_kierowca").children[0].innerHTML = kierowca;
     
     
-    var zestawTx = wezly["td_sam_nr_rej"].innerHTML;
+    var zestawTx = wezly["sam_nr_rej"].innerHTML;
 
     var sam_nr_rej, nacz_nr_rej, zestawTx;
     if (zestawTx.replace(" ", "") != "") {

@@ -295,7 +295,11 @@ function pokazDymekPunktuTrasy(znacznik){
 //------------------------------------------------------------------------------
 function ukryjDymekPunktuTrasy(znacznik){
 	anulujPokazanieDanych();
-	oknoDanePunktuTrasy.close();
+	
+	if (oknoDanePunktuTrasy != null){
+		oknoDanePunktuTrasy.close();
+		oknoDanePunktuTrasy = null;
+	}
 }
 
 //------------------------------------------------------------------------------
