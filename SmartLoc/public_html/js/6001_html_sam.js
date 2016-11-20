@@ -68,7 +68,7 @@ function tworzWiersz(i, teraz) {
 //------------------------------------------------------------------------------
 function wstawTekst(id, i, tekst) {
     var pole = "";
-    pole = pole + "<td id=\"td_" + id + "\">";
+    pole = pole + "<td id=\"" + id + "\">";
     pole = pole + tekst;
     pole = pole + "</td>\n";
     return pole;
@@ -78,7 +78,7 @@ function wstawTekst(id, i, tekst) {
 function wstawPoleKolor(id, i, tekst) {
     var pole = "";
     pole = pole + "<td  id=\"td_" + id + "\">";
-    pole = pole + "<div id=\"" + id + "_" + i + "\">";
+    pole = pole + "<div id=\"" + id + "\">";
     pole = pole + tekst;
     pole = pole + "</div></td>\n";
     return pole;
@@ -89,7 +89,7 @@ function wstawChkb(id, i) {
     var chk = "";
     chk = chk + "<td  id=\"td_" + id + "\">";
     chk = chk + "<div id=\"div_" + id + "\">";
-    chk = chk + "<input id=\"" + id + "_" + i + "\" type=\"checkbox\"></input>";
+    chk = chk + "<input id=\"" + id + "\" type=\"checkbox\"></input>";
     chk = chk + "</div></td>\n";
     return chk;
 }
@@ -97,12 +97,14 @@ function wstawChkb(id, i) {
 //------------------------------------------------------------------------------
 function ustawKolory(teraz) {
 
-    var czasOdpytania;
+    var wiersz, pole, czasOdpytania;
 
     for (var i = 0; i < dane_sam.length; i++) {
 
+        wiersz = dajElemPoId("wiersz_" + i);
+        
         // sygnalizacja, że dawno nie odpytano pozycji
-        pole = document.getElementById("ost_odpyt_" + i);
+        pole = dajDzieckoPoId(wiersz, "td_ost_odpyt", "ost_odpyt");
         czasOdpytania = parseInt(dane_sam[i]["ost_odpyt"]);
 
         if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
@@ -116,19 +118,17 @@ function ustawKolory(teraz) {
             pole.classList.remove("tloCzerwone");
         }
 
-
         // informacja o nie odczytanej wiadomości
-        pole = document.getElementById("nowa_wiadom_" + i);
+        pole = dajDzieckoPoId(wiersz, "td_nowa_wiadom", "nowa_wiadom");
 
-        if (dane_sam[i]["nowa_wiadom"] == 'true') {
+        if (dane_sam[i]["nowa_wiadom"] == "1")
             pole.classList.add("tloZielone");
-        } else {
+        else
             pole.classList.remove("tloZielone");
-        }
-
+        
 
         // ostrzeżenie przed możliwym spóźnieniem
-        pole = document.getElementById("czas_dojazdu_" + i);
+        pole = dajDzieckoPoId(wiersz, "td_czas_dojazdu", "czas_dojazdu");
         alarm = alarmSpoznienia(dane_sam[i], teraz);
 
         if (alarm == 2) {
@@ -142,9 +142,8 @@ function ustawKolory(teraz) {
             pole.classList.remove("tloCzerwone");
         }
 
-
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
-        pole = document.getElementById("tel_aktywny_" + i);
+        pole = dajDzieckoPoId(wiersz, "td_tel_aktywny", "tel_aktywny");
 
         if (dane_sam[i]["tel_aktywny"] == 'true') {
             pole.classList.add("tloZielone");

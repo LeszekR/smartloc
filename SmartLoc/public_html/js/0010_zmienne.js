@@ -1,3 +1,9 @@
+// zdjęcia
+//var adrZdjecMalych = "c:/Programy/004_00_SmartLoc/SmartLoc/public_html/dane/zdjecia/male/";
+var adrZdjecMalych = "../dane/zdjecia/male/";
+var adrZdjecDuzych = "../dane/zdjecia/duze/";
+
+
 // te kolumny są różne dla różnych użytkowników - spedytor, klient, przewoźnik
 var kolumnyListySamochodow = {
     czas_od_odpyt: 0,

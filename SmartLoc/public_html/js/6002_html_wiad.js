@@ -65,6 +65,10 @@ function dajPozycje(nr_pozycji) {
 //------------------------------------------------------------------------------
 function tworzListeWiadomosci(nr_zlecenia) {
 
+    // usunięcie poprzednich wiadoości
+    document.getElementById("wiadom_lista").innerHTML = "";
+
+
     // pobranie danych zlecenia
     dane_wiad = dajWiadomosci(nr_zlecenia);
     dane_poz = dajHistoriePozycji(nr_zlecenia);
@@ -115,17 +119,19 @@ function tworzListeWiadomosci(nr_zlecenia) {
     var w;
     var kierunek;
     var autor;
+    var zdjecie;
     var n_poz, o_poz, c_poz;
     var n_czas, o_czas, c_czas;
     var o_tlo, c_tlo;
     var czerwona = " tloCzerwone";
-    var html = '';
 
     for (var i = 0; i < dane_wiad.length; i++) {
         w = dane_wiad[i];
-
+        
+        // wiadomość do/od kierowcy, autor wiadomości
         kierunek = w.do_kier == 1 ? "wiadom_wych" : "wiadom_przych";
         autor = w.nadaw;
+        zdjecie = w.plik;
 
         // pobranie czasów nadania, odbioru, przeczytania wiadomości
         n_czas = dajTekstDatyPozycji(w.n_poz);
@@ -135,57 +141,79 @@ function tworzListeWiadomosci(nr_zlecenia) {
         o_tlo = (o_czas === "" ? "" : czerwona);
         c_tlo = (c_czas === "" ? "" : czerwona);
 
-        if (o_czas === "               ")
-            o_tlo = czerwona;
-        else
-            o_tlo = "";
+        if (o_czas === "               ") o_tlo = czerwona;
+        else o_tlo = "";
 
-        if (c_czas === "               ")
-            c_tlo = czerwona;
-        else
-            c_tlo = "";
+        if (c_czas === "               ") c_tlo = czerwona;
+        else c_tlo = "";
 
         // utworzenie pojedynczej wiadomości
-                    var przeczytana = nowyWezel("div", ["class", "wiadom_czasy" + c_tlo]);
-                        var przeczytana_tx = nowyWezel("h5", ["data-tx", "przeczytana"]);
-                        var przeczytana_czas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
-                        przeczytana_czas.innerHTML = c_czas;
-                    dodajWezly(przeczytana, przeczytana_tx, przeczytana_czas);
-
-                    var odebrana = nowyWezel("div", ["class", "wiadom_czasy" + o_tlo]);
-                        var odebrana_tx = nowyWezel("h5", ["data-tx", "odebrana"]);
-                        var odebrana_czas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
-                        odebrana_czas.innerHTML = o_czas;
-                    dodajWezly(odebrana, odebrana_tx, odebrana_czas);
-
-                    var nadana_tx = nowyWezel("h5", ["data-tx", "nadana"]);
-                    var nadana_czas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
-                    odebrana_czas.innerHTML = n_czas;
-
-                    var autor = nowyWezel("div", ["class", "wiadom_autor"]);
-                        var autor_tx = nowyWezel("h5", ["data-tx", "autor"]);
-                        var autor_autor = nowyWezel("h4", ["class", "wiad_autor_tx"]);
-                        autor_autor.innerHTML = autor;
-                    dodajWezly(autor, autor_tx, autor_autor);
         
-                var wiadom_info = nowyWezel("div", ["class", "wiadom_info"]);
-                dodajWezly(wiadom_info, przeczytana,
-                                            odebrana, 
-                                            nadana_czas,
-                                            nadana_tx,
-                                            autor);
-        
-                var wiadom_tresc = nowyWezel("div", ["class", "wiadom_tresc"]);
-                wiadom_tresc.innerHTML = w.tresc;
+                    // czasy i autor wiadomości - wchodzą przez float:right dlatego odwrotna kolejność
+                    var divPrzeczytana = nowyWezel("div", ["class", "wiadom_czasy" + c_tlo]);
+                        var hPrzeczytanaTx = nowyWezel("h5", ["data-tx", "przeczytana"]);
+                        var hPrzeczytanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+                        hPrzeczytanaCzas.innerHTML = c_czas;
+                    dodajWezly(divPrzeczytana, hPrzeczytanaTx, hPrzeczytanaCzas);
 
+                    var divOdebrana = nowyWezel("div", ["class", "wiadom_czasy" + o_tlo]);
+                        var hOdebranaTx = nowyWezel("h5", ["data-tx", "odebrana"]);
+                        var hOdebranaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+                        hOdebranaCzas.innerHTML = o_czas;
+                    dodajWezly(divOdebrana, hOdebranaTx, hOdebranaCzas);
+
+                    var divNadana = nowyWezel("div", ["class", "wiadom_czasy"]);
+                        var hNadanaTx = nowyWezel("h5", ["data-tx", "nadana"]);
+                        var hNadanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+                        hNadanaCzas.innerHTML = n_czas;
+                    dodajWezly(divNadana, hNadanaTx, hNadanaCzas);
+
+                    var divAutor = nowyWezel("div", ["class", "wiadom_autor"]);
+                        var hAutorTx = nowyWezel("h5", ["data-tx", "autor"]);
+                        var hAutorAutor = nowyWezel("h4", ["class", "wiad_autor_tx"]);
+                        hAutorAutor.innerHTML = autor;
+                    dodajWezly(divAutor, hAutorTx, hAutorAutor);
+        
+                var divWiadomInfo = nowyWezel("div", ["class", "wiadom_info"]);
+                dodajWezly(divWiadomInfo,   divPrzeczytana,
+                                            divOdebrana, 
+                                            divNadana,
+                                            divAutor);
+                
+
+                    // tekst i zdjęcie wiadomości
+                var divWiadomTrescZdjecie = nowyWezel("div", ["class","wiadom_tresc_zdjecie"]);
+
+                    if (zdjecie != "") {
+                        var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
+                        var imgWiadomZdjecie = nowyWezel("img", ["class","wiadom_zdjecie"],
+                                                                ["src", adrZdjecMalych + zdjecie],
+                                                                ["alt", "zdjęcie:" + zdjecie]);
+                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, imgWiadomZdjecie);
+                        
+                    } else {
+                        var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc"],["class", "wiadom_szeroka"]);
+                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
+                    }
+                    divWiadomTresc.innerHTML = w.tresc;
+
+
+
+
+            // wstawienie treści ze zdjęciem  +  czasów z autorem
             var wiad = nowyWezel("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
-            dodajWezly(wiad, wiadom_tresc, wiadom_info);
-            
+            dodajWezly(wiad, divWiadomTrescZdjecie, divWiadomInfo);
+
+        
+        // wstawienie gotowej wiadomości do ramki elementu listy wiadomości
         var wiadomosc = nowyWezel("div", ["class", "wiadomosc"]);
         wiadomosc.appendChild(wiad);
 
         document.getElementById("wiadom_lista").appendChild(wiadomosc);
     }
+
+//    // ustawienie wielkości zdjęć
+//    ustawWymiaryZdjec();
 
     // wstawienie opisów
     wstawOpisyElementu(wiadom_lista);
@@ -199,4 +227,16 @@ function dajTekstDatyPozycji(id_pozycji) {
         return dajTekstDaty(dajPozycje(id_pozycji).t);
 }
 
-
+////------------------------------------------------------------------------------
+//function ustawWymiaryZdjec() {
+//    var zdjecia = document.getElementsByClassName('wiadom_zdjecie');
+//    var zdj;
+//    var obrazek;
+//    
+//    for (var i = 0; i < zdjecia.length; i++) {
+//        zdj = zdjecia[i];
+//        obrazek = zdj.src;
+//        zdj.setAttribute("width", zdj.naturalWidth);
+//        zdj.setAttribute("height", zdj.naturalHeight);
+//    }
+//}

@@ -35,6 +35,33 @@ function dajElemPoId(id) {
     return document.getElementById(id);
 }
 
+//------------------------------------------------------------------------------
+// aby szukać rekurncyjnie w głębych wartwach DOM tego elementu podaj jako argumenty
+// wszystkie pośrednie dzieci łączące z szukanym elementem
+function dajDzieckoPoId(parentElem, id) {
+    var chldr = parentElem.children;
+    var n = arguments.length;
+
+    var test = [1, 3, 5, 8];
+    test = test.splice(2, test.length);
+
+    for (var i in chldr)
+        // jeżeli dziecko jest bezpośrednim potomkiem parenta
+        if (chldr[i].id == id) {
+
+            // wejście w głąb drzewa i szukanie dalej, jeżeli podano dalsze argumenty
+            if (n > 2) {
+                var dz = chldr[i];
+                var arg = [...arguments];
+                arg = arg.splice(2, n);
+                return dajDzieckoPoId(chldr[i], [...arguments].splice(2, n));
+            } 
+            else
+                return chldr[i];
+        }
+    return null;
+}
+
 //==============================================================================
 function pokazElement(nazwa) {
     var elem = document.getElementById(nazwa);
@@ -133,7 +160,7 @@ function nowyWezel(typ) {
 
 //------------------------------------------------------------------------------
 function dodajWezly(wezelParent) {
-    for (var i = 1; i < arguments.length; i++) 
+    for (var i = 1; i < arguments.length; i++)
         wezelParent.appendChild(arguments[i])
 }
 
