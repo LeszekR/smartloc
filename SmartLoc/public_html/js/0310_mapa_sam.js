@@ -96,7 +96,7 @@ function usunZaznaczenieSamochod(znacznik){
 
 //------------------------------------------------------------------------------
 function akcjeSamochodu(znacznik){
-	pokazAkcjeSamochodu(znacznik);
+	pokazAkcjeSamochodu([znacznik]);
 }
 
 //------------------------------------------------------------------------------
@@ -113,7 +113,11 @@ function pokazDymekSamochodu(znacznik){
 //------------------------------------------------------------------------------
 function ukryjDymekSamochodu(znacznik){
 	anulujPokazanieDanych();
-	oknoDaneSamochodu.close();
+	
+	if (oknoDaneSamochodu != null){
+		oknoDaneSamochodu.close();
+		oknoDaneSamochodu = null;
+	}
 }
 
 //------------------------------------------------------------------------------
