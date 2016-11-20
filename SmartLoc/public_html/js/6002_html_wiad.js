@@ -111,7 +111,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
     document.getElementById("rozl_miasto").innerHTML = rozlad;
 
 
-    // utworzenie html zawierającego listę wiadomości
+    // utworzenie elementów DOM dla wszystkich wiadomości
     var w;
     var kierunek;
     var autor;
@@ -134,59 +134,61 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
         o_tlo = (o_czas === "" ? "" : czerwona);
         c_tlo = (c_czas === "" ? "" : czerwona);
-        
-        if (o_czas === "               " ) 
+
+        if (o_czas === "               ")
             o_tlo = czerwona;
         else
             o_tlo = "";
 
-        if (c_czas === "               " ) 
+        if (c_czas === "               ")
             c_tlo = czerwona;
         else
             c_tlo = "";
 
-        // utworzenie html
-        html = html + '<div class=\"wiadomosc\">\n';
-        html = html + '<div id=\"wiad_' + w.id_wiad + '\" class=\"' + kierunek + '\">\n';
+        // utworzenie pojedynczej wiadomości
+                    var przeczytana = nowyWezel("div", ["class", "wiadom_czasy" + c_tlo]);
+                        var przeczytana_tx = nowyWezel("h5", ["data-tx", "przeczytana"]);
+                        var przeczytana_czas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+                        przeczytana_czas.innerHTML = c_czas;
+                    dodajWezly(przeczytana, przeczytana_tx, przeczytana_czas);
 
-        html = html + '<div class=\"wiadom_tresc\">\n';
-        html = html + w.tresc + '\n';
-        html = html + '</div>\n';
+                    var odebrana = nowyWezel("div", ["class", "wiadom_czasy" + o_tlo]);
+                        var odebrana_tx = nowyWezel("h5", ["data-tx", "odebrana"]);
+                        var odebrana_czas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+                        odebrana_czas.innerHTML = o_czas;
+                    dodajWezly(odebrana, odebrana_tx, odebrana_czas);
 
-        html = html + '<div class=\"wiadom_info\">\n';
+                    var nadana_tx = nowyWezel("h5", ["data-tx", "nadana"]);
+                    var nadana_czas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+                    odebrana_czas.innerHTML = n_czas;
 
-        html = html + '<div class=\"wiadom_czasy' + c_tlo + '\">\n';
-        html = html + '<h5 data-tx=\"przeczytana\"></h5>\n';
-        html = html + '<h4 class=\"wiad_czas_tx\">' + c_czas + '</h4>\n';
-        html = html + '</div>\n';
+                    var autor = nowyWezel("div", ["class", "wiadom_autor"]);
+                        var autor_tx = nowyWezel("h5", ["data-tx", "autor"]);
+                        var autor_autor = nowyWezel("h4", ["class", "wiad_autor_tx"]);
+                        autor_autor.innerHTML = autor;
+                    dodajWezly(autor, autor_tx, autor_autor);
+        
+                var wiadom_info = nowyWezel("div", ["class", "wiadom_info"]);
+                dodajWezly(wiadom_info, przeczytana,
+                                            odebrana, 
+                                            nadana_czas,
+                                            nadana_tx,
+                                            autor);
+        
+                var wiadom_tresc = nowyWezel("div", ["class", "wiadom_tresc"]);
+                wiadom_tresc.innerHTML = w.tresc;
 
-        html = html + '<div class=\"wiadom_czasy' + o_tlo + '\">\n';
-        html = html + '<h5 data-tx=\"odebrana\"></h5>\n';
-        html = html + '<h4 class="\wiad_czas_tx\">' + o_czas + '</h4>\n';
-        html = html + '</div>\n';
+            var wiad = nowyWezel("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
+            dodajWezly(wiad, wiadom_tresc, wiadom_info);
+            
+        var wiadomosc = nowyWezel("div", ["class", "wiadomosc"]);
+        wiadomosc.appendChild(wiad);
 
-        html = html + '<div class=\"wiadom_czasy\">\n';
-        html = html + '<h5 data-tx=\"nadana\"></h5>\n';
-        html = html + '<h4 class="wiad_czas_tx">' + n_czas + '</h4>\n';
-        html = html + '</div>\n';
-
-        html = html + '<div class=\"wiadom_autor\">\n';
-        html = html + '<h5 data-tx=\"autor\"></h5>\n';
-        html = html + '<h4 class="wiad_autor_tx">' + autor + '</h4>\n';
-        html = html + '</div>\n';
-
-        html = html + '</div>\n';
-        html = html + '</div>\n';
-        html = html + '</div>\n';
+        document.getElementById("wiadom_lista").appendChild(wiadomosc);
     }
 
-    var wiad_lista = document.getElementById("wiadom_lista");
-    wiad_lista.innerHTML = html;
-    wstawOpisyElementu(wiad_lista);
-
-//    var n = document.createNode("h5");
-//    n.addChild.document.createTextxNode ....
-// wszystko ustawić we właściwościch tego węzła
+    // wstawienie opisów
+    wstawOpisyElementu(wiadom_lista);
 }
 
 //------------------------------------------------------------------------------

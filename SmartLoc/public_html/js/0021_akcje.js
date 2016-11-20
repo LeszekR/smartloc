@@ -121,4 +121,19 @@ function dajTekstDaty(data) {
     }
 }
 
+//==============================================================================
+function nowyWezel(typ) {
+    var w = document.createElement(typ);
+
+    for (var i = 1; i < arguments.length; i++)
+        w.setAttribute(arguments[i][0], arguments[i][1]);
+
+    return w;
+}
+
+//------------------------------------------------------------------------------
+function dodajWezly(wezelParent) {
+    for (var i = 1; i < arguments.length; i++) 
+        wezelParent.appendChild(arguments[i])
+}
 
