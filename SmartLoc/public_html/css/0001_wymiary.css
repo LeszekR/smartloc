@@ -40,18 +40,18 @@ body,
 }
 [id*="_wybierz"]        {width: 3%;}
 [id*="_ost_odpyt"]      {width: 5%;}
-[id*="_nr_zlec_naszego"]{width: 10%;}
-[id*="_klient"]         {width: 11%;}
-[id*="_nr_zlec_klienta"]{width: 16%;}
-[id*="_przewoznik"]     {width: 11%;}
-[id*="_kierowca"]       {width: 15%;}
-[id*="_sam"]            {width: 10%;}
-[id*="_status"]         {width: 1.5%;}
-[id*="_czas_dojazdu"]   {width: 6%;}
-[id*="_spedytorzy"]     {width: 3.5%;}
+[id*="nr_zlec_naszego"]{width: 10%;}
+[id*="klient"]         {width: 11%;}
+[id*="nr_zlec_klienta"]{width: 16%;}
+[id*="przewoznik"]     {width: 11%;}
+[id*="kierowca"]       {width: 15%;}
+[id*="sam"]            {width: 10%;}
+[id*="status"]         {width: 1.5%;}
+[id*="czas_dojazdu"]   {width: 6%;}
+[id*="spedytorzy"]     {width: 3.5%;}
 [id*="_nowa_wiadom"]    {width: 3%;}
 [id*="_tel_aktywny"]    {width: 3%;}
-#nag_ostatni            {width: 3%;}
+#nag_ostatni            {width: 20px;}
 /*-------------------------------*/
 #samochody {
     height: 94%;
@@ -75,6 +75,7 @@ body,
 }
 #samoch_lista_body  td {
     min-height: 1.8rem;
+    height: 1.8rem;
 }
 td div {
     width: 80%;
@@ -143,15 +144,33 @@ h3 {
     height: 100%;
     padding: 0.2rem;
 }
+.wiadom_tresc_zdjecie, 
 .wiadom_tresc {
+    min-height: 1.2rem;
     max-height: 3.5rem;
 }
 .wiadom_info {
     height: 1rem;
 }
-.wiadom_tresc, .wiadom_info 
-{
+.wiadom_tresc_zdjecie, .wiadom_info {
     width: 99%;
+}
+.wiadom_tresc {
+    float: left;
+    /*border: 1px solid green;*/
+}
+.wiadom_szeroka {
+    width: 99%;
+}
+.wiadom_waska {
+    width: 87%;
+}
+.wiadom_zdjecie {
+    width: 13%;
+    height: 3.3rem;
+    padding-bottom: 0.2rem;
+    float: left;
+    /*border: 1px solid red;*/
 }
 .wiadom_czasy, .wiadom_autor {
     max-height: 100%;
