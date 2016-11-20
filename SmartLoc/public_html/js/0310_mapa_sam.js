@@ -2,6 +2,8 @@
 var mapaSamochodow;
 var menedzerZnacznikowAut;
 
+var oknoDaneSamochodu;
+
 function pokazMapeSamochodow() {	
 	if (mapaSamochodow == undefined){
 		mapaSamochodow = utworzMape($("#samoch_mapa"));
@@ -11,6 +13,10 @@ function pokazMapeSamochodow() {
 		
 		menedzerZnacznikowAut.naZaznaczenie(ustawZaznaczenieSamochod);
 		menedzerZnacznikowAut.naOdznaczenie(usunZaznaczenieSamochod);
+		
+		menedzerZnacznikowAut.sluchajZdarzenia("rightclick", akcjeSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("mouseover", pokazDymekSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("mouseout", ukryjDymekSamochodu, "marker");
 		
 		for (i in dane_sam){
 			var samochod = dane_sam[i];
@@ -43,8 +49,6 @@ function pokazMapeSamochodow() {
 			menedzerZnacznikowAut.dodaj(znacznik);
 			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 		}
-		
-		menedzerZnacznikowAut.wycentrujWszystko();
 	}
 	
 	menedzerZnacznikowAut.odznaczWszystko();
@@ -70,6 +74,8 @@ function pokazMapeSamochodow() {
 	
 	$("#samoch_mapa").css('display', 'block');
 	$("#trasa_mapa").css('display', 'none');
+	
+	menedzerZnacznikowAut.wycentrujWszystko(true);
 }
 
 //------------------------------------------------------------------------------
@@ -86,6 +92,28 @@ function usunZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).removeClass("wybrany");
 	
 	menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+}
+
+//------------------------------------------------------------------------------
+function akcjeSamochodu(znacznik){
+	pokazAkcjeSamochodu(znacznik);
+}
+
+//------------------------------------------------------------------------------
+function pokazDymekSamochodu(znacznik){
+	var okno = tworzOknoDaneSamochodu(znacznik.pobierzDane().samochod);
+
+	oknoDaneSamochodu = new google.maps.InfoWindow({
+		content: okno,
+	});
+
+	pokazDaneZOpoznieniem(mapaSamochodow, znacznik.pobierzZnacznik(), oknoDaneSamochodu, czas_opozn_dymkow_mapy_sam);
+}
+
+//------------------------------------------------------------------------------
+function ukryjDymekSamochodu(znacznik){
+	anulujPokazanieDanych();
+	oknoDaneSamochodu.close();
 }
 
 //------------------------------------------------------------------------------

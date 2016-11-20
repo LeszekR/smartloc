@@ -5,6 +5,8 @@ var directionsService;
 var widokTrasy = null;
 var widokPozostalejTrasy = null;
 
+var oknoDaneWiadomosci;
+
 function pokazMapeTrasy(zlecenie) {
 	$("#samoch_mapa").css('display', 'none');
 	$("#trasa_mapa").css('display', 'block');
@@ -19,6 +21,9 @@ function pokazMapeTrasy(zlecenie) {
 		
 		menedzerZnacznikowTrasy.naZaznaczenie(ustawZaznaczenieTrasa);
 		menedzerZnacznikowTrasy.naOdznaczenie(usunZaznaczenieTrasa);
+		
+		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseover", pokazDymekWiadomosci, "marker");
+		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekWiadomosci, "marker");
 		
 		directionsService = new google.maps.DirectionsService();
 	}
@@ -264,6 +269,31 @@ function wylaczZaznaczenie(e){
 	if ($(e.target).is("#wiadom_lista")){
 		menedzerZnacznikowTrasy.odznaczWszystko();
 	}
+}
+
+//------------------------------------------------------------------------------
+function pokazDymekWiadomosci(znacznik){
+	if (znacznik.pobierzDane().typ != "wiadomosc"){
+		return;
+	}
+	
+	var okno = tworzOknoDaneWiadomosci(znacznik.pobierzDane().wiadomosc);
+
+	oknoDaneWiadomosci = new google.maps.InfoWindow({
+		content: okno
+	});
+		
+	pokazDaneZOpoznieniem(mapaTrasy, znacznik.pobierzZnacznik(), oknoDaneWiadomosci, czas_opozn_dymkow_mapy_sam);
+}
+
+//------------------------------------------------------------------------------
+function ukryjDymekWiadomosci(znacznik){
+	if (znacznik.pobierzDane().typ != "wiadomosc"){
+		return;
+	}
+	
+	anulujPokazanieDanych();
+	oknoDaneWiadomosci.close();
 }
 
 //------------------------------------------------------------------------------

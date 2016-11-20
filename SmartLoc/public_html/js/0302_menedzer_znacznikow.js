@@ -10,19 +10,37 @@ function MenedzerZnacznikow(mapa){
 	
 	this.sluchajacyZaznaczenia = [];
 	this.sluchajacyOdznaczenia = [];
+	
+	// {zdarzenie: "", rodzaj: "", funkcja: "", funkcjaPriv: ""}
+	// funkcjaPriv ma za zadanie wywołać funkcję
+	this.sluchacze = [];
+
+	this.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
+		menedzerZnacznikow.zaznaczWybrane([znacznik]);
+	}, "oba");
 }
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 	this.znaczniki[this.znaczniki.length] = znacznik;
+	
+	for(i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
 		
-	(function(menedzerZnacznikow){
+		var zdarzenie = sluchacz.zdarzenie;
+		var funkcjaPriv = sluchacz.funkcjaPriv;
+		var rodzaj = sluchacz.rodzaj;
+		
+		znacznik.sluchajZdarzenia(zdarzenie, funkcjaPriv, rodzaj);
+	}
+
+	/*(function(menedzerZnacznikow){
 		znacznik.sluchajZdarzenia("click", function(){
 			var element = this;
 			var znacznik = menedzerZnacznikow.pobierzZnacznik(element);
 			menedzerZnacznikow.zaznaczWybrane([znacznik]);
 		});
-	})(this);
+	})(this);*/
 }
 
 //------------------------------------------------------------------------------
@@ -160,7 +178,7 @@ MenedzerZnacznikow.prototype.odznaczWszystko = function(wybrane){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.naZaznaczenie = function(funkcja){
+MenedzerZnacznikow.prototype.naZaznaczenie = function(funkcja){	
 	this.sluchajacyZaznaczenia[this.sluchajacyZaznaczenia.length] = funkcja;
 }
 
@@ -172,7 +190,7 @@ MenedzerZnacznikow.prototype.powiadomZaznaczenie = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.naOdznaczenie = function(funkcja){
+MenedzerZnacznikow.prototype.naOdznaczenie = function(funkcja){	
 	this.sluchajacyOdznaczenia[this.sluchajacyOdznaczenia.length] = funkcja;
 }
 
@@ -184,11 +202,40 @@ MenedzerZnacznikow.prototype.powiadomOdznaczenie = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.wycentrujWszystko = function(){
+/*
+rodzaj - oba, marker, element
+funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
+*/
+MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
+	(function(menedzerZnacznikow, funkcja){		
+		funkcjaPriv = function(){
+			var element = this;
+			var znacznik = menedzerZnacznikow.pobierzZnacznik(element);
+			funkcja(znacznik, menedzerZnacznikow);
+		};
+		
+		menedzerZnacznikow.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj, funkcjaPriv);
+	})(this, funkcja);
+}
+
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj, funkcjaPriv){
+	this.sluchacze[this.sluchacze.length] = {
+		zdarzenie: zdarzenie,
+		funkcja: funkcja,
+		funkcjaPriv: funkcjaPriv,
+		rodzaj: rodzaj,
+	};
+}
+
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
 	var graniceMapy = new google.maps.LatLngBounds();
 	
 	for(i in this.znaczniki){
-		graniceMapy.extend(this.znaczniki[i].pobierzPozycje());
+		if (!tylkoWybrane || this.znaczniki[i].czyWidoczny()){
+			graniceMapy.extend(this.znaczniki[i].pobierzPozycje());
+		}
 	}
 	
 	this.mapa.fitBounds(graniceMapy);

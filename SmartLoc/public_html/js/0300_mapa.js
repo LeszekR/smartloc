@@ -90,3 +90,20 @@ function przewinDoElementu(element, rodzic){
 		$(element).get(0).scrollIntoView();
 	}
 }
+	
+//==============================================================================
+
+var licznikPokazaniaDanych;
+
+//------------------------------------------------------------------------------
+function pokazDaneZOpoznieniem(mapa, znacznik, okno, opoznienie){
+	clearTimeout(licznikPokazaniaDanych);
+	licznikPokazaniaDanych = setTimeout(function(){
+		okno.open(mapa, znacznik);
+	}, opoznienie);
+}
+
+//------------------------------------------------------------------------------
+function anulujPokazanieDanych(){
+	clearTimeout(licznikPokazaniaDanych);
+}

@@ -28,6 +28,9 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 Znacznik.prototype.stworzIkone = function(dane){
 	if (dane instanceof Object){
 		var oznaczenie = dane.oznaczenie;
+		if (oznaczenie == null){
+			oznaczenie = "";
+		}
 		var kolor = dane.kolor.replace("#", "");
 		var gwiazdka = dane.gwiazdka;
 		
@@ -69,10 +72,14 @@ Znacznik.prototype.pobierzPozycje = function(){
 Znacznik.prototype.ustawElement = function(element){
 	this.powiazanyElement = element;
 	
-	google.maps.event.clearListeners(this.znacznik, "click");
 	for(i in this.sluchacze){
 		var sluchacz = this.sluchacze[i];
-		this.sluchajZdarzeniaPriv(sluchacz.zdarzenie, sluchacz.funkcja);
+		google.maps.event.clearListeners(this.znacznik, sluchacz.rodzaj);
+	}
+	
+	for(i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		this.sluchajZdarzeniaPriv(sluchacz.zdarzenie, sluchacz.funkcja, sluchacz.rodzaj);
 	}
 }
 
@@ -120,20 +127,37 @@ Znacznik.prototype.czyWidoczny = function(){
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
-	this.sluchajZdarzeniaPriv(zdarzenie, funkcja);
-	this.sluchacze[this.sluchacze.length] = {zdarzenie: zdarzenie, funkcja: funkcja};
+/*
+rodzaj - oba, marker, element
+*/
+Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
+	this.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj);
+	
+	this.sluchacze[this.sluchacze.length] = {
+		zdarzenie: zdarzenie,
+		funkcja: funkcja,
+		rodzaj: rodzaj,
+	};
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja){
-	if (zdarzenie == "click"){
+Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj="oba"){
+	var zdarzenieMarker = zdarzenie;
+	var zdarzenieElement = zdarzenie;
+	
+	if (zdarzenieElement == "rightclick"){
+		zdarzenieElement = "contextmenu"
+	}
+	
+	if (rodzaj == "oba" || rodzaj == "marker"){
 		this.znacznik.setClickable(true);
 		
-		this.znacznik.addListener("click", funkcja);
-		
+		this.znacznik.addListener(zdarzenie, funkcja);
+	}
+	
+	if (rodzaj == "oba" || rodzaj == "element"){
 		if (this.powiazanyElement != null){
-			$(this.powiazanyElement).click(funkcja);
+			$(this.powiazanyElement).on(zdarzenie, funkcja);
 		}
 	}
 }
