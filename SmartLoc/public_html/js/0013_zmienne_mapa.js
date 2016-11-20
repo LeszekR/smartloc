@@ -13,6 +13,7 @@ var klikSamAnimacjaCzas = 750;
 
 var czas_opozn_dymkow_mapy_sam = 300;
 var czas_opozn_dymkow_mapy_wiad = 500;
+var czas_opozn_dymkow_mapy_adres = 500;
 
 var domylsnaSzerokoscZnacznika = 20;
 var domylsnaWysokoscZnacznika = 34;

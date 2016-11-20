@@ -5,7 +5,7 @@ var directionsService;
 var widokTrasy = null;
 var widokPozostalejTrasy = null;
 
-var oknoDaneWiadomosci;
+var oknoDanePunktuTrasy;
 
 function pokazMapeTrasy(zlecenie) {
 	$("#samoch_mapa").css('display', 'none');
@@ -22,8 +22,8 @@ function pokazMapeTrasy(zlecenie) {
 		menedzerZnacznikowTrasy.naZaznaczenie(ustawZaznaczenieTrasa);
 		menedzerZnacznikowTrasy.naOdznaczenie(usunZaznaczenieTrasa);
 		
-		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseover", pokazDymekWiadomosci, "marker");
-		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekWiadomosci, "marker");
+		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseover", pokazDymekPunktuTrasy, "marker");
+		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekPunktuTrasy, "marker");
 		
 		directionsService = new google.maps.DirectionsService();
 	}
@@ -272,28 +272,30 @@ function wylaczZaznaczenie(e){
 }
 
 //------------------------------------------------------------------------------
-function pokazDymekWiadomosci(znacznik){
-	if (znacznik.pobierzDane().typ != "wiadomosc"){
-		return;
-	}
-	
-	var okno = tworzOknoDaneWiadomosci(znacznik.pobierzDane().wiadomosc);
+function pokazDymekPunktuTrasy(znacznik){	
+	var okno;
+	var opoznienie;
 
-	oknoDaneWiadomosci = new google.maps.InfoWindow({
+	if (znacznik.pobierzDane().typ == "wiadomosc"){
+		okno = tworzOknoDaneWiadomosci(znacznik.pobierzDane().wiadomosc);
+		opoznienie = czas_opozn_dymkow_mapy_wiad;
+	}
+	else {
+		okno = tworzOknoDaneAdresu(znacznik.pobierzDane().adres);
+		opoznienie = czas_opozn_dymkow_mapy_adres;
+	}
+
+	oknoDanePunktuTrasy = new google.maps.InfoWindow({
 		content: okno
 	});
 		
-	pokazDaneZOpoznieniem(mapaTrasy, znacznik.pobierzZnacznik(), oknoDaneWiadomosci, czas_opozn_dymkow_mapy_sam);
+	pokazDaneZOpoznieniem(mapaTrasy, znacznik.pobierzZnacznik(), oknoDanePunktuTrasy, opoznienie);
 }
 
 //------------------------------------------------------------------------------
-function ukryjDymekWiadomosci(znacznik){
-	if (znacznik.pobierzDane().typ != "wiadomosc"){
-		return;
-	}
-	
+function ukryjDymekPunktuTrasy(znacznik){
 	anulujPokazanieDanych();
-	oknoDaneWiadomosci.close();
+	oknoDanePunktuTrasy.close();
 }
 
 //------------------------------------------------------------------------------
