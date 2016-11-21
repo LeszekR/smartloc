@@ -54,39 +54,9 @@ function pokazMapeSamochodow() {
 		
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
-	
-	menedzerZnacznikowAut.odznaczWszystko();
-	
-	for (i in dane_sam){
-		var znacznik = dane_sam[i]["wiersz"]["znacznik"];
-                pokazUkryjZnacznik(znacznik, !znacznik["wiersz"].classList.contains("ukryj"));
-                		
-//		var samochod = dane_sam[i];
-//		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-//		znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
-//                
-//              var widocznyTeraz = znacznik.czyWidoczny();
-//
-//		var widoczny = !znacznik.pobierzElement().hasClass("ukryj"); // pokazWiersz(dane_sam, i);
-//		
-//		if (widocznyTeraz != widoczny){
-//			znacznik.ustawWidocznosc(widoczny);
-//			if (widoczny){
-//				menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-//			}
-//			else {
-//				menedzerZnacznikowAut.usunZGrupy(znacznik);
-//			}
-//		}
-	}
-	
-//	$("#samoch_mapa").css('display', 'block');
-//	$("#trasa_mapa").css('display', 'none');
-        
-        pokazElement("samoch_mapa");
-        ukryjElement("trasa_mapa");
-	
-	menedzerZnacznikowAut.wycentrujWszystko(true);
+
+	pokazElement("samoch_mapa");
+	ukryjElement("trasa_mapa");
 }
 
 //------------------------------------------------------------------------------
