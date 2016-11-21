@@ -8,9 +8,12 @@ var widokPozostalejTrasy = null;
 var oknoDanePunktuTrasy;
 
 function pokazMapeTrasy(zlecenie) {
-	$("#samoch_mapa").css('display', 'none');
-	$("#trasa_mapa").css('display', 'block');
-	
+//	$("#samoch_mapa").css('display', 'none');
+//	$("#trasa_mapa").css('display', 'block');
+
+        pokazElement("trasa_mapa");
+        ukryjElement("samoch_mapa");
+
 	if (mapaTrasy == undefined){
 		mapaTrasy = utworzMape($("#trasa_mapa"));
 		menedzerZnacznikowTrasy = new MenedzerZnacznikow(mapaTrasy);

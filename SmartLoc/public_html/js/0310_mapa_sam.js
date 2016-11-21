@@ -87,8 +87,11 @@ function pokazMapeSamochodow() {
 //		}
 	}
 	
-	$("#samoch_mapa").css('display', 'block');
-	$("#trasa_mapa").css('display', 'none');
+//	$("#samoch_mapa").css('display', 'block');
+//	$("#trasa_mapa").css('display', 'none');
+        
+        pokazElement("samoch_mapa");
+        ukryjElement("trasa_mapa");
 	
 	menedzerZnacznikowAut.wycentrujWszystko(true);
 }

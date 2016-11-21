@@ -99,20 +99,6 @@ function zamknijOknoIFiltruj() {
         }
     }
 }
-//
-////------------------------------------------------------------------------------
-//function pokazUkryjZnacznik(znacznik, widoczny) {
-//
-//    if (znacznik.czyWidoczny() != widoczny) {
-//
-//        znacznik.ustawWidocznosc(widoczny);
-//        if (widoczny) {
-//            menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-//        } else {
-//            menedzerZnacznikowAut.usunZGrupy(znacznik);
-//        }
-//    }
-//}
 
 //------------------------------------------------------------------------------
 function odkryjFiltryAllSamoch() {

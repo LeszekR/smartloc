@@ -5,3 +5,33 @@ function pokazSamochody(id) {
 }
 
 //------------------------------------------------------------------------------
+function dajWiadomosc(e) {
+    var wiad = e.target;
+    while (!wiad.classList.contains("wiadom_wych") && !wiad.classList.contains("wiadom_przych"))
+        wiad = wiad.parentNode;
+    return wiad;
+}
+
+//------------------------------------------------------------------------------
+function dajWrszDaneWiad(e) {
+    return dajWiadomosc(e).wiersz_dane_wiad;
+}
+
+//------------------------------------------------------------------------------
+function klikZdjecieWiad(e) {
+    pokazZdjecie(dajWiadomosc(e));
+}
+
+//------------------------------------------------------------------------------
+function pokazZdjecie(powiazanaWiadomosc) {
+    var zdjecie = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
+    zdjecie = zdjecie.replace(/-m\./, '\.');
+    
+    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
+    
+    wstawZdjecie(canvasElem, zdjecie, adrZdjecDuzych, 'zmiescCale');
+    
+    ukryjElement("samoch_mapa");
+    ukryjElement("trasa_mapa");
+    pokazElement("wiadomosc_zdjecie_duze");
+}

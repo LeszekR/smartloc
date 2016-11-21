@@ -10,14 +10,12 @@ function tworzListeSamoch() {
 
     var listaBody = nowyWezel("tbody", ["id", "samoch_lista_body"]);
     
-//    var lista = "";
     for (i = 0; i < dane_sam.length; i++)
-//        lista = lista + tworzWiersz(i, teraz);
         listaBody.appendChild(tworzWiersz(i, teraz));
 
-//    document.getElementById("samoch_lista_body").innerHTML = lista;
-    document.getElementById("samoch_lista").innerHTML = "";
-    document.getElementById("samoch_lista").appendChild(listaBody);
+    var lista = document.getElementById("samoch_lista");
+    lista.innerHTML = "";
+    lista.appendChild(listaBody);
 
     ustawKolory(teraz);
     pokazMapeSamochodow();
@@ -28,10 +26,6 @@ function tworzWiersz(i, teraz) {
 
     var wrsz = dane_sam[i];
     
-//    var widoczny = "pokaz";
-//    if (!pokazWiersz(dane_sam, i))
-//        widoczny = "ukryj";
-
     // czas odpytania ostatniej pozycji
     // zakładam, ze czas odpytania będzie rejestrowany w bazie w minutach
     var czasOdpyt = dajCzasTxt((teraz - parseInt(wrsz["ost_odpyt"])));
@@ -51,7 +45,6 @@ function tworzWiersz(i, teraz) {
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-//    var wr = "<tr id=\"wiersz_" + i + "\" class=\"" + widoczny + "\">\n";
     var wr = ""
     wr = wr + wstawChkb("wybierz", i);
     wr = wr + wstawPoleKolor("ost_odpyt", i, czasOdpyt);
@@ -66,10 +59,8 @@ function tworzWiersz(i, teraz) {
     wr = wr + wstawTekst("spedytorzy", i, wrsz["spedytorzy"]);
     wr = wr + wstawPoleKolor("nowa_wiadom", i, "");
     wr = wr + wstawPoleKolor("tel_aktywny", i, "");
-//    wr = wr + "</tr>\n\n";
 
-//    return wr;
-    var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i], ["class", "pokaz"]);
+    var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
     nowyWiersz.innerHTML = wr;
     dane_sam[i]["wiersz"] = nowyWiersz;
     

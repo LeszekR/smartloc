@@ -24,6 +24,8 @@ function pokazPrzebiegZlecenia(e) {
     var nrZlecenia = dajNrZlecenia(e);
 
     tworzListeWiadomosci(nrZlecenia);
+    dodajAkcje("listaWiadomosci");
+    
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);

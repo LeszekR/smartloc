@@ -186,10 +186,11 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
                     if (zdjecie != "") {
                         var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
-                        var imgWiadomZdjecie = nowyWezel("img", ["class","wiadom_zdjecie"],
-                                                                ["src", adrZdjecMalych + zdjecie],
-                                                                ["alt", "zdjęcie:" + zdjecie]);
-                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, imgWiadomZdjecie);
+            
+                        var canvWiadomZdjecie = nowyWezel("canvas", ["class","wiadom_zdjecie"],
+                                                                    ["alt", "zdjęcie:" + zdjecie]);
+                        wstawZdjecie(canvWiadomZdjecie, zdjecie, adrZdjecMalych, 'przytnij');
+                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvWiadomZdjecie);
                         
                     } else {
                         var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc"],["class", "wiadom_szeroka"]);
@@ -209,11 +210,10 @@ function tworzListeWiadomosci(nr_zlecenia) {
         var wiadomosc = nowyWezel("div", ["class", "wiadomosc"]);
         wiadomosc.appendChild(wiad);
 
+        dane_wiad[i]["wiadomosc"] = wiad;
+        wiad["wiersz_dane_wiad"] = i;
         document.getElementById("wiadom_lista").appendChild(wiadomosc);
     }
-
-//    // ustawienie wielkości zdjęć
-//    ustawWymiaryZdjec();
 
     // wstawienie opisów
     wstawOpisyElementu(wiadom_lista);
@@ -226,17 +226,3 @@ function dajTekstDatyPozycji(id_pozycji) {
     else
         return dajTekstDaty(dajPozycje(id_pozycji).t);
 }
-
-////------------------------------------------------------------------------------
-//function ustawWymiaryZdjec() {
-//    var zdjecia = document.getElementsByClassName('wiadom_zdjecie');
-//    var zdj;
-//    var obrazek;
-//    
-//    for (var i = 0; i < zdjecia.length; i++) {
-//        zdj = zdjecia[i];
-//        obrazek = zdj.src;
-//        zdj.setAttribute("width", zdj.naturalWidth);
-//        zdj.setAttribute("height", zdj.naturalHeight);
-//    }
-//}

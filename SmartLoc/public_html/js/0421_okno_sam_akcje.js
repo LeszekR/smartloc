@@ -1,15 +1,4 @@
 //------------------------------------------------------------------------------
-function pokazAkcjeSamochodu(e) {
-    var evn = e || window.event;
-    evn.preventDefault();
-    tworzAkcjeSamochodu(e.target.parentNode);
-    pokazElement("szyba_akcje_samochodu");
-}
-function ukryjAkcjeSamochodu() {
-    ukryjElement("szyba_akcje_samochodu");
-}
-
-//------------------------------------------------------------------------------
 function dajEventPrawejMyszy(e) {
     var evn = e || window.event;
     evn.preventDefault();
@@ -22,6 +11,16 @@ function dajNaglowek(evn) {
     if (naglowek.tagName == "DIV")
         naglowek = naglowek.parentNode;
     return naglowek;
+}
+//------------------------------------------------------------------------------
+function pokazAkcjeSamochodu(e) {
+    var evn = e || window.event;
+    evn.preventDefault();
+    tworzAkcjeSamochodu(e.target.parentNode);
+    pokazElement("szyba_akcje_samochodu");
+}
+function ukryjAkcjeSamochodu() {
+    ukryjElement("szyba_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------

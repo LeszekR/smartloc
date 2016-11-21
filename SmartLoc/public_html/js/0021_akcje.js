@@ -38,6 +38,9 @@ function dajElemPoId(id) {
 //------------------------------------------------------------------------------
 // aby szukać rekurncyjnie w głębych wartwach DOM tego elementu podaj jako argumenty
 // wszystkie pośrednie dzieci łączące z szukanym elementem
+// można podać tylko początek szukanego id - funkcja zignoruje numery elementów
+// które są podawane na końcu.
+
 function dajDzieckoPoId(parentElem, id) {
     var chldr = parentElem.children;
     var n = arguments.length;
@@ -52,16 +55,37 @@ function dajDzieckoPoId(parentElem, id) {
     return null;
 }
 
+////------------------------------------------------------------------------------
+//// druga postać - tu należy podawac nazwę i wartość szukanego atrybutu
+//// można po przecinkach podać wiele takich zestawów, podobnie jak w funkcji dajDzieckoPoId()
+//
+//function dajDzieckoPoAtrybucie(parentElem, [atrybut, wartosc]) {
+//    var chldr = parentElem.children;
+//    var n = arguments.length;
+//
+//    for (var i in chldr) {
+//        var bb = arguments[1][0];
+//        var cc = chldr[bb];
+//        var dd = arguments[1][1];
+//
+//        if ((chldr[i].getAttribute[arguments[1][0]]).indexOf(arguments[1][1]) === 0) {
+//            if (n > 2)
+//                return dajDzieckoPoAtrybucie(chldr[i], [...arguments].splice(2, n));
+//            else
+//                return chldr[i];
+//        }
+//    }
+//    return null;
+//}
+
 //==============================================================================
 function pokazElement(nazwa) {
     var elem = document.getElementById(nazwa);
-    elem.classList.add("pokaz");
     elem.classList.remove("ukryj");
 }
 function ukryjElement(nazwa) {
     var elem = document.getElementById(nazwa);
     elem.classList.add("ukryj");
-    elem.classList.remove("pokaz");
 }
 
 //==============================================================================
@@ -75,7 +99,15 @@ function dodajAkcje(typ) {
             break;
         }
         case "listaSamochodow":
+        {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            break;
+        }
+        case "listaWiadomosci":
+        {
+            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
+            break;
+        }
     }
 }
 
@@ -89,6 +121,11 @@ function dodajAkcjeNagSamochodow(nag) {
 function dodajAkcjeListySamochodow(wrsz) {
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
     wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
+}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeListyWiadomosci(foto) {
+    foto.addEventListener('dblclick', klikZdjecieWiad);
 }
 
 //------------------------------------------------------------------------------
@@ -152,5 +189,65 @@ function nowyWezel(typ) {
 function dodajWezly(wezelParent) {
     for (var i = 1; i < arguments.length; i++)
         wezelParent.appendChild(arguments[i])
+}
+
+//==============================================================================
+function wstawZdjecie(canvasElem, zdjecie, katalog, typDopasowania,
+                        margines,
+                        xLewyGorny, yLewyGorny) {
+
+    var zdj = new Image();
+
+    zdj.onload = function () {
+        var x = 0;
+        var y = 0;
+        var xz = this.width;
+        var yz = this.height;
+        var szer = canvasElem.clientWidth;
+        var wys = canvasElem.clientHeight;
+        var xc = szer;
+        var yc = wys;
+
+        if (margines != undefined) {
+            xc -= 2 * margines;
+            yc -= 2 * margines;
+            x = margines;
+            y = margines;
+        }
+
+        if (xLewyGorny != undefined)
+            x = xLewyGorny;
+        if (yLewyGorny != undefined)
+            y = yLewyGorny;
+
+        switch (typDopasowania) {
+            case 'zmiescCale':
+            {
+                if (xc / yc < xz / yz)
+                    yc = xc * yz / xz;
+                else
+                    xc = yc * xz / yz;
+                break;
+            }
+            case 'przytnij':
+            {
+                // to jest niedokończone
+//                var skala = Math.max(xc / xz, yc / yz);
+//                xz = xz * skala - 2 * m;
+//                yz = yz * skala - 2 * m;
+//
+//                xc -= 2 * m;
+//                yc -= 2 * m;
+//                break;
+            }
+        }
+        
+        if (xc < szer) x = (szer - xc) / 2;
+        if (yc < szer) y = (szer - yc) / 2;
+
+        canvasElem.getContext("2d").drawImage(this, x, y, xc, yc);
+    };
+
+    zdj.src = katalog + zdjecie;
 }
 
