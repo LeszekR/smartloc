@@ -9,7 +9,7 @@ function dajWiersz(e) {
 //------------------------------------------------------------------------------
 function dajNrZlecenia(e) {
     var wrsz = dajWiersz(e);
-    return wrsz.childNodes[5].innerHTML;
+    return wrsz.children[2].innerHTML;
 }
 
 
