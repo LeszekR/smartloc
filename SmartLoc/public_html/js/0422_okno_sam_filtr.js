@@ -99,7 +99,7 @@ function zamknijOknoIFiltruj() {
         }
     }
 	
-	odwiezMapeSamPoFiltrowaniu();
+	odswiezMapeSamPoFiltrowaniu();
 }
 
 //------------------------------------------------------------------------------
