@@ -8,8 +8,8 @@ var widokPozostalejTrasy = null;
 var oknoDanePunktuTrasy;
 
 function pokazMapeTrasy(zlecenie) {
-	$("#samoch_mapa").css('display', 'none');
-	$("#trasa_mapa").css('display', 'block');
+	ukryjElement("samoch_mapa");
+	pokazElement("trasa_mapa");
 	
 	if (mapaTrasy == undefined){
 		mapaTrasy = utworzMape($("#trasa_mapa"));

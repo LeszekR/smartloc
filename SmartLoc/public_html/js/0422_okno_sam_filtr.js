@@ -91,11 +91,11 @@ function zamknijOknoIFiltruj() {
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");
-            pokazZnacznikSamochodu(wiersz["znacznik"])
+            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], true)
 
         } else {
             dane_sam[i]["wiersz"].classList.add("ukryj");
-            ukryjZnacznikSamochodu(wiersz["znacznik"])
+            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], false)
         }
     }
 	

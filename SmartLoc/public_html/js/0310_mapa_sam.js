@@ -51,25 +51,24 @@ function pokazMapeSamochodow() {
 			menedzerZnacznikowAut.dodaj(znacznik);
 			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 		}
+		
+		menedzerZnacznikowAut.wycentrujWszystko();
 	}
 	
-	$("#samoch_mapa").css('display', 'block');
-	$("#trasa_mapa").css('display', 'none');
+	pokazElement("samoch_mapa");
+	ukryjElement("trasa_mapa");
 }
 
 //------------------------------------------------------------------------------
-function pokazZnacznikSamochodu(znacznik){
-	if (!znacznik.czyWidoczny()){
-		znacznik.ustawWidocznosc(true);
-		menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-	}
-}
-
-//------------------------------------------------------------------------------
-function ukryjZnacznikSamochodu(znacznik){
-	if (znacznik.czyWidoczny()){
-		znacznik.ustawWidocznosc(false);
-		menedzerZnacznikowAut.usunZGrupy(znacznik);
+function zmienWidocznoscZnacznikaSamochodu(znacznik, widoczny){
+	if (znacznik.czyWidoczny() != widoczny){
+		znacznik.ustawWidocznosc(widoczny);
+		if (widoczny){
+			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+		}
+		else {
+			menedzerZnacznikowAut.usunZGrupy(znacznik);
+		}
 	}
 }
 
