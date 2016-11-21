@@ -30,7 +30,7 @@ function pokazMapeSamochodow() {
 			
 			var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
 			
-			if (samochod.nowa_wiadom == "true"){
+			if (samochod.nowa_wiadom == "1"){
 				opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
 			}
 			else {
@@ -40,26 +40,19 @@ function pokazMapeSamochodow() {
 			var ikonaGlowna = opcjeZnacznika.domyslny;
 			var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
 			
-			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, null); // Element będzie dopisany później
+			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, dane_sam[i].wiersz);
 			
-                        // powiązanie znacznika z wierszem listy samochodów
-                        var wiersz = dane_sam[i]["wiersz"];
-                        wiersz["znacznik"] = znacznik;
-        		znacznik.ustawElement(wiersz);
-                        
-                        // następne powiązanie nie jest potrzebne liście samochodów ale może uprościć 
-                        // obsługę zdarzeń wymagających pobrania wiersza związanego ze znacznikiem
-                        znacznik["wiersz"] = wiersz;
-                        // ------------------------------------------------
-		
-
-                        znacznik.ustawDane({
+			dane_sam[i].wiersz.znacznik = znacznik;
+			
+			znacznik.ustawDane({
 				samochod: samochod,
 			});
 			
 			menedzerZnacznikowAut.dodaj(znacznik);
 			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 		}
+		
+		menedzerZnacznikowAut.wycentrujWszystko();
 	}
 	
 	menedzerZnacznikowAut.odznaczWszystko();
@@ -96,32 +89,30 @@ function pokazMapeSamochodow() {
 	menedzerZnacznikowAut.wycentrujWszystko(true);
 }
 
+//------------------------------------------------------------------------------
+function zmienWidocznoscZnacznikaSamochodu(znacznik, widoczny){
+	if (znacznik.czyWidoczny() != widoczny){
+		znacznik.ustawWidocznosc(widoczny);
+		if (widoczny){
+			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+		}
+		else {
+			menedzerZnacznikowAut.usunZGrupy(znacznik);
+		}
+	}
+}
 
 //------------------------------------------------------------------------------
-// ==> wystawiłem tę funkcję, bo używa jej również filtr w innym pliku
-function pokazUkryjZnacznik(znacznik, widoczny) {
-
-        if (znacznik.czyWidoczny() != widoczny) {
-
-            znacznik.ustawWidocznosc(widoczny);
-            if (widoczny) {
-                    menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-            } else {
-                    menedzerZnacznikowAut.usunZGrupy(znacznik);
-            }
-    }
+function odwiezMapeSamPoFiltrowaniu(){
+	menedzerZnacznikowAut.odznaczWszystko();
+	menedzerZnacznikowAut.wycentrujWszystko(true);
 }
+
 //------------------------------------------------------------------------------
 function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
 	przewinDoElementu(znacznik.pobierzElement(), $("#lista"));
-
-//      // teraz można to zapisać też tak omijając "pobierzElement"
-//        var wiersz = znacznik["wiersz"];
-//        wiersz.classList.add("wybrany");
-//        przewinDoElementu(wiersz, $("#lista"));
-
-        menedzerZnacznikowAut.wycentrujJeden(znacznik);
+	menedzerZnacznikowAut.wycentrujJeden(znacznik);
 	
 	menedzerZnacznikowAut.usunZGrupy(znacznik);
 }
@@ -129,13 +120,14 @@ function ustawZaznaczenieSamochod(znacznik){
 //------------------------------------------------------------------------------
 function usunZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).removeClass("wybrany");
+	
 	menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 }
 
 //------------------------------------------------------------------------------
 function akcjeSamochodu(znacznik){
 	tworzAkcjeSamochodu($(znacznik.pobierzElement()).get(0));
-        pokazElement("szyba_akcje_samochodu");
+    pokazElement("szyba_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------

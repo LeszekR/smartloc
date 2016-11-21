@@ -91,13 +91,15 @@ function zamknijOknoIFiltruj() {
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");
-            pokazUkryjZnacznik(wiersz["znacznik"], true)
+            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], true)
 
         } else {
             dane_sam[i]["wiersz"].classList.add("ukryj");
-            pokazUkryjZnacznik(wiersz["znacznik"], false)
+            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], false)
         }
     }
+	
+	odwiezMapeSamPoFiltrowaniu();
 }
 
 //------------------------------------------------------------------------------
