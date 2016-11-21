@@ -42,20 +42,10 @@ function dajDzieckoPoId(parentElem, id) {
     var chldr = parentElem.children;
     var n = arguments.length;
 
-    var test = [1, 3, 5, 8];
-    test = test.splice(2, test.length);
-
     for (var i in chldr)
-        // jeżeli dziecko jest bezpośrednim potomkiem parenta
         if (chldr[i].id == id) {
-
-            // wejście w głąb drzewa i szukanie dalej, jeżeli podano dalsze argumenty
-            if (n > 2) {
-                var dz = chldr[i];
-                var arg = [...arguments];
-                arg = arg.splice(2, n);
+            if (n > 2)
                 return dajDzieckoPoId(chldr[i], [...arguments].splice(2, n));
-            } 
             else
                 return chldr[i];
         }

@@ -16,8 +16,7 @@ function sortuj(e) {
     }
     
     dane_sam.sort(sortFunc);
-    tworzListeSamoch();
-    dodajAkcje("listaSamochodow");
+    sortujListeSamoch();
 }
 
 //------------------------------------------------------------------------------
@@ -67,5 +66,12 @@ function sortCzasDojazdu(wiersz_1, wiersz_2) {
     }
 }
 
+//------------------------------------------------------------------------------
+function sortujListeSamoch() {
+    var listaBody = dajElemPoId("samoch_lista_body");
+    listaBody.innerHTML = "";
+    for (var i in dane_sam) 
+        listaBody.appendChild(dane_sam[i]["wiersz"]);
+}
 
 

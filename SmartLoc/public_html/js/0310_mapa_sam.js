@@ -42,7 +42,18 @@ function pokazMapeSamochodow() {
 			
 			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, null); // Element będzie dopisany później
 			
-			znacznik.ustawDane({
+                        // powiązanie znacznika z wierszem listy samochodów
+                        var wiersz = dane_sam[i]["wiersz"];
+                        wiersz["znacznik"] = znacznik;
+        		znacznik.ustawElement(wiersz);
+                        
+                        // następne powiązanie nie jest potrzebne liście samochodów ale może uprościć 
+                        // obsługę zdarzeń wymagających pobrania wiersza związanego ze znacznikiem
+                        znacznik["wiersz"] = wiersz;
+                        // ------------------------------------------------
+		
+
+                        znacznik.ustawDane({
 				samochod: samochod,
 			});
 			
@@ -54,22 +65,26 @@ function pokazMapeSamochodow() {
 	menedzerZnacznikowAut.odznaczWszystko();
 	
 	for (i in dane_sam){
-		var samochod = dane_sam[i];
-		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-		znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
-		
-		var widocznyTeraz = znacznik.czyWidoczny();
-		var widoczny = !znacznik.pobierzElement().hasClass("ukryj"); // pokazWiersz(dane_sam, i);
-		
-		if (widocznyTeraz != widoczny){
-			znacznik.ustawWidocznosc(widoczny);
-			if (widoczny){
-				menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-			}
-			else {
-				menedzerZnacznikowAut.usunZGrupy(znacznik);
-			}
-		}
+		var znacznik = dane_sam[i]["wiersz"]["znacznik"];
+                pokazUkryjZnacznik(znacznik, !znacznik["wiersz"].classList.contains("ukryj"));
+                		
+//		var samochod = dane_sam[i];
+//		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
+//		znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
+//                
+//              var widocznyTeraz = znacznik.czyWidoczny();
+//
+//		var widoczny = !znacznik.pobierzElement().hasClass("ukryj"); // pokazWiersz(dane_sam, i);
+//		
+//		if (widocznyTeraz != widoczny){
+//			znacznik.ustawWidocznosc(widoczny);
+//			if (widoczny){
+//				menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+//			}
+//			else {
+//				menedzerZnacznikowAut.usunZGrupy(znacznik);
+//			}
+//		}
 	}
 	
 	$("#samoch_mapa").css('display', 'block');
@@ -78,11 +93,32 @@ function pokazMapeSamochodow() {
 	menedzerZnacznikowAut.wycentrujWszystko(true);
 }
 
+
+//------------------------------------------------------------------------------
+// ==> wystawiłem tę funkcję, bo używa jej również filtr w innym pliku
+function pokazUkryjZnacznik(znacznik, widoczny) {
+
+        if (znacznik.czyWidoczny() != widoczny) {
+
+            znacznik.ustawWidocznosc(widoczny);
+            if (widoczny) {
+                    menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+            } else {
+                    menedzerZnacznikowAut.usunZGrupy(znacznik);
+            }
+    }
+}
 //------------------------------------------------------------------------------
 function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
 	przewinDoElementu(znacznik.pobierzElement(), $("#lista"));
-	menedzerZnacznikowAut.wycentrujJeden(znacznik);
+
+//      // teraz można to zapisać też tak omijając "pobierzElement"
+//        var wiersz = znacznik["wiersz"];
+//        wiersz.classList.add("wybrany");
+//        przewinDoElementu(wiersz, $("#lista"));
+
+        menedzerZnacznikowAut.wycentrujJeden(znacznik);
 	
 	menedzerZnacznikowAut.usunZGrupy(znacznik);
 }
@@ -90,14 +126,13 @@ function ustawZaznaczenieSamochod(znacznik){
 //------------------------------------------------------------------------------
 function usunZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).removeClass("wybrany");
-	
 	menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 }
 
 //------------------------------------------------------------------------------
 function akcjeSamochodu(znacznik){
 	tworzAkcjeSamochodu($(znacznik.pobierzElement()).get(0));
-    pokazElement("szyba_akcje_samochodu");
+        pokazElement("szyba_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------

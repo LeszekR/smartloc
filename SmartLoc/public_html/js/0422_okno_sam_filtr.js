@@ -2,12 +2,12 @@ var filtryAktualne = [];
 var kolumna;
 
 //------------------------------------------------------------------------------
-function dajPustyFiltr () {
+function dajPustyFiltr() {
     return {
         operat1: "", operat2: "", operat3: "",
         krytCombo1: "", krytCombo2: "", krytCombo3: "",
         krytTekst1: "", krytTekst2: "", krytTekst3: "",
-        combo1: true, combo2: true, combo3: true, 
+        combo1: true, combo2: true, combo3: true,
         spojnik1: "oraz", spojnik2: "oraz"
     };
 }
@@ -54,20 +54,20 @@ function pokazFiltrSamochodow() {
     // początkowa wartość pozostałych elementów filtra
     var comboOperator, comboElement, poleTekst, przyciskWprowadz;
     for (var i = 1; i < 4; i++) {
-        
+
         comboOperator = dajElemPoId("combo_filtr_sam_operator_" + i);
         comboElement = dajElemPoId("combo_filtr_sam_elementy_" + i);
         poleTekst = dajElemPoId("txt_filtr_sam_elementy_" + i);
         przyciskWprowadz = dajElemPoId("prz_text_combo_" + i);
-        
-        if (nowy && i == 1) 
+
+        if (nowy && i == 1)
             comboOperator.value = "rowna_sie";
         else
             comboOperator.value = fk["operat" + i];
-            
+
         comboElement.value = fk["krytCombo" + i];
         poleTekst.value = fk["krytTekst" + i];
-        
+
         if (fk["combo" + i])
             zamienTekstComboFunc("combobox", przyciskWprowadz);
         else
@@ -83,15 +83,36 @@ function pokazFiltrSamochodow() {
 //==============================================================================
 function zamknijOknoIFiltruj() {
     ukryjFiltrSamochodow();
-    
-    for (var i in dane_sam)
-        if (pokazWiersz(dane_sam, i))
-            pokazElement("wiersz_" + i);
-        else
-            ukryjElement("wiersz_" + i);
-    
-    pokazMapeSamochodow();
+
+    var wiersz;
+    for (var i in dane_sam) {
+
+        wiersz = dane_sam[i]["wiersz"];
+
+        if (pokazWiersz(dane_sam, i)) {
+            wiersz.classList.remove("ukryj");
+            pokazUkryjZnacznik(wiersz["znacznik"], true)
+
+        } else {
+            dane_sam[i]["wiersz"].classList.add("ukryj");
+            pokazUkryjZnacznik(wiersz["znacznik"], false)
+        }
+    }
 }
+//
+////------------------------------------------------------------------------------
+//function pokazUkryjZnacznik(znacznik, widoczny) {
+//
+//    if (znacznik.czyWidoczny() != widoczny) {
+//
+//        znacznik.ustawWidocznosc(widoczny);
+//        if (widoczny) {
+//            menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+//        } else {
+//            menedzerZnacznikowAut.usunZGrupy(znacznik);
+//        }
+//    }
+//}
 
 //------------------------------------------------------------------------------
 function odkryjFiltryAllSamoch() {
@@ -104,7 +125,7 @@ function odkryjFiltryAllSamoch() {
 //------------------------------------------------------------------------------
 function odkryjFiltrKolumnySamoch() {
     for (var i in dane_sam)
-        zapiszFiltrKolumny (dane_sam, kolumna, i, true)
+        zapiszFiltrKolumny(dane_sam, kolumna, i, true)
 
     zamknijOknoIFiltruj();
 }
@@ -291,11 +312,11 @@ function filtruj() {
 
     // zapamiętanie ustawień tego filtra
     filtryAktualne[kolumna] = filtr;
-    
+
     // wybranie samochodów do wyświetlenia
     for (var i in dane_sam)
         filtrujWiersz(filtr, i)
-    
+
     // wyświetlenie przefiltrowanej listy
     zamknijOknoIFiltruj();
 }
@@ -321,7 +342,7 @@ function filtrujWiersz(filtr, i) {
         if (operator == "") {
             kryteria[k] = true;
         } else {
-            
+
             if (filtr["combo" + k])
                 kryterium = filtr["krytCombo" + k].toLowerCase();
             else
@@ -330,44 +351,82 @@ function filtrujWiersz(filtr, i) {
             pozKryterium = wart.indexOf(kryterium);
 
             switch (operator) {
-                case "rowna_sie": {
-                    kryteria[k] = wart == kryterium; break; }
-                case "nie_rowna_sie": {
-                    kryteria[k] = wart != kryterium; break; }
-                case "zawiera": {
-                    kryteria[k] = pozKryterium > -1; break; }
-                case "nie_zawiera": {
-                    kryteria[k] = pozKryterium == -1; break; }
-                case "zaczyna_sie": {
-                    kryteria[k] = pozKryterium == 0; break; }
-                case "konczy_sie": {
-                    kryteria[k] = pozKryterium == wart.length - kryterium.length; break; }
-                case "mniejszy_niz": {
-                    kryteria[k] = wart < kryterium; break; }
-                case "wiekszy_niz": {
-                    kryteria[k] = wart > kryterium; break; }
-                case "mniejszy_lub_rowny": {
-                    kryteria[k] = wart <= kryterium; break; }
-                case "wiekszy_lub_rowny": {
-                    kryteria[k] = wart >= kryterium; break; }
+                case "rowna_sie":
+                {
+                    kryteria[k] = wart == kryterium;
+                    break;
+                }
+                case "nie_rowna_sie":
+                {
+                    kryteria[k] = wart != kryterium;
+                    break;
+                }
+                case "zawiera":
+                {
+                    kryteria[k] = pozKryterium > -1;
+                    break;
+                }
+                case "nie_zawiera":
+                {
+                    kryteria[k] = pozKryterium == -1;
+                    break;
+                }
+                case "zaczyna_sie":
+                {
+                    kryteria[k] = pozKryterium == 0;
+                    break;
+                }
+                case "konczy_sie":
+                {
+                    kryteria[k] = pozKryterium == wart.length - kryterium.length;
+                    break;
+                }
+                case "mniejszy_niz":
+                {
+                    kryteria[k] = wart < kryterium;
+                    break;
+                }
+                case "wiekszy_niz":
+                {
+                    kryteria[k] = wart > kryterium;
+                    break;
+                }
+                case "mniejszy_lub_rowny":
+                {
+                    kryteria[k] = wart <= kryterium;
+                    break;
+                }
+                case "wiekszy_lub_rowny":
+                {
+                    kryteria[k] = wart >= kryterium;
+                    break;
+                }
             }
         }
     }
-    
+
     // połączenie kryteriów spójnikami
     switch (filtr["spojnik1"] + "-" + filtr["spojnik2"]) {
-        case "oraz-oraz": {
+        case "oraz-oraz":
+        {
             pokaz = kryteria["1"] && kryteria["2"] && kryteria["3"];
-            break; }
-        case "oraz-lub": {
+            break;
+        }
+        case "oraz-lub":
+        {
             pokaz = kryteria["1"] && kryteria["2"] || kryteria["3"];
-            break; }
-        case "lub-oraz": {
+            break;
+        }
+        case "lub-oraz":
+        {
             pokaz = kryteria["1"] || kryteria["2"] && kryteria["3"];
-            break; }
-        case "lub-lub": {
+            break;
+        }
+        case "lub-lub":
+        {
             pokaz = kryteria["1"] || kryteria["2"] || kryteria["3"];
-            break; }
+            break;
+        }
     }
 
     // zapisanie wyniku dla srawdzowego wiersza tablicy danych
@@ -377,15 +436,16 @@ function filtrujWiersz(filtr, i) {
 //------------------------------------------------------------------------------
 // zapisuje filtr każdej kolumny na osobnej pozycji stringu 'filtry' w tablicy 'dane_sam'
 // to pozwala na nakładanie wielu filtrów bez dodawania pola do tablicy dla każdego z nich
-function zapiszFiltrKolumny (tablica, kolumna, i, pokaz) {
-    
+function zapiszFiltrKolumny(tablica, kolumna, i, pokaz) {
+
     var stanFiltrow = dane_sam[i]["filtry"];
-    
-    if (stanFiltrow == undefined) stanFiltrow = "1111111111111"; 
-    
+
+    if (stanFiltrow == undefined)
+        stanFiltrow = "1111111111111";
+
     var poz = dajIndeksKolumny(tablica, kolumna);
     stanFiltrow = zmienStanFiltra(stanFiltrow, pokaz, poz);
-    
+
     dane_sam[i]["filtry"] = stanFiltrow;
 }
 
@@ -397,10 +457,11 @@ function zmienStanFiltra(stanFiltrow, pokaz, poz) {
 }
 
 //------------------------------------------------------------------------------
-function dajIndeksKolumny (tablica, kolumna) {
+function dajIndeksKolumny(tablica, kolumna) {
     switch (tablica) {
-        case dane_sam:{
-            var poz = kolumnyListySamochodow;    
+        case dane_sam:
+        {
+            var poz = kolumnyListySamochodow;
             break;
         }
     }
@@ -416,7 +477,7 @@ function pokazWiersz(tablica, i, pominKolumne) {
     // jeszcze nie filtrowano listy
     if (stanFiltrow == undefined)
         return true;
-    
+
     // pobranie wiersza, którego filtr ma NIE wpływać na wynik (dla tworzenia list do comboboxów)
     else if (pominKolumne != undefined) {
         var poz = dajIndeksKolumny(tablica, pominKolumne);
