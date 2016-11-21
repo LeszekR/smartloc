@@ -34,7 +34,7 @@ function znacznikGwiazdka(kolor, gwiazdka = null){
 	};
 }
 
-// Zamiast danych znacznika (zncz(...)) może być ścieżka do obrazka, np {domyslny: "../graphics/samochody/samochod.png", zaznaczony: "../graphics/samochody/samochod_zaznaczony.png"}
+// Zamiast danych znacznika (znacznik(...)) może być ścieżka do obrazka, np {domyslny: "../graphics/samochody/samochod.png", zaznaczony: "../graphics/samochody/samochod_zaznaczony.png"}
 var opcjeZnacznikow = {
 	samochody: {
 		samochod: {
