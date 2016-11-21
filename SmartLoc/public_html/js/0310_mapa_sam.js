@@ -40,7 +40,9 @@ function pokazMapeSamochodow() {
 			var ikonaGlowna = opcjeZnacznika.domyslny;
 			var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
 			
-			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, null); // Element będzie dopisany później
+			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, dane_sam[i].wiersz);
+			
+			dane_sam[i].wiersz.znacznik = znacznik;
 			
 			znacznik.ustawDane({
 				samochod: samochod,
@@ -51,30 +53,29 @@ function pokazMapeSamochodow() {
 		}
 	}
 	
-	menedzerZnacznikowAut.odznaczWszystko();
-	
-	for (i in dane_sam){
-		var samochod = dane_sam[i];
-		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-		znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
-		
-		var widocznyTeraz = znacznik.czyWidoczny();
-		var widoczny = !znacznik.pobierzElement().hasClass("ukryj"); // pokazWiersz(dane_sam, i);
-		
-		if (widocznyTeraz != widoczny){
-			znacznik.ustawWidocznosc(widoczny);
-			if (widoczny){
-				menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-			}
-			else {
-				menedzerZnacznikowAut.usunZGrupy(znacznik);
-			}
-		}
-	}
-	
 	$("#samoch_mapa").css('display', 'block');
 	$("#trasa_mapa").css('display', 'none');
-	
+}
+
+//------------------------------------------------------------------------------
+function pokazZnacznikSamochodu(znacznik){
+	if (!znacznik.czyWidoczny()){
+		znacznik.ustawWidocznosc(true);
+		menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+	}
+}
+
+//------------------------------------------------------------------------------
+function ukryjZnacznikSamochodu(znacznik){
+	if (znacznik.czyWidoczny()){
+		znacznik.ustawWidocznosc(false);
+		menedzerZnacznikowAut.usunZGrupy(znacznik);
+	}
+}
+
+//------------------------------------------------------------------------------
+function odwiezMapeSamPoFiltrowaniu(){
+	menedzerZnacznikowAut.odznaczWszystko();
 	menedzerZnacznikowAut.wycentrujWszystko(true);
 }
 

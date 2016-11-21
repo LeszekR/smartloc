@@ -91,28 +91,16 @@ function zamknijOknoIFiltruj() {
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");
-            pokazUkryjZnacznik(wiersz["znacznik"], true)
+            pokazZnacznikSamochodu(wiersz["znacznik"])
 
         } else {
             dane_sam[i]["wiersz"].classList.add("ukryj");
-            pokazUkryjZnacznik(wiersz["znacznik"], false)
+            ukryjZnacznikSamochodu(wiersz["znacznik"])
         }
     }
+	
+	odwiezMapeSamPoFiltrowaniu();
 }
-//
-////------------------------------------------------------------------------------
-//function pokazUkryjZnacznik(znacznik, widoczny) {
-//
-//    if (znacznik.czyWidoczny() != widoczny) {
-//
-//        znacznik.ustawWidocznosc(widoczny);
-//        if (widoczny) {
-//            menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-//        } else {
-//            menedzerZnacznikowAut.usunZGrupy(znacznik);
-//        }
-//    }
-//}
 
 //------------------------------------------------------------------------------
 function odkryjFiltryAllSamoch() {
