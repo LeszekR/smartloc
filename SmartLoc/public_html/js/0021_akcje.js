@@ -24,6 +24,7 @@ function dodajAkcjePrzyciskow() {
         ["prz_wszystkie", odkryjFiltrKolumnySamoch],
         ["prz_niepuste", ukryjPusteSamoch],
         ["prz_puste", ukryjPelneSamoch],
+        ["prz_wiad_mapa", schowajZdjecie],
     ];
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
@@ -244,6 +245,9 @@ function wstawZdjecie(canvasElem, zdjecie, katalog, typDopasowania,
         
         if (xc < szer) x = (szer - xc) / 2;
         if (yc < szer) y = (szer - yc) / 2;
+        
+        canvasElem.width = szer;
+        canvasElem.height = wys;
 
         canvasElem.getContext("2d").drawImage(this, x, y, xc, yc);
     };

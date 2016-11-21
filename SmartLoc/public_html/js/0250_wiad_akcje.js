@@ -35,3 +35,12 @@ function pokazZdjecie(powiazanaWiadomosc) {
     ukryjElement("trasa_mapa");
     pokazElement("wiadomosc_zdjecie_duze");
 }
+
+//------------------------------------------------------------------------------
+function schowajZdjecie() {
+    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
+    canvasElem.getContext('2d').clearRect(0,0,canvasElem.width,canvasElem.height);
+    
+    ukryjElement("wiadomosc_zdjecie_duze");
+    pokazElement("trasa_mapa");
+}
