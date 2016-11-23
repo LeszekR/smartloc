@@ -12,16 +12,16 @@
         <!--------------------------------------------------------------------->
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
 
-        <link rel="stylesheet" type="text/css" href="../css/0010_kolory.css"> 
-
-        <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
-
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
+
+        <link rel="stylesheet" type="text/css" href="../css/0010_kolory.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
-        <link rel="stylesheet" type="text/css" href="../css/0200_wiadomosci.css"> 
-        <link rel="stylesheet" type="text/css" href="../css/0300_mapa.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0401_akcje_samoch.css"> 
 
@@ -48,6 +48,7 @@
         <script src="../js/0150_sam_akcje.js"></script>
 
         <script src="../js/0250_wiad_akcje.js"></script>
+        <script src="../js/0252_zdjecie_akcje.js"></script>
 
         <script src="../js/0300_mapa.js"></script>
         <script src="../js/0301_znacznik.js"></script>
@@ -177,6 +178,15 @@
                 <div id="samoch_mapa"></div>
                 <div id="trasa_mapa"></div>
                 <canvas id="wiadomosc_zdjecie_duze" class="ukryj"></canvas>
+
+                <!------------------------------------------------------------->
+                <div id="prawa_przyciski">
+                    <input id="prz_poprzednie" type="button" class="przyc_maly ukryj" value="<">
+                    <input id="prz_powieksz" type="button" class="przyc_maly ukryj" value="+">
+                    <input id="prz_pomniejsz" type="button" class="przyc_maly ukryj" value="-">
+                    <input id="prz_nastepne" type="button" class="przyc_maly ukryj" value=">">
+                </div>
+
             </div>
 
             <!--=============================================================-->

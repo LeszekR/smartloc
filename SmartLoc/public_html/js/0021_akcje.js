@@ -25,6 +25,8 @@ function dodajAkcjePrzyciskow() {
         ["prz_niepuste", ukryjPusteSamoch],
         ["prz_puste", ukryjPelneSamoch],
         ["prz_wiad_mapa", schowajZdjecie],
+        ["prz_poprzednie", zdjeciePoprzednie],
+        ["prz_nastepne", zdjecieNastepne],
     ];
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
@@ -143,7 +145,7 @@ function jezykFr() {
     wstawOpisy();
 }
 
-//------------------------------------------------------------------------------
+//==============================================================================
 function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
@@ -153,7 +155,7 @@ function wstawOpisyElementu(element) {
 function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
 
-//    console.log(indexTekstu);
+    console.log(indexTekstu);
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 

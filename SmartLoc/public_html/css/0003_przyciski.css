@@ -32,6 +32,6 @@
     font-family: "Arial Narrow", serif;
     display: inline-block;
 }
-/*#prz_pl, #prz_fr, #prz_en, #prz_zamknij {
-    z-index: 200;
-}*/
+#prawa_przyciski > #przyc_maly {
+    float: left;
+}

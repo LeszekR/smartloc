@@ -41,6 +41,12 @@ var wiad_html = ["wiadom_naglowki", "wiadom_lista",
                     "prz_wiad_mapa", 
                     "prz_wiad_samochody"];
 
+var zdjecie_html = ["wiadomosc_zdjecie_duze",
+                    "prz_poprzednie",
+                    "prz_powieksz", 
+                    "prz_pomniejsz", 
+                    "prz_nastepne"];
+
 // wielkość liter
 var wielkosc_liter_skok = 0;
 var wielkosc_liter = 0;

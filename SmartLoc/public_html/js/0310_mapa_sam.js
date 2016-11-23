@@ -59,7 +59,7 @@ function pokazMapeSamochodow() {
 	
 	for (i in dane_sam){
 		var znacznik = dane_sam[i]["wiersz"]["znacznik"];
-                zmienWidocznoscZnacznikaSamochodu(znacznik, !znacznik["wiersz"].classList.contains("ukryj"));
+//                zmienWidocznoscZnacznikaSamochodu(znacznik, !znacznik["wiersz"].classList.contains("ukryj"));
                 		
 //		var samochod = dane_sam[i];
 //		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);

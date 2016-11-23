@@ -24,7 +24,7 @@
 /*============================================================================*/
 /* ramka przyciski na dole po lewej */
 
-#lewa_przyciski {
+#lewa_przyciski, #prawa_przyciski {
     background-color: lightgrey;
     border-top: 1px solid gray;
     border-left: none;
@@ -112,7 +112,10 @@
 /* prawa */
 
 #samoch_mapa, #trasa_mapa {
-    border-bottom: 2px solid gray;
+    /*border-bottom: 2px solid gray;*/
+}
+#wiadomosc_zdjecie_duze {
+    background-color: black;
 }
 
 
