@@ -23,16 +23,28 @@ function obiektPozycji(idPozycji){
 }
 
 //------------------------------------------------------------------------------
-function obiektLatLng(obiekt){	
-	var lat = obiekt.y;
-	var lng = obiekt.x;
-	
-	if (lat === undefined || lng === undefined || lat === "" || lng === ""){
-		return null;
+function obiektLatLng(obiekt){
+	if (obiekt.x !== undefined){
+		var lat = obiekt.y;
+		var lng = obiekt.x;
+		
+		if (lat === undefined || lng === undefined || lat === "" || lng === ""){
+			return null;
+		}
+		
+		lat = parseFloat(lat.replace(",", "."));
+		lng = parseFloat(lng.replace(",", "."));
+		
+		return {"lat": lat, "lng": lng};
 	}
 	
-	lat = parseFloat(lat.replace(",", "."));
-	lng = parseFloat(lng.replace(",", "."));
+	var lat = obiekt.lat;
+	var lng = obiekt.lng;
+	
+	if (typeof lat === "function"){
+		lat = lat();
+		lng = lng();
+	}
 	
 	return {"lat": lat, "lng": lng};
 }
@@ -107,3 +119,41 @@ function pokazDaneZOpoznieniem(mapa, znacznik, okno, opoznienie){
 function anulujPokazanieDanych(){
 	clearTimeout(licznikPokazaniaDanych);
 }
+
+//------------------------------------------------------------------------------
+function stworzIkoneZnacznika(dane){
+	if (dane.link === undefined){
+		var oznaczenie = dane.oznaczenie;
+		if (oznaczenie == null){
+			oznaczenie = "";
+		}
+		var kolor = dane.kolor.replace("#", "");
+		var gwiazdka = dane.gwiazdka;
+		
+		if (gwiazdka != null){
+			gwiazdka = gwiazdka.replace("#", "");
+		
+			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + oznaczenie + "|" + kolor + "|000000|" + gwiazdka
+		}
+		else {
+			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
+		}
+	}
+	
+	return dane.link;
+}
+
+//------------------------------------------------------------------------------
+function latLngNaMetry(latlng){
+	latlng = obiektLatLng(latlng);
+	return {
+		x: 111e3 * Math.cos(latlng.lat) * latlng.lng,
+		y: 110e3 * latlng.lat
+	};
+}
+
+
+function metryNaPixel(lat, zoom){
+	return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom)
+}
+

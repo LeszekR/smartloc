@@ -3,8 +3,8 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Przepisanie danych
 	this.id = id;
 	this.mapa = mapa;
-	this.ikonaGlowna = this.stworzIkone(ikonaGlowna);
-	this.ikonaZaznaczenie = this.stworzIkone(ikonaZaznaczenie);
+	this.ikonaGlowna = stworzIkoneZnacznika(ikonaGlowna);
+	this.ikonaZaznaczenie = stworzIkoneZnacznika(ikonaZaznaczenie);
 	this.powiazanyElement = powiazanyElement;
 	this.dane = {};
 	
@@ -22,30 +22,6 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Inicjalizacja danych
 	this.widoczny = true;
 	this.zaznaczony = false;
-}
-
-//------------------------------------------------------------------------------
-Znacznik.prototype.stworzIkone = function(dane){
-	if (dane instanceof Object){
-		var oznaczenie = dane.oznaczenie;
-		if (oznaczenie == null){
-			oznaczenie = "";
-		}
-		var kolor = dane.kolor.replace("#", "");
-		var gwiazdka = dane.gwiazdka;
-		
-		if (gwiazdka != null){
-			gwiazdka = gwiazdka.replace("#", "");
-		
-			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + oznaczenie + "|" + kolor + "|000000|" + gwiazdka
-		}
-		else {
-			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
-		}
-	}
-	
-	// Link
-	return dane;
 }
 
 //------------------------------------------------------------------------------
@@ -148,16 +124,19 @@ Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj="o
 	if (zdarzenieElement == "rightclick"){
 		zdarzenieElement = "contextmenu"
 	}
+	if (zdarzenieElement == "togglevisibility" || zdarzenieElement == "toggleselection"){
+		zdarzenieElement = null
+	}
 	
 	if (rodzaj == "oba" || rodzaj == "marker"){
 		this.znacznik.setClickable(true);
 		
-		this.znacznik.addListener(zdarzenie, funkcja);
+		this.znacznik.addListener(zdarzenieMarker, funkcja);
 	}
 	
 	if (rodzaj == "oba" || rodzaj == "element"){
-		if (this.powiazanyElement != null){
-			$(this.powiazanyElement).on(zdarzenie, funkcja);
+		if (this.powiazanyElement != null && zdarzenieElement != null){
+			$(this.powiazanyElement).on(zdarzenieElement, funkcja);
 		}
 	}
 }

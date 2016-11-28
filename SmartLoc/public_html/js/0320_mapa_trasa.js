@@ -79,7 +79,7 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 			
 		var id = "W" + w;
 		
-		var opcjeZnacznika = opcjeZnacznikow.trasa.wiadomosc[nadawcaWiadomosci(wiadomosc)][statusWiadomosci(wiadomosc)];
+		var opcjeZnacznika = opcjeZnacznikow.trasa.wiadomosc;
 		
 		var ikonaGlowna = opcjeZnacznika.domyslny;
 		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
@@ -272,18 +272,21 @@ function wylaczZaznaczenie(e){
 }
 
 //------------------------------------------------------------------------------
-function pokazDymekPunktuTrasy(znacznik){	
-	var okno;
-	var opoznienie;
+function pokazDymekPunktuTrasy(znacznik){
+	var dane;
+	var opoznienie;	
 
 	if (znacznik.pobierzDane().typ == "wiadomosc"){
-		okno = tworzOknoDaneWiadomosci(znacznik.pobierzDane().wiadomosc);
+		dane = [znacznik.pobierzDane().wiadomosc];
 		opoznienie = czas_opozn_dymkow_mapy_wiad;
 	}
 	else {
-		okno = tworzOknoDaneAdresu(znacznik.pobierzDane().adres);
+		dane = [znacznik.pobierzDane().adres];
 		opoznienie = czas_opozn_dymkow_mapy_adres;
 	}
+	dane[0].typ = znacznik.pobierzDane().typ;
+	
+	var okno = tworzOknoDaneTrasy(dane);
 
 	oknoDanePunktuTrasy = new google.maps.InfoWindow({
 		content: okno
