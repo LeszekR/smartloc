@@ -105,7 +105,7 @@ var opcjeZnacznikow = {
 
 var domyslnaSzerokoscZnacznikaGrupy = 1.2 * domyslnaSzerokoscZnacznika;
 var domyslnaWysokoscZnacznikaGrupy = 1.2 * domyslnaWysokoscZnacznika;
-var promienGrupowaniaPx = 20;
+var promienGrupowaniaPx = 25;
 
 // Sprawdzane od góry do dołu - jeśli grupa zawiera znaczniki wszystkich podgrup, to wybierany jest odpowiedni rodzaj znacznika
 // Struktura danych znacznika taka jak powyżej - dane są osobne dla typu "domyslny" i "zaznaczony". Ustawienia ikony też takie jak powyżej

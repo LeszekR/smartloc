@@ -144,15 +144,6 @@ function stworzIkoneZnacznika(dane){
 }
 
 //------------------------------------------------------------------------------
-function latLngNaMetry(latlng){
-	latlng = obiektLatLng(latlng);
-	return {
-		x: 111e3 * Math.cos(latlng.lat) * latlng.lng,
-		y: 110e3 * latlng.lat
-	};
-}
-
-
 function metryNaPixel(lat, zoom){
 	return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom)
 }

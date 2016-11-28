@@ -48,11 +48,11 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 		if (this.poprzedniZoom < this.mapa.getZoom()){
 			// Bliżej - rozbijamy grupę?
 			
-			for(var i in this.grupy){
+			for(var i = 0; i < this.grupy.length; i++){
 				var grupa = this.grupy[i];
 				var pozycjaGrupy = grupa.pozycja;
 			
-				for(var j in grupa.znaczniki){
+				for(var j = 0; j < grupa.znaczniki.length; j++){
 					var znacznik = grupa.znaczniki[j];
 					var pozycjaZnacznika = znacznik.pobierzPozycje();
 					
@@ -62,9 +62,10 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 				}
 			}
 		}
-		else {
-			// Dalej - łączymy znaczniki lub dodajemy je do grup?
-			// grupaZnacznika
+		
+		// Zarówno po rozbiciu grup jak i po oddaleniu - łączymy znaczniki lub dodajemy je do grup?
+		do {
+			var zmiana = false;
 			
 			for(var i = 0; i < this.znaczniki.length; i++){
 				var znacznik1 = this.znaczniki[i];
@@ -76,31 +77,35 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 				var pozycjaZnacznika1 = znacznik1.pobierzPozycje();
 				
 				var dodany = false;
-					
-				for(var j = i + 1; j < this.znaczniki.length; j++){
-					var znacznik2 = this.znaczniki[j];
-					
-					if (this.grupaZnacznika(znacznik2) != null){
-						continue;
-					}
 				
-					var pozycjaZnacznika2 = znacznik2.pobierzPozycje();
-					var odl = this.odlegloscPx(pozycjaZnacznika1, pozycjaZnacznika2);
-					if (odl < promienGrupowaniaPx){ // Łączymy znaczniki w grupę
-						this.nowaGrupa([znacznik1, znacznik2]);
+				for(var j = 0; j < this.grupy.length; j++){
+					var grupa = this.grupy[j];
+					var pozycjaGrupy = grupa.pozycja;
+					
+					if (this.odlegloscPx(pozycjaZnacznika1, pozycjaGrupy) < promienGrupowaniaPx){ 
+						this.dodajZnacznikDoGrupy(znacznik1, grupa);
 						dodany = true;
+						zmiana = true;
 						break;
-					}					
+					}
 				}
+					
 				
-				if (!dodany){ // Skoro nie połączyliśmy z żadnym innym znacznikiem, to może dodamy do jakiejś grupy?
-					for(var j in this.grupy){
-						var grupa = this.grupy[j];
-						var pozycjaGrupy = grupa.pozycja;
+				if (!dodany){ // Jak nie możemy dodać do grupy, to może uda się połączyć z innym znacznikiem w nową grupę?
+					for(var j = i + 1; j < this.znaczniki.length; j++){
+						var znacznik2 = this.znaczniki[j];
 						
-						if (this.odlegloscPx(pozycjaZnacznika1, pozycjaGrupy) < promienGrupowaniaPx){ 
-							this.dodajZnacznikDoGrupy(znacznik1, grupa);
+						if (this.grupaZnacznika(znacznik2) != null){
+							continue;
 						}
+					
+						var pozycjaZnacznika2 = znacznik2.pobierzPozycje();
+						var odl = this.odlegloscPx(pozycjaZnacznika1, pozycjaZnacznika2);
+						if (odl < promienGrupowaniaPx){ // Łączymy znaczniki w grupę
+							this.nowaGrupa([znacznik1, znacznik2]);
+							zmiana = true;
+							break;
+						}					
 					}
 				}
 			}
@@ -114,17 +119,25 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 				for(var j = i + 1; j < this.grupy.length; j++){
 					var grupa2 = this.grupy[j];
 					var pozycjaGrupy2 = grupa2.pozycja;
+					
+					if (grupa2 == undefined || grupa1 == grupa2){
+						continue;
+					}
 										
 					if (this.odlegloscPx(pozycjaGrupy1, pozycjaGrupy2) < promienGrupowaniaPx){ // Łączymy grupy
-						for(var k in grupa2.znaczniki){
-							var znacznik = grupa2.znaczniki[k];
-							this.usunZnacznikZGrupy(znacznik, grupa2);
+						var znaczniki = grupa2.znaczniki.slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
+					
+						this.usunGrupe(grupa2);
+		
+						for(var k = 0; k < znaczniki.length; k++){
+							var znacznik = znaczniki[k];
 							this.dodajZnacznikDoGrupy(znacznik, grupa1);
+							zmiana = true;
 						}
 					}
 				}
-			}		
-		}
+			}
+		} while(zmiana);
 		this.poprzedniZoom = this.mapa.getZoom();
 	}
 	
@@ -156,17 +169,31 @@ WarstwaGrupZnacznikow.prototype.nowaGrupa = function(znaczniki){
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.odswiezGrupe = function(grupa) {
-	if (grupa.znaczniki.length == 1){
-		grupa.element.remove();
-		this.usunZnacznikZGrupy(grupa.znaczniki[0], grupa);
-		return;
+WarstwaGrupZnacznikow.prototype.usunGrupe = function(grupa){
+	if (grupa.znaczniki.length > 0){ // Grupa sama się usunie przy usuwaniu ostatniego znacznika
+		for(var i in grupa.znaczniki){
+			var znacznik = grupa.znaczniki[i];
+			this.usunZnacznikZGrupy(znacznik, grupa);
+		}
 	}
-	if (grupa.znaczniki.length == 0){
+	else {
+		// Nie ma co usuwać, usuwamy ręcznie od razu
 		grupa.element.remove();
 		
 		var indeks = this.grupy.indexOf(grupa);
 		this.grupy.splice(indeks, 1);
+	}
+}
+
+//------------------------------------------------------------------------------
+WarstwaGrupZnacznikow.prototype.odswiezGrupe = function(grupa) {
+	if (grupa.znaczniki.length == 1){
+		this.usunGrupe(grupa);
+		
+		return;
+	}
+	if (grupa.znaczniki.length == 0){
+		this.usunGrupe(grupa);
 	
 		return;
 	}
@@ -323,13 +350,19 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznikDoGrupy = function(znacznik, grupa)
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.odlegloscM = function(latlng1, latlng2) {
-	xy1 = latLngNaMetry(latlng1);
-	xy2 = latLngNaMetry(latlng2);
+	latlng1 = obiektLatLng(latlng1);
+	latlng2 = obiektLatLng(latlng2);
 	
-	var dx = Math.abs(xy1.x - xy2.x);
-	var dy = Math.abs(xy1.y - xy2.y);
-	var res = Math.sqrt(dx * dx + dy * dy);
-	return res;
+	var promienRownika = 6378.1370;
+	var _d2r = (Math.PI / 180.0);
+
+    var dlng = (latlng2.lng - latlng1.lng) * _d2r;
+    var dlat = (latlng2.lat - latlng1.lat) * _d2r;
+    var a = Math.pow(Math.sin(dlat / 2.0), 2.0) + Math.cos(latlng1.lat * _d2r) * Math.cos(latlng2.lat * _d2r) * Math.pow(Math.sin(dlng / 2.0), 2.0);
+    var c = 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0 - a));
+    var d = promienRownika * c;
+
+    return d * 1000;
 };
 
 //------------------------------------------------------------------------------
@@ -343,7 +376,7 @@ WarstwaGrupZnacznikow.prototype.odlegloscPx = function(latlng1, latlng2) {
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.usunZnacznik = function(znacznik) {
+WarstwaGrupZnacznikow.prototype.usunZnacznik = function(znacznik) {	
 	var indeks = this.znaczniki.indexOf(znacznik);
 	if (indeks == -1){
 		return false;
@@ -351,26 +384,35 @@ WarstwaGrupZnacznikow.prototype.usunZnacznik = function(znacznik) {
 	
 	this.znaczniki.splice(indeks, 1);
 	
-	for(i in this.grupy){
-		var grupa = this.grupy[i];
-		var indeksG = grupa.znaczniki.indexOf(znacznik);
-		if (indeksG == -1){
-			continue;
-		}
-		this.usunZnacznikZGrupy(znacznik, grupa);
-		this.odswiezGrupe(grupa);
+	var grupa = this.grupyZnacznikow[znacznik.id];
+	if (grupa == null){
+		return true;
 	}
+	this.usunZnacznikZGrupy(znacznik, grupa);
+	this.odswiezGrupe(grupa);
 	
 	return true;
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.usunZnacznikZGrupy = function(znacznik, grupa) {
+WarstwaGrupZnacznikow.prototype.usunZnacznikZGrupy = function(znacznik, grupa) {	
 	var indeks = grupa.znaczniki.indexOf(znacznik);
 	grupa.znaczniki.splice(indeks, 1);
 	znacznik.pobierzZnacznik().setMap(this.mapa);
 	
-	delete this.grupyZnacznikow[znacznik.id];
+	delete this.grupyZnacznikow[znacznik.id];	
+	
+	if (grupa.znaczniki.length == 1){
+		this.usunZnacznikZGrupy(grupa.znaczniki[0], grupa);
+		return;
+	}
+	
+	if (grupa.znaczniki.length == 0){
+		grupa.element.remove();
+		
+		var indeks = this.grupy.indexOf(grupa);
+		this.grupy.splice(indeks, 1);
+	}
 }
 
 //------------------------------------------------------------------------------
