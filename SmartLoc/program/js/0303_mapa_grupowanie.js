@@ -89,6 +89,9 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 			if (this.grupaZnacznika(znacznik1) != null){
 				continue;
 			}
+			if (!znacznik1.czyWidoczny()){
+				continue;
+			}
 			
 			var pozycjaZnacznika1 = znacznik1.pobierzPozycje();
 			
@@ -112,6 +115,9 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 					var znacznik2 = this.znaczniki[j];
 					
 					if (this.grupaZnacznika(znacznik2) != null){
+						continue;
+					}
+					if (!znacznik2.czyWidoczny()){
 						continue;
 					}
 				
@@ -251,6 +257,21 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
 		grupa.dodaj(znacznik);
 		wybranaGrupa.odswiez();
 	}
+	
+	
+	(function(warstwaGrupZnacznikow){
+		znacznik.sluchajZdarzenia("togglevisibility", function(znacznik){
+			if (znacznik.czyWidoczny()){
+				warstwaGrupZnacznikow.odswiez();
+			}
+			else {
+				var grupa = warstwaGrupZnacznikow.grupaZnacznika(znacznik);
+				if (grupa != null){
+					grupa.usun(znacznik);
+				}
+			}
+		});
+	})(this);
 };
 
 //------------------------------------------------------------------------------
@@ -366,14 +387,18 @@ GrupaZnacznikow.prototype.usun = function(znacznik){
 	this.znaczniki.splice(indeks, 1);
 	delete this.podgrupy[znacznik.pobierzId()];
 	
-	znacznik.pobierzZnacznik().setMap(this.mapa);
+	if (znacznik.czyWidoczny()){
+		znacznik.pobierzZnacznik().setMap(this.mapa);
+	}
 }
 
 //------------------------------------------------------------------------------
 GrupaZnacznikow.prototype.usunWszystkie = function(){
 	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
-		znacznik.pobierzZnacznik().setMap(this.mapa);
+		if (znacznik.czyWidoczny()){
+			znacznik.pobierzZnacznik().setMap(this.mapa);
+		}
 	}
 	
 	this.znaczniki = [];
