@@ -356,7 +356,7 @@ function GrupaZnacznikow(mapa, warstwaGrup){
 	this.warstwaGrup = warstwaGrup;
 	this.znaczniki = []; 
 	this.podgrupy = {}; // Id znacznika -> podgrupa
-	this.pozycja = {lat: 0, lng:0};
+	this.pozycja = {};
 	
 	var element = $(document.createElement("img"));
 	warstwaGrup.pobierzElement().get(0).appendChild($(element).get(0));
@@ -365,15 +365,7 @@ function GrupaZnacznikow(mapa, warstwaGrup){
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){
-	if (podgrupa == undefined){
-		console.log("!!!!!");
-		podgrupa = "1";
-	}
-	if (this.zawiera(znacznik)){
-		console.log("!!!");
-	}
-	
+GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa="1"){	
 	this.znaczniki[this.znaczniki.length] = znacznik
 	this.podgrupy[znacznik.pobierzId()] = podgrupa;
 	

@@ -16,7 +16,7 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Inicjalizacja znacznika
 	this.znacznik = new google.maps.Marker({
 		position: pozycja,
-		map: mapaSamochodow,
+		map: mapa,
 		clickable: false,
 	});
 	this.znacznik.setIcon(this.ikonaGlowna);
@@ -140,6 +140,9 @@ Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj="o
 	
 	if (zdarzenieElement == "rightclick"){
 		zdarzenieElement = "contextmenu"
+	}
+	if (zdarzenieElement == "mouseenter"){
+		zdarzenieMarker = "mouseover"
 	}
 	if (zdarzenieElement == "togglevisibility"){ // Customowe zdarzenie
 		return;

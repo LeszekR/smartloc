@@ -13,7 +13,6 @@ function WarstwaInformacji(mapa, menedzerMarkerow){
 	this.element.addClass("dymekInformacji");
 	this.element.addClass("ukryj");
 	
-
 	this.setMap(mapa);
 }
 
@@ -26,14 +25,16 @@ WarstwaInformacji.prototype.onAdd = function() {
 		
 	(function(warstwaInformacji){
 		warstwaInformacji.mapa.addListener("zoom_changed", function(){
-			warstwaInformacji.odswiez();
+			warstwaInformacji.ukryj();
 		});
 	})(this);
 };
 
 //------------------------------------------------------------------------------
 WarstwaInformacji.prototype.draw = function() {
-	this.odswiez(this.pozycja, this.dane, this.wysokoscZnacznika);
+	if (this.pozycja != null){
+		this.odswiez(this.pozycja, this.dane, this.wysokoscZnacznika);
+	}
 };
 
 //------------------------------------------------------------------------------
@@ -78,4 +79,5 @@ WarstwaInformacji.prototype.odswiez = function(pozycja, dane, wysokoscZnacznika)
 //------------------------------------------------------------------------------
 WarstwaInformacji.prototype.ukryj = function(dane) {
 	this.element.addClass("ukryj");
+	this.pozycja = null;
 };

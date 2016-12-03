@@ -13,10 +13,10 @@ function pokazMapeSamochodow() {
 		menedzerZnacznikowAut.sluchajZdarzenia("deselected", usunZaznaczenieSamochod);
 		
 		menedzerZnacznikowAut.sluchajZdarzenia("rightclick", akcjeSamochodu, "marker");
-		menedzerZnacznikowAut.sluchajZdarzenia("mouseover", pokazDymekSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("mouseenter", pokazDymekSamochodu, "marker");
 		menedzerZnacznikowAut.sluchajZdarzenia("mouseout", ukryjDymekSamochodow, "marker");
 		
-		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseover", pokazDymekGrupySamochodow);
+		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupySamochodow);
 		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseout", ukryjDymekSamochodow);
 		
 		
