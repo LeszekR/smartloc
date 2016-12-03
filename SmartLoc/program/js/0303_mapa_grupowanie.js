@@ -254,7 +254,7 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
 	}
 	
 	if (wybranaGrupa !== undefined){
-		grupa.dodaj(znacznik);
+		grupa.dodaj(znacznik, podgrupa);
 		wybranaGrupa.odswiez();
 	}
 	
