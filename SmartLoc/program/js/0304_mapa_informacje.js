@@ -8,10 +8,7 @@ function WarstwaInformacji(mapa, menedzerMarkerow){
 	this.dane = "";
 	this.wysokoscZnacznika = 0;
 	
-	this.element = $(document.createElement("div"));
-	this.element.css("position", "absolute");
-	this.element.addClass("dymekInformacji");
-	this.element.addClass("ukryj");
+	this.element = nowyDymekInformacji();
 	
 	this.setMap(mapa);
 }

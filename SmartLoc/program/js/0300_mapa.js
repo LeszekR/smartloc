@@ -133,3 +133,13 @@ function metryNaPixel(lat, zoom){
 	return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom)
 }
 
+//------------------------------------------------------------------------------
+function nowyDymekInformacji(){
+	var element = $(document.createElement("div"));
+	element.css("position", "absolute");
+	element.addClass("dymekInformacji");
+	element.addClass("ukryj");
+	return element;
+}
+
+
