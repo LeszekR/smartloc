@@ -105,21 +105,6 @@ function przewinDoElementu(element, rodzic){
 	
 //==============================================================================
 
-var licznikPokazaniaDanych;
-
-//------------------------------------------------------------------------------
-function pokazDaneZOpoznieniem(mapa, znacznik, okno, opoznienie){
-	clearTimeout(licznikPokazaniaDanych);
-	licznikPokazaniaDanych = setTimeout(function(){
-		okno.open(mapa, znacznik);
-	}, opoznienie);
-}
-
-//------------------------------------------------------------------------------
-function anulujPokazanieDanych(){
-	clearTimeout(licznikPokazaniaDanych);
-}
-
 //------------------------------------------------------------------------------
 function stworzIkoneZnacznika(dane){
 	if (dane.link === undefined){

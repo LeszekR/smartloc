@@ -54,6 +54,7 @@
         <script src="../js/0301_znacznik.js"></script>
         <script src="../js/0302_menedzer_znacznikow.js"></script>
         <script src="../js/0303_mapa_grupowanie.js"></script>
+        <script src="../js/0304_mapa_informacje.js"></script>
 		
         <script src="../js/0310_mapa_sam.js"></script>
 		

@@ -5,7 +5,13 @@ function tworzOknoDaneSamochodow(samochody){
 	
 	for(i in samochody){
 		var samochod = samochody[i];
-		wynik += "<div>" + samochod.nr_zlec_naszego + "</div>";
+		
+		if ($(samochod.wiersz).hasClass("wybrany")){
+			wynik += "<div><b>" + samochod.nr_zlec_naszego + "</b></div>";
+		}
+		else {
+			wynik += "<div>" + samochod.nr_zlec_naszego + "</div>";
+		}
 	}
 	
 	wynik += "</div>";

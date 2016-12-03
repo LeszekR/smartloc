@@ -3,8 +3,13 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Przepisanie danych
 	this.id = id;
 	this.mapa = mapa;
+	
+	this.ikonaGlownaDane = ikonaGlowna;
 	this.ikonaGlowna = stworzIkoneZnacznika(ikonaGlowna);
+	
+	this.ikonaZaznaczenieDane = ikonaZaznaczenie;
 	this.ikonaZaznaczenie = stworzIkoneZnacznika(ikonaZaznaczenie);
+	
 	this.powiazanyElement = powiazanyElement;
 	this.dane = {};
 	
@@ -41,7 +46,7 @@ Znacznik.prototype.pobierzId = function(){
 
 //------------------------------------------------------------------------------
 Znacznik.prototype.pobierzPozycje = function(){
-	return this.znacznik.getPosition();
+	return obiektLatLng(this.znacznik.getPosition());
 }
 
 //------------------------------------------------------------------------------
@@ -70,6 +75,11 @@ Znacznik.prototype.pobierzZnacznik = function(){
 }
 
 //------------------------------------------------------------------------------
+Znacznik.prototype.wysokoscZnacznika = function(){
+	return this.ikonaGlownaDane.wysokosc;
+}
+
+//------------------------------------------------------------------------------
 Znacznik.prototype.ustawZaznaczenie = function(zaznaczony){
 	this.zaznaczony = zaznaczony;
 	
@@ -95,6 +105,13 @@ Znacznik.prototype.ustawWidocznosc = function(widoczny){
 		this.znacznik.setMap(null);
 	}
 	this.widoczny = widoczny;
+	
+	for(i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		if (sluchacz.zdarzenie == "togglevisibility"){
+			sluchacz.funkcja(this);
+		}
+	}
 }
 
 //------------------------------------------------------------------------------
@@ -124,8 +141,8 @@ Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj="o
 	if (zdarzenieElement == "rightclick"){
 		zdarzenieElement = "contextmenu"
 	}
-	if (zdarzenieElement == "togglevisibility" || zdarzenieElement == "toggleselection"){
-		zdarzenieElement = null
+	if (zdarzenieElement == "togglevisibility"){ // Customowe zdarzenie
+		return;
 	}
 	
 	if (rodzaj == "oba" || rodzaj == "marker"){

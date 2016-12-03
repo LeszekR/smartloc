@@ -6,9 +6,8 @@ function WarstwaGrupZnacznikow(mapa, menedzerMarkerow, opcjeGrup){
 	this.opcjeGrup = opcjeGrup;
 	
 	this.znaczniki = [];
-	this.grupy = [];
-	this.podgrupy = {};
-	this.grupyZnacznikow = {};
+	this.grupy = []; // Grupy
+	this.podgrupy = {}; // Znacznik -> symbol podgrupy
 	
 	this.sluchacze = [];
 	
@@ -19,6 +18,18 @@ function WarstwaGrupZnacznikow(mapa, menedzerMarkerow, opcjeGrup){
 	
 	this.gotowy = false;
 	this.setMap(mapa);
+	
+	(function(warstwaGrupZnacznikow){
+		var zmianaZaznaczenia = function(){
+			for(i in warstwaGrupZnacznikow.grupy){
+				var grupa = warstwaGrupZnacznikow.grupy[i];
+				grupa.odswiez();
+			}
+		};
+		
+		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
+		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
+	})(this);
 }
 
 //------------------------------------------------------------------------------
@@ -29,6 +40,12 @@ WarstwaGrupZnacznikow.prototype.onAdd = function() {
 	this.poprzedniZoom = this.mapa.getZoom();
 	
 	this.gotowy = true;
+	
+	(function(warstwaGrupZnacznikow){
+		warstwaGrupZnacznikow.mapa.addListener("zoom_changed", function(){
+			warstwaGrupZnacznikow.odswiez();
+		});
+	})(this);
 };
 
 //------------------------------------------------------------------------------
@@ -52,19 +69,19 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 				var grupa = this.grupy[i];
 				var pozycjaGrupy = grupa.pozycja;
 			
-				for(var j = 0; j < grupa.znaczniki.length; j++){
-					var znacznik = grupa.znaczniki[j];
+				for(var j = 0; j < grupa.wszystkieZnaczniki().length; j++){
+					var znacznik = grupa.wszystkieZnaczniki()[j];
 					var pozycjaZnacznika = znacznik.pobierzPozycje();
 					
 					if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) > promienGrupowaniaPx){ // Wyjmujemy znacznik z grupy
-						this.usunZnacznikZGrupy(znacznik, grupa);
+						grupa.usun(znacznik);
 					}
 				}
 			}
 		}
 		
 		// Zarówno po rozbiciu grup jak i po oddaleniu - łączymy znaczniki lub dodajemy je do grup?
-		do {
+		//do {
 			var zmiana = false;
 			
 			for(var i = 0; i < this.znaczniki.length; i++){
@@ -83,7 +100,7 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 					var pozycjaGrupy = grupa.pozycja;
 					
 					if (this.odlegloscPx(pozycjaZnacznika1, pozycjaGrupy) < promienGrupowaniaPx){ 
-						this.dodajZnacznikDoGrupy(znacznik1, grupa);
+						grupa.dodaj(znacznik1, this.podgrupaZnacznika(znacznik1));
 						dodany = true;
 						zmiana = true;
 						break;
@@ -125,171 +142,72 @@ WarstwaGrupZnacznikow.prototype.odswiez = function() {
 					}
 										
 					if (this.odlegloscPx(pozycjaGrupy1, pozycjaGrupy2) < promienGrupowaniaPx){ // Łączymy grupy
-						var znaczniki = grupa2.znaczniki.slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
+						var znaczniki = grupa2.wszystkieZnaczniki().slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
 					
-						this.usunGrupe(grupa2);
+						grupa2.usunWszystkie(); // Potem zostanie usunięta całkowicie
 		
 						for(var k = 0; k < znaczniki.length; k++){
 							var znacznik = znaczniki[k];
-							this.dodajZnacznikDoGrupy(znacznik, grupa1);
+							grupa1.dodaj(znacznik, this.podgrupaZnacznika(znacznik));
 							zmiana = true;
 						}
 					}
 				}
 			}
-		} while(zmiana);
+		//} while(zmiana);
 		this.poprzedniZoom = this.mapa.getZoom();
+	}
+	
+	var kopiaGrup = this.grupy.slice();
+	for(i in kopiaGrup){
+		var grupa = kopiaGrup[i];
+		
+		if (grupa.iloscZnacznikow() <= 1){
+			grupa.usunWszystkie();
+			
+			var indeks = this.grupy.indexOf(grupa);
+			this.grupy.splice(indeks, 1);
+			
+			grupa.ukryj();
+		}
 	}
 	
 	for(i in this.grupy){
 		var grupa = this.grupy[i];
-		this.odswiezGrupe(grupa);
+		grupa.odswiez();
 	}
 };
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.nowaGrupa = function(znaczniki){
-	var element = $(document.createElement("img"));
-	$(this.element).get(0).appendChild($(element).get(0));
-		
-	var grupa = {
-		znaczniki: [],
-		element: element
-	};
+	var grupa = new GrupaZnacznikow(this.mapa, this);
 	
 	this.grupy[this.grupy.length] = grupa;
 
 	for(var i in znaczniki){
-		this.dodajZnacznikDoGrupy(znaczniki[i], grupa);
+		var znacznik = znaczniki[i];
+		grupa.dodaj(znacznik, this.podgrupaZnacznika(znacznik));
 	}
 	
 	this.sluchajWszystkieZdarzenia(grupa);
 	
-	this.odswiezGrupe(grupa);
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.usunGrupe = function(grupa){
-	if (grupa.znaczniki.length > 0){ // Grupa sama się usunie przy usuwaniu ostatniego znacznika
-		for(var i in grupa.znaczniki){
-			var znacznik = grupa.znaczniki[i];
-			this.usunZnacznikZGrupy(znacznik, grupa);
-		}
-	}
-	else {
-		// Nie ma co usuwać, usuwamy ręcznie od razu
-		grupa.element.remove();
-		
-		var indeks = this.grupy.indexOf(grupa);
-		this.grupy.splice(indeks, 1);
-	}
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.odswiezGrupe = function(grupa) {
-	if (grupa.znaczniki.length == 1){
-		this.usunGrupe(grupa);
-		
-		return;
-	}
-	if (grupa.znaczniki.length == 0){
-		this.usunGrupe(grupa);
-	
-		return;
-	}
-	
-	var lat = 0;
-	var lng = 0;
-	for(i in grupa.znaczniki){
-		var znacznik = grupa.znaczniki[i];
-		var latlng = obiektLatLng(znacznik.pobierzPozycje());
-		lat += latlng.lat;
-		lng += latlng.lng;
-	}
-	lat /= grupa.znaczniki.length;
-	lng /= grupa.znaczniki.length;
-	
-	grupa.pozycja = {lat: lat, lng: lng};
-	
-	if (this.gotowy){
-		this.rysujGrupe(grupa);
-	}
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.rysujGrupe = function(grupa) {
-	var overlayProjection = this.getProjection();
-
-	var pozycjaZnacznika = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(grupa.pozycja));
-	
-	var element = grupa.element;
-	
-	var daneIkony = this.opcjeZnacznikaGrupy(grupa);
-	
-	var szerokosc = daneIkony.szerokosc;
-	var wysokosc = daneIkony.wysokosc;
-	
-	element.attr("src", stworzIkoneZnacznika(daneIkony));
-	element.css("position", "absolute");
-	element.css("width", szerokosc + "px");
-	element.css("height", wysokosc + "px");
-	
-	element.css("left", (pozycjaZnacznika.x - szerokosc/2) + "px");
-	element.css("top", (pozycjaZnacznika.y - wysokosc) + "px");
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.opcjeZnacznikaGrupy = function(grupa) {
-	for(i in this.opcjeGrup){
-		var opcje = this.opcjeGrup[i];
-		
-		if (this.opcjeGrupyPasuja(grupa, opcje)){
-			if (this.zawieraZaznaczonyZnacznik(grupa.znaczniki)){
-				return opcje.znacznik.zaznaczony;
-			}
-			return opcje.znacznik.domyslny;
-		}
-	}
-	
-	return null;
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.opcjeGrupyPasuja = function(grupa, opcjeGrupy) {
-	for(i in opcjeGrupy.podgrupy){
-		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (!istniejeZnacznikPodgrupy(grupa.znaczniki, podgrupa)){
-			return false;
-		}
-	}
-	return true;
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.istniejeZnacznikPodgrupy = function(znaczniki, podgrupa) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (this.podgrupy[znacznik.id] == podgrupa){
-			return true;
-		}
-	}
-	return false;
-}
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.zawieraZaznaczonyZnacznik = function(znaczniki) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (znacznik.czyZaznaczony()){
-			return true;
-		}
-	}
-	return false;
+	grupa.odswiez();
 }
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.grupaZnacznika = function(znacznik) {
-	return this.grupyZnacznikow[znacznik.id];
+	for(var i in this.grupy){
+		var grupa = this.grupy[i];
+		if (grupa.zawiera(znacznik)){
+			return grupa;
+		}
+	}
+	return null;
+}
+
+//------------------------------------------------------------------------------
+WarstwaGrupZnacznikow.prototype.podgrupaZnacznika = function(znacznik) {
+	return this.podgrupy[znacznik.pobierzId()];
 }
 
 //------------------------------------------------------------------------------
@@ -333,19 +251,18 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
 	
 	if (wybranaGrupa !== undefined){
 		this.dodajZnacznikDoGrupy(znacznik, wybranaGrupa, podgrupa);
-		this.odswiezGrupe(wybranaGrupa);
+		wybranaGrupa.odswiez();
 	}
 };
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.dodajZnacznikDoGrupy = function(znacznik, grupa) {
-	if (this.grupyZnacznikow[znacznik.id] != undefined){
-		console.log(this.grupyZnacznikow[znacznik.id]);
+	if (this.grupaZnacznika(znacznik) != null){
+		console.log(this.grupaZnacznika(znacznik));
 	}
 	
 	grupa.znaczniki[grupa.znaczniki.length] = znacznik;
 	znacznik.pobierzZnacznik().setMap(null);
-	this.grupyZnacznikow[znacznik.id] = grupa;
 }
 
 //------------------------------------------------------------------------------
@@ -384,40 +301,19 @@ WarstwaGrupZnacznikow.prototype.usunZnacznik = function(znacznik) {
 	
 	this.znaczniki.splice(indeks, 1);
 	
-	var grupa = this.grupyZnacznikow[znacznik.id];
+	var grupa = this.grupaZnacznika(znacznik);
 	if (grupa == null){
 		return true;
 	}
-	this.usunZnacznikZGrupy(znacznik, grupa);
-	this.odswiezGrupe(grupa);
+	grupa.usun(znacznik);
+	grupa.odswiez();
 	
 	return true;
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.usunZnacznikZGrupy = function(znacznik, grupa) {	
-	var indeks = grupa.znaczniki.indexOf(znacznik);
-	grupa.znaczniki.splice(indeks, 1);
-	znacznik.pobierzZnacznik().setMap(this.mapa);
-	
-	delete this.grupyZnacznikow[znacznik.id];	
-	
-	if (grupa.znaczniki.length == 1){
-		this.usunZnacznikZGrupy(grupa.znaczniki[0], grupa);
-		return;
-	}
-	
-	if (grupa.znaczniki.length == 0){
-		grupa.element.remove();
-		
-		var indeks = this.grupy.indexOf(grupa);
-		this.grupy.splice(indeks, 1);
-	}
-}
-
-//------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.pobierzElement = function() {
-	return this.element;
+	return $(this.element);
 };
 
 
@@ -446,9 +342,187 @@ WarstwaGrupZnacznikow.prototype.sluchajWszystkieZdarzenia = function(grupa){
 WarstwaGrupZnacznikow.prototype.sluchajZdarzeniaPriv = function(grupa, zdarzenie, funkcja){
 	var element = grupa.element;
 	
-	(function(znaczniki, funkcja){
+	(function(grupa, funkcja){
 		element.on(zdarzenie, function(){
-			funkcja(znaczniki);
+			funkcja(grupa);
 		});
-	})(grupa.znaczniki, funkcja);
+	})(grupa, funkcja);
+}
+
+
+//==============================================================================
+function GrupaZnacznikow(mapa, warstwaGrup){
+	this.mapa = mapa;
+	this.warstwaGrup = warstwaGrup;
+	this.znaczniki = []; 
+	this.podgrupy = {}; // Id znacznika -> podgrupa
+	this.pozycja = {lat: 0, lng:0};
+	
+	var element = $(document.createElement("img"));
+	warstwaGrup.pobierzElement().get(0).appendChild($(element).get(0));
+	
+	this.element = element;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){
+	if (podgrupa == undefined){
+		console.log("!!!!!");
+		podgrupa = "1";
+	}
+	if (this.zawiera(znacznik)){
+		console.log("!!!");
+	}
+	
+	this.znaczniki[this.znaczniki.length] = znacznik
+	this.podgrupy[znacznik.pobierzId()] = podgrupa;
+	
+	znacznik.pobierzZnacznik().setMap(null);
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.usun = function(znacznik){
+	var indeks = this.znaczniki.indexOf(znacznik);
+	this.znaczniki.splice(indeks, 1);
+	delete this.podgrupy[znacznik.pobierzId()];
+	
+	znacznik.pobierzZnacznik().setMap(this.mapa);
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.usunWszystkie = function(){
+	for(var i in this.znaczniki){
+		var znacznik = this.znaczniki[i];
+		znacznik.pobierzZnacznik().setMap(this.mapa);
+	}
+	
+	this.znaczniki = [];
+	this.podgrupy = {};
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.iloscZnacznikow = function(){
+	return this.znaczniki.length;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.wszystkieZnaczniki = function(){
+	return this.znaczniki;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.ukryj = function(){
+	this.element.remove();
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.pobierzElement = function(){
+	return this.element;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.zawiera = function(znacznik){
+	return (this.podgrupy[znacznik.pobierzId()] != null);
+}
+
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.odswiez = function() {	
+	var lat = 0;
+	var lng = 0;
+	for(i in this.znaczniki){
+		var znacznik = this.znaczniki[i];
+		var latlng = obiektLatLng(znacznik.pobierzPozycje());
+		lat += latlng.lat;
+		lng += latlng.lng;
+	}
+	lat /= this.znaczniki.length;
+	lng /= this.znaczniki.length;
+	
+	this.pozycja = {lat: lat, lng: lng};
+	
+	if (this.warstwaGrup.gotowy){
+		this.rysuj();
+	}
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.rysuj = function() {
+	var overlayProjection = this.warstwaGrup.getProjection();
+
+	var pozycjaZnacznika = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.pozycja));
+	
+	var element = this.element;
+	
+	var daneIkony = this.opcjeZnacznika();
+	
+	var szerokosc = daneIkony.szerokosc;
+	var wysokosc = daneIkony.wysokosc;
+	
+	element.attr("src", stworzIkoneZnacznika(daneIkony));
+	element.css("position", "absolute");
+	element.css("width", szerokosc + "px");
+	element.css("height", wysokosc + "px");
+	
+	element.css("left", (pozycjaZnacznika.x - szerokosc/2) + "px");
+	element.css("top", (pozycjaZnacznika.y - wysokosc) + "px");
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.pobierzPozycje = function() {
+	return this.pozycja;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.wysokoscZnacznika = function() {
+	return this.opcjeZnacznika().wysokosc;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.opcjeZnacznika = function() {
+	for(i in this.warstwaGrup.opcjeGrup){
+		var opcje = this.warstwaGrup.opcjeGrup[i];
+		
+		if (this.opcjePasuja(opcje)){
+			if (this.zawieraZaznaczonyZnacznik(this.znaczniki)){
+				return opcje.znacznik.zaznaczony;
+			}
+			return opcje.znacznik.domyslny;
+		}
+	}
+	
+	return null;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
+	for(i in opcjeGrupy.podgrupy){
+		var podgrupa = opcjeGrupy.podgrupy[i];
+		if (!istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+			return false;
+		}
+	}
+	return true;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.istniejeZnacznikPodgrupy = function(znaczniki, podgrupa) {
+	for(i in znaczniki){
+		var znacznik = znaczniki[i];
+		if (this.podgrupy[znacznik.id] == podgrupa){
+			return true;
+		}
+	}
+	return false;
+}
+
+//------------------------------------------------------------------------------
+GrupaZnacznikow.prototype.zawieraZaznaczonyZnacznik = function(znaczniki) {
+	for(i in znaczniki){
+		var znacznik = znaczniki[i];
+		if (znacznik.czyZaznaczony()){
+			return true;
+		}
+	}
+	return false;
 }

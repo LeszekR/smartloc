@@ -15,15 +15,18 @@ function pokazMapeTrasy(zlecenie) {
 		mapaTrasy = utworzMape($("#trasa_mapa"));
 		menedzerZnacznikowTrasy = new MenedzerZnacznikow(mapaTrasy);
 		
+		menedzerZnacznikowTrasy.sluchajZdarzenia("selected", ustawZaznaczenieTrasa);
+		menedzerZnacznikowTrasy.sluchajZdarzenia("deselected", usunZaznaczenieTrasa);
+		
+		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseover", pokazDymekPunktuTrasy, "marker");
+		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekTrasy, "marker");
+		
+		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseover", pokazDymekGrupyPunktowTrasy);
+		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseout", ukryjDymekTrasy);
+		
 		menedzerZnacznikowTrasy.utworzGrupe("wiadomosci", "../graphics/trasa/grupy/wiadomosci/grupa_");
 		menedzerZnacznikowTrasy.utworzGrupe("zaladunki", "../graphics/trasa/grupy/zaladunki/grupa_");
 		menedzerZnacznikowTrasy.utworzGrupe("rozladunki", "../graphics/trasa/grupy/rozladunki/grupa_");
-		
-		menedzerZnacznikowTrasy.naZaznaczenie(ustawZaznaczenieTrasa);
-		menedzerZnacznikowTrasy.naOdznaczenie(usunZaznaczenieTrasa);
-		
-		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseover", pokazDymekPunktuTrasy, "marker");
-		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekPunktuTrasy, "marker");
 		
 		directionsService = new google.maps.DirectionsService();
 	}
@@ -273,36 +276,48 @@ function wylaczZaznaczenie(e){
 
 //------------------------------------------------------------------------------
 function pokazDymekPunktuTrasy(znacznik){
-	var dane;
-	var opoznienie;	
-
+	var dane = przygotujDaneTrasy([znacznik]);
+	var opoznienie;
+	
 	if (znacznik.pobierzDane().typ == "wiadomosc"){
-		dane = [znacznik.pobierzDane().wiadomosc];
 		opoznienie = czas_opozn_dymkow_mapy_wiad;
 	}
 	else {
-		dane = [znacznik.pobierzDane().adres];
 		opoznienie = czas_opozn_dymkow_mapy_adres;
 	}
-	dane[0].typ = znacznik.pobierzDane().typ;
-	
-	var okno = tworzOknoDaneTrasy(dane);
 
-	oknoDanePunktuTrasy = new google.maps.InfoWindow({
-		content: okno
-	});
-		
-	pokazDaneZOpoznieniem(mapaTrasy, znacznik.pobierzZnacznik(), oknoDanePunktuTrasy, opoznienie);
+	menedzerZnacznikowTrasy.pokazInformacje(znacznik, dane, opoznienie);
 }
 
 //------------------------------------------------------------------------------
-function ukryjDymekPunktuTrasy(znacznik){
-	anulujPokazanieDanych();
+function pokazDymekGrupyPunktowTrasy(grupa){
+	var dane = przygotujDaneTrasy(grupa.wszystkieZnaczniki());
 	
-	if (oknoDanePunktuTrasy != null){
-		oknoDanePunktuTrasy.close();
-		oknoDanePunktuTrasy = null;
+	menedzerZnacznikowTrasy.pokazInformacje(grupa, dane, czas_opozn_dymkow_mapy_wiad);
+}
+
+//------------------------------------------------------------------------------
+function ukryjDymekTrasy(){
+	menedzerZnacznikowTrasy.ukryjInformacje();
+}
+
+//------------------------------------------------------------------------------
+function przygotujDaneTrasy(znaczniki){
+	var dane = [];
+	
+	for(i in znaczniki){
+		var znacznik = znaczniki[i];
+		
+		if (znacznik.pobierzDane().typ == "wiadomosc"){
+			dane[i] = znacznik.pobierzDane().wiadomosc;
+		}
+		else {
+			dane[i] = znacznik.pobierzDane().adres;
+		}
+		dane[i].typ = znacznik.pobierzDane().typ;
 	}
+	
+	return tworzOknoDaneTrasy(dane);
 }
 
 //------------------------------------------------------------------------------

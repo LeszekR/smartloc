@@ -8,8 +8,7 @@ function MenedzerZnacznikow(mapa){
 	this.grupy = {};
 	this.grupyZnacznikow = {};
 	
-	this.sluchajacyZaznaczenia = [];
-	this.sluchajacyOdznaczenia = [];
+	this.licznikPokazaniaDanych = null
 	
 	// {zdarzenie: "", rodzaj: "znacznik|element|oba", funkcja: "", funkcjaPriv: "", rodzajObiektu="znacznik|grupa"}
 	// funkcjaPriv ma za zadanie wywołać funkcję
@@ -18,6 +17,8 @@ function MenedzerZnacznikow(mapa){
 	this.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
 		menedzerZnacznikow.zaznaczWybrane([znacznik]);
 	}, "oba");
+	
+	this.informacje = new WarstwaInformacji(this.mapa, this);
 }
 
 //------------------------------------------------------------------------------
@@ -28,6 +29,9 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 		var sluchacz = this.sluchacze[i];
 		
 		if (sluchacz.rodzajObiektu != "znacznik"){
+			continue;
+		}
+		if (sluchacz.zdarzenie == "selected" || sluchacz.zdarzenie == "deselected"){ // Customowe zdarzenie
 			continue;
 		}
 		
@@ -55,7 +59,7 @@ MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa="
 		return false;
 	}
 	
-	this.grupy[grupa].dodajZnacznik(znacznik);
+	this.grupy[grupa].dodajZnacznik(znacznik, podgrupa);
 	this.grupyZnacznikow[znacznik.pobierzId()] = grupa;
 	
 	return true;
@@ -197,26 +201,34 @@ MenedzerZnacznikow.prototype.odznaczWszystko = function(wybrane){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.naZaznaczenie = function(funkcja){	
-	this.sluchajacyZaznaczenia[this.sluchajacyZaznaczenia.length] = funkcja;
-}
-
-//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.powiadomZaznaczenie = function(znacznik){
-	for(var i in this.sluchajacyZaznaczenia){
-		this.sluchajacyZaznaczenia[i](znacznik);
+	for(var i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		
+		if (sluchacz.rodzajObiektu != "znacznik"){
+			continue;
+		}
+		if (sluchacz.zdarzenie != "selected"){
+			continue;
+		}
+		
+		sluchacz.funkcja(znacznik);
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.naOdznaczenie = function(funkcja){	
-	this.sluchajacyOdznaczenia[this.sluchajacyOdznaczenia.length] = funkcja;
-}
-
-//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.powiadomOdznaczenie = function(znacznik){
-	for(var i in this.sluchajacyOdznaczenia){
-		this.sluchajacyOdznaczenia[i](znacznik);
+	for(var i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		
+		if (sluchacz.rodzajObiektu != "znacznik"){
+			continue;
+		}
+		if (sluchacz.zdarzenie != "deselected"){
+			continue;
+		}
+		
+		sluchacz.funkcja(znacznik);
 	}
 }
 
@@ -289,6 +301,21 @@ MenedzerZnacznikow.prototype.pobierzZaznaczone = function(){
 	return wynik;
 }
 
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.pokazInformacje = function(element, dane, opoznienie){
+	clearTimeout(this.licznikPokazaniaDanych);
+	
+	var informacje = this.informacje;
+	
+	this.licznikPokazaniaDanych = setTimeout(function(){
+		informacje.pokaz(element, dane);
+	}, opoznienie);
+}
+
+MenedzerZnacznikow.prototype.ukryjInformacje = function(){
+	clearTimeout(this.licznikPokazaniaDanych);
+	this.informacje.ukryj();
+}
 
 
 

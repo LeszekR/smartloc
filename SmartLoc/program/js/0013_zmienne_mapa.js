@@ -18,7 +18,9 @@ var czas_opozn_dymkow_mapy_adres = 500;
 var domyslnaSzerokoscZnacznika = 20;
 var domyslnaWysokoscZnacznika = 34;
 
-function znacznik(kolor, oznaczenie = "", gwiazdka = null, szerokosc = domyslnaSzerokoscZnacznika, wysokosc = domyslnaWysokoscZnacznika){
+var dolnyMarginesDymkow = 5;
+
+function zncz(kolor, oznaczenie = "", gwiazdka = null, szerokosc = domyslnaSzerokoscZnacznika, wysokosc = domyslnaWysokoscZnacznika){
 	return {
 		kolor: kolor, 
 		oznaczenie: oznaczenie,
@@ -66,8 +68,8 @@ var opcjeZnacznikow = {
 	samochody: {
 		samochod: {
 			domyslny: {
-				domyslny: znacznik("#FF0000"),
-				zaznaczony: znacznik("#FFFF00"),
+				domyslny: zncz("#FF0000"),
+				zaznaczony: zncz("#FFFF00"),
 			},
 			nowaWiadomosc: {
 				domyslny: znacznikGwiazdka("#FF0000", "#FF0000"),
@@ -77,27 +79,27 @@ var opcjeZnacznikow = {
 	},
 	trasa: {
 		wiadomosc: {
-			domyslny: znacznik("#0000FF"),
-			zaznaczony: znacznik("#FF00FF"),
+			domyslny: zncz("#0000FF"),
+			zaznaczony: zncz("#FF00FF"),
 		},
 		zaladunek: {
 			domyslny: {
-				domyslny: znacznik("#FF0000", "!"),
-				zaznaczony: znacznik("#FFFF00", "!"),
+				domyslny: zncz("#FF0000", "!"),
+				zaznaczony: zncz("#FFFF00", "!"),
 			},
 			odwiedzony: {
-				domyslny: znacznik("#FF0000"),
-				zaznaczony: znacznik("#FFFF00"),
+				domyslny: zncz("#FF0000"),
+				zaznaczony: zncz("#FFFF00"),
 			}
 		},
 		rozladunek: {
 			domyslny: {
-				domyslny: znacznik("#00FF00", "!"),
-				zaznaczony: znacznik("#00FFFF", "!"),
+				domyslny: zncz("#00FF00", "!"),
+				zaznaczony: zncz("#00FFFF", "!"),
 			},
 			odwiedzony: {
-				domyslny: znacznik("#00FF00"),
-				zaznaczony: znacznik("#00FFFF"),
+				domyslny: zncz("#00FF00"),
+				zaznaczony: zncz("#00FFFF"),
 			}
 		}
 	}
@@ -115,7 +117,7 @@ var znacznikiGrup = {
 			podgrupy: [], // default
 			znacznik: {
 				//domyslny: powiekszZnacznik(domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
-				domyslny: rozszerzZnacznik("#00ff00", null, null, domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
+				domyslny: rozszerzZnacznik("#cc0000", null, null, domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
 				zaznaczony: powiekszZnacznik(domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.zaznaczony),
 			}
 		},
