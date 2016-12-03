@@ -57,8 +57,6 @@ function narysujTrase(zlecenie){
 	
 	narysujPrzebiegTrasy(pozycje, adresy, zlecenie);
 	narysujPunktyTrasy(pozycje, adresy, zlecenie);
-		
-	menedzerZnacznikowTrasy.odswiezGrupy();
 	
 	menedzerZnacznikowTrasy.wycentrujWszystko();
 }

@@ -248,20 +248,10 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
 	}
 	
 	if (wybranaGrupa !== undefined){
-		this.dodajZnacznikDoGrupy(znacznik, wybranaGrupa, podgrupa);
+		grupa.dodaj(znacznik);
 		wybranaGrupa.odswiez();
 	}
 };
-
-//------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.dodajZnacznikDoGrupy = function(znacznik, grupa) {
-	if (this.grupaZnacznika(znacznik) != null){
-		console.log(this.grupaZnacznika(znacznik));
-	}
-	
-	grupa.znaczniki[grupa.znaczniki.length] = znacznik;
-	znacznik.pobierzZnacznik().setMap(null);
-}
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.odlegloscM = function(latlng1, latlng2) {

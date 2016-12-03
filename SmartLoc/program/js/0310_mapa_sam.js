@@ -57,8 +57,6 @@ function pokazMapeSamochodow() {
 		}
 		
 		menedzerZnacznikowAut.wycentrujWszystko();
-		
-		menedzerZnacznikowAut.odswiezGrupy();
 	}
         
 	pokazElement("samoch_mapa");

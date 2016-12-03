@@ -105,13 +105,6 @@ MenedzerZnacznikow.prototype.utworzGrupe = function(id, opcjeZnacznikow){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.odswiezGrupy = function(){	
-	for(var i in this.grupy){
-		this.grupy[i].odswiez();
-	}
-}
-
-//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.usun = function(znacznik){
 	var indeks = this.pobierzIndeksZnacznika(znacznik);
 	if (indeks == null){
