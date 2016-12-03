@@ -61,102 +61,100 @@ WarstwaGrupZnacznikow.prototype.onRemove = function() {
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.odswiez = function() {
-	if (this.poprzedniZoom != this.mapa.getZoom()){
-		if (this.poprzedniZoom < this.mapa.getZoom()){
-			// Bliżej - rozbijamy grupę?
+	if (this.poprzedniZoom < this.mapa.getZoom()){
+		// Bliżej - rozbijamy grupę?
+		
+		for(var i = 0; i < this.grupy.length; i++){
+			var grupa = this.grupy[i];
+			var pozycjaGrupy = grupa.pozycja;
+		
+			for(var j = 0; j < grupa.wszystkieZnaczniki().length; j++){
+				var znacznik = grupa.wszystkieZnaczniki()[j];
+				var pozycjaZnacznika = znacznik.pobierzPozycje();
+				
+				if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) > promienGrupowaniaPx){ // Wyjmujemy znacznik z grupy
+					grupa.usun(znacznik);
+				}
+			}
+		}
+	}
+	
+	// Zarówno po rozbiciu grup jak i po oddaleniu - łączymy znaczniki lub dodajemy je do grup?
+	//do {
+		var zmiana = false;
+		
+		for(var i = 0; i < this.znaczniki.length; i++){
+			var znacznik1 = this.znaczniki[i];
 			
-			for(var i = 0; i < this.grupy.length; i++){
-				var grupa = this.grupy[i];
+			if (this.grupaZnacznika(znacznik1) != null){
+				continue;
+			}
+			
+			var pozycjaZnacznika1 = znacznik1.pobierzPozycje();
+			
+			var dodany = false;
+			
+			for(var j = 0; j < this.grupy.length; j++){
+				var grupa = this.grupy[j];
 				var pozycjaGrupy = grupa.pozycja;
+				
+				if (this.odlegloscPx(pozycjaZnacznika1, pozycjaGrupy) < promienGrupowaniaPx){ 
+					grupa.dodaj(znacznik1, this.podgrupaZnacznika(znacznik1));
+					dodany = true;
+					zmiana = true;
+					break;
+				}
+			}
+				
 			
-				for(var j = 0; j < grupa.wszystkieZnaczniki().length; j++){
-					var znacznik = grupa.wszystkieZnaczniki()[j];
-					var pozycjaZnacznika = znacznik.pobierzPozycje();
+			if (!dodany){ // Jak nie możemy dodać do grupy, to może uda się połączyć z innym znacznikiem w nową grupę?
+				for(var j = i + 1; j < this.znaczniki.length; j++){
+					var znacznik2 = this.znaczniki[j];
 					
-					if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) > promienGrupowaniaPx){ // Wyjmujemy znacznik z grupy
-						grupa.usun(znacznik);
+					if (this.grupaZnacznika(znacznik2) != null){
+						continue;
 					}
+				
+					var pozycjaZnacznika2 = znacznik2.pobierzPozycje();
+					var odl = this.odlegloscPx(pozycjaZnacznika1, pozycjaZnacznika2);
+					if (odl < promienGrupowaniaPx){ // Łączymy znaczniki w grupę
+						this.nowaGrupa([znacznik1, znacznik2]);
+						zmiana = true;
+						break;
+					}					
 				}
 			}
 		}
 		
-		// Zarówno po rozbiciu grup jak i po oddaleniu - łączymy znaczniki lub dodajemy je do grup?
-		//do {
-			var zmiana = false;
+		// A może łączymy grupy?
+		
+		for(var i = 0; i < this.grupy.length; i++){
+			var grupa1 = this.grupy[i];
+			var pozycjaGrupy1 = grupa1.pozycja;
 			
-			for(var i = 0; i < this.znaczniki.length; i++){
-				var znacznik1 = this.znaczniki[i];
+			for(var j = i + 1; j < this.grupy.length; j++){
+				var grupa2 = this.grupy[j];
+				var pozycjaGrupy2 = grupa2.pozycja;
 				
-				if (this.grupaZnacznika(znacznik1) != null){
+				if (grupa2 == undefined || grupa1 == grupa2){
 					continue;
 				}
+									
+				if (this.odlegloscPx(pozycjaGrupy1, pozycjaGrupy2) < promienGrupowaniaPx){ // Łączymy grupy
+					var znaczniki = grupa2.wszystkieZnaczniki().slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
 				
-				var pozycjaZnacznika1 = znacznik1.pobierzPozycje();
-				
-				var dodany = false;
-				
-				for(var j = 0; j < this.grupy.length; j++){
-					var grupa = this.grupy[j];
-					var pozycjaGrupy = grupa.pozycja;
-					
-					if (this.odlegloscPx(pozycjaZnacznika1, pozycjaGrupy) < promienGrupowaniaPx){ 
-						grupa.dodaj(znacznik1, this.podgrupaZnacznika(znacznik1));
-						dodany = true;
+					grupa2.usunWszystkie(); // Potem zostanie usunięta całkowicie
+	
+					for(var k = 0; k < znaczniki.length; k++){
+						var znacznik = znaczniki[k];
+						grupa1.dodaj(znacznik, this.podgrupaZnacznika(znacznik));
 						zmiana = true;
-						break;
-					}
-				}
-					
-				
-				if (!dodany){ // Jak nie możemy dodać do grupy, to może uda się połączyć z innym znacznikiem w nową grupę?
-					for(var j = i + 1; j < this.znaczniki.length; j++){
-						var znacznik2 = this.znaczniki[j];
-						
-						if (this.grupaZnacznika(znacznik2) != null){
-							continue;
-						}
-					
-						var pozycjaZnacznika2 = znacznik2.pobierzPozycje();
-						var odl = this.odlegloscPx(pozycjaZnacznika1, pozycjaZnacznika2);
-						if (odl < promienGrupowaniaPx){ // Łączymy znaczniki w grupę
-							this.nowaGrupa([znacznik1, znacznik2]);
-							zmiana = true;
-							break;
-						}					
 					}
 				}
 			}
-			
-			// A może łączymy grupy?
-			
-			for(var i = 0; i < this.grupy.length; i++){
-				var grupa1 = this.grupy[i];
-				var pozycjaGrupy1 = grupa1.pozycja;
-				
-				for(var j = i + 1; j < this.grupy.length; j++){
-					var grupa2 = this.grupy[j];
-					var pozycjaGrupy2 = grupa2.pozycja;
-					
-					if (grupa2 == undefined || grupa1 == grupa2){
-						continue;
-					}
-										
-					if (this.odlegloscPx(pozycjaGrupy1, pozycjaGrupy2) < promienGrupowaniaPx){ // Łączymy grupy
-						var znaczniki = grupa2.wszystkieZnaczniki().slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
-					
-						grupa2.usunWszystkie(); // Potem zostanie usunięta całkowicie
-		
-						for(var k = 0; k < znaczniki.length; k++){
-							var znacznik = znaczniki[k];
-							grupa1.dodaj(znacznik, this.podgrupaZnacznika(znacznik));
-							zmiana = true;
-						}
-					}
-				}
-			}
-		//} while(zmiana);
-		this.poprzedniZoom = this.mapa.getZoom();
-	}
+		}
+	//} while(zmiana);
+	this.poprzedniZoom = this.mapa.getZoom();
 	
 	var kopiaGrup = this.grupy.slice();
 	for(i in kopiaGrup){
