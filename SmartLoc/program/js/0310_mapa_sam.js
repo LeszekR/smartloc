@@ -20,7 +20,7 @@ function pokazMapeSamochodow() {
 		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseout", ukryjDymekSamochodow);
 		
 		
-		menedzerZnacznikowAut.utworzGrupe("samochody", "../graphics/samochody/grupy/grupa_");
+		menedzerZnacznikowAut.utworzGrupe("samochody", znacznikiGrup.samochody);
 		
 		for (var i in dane_sam){
 			var samochod = dane_sam[i];

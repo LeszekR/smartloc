@@ -24,9 +24,7 @@ function pokazMapeTrasy(zlecenie) {
 		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupyPunktowTrasy);
 		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseout", ukryjDymekTrasy);
 		
-		menedzerZnacznikowTrasy.utworzGrupe("wiadomosci", "../graphics/trasa/grupy/wiadomosci/grupa_");
-		menedzerZnacznikowTrasy.utworzGrupe("zaladunki", "../graphics/trasa/grupy/zaladunki/grupa_");
-		menedzerZnacznikowTrasy.utworzGrupe("rozladunki", "../graphics/trasa/grupy/rozladunki/grupa_");
+		menedzerZnacznikowTrasy.utworzGrupe("trasa", znacznikiGrup.trasa);
 		
 		directionsService = new google.maps.DirectionsService();
 	}
@@ -95,7 +93,7 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 		});
 			
 		menedzerZnacznikowTrasy.dodaj(znacznik);
-		menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "wiadomosci");
+		menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "trasa", "wiadomosc");
 	}
 	
 	for(a in adresy){
@@ -124,12 +122,7 @@ function narysujPunktyTrasy(pozycje, adresy, zlecenie){
 			
 		menedzerZnacznikowTrasy.dodaj(znacznik);
 		
-		if (adres.zal_rozl == "zal"){
-			menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "zaladunki");
-		}
-		else {
-			menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "rozladunki");
-		}
+		menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "trasa", typ);
 	}
 	
 	menedzerZnacznikowTrasy.wycentrujWszystko();

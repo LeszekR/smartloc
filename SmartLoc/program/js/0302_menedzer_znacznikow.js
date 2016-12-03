@@ -85,13 +85,8 @@ MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.utworzGrupe = function(id, sciezkaIkon){
-	/*this.grupy[id] = new MarkerClusterer(this.mapa, [], {
-		imagePath: sciezkaIkon,
-		averageCenter: true,
-	});*/
-	
-	var grupa = new WarstwaGrupZnacznikow(this.mapa, this, znacznikiGrup.samochody);
+MenedzerZnacznikow.prototype.utworzGrupe = function(id, opcjeZnacznikow){	
+	var grupa = new WarstwaGrupZnacznikow(this.mapa, this, opcjeZnacznikow);
 	
 	for(var i in this.sluchacze){
 		var sluchacz = this.sluchacze[i];

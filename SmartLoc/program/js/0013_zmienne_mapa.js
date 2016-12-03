@@ -125,15 +125,15 @@ var znacznikiGrup = {
 	trasa: [
 		{
 			podgrupy: ["wiadomosc", "zaladunek", "rozladunek"],
-			znacznik: opcjeZnacznikow.trasa.zaladunek.domyslny
+			znacznik: opcjeZnacznikow.trasa.zaladunek.odwiedzony
 		},
 		{
 			podgrupy: ["wiadomosc", "zaladunek"],
-			znacznik: opcjeZnacznikow.trasa.zaladunek.domyslny
+			znacznik: opcjeZnacznikow.trasa.zaladunek.odwiedzony
 		},
 		{
 			podgrupy: ["wiadomosc", "rozladunek"],
-			znacznik: opcjeZnacznikow.trasa.rozladunek.domyslny
+			znacznik: opcjeZnacznikow.trasa.rozladunek.odwiedzony
 		},
 		{
 			podgrupy: ["wiadomosc"],
@@ -141,11 +141,11 @@ var znacznikiGrup = {
 		},
 		{
 			podgrupy: ["zaladunek"],
-			znacznik: opcjeZnacznikow.trasa.zaladunek.domyslny
+			znacznik: opcjeZnacznikow.trasa.zaladunek.odwiedzony
 		},
 		{
 			podgrupy: ["rozladunek"],
-			znacznik: opcjeZnacznikow.trasa.rozladunek.domyslny
+			znacznik: opcjeZnacznikow.trasa.rozladunek.odwiedzony
 		},
 	],
 };

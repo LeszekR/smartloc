@@ -490,7 +490,7 @@ GrupaZnacznikow.prototype.opcjeZnacznika = function() {
 GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
 	for(i in opcjeGrupy.podgrupy){
 		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (!istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
 			return false;
 		}
 	}
