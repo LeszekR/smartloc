@@ -50,24 +50,21 @@ function zresetujMapeTrasy(){
 
 //------------------------------------------------------------------------------
 function narysujTrase(zlecenie){
-//	var pozycje = dajHistoriePozycji(zlecenie);
-
 	var adresy = dajAdresyZlecenia(zlecenie);
 	adresy.sort(sortujDataId);
 	
 	zresetujMapeTrasy();
 	
-	narysujPrzebiegTrasy(dane_poz, adresy, zlecenie);
-	narysujPunktyTrasy(dane_poz, adresy, zlecenie);
+	narysujPrzebiegTrasy(adresy, zlecenie);
+	narysujPunktyTrasy(adresy, zlecenie);
 	
 	menedzerZnacznikowTrasy.wycentrujWszystko();
 }
 
 //------------------------------------------------------------------------------
-function narysujPunktyTrasy(pozycje, adresy, zlecenie){
-	wiadomosci = dajWiadomosci(zlecenie);
-	for(w in wiadomosci){
-		var wiadomosc = wiadomosci[w];
+function narysujPunktyTrasy(adresy, zlecenie){
+	for(w in dane_wiad){
+		var wiadomosc = dane_wiad[w];
 		
 		var idPozycji = idOstatniejPozycjiWiad(wiadomosc);
 		if (idPozycji == null){
@@ -157,11 +154,11 @@ function statusAdresu(adres){
 }
 
 //------------------------------------------------------------------------------
-function narysujPrzebiegTrasy(pozycje, adresy, zlecenie){
+function narysujPrzebiegTrasy(adresy, zlecenie){
 	var prawidlowePozycje = [];
-	for(i in pozycje){
-		if (obiektLatLng(pozycje[i]) != null){
-			prawidlowePozycje[prawidlowePozycje.length] = pozycje[i];
+	for(i in dane_poz){
+		if (obiektLatLng(dane_poz[i]) != null){
+			prawidlowePozycje[prawidlowePozycje.length] = dane_poz[i];
 		}
 	}
 	  
