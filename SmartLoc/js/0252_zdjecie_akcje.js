@@ -5,12 +5,12 @@ var wiadZrodlowa;
 function pokazZdjecie(powiazanaWiadomosc) {
     wiadZrodlowa = powiazanaWiadomosc;
 
-    zdjecieDuze = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
-    zdjecieDuze = zdjecieDuze.replace(/-m\./, '\.');
+    zdj = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
+    zdj = zdj.replace(/-m\./, '\.');
 
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
 
-    wstawZdjecie(canvasElem, zdjecieDuze, adrZdjecDuzych, 'zmiescCale');
+    wstawZdjecie(canvasElem, zdj, adrZdjecDuzych, true);
 
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
@@ -28,12 +28,15 @@ function schowajZdjecie() {
 }
 
 //==============================================================================
-function wstawZdjecie(canvasElem, zdjeciePlik, katalog) {
-    zdjecieDuze = new Image();
-    zdjecieDuze.onload = function () {
-        wyswietlZdjecie(zdjecieDuze, canvasElem, 'zmiescCale');
+function wstawZdjecie(canvasElem, zdjeciePlik, katalog, zapamietajZdjecie) {
+    var zdj = new Image();
+    zdj.onload = function () {
+        wyswietlZdjecie(zdj, canvasElem);
     };
-    zdjecieDuze.src = katalog + zdjeciePlik;
+    zdj.src = katalog + zdjeciePlik;
+
+    if (zapamietajZdjecie)
+        zdjecieDuze = zdj;
 }
 
 //------------------------------------------------------------------------------
@@ -45,7 +48,7 @@ function zdjeciePoprzednie() {
 }
 function zmienZdjecie(szukajNaprzod) {
     var wiadZrod;
-    
+
     margines = 0;
 
     if (szukajNaprzod) {
@@ -88,7 +91,7 @@ function zoomZdjecia(powieksz) {
     ctx.scale(skala, skala);
 
     var zdj = new Image();
-    zdj.src = adrZdjecDuzych + zdjecieDuze;
+    zdj.src = adrZdjecDuzych + zdj;
     wyswietlZdjecie(zdj, canvasElem, 'przytnij');
 }
 
@@ -118,10 +121,10 @@ function wyswietlZdjecie(zdjecie, canvasElem) {
     else
         cSzer = cWys * zSzer / zWys;
 
-    if (cSzer < szer)
+//    if (cSzer < szer)
         cX = (szer - cSzer) / 2;
-    if (cWys < wys)
-        cY = (szer - cWys) / 2;
+//    if (cWys < wys)
+        cY = (wys - cWys) / 2;
 
     canvasElem.width = szer;
     canvasElem.height = wys;

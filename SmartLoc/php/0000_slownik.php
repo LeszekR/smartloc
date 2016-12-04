@@ -11,4 +11,7 @@ if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER
 if ($jezyk == null)
     $jezyk = 'pl';
 
+if (strlen($jezyk) > 2)
+    $jezyk = strlower(substr($jezyk, 0, 2));
+
 echo file_get_contents('..\dane\json\0000_slownik_' . $jezyk . '.json');
