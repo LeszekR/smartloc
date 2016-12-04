@@ -19,8 +19,6 @@ function tworzListeSamoch() {
 
     ustawKolory(teraz);
     pokazMapeSamochodow();
-	
-	test(); // !!!!!!!!!!!!!!!!!
 }
 
 //------------------------------------------------------------------------------

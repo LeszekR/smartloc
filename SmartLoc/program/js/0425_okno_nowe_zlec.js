@@ -106,12 +106,15 @@ function zaznaczAutaWZasiegu(dane){
 	dane.znacznik = new Znacznik("noweZlecenie", dane.pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, null);
 	
 	menedzerZnacznikowAut.zaznaczWybrane(znaczniki);
+	menedzerZnacznikowAut.pokazZaznaczone();
 }
 
 //------------------------------------------------------------------------------
 function ukryjAutaWZasiegu(dane){
-	menedzerZnacznikowAut.zaznaczWybrane(dane.znacznik);
-	znacznikNowegoZlecenia.pobierzZnacznik().setMap(null);
+	menedzerZnacznikowAut.zaznaczWybrane([]);
+	menedzerZnacznikowAut.pokazWszystkie();
+	
+	dane.znacznik.pobierzZnacznik().setMap(null);
 }
 
 //------------------------------------------------------------------------------

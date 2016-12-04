@@ -373,6 +373,9 @@ GrupaZnacznikow.prototype.usun = function(znacznik){
 	if (znacznik.czyWidoczny()){
 		znacznik.pobierzZnacznik().setMap(this.mapa);
 	}
+	if (this.znaczniki.length == 0){
+		this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
+	}
 }
 
 //------------------------------------------------------------------------------
@@ -386,6 +389,7 @@ GrupaZnacznikow.prototype.usunWszystkie = function(){
 	
 	this.znaczniki = [];
 	this.podgrupy = {};
+	this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
 }
 
 //------------------------------------------------------------------------------

@@ -388,6 +388,30 @@ MenedzerZnacznikow.prototype.pobierzZaznaczone = function(){
 }
 
 //------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.pokazWszystkie = function(){
+	for(var i in this.znaczniki){
+		var znacznik = this.znaczniki[i];
+		if (!znacznik.czyWidoczny()){
+			znacznik.ustawWidocznosc(true);
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.pokazZaznaczone = function(){
+	for(var i in this.znaczniki){
+		var znacznik = this.znaczniki[i];
+		
+		var widoczny = znacznik.czyWidoczny();
+		var zaznaczony = znacznik.czyZaznaczony();
+		
+		if (widoczny != zaznaczony){
+			znacznik.ustawWidocznosc(zaznaczony);
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.pokazInformacje = function(element, dane, opoznienie){
 	clearTimeout(this.licznikPokazaniaDanych);
 	
