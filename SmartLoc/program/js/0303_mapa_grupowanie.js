@@ -30,12 +30,6 @@ function WarstwaGrupZnacznikow(mapa, menedzerMarkerow, opcjeGrup){
 		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
 		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
 	})(this);
-	
-	(function(warstwaGrupZnacznikow, menedzerMarkerow){
-		warstwaGrupZnacznikow.sluchajZdarzenia("click", function(grupa){
-			menedzerMarkerow.zaznaczWybrane(grupa.wszystkieZnaczniki());
-		});
-	})(this, menedzerMarkerow);
 }
 
 //------------------------------------------------------------------------------

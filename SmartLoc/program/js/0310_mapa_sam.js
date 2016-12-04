@@ -7,16 +7,20 @@ var oknoDaneSamochodu;
 function pokazMapeSamochodow() {	
 	if (mapaSamochodow == undefined){
 		mapaSamochodow = utworzMape($("#samoch_mapa"));
-		menedzerZnacznikowAut = new MenedzerZnacznikow(mapaSamochodow);
+		menedzerZnacznikowAut = new MenedzerZnacznikow(mapaSamochodow, {
+			zaawansowaneZaznaczanie: true
+		});
 		
 		menedzerZnacznikowAut.sluchajZdarzenia("selected", ustawZaznaczenieSamochod);
 		menedzerZnacznikowAut.sluchajZdarzenia("deselected", usunZaznaczenieSamochod);
 		
 		menedzerZnacznikowAut.sluchajZdarzenia("rightclick", akcjeSamochodu, "marker");
 		menedzerZnacznikowAut.sluchajZdarzenia("mouseenter", pokazDymekSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("click", pokazDymekSamochodu, "marker");
 		menedzerZnacznikowAut.sluchajZdarzenia("mouseout", ukryjDymekSamochodow, "marker");
 		
 		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupySamochodow);
+		menedzerZnacznikowAut.sluchajZdarzeniaGrup("click", pokazDymekGrupySamochodow);
 		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseout", ukryjDymekSamochodow);
 		
 		

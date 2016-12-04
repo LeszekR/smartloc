@@ -19,9 +19,11 @@ function pokazMapeTrasy(zlecenie) {
 		menedzerZnacznikowTrasy.sluchajZdarzenia("deselected", usunZaznaczenieTrasa);
 		
 		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseenter", pokazDymekPunktuTrasy, "marker");
+		menedzerZnacznikowTrasy.sluchajZdarzenia("click", pokazDymekPunktuTrasy, "marker");
 		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekTrasy, "marker");
 		
 		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupyPunktowTrasy);
+		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("click", pokazDymekGrupyPunktowTrasy);
 		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseout", ukryjDymekTrasy);
 		
 		menedzerZnacznikowTrasy.utworzGrupe("trasa", znacznikiGrup.trasa);

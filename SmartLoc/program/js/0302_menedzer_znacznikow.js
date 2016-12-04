@@ -1,5 +1,5 @@
 
-function MenedzerZnacznikow(mapa){
+function MenedzerZnacznikow(mapa, opcje){
 	// Przepisanie danych
 	this.mapa = mapa;
 	
@@ -13,12 +13,43 @@ function MenedzerZnacznikow(mapa){
 	// {zdarzenie: "", rodzaj: "znacznik|element|oba", funkcja: "", funkcjaPriv: "", rodzajObiektu="znacznik|grupa"}
 	// funkcjaPriv ma za zadanie wywołać funkcję
 	this.sluchacze = [];
-
-	this.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
-		menedzerZnacznikow.zaznaczWybrane([znacznik]);
-	}, "oba");
 	
 	this.informacje = new WarstwaInformacji(this.mapa, this);
+	
+	this.ctrl = false; // Google mapy nie przekazują tych danych w eventach
+	this.shift = false;
+	
+	if (opcje.zaawansowaneZaznaczanie === true){
+		// Zaznaczanie z ctrl i shift
+		// Shift działa dzięki sprawdzaniu kolejności powiązanych elementów
+		(function(menedzerZnacznikow){
+			$(window).keydown(function(e){
+				if(e.which == 16){
+					menedzerZnacznikow.shift = true;
+				}
+				if(e.which == 17){
+					menedzerZnacznikow.ctrl = true;
+				}
+			});
+			$(window).keyup(function(e){
+				if(e.which == 16){
+					menedzerZnacznikow.shift = false;
+				}
+				if(e.which == 17){
+					menedzerZnacznikow.ctrl = false;
+				}
+			});
+		})(this);
+	}
+	
+	(function(menedzerZnacznikow){
+		menedzerZnacznikow.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
+			menedzerZnacznikow.zaznaczenieZdarzenie(znacznik);
+		});
+		menedzerZnacznikow.sluchajZdarzeniaGrup("click", function(grupa){
+			menedzerZnacznikow.zaznaczenieZdarzenie(grupa);
+		});
+	})(this);
 }
 
 //------------------------------------------------------------------------------
@@ -161,6 +192,66 @@ MenedzerZnacznikow.prototype.pobierzIndeksZnacznika = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
+// Element - znacznik albo grupa
+MenedzerZnacznikow.prototype.zaznaczenieZdarzenie = function(element){
+	var znaczniki;
+	if (element.__proto__.constructor == Znacznik){ // Znacznik
+		znaczniki = [element]
+	}
+	else { // Grupa
+		znaczniki = element.wszystkieZnaczniki();
+	}
+	
+	var wybrane = [];
+	
+	if (this.ctrl){
+		wybrane = this.pobierzZaznaczone();
+	}
+	if (this.shift){
+		document.getSelection().removeAllRanges();
+		
+		if (znaczniki.length == 1){
+			var zaznaczone = this.pobierzZaznaczone();
+			
+			var poczatek = $(zaznaczone[zaznaczone.length - 1].pobierzElement()).index();
+			var koniec = $(znaczniki[0].pobierzElement()).index();
+			
+			if (koniec < poczatek){
+				var tmp = poczatek;
+				poczatek = koniec;
+				koniec = tmp;
+			}
+			
+			if (!this.ctrl){
+				wybrane = [zaznaczone[zaznaczone.length - 1]];
+			}
+			
+			for(i in this.znaczniki){
+				var znacznik = this.znaczniki[i];
+				var pozycja = $(znacznik.pobierzElement()).index();
+				
+				if (poczatek < pozycja && pozycja <= koniec){
+					if (wybrane.indexOf(znacznik) < 0){
+						wybrane[wybrane.length] = znacznik;
+					}
+				}
+			}
+		}
+	}
+	else {
+		for(var i in znaczniki){
+			var znacznik = znaczniki[i];
+			
+			if (wybrane.indexOf(znacznik) < 0){
+				wybrane[wybrane.length] = znacznik;
+			}
+		}
+	}
+	
+	this.zaznaczWybrane(wybrane);
+}
+
+//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.zaznaczWybrane = function(wybrane){
 	var indeksy = [];
 	
@@ -234,7 +325,7 @@ funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
 */
 MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
 	(function(menedzerZnacznikow, funkcja){		
-		funkcjaPriv = function(){
+		funkcjaPriv = function(e){
 			var element = this;
 			var znacznik = menedzerZnacznikow.pobierzZnacznik(element);
 			funkcja(znacznik, menedzerZnacznikow);
