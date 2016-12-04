@@ -1,0 +1,117 @@
+
+var iloscTrwajacychObliczenCzasuDojazdu;
+
+//------------------------------------------------------------------------------
+// Funkcja asynchroniczna! Po zakończeniu woła pokazSamochodyWZasieguZlecenia
+function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
+	var dane = {
+		pozycja: {
+			lat: lat,
+			lng: lng
+		},
+		czas: czas,
+		samochody: [],
+	};
+		
+	iloscTrwajacychObliczenCzasuDojazdu = 0;
+	
+	for(var i in dane_sam){
+		var samochod = dane_sam[i];
+		
+		var pozycjaSamochodu = samochodLatLng(samochod);
+		if (pozycjaSamochodu == null){
+			continue;
+		}
+		
+		var odleglosc = odlegloscM(dane.pozycja, pozycjaSamochodu) / 1000;
+		if (odleglosc > maksOdlegloscKm){
+			continue;
+		}
+		
+		if (samochod.rozlad_termin != undefined && samochod.rozlad_termin != ""){
+			var minCzasDojazdu = odleglosc / maksPredkoscSrednia;
+			minCzasDojazdu = czasJazdyKierowcy(minCzasDojazdu, odleglosc);
+			
+			if (parseInt(samochod.rozlad_termin) + czasRozladunku + minCzasDojazdu >= parseInt(czas)){
+				continue;
+			}
+		}
+		
+		var daneTrasy = {
+			origin: pozycjaSamochodu,
+			waypoints: [],
+			destination: dane.pozycja,
+			travelMode: 'DRIVING'
+		};
+		
+		iloscTrwajacychObliczenCzasuDojazdu++;
+		
+		(function(dane, samochod){
+			var directionsService = new google.maps.DirectionsService();
+			directionsService.route(daneTrasy, function(result, status) {
+				if (result.routes[0] !== undefined){
+					var czas = result.routes[0].legs[0].duration.value / 60;
+					
+					var czasPrzybycia = parseInt(samochod.rozlad_termin) + czasRozladunku + czas;
+					
+					if (czasPrzybycia <= dane.czas){
+						dane.samochody[dane.samochody.length] = {
+							dane: samochod,
+							koniecZlecenia: parseInt(samochod.rozlad_termin),
+							czasPrzybycia: czasPrzybycia
+						};
+					}
+					
+					iloscTrwajacychObliczenCzasuDojazdu--;
+					if (iloscTrwajacychObliczenCzasuDojazdu == 0){
+						pokazSamochodyWZasieguZlecenia(dane);
+					}
+				}
+			});
+		})(dane, samochod);
+	}
+}
+
+//------------------------------------------------------------------------------
+function pokazSamochodyWZasieguZlecenia(dane){
+	zaznaczAutaWZasiegu(dane);
+	// Jakieś okienko?
+	
+	for(var i in dane.samochody){
+		var s = dane.samochody[i];
+		console.log("============" + i + "============");
+		console.log(s.dane);
+		console.log("koniecZlecenia: " + s.koniecZlecenia);
+		console.log("czasPrzybycia: " + s.czasPrzybycia);
+	}
+}
+
+//------------------------------------------------------------------------------
+function zaznaczAutaWZasiegu(dane){
+	var znaczniki = [];
+	for(var i in dane.samochody){
+		var znacznik = dane.samochody[i].dane.wiersz.znacznik;
+		if (znacznik === undefined){
+			continue;
+		}
+		znaczniki[znaczniki.length] = znacznik;
+	}
+	
+	var ikonaGlowna = opcjeZnacznikow.samochody.noweZlecenie.domyslny;
+	var ikonaZaznaczenie = opcjeZnacznikow.samochody.noweZlecenie.zaznaczony;
+	dane.znacznik = new Znacznik("noweZlecenie", dane.pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, null);
+	
+	menedzerZnacznikowAut.zaznaczWybrane(znaczniki);
+}
+
+//------------------------------------------------------------------------------
+function ukryjAutaWZasiegu(dane){
+	menedzerZnacznikowAut.zaznaczWybrane(dane.znacznik);
+	znacznikNowegoZlecenia.pobierzZnacznik().setMap(null);
+}
+
+//------------------------------------------------------------------------------
+function test(){
+	sprawdzSamochodyWZasieguZlecenia(45.5, 3, 24589999);
+}
+

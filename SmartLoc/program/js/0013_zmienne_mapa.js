@@ -75,6 +75,10 @@ var opcjeZnacznikow = {
 				domyslny: znacznikGwiazdka("#FF0000", "#FF0000"),
 				zaznaczony: znacznikGwiazdka("#FFFF00", "#FF0000"),
 			}
+		},
+		noweZlecenie: {
+			domyslny: zncz("#0000FF"),
+			zaznaczony: zncz("#0000CC"),
 		}
 	},
 	trasa: {
@@ -152,3 +156,6 @@ var znacznikiGrup = {
 
 
 
+var maksOdlegloscKm = 200; // Dalej niż na tyle kilometrów kierowca nie pojedzie do nowego zlecenia
+var czasRozladunku = 120; // W minutach
+var maksPredkoscSrednia = 140; // km/h - może być blizej niż maksOdlegloscKm od danego miejsca, ale ma nie jechać jak wariat

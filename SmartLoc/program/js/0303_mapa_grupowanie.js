@@ -275,28 +275,11 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.odlegloscM = function(latlng1, latlng2) {
-	latlng1 = obiektLatLng(latlng1);
-	latlng2 = obiektLatLng(latlng2);
-	
-	var promienRownika = 6378.1370;
-	var _d2r = (Math.PI / 180.0);
-
-    var dlng = (latlng2.lng - latlng1.lng) * _d2r;
-    var dlat = (latlng2.lat - latlng1.lat) * _d2r;
-    var a = Math.pow(Math.sin(dlat / 2.0), 2.0) + Math.cos(latlng1.lat * _d2r) * Math.cos(latlng2.lat * _d2r) * Math.pow(Math.sin(dlng / 2.0), 2.0);
-    var c = 2.0 * Math.atan2(Math.sqrt(a), Math.sqrt(1.0 - a));
-    var d = promienRownika * c;
-
-    return d * 1000;
-};
-
-//------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.odlegloscPx = function(latlng1, latlng2) {
 	latlng1 = obiektLatLng(latlng1);
 	latlng2 = obiektLatLng(latlng2);
 	
-	var res = this.odlegloscM(latlng1, latlng2) / metryNaPixel(latlng1.lat, this.mapa.getZoom());
+	var res = odlegloscM(latlng1, latlng2) / metryNaPixel(latlng1.lat, this.mapa.getZoom());
 	//console.log(res);
 	return res;
 };

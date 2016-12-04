@@ -368,7 +368,7 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
 MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
 	var znacznik = this.pobierzZnacznik(znacznik);
 	
-	if (!this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
+	if (this.mapa.getBounds() !== undefined && !this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
 		this.mapa.setCenter(znacznik.pobierzPozycje());
 	}
 }

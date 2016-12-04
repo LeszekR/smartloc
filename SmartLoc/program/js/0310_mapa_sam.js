@@ -129,12 +129,12 @@ function ukryjDymekSamochodow(){
 }
 
 //------------------------------------------------------------------------------
-function samochodLatLng(samochod){
+function samochodLatLng(samochod){	
 	var lat = samochod.ost_poz_y;
 	var lng = samochod.ost_poz_x;
 	
 	if (lat === undefined || lng === undefined){
-		return null;
+		return obiektLatLng(samochod);
 	}
 	
 	lat = parseFloat(lat.replace(",", "."));
