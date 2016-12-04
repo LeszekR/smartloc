@@ -41,7 +41,8 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 			origin: pozycjaSamochodu,
 			waypoints: [],
 			destination: dane.pozycja,
-			travelMode: 'DRIVING'
+			travelMode: 'DRIVING',
+			unitSystem: google.maps.UnitSystem.METRIC
 		};
 		
 		iloscTrwajacychObliczenCzasuDojazdu++;
@@ -51,6 +52,9 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 			directionsService.route(daneTrasy, function(result, status) {
 				if (result.routes[0] !== undefined){
 					var czas = result.routes[0].legs[0].duration.value / 60;
+					var odleglosc = result.routes[0].legs[0].distance.value / 1000;
+					
+					czas = czasJazdyKierowcy(czas, odleglosc);
 					
 					var czasPrzybycia = parseInt(samochod.rozlad_termin) + czasRozladunku + czas;
 					
