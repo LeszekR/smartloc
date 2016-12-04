@@ -1,5 +1,10 @@
+
 // zdjęcia
 //var adrZdjecMalych = "c:/Programy/004_00_SmartLoc/SmartLoc/public_html/dane/zdjecia/male/";
+var zdjecieDuze;
+var margines = 0;
+var krokZoomZdjecia = 10;
+var ustawZoomZdjecia = 1;
 var adrZdjecMalych = "../dane/zdjecia/male/";
 var adrZdjecDuzych = "../dane/zdjecia/duze/";
 
@@ -44,7 +49,7 @@ var wiad_html = ["wiadom_naglowki", "wiadom_lista",
 var zdjecie_html = ["wiadomosc_zdjecie_duze",
                     "prz_poprzednie",
                     "prz_powieksz", 
-                    "prz_pomniejsz", 
+                    "prz_zmniejsz", 
                     "prz_nastepne"];
 
 // wielkość liter

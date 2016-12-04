@@ -1,19 +1,21 @@
 //------------------------------------------------------------------------------
 // ==> TU WSTAWIĆ POBRANIE WIADOMOŚCI JSON Z SERWERA
-function dajWiadomosci(nr_zlecenia) {
-    var wiadTest = {
-        1600059: wiadomosci_1600059,
-        1600078: wiadomosci_1600078,
-        1600084: wiadomosci_1600084,
-        1600118: wiadomosci_1600118,
-        1600132: wiadomosci_1600132,
-        1600158: wiadomosci_1600158,
-        1600153: wiadomosci_1600153,
-        1600160: wiadomosci_1600160,
-        1600155: wiadomosci_1600155,
-    }
-    return JSON.parse(wiadTest[nr_zlecenia]).wiadomosci;
-}
+//function dajWiadomosci(nr_zlecenia) {
+//    var wiadTest = {
+//        1600059: wiadomosci_1600059,
+//        1600078: wiadomosci_1600078,
+//        1600084: wiadomosci_1600084,
+//        1600118: wiadomosci_1600118,
+//        1600132: wiadomosci_1600132,
+//        1600158: wiadomosci_1600158,
+//        1600153: wiadomosci_1600153,
+//        1600160: wiadomosci_1600160,
+//        1600155: wiadomosci_1600155,
+//    }
+//    return JSON.parse(wiadTest[nr_zlecenia]).wiadomosci;
+//
+//    ajaxGet(setDaneWiad, '../php/dajWiadomosci', false, 'zlecenie=' + nr_zlecenia);
+//}
 
 //------------------------------------------------------------------------------
 // ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
@@ -70,9 +72,12 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
 
     // pobranie danych zlecenia
-    dane_wiad = dajWiadomosci(nr_zlecenia);
-    dane_poz = dajHistoriePozycji(nr_zlecenia);
+//    dane_wiad = dajWiadomosci(nr_zlecenia);
+//    dane_poz = dajHistoriePozycji(nr_zlecenia);
     dane_adr = dajAdresyZlecenia(nr_zlecenia);
+
+    dajWiadomosci(nr_zlecenia);
+    dajPozycjeAll(nr_zlecenia);
 
 
     // pobranie zlecenia wybranego z listy przez użytkownika
@@ -187,18 +192,16 @@ function tworzListeWiadomosci(nr_zlecenia) {
                     if (zdjecie != "") {
                         var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
             
-                        var canvWiadomZdjecie = nowyWezel("canvas", ["class","wiadom_zdjecie"],
+                        var canvZdjecieWiad = nowyWezel("canvas", ["class","wiadom_zdjecie"],
                                                                     ["alt", "zdjęcie:" + zdjecie]);
-                        wstawZdjecie(canvWiadomZdjecie, zdjecie, adrZdjecMalych, 'przytnij');
-                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvWiadomZdjecie);
+                        wstawZdjecie(canvZdjecieWiad, zdjecie, adrZdjecMalych, 'przytnij');
+                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
                         
                     } else {
                         var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc"],["class", "wiadom_szeroka"]);
                         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
                     }
                     divWiadomTresc.innerHTML = w.tresc;
-
-
 
 
             // wstawienie treści ze zdjęciem  +  czasów z autorem
