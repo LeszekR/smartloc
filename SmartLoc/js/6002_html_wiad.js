@@ -16,23 +16,23 @@
 //
 //    ajaxGet(setDaneWiad, '../php/dajWiadomosci', false, 'zlecenie=' + nr_zlecenia);
 //}
-
+//
 //------------------------------------------------------------------------------
-// ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
-function dajHistoriePozycji(nr_zlecenia) {
-    var pozTest = {
-        1600059: pozycje_1600059,
-        1600078: pozycje_1600078,
-        1600084: pozycje_1600084,
-        1600118: pozycje_1600118,
-        1600132: pozycje_1600132,
-        1600158: pozycje_1600158,
-        1600153: pozycje_1600153,
-        1600160: pozycje_1600160,
-        1600155: pozycje_1600155,
-    }
-    return JSON.parse(pozTest[nr_zlecenia]).pozycje;
-}
+//// ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
+//function dajHistoriePozycji(nr_zlecenia) {
+//    var pozTest = {
+//        1600059: pozycje_1600059,
+//        1600078: pozycje_1600078,
+//        1600084: pozycje_1600084,
+//        1600118: pozycje_1600118,
+//        1600132: pozycje_1600132,
+//        1600158: pozycje_1600158,
+//        1600153: pozycje_1600153,
+//        1600160: pozycje_1600160,
+//        1600155: pozycje_1600155,
+//    }
+//    return JSON.parse(pozTest[nr_zlecenia]).pozycje;
+//}
 
 
 //------------------------------------------------------------------------------
@@ -194,7 +194,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
             
                         var canvZdjecieWiad = nowyWezel("canvas", ["class","wiadom_zdjecie"],
                                                                     ["alt", "zdjęcie:" + zdjecie]);
-                        wstawZdjecie(canvZdjecieWiad, zdjecie, adrZdjecMalych, 'przytnij');
+                        wstawZdjecie(canvZdjecieWiad, zdjecie, adrZdjecMalych);
                         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
                         
                     } else {
