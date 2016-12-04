@@ -152,7 +152,7 @@ function wstawOpisyElementu(element) {
 function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
 
-//    console.log(indexTekstu);
+    //console.log(indexTekstu);
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 

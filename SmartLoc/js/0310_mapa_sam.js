@@ -7,18 +7,26 @@ var oknoDaneSamochodu;
 function pokazMapeSamochodow() {	
 	if (mapaSamochodow == undefined){
 		mapaSamochodow = utworzMape($("#samoch_mapa"));
-		menedzerZnacznikowAut = new MenedzerZnacznikow(mapaSamochodow);
+		menedzerZnacznikowAut = new MenedzerZnacznikow(mapaSamochodow, {
+			zaawansowaneZaznaczanie: true
+		});
 		
-		menedzerZnacznikowAut.utworzGrupe(1, "../graphics/samochody/grupy/grupa_");
-		
-		menedzerZnacznikowAut.naZaznaczenie(ustawZaznaczenieSamochod);
-		menedzerZnacznikowAut.naOdznaczenie(usunZaznaczenieSamochod);
+		menedzerZnacznikowAut.sluchajZdarzenia("selected", ustawZaznaczenieSamochod);
+		menedzerZnacznikowAut.sluchajZdarzenia("deselected", usunZaznaczenieSamochod);
 		
 		menedzerZnacznikowAut.sluchajZdarzenia("rightclick", akcjeSamochodu, "marker");
-		menedzerZnacznikowAut.sluchajZdarzenia("mouseover", pokazDymekSamochodu, "marker");
-		menedzerZnacznikowAut.sluchajZdarzenia("mouseout", ukryjDymekSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("mouseenter", pokazDymekSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("click", pokazDymekSamochodu, "marker");
+		menedzerZnacznikowAut.sluchajZdarzenia("mouseout", ukryjDymekSamochodow, "marker");
 		
-		for (i in dane_sam){
+		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupySamochodow);
+		menedzerZnacznikowAut.sluchajZdarzeniaGrup("click", pokazDymekGrupySamochodow);
+		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseout", ukryjDymekSamochodow);
+		
+		
+		menedzerZnacznikowAut.utworzGrupe("samochody", znacznikiGrup.samochody);
+		
+		for (var i in dane_sam){
 			var samochod = dane_sam[i];
 			
 			var pozycja = samochodLatLng(samochod);
@@ -49,56 +57,20 @@ function pokazMapeSamochodow() {
 			});
 			
 			menedzerZnacznikowAut.dodaj(znacznik);
-			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
+			menedzerZnacznikowAut.dodajDoGrupy(znacznik, "samochody", "samochod");
 		}
 		
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
-
-    menedzerZnacznikowAut.odznaczWszystko();
-	
-	for (i in dane_sam){
-		var znacznik = dane_sam[i]["wiersz"]["znacznik"];
-//                zmienWidocznoscZnacznikaSamochodu(znacznik, !znacznik["wiersz"].classList.contains("ukryj"));
-                		
-//		var samochod = dane_sam[i];
-//		var znacznik = menedzerZnacznikowAut.pobierzZnacznik(samochod.nr_zlec_naszego);
-//		znacznik.ustawElement($("#samoch_lista_body tr td:contains(" + samochod.nr_zlec_naszego + ")").parent());
-//                
-//              var widocznyTeraz = znacznik.czyWidoczny();
-//
-//		var widoczny = !znacznik.pobierzElement().hasClass("ukryj"); // pokazWiersz(dane_sam, i);
-//		
-//		if (widocznyTeraz != widoczny){
-//			znacznik.ustawWidocznosc(widoczny);
-//			if (widoczny){
-//				menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-//			}
-//			else {
-//				menedzerZnacznikowAut.usunZGrupy(znacznik);
-//			}
-//		}
-	}
-	
-//	$("#samoch_mapa").css('display', 'block');
-//	$("#trasa_mapa").css('display', 'none');
         
-        pokazElement("samoch_mapa");
-        ukryjElement("trasa_mapa");
-	
-	menedzerZnacznikowAut.wycentrujWszystko(true);
+	pokazElement("samoch_mapa");
+	ukryjElement("trasa_mapa");
 }
 
 //------------------------------------------------------------------------------
 function zmienWidocznoscZnacznikaSamochodu(znacznik, widoczny){
 	if (znacznik.czyWidoczny() != widoczny){
 		znacznik.ustawWidocznosc(widoczny);
-		if (widoczny){
-			menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
-		}
-		else {
-			menedzerZnacznikowAut.usunZGrupy(znacznik);
-		}
 	}
 }
 
@@ -113,15 +85,11 @@ function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
 	przewinDoElementu(znacznik.pobierzElement(), $("#lista"));
 	menedzerZnacznikowAut.wycentrujJeden(znacznik);
-	
-	menedzerZnacznikowAut.usunZGrupy(znacznik);
 }
 
 //------------------------------------------------------------------------------
 function usunZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).removeClass("wybrany");
-	
-	menedzerZnacznikowAut.dodajDoGrupy(znacznik, 1);
 }
 
 //------------------------------------------------------------------------------
@@ -132,32 +100,41 @@ function akcjeSamochodu(znacznik){
 
 //------------------------------------------------------------------------------
 function pokazDymekSamochodu(znacznik){
-	var okno = tworzOknoDaneSamochodow([znacznik.pobierzDane().samochod]);
+	var dane = przygotujDaneSamochodow([znacznik]);
 
-	oknoDaneSamochodu = new google.maps.InfoWindow({
-		content: okno,
-	});
-
-	pokazDaneZOpoznieniem(mapaSamochodow, znacznik.pobierzZnacznik(), oknoDaneSamochodu, czas_opozn_dymkow_mapy_sam);
+	menedzerZnacznikowAut.pokazInformacje(znacznik, dane, czas_opozn_dymkow_mapy_sam);
 }
 
 //------------------------------------------------------------------------------
-function ukryjDymekSamochodu(znacznik){
-	anulujPokazanieDanych();
+function pokazDymekGrupySamochodow(grupa){
+	var dane = przygotujDaneSamochodow(grupa.wszystkieZnaczniki());
+
+	menedzerZnacznikowAut.pokazInformacje(grupa, dane, czas_opozn_dymkow_mapy_sam);
+}
+
+//------------------------------------------------------------------------------
+function przygotujDaneSamochodow(znaczniki){
+	var dane = [];
 	
-	if (oknoDaneSamochodu != null){
-		oknoDaneSamochodu.close();
-		oknoDaneSamochodu = null;
+	for(i in znaczniki){
+		dane[i] = znaczniki[i].pobierzDane().samochod;
 	}
+	
+	return tworzOknoDaneSamochodow(dane);
 }
 
 //------------------------------------------------------------------------------
-function samochodLatLng(samochod){
+function ukryjDymekSamochodow(){
+	menedzerZnacznikowAut.ukryjInformacje();
+}
+
+//------------------------------------------------------------------------------
+function samochodLatLng(samochod){	
 	var lat = samochod.ost_poz_y;
 	var lng = samochod.ost_poz_x;
 	
 	if (lat === undefined || lng === undefined){
-		return null;
+		return obiektLatLng(samochod);
 	}
 	
 	lat = parseFloat(lat.replace(",", "."));

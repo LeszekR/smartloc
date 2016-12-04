@@ -3,15 +3,20 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Przepisanie danych
 	this.id = id;
 	this.mapa = mapa;
-	this.ikonaGlowna = this.stworzIkone(ikonaGlowna);
-	this.ikonaZaznaczenie = this.stworzIkone(ikonaZaznaczenie);
+	
+	this.ikonaGlownaDane = ikonaGlowna;
+	this.ikonaGlowna = stworzIkoneZnacznika(ikonaGlowna);
+	
+	this.ikonaZaznaczenieDane = ikonaZaznaczenie;
+	this.ikonaZaznaczenie = stworzIkoneZnacznika(ikonaZaznaczenie);
+	
 	this.powiazanyElement = powiazanyElement;
 	this.dane = {};
 	
 	// Inicjalizacja znacznika
 	this.znacznik = new google.maps.Marker({
 		position: pozycja,
-		map: mapaSamochodow,
+		map: mapa,
 		clickable: false,
 	});
 	this.znacznik.setIcon(this.ikonaGlowna);
@@ -22,30 +27,6 @@ function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyEle
 	// Inicjalizacja danych
 	this.widoczny = true;
 	this.zaznaczony = false;
-}
-
-//------------------------------------------------------------------------------
-Znacznik.prototype.stworzIkone = function(dane){
-	if (dane instanceof Object){
-		var oznaczenie = dane.oznaczenie;
-		if (oznaczenie == null){
-			oznaczenie = "";
-		}
-		var kolor = dane.kolor.replace("#", "");
-		var gwiazdka = dane.gwiazdka;
-		
-		if (gwiazdka != null){
-			gwiazdka = gwiazdka.replace("#", "");
-		
-			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + oznaczenie + "|" + kolor + "|000000|" + gwiazdka
-		}
-		else {
-			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
-		}
-	}
-	
-	// Link
-	return dane;
 }
 
 //------------------------------------------------------------------------------
@@ -65,7 +46,7 @@ Znacznik.prototype.pobierzId = function(){
 
 //------------------------------------------------------------------------------
 Znacznik.prototype.pobierzPozycje = function(){
-	return this.znacznik.getPosition();
+	return obiektLatLng(this.znacznik.getPosition());
 }
 
 //------------------------------------------------------------------------------
@@ -94,6 +75,11 @@ Znacznik.prototype.pobierzZnacznik = function(){
 }
 
 //------------------------------------------------------------------------------
+Znacznik.prototype.wysokoscZnacznika = function(){
+	return this.ikonaGlownaDane.wysokosc;
+}
+
+//------------------------------------------------------------------------------
 Znacznik.prototype.ustawZaznaczenie = function(zaznaczony){
 	this.zaznaczony = zaznaczony;
 	
@@ -119,6 +105,13 @@ Znacznik.prototype.ustawWidocznosc = function(widoczny){
 		this.znacznik.setMap(null);
 	}
 	this.widoczny = widoczny;
+	
+	for(i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		if (sluchacz.zdarzenie == "togglevisibility"){
+			sluchacz.funkcja(this);
+		}
+	}
 }
 
 //------------------------------------------------------------------------------
@@ -148,16 +141,22 @@ Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj="o
 	if (zdarzenieElement == "rightclick"){
 		zdarzenieElement = "contextmenu"
 	}
+	if (zdarzenieElement == "mouseenter"){
+		zdarzenieMarker = "mouseover"
+	}
+	if (zdarzenieElement == "togglevisibility"){ // Customowe zdarzenie
+		return;
+	}
 	
 	if (rodzaj == "oba" || rodzaj == "marker"){
 		this.znacznik.setClickable(true);
 		
-		this.znacznik.addListener(zdarzenie, funkcja);
+		this.znacznik.addListener(zdarzenieMarker, funkcja);
 	}
 	
 	if (rodzaj == "oba" || rodzaj == "element"){
-		if (this.powiazanyElement != null){
-			$(this.powiazanyElement).on(zdarzenie, funkcja);
+		if (this.powiazanyElement != null && zdarzenieElement != null){
+			$(this.powiazanyElement).on(zdarzenieElement, funkcja);
 		}
 	}
 }

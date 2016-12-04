@@ -32,13 +32,11 @@
 
         <!--==> odkomentować dla DEMO-->
         <!--<script src="https://maps.googleapis.com/maps/api/js"></script>-->
-        <!--<script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>-->
 
         <!--==> odkomentować dla RELEASE-->
         <?php 
             require '0001_google_api.php';
-            dajGoogleApi(); 
-            dajMarkerClusterer();
+            dajGoogleApi();
         ?>
 
         <!--<script src="../js/0000_slownik.js"></script>-->
@@ -63,6 +61,7 @@
         <script src="../js/0301_znacznik.js"></script>
         <script src="../js/0302_menedzer_znacznikow.js"></script>
         <script src="../js/0303_mapa_grupowanie.js"></script>
+        <script src="../js/0304_mapa_informacje.js"></script>
 		
         <script src="../js/0310_mapa_sam.js"></script>
 		
@@ -71,8 +70,8 @@
         <script src="../js/0421_okno_sam_akcje.js"></script>
         <script src="../js/0422_okno_sam_filtr.js"></script>
         <script src="../js/0423_okno_sam_dane.js"></script>
-        <script src="../js/0424_okno_wiad_dane.js"></script>
-        <script src="../js/0425_okno_adres_dane.js"></script>
+        <script src="../js/0424_okno_trasa_dane.js"></script>
+        <script src="../js/0425_okno_nowe_zlec.js"></script>
 
         <script src="../js/6001_html_sam.js"></script>
         <script src="../js/6002_html_wiad.js"></script>

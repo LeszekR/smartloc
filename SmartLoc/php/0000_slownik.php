@@ -7,6 +7,8 @@ if (isset($_GET['jezyk']) && !empty($_GET['jezyk']))
 
 if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE']))
     $jezyk = explode(',', htmlspecialchars($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
+    $jezyk = explode('-', $jezyk)[0];
+	$jezyk = strtolower($jezyk);
 
 if ($jezyk == null)
     $jezyk = 'pl';

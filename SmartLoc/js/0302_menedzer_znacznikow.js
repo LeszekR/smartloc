@@ -1,5 +1,5 @@
 
-function MenedzerZnacznikow(mapa){
+function MenedzerZnacznikow(mapa, opcje){
 	// Przepisanie danych
 	this.mapa = mapa;
 	
@@ -8,24 +8,63 @@ function MenedzerZnacznikow(mapa){
 	this.grupy = {};
 	this.grupyZnacznikow = {};
 	
-	this.sluchajacyZaznaczenia = [];
-	this.sluchajacyOdznaczenia = [];
+	this.licznikPokazaniaDanych = null
 	
-	// {zdarzenie: "", rodzaj: "", funkcja: "", funkcjaPriv: ""}
+	// {zdarzenie: "", rodzaj: "znacznik|element|oba", funkcja: "", funkcjaPriv: "", rodzajObiektu="znacznik|grupa"}
 	// funkcjaPriv ma za zadanie wywołać funkcję
 	this.sluchacze = [];
-
-	this.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
-		menedzerZnacznikow.zaznaczWybrane([znacznik]);
-	}, "oba");
+	
+	this.informacje = new WarstwaInformacji(this.mapa, this);
+	
+	this.ctrl = false; // Google mapy nie przekazują tych danych w eventach
+	this.shift = false;
+	
+	if (opcje.zaawansowaneZaznaczanie === true){
+		// Zaznaczanie z ctrl i shift
+		// Shift działa dzięki sprawdzaniu kolejności powiązanych elementów
+		(function(menedzerZnacznikow){
+			$(window).keydown(function(e){
+				if(e.which == 16){
+					menedzerZnacznikow.shift = true;
+				}
+				if(e.which == 17){
+					menedzerZnacznikow.ctrl = true;
+				}
+			});
+			$(window).keyup(function(e){
+				if(e.which == 16){
+					menedzerZnacznikow.shift = false;
+				}
+				if(e.which == 17){
+					menedzerZnacznikow.ctrl = false;
+				}
+			});
+		})(this);
+	}
+	
+	(function(menedzerZnacznikow){
+		menedzerZnacznikow.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
+			menedzerZnacznikow.zaznaczenieZdarzenie(znacznik);
+		});
+		menedzerZnacznikow.sluchajZdarzeniaGrup("click", function(grupa){
+			menedzerZnacznikow.zaznaczenieZdarzenie(grupa);
+		});
+	})(this);
 }
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 	this.znaczniki[this.znaczniki.length] = znacznik;
 	
-	for(i in this.sluchacze){
+	for(var i in this.sluchacze){
 		var sluchacz = this.sluchacze[i];
+		
+		if (sluchacz.rodzajObiektu != "znacznik"){
+			continue;
+		}
+		if (sluchacz.zdarzenie == "selected" || sluchacz.zdarzenie == "deselected"){ // Customowe zdarzenie
+			continue;
+		}
 		
 		var zdarzenie = sluchacz.zdarzenie;
 		var funkcjaPriv = sluchacz.funkcjaPriv;
@@ -44,14 +83,14 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa){
+MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa="1"){
 	var znacznik = this.pobierzZnacznik(znacznik);
 	
 	if (znacznik == null || this.grupy[grupa] == undefined){
 		return false;
 	}
 	
-	this.grupy[grupa].addMarker(znacznik.pobierzZnacznik());
+	this.grupy[grupa].dodajZnacznik(znacznik, podgrupa);
 	this.grupyZnacznikow[znacznik.pobierzId()] = grupa;
 	
 	return true;
@@ -68,7 +107,7 @@ MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
 	
 	var widocznyPrzed = znacznik.czyWidoczny();
 	
-	this.grupy[grupa].removeMarker(znacznik.pobierzZnacznik());
+	this.grupy[grupa].usunZnacznik(znacznik);
 	delete this.grupyZnacznikow[znacznik.pobierzId()];
 	
 	znacznik.ustawWidocznosc(widocznyPrzed);
@@ -77,11 +116,23 @@ MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.utworzGrupe = function(id, sciezkaIkon){
-	this.grupy[id] = new MarkerClusterer(this.mapa, [], {
-		imagePath: sciezkaIkon,
-		averageCenter: true,
-	});
+MenedzerZnacznikow.prototype.utworzGrupe = function(id, opcjeZnacznikow){	
+	var grupa = new WarstwaGrupZnacznikow(this.mapa, this, opcjeZnacznikow);
+	
+	for(var i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		
+		if (sluchacz.rodzajObiektu != "grupa"){
+			continue;
+		}
+		
+		var zdarzenie = sluchacz.zdarzenie;
+		var funkcja = sluchacz.funkcja;
+		
+		grupa.sluchajZdarzenia(zdarzenie, funkcja);
+	}
+	
+	this.grupy[id] = grupa;
 }
 
 //------------------------------------------------------------------------------
@@ -94,16 +145,14 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 	this.usunZGrupy(this.znaczniki[indeks]);
 	this.znaczniki[indeks].ustawWidocznosc(false);
 	
-	for(i = indeks; i < this.znaczniki.length - 1; i++){
-		this.znaczniki[i] = this.znaczniki[i + 1];
-	}
+	this.znaczniki.splice(indeks, 1);
 	
 	return true;
 }
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.usunWszystkie = function(znacznik){
-	for(i in this.znaczniki){
+	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
 	
 		this.usunZGrupy(znacznik);
@@ -125,7 +174,7 @@ MenedzerZnacznikow.prototype.pobierzZnacznik = function(znacznik){
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.pobierzIndeksZnacznika = function(znacznik){
-	for(i in this.znaczniki){
+	for(var i in this.znaczniki){
 		if (this.znaczniki[i] == znacznik){
 			return i;
 		}
@@ -143,14 +192,74 @@ MenedzerZnacznikow.prototype.pobierzIndeksZnacznika = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
+// Element - znacznik albo grupa
+MenedzerZnacznikow.prototype.zaznaczenieZdarzenie = function(element){
+	var znaczniki;
+	if (element.__proto__.constructor == Znacznik){ // Znacznik
+		znaczniki = [element]
+	}
+	else { // Grupa
+		znaczniki = element.wszystkieZnaczniki();
+	}
+	
+	var wybrane = [];
+	
+	if (this.ctrl){
+		wybrane = this.pobierzZaznaczone();
+	}
+	if (this.shift){
+		document.getSelection().removeAllRanges();
+		
+		if (znaczniki.length == 1){
+			var zaznaczone = this.pobierzZaznaczone();
+			
+			var poczatek = $(zaznaczone[zaznaczone.length - 1].pobierzElement()).index();
+			var koniec = $(znaczniki[0].pobierzElement()).index();
+			
+			if (koniec < poczatek){
+				var tmp = poczatek;
+				poczatek = koniec;
+				koniec = tmp;
+			}
+			
+			if (!this.ctrl){
+				wybrane = [zaznaczone[zaznaczone.length - 1]];
+			}
+			
+			for(i in this.znaczniki){
+				var znacznik = this.znaczniki[i];
+				var pozycja = $(znacznik.pobierzElement()).index();
+				
+				if (poczatek < pozycja && pozycja <= koniec){
+					if (wybrane.indexOf(znacznik) < 0){
+						wybrane[wybrane.length] = znacznik;
+					}
+				}
+			}
+		}
+	}
+	else {
+		for(var i in znaczniki){
+			var znacznik = znaczniki[i];
+			
+			if (wybrane.indexOf(znacznik) < 0){
+				wybrane[wybrane.length] = znacznik;
+			}
+		}
+	}
+	
+	this.zaznaczWybrane(wybrane);
+}
+
+//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.zaznaczWybrane = function(wybrane){
 	var indeksy = [];
 	
-	for(i in wybrane){
+	for(var i in wybrane){
 		indeksy[indeksy.length] = this.pobierzIndeksZnacznika(wybrane[i]);
 	}
 
-	for(i in this.znaczniki){
+	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
 		
 		if (indeksy.indexOf(i) >= 0){
@@ -168,7 +277,7 @@ MenedzerZnacznikow.prototype.zaznaczWybrane = function(wybrane){
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.odznaczWszystko = function(wybrane){
-	for(i in this.znaczniki){
+	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
 		if (znacznik.czyZaznaczony()){
 			znacznik.ustawZaznaczenie(false);
@@ -178,26 +287,34 @@ MenedzerZnacznikow.prototype.odznaczWszystko = function(wybrane){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.naZaznaczenie = function(funkcja){	
-	this.sluchajacyZaznaczenia[this.sluchajacyZaznaczenia.length] = funkcja;
-}
-
-//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.powiadomZaznaczenie = function(znacznik){
-	for(i in this.sluchajacyZaznaczenia){
-		this.sluchajacyZaznaczenia[i](znacznik);
+	for(var i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		
+		if (sluchacz.rodzajObiektu != "znacznik"){
+			continue;
+		}
+		if (sluchacz.zdarzenie != "selected"){
+			continue;
+		}
+		
+		sluchacz.funkcja(znacznik);
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.naOdznaczenie = function(funkcja){	
-	this.sluchajacyOdznaczenia[this.sluchajacyOdznaczenia.length] = funkcja;
-}
-
-//------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.powiadomOdznaczenie = function(znacznik){
-	for(i in this.sluchajacyOdznaczenia){
-		this.sluchajacyOdznaczenia[i](znacznik);
+	for(var i in this.sluchacze){
+		var sluchacz = this.sluchacze[i];
+		
+		if (sluchacz.rodzajObiektu != "znacznik"){
+			continue;
+		}
+		if (sluchacz.zdarzenie != "deselected"){
+			continue;
+		}
+		
+		sluchacz.funkcja(znacznik);
 	}
 }
 
@@ -208,23 +325,29 @@ funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
 */
 MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
 	(function(menedzerZnacznikow, funkcja){		
-		funkcjaPriv = function(){
+		funkcjaPriv = function(e){
 			var element = this;
 			var znacznik = menedzerZnacznikow.pobierzZnacznik(element);
 			funkcja(znacznik, menedzerZnacznikow);
 		};
 		
-		menedzerZnacznikow.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj, funkcjaPriv);
+		menedzerZnacznikow.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj, funkcjaPriv, "znacznik");
 	})(this, funkcja);
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj, funkcjaPriv){
+MenedzerZnacznikow.prototype.sluchajZdarzeniaGrup = function(zdarzenie, funkcja){
+	this.sluchajZdarzeniaPriv(zdarzenie, funkcja, "", funkcja, "grupa");
+}
+
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj, funkcjaPriv, rodzajObiektu){
 	this.sluchacze[this.sluchacze.length] = {
 		zdarzenie: zdarzenie,
 		funkcja: funkcja,
 		funkcjaPriv: funkcjaPriv,
 		rodzaj: rodzaj,
+		rodzajObiektu: rodzajObiektu,
 	};
 }
 
@@ -232,7 +355,7 @@ MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja,
 MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
 	var graniceMapy = new google.maps.LatLngBounds();
 	
-	for(i in this.znaczniki){
+	for(var i in this.znaczniki){
 		if (!tylkoWybrane || this.znaczniki[i].czyWidoczny()){
 			graniceMapy.extend(this.znaczniki[i].pobierzPozycje());
 		}
@@ -245,7 +368,7 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
 MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
 	var znacznik = this.pobierzZnacznik(znacznik);
 	
-	if (!this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
+	if (this.mapa.getBounds() !== undefined && !this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
 		this.mapa.setCenter(znacznik.pobierzPozycje());
 	}
 }
@@ -254,7 +377,7 @@ MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
 MenedzerZnacznikow.prototype.pobierzZaznaczone = function(){
 	var wynik = [];
 	
-	for(i in this.znaczniki){
+	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
 		if (znacznik.czyZaznaczony()){
 			wynik[wynik.length] = znacznik;
@@ -264,6 +387,45 @@ MenedzerZnacznikow.prototype.pobierzZaznaczone = function(){
 	return wynik;
 }
 
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.pokazWszystkie = function(){
+	for(var i in this.znaczniki){
+		var znacznik = this.znaczniki[i];
+		if (!znacznik.czyWidoczny()){
+			znacznik.ustawWidocznosc(true);
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.pokazZaznaczone = function(){
+	for(var i in this.znaczniki){
+		var znacznik = this.znaczniki[i];
+		
+		var widoczny = znacznik.czyWidoczny();
+		var zaznaczony = znacznik.czyZaznaczony();
+		
+		if (widoczny != zaznaczony){
+			znacznik.ustawWidocznosc(zaznaczony);
+		}
+	}
+}
+
+//------------------------------------------------------------------------------
+MenedzerZnacznikow.prototype.pokazInformacje = function(element, dane, opoznienie){
+	clearTimeout(this.licznikPokazaniaDanych);
+	
+	var informacje = this.informacje;
+	
+	this.licznikPokazaniaDanych = setTimeout(function(){
+		informacje.pokaz(element, dane);
+	}, opoznienie);
+}
+
+MenedzerZnacznikow.prototype.ukryjInformacje = function(){
+	clearTimeout(this.licznikPokazaniaDanych);
+	this.informacje.ukryj();
+}
 
 
 
