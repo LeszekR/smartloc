@@ -246,8 +246,6 @@ function ustawZaznaczenieTrasa(znacznik){
 	znacznik.pobierzElement().addClass("wybrany");
 	przewinDoElementu(znacznik.pobierzElement(), $("#wiadom_lista"));
 	menedzerZnacznikowTrasy.wycentrujJeden(znacznik);
-	
-	menedzerZnacznikowTrasy.usunZGrupy(znacznik);
 }
 
 //------------------------------------------------------------------------------
@@ -256,8 +254,6 @@ function usunZaznaczenieTrasa(znacznik){
 		return;
 	}
 	znacznik.pobierzElement().removeClass("wybrany");
-	
-	menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "wiadomosci");
 }
 
 //------------------------------------------------------------------------------
