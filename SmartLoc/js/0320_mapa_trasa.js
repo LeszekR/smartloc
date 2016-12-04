@@ -50,15 +50,15 @@ function zresetujMapeTrasy(){
 
 //------------------------------------------------------------------------------
 function narysujTrase(zlecenie){
-	var pozycje = dajHistoriePozycji(zlecenie);
+//	var pozycje = dajHistoriePozycji(zlecenie);
 
 	var adresy = dajAdresyZlecenia(zlecenie);
 	adresy.sort(sortujDataId);
 	
 	zresetujMapeTrasy();
 	
-	narysujPrzebiegTrasy(pozycje, adresy, zlecenie);
-	narysujPunktyTrasy(pozycje, adresy, zlecenie);
+	narysujPrzebiegTrasy(dane_poz, adresy, zlecenie);
+	narysujPunktyTrasy(dane_poz, adresy, zlecenie);
 	
 	menedzerZnacznikowTrasy.wycentrujWszystko();
 }

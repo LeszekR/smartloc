@@ -2,4 +2,15 @@
     <string name="app_name">SmartLoc</string>
     <string name="action_settings">Settings</string>
     <string name="section_format">Hello World from section: %1$d</string>
+
+    <string name="button_pl">PL</string>
+    <string name="button_en">En</string>
+    <string name="button_fr">Fr</string>
+    <string name="button_de">De</string>
+    <string name="button_present_order">Present order</string>
+    <string name="button_all_orders">All orders</string>
+    <string name="button_driving_style">Driving style</string>
+    <string name="button_gps">GPS</string>
+    <string name="button_exit">Exit</string>
+
 </resources>

@@ -8,37 +8,91 @@
     android:fitsSystemWindows="true"
     tools:context="smartloc.driver.MainActivity">
 
-    <android.support.design.widget.AppBarLayout
-        android:id="@+id/appbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingTop="@dimen/appbar_padding_top"
-        android:theme="@style/AppTheme.AppBarOverlay">
-
-        <android.support.v7.widget.Toolbar
-            android:id="@+id/toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
-            app:layout_scrollFlags="scroll|enterAlways"
-            app:popupTheme="@style/AppTheme.PopupOverlay">
-
-        </android.support.v7.widget.Toolbar>
-
-    </android.support.design.widget.AppBarLayout>
-
-    <android.support.v4.view.ViewPager
-        android:id="@+id/container"
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+        android:layout_margin="20dp">
 
-    <android.support.design.widget.FloatingActionButton
-        android:id="@+id/fab"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="end|bottom"
-        android:layout_margin="@dimen/fab_margin"
-        app:srcCompat="@android:drawable/ic_dialog_email" />
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_weight="0.04">
+
+            <Button
+                android:text="@string/button_pl"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/button_pl"
+                android:layout_weight="1"
+                android:onClick="buttonPLOnClick" />
+
+            <Button
+                android:text="@string/button_en"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/button_en"
+                android:layout_weight="1"
+                android:onClick="buttonEnOnClick" />
+
+            <Button
+                android:text="@string/button_fr"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/button_fr"
+                android:layout_weight="1"
+                android:onClick="buttonFrOnClick" />
+
+            <Button
+                android:text="@string/button_de"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:id="@+id/button_de"
+                android:layout_weight="1"
+                android:onClick="buttonDeOnClick" />
+        </LinearLayout>
+
+        <Button
+            android:text="@string/button_present_order"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_present_order"
+            android:layout_weight="1"
+            android:onClick="buttonPresentOrderOnClick" />
+
+        <Button
+            android:text="@string/button_all_orders"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_all_orders"
+            android:layout_weight="1"
+            android:onClick="buttonAllOrdersOnClick" />
+
+        <Button
+            android:text="@string/button_driving_style"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_driving_style"
+            android:layout_weight="1"
+            android:onClick="buttonDrivingStyleOnClick" />
+
+        <Button
+            android:text="@string/button_gps"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_gps"
+            android:layout_weight="1"
+            android:onClick="buttonGPSOnClick" />
+
+        <Button
+            android:text="@string/button_exit"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_exit"
+            android:layout_weight="1"
+            android:onClick="buttonExitOnClick" />
+
+    </LinearLayout>
 
 </android.support.design.widget.CoordinatorLayout>

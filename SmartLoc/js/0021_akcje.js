@@ -1,8 +1,30 @@
 function smartloc_init() {
-    slownik = slownik_pl;
-    wstawOpisy();
+    dajSlownik();
     tworzListeSamoch();
     dodajAkcje("init");
+}
+
+//==============================================================================
+function dodajAkcje(typ) {
+    switch (typ) {
+        case "init":
+        {
+            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            dodajAkcjePrzyciskow();
+            break;
+        }
+        case "listaSamochodow":
+        {
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            break;
+        }
+        case "listaWiadomosci":
+        {
+            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
+            break;
+        }
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -27,10 +49,40 @@ function dodajAkcjePrzyciskow() {
         ["prz_wiad_mapa", schowajZdjecie],
         ["prz_poprzednie", zdjeciePoprzednie],
         ["prz_nastepne", zdjecieNastepne],
+        ["prz_powieksz", powiekszZdjecie],
+        ["prz_zmniejsz", zmniejszZdjecie],
     ];
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
     });
+}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeNagSamochodow(nag) {
+    nag.addEventListener('click', sortuj);
+    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
+}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeListySamochodow(wrsz) {
+    wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
+    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
+}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeListyWiadomosci(foto) {
+    foto.addEventListener('dblclick', klikZdjecieWiad);
+}
+
+//------------------------------------------------------------------------------
+function jezykPl() {
+    dajSlownik('pl');
+}
+function jezykEn() {
+    dajSlownik('en');
+}
+function jezykFr() {
+    dajSlownik('en');
 }
 
 //==============================================================================
@@ -90,61 +142,6 @@ function ukryjElement(nazwa) {
     var elem = document.getElementById(nazwa);
     elem.classList.add("ukryj");
 }
-
-//==============================================================================
-function dodajAkcje(typ) {
-    switch (typ) {
-        case "init":
-        {
-            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-            dodajAkcjePrzyciskow();
-            break;
-        }
-        case "listaSamochodow":
-        {
-            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-            break;
-        }
-        case "listaWiadomosci":
-        {
-            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
-            break;
-        }
-    }
-}
-
-//------------------------------------------------------------------------------
-function dodajAkcjeNagSamochodow(nag) {
-    nag.addEventListener('click', sortuj);
-    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
-}
-
-//------------------------------------------------------------------------------
-function dodajAkcjeListySamochodow(wrsz) {
-    wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
-    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
-}
-
-//------------------------------------------------------------------------------
-function dodajAkcjeListyWiadomosci(foto) {
-    foto.addEventListener('dblclick', klikZdjecieWiad);
-}
-
-//------------------------------------------------------------------------------
-function jezykPl() {
-    slownik = slownik_pl;
-    wstawOpisy();
-}
-function jezykEn() {
-    slownik = slownik_en;
-    wstawOpisy();
-}
-function jezykFr() {
-    slownik = slownik_fr;
-    wstawOpisy();
-}
-
 //==============================================================================
 function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
@@ -158,6 +155,8 @@ function wstawOpis(element) {
     //console.log(indexTekstu);
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
+
+//    console.log(" : " + tekst);
 
     if (element.tagName == "INPUT")
         element.setAttribute("value", tekst);
@@ -193,67 +192,3 @@ function dodajWezly(wezelParent) {
     for (var i = 1; i < arguments.length; i++)
         wezelParent.appendChild(arguments[i])
 }
-
-//==============================================================================
-function wstawZdjecie(canvasElem, zdjecie, katalog, typDopasowania,
-                        margines,
-                        xLewyGorny, yLewyGorny) {
-
-    var zdj = new Image();
-
-    zdj.onload = function () {
-        var x = 0;
-        var y = 0;
-        var xz = this.width;
-        var yz = this.height;
-        var szer = canvasElem.clientWidth;
-        var wys = canvasElem.clientHeight;
-        var xc = szer;
-        var yc = wys;
-
-        if (margines != undefined) {
-            xc -= 2 * margines;
-            yc -= 2 * margines;
-            x = margines;
-            y = margines;
-        }
-
-        if (xLewyGorny != undefined)
-            x = xLewyGorny;
-        if (yLewyGorny != undefined)
-            y = yLewyGorny;
-
-        switch (typDopasowania) {
-            case 'zmiescCale':
-            {
-                if (xc / yc < xz / yz)
-                    yc = xc * yz / xz;
-                else
-                    xc = yc * xz / yz;
-                break;
-            }
-            case 'przytnij':
-            {
-                // to jest niedokończone
-//                var skala = Math.max(xc / xz, yc / yz);
-//                xz = xz * skala - 2 * m;
-//                yz = yz * skala - 2 * m;
-//
-//                xc -= 2 * m;
-//                yc -= 2 * m;
-//                break;
-            }
-        }
-        
-        if (xc < szer) x = (szer - xc) / 2;
-        if (yc < szer) y = (szer - yc) / 2;
-        
-        canvasElem.width = szer;
-        canvasElem.height = wys;
-
-        canvasElem.getContext("2d").drawImage(this, x, y, xc, yc);
-    };
-
-    zdj.src = katalog + zdjecie;
-}
-

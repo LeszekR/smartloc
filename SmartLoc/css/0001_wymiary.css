@@ -47,7 +47,7 @@ body,
 [id*="kierowca"]       {width: 15%;}
 [id*="sam"]            {width: 10%;}
 [id*="status"]         {width: 1.5%;}
-[id*="czas_dojazdu"]   {width: 6%;}
+[id*="_czas_dojazdu"]   {width: 6%;}
 [id*="spedytorzy"]     {width: 3.5%;}
 [id*="_nowa_wiadom"]    {width: 3%;}
 [id*="_tel_aktywny"]    {width: 3%;}

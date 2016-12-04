@@ -29,11 +29,17 @@
         <!--------------------------------------------------------------------->
         <script src="../js/lib/jquery-3.1.1.min.js"></script>
         <script src="../js/lib/jquery-ui.min.js"></script>
-        <script src="https://maps.googleapis.com/maps/api/js"></script>
-        <script src="https://developers.google.com/maps/documentation/javascript/examples/markerclusterer/markerclusterer.js"></script>
 
+        <!--==> odkomentować dla DEMO-->
+        <!--<script src="https://maps.googleapis.com/maps/api/js"></script>-->
 
-        <script src="../js/0000_slownik.js"></script>
+        <!--==> odkomentować dla RELEASE-->
+        <?php 
+            require '0001_google_api.php';
+            dajGoogleApi();
+        ?>
+
+        <!--<script src="../js/0000_slownik.js"></script>-->
 
         <script src="../dane/json/0001_dane_sam.js"></script>
         <script src="../dane/json/0002_dane_wiad.js"></script>
@@ -43,6 +49,7 @@
         <script src="../js/0010_zmienne.js"></script>
         <script src="../js/0013_zmienne_mapa.js"></script>
         <script src="../js/0021_akcje.js"></script>
+        <script src="../js/0022_baza_danych.js"></script>
 
         <script src="../js/0102_sam_sortuj.js"></script>
         <script src="../js/0150_sam_akcje.js"></script>
@@ -184,7 +191,7 @@
                 <div id="prawa_przyciski">
                     <input id="prz_poprzednie" type="button" class="przyc_maly ukryj" value="<">
                     <input id="prz_powieksz" type="button" class="przyc_maly ukryj" value="+">
-                    <input id="prz_pomniejsz" type="button" class="przyc_maly ukryj" value="-">
+                    <input id="prz_zmniejsz" type="button" class="przyc_maly ukryj" value="-">
                     <input id="prz_nastepne" type="button" class="przyc_maly ukryj" value=">">
                 </div>
 
