@@ -1,18 +1,24 @@
 <?php
 
-// katalog na tyczasowe zmniejszone zdjęcia
-$wyslij = '../dane/zdjecia/tmp/';
-$nazwaTmp = 'zdj.jpg';
+// adres i nazwa skąd pobrane zostanie zdjęcie
+$adresGlowny = '../dane/zdjecia/';
+$adres;
+$nazwa;
 
 //------------------------------------------------------------------------------
 // wysłanie zdjęcia do hosta
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
-    $plik = '../dane/zdjecia/' . htmlspecialchars($_GET["zdjecie"]);
+    $nazwa = htmlspecialchars($_GET["zdjecie"]);
+    $adres = $adresGlowny;
 
-    if (file_exists($plik)) {
+    if (file_exists($adres . $nazwa)) {
 
-        zmniejszZdjecie($plik);
+        if (isset($_GET["szer"]) && !empty($_GET["szer"])) {
+            // w przypadku zmniejszenia tutaj zmienia się adres zdjęcia na 'tmp'
+            zmniejszZdjecie($adres . $nazwa);
+        }
+        
 
         // wysłanie zdjęcia do hosta
 //        header('Content-Description: File Transfer');
@@ -24,12 +30,8 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
         header('Accept-Ranges:bytes');
         header('Content-Type:image/jpeg');
-        header('Content-Length: ' . filesize($wyslij . $nazwaTmp));
-        readfile($wyslij . $nazwaTmp);
-
-        // jeżeli zdjęcie było zmniejszone - usunięcie tymczasowego pliku
-//        if ($usun)
-//            imagedestroy($wyslij);
+        header('Content-Length: ' . filesize($adres . $nazwa));
+        readfile($adres . $nazwa);
 
         exit;
     }
@@ -37,11 +39,22 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
 //------------------------------------------------------------------------------
 function zmniejszZdjecie($plik) {
-    
-    global $wyslij;
-    global $nazwaTmp;
-    
-    if (isset($_GET["szer"]) && !empty($_GET["szer"])) {
+
+    global $adresGlowny;
+    global $adres;
+    global $nazwa;
+
+    // przestawienie adresu na tymczasowy
+    $adres = $adresGlowny . 'tmp/';
+
+
+    // zmniejszenie zdjęcia, jeżeli nie znaleziono gotowej miniatury
+    if (!file_exists($adres . $nazwa)) {
+
+        // utworzenie katalogu na tymczasowe małe zdjęcie
+        if (!file_exists($adres)) {
+            mkdir($adres);
+        }
 
         $tSzer = htmlspecialchars(($_GET["szer"]));
         $tWys = htmlspecialchars(($_GET["wys"]));
@@ -68,56 +81,9 @@ function zmniejszZdjecie($plik) {
                 break;
         }
 
-        // utworzenie katalogu na tymczasowe małe zdjęcie
-        if (!file_exists($wyslij)){
-            mkdir($wyslij);
-        }
-         
-        
-        // utworzenie zmniejszonego zdjęcia i zapisanie w katalogu tymczasowym
+// utworzenie zmniejszonego zdjęcia i zapisanie w katalogu tymczasowym
         $tmp = imagecreatetruecolor($tSzer, $tWys);
         $ok = imagecopyresized($tmp, $zdj, 0, 0, 0, 0, $tSzer, $tWys, $zSzer, $zWys);
-        imagejpeg($tmp, $wyslij . $nazwaTmp);
-    
-        
-    } else {
-        $wyslij = $plik;
+        imagejpeg($tmp, $adres . $nazwa);
     }
 }
-
-
-
-//        $wyslij = $plik;
-//        $usun = false;
-
-
-        // zmniejszenie zdjęcia
-//        if (isset($_GET["pole"]) && !empty($_GET["pole"])) {
-//
-//            $pole = htmlspecialchars($_GET["pole"]);
-//
-//            $info = getimagesize($plik);
-//            $rozmiar = $info[0]; // * $info[1];
-//
-//            if ($pole < $rozmiar) {
-//
-//                $zmniejsz = intval(($pole / $rozmiar) * 40);
-//
-//                switch ($info['mime']) {
-//                    case 'image/jpeg':
-//                        $zdj = imagecreatefromjpeg($plik);
-//                        break;
-//                    case 'image/gif':
-//                        $zdj = imagecreatefromgif($plik);
-//                        break;
-//                    case 'image/png':
-//                        $zdj = imagecreatefrompng($plik);
-//                        break;
-//                }
-//
-//                $wyslij = 'C:/Programy/004_00_SmartLoc/SmartLoc/dane/zdjecia/tmp/zdj.jpg';
-//                $usun = true;
-//                imagejpeg($zdj, $wyslij, $zmniejsz);
-//            }
-//        }
-//

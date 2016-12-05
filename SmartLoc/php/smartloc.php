@@ -34,9 +34,9 @@
         <!--<script src="https://maps.googleapis.com/maps/api/js"></script>-->
 
         <!--==> odkomentować dla RELEASE-->
-        <?php 
-            require '0001_google_api.php';
-            dajGoogleApi();
+        <?php
+        require '0001_google_api.php';
+        dajGoogleApi();
         ?>
 
         <!--<script src="../js/0000_slownik.js"></script>-->
@@ -62,9 +62,9 @@
         <script src="../js/0302_menedzer_znacznikow.js"></script>
         <script src="../js/0303_mapa_grupowanie.js"></script>
         <script src="../js/0304_mapa_informacje.js"></script>
-		
+
         <script src="../js/0310_mapa_sam.js"></script>
-		
+
         <script src="../js/0320_mapa_trasa.js"></script>
 
         <script src="../js/0421_okno_sam_akcje.js"></script>
@@ -185,7 +185,9 @@
                 <!------------------------------------------------------------->
                 <div id="samoch_mapa"></div>
                 <div id="trasa_mapa"></div>
-                <canvas id="wiadomosc_zdjecie_duze" class="ukryj"></canvas>
+                <div id="zdjecie_tekst">                    
+                    <canvas id="wiadomosc_zdjecie_duze" class="ukryj"></canvas>
+                </div>
 
                 <!------------------------------------------------------------->
                 <div id="prawa_przyciski">

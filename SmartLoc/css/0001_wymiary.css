@@ -202,10 +202,9 @@ h4 {
 /*============================================================================*/
 #samoch_mapa, 
 #trasa_mapa,
-#wiadomosc_zdjecie_duze  {
+#zdjecie_tekst 
+{
     width: 100%;
     height: 88.5%;
 }
-
-
 

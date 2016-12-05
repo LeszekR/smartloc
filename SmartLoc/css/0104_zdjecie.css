@@ -1,3 +1,9 @@
 #prawa_przyciski {
     text-align: center;
 }
+#zdjecie_tekst {
+    overflow: auto;
+}
+#wiadomosc_zdjecie_duze {
+    position: relative;
+}

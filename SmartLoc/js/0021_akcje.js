@@ -55,6 +55,8 @@ function dodajAkcjePrzyciskow() {
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
     });
+    
+    dajElemPoId("wiadomosc_zdjecie_duze").addEventListener('mousewheel', skalujZdjecie);
 }
 
 //------------------------------------------------------------------------------

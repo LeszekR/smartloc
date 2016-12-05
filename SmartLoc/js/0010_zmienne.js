@@ -1,12 +1,10 @@
-
 // zdjęcia
-//var adrZdjecMalych = "c:/Programy/004_00_SmartLoc/SmartLoc/public_html/dane/zdjecia/male/";
 var zdjecieDuze;
 var margines = 0;
-var krokZoomZdjecia = 10;
-var ustawZoomZdjecia = 1;
-var adrZdjecMalych = "../dane/zdjecia/male/";
-var adrZdjecDuzych = "../dane/zdjecia/duze/";
+var zoomZdjecia = 1;
+var krokZoomZdjecia = 0.05;
+var xZdjeciePrzesun = 0;
+var yZdjeciePrzesun = 0;
 
 
 // te kolumny są różne dla różnych użytkowników - spedytor, klient, przewoźnik

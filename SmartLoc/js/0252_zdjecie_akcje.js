@@ -10,7 +10,7 @@ function pokazZdjecie(powiazanaWiadomosc) {
 
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
 
-    wstawZdjecie(canvasElem, zdj, true, true);
+    wstawZdjecie(canvasElem, zdj, true);
 
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
@@ -28,20 +28,28 @@ function schowajZdjecie() {
 }
 
 //==============================================================================
-function wstawZdjecie(canvasElem, zdjeciePlik, duze, zapamietajZdjecie) {
+function wstawZdjecie(canvasElem, zdjeciePlik, duze) {
     var zdj = new Image();
     zdj.onload = function () {
-        wyswietlZdjecie(zdj, canvasElem);
+
+        var ramka;
+
+        if (duze) {
+            zdjecieDuze = zdj;
+            zoomZdjecia = 1;
+            ramka = dajElemPoId("zdjecie_tekst");
+            canvasElem.width = ramka.width;
+            canvasElem.height = ramka.height;
+        }
+
+        wyswietlZdjecie(zdj, canvasElem, ramka);
     };
 
     var pole = '';
     if (!duze)
         pole = "&szer=" + canvasElem.width + "&wys=" + canvasElem.height;
-    
-    zdj.src = '../php/0004_daj_zdjecie.php?zdjecie=' + zdjeciePlik + pole;
 
-    if (zapamietajZdjecie)
-        zdjecieDuze = zdj;
+    zdj.src = '../php/0004_daj_zdjecie.php?zdjecie=' + zdjeciePlik + pole;
 }
 
 //------------------------------------------------------------------------------
@@ -72,68 +80,94 @@ function zmienZdjecie(szukajNaprzod) {
 
 //------------------------------------------------------------------------------
 function powiekszZdjecie() {
-    margines -= krokZoomZdjecia;
-    wyswietlZdjecie(zdjecieDuze, dajElemPoId("wiadomosc_zdjecie_duze"));
+    zoomZdjecia *= 1 + krokZoomZdjecia
+    wyswietlZdjecie(zdjecieDuze,
+            dajElemPoId("wiadomosc_zdjecie_duze"),
+            dajElemPoId("zdjecie_tekst"),
+            true);
 }
+
 function zmniejszZdjecie() {
-    if (margines < 0) {
-        margines += krokZoomZdjecia;
-        wyswietlZdjecie(zdjecieDuze, dajElemPoId("wiadomosc_zdjecie_duze"));
+    if (zoomZdjecia > 1) {
+        zoomZdjecia /= 1 + krokZoomZdjecia
+        wyswietlZdjecie(zdjecieDuze,
+                dajElemPoId("wiadomosc_zdjecie_duze"),
+                dajElemPoId("zdjecie_tekst"),
+                true);
     }
-}
-function zoomZdjecia(powieksz) {
-    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
-    var ctx = canvasElem.getContext('2d');
-
-    var skala;
-
-    if (powieksz)
-        skala = 1 + krokZoomZdjecia;
-    else
-        skala = 1 / (1 + krokZoomZdjecia);
-
-    ctx.clearRect(0, 0, canvasElem.width, canvasElem.height);
-    ctx.scale(skala, skala);
-
-    var zdj = new Image();
-    zdj.src = adrZdjecDuzych + zdj;
-    wyswietlZdjecie(zdj, canvasElem, 'przytnij');
 }
 
 //------------------------------------------------------------------------------
-function wyswietlZdjecie(zdjecie, canvasElem) {
+function skalujZdjecie(e) {
+    var e = window.event || e;
+    var skala = Math.max(-1, Math.min(1, (e.wheelDelta || -e.detail)));
+    if (skala > 0)
+        powiekszZdjecie();
+    else if (skala < 0)
+        zmniejszZdjecie();
+    return false;
+}
 
-    var szer = canvasElem.clientWidth;
-    var wys = canvasElem.clientHeight;
+//------------------------------------------------------------------------------
+function przesunZdjecie(x, y) {
+    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
+    canvasElem.style.left = -xZdjeciePrzesun + 'px';
+    canvasElem.style.top = -yZdjeciePrzesun + 'px';
+}
 
-    var cX = 0;
-    var cY = 0;
-    var cSzer = szer;
-    var cWys = wys;
+//------------------------------------------------------------------------------
+function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
+
+    if (ramka == undefined)
+        ramka = canvasElem;
+
+    var szer = ramka.clientWidth;
+    var wys = ramka.clientHeight;
 
     var zSzer = zdjecie.width;
     var zWys = zdjecie.height;
 
-    if (margines != undefined) {
-        cSzer -= 2 * margines;
-        cWys -= 2 * margines;
-        cX = margines;
-        cY = margines;
-    }
+    // początkowy rozmiar canvas równy ramce w której jest canvas
+    var cSzer = szer;
+    var cWys = wys;
 
+    // ustawienie proporcji granic zdjęcia na canvas
     if (cSzer / cWys < zSzer / zWys)
         cWys = cSzer * zWys / zSzer;
     else
         cSzer = cWys * zSzer / zWys;
 
-//    if (cSzer < szer)
+    // rozmiar canvas
+    if (skaluj) {
+
+        cSzer = cSzer * zoomZdjecia;
+        cWys = cWys * zoomZdjecia;
+
+        if (cSzer > szer)
+            canvasElem.width = cSzer;
+        if (cWys > wys)
+            canvasElem.height = cWys;
+
+    } else {
+        canvasElem.width = szer;
+        canvasElem.height = wys;
+    }
+
+    // wyśrodkowanie zdjęcia
+    var cX = 0;
+    var cY = 0;
+    if (cSzer < szer)
         cX = (szer - cSzer) / 2;
-//    if (cWys < wys)
+    if (cWys < wys)
         cY = (wys - cWys) / 2;
 
-    canvasElem.width = szer;
-    canvasElem.height = wys;
+    // wycentrowanie całego canvas w ramce
+//    xZdjeciePrzesun = (cSzer - szer) / 2;
+//    yZdjeciePrzesun = (cWys - wys) / 2;
+//    przesunZdjecie();
 
-    canvasElem.getContext("2d").drawImage(zdjecie, cX, cY, cSzer, cWys);
+    // wyświetlenie zdjęcia
+    var ctx = canvasElem.getContext('2d');
+    ctx.clearRect(0, 0, canvasElem.width, canvasElem.height);
+    ctx.drawImage(zdjecie, cX, cY, cSzer, cWys);
 }
-
