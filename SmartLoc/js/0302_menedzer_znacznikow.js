@@ -1,5 +1,5 @@
 
-function MenedzerZnacznikow(mapa, opcje){
+function MenedzerZnacznikow(mapa, opcje={}){
 	// Przepisanie danych
 	this.mapa = mapa;
 	
@@ -239,16 +239,39 @@ MenedzerZnacznikow.prototype.zaznaczenieZdarzenie = function(element){
 		}
 	}
 	else {
+		var zaznacz = false;
 		for(var i in znaczniki){
 			var znacznik = znaczniki[i];
-			
-			if (wybrane.indexOf(znacznik) < 0){
-				wybrane[wybrane.length] = znacznik;
+				
+			if (!znacznik.czyZaznaczony()){
+				zaznacz = true;
+			}
+		}
+		
+		if (zaznacz){
+			for(var i in znaczniki){
+				var znacznik = znaczniki[i];
+				
+				if (wybrane.indexOf(znacznik) < 0){
+					wybrane[wybrane.length] = znacznik;
+				}
+			}
+		}
+		else { // usuń zaznaczenie
+			for(var i in znaczniki){
+				var znacznik = znaczniki[i];
+				
+				var indeks = wybrane.indexOf(znacznik)
+				
+				if (indeks >= 0){
+					wybrane.splice(indeks, 1);
+				}
 			}
 		}
 	}
 	
 	this.zaznaczWybrane(wybrane);
+	this.wycentrujWszystko(true);
 }
 
 //------------------------------------------------------------------------------
@@ -354,14 +377,27 @@ MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja,
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
 	var graniceMapy = new google.maps.LatLngBounds();
+	var poprzednieGranice = this.mapa.getBounds();
+	var centruj = false;
+	if (poprzednieGranice === undefined){
+		centruj = true;
+	}
 	
 	for(var i in this.znaczniki){
-		if (!tylkoWybrane || this.znaczniki[i].czyWidoczny()){
-			graniceMapy.extend(this.znaczniki[i].pobierzPozycje());
+		var znacznik = this.znaczniki[i];
+		
+		if (!tylkoWybrane || znacznik.czyZaznaczony()){
+			graniceMapy.extend(znacznik.pobierzPozycje());
+			
+			if (!centruj && !poprzednieGranice.contains(znacznik.pobierzPozycje())){
+				centruj = true;
+			}
 		}
 	}
 	
-	this.mapa.fitBounds(graniceMapy);
+	if (centruj){
+		this.mapa.fitBounds(graniceMapy);
+	}
 }
 
 //------------------------------------------------------------------------------

@@ -84,7 +84,6 @@ function odswiezMapeSamPoFiltrowaniu(){
 function ustawZaznaczenieSamochod(znacznik){
 	$(znacznik.pobierzElement()).addClass("wybrany");
 	przewinDoElementu(znacznik.pobierzElement(), $("#lista"));
-	menedzerZnacznikowAut.wycentrujJeden(znacznik);
 }
 
 //------------------------------------------------------------------------------
