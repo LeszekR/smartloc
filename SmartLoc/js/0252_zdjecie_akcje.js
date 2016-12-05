@@ -10,7 +10,7 @@ function pokazZdjecie(powiazanaWiadomosc) {
 
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
 
-    wstawZdjecie(canvasElem, zdj, adrZdjecDuzych, true);
+    wstawZdjecie(canvasElem, zdj, true, true);
 
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
@@ -28,12 +28,17 @@ function schowajZdjecie() {
 }
 
 //==============================================================================
-function wstawZdjecie(canvasElem, zdjeciePlik, katalog, zapamietajZdjecie) {
+function wstawZdjecie(canvasElem, zdjeciePlik, duze, zapamietajZdjecie) {
     var zdj = new Image();
     zdj.onload = function () {
         wyswietlZdjecie(zdj, canvasElem);
     };
-    zdj.src = katalog + zdjeciePlik;
+
+    var pole = '';
+    if (!duze)
+        pole = "&szer=" + canvasElem.width + "&wys=" + canvasElem.height;
+    
+    zdj.src = '../php/0004_daj_zdjecie.php?zdjecie=' + zdjeciePlik + pole;
 
     if (zapamietajZdjecie)
         zdjecieDuze = zdj;
