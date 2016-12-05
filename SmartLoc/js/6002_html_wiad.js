@@ -194,7 +194,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
             
                         var canvZdjecieWiad = nowyWezel("canvas", ["class","wiadom_zdjecie"],
                                                                     ["alt", "zdjęcie:" + zdjecie]);
-                        wstawZdjecie(canvZdjecieWiad, zdjecie, adrZdjecMalych);
+                        wstawZdjecie(canvZdjecieWiad, zdjecie, false, false);
                         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
                         
                     } else {
