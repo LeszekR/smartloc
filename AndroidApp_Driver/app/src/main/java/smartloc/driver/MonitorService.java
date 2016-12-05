@@ -1,0 +1,51 @@
+package smartloc.driver;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
+import android.os.SystemClock;
+import android.support.annotation.Nullable;
+import android.util.Log;
+
+public class MonitorService extends Service {
+    public static final String TAG = "MyMonitorService";
+    private static final int ALARM_PERIOD_IN_MINUTES = 1; // TODO: Change to global
+    private AlarmManager alarmManager;
+    private PendingIntent alarmIntent;
+
+    @Nullable
+    @Override
+    public IBinder onBind(Intent intent) {
+        return null;
+    }
+
+    @Override
+    public void onCreate() {
+        Log.d(TAG, "onCreate: Created monitor.");
+        super.onCreate();
+        alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+        Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
+        alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
+    }
+
+    @Override
+    public int onStartCommand(Intent intent, int flags, int startId) {
+        Log.d(TAG, "onStartCommand: Started monitor.");
+        super.onStartCommand(intent, flags, startId);
+
+        setAlarm();
+        return START_STICKY;
+    }
+
+    private void setAlarm() {
+        Log.d(TAG, "setAlarm: Alarm set.");
+        alarmManager.setInexactRepeating(
+                AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                SystemClock.elapsedRealtime() + 5000,
+                60000 * ALARM_PERIOD_IN_MINUTES,
+                alarmIntent
+        );
+    }
+}
