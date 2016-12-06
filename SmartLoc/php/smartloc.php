@@ -35,12 +35,12 @@
 
         <!--==> odkomentować dla RELEASE-->
         <!--<script src="../js/0000_slownik.js"></script>-->
+<!--        <script src="../dane/json/0002_dane_wiad.js"></script>
+        <script src="../dane/json/0003_dane_pozycje.js"></script>-->
 
         <script type="text/javascript" src="0001_google_api.php"></script>
 
         <script src="../dane/json/0001_dane_sam.js"></script>
-<!--        <script src="../dane/json/0002_dane_wiad.js"></script>
-        <script src="../dane/json/0003_dane_pozycje.js"></script>-->
         <script src="../dane/json/0004_dane_adresy.js"></script>
 
         <script src="../js/0010_zmienne.js"></script>
