@@ -6,7 +6,7 @@ import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.FirebaseInstanceIdService;
 
 public class InstanceIDService extends FirebaseInstanceIdService {
-    private static final String TAG = "InstanceIDService";
+    private static final String TAG = "MyInstanceIDService";
 
     @Override
     public void onTokenRefresh() {

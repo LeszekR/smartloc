@@ -6,7 +6,7 @@ import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
 public class MessagingService extends FirebaseMessagingService {
-    private static final String TAG = "MessagingService";
+    private static final String TAG = "MyMessagingService";
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
@@ -18,6 +18,7 @@ public class MessagingService extends FirebaseMessagingService {
         if (remoteMessage.getNotification() != null) {
             Log.d(TAG, "Message Notification Body: " + remoteMessage.getNotification().getBody());
         }
-        // TODO: Invoke sending to server
+
+        LocationSender.sendLocation(getApplicationContext());
     }
 }

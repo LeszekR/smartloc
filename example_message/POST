@@ -1,0 +1,6 @@
+{
+	"to": "/topics/deliveries",
+	"data": {
+		"message": "Hello, where are you?"
+	}
+}

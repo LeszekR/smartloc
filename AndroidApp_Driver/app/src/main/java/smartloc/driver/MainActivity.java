@@ -1,5 +1,7 @@
 package smartloc.driver;
 
+import android.app.AlarmManager;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
@@ -13,7 +15,7 @@ import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 public class MainActivity extends AppCompatActivity {
-    private static final String TAG = "MainActivity";
+    private static final String TAG = "MyMainActivity";
     SharedPreferences prefs;
 
     @Override
@@ -28,6 +30,8 @@ public class MainActivity extends AppCompatActivity {
             googleApiAvailability.makeGooglePlayServicesAvailable(this);
         Log.d(TAG, "Hello.");
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+        Intent intent = new Intent(this, MonitorService.class);
+        startService(intent);
     }
 
     @Override
@@ -73,6 +77,13 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void buttonExitOnClick(View view) {
+        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+        Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
+        PendingIntent alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
+        alarmManager.cancel(alarmIntent);
+        Intent intentService = new Intent(this, MonitorService.class);
+        stopService(intentService);
+        Log.d(TAG, "buttonExitOnClick: Stopping everything.");
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }
