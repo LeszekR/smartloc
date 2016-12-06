@@ -55,8 +55,9 @@ function dodajAkcjePrzyciskow() {
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
     });
-    
+
     dajElemPoId("wiadomosc_zdjecie_duze").addEventListener('mousewheel', skalujZdjecie);
+
 }
 
 //------------------------------------------------------------------------------
@@ -77,6 +78,15 @@ function dodajAkcjeListyWiadomosci(foto) {
 }
 
 //------------------------------------------------------------------------------
+function dodajAkcjeMapyTrasy() {
+    var divMapa = dajElemPoId("trasa_mapa");
+    divMapa.addEventListener('mousedown', mapaTrasyMouseDown);
+    divMapa.addEventListener('mousemove', mapaTrasyMouseMove);
+    divMapa.addEventListener('mouseup', mapaTrasyMouseUp);
+    divMapa.addEventListener('mouseout', mapaTrasyOut);
+}
+
+//------------------------------------------------------------------------------
 function jezykPl() {
     dajSlownik('pl');
 }
@@ -93,7 +103,7 @@ function dajElemPoId(id) {
 }
 
 //------------------------------------------------------------------------------
-// aby szukać rekurncyjnie w głębych wartwach DOM tego elementu podaj jako argumenty
+// aby szukać rekurencyjnie w głębych wartwach DOM tego elementu podaj jako argumenty
 // wszystkie pośrednie dzieci łączące z szukanym elementem
 // można podać tylko początek szukanego id - funkcja zignoruje numery elementów
 // które są podawane na końcu.

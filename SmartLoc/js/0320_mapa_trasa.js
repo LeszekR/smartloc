@@ -32,6 +32,8 @@ function pokazMapeTrasy(zlecenie) {
 	narysujTrase(zlecenie);
 	
 	$("#wiadom_lista").click(wylaczZaznaczenie);
+
+        dodajAkcjeMapyTrasy();
 }
 
 //------------------------------------------------------------------------------

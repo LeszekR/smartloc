@@ -31,19 +31,16 @@
         <script src="../js/lib/jquery-ui.min.js"></script>
 
         <!--==> odkomentować dla DEMO-->
-        <!--<script src="https://maps.googleapis.com/maps/api/js"></script>-->
+        <!--<script src="https://maps.googleapis.com/maps/api/js?sensor=false&v=3&libraries=geometry"></script>-->
 
         <!--==> odkomentować dla RELEASE-->
-        <?php
-        require '0001_google_api.php';
-        dajGoogleApi();
-        ?>
-
         <!--<script src="../js/0000_slownik.js"></script>-->
 
+        <script type="text/javascript" src="0001_google_api.php"></script>
+
         <script src="../dane/json/0001_dane_sam.js"></script>
-        <script src="../dane/json/0002_dane_wiad.js"></script>
-        <script src="../dane/json/0003_dane_pozycje.js"></script>
+<!--        <script src="../dane/json/0002_dane_wiad.js"></script>
+        <script src="../dane/json/0003_dane_pozycje.js"></script>-->
         <script src="../dane/json/0004_dane_adresy.js"></script>
 
         <script src="../js/0010_zmienne.js"></script>
@@ -63,10 +60,10 @@
         <script src="../js/0302_menedzer_znacznikow.js"></script>
         <script src="../js/0303_mapa_grupowanie.js"></script>
         <script src="../js/0304_mapa_informacje.js"></script>
-
         <script src="../js/0310_mapa_sam.js"></script>
-
         <script src="../js/0320_mapa_trasa.js"></script>
+        <script src="../js/0325_mapa_trasa_mysz.js"></script>
+        <script src="../js/0330_mapa_geofenc.js"></script>
 
         <script src="../js/0421_okno_sam_akcje.js"></script>
         <script src="../js/0422_okno_sam_filtr.js"></script>
@@ -201,8 +198,8 @@
                     <input id="prz_zmniejsz" type="button" class="przyc_maly ukryj" value="-">
                     <input id="prz_nastepne" type="button" class="przyc_maly ukryj" value=">">
                 </div>
-            
-            
+
+
             </div>
 
             <!--=============================================================-->

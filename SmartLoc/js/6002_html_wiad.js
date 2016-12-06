@@ -60,12 +60,15 @@ function dajPozycje(nr_pozycji) {
         if (pozycja.id == nr_pozycji)
             return pozycja;
     }
-    console.log(nr_pozycji);
+//    console.log(nr_pozycji);
     return null;
 }
 
 //------------------------------------------------------------------------------
 function tworzListeWiadomosci(nr_zlecenia) {
+
+    // zapamiętanie nr zlecenia dla geofencingu
+    nrZlecTrasy = nr_zlecenia;
 
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
@@ -106,7 +109,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
     rozlad_termin = dajTekstDaty(zlec["rozlad_termin"]);
 
 
-    // wstawienie danych zlecenia do div nad listą wiadomości
+    // wstawienie danych zlecenia do nagłówków wiadomości
     document.getElementById("nr_zlec_naszego").innerHTML = nr_zlecenia;
     document.getElementById("przewoznik").innerHTML = zlec["przewoznik"];
     document.getElementById("klient").innerHTML = zlec["klient"];

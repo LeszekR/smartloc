@@ -3,6 +3,8 @@ function pokazSamochody() {
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
+    
+    pokazGeofencing(nrZlecTrasy, false);
 }
 
 //------------------------------------------------------------------------------
@@ -15,6 +17,8 @@ function pokazPrzebiegZlecenia(e) {
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);
+    
+    pokazGeofencing(nrZlecenia, true);
 }
 
 //------------------------------------------------------------------------------
