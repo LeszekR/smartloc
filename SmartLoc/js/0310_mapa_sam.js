@@ -62,9 +62,6 @@ function pokazMapeSamochodow() {
 		
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
-        
-	pokazElement("samoch_mapa");
-	ukryjElement("trasa_mapa");
 }
 
 //------------------------------------------------------------------------------

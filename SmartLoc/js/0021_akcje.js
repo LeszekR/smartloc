@@ -31,6 +31,7 @@ function dodajAkcje(typ) {
 function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
         ["prz_wiad_samochody", pokazSamochody],
+        ["prz_wiad_mapa", schowajZdjecie],
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
         ["prz_fr", jezykFr],
@@ -46,7 +47,6 @@ function dodajAkcjePrzyciskow() {
         ["prz_wszystkie", odkryjFiltrKolumnySamoch],
         ["prz_niepuste", ukryjPusteSamoch],
         ["prz_puste", ukryjPelneSamoch],
-        ["prz_wiad_mapa", schowajZdjecie],
         ["prz_poprzednie", zdjeciePoprzednie],
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],

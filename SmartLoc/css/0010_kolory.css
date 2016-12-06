@@ -22,11 +22,11 @@
 }
 
 /*============================================================================*/
-/* ramka przyciski na dole po lewej */
+/* ramka przyciski na dole */
 
 #lewa_przyciski, #prawa_przyciski {
     background-color: lightgrey;
-    border-top: 1px solid gray;
+    border-top: 2px solid gray;
     border-left: none;
     border-bottom: 2px solid grey;
     border-right: none;
@@ -38,24 +38,19 @@
 #samoch_lista, 
 #samoch_lista_body,
 #samoch_lista_body td {
-    border: 1px solid grey;
+    border-bottom: 1px solid grey;
     border-left: none;
     border-right: none;
     border-collapse: collapse;
 }
-#samoch_nag,
-#samoch_nag_body,
+#naglowki,
 #prawa_menu {
     border-top: 1px solid gray;
     border-left: none;
     border-bottom: 2px solid grey;
     border-right: none;
-    /*border-collapse: collapse;*/
     background-color: lightgrey;
 }    
-#nag_ostatni {
-    border-right: 1px solid grey;
-}
 #samoch_nag_body td:hover  {
     background-color: #4CB000;
     color: white;
@@ -111,9 +106,6 @@
 /*============================================================================*/
 /* prawa */
 
-#samoch_mapa, #trasa_mapa {
-    /*border-bottom: 2px solid gray;*/
-}
 #wiadomosc_zdjecie_duze {
     background-color: black;
 }

@@ -1,11 +1,28 @@
-/* 
-    Created on : 2016-11-11, 21:13:39
-    Author     : LR
-*/
-
 /*----------------------------------------------------------------------------*/
 .ukryj {display: none;}
 /*.pokaz {display: block;}*/
 
 /*----------------------------------------------------------------------------*/
 * {cursor: default;}
+
+/*----------------------------------------------------------------------------*/
+html, body {
+    overflow: hidden;
+}
+body > div {
+    position: absolute;
+    overflow: hidden;
+}
+#lewa, #prawa {
+    float: left;
+    overflow: hidden;
+}
+/*----------------------------------------------------------------------------*/
+#lewa_przyciski, #prawa_przyciski {
+    float: left;
+    border-top: 1px solid grey;
+}
+#lewa_przyciski > input {
+    float: left;
+}
+

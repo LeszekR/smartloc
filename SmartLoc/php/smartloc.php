@@ -50,6 +50,7 @@
         <script src="../js/0013_zmienne_mapa.js"></script>
         <script src="../js/0021_akcje.js"></script>
         <script src="../js/0022_baza_danych.js"></script>
+        <script src="../js/0023_widoki.js"></script>
 
         <script src="../js/0102_sam_sortuj.js"></script>
         <script src="../js/0150_sam_akcje.js"></script>
@@ -149,19 +150,6 @@
 
                 <!------------------------------------------------------------->
                 <div id="wiadom_lista" class="ukryj"></div>
-
-                <!--=========================================================-->
-                <div id="lewa_przyciski" class="pokaz">
-                    <input id="prz_sam_pozycja" type="button" class="przycisk" data-tx="sprawdz_pozycje">
-                    <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom">
-                    <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia">
-                    <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane">
-
-                    <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje">
-                    <input id="prz_wiad_mapa" type="button" class="przycisk ukryj" data-tx="mapa">
-                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody">
-                </div>
-
             </div>
 
 
@@ -185,8 +173,25 @@
                 <!------------------------------------------------------------->
                 <div id="samoch_mapa"></div>
                 <div id="trasa_mapa"></div>
-                <div id="zdjecie_tekst">                    
-                    <canvas id="wiadomosc_zdjecie_duze" class="ukryj"></canvas>
+                <div id="zdjecie_tekst" class="ukryj">                    
+                    <canvas id="wiadomosc_zdjecie_duze"></canvas>
+                </div>
+
+            </div>
+
+            <!--=============================================================-->
+            <div id="przyciski_dol">
+
+                <!------------------------------------------------------------->
+                <div id="lewa_przyciski" class="pokaz">
+                    <input id="prz_sam_pozycja" type="button" class="przycisk" data-tx="sprawdz_pozycje">
+                    <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom">
+                    <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia">
+                    <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane">
+
+                    <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje">
+                    <input id="prz_wiad_mapa" type="button" class="przycisk ukryj" data-tx="mapa">
+                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody">
                 </div>
 
                 <!------------------------------------------------------------->
@@ -196,7 +201,8 @@
                     <input id="prz_zmniejsz" type="button" class="przyc_maly ukryj" value="-">
                     <input id="prz_nastepne" type="button" class="przyc_maly ukryj" value=">">
                 </div>
-
+            
+            
             </div>
 
             <!--=============================================================-->

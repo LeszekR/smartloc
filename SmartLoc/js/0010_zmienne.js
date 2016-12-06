@@ -33,18 +33,20 @@ var dane_adr;
 var slownik;
 
 // elementy do ukrycia lub odkrycia przy przełączaniu ekranu na różne tryby
-var samoch_html = ["samochody", 
+var samoch_html = ["samochody", "samoch_mapa",
                     "prz_sam_pozycja", 
                     "prz_sam_wiadomosc", 
                     "prz_sam_przydz_zlec", 
-                    "prz_sam_odswiez"];
+                    "prz_sam_odswiez",
+                    "samoch_mapa"];
 
-var wiad_html = ["wiadom_naglowki", "wiadom_lista", 
+var wiad_html = ["wiadom_naglowki", "wiadom_lista", "trasa_mapa", 
                     "prz_wiad_akcje", 
                     "prz_wiad_mapa", 
-                    "prz_wiad_samochody"];
+                    "prz_wiad_samochody",
+                    "trasa_mapa"];
 
-var zdjecie_html = ["wiadomosc_zdjecie_duze",
+var zdjecie_html = ["zdjecie_tekst",
                     "prz_poprzednie",
                     "prz_powieksz", 
                     "prz_zmniejsz", 

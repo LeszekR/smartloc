@@ -4,18 +4,6 @@
 */
 
 /*----------------------------------------------------------------------------*/
-html, body {
-    overflow: hidden;
-}
-body > div {
-    position: absolute;
-    overflow: hidden;
-}
-#lewa, #prawa {
-    float: left;
-    overflow: hidden;
-}
-/*----------------------------------------------------------------------------*/
 #samochody, 
 #naglowki,
 #samoch_nag {
@@ -62,11 +50,4 @@ body > div {
 td div {
     vertical-align: middle;
     text-align: center;
-}
-/*----------------------------------------------------------------------------*/
-lewa_przyciski {
-    border-top: 1px solid grey;
-}
-#lewa_przyciski > input {
-    float: left;
 }

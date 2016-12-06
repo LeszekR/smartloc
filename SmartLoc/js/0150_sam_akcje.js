@@ -19,15 +19,3 @@ function dajNrRejNrZlec(e) {
     return wezly[5].innerHTML + "-" + wezly[15].innerHTML; //.split(" ")(0);
 }
 
-//------------------------------------------------------------------------------
-function pokazPrzebiegZlecenia(e) {
-    var nrZlecenia = dajNrZlecenia(e);
-
-    tworzListeWiadomosci(nrZlecenia);
-    dodajAkcje("listaWiadomosci");
-    
-    samoch_html.forEach(ukryjElement);
-    wiad_html.forEach(pokazElement);
-    pokazMapeTrasy(nrZlecenia);
-}
-
