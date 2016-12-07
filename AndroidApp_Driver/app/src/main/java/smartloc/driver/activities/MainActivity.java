@@ -65,8 +65,8 @@ public class MainActivity extends AppCompatActivity {
         Toast.makeText(this, "NOT IMPLEMENTED DE", Toast.LENGTH_SHORT).show();
     }
 
-    public void buttonPresentOrderOnClick(View view) {
-        startActivity(new Intent(this, PresentOrderActivity.class));
+    public void buttonCurrentOrderOnClick(View view) {
+        startActivity(new Intent(this, CurrentOrderActivity.class));
     }
 
     public void buttonAllOrdersOnClick(View view) {
