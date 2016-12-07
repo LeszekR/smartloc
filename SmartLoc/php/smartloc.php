@@ -17,7 +17,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
         <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
-        <link rel="stylesheet" type="text/css" href="0002_kolory.php"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="0002_kolory.php?kolor=0"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
@@ -313,12 +313,12 @@
 
                 <!------------------------------------------------------------->
                 <div id="okno_kolory" class="okno">
-                    <div id="okno_kolory_przyc">                        
+                    <div id="okno_kolory_gora">                        
                         <input id="prz_szary" type="button" class="przycisk" data-tx="szary">
                         <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony">
                         <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy">
                     </div>
-                    <div id="okno_kolory_anuluj">                        
+                    <div id="okno_kolory_dol">                        
                         <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj">
                         <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok">
                     </div>

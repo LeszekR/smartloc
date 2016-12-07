@@ -1,4 +1,4 @@
-var kolorGUI;
+var kolorGUI = 0;
 var nowyKolorGUI;
 
 
@@ -41,16 +41,16 @@ function dodajAkcjePrzyciskow() {
 
         ["prz_ustawienia", pokazMenu],
         ["prz_kolory", pokazKolory],
-        
+
         ["prz_szary", kolorSzary],
         ["prz_zielony", kolorZielony],
         ["prz_rozowy", kolorRozowy],
         ["prz_kolory_ok", zapiszKolory],
         ["prz_kolory_anuluj", anulujKolory],
-        
+
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
-       
+
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
 
         ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
@@ -223,26 +223,51 @@ function dodajWezly(wezelParent) {
 
 //==============================================================================
 function kolorSzary() {
-    nowyKolorGUI = 'szary';
+    nowyKolorGUI = 0;
     dajKolory(nowyKolorGUI);
 }
 function kolorZielony() {
-    nowyKolorGUI = 'zielony';
+    nowyKolorGUI = 1;
     dajKolory(nowyKolorGUI);
 }
 function kolorRozowy() {
-    nowyKolorGUI = 'rozowy';
+    nowyKolorGUI = 2;
     dajKolory(nowyKolorGUI);
 }
 
+//------------------------------------------------------------------------------
+function anulujKolory() {
+    if (nowyKolorGUI != kolorGUI) {
+        nowyKolorGUI = kolorGUI;
+        dajKolory(nowyKolorGUI);
+    }
+    ukryjKolory();
+}
 function zapiszKolory() {
     kolorGUI = nowyKolorGUI;
     ukryjKolory();
 }
-function anulujKolory() {
-    zmienKolor(kolorGUI);
-    ukryjKolory();
-}
+
+//------------------------------------------------------------------------------
 function ustawMotyw() {
-    var c = 9;
+    // znalezienie indeksu linku do wymiany
+    var head = document.getElementsByTagName("head");
+    var i = 0;
+    for (var n in head.childNodes)
+        if (n.id == "css_kolory")
+            break;
+        else
+            i += 1;
+
+    // stary plik css
+    var stary = dajElemPoId("css_kolory");
+
+    // nowy plik css
+    var nowy = document.createElement("link");
+    nowy.setAttribute("id", "css_kolory");
+    nowy.setAttribute("rel", "stylesheet");
+    nowy.setAttribute("type", "text/css");
+    nowy.setAttribute("href", "../php/0002_kolory.php?kolor=" + nowyKolorGUI);
+
+    head[i].replaceChild(nowy, stary);
 }

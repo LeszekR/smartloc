@@ -177,15 +177,15 @@
     width: 16rem;
     height: 10.5rem;
 }
-#okno_kolory_przyc .przycisk {
+#okno_kolory_gora .przycisk {
     width: 14rem;
 }    
-#okno_kolory_anuluj .przycisk {
-    width: 2rem;
+#okno_kolory_dol .przycisk {
+    width: 3rem;
 }
-#okno_kolory_przyc {
+#okno_kolory_gora {
     padding: 1rem;
 }
-#okno_kolory_anuluj {
+#okno_kolory_dol {
     padding: 1rem;
 }

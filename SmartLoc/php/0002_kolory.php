@@ -1,17 +1,30 @@
 <?php
 
-//$kolory = array(
-//    "tlo" => 6,
-//    'wrsz_hover' => 7,
-//    'wrsz_zaznacz' => array(8, 90)
-//);
-//
-//$tlo = $kolory['tlo'];
-//$zazn = $kolory['wrsz_zaznacz'][1];
-//
-//$kolor = htmlspecialchars($_GET['kolor']);
+$kolory = array(
+    "tloOkna"=>array('lightgray', 'lightgreen', 11),
+    'wrsz_hover'=>array(7, 9, 23),
+    'wrsz_zaznacz'  => array(8, 90)
+);
 
+//------------------------------------------------------------------------------
+$kolor = intval(htmlspecialchars($_GET['kolor']));
+
+
+//------------------------------------------------------------------------------
 $plik = "../css/0010_kolory.css";
 
-echo file_get_contents($plik);
+$klucze = array_keys($kolory);
+
+$plikGotowy = file_get_contents($plik);
+
+for ($i = 0; $i < sizeof($kolory); $i++) {
+    $old = $klucze[$i];
+    $new = $kolory[$old][$kolor];
+    $plikGotowy = str_replace($old, $new, $plikGotowy);
+}
+
+//------------------------------------------------------------------------------
+header('Content-Type: text/css');
+
+echo $plikGotowy;
 
