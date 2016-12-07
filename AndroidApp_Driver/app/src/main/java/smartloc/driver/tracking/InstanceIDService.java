@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.tracking;
 
 import android.util.Log;
 

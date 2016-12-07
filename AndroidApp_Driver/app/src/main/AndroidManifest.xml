@@ -25,23 +25,23 @@
         <activity android:name=".activities.AllOrdersActivity" />
         <activity android:name=".activities.DrivingStyleActivity"></activity>
 
-        <service android:name=".MessagingService">
+        <service android:name=".tracking.MessagingService">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <service android:name=".InstanceIDService">
+        <service android:name=".tracking.InstanceIDService">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
             </intent-filter>
         </service>
 
-        <receiver android:name=".LocationSender">
+        <receiver android:name=".tracking.LocationSender">
             <intent-filter>
                 <action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM" />
             </intent-filter>
         </receiver>
-        <service android:name=".MonitorService" />
+        <service android:name=".tracking.MonitorService" />
     </application>
 
 </manifest>

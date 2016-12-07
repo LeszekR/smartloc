@@ -1,9 +1,11 @@
-package smartloc.driver;
+package smartloc.driver.tracking;
 
 import android.util.Log;
 
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
+
+import smartloc.driver.tracking.LocationSender;
 
 public class MessagingService extends FirebaseMessagingService {
     private static final String TAG = "MyMessagingService";

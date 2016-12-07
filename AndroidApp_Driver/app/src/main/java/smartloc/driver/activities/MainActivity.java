@@ -14,8 +14,8 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
-import smartloc.driver.LocationSender;
-import smartloc.driver.MonitorService;
+import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.MonitorService;
 import smartloc.driver.R;
 
 public class MainActivity extends AppCompatActivity {
