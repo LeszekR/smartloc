@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
         <activity
-            android:name=".MainActivity"
+            android:name=".activities.MainActivity"
             android:label="@string/app_name"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
@@ -21,9 +21,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".PresentOrderActivity" />
-        <activity android:name=".AllOrdersActivity" />
-        <activity android:name=".DrivingStyleActivity"></activity>
+        <activity android:name=".activities.PresentOrderActivity" />
+        <activity android:name=".activities.AllOrdersActivity" />
+        <activity android:name=".activities.DrivingStyleActivity"></activity>
 
         <service android:name=".MessagingService">
             <intent-filter>

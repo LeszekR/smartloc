@@ -1,13 +1,15 @@
-package smartloc.driver;
+package smartloc.driver.activities;
 
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 
-public class DrivingStyleActivity extends AppCompatActivity {
+import smartloc.driver.R;
+
+public class PresentOrderActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_driving_style);
+        setContentView(R.layout.activity_present_order);
     }
 }

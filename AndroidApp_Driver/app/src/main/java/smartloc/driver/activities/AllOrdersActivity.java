@@ -1,7 +1,9 @@
-package smartloc.driver;
+package smartloc.driver.activities;
 
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+
+import smartloc.driver.R;
 
 public class AllOrdersActivity extends AppCompatActivity {
 
