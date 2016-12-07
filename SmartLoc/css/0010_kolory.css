@@ -1,35 +1,35 @@
 /*============================================================================*/
-.tloZielone  {background-color: lightgreen;}
-.tloZolte    {background-color: yellow;}
-.tloCzerwone {background-color: pink; font-weight: bold;}
+.statusOk  {background-color: statusOkTlo;}
+.ostrzezenie {background-color: ostrzezenieTlo;}
+.alarm {background-color: alarmTlo; font-weight: bold;}
 
 
 /*============================================================================*/
 /* przyciski */
 
 .przycisk, .przyc_sredni, .przyc_maly {
-    background-color: white;
-    border: 1px solid gray;
-    color: black;
+    background-color: przyTlo;
+    border: 1px solid przyBorder;
+    color: przyTekst;
 }
 .przyc_menu {
-    background-color: tloOkna;
+    background-color: oknoTlo;
     border: none;
-    color: black;
+    color: przyTekst;
 }
 .przycisk:hover, .przyc_sredni:hover , .przyc_maly:hover, .przyc_menu:hover {
-    background-color: #4CB000;
-    color: white;
+    background-color: przyHoverTlo;
+    color: przyHoverTekst;
 }
 
 /*============================================================================*/
 /* ramka przyciski na dole */
 
 #lewa_przyciski, #prawa_przyciski {
-    background-color: tloOkna;
-    border-top: 2px solid gray;
+    background-color: oknoTlo;
+    border-top: 2px solid oknoBorder;
     border-left: none;
-    border-bottom: 2px solid gray;
+    border-bottom: 2px solid oknoBorder;
     border-right: none;
 }
 
@@ -39,94 +39,94 @@
 #samoch_lista, 
 #samoch_lista_body,
 #samoch_lista_body td {
-    border-bottom: 1px solid gray;
+    border-bottom: 1px solid oknoBorder;
     border-left: none;
     border-right: none;
     border-collapse: collapse;
 }
 #naglowki,
 #prawa_menu {
-    border-top: 1px solid gray;
+    border-top: 1px solid oknoBorder;
     border-left: none;
-    border-bottom: 2px solid gray;
+    border-bottom: 2px solid oknoBorder;
     border-right: none;
-    background-color: tloOkna;
+    background-color: oknoTlo;
 }    
 #samoch_nag_body td:hover  {
-    background-color: #4CB000;
-    color: white;
+    background-color: przyHoverTlo;
+    color: przyHoverTekst;
 }
 
 /*-----------------------------------*/
 #samoch_lista_body td {
     border-top: none;
-    background-color: white;
+    background-color: samTlo;
 }
 [id*="_wybierz"] {
     border-left: none;
 }
 #samoch_lista_body > tr.wybrany > * {
-    background-color: rgb(222,255,225);
+    background-color: samWybrTlo;
 }
 #samoch_lista_body > tr:hover > * {
-    background-color: rgb(202,236,205);
+    background-color: samHoverTlo;
 }
 .wrsz_wybrany {
-    background-color: tloOkna;
+    background-color: oknoTlo;
 }
-.tabCheck {
+/*.tabCheck {
     border: none;
     background: green;
-}
+}*/
 
 /*============================================================================*/
 /* wiadomosci */
 
 #wiadom_naglowki {
-    border-top: 1px solid gray;
-    border-bottom: 2px solid gray;
-    background-color: tloOkna;
+    border-top: 1px solid oknoBorder;
+    border-bottom: 2px solid oknoBorder;
+    background-color: oknoTlo;
 }
 .wiadom_naglow {
-    border-right: 1px solid gray;
+    border-right: 1px solid oknoBorder;
 }
 #wiadom_rozlad {
     border: none;
 }
 #wiadom_lista {
-    border-right: 1px solid gray;
+    border-right: 1px solid oknoBorder;
 }
-.wiadom_wych        {background-color: rgb(202,236,205);}
-.wiadom_przych      {background-color: rgb(236,253,195);}
-.wiadom_czasy, .wiadom_autor {border-top: 1px solid gray;}
-.wiadomosc:hover *  {background-color: rgb(234,234,234)}
-.wiadomosc.wybrany > *  {border: 1px solid gray;}
-.wiadomosc:hover > *  {border: 2px solid gray;}
+.wiadom_wych        {background-color: wiadWychTlo;}
+.wiadom_przych      {background-color: wiadPrzychTlo;}
+.wiadom_czasy, .wiadom_autor {border-top: 1px solid oknoBorder;}
+.wiadomosc:hover *  {background-color: wiadHoverTlo}
+.wiadomosc:hover > *  {border: 2px solid oknoBorder;}
+.wiadomosc.wybrany > *  {background-color: yellow; border: 1px solid oknoBorder;}
 
 
 /*============================================================================*/
 /* prawa */
 
 #wiadomosc_zdjecie_duze {
-    background-color: black;
+    background-color: zdjDuzeTlo;
 }
 
 
 /*============================================================================*/
 .okno {
-    background-color: tloOkna;
-    border: 2px solid gray;
+    background-color: oknoTlo;
+    border: 2px solid oknoBorder;
 }
 /*----------------------------------------------------------------------------*/
 #div_filtr_sam_lewa {
-    border-right: 1px solid gray;
+    border-right: 1px solid oknoBorder;
 }
 #div_filtr_sam_dol {
-    border-top: 1px solid gray;
+    border-top: 1px solid oknoBorder;
 }
 /*----------------------------------------------------------------------------*/
 #prz_szary {
-    background-color: tloOkna;
+    background-color: oknoTlo;
 }
 #prz_zielony {
     background-color: lightgreen;

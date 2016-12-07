@@ -9,7 +9,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <!--------------------------------------------------------------------->
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
@@ -27,7 +27,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0404_okna_male.css"> 
 
 
-        <!--------------------------------------------------------------------->
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <script src="../js/lib/jquery-3.1.1.min.js"></script>
         <script src="../js/lib/jquery-ui.min.js"></script>
 
@@ -85,24 +85,26 @@
             <div id="lewa">
 
                 <!--=========================================================-->
-                <div id="samochody" class="pokaz">
+                <div id="samochody">
                     <div id="naglowki">
                         <table id="samoch_nag">
-                            <tbody id="samoch_nag_body">                       
-                            <td id="td_wybierz"><div id="nag_wybierz"></div></td>
-                            <td id="td_ost_odpyt"><div id="nag_ost_odpyt" data-tx="czas_od_odpyt"></div></td>
-                            <td id="td_nr_zlec_naszego"><div id="nag_nr_zlec_naszego" data-tx="nr_zlec_naszego"></div></td>
-                            <td id="td_klient"><div id="nag_klient" data-tx="klient"></div></td>
-                            <td id="td_nr_zlec_klienta"><div id="nag_nr_zlec_klienta" data-tx="nr_zlec_klienta"></div></td>
-                            <td id="td_przewoznik"><div id="nag_przewoznik" data-tx="przewoznik"></div></td>
-                            <td id="td_kierowca"><div id="nag_kierowca" data-tx="kierowca"></div></td>
-                            <td id="td_sam_nr_rej"><div id="nag_sam_nr_rej" data-tx="samochod"></div></td>
-                            <td id="td_status"><div id="nag_status" data-tx="status_zalad_rozlad"></div></td>
-                            <td id="td_czas_dojazdu"><div id="nag_czas_dojazdu" data-tx="czas_dojazdu"></div></td>
-                            <td id="td_spedytorzy"><div id="nag_spedytorzy" data-tx="spedytor"></div></td>
-                            <td id="td_nowa_wiadom"><div id="nag_nowa_wiadom" data-tx="wiadom_nieodczyt"></div></td>
-                            <td id="td_tel_aktywny"><div id="nag_tel_aktywny" data-tx="apk_tel_aktywna"></div></td>
-                            <td id="td_ostatni"><div id="nag_ostatni"></div></td>
+                            <tbody id="samoch_nag_body">
+                                <tr>
+                                    <td id="td_wybierz"><div id="nag_wybierz"></div></td>
+                                    <td id="td_ost_odpyt"><div id="nag_ost_odpyt" data-tx="czas_od_odpyt"></div></td>
+                                    <td id="td_nr_zlec_naszego"><div id="nag_nr_zlec_naszego" data-tx="nr_zlec_naszego"></div></td>
+                                    <td id="td_klient"><div id="nag_klient" data-tx="klient"></div></td>
+                                    <td id="td_nr_zlec_klienta"><div id="nag_nr_zlec_klienta" data-tx="nr_zlec_klienta"></div></td>
+                                    <td id="td_przewoznik"><div id="nag_przewoznik" data-tx="przewoznik"></div></td>
+                                    <td id="td_kierowca"><div id="nag_kierowca" data-tx="kierowca"></div></td>
+                                    <td id="td_sam_nr_rej"><div id="nag_sam_nr_rej" data-tx="samochod"></div></td>
+                                    <td id="td_status"><div id="nag_status" data-tx="status_zalad_rozlad"></div></td>
+                                    <td id="td_czas_dojazdu"><div id="nag_czas_dojazdu" data-tx="czas_dojazdu"></div></td>
+                                    <td id="td_spedytorzy"><div id="nag_spedytorzy" data-tx="spedytor"></div></td>
+                                    <td id="td_nowa_wiadom"><div id="nag_nowa_wiadom" data-tx="wiadom_nieodczyt"></div></td>
+                                    <td id="td_tel_aktywny"><div id="nag_tel_aktywny" data-tx="apk_tel_aktywna"></div></td>
+                                    <td id="td_ostatni"><div id="nag_ostatni"></div></td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
@@ -137,16 +139,16 @@
                     <div id="wiadom_zalad" class="wiadom_naglow">
                         <h2 data-tx="zaladunek"></h2>
                         <h3 id="zal_termin">2</h3>
-                        <h3 id="zal_miasto" style="float: left;"></</h3>
+                        <h3 id="zal_miasto" style="float: left;"></h3>
                     </div>
                     <div id="wiadom_rozlad" class="wiadom_naglow">
                         <h2 data-tx="rozladunek"></h2>
                         <h3 id="rozl_termin"></h3>
-                        <h3 id="rozl_miasto" style="float: left;"></</h3>
+                        <h3 id="rozl_miasto" style="float: left;"></h3>
                     </div>
                 </div>
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="wiadom_lista" class="ukryj"></div>
             </div>
 
@@ -156,19 +158,19 @@
 
                 <!--=========================================================-->
                 <div id="prawa_menu">
-                    <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij">
-                    <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia">
+                    <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value="0">
+                    <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value="0">
 
-                    <input id="prz_A" type="button" class="przyc_maly" data-tx="A">
-                    <input id="prz_a" type="button" class="przyc_maly" data-tx="a">
+                    <input id="prz_A" type="button" class="przyc_maly" data-tx="A" value="0">
+                    <input id="prz_a" type="button" class="przyc_maly" data-tx="a" value="0">
 
-                    <input id="prz_fr" type="button" class="przyc_maly" data-tx="fr">
-                    <input id="prz_en" type="button" class="przyc_maly" data-tx="en">
-                    <input id="prz_pl" type="button" class="przyc_maly" data-tx="pl">
+                    <input id="prz_fr" type="button" class="przyc_maly" data-tx="fr" value="0">
+                    <input id="prz_en" type="button" class="przyc_maly" data-tx="en" value="0">
+                    <input id="prz_pl" type="button" class="przyc_maly" data-tx="pl" value="0">
 
                 </div>
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="samoch_mapa"></div>
                 <div id="trasa_mapa"></div>
                 <div id="zdjecie_tekst" class="ukryj">                    
@@ -180,19 +182,19 @@
             <!--=============================================================-->
             <div id="przyciski_dol">
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="lewa_przyciski" class="pokaz">
-                    <input id="prz_sam_pozycja" type="button" class="przycisk" data-tx="sprawdz_pozycje">
-                    <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom">
-                    <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia">
-                    <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane">
+                    <input id="prz_sam_pozycja" type="button" class="przycisk" data-tx="sprawdz_pozycje" value="0">
+                    <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom" value="0">
+                    <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia" value="0">
+                    <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value="0">
 
-                    <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje">
-                    <input id="prz_wiad_mapa" type="button" class="przycisk ukryj" data-tx="mapa">
-                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody">
+                    <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje" value="0">
+                    <input id="prz_wiad_mapa" type="button" class="przycisk ukryj" data-tx="mapa" value="0">
+                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody" value="0">
                 </div>
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="prawa_przyciski">
                     <input id="prz_poprzednie" type="button" class="przyc_maly ukryj" value="<">
                     <input id="prz_powieksz" type="button" class="przyc_maly ukryj" value="+">
@@ -206,18 +208,18 @@
             <!--=============================================================-->
             <div id="szyba_filtr_samochodow" class="ukryj">
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_filtr_samochodow" class="okno">
 
-                    <!--------------------------------------------------------->
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_sam_lewa">
-                        <input id="prz_wszystkie" type="button" class="przycisk prz_filtr_samoch" data-tx="wszystkie">
-                        <input id="prz_moje" type="button" class="przycisk prz_filtr_samoch" data-tx="moje">
-                        <input id="prz_niepuste" type="button" class="przycisk prz_filtr_samoch" data-tx="niepuste">
-                        <input id="prz_puste" type="button" class="przycisk prz_filtr_samoch" data-tx="puste">
+                        <input id="prz_wszystkie" type="button" class="przycisk prz_filtr_samoch" data-tx="wszystkie"  value="0">
+                        <input id="prz_moje" type="button" class="przycisk prz_filtr_samoch" data-tx="moje" value="0">
+                        <input id="prz_niepuste" type="button" class="przycisk prz_filtr_samoch" data-tx="niepuste" value="0">
+                        <input id="prz_puste" type="button" class="przycisk prz_filtr_samoch" data-tx="puste" value="0">
                     </div>
 
-                    <!--------------------------------------------------------->
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_sam_prawa">
 
                         <div class="div_filtr_sam_kryteria">
@@ -252,20 +254,20 @@
                             <select id="combo_filtr_sam_operator_3"></select>
                             <select id="combo_filtr_sam_elementy_3"></select>
                             <input id="txt_filtr_sam_elementy_3" class="ukryj" type="text">
-                            <input id="prz_text_combo_3" class="prz_regex przyc_sredni" data-tx="pole_tekst">
+                            <input id="prz_text_combo_3" class="prz_regex przyc_sredni" data-tx="pole_tekst" value="0">
                         </div>
 
 
                         <div class="div_filtr_sam_ok">
                             <div id="div_blad_filtra"><h2 data-tx="podaj_kryt_filtra"></h2></div>
-                            <input id="prz_filtr_sam_ok" type="button" class="przycisk" data-tx="ok">
+                            <input id="prz_filtr_sam_ok" type="button" class="przycisk" data-tx="ok" value="0">
                         </div>
                     </div>
 
-                    <!--------------------------------------------------------->
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_sam_dol">
-                        <input id="prz_filtr_sam_anuluj" type="button" class="przycisk" data-tx="anuluj">
-                        <input id="prz_filtr_wyczysc_wszystkie" type="button" class="przycisk" data-tx="filtr_wyczysc_wszystkie">
+                        <input id="prz_filtr_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value="0">
+                        <input id="prz_filtr_wyczysc_wszystkie" type="button" class="przycisk" data-tx="filtr_wyczysc_wszystkie" value="0">
                     </div>
                 </div>
             </div>
@@ -273,7 +275,7 @@
             <!--=============================================================-->
             <div id="szyba_akcje_samochodu" class="ukryj">
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_akcje_samochodu" class="okno">
                     <div id="div_akc_sam_nagl">
                         <div class="opis_akc_sam"><h3 data-tx="przewoznik"></h3></div>
@@ -283,13 +285,13 @@
                         <div class="opis_akc_sam"><h3 data-tx="zestaw"></h3></div>
                         <div class="tx_akc_sam" id="akc_sam_zestaw"><h2></h2></div>
                     </div>
-                    <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca">
-                    <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik">
-                    <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start">
-                    <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop">
-                    <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja">
+                    <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca" value="0">
+                    <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik" value="0">
+                    <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start" value="0">
+                    <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop" value="0">
+                    <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja" value="0">
                     <div id="div_akc_sam_anuluj">
-                        <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj">
+                        <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value="0">
                     </div>
                 </div>
             </div>
@@ -298,29 +300,29 @@
             <!--=============================================================-->
             <div id="szyba_menu" class="ukryj">
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_menu" class="okno">
-                    <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo">
-                    <input id="prz_ust_kontr_aut" type="button" class="przyc_menu" data-tx="ustawienia_kontroli_aut">
-                    <input id="prz_alarmy" type="button" class="przyc_menu" data-tx="alarmy">
-                    <input id="prz_dodaj_uzytk" type="button" class="przyc_menu" data-tx="dodaj_uzytkownika">
-                    <input id="prz_kolory" type="button" class="przyc_menu" data-tx="kolory">
+                    <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo" value="0">
+                    <input id="prz_ust_kontr_aut" type="button" class="przyc_menu" data-tx="ustawienia_kontroli_aut" value="0">
+                    <input id="prz_alarmy" type="button" class="przyc_menu" data-tx="alarmy" value="0">
+                    <input id="prz_dodaj_uzytk" type="button" class="przyc_menu" data-tx="dodaj_uzytkownika" value="0">
+                    <input id="prz_kolory" type="button" class="przyc_menu" data-tx="kolory" value="0">
                 </div>
             </div>
 
             <!--=============================================================-->
             <div id="szyba_kolory" class="ukryj">
 
-                <!------------------------------------------------------------->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_kolory" class="okno">
                     <div id="okno_kolory_gora">                        
-                        <input id="prz_szary" type="button" class="przycisk" data-tx="szary">
-                        <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony">
-                        <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy">
+                        <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value="0">
+                        <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value="0">
+                        <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy" value="0">
                     </div>
                     <div id="okno_kolory_dol">                        
-                        <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj">
-                        <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok">
+                        <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj" value="0">
+                        <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok" value="0">
                     </div>
                 </div>
             </div>

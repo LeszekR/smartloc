@@ -172,20 +172,29 @@
 
 /*============================================================================*/
 #okno_kolory {
-    top: 35%;
+    top: 32%;
     left: 38%;
     width: 16rem;
-    height: 10.5rem;
+    height: 11.7rem;
 }
 #okno_kolory_gora .przycisk {
-    width: 14rem;
+    width: 100%;
 }    
 #okno_kolory_dol .przycisk {
-    width: 3rem;
+    margin: 0;
+    width: 4rem;
+    min-width: 4rem;
+}
+#okno_kolory_gora, #okno_kolory_dol {
+    width: 80%;
+    padding-top: 1rem;
+    padding-left: 10%;
+    padding-bottom: 1rem;
+    padding-right: 10%;
 }
 #okno_kolory_gora {
-    padding: 1rem;
+    height: 6rem;
 }
 #okno_kolory_dol {
-    padding: 1rem;
+    height: 3.3rem;
 }

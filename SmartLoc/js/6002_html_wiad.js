@@ -131,7 +131,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
     var n_poz, o_poz, c_poz;
     var n_czas, o_czas, c_czas;
     var o_tlo, c_tlo;
-    var czerwona = " tloCzerwone";
+    var czerwona = " alarm";
 
     for (var i = 0; i < dane_wiad.length; i++) {
         w = dane_wiad[i];

@@ -38,6 +38,7 @@ body,
 #samochody,
 #samoch_nag, 
 #samoch_nag_body,
+#samoch_nag_body tr,
 #samoch_lista, 
 #samoch_lista_body,
 #prawa_menu,
@@ -69,7 +70,8 @@ body,
 #naglowki, 
 #samoch_nag, 
 #samoch_nag_body,
-#samoch_nag_body td {
+#samoch_nag_body tr,
+#samoch_nag_body tr td {
     height: 2rem;
 }
 #prawa_menu {
@@ -88,23 +90,7 @@ body,
 #samoch_lista_body {
     height: 100%;
 }
-/*#samoch_nag_body,
-#samoch_nag_body tr, 
-#samoch_nag_body td 
-{
-    border: none;
-    border-collapse: collapse;
-    padding: 0;
-    margin: 0;
-}*/
-/*#samoch_nag_body > tr > td {
-    text-align: center;
-    padding: 0;
-    margin: 0;
-    border: 1px solid blue;
-    border-collapse: collapse;
-}*/
-#samoch_nag_body td > div {
+#samoch_nag_body tr td > div {
     width: 100%;
     /*height: 100%;*/
     height: 1.85rem;

@@ -110,23 +110,23 @@ function ustawKolory(teraz) {
         czasOdpytania = parseInt(dane_sam[i]["ost_odpyt"]);
 
         if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
-            pole.classList.remove("tloZolte");
-            pole.classList.add("tloCzerwone");
+            pole.classList.remove("ostrzezenie");
+            pole.classList.add("alarm");
         } else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
-            pole.classList.add("tloZolte");
-            pole.classList.remove("tloCzerwone");
+            pole.classList.add("ostrzezenie");
+            pole.classList.remove("alarm");
         } else {
-            pole.classList.remove("tloZolte");
-            pole.classList.remove("tloCzerwone");
+            pole.classList.remove("ostrzezenie");
+            pole.classList.remove("alarm");
         }
 
         // informacja o nie odczytanej wiadomości
         pole = dajDzieckoPoId(wiersz, "td_nowa_wiadom", "nowa_wiadom");
 
         if (dane_sam[i]["nowa_wiadom"] == "1")
-            pole.classList.add("tloZielone");
+            pole.classList.add("statusOk");
         else
-            pole.classList.remove("tloZielone");
+            pole.classList.remove("statusOk");
         
 
         // ostrzeżenie przed możliwym spóźnieniem
@@ -134,25 +134,25 @@ function ustawKolory(teraz) {
         alarm = alarmSpoznienia(dane_sam[i], teraz);
 
         if (alarm == 2) {
-            pole.classList.remove("tloZolte");
-            pole.classList.add("tloCzerwone");
+            pole.classList.remove("ostrzezenie");
+            pole.classList.add("alarm");
         } else if (alarm == 1) {
-            pole.classList.add("tloZolte");
-            pole.classList.remove("tloCzerwone");
+            pole.classList.add("ostrzezenie");
+            pole.classList.remove("alarm");
         } else {
-            pole.classList.remove("tloZolte");
-            pole.classList.remove("tloCzerwone");
+            pole.classList.remove("ostrzezenie");
+            pole.classList.remove("alarm");
         }
 
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
         pole = dajDzieckoPoId(wiersz, "td_tel_aktywny", "tel_aktywny");
 
         if (dane_sam[i]["tel_aktywny"] == 'true') {
-            pole.classList.add("tloZielone");
-            pole.classList.remove("tloCzerwone");
+            pole.classList.add("statusOk");
+            pole.classList.remove("alarm");
         } else {
-            pole.classList.add("tloCzerwone");
-            pole.classList.remove("tloZielone");
+            pole.classList.add("alarm");
+            pole.classList.remove("statusOk");
         }
     }
 }
