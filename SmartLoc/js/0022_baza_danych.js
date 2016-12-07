@@ -75,7 +75,11 @@ function ustawPozycjeAll(json) {dane_poz = JSON.parse(json).pozycje;}
 
 //------------------------------------------------------------------------------
 function dajAdresy(nrZlecenia) {
-    ajaxGet(ustawWiadomosci, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGet(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {dane_adr = JSON.parse(json).adresy;}
 
+//------------------------------------------------------------------------------
+function dajKolory(kolor) {
+    ajaxGet(ustawMotyw, '/php/0002_kolory.php', true, 'kolor=' + kolor);
+}

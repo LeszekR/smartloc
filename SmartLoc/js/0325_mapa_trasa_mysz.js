@@ -72,6 +72,7 @@ function mapaTrasyOut(e) {
                 break;
             case 3:
                 anulujGeofencing();
+                return false;
                 break;
         }
     }

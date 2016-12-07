@@ -16,14 +16,15 @@
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
-        <link rel="stylesheet" type="text/css" href="../css/0010_kolory.css"> 
+        <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
+        <link rel="stylesheet" type="text/css" href="0002_kolory.php"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
 
-        <link rel="stylesheet" type="text/css" href="../css/0401_akcje_samoch.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0404_okna_male.css"> 
 
 
         <!--------------------------------------------------------------------->
@@ -293,6 +294,36 @@
                 </div>
             </div>
 
+
+            <!--=============================================================-->
+            <div id="szyba_menu" class="ukryj">
+
+                <!------------------------------------------------------------->
+                <div id="okno_menu" class="okno">
+                    <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo">
+                    <input id="prz_ust_kontr_aut" type="button" class="przyc_menu" data-tx="ustawienia_kontroli_aut">
+                    <input id="prz_alarmy" type="button" class="przyc_menu" data-tx="alarmy">
+                    <input id="prz_dodaj_uzytk" type="button" class="przyc_menu" data-tx="dodaj_uzytkownika">
+                    <input id="prz_kolory" type="button" class="przyc_menu" data-tx="kolory">
+                </div>
+            </div>
+
+            <!--=============================================================-->
+            <div id="szyba_kolory" class="ukryj">
+
+                <!------------------------------------------------------------->
+                <div id="okno_kolory" class="okno">
+                    <div id="okno_kolory_przyc">                        
+                        <input id="prz_szary" type="button" class="przycisk" data-tx="szary">
+                        <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony">
+                        <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy">
+                    </div>
+                    <div id="okno_kolory_anuluj">                        
+                        <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj">
+                        <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok">
+                    </div>
+                </div>
+            </div>
         </div>
     </body>
 </html>

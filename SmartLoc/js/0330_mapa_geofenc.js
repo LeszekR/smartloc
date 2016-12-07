@@ -40,6 +40,23 @@ function korektaIE(e) {
 }
 
 //------------------------------------------------------------------------------
+function radiany(x) {
+    return x * Math.PI / 180;
+}
+
+//------------------------------------------------------------------------------
+function odleglosc(p1, p2) {
+    var dLat = radiany(p2.lat() - p1.lat());
+    var dLng = radiany(p2.lng() - p1.lng());
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+            Math.cos(radiany(p1.lat())) * Math.cos(radiany(p2.lat())) *
+            Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    var d = 6378137 * c;
+    return d;
+}
+
+//==============================================================================
 function tworzGeofencing(e) {
 
     // zapamiętanie aktualnych koordynatów mapy
@@ -79,7 +96,8 @@ function rysujOkragGeofenc(e) {
 
 //------------------------------------------------------------------------------
 function skalujOkragGeofenc(e) {
-    promien = google.maps.geometry.spherical.computeDistanceBetween(xyPocz, wspolrzedne(e));
+//    promien = google.maps.geometry.spherical.computeDistanceBetween(xyPocz, wspolrzedne(e));
+    promien = odleglosc(xyPocz, wspolrzedne(e));
     geoFenc.setRadius(promien);
 }
 
@@ -96,8 +114,7 @@ function zapiszGeofencing(e) {
         if (pktGeof[nrZlecTrasy] === undefined) {
             pktGeof[nrZlecTrasy] = [];
             i = 0;
-        } 
-        else
+        } else
             i = pktGeof[nrZlecTrasy].length;
 
         pktGeof[nrZlecTrasy][i] = geoFenc;
@@ -110,6 +127,7 @@ function zapiszGeofencing(e) {
 //------------------------------------------------------------------------------
 function anulujGeofencing() {
     czytajRuchMyszy = false;
+    geoFenc.setMap(null);
     geoFenc = null;
     promien = 0;
 }

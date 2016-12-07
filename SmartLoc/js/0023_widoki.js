@@ -1,3 +1,4 @@
+//==============================================================================
 function pokazSamochody() {
     pokazMapeSamochodow();
     samoch_html.forEach(pokazElement);
@@ -21,7 +22,7 @@ function pokazPrzebiegZlecenia(e) {
     pokazGeofencing(nrZlecenia, true);
 }
 
-//------------------------------------------------------------------------------
+//==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
     wiadZrodlowa = powiazanaWiadomosc;
 
@@ -47,6 +48,57 @@ function schowajZdjecie() {
     pokazElement("trasa_mapa");
 }
 
-//------------------------------------------------------------------------------
+//==============================================================================
+function pokazAkcjeSamochodu(e) {
+    var evn = e || window.event;
+    evn.preventDefault();
+    tworzAkcjeSamochodu(e.target.parentNode);
+    pokazElement("szyba_akcje_samochodu");
+}
 
+//------------------------------------------------------------------------------
+function ukryjAkcjeSamochodu() {
+    ukryjElement("szyba_akcje_samochodu");
+}
+
+//==============================================================================
+function pokazFiltrSamochodow() {
+    tworzFiltrSamochodow();
+    pokazElement("szyba_filtr_samochodow");
+}
+
+//------------------------------------------------------------------------------
+function ukryjFiltrSamochodow() {
+    ukryjElement("szyba_filtr_samochodow");
+}
+
+//==============================================================================
+function pokazMenu() {
+    var przycisk = dajElemPoId("prz_ustawienia");
+    var menu = dajElemPoId("okno_menu");
+    
+    var przycRect = przycisk.getBoundingClientRect();
+    var szerPrzy = przycRect.right - przycRect.left;
+
+    menu.style.left = (przycisk.offsetLeft + szerPrzy - 190).toString() + "px";
+    menu.style.top = "-0.2rem";
+    
+    pokazElement("szyba_menu");
+}
+
+//------------------------------------------------------------------------------
+function ukryjMenu() {
+    ukryjElement("szyba_menu");
+}
+
+//==============================================================================
+function pokazKolory() {
+    ukryjMenu();
+    pokazElement("szyba_kolory");
+}
+
+//------------------------------------------------------------------------------
+function ukryjKolory() {
+    ukryjElement("szyba_kolory");
+}
 

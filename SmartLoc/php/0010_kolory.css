@@ -1,0 +1,140 @@
+/*  Created on : 2016-11-11, 20:33:59
+    Author     : LR
+*/
+
+/*============================================================================*/
+.tloZielone  {background-color: lightgreen;}
+.tloZolte    {background-color: yellow;}
+.tloCzerwone {background-color: pink; font-weight: bold;}
+
+
+/*============================================================================*/
+/* przyciski */
+
+.przycisk, .przyc_sredni, .przyc_maly {
+    background-color: white;
+    border: 1px solid gray;
+    color: black;
+}
+.przyc_menu {
+    background-color: lightgray;
+    border: none;
+    color: black;
+}
+.przycisk:hover, .przyc_sredni:hover , .przyc_maly:hover, .przyc_menu:hover {
+    background-color: #4CB000;
+    color: white;
+}
+
+/*============================================================================*/
+/* ramka przyciski na dole */
+
+#lewa_przyciski, #prawa_przyciski {
+    background-color: lightgray;
+    border-top: 2px solid gray;
+    border-left: none;
+    border-bottom: 2px solid gray;
+    border-right: none;
+}
+
+/*============================================================================*/
+/* samochody */
+
+#samoch_lista, 
+#samoch_lista_body,
+#samoch_lista_body td {
+    border-bottom: 1px solid gray;
+    border-left: none;
+    border-right: none;
+    border-collapse: collapse;
+}
+#naglowki,
+#prawa_menu {
+    border-top: 1px solid gray;
+    border-left: none;
+    border-bottom: 2px solid gray;
+    border-right: none;
+    background-color: lightgray;
+}    
+#samoch_nag_body td:hover  {
+    background-color: #4CB000;
+    color: white;
+}
+
+/*-----------------------------------*/
+#samoch_lista_body td {
+    border-top: none;
+    background-color: white;
+}
+[id*="_wybierz"] {
+    border-left: none;
+}
+#samoch_lista_body > tr.wybrany > * {
+    background-color: rgb(222,255,225);
+}
+#samoch_lista_body > tr:hover > * {
+    background-color: rgb(202,236,205);
+}
+.wrsz_wybrany {
+    background-color: lightgray;
+}
+.tabCheck {
+    border: none;
+    background: green;
+}
+
+/*============================================================================*/
+/* wiadomosci */
+
+#wiadom_naglowki {
+    border-top: 1px solid gray;
+    border-bottom: 2px solid gray;
+    background-color: lightgray;
+}
+.wiadom_naglow {
+    border-right: 1px solid gray;
+}
+#wiadom_rozlad {
+    border: none;
+}
+#wiadom_lista {
+    border-right: 1px solid gray;
+}
+.wiadom_wych        {background-color: rgb(202,236,205);}
+.wiadom_przych      {background-color: rgb(236,253,195);}
+.wiadom_czasy, .wiadom_autor {border-top: 1px solid gray;}
+.wiadomosc:hover *  {background-color: rgb(234,234,234)}
+.wiadomosc.wybrany > *  {border: 1px solid gray;}
+.wiadomosc:hover > *  {border: 2px solid gray;}
+
+
+/*============================================================================*/
+/* prawa */
+
+#wiadomosc_zdjecie_duze {
+    background-color: black;
+}
+
+
+/*============================================================================*/
+.okno {
+    background-color: lightgray;
+    border: 2px solid gray;
+}
+/*----------------------------------------------------------------------------*/
+#div_filtr_sam_lewa {
+    border-right: 1px solid gray;
+}
+#div_filtr_sam_dol {
+    border-top: 1px solid gray;
+}
+/*----------------------------------------------------------------------------*/
+#prz_szary {
+    background-color: lightgray;
+}
+#prz_zielony {
+    background-color: lightgreen;
+}
+#prz_rozowy {
+    background-color: pink;
+}

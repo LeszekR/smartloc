@@ -1,3 +1,8 @@
+var kolorGUI;
+var nowyKolorGUI;
+
+
+//==============================================================================
 function smartloc_init() {
     dajSlownik();
     tworzListeSamoch();
@@ -30,15 +35,25 @@ function dodajAkcje(typ) {
 //------------------------------------------------------------------------------
 function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
-        ["prz_wiad_samochody", pokazSamochody],
-        ["prz_wiad_mapa", schowajZdjecie],
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
         ["prz_fr", jezykFr],
+
+        ["prz_ustawienia", pokazMenu],
+        ["prz_kolory", pokazKolory],
+        
+        ["prz_szary", kolorSzary],
+        ["prz_zielony", kolorZielony],
+        ["prz_rozowy", kolorRozowy],
+        ["prz_kolory_ok", zapiszKolory],
+        ["prz_kolory_anuluj", anulujKolory],
+        
+        ["prz_wiad_samochody", pokazSamochody],
+        ["prz_wiad_mapa", schowajZdjecie],
+       
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
-//        ["szyba_akcje_samochodu", ukryjAkcjeSamochodu],
+
         ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-//        ["szyba_filtr_samochodow", ukryjFiltrSamochodow],
         ["prz_text_combo_1", zamienTekstCombo],
         ["prz_text_combo_2", zamienTekstCombo],
         ["prz_text_combo_3", zamienTekstCombo],
@@ -47,6 +62,7 @@ function dodajAkcjePrzyciskow() {
         ["prz_wszystkie", odkryjFiltrKolumnySamoch],
         ["prz_niepuste", ukryjPusteSamoch],
         ["prz_puste", ukryjPelneSamoch],
+
         ["prz_poprzednie", zdjeciePoprzednie],
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
@@ -203,4 +219,30 @@ function nowyWezel(typ) {
 function dodajWezly(wezelParent) {
     for (var i = 1; i < arguments.length; i++)
         wezelParent.appendChild(arguments[i])
+}
+
+//==============================================================================
+function kolorSzary() {
+    nowyKolorGUI = 'szary';
+    dajKolory(nowyKolorGUI);
+}
+function kolorZielony() {
+    nowyKolorGUI = 'zielony';
+    dajKolory(nowyKolorGUI);
+}
+function kolorRozowy() {
+    nowyKolorGUI = 'rozowy';
+    dajKolory(nowyKolorGUI);
+}
+
+function zapiszKolory() {
+    kolorGUI = nowyKolorGUI;
+    ukryjKolory();
+}
+function anulujKolory() {
+    zmienKolor(kolorGUI);
+    ukryjKolory();
+}
+function ustawMotyw() {
+    var c = 9;
 }

@@ -19,7 +19,7 @@
     padding-top: 1rem;
 }
 #div_akc_sam_nagl,
-.prz_akcje_samoch,
+#okno_akcje_samochodu .prz_akcje_samoch,
 #div_akc_sam_anuluj {
     width: 80%;
     margin-left: 10%;
@@ -33,7 +33,6 @@
 .opis_akc_sam,
 .tx_akc_sam {
     height: 1.2rem;
-    /*border: 1px solid blue;*/
 }
 .opis_akc_sam{
     width:30%;
@@ -159,4 +158,34 @@
 #prz_filtr_sam_ok,
 #prz_filtr_sam_anuluj {
     float: right;
+}
+
+
+/*============================================================================*/
+#okno_menu {
+    width: 11rem;
+    height: 7rem;
+    padding-top: 0.4rem;
+    padding-left: 1rem;
+}
+
+
+/*============================================================================*/
+#okno_kolory {
+    top: 35%;
+    left: 38%;
+    width: 16rem;
+    height: 10.5rem;
+}
+#okno_kolory_przyc .przycisk {
+    width: 14rem;
+}    
+#okno_kolory_anuluj .przycisk {
+    width: 2rem;
+}
+#okno_kolory_przyc {
+    padding: 1rem;
+}
+#okno_kolory_anuluj {
+    padding: 1rem;
 }

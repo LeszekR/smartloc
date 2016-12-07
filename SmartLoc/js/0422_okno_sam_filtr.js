@@ -13,12 +13,7 @@ function dajPustyFiltr() {
 }
 
 //------------------------------------------------------------------------------
-function ukryjFiltrSamochodow() {
-    ukryjElement("szyba_filtr_samochodow");
-}
-
-//------------------------------------------------------------------------------
-function pokazFiltrSamochodow() {
+function tworzFiltrSamochodow() {
 
     // ustawienie okna filtra względem nagłówka, który je wywołuje
     var naglowek = dajNaglowek(dajEventPrawejMyszy());
@@ -76,8 +71,6 @@ function pokazFiltrSamochodow() {
 
     // wyzerowanie ostrzeżeń o błedach
 
-    // wyświetlenie okna
-    pokazElement("szyba_filtr_samochodow");
 }
 
 //==============================================================================
