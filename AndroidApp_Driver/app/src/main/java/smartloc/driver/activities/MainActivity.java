@@ -14,25 +14,25 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import smartloc.driver.Main;
+import smartloc.driver.R;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
-import smartloc.driver.R;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MyMainActivity";
-    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        prefs = getSharedPreferences("smartloc.driver", MODE_PRIVATE);
-
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         if (googleApiAvailability.isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS)
             googleApiAvailability.makeGooglePlayServicesAvailable(this);
+
         Log.d(TAG, "Hello.");
+
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
         Intent intent = new Intent(this, MonitorService.class);
         startService(intent);
@@ -41,6 +41,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+
+        SharedPreferences prefs = Main.getInstance().getSharedPreferences();
 
         if (prefs.getBoolean("firstRun", true)) {
             // todo: create dialog
@@ -87,7 +89,9 @@ public class MainActivity extends AppCompatActivity {
         alarmManager.cancel(alarmIntent);
         Intent intentService = new Intent(this, MonitorService.class);
         stopService(intentService);
+
         Log.d(TAG, "buttonExitOnClick: Stopping everything.");
+
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }

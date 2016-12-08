@@ -1,6 +1,12 @@
 package smartloc.driver.order;
 
+import java.util.Vector;
+import android.app.Activity;
+
+import smartloc.driver.order.entries.Entry;
+
 public class Order {
+    private Vector<Entry> entries;
     private String id;
     private Status status;
     private String trailorType;
@@ -25,5 +31,11 @@ public class Order {
 
     public String getLoadingRefNo() {
         return loadingRefNo;
+    }
+
+    public void AddToInterface(Activity activity) {
+        for( Entry entry : entries ) {
+            entry.AddToInterface(activity);
+        }
     }
 }

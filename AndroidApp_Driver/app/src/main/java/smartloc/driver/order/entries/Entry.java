@@ -1,4 +1,7 @@
 package smartloc.driver.order.entries;
 
-public class Entry {
+import android.app.Activity;
+
+public abstract class Entry {
+    public abstract void AddToInterface(Activity activity);
 }
