@@ -48,7 +48,11 @@ h3 {
     float: left;
 }
 .wiadom_tresc {
+    float: left;
     overflow-y: auto;
+}
+.wiadom_zdjecie {
+    float: right;
 }
 .wiadom_tresc, .wiadom_info {
     display: block;

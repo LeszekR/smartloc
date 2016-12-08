@@ -201,7 +201,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
                         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
                         
                     } else {
-                        var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc"],["class", "wiadom_szeroka"]);
+                        var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_szeroka"]);
                         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
                     }
                     divWiadomTresc.innerHTML = w.tresc;
