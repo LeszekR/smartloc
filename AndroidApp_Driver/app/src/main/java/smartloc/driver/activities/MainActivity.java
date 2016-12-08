@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.activities;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -14,9 +14,13 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.MonitorService;
+import smartloc.driver.R;
+
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MyMainActivity";
-    SharedPreferences prefs;
+    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -61,8 +65,8 @@ public class MainActivity extends AppCompatActivity {
         Toast.makeText(this, "NOT IMPLEMENTED DE", Toast.LENGTH_SHORT).show();
     }
 
-    public void buttonPresentOrderOnClick(View view) {
-        startActivity(new Intent(this, PresentOrderActivity.class));
+    public void buttonCurrentOrderOnClick(View view) {
+        startActivity(new Intent(this, CurrentOrderActivity.class));
     }
 
     public void buttonAllOrdersOnClick(View view) {

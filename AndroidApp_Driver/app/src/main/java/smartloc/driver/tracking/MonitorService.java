@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.tracking;
 
 import android.app.AlarmManager;
 import android.app.PendingIntent;
@@ -8,6 +8,8 @@ import android.os.IBinder;
 import android.os.SystemClock;
 import android.support.annotation.Nullable;
 import android.util.Log;
+
+import smartloc.driver.tracking.LocationSender;
 
 public class MonitorService extends Service {
     public static final String TAG = "MyMonitorService";

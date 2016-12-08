@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.tracking;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.net.URL;
 
 import javax.net.ssl.HttpsURLConnection;
+
+import smartloc.driver.tracking.GPSTracker;
 
 public class LocationSender extends BroadcastReceiver {
     private static final String TAG = "MyLocationSender";

@@ -7,7 +7,7 @@
     <string name="button_en">En</string>
     <string name="button_fr">Fr</string>
     <string name="button_de">De</string>
-    <string name="button_present_order">Present order</string>
+    <string name="button_current_order">Current order</string>
     <string name="button_all_orders">All orders</string>
     <string name="button_driving_style">Driving style</string>
     <string name="button_gps">GPS</string>

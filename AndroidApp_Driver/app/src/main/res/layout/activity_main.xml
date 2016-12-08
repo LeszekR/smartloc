@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    tools:context="smartloc.driver.MainActivity">
+    tools:context="smartloc.driver.activities.MainActivity">
 
     <LinearLayout
         android:orientation="vertical"
@@ -54,12 +54,12 @@
         </LinearLayout>
 
         <Button
-            android:text="@string/button_present_order"
+            android:text="@string/button_current_order"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_present_order"
+            android:id="@+id/button_current_order"
             android:layout_weight="1"
-            android:onClick="buttonPresentOrderOnClick" />
+            android:onClick="buttonCurrentOrderOnClick" />
 
         <Button
             android:text="@string/button_all_orders"
