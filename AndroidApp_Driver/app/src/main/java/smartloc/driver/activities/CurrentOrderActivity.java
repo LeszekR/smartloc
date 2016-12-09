@@ -1,5 +1,6 @@
 package smartloc.driver.activities;
 
+import android.widget.TextView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 
@@ -16,6 +17,10 @@ public class CurrentOrderActivity extends AppCompatActivity {
 
         Order currentOrder = Main.getInstance().getApplicationData().findCurrentOrder();
 
-        currentOrder.AddToInterface(this);
+        if(currentOrder != null) {
+            TextView textView = (TextView)findViewById(R.id.contents);
+
+            currentOrder.AddToInterface(textView);
+        }
     }
 }

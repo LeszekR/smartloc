@@ -1,7 +1,7 @@
 package smartloc.driver.order.entries;
 
 import java.util.Date;
-import android.app.Activity;
+import android.widget.TextView;
 
 public class Loading extends Entry {
     private Date startDate;
@@ -26,6 +26,6 @@ public class Loading extends Entry {
     }
 
     @Override
-    public void AddToInterface(Activity activity) {
+    public void AddToInterface(TextView textView) {
     }
 }

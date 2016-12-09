@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartLoc</string>
+    <string name="action_settings">Ustawienia</string>
+    <string name="button_de">De</string>
+    <string name="button_en">En</string>
+    <string name="button_fr">Fr</string>
+    <string name="button_pl">PL</string>
+    <string name="order">Zlecenie</string>
+    <string name="button_gps">GPS</string>
+    <string name="button_exit">Zamknij SmartLoc</string>
+    <string name="button_driving_style">Mój styl jazdy</string>
+    <string name="button_current_order">Zlecenie aktualne</string>
+    <string name="button_all_orders">Wszystkie zlecenia</string>
+    <string name="Status_Unknown">nieznane</string>
+    <string name="Status_ForLater">przyszłe</string>
+    <string name="Status_Current">bieżące</string>
+    <string name="Status_Closed">zamknięte</string>
+</resources>

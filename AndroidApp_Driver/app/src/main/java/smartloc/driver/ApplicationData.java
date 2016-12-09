@@ -12,6 +12,10 @@ public class ApplicationData {
         return orders;
     }
 
+    public ApplicationData() {
+        addExampleOrders();
+    }
+
     public Order findCurrentOrder() {
         for(Order order : orders) {
             if(order.getStatus() == Status.Current)
@@ -19,5 +23,11 @@ public class ApplicationData {
         }
 
         return null;
+    }
+    
+    private void addExampleOrders() {
+        orders.add(Order.Example_Current());
+        orders.add(Order.Example_ForLater());
+        orders.add(Order.Example_ForLater());
     }
 }

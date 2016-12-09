@@ -1,7 +1,7 @@
 package smartloc.driver.order.entries;
 
-import android.app.Activity;
+import android.widget.TextView;
 
 public abstract class Entry {
-    public abstract void AddToInterface(Activity activity);
+    public abstract void AddToInterface(TextView textView);
 }
