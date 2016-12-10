@@ -39,16 +39,22 @@ function zmienZdjecie(szukajNaprzod) {
 
     if (szukajNaprzod) {
         wiadZrod = wiadZrodlowa.parentNode.nextSibling;
-        while (wiadZrod != null && wiadZrod.children[0].children[1] == null)
+        while (wiadZrod != null && !czyJestZdjecie(wiadZrod))
             wiadZrod = wiadZrod.nextSibling;
     } else {
         wiadZrod = wiadZrodlowa.parentNode.previousSibling;
-        while (wiadZrod != null && wiadZrod.children[0].children[1] == null)
+        while (wiadZrod != null && !czyJestZdjecie(wiadZrod))
             wiadZrod = wiadZrod.previousSibling;
     }
 
     if (wiadZrod != null)
         pokazZdjecie(wiadZrod.children[0]);
+}
+function czyJestZdjecie(wiadomosc) {
+    if (wiadomosc == null)
+        return false;
+    else
+        return wiadomosc.children[0].children[0].children[0].classList.contains("wiadom_waska"); 
 }
 
 //------------------------------------------------------------------------------

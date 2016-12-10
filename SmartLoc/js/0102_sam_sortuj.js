@@ -1,3 +1,25 @@
+// parametry sortowania
+var sortMem = {
+    nag_wybierz: 1,
+    nag_ost_odpyt: 1,
+    nag_nr_zlec_naszego: 1,
+    nag_klient: 1,
+    nag_nr_zlec_klienta: 1,
+    nag_przewoznik: 1,
+    nag_kierowca: 1,
+    nag_sam_nr_rej: 1,
+    nag_status: 1,
+    nag_czas_dojazdu: 1,
+    nag_spedytorzy: 1,
+    nag_nowa_wiadom: 0,
+    nag_tel_aktywny: 1,
+
+    kolumna: "",
+    kierunek: 1,
+    teraz: 0
+}
+
+//------------------------------------------------------------------------------
 function sortuj(e) {
     var naglowek = e.target.id;
 

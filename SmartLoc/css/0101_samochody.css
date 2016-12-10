@@ -37,17 +37,31 @@
     font-size: 0.7rem;
     font-family: "Arial Narrow", serif;
 }
-#div_wybierz {display: table-cell;}
+.td_wybierz,
+.td_ost_odpyt,
+.td_czas_dojazdu,
+.td_nowa_wiadom,
+.td_tel_aktywny
+{
+    /*display: table-cell;*/
+    text-align: center;
+    vertical-align: middle;
+}
 
 [id*="nr_zlec_naszego"], 
 #ost_odpyt, 
 #wybierz, 
-[id*="sam_"], 
+#samoch_lista_body [id*="sam_"], 
 [id*="czas_dojazdu"], 
 [id*="spedytorzy"] {
     text-align: center;
 }
-td div {
+td div,
+td div * 
+{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
     vertical-align: middle;
     text-align: center;
 }

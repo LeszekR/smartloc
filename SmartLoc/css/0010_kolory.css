@@ -1,5 +1,5 @@
 /*============================================================================*/
-.statusOk  {background-color: statusOkTlo;}
+.jestOk  {background-color: jestOkTlo;}
 .ostrzezenie {background-color: ostrzezenieTlo;}
 .alarm {background-color: alarmTlo; font-weight: bold;}
 
@@ -60,7 +60,7 @@
 /*-----------------------------------*/
 #samoch_lista_body td {
     border-top: none;
-    background-color: samTlo;
+    /*background-color: samTlo;*/
 }
 [id*="_wybierz"] {
     border-left: none;

@@ -67,6 +67,10 @@ function dodajAkcjePrzyciskow() {
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
+
+//        ["prz_sam_pozycja", atrStat],
+//        ["prz_wiad_akcje", atrStat],
+
     ];
     akcje_przyciskow.forEach(function (p) {
         document.getElementById(p[0]).addEventListener('click', p[1]);
@@ -132,6 +136,20 @@ function dajDzieckoPoId(parentElem, id) {
         if (chldr[i].id == id) {
             if (n > 2)
                 return dajDzieckoPoId(chldr[i], [...arguments].splice(2, n));
+            else
+                return chldr[i];
+        }
+    return null;
+}
+
+function dajDzieckoPoKlasie(parentElem, kl) {
+    var chldr = parentElem.children;
+    var n = arguments.length;
+
+    for (var i in chldr)
+        if (chldr[i].classList.contains(kl)) {
+            if (n > 2)
+                return dajDzieckoPoKlasie(chldr[i], [...arguments].splice(2, n));
             else
                 return chldr[i];
         }
@@ -270,4 +288,28 @@ function ustawMotyw() {
     nowy.setAttribute("href", "../php/0002_kolory.php?kolor=" + nowyKolorGUI);
 
     head[i].replaceChild(nowy, stary);
+}
+
+//------------------------------------------------------------------------------
+function atrStat() {
+    var idTab = [];
+    var a;
+    var atrybut = "id";
+    $("*").each(function () {
+        a = $(this).attr(atrybut);
+        if (a != undefined)
+            idTab[idTab.length] = a;
+    });
+
+    var elem;
+    (new Set(idTab)).forEach(function (a) {
+        elem = $("*[" + atrybut + "=" + "\"" + a + "\"" + "]");
+        if (elem.length > 1)
+            console.log(a + " - " + elem.length);
+//        else
+//            console.log(a + " - pojedynczy"); 
+    });
+    
+    console.log("liczenie elementów z atrybutem \'" + atrybut + "\' zakończono.")
+
 }

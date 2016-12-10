@@ -48,32 +48,25 @@ body,
 {
     width: 100%;
 }
-[id*="_wybierz"]        {width: 2%;}
-[id*="_ost_odpyt"]      {width: 4.5%;}
-[id*="nr_zlec_naszego"]{width: 10%;}
-[id*="klient"]         {width: 11%;}
-[id*="nr_zlec_klienta"]{width: 17.5%;}
-[id*="przewoznik"]     {width: 11%;}
-[id*="kierowca"]       {width: 15%;}
-[id*="sam"]            {width: 10%;}
-[id*="status"]         {width: 1.5%;}
-[id*="_czas_dojazdu"]   {width: 6%;}
-[id*="spedytorzy"]     {width: 3.5%;}
-[id*="_nowa_wiadom"]    {width: 3%;}
-[id*="_tel_aktywny"]    {width: 3%;}
+[class*="td_wybierz"]        {width: 2%;}
+[class*="td_ost_odpyt"]      {width: 4.8%;}
+[class*="nr_zlec_naszego"]{width: 9.7%;}
+[class*="klient"]         {width: 11%;}
+[class*="nr_zlec_klienta"]{width: 17%;}
+[class*="przewoznik"]     {width: 11%;}
+[class*="kierowca"]       {width: 15%;}
+[class*="sam"]            {width: 10%;}
+[class*="status"]         {width: 2%;}
+[class*="td_czas_dojazdu"]   {width: 6%;}
+[class*="spedytorzy"]     {width: 3.5%;}
+[class*="td_nowa_wiadom"]    {width: 3%;}
+[class*="td_tel_aktywny"]    {width: 3%;}
 #nag_ostatni            {width: 20px;}
 /*-------------------------------*/
 #samochody {
     /*height: 94%;*/
     height: 100%;
 }
-/*#naglowki, 
-#samoch_nag, 
-#samoch_nag_body,
-#samoch_nag_body tr,
-#samoch_nag_body tr td {
-    height: 2rem;
-}*/
 #naglowki, 
 #naglowki * {
     height: 2rem;
@@ -92,19 +85,21 @@ body,
 }
 #samoch_lista ,
 #samoch_lista_body {
-    height: 100%;
+    min-height: 0;
+    max-height: 100%;
 }
 #samoch_nag_body tr td > div {
     width: 100%;
-    /*height: 100%;*/
     height: 1.85rem;
-    /*padding-top: 0.15rem;*/
     padding-bottom: 0.15rem;
-    /*border: 1px solid red;*/
 }
 #samoch_lista_body td {
     min-height: 1.8rem;
     height: 1.8rem;
+}
+#wiadomosc_zdjecie_duze {
+    min-width: 100%;
+    min-height: 100%;
 }
 td div {
     width: 80%;
@@ -142,7 +137,7 @@ h3 {
     font-size: 0.7rem;
     text-align: left;
 }
-#sam_nr_rej, #nr_zlec_naszego {
+#wiad_sam_nr_rej, #wiad_nr_zlec_naszego {
     text-align: left;
 }
 

@@ -46,19 +46,32 @@ function tworzWiersz(i, teraz) {
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
     var wr = ""
-    wr = wr + wstawChkb("wybierz", i);
-    wr = wr + wstawPoleKolor("ost_odpyt", i, czasOdpyt);
-    wr = wr + wstawTekst("nr_zlec_naszego", i, wrsz["nr_zlec_naszego"]);
-    wr = wr + wstawTekst("klient", i, wrsz["klient"]);
-    wr = wr + wstawTekst("nr_zlec_klienta", i, wrsz["nr_zlec_klienta"]);
-    wr = wr + wstawTekst("przewoznik", i, wrsz["przewoznik"]);
-    wr = wr + wstawTekst("kierowca", i, wrsz["kierowca"]);
-    wr = wr + wstawTekst("sam_nr_rej", i, wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
-    wr = wr + wstawTekst("status", i, wrsz["status"]);
-    wr = wr + wstawPoleKolor("czas_dojazdu", i, czasDojazdu);
-    wr = wr + wstawTekst("spedytorzy", i, wrsz["spedytorzy"]);
-    wr = wr + wstawPoleKolor("nowa_wiadom", i, "");
-    wr = wr + wstawPoleKolor("tel_aktywny", i, "");
+//    wr = wr + wstawChkb("wybierz", i);
+//    wr = wr + wstawPoleKolor("ost_odpyt", i, czasOdpyt);
+//    wr = wr + wstawTekst("nr_zlec_naszego", i, wrsz["nr_zlec_naszego"]);
+//    wr = wr + wstawTekst("klient", i, wrsz["klient"]);
+//    wr = wr + wstawTekst("nr_zlec_klienta", i, wrsz["nr_zlec_klienta"]);
+//    wr = wr + wstawTekst("przewoznik", i, wrsz["przewoznik"]);
+//    wr = wr + wstawTekst("kierowca", i, wrsz["kierowca"]);
+//    wr = wr + wstawTekst("sam_nr_rej", i, wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
+//    wr = wr + wstawTekst("status", i, wrsz["status"]);
+//    wr = wr + wstawPoleKolor("czas_dojazdu", i, czasDojazdu);
+//    wr = wr + wstawTekst("spedytorzy", i, wrsz["spedytorzy"]);
+//    wr = wr + wstawPoleKolor("nowa_wiadom", i, "");
+//    wr = wr + wstawPoleKolor("tel_aktywny", i, "");
+    wr = wr + wstawChkb("wybierz");
+    wr = wr + wstawPoleKolor("ost_odpyt", czasOdpyt);
+    wr = wr + wstawTekst("nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
+    wr = wr + wstawTekst("klient", wrsz["klient"]);
+    wr = wr + wstawTekst("nr_zlec_klienta", wrsz["nr_zlec_klienta"]);
+    wr = wr + wstawTekst("przewoznik", wrsz["przewoznik"]);
+    wr = wr + wstawTekst("kierowca", wrsz["kierowca"]);
+    wr = wr + wstawTekst("sam_nr_rej", wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
+    wr = wr + wstawTekst("status", wrsz["status"]);
+    wr = wr + wstawPoleKolor("czas_dojazdu", czasDojazdu);
+    wr = wr + wstawTekst("spedytorzy", wrsz["spedytorzy"]);
+    wr = wr + wstawPoleKolor("nowa_wiadom", "");
+    wr = wr + wstawPoleKolor("tel_aktywny", "");
 
     var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
     nowyWiersz.innerHTML = wr;
@@ -68,30 +81,30 @@ function tworzWiersz(i, teraz) {
 }
 
 //------------------------------------------------------------------------------
-function wstawTekst(id, i, tekst) {
+function wstawTekst(id, tekst) {
     var pole = "";
-    pole = pole + "<td id=\"" + id + "\">";
+    pole = pole + "<td class=\"" + id + "\">";
     pole = pole + tekst;
     pole = pole + "</td>\n";
     return pole;
 }
 
 //------------------------------------------------------------------------------
-function wstawPoleKolor(id, i, tekst) {
+function wstawPoleKolor(id, tekst) {
     var pole = "";
-    pole = pole + "<td  id=\"td_" + id + "\">";
-    pole = pole + "<div id=\"" + id + "\">";
+    pole = pole + "<td  class=\"td_" + id + "\">";
+    pole = pole + "<div class=\"div_" + id + "\">";
     pole = pole + tekst;
     pole = pole + "</div></td>\n";
     return pole;
 }
 
 //------------------------------------------------------------------------------
-function wstawChkb(id, i) {
+function wstawChkb(id) {
     var chk = "";
-    chk = chk + "<td  id=\"td_" + id + "\">";
-    chk = chk + "<div id=\"div_" + id + "\">";
-    chk = chk + "<input id=\"" + id + "\" type=\"checkbox\"></input>";
+    chk = chk + "<td  class=\"td_" + id + "\">";
+    chk = chk + "<div class=\"div_" + id + "\">";
+    chk = chk + "<input class=\"" + id + "\" type=\"checkbox\"></input>";
     chk = chk + "</div></td>\n";
     return chk;
 }
@@ -106,7 +119,7 @@ function ustawKolory(teraz) {
         wiersz = dajElemPoId("wiersz_" + i);
         
         // sygnalizacja, że dawno nie odpytano pozycji
-        pole = dajDzieckoPoId(wiersz, "td_ost_odpyt", "ost_odpyt");
+        pole = dajDzieckoPoKlasie(wiersz, "td_ost_odpyt", "div_ost_odpyt");
         czasOdpytania = parseInt(dane_sam[i]["ost_odpyt"]);
 
         if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
@@ -121,16 +134,16 @@ function ustawKolory(teraz) {
         }
 
         // informacja o nie odczytanej wiadomości
-        pole = dajDzieckoPoId(wiersz, "td_nowa_wiadom", "nowa_wiadom");
+        pole = dajDzieckoPoKlasie(wiersz, "td_nowa_wiadom", "div_nowa_wiadom");
 
         if (dane_sam[i]["nowa_wiadom"] == "1")
-            pole.classList.add("statusOk");
+            pole.classList.add("jestOk");
         else
-            pole.classList.remove("statusOk");
+            pole.classList.remove("jestOk");
         
 
         // ostrzeżenie przed możliwym spóźnieniem
-        pole = dajDzieckoPoId(wiersz, "td_czas_dojazdu", "czas_dojazdu");
+        pole = dajDzieckoPoKlasie(wiersz, "td_czas_dojazdu", "div_czas_dojazdu");
         alarm = alarmSpoznienia(dane_sam[i], teraz);
 
         if (alarm == 2) {
@@ -145,14 +158,14 @@ function ustawKolory(teraz) {
         }
 
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
-        pole = dajDzieckoPoId(wiersz, "td_tel_aktywny", "tel_aktywny");
+        pole = dajDzieckoPoKlasie(wiersz, "td_tel_aktywny", "div_tel_aktywny");
 
         if (dane_sam[i]["tel_aktywny"] == 'true') {
-            pole.classList.add("statusOk");
+            pole.classList.add("jestOk");
             pole.classList.remove("alarm");
         } else {
             pole.classList.add("alarm");
-            pole.classList.remove("statusOk");
+            pole.classList.remove("jestOk");
         }
     }
 }
