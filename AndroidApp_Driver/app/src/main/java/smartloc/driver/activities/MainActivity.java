@@ -4,8 +4,11 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
+import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
@@ -14,25 +17,27 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import java.util.Locale;
+
+import smartloc.driver.Main;
+import smartloc.driver.R;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
-import smartloc.driver.R;
 
 public class MainActivity extends AppCompatActivity {
     private static final String TAG = "MyMainActivity";
-    private SharedPreferences prefs;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        prefs = getSharedPreferences("smartloc.driver", MODE_PRIVATE);
-
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         if (googleApiAvailability.isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS)
             googleApiAvailability.makeGooglePlayServicesAvailable(this);
+
         Log.d(TAG, "Hello.");
+
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
         Intent intent = new Intent(this, MonitorService.class);
         startService(intent);
@@ -42,6 +47,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
+        SharedPreferences prefs = Main.getInstance().getSharedPreferences();
+
         if (prefs.getBoolean("firstRun", true)) {
             // todo: create dialog
 
@@ -49,20 +56,31 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
+    public void setLocale(String lang) {
+        Locale newLocale = new Locale(lang);
+        Resources res = getResources();
+        DisplayMetrics dm = res.getDisplayMetrics();
+        Configuration conf = res.getConfiguration();
+        conf.locale = newLocale;
+        res.updateConfiguration(conf, dm);
+        Intent refresh = getIntent();
+        recreate();
+    }
+
     public void buttonPLOnClick(View view) {
-        Toast.makeText(this, "NOT IMPLEMENTED PL", Toast.LENGTH_SHORT).show();
+        setLocale("pl");
     }
 
     public void buttonEnOnClick(View view) {
-        Toast.makeText(this, "NOT IMPLEMENTED EN", Toast.LENGTH_SHORT).show();
+        setLocale("en");
     }
 
     public void buttonFrOnClick(View view) {
-        Toast.makeText(this, "NOT IMPLEMENTED FR", Toast.LENGTH_SHORT).show();
+        setLocale("fr");
     }
 
     public void buttonDeOnClick(View view) {
-        Toast.makeText(this, "NOT IMPLEMENTED DE", Toast.LENGTH_SHORT).show();
+        setLocale("de");
     }
 
     public void buttonCurrentOrderOnClick(View view) {
@@ -87,7 +105,9 @@ public class MainActivity extends AppCompatActivity {
         alarmManager.cancel(alarmIntent);
         Intent intentService = new Intent(this, MonitorService.class);
         stopService(intentService);
+
         Log.d(TAG, "buttonExitOnClick: Stopping everything.");
+
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }

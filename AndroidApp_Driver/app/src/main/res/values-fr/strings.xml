@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SmartLoc</string>
+    <string name="button_de">De</string>
+    <string name="button_en">En</string>
+    <string name="button_fr">Fr</string>
+    <string name="button_pl">PL</string>
+</resources>
