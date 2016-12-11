@@ -1,8 +1,8 @@
 //==============================================================================
 function pokazSamochody() {
-    pokazMapeSamochodow();
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
+    pokazMapeSamochodow();
     zdjecie_html.forEach(ukryjElement);
     
     pokazGeofencing(nrZlecTrasy, false);

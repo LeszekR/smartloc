@@ -1,5 +1,6 @@
 // rysowanie mapy
-var trasaPrzejKolor = "#00FF00";
+//var trasaPrzejKolor = "#00FF00";
+var trasaPrzejKolor = "rgb(0,128,0)";
 var trasaPrzejGrubosc = 5;
 var trasaPrzejPrzezrocz = 1.0;
 
