@@ -47,6 +47,8 @@ function dodajAkcjePrzyciskow() {
         ["prz_rozowy", kolorRozowy],
         ["prz_kolory_ok", zapiszKolory],
         ["prz_kolory_anuluj", anulujKolory],
+		
+		["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
 
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
