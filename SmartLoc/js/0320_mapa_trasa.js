@@ -84,7 +84,7 @@ function narysujPunktyTrasy(adresy, zlecenie){
 		var ikonaGlowna = opcjeZnacznika.domyslny;
 		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
 			
-		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, $($(".wiadomosc")[w]));
+		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, $($(".wiadomosc>*")[w]));
 		
 		znacznik.ustawDane({
 			typ: "wiadomosc",
