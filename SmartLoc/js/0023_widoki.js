@@ -14,6 +14,9 @@ function pokazPrzebiegZlecenia(e) {
 
     tworzListeWiadomosci(nrZlecenia);
     dodajAkcje("listaWiadomosci");
+
+    var canvas = dajElemPoId("wiadomosc_zdjecie_duze");
+    canvas.getContext('2d').clearRect(0,0,canvas.width, canvas.height);
     
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);

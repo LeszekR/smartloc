@@ -1,6 +1,7 @@
 package smartloc.driver.order.entries;
 
 import java.util.Date;
+import android.widget.TextView;
 
 public class Loading extends Entry {
     private Date startDate;
@@ -22,5 +23,9 @@ public class Loading extends Entry {
 
     public boolean getEndHasExactTime() {
         return endHasExactTime;
+    }
+
+    @Override
+    public void AddToInterface(TextView textView) {
     }
 }

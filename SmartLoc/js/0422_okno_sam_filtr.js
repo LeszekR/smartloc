@@ -1,3 +1,19 @@
+// te kolumny są różne dla różnych użytkowników - spedytor, klient, przewoźnik
+var kolumnyListySamochodow = {
+    czas_od_odpyt: 0,
+    nr_zlec_naszego: 1,
+    klient: 2,
+    nr_zlec_klienta: 3,
+    przewoznik: 4,
+    kierowca: 5,
+    sam_nr_rej: 6,
+    czas_dojazdu: 7,
+    status: 8,
+    spedytorzy: 9,
+    wiadom_nieodczyt: 11,
+    apk_tel_aktywna: 12,
+}
+
 var filtryAktualne = [];
 var kolumna;
 
@@ -17,7 +33,7 @@ function tworzFiltrSamochodow() {
 
     // ustawienie okna filtra względem nagłówka, który je wywołuje
     var naglowek = dajNaglowek(dajEventPrawejMyszy());
-    kolumna = naglowek.id.replace(/^td_/, '');
+    kolumna = naglowek.id.replace(/^nag_/, '');
 
     var x = naglowek.getBoundingClientRect().left;
     var y = naglowek.getBoundingClientRect().bottom;
@@ -113,23 +129,18 @@ function odkryjFiltrKolumnySamoch() {
 
 //------------------------------------------------------------------------------
 function ukryjPusteSamoch() {
-    var pokaz = true;
-    for (var i in dane_sam)
-        if (dane_sam[i][kolumna] == "") {
-            pokaz = false;
-            zapiszFiltrKolumny(dane_sam, kolumna, i, pokaz)
-        }
-    zamknijOknoIFiltruj();
+    filtrujSamochody(true)
 }
-
-//------------------------------------------------------------------------------
 function ukryjPelneSamoch() {
-    var pokaz = true;
+    filtrujSamochody(false)
+}
+function filtrujSamochody(pokazPelne) {
     for (var i in dane_sam)
-        if (dane_sam[i][kolumna] != "") {
-            pokaz = false;
-            zapiszFiltrKolumny(dane_sam, kolumna, i, pokaz)
-        }
+        if (dane_sam[i][kolumna] != "")
+            zapiszFiltrKolumny(dane_sam, kolumna, i, pokazPelne)
+        else
+            zapiszFiltrKolumny(dane_sam, kolumna, i, !pokazPelne)
+
     zamknijOknoIFiltruj();
 }
 
@@ -161,7 +172,6 @@ function zamienTekstComboFunc(tryb, przycisk) {
 
     // zmiana tekstu na przycisku
     wstawOpis(przycisk);
-//    document.getElementById(polePokaz).focus();
 
 
     // zamiana miejscami pól - tekstu i combo
@@ -178,6 +188,8 @@ function zamienTekstComboFunc(tryb, przycisk) {
         if (poleId.indexOf(poleUkryj) > -1)
             ukryjElement(poleId);
     }
+
+    document.getElementById(polePokaz).focus();
 }
 
 //------------------------------------------------------------------------------

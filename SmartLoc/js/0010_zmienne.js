@@ -7,22 +7,6 @@ var xZdjeciePrzesun = 0;
 var yZdjeciePrzesun = 0;
 
 
-// te kolumny są różne dla różnych użytkowników - spedytor, klient, przewoźnik
-var kolumnyListySamochodow = {
-    czas_od_odpyt: 0,
-    nr_zlec_naszego: 1,
-    klient: 2,
-    nr_zlec_klienta: 3,
-    przewoznik: 4,
-    kierowca: 5,
-    samochod: 6,
-    status_zalad_rozlad: 8,
-    czas_dojazdu: 7,
-    spedytor: 9,
-    wiadom_nieodczyt: 11,
-    apk_tel_aktywna: 12,
-}
-
 // dane
 var dane_sam = JSON.parse(dane_samoch_JSON).samochody_z_bazy;
 var dane_wiad;
@@ -87,25 +71,4 @@ czas_dojazdu_zolty = czas_dojazdu_zolty * 60;
 czas_dojazdu_czerwony = czas_dojazdu_czerwony * 60;
 godz_od_odpyt_czerwony = godz_od_odpyt_czerwony * 60;
 godz_od_odpyt_zolty = godz_od_odpyt_zolty * 60;
-
-// parametry sortowania
-var sortMem = {
-    nag_wybierz: 1,
-    nag_ost_odpyt: 1,
-    nag_nr_zlec_naszego: 1,
-    nag_klient: 1,
-    nag_nr_zlec_klienta: 1,
-    nag_przewoznik: 1,
-    nag_kierowca: 1,
-    nag_sam_nr_rej: 1,
-    nag_status: 1,
-    nag_czas_dojazdu: 1,
-    nag_spedytorzy: 1,
-    nag_nowa_wiadom: 0,
-    nag_tel_aktywny: 1,
-
-    kolumna: "",
-    kierunek: 1,
-    teraz: 0
-}
 

@@ -1,7 +1,7 @@
 <?php
 
 $kolory = array(
-    "statusOkTlo"=>array("lightgreen","rgb(183,255,183)","rgb(183,255,183)"),
+    "jestOkTlo"=>array("lightgreen","rgb(183,255,183)","rgb(183,255,183)"),
     "ostrzezenieTlo"=>array("yellow","rgb(255,255,201)","rgb(255,255,201)"),
     "alarmTlo"=>array("pink","rgb(255,143,143)","rgb(255,176,163)"),
     //

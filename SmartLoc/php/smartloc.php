@@ -90,20 +90,20 @@
                         <table id="samoch_nag">
                             <tbody id="samoch_nag_body">
                                 <tr>
-                                    <td id="td_wybierz"><div id="nag_wybierz"></div></td>
-                                    <td id="td_ost_odpyt"><div id="nag_ost_odpyt" data-tx="czas_od_odpyt"></div></td>
-                                    <td id="td_nr_zlec_naszego"><div id="nag_nr_zlec_naszego" data-tx="nr_zlec_naszego"></div></td>
-                                    <td id="td_klient"><div id="nag_klient" data-tx="klient"></div></td>
-                                    <td id="td_nr_zlec_klienta"><div id="nag_nr_zlec_klienta" data-tx="nr_zlec_klienta"></div></td>
-                                    <td id="td_przewoznik"><div id="nag_przewoznik" data-tx="przewoznik"></div></td>
-                                    <td id="td_kierowca"><div id="nag_kierowca" data-tx="kierowca"></div></td>
-                                    <td id="td_sam_nr_rej"><div id="nag_sam_nr_rej" data-tx="samochod"></div></td>
-                                    <td id="td_status"><div id="nag_status" data-tx="status_zalad_rozlad"></div></td>
-                                    <td id="td_czas_dojazdu"><div id="nag_czas_dojazdu" data-tx="czas_dojazdu"></div></td>
-                                    <td id="td_spedytorzy"><div id="nag_spedytorzy" data-tx="spedytor"></div></td>
-                                    <td id="td_nowa_wiadom"><div id="nag_nowa_wiadom" data-tx="wiadom_nieodczyt"></div></td>
-                                    <td id="td_tel_aktywny"><div id="nag_tel_aktywny" data-tx="apk_tel_aktywna"></div></td>
-                                    <td id="td_ostatni"><div id="nag_ostatni"></div></td>
+                                    <td id="nag_wybierz" class="td_wybierz"></td>
+                                    <td id="nag_ost_odpyt" class="td_ost_odpyt" data-tx="czas_od_odpyt"></td>
+                                    <td id="nag_nr_zlec_naszego" class="td_nr_zlec_naszego" data-tx="nr_zlec_naszego"></td>
+                                    <td id="nag_klient" class="td_klient" data-tx="klient"></td>
+                                    <td id="nag_nr_zlec_klienta" class="td_nr_zlec_klienta" data-tx="nr_zlec_klienta"></td>
+                                    <td id="nag_przewoznik" class="td_przewoznik" data-tx="przewoznik"></td>
+                                    <td id="nag_kierowca" class="td_kierowca" data-tx="kierowca"></td>
+                                    <td id="nag_sam_nr_rej" class="td_sam_nr_rej" data-tx="samochod"></td>
+                                    <td id="nag_status" class="td_status" data-tx="status_zalad_rozlad"></td>
+                                    <td id="nag_czas_dojazdu" class="td_czas_dojazdu" data-tx="czas_dojazdu"></td>
+                                    <td id="nag_spedytorzy" class="td_spedytorzy" data-tx="spedytor"></td>
+                                    <td id="nag_nowa_wiadom" class="td_nowa_wiadom" data-tx="wiadom_nieodczyt"></td>
+                                    <td id="nag_tel_aktywny" class="td_tel_aktywny" data-tx="apk_tel_aktywna"></td>
+                                    <td id="nag_ostatni" class="td_ostatni"></td>
                                 </tr>
                             </tbody>
                         </table>
@@ -119,22 +119,22 @@
                 <div id="wiadom_naglowki"  class="ukryj">
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2 data-tx="zlecenie">x</h2>
-                        <h3 id="nr_zlec_naszego">x</h3>
-                        <h3 id="przewoznik">x</h3>
+                        <h3 id="wiad_nr_zlec_naszego">x</h3>
+                        <h3 id="wiad_przewoznik">x</h3>
                     </div>
                     <div id="wiadom_klient" class="wiadom_naglow">
                         <h2 data-tx="klient"></h2>
-                        <h3 id="klient"></h3>
-                        <h3 id="nr_zlec_klienta"></h3>
+                        <h3 id="wiad_klient"></h3>
+                        <h3 id="wiad_nr_zlec_klienta"></h3>
                     </div>
                     <div id="wiadom_kierowca" class="wiadom_naglow">
                         <h2 data-tx="kierowca"></h2>
-                        <h3 id="kierowca"></h3>
+                        <h3 id="wiad_kierowca"></h3>
                     </div>
                     <div id="wiadom_samochod" class="wiadom_naglow">
                         <h2 data-tx="samochod"></h2>
-                        <h3 id="sam_nr_rej"></h3>
-                        <h3 id="nacz_nr_rej"></h3>
+                        <h3 id="wiad_sam_nr_rej"></h3>
+                        <h3 id="wiad_nacz_nr_rej"></h3>
                     </div>
                     <div id="wiadom_zalad" class="wiadom_naglow">
                         <h2 data-tx="zaladunek"></h2>

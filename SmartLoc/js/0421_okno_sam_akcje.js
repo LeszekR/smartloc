@@ -15,16 +15,13 @@ function dajNaglowek(evn) {
 
 //------------------------------------------------------------------------------
 function tworzAkcjeSamochodu(powiazanyWrsz) {
-    var wezly = powiazanyWrsz.children;
-    
-    var przewoznik = wezly["przewoznik"].innerHTML;
+    var przewoznik = dajDzieckoPoKlasie(powiazanyWrsz, "przewoznik").innerHTML;
     dajElemPoId("akc_sam_przewoznik").children[0].innerHTML = przewoznik;
 
-    var kierowca = wezly["kierowca"].innerHTML;
+    var kierowca = dajDzieckoPoKlasie(powiazanyWrsz, "kierowca").innerHTML;
     dajElemPoId("akc_sam_kierowca").children[0].innerHTML = kierowca;
     
-    
-    var zestawTx = wezly["sam_nr_rej"].innerHTML;
+    var zestawTx = dajDzieckoPoKlasie(powiazanyWrsz, "sam_nr_rej").innerHTML;
 
     var sam_nr_rej, nacz_nr_rej, zestawTx;
     if (zestawTx.replace(" ", "") != "") {
