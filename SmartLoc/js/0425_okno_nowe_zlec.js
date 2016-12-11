@@ -50,26 +50,34 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 		(function(dane, samochod){
 			var directionsService = new google.maps.DirectionsService();
 			directionsService.route(daneTrasy, function(result, status) {
-				if (result.routes[0] !== undefined){
-					var czas = result.routes[0].legs[0].duration.value / 60;
-					var odleglosc = result.routes[0].legs[0].distance.value / 1000;
-					
-					czas = czasJazdyKierowcy(czas, odleglosc);
-					
-					var czasPrzybycia = parseInt(samochod.rozlad_termin) + czasRozladunku + czas;
-					
-					if (czasPrzybycia <= dane.czas){
-						dane.samochody[dane.samochody.length] = {
-							dane: samochod,
-							koniecZlecenia: parseInt(samochod.rozlad_termin),
-							czasPrzybycia: czasPrzybycia
-						};
+				if (status == "OK"){
+					if (result.routes[0] !== undefined){
+						var czas = result.routes[0].legs[0].duration.value / 60;
+						var odleglosc = result.routes[0].legs[0].distance.value / 1000;
+						
+						czas = czasJazdyKierowcy(czas, odleglosc);
+						
+						var czasPrzybycia = parseInt(samochod.rozlad_termin) + czasRozladunku + czas;
+						
+						if (czasPrzybycia <= dane.czas){
+							dane.samochody[dane.samochody.length] = {
+								dane: samochod,
+								koniecZlecenia: parseInt(samochod.rozlad_termin),
+								czasPrzybycia: czasPrzybycia
+							};
+						}	
 					}
-					
-					iloscTrwajacychObliczenCzasuDojazdu--;
-					if (iloscTrwajacychObliczenCzasuDojazdu == 0){
-						pokazSamochodyWZasieguZlecenia(dane);
-					}
+				}
+				else {
+					console.log("Błąd pobierania danych z google maps!");
+					console.log("result:");
+					console.log(result);
+					console.log("status:" + status);
+				}
+				
+				iloscTrwajacychObliczenCzasuDojazdu--;
+				if (iloscTrwajacychObliczenCzasuDojazdu == 0){
+					pokazSamochodyWZasieguZlecenia(dane);
 				}
 			});
 		})(dane, samochod);
@@ -118,7 +126,17 @@ function ukryjAutaWZasiegu(dane){
 }
 
 //------------------------------------------------------------------------------
-function test(){
+function test(){ // TODO: usunąć
 	sprawdzSamochodyWZasieguZlecenia(45.5, 3, 24589999);
 }
 
+//------------------------------------------------------------------------------
+function wZasieguZlecenia(){
+	var samochod = menedzerZnacznikowAut.pobierzZaznaczone()[0].pobierzDane().samochod;
+	if (samochod != undefined){
+		var latlng = samochodLatLng(samochod);
+		var czas = samochod.rozlad_termin;
+		
+		sprawdzSamochodyWZasieguZlecenia(latlng.lat, latlng.lng, czas)
+	}
+}
