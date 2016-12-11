@@ -60,7 +60,6 @@ function dajPozycje(nr_pozycji) {
         if (pozycja.id == nr_pozycji)
             return pozycja;
     }
-//    console.log(nr_pozycji);
     return null;
 }
 
@@ -146,14 +145,8 @@ function tworzListeWiadomosci(nr_zlecenia) {
         o_czas = dajTekstDatyPozycji(w.o_poz);
         c_czas = dajTekstDatyPozycji(w.c_poz);
 
-        o_tlo = (o_czas === "" ? "" : czerwona);
-        c_tlo = (c_czas === "" ? "" : czerwona);
-
-        if (o_czas === "               ") o_tlo = czerwona;
-        else o_tlo = "";
-
-        if (c_czas === "               ") c_tlo = czerwona;
-        else c_tlo = "";
+        o_tlo = (o_czas === "" ? czerwona : "");
+        c_tlo = (c_czas === "" ? czerwona : "");
 
         // utworzenie pojedynczej wiadomości
         
@@ -195,8 +188,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
                     if (zdjecie != "") {
                         var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
             
-                        var canvZdjecieWiad = nowyWezel("canvas", ["class","wiadom_zdjecie"],
-                                                                    ["alt", "zdjęcie:" + zdjecie]);
+                        var canvZdjecieWiad = nowyWezel("canvas", ["class","wiadom_zdjecie"]);
                         wstawZdjecie(canvZdjecieWiad, zdjecie, false);
                         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
                         
@@ -228,7 +220,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
 //------------------------------------------------------------------------------
 function dajTekstDatyPozycji(id_pozycji) {
     if (id_pozycji == "")
-        return "               ";
+        return "";
     else
         return dajTekstDaty(dajPozycje(id_pozycji).t);
 }
