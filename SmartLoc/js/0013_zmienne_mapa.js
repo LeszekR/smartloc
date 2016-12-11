@@ -121,7 +121,7 @@ var znacznikiGrup = {
 			podgrupy: [], // default
 			znacznik: {
 				//domyslny: powiekszZnacznik(domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
-				domyslny: rozszerzZnacznik("#cc0000", null, null, domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
+				domyslny: rozszerzZnacznik("#cccc00", null, null, domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
 				zaznaczony: powiekszZnacznik(domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.zaznaczony),
 			}
 		},
