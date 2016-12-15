@@ -17,7 +17,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
         <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="0002_kolory.php?kolor=1"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="php/0002_kolory.php?kolor=1"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
@@ -39,9 +39,8 @@
 <!--        <script src="../dane/json/0002_dane_wiad.js"></script>
         <script src="../dane/json/0003_dane_pozycje.js"></script>-->
 
-        <script type="text/javascript" src="0001_google_api.php"></script>
+        <script type="text/javascript" src="php/0001_google_api.php"></script>
 
-        <script src="../dane/json/0001_dane_sam.js"></script>
         <script src="../dane/json/0004_dane_adresy.js"></script>
 
         <script src="../js/0010_zmienne.js"></script>
@@ -54,6 +53,7 @@
         <script src="../js/0150_sam_akcje.js"></script>
 
         <script src="../js/0250_wiad_akcje.js"></script>
+        <script src="../js/0251_zdjecie_mysz.js"></script>
         <script src="../js/0252_zdjecie_akcje.js"></script>
 
         <script src="../js/0300_mapa.js"></script>

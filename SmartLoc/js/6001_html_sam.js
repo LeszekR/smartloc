@@ -1,6 +1,8 @@
 //------------------------------------------------------------------------------
 function tworzListeSamoch() {
 
+    dajSamochody();
+
     // czas bieżący w minutach
     //==> POPRAWIĆ po testach
     //    var teraz = (new Date()).getTime();

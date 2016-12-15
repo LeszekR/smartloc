@@ -1,4 +1,7 @@
 var wiadZrodlowa;
+var xMyszStart, yMyszStart, xMyszNowy, yMyszNowy;
+var czytajRuchMyszy = false;
+var canvasRect;
 
 //==============================================================================
 function wstawZdjecie(canvasElem, zdjeciePlik, duze) {
@@ -54,7 +57,7 @@ function czyJestZdjecie(wiadomosc) {
     if (wiadomosc == null)
         return false;
     else
-        return wiadomosc.children[0].children[0].children[0].classList.contains("wiadom_waska"); 
+        return wiadomosc.children[0].children[0].children[0].classList.contains("wiadom_waska");
 }
 
 //------------------------------------------------------------------------------
@@ -149,4 +152,32 @@ function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
     var ctx = canvasElem.getContext('2d');
     ctx.clearRect(0, 0, canvasElem.width, canvasElem.height);
     ctx.drawImage(zdjecie, cX, cY, cSzer, cWys);
+}
+
+//------------------------------------------------------------------------------
+function przesunZdjecieStart(e) {
+    
+    
+    xMyszStart = e.clientX;
+    yMyszStart = e.clientY;
+
+    if (canvasRect == undefined)
+        canvasRect = dajElemPoId("wiadomosc_zdjecie_duze").getBoundingClientRect();
+
+    czytajRuchMyszy = true;
+}
+function przesunZdjecie(e) {
+    if (czytajRuchMyszy) {
+        xMyszNowy = e.clientX;
+        yMyszNowy = e.clientY;
+
+        canvasRect.left += xMyszNowy - xMyszStart;
+        canvasRect.top += yMyszNowy - yMyszStart;
+
+        xMyszStart = xMyszNowy;
+        yMyszStart = yMyszNowy;
+    }
+}
+function przesunZdjecieStop () {
+    czytajRuchMyszy = false;
 }

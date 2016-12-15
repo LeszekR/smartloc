@@ -62,6 +62,12 @@ function ustawSlownik(json) {
 }
 
 //------------------------------------------------------------------------------
+function dajSamochody() {
+    ajaxGet(ustawSamochody, '/php/0003_daj_samochody.php', false);
+}
+function ustawSamochody(json) {dane_sam = JSON.parse(json).samochody;}
+
+//------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia) {
     ajaxGet(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }

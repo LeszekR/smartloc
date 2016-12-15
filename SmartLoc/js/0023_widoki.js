@@ -46,7 +46,6 @@ function schowajZdjecie() {
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
     canvasElem.getContext('2d').clearRect(0, 0, canvasElem.width, canvasElem.height);
 
-//    powiazanaWiadomosc = null;
     zdjecie_html.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 }

@@ -14,22 +14,19 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
     if (file_exists($adres . $nazwa)) {
 
+        // w przypadku zmniejszenia tutaj zmienia się adres zdjęcia na 'tmp'
         if (isset($_GET["szer"]) && !empty($_GET["szer"])) {
-            // w przypadku zmniejszenia tutaj zmienia się adres zdjęcia na 'tmp'
             zmniejszZdjecie($adres . $nazwa);
+            $typPliku = 'image/jpeg';
+        } 
+        else {
+            $info = getimagesize($adres . $nazwa);
+            $typPliku = $info['mime'];
         }
-        
 
         // wysłanie zdjęcia do hosta
-//        header('Content-Description: File Transfer');
-//        header('Content-Type: application/octet-stream');
-//        header('Content-Disposition: attachment; filename="' . basename($file) . '"');
-//        header('Expires: 0');
-//        header('Cache-Control: must-revalidate');
-//        header('Pragma: public');
-
         header('Accept-Ranges:bytes');
-        header('Content-Type:image/jpeg');
+        header('Content-Type:image/' . $typPliku);
         header('Content-Length: ' . filesize($adres . $nazwa));
         readfile($adres . $nazwa);
 
@@ -81,9 +78,17 @@ function zmniejszZdjecie($plik) {
                 break;
         }
 
-// utworzenie zmniejszonego zdjęcia i zapisanie w katalogu tymczasowym
+        // utworzenie zmniejszonego zdjęcia i zapisanie w katalogu tymczasowym
         $tmp = imagecreatetruecolor($tSzer, $tWys);
         $ok = imagecopyresized($tmp, $zdj, 0, 0, 0, 0, $tSzer, $tWys, $zSzer, $zWys);
         imagejpeg($tmp, $adres . $nazwa);
     }
 }
+
+//        header('Content-Description: File Transfer');
+//        header('Content-Type: application/octet-stream');
+//        header('Content-Disposition: attachment; filename="' . basename($file) . '"');
+//        header('Expires: 0');
+//        header('Cache-Control: must-revalidate');
+//        header('Pragma: public');
+

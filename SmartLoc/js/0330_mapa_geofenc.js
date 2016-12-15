@@ -25,21 +25,6 @@ function wspolrzedne(e) {
 }
 
 //------------------------------------------------------------------------------
-// korekta odczytu położenia myszy w IE
-function korektaIE(e) {
-    if (e.pageX == null && e.clientX != null) {
-        var html = document.documentElement
-        var body = document.body
-
-        e.pageX = e.clientX + (html.scrollLeft || body && body.scrollLeft || 0)
-        e.pageX -= html.clientLeft || 0
-
-        e.pageY = e.clientY + (html.scrollTop || body && body.scrollTop || 0)
-        e.pageY -= html.clientTop || 0
-    }
-}
-
-//------------------------------------------------------------------------------
 function radiany(x) {
     return x * Math.PI / 180;
 }

@@ -47,8 +47,8 @@ function dodajAkcjePrzyciskow() {
         ["prz_rozowy", kolorRozowy],
         ["prz_kolory_ok", zapiszKolory],
         ["prz_kolory_anuluj", anulujKolory],
-		
-		["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
+
+        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
 
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
@@ -69,7 +69,6 @@ function dodajAkcjePrzyciskow() {
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
-
 //        ["prz_sam_pozycja", atrStat],
 //        ["prz_wiad_akcje", atrStat],
 
@@ -78,8 +77,17 @@ function dodajAkcjePrzyciskow() {
         document.getElementById(p[0]).addEventListener('click', p[1]);
     });
 
-    dajElemPoId("wiadomosc_zdjecie_duze").addEventListener('mousewheel', skalujZdjecie);
+    dodajAkcjeZdjeciaDuzego();
+}
 
+//------------------------------------------------------------------------------
+function dodajAkcjeZdjeciaDuzego() {
+    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
+    canvasElem.addEventListener('mousewheel', skalujZdjecie);
+    canvasElem.addEventListener('mousedown', zdjecieMouseDown);
+    canvasElem.addEventListener('mousemove', zdjecieMouseMove);
+    canvasElem.addEventListener('mouseup', zdjecieMouseUp);
+    canvasElem.addEventListener('mouseout', zdjecieMouseOut);
 }
 
 //------------------------------------------------------------------------------
@@ -311,7 +319,35 @@ function atrStat() {
 //        else
 //            console.log(a + " - pojedynczy"); 
     });
-    
+
     console.log("liczenie elementów z atrybutem \'" + atrybut + "\' zakończono.")
 
+}
+
+//==============================================================================
+// korekta odczytu przycisku myszy w IE
+function przyciskMyszy(e) {
+    if (!e.which && e.button) {
+        if (e.button & 1)
+            e.which = 1
+        else if (e.button & 4)
+            e.which = 2
+        else if (e.button & 2)
+            e.which = 3
+    }
+}
+
+//------------------------------------------------------------------------------
+// korekta odczytu położenia myszy w IE
+function pozycjaMyszy(e) {
+    if (e.pageX == null && e.clientX != null) {
+        var html = document.documentElement
+        var body = document.body
+
+        e.pageX = e.clientX + (html.scrollLeft || body && body.scrollLeft || 0)
+        e.pageX -= html.clientLeft || 0
+
+        e.pageY = e.clientY + (html.scrollTop || body && body.scrollTop || 0)
+        e.pageY -= html.clientTop || 0
+    }
 }
