@@ -43,6 +43,8 @@
 
         <script src="../dane/json/0004_dane_adresy.js"></script>
 
+        <script src="../js/0000_aaa_test_php.js"></script>
+
         <script src="../js/0010_zmienne.js"></script>
         <script src="../js/0013_zmienne_mapa.js"></script>
         <script src="../js/0021_akcje.js"></script>

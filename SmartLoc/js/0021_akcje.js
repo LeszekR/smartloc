@@ -49,6 +49,7 @@ function dodajAkcjePrzyciskow() {
         ["prz_kolory_anuluj", anulujKolory],
 
         ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
+        ["prz_sam_odswiez", testPostgres], // TODO: tymczasowa zmiana
 
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],

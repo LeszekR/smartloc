@@ -16,4 +16,5 @@ if ($jezyk == null)
 if (strlen($jezyk) > 2)
     $jezyk = strlower(substr($jezyk, 0, 2));
 
+ob_clean();
 echo file_get_contents('../dane/json/0000_slownik_' . $jezyk . '.json');
