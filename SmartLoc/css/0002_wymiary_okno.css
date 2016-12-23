@@ -9,6 +9,10 @@
     width: 100%;
     height: 100%;
 }
+.okno_opis,
+.okno_tekst {
+    height: 1.2rem;
+}
 
 /*============================================================================*/
 #okno_akcje_samochodu {
@@ -30,14 +34,10 @@
     padding-bottom: 0.2rem;
     margin-bottom: 10%;
 }
-.opis_akc_sam,
-.tx_akc_sam {
-    height: 1.2rem;
-}
-.opis_akc_sam{
+.akc_sam_opis{
     width:30%;
 }
-.tx_akc_sam {
+.akc_sam_tekst {
     width: 68%;
 }
 #div_akc_sam_anuluj {
@@ -52,7 +52,6 @@
 
 /*============================================================================*/
 #okno_filtr_samochodow {
-    /*position: absolute;*/
     display: block;
     width: 56%;
     height: 50%;
@@ -133,7 +132,7 @@
     width: 52%;
     height: 87%;
     padding-left: 0.3rem;
-    
+
     text-align: left;
     float: left;
 }
@@ -209,3 +208,128 @@
 #okno_kolory_dol {
     height: 3.3rem;
 }
+/*============================================================================*/
+#okno_dialog {
+    top: 5%;
+    left: 15%;
+    width: 70%;
+    height: 80%;
+}
+#dialog_tresc {
+    width: 96%;
+    height: 84%;
+    margin: 2%;
+}
+#dialog_przyc {
+    width: 96%;
+    height: 8%;
+    margin: 2%;
+}
+
+/*============================================================================*/
+#okno_wiadomosc {
+    top: 0.5rem;
+    left: 15%;
+    width: 70%;
+    height: 36.4rem;
+    padding: 1rem;
+}
+#div_wiadom_czas_prze_kli {
+/*    padding-top: 0;
+    margin-top: 0;*/
+    margin-bottom: 0.5rem;
+}
+#div_wiad_adresy,
+#div_wiad_tresc,
+#div_wiad_sms
+{
+    padding-top: 0.5rem;
+}
+#wiad_info_przew {
+    padding-left: 1.5%;
+    margin-left: 1.5%;
+    padding-right: 1.5%;
+    margin-right: 1.5%;
+}
+#wiad_adr_rozl {
+    margin-top: 0.5rem;
+}
+#div_wiad_tekst {
+    padding-right: 1.5%;
+    margin-right: 1.5%;
+}
+#okno_wiadomosc textarea {
+    margin-top: 0.2rem;
+}
+#div_wiad_sms{
+    margin-top: 0.5rem;
+}
+#div_wiadom_czas_prze_kli,
+#div_wiad_adresy,
+#div_wiad_tresc,
+#div_wiad_sms, 
+#div_wiad_przyciski 
+{width: 100%;}
+
+#div_wiadom_czas_prze_kli,
+#div_wiadom_czas_prze_kli > div {height: 5rem;}
+#div_wiad_adresy {height: 5.5rem;}
+#div_wiad_tresc {height: 18rem;}
+#div_wiad_sms {height: 3rem;}
+#div_wiad_przyciski {height: 2rem;}
+
+/*-------------------------------------*/
+#wiad_liczba_wyslan {width: 24%;}
+
+#wiad_info_przew,
+#wiad_info_kli 
+{width: 34%;}
+
+#wiad_adr_rozl,
+#wiad_adr_zal 
+{width: 100%; height: 2.3rem;}
+
+#div_wiad_tekst,
+#div_wiad_szybkie 
+{height: 100%;}
+
+#div_wiad_adresy > div > div {height: 100%;}
+
+#div_wiad_tekst {width: 70%;}
+#div_wiad_szybkie {width: 25%;}
+
+#div_wiad_sms {height: 4rem;}
+#div_wiad_przyciski {height: 2rem;}
+
+/*-------------------------------------*/
+#wiad_liczba_wyslan .okno_opis {width: 50%;}
+#wiad_liczba_wyslan .okno_tekst {width: 50%;}
+
+#wiad_info_przew .okno_opis,
+#wiad_info_kli .okno_opis
+{width: 35%;}
+
+#wiad_info_przew .okno_tekst, 
+#wiad_info_kli .okno_tekst
+{width: 65%;}
+
+#div_wiad_adresy .okno_opis {width: 10%;}
+#div_wiad_adresy .okno_tekst {width: 90%;}
+
+#div_wiad_przyciski label {
+    margin-top: 0.2rem;
+    margin-right: 0.5rem;
+}
+/*-------------------------------------*/
+.textarea {
+    width: 100%; 
+    height: 98%;
+
+    max-width: 100%; 
+    max-height: 100%;
+}
+
+.prz_wiadom_szybka {width: 15rem;}
+#prz_przeslij_dalej {margin-top: 8.1rem;}
+#div_wiad_sms h2 {height: 1rem;}
+#chkb_wyslij_przez_sms {width: 1.2rem; height: 1.2rem;}

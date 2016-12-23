@@ -104,3 +104,23 @@ function ukryjKolory() {
     ukryjElement("szyba_kolory");
 }
 
+//==============================================================================
+function pokazWiadomosc() {
+    pokazElement("szyba_wiadomosc");
+}
+
+//------------------------------------------------------------------------------
+function ukryjWiadomosc() {
+    ukryjElement("szyba_wiadomosc");
+}
+
+//==============================================================================
+function pokazDialog() {
+    pokazElement("szyba_dialog");
+}
+
+//------------------------------------------------------------------------------
+function ukryjDialog() {
+    ukryjElement("szyba_dialog");
+}
+

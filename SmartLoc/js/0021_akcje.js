@@ -42,14 +42,41 @@ function dodajAkcjePrzyciskow() {
         ["prz_ustawienia", pokazMenu],
         ["prz_kolory", pokazKolory],
 
+        // ekran samochody
+//        ["prz_sam_pozycja", ],
+        ["prz_sam_wiadomosc", pokazWiadomosc],
+        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
+        ["prz_sam_odswiez", testPostgres], // TODO: tymczasowa zmiana
+
+        // ekran trasa
+        ["prz_wiad_akcje", ],
+        ["prz_wiad_mapa", ],
+        ["prz_wiad_samochody", ],
+
+        // okno kolory
         ["prz_szary", kolorSzary],
         ["prz_zielony", kolorZielony],
         ["prz_rozowy", kolorRozowy],
         ["prz_kolory_ok", zapiszKolory],
         ["prz_kolory_anuluj", anulujKolory],
 
-        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_sam_odswiez", testPostgres], // TODO: tymczasowa zmiana
+        // okno akcje samochodu
+//        ["prz_zadzwon_kierowca", ],
+//        ["prz_zadzwon_przewoznik", ],
+//        ["prz_monitoruj_start", ],
+//        ["prz_monitoruj_stop", ],
+//        ["prz_sms_aktywacja", ],
+        
+        // okno wiadomość
+//        ["prz_czy_zal_skonczony", ],
+//        ["prz_czy_rozl_skonczony", ],
+//        ["prz_wlacz_apk", ],
+//        ["prz_skontaktuj_sie", ],
+//        ["prz_wysl_wiad_ok", ],
+        ["prz_wiad_anuluj", ukryjWiadomosc],
+
+        // dialog
+        ["prz_dialog_ok", ukryjDialog],
 
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],

@@ -1,5 +1,5 @@
 /*============================================================================*/
-.opis_akc_sam, .tx_akc_sam {
+.okno_opis, .okno_tekst {
     display: inline-block;
     
 }
@@ -16,4 +16,44 @@
 }
 #prz_kolory_ok {
     float: left;
+}
+
+/*============================================================================*/
+#dialog_tresc {
+    overflow: auto;
+}
+#dialog_przyc {
+    float: right;
+}
+
+/*============================================================================*/
+#wiad_liczba_wyslan,
+#wiad_info_przew,
+#wiad_info_kli 
+{float: left;}
+
+#div_wiadom_czas_prze_kli .okno_opis,
+#div_wiadom_czas_prze_kli .okno_tekst
+{
+    float: left;
+    overflow: hidden;
+}
+
+#div_wiad_adresy > div > div {float: left;}
+
+#div_wiad_tresc > div,
+#div_wyslij_wiad_dol > div
+{float: left;}
+
+#div_wiad_przyciski input,
+#div_wiad_przyciski label
+{float: left;}
+
+#div_wiad_przyciski .przycisk {float: right;}
+
+/*-------------------------------------*/
+#wiad_zaladunek,
+#wiad_rozladunek,
+.textarea {
+    overflow-y: auto;
 }

@@ -280,12 +280,12 @@
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_akcje_samochodu" class="okno">
                     <div id="div_akc_sam_nagl">
-                        <div class="opis_akc_sam"><h3 data-tx="przewoznik"></h3></div>
-                        <div class="tx_akc_sam" id="akc_sam_przewoznik"><h2></h2></div>
-                        <div class="opis_akc_sam"><h3 data-tx="kierowca"></h3></div>
-                        <div class="tx_akc_sam" id="akc_sam_kierowca"><h2></h2></div>
-                        <div class="opis_akc_sam"><h3 data-tx="zestaw"></h3></div>
-                        <div class="tx_akc_sam" id="akc_sam_zestaw"><h2></h2></div>
+                        <div class="okno_opis"><h3 data-tx="przewoznik"></h3></div>
+                        <div class="okno_tekst" id="akc_sam_przewoznik"><h2></h2></div>
+                        <div class="okno_opis"><h3 data-tx="kierowca"></h3></div>
+                        <div class="okno_tekst" id="akc_sam_kierowca"><h2></h2></div>
+                        <div class="okno_opis"><h3 data-tx="zestaw"></h3></div>
+                        <div class="okno_tekst" id="akc_sam_zestaw"><h2></h2></div>
                     </div>
                     <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca" value=" ">
                     <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik" value=" ">

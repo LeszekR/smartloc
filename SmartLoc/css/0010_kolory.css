@@ -155,3 +155,27 @@
 #prz_rozowy {
     background-color: pink;
 }
+/*============================================================================*/
+#okno_dialog {
+    background-color: rgb(220,220,220);
+}
+#dialog_przyc {
+    border-top: borderCienkiPx solid borderOknoKolor;
+}
+/*============================================================================*/
+#div_wiad_adresy,
+#div_wiad_tresc,
+#div_wiad_sms
+{
+    border-top: borderCienkiPx borderOknoKolor;
+}
+#div_wiadom_czas_prze_kli {
+    border-top: none;
+}
+#wiad_info_przew {
+    border-left: borderCienkiPx borderOknoKolor;
+    border-right: borderCienkiPx borderOknoKolor;
+}
+#div_wiad_tekst {
+    border-right: borderCienkiPx borderOknoKolor;
+}
