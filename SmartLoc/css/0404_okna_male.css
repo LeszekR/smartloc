@@ -1,7 +1,6 @@
 /*============================================================================*/
 .okno_opis, .okno_tekst {
     display: inline-block;
-    
 }
 
 /*============================================================================*/
@@ -26,8 +25,32 @@
     float: right;
 }
 
+
 /*============================================================================*/
-#wiad_liczba_wyslan,
+#wiad_adr_zal *, 
+#wiad_adr_rozl *
+{float: left;}
+
+#div_wiad_tresc > div,
+#div_wyslij_wiad_dol > div
+{float: left;}
+
+#div_wiad_przyciski input,
+#div_wiad_przyciski label
+{float: left;}
+
+#div_wiad_przyciski .przycisk {float: right;}
+
+/*-------------------------------------*/
+#wiad_zaladunek *,
+#wiad_rozladunek *,
+.textarea {
+    overflow-y: auto;
+}
+
+/*============================================================================*/
+/*OKNO WIADOMOŚĆ WERSJA PŁYWAJĄCA*/
+/*#wiad_liczba_wyslan,
 #wiad_info_przew,
 #wiad_info_kli 
 {float: left;}
@@ -51,9 +74,9 @@
 
 #div_wiad_przyciski .przycisk {float: right;}
 
-/*-------------------------------------*/
+-------------------------------------
 #wiad_zaladunek,
 #wiad_rozladunek,
 .textarea {
     overflow-y: auto;
-}
+}*/

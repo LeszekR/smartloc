@@ -14,7 +14,8 @@ require '0000_baza_danych.php';
 // - każda wartość tekstowa w pojedynczym cudzysłowie / liczbowa bez cudzysłowu
 //
 // wartosci - podawać jako jeden string :
-// - [kolumna] = [wartość]
+// - dla INSERT : string rozdzielony przecinkami
+// - dla UPDATE : [kolumna] = [wartość]
 // - cały w podwójnym cudzysłowie 
 // - wartości oddzielone przecinkami
 // - każda wartość tekstowa w pojedynczym cudzysłowie / liczbowa bez cudzysłowu
@@ -32,9 +33,10 @@ require '0000_baza_danych.php';
 // zwraca tablicę asocjacyjną
 //
 function sqlSelect($tablica, $kolumny, $warunki) {
+    if (strpos($tablica, ".") == -1) $tablica = 'smartloc.' . $tablica;
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
-    $sql = "SELECT $kolumny FROM smartloc.$tablica $warunki;";
-    return BazaPostgres::sqlZapytanie($sql, true);
+    $sql = "SELECT $kolumny FROM $tablica $warunki;";
+    return BazaPg::sqlZapytanie($sql, true);
 }
 
 //------------------------------------------------------------------------------
@@ -43,7 +45,22 @@ function sqlSelect($tablica, $kolumny, $warunki) {
 //
 function sqlInsert($tablica, $kolumny, $wartosci) {
     $sql = "INSERT INTO smartloc.$tablica ($kolumny) VALUES ($wartosci);";
-    BazaPostgres::sqlZapytanie($sql, false);
+    BazaPg::sqlZapytanie($sql, false);
+}
+
+//------------------------------------------------------------------------------
+function sqlIndeksInsert($tablica, $kolumny, $wartosci) {
+    
+    BazaPg::Begin();
+
+    $sql = "INSERT INTO smartloc.$tablica ($kolumny) VALUES ($wartosci);";
+    BazaPg::sqlZapytanie($sql, false);
+    
+    $i = BazaPg::sqlZapytanie("SELECT MAX(SELECT id FROM $tablica);", true);
+    
+    BazaPg::Commit();
+    
+    return $i;
 }
 
 //------------------------------------------------------------------------------
@@ -53,7 +70,7 @@ function sqlInsert($tablica, $kolumny, $wartosci) {
 function sqlUpdate($tablica, $wartosci, $warunki) {
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
     $sql = "UPDATE smartloc.$tablica SET $wartosci $warunki;";
-    BazaPostgres::sqlZapytanie($sql, false);
+    BazaPg::sqlZapytanie($sql, false);
 }
 
 //------------------------------------------------------------------------------
@@ -63,7 +80,7 @@ function sqlUpdate($tablica, $wartosci, $warunki) {
 function sqlDelete($tablica, $warunki) {
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
     $sql = "DELETE FROM smartloc.$tablica $warunki;";
-    BazaPostgres::sqlZapytanie($sql, false);
+    BazaPg::sqlZapytanie($sql, false);
 }
 
 //------------------------------------------------------------------------------

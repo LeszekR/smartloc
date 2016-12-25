@@ -106,12 +106,14 @@ function ukryjKolory() {
 
 //==============================================================================
 function pokazWiadomosc() {
-    pokazElement("szyba_wiadomosc");
+    okno_wiad_html.forEach(pokazElement);
+    ukryjElement("samoch_mapa")
 }
 
 //------------------------------------------------------------------------------
 function ukryjWiadomosc() {
-    ukryjElement("szyba_wiadomosc");
+    pokazElement("samoch_mapa")
+    okno_wiad_html.forEach(ukryjElement);
 }
 
 //==============================================================================

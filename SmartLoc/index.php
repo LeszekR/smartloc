@@ -16,7 +16,6 @@
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
-        <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
         <link id="css_kolory" rel="stylesheet" type="text/css" href="php/0002_kolory.php?kolor=1"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
@@ -175,9 +174,69 @@
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="samoch_mapa"></div>
-                <div id="trasa_mapa"></div>
+
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                <div id="trasa_mapa" class="ukryj"></div>
+
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="zdjecie_tekst" class="ukryj">                    
                     <canvas id="wiadomosc_zdjecie_duze"></canvas>
+                </div>
+
+
+                <!--=========================================================-->
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                <div id="okno_wiadomosc" class="ukryj">
+
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                <!--<div id="div_wiadom_czas_prze_kli">
+                        <div id="wiad_liczba_wyslan" class="wiad_info">
+                            <div class="okno_opis"><h3 data-tx="czas_odb"></h3></div>
+                            <div class="okno_tekst" id="wiad_czas_odb"><h2>2016-10-23 15:30</h2></div>
+                            <div class="okno_opis"><h3 data-tx="liczba_wyslan"></h3></div>
+                            <div class="okno_tekst" id="wiad_liczba_wyslan"><h2>2</h2></div>
+                            <div class="okno_opis"><h3 data-tx="ostatnio_wyslano"></h3></div>
+                            <div class="okno_tekst" id="wiad_ostatnio_wyslano"><h2>2016-10-22 15:28</h2></div>
+                        </div>
+
+                    </div>-->
+
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <div id="wiad_adr_zal">
+                        <div class="okno_opis"><h3 data-tx="zaladunek"></h3></div>
+                        <div id="wiad_zaladunek" class="okno_tekst"><h2>Nutricia zakłady produkcyjne sp. z o.o. ul. Marka z Jemielnicy 1, PL- 45952 OPOLE-możliwy przestój na rozładunku >>GODZINA ROZŁADUNKU DO POTWIERDZENIA >>>  po rozładunku proszę o potwierdzenie godziny wjazdu i wyjazdu na miejscu rozładunku >>>>> 
+                            </h2></div>
+                    </div>
+                    <div id="wiad_adr_rozl">
+                        <div class="okno_opis"><h3 data-tx="rozladunek"></h3></div>
+                        <div id="wiad_rozladunek" class="okno_tekst"><h2>AMAZON –POZ1, Ul. Poznanska 1d, PL- 62-080 SADY, fix termin: 08:20, 11.01.2016, nr rozład: 858 256 20. 
+                            </h2></div>
+                    </div>
+
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <div id="div_wiad_tekst">
+                        <textarea id="wiad_tekst" class="textarea"></textarea>
+                    </div>
+
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <div id="div_wiad_szybkie">
+                        <input id="prz_czy_zal_skonczony" type="button" class="przycisk prz_wiadom_szybka" data-tx="czy_zal_skonczony" value=" ">
+                        <input id="prz_czy_rozl_skonczony" type="button" class="przycisk prz_wiadom_szybka" data-tx="czy_rozl_skonczony" value=" ">
+                        <input id="prz_skontaktuj_sie" type="button" class="przycisk prz_wiadom_szybka" data-tx="skontaktuj_sie" value=" ">
+                        <input id="prz_wlacz_apk" type="button" class="przycisk prz_wiadom_szybka" data-tx="wlacz_apk" value=" ">
+                    </div>
+
+                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <div id="div_wiad_sms">
+                        <h2>Smartloc na telefonie kierowcy jest wyłączony.</h2>
+                        <h2>Wiadomość można teraz wysłac tylko przez sms. To może pociągnąć koszty dla przewoźnika.</h2>
+                        <h2>Jeśli decydujesz wysłać wiadomość sms-em zaznacz ten checkbox:</h2> 
+                        <br>
+                        <h2 id="h_chkb_sms">
+                            <label for="chkb_sms" data-tx="wyslij_przez_sms"></label>
+                            <input id="chkb_wyslij_przez_sms" type="checkbox" name="chkb_sms">
+                        </h2>
+                    </div>
                 </div>
 
             </div>
@@ -199,6 +258,10 @@
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="prawa_przyciski">
+                    <input id="prz_przeslij_dalej" type="button" class="przycisk ukryj" data-tx="przeslij_dalej" value=" ">
+                    <input id="prz_wiad_ok" type="button" class="przycisk ukryj" data-tx="wyslij" value=" ">
+                    <input id="prz_wiad_anuluj" type="button" class="przycisk ukryj" data-tx="anuluj" value=" ">
+
                     <input id="prz_poprzednie" type="button" class="przyc_maly ukryj" value="<">
                     <input id="prz_powieksz" type="button" class="przyc_maly ukryj" value="+">
                     <input id="prz_zmniejsz" type="button" class="przyc_maly ukryj" value="-">
@@ -328,88 +391,89 @@
                     </div>
                 </div>
             </div>
-
+            
             <!--=============================================================-->
-            <div id="szyba_wiadomosc" class="ukryj">
-
-                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                <div id="okno_wiadomosc" class="okno">
-
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="div_wiadom_czas_prze_kli">
-                        <div id="wiad_liczba_wyslan" class="wiad_info">
-                            <div class="okno_opis"><h3 data-tx="czas_odb"></h3></div>
-                            <div class="okno_tekst" id="wiad_czas_odb"><h2>2016-10-23 15:30</h2></div>
-                            <div class="okno_opis"><h3 data-tx="liczba_wyslan"></h3></div>
-                            <div class="okno_tekst" id="wiad_liczba_wyslan"><h2>2</h2></div>
-                            <div class="okno_opis"><h3 data-tx="ostatnio_wyslano"></h3></div>
-                            <div class="okno_tekst" id="wiad_ostatnio_wyslano"><h2>2016-10-22 15:28</h2></div>
-                        </div>
-
-                        <div id="wiad_info_przew" class="wiad_info">
-                            <div class="okno_opis"><h3 data-tx="nasze_zlecenie"></h3></div>
-                            <div class="okno_tekst" id="wiad_nasze_zlecenie"><h2>16000265</h2></div>
-                            <div class="okno_opis"><h3 data-tx="przewoznik"></h3></div>
-                            <div class="okno_tekst" id="wiad_przewoznik"><h2>Meble Sosnowe</h2></div>
-                            <div class="okno_opis"><h3 data-tx="kierowca"></h3></div>
-                            <div class="okno_tekst" id="wiad_kierowca"><h2>Stefania Józkowiak-Gałązka</h2></div>
-                            <div class="okno_opis"><h3 data-tx="zestaw"></h3></div>
-                            <div class="okno_tekst" id="wiad_zestaw"><h2>GDA8055/WX0039B</h2></div>
-                        </div>
-
-                        <div id="wiad_info_kli" class="wiad_info">
-                            <div class="okno_opis"><h3 data-tx="nr_zlecenia_klienta"></h3></div>
-                            <div class="okno_tekst" id="wiad_nr_zlecenia_klienta"><h2>9229a-19200</h2></div>
-                            <div class="okno_opis"><h3 data-tx="klient"></h3></div>
-                            <div class="okno_tekst" id="wiad_klient"><h2>Geodis Ama</h2></div>
-                        </div>
-
-                    </div>
-
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="div_wiad_adresy">
-                        <div id="wiad_adr_zal">
-                            <div class="okno_opis"><h3 data-tx="zaladunek"></h3></div>
-                            <div id="wiad_zaladunek" class="okno_tekst"><h2>Nutricia zakłady produkcyjne sp. z o.o. ul. Marka z Jemielnicy 1, PL- 45952 OPOLE-możliwy przestój na rozładunku >>GODZINA ROZŁADUNKU DO POTWIERDZENIA >>>  po rozładunku proszę o potwierdzenie godziny wjazdu i wyjazdu na miejscu rozładunku >>>>> 
-                                </h2></div>
-                        </div>
-                        <div id="wiad_adr_rozl">
-                            <div class="okno_opis"><h3 data-tx="rozladunek"></h3></div>
-                            <div id="wiad_rozladunek" class="okno_tekst"><h2>AMAZON –POZ1, Ul. Poznanska 1d, PL- 62-080 SADY, fix termin: 08:20, 11.01.2016, nr rozład: 858 256 20.
-                                </h2></div>
-                        </div>
-                    </div>
-
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="div_wiad_tresc">
-                        <div id="div_wiad_tekst">
-                            <textarea id="wiad_tekst" class="textarea"></textarea>
-                        </div>
-
-                        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                        <div id="div_wiad_szybkie">
-                            <input id="prz_czy_zal_skonczony" type="button" class="przycisk prz_wiadom_szybka" data-tx="czy_zal_skonczony" value=" ">
-                            <input id="prz_czy_rozl_skonczony" type="button" class="przycisk prz_wiadom_szybka" data-tx="czy_rozl_skonczony" value=" ">
-                            <input id="prz_wlacz_apk" type="button" class="przycisk prz_wiadom_szybka" data-tx="wlacz_apk" value=" ">
-                            <input id="prz_skontaktuj_sie" type="button" class="przycisk prz_wiadom_szybka" data-tx="skontaktuj_sie" value=" ">
-                            <input id="prz_przeslij_dalej" type="button" class="przycisk" data-tx="przeslij_dalej" value=" ">
-                            <input id="prz_wiad_ok" type="button" class="przycisk" data-tx="wyslij" value=" ">
-                        </div>
-                    </div>
-
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="div_wiad_sms">
-                        <h2>Smartloc na telefonie kierowcy jest wyłączony.</h2>
-                        <h2>Wiadomość można teraz wysłac tylko przez sms. To może pociągnąć koszty dla przewoźnika.</h2>
-                        <h2>Jeśli decydujesz wysłać wiadomość sms-em zaznacz ten checkbox:</h2> 
-                    </div>
-                    <div id="div_wiad_przyciski">
-                        <h2><label for="chkb_sms" data-tx="wyslij_przez_sms"></label></h2>
-                        <input id="chkb_wyslij_przez_sms" type="checkbox" name="chkb_sms">
-                        <input id="prz_wiad_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
-                    </div>
-                </div>
-            </div>
+                    <!--OKNO WIADOMOŚĆ WERSJA PŁYWAJĄCA<!--
+                        <div id="szyba_wiadomosc" class="ukryj">
+            
+                             - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                            <div id="okno_wiadomosc" class="okno">
+            
+                                 - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                <div id="div_wiadom_czas_prze_kli">
+                                    <div id="wiad_liczba_wyslan" class="wiad_info">
+                                        <div class="okno_opis"><h3 data-tx="czas_odb"></h3></div>
+                                        <div class="okno_tekst" id="wiad_czas_odb"><h2>2016-10-23 15:30</h2></div>
+                                        <div class="okno_opis"><h3 data-tx="liczba_wyslan"></h3></div>
+                                        <div class="okno_tekst" id="wiad_liczba_wyslan"><h2>2</h2></div>
+                                        <div class="okno_opis"><h3 data-tx="ostatnio_wyslano"></h3></div>
+                                        <div class="okno_tekst" id="wiad_ostatnio_wyslano"><h2>2016-10-22 15:28</h2></div>
+                                    </div>
+            
+                                    <div id="wiad_info_przew" class="wiad_info">
+                                        <div class="okno_opis"><h3 data-tx="nasze_zlecenie"></h3></div>
+                                        <div class="okno_tekst" id="wiad_nasze_zlecenie"><h2>16000265</h2></div>
+                                        <div class="okno_opis"><h3 data-tx="przewoznik"></h3></div>
+                                        <div class="okno_tekst" id="wiad_przewoznik"><h2>Meble Sosnowe</h2></div>
+                                        <div class="okno_opis"><h3 data-tx="kierowca"></h3></div>
+                                        <div class="okno_tekst" id="wiad_kierowca"><h2>Stefania Józkowiak-Gałązka</h2></div>
+                                        <div class="okno_opis"><h3 data-tx="zestaw"></h3></div>
+                                        <div class="okno_tekst" id="wiad_zestaw"><h2>GDA8055/WX0039B</h2></div>
+                                    </div>
+            
+                                    <div id="wiad_info_kli" class="wiad_info">
+                                        <div class="okno_opis"><h3 data-tx="nr_zlecenia_klienta"></h3></div>
+                                        <div class="okno_tekst" id="wiad_nr_zlecenia_klienta"><h2>9229a-19200</h2></div>
+                                        <div class="okno_opis"><h3 data-tx="klient"></h3></div>
+                                        <div class="okno_tekst" id="wiad_klient"><h2>Geodis Ama</h2></div>
+                                    </div>
+            
+                                </div>
+            
+                                 - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                <div id="div_wiad_adresy">
+                                    <div id="wiad_adr_zal">
+                                        <div class="okno_opis"><h3 data-tx="zaladunek"></h3></div>
+                                        <div id="wiad_zaladunek" class="okno_tekst"><h2>Nutricia zakłady produkcyjne sp. z o.o. ul. Marka z Jemielnicy 1, PL- 45952 OPOLE-możliwy przestój na rozładunku >>GODZINA ROZŁADUNKU DO POTWIERDZENIA >>>  po rozładunku proszę o potwierdzenie godziny wjazdu i wyjazdu na miejscu rozładunku >>>>> 
+                                            </h2></div>
+                                    </div>
+                                    <div id="wiad_adr_rozl">
+                                        <div class="okno_opis"><h3 data-tx="rozladunek"></h3></div>
+                                        <div id="wiad_rozladunek" class="okno_tekst"><h2>AMAZON –POZ1, Ul. Poznanska 1d, PL- 62-080 SADY, fix termin: 08:20, 11.01.2016, nr rozład: 858 256 20.
+                                            </h2></div>
+                                    </div>
+                                </div>
+            
+                                 - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                <div id="div_wiad_tresc">
+                                    <div id="div_wiad_tekst">
+                                        <textarea id="wiad_tekst" class="textarea"></textarea>
+                                    </div>
+            
+                                     - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                    <div id="div_wiad_szybkie">
+                                        <input id="prz_czy_zal_skonczony" type="button" class="przycisk prz_wiadom_szybka" data-tx="czy_zal_skonczony" value=" ">
+                                        <input id="prz_czy_rozl_skonczony" type="button" class="przycisk prz_wiadom_szybka" data-tx="czy_rozl_skonczony" value=" ">
+                                        <input id="prz_wlacz_apk" type="button" class="przycisk prz_wiadom_szybka" data-tx="wlacz_apk" value=" ">
+                                        <input id="prz_skontaktuj_sie" type="button" class="przycisk prz_wiadom_szybka" data-tx="skontaktuj_sie" value=" ">
+                                        <input id="prz_przeslij_dalej" type="button" class="przycisk" data-tx="przeslij_dalej" value=" ">
+                                        <input id="prz_wiad_ok" type="button" class="przycisk" data-tx="wyslij" value=" ">
+                                    </div>
+                                </div>
+            
+                                 - - - - - - - - - - - - - - - - - - - - - - - - - - 
+                                <div id="div_wiad_sms">
+                                    <h2>Smartloc na telefonie kierowcy jest wyłączony.</h2>
+                                    <h2>Wiadomość można teraz wysłac tylko przez sms. To może pociągnąć koszty dla przewoźnika.</h2>
+                                    <h2>Jeśli decydujesz wysłać wiadomość sms-em zaznacz ten checkbox:</h2> 
+                                </div>
+                                <div id="div_wiad_przyciski">
+                                    <h2><label for="chkb_sms" data-tx="wyslij_przez_sms"></label></h2>
+                                    <input id="chkb_wyslij_przez_sms" type="checkbox" name="chkb_sms">
+                                    <input id="prz_wiad_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
+                                </div>
+                            </div>
+                        </div>-->
 
             <!--=============================================================-->
             <div id="szyba_dialog" class="ukryj">

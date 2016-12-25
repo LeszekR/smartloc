@@ -163,19 +163,13 @@
     border-top: borderCienkiPx solid borderOknoKolor;
 }
 /*============================================================================*/
-#div_wiad_adresy,
-#div_wiad_tresc,
+#okno_wiadomosc {
+    background-color: oknoTlo;
+}
+#wiad_rozladunek,
+#div_wiad_tekst,
+#div_wiad_szybkie,
 #div_wiad_sms
 {
     border-top: borderCienkiPx borderOknoKolor;
-}
-#div_wiadom_czas_prze_kli {
-    border-top: none;
-}
-#wiad_info_przew {
-    border-left: borderCienkiPx borderOknoKolor;
-    border-right: borderCienkiPx borderOknoKolor;
-}
-#div_wiad_tekst {
-    border-right: borderCienkiPx borderOknoKolor;
 }

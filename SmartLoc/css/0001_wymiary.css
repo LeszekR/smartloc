@@ -20,7 +20,7 @@ body,
 }
 #lewa, #prawa {
     width: 50%;
-/*    height: 100%;*/
+    /*    height: 100%;*/
     height: 95%;
 }
 #przyciski_dol {
@@ -44,7 +44,7 @@ body,
 #prawa_menu,
 #samoch_mapa, 
 #trasa_mapa,
-#zdjecie_tekst 
+#zdjecie_tekst
 {
     width: 100%;
 }
@@ -79,7 +79,7 @@ body,
 #lista,
 #samoch_mapa, 
 #trasa_mapa,
-#zdjecie_tekst 
+#zdjecie_tekst
 {
     height: 95%;
 }
@@ -217,3 +217,75 @@ h3 {
 h4 {
     padding-left: 0.3rem;
 }
+
+
+
+/*============================================================================*/
+#okno_wiadomosc {
+    width: 96%;
+    height: 94%;
+    padding: 2%;
+}
+#okno_wiadomosc > div {
+    width: 100%;
+}
+#okno_wiadomosc h2 {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+#wiad_adr_zal,
+#wiad_adr_zal *, 
+#wiad_adr_rozl * 
+{height: 2.1rem;}
+
+#wiad_adr_rozl > * {
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+#wiad_adr_rozl {height: 3.1rem;}
+
+#div_wiad_tekst {height: 21rem;}
+#div_wiad_szybkie {height: 3.4rem;}
+#div_wiad_sms {height: 5.5rem;}
+
+#div_wiad_tekst,
+#div_wiad_szybkie,
+#div_wiad_sms
+{
+    padding-top: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+/*-------------------------------------*/
+
+#wiad_adr_zal .okno_opis, 
+#wiad_adr_rozl .okno_opis
+{width: 11%;}
+
+#wiad_adr_zal .okno_tekst, 
+#wiad_adr_rozl .okno_tekst
+{width: 89%;}
+
+/*-------------------------------------*/
+#div_wiad_sms h2 {height: 1rem;}
+
+/*-------------------------------------*/
+.textarea {
+    width: 100%; 
+    height: 100%;
+
+    max-width: 100%; 
+    max-height: 100%;
+}
+#h_chkb_sms {
+    padding-top: 0.5rem;
+    height: 1.4rem;
+}
+#h_chkb_sms * {
+    float: left;
+}
+#div_wiad_sms label {
+    margin-right: 0.5rem;
+}
+.prz_wiadom_szybka {width: 15rem;}
+#chkb_wyslij_przez_sms {width: 1.2rem; height: 1.2rem;}

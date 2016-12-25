@@ -37,6 +37,11 @@ var zdjecie_html = ["zdjecie_tekst",
                     "prz_zmniejsz", 
                     "prz_nastepne"];
 
+var okno_wiad_html = ["okno_wiadomosc",
+                    "prz_przeslij_dalej",
+                    "prz_wiad_ok", 
+                    "prz_wiad_anuluj"];
+
 // wielkość liter
 var wielkosc_liter_skok = 0;
 var wielkosc_liter = 0;
