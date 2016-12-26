@@ -38,20 +38,20 @@ ALTER TABLE IF EXISTS smartloc.geofencing ALTER COLUMN id DROP DEFAULT;
 DROP SEQUENCE IF EXISTS smartloc.zdjecie_id_seq;
 DROP TABLE IF EXISTS smartloc.zdjecie;
 DROP SEQUENCE IF EXISTS smartloc.wiadomosc_id_seq;
-DROP TABLE IF EXISTS smartloc.wiadomosc;
 DROP SEQUENCE IF EXISTS smartloc.uzytkownik_id_seq;
 DROP TABLE IF EXISTS smartloc.uzytkownik;
 DROP SEQUENCE IF EXISTS smartloc.uprawnienie_id_seq;
 DROP TABLE IF EXISTS smartloc.uprawnienie;
 DROP SEQUENCE IF EXISTS smartloc.pozycja_id_seq;
-DROP TABLE IF EXISTS smartloc.pozycja;
-DROP TABLE IF EXISTS smartloc.kierowca_monitorowany;
 DROP SEQUENCE IF EXISTS smartloc.grupa_uprawnienia_id_seq;
 DROP TABLE IF EXISTS smartloc.grupa_uprawnienia;
 DROP SEQUENCE IF EXISTS smartloc.grupa_id_seq;
 DROP TABLE IF EXISTS smartloc.grupa;
 DROP SEQUENCE IF EXISTS smartloc.geofencing_id_seq;
 DROP TABLE IF EXISTS smartloc.geofencing;
+DROP TABLE IF EXISTS smartloc.wiadomosc;
+DROP TABLE IF EXISTS smartloc.pozycja;
+DROP TABLE IF EXISTS smartloc.kierowca_monitorowany;
 DROP SCHEMA IF EXISTS smartloc;
 --
 -- Name: smartloc; Type: SCHEMA; Schema: -; Owner: -
@@ -65,6 +65,48 @@ SET search_path = smartloc, pg_catalog;
 SET default_tablespace = '';
 
 SET default_with_oids = false;
+
+--
+-- Name: kierowca_monitorowany; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
+--
+
+CREATE TABLE kierowca_monitorowany (
+    telefon character varying NOT NULL,
+    apk_aktywna public.status_apk_mobilnej DEFAULT 'brak_telefonu'::public.status_apk_mobilnej,
+    liczba_sms_aktyw integer,
+    czas_ost_sms_aktyw date
+);
+
+
+--
+-- Name: pozycja; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
+--
+
+CREATE TABLE pozycja (
+    id integer NOT NULL,
+    samochod_id integer NOT NULL,
+    x numeric(9,6) NOT NULL,
+    y numeric(9,6) NOT NULL,
+    c integer NOT NULL
+);
+
+
+--
+-- Name: wiadomosc; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
+--
+
+CREATE TABLE wiadomosc (
+    id integer NOT NULL,
+    samochod_id integer,
+    kierunek integer NOT NULL,
+    nadawca character varying NOT NULL,
+    n_poz integer,
+    o_poz integer,
+    c_poz integer,
+    tresc character varying,
+    zdjecie integer
+);
+
 
 --
 -- Name: geofencing; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
@@ -158,31 +200,6 @@ ALTER SEQUENCE grupa_uprawnienia_id_seq OWNED BY grupa_uprawnienia.id;
 
 
 --
--- Name: kierowca_monitorowany; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
---
-
-CREATE TABLE kierowca_monitorowany (
-    telefon character varying NOT NULL,
-    apk_aktywna public.status_apk_mobilnej DEFAULT 'brak_telefonu'::public.status_apk_mobilnej,
-    liczba_sms_aktyw integer,
-    czas_ost_sms_aktyw date
-);
-
-
---
--- Name: pozycja; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
---
-
-CREATE TABLE pozycja (
-    id integer NOT NULL,
-    samochod_id integer NOT NULL,
-    x real NOT NULL,
-    y real NOT NULL,
-    t timestamp without time zone NOT NULL
-);
-
-
---
 -- Name: pozycja_id_seq; Type: SEQUENCE; Schema: smartloc; Owner: -
 --
 
@@ -259,23 +276,6 @@ CREATE SEQUENCE uzytkownik_id_seq
 --
 
 ALTER SEQUENCE uzytkownik_id_seq OWNED BY uzytkownik.id;
-
-
---
--- Name: wiadomosc; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
---
-
-CREATE TABLE wiadomosc (
-    id integer NOT NULL,
-    samochod_id integer,
-    kierunek integer NOT NULL,
-    nadawca character varying NOT NULL,
-    n_poz integer,
-    o_poz integer,
-    c_poz integer,
-    tresc character varying,
-    zdjecie integer
-);
 
 
 --

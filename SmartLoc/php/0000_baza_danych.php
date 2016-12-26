@@ -37,6 +37,13 @@ class BazaPg {
     }
 
     //......................................................
+    public static function Rollback() {
+        global $transakcja;
+        $transakcja = true;
+        self::sqlZapyt('ROLLBACK;', false);
+    }
+
+    //......................................................
     public static function sqlZapytanie($sql, $select) {
         global $transakcja;
         $maxCzasProbowania = 2000;
@@ -92,8 +99,13 @@ class BazaPg {
                 $wynik[] = $d;
             }
 
+            // jeżeli wynik jest pusty
+            if (sizeof($wynik) === 0) {
+                return null;
+            }
+            
             // jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
-            if (sizeof($wynik) === 1 & sizeof($wynik[0]) === 1) {
+            else if (sizeof($wynik) === 1 & sizeof($wynik[0]) === 1) {
                 return $wynik[0][key($wynik[0])];
             } 
             

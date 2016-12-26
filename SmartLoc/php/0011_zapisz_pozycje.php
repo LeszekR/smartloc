@@ -16,6 +16,12 @@ function zapiszPozycje ($t,$x,$y,$c,$dajIndeks) {
 
     BazaPg::Begin();
     $samochod = sqlSelect("public.sl_kierowca", "samochod_id", "telefon = '$t'");
+    
+    if ($samochod === null) {
+        BazaPg::Rollback();
+        exit (1);
+    }
+    
     $kolumny = "samochod_id, x, y, c";
     $wartosci = "$samochod, $x, $y, $c";
     $i = sqlIndeksInsert("pozycja", $kolumny, $wartosci);

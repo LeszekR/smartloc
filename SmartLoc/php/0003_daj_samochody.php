@@ -9,4 +9,18 @@ if (file_exists($plik))
 
 echo $samochody;
 
+//------------------------------------------------------------------------------
+function dajSamochodyZlecenia() {
+    // pobranie z bazy 
+    // - samochodów 
+    // - do których przypisane są telefony
+    // - razem z ich aktualnymi zleceniami
+    
+    
+    // utworzenie JSON z pobranych danych
+    
+}
+
+
+
 
