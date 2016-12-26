@@ -30,7 +30,10 @@ require '0000_baza_danych.php';
 
 //------------------------------------------------------------------------------
 // np.: sqlSelect('smartloc', 'uzytkownik', 'email, haslo, grupa', "id>15 AND NOT imie='Jasio'");
-// zwraca tablicę asocjacyjną
+// zwraca 2 możliwe wartości:
+// 
+// 1. jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
+// 2. jeżeli zapytano o jeden lub więcej rekordów - zwraca tablicę asocjacyjną
 //
 function sqlSelect($tablica, $kolumny, $warunki) {
     if (strpos($tablica, ".") == -1) $tablica = 'smartloc.' . $tablica;
@@ -56,7 +59,7 @@ function sqlIndeksInsert($tablica, $kolumny, $wartosci) {
     $sql = "INSERT INTO smartloc.$tablica ($kolumny) VALUES ($wartosci);";
     BazaPg::sqlZapytanie($sql, false);
     
-    $i = BazaPg::sqlZapytanie("SELECT MAX(SELECT id FROM $tablica);", true);
+    $i = BazaPg::sqlZapytanie("SELECT MAX(id) AS id FROM smartloc.$tablica;", true);
     
     BazaPg::Commit();
     
