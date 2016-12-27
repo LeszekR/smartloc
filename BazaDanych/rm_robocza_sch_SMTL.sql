@@ -98,7 +98,7 @@ CREATE TABLE pozycja (
 CREATE TABLE wiadomosc (
     id integer NOT NULL,
     samochod_id integer,
-    kierunek integer NOT NULL,
+    do_kierowcy smallint NOT NULL,
     nadawca character varying NOT NULL,
     n_poz integer,
     o_poz integer,
