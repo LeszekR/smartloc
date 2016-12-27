@@ -63,7 +63,7 @@ function ustawSlownik(json) {
 
 //------------------------------------------------------------------------------
 function dajSamochody() {
-    ajaxGet(ustawSamochody, '/php/0003_daj_samochody.php', false);
+    ajaxGet(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {dane_sam = JSON.parse(json).samochody;}
 

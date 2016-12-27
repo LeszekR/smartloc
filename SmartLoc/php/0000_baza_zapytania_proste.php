@@ -35,8 +35,9 @@ require '0000_baza_danych.php';
 // 1. jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
 // 2. jeżeli zapytano o jeden lub więcej rekordów - zwraca tablicę asocjacyjną
 //
-function sqlSelect($tablica, $kolumny, $warunki) {
+function sqlSelect($tablica, $kolumny='', $warunki='') {
     if (strpos($tablica, ".") == -1) $tablica = 'smartloc.' . $tablica;
+    if ($kolumny === '') $kolumny = '*';
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
     $sql = "SELECT $kolumny FROM $tablica $warunki;";
     return BazaPg::sqlZapytanie($sql, true);

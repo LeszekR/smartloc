@@ -12,7 +12,7 @@ function testWiadomMobil(tx) {
     var tx = $("#wiad_tekst").val();
     
     tx = tx.replace(" ", "");
-    tx = tx.replace(/(\n)+/g, "");
+    tx = tx.replace(/(\n)+/g, ",");
     tx = tx.split(",");
     var wiadomosc = {};
     var el;
