@@ -1,41 +1,4 @@
 //------------------------------------------------------------------------------
-// ==> TU WSTAWIĆ POBRANIE WIADOMOŚCI JSON Z SERWERA
-//function dajWiadomosci(nr_zlecenia) {
-//    var wiadTest = {
-//        1600059: wiadomosci_1600059,
-//        1600078: wiadomosci_1600078,
-//        1600084: wiadomosci_1600084,
-//        1600118: wiadomosci_1600118,
-//        1600132: wiadomosci_1600132,
-//        1600158: wiadomosci_1600158,
-//        1600153: wiadomosci_1600153,
-//        1600160: wiadomosci_1600160,
-//        1600155: wiadomosci_1600155,
-//    }
-//    return JSON.parse(wiadTest[nr_zlecenia]).wiadomosci;
-//
-//    ajaxGet(setDaneWiad, '../php/dajWiadomosci', false, 'zlecenie=' + nr_zlecenia);
-//}
-//
-//------------------------------------------------------------------------------
-//// ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
-//function dajHistoriePozycji(nr_zlecenia) {
-//    var pozTest = {
-//        1600059: pozycje_1600059,
-//        1600078: pozycje_1600078,
-//        1600084: pozycje_1600084,
-//        1600118: pozycje_1600118,
-//        1600132: pozycje_1600132,
-//        1600158: pozycje_1600158,
-//        1600153: pozycje_1600153,
-//        1600160: pozycje_1600160,
-//        1600155: pozycje_1600155,
-//    }
-//    return JSON.parse(pozTest[nr_zlecenia]).pozycje;
-//}
-
-
-//------------------------------------------------------------------------------
 // ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
 function dajAdresyZlecenia(nr_zlecenia) {
     var pozTest = {
@@ -49,7 +12,11 @@ function dajAdresyZlecenia(nr_zlecenia) {
         1600160: adresy_1600160,
         1600155: adresy_1600155,
     }
-    return JSON.parse(pozTest[nr_zlecenia]).adresy;
+    var plik = pozTest[nr_zlecenia];
+    if (plik === undefined)
+        return '';
+    else
+        return JSON.parse(plik).adresy;
 }
 
 //------------------------------------------------------------------------------
@@ -134,7 +101,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
     for (var i = 0; i < dane_wiad.length; i++) {
         w = dane_wiad[i];
-        
+
         // wiadomość do/od kierowcy, autor wiadomości
         kierunek = w.do_kier == 1 ? "wiadom_wych" : "wiadom_przych";
         autor = w.nadaw;
@@ -149,61 +116,61 @@ function tworzListeWiadomosci(nr_zlecenia) {
         c_tlo = (c_czas === "" ? czerwona : "");
 
         // utworzenie pojedynczej wiadomości
-        
-                    // czasy i autor wiadomości - wchodzą przez float:right dlatego odwrotna kolejność
-                    var divPrzeczytana = nowyWezel("div", ["class", "wiadom_czasy" + c_tlo]);
-                        var hPrzeczytanaTx = nowyWezel("h5", ["data-tx", "przeczytana"]);
-                        var hPrzeczytanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
-                        hPrzeczytanaCzas.innerHTML = c_czas;
-                    dodajWezly(divPrzeczytana, hPrzeczytanaTx, hPrzeczytanaCzas);
 
-                    var divOdebrana = nowyWezel("div", ["class", "wiadom_czasy" + o_tlo]);
-                        var hOdebranaTx = nowyWezel("h5", ["data-tx", "odebrana"]);
-                        var hOdebranaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
-                        hOdebranaCzas.innerHTML = o_czas;
-                    dodajWezly(divOdebrana, hOdebranaTx, hOdebranaCzas);
+        // czasy i autor wiadomości - wchodzą przez float:right dlatego odwrotna kolejność
+        var divPrzeczytana = nowyWezel("div", ["class", "wiadom_czasy" + c_tlo]);
+        var hPrzeczytanaTx = nowyWezel("h5", ["data-tx", "przeczytana"]);
+        var hPrzeczytanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+        hPrzeczytanaCzas.innerHTML = c_czas;
+        dodajWezly(divPrzeczytana, hPrzeczytanaTx, hPrzeczytanaCzas);
 
-                    var divNadana = nowyWezel("div", ["class", "wiadom_czasy"]);
-                        var hNadanaTx = nowyWezel("h5", ["data-tx", "nadana"]);
-                        var hNadanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
-                        hNadanaCzas.innerHTML = n_czas;
-                    dodajWezly(divNadana, hNadanaTx, hNadanaCzas);
+        var divOdebrana = nowyWezel("div", ["class", "wiadom_czasy" + o_tlo]);
+        var hOdebranaTx = nowyWezel("h5", ["data-tx", "odebrana"]);
+        var hOdebranaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+        hOdebranaCzas.innerHTML = o_czas;
+        dodajWezly(divOdebrana, hOdebranaTx, hOdebranaCzas);
 
-                    var divAutor = nowyWezel("div", ["class", "wiadom_autor"]);
-                        var hAutorTx = nowyWezel("h5", ["data-tx", "autor"]);
-                        var hAutorAutor = nowyWezel("h4", ["class", "wiad_autor_tx"]);
-                        hAutorAutor.innerHTML = autor;
-                    dodajWezly(divAutor, hAutorTx, hAutorAutor);
-        
-                var divWiadomInfo = nowyWezel("div", ["class", "wiadom_info"]);
-                dodajWezly(divWiadomInfo,   divPrzeczytana,
-                                            divOdebrana, 
-                                            divNadana,
-                                            divAutor);
-                
+        var divNadana = nowyWezel("div", ["class", "wiadom_czasy"]);
+        var hNadanaTx = nowyWezel("h5", ["data-tx", "nadana"]);
+        var hNadanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+        hNadanaCzas.innerHTML = n_czas;
+        dodajWezly(divNadana, hNadanaTx, hNadanaCzas);
 
-                    // tekst i zdjęcie wiadomości
-                var divWiadomTrescZdjecie = nowyWezel("div", ["class","wiadom_tresc_zdjecie"]);
+        var divAutor = nowyWezel("div", ["class", "wiadom_autor"]);
+        var hAutorTx = nowyWezel("h5", ["data-tx", "autor"]);
+        var hAutorAutor = nowyWezel("h4", ["class", "wiad_autor_tx"]);
+        hAutorAutor.innerHTML = autor;
+        dodajWezly(divAutor, hAutorTx, hAutorAutor);
 
-                    if (zdjecie != "") {
-                        var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
-            
-                        var canvZdjecieWiad = nowyWezel("canvas", ["class","wiadom_zdjecie"]);
-                        wstawZdjecie(canvZdjecieWiad, zdjecie, false);
-                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
-                        
-                    } else {
-                        var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_szeroka"]);
-                        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
-                    }
-                    divWiadomTresc.innerHTML = w.tresc;
+        var divWiadomInfo = nowyWezel("div", ["class", "wiadom_info"]);
+        dodajWezly(divWiadomInfo, divPrzeczytana,
+                divOdebrana,
+                divNadana,
+                divAutor);
 
 
-            // wstawienie treści ze zdjęciem  +  czasów z autorem
-            var wiad = nowyWezel("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
-            dodajWezly(wiad, divWiadomTrescZdjecie, divWiadomInfo);
+        // tekst i zdjęcie wiadomości
+        var divWiadomTrescZdjecie = nowyWezel("div", ["class", "wiadom_tresc_zdjecie"]);
 
-        
+        if (zdjecie != "") {
+            var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
+
+            var canvZdjecieWiad = nowyWezel("canvas", ["class", "wiadom_zdjecie"]);
+            wstawZdjecie(canvZdjecieWiad, zdjecie, false);
+            dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
+
+        } else {
+            var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_szeroka"]);
+            dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
+        }
+        divWiadomTresc.innerHTML = w.tresc;
+
+
+        // wstawienie treści ze zdjęciem  +  czasów z autorem
+        var wiad = nowyWezel("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
+        dodajWezly(wiad, divWiadomTrescZdjecie, divWiadomInfo);
+
+
         // wstawienie gotowej wiadomości do ramki elementu listy wiadomości
         var wiadomosc = nowyWezel("div", ["class", "wiadomosc"]);
         wiadomosc.appendChild(wiad);

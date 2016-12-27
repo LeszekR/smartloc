@@ -57,6 +57,7 @@ function dajSlownik(jezyk) {
         ajaxGet(ustawSlownik, '/php/0000_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
+    json = sprawdzBlad(json);
     slownik = JSON.parse(json);
     wstawOpisy();
 }
@@ -65,27 +66,46 @@ function ustawSlownik(json) {
 function dajSamochody() {
     ajaxGet(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
 }
-function ustawSamochody(json) {dane_sam = JSON.parse(json).samochody;}
+function ustawSamochody(json) {
+    json = sprawdzBlad(json);
+    dane_sam = JSON.parse(json).samochody;
+}
 
 //------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia) {
     ajaxGet(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
-function ustawWiadomosci(json) {dane_wiad = JSON.parse(json).wiadomosci;}
+function ustawWiadomosci(json) {
+    json = sprawdzBlad(json);
+    dane_wiad = JSON.parse(json).wiadomosci;
+}
 
 //------------------------------------------------------------------------------
 function dajPozycjeAll(nrZlecenia) {
     ajaxGet(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
-function ustawPozycjeAll(json) {dane_poz = JSON.parse(json).pozycje;}
+function ustawPozycjeAll(json) {
+    json = sprawdzBlad(json);
+    dane_poz = JSON.parse(json).pozycje;
+}
 
 //------------------------------------------------------------------------------
 function dajAdresy(nrZlecenia) {
     ajaxGet(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
-function ustawAdresy(json) {dane_adr = JSON.parse(json).adresy;}
+function ustawAdresy(json) {
+    json = sprawdzBlad(json);
+    dane_adr = JSON.parse(json).adresy;
+}
 
 //------------------------------------------------------------------------------
 function dajKolory(kolor) {
     ajaxGet(ustawMotyw, '/php/0002_kolory.php', true, 'kolor=' + kolor);
+}
+
+//------------------------------------------------------------------------------
+function sprawdzBlad(json) {
+    if (json.indexOf("{") != 0)
+        wynikZapytBazy(json);
+    return json;
 }

@@ -11,16 +11,13 @@ require '0000_baza_zapytania_proste.php';
 //
 //echo $samochody;
 
-dajSamochodyZlecenia();
+$dane = sqlSelect("public.sl_samochody_zlecenia");
+$dane = json_encode($dane);
+$dane = str_replace('null', '""', $dane);
+$dane = '{"samochody":' . $dane . '}';
+echo $dane;
 
-//------------------------------------------------------------------------------
-function dajSamochodyZlecenia() {
-    $dane = sqlSelect("sl_samochody_zlecenia");
-    $dane = json_encode($dane);
-    $dane = str_replace('null', '""', $dane);
-    $dane = '{"samochody":' . $dane . '}';
-    echo $dane;
-}
+
 
 
 
