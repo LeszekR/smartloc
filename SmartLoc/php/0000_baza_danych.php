@@ -101,15 +101,23 @@ class BazaPg {
 
             // jeżeli wynik jest pusty
             if (sizeof($wynik) === 0) {
-                return null;
+                return false;
             }
-            
+
             // jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
-            else if (sizeof($wynik) === 1 & sizeof($wynik[0]) === 1) {
-                return $wynik[0][key($wynik[0])];
-            } 
-            
-            // jeżeli zapytano o więcej danych - zwraca tablicę asocjacyjną
+            else if (sizeof($wynik) === 1) {
+
+                if (sizeof($wynik[0]) === 1) {
+                    return $wynik[0][key($wynik[0])];
+                } 
+
+                // jeżeli zapytano o jeden rekord - zwraca tablicę asocjacyjną jednowymiarową
+                else {
+                    return $wynik[0];
+                }
+            }
+
+            // jeżeli zapytano o więcej danych - zwraca tablicę asocjacyjną dwuwymiarową
             else {
                 return $wynik;
             }
@@ -122,7 +130,6 @@ class BazaPg {
 class PostgresException extends Exception {
 
     function __construct($db, $msg) {
-//        parent::__construct();
         parent::__construct(self::dajBlad($db, $msg));
     }
 
@@ -153,7 +160,7 @@ class PostgresException extends Exception {
         $tx .= 'kod: ' . $this->code . "<br>";
         $tx .= 'plik: ' . $this->file . "<br>";
         $tx .= 'linia: ' . $this->line . "<br>";
-        $tx .= '==============================================' . "<br>";
+        $tx .= '========================================================================================' . "<br>";
         $tx .= 'trace: ' . "<br>" . str_replace("#", "<br>", $this->getTraceAsString());
         return $tx;
     }

@@ -18,6 +18,7 @@ ALTER TABLE IF EXISTS ONLY smartloc.wiadomosc DROP CONSTRAINT IF EXISTS wiadomos
 ALTER TABLE IF EXISTS ONLY smartloc.uzytkownik DROP CONSTRAINT IF EXISTS uzytkownik_grupa_fkey;
 ALTER TABLE IF EXISTS ONLY smartloc.grupa_uprawnienia DROP CONSTRAINT IF EXISTS grupa_uprawnienia_uprawnienie_id_fkey;
 ALTER TABLE IF EXISTS ONLY smartloc.grupa_uprawnienia DROP CONSTRAINT IF EXISTS grupa_uprawnienia_grupa_fkey;
+ALTER TABLE IF EXISTS ONLY smartloc.zlecenie_monitorowane DROP CONSTRAINT IF EXISTS zlecenie_monitorowane_pkey;
 ALTER TABLE IF EXISTS ONLY smartloc.zdjecie DROP CONSTRAINT IF EXISTS zdjecie_pkey;
 ALTER TABLE IF EXISTS ONLY smartloc.wiadomosc DROP CONSTRAINT IF EXISTS wiadomosc_pkey;
 ALTER TABLE IF EXISTS ONLY smartloc.uzytkownik DROP CONSTRAINT IF EXISTS uzytkownik_pkey;
@@ -52,6 +53,7 @@ DROP TABLE IF EXISTS smartloc.geofencing;
 DROP TABLE IF EXISTS smartloc.wiadomosc;
 DROP TABLE IF EXISTS smartloc.pozycja;
 DROP TABLE IF EXISTS smartloc.kierowca_monitorowany;
+DROP TABLE IF EXISTS smartloc.zlecenie_monitorowane;
 DROP SCHEMA IF EXISTS smartloc;
 --
 -- Name: smartloc; Type: SCHEMA; Schema: -; Owner: -
@@ -67,6 +69,18 @@ SET default_tablespace = '';
 SET default_with_oids = false;
 
 --
+-- Name: zlecenie_monitorowane; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
+--
+
+CREATE TABLE zlecenie_monitorowane (
+    nr_zlec_naszego integer NOT NULL,
+    start timestamp without time zone,
+    koniec timestamp without time zone DEFAULT '2038-01-19 03:14:07'::timestamp without time zone,
+    status character(1) DEFAULT 'p'::bpchar
+);
+
+
+--
 -- Name: kierowca_monitorowany; Type: TABLE; Schema: smartloc; Owner: -; Tablespace: 
 --
 
@@ -74,7 +88,8 @@ CREATE TABLE kierowca_monitorowany (
     telefon character varying NOT NULL,
     apk_aktywna public.status_apk_mobilnej DEFAULT 'brak_telefonu'::public.status_apk_mobilnej,
     liczba_sms_aktyw integer,
-    czas_ost_sms_aktyw date
+    czas_ost_sms_aktyw date,
+    czas_wylaczenia timestamp without time zone DEFAULT '1970-01-01 00:00:00'::timestamp without time zone
 );
 
 
@@ -452,6 +467,14 @@ ALTER TABLE ONLY wiadomosc
 
 ALTER TABLE ONLY zdjecie
     ADD CONSTRAINT zdjecie_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: zlecenie_monitorowane_pkey; Type: CONSTRAINT; Schema: smartloc; Owner: -; Tablespace: 
+--
+
+ALTER TABLE ONLY zlecenie_monitorowane
+    ADD CONSTRAINT zlecenie_monitorowane_pkey PRIMARY KEY (nr_zlec_naszego);
 
 
 --

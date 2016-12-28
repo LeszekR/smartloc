@@ -46,7 +46,7 @@ function dodajAkcjePrzyciskow() {
 //        ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
         ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_sam_odswiez", testPostgres], // TODO: tymczasowa zmiana
+        ["prz_sam_odswiez", tworzListeSamoch], // TODO: tymczasowa zmiana
 
         // ekran trasa
         ["prz_wiad_akcje", ],

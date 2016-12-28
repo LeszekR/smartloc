@@ -1326,6 +1326,7 @@ INSERT INTO pozycja VALUES (1266, 2, 18.604442, 54.379357, 1475076958);
 INSERT INTO pozycja VALUES (1267, 2, 18.640705, 54.348705, 1475077858);
 INSERT INTO pozycja VALUES (1268, 2, 18.577190, 54.335399, 1475078758);
 INSERT INTO pozycja VALUES (1269, 2, 18.551655, 54.340306, 1475079658);
+INSERT INTO pozycja VALUES (1285, 6, 19.601964, 51.356288, 1475185138);
 
 
 ALTER TABLE pozycja ENABLE TRIGGER ALL;
@@ -1334,7 +1335,7 @@ ALTER TABLE pozycja ENABLE TRIGGER ALL;
 -- Name: pozycja_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('pozycja_id_seq', 1283, true);
+SELECT pg_catalog.setval('pozycja_id_seq', 1285, true);
 
 
 --
@@ -1394,6 +1395,20 @@ SELECT pg_catalog.setval('wiadomosc_id_seq', 1, false);
 
 SELECT pg_catalog.setval('zdjecie_id_seq', 1, false);
 
+
+--
+-- Data for Name: zlecenie_monitorowane; Type: TABLE DATA; Schema: smartloc; Owner: -
+--
+
+ALTER TABLE zlecenie_monitorowane DISABLE TRIGGER ALL;
+
+INSERT INTO zlecenie_monitorowane VALUES (16000002, '2016-09-27 19:03:00', '2038-01-19 03:14:07', 'p');
+INSERT INTO zlecenie_monitorowane VALUES (16000099, '2016-09-28 07:55:07', '2038-01-19 03:14:07', 'p');
+INSERT INTO zlecenie_monitorowane VALUES (16000031, '2016-09-23 15:33:12', '2038-01-19 03:14:07', 'z');
+INSERT INTO zlecenie_monitorowane VALUES (16000001, '2016-09-27 15:12:00', '2038-01-19 03:14:07', 'z');
+
+
+ALTER TABLE zlecenie_monitorowane ENABLE TRIGGER ALL;
 
 --
 -- PostgreSQL database dump complete

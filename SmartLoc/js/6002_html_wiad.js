@@ -1,23 +1,23 @@
 //------------------------------------------------------------------------------
 // ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
-function dajAdresyZlecenia(nr_zlecenia) {
-    var pozTest = {
-        1600059: adresy_1600059,
-        1600078: adresy_1600078,
-        1600084: adresy_1600084,
-        1600118: adresy_1600118,
-        1600132: adresy_1600132,
-        1600158: adresy_1600158,
-        1600153: adresy_1600153,
-        1600160: adresy_1600160,
-        1600155: adresy_1600155,
-    }
-    var plik = pozTest[nr_zlecenia];
-    if (plik === undefined)
-        return '';
-    else
-        return JSON.parse(plik).adresy;
-}
+//function dajAdresyZlecenia(nr_zlecenia) {
+//    var pozTest = {
+//        1600059: adresy_1600059,
+//        1600078: adresy_1600078,
+//        1600084: adresy_1600084,
+//        1600118: adresy_1600118,
+//        1600132: adresy_1600132,
+//        1600158: adresy_1600158,
+//        1600153: adresy_1600153,
+//        1600160: adresy_1600160,
+//        1600155: adresy_1600155,
+//    }
+//    var plik = pozTest[nr_zlecenia];
+//    if (plik === undefined)
+//        return '';
+//    else
+//        return JSON.parse(plik).adresy;
+//}
 
 //------------------------------------------------------------------------------
 function dajPozycje(nr_pozycji) {
@@ -41,12 +41,11 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
 
     // pobranie danych zlecenia
-//    dane_wiad = dajWiadomosci(nr_zlecenia);
-//    dane_poz = dajHistoriePozycji(nr_zlecenia);
-    dane_adr = dajAdresyZlecenia(nr_zlecenia);
+//    dane_adr = dajAdresyZlecenia(nr_zlecenia);
 
     dajWiadomosci(nr_zlecenia);
     dajPozycjeAll(nr_zlecenia);
+    dajAdresy(nr_zlecenia);
 
 
     // pobranie zlecenia wybranego z listy przez użytkownika
@@ -82,7 +81,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
     document.getElementById("wiad_nr_zlec_klienta").innerHTML = zlec["nr_zlec_klienta"];
     document.getElementById("wiad_kierowca").innerHTML = zlec["kierowca"];
     document.getElementById("wiad_sam_nr_rej").innerHTML = zlec["sam_nr_rej"];
-    document.getElementById("wiad_nacz_nr_rej").innerHTML = zlec["sam_nr_rej"];
+    document.getElementById("wiad_nacz_nr_rej").innerHTML = zlec["nacz_nr_rej"];
     document.getElementById("zal_termin").innerHTML = zalad_termin;
     document.getElementById("rozl_termin").innerHTML = rozlad_termin;
     document.getElementById("zal_miasto").innerHTML = zalad;

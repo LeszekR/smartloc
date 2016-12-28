@@ -111,7 +111,7 @@ SELECT pg_catalog.setval('grupa_uprawnienia_id_seq', 1, false);
 
 ALTER TABLE kierowca_monitorowany DISABLE TRIGGER ALL;
 
-COPY kierowca_monitorowany (telefon, apk_aktywna, liczba_sms_aktyw, czas_ost_sms_aktyw) FROM stdin;
+COPY kierowca_monitorowany (telefon, apk_aktywna, liczba_sms_aktyw, czas_ost_sms_aktyw, czas_wylaczenia) FROM stdin;
 \.
 
 
@@ -1337,6 +1337,7 @@ COPY pozycja (id, samochod_id, x, y, c) FROM stdin;
 1267	2	18.640705	54.348705	1475077858
 1268	2	18.577190	54.335399	1475078758
 1269	2	18.551655	54.340306	1475079658
+1285	6	19.601964	51.356288	1475185138
 \.
 
 
@@ -1346,7 +1347,7 @@ ALTER TABLE pozycja ENABLE TRIGGER ALL;
 -- Name: pozycja_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('pozycja_id_seq', 1283, true);
+SELECT pg_catalog.setval('pozycja_id_seq', 1285, true);
 
 
 --
@@ -1412,6 +1413,22 @@ SELECT pg_catalog.setval('wiadomosc_id_seq', 1, false);
 
 SELECT pg_catalog.setval('zdjecie_id_seq', 1, false);
 
+
+--
+-- Data for Name: zlecenie_monitorowane; Type: TABLE DATA; Schema: smartloc; Owner: -
+--
+
+ALTER TABLE zlecenie_monitorowane DISABLE TRIGGER ALL;
+
+COPY zlecenie_monitorowane (nr_zlec_naszego, start, koniec, status) FROM stdin;
+16000002	2016-09-27 19:03:00	2038-01-19 03:14:07	p
+16000099	2016-09-28 07:55:07	2038-01-19 03:14:07	p
+16000031	2016-09-23 15:33:12	2038-01-19 03:14:07	z
+16000001	2016-09-27 15:12:00	2038-01-19 03:14:07	z
+\.
+
+
+ALTER TABLE zlecenie_monitorowane ENABLE TRIGGER ALL;
 
 --
 -- PostgreSQL database dump complete

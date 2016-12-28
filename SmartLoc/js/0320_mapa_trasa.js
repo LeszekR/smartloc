@@ -50,7 +50,8 @@ function zresetujMapeTrasy(){
 
 //------------------------------------------------------------------------------
 function narysujTrase(zlecenie){
-	var adresy = dajAdresyZlecenia(zlecenie);
+//	var adresy = dajAdresyZlecenia(zlecenie);
+	var adresy = dane_adr;
 	adresy.sort(sortujDataId);
 	
 	zresetujMapeTrasy();

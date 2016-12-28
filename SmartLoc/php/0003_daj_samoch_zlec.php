@@ -11,7 +11,7 @@ require '0000_baza_zapytania_proste.php';
 //
 //echo $samochody;
 
-$dane = sqlSelect("public.sl_samochody_zlecenia");
+$dane = sqlSelect("public.sl_samochod_zlecenie");
 $dane = json_encode($dane);
 $dane = str_replace('null', '""', $dane);
 $dane = '{"samochody":' . $dane . '}';

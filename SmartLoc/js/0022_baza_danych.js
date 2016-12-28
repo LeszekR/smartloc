@@ -50,6 +50,13 @@ function dodajNaglowki(xhttp, arg) {
 }
 
 //------------------------------------------------------------------------------
+function wynikZapytBazy(tekst) {
+    dajElemPoId("dialog_tresc").innerHTML = tekst;
+    if (tekst != '')
+        pokazDialog();
+}
+
+//------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
         ajaxGet(ustawSlownik, '/php/0000_slownik.php', false);
