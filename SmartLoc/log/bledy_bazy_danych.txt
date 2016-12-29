@@ -1,0 +1,19 @@
+Postgres:<br>BŁĄD:  odmowa dostępu do sekwencji pozycja_id_seq<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES (5, 1483037138);<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko "Trąba"
+LINE 1: ...owcy, nadawca, n_poz, tresc) VALUES (5, 1, Stefan Trąba, 128...
+                                                             ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc) VALUES (5, 1, Stefan Trąba, 1286, Trzecia próba.);<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0

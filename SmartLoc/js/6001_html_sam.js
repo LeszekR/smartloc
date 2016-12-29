@@ -58,6 +58,7 @@ function tworzWiersz(i, teraz) {
     wr = wr + wstawPoleKolor("tel_aktywny", "");
 
     var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
+    $(nowyWiersz).data("dane_samochodu", dane_sam[i]);
     nowyWiersz.innerHTML = wr;
     dane_sam[i]["wiersz"] = nowyWiersz;
 

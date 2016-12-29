@@ -68,6 +68,9 @@
 #samoch_lista_body > tr.wybrany > * {
     background-color: samWybrTlo;
 }
+#samoch_lista_body > tr.zaznaczChkb > * {
+    background-color: samChkbTlo;
+}
 #samoch_lista_body > tr:hover > * {
     background-color: samHoverTlo;
 }

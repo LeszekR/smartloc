@@ -12,7 +12,6 @@ function dajNrZlecenia(e) {
     return wrsz.children[2].innerHTML;
 }
 
-
 //------------------------------------------------------------------------------
 function dajNrRejNrZlec(e) {
     var wezly = dajWiersz(e).childNodes;

@@ -3,6 +3,15 @@
 $transakcja = true;
 
 //------------------------------------------------------------------------------
+function zapiszBlad($info) {
+    $log_bledow = "../log/bledy_bazy_danych.txt";
+    BazaPg::Rollback();
+    $czas = date('Y-M-D h:i:s', time());
+    $blad = $czas . $info . "\n";
+    error_log($blad, 3, $log_bledow);
+}
+
+//------------------------------------------------------------------------------
 class BazaPg {
 
     public static $db;
@@ -83,12 +92,12 @@ class BazaPg {
 
         if ($result === FALSE) {
             $error = pg_last_error(self::$db);
-            $r = pg_get_result(self::$db);
+            $rs = pg_get_result(self::$db);
 
             if (stripos($error, "deadlock detected") !== false) {
                 throw (new DependencyException());
             } else {
-                throw(new PostgresException(self::$db, "Błąd przy zapytaniu SQL:<br>" . $sql . "<br>"));
+                throw(new PostgresException($rs, $error, $sql));
             }
         }
 
@@ -129,12 +138,12 @@ class BazaPg {
 //------------------------------------------------------------------------------
 class PostgresException extends Exception {
 
-    function __construct($db, $msg) {
-        parent::__construct(self::dajBlad($db, $msg));
+    function __construct($rs, $error, $msg) {
+        parent::__construct(self::dajBlad($rs, $error, $msg));
     }
 
     //......................................................
-    private static function dajBlad($db, $msg) {
+    private static function dajBlad($rs, $error, $msg) {
 
         $polaBledu = array(
             "PGSQL_DIAG_SEVERITY", "PGSQL_DIAG_SQLSTATE",
@@ -143,26 +152,30 @@ class PostgresException extends Exception {
             "PGSQL_DIAG_CONTEXT", "PGSQL_DIAG_SOURCE_FILE",
             "PGSQL_DIAG_SOURCE_LINE", "PGSQL_DIAG_SOURCE_FUNCTION");
 
-        $result = pg_get_result($db);
-
         $tx = '';
 
         foreach ($polaBledu as $pole) {
-            $tx += $pole . ": " . pg_result_error_field($result, constant($pole)) . "\n\n";
+            $tx += $pole . ": " . pg_result_error_field($rs, constant($pole)) . "\n\n";
         }
 
-        return $msg . " - " . $tx;
+        return "Postgres:<br>" . $error . "<br><br>Zapytanie SQL:<br>" . $msg . "<br><br>" . " - " . $tx;
     }
 
     //......................................................
     public function __toString() {
-        $tx = 'message: ' . $this->message . "<br>";
+        
+        zapiszBlad($this->message);
+        
+        $tx = $this->message . "<br>";
+        $tx .= '================================================================'
+                . '============================================================' . "<br>";
         $tx .= 'kod: ' . $this->code . "<br>";
         $tx .= 'plik: ' . $this->file . "<br>";
         $tx .= 'linia: ' . $this->line . "<br>";
-        $tx .= '========================================================================================' . "<br>";
+        $tx .= '================================================================'
+                . '============================================================' . "<br>";
         $tx .= 'trace: ' . "<br>" . str_replace("#", "<br>", $this->getTraceAsString());
-        return $tx;
+        return '<h2>' . $tx . '</h2>';
     }
 
 }

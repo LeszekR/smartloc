@@ -15,6 +15,7 @@ $kolory = array(
     "samTlo"=>array("white","white","white"),
     "samWybrTlo"=>array("rgb(222,255,225)","rgb(225,255,225)","rgb(224,224,224)"),
     "samHoverTlo"=>array("rgb(202,236,205)","rgb(239,255,239)","rgb(173,173,173)"),
+    "samChkbTlo"=>array("rgb(255,183,183)","rgb(255,183,183)","rgb(255,183,183)"),
     //
     "wiadWychTlo"=>array("rgb(202,236,205)","rgb(225,255,255)","rgb(243,243,243)"),
     "wiadPrzTlo"=>array("rgb(236,253,195)","rgb(251,254,222)","rgb(204,204,204)"),

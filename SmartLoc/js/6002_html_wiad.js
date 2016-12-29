@@ -41,12 +41,9 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
 
     // pobranie danych zlecenia
-//    dane_adr = dajAdresyZlecenia(nr_zlecenia);
-
     dajWiadomosci(nr_zlecenia);
     dajPozycjeAll(nr_zlecenia);
     dajAdresy(nr_zlecenia);
-
 
     // pobranie zlecenia wybranego z listy przez użytkownika
     var zlec;
@@ -58,6 +55,9 @@ function tworzListeWiadomosci(nr_zlecenia) {
     }
 
     // pobranie miejsc i terminów załadunku i rozładunku
+//    var zaladRozlad = dajZaladRozlad(nr_zlecenia);
+//    var zalad = zaladRozlad['zalad'];
+//    var rozlad = zaladRozlad['rozlad'];
     var zalad = "";
     var rozlad = "";
 
@@ -69,6 +69,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
     });
     zalad.slice(1, zalad.length - 4);
     rozlad.slice(1, rozlad.length - 4);
+
 
     zalad_termin = dajTekstDaty(zlec["zalad_termin"]);
     rozlad_termin = dajTekstDaty(zlec["rozlad_termin"]);
@@ -190,3 +191,24 @@ function dajTekstDatyPozycji(id_pozycji) {
     else
         return dajTekstDaty(dajPozycje(id_pozycji).t);
 }
+
+//------------------------------------------------------------------------------
+// pobranie miejsc i terminów załadunku i rozładunku
+//function dajZaladRozlad(nr_zlecenia) {
+//    
+//    dajAdresy(nr_zlecenia);
+//
+//    var zalad = "";
+//    var rozlad = "";
+//
+//    dane_adr.forEach(function (miejsce) {
+//        if (miejsce["zal_rozl"] == "zal")
+//            zalad = zalad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
+//        else
+//            rozlad = rozlad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
+//    });
+//    zalad.slice(1, zalad.length - 4);
+//    rozlad.slice(1, rozlad.length - 4);
+//    
+//    return {zalad:zalad, rozlad:rozlad};
+//}

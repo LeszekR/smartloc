@@ -36,7 +36,6 @@ require '0000_baza_danych.php';
 // 2. jeżeli zapytano o jeden lub więcej rekordów - zwraca tablicę asocjacyjną
 //
 function sqlSelect($tablica, $kolumny='', $warunki='') {
-//    if (strpos($tablica, ".") === false) $tablica = 'smartloc.' . $tablica;
     if ($kolumny === '') $kolumny = '*';
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
     $sql = "SELECT $kolumny FROM $tablica $warunki;";

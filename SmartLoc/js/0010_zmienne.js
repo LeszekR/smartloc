@@ -13,6 +13,7 @@ var dane_sam = [];
 var dane_wiad = [];
 var dane_poz = [];
 var dane_adr = [];
+var dane_adr_pelne = [];
 
 // słownik
 var slownik;

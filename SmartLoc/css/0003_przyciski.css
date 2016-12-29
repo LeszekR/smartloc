@@ -15,13 +15,18 @@
     font-weight: bold;
 }
 .przycisk {
-    min-width: 8rem;
+    min-width: 7.5rem;
 }
 .przyc_sredni {
     width: 5rem;
 }
 .przyc_maly {
     width: 1.5rem;
+}
+#prz_sam_zaznacz {
+    min-width: 4.5rem;
+    margin-right: 1rem;
+    float: left;
 }
 [data-tx=fr], [data-tx=A] {
     margin-right: 1rem;

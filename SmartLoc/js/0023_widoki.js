@@ -4,7 +4,7 @@ function pokazSamochody() {
     wiad_html.forEach(ukryjElement);
     pokazMapeSamochodow();
     zdjecie_html.forEach(ukryjElement);
-    
+
     pokazGeofencing(nrZlecTrasy, false);
 }
 
@@ -16,12 +16,12 @@ function pokazPrzebiegZlecenia(e) {
     dodajAkcje("listaWiadomosci");
 
     var canvas = dajElemPoId("wiadomosc_zdjecie_duze");
-    canvas.getContext('2d').clearRect(0,0,canvas.width, canvas.height);
-    
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);
-    
+
     pokazGeofencing(nrZlecenia, true);
 }
 
@@ -78,13 +78,13 @@ function ukryjFiltrSamochodow() {
 function pokazMenu() {
     var przycisk = dajElemPoId("prz_ustawienia");
     var menu = dajElemPoId("okno_menu");
-    
+
     var przycRect = przycisk.getBoundingClientRect();
     var szerPrzy = przycRect.right - przycRect.left;
 
     menu.style.left = (przycisk.offsetLeft + szerPrzy - 190).toString() + "px";
     menu.style.top = "-0.2rem";
-    
+
     pokazElement("szyba_menu");
 }
 
@@ -114,6 +114,19 @@ function pokazWiadomosc() {
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     okno_wiad_html.forEach(ukryjElement);
+}
+
+//==============================================================================
+function pokazWiadAdresyN() {
+    policzZaznaczone();
+    if (nZaznaczonych < 2) {
+        pokazElement("wiad_adresy");
+        ukryjElement("wiad_liczba_odb")
+    } else {
+        $("#n_samoch_wybranych").html(nZaznaczonych);
+        pokazElement("wiad_liczba_odb")
+        ukryjElement("wiad_adresy");
+    }
 }
 
 //==============================================================================

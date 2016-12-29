@@ -1,6 +1,9 @@
 var kolorGUI = 0;
 var nowyKolorGUI;
-
+var zlecenieWybrane;
+var wlaczEventy = true;
+var zaznaczSamochody = true;
+var nZaznaczonych = 0;
 
 //==============================================================================
 function smartloc_init() {
@@ -43,6 +46,7 @@ function dodajAkcjePrzyciskow() {
         ["prz_kolory", pokazKolory],
 
         // ekran samochody
+        ["prz_sam_zaznacz", zaznaczChkb],
 //        ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
         ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
@@ -66,13 +70,14 @@ function dodajAkcjePrzyciskow() {
 //        ["prz_monitoruj_start", ],
 //        ["prz_monitoruj_stop", ],
 //        ["prz_sms_aktywacja", ],
-        
+
         // okno wiadomość
 //        ["prz_czy_zal_skonczony", ],
 //        ["prz_czy_rozl_skonczony", ],
 //        ["prz_wlacz_apk", ],
 //        ["prz_skontaktuj_sie", ],
-        ["prz_wiad_ok", testWiadomMobil],
+//        ["prz_wiad_ok", testWiadomMobil],
+        ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
 
         // dialog
@@ -106,6 +111,22 @@ function dodajAkcjePrzyciskow() {
     });
 
     dodajAkcjeZdjeciaDuzego();
+
+    // czyszczenie tekstu wiadomości z niedozwolonych znaków
+    $("#wiad_tekst").change(usunZleZnaki);
+
+    // zaznaczanie kolorem wierszy z wybranym checkboxem
+    $("#samoch_lista_body").find("tr").each(function () {
+        var wrsz = $(this);
+        $(this).find("input[type=checkbox]").change(function () {
+            if ($(this).prop("checked") === true) {
+                wrsz.addClass("zaznaczChkb");
+            } else {
+                wrsz.removeClass("zaznaczChkb");
+            }
+            pokazWiadAdresyN();
+        });
+    });
 }
 
 //------------------------------------------------------------------------------
@@ -126,6 +147,7 @@ function dodajAkcjeNagSamochodow(nag) {
 
 //------------------------------------------------------------------------------
 function dodajAkcjeListySamochodow(wrsz) {
+    wrsz.addEventListener('click', wybierzWiersz);
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
     wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
 }
@@ -236,7 +258,7 @@ function wstawOpisyElementu(element) {
 function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
 
-    //console.log(indexTekstu);
+//    console.log(indexTekstu);
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 
@@ -379,3 +401,49 @@ function pozycjaMyszy(e) {
         e.pageY -= html.clientTop || 0
     }
 }
+
+//------------------------------------------------------------------------------
+function wybierzWiersz(e) {
+    zlecenieWybrane = dajNrZlecenia(e);
+    ustawAdresyWiadomosc();
+}
+
+//------------------------------------------------------------------------------
+function usunZleZnaki() {
+    if (wlaczEventy) {
+        var tx = $("#wiad_tekst").val();
+        tx = tx.replace(/[<>\b(<?p)\b\b(p?)\b]/gi, '');
+        wlaczEventy = false;
+        $("#wiad_tekst").text(tx);
+        wlaczEventy = true;
+    }
+}
+
+//------------------------------------------------------------------------------
+function zaznaczChkb() {
+
+    // wszystkie widoczne wiersze
+    $("#samoch_lista_body").find("tr:not(.ukryj)").each(function () {
+        $(this).find("input[type=checkbox]").prop("checked", zaznaczSamochody).change();
+    });
+
+    // wszystkie ukryte wiersze
+    $("#samoch_lista_body").find("tr.ukryj").each(function () {
+        $(this).find("input[type=checkbox]").prop("checked", 'false');
+    });
+
+    // zmiana tekstu przycisku
+    if (zaznaczSamochody)
+        $("#prz_sam_zaznacz").val(slownik["zaden"]);
+    else
+        $("#prz_sam_zaznacz").val(slownik["wszystkie"]);
+
+    zaznaczSamochody = !zaznaczSamochody;
+
+}
+
+//------------------------------------------------------------------------------
+function policzZaznaczone() {
+    nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
+}
+

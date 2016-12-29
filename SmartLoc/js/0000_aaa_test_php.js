@@ -1,5 +1,5 @@
 function testPostgres() {
-    ajaxGet(wynikZapytBazy, '/php/0000_aaa_test_postgres.php', false);
+    ajaxGet(dialog, '/php/0000_aaa_test_postgres.php', false);
 }
 
 //------------------------------------------------------------------------------

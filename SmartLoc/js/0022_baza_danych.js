@@ -50,13 +50,6 @@ function dodajNaglowki(xhttp, arg) {
 }
 
 //------------------------------------------------------------------------------
-function wynikZapytBazy(tekst) {
-    dajElemPoId("dialog_tresc").innerHTML = tekst;
-    if (tekst != '')
-        pokazDialog();
-}
-
-//------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
         ajaxGet(ustawSlownik, '/php/0000_slownik.php', false);
@@ -106,6 +99,15 @@ function ustawAdresy(json) {
 }
 
 //------------------------------------------------------------------------------
+function dajAdresyPelne(nrZlecenia) {
+    ajaxGet(ustawAdresyPelne, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
+}
+function ustawAdresyPelne(json) {
+    json = sprawdzBlad(json);
+    dane_adr_pelne = JSON.parse(json).adresy;
+}
+
+//------------------------------------------------------------------------------
 function dajKolory(kolor) {
     ajaxGet(ustawMotyw, '/php/0002_kolory.php', true, 'kolor=' + kolor);
 }
@@ -113,6 +115,12 @@ function dajKolory(kolor) {
 //------------------------------------------------------------------------------
 function sprawdzBlad(json) {
     if (json.indexOf("{") != 0)
-        wynikZapytBazy(json);
+        dialog(json);
     return json;
 }
+function wynikZapytBazy(tekst) {
+    dajElemPoId("dialog_tresc").innerHTML = tekst;
+    pokazDialog();
+//    dialog(tekst);
+}
+
