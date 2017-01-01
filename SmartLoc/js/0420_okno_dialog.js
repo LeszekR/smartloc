@@ -18,7 +18,7 @@ function dialog(tekst, x=80, y=80, centruj=false) {
         $("#dialog_przyc").width(szer - jedn);
         $("#dialog_tresc").height(wys - 2 * jedn - $("#dialog_przyc").height());
 
-        $("#dialog_tekst").text(tekst);
+        $("#dialog_tekst").html(tekst);
 
         if (centruj)
             $("#dialog_tresc").css({'text-align': 'center', 'vertical_align': 'center'});

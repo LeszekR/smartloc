@@ -1,6 +1,9 @@
 //------------------------------------------------------------------------------
 function ustawAdresyWiadomosc() {
 
+    if (zlecenieWybrane === undefined )
+        return;
+
     dajAdresyPelne(zlecenieWybrane);
 
     var zalad = "", rozlad = "";

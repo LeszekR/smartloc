@@ -32,7 +32,7 @@ function tworzWiersz(i, teraz) {
     // zakładam, ze czas pozycji będzie rejestrowany w bazie w sekundach
     var czasOdpyt = wrsz["ost_odpyt"];
     if (czasOdpyt != '')
-        czasOdpyt = dajCzasTxt((teraz * 60 - parseInt(czasOdpyt)), 's');
+        czasOdpyt = dajCzasTxt((teraz * 60 - parseInt(czasOdpyt)), 'ms');
 
     // szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
     // zakładam, że czas zostanie pobrany z Google Maps w minutach

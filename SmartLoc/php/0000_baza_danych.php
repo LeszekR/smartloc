@@ -188,3 +188,10 @@ class DependencyException extends PostgresException {
     }
 
 }
+
+//------------------------------------------------------------------------------
+function tworzJSON($dane) {
+    $dane = json_encode($dane);
+    $dane = preg_replace("/\"(\d+\.*\d*)\"/", '$1', $dane);
+    return $dane;
+}

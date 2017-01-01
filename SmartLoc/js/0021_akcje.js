@@ -276,7 +276,7 @@ function dajTekstDaty(data) {
         return "";
     else {
         var czas;
-        czas = new Date(parseInt(data) * 60000);
+        czas = new Date(parseInt(data) * 1000);
         czas = czas.toLocaleString(parseInt(czas));
         czas = czas.replace(/:..$/, '');
         return czas;
@@ -405,7 +405,8 @@ function pozycjaMyszy(e) {
 //------------------------------------------------------------------------------
 function wybierzWiersz(e) {
     zlecenieWybrane = dajNrZlecenia(e);
-    ustawAdresyWiadomosc();
+    if (!$("#okno_wiadomosc").hasClass("ukryj"))
+        ustawAdresyWiadomosc();
 }
 
 //------------------------------------------------------------------------------

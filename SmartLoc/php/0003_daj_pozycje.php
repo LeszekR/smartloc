@@ -2,15 +2,14 @@
 
 require '0000_baza_zapytania_proste.php';
 
-//------------------------------------------------------------------------------
-$pozycje = '{"pozycje":""}';
 
+//------------------------------------------------------------------------------
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $zlecenie = htmlspecialchars($_GET['zlecenie']);
     $pozycje = dajPozycje($zlecenie);
 }
+echo '{"pozycje":' . $pozycje . "}";
 
-echo $pozycje;
 
 //------------------------------------------------------------------------------
 function dajPozycje($zlecenie) {
@@ -27,13 +26,16 @@ function dajPozycje($zlecenie) {
         $koniec = $okres['koniec'];
 
         $pozycje = sqlSelect("smartloc.pozycja", 
-                            "id,c,x,y", 
+                            "id,c AS t,x,y", 
                             "samochod_id = $samochod AND c >= $start AND c <= $koniec "
-                            . "ORDER BY c");
+                            . "ORDER BY t");
 
+        
         $pozycje = json_encode($pozycje);
+//        $pozycje = preg_replace( "/\"(\d+\.*\d*)\"/", '$1', $pozycje );
+//        $pozycje = tworzJSON($pozycje);
         $pozycje = str_replace('null', '""', $pozycje);
-        $pozycje = str_replace('c:', 't:', $pozycje);
-        return '{"pozycje":' . $pozycje . '}';
+//        $pozycje = str_replace('c:', 't:', $pozycje);
+        return $pozycje;
     }
 }

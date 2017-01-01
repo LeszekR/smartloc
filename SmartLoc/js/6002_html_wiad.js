@@ -1,25 +1,4 @@
 //------------------------------------------------------------------------------
-// ==> TU WSTAWIĆ POBRANIE HISTORII POZYCJI JSON Z SERWERA
-//function dajAdresyZlecenia(nr_zlecenia) {
-//    var pozTest = {
-//        1600059: adresy_1600059,
-//        1600078: adresy_1600078,
-//        1600084: adresy_1600084,
-//        1600118: adresy_1600118,
-//        1600132: adresy_1600132,
-//        1600158: adresy_1600158,
-//        1600153: adresy_1600153,
-//        1600160: adresy_1600160,
-//        1600155: adresy_1600155,
-//    }
-//    var plik = pozTest[nr_zlecenia];
-//    if (plik === undefined)
-//        return '';
-//    else
-//        return JSON.parse(plik).adresy;
-//}
-
-//------------------------------------------------------------------------------
 function dajPozycje(nr_pozycji) {
     var pozycja;
     for (var i in dane_poz) {
@@ -39,11 +18,10 @@ function tworzListeWiadomosci(nr_zlecenia) {
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
 
-
     // pobranie danych zlecenia
-    dajWiadomosci(nr_zlecenia);
     dajPozycjeAll(nr_zlecenia);
     dajAdresy(nr_zlecenia);
+    dajWiadomosci(nr_zlecenia);
 
     // pobranie zlecenia wybranego z listy przez użytkownika
     var zlec;
@@ -55,9 +33,6 @@ function tworzListeWiadomosci(nr_zlecenia) {
     }
 
     // pobranie miejsc i terminów załadunku i rozładunku
-//    var zaladRozlad = dajZaladRozlad(nr_zlecenia);
-//    var zalad = zaladRozlad['zalad'];
-//    var rozlad = zaladRozlad['rozlad'];
     var zalad = "";
     var rozlad = "";
 

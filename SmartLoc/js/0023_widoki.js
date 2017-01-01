@@ -106,6 +106,7 @@ function ukryjKolory() {
 
 //==============================================================================
 function pokazWiadomosc() {
+    ustawAdresyWiadomosc()
     okno_wiad_html.forEach(pokazElement);
     ukryjElement("samoch_mapa")
 }

@@ -17,3 +17,9 @@ LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
 Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
 LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
                                                                    ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+2017-Jan-Sun 04:21:16Postgres:<br>BŁĄD:  błąd składni w lub blisko "19"
+LINE 1: ...CT id FROM smartloc.pozycja WHERE c >= 2016-09-27 19:03:00 A...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT id AS id_wiad, nadawca AS nadaw, do_kierowcy AS do_kier, n_poz, o_poz, c_poz, tresc, zdjecie AS plik, c FROM smartloc.wiadomosc WHERE n_poz IN (SELECT id FROM smartloc.pozycja WHERE c >= 2016-09-27 19:03:00 AND c <= 2038-01-19 03:14:07) LEFT JOIN (SELECT id, c FROM smartloc.pozycja) poz ON poz.id = n_poz ORDER BY c;<br><br> - 0
+2017-Jan-Sun 04:25:11Postgres:<br>BŁĄD:  błąd składni w lub blisko "LEFT"
+LINE 1: ...ozycja WHERE c >= 1474637592 AND c <= 2147480047) LEFT JOIN ...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT id AS id_wiad, nadawca AS nadaw, do_kierowcy AS do_kier, n_poz, o_poz, c_poz, tresc, zdjecie AS plik, c FROM smartloc.wiadomosc WHERE n_poz IN (SELECT id FROM smartloc.pozycja WHERE c >= 1474637592 AND c <= 2147480047) LEFT JOIN (SELECT id, c FROM smartloc.pozycja) poz ON poz.id = n_poz ORDER BY c;<br><br> - 0
