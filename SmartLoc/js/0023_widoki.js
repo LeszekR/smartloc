@@ -140,3 +140,14 @@ function ukryjDialog() {
     ukryjElement("szyba_dialog");
 }
 
+//==============================================================================
+function pokazDodajUzytkownika() {
+    ukryjMenu();
+    ustawDodajUzytk();
+    $('#szyba_logowanie').show();
+}
+
+//------------------------------------------------------------------------------
+function ukryjDodajUzytkownika() {
+    $('#szyba_logowanie').hide();
+}

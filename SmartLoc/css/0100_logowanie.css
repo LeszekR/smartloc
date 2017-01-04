@@ -1,3 +1,7 @@
+* {
+    margin: 0;
+    padding: 0;
+}
 html, body {
     width: 100%;
     height: 100%;
@@ -14,14 +18,33 @@ body * {
 
 }
 #okno_logowanie {
-    position: fixed;
-    left: 35%;
-    top: 25%;
-    width: 30%;
-    height: 19rem;
-    padding: 0.8rem;
+    position: absolute;
+    left: 32%;
+    width: 24rem;
+
+    top: 27%;
+    height: 14rem;
+
+/*    top: 25%;
+    height: 19rem;*/
+    
+/*    top: 16%;
+    height: 27rem;*/
+
+    padding: 1rem;
 }
-#okno_logowanie > div {
+#form_logowanie,
+#form_zapomnialem {
+    width: 24rem;
+    border: none;
+}
+#form_logowanie {
+    height: 11rem;
+}
+#form_zapomnialem {
+    height: 8rem;
+}
+#form_logowanie > div {
     width: 100%;
 }
 /*----------------------------------------------------------------------------*/
@@ -32,13 +55,13 @@ body * {
 
 /*----------------------------------------------------------------------------*/
 .log_dane {
-    height: 1.4rem;
+    height: 1.5rem;
 }
 #log_zapomnialem_haslo {
     height: 5.5rem;
 }
-#log_przyc {
-    height: 3rem;
+.log_przyc {
+    height: 1.8rem;
 }
 
 /*----------------------------------------------------------------------------*/
@@ -47,35 +70,33 @@ body * {
 }
 .log_dane input {
     height: 1.3rem;
-    width: 80%;
+    width: 17.5rem;
 }
 .blad_logowania {
+    width: 19.5rem;
     height: 2.5rem;
+    padding-top: 0.5rem;
+    margin-left: 6rem;
+    margin-right: 0;
 }
 
 /*----------------------------------------------------------------------------*/
-/*h1, h2, h3 {
-    padding-left: 0.2rem;
-    padding-right: 0.2rem;
-}*/
 .log_dane > h2 {
-    width: 2.9rem;
+    width: 5.8rem;
 }
-h1 {
+#okno_logowanie h1 {
     padding-bottom: 2rem;
     font-family: "Arial", serif;
     font-size: 1.1rem;
 }
-h2 {
+#okno_logowanie h2 {
     padding-bottom: 0.2rem;
     font-family: "Arial Narrow", serif;
     font-size: 0.9rem;
     font-weight: bold;
     /*text-align: left;*/
 }
-h3 {
-    padding-top: 0.5rem;
-    margin-left: 3.2rem;
+#okno_logowanie h3 {
     font-family: "Arial", serif;
     font-size: 0.8rem;
     font-weight: normal;
@@ -84,10 +105,19 @@ h3 {
 .ukryj {
     display: none;
 }
-#prz_zapomnialem {
+#prz_zapomnialem,
+#prz_nowe_haslo_ok {
     width: 11rem;
     float: left;
 }
-#prz_login {
+#prz_login,
+#prz_nowe_haslo_anuluj,
+#prz_nowy_uzytk_anuluj {
     float: right;
+}
+#potw_nowe_haslo {
+    margin-top: 1rem;
+    padding-top: 2rem;
+    margin-bottom: 2rem;
+    text-align: center;
 }

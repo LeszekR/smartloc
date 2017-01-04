@@ -38,11 +38,18 @@ function dodajAkcje(typ) {
 //------------------------------------------------------------------------------
 function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
+        
+        // górny pasek - przyciski
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
         ["prz_fr", jezykFr],
-
         ["prz_ustawienia", pokazMenu],
+
+        // menu
+//        ["prz_zmien_haslo", ],
+//        ["prz_ust_kontr_aut", ],
+//        ["prz_alarmy", ],
+        ["prz_dodaj_uzytk", pokazDodajUzytkownika],
         ["prz_kolory", pokazKolory],
 
         // ekran samochody
