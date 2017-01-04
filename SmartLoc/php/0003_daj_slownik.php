@@ -1,0 +1,45 @@
+<?php
+
+//------------------------------------------------------------------------------
+function dajJezyk() {
+    $jezyk = null;
+
+    if (isset($_GET['jezyk']) && !empty($_GET['jezyk']))
+        $jezyk = htmlspecialchars($_GET['jezyk']);
+
+    if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE']))
+        $jezyk = explode(',', htmlspecialchars($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
+    $jezyk = explode('-', $jezyk)[0];
+    $jezyk = strtolower($jezyk);
+
+    if ($jezyk == null)
+        $jezyk = 'pl';
+
+    if (strlen($jezyk) > 2)
+        $jezyk = strlower(substr($jezyk, 0, 2));
+
+    return $jezyk;
+}
+
+//------------------------------------------------------------------------------
+function dajSlownik($czyJson) {
+
+    $jezyk = dajJezyk();
+
+    $adres = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
+    $plik = file_get_contents($adres . '/dane/json/0000_slownik_' . $jezyk . '.txt');
+    $plik = preg_split("/\\r\\n|\\r|\\n/", $plik);
+    $slownik = [];
+
+    foreach ($plik as $pozycja) {
+        $tx = explode('::', $pozycja);
+        $slownik[$tx[0]] = $tx[1];
+    }
+
+    if ($czyJson) {
+        ob_clean();
+        echo json_encode($slownik);
+    } else {
+        return $slownik;
+    }
+}
