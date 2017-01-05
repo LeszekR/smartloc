@@ -9,7 +9,7 @@ a::a
 zmien_haslo::change password
 ustawienia_kontroli_aut::regular monitoring settings
 alarmy::alarms
-dodaj_uzytkownika::add user
+dodaj_uzytkownika::add new user
 kolory::colors
 szary::gray
 zielony::green
@@ -148,7 +148,7 @@ logowanie::
 login::login
 nie_ma_uzytkownika::No such user. Correct the login.
 haslo::password
-powtorz_haslo::repeat password
+powtorz_haslo::repeat passw.
 blad_powt_hasla::The passwords are different.
 blad_hasla::Incorrect password.
 email::email
@@ -156,23 +156,23 @@ blad_email::Incorrect e-mail address.
 zapomnialem_haslo::I forgot my password
 zaloguj::log in
 potw_nowe_haslo::Are you sure you want to get a new password?
-nowe_haslo::send new password
+wyslij_nowe_haslo::send me new password
 nie::no
-dodaj_uzytk::Add user
-uzytkownik_istnieje::Such user has already been added.
-zmiana_loginu::change login
+dodaj_uzytk::Add new user
+firma::company
+grupa::group
+imie::first name
+nazwisko::surename
+mail::e-mail
 nowy_login::new login
-zmiana_hasla::change password
-haslo_blad::Wrong password.
-hasla_rozne::Passwords are different.
-haslo_nowe_powt::repeat new password
+uzytkownik_istnieje::Such user has already been added.
+nowe_haslo::new password
+haslo_slabe::Password too short. Min.: 6 characters.
 hasla_niezgodne::Repeated password is different.
-podaj_email::Enter you e-mail where we will send you your new password.
-administrator::make the new user administrator
-hasło_administratora::
 kontrola_aut::Cyclical locating of all
 godz_odpyt_1_raz_codziennie::
 potw_odb_min_czerwony::how many minutes to wait for message reception confirmation before changing the color to red
 min::min
 ost_odp_min_zolty::how long after last known position set this field colour yellow
 godz::hour
+ost_odp_min_czerwony::how long after last known position set this field colour red

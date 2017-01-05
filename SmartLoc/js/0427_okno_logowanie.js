@@ -7,56 +7,45 @@ function logowanieInit() {
         $("#" + p[0]).click(p[1]);
     });
 
-    ukryjElementy(['#form_zapomnialem',
-                    '#powtorz_haslo',
-                    '#log_mail',
-                    '#blad_email',
-                    '#prz_nowy_uzytk_anuluj']);
-
-    $('#szyba_logowanie').removeClass('ukryj');
+    $('#form_zapomnialem').hide();
+    $('#prz_nowy_uzytk_anuluj').hide();
 }
 
 //------------------------------------------------------------------------------
 function pokazZapomnialem() {
-    pokazElementy(['#prz_zapomnialem', '#form_zapomnialem']);
-    $('#form_zapomnialem').attr('action', '../php/0010_logowanie.php');
-    $('#okno_logowanie').css({
-        "top": "18%",
-        "height": "22rem"
-    });
+    $('#form_zapomnialem').show();
+    pokazUkryjZapomnialem(1);
 }
 
 //------------------------------------------------------------------------------
 function ukryjZapomnialem() {
     $('#form_zapomnialem').hide();
-    $('#okno_logowanie').css({
-        "top": "27%",
-        "height": "14rem"
+    pokazUkryjZapomnialem(-1);
+}
+
+//------------------------------------------------------------------------------
+function pokazUkryjZapomnialem(pokaz) {
+    var okno = $('#prz_zapomnialem').closest('.okno')[0];
+    var top = $(okno).position().top;
+    var wys = $(okno).height();
+    var rem = parseInt(window.getComputedStyle(okno)['fontSize']);
+
+    top -= (3.5 * rem) * pokaz;
+    wys += (6 * rem) * pokaz;
+
+    $(okno).css({
+        "top": top + "px",
+        "height": wys + "px"
     });
+
+    var top = $(okno).position().top;
+    var wys = $(okno).height();
 }
 
 //------------------------------------------------------------------------------
 function ustawDodajUzytk() {
-    ukryjElementy(['#form_zapomnialem', '#prz_zapomnialem']);
-    pokazElementy([ '#powtorz_haslo',
-                    '#log_mail', 
-                    '#blad_email', 
-                    '#prz_nowy_uzytk_anuluj']);
-
-    $('#okno_logowanie').css({
-        "top": "25%",
-        "height": "21rem"
-    });
-    $('#form_logowanie').height("18rem");
     $('#form_logowanie').attr('action', '../php/0015_zapisz_uzytkownika.php');
+    $('#form_zapomnialem').hide();
+    $('#prz_nowy_uzytk_anuluj').show();
 }
-
-//------------------------------------------------------------------------------
-function pokazElementy(elementy) {
-    for (var i = 0; i < elementy.length; i++)
-        $(elementy[i]).show();
-}
-function ukryjElementy(elementy) {
-    for (var i = 0; i < elementy.length; i++)
-        $(elementy[i]).hide();
 }

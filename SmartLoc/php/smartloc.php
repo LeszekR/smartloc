@@ -390,7 +390,50 @@
             </div>
 
             <!--=============================================================-->
-            <?php require '0010_logowanie_html.php'; ?>
+            <div id="szyba_dodaj_uzytk" class="ukryj">
+                <div id="okno_dodaj_uzytk" class="okno">
+
+                    <div class="okno_tytul" data-tx="dodaj_uzytk"></div>
+
+                    <form id="form_nowy_uzytk" action="0015_zapisz_uzytkownika.php" method="post"  class="log_dane">
+
+                        <!-- ............................................... --> 
+                        <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
+                        <input type="text" name="grupa" class="pole_tekst">
+
+                        <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
+                        <input type="text" name="firma" class="pole_tekst">
+
+                        <h3 class="blad_logowania"></h3>
+
+                        <!-- ........................................... --> 
+                        <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
+                        <input type="text" name="imie" class="pole_tekst">
+
+                        <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
+                        <input type="nazwisko" name="nazwisko" class="pole_tekst">
+
+                        <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
+                        <input type="email" name="mail" class="pole_tekst">
+
+                        <h3 id="blad_email" class="blad_logowania"></h3>
+
+                        <!-- ........................................... --> 
+                        <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
+                        <input type="text" name="nowy_login" class="pole_tekst" form="form_logowanie form_zapomnialem">
+
+                        <h2 data-tx="haslo"><?php echo $slownik["haslo"]; ?></h2>
+                        <input type="password" name="nowe_haslo" class="pole_tekst">
+
+                        <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
+                        <input type="password" class="pole_tekst">
+
+                        <h3 id="blad_login_haslo_nowe" class="blad_logowania"></h3>
+
+
+                        <?php require '0010_logowanie_html.php'; ?>
+                </div>
+            </div>
 
             <!--=============================================================-->
             <div id="szyba_dialog" class="ukryj">

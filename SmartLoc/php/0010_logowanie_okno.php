@@ -16,5 +16,14 @@
         <script src="../js/0427_okno_logowanie.js"></script>
 
     </head>
-    <?php require '0010_logowanie_html.php'; ?>
+
+    <body>
+        <div id="szyba_logowanie">
+            <div id="okno_logowanie" class="okno">
+                <div class="okno_tytul">SmartLoc</div>
+                <form id="form_logowanie" action="/php/0010_logowanie.php" method="post" class="log_dane">
+                    <?php require '0010_logowanie_html.php'; ?>
+            </div>
+        </div>
+    </body>
 </html>

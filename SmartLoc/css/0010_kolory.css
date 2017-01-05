@@ -177,6 +177,6 @@
     border-top: borderCienkiPx borderOknoKolor;
 }
 /*============================================================================*/
-#potw_nowe_haslo {
-    border-top: borderCienkiPx borderOknoKolor;
+#blad_login_haslo_nowe {
+    border-bottom: borderCienkiPx borderOknoKolor;
 }

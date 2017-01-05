@@ -156,23 +156,23 @@ blad_email::Nieprawidłowy adres mailowy.
 zapomnialem_haslo::zapomniałem hasło
 zaloguj::zaloguj
 potw_nowe_haslo::Czy na pewno chcesz zmienić hasło?
-nowe_haslo::wyślij nowe hasło
+wyslij_nowe_haslo::wyślij mi nowe hasło
 nie::nie
 dodaj_uzytk::Dodaj użytkownika
-uzytkownik_istnieje::Taki użytkownik już jest.
-zmiana_loginu::zmień login
+firma::firma
+grupa::grupa
+imie::imię
+nazwisko::nazwisko
+mail::e-mail
 nowy_login::nowy login
-zmiana_hasla::zmień hasło
-haslo_blad::Nieprawidłowe hasło.
-hasla_rozne::Hasła nie są takie same.
-haslo_nowe_powt::powtórz nowe hasło
+uzytkownik_istnieje::Taki użytkownik już jest.
+nowe_haslo::nowe hasło
+haslo_slabe::Hasło jest za krótkie. Minimum: 6 znaków.
 hasla_niezgodne::Powtórzone hasło jest inne
-podaj_email::Podaj swój e-mail, na który przyślemy nowe hasło.
-administrator::nadaj nowemu użytkownikowi uprawnienia administratora
-hasło_administratora::hasło administratora
 kontrola_aut::Kontrola aut
 godz_odpyt_1_raz_codziennie::godzina odpytania jeden raz codziennie
 potw_odb_min_czerwony::po ilu minutach czekania na potwierdzenie odbioru wiadomości, zmienić kolor pola \"odebrano\" na czerwony
 min::min
 ost_odp_min_zolty::po jakim czasie od ostatniego odpytania pozycji, zmienić kolor tego pola na żółty
 godz::godz
+ost_odp_min_czerwony::po jakim czasie od ostatniego odpytania pozycji, zmienić kolor tego pola na czerwony

@@ -144,10 +144,10 @@ function ukryjDialog() {
 function pokazDodajUzytkownika() {
     ukryjMenu();
     ustawDodajUzytk();
-    $('#szyba_logowanie').show();
+    $('#szyba_dodaj_uzytk').show();
 }
 
 //------------------------------------------------------------------------------
 function ukryjDodajUzytkownika() {
-    $('#szyba_logowanie').hide();
+    $('#szyba_dodaj_uzytk').hide();
 }
