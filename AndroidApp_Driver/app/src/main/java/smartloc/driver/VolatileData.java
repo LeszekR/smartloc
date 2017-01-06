@@ -5,14 +5,14 @@ import smartloc.driver.order.Status;
 
 import java.util.Vector;
 
-public class ApplicationData {
+public class VolatileData {
     private Vector<Order> orders = new Vector<Order>();
 
     public Vector<Order> getOrders() {
         return orders;
     }
 
-    public ApplicationData() {
+    public VolatileData() {
         addExampleOrders();
     }
 

@@ -15,7 +15,7 @@ public class CurrentOrderActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_current_order);
 
-        Order currentOrder = Main.getInstance().getApplicationData().findCurrentOrder();
+        Order currentOrder = Main.getInstance().getVolatileData().findCurrentOrder();
 
         if(currentOrder != null) {
             TextView textView = (TextView)findViewById(R.id.contents);
