@@ -24,3 +24,32 @@ LINE 1: ...CT id FROM smartloc.pozycja WHERE c >= 2016-09-27 19:03:00 A...
 LINE 1: ...ozycja WHERE c >= 1474637592 AND c <= 2147480047) LEFT JOIN ...
                                                              ^<br><br>Zapytanie SQL:<br>SELECT id AS id_wiad, nadawca AS nadaw, do_kierowcy AS do_kier, n_poz, o_poz, c_poz, tresc, zdjecie AS plik, c FROM smartloc.wiadomosc WHERE n_poz IN (SELECT id FROM smartloc.pozycja WHERE c >= 1474637592 AND c <= 2147480047) LEFT JOIN (SELECT id, c FROM smartloc.pozycja) poz ON poz.id = n_poz ORDER BY c;<br><br> - 0
 2017-Jan-Sun 10:52:25Postgres:<br>BŁĄD:  odmowa dostępu do relacji sl_samochod_zlecenie<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie ;<br><br> - 0
+2017-Jan-Fri 11:02:16Postgres:<br>BŁĄD:  odmowa dostępu do relacji grupa<br><br>Zapytanie SQL:<br>SELECT * FROM smartloc.grupa ;<br><br> - 0
+2017-Jan-Fri 11:02:16Postgres:<br>BŁĄD:  kolumna "typ" nie istnieje
+LINE 1: SELECT DISTINCT id, nazwa, typ
+                                   ^<br><br>Zapytanie SQL:<br>SELECT DISTINCT id, nazwa, typ
+        FROM 
+            (SELECT klient_id AS id, klient AS nazwa
+            FROM sl_zlecenie) kli
+
+        UNION 
+            SELECT przewoznik_id, przewoznik_skrot AS nazwa
+            FROM public.sl_samochod
+
+        ORDER BY nazwa;
+        <br><br> - 0
+2017-Jan-Fri 11:02:52Postgres:<br>BŁĄD:  odmowa dostępu do relacji grupa<br><br>Zapytanie SQL:<br>SELECT * FROM smartloc.grupa ;<br><br> - 0
+2017-Jan-Fri 04:32:33Postgres:<br>BŁĄD:  błąd składni w lub blisko ")"
+LINE 1: ...('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', '', );
+                                                                     ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, firma, login, haslo, email, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', '', );<br><br> - 0
+2017-Jan-Fri 04:40:55Postgres:<br>BŁĄD:  błąd składni w lub blisko ")"
+LINE 1: ...Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', );
+                                                                     ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', );<br><br> - 0
+2017-Jan-Fri 04:42:35Postgres:<br>BŁĄD:  międzybazodanowe referencje nie są zaimplementowane: "smartloc.smartloc.uzytkownik"
+LINE 1: INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, fi...
+                    ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', 1);<br><br> - 0
+2017-Jan-Fri 04:44:25Postgres:<br>BŁĄD:  odmowa dostępu do relacji uzytkownik<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', 1);<br><br> - 0
+2017-Jan-Fri 04:51:52Postgres:<br>BŁĄD:  odmowa dostępu do sekwencji uzytkownik_id_seq<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', 1);<br><br> - 0
+2017-Jan-Fri 08:19:49Postgres:<br>BŁĄD:  błąd składni w lub blisko "$"
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$log_login...
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$log_login;<br><br> - 0

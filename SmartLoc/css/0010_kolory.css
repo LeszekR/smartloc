@@ -3,6 +3,13 @@
 .ostrzezenie {background-color: ostrzezenieTlo;}
 .alarm {background-color: alarmTlo; font-weight: bold;}
 
+/*============================================================================*/
+/* formularze */
+input, select {
+    border: borderCienkiPx borderOknoKolor;
+    padding-left: 0.1rem;
+    padding-right: 0.1rem;
+}
 
 /*============================================================================*/
 /* przyciski */
@@ -137,6 +144,10 @@
 
 
 /*============================================================================*/
+[id*="szyba"]{
+    background-color: szybaTlo;
+}
+
 .okno {
     background-color: oknoTlo;
     border: borderGrubyPx borderOknoKolor;
@@ -177,6 +188,9 @@
     border-top: borderCienkiPx borderOknoKolor;
 }
 /*============================================================================*/
-#blad_login_haslo_nowe {
+.blad_logowania{
+    color: red;
+}
+#blad_haslo_nowe {
     border-bottom: borderCienkiPx borderOknoKolor;
 }

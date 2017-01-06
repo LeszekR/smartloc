@@ -143,11 +143,19 @@ function ukryjDialog() {
 //==============================================================================
 function pokazDodajUzytkownika() {
     ukryjMenu();
-    ustawDodajUzytk();
-    $('#szyba_dodaj_uzytk').show();
+    initDodajUzytk();
+    pokazElement("szyba_dodaj_uzytk");
 }
 
 //------------------------------------------------------------------------------
 function ukryjDodajUzytkownika() {
-    $('#szyba_dodaj_uzytk').hide();
+    ukryjElement("szyba_dodaj_uzytk");
+    if ($('#form_zapomnialem').css("display") != "none")
+        ukryjZapomnialem();
 }
+
+////------------------------------------------------------------------------------
+//function okDodajUzytkownika() {
+//    if (formOk)
+//        ukryjDodajUzytkownika();
+//}

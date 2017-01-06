@@ -243,6 +243,7 @@
 #grupa_firma_uzytk {
     height: 20rem;
 }
-#blad_login_haslo_nowe {
+#blad_haslo_nowe {
+    height: 2.8rem;
     margin-bottom: 1rem;
 }

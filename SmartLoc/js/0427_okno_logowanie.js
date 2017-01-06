@@ -8,6 +8,7 @@ function logowanieInit() {
     });
 
     $('#form_zapomnialem').hide();
+    $('#prz_nowy_uzytk_zapisz').hide();
     $('#prz_nowy_uzytk_anuluj').hide();
 }
 
@@ -30,7 +31,7 @@ function pokazUkryjZapomnialem(pokaz) {
     var wys = $(okno).height();
     var rem = parseInt(window.getComputedStyle(okno)['fontSize']);
 
-    top -= (3.5 * rem) * pokaz;
+    top -= (2 * rem) * pokaz;
     wys += (6 * rem) * pokaz;
 
     $(okno).css({
@@ -42,10 +43,3 @@ function pokazUkryjZapomnialem(pokaz) {
     var wys = $(okno).height();
 }
 
-//------------------------------------------------------------------------------
-function ustawDodajUzytk() {
-    $('#form_logowanie').attr('action', '../php/0015_zapisz_uzytkownika.php');
-    $('#form_zapomnialem').hide();
-    $('#prz_nowy_uzytk_anuluj').show();
-}
-}

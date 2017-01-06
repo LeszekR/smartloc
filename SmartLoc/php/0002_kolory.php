@@ -10,6 +10,7 @@ $kolory = array(
     "przyHoverTlo"=>array("#4CB000","rgb(51,153,102)","rgb(173,173,173)"),
     "przyHoverTekst"=>array("white","rgb(255,226,101)","white"),
     //
+    "szybaTlo"=>array("rgba(220,220,220,0.0)","rgba(200,200,200,0.0)","rgba(217,217,217,0.0)"),
     "oknoTlo"=>array("rgb(220,220,220)","rgb(166,192,173)","rgb(217,217,217)"),
     //
     "samTlo"=>array("white","white","white"),

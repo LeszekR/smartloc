@@ -45,7 +45,8 @@ function dodajNaglowki(xhttp, arg) {
             naglowek = arg[i].split('=');
             xhttp.setRequestHeader(naglowek[0], naglowek[1]);
             i++;
-        } while (i < arg.length)
+        }
+        while (i < arg.length)
     }
 }
 
@@ -114,6 +115,24 @@ function dajKolory(kolor) {
 }
 
 //------------------------------------------------------------------------------
+function dajGrupy() {
+    ajaxGet(ustawGrupy, '/php/0003_daj_grupy.php', false, '');
+}
+function ustawGrupy(json) {
+    json = sprawdzBlad(json);
+    daneGrupy = JSON.parse(json).grupy;
+}
+
+//------------------------------------------------------------------------------
+function dajKontrahentow() {
+    ajaxGet(ustawKontrah, '/php/0003_daj_kontrahentow.php', false, '');
+}
+function ustawKontrah(json) {
+    json = sprawdzBlad(json);
+    daneKontrah = JSON.parse(json).kontrahenci;
+}
+
+//------------------------------------------------------------------------------
 function sprawdzBlad(json) {
     if (json.indexOf("{") != 0)
         dialog(json);
@@ -121,7 +140,26 @@ function sprawdzBlad(json) {
 }
 function wynikZapytBazy(tekst) {
     dajElemPoId("dialog_tresc").innerHTML = tekst;
-    pokazDialog();
-//    dialog(tekst);
+//    pokazDialog();
+    dialog(tekst);
 }
 
+//------------------------------------------------------------------------------
+function zapiszUzytk() {
+    var form = $('#form_nowy_uzytk');
+
+    $.post('../php/0015_zapisz_uzytkownika.php',
+            {
+                log_login: $(form).find('#log_login').val(),
+                log_haslo: $(form).find('#log_haslo').val(),
+
+                imie: $(form).find('#imie').val(),
+                nazwisko: $(form).find('#nazwisko').val(),
+                firma_id: $(form).find('#firma').val(),
+                login: $(form).find('#login').val(),
+                haslo: $(form).find('#haslo').val(),
+                mail: $(form).find('#mail').val(),
+                grupa_id: $(form).find('#grupa').val()
+            },
+            wynikZapytBazy);
+}

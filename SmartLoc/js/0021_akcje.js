@@ -10,6 +10,7 @@ function smartloc_init() {
     dajSlownik();
     tworzListeSamoch();
     dodajAkcje("init");
+    ustawDodajuzytk();
 }
 
 //==============================================================================
@@ -38,7 +39,7 @@ function dodajAkcje(typ) {
 //------------------------------------------------------------------------------
 function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
-        
+
         // górny pasek - przyciski
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
@@ -87,6 +88,11 @@ function dodajAkcjePrzyciskow() {
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
 
+        // okno nowy użytkownik
+        // pozostałe przycisku tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
+        ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
+        ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
+
         // dialog
         ["prz_dialog_ok", ukryjDialog],
 
@@ -128,7 +134,8 @@ function dodajAkcjePrzyciskow() {
         $(this).find("input[type=checkbox]").change(function () {
             if ($(this).prop("checked") === true) {
                 wrsz.addClass("zaznaczChkb");
-            } else {
+            }
+            else {
                 wrsz.removeClass("zaznaczChkb");
             }
             pokazWiadAdresyN();

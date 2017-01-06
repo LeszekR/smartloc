@@ -150,11 +150,16 @@ nie_ma_uzytkownika::No such user. Correct the login.
 haslo::password
 powtorz_haslo::repeat passw.
 blad_powt_hasla::The passwords are different.
+brak_znakow_spec::Add min. 1 special char.: 
+brak_cyfr::Add min. 1 digit.
+brak_liter::Add min. 1 letter.
+malo_znakow::The password must be min. 6 characters long.
 blad_hasla::Incorrect password.
 email::email
 blad_email::Incorrect e-mail address.
 zapomnialem_haslo::I forgot my password
 zaloguj::log in
+blad_logowania::Incorrect login or password.
 potw_nowe_haslo::Are you sure you want to get a new password?
 wyslij_nowe_haslo::send me new password
 nie::no
@@ -169,6 +174,8 @@ uzytkownik_istnieje::Such user has already been added.
 nowe_haslo::new password
 haslo_slabe::Password too short. Min.: 6 characters.
 hasla_niezgodne::Repeated password is different.
+dodaj_uzytk_puste_pola::Fill all obligatory fields.
+błąd_email::
 kontrola_aut::Cyclical locating of all
 godz_odpyt_1_raz_codziennie::
 potw_odb_min_czerwony::how many minutes to wait for message reception confirmation before changing the color to red

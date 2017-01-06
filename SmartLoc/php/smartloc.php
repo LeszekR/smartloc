@@ -76,6 +76,7 @@
         <script src="../js/0425_okno_nowe_zlec.js"></script>
         <script src="../js/0426_okno_wiadomosc.js"></script>
         <script src="../js/0427_okno_logowanie.js"></script>
+        <script src="../js/0428_okno_dodaj_uzytk.js"></script>
 
         <script src="../js/6001_html_sam.js"></script>
         <script src="../js/6002_html_wiad.js"></script>
@@ -395,40 +396,40 @@
 
                     <div class="okno_tytul" data-tx="dodaj_uzytk"></div>
 
-                    <form id="form_nowy_uzytk" action="0015_zapisz_uzytkownika.php" method="post"  class="log_dane">
+                    <form id="form_nowy_uzytk" class="log_dane">
 
                         <!-- ............................................... --> 
                         <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
-                        <input type="text" name="grupa" class="pole_tekst">
+                        <select id="grupa" class="pole_tekst"></select>
 
                         <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
-                        <input type="text" name="firma" class="pole_tekst">
+                        <select id="firma" class="pole_tekst"></select>
 
                         <h3 class="blad_logowania"></h3>
 
                         <!-- ........................................... --> 
                         <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
-                        <input type="text" name="imie" class="pole_tekst">
+                        <input id="imie" type="text" class="pole_tekst">
 
                         <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
-                        <input type="nazwisko" name="nazwisko" class="pole_tekst">
+                        <input id="nazwisko" type="text" class="pole_tekst">
 
                         <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
-                        <input type="email" name="mail" class="pole_tekst">
+                        <input id="mail" type="text" class="pole_tekst">
 
                         <h3 id="blad_email" class="blad_logowania"></h3>
 
                         <!-- ........................................... --> 
                         <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
-                        <input type="text" name="nowy_login" class="pole_tekst" form="form_logowanie form_zapomnialem">
+                        <input id="login" type="text" class="pole_tekst" form="form_logowanie form_zapomnialem">
 
                         <h2 data-tx="haslo"><?php echo $slownik["haslo"]; ?></h2>
-                        <input type="password" name="nowe_haslo" class="pole_tekst">
+                        <input id="haslo" type="password" class="pole_tekst">
 
                         <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
-                        <input type="password" class="pole_tekst">
+                        <input id="powtorz_haslo" type="password" class="pole_tekst">
 
-                        <h3 id="blad_login_haslo_nowe" class="blad_logowania"></h3>
+                        <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
 
 
                         <?php require '0010_logowanie_html.php'; ?>

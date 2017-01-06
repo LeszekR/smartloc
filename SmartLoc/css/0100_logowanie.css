@@ -67,7 +67,8 @@ body * {
     margin-bottom: 0.1rem;
     display: inline-block;
 }
-.log_dane > input {
+.log_dane > input,
+.log_dane > select {
     height: 1.3rem;
     width: 17.5rem;
 }
@@ -106,6 +107,7 @@ body * {
 }
 #prz_login,
 #prz_nowe_haslo_anuluj,
+#prz_nowy_uzytk_zapisz,
 #prz_nowy_uzytk_anuluj {
     float: right;
 }

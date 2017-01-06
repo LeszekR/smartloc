@@ -6,6 +6,8 @@ require '0000_baza_danych.php';
 //------------------------------------------------------------------------------
 // UWAGI:
 // 
+// tablica - podawać zawsze razem z nazwą schemy - np.: 'smartloc.uzytkownik'
+// 
 // kolumny - podawać jako jeden string rozdzielony przecinkami 
 //
 // warunki - podawać jako jeden string
@@ -47,7 +49,7 @@ function sqlSelect($tablica, $kolumny='', $warunki='') {
 // sqlInsert('smartloc', 'uzytkownik', "email, haslo, grupa", "'jasio@wp.pl', 0000, 'spedytor'");
 //
 function sqlInsert($tablica, $kolumny, $wartosci) {
-    $sql = "INSERT INTO smartloc.$tablica ($kolumny) VALUES ($wartosci);";
+    $sql = "INSERT INTO $tablica ($kolumny) VALUES ($wartosci);";
     BazaPg::sqlZapytanie($sql, false);
 }
 
@@ -56,7 +58,7 @@ function sqlIndeksInsert($tablica, $kolumny, $wartosci) {
     
     BazaPg::Begin();
 
-    $sql = "INSERT INTO smartloc.$tablica ($kolumny) VALUES ($wartosci);";
+    $sql = "INSERT INTO $tablica ($kolumny) VALUES ($wartosci);";
     BazaPg::sqlZapytanie($sql, false);
     
     $i = BazaPg::sqlZapytanie("SELECT MAX(id) AS id FROM smartloc.$tablica;", true);
@@ -72,7 +74,7 @@ function sqlIndeksInsert($tablica, $kolumny, $wartosci) {
 //
 function sqlUpdate($tablica, $wartosci, $warunki) {
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
-    $sql = "UPDATE smartloc.$tablica SET $wartosci $warunki;";
+    $sql = "UPDATE $tablica SET $wartosci $warunki;";
     BazaPg::sqlZapytanie($sql, false);
 }
 
@@ -82,7 +84,7 @@ function sqlUpdate($tablica, $wartosci, $warunki) {
 //
 function sqlDelete($tablica, $warunki) {
     if ($warunki != '') $warunki = 'WHERE ' . $warunki;
-    $sql = "DELETE FROM smartloc.$tablica $warunki;";
+    $sql = "DELETE FROM $tablica $warunki;";
     BazaPg::sqlZapytanie($sql, false);
 }
 

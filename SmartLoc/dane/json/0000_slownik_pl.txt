@@ -150,11 +150,16 @@ nie_ma_uzytkownika::Nie ma takiego użytkownika. Popraw login.
 haslo::hasło
 powtorz_haslo::powtórz hasło
 blad_powt_hasla::Wpisane hasła są rózne.
+brak_znakow_spec::Dodaj min. 1 znak specjalny: 
+brak_cyfr::Dodaj min. 1 cyfrę.
+brak_liter::Dodaj min. 1 literę.
+malo_znakow::Haslo musi mieć min. 6 znaków.
 blad_hasla::Nieprawidłowe hasło.
 email::email
 blad_email::Nieprawidłowy adres mailowy.
 zapomnialem_haslo::zapomniałem hasło
 zaloguj::zaloguj
+blad_logowania::Nieprawidłowy login lub hasło.
 potw_nowe_haslo::Czy na pewno chcesz zmienić hasło?
 wyslij_nowe_haslo::wyślij mi nowe hasło
 nie::nie
@@ -169,6 +174,8 @@ uzytkownik_istnieje::Taki użytkownik już jest.
 nowe_haslo::nowe hasło
 haslo_slabe::Hasło jest za krótkie. Minimum: 6 znaków.
 hasla_niezgodne::Powtórzone hasło jest inne
+dodaj_uzytk_puste_pola::Wypełnij wymagane pola.
+błąd_email::błąd email
 kontrola_aut::Kontrola aut
 godz_odpyt_1_raz_codziennie::godzina odpytania jeden raz codziennie
 potw_odb_min_czerwony::po ilu minutach czekania na potwierdzenie odbioru wiadomości, zmienić kolor pola \"odebrano\" na czerwony
