@@ -8,7 +8,7 @@ function MenedzerZnacznikow(mapa, opcje={}){
 	this.grupy = {};
 	this.grupyZnacznikow = {};
 	
-	this.licznikPokazaniaDanych = null
+	this.licznikPokazaniaDanych = null;
 	
 	// {zdarzenie: "", rodzaj: "znacznik|element|oba", funkcja: "", funkcjaPriv: "", rodzajObiektu="znacznik|grupa"}
 	// funkcjaPriv ma za zadanie wywołać funkcję

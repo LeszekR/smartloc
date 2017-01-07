@@ -55,7 +55,7 @@ class BazaPg {
     //......................................................
     public static function sqlZapytanie($sql, $select) {
         global $transakcja;
-        $maxCzasProbowania = 2000;
+        $maxCzasProbowania = 2;
         $czasStart = microtime(true);
         $wynik;
 
@@ -76,7 +76,7 @@ class BazaPg {
                 echo $e;
                 exit(1);
             }
-        } while ($wynik === false & microtime(false) < $czasStart + $maxCzasProbowania);
+        } while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
 
         if ($select)
             return $wynik;

@@ -1,11 +1,15 @@
 function logowanieInit() {
     var akcje_przyc_log = [
+        ["prz_login", zaloguj],
         ["prz_zapomnialem", pokazZapomnialem],
         ["prz_nowe_haslo_anuluj", ukryjZapomnialem]
     ];
     akcje_przyc_log.forEach(function (p) {
         $("#" + p[0]).click(p[1]);
     });
+
+    new ObslugaPola($('#log_login')[0], $('#blad_hasla')[0], true);
+    new ObslugaPola($('#log_haslo')[0], $('#blad_hasla')[0], true);
 
     $('#form_zapomnialem').hide();
     $('#prz_nowy_uzytk_zapisz').hide();
@@ -43,3 +47,36 @@ function pokazUkryjZapomnialem(pokaz) {
     var wys = $(okno).height();
 }
 
+//------------------------------------------------------------------------------
+function pobierzStrone(strona) {
+    document.open("text/html", 'replace');
+    document.write(strona);
+    document.close();
+}
+
+//------------------------------------------------------------------------------
+function bladLogowania(jqXHR) {
+    if (jqXHR.status === 401)
+//        tx = slownik['blad_logowania'];
+        tx = jqXHR.statusText;
+    else
+        tx = jqXHR.statusText;
+    $('#blad_hasla').html(tx);
+}
+
+//------------------------------------------------------------------------------
+function zaloguj() {
+    var login = $('#log_login').val();
+    var haslo = $('#log_haslo').val();
+
+
+    var ajax = $.ajax({
+        method: 'POST',
+        url: '/php/0010_logowanie.php',
+        data: {log_login: login, log_haslo: haslo
+        }
+    });
+
+    ajax.done(pobierzStrone);
+    ajax.fail(bladLogowania);
+}
