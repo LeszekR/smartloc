@@ -9,7 +9,7 @@ public class Main extends Application {
     private static Main instance;
     private SharedPreferences sharedPreferences;
     private VolatileData volatileData = new VolatileData();
-    private PermanentData permanentData = new PermanentData();
+    private PersistentData persistentData = new PersistentData();
     private Talker talker = new Talker();
 
     public static Main getInstance() {
@@ -24,8 +24,8 @@ public class Main extends Application {
         return volatileData;
     }
 
-    public PermanentData getPermanentData() {
-        return permanentData;
+    public PersistentData getPersistentData() {
+        return persistentData;
     }
 
     public Talker getTalker() {
