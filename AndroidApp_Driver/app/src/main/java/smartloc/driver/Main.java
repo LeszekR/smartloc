@@ -3,10 +3,14 @@ package smartloc.driver;
 import android.app.Application;
 import android.content.SharedPreferences;
 
+import smartloc.driver.talk.*;
+
 public class Main extends Application {
     private static Main instance;
     private SharedPreferences sharedPreferences;
-    private ApplicationData applicationData = new ApplicationData();
+    private VolatileData volatileData = new VolatileData();
+    private PersistentData persistentData = new PersistentData();
+    private Talker talker = new Talker();
 
     public static Main getInstance() {
         return instance;
@@ -16,8 +20,16 @@ public class Main extends Application {
         return sharedPreferences;
     }
 
-    public ApplicationData getApplicationData() {
-        return applicationData;
+    public VolatileData getVolatileData() {
+        return volatileData;
+    }
+
+    public PersistentData getPersistentData() {
+        return persistentData;
+    }
+
+    public Talker getTalker() {
+        return talker;
     }
 
     @Override
