@@ -1,72 +1,172 @@
-function ObslugaPola(pole, poleMsg, niepuste, funkcZmiana) {
-    this.pole = pole;
-    this.poleMsg = poleMsg;
+//------------------------------------------------------------------------------
+function PoleLogowania(pole, poleMsg) {
+    this.constructor(pole, true, this.ukryjBladLogowania, poleMsg);
+}
+PoleLogowania.prototype = Object.create(ObslugaPola.prototype);
+
+//------------------------------------------------------------------------------
+function PoleTekstNiepuste(pole) {
+    this.constructor(pole, true);
+}
+PoleTekstNiepuste.prototype = Object.create(ObslugaPola.prototype);
+
+//------------------------------------------------------------------------------
+function PoleHaslo(pole, sprawdzRowniez, poleMsg) {
+    this.constructor(pole, true, silaHasla, poleMsg, sprawdzRowniez);
+}
+PoleHaslo.prototype = Object.create(ObslugaPola.prototype);
+
+//------------------------------------------------------------------------------
+function PoleHasloPowt(pole, poleMsg) {
+    this.constructor(pole, true, powtHaslo, poleMsg);
+}
+PoleHasloPowt.prototype = Object.create(ObslugaPola.prototype);
+
+//------------------------------------------------------------------------------
+function PoleEmail(pole, poleMsg) {
+    this.constructor(pole, true, bladEmail, poleMsg);
+}
+PoleEmail.prototype = Object.create(ObslugaPola.prototype);
+
+//------------------------------------------------------------------------------
+function ObslugaPola(pole, niepuste, funkcZmiana, poleMsg, sprawdzRowniez) {
+
+    this.pole = $('#' + pole);
+    $(this.pole)[0].Obsluga = this;
+
+    this.poleMsg = $('#' + poleMsg);
+    if (poleMsg != undefined) {
+        if ($(this.poleMsg)[0].ObslugaPolaMsg === undefined)
+            new ObslugaPolaMsg($(this.poleMsg)[0]);
+        $(this.poleMsg)[0].ObslugaPolaMsg.dodajPole(this);
+    }
+
     this.niepuste = niepuste;
     this.funkcZmiana = funkcZmiana;
 
-    this.oldValue = '';
-    this.oldKomunikat = '';
+    this.sprawdzRowniez = $('#' + sprawdzRowniez);
+
+    this.value = '';
+    this.komunikat = '';
 
     var tt = this;
 
-    $(this.pole).on('change keyup mouseup paste', function () {
+    this.sprawdz = function () {
+
         var wart = $(tt.pole).val();
+        var alarm = false;
 
-        if (wart === '') {
-            if (tt.niepuste)
-                $(tt.pole).addClass('alarm');
+        // jeżeli nastąpiła zmiana treści pola
+        if (wart !== tt.value && tt.funkcZmiana !== undefined) {
+            tt.komunikat = tt.funkcZmiana(wart);
+            tt.value = wart;
+            alarm = tt.komunikat !== '';
         }
-        else if (wart != tt.oldValue)
 
-        if (tt.funkcZmiana === undefined) {
-                $(tt.pole).removeClass('alarm');
-            }
-            else {
+        // sprawdzenie czy pole nie powinno być wypełnione, a jest puste
+        if (wart === '' && tt.niepuste)
+            alarm = true;
 
-                tt.oldValue = wart;
-                var kom = tt.funkcZmiana(wart);
+        // zmiana koloru pola
+        if (alarm)
+            $(tt.pole).addClass('alarm');
+        else
+            $(tt.pole).removeClass('alarm');
 
-                if (tt.oldKomunikat != kom) {
-                    if (kom === '')
-                        $(tt.pole).removeClass('alarm');
-                    else
-                        $(tt.pole).addClass('alarm');
+        // komunikat o błędach
+        if (poleMsg !== undefined)
+            $(tt.poleMsg)[0].ObslugaPolaMsg.wyswietl();
 
-                    var nowyMsg = $(tt.poleMsg).html();
-                    nowyMsg = nowyMsg.replace(tt.oldKomunikat, kom);
-                    $(tt.poleMsg).html(nowyMsg);
-                    tt.oldKomunikat = kom;
-                }
-            }
-    }
-    );
+        // sprawdzenie błędu generowanego przez pole powiązane
+        if (sprawdzRowniez !== undefined)
+            $(tt.sprawdzRowniez).change();
+    };
+
+    // ustawienie reakcji na zmiany w polu
+    $(this.pole).on('change keyup mouseup paste', this.sprawdz);
+
+    // ustawienie początkowego koloru pola
+    if (niepuste)
+        this.sprawdz();
 }
 
 //------------------------------------------------------------------------------
-function sprSilaHasla(haslo) {
+function ObslugaPolaMsg(poleMsg) {
+    
+    this.poleMsg = poleMsg;
+    this.poleMsg.ObslugaPolaMsg = this; 
+
+    var pola = [];
+
+    this.dodajPole = function (obslugaPola) {
+        pola.push(obslugaPola);
+    }
+
+    this.wyswietl = function () {
+        var komunikaty = '';
+        var kom;
+        for (var p in pola) {
+            kom = pola[p].komunikat;
+
+            if (komunikaty === '')
+                komunikaty = kom;
+            else
+                komunikaty += '<br>' + kom;
+
+        }
+        $(this.poleMsg).html(komunikaty);
+    }
+}
+
+//------------------------------------------------------------------------------
+ObslugaPola.prototype.ukryjBladLogowania = function () {
+    $(this.poleMsg).html('');
+    return '';
+}
+
+//------------------------------------------------------------------------------
+function bladEmail(email) {
+    if (email !== '') {
+        var at = email.indexOf("@");
+        var kropka = email.lastIndexOf(".");
+        if (at < 1 || kropka < at + 2 || kropka + 2 >= email.length)
+            return slownik['blad_email'];
+    }
+    return '';
+}
+
+//------------------------------------------------------------------------------
+function silaHasla(haslo) {
+
+    var slabeHaslo = '';
     var znakiSpec = '~!@#$%^&*=+|?,.';
-    var komunikat = '';
 
     if (haslo != '') {
         if (haslo.search(/[~!@#$%^&*=+|?,.]/) === -1)
-            komunikat = twKomunikat(komunikat, slownik['brak_znakow_spec'] + znakiSpec);
+            slabeHaslo = tworzKomunikat(slabeHaslo, slownik['brak_znakow_spec'] + znakiSpec);
         if (haslo.search(/[0-9]/) === -1)
-            komunikat = twKomunikat(komunikat, slownik['brak_cyfr']);
+            slabeHaslo = tworzKomunikat(slabeHaslo, slownik['brak_cyfr']);
         if (haslo.search(/[a-zA-Z]/) === -1)
-            komunikat = twKomunikat(komunikat, slownik['brak_liter']);
+            slabeHaslo = tworzKomunikat(slabeHaslo, slownik['brak_liter']);
         if (haslo.length < 6)
-            komunikat = twKomunikat(komunikat, slownik['malo_znakow']);
+            slabeHaslo = tworzKomunikat(slabeHaslo, slownik['malo_znakow']);
     }
 
-    return komunikat;
+    return slabeHaslo;
 }
 
 //------------------------------------------------------------------------------
-function twKomunikat(komunikat, tekst) {
-    if (komunikat == '')
-        komunikat = tekst;
+function powtHaslo(hasloPowt) {
+    if (hasloPowt !== '' && hasloPowt !== $('#haslo').val())
+        return slownik['blad_powt_hasla'];
     else
-        komunikat = komunikat + '<br>' + tekst;
+        return '';
+}
 
-    return komunikat;
+//------------------------------------------------------------------------------
+function tworzKomunikat(komunikat, tekst) {
+    if (komunikat === '')
+        return tekst;
+    else
+        return komunikat + '<br>' + tekst;
 }

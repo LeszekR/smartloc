@@ -13,8 +13,8 @@
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <link rel="stylesheet" type="text/css" href="./css/0100_logowanie.css">
-        <script src="../js/0050_form_pola.js"></script>
         <script src="../js/0427_okno_logowanie.js"></script>
+        <script src="../js/0050_form_pola.js"></script>
 
     </head>
 

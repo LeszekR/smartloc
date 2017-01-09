@@ -78,6 +78,8 @@
         <script src="../js/0427_okno_logowanie.js"></script>
         <script src="../js/0428_okno_dodaj_uzytk.js"></script>
 
+        <script src="../js/0050_form_pola.js"></script>
+
         <script src="../js/6001_html_sam.js"></script>
         <script src="../js/6002_html_wiad.js"></script>
 

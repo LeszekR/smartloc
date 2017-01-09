@@ -10,7 +10,6 @@ function smartloc_init() {
     dajSlownik();
     tworzListeSamoch();
     dodajAkcje("init");
-    ustawDodajuzytk();
 }
 
 //==============================================================================

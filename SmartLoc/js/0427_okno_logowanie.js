@@ -8,12 +8,14 @@ function logowanieInit() {
         $("#" + p[0]).click(p[1]);
     });
 
-    new ObslugaPola($('#log_login')[0], $('#blad_hasla')[0], true);
-    new ObslugaPola($('#log_haslo')[0], $('#blad_hasla')[0], true);
+    new PoleLogowania('log_login', 'blad_hasla');
+    new PoleLogowania('log_haslo', 'blad_hasla');
 
     $('#form_zapomnialem').hide();
     $('#prz_nowy_uzytk_zapisz').hide();
     $('#prz_nowy_uzytk_anuluj').hide();
+    
+    slownik = JSON.parse($('#blad_log_tekst').html());
 }
 
 //------------------------------------------------------------------------------
@@ -55,13 +57,13 @@ function pobierzStrone(strona) {
 }
 
 //------------------------------------------------------------------------------
-function bladLogowania(jqXHR) {
-    if (jqXHR.status === 401)
-//        tx = slownik['blad_logowania'];
-        tx = jqXHR.statusText;
-    else
-        tx = jqXHR.statusText;
-    $('#blad_hasla').html(tx);
+//function bladLogowania(jqXHR) {
+//    if (jqXHR.status === 401)
+//        tx = jqXHR.statusText;
+//    else
+//        tx = jqXHR.statusText;
+function bladLogowania() {
+    $('#blad_hasla').html(slownik["blad_logowania"]);
 }
 
 //------------------------------------------------------------------------------

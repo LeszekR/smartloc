@@ -12,9 +12,9 @@ function wyslijWiadKierowcy($samochod_wiadomosc, $tresc='') {
     if ($tresc === '')
         $tresc = sqlSelect("smartloc.wiadomosc", "tresc", "id=$wiadomosc_id");
     
+    BazaPg::Commit();
     
     // UZUPEŁNIĆ: wysłać tę wiadomość do kierowcy sms lub przez sieć
     // ...
 
-    BazaPg::Commit();
 }

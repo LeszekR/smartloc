@@ -14,7 +14,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
     }
     else {
         require '0003_daj_slownik.php';
-        header("HTTP/1.1 401 " . dajSlownik(false)['blad_logowania']);
+        header("HTTP/1.1 401 Unauthorised");
     }
 }
 
