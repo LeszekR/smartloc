@@ -1,13 +1,19 @@
 <?php
 
-$okres_blokady_zadania_brakow_sms = 10 * 60;
+require '0021_wyslij_wiad_kier.php';
 
-// uwaga - znaki zakazane w treści wiadomości: ^  *
-// są potrzebne do dzielenia treści wiadomości na elementy
+// UWAGA - znaki zakazane w treści wiadomości: ^  *   
+// te znaki są potrzebne do dzielenia treści wiadomości na elementy
+// znak ^ oddziela kolejne elementy serii (kolejne pozycje, kolejne wiadomości itd)
+// znak * oddziela składniki jednego elementu (np. czas, x, y, treść wiadomości)
+// 
 //------------------------------------------------------------------------------
 if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     $w = htmlspecialchars($_POST['w']);
+
+    $wiadomosci = deKompresja($w);
+
 
     $wiadomosci = explode("^", $w);
 
@@ -46,46 +52,4 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     }
 
     wyslijZalegleWiad($telefon);
-}
-
-//------------------------------------------------------------------------------
-// wysłanie zaległych wiadomości
-function wyslijZalegleWiad($telefon) {
-
-    // sprawdzenie czy już upłynął wymagany czas od ostatniego wysłania zaległych wiadomości
-    $czas_brakow_sms = sglSelect("smartloc.kierowca_monitorowany", "czas_brakow_sms", "telefon = $1", array($telefon));
-
-    if (time() > $czas_brakow_sms + $okres_blokady_zadania_brakow_sms) {
-
-    
-        BazaPg::Begin();
-
-        // pobranie zaległych wiadomości
-        $samochod_id = sqlSelect("public.sl_kierowca", "samochod_id", "telefon = $1", array($telefon));
-
-        $sql = "SELECT w.id, nadawca, tresc, c AS czas_nad
-                    FROM 
-                        (SELECT id, samochod_id, nadawca, n_poz, tresc
-                        FROM smartloc.wiadomosc
-                            WHERE 
-                            samochod_id = $samochod_id
-                            AND do_kierowcy = 1
-                            AND o_poz IS NULL AND c_poz IS NULL) w
-
-                    LEFT JOIN smartloc.pozycja
-                    ON pozycja.id = w.n_poz";
-
-        $wiadomosci = BazaPg::sqlZapytanie('', $sql);
-
-        BazaPg::Commit();
-
-
-        // ==> KOMPRESJA
-        require '0000_kompresja.php';
-        $wiadomosci = kompresja($wiadomosci);
-
-
-        // wysłanie 
-        echo $wiadomosci;
-    }
 }

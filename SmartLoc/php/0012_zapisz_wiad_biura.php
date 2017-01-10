@@ -61,8 +61,8 @@ function zapiszWiadBiura($sam_nr_rej, $tresc) {
     if ($i > 0) {
         require '0021_wyslij_wiad_kier.php';
 
-        foreach ($sw as $samochod_wiadomosc) {
-            wyslijWiadKierowcy($samochod_wiadomosc, $tresc);
+        foreach ($sw as $w) {
+            wyslijDoSamochodu((int)$w[0], (int)$w[1], $nadawca, $tresc);
         }
     }
 }
