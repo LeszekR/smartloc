@@ -15,12 +15,19 @@ function dajWiadomosci($zlecenie) {
     BazaPg::Begin();
 
     // czasy początku i końca zlecenia
-    $czas_zlecenia = sqlSelect("smartloc.zlecenie_monitorowane", "start,koniec", "nr_zlec_naszego = $zlecenie");
+    $czas_zlecenia = sqlSelect( "smartloc.zlecenie_monitorowane", 
+                                "start,koniec", 
+                                "nr_zlec_naszego = $1",
+                                array($zlecenie));
+    
     $start = strtotime($czas_zlecenia["start"]);
     $koniec = strtotime($czas_zlecenia["koniec"]);
 
     // id samochodu
-    $samochod_id = sqlSelect("public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $zlecenie");
+    $samochod_id = sqlSelect("public.sl_zlecenie", 
+                            "samochod_id", 
+                            "nr_zlec_naszego=$1", 
+                             array($zlecenie));
 
     // wiadomości, których pozycje nadania mieszczą się w czasie trwania zlecenia
     $sql = "SELECT 
@@ -36,11 +43,11 @@ function dajWiadomosci($zlecenie) {
 
                 (SELECT * FROM smartloc.wiadomosc 
                 WHERE 
-                    samochod_id = $samochod_id
+                    samochod_id = $1
                     AND 
                     n_poz IN 
                         (SELECT id FROM smartloc.pozycja 
-                        WHERE c >= $start AND c <= $koniec) 
+                        WHERE c >= $2 AND c <= $3) 
                 ) wiadomosc
 
             LEFT JOIN 
@@ -49,7 +56,7 @@ function dajWiadomosci($zlecenie) {
 
             ORDER BY c";
 
-    $wiadomosci = BazaPg::sqlZapytanie($sql, true);
+    $wiadomosci = BazaPg::sqlZapytanie("", $sql, array($samochod_id, $start, $koniec));
 
     BazaPg::Commit();
 

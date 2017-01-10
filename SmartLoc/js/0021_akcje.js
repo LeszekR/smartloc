@@ -83,8 +83,8 @@ function dodajAkcjePrzyciskow() {
 //        ["prz_czy_rozl_skonczony", ],
 //        ["prz_wlacz_apk", ],
 //        ["prz_skontaktuj_sie", ],
-//        ["prz_wiad_ok", testWiadomMobil],
-        ["prz_wiad_ok", wyslijWiadomosc],
+        ["prz_wiad_ok", testWiadomMobil],
+//        ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
 
         // okno nowy użytkownik

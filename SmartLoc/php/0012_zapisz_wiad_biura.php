@@ -31,7 +31,7 @@ function zapiszWiadBiura($sam_nr_rej, $tresc) {
     foreach ($sam as $samochod) {
 
         BazaPg::Begin();
-        $samochod_id = sqlSelect("public.sl_samochod", "samochod_id", "sam_nr_rej = '$samochod'");
+        $samochod_id = sqlSelect("public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array($samochod));
 
         if ($samochod_id === null) {
             echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $samochod";
@@ -41,9 +41,10 @@ function zapiszWiadBiura($sam_nr_rej, $tresc) {
             $sw[$i][0] = $samochod_id;
             
             $kolumny = "samochod_id, c";
+            $parametry = "$1, $2";
             $wartosci = "$samochod_id, $czas";
-            $n_poz = sqlIndeksInsert("pozycja", $kolumny, $wartosci);
-
+            $n_poz = sqlIndeksInsert("zapiszPozycjeBiura", "pozycja", $kolumny, $parametry, $wartosci);
+        
             $kolumny = "samochod_id, do_kierowcy, nadawca, n_poz, tresc";
             $wartosci = "$samochod_id, 1, '$nadawca', $n_poz, '$tresc'";
             $wiadomosc_id = sqlIndeksInsert("wiadomosc", $kolumny, $wartosci);

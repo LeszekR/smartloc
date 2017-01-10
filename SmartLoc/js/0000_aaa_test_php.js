@@ -8,29 +8,30 @@ function testWiadomMobil(tx) {
     var tx = $("#wiad_tekst").val();
     
     tx = tx.replace(" ", "");
-    tx = tx.replace(/(\n)+/g, ",");
-    tx = tx.split(",");
-    var wiadomosc = {};
-    var el;
-    for (var i = 0; i < tx.length; i++) {
-        el = tx[i].split(":");
-        wiadomosc[el[0]] = el[1];
-    }
+//    tx = tx.replace(/(\n)+/g, ",");
+//    tx = tx.split(",");
+//    var wiadomosc = {};
+//    var el;
+//    for (var i = 0; i < tx.length; i++) {
+//        el = tx[i].split(":");
+//        wiadomosc[el[0]] = el[1];
+//    }
 
     
-    $.post("../php/0011_zapisz_pozycje.php",
+    $.post("../php/0013_zapisz_wiad_telef.php",
         {
-            t:Number(wiadomosc["t"]),
-            c:Number(wiadomosc["c"]),
-            x:Number(wiadomosc["x"]),
-            y:Number(wiadomosc["y"]),
-            w:wiadomosc["w"],
-            i:Number(wiadomosc["i"]),
-            z:wiadomosc["z"],
-            p:wiadomosc["p"],
-            n:Number(wiadomosc["n"]),
-            s:wiadomosc["s"],
-            k:wiadomosc["k"]
+            w:tx
+//            t:Number(wiadomosc["t"]),
+//            c:Number(wiadomosc["c"]),
+//            x:Number(wiadomosc["x"]),
+//            y:Number(wiadomosc["y"]),
+//            w:wiadomosc["w"],
+//            i:Number(wiadomosc["i"]),
+//            z:wiadomosc["z"],
+//            p:wiadomosc["p"],
+//            n:Number(wiadomosc["n"]),
+//            s:wiadomosc["s"],
+//            k:wiadomosc["k"]
         },
         wynikZapytBazy);
 }

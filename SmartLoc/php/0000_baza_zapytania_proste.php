@@ -2,7 +2,6 @@
 
 require '0000_baza_danych.php';
 
-
 //------------------------------------------------------------------------------
 // UWAGI:
 // 
@@ -37,34 +36,30 @@ require '0000_baza_danych.php';
 // 1. jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
 // 2. jeżeli zapytano o jeden lub więcej rekordów - zwraca tablicę asocjacyjną
 //
-function sqlSelect($tablica, $kolumny='', $warunki='') {
-    if ($kolumny === '') $kolumny = '*';
-    if ($warunki != '') $warunki = 'WHERE ' . $warunki;
+function sqlSelect($tablica, $kolumny = '', $warunki = '', $wartosci = []) {
+    if ($kolumny === '')
+        $kolumny = '*';
+    if ($warunki != '')
+        $warunki = 'WHERE ' . $warunki;
     $sql = "SELECT $kolumny FROM $tablica $warunki;";
-    return BazaPg::sqlZapytanie($sql, true);
+    return BazaPg::sqlZapytanie('', $sql, $wartosci);
 }
 
 //------------------------------------------------------------------------------
 // np.: 
 // sqlInsert('smartloc', 'uzytkownik', "email, haslo, grupa", "'jasio@wp.pl', 0000, 'spedytor'");
 //
-function sqlInsert($tablica, $kolumny, $wartosci) {
-    $sql = "INSERT INTO $tablica ($kolumny) VALUES ($wartosci);";
-    BazaPg::sqlZapytanie($sql, false);
+function sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci) {
+    $sql = "INSERT INTO $tablica ($kolumny) VALUES ($parametry);";
+    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosci);
 }
 
 //------------------------------------------------------------------------------
-function sqlIndeksInsert($tablica, $kolumny, $wartosci) {
-    
+function sqlIndeksInsert($nazwaZapyt='', $tablica, $kolumny, $parametry, $wartosci) {
     BazaPg::Begin();
-
-    $sql = "INSERT INTO $tablica ($kolumny) VALUES ($wartosci);";
-    BazaPg::sqlZapytanie($sql, false);
-    
-    $i = BazaPg::sqlZapytanie("SELECT MAX(id) AS id FROM smartloc.$tablica;", true);
-    
+    sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci);
+    $i = sqlSelect("$tablica", "MAX(id) AS id");
     BazaPg::Commit();
-    
     return $i;
 }
 
@@ -72,20 +67,22 @@ function sqlIndeksInsert($tablica, $kolumny, $wartosci) {
 // np.: 
 // sqlUpdate('smartloc', 'uzytkownik', "email='jasio@wp.pl', haslo=0000, grupa='spedytor'");
 //
-function sqlUpdate($tablica, $wartosci, $warunki) {
-    if ($warunki != '') $warunki = 'WHERE ' . $warunki;
-    $sql = "UPDATE $tablica SET $wartosci $warunki;";
-    BazaPg::sqlZapytanie($sql, false);
+function sqlUpdate($nazwaZapyt='', $tablica, $kolumny, $warunki, $kryteriaOrazWartosci) {
+    if ($warunki != '')
+        $warunki = 'WHERE ' . $warunki;
+    $sql = "UPDATE $tablica SET $kolumny $warunki;";
+    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $kryteriaOrazWartosci);
 }
 
 //------------------------------------------------------------------------------
 // np.: 
 // sqlDelete('smartloc', 'grupa', "id > 12 AND nazwa='Strażnicy Twierdzy'");
 //
-function sqlDelete($tablica, $warunki) {
-    if ($warunki != '') $warunki = 'WHERE ' . $warunki;
+function sqlDelete($nazwaZapyt='', $tablica, $warunki, $kryteria) {
+    if ($warunki != '')
+        $warunki = 'WHERE ' . $warunki;
     $sql = "DELETE FROM $tablica $warunki;";
-    BazaPg::sqlZapytanie($sql, false);
+    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $kryteria);
 }
 
 //------------------------------------------------------------------------------

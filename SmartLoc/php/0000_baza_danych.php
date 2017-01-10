@@ -2,6 +2,7 @@
 
 $transakcja = true;
 
+//$prep_stat = [];
 //------------------------------------------------------------------------------
 function zapiszBlad($info) {
     $log_bledow = "../log/bledy_bazy_danych.txt";
@@ -19,15 +20,50 @@ class BazaPg {
     //......................................................
     private static function polaczBaze() {
 
-        $host = htmlspecialchars($_SERVER['SERVER_ADDR']);
-        $baza = 'rm_robocza';
-        $uzytk = 'pg';
-        $haslo = 'alpp';
+//        global $prep_stat;
+        if (!isset(self::$db)) {
 
-        self::$db = @pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
+            $host = htmlspecialchars($_SERVER['SERVER_ADDR']);
+            $baza = 'rm_robocza';
+            $uzytk = 'pg';
+            $haslo = 'alpp';
 
-        if (self::$db === FALSE) {
-            throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:"));
+//        $prep_stat = [];
+            self::$db = @pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
+
+            if (self::$db === FALSE) {
+                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:"));
+            }
+        }
+    }
+
+    //......................................................
+    public static function prepareStatment($nazwaZapyt, $sql) {
+
+        // sprawdzenie czy w bazie jest już ten prepared statement
+        if ($nazwaZapyt !== '') {
+            $result = @pg_query(self::$db, "SELECT * FROM pg_prepared_statements");
+            $pp = array();
+            while (($d = pg_fetch_assoc($result)) !== FALSE) {
+                $pp[] = $d;
+            }
+            foreach ($pp as $p) {
+                if ($p['name'] === $nazwaZapyt) {
+
+                    // w bazie jest już taki prepared statement
+                    return true;
+                }
+            }
+        }
+
+        // tworzymy nowy prepared statement
+        try {
+            return pg_prepare(self::$db, $nazwaZapyt, $sql);
+        }
+        catch (PostgresException $e) {
+            self::sqlZapyt(null, 'ROLLBACK;');
+            echo $e;
+            exit(1);
         }
     }
 
@@ -35,25 +71,25 @@ class BazaPg {
     public static function Begin() {
         global $transakcja;
         $transakcja = false;
-        self::sqlZapyt('BEGIN;', false);
+        self::sqlZapyt(null, 'BEGIN;');
     }
 
     //......................................................
     public static function Commit() {
         global $transakcja;
         $transakcja = true;
-        self::sqlZapyt('COMMIT;', false);
+        self::sqlZapyt(null, 'COMMIT;');
     }
 
     //......................................................
     public static function Rollback() {
         global $transakcja;
         $transakcja = true;
-        self::sqlZapyt('ROLLBACK;', false);
+        self::sqlZapyt(null, 'ROLLBACK;');
     }
 
     //......................................................
-    public static function sqlZapytanie($sql, $select) {
+    public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null) {
         global $transakcja;
         $maxCzasProbowania = 2;
         $czasStart = microtime(true);
@@ -62,46 +98,78 @@ class BazaPg {
         do {
             try {
                 if ($transakcja) {
-                    self::sqlZapyt('BEGIN;', false);
+                    self::sqlZapyt(null, 'BEGIN;');
                 }
-                $wynik = self::sqlZapyt($sql, $select);
+                $wynik = self::sqlZapyt($nazwaZapyt, $sql, $wartosci);
                 if ($transakcja) {
-                    self::sqlZapyt('COMMIT;', false);
+                    self::sqlZapyt(null, 'COMMIT;');
                 }
-            } catch (DependencyException $e) {
-                self::sqlZapyt("ROLLBACK;", false);
+            }
+            catch (DependencyException $e) {
+                self::sqlZapyt(null, 'ROLLBACK;');
                 echo $e;
-            } catch (PostgresException $e) {
-                self::sqlZapyt("ROLLBACK;", false);
+            }
+            catch (PostgresException $e) {
+                self::sqlZapyt(null, 'ROLLBACK;');
                 echo $e;
                 exit(1);
             }
-        } while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
+        }
+        while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
 
-        if ($select)
+        if (substr($sql, 0, 6) === 'SELECT')
             return $wynik;
     }
 
     //......................................................
-    private static function sqlZapyt($sql, $select) {
-        if (!isset(self::$db)) {
-            self::polaczBaze();
+    private static function sqlZapyt($nazwaZapyt, $sql, $wartosci=null) {
+        static $prep_stat = [];
+
+        self::polaczBaze();
+
+        $result;
+        if ($nazwaZapyt === null) {
+
+            // zapytanie bez parametrów od użytkownika - proste
+            $result = @pg_query(self::$db, $sql);
+        }
+        else {
+
+            $nowy_prep_stat;
+
+            // jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
+            if (!in_array($nazwaZapyt, $prep_stat)) {
+                $nowy_prep_stat = self::prepareStatment($nazwaZapyt, $sql);
+            }
+
+//            if ($nowy_prep_stat !== false) {
+
+                // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
+                if ($nazwaZapyt !== '') {
+                    array_push($prep_stat, $nazwaZapyt);
+                }
+                // wykonanie zapytania z parametrami od użytkownika
+                $result = pg_execute(self::$db, $nazwaZapyt, $wartosci);
+//            }
         }
 
-        $result = @pg_query(self::$db, $sql);
 
+        // obsługa błędu
         if ($result === FALSE) {
             $error = pg_last_error(self::$db);
             $rs = pg_get_result(self::$db);
 
             if (stripos($error, "deadlock detected") !== false) {
                 throw (new DependencyException());
-            } else {
+            }
+            else {
                 throw(new PostgresException($rs, $error, $sql));
             }
         }
 
-        if ($select) {
+
+        // jeżeli to SELECT - zwrot wartości
+        if (substr($sql, 0, 6) === 'SELECT') {
 
             $wynik = array();
             while (($d = pg_fetch_assoc($result)) !== FALSE) {
@@ -118,7 +186,7 @@ class BazaPg {
 
                 if (sizeof($wynik[0]) === 1) {
                     return $wynik[0][key($wynik[0])];
-                } 
+                }
 
                 // jeżeli zapytano o jeden rekord - zwraca tablicę asocjacyjną jednowymiarową
                 else {
@@ -136,6 +204,7 @@ class BazaPg {
 }
 
 //------------------------------------------------------------------------------
+
 class PostgresException extends Exception {
 
     function __construct($rs, $error, $msg) {
@@ -163,9 +232,9 @@ class PostgresException extends Exception {
 
     //......................................................
     public function __toString() {
-        
+
         zapiszBlad($this->message);
-        
+
         $tx = $this->message . "<br>";
         $tx .= '================================================================'
                 . '============================================================' . "<br>";

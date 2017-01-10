@@ -15,7 +15,7 @@ $sql = "SELECT DISTINCT id, nazwa
         ORDER BY nazwa;
         ";
         
-$dane = BazaPg::sqlZapytanie($sql, true);
+$dane = BazaPg::sqlZapytanie(null, $sql);
 $dane = json_encode($dane);
 $dane = '{"kontrahenci":' . $dane . '}';
 echo $dane;
