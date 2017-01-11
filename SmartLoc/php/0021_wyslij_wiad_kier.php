@@ -1,6 +1,7 @@
 <?php
 
 require '0000_kompresja.php';
+
 $okres_blokady_zadania_brakow_sms = 60 * 1000 * 10;
 
 //------------------------------------------------------------------------------
@@ -27,7 +28,7 @@ function wyslijDoSamochodu($samochod_id, $wiadomosc_id, $nadawca='', $tresc = ''
 
     BazaPg::Commit();
     
-    wyslijDoTelefonu();
+//    wyslijDoTelefonu();
 }
 
 //------------------------------------------------------------------------------

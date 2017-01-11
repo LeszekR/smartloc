@@ -4,33 +4,39 @@ require '0000_baza_danych.php';
 
 //------------------------------------------------------------------------------
 // UWAGI:
-// 
+//
+// nazwaZapytania - możliwości
+// - jeżeli nazwa = null lub nazwa = ''  - zostanie utworzony nowy prepared statement
+// - jeżeli nazwa zostanie podana to 
+//    * jeśli to pierwsze takie zapytanie w tej sesji - zostanie utworzony nowy prepared statement
+//    * jeśli to kolejne takie zapytanie w tej sesji - zostanie wykorzystany gotowy prepared statement
+//   
 // tablica - podawać zawsze razem z nazwą schemy - np.: 'smartloc.uzytkownik'
 // 
 // kolumny - podawać jako jeden string rozdzielony przecinkami 
 //
-// warunki - podawać jako jeden string
-// - [kolumna] [operator] [wartość]
+// warunki - podawać jako jeden string SQL:
+// - [kolumna] [operator] [kolejny parametr, np: $2] [spójnik sql] ... itd
 // - w podwójnym cudzysłowie 
-// - każda wartość tekstowa w pojedynczym cudzysłowie / liczbowa bez cudzysłowu
+// - każdy parametr tekstowy w pojedynczym cudzysłowie / liczbowy bez cudzysłowu
 //
-// wartosci - podawać jako jeden string :
-// - dla INSERT : string rozdzielony przecinkami
-// - dla UPDATE : [kolumna] = [wartość]
-// - cały w podwójnym cudzysłowie 
-// - wartości oddzielone przecinkami
+// parametry - podawać jako jeden string SQL:
+// - kolejne parametry oddzielone przecinkami
+// - każdy parametr z kolejnym numerem, np: $1, $2, $3 ... itd 
+// - w podwójnym cudzysłowie 
+// - każdy parametr tekstowy w pojedynczym cudzysłowie / liczbowy bez cudzysłowu
+//
+// kryteria | wartosci | kryteriaOrazWartosci - podawać jako array():
 // - każda wartość tekstowa w pojedynczym cudzysłowie / liczbowa bez cudzysłowu
-
-/* Domyślnie każde zapytanie wykonywane jest jako transakcja.
- * 
- * Gdy kilka zapytań ma ma być zostać wykonanych w ramach większej transakcji należy: 
+// - wspólna numeracja: najpierw po kolei kryteria, potem dalej wartości
+//
+/* Gdy kilka zapytań ma ma być zostać wykonanych w ramach większej transakcji należy: 
  * - najpierw wykonać BazaPostgres::sqlBegin()
  * - teraz wykonać wszytkie potrzebne składniki transakcji
  * - zakończyc przez  BazaPostgres::sqlCommit() 
  */
 
 //------------------------------------------------------------------------------
-// np.: sqlSelect('smartloc', 'uzytkownik', 'email, haslo, grupa', "id>15 AND NOT imie='Jasio'");
 // zwraca 2 możliwe wartości:
 // 
 // 1. jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
@@ -46,28 +52,31 @@ function sqlSelect($tablica, $kolumny = '', $warunki = '', $wartosci = []) {
 }
 
 //------------------------------------------------------------------------------
-// np.: 
-// sqlInsert('smartloc', 'uzytkownik', "email, haslo, grupa", "'jasio@wp.pl', 0000, 'spedytor'");
-//
 function sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci) {
     $sql = "INSERT INTO $tablica ($kolumny) VALUES ($parametry);";
-    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosci);
+    return BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosci);
 }
 
 //------------------------------------------------------------------------------
-function sqlIndeksInsert($nazwaZapyt='', $tablica, $kolumny, $parametry, $wartosci) {
+function sqlIndeksInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci) {
+
     BazaPg::Begin();
-    sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci);
-    $i = sqlSelect("$tablica", "MAX(id) AS id");
+    $ok = sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci);
+    if ($ok) {
+        $i = sqlSelect("$tablica", "MAX(id) AS id");
+    }
     BazaPg::Commit();
-    return $i;
+
+    if ($ok) {
+        return $i;
+    }
+    else {
+        return false;
+    }
 }
 
 //------------------------------------------------------------------------------
-// np.: 
-// sqlUpdate('smartloc', 'uzytkownik', "email='jasio@wp.pl', haslo=0000, grupa='spedytor'");
-//
-function sqlUpdate($nazwaZapyt='', $tablica, $kolumny, $warunki, $kryteriaOrazWartosci) {
+function sqlUpdate($nazwaZapyt, $tablica, $kolumny, $warunki, $kryteriaOrazWartosci) {
     if ($warunki != '')
         $warunki = 'WHERE ' . $warunki;
     $sql = "UPDATE $tablica SET $kolumny $warunki;";
@@ -75,10 +84,7 @@ function sqlUpdate($nazwaZapyt='', $tablica, $kolumny, $warunki, $kryteriaOrazWa
 }
 
 //------------------------------------------------------------------------------
-// np.: 
-// sqlDelete('smartloc', 'grupa', "id > 12 AND nazwa='Strażnicy Twierdzy'");
-//
-function sqlDelete($nazwaZapyt='', $tablica, $warunki, $kryteria) {
+function sqlDelete($nazwaZapyt, $tablica, $warunki, $kryteria) {
     if ($warunki != '')
         $warunki = 'WHERE ' . $warunki;
     $sql = "DELETE FROM $tablica $warunki;";

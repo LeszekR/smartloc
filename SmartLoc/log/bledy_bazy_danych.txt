@@ -304,3 +304,50 @@ LINE 18:                         WHERE c >= $2 AND c <= $3)
 2017-Jan-Tue 04:32:46Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "51.356288"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
 2017-Jan-Tue 04:33:54Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "19.601964"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
 2017-Jan-Tue 04:34:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "19.601964"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Wed 09:06:38Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:08:43Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:08:50Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:10:09Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:15:02Postgres:<br>BŁĄD:  błąd składni w lub blisko "WHERE"
+LINE 1: SELECT smartloc.uzytkownik FROM  WHERE haslo;
+                                         ^<br><br>Zapytanie SQL:<br>SELECT smartloc.uzytkownik FROM  WHERE haslo;<br><br> - 0
+2017-Jan-Wed 09:21:01Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 1 parametrów, zaś przygotowane wyrażenie "" wymaga 0<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login='$1';<br><br> - 0
+2017-Jan-Wed 09:23:28Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 1 parametrów, zaś przygotowane wyrażenie "" wymaga 0<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login='$1';<br><br> - 0
+2017-Jan-Wed 09:27:53Postgres:<br>BŁĄD:  przygotowane wyrażenie "czasWiadBiura" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO pozycja (samochod_id, c) VALUES ($1, $2);<br><br> - 0
+2017-Jan-Wed 09:37:20Postgres:<br>BŁĄD:  przygotowane wyrażenie "czasWiadBiura" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO pozycja (samochod_id, c) VALUES ($1, $2);<br><br> - 0
+2017-Jan-Wed 09:38:36Postgres:<br>BŁĄD:  przygotowane wyrażenie "wiadomoscBiura" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc) VALUES ($1, $2, '$3', $4, '$5');<br><br> - 0
+2017-Jan-Wed 10:15:49Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 7:                         AND do_kierowcy = 1
+                                ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                    (SELECT id, samochod_id, nadawca, n_poz, tresc
+                    FROM smartloc.wiadomosc
+                    WHERE 
+                        samochod_id = 
+                        AND do_kierowcy = 1
+                        AND o_poz IS NULL AND c_poz IS NULL) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Jan-Wed 10:18:17Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 7:                         AND do_kierowcy = 1
+                                ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                    (SELECT id, samochod_id, nadawca, n_poz, tresc
+                    FROM smartloc.wiadomosc
+                    WHERE 
+                        samochod_id = 
+                        AND do_kierowcy = 1
+                        AND o_poz IS NULL AND c_poz IS NULL) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Jan-Wed 09:05:02Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('$1', '$2', $3, '$4', '$5', '$6', $7);<br><br> - 0

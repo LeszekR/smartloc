@@ -46,18 +46,18 @@ function dodajAkcjePrzyciskow() {
         ["prz_ustawienia", pokazMenu],
 
         // menu
-//        ["prz_zmien_haslo", ],
-//        ["prz_ust_kontr_aut", ],
-//        ["prz_alarmy", ],
+        ["prz_zmien_haslo", ],
+        ["prz_ust_kontr_aut", ],
+        ["prz_alarmy", ],
         ["prz_dodaj_uzytk", pokazDodajUzytkownika],
         ["prz_kolory", pokazKolory],
 
         // ekran samochody
         ["prz_sam_zaznacz", zaznaczChkb],
-//        ["prz_sam_pozycja", ],
+        ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
         ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_sam_odswiez", tworzListeSamoch], // TODO: tymczasowa zmiana
+        ["prz_sam_odswiez", tworzListeSamoch],
 
         // ekran trasa
         ["prz_wiad_akcje", ],
@@ -72,23 +72,23 @@ function dodajAkcjePrzyciskow() {
         ["prz_kolory_anuluj", anulujKolory],
 
         // okno akcje samochodu
-//        ["prz_zadzwon_kierowca", ],
-//        ["prz_zadzwon_przewoznik", ],
-//        ["prz_monitoruj_start", ],
-//        ["prz_monitoruj_stop", ],
-//        ["prz_sms_aktywacja", ],
+        ["prz_zadzwon_kierowca", ],
+        ["prz_zadzwon_przewoznik", ],
+        ["prz_monitoruj_start", ],
+        ["prz_monitoruj_stop", ],
+        ["prz_sms_aktywacja", testWiadomMobil],
 
         // okno wiadomość
-//        ["prz_czy_zal_skonczony", ],
-//        ["prz_czy_rozl_skonczony", ],
-//        ["prz_wlacz_apk", ],
-//        ["prz_skontaktuj_sie", ],
-        ["prz_wiad_ok", testWiadomMobil],
-//        ["prz_wiad_ok", wyslijWiadomosc],
+        ["prz_czy_zal_skonczony", ],
+        ["prz_czy_rozl_skonczony", ],
+        ["prz_wlacz_apk", ],
+        ["prz_skontaktuj_sie", ],
+//        ["prz_wiad_ok", testWiadomMobil],
+        ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
 
         // okno nowy użytkownik
-        // pozostałe przycisku tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
+        // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
         ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
 

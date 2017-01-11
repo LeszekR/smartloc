@@ -97,13 +97,13 @@ class BazaPg {
 
         do {
             try {
-                if ($transakcja) {
-                    self::sqlZapyt(null, 'BEGIN;');
-                }
+//                if ($transakcja) {
+//                    self::sqlZapyt(null, 'BEGIN;');
+//                }
                 $wynik = self::sqlZapyt($nazwaZapyt, $sql, $wartosci);
-                if ($transakcja) {
-                    self::sqlZapyt(null, 'COMMIT;');
-                }
+//                if ($transakcja) {
+//                    self::sqlZapyt(null, 'COMMIT;');
+//                }
             }
             catch (DependencyException $e) {
                 self::sqlZapyt(null, 'ROLLBACK;');
@@ -117,12 +117,16 @@ class BazaPg {
         }
         while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
 
-        if (substr($sql, 0, 6) === 'SELECT')
+        if (substr($sql, 0, 6) === 'SELECT') {
             return $wynik;
+        }
+        else {
+            return true;
+        }
     }
 
     //......................................................
-    private static function sqlZapyt($nazwaZapyt, $sql, $wartosci=null) {
+    private static function sqlZapyt($nazwaZapyt, $sql, $wartosci = null) {
         static $prep_stat = [];
 
         self::polaczBaze();
@@ -143,13 +147,12 @@ class BazaPg {
             }
 
 //            if ($nowy_prep_stat !== false) {
-
-                // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
-                if ($nazwaZapyt !== '') {
-                    array_push($prep_stat, $nazwaZapyt);
-                }
-                // wykonanie zapytania z parametrami od użytkownika
-                $result = pg_execute(self::$db, $nazwaZapyt, $wartosci);
+            // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
+            if ($nazwaZapyt !== '') {
+                array_push($prep_stat, $nazwaZapyt);
+            }
+            // wykonanie zapytania z parametrami od użytkownika
+            $result = pg_execute(self::$db, $nazwaZapyt, $wartosci);
 //            }
         }
 

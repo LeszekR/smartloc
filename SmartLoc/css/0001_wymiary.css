@@ -140,6 +140,9 @@ h3 {
 #wiad_sam_nr_rej, #wiad_nr_zlec_naszego {
     text-align: left;
 }
+.wiadom_info h5 {
+    padding-right: 0.3rem;
+}
 
 #wiadom_zlec_nasze  {width: 14%;}
 #wiadom_klient      {width: 16%;}

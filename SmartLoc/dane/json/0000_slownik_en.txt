@@ -174,8 +174,10 @@ uzytkownik_istnieje::Such user has already been added.
 nowe_haslo::new password
 haslo_slabe::Password too short. Min.: 6 characters.
 hasla_niezgodne::Repeated password is different.
-dodaj_uzytk_puste_pola::Fill all obligatory fields.
+puste_pola::Fill all obligatory fields.
 błąd_email::
+zapis_uzytk_ok::New user has been added: 
+zapis_uzytk_blad::Failed adding of new user: 
 kontrola_aut::Cyclical locating of all
 godz_odpyt_1_raz_codziennie::
 potw_odb_min_czerwony::how many minutes to wait for message reception confirmation before changing the color to red
@@ -183,3 +185,4 @@ min::min
 ost_odp_min_zolty::how long after last known position set this field colour yellow
 godz::hour
 ost_odp_min_czerwony::how long after last known position set this field colour red
+

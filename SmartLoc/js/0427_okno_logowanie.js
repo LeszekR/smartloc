@@ -14,8 +14,12 @@ function logowanieInit() {
     $('#form_zapomnialem').hide();
     $('#prz_nowy_uzytk_zapisz').hide();
     $('#prz_nowy_uzytk_anuluj').hide();
-    
+
+    var sl = $('#blad_log_tekst').html();
     slownik = JSON.parse($('#blad_log_tekst').html());
+
+    dodajEnter('form_logowanie', 'prz_login');
+    $('#log_login').focus();
 }
 
 //------------------------------------------------------------------------------
@@ -62,23 +66,37 @@ function pobierzStrone(strona) {
 //        tx = jqXHR.statusText;
 //    else
 //        tx = jqXHR.statusText;
+
 function bladLogowania() {
     $('#blad_hasla').html(slownik["blad_logowania"]);
 }
 
 //------------------------------------------------------------------------------
 function zaloguj() {
-    var login = $('#log_login').val();
-    var haslo = $('#log_haslo').val();
 
+    if (pustePola('form_logowanie', 'blad_hasla')) {
 
-    var ajax = $.ajax({
-        method: 'POST',
-        url: '/php/0010_logowanie.php',
-        data: {log_login: login, log_haslo: haslo
+        var login = $('#log_login').val();
+        var haslo = $('#log_haslo').val();
+
+        var ajax = $.ajax({
+            method: 'POST',
+            url: document.location.origin + '/php/0010_logowanie.php',
+            data: {log_login: login, log_haslo: haslo}
+        });
+
+        ajax.done(pobierzStrone);
+        ajax.fail(bladLogowania);
+    }
+}
+
+//------------------------------------------------------------------------------
+function dodajEnter(formularz, przycisk) {
+    $('#' + formularz).keydown(function (event) {
+        var keyCode = (event.keyCode ? event.keyCode : event.which);
+        if (keyCode == 13) {
+            $('#' + przycisk).trigger('click');
+            return false;
         }
     });
-
-    ajax.done(pobierzStrone);
-    ajax.fail(bladLogowania);
 }

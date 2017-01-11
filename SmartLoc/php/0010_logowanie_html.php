@@ -4,15 +4,17 @@ $slownik = dajSlownik(false);
 ?>
     <!--.................................................................... -->
     <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
-    <input id="log_login" type="text" name="log_login" class="pole_tekst">
+    <input id="log_login" type="text" name="log_login" class="pole_tekst wymagane">
 
     <h2 data-tx="haslo"><?php echo $slownik["haslo"]; ?></h2>
-    <input id="log_haslo" type="password" name="log_haslo" class="pole_tekst">
+    <input id="log_haslo" type="password" name="log_haslo" class="pole_tekst wymagane">
 
     <h3 class="blad_logowania" id="blad_hasla"></h3>
 
     <div id="blad_log_tekst" style="display:none;">
-        <?php echo '{"blad_logowania": "' . $slownik["blad_logowania"] . '"}'; ?>
+        <?php echo '{"blad_logowania":"' . $slownik["blad_logowania"] . '",'  .
+                     '"puste_pola":"' . $slownik["puste_pola"] . '"' .
+                     '}'; ?>
     </div>
  
     <!--.................................................................... -->

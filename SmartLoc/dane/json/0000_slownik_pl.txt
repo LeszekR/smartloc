@@ -174,8 +174,10 @@ uzytkownik_istnieje::Taki użytkownik już jest.
 nowe_haslo::nowe hasło
 haslo_slabe::Hasło jest za krótkie. Minimum: 6 znaków.
 hasla_niezgodne::Powtórzone hasło jest inne
-dodaj_uzytk_puste_pola::Wypełnij wymagane pola.
+puste_pola::Wypełnij wymagane pola.
 błąd_email::błąd email
+zapis_uzytk_ok::Zapisano nowego użytkownika: 
+zapis_uzytk_blad::Nie udało się zapisać nowego użytkownika: 
 kontrola_aut::Kontrola aut
 godz_odpyt_1_raz_codziennie::godzina odpytania jeden raz codziennie
 potw_odb_min_czerwony::po ilu minutach czekania na potwierdzenie odbioru wiadomości, zmienić kolor pola \"odebrano\" na czerwony

@@ -12,11 +12,8 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     $w = htmlspecialchars($_POST['w']);
 
-    $wiadomosci = deKompresja($w);
-
-
-    $wiadomosci = explode("^", $w);
-
+    $wiadomosci = rozpakuj($w);
+    
     $telefon = $wiadomosci[0];
 
     $wiadomosci = array_slice($wiadomosci, 1);
@@ -33,7 +30,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
         switch ($typ) {
 
             case "p":
-                zapiszPozycje($telefon, (float) $el[1], (float) $el[2], (int) $el[0]);
+                zapiszPozycje($telefon, (float)$el[1], (float)$el[2], (int)($el[0] . '00'));
                 break;
 
             case "w":

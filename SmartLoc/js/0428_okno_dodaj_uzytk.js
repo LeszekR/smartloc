@@ -36,6 +36,8 @@ function initDodajUzytk() {
     $('#prz_login').hide();
     $('#prz_nowy_uzytk_zapisz').show();
     $('#prz_nowy_uzytk_anuluj').show();
+    
+    $('#grupa').focus();
 }
 
 //------------------------------------------------------------------------------
@@ -50,7 +52,7 @@ function zapiszNowyUzytk() {
             polaWypeln = false;
     });
     if (!polaWypeln)
-        komunikat = slownik['dodaj_uzytk_puste_pola'];
+        komunikat = slownik['puste_pola'];
 
     // odczytanie komunikatu błędu każdego pola
     $("#form_nowy_uzytk .pole_tekst").each(function () {
@@ -64,19 +66,4 @@ function zapiszNowyUzytk() {
         ukryjDodajUzytkownika();
         zapiszUzytk();
     }
-}
-
-//------------------------------------------------------------------------------
-function pustePola() {
-    polaWypeln = true;
-
-    $('#form_nowy_uzytk .pole_tekst').each(function () {
-        czyPuste($(this));
-    });
-
-    var pustePola = '';
-    if (!polaWypeln)
-        pustePola = tworzKomunikat(pustePola, slownik['dodaj_uzytk_puste_pola']);
-
-    return pustePola;
 }

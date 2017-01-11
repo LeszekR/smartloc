@@ -92,9 +92,9 @@ function ObslugaPola(pole, niepuste, funkcZmiana, poleMsg, sprawdzRowniez) {
 
 //------------------------------------------------------------------------------
 function ObslugaPolaMsg(poleMsg) {
-    
+
     this.poleMsg = poleMsg;
-    this.poleMsg.ObslugaPolaMsg = this; 
+    this.poleMsg.ObslugaPolaMsg = this;
 
     var pola = [];
 
@@ -164,9 +164,37 @@ function powtHaslo(hasloPowt) {
 }
 
 //------------------------------------------------------------------------------
+function pustePola(idFormularza, poleKomunikatu) {
+    var komunikat = '';
+
+    $('#' + idFormularza + ' .wymagane').each(function () {
+        if ($(this).val() === undefined || $(this).val() === '') {
+            komunikat = slownik['puste_pola'];
+        }
+    });
+
+    // odczytanie komunikatu błędu każdego pola
+    $('#' + idFormularza + " .pole_tekst").each(function () {
+        komunikat = tworzKomunikat(komunikat, this.Obsluga.komunikat);
+    });
+
+    // okno błędu lub zapisanie użytkownika
+    if (komunikat !== '') {
+        if (poleKomunikatu !== undefined)
+            $('#' + poleKomunikatu).html(komunikat);
+        else
+            dialog(komunikat, 30, 50);
+        return false;
+    }
+    return true;
+}
+
+//------------------------------------------------------------------------------
 function tworzKomunikat(komunikat, tekst) {
-    if (komunikat === '')
+    if (komunikat === '' || komunikat === null)
         return tekst;
+    else if (tekst === '' || tekst === null)
+        return komunikat;
     else
         return komunikat + '<br>' + tekst;
 }
