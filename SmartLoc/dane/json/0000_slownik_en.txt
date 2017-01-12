@@ -185,4 +185,3 @@ min::min
 ost_odp_min_zolty::how long after last known position set this field colour yellow
 godz::hour
 ost_odp_min_czerwony::how long after last known position set this field colour red
-

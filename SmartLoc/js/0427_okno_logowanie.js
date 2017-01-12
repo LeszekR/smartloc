@@ -81,7 +81,7 @@ function zaloguj() {
 
         var ajax = $.ajax({
             method: 'POST',
-            url: '/php/0010_logowanie.php',
+            url: './php/0010_logowanie.php',
             data: {log_login: login, log_haslo: haslo}
         });
 

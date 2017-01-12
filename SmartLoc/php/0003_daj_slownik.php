@@ -7,10 +7,15 @@ function dajJezyk() {
     if (isset($_GET['jezyk']) && !empty($_GET['jezyk']))
         $jezyk = htmlspecialchars($_GET['jezyk']);
 
-    if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE']))
+    if ($jezyk == null && isset($_COOKIE['jezyk'])) {
+        $jezyk = htmlspecialchars($_COOKIE['jezyk']);
+    }
+
+    if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
         $jezyk = explode(',', htmlspecialchars($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
-    $jezyk = explode('-', $jezyk)[0];
-    $jezyk = strtolower($jezyk);
+        $jezyk = explode('-', $jezyk)[0];
+        $jezyk = strtolower($jezyk);
+    }
 
     if ($jezyk == null)
         $jezyk = 'pl';
@@ -38,8 +43,10 @@ function dajSlownik($czyJson) {
 
     if ($czyJson) {
         ob_clean();
+        setcookie('jezyk', $jezyk, -1, "/");
         echo json_encode($slownik);
-    } else {
+    }
+    else {
         return $slownik;
     }
 }

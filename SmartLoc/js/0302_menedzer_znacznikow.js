@@ -1,6 +1,6 @@
 
 function MenedzerZnacznikow(mapa, opcje){
-	if(opcje === undeefined){
+	if(opcje === undefined){
 		opcje = {};
 	}
 	// Przepisanie danych

@@ -53,9 +53,9 @@ function dodajNaglowki(xhttp, arg) {
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
-        ajaxGet(ustawSlownik, '/php/0000_slownik.php', false);
+        ajaxGet(ustawSlownik, './php/0000_slownik.php', false);
     else
-        ajaxGet(ustawSlownik, '/php/0000_slownik.php', true, 'jezyk=' + jezyk);
+        ajaxGet(ustawSlownik, './php/0000_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
     json = sprawdzBlad(json);

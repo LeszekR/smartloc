@@ -20,7 +20,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="/php/0002_kolory.php?kolor=1"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="/php/0002_kolory.php"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
