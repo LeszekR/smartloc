@@ -1,6 +1,6 @@
 <?php
 
-<<<<<<< HEAD
+/*<<<<<<< HEAD
 require '0000_baza_postgres.php';
 sqlTest();
 
@@ -22,7 +22,7 @@ if (strlen($jezyk) > 2)
 
 ob_clean();
 echo file_get_contents('../dane/json/0000_slownik_' . $jezyk . '.json');
-=======
+=======*/
 require  htmlspecialchars($_SERVER['DOCUMENT_ROOT']) . '/php/0003_daj_slownik.php';
 dajSlownik(true);
->>>>>>> 4eb5b7d9c02cf0e79f437e7c01641db851db6607
+//>>>>>>> 4eb5b7d9c02cf0e79f437e7c01641db851db6607
