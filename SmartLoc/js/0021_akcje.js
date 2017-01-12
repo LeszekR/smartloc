@@ -222,28 +222,40 @@ function dajElemPoId(id) {
 // można podać tylko początek szukanego id - funkcja zignoruje numery elementów
 // które są podawane na końcu.
 
-function dajDzieckoPoId(parentElem, id) {
+function dajDzieckoPoId(parentElem, idLista) {
+	if (!Array.isArray(idLista)){
+		idLista = [idLista];
+	}
+
     var chldr = parentElem.children;
-    var n = arguments.length;
+
+	var id = idLista[0];
+	var inneId = idLista.splice(1);
 
     for (var i in chldr)
         if (chldr[i].id == id) {
-            if (n > 2)
-                return dajDzieckoPoId(chldr[i], [...arguments].splice(2, n));
+            if (idLista.length > 1)
+                return dajDzieckoPoId(chldr[i], inneId);
             else
                 return chldr[i];
         }
     return null;
 }
 
-function dajDzieckoPoKlasie(parentElem, kl) {
+function dajDzieckoPoKlasie(parentElem, klLista) {
+	if (!Array.isArray(klLista)){
+		klLista = [klLista];
+	}
+
     var chldr = parentElem.children;
-    var n = arguments.length;
+
+	var kl = klLista[0];
+	var inneKl = klLista.splice(1);
 
     for (var i in chldr)
         if (chldr[i].classList.contains(kl)) {
-            if (n > 2)
-                return dajDzieckoPoKlasie(chldr[i], [...arguments].splice(2, n));
+            if (klLista.length > 1)
+                return dajDzieckoPoKlasie(chldr[i], inneKl);
             else
                 return chldr[i];
         }

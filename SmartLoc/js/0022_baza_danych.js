@@ -5,7 +5,10 @@
 // ewentualne NAGŁOWKI do zapytania http trzeba podać jako dodatkowe argumenty 
 // tej funkcji w postaci "naglowek=tresc" i oddzielić kolejnymi przecinkami
 //
-function ajaxGet(funkcja, url, async, argumenty = '') {
+function ajaxGet(funkcja, url, async, argumenty) {
+	if (typeof(argumenty) == 'undefined' || argumenty === null){
+		argumenty = '';
+	}
 
     if (argumenty != '')
         url += "?" + argumenty;
@@ -23,7 +26,10 @@ function ajaxGet(funkcja, url, async, argumenty = '') {
 }
 
 //------------------------------------------------------------------------------
-function ajaxPost(funkcja, url, async, argumenty = '') {
+function ajaxPost(funkcja, url, async, argumenty) {
+	if (typeof(argumenty) == 'undefined' || argumenty === null){
+		argumenty = '';
+	}
 
     var xhttp = new XMLHttpRequest();
     xhttp.open("POST", url, async);

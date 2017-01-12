@@ -1,6 +1,6 @@
 
 function MenedzerZnacznikow(mapa, opcje){
-	if(opcje === undeefined){
+	if(typeof(opcje) == 'undefined' || opcje === null){
 		opcje = {};
 	}
 	// Przepisanie danych
@@ -87,7 +87,7 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa){
-	if (podgrupa === undefined){
+	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
 		podgrupa = "1";
 	}
 	var znacznik = this.pobierzZnacznik(znacznik);
@@ -353,7 +353,7 @@ rodzaj - oba, marker, element
 funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
 */
 MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
-	if (rodzaj === undefined){
+	if (typeof(rodzaj) == 'undefined' || rodzaj === null){
 		rodzaj = "oba";
 	}
 
@@ -386,7 +386,7 @@ MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja,
 
 //------------------------------------------------------------------------------
 MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
-	if (tylkoWybrane === undefined){
+	if (typeof(tylkoWybrane) == 'undefined' || tylkoWybrane === null){
 		tylkoWybrane = false;
 	}
 
