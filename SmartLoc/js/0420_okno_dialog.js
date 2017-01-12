@@ -1,5 +1,14 @@
 //------------------------------------------------------------------------------
-function dialog(tekst, x=80, y=80, centruj=false) {
+function dialog(tekst, x, y, centruj) {
+	if (x === undefined){
+		x = 80;
+	}
+	if (y === undefined){
+		y = 80;
+	}
+	if (centruj === undefined){
+		centruj = false;
+	}
     
     if (tekst != '') {
         var di = dajElemPoId("okno_dialog");

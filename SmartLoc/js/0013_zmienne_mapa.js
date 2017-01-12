@@ -21,7 +21,17 @@ var domyslnaWysokoscZnacznika = 34;
 
 var dolnyMarginesDymkow = 5;
 
-function zncz(kolor, oznaczenie = "", gwiazdka = null, szerokosc = domyslnaSzerokoscZnacznika, wysokosc = domyslnaWysokoscZnacznika){
+function zncz(kolor, oznaczenie, gwiazdka, szerokosc, wysokosc){
+	if (oznaczenie === undefined){
+		oznaczenie = "";
+	}
+	if (szerokosc === undefined){
+		szerokosc = domyslnaSzerokoscZnacznika;
+	}
+	if (wysokosc === undefined){
+		wysokosc = domyslnaWysokoscZnacznika;
+	}
+
 	return {
 		kolor: kolor, 
 		oznaczenie: oznaczenie,
@@ -31,7 +41,14 @@ function zncz(kolor, oznaczenie = "", gwiazdka = null, szerokosc = domyslnaSzero
 	};
 }
 
-function znacznikGwiazdka(kolor, gwiazdka = null, szerokosc = domyslnaSzerokoscZnacznika, wysokosc = domyslnaWysokoscZnacznika){
+function znacznikGwiazdka(kolor, gwiazdka, szerokosc, wysokosc){
+	if (szerokosc === undefined){
+		szerokosc = domyslnaSzerokoscZnacznika;
+	}
+	if (wysokosc === undefined){
+		wysokosc = domyslnaWysokoscZnacznika;
+	}
+
 	return {
 		kolor: kolor, 
 		oznaczenie: "",

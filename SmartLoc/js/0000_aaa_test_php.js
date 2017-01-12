@@ -1,3 +1,26 @@
+function atrStat() {
+    var idTab = [];
+    var a;
+    var atrybut = "id";
+    $("*").each(function () {
+        a = $(this).attr(atrybut);
+        if (a != undefined)
+            idTab[idTab.length] = a;
+    });
+
+    var elem;
+    (new Set(idTab)).forEach(function (a) {
+        elem = $("*[" + atrybut + "=" + "\"" + a + "\"" + "]");
+        if (elem.length > 1)
+            console.log(a + " - " + elem.length);
+//        else
+//            console.log(a + " - pojedynczy"); 
+    });
+
+    console.log("liczenie elementów z atrybutem \'" + atrybut + "\' zakończono.")
+}
+
+//------------------------------------------------------------------------------
 function testPostgres() {
     ajaxGet(dialog, '/php/0000_aaa_test_postgres.php', false);
 }

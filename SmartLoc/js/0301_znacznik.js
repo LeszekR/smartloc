@@ -1,5 +1,5 @@
 
-function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyElement = null){
+function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyElement){
 	// Przepisanie danych
 	this.id = id;
 	this.mapa = mapa;
