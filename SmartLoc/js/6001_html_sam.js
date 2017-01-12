@@ -26,6 +26,7 @@ function tworzListeSamoch() {
 //------------------------------------------------------------------------------
 function tworzWiersz(i, teraz) {
 
+    var grupa_id = dajCookie('grupa_id');
     var wrsz = dane_sam[i];
 
     // czas odpytania ostatniej pozycji
@@ -42,26 +43,12 @@ function tworzWiersz(i, teraz) {
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-    var wr = ""
-    wr = wr + wstawChkb("wybierz");
-    wr = wr + wstawPoleKolor("ost_odpyt", czasOdpyt);
-    wr = wr + wstawTekst("nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
-    wr = wr + wstawTekst("klient", wrsz["klient"]);
-    wr = wr + wstawTekst("nr_zlec_klienta", wrsz["nr_zlec_klienta"]);
-    wr = wr + wstawTekst("przewoznik", wrsz["przewoznik_skrot"]);
-    wr = wr + wstawTekst("kierowca", wrsz["kierowca"]);
-    wr = wr + wstawTekst("sam_nr_rej", wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
-    wr = wr + wstawTekst("status", wrsz["status"]);
-    wr = wr + wstawPoleKolor("czas_dojazdu", czasDojazdu);
-    wr = wr + wstawTekst("spedytorzy", wrsz["spedytorzy"]);
-    wr = wr + wstawPoleKolor("nowa_wiadom", "");
-    wr = wr + wstawPoleKolor("tel_aktywny", "");
-
     var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
     $(nowyWiersz).data("dane_samochodu", dane_sam[i]);
-    nowyWiersz.innerHTML = wr;
     dane_sam[i]["wiersz"] = nowyWiersz;
 
+    nowyWiersz.innerHTML = htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu);
+    
     return nowyWiersz;
 }
 
@@ -105,19 +92,21 @@ function ustawKolory(teraz) {
 
         // sygnalizacja, że dawno nie odpytano pozycji
         pole = dajDzieckoPoKlasie(wiersz, "td_ost_odpyt", "div_ost_odpyt");
-//        czasOdpytania = parseInt(dane_sam[i]["ost_odpyt"]);
         czasOdpytania = dane_sam[i]["ost_odpyt"];
 
         if (czasOdpytania == '') {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
+        }
+        else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
+        }
+        else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -138,10 +127,12 @@ function ustawKolory(teraz) {
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (alarm == 1) {
+        }
+        else if (alarm == 1) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -153,7 +144,8 @@ function ustawKolory(teraz) {
         if (akt == 'aktywny') {
             pole.classList.add("jestOk");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.add("alarm");
             pole.classList.remove("jestOk");
         }
@@ -190,9 +182,9 @@ function czasDojazduNastMiejsce(wrsz, terminOrazCzas) {
     // ==> pobierać następne miejsce załadunku / rozładunku i liczyć czas do niego
     if (status == "p") {
         termin = wrsz["zalad_termin"];
-//        czasDojazdu = wrsz["czas_do_zal"];
         czasDojazdu = 1000;
-    } else if (status == "z") {
+    }
+    else if (status == "z") {
         wartosc = wrsz["rozlad_termin"];
 //        czasDojazdu = wrsz["czas_do_rozl"];
         czasDojazdu = 2000;

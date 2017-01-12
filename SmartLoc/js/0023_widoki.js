@@ -1,5 +1,12 @@
 //==============================================================================
 function pokazSamochody() {
+ 
+    $('#lewa').removeClass('lewa');
+    $('#prawa').removeClass('prawa');
+
+    $('#lewa').addClass('lewa_glowna');
+    $('#prawa').addClass('prawa_glowna');
+    
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
     pokazMapeSamochodow();
@@ -11,13 +18,19 @@ function pokazSamochody() {
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
     var nrZlecenia = dajNrZlecenia(e);
-
+    
     tworzListeWiadomosci(nrZlecenia);
     dodajAkcje("listaWiadomosci");
 
     var canvas = dajElemPoId("wiadomosc_zdjecie_duze");
     canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
 
+    $('#lewa').removeClass('lewa_glowna');
+    $('#prawa').removeClass('prawa_glowna');
+
+    $('#lewa').addClass('lewa');
+    $('#prawa').addClass('prawa');
+    
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);
@@ -145,6 +158,7 @@ function pokazDodajUzytkownika() {
     ukryjMenu();
     initDodajUzytk();
     pokazElement("szyba_dodaj_uzytk");
+    $('#grupa').focus();
 }
 
 //------------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 
 require '0000_baza_zapytania_proste.php';
 
+
 //------------------------------------------------------------------------------
 session_start();
 $grupa_id = $_SESSION['grupa_id'];
@@ -23,6 +24,7 @@ $dane = str_replace('null', '""', $dane);
 $dane = '{"samochody":' . $dane . '}';
 echo $dane;
 
+
 //------------------------------------------------------------------------------
 function dajZleceniaWybrane($grupa_id) {
 
@@ -33,19 +35,21 @@ function dajZleceniaWybrane($grupa_id) {
     switch ($grupa_id) {
 
         case 3:
-            $kli_przew = 'nr_zlec_klienta,';
+            $kli_przew = 'nr_zlec_klienta';
             break;
 
         case 4:
-            $kli_przew = 'nr_zlec_naszego, nowa_wiadom,';
+            $kli_przew = 'nowa_wiadom';
             break;
 
         case 5:
-            $kli_przew = 'nr_zlec_klienta, nr_zlec_naszego, nowa_wiadom,';
+            $kli_przew = 'nr_zlec_klienta, nowa_wiadom';
             break;
     }
 
-    $sql = "SELECT $kli_przew,
+    $sql = "SELECT 
+                $kli_przew,
+                nr_zlec_naszego, 
                 ost_odpyt,
                 kierowca,
                 sam_nr_rej,

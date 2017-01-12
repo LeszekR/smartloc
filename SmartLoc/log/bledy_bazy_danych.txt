@@ -351,3 +351,121 @@ LINE 7:                         AND do_kierowcy = 1
                 LEFT JOIN smartloc.pozycja
                 ON pozycja.id = w.n_poz<br><br> - 0
 2017-Jan-Wed 09:05:02Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('$1', '$2', $3, '$4', '$5', '$6', $7);<br><br> - 0
+2017-Jan-Thu 09:48:28Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:08:24Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:28:03Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:30:29Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:33:50Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:52:24Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 01:52:47Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 01:56:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT samochod_id FROM public.sl_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jan-Thu 01:56:24Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 01:56:24Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT start,koniec FROM smartloc.zlecenie_monitorowane WHERE nr_zlec_naszego = $1;<br><br> - 0
+2017-Jan-Thu 02:49:46Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT samochod_id FROM public.sl_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jan-Thu 02:49:47Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 02:49:54Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT start,koniec FROM smartloc.zlecenie_monitorowane WHERE nr_zlec_naszego = $1;<br><br> - 0
+2017-Jan-Thu 06:13:22Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 18:             WHERE klient_id = ;
+                                       ^<br><br>Zapytanie SQL:<br>SELECT 
+                nr_zlec_klienta,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = ;<br><br> - 0

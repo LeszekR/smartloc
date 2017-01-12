@@ -64,7 +64,7 @@ function ObslugaPola(pole, niepuste, funkcZmiana, poleMsg, sprawdzRowniez) {
         }
 
         // sprawdzenie czy pole nie powinno być wypełnione, a jest puste
-        if (wart === '' && tt.niepuste)
+        if ((wart === '' || wart === null) && tt.niepuste)
             alarm = true;
 
         // zmiana koloru pola
@@ -81,6 +81,13 @@ function ObslugaPola(pole, niepuste, funkcZmiana, poleMsg, sprawdzRowniez) {
         if (sprawdzRowniez !== undefined)
             $(tt.sprawdzRowniez).change();
     };
+
+    // czyszczenie pola
+    this.wyczysc = function () {
+        $(this).val('');
+        if (this.niepuste)
+            this.sprawdz();
+    }
 
     // ustawienie reakcji na zmiany w polu
     $(this.pole).on('change keyup mouseup paste', this.sprawdz);

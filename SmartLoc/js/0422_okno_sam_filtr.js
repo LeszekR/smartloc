@@ -102,7 +102,8 @@ function zamknijOknoIFiltruj() {
             wiersz.classList.remove("ukryj");
             zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], true)
 
-        } else {
+        }
+        else {
             dane_sam[i]["wiersz"].classList.add("ukryj");
             zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], false)
         }
@@ -164,7 +165,8 @@ function zamienTekstComboFunc(tryb, przycisk) {
         przycisk.dataset.tx = "combobox";
         polePokaz = "txt_filtr_sam_elementy" + nr;
         poleUkryj = "combo_filtr_sam_elementy" + nr;
-    } else {
+    }
+    else {
         przycisk.dataset.tx = "pole_tekst";
         polePokaz = "combo_filtr_sam_elementy" + nr;
         poleUkryj = "txt_filtr_sam_elementy" + nr;
@@ -220,15 +222,17 @@ function wypelnijCombo(combo, elementy, pierwszyPusty) {
             dodajElementCombo(combo, elem[klucze[0]], elem[klucze[1]]);
         }
     }
-    
+
     else if (elementy[0].constructor === Array) {
-        for (var k in elementy)
+        for (var k in elementy) {
             elem = elementy[k];
-        dodajElementCombo(combo, elem[0], elem[1]);
-    } 
-    
+            dodajElementCombo(combo, elem[0], elem[1]);
+        }
+    }
+
     else {
-        dodajElementCombo(combo, elem, elem);
+        for (var k in elementy)
+            dodajElementCombo(combo, elementy[k], elementy[k]);
     }
 }
 
@@ -351,7 +355,8 @@ function filtrujWiersz(filtr, i) {
 
         if (operator == "") {
             kryteria[k] = true;
-        } else {
+        }
+        else {
 
             if (filtr["combo" + k])
                 kryterium = filtr["krytCombo" + k].toLowerCase();

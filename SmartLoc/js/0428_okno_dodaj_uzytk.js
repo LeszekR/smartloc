@@ -5,12 +5,11 @@ var formOk;
 //------------------------------------------------------------------------------
 function initDodajUzytk() {
     $("#form_nowy_uzytk .pole_tekst").each(function () {
-        $(this).val('');
+        this.Obsluga.wyczysc();
     });
     $("#form_nowy_uzytk .blad_logowania").each(function () {
         $(this).html('');
     });
-
 
     dajGrupy();
     wypelnijCombo(dajElemPoId('grupa'), daneGrupy, true);
@@ -18,26 +17,10 @@ function initDodajUzytk() {
     dajKontrahentow();
     wypelnijCombo(dajElemPoId('firma'), daneKontrah, true);
 
-    new PoleTekstNiepuste('grupa');
-    new PoleTekstNiepuste('firma');
-
-    new PoleTekstNiepuste('imie');
-    new PoleTekstNiepuste('nazwisko');
-    new PoleEmail('mail', 'blad_email');
-    
-    new PoleTekstNiepuste('login');
-    new PoleHaslo('haslo', 'powtorz_haslo', 'blad_haslo_nowe');
-    new PoleHasloPowt('powtorz_haslo', 'blad_haslo_nowe');
-    
-    new PoleLogowania('log_login', 'blad_hasla');
-    new PoleLogowania('log_haslo', 'blad_hasla');
-
     $('#form_zapomnialem').hide();
     $('#prz_login').hide();
     $('#prz_nowy_uzytk_zapisz').show();
     $('#prz_nowy_uzytk_anuluj').show();
-    
-    $('#grupa').focus();
 }
 
 //------------------------------------------------------------------------------

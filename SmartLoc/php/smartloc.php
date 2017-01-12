@@ -16,6 +16,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
+
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
@@ -23,12 +24,10 @@
 
         <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
-        <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
+
         <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
-        <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0404_okna_male.css"> 
-
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <script src="../js/lib/jquery-3.1.1.min.js"></script>
@@ -40,16 +39,13 @@
 
         <script src="../js/0010_zmienne.js"></script>
         <script src="../js/0013_zmienne_mapa.js"></script>
+        <script src="../js/0016_cookie.js"></script>
         <script src="../js/0021_akcje.js"></script>
         <script src="../js/0022_baza_danych.js"></script>
         <script src="../js/0023_widoki.js"></script>
 
         <script src="../js/0102_sam_sortuj.js"></script>
         <script src="../js/0150_sam_akcje.js"></script>
-
-        <script src="../js/0250_wiad_akcje.js"></script>
-        <script src="../js/0251_zdjecie_mysz.js"></script>
-        <script src="../js/0252_zdjecie_akcje.js"></script>
 
         <script src="../js/0300_mapa.js"></script>
         <script src="../js/0301_znacznik.js"></script>
@@ -67,14 +63,48 @@
         <script src="../js/0423_okno_sam_dane.js"></script>
         <script src="../js/0424_okno_trasa_dane.js"></script>
         <script src="../js/0425_okno_nowe_zlec.js"></script>
-        <script src="../js/0426_okno_wiadomosc.js"></script>
+
         <script src="../js/0427_okno_logowanie.js"></script>
-        <?php if($gr<3){ ?><script src="../js/0428_okno_dodaj_uzytk.js"></script><?php } ?>
 
         <script src="../js/0050_form_pola.js"></script>
 
         <script src="../js/6001_html_sam.js"></script>
-        <?php if($gr!==3){ ?><script src="../js/6002_html_wiad.js"></script><?php } ?>
+        
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        <?php if ($gr < 3 || $gr == 5) { ?>
+            <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
+            <script src="../js/0021_akcje_sped.js"></script>
+            <script src="../js/6001_html_sam_sped.js"></script>
+            <script src="../js/6002_html_wiad_sped.js"></script>
+        
+        <?php } else if ($gr == 3) { ?>
+            <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
+            <script src="../js/0021_akcje_klient.js"></script>
+            <script src="../js/6001_html_sam_klient.js"></script>
+            
+        <?php } else if ($gr == 4) { ?>
+            <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
+            <script src="../js/0021_akcje_przew.js"></script>
+            <script src="../js/6001_html_sam_przew.js"></script>
+            <script src="../js/6002_html_wiad_przew.js"></script>
+        <?php } ?>
+
+
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        <?php if($gr!=3){ ?>
+        <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
+        <script src="../js/0250_wiad_akcje.js"></script>
+        <script src="../js/0251_zdjecie_mysz.js"></script>
+        <script src="../js/0252_zdjecie_akcje.js"></script>
+        <script src="../js/0426_okno_wiadomosc.js"></script>
+        <script src="../js/6002_html_wiad.js"></script>
+        <?php } ?>
+
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        <?php if($gr<3){ ?>
+        <script src="../js/0428_okno_dodaj_uzytk.js"></script>
+        <?php } ?>
 
     </head>
 
@@ -83,51 +113,77 @@
         <div id="smartloc">
 
             <!--=============================================================-->
-            <div id="lewa">
+            <div id="lewa" class="lewa_glowna">
 
                 <!--=========================================================-->
                 <div id="samochody">
                     <div id="naglowki">
                         <table id="samoch_nag">
-                            <tbody id="samoch_nag_body">
-                                <tr>
-                                    <td id="nag_wybierz" class="td_wybierz"></td>
-                                    <td id="nag_ost_odpyt" class="td_ost_odpyt" data-tx="czas_od_odpyt"></td>
-                                    <td id="nag_nr_zlec_naszego" class="td_nr_zlec_naszego" data-tx="nr_zlec_naszego"></td>
-                                    <td id="nag_klient" class="td_klient" data-tx="klient"></td>
-                                    <td id="nag_nr_zlec_klienta" class="td_nr_zlec_klienta" data-tx="nr_zlec_klienta"></td>
-                                    <td id="nag_przewoznik" class="td_przewoznik" data-tx="przewoznik"></td>
-                                    <td id="nag_kierowca" class="td_kierowca" data-tx="kierowca"></td>
-                                    <td id="nag_sam_nr_rej" class="td_sam_nr_rej" data-tx="samochod"></td>
-                                    <td id="nag_status" class="td_status" data-tx="status_zalad_rozlad"></td>
-                                    <td id="nag_czas_dojazdu" class="td_czas_dojazdu" data-tx="czas_dojazdu"></td>
-                                    <td id="nag_spedytorzy" class="td_spedytorzy" data-tx="spedytor"></td>
-                                    <td id="nag_nowa_wiadom" class="td_nowa_wiadom" data-tx="wiadom_nieodczyt"></td>
-                                    <td id="nag_tel_aktywny" class="td_tel_aktywny" data-tx="apk_tel_aktywna"></td>
-                                    <td id="nag_ostatni" class="td_ostatni"></td>
-                                </tr>
-                            </tbody>
+                        <tbody id="samoch_nag_body">
+                        <tr>
+                            <td id="nag_wybierz" class="td_wybierz"></td>
+                            <td id="nag_ost_odpyt" class="td_ost_odpyt" data-tx="czas_od_odpyt"></td>
+
+
+                            <?php if($gr!=3){ ?>
+                            <td id="nag_nr_zlec_naszego" class="td_nr_zlec_naszego" data-tx="nr_zlec_naszego"></td>
+                            <?php } ?>
+
+                            <?php if($gr<3){ ?>
+                            <td id="nag_klient" class="td_klient" data-tx="klient"></td>
+                            <?php } ?>
+
+                            <?php if($gr!=4){ ?>
+                            <td id="nag_nr_zlec_klienta" class="td_nr_zlec_klienta" data-tx="nr_zlec_klienta"></td>
+                            <?php } ?>
+
+                            <?php if($gr<3){ ?>
+                            <td id="nag_przewoznik" class="td_przewoznik" data-tx="przewoznik"></td>
+                            <?php } ?>
+
+                            <?php if($gr!=3){ ?>
+                            <td id="nag_kierowca" class="td_kierowca" data-tx="kierowca"></td>
+                            <?php } ?>
+
+                            <td id="nag_sam_nr_rej" class="td_sam_nr_rej" data-tx="samochod"></td>
+                            <td id="nag_status" class="td_status" data-tx="status_zalad_rozlad"></td>
+                            <td id="nag_czas_dojazdu" class="td_czas_dojazdu" data-tx="czas_dojazdu"></td>
+                            <td id="nag_spedytorzy" class="td_spedytorzy" data-tx="spedytor"></td>
+
+                            <?php if($gr!=3){ ?>
+                            <td id="nag_nowa_wiadom" class="td_nowa_wiadom" data-tx="wiadom_nieodczyt"></td>
+                            <?php } ?>
+
+                            <td id="nag_tel_aktywny" class="td_tel_aktywny" data-tx="apk_tel_aktywna"></td>
+                            <td id="nag_ostatni" class="td_ostatni"></td>
+                        </tr>
+                        </tbody>
                         </table>
                     </div>
                     <div id="lista">
                         <table id="samoch_lista">
-                            <!--<tbody id="samoch_lista_body"></tbody>-->
                         </table>
                     </div>
                 </div>
 
+                <?php if($gr!=3){ ?>
                 <!--=========================================================-->
                 <div id="wiadom_naglowki"  class="ukryj">
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2 data-tx="zlecenie"></h2>
                         <h3 id="wiad_nr_zlec_naszego"></h3>
+                        <?php if($gr<3){ ?>
                         <h3 id="wiad_przewoznik"></h3>
+                        <?php } ?>
                     </div>
+
+                    <?php if($gr<3){ ?>
                     <div id="wiadom_klient" class="wiadom_naglow">
                         <h2 data-tx="klient"></h2>
                         <h3 id="wiad_klient"></h3>
                         <h3 id="wiad_nr_zlec_klienta"></h3>
                     </div>
+                    <?php } ?>
                     <div id="wiadom_kierowca" class="wiadom_naglow">
                         <h2 data-tx="kierowca"></h2>
                         <h3 id="wiad_kierowca"></h3>
@@ -151,11 +207,12 @@
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="wiadom_lista" class="ukryj"></div>
+                <?php } ?>
             </div>
 
 
             <!--=============================================================-->
-            <div id="prawa">
+            <div id="prawa" class="prawa_glowna">
 
                 <!--=========================================================-->
                 <div id="prawa_menu">
@@ -174,6 +231,7 @@
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="samoch_mapa"></div>
 
+                <?php if($gr!=3){ ?>
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="trasa_mapa" class="ukryj"></div>
 
@@ -220,16 +278,17 @@
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_wiad_sms">
-                        <h2>Smartloc na telefonie kierowcy jest wyłączony.</h2>
+<!--                        <h2>Smartloc na telefonie kierowcy jest wyłączony.</h2>
                         <h2>Wiadomość można teraz wysłac tylko przez sms. To może pociągnąć koszty dla przewoźnika.</h2>
                         <h2>Jeśli decydujesz wysłać wiadomość sms-em zaznacz ten checkbox:</h2> 
                         <br>
                         <h2 id="h_chkb_sms">
                             <label for="chkb_sms" data-tx="wyslij_przez_sms"></label>
                             <input id="chkb_wyslij_przez_sms" type="checkbox" name="chkb_sms">
-                        </h2>
+                        </h2>-->
                     </div>
                 </div>
+                <?php } ?>
 
             </div>
 
@@ -244,31 +303,34 @@
                     <?php if($gr!=3){ ?>
                     <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom" value=" ">
                     <?php } ?>
+
                     <?php if($gr<3){ ?> 
                     <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia" value=" ">
                     <?php } ?>
+
                     <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value=" ">
 
                     <?php if($gr!=3){ ?>
                     <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje" value=" ">
                     <input id="prz_wiad_mapa" type="button" class="przycisk ukryj" data-tx="mapa" value=" ">
-                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody" value=" ">
                     <?php } ?>
+                    
+                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody" value=" ">
                 </div>
 
-                <?php if($gr!=3){ ?>
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="prawa_przyciski">
-                    <input id="prz_przeslij_dalej" type="button" class="przycisk ukryj" data-tx="przeslij_dalej" value=" ">
-                    <input id="prz_wiad_ok" type="button" class="przycisk ukryj" data-tx="wyslij" value=" ">
-                    <input id="prz_wiad_anuluj" type="button" class="przycisk ukryj" data-tx="anuluj" value=" ">
+                    <?php if ($gr != 3) { ?>
+                        <input id="prz_przeslij_dalej" type="button" class="przycisk ukryj" data-tx="przeslij_dalej" value=" ">
+                        <input id="prz_wiad_ok" type="button" class="przycisk ukryj" data-tx="wyslij" value=" ">
+                        <input id="prz_wiad_anuluj" type="button" class="przycisk ukryj" data-tx="anuluj" value=" ">
 
-                    <input id="prz_poprzednie" type="button" class="przyc_maly ukryj" value="<">
-                    <input id="prz_powieksz" type="button" class="przyc_maly ukryj" value="+">
-                    <input id="prz_zmniejsz" type="button" class="przyc_maly ukryj" value="-">
-                    <input id="prz_nastepne" type="button" class="przyc_maly ukryj" value=">">
+                        <input id="prz_poprzednie" type="button" class="przyc_maly ukryj" value="<">
+                        <input id="prz_powieksz" type="button" class="przyc_maly ukryj" value="+">
+                        <input id="prz_zmniejsz" type="button" class="przyc_maly ukryj" value="-">
+                        <input id="prz_nastepne" type="button" class="przyc_maly ukryj" value=">">
+                    <?php } ?>
                 </div>
-                <?php } ?>
 
 
             </div>
@@ -341,29 +403,29 @@
             </div>
 
             <?php if ($gr < 3) { ?>
-                <!--=============================================================-->
-                <div id="szyba_akcje_samochodu" class="ukryj">
+            <!--=============================================================-->
+            <div id="szyba_akcje_samochodu" class="ukryj">
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="okno_akcje_samochodu" class="okno">
-                        <div id="div_akc_sam_nagl">
-                            <div class="okno_opis"><h3 data-tx="przewoznik"></h3></div>
-                            <div class="okno_tekst" id="akc_sam_przewoznik"><h2></h2></div>
-                            <div class="okno_opis"><h3 data-tx="kierowca"></h3></div>
-                            <div class="okno_tekst" id="akc_sam_kierowca"><h2></h2></div>
-                            <div class="okno_opis"><h3 data-tx="zestaw"></h3></div>
-                            <div class="okno_tekst" id="akc_sam_zestaw"><h2></h2></div>
-                        </div>
-                        <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca" value=" ">
-                        <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik" value=" ">
-                        <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start" value=" ">
-                        <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop" value=" ">
-                        <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja" value=" ">
-                        <div id="div_akc_sam_anuluj">
-                            <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
-                        </div>
+                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                <div id="okno_akcje_samochodu" class="okno">
+                    <div id="div_akc_sam_nagl">
+                        <div class="okno_opis"><h3 data-tx="przewoznik"></h3></div>
+                        <div class="okno_tekst" id="akc_sam_przewoznik"><h2></h2></div>
+                        <div class="okno_opis"><h3 data-tx="kierowca"></h3></div>
+                        <div class="okno_tekst" id="akc_sam_kierowca"><h2></h2></div>
+                        <div class="okno_opis"><h3 data-tx="zestaw"></h3></div>
+                        <div class="okno_tekst" id="akc_sam_zestaw"><h2></h2></div>
+                    </div>
+                    <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca" value=" ">
+                    <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik" value=" ">
+                    <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start" value=" ">
+                    <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop" value=" ">
+                    <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja" value=" ">
+                    <div id="div_akc_sam_anuluj">
+                        <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
                     </div>
                 </div>
+            </div>
             <?php } ?>
 
             <!--=============================================================-->
@@ -401,51 +463,51 @@
             </div>
 
             <?php if ($gr < 3) { ?>
-                <!--=============================================================-->
-                <div id="szyba_dodaj_uzytk" class="ukryj">
-                    <div id="okno_dodaj_uzytk" class="okno">
+            <!--=============================================================-->
+            <div id="szyba_dodaj_uzytk" class="ukryj">
+                <div id="okno_dodaj_uzytk" class="okno">
 
-                        <div class="okno_tytul" data-tx="dodaj_uzytk"></div>
+                    <div class="okno_tytul" data-tx="dodaj_uzytk"></div>
 
-                        <form id="form_nowy_uzytk" class="log_dane">
+                    <form id="form_nowy_uzytk" class="log_dane">
 
-                            <!-- ............................................... --> 
-                            <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
-                            <select id="grupa" class="pole_tekst wymagane"></select>
+                        <!-- ............................................... --> 
+                        <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
+                        <select id="grupa" class="pole_tekst wymagane"></select>
 
-                            <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
-                            <select id="firma" class="pole_tekst wymagane"></select>
+                        <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
+                        <select id="firma" class="pole_tekst wymagane"></select>
 
-                            <h3 class="blad_logowania"></h3>
+                        <h3 class="blad_logowania"></h3>
 
-                            <!-- ........................................... --> 
-                            <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
-                            <input id="imie" type="text" class="pole_tekst wymagane">
+                        <!-- ........................................... --> 
+                        <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
+                        <input id="imie" type="text" class="pole_tekst wymagane">
 
-                            <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
-                            <input id="nazwisko" type="text" class="pole_tekst wymagane">
+                        <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
+                        <input id="nazwisko" type="text" class="pole_tekst wymagane">
 
-                            <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
-                            <input id="mail" type="text" class="pole_tekst wymagane">
+                        <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
+                        <input id="mail" type="text" class="pole_tekst wymagane">
 
-                            <h3 id="blad_email" class="blad_logowania"></h3>
+                        <h3 id="blad_email" class="blad_logowania"></h3>
 
-                            <!-- ........................................... --> 
-                            <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
-                            <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
+                        <!-- ........................................... --> 
+                        <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
+                        <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
 
-                            <h2 data-tx="haslo"><?php echo $slownik["haslo"]; ?></h2>
-                            <input id="haslo" type="password" class="pole_tekst wymagane">
+                        <h2 data-tx="haslo"><?php echo $slownik["haslo"]; ?></h2>
+                        <input id="haslo" type="password" class="pole_tekst wymagane">
 
-                            <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
-                            <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">
+                        <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
+                        <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">
 
-                            <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
+                        <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
 
 
-                            <?php require '0010_logowanie_html.php'; ?>
-                    </div>
+                        <?php require '0010_logowanie_html.php'; ?>
                 </div>
+            </div>
             <?php } ?>
 
             <!--=============================================================-->

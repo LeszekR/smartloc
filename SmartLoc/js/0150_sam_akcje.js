@@ -9,12 +9,12 @@ function dajWiersz(e) {
 //------------------------------------------------------------------------------
 function dajNrZlecenia(e) {
     var wrsz = dajWiersz(e);
-    return wrsz.children[2].innerHTML;
+    return $(wrsz).data('dane_samochodu')['nr_zlec_naszego'];
 }
 
 //------------------------------------------------------------------------------
 function dajNrRejNrZlec(e) {
-    var wezly = dajWiersz(e).childNodes;
-    return wezly[5].innerHTML + "-" + wezly[15].innerHTML; //.split(" ")(0);
+    var wrsz = dajWiersz(e);
+    return $(wrsz).data('dane_samochodu')['sam_nr_rej'];
 }
 
