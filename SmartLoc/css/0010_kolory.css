@@ -3,6 +3,11 @@
 .ostrzezenie {background-color: ostrzezenieTlo;}
 .alarm {background-color: alarmTlo; font-weight: bold;}
 
+/*============================================================================*/
+/* formularze */
+input, select {
+    border: borderCienkiPx borderOknoKolor;
+}
 
 /*============================================================================*/
 /* przyciski */
@@ -67,6 +72,9 @@
 }
 #samoch_lista_body > tr.wybrany > * {
     background-color: samWybrTlo;
+}
+#samoch_lista_body > tr.zaznaczChkb > * {
+    background-color: samChkbTlo;
 }
 #samoch_lista_body > tr:hover > * {
     background-color: samHoverTlo;
@@ -134,6 +142,10 @@
 
 
 /*============================================================================*/
+[id*="szyba"]{
+    background-color: szybaTlo;
+}
+
 .okno {
     background-color: oknoTlo;
     border: borderGrubyPx borderOknoKolor;
@@ -154,4 +166,29 @@
 }
 #prz_rozowy {
     background-color: pink;
+}
+/*============================================================================*/
+#okno_dialog {
+    background-color: rgb(220,220,220);
+}
+#dialog_przyc {
+    border-top: borderCienkiPx solid borderOknoKolor;
+}
+/*============================================================================*/
+#okno_wiadomosc {
+    background-color: oknoTlo;
+}
+#wiad_rozladunek,
+#div_wiad_tekst,
+#div_wiad_szybkie,
+#div_wiad_sms
+{
+    border-top: borderCienkiPx borderOknoKolor;
+}
+/*============================================================================*/
+.blad_logowania{
+    color: red;
+}
+#blad_haslo_nowe {
+    border-bottom: borderCienkiPx borderOknoKolor;
 }

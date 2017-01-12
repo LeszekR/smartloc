@@ -11,7 +11,7 @@ function tworzListeSamoch() {
     teraz = Math.round(teraz / 1000 / 60);
 
     var listaBody = nowyWezel("tbody", ["id", "samoch_lista_body"]);
-    
+
     for (i = 0; i < dane_sam.length; i++)
         listaBody.appendChild(tworzWiersz(i, teraz));
 
@@ -26,58 +26,28 @@ function tworzListeSamoch() {
 //------------------------------------------------------------------------------
 function tworzWiersz(i, teraz) {
 
+    var grupa_id = dajCookie('grupa_id');
     var wrsz = dane_sam[i];
-    
+
     // czas odpytania ostatniej pozycji
-    // zakładam, ze czas odpytania będzie rejestrowany w bazie w minutach
-    var czasOdpyt = dajCzasTxt((teraz - parseInt(wrsz["ost_odpyt"])));
+    // zakładam, ze czas pozycji będzie rejestrowany w bazie w sekundach
+    var czasOdpyt = wrsz["ost_odpyt"];
+    if (czasOdpyt != '')
+        czasOdpyt = dajCzasTxt((teraz * 60 - parseInt(czasOdpyt)), 'ms');
 
     // szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
     // zakładam, że czas zostanie pobrany z Google Maps w minutach
-    var status = wrsz["status"];
-    var czasDojazdu = "";
-    if (status != "r") {
-        if (status == "p")
-            czasDojazdu = wrsz["czas_do_zal"];
-        else if (status == "z")
-            czasDojazdu = wrsz["czas_do_rozl"];
-        czasDojazdu = dajCzasTxt(czasDojazdu);
-    }
-    
+    var czasDojazdu = czasDojazduNastMiejsce(wrsz, false);
+    czasDojazdu = dajCzasTxt(czasDojazdu, 'm');
+
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-    var wr = ""
-//    wr = wr + wstawChkb("wybierz", i);
-//    wr = wr + wstawPoleKolor("ost_odpyt", i, czasOdpyt);
-//    wr = wr + wstawTekst("nr_zlec_naszego", i, wrsz["nr_zlec_naszego"]);
-//    wr = wr + wstawTekst("klient", i, wrsz["klient"]);
-//    wr = wr + wstawTekst("nr_zlec_klienta", i, wrsz["nr_zlec_klienta"]);
-//    wr = wr + wstawTekst("przewoznik", i, wrsz["przewoznik"]);
-//    wr = wr + wstawTekst("kierowca", i, wrsz["kierowca"]);
-//    wr = wr + wstawTekst("sam_nr_rej", i, wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
-//    wr = wr + wstawTekst("status", i, wrsz["status"]);
-//    wr = wr + wstawPoleKolor("czas_dojazdu", i, czasDojazdu);
-//    wr = wr + wstawTekst("spedytorzy", i, wrsz["spedytorzy"]);
-//    wr = wr + wstawPoleKolor("nowa_wiadom", i, "");
-//    wr = wr + wstawPoleKolor("tel_aktywny", i, "");
-    wr = wr + wstawChkb("wybierz");
-    wr = wr + wstawPoleKolor("ost_odpyt", czasOdpyt);
-    wr = wr + wstawTekst("nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
-    wr = wr + wstawTekst("klient", wrsz["klient"]);
-    wr = wr + wstawTekst("nr_zlec_klienta", wrsz["nr_zlec_klienta"]);
-    wr = wr + wstawTekst("przewoznik", wrsz["przewoznik"]);
-    wr = wr + wstawTekst("kierowca", wrsz["kierowca"]);
-    wr = wr + wstawTekst("sam_nr_rej", wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
-    wr = wr + wstawTekst("status", wrsz["status"]);
-    wr = wr + wstawPoleKolor("czas_dojazdu", czasDojazdu);
-    wr = wr + wstawTekst("spedytorzy", wrsz["spedytorzy"]);
-    wr = wr + wstawPoleKolor("nowa_wiadom", "");
-    wr = wr + wstawPoleKolor("tel_aktywny", "");
-
     var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
-    nowyWiersz.innerHTML = wr;
+    $(nowyWiersz).data("dane_samochodu", dane_sam[i]);
     dane_sam[i]["wiersz"] = nowyWiersz;
+
+    nowyWiersz.innerHTML = htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu);
     
     return nowyWiersz;
 }
@@ -119,18 +89,24 @@ function ustawKolory(teraz) {
     for (var i = 0; i < dane_sam.length; i++) {
 
         wiersz = dajElemPoId("wiersz_" + i);
-        
+
         // sygnalizacja, że dawno nie odpytano pozycji
         pole = dajDzieckoPoKlasie(wiersz, "td_ost_odpyt", "div_ost_odpyt");
-        czasOdpytania = parseInt(dane_sam[i]["ost_odpyt"]);
+        czasOdpytania = dane_sam[i]["ost_odpyt"];
 
-        if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
+        if (czasOdpytania == '') {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
+        }
+        else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
+            pole.classList.remove("ostrzezenie");
+            pole.classList.add("alarm");
+        }
+        else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -142,7 +118,7 @@ function ustawKolory(teraz) {
             pole.classList.add("jestOk");
         else
             pole.classList.remove("jestOk");
-        
+
 
         // ostrzeżenie przed możliwym spóźnieniem
         pole = dajDzieckoPoKlasie(wiersz, "td_czas_dojazdu", "div_czas_dojazdu");
@@ -151,21 +127,25 @@ function ustawKolory(teraz) {
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (alarm == 1) {
+        }
+        else if (alarm == 1) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
 
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
         pole = dajDzieckoPoKlasie(wiersz, "td_tel_aktywny", "div_tel_aktywny");
+        var akt = dane_sam[i]["tel_aktywny"];
 
-        if (dane_sam[i]["tel_aktywny"] == 'true') {
+        if (akt == 'aktywny') {
             pole.classList.add("jestOk");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.add("alarm");
             pole.classList.remove("jestOk");
         }
@@ -175,21 +155,13 @@ function ustawKolory(teraz) {
 //------------------------------------------------------------------------------
 function alarmSpoznienia(wrsz, teraz) {
 
-    var status;
-    var czasDojazdu;
-    var termin;
+    var czasy = czasDojazduNastMiejsce(wrsz, true);
+    var termin = czasy[0];
+    var czasDojazdu = czasy[1];
 
-    status = wrsz["status"];
-
-    if (status == "p") {
-        termin = wrsz["zalad_termin"];
-        czasDojazdu = wrsz["czas_do_zal"];
-    } else if (status == "z") {
-        wartosc = wrsz["rozlad_termin"];
-        czasDojazdu = wrsz["czas_do_rozl"];
-    }
-
-    if (teraz + czasDojazdu + czas_dojazdu_czerwony > termin)
+    if (czasDojazdu === undefined)
+        return 2;
+    else if (teraz + czasDojazdu + czas_dojazdu_czerwony > termin)
         return 2;
     else if (teraz + czasDojazdu + czas_dojazdu_zolty > termin)
         return 1;
@@ -197,22 +169,65 @@ function alarmSpoznienia(wrsz, teraz) {
         return 0;
 }
 
+//------------------------------------------------------------------------------
+// szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
+// zakładam, że czas zostanie pobrany z Google Maps w minutach
+function czasDojazduNastMiejsce(wrsz, terminOrazCzas) {
+
+    var status = wrsz["status"];
+
+    var termin, czasDojazdu;
+
+    // ==> ZMIENIĆ: z danych próbnych w JSON na faktyczne przeliczanie z Google Maps
+    // ==> pobierać następne miejsce załadunku / rozładunku i liczyć czas do niego
+    if (status == "p") {
+        termin = wrsz["zalad_termin"];
+        czasDojazdu = 1000;
+    }
+    else if (status == "z") {
+        wartosc = wrsz["rozlad_termin"];
+//        czasDojazdu = wrsz["czas_do_rozl"];
+        czasDojazdu = 2000;
+    }
+
+    if (terminOrazCzas)
+        return [termin, czasDojazdu];
+    else
+        return czasDojazdu;
+}
 
 //------------------------------------------------------------------------------
 // pobiera czas w minutach - zwraca string ""gg:mm"
-function dajCzasTxt(czas) {
+function dajCzasTxt(czas, jednostka) {
 
-    var czasMin = czas % 60;
-    var czasGodz = (czas - czasMin) / 60;
+    if (czas === undefined || czas === '')
+        return '';
 
-    czasGodz = czasGodz.toString();
-    czasMin = czasMin.toString();
+    else {
 
-    if (czasGodz.length < 2)
-        czasGodz = "0" + czasGodz;
+        switch (jednostka) {
+            case 's':
+                czas = czas / 60 | 0;
+                break;
 
-    if (czasMin.length < 2)
-        czasMin = "0" + czasMin;
+            case 'ms':
+                czas = czas / 60000 | 0;
+                break;
+        }
 
-    return czasGodz + ":" + czasMin;
+        var czasMin = czas % 60;
+        var czasGodz = (czas - czasMin) / 60;
+
+        czasGodz = czasGodz.toString();
+        czasMin = czasMin.toString();
+
+        if (czasGodz.length < 2)
+            czasGodz = "0" + czasGodz;
+
+        if (czasMin.length < 2)
+            czasMin = "0" + czasMin;
+
+        return czasGodz + ":" + czasMin;
+
+    }
 }

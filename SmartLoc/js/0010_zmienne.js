@@ -9,33 +9,14 @@ var yZdjeciePrzesun = 0;
 
 // dane
 //var dane_sam = JSON.parse(dane_sam_JSON).samochody_z_bazy;
-var dane_sam;
-var dane_wiad;
-var dane_poz;
-var dane_adr;
+var dane_sam = [];
+var dane_wiad = [];
+var dane_poz = [];
+var dane_adr = [];
+var dane_adr_pelne = [];
 
 // słownik
 var slownik;
-
-// elementy do ukrycia lub odkrycia przy przełączaniu ekranu na różne tryby
-var samoch_html = ["samochody", "samoch_mapa",
-                    "prz_sam_pozycja", 
-                    "prz_sam_wiadomosc", 
-                    "prz_sam_przydz_zlec", 
-                    "prz_sam_odswiez",
-                    "samoch_mapa"];
-
-var wiad_html = ["wiadom_naglowki", "wiadom_lista", "trasa_mapa", 
-                    "prz_wiad_akcje", 
-                    "prz_wiad_mapa", 
-                    "prz_wiad_samochody",
-                    "trasa_mapa"];
-
-var zdjecie_html = ["zdjecie_tekst",
-                    "prz_poprzednie",
-                    "prz_powieksz", 
-                    "prz_zmniejsz", 
-                    "prz_nastepne"];
 
 // wielkość liter
 var wielkosc_liter_skok = 0;

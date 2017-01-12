@@ -45,7 +45,8 @@ function dodajNaglowki(xhttp, arg) {
             naglowek = arg[i].split('=');
             xhttp.setRequestHeader(naglowek[0], naglowek[1]);
             i++;
-        } while (i < arg.length)
+        }
+        while (i < arg.length)
     }
 }
 
@@ -57,35 +58,107 @@ function dajSlownik(jezyk) {
         ajaxGet(ustawSlownik, '/php/0000_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
+    json = sprawdzBlad(json);
     slownik = JSON.parse(json);
     wstawOpisy();
 }
 
 //------------------------------------------------------------------------------
 function dajSamochody() {
-    ajaxGet(ustawSamochody, '/php/0003_daj_samochody.php', false);
+    ajaxGet(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
 }
-function ustawSamochody(json) {dane_sam = JSON.parse(json).samochody;}
+function ustawSamochody(json) {
+    json = sprawdzBlad(json);
+//    dialog(json);
+    dane_sam = JSON.parse(json).samochody;
+}
 
 //------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia) {
     ajaxGet(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
-function ustawWiadomosci(json) {dane_wiad = JSON.parse(json).wiadomosci;}
+function ustawWiadomosci(json) {
+    json = sprawdzBlad(json);
+    dane_wiad = JSON.parse(json).wiadomosci;
+}
 
 //------------------------------------------------------------------------------
 function dajPozycjeAll(nrZlecenia) {
     ajaxGet(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
-function ustawPozycjeAll(json) {dane_poz = JSON.parse(json).pozycje;}
+function ustawPozycjeAll(json) {
+    json = sprawdzBlad(json);
+    dane_poz = JSON.parse(json).pozycje;
+}
 
 //------------------------------------------------------------------------------
 function dajAdresy(nrZlecenia) {
     ajaxGet(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
-function ustawAdresy(json) {dane_adr = JSON.parse(json).adresy;}
+function ustawAdresy(json) {
+    json = sprawdzBlad(json);
+    dane_adr = JSON.parse(json).adresy;
+}
+
+//------------------------------------------------------------------------------
+function dajAdresyPelne(nrZlecenia) {
+    ajaxGet(ustawAdresyPelne, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
+}
+function ustawAdresyPelne(json) {
+    json = sprawdzBlad(json);
+    dane_adr_pelne = JSON.parse(json).adresy;
+}
 
 //------------------------------------------------------------------------------
 function dajKolory(kolor) {
     ajaxGet(ustawMotyw, '/php/0002_kolory.php', true, 'kolor=' + kolor);
+}
+
+//------------------------------------------------------------------------------
+function dajGrupy() {
+    ajaxGet(ustawGrupy, '/php/0003_daj_grupy.php', false, '');
+}
+function ustawGrupy(json) {
+    json = sprawdzBlad(json);
+    daneGrupy = JSON.parse(json).grupy;
+}
+
+//------------------------------------------------------------------------------
+function dajKontrahentow() {
+    ajaxGet(ustawKontrah, '/php/0003_daj_kontrahentow.php', false, '');
+}
+function ustawKontrah(json) {
+    json = sprawdzBlad(json);
+    daneKontrah = JSON.parse(json).kontrahenci;
+}
+
+//------------------------------------------------------------------------------
+function sprawdzBlad(json) {
+    if (json.indexOf("{") != 0)
+        dialog(json);
+    return json;
+}
+function wynikZapytBazy(tekst) {
+    dajElemPoId("dialog_tresc").innerHTML = tekst;
+    dialog(tekst);
+}
+
+//------------------------------------------------------------------------------
+function zapiszUzytk() {
+    var form = $('#form_nowy_uzytk');
+
+    $.post('../php/0015_zapisz_uzytkownika.php',
+            {
+                log_login: $(form).find('#log_login').val(),
+                log_haslo: $(form).find('#log_haslo').val(),
+
+                imie: $(form).find('#imie').val(),
+                nazwisko: $(form).find('#nazwisko').val(),
+                firma_id: $(form).find('#firma').val(),
+                login: $(form).find('#login').val(),
+                haslo: $(form).find('#haslo').val(),
+                mail: $(form).find('#mail').val(),
+                grupa_id: $(form).find('#grupa').val()
+            },
+            wynikZapytBazy);
 }

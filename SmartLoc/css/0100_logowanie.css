@@ -1,0 +1,119 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+html, body {
+    width: 100%;
+    height: 100%;
+}
+body * {
+    margin: 0;
+    padding: 0;
+}
+#szyba_logowanie {
+    position: absolute;
+    z-index: 99;
+    width: 100%;
+    height: 100%;
+
+}
+#okno_logowanie {
+    position: absolute;
+    left: 32%;
+    width: 24rem;
+
+    top: 27%;
+    height: 10.5rem;
+
+    padding: 1rem;
+}
+#form_logowanie,
+#form_zapomnialem {
+    width: 24rem;
+    border: none;
+}
+#form_logowanie {
+    height: 7.2rem;
+}
+#form_zapomnialem {
+    height: 8rem;
+}
+#form_logowanie > div {
+    width: 100%;
+}
+
+/*----------------------------------------------------------------------------*/
+/*#form_logowanie {
+    width: 100%;
+    height: 7.4rem;
+}*/
+#log_zapomnialem_haslo {
+    height: 5.5rem;
+}
+.log_przyc {
+    width: 100%;
+    height: 1.8rem;
+}
+
+/*----------------------------------------------------------------------------*/
+.blad_logowania {
+    width: 17.6rem;
+    height: 1.8rem;
+    padding-top: 0.2rem;
+    padding-left: 6rem;
+    margin-right: 0;
+}
+.log_dane > * {
+    margin-bottom: 0.1rem;
+    display: inline-block;
+}
+.log_dane > input,
+.log_dane > select {
+    height: 1.3rem;
+    width: 16.9rem;
+}
+
+/*----------------------------------------------------------------------------*/
+.log_dane > h2 {
+    width: 5.8rem;
+}
+.okno_tytul {
+    width: 100%;
+    padding-bottom: 2rem;
+    text-align: center;
+    font-family: "Arial", serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+#okno_logowanie h2 {
+    font-family: "Arial Narrow", serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    /*text-align: left;*/
+}
+#okno_logowanie h3 {
+    font-family: "Arial", serif;
+    font-size: 0.8rem;
+    font-weight: normal;
+    color: red;
+}
+.ukryj {
+    display: none;
+}
+#prz_zapomnialem,
+#prz_nowe_haslo_ok {
+    width: 10.3rem;
+    float: left;
+}
+#prz_login,
+#prz_nowe_haslo_anuluj,
+#prz_nowy_uzytk_zapisz,
+#prz_nowy_uzytk_anuluj {
+    float: right;
+}
+#potw_nowe_haslo {
+    /*margin-top: 1rem;*/
+    padding-top: 2rem;
+    padding-bottom: 1.5rem;
+    text-align: center;
+}

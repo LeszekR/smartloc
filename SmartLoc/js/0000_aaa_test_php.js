@@ -1,0 +1,61 @@
+function atrStat() {
+    var idTab = [];
+    var a;
+    var atrybut = "id";
+    $("*").each(function () {
+        a = $(this).attr(atrybut);
+        if (a != undefined)
+            idTab[idTab.length] = a;
+    });
+
+    var elem;
+    (new Set(idTab)).forEach(function (a) {
+        elem = $("*[" + atrybut + "=" + "\"" + a + "\"" + "]");
+        if (elem.length > 1)
+            console.log(a + " - " + elem.length);
+//        else
+//            console.log(a + " - pojedynczy"); 
+    });
+
+    console.log("liczenie elementów z atrybutem \'" + atrybut + "\' zakończono.")
+}
+
+//------------------------------------------------------------------------------
+function testPostgres() {
+    ajaxGet(dialog, '/php/0000_aaa_test_postgres.php', false);
+}
+
+//------------------------------------------------------------------------------
+function testWiadomMobil(tx) {
+//    var jq = $.noConflict();
+    var tx = $("#wiad_tekst").val();
+    
+    tx = tx.replace(" ", "");
+//    tx = tx.replace(/(\n)+/g, ",");
+//    tx = tx.split(",");
+//    var wiadomosc = {};
+//    var el;
+//    for (var i = 0; i < tx.length; i++) {
+//        el = tx[i].split(":");
+//        wiadomosc[el[0]] = el[1];
+//    }
+
+    
+    $.post("../php/0013_zapisz_wiad_telef.php",
+        {
+            w:tx
+//            t:Number(wiadomosc["t"]),
+//            c:Number(wiadomosc["c"]),
+//            x:Number(wiadomosc["x"]),
+//            y:Number(wiadomosc["y"]),
+//            w:wiadomosc["w"],
+//            i:Number(wiadomosc["i"]),
+//            z:wiadomosc["z"],
+//            p:wiadomosc["p"],
+//            n:Number(wiadomosc["n"]),
+//            s:wiadomosc["s"],
+//            k:wiadomosc["k"]
+        },
+        wynikZapytBazy);
+}
+

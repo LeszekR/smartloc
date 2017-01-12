@@ -9,6 +9,10 @@
     width: 100%;
     height: 100%;
 }
+.okno_opis,
+.okno_tekst {
+    height: 1.2rem;
+}
 
 /*============================================================================*/
 #okno_akcje_samochodu {
@@ -30,14 +34,10 @@
     padding-bottom: 0.2rem;
     margin-bottom: 10%;
 }
-.opis_akc_sam,
-.tx_akc_sam {
-    height: 1.2rem;
-}
-.opis_akc_sam{
+.akc_sam_opis{
     width:30%;
 }
-.tx_akc_sam {
+.akc_sam_tekst {
     width: 68%;
 }
 #div_akc_sam_anuluj {
@@ -52,7 +52,6 @@
 
 /*============================================================================*/
 #okno_filtr_samochodow {
-    /*position: absolute;*/
     display: block;
     width: 56%;
     height: 50%;
@@ -133,7 +132,7 @@
     width: 52%;
     height: 87%;
     padding-left: 0.3rem;
-    
+
     text-align: left;
     float: left;
 }
@@ -208,4 +207,43 @@
 }
 #okno_kolory_dol {
     height: 3.3rem;
+}
+/*============================================================================*/
+#okno_dialog {
+    top: 5%;
+    left: 15%;
+    width: 70%;
+    height: 80%;
+}
+#dialog_tresc {
+    width: 96%;
+    height: 84%;
+    margin: 0.5rem;
+}
+#dialog_przyc {
+    width: 90%;
+    height: 1.5rem;
+    margin: 0.5rem;
+}
+
+/*============================================================================*/
+#okno_dodaj_uzytk {
+    position: absolute;
+    left: 32%;
+    width: 24rem;
+
+    top: 1.5rem;
+    height: 32rem;
+
+    padding: 1rem;
+}
+#form_nowy_uzytk {
+    height: 27.8rem;
+}
+#grupa_firma_uzytk {
+    height: 20rem;
+}
+#blad_haslo_nowe {
+    height: 3.8rem;
+    margin-bottom: 1rem;
 }

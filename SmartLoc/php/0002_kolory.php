@@ -10,11 +10,13 @@ $kolory = array(
     "przyHoverTlo"=>array("#4CB000","rgb(51,153,102)","rgb(173,173,173)"),
     "przyHoverTekst"=>array("white","rgb(255,226,101)","white"),
     //
+    "szybaTlo"=>array("rgba(220,220,220,0.0)","rgba(200,200,200,0.0)","rgba(217,217,217,0.0)"),
     "oknoTlo"=>array("rgb(220,220,220)","rgb(166,192,173)","rgb(217,217,217)"),
     //
     "samTlo"=>array("white","white","white"),
     "samWybrTlo"=>array("rgb(222,255,225)","rgb(225,255,225)","rgb(224,224,224)"),
     "samHoverTlo"=>array("rgb(202,236,205)","rgb(239,255,239)","rgb(173,173,173)"),
+    "samChkbTlo"=>array("rgb(255,183,183)","rgb(255,183,183)","rgb(255,183,183)"),
     //
     "wiadWychTlo"=>array("rgb(202,236,205)","rgb(225,255,255)","rgb(243,243,243)"),
     "wiadPrzTlo"=>array("rgb(236,253,195)","rgb(251,254,222)","rgb(204,204,204)"),

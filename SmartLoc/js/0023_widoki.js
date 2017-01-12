@@ -1,27 +1,40 @@
 //==============================================================================
 function pokazSamochody() {
+ 
+    $('#lewa').removeClass('lewa');
+    $('#prawa').removeClass('prawa');
+
+    $('#lewa').addClass('lewa_glowna');
+    $('#prawa').addClass('prawa_glowna');
+    
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
     pokazMapeSamochodow();
     zdjecie_html.forEach(ukryjElement);
-    
+
     pokazGeofencing(nrZlecTrasy, false);
 }
 
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
     var nrZlecenia = dajNrZlecenia(e);
-
+    
     tworzListeWiadomosci(nrZlecenia);
     dodajAkcje("listaWiadomosci");
 
     var canvas = dajElemPoId("wiadomosc_zdjecie_duze");
-    canvas.getContext('2d').clearRect(0,0,canvas.width, canvas.height);
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+
+    $('#lewa').removeClass('lewa_glowna');
+    $('#prawa').removeClass('prawa_glowna');
+
+    $('#lewa').addClass('lewa');
+    $('#prawa').addClass('prawa');
     
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);
-    
+
     pokazGeofencing(nrZlecenia, true);
 }
 
@@ -78,13 +91,13 @@ function ukryjFiltrSamochodow() {
 function pokazMenu() {
     var przycisk = dajElemPoId("prz_ustawienia");
     var menu = dajElemPoId("okno_menu");
-    
+
     var przycRect = przycisk.getBoundingClientRect();
     var szerPrzy = przycRect.right - przycRect.left;
 
     menu.style.left = (przycisk.offsetLeft + szerPrzy - 190).toString() + "px";
     menu.style.top = "-0.2rem";
-    
+
     pokazElement("szyba_menu");
 }
 
@@ -104,3 +117,59 @@ function ukryjKolory() {
     ukryjElement("szyba_kolory");
 }
 
+//==============================================================================
+function pokazWiadomosc() {
+    ustawAdresyWiadomosc()
+    okno_wiad_html.forEach(pokazElement);
+    ukryjElement("samoch_mapa")
+}
+
+//------------------------------------------------------------------------------
+function ukryjWiadomosc() {
+    pokazElement("samoch_mapa")
+    okno_wiad_html.forEach(ukryjElement);
+}
+
+//==============================================================================
+function pokazWiadAdresyN() {
+    policzZaznaczone();
+    if (nZaznaczonych < 2) {
+        pokazElement("wiad_adresy");
+        ukryjElement("wiad_liczba_odb")
+    } else {
+        $("#n_samoch_wybranych").html(nZaznaczonych);
+        pokazElement("wiad_liczba_odb")
+        ukryjElement("wiad_adresy");
+    }
+}
+
+//==============================================================================
+function pokazDialog() {
+    pokazElement("szyba_dialog");
+}
+
+//------------------------------------------------------------------------------
+function ukryjDialog() {
+    ukryjElement("szyba_dialog");
+}
+
+//==============================================================================
+function pokazDodajUzytkownika() {
+    ukryjMenu();
+    initDodajUzytk();
+    pokazElement("szyba_dodaj_uzytk");
+    $('#grupa').focus();
+}
+
+//------------------------------------------------------------------------------
+function ukryjDodajUzytkownika() {
+    ukryjElement("szyba_dodaj_uzytk");
+    if ($('#form_zapomnialem').css("display") != "none")
+        ukryjZapomnialem();
+}
+
+////------------------------------------------------------------------------------
+//function okDodajUzytkownika() {
+//    if (formOk)
+//        ukryjDodajUzytkownika();
+//}

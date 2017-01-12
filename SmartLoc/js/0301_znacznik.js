@@ -1,5 +1,5 @@
 
-function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyElement = null){
+function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyElement){
 	// Przepisanie danych
 	this.id = id;
 	this.mapa = mapa;
@@ -123,7 +123,11 @@ Znacznik.prototype.czyWidoczny = function(){
 /*
 rodzaj - oba, marker, element
 */
-Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
+Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj){
+	if (rodzaj === undefined){
+		rodzaj = "oba";
+	}
+
 	this.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj);
 	
 	this.sluchacze[this.sluchacze.length] = {
@@ -134,7 +138,11 @@ Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba")
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj="oba"){
+Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj){
+	if (rodzaj === undefined){
+		rodzaj = "oba";
+	}
+
 	var zdarzenieMarker = zdarzenie;
 	var zdarzenieElement = zdarzenie;
 	

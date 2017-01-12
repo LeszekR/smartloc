@@ -1,13 +1,34 @@
 <?php
 
-$adresy = '{"adresy":""}';
+require '0000_baza_zapytania_proste.php';
 
+//------------------------------------------------------------------------------
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 
-    $plik = '../dane/json/0002_dane_adr_' . htmlspecialchars($_GET['zlecenie']) . '.json';
+    $zlecenie = htmlspecialchars($_GET['zlecenie']);
 
-    if (file_exists($plik))
-        $adresy = file_get_contents($plik);
+    $pelne = false;
+    if (isset($_GET["pelne"]) && !empty($_GET["pelne"])) {
+        $pelne = htmlspecialchars($_GET["pelne"]);
+    }
+    $adresy = dajAdresy($zlecenie, $pelne);
 }
+echo '{"adresy":' . $adresy . "}";
 
-echo $adresy;
+//------------------------------------------------------------------------------
+function dajAdresy($zlecenie, $pelne) {
+
+    if ($pelne) {
+        $kol = "zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu";
+    } else {
+        $kol = "zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t";
+    }
+
+    $adresy = sqlSelect("public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
+
+    $adresy = json_encode($adresy);
+    $adresy = str_replace('null', '""', $adresy);
+    $adresy = str_replace('adunek', '', $adresy);
+
+    return $adresy;
+}

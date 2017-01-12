@@ -102,13 +102,14 @@ function zamknijOknoIFiltruj() {
             wiersz.classList.remove("ukryj");
             zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], true)
 
-        } else {
+        }
+        else {
             dane_sam[i]["wiersz"].classList.add("ukryj");
             zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], false)
         }
     }
-	
-	odswiezMapeSamPoFiltrowaniu();
+
+    odswiezMapeSamPoFiltrowaniu();
 }
 
 //------------------------------------------------------------------------------
@@ -164,7 +165,8 @@ function zamienTekstComboFunc(tryb, przycisk) {
         przycisk.dataset.tx = "combobox";
         polePokaz = "txt_filtr_sam_elementy" + nr;
         poleUkryj = "combo_filtr_sam_elementy" + nr;
-    } else {
+    }
+    else {
         przycisk.dataset.tx = "pole_tekst";
         polePokaz = "combo_filtr_sam_elementy" + nr;
         poleUkryj = "txt_filtr_sam_elementy" + nr;
@@ -201,31 +203,54 @@ function dodajElementCombo(combo, wartosc, tekst) {
 }
 
 //------------------------------------------------------------------------------
+function wypelnijCombo(combo, elementy, pierwszyPusty) {
+
+    // usunięcie poprzednich elementów
+    while (combo.firstChild)
+        combo.removeChild(combo.firstChild)
+
+    // pusty element na początku listy
+    if (pierwszyPusty)
+        dodajElementCombo(combo, '', '');
+
+    // wczytanie nowych elementów
+    if (elementy[0].constructor === Object) {
+
+        var klucze = Object.keys(elementy[0]);
+        for (var k in elementy) {
+            elem = elementy[k];
+            dodajElementCombo(combo, elem[klucze[0]], elem[klucze[1]]);
+        }
+    }
+
+    else if (elementy[0].constructor === Array) {
+        for (var k in elementy) {
+            elem = elementy[k];
+            dodajElementCombo(combo, elem[0], elem[1]);
+        }
+    }
+
+    else {
+        for (var k in elementy)
+            dodajElementCombo(combo, elementy[k], elementy[k]);
+    }
+}
+
+//------------------------------------------------------------------------------
 function wypelnijComboElementy(kolumna) {
 
     var lista = listaElementowKolumny(kolumna);
 
     var combo, comboLista, elem;
 
-//    // pusty element na początku listy
-//    lista.unshift("");
-
     for (var i = 1; i < 4; i++) {
         combo = document.getElementById("combo_filtr_sam_elementy_" + i);
 
-        // usunięcie poprzednich elementów
-        while (combo.firstChild)
-            combo.removeChild(combo.firstChild)
-
         // pusty element na początku listy w drugim i trzecim combo
         if (i > 1)
-            lista.unshift("");
-
-        // wczytanie nowych elementów
-        for (var k in lista) {
-            elem = lista[k];
-            dodajElementCombo(combo, elem, elem);
-        }
+            wypelnijCombo(combo, lista, true);
+        else
+            wypelnijCombo(combo, lista, false);
     }
 }
 
@@ -254,7 +279,6 @@ function listaElementowKolumny(kolumna) {
 function wypelnijComboOperatory() {
 
     var operatory = [
-        "",
         "rowna_sie",
         "nie_rowna_sie",
         "zawiera",
@@ -270,10 +294,7 @@ function wypelnijComboOperatory() {
     var combo;
     for (var i = 1; i < 4; i++) {
         combo = document.getElementById("combo_filtr_sam_operator_" + i);
-
-        if (combo.options.length == 0)
-            for (var j in operatory)
-                dodajElementCombo(combo, operatory[j], slownik[operatory[j]]);
+        wypelnijCombo(combo, operatory, true)
     }
 }
 
@@ -334,7 +355,8 @@ function filtrujWiersz(filtr, i) {
 
         if (operator == "") {
             kryteria[k] = true;
-        } else {
+        }
+        else {
 
             if (filtr["combo" + k])
                 kryterium = filtr["krytCombo" + k].toLowerCase();

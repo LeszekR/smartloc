@@ -1,7 +1,13 @@
 /*============================================================================*/
-.opis_akc_sam, .tx_akc_sam {
+.okno_opis, .okno_tekst {
     display: inline-block;
-    
+}
+
+/*============================================================================*/
+/* formularze */
+input {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
 }
 
 /*============================================================================*/
@@ -16,4 +22,45 @@
 }
 #prz_kolory_ok {
     float: left;
+}
+
+/*============================================================================*/
+#dialog_tresc {
+    overflow: auto;
+}
+#dialog_przyc {
+    float: right;
+}
+
+/*============================================================================*/
+#wiad_adr_zal *, 
+#wiad_adr_rozl *
+{float: left;}
+
+#div_wiad_tresc > div,
+#div_wyslij_wiad_dol > div
+{float: left;}
+
+#div_wiad_przyciski input,
+#div_wiad_przyciski label
+{float: left;}
+
+#div_wiad_przyciski .przycisk {float: right;}
+
+/*-------------------------------------*/
+#wiad_zaladunek *,
+#wiad_rozladunek *,
+.textarea {
+    overflow-y: auto;
+}
+
+/*============================================================================*/
+#prz_dialog_ok {
+    float: right;
+}
+
+/*============================================================================*/
+#wiad_tekst {
+    font-family: "Arial", serif;
+    font-size: 0.9rem;
 }

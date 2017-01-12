@@ -1,0 +1,471 @@
+Postgres:<br>BŁĄD:  odmowa dostępu do sekwencji pozycja_id_seq<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES (5, 1483037138);<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko "Trąba"
+LINE 1: ...owcy, nadawca, n_poz, tresc) VALUES (5, 1, Stefan Trąba, 128...
+                                                             ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc) VALUES (5, 1, Stefan Trąba, 1286, Trzecia próba.);<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 1: SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT telefon FROM public.sl_kierowca WHERE samochod_id = ;<br><br> - 0
+2017-Jan-Sun 04:21:16Postgres:<br>BŁĄD:  błąd składni w lub blisko "19"
+LINE 1: ...CT id FROM smartloc.pozycja WHERE c >= 2016-09-27 19:03:00 A...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT id AS id_wiad, nadawca AS nadaw, do_kierowcy AS do_kier, n_poz, o_poz, c_poz, tresc, zdjecie AS plik, c FROM smartloc.wiadomosc WHERE n_poz IN (SELECT id FROM smartloc.pozycja WHERE c >= 2016-09-27 19:03:00 AND c <= 2038-01-19 03:14:07) LEFT JOIN (SELECT id, c FROM smartloc.pozycja) poz ON poz.id = n_poz ORDER BY c;<br><br> - 0
+2017-Jan-Sun 04:25:11Postgres:<br>BŁĄD:  błąd składni w lub blisko "LEFT"
+LINE 1: ...ozycja WHERE c >= 1474637592 AND c <= 2147480047) LEFT JOIN ...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT id AS id_wiad, nadawca AS nadaw, do_kierowcy AS do_kier, n_poz, o_poz, c_poz, tresc, zdjecie AS plik, c FROM smartloc.wiadomosc WHERE n_poz IN (SELECT id FROM smartloc.pozycja WHERE c >= 1474637592 AND c <= 2147480047) LEFT JOIN (SELECT id, c FROM smartloc.pozycja) poz ON poz.id = n_poz ORDER BY c;<br><br> - 0
+2017-Jan-Sun 10:52:25Postgres:<br>BŁĄD:  odmowa dostępu do relacji sl_samochod_zlecenie<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie ;<br><br> - 0
+2017-Jan-Fri 11:02:16Postgres:<br>BŁĄD:  odmowa dostępu do relacji grupa<br><br>Zapytanie SQL:<br>SELECT * FROM smartloc.grupa ;<br><br> - 0
+2017-Jan-Fri 11:02:16Postgres:<br>BŁĄD:  kolumna "typ" nie istnieje
+LINE 1: SELECT DISTINCT id, nazwa, typ
+                                   ^<br><br>Zapytanie SQL:<br>SELECT DISTINCT id, nazwa, typ
+        FROM 
+            (SELECT klient_id AS id, klient AS nazwa
+            FROM sl_zlecenie) kli
+
+        UNION 
+            SELECT przewoznik_id, przewoznik_skrot AS nazwa
+            FROM public.sl_samochod
+
+        ORDER BY nazwa;
+        <br><br> - 0
+2017-Jan-Fri 11:02:52Postgres:<br>BŁĄD:  odmowa dostępu do relacji grupa<br><br>Zapytanie SQL:<br>SELECT * FROM smartloc.grupa ;<br><br> - 0
+2017-Jan-Fri 04:32:33Postgres:<br>BŁĄD:  błąd składni w lub blisko ")"
+LINE 1: ...('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', '', );
+                                                                     ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, firma, login, haslo, email, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', '', );<br><br> - 0
+2017-Jan-Fri 04:40:55Postgres:<br>BŁĄD:  błąd składni w lub blisko ")"
+LINE 1: ...Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', );
+                                                                     ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', );<br><br> - 0
+2017-Jan-Fri 04:42:35Postgres:<br>BŁĄD:  międzybazodanowe referencje nie są zaimplementowane: "smartloc.smartloc.uzytkownik"
+LINE 1: INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, fi...
+                    ^<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', 1);<br><br> - 0
+2017-Jan-Fri 04:44:25Postgres:<br>BŁĄD:  odmowa dostępu do relacji uzytkownik<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', 1);<br><br> - 0
+2017-Jan-Fri 04:51:52Postgres:<br>BŁĄD:  odmowa dostępu do sekwencji uzytkownik_id_seq<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('Leszek', 'Rudnicki', '52525', 'lesrudni', 'rm2002', 'zarzur@wp.pl', 1);<br><br> - 0
+2017-Jan-Fri 08:19:49Postgres:<br>BŁĄD:  błąd składni w lub blisko "$"
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$log_login...
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$log_login;<br><br> - 0
+2017-Jan-Tue 11:35:33Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>SELECT * FROM  ;<br><br> - 0
+2017-Jan-Tue 11:36:28Postgres:<br>BŁĄD:  przygotowane wyrażenie "public.sl_samochod_zlecenie" nie istnieje<br><br>Zapytanie SQL:<br>SELECT * FROM  ;<br><br> - 0
+2017-Jan-Tue 11:41:22Postgres:<br>BŁĄD:  przygotowane wyrażenie "public.sl_samochod_zlecenie" nie istnieje<br><br>Zapytanie SQL:<br>SELECT * FROM  ;<br><br> - 0
+2017-Jan-Tue 11:46:30Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:53:48Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:54:43Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:55:11Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:56:26Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:56:49Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:57:35Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 11:58:07Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 12:02:38Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 12:06:30Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 12:21:13Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 12:31:38Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie ;<br><br> - 0
+2017-Jan-Tue 12:35:32Postgres:<br>BŁĄD:  bieżąca transakcja została przerwana, polecenia ignorowane do końca bloku transakcji<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Tue 01:50:25Postgres:<br>BŁĄD:  brak parametru $1
+LINE 14:                     samochod_id = $1
+                                           ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 01:51:34Postgres:<br>BŁĄD:  brak parametru $1
+LINE 14:                     samochod_id = $1
+                                           ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 01:54:34Postgres:<br>BŁĄD:  brak parametru $1
+LINE 14:                     samochod_id = $1
+                                           ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 01:56:20Postgres:<br>BŁĄD:  brak parametru $1
+LINE 14:                     samochod_id = $1
+                                           ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 01:58:42Postgres:<br>BŁĄD:  brak parametru $1
+LINE 14:                     samochod_id = $1
+                                           ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 01:59:51Postgres:<br>BŁĄD:  brak parametru $1
+LINE 14:                     samochod_id = $1
+                                           ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 02:00:36Postgres:<br>BŁĄD:  brak parametru $2
+LINE 18:                         WHERE c >= $2 AND c <= $3) 
+                                            ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = 2
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 02:02:51Postgres:<br>BŁĄD:  brak parametru $2
+LINE 18:                         WHERE c >= $2 AND c <= $3) 
+                                            ^<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                do_kierowcy AS do_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie AS plik, 
+                c 
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = 2
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            ORDER BY c<br><br> - 0
+2017-Jan-Tue 02:58:30Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES (0,0,0,0);<br><br> - 0
+2017-Jan-Tue 03:00:17Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES (0,0,0,0);<br><br> - 0
+2017-Jan-Tue 03:01:16Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES (0,0,0,0);<br><br> - 0
+2017-Jan-Tue 03:01:42Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($10,$20,$30,$40);<br><br> - 0
+2017-Jan-Tue 03:02:45Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Jan-Tue 03:09:26Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Jan-Tue 03:13:03Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Jan-Tue 03:14:52Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4,);<br><br> - 0
+2017-Jan-Tue 03:15:49Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 4 parametrów, zaś przygotowane wyrażenie "zapiszPozycje" wymaga 0<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ('$1','$2','$3','$4');<br><br> - 0
+2017-Jan-Tue 03:49:33Postgres:<br>BŁĄD:  przygotowane wyrażenie "zapiszPozycje" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ('$1','$2','$3','$4');<br><br> - 0
+2017-Jan-Tue 03:50:45Postgres:<br>BŁĄD:  przygotowane wyrażenie "zapiszPozycje" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ('$1','$2','$3','$4');<br><br> - 0
+2017-Jan-Tue 03:51:01Postgres:<br>BŁĄD:  przygotowane wyrażenie "zapiszPozycje" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ('$1','$2','$3','$4');<br><br> - 0
+2017-Jan-Tue 03:51:19Postgres:<br>BŁĄD:  przygotowane wyrażenie "zapiszPozycje" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ('$1','$2','$3','$4');<br><br> - 0
+2017-Jan-Tue 03:51:36Postgres:<br>BŁĄD:  przygotowane wyrażenie "zapiszPozycje" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ('$1','$2','$3','$4');<br><br> - 0
+2017-Jan-Tue 04:09:24Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>SELECT SELECT MAX(id) AS id FROM smartloc.pozycja ;<br><br> - 0
+2017-Jan-Tue 04:16:09Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: ""<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Tue 04:32:46Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "51.356288"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Tue 04:33:54Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "19.601964"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Tue 04:34:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "19.601964"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, x, y, c) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Wed 09:06:38Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:08:43Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:08:50Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:10:09Postgres:<br>BŁĄD:  brak parametru $1
+LINE 1: SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;
+                                                          ^<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jan-Wed 09:15:02Postgres:<br>BŁĄD:  błąd składni w lub blisko "WHERE"
+LINE 1: SELECT smartloc.uzytkownik FROM  WHERE haslo;
+                                         ^<br><br>Zapytanie SQL:<br>SELECT smartloc.uzytkownik FROM  WHERE haslo;<br><br> - 0
+2017-Jan-Wed 09:21:01Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 1 parametrów, zaś przygotowane wyrażenie "" wymaga 0<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login='$1';<br><br> - 0
+2017-Jan-Wed 09:23:28Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 1 parametrów, zaś przygotowane wyrażenie "" wymaga 0<br><br>Zapytanie SQL:<br>SELECT haslo FROM smartloc.uzytkownik WHERE login='$1';<br><br> - 0
+2017-Jan-Wed 09:27:53Postgres:<br>BŁĄD:  przygotowane wyrażenie "czasWiadBiura" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO pozycja (samochod_id, c) VALUES ($1, $2);<br><br> - 0
+2017-Jan-Wed 09:37:20Postgres:<br>BŁĄD:  przygotowane wyrażenie "czasWiadBiura" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO pozycja (samochod_id, c) VALUES ($1, $2);<br><br> - 0
+2017-Jan-Wed 09:38:36Postgres:<br>BŁĄD:  przygotowane wyrażenie "wiadomoscBiura" nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc) VALUES ($1, $2, '$3', $4, '$5');<br><br> - 0
+2017-Jan-Wed 10:15:49Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 7:                         AND do_kierowcy = 1
+                                ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                    (SELECT id, samochod_id, nadawca, n_poz, tresc
+                    FROM smartloc.wiadomosc
+                    WHERE 
+                        samochod_id = 
+                        AND do_kierowcy = 1
+                        AND o_poz IS NULL AND c_poz IS NULL) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Jan-Wed 10:18:17Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 7:                         AND do_kierowcy = 1
+                                ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                    (SELECT id, samochod_id, nadawca, n_poz, tresc
+                    FROM smartloc.wiadomosc
+                    WHERE 
+                        samochod_id = 
+                        AND do_kierowcy = 1
+                        AND o_poz IS NULL AND c_poz IS NULL) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Jan-Wed 09:05:02Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.uzytkownik (imie, nazwisko, firma_id, login, haslo, mail, grupa_id) VALUES ('$1', '$2', $3, '$4', '$5', '$6', $7);<br><br> - 0
+2017-Jan-Thu 09:48:28Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:08:24Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:28:03Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:30:29Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:33:50Postgres:<br>BŁĄD:  błąd składni w lub blisko ","
+LINE 1: SELECT nr_zlec_klienta,,
+                               ^<br><br>Zapytanie SQL:<br>SELECT nr_zlec_klienta,,
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = 52522;<br><br> - 0
+2017-Jan-Thu 01:52:24Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 01:52:47Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 01:56:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT samochod_id FROM public.sl_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jan-Thu 01:56:24Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 01:56:24Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT start,koniec FROM smartloc.zlecenie_monitorowane WHERE nr_zlec_naszego = $1;<br><br> - 0
+2017-Jan-Thu 02:49:46Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT samochod_id FROM public.sl_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jan-Thu 02:49:47Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jan-Thu 02:49:54Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT start,koniec FROM smartloc.zlecenie_monitorowane WHERE nr_zlec_naszego = $1;<br><br> - 0
+2017-Jan-Thu 06:13:22Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 18:             WHERE klient_id = ;
+                                       ^<br><br>Zapytanie SQL:<br>SELECT 
+                nr_zlec_klienta,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                zalad_termin,
+                rozlad_termin,
+                prz_zalad_termin,
+                prz_rozlad_termin,
+                ost_poz_x,
+                ost_poz_y
+            FROM public.sl_samochod_zlecenie
+            WHERE klient_id = ;<br><br> - 0

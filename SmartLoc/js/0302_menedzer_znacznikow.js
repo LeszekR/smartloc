@@ -1,5 +1,8 @@
 
-function MenedzerZnacznikow(mapa, opcje={}){
+function MenedzerZnacznikow(mapa, opcje){
+	if(opcje === undeefined){
+		opcje = {};
+	}
 	// Przepisanie danych
 	this.mapa = mapa;
 	
@@ -8,7 +11,7 @@ function MenedzerZnacznikow(mapa, opcje={}){
 	this.grupy = {};
 	this.grupyZnacznikow = {};
 	
-	this.licznikPokazaniaDanych = null
+	this.licznikPokazaniaDanych = null;
 	
 	// {zdarzenie: "", rodzaj: "znacznik|element|oba", funkcja: "", funkcjaPriv: "", rodzajObiektu="znacznik|grupa"}
 	// funkcjaPriv ma za zadanie wywołać funkcję
@@ -83,7 +86,10 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa="1"){
+MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa){
+	if (podgrupa === undefined){
+		podgrupa = "1";
+	}
 	var znacznik = this.pobierzZnacznik(znacznik);
 	
 	if (znacznik == null || this.grupy[grupa] == undefined){
@@ -346,7 +352,11 @@ MenedzerZnacznikow.prototype.powiadomOdznaczenie = function(znacznik){
 rodzaj - oba, marker, element
 funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
 */
-MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
+MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
+	if (rodzaj === undefined){
+		rodzaj = "oba";
+	}
+
 	(function(menedzerZnacznikow, funkcja){		
 		funkcjaPriv = function(e){
 			var element = this;
@@ -375,7 +385,11 @@ MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja,
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
+MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
+	if (tylkoWybrane === undefined){
+		tylkoWybrane = false;
+	}
+
 	var graniceMapy = new google.maps.LatLngBounds();
 	var poprzednieGranice = this.mapa.getBounds();
 	var centruj = false;
