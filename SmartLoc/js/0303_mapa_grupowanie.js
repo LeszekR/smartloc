@@ -357,7 +357,11 @@ function GrupaZnacznikow(mapa, warstwaGrup){
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa="1"){	
+GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){	
+	if (podgrupa === undefined){
+		podgrupa = "1";
+	}
+
 	this.znaczniki[this.znaczniki.length] = znacznik
 	this.podgrupy[znacznik.pobierzId()] = podgrupa;
 	
