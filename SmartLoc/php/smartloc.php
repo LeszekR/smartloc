@@ -279,14 +279,8 @@
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_wiad_sms">
-<!--                        <h2>Smartloc na telefonie kierowcy jest wyłączony.</h2>
-                        <h2>Wiadomość można teraz wysłac tylko przez sms. To może pociągnąć koszty dla przewoźnika.</h2>
-                        <h2>Jeśli decydujesz wysłać wiadomość sms-em zaznacz ten checkbox:</h2> 
-                        <br>
-                        <h2 id="h_chkb_sms">
-                            <label for="chkb_sms" data-tx="wyslij_przez_sms"></label>
-                            <input id="chkb_wyslij_przez_sms" type="checkbox" name="chkb_sms">
-                        </h2>-->
+                        <input id="prz_dodaj_zdjecia" type="button" class="przycisk" data-tx="dodaj_zdjecie" value=" ">
+                        <input id="wybor_plikow" type="file"  multiple>
                     </div>
                 </div>
                 <?php } ?>
@@ -343,45 +337,45 @@
                 <div id="okno_filtr_samochodow" class="okno">
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="div_filtr_sam_lewa">
-                        <input id="prz_wszystkie" type="button" class="przycisk prz_filtr_samoch" data-tx="wszystkie"  value=" ">
-                        <input id="prz_moje" type="button" class="przycisk prz_filtr_samoch" data-tx="moje" value=" ">
-                        <input id="prz_niepuste" type="button" class="przycisk prz_filtr_samoch" data-tx="niepuste" value=" ">
-                        <input id="prz_puste" type="button" class="przycisk prz_filtr_samoch" data-tx="puste" value=" ">
+                    <div id="div_filtr_lewa">
+                        <input id="prz_wszystkie" type="button" class="przycisk prz_filtr" data-tx="wszystkie"  value=" ">
+                        <input id="prz_moje" type="button" class="przycisk prz_filtr" data-tx="moje" value=" ">
+                        <input id="prz_niepuste" type="button" class="przycisk prz_filtr" data-tx="niepuste" value=" ">
+                        <input id="prz_puste" type="button" class="przycisk prz_filtr" data-tx="puste" value=" ">
                     </div>
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                    <div id="div_filtr_sam_prawa">
+                    <div id="div_filtr_prawa">
 
-                        <div class="div_filtr_sam_kryteria">
+                        <div class="div_filtr_kryteria">
                             <select id="combo_filtr_sam_operator_1"></select>
                             <select id="combo_filtr_sam_elementy_1"></select>
                             <input id="txt_filtr_sam_elementy_1" class="ukryj" type="text">
                             <input id="prz_text_combo_1" class="prz_regex przyc_sredni" data-tx="pole_tekst">
                         </div>
 
-                        <div class="div_filtr_sam_spojnik">
+                        <div class="div_filtr_spojnik">
                             <input id="radio_filtr_sam_oraz_1" name="radio_filtr_sam_1" type="radio" class="radio_oraz" value="oraz">
                             <label for="radio_filtr_sam_oraz_1" class="label_oraz" data-tx="oraz"></label>
                             <input id="radio_filtr_sam_lub_1" name="radio_filtr_sam_1" type="radio" class="radio_lub" value="lub">
                             <label for="radio_filtr_sam_lub_1" class="label_lub"  data-tx="lub"></label>
                         </div>
 
-                        <div class="div_filtr_sam_kryteria">
+                        <div class="div_filtr_kryteria">
                             <select id="combo_filtr_sam_operator_2"></select>
                             <select id="combo_filtr_sam_elementy_2"></select>
                             <input id="txt_filtr_sam_elementy_2" class="ukryj" type="text">
                             <input id="prz_text_combo_2" class="prz_regex przyc_sredni" data-tx="pole_tekst">
                         </div>
 
-                        <div class="div_filtr_sam_spojnik">
+                        <div class="div_filtr_spojnik">
                             <input id="radio_filtr_sam_oraz_2" name="radio_filtr_sam_2" type="radio" class="radio_oraz" value="oraz">
                             <label for="radio_filtr_sam_oraz_2" class="label_oraz" data-tx="oraz"></label>
                             <input id="radio_filtr_sam_lub_2" name="radio_filtr_sam_2" type="radio" class="radio_lub" value="lub">
                             <label for="radio_filtr_sam_lub_2" class="label_lub"  data-tx="lub"></label>
                         </div>
 
-                        <div class="div_filtr_sam_kryteria">
+                        <div class="div_filtr_kryteria">
                             <select id="combo_filtr_sam_operator_3"></select>
                             <select id="combo_filtr_sam_elementy_3"></select>
                             <input id="txt_filtr_sam_elementy_3" class="ukryj" type="text">
@@ -389,7 +383,7 @@
                         </div>
 
 
-                        <div class="div_filtr_sam_ok">
+                        <div class="div_filtr_ok">
                             <div id="div_blad_filtra"><h2 data-tx="podaj_kryt_filtra"></h2></div>
                             <input id="prz_filtr_sam_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                         </div>
@@ -516,7 +510,10 @@
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_dialog" class="okno">
-                    <div id="dialog_tresc"><h2 id="dialog_tekst"></h2></div>
+                    <div id="dialog_tresc">
+                        <h2 id="dialog_tekst"></h2>
+                    </div>
+                    
                     <div id="dialog_przyc">
                         <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>

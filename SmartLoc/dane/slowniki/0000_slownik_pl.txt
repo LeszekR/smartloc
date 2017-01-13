@@ -112,11 +112,11 @@ czy_rozl_skonczony::Czy rozładunek zakończony?
 wlacz_apk::Proszę włączyć SmartLoc.
 skontaktuj_sie::Proszę o telefon.
 zadzwon::Proszę o pilny kontakt telefoniczny na nr: 
+dodaj_zdjecie::dodaj zdjęcie
 przeslij_dalej::prześlij dalej
 wyslij::wyślij
 nie_wybrano_aut::Nie wybrano żadnych samochodów jako odbiorców wiadomości.
 brak_tekstu_wiadomosci::Wiadomość jest pusta nie ma czego wysłać.
-wyslij_przez_sms::wyślij przez sms
 zlecenia::zlecenia
 termin_zaladunku::termin załadunku
 zaladunek_kod::załadunek kod

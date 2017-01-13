@@ -8,7 +8,7 @@
 
 
 [class*="kierowca"] {width: 25.42%; min-width: 25.42%; max-width: 25.42%;}
-[class*="sam"] {width: 16.95%; min-width: 16.95%; max-width: 16.95%;}
+[class*="sam_nr_rej"] {width: 16.95%; min-width: 16.95%; max-width: 16.95%;}
 [class*="status"] {width: 3.39%; min-width: 3.39%; max-width: 3.39%;}
 [class*="td_czas_dojazdu"] {width: 10.17%; min-width: 10.17%; max-width: 10.17%;}
 [class*="spedytorzy"] {width: 5.93%; min-width: 5.93%; max-width: 5.93%;}

@@ -4,8 +4,10 @@
 */
 
 .przycisk, .przyc_sredni, .przyc_maly, .przyc_menu {
+    height: 1.3rem;
+
     margin: 0.2rem;
-    padding: 0.2rem;
+    /*padding: 0.2rem;*/
     margin-right: 0.5%;
     margin-left: 0.5%;
 
@@ -15,16 +17,20 @@
     font-weight: bold;
 }
 .przycisk {
-    min-width: 7.5rem;
+    min-width: 7.9rem;
 }
 .przyc_sredni {
-    width: 5rem;
+    width: 5.2rem;
 }
 .przyc_maly {
-    width: 1.5rem;
+    width: 1.7rem;
+}
+.prz_wiadom_szybka {
+    width: 15rem;
+    /*text-align: left;*/
 }
 #prz_sam_zaznacz {
-    min-width: 4.5rem;
+    min-width: 4.9rem;
     margin-right: 1rem;
     float: left;
 }
@@ -45,5 +51,4 @@
     margin: 0;
     text-align: left;
     font-size: 70%;
-    /*border: 1px solid red;*/
 }

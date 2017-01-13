@@ -7,9 +7,6 @@
     margin: 0;
     padding: 0;
 }
-.przycisk, .przyc_sredni, .przyc_maly, przyc_menu {
-    height: 1.3rem;
-}
 
 /*----------------------------------------------------------------------------*/
 html, 
@@ -51,23 +48,8 @@ body,
 {
     width: 100%;
 }
-/*[class*="td_wybierz"]        {width: 2%;}
-[class*="td_ost_odpyt"]      {width: 4.8%;}
-[class*="nr_zlec_naszego"]{width: 9.7%;}
-[class*="klient"]         {width: 11%;}
-[class*="nr_zlec_klienta"]{width: 17%;}
-[class*="przewoznik"]     {width: 11%;}
-[class*="kierowca"]       {width: 15%;}
-[class*="sam"]            {width: 10%;}
-[class*="status"]         {width: 2%;}
-[class*="td_czas_dojazdu"]   {width: 6%;}
-[class*="spedytorzy"]     {width: 3.5%;}
-[class*="td_nowa_wiadom"]    {width: 3%;}
-[class*="td_tel_aktywny"]    {width: 3%;}
-#nag_ostatni            {width: 20px;}*/
 /*-------------------------------*/
 #samochody {
-    /*height: 94%;*/
     height: 100%;
 }
 #naglowki, 
@@ -301,5 +283,4 @@ h4 {
 #div_wiad_sms label {
     margin-right: 0.5rem;
 }
-.prz_wiadom_szybka {width: 15rem;}
 #chkb_wyslij_przez_sms {width: 1.2rem; height: 1.2rem;}

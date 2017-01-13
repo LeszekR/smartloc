@@ -112,11 +112,11 @@ czy_rozl_skonczony::Is unloading finished?
 wlacz_apk::Please turn SmartLoc on.
 skontaktuj_sie::Please call us
 zadzwon::Please call as soon as possible the number: 
+dodaj_zdjecie::add picture
 przeslij_dalej::forward
 wyslij::send
 nie_wybrano_aut::You have not chosen any trucks to receve the message.
 brak_tekstu_wiadomosci::The message is empty nothing to send.
-wyslij_przez_sms::send by text
 zlecenia::orders
 termin_zaladunku::loading date
 zaladunek_kod::load. postal code

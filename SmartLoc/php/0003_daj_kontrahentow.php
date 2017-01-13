@@ -9,7 +9,7 @@ $sql = "SELECT DISTINCT id, nazwa
             FROM sl_zlecenie) kli
 
         UNION 
-            SELECT przewoznik_id, przewoznik_skrot AS nazwa
+            SELECT przewoznik_id, przewoznik AS nazwa
             FROM public.sl_samochod
 
         ORDER BY nazwa;

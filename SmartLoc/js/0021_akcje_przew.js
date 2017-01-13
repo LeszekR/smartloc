@@ -24,6 +24,7 @@ function dodajAkcje(typ) {
         {
             Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
             Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
             dodajAkcjePrzyciskow();
             break;
         }
@@ -92,6 +93,7 @@ function dodajAkcjePrzyciskow() {
 //        ["prz_wiad_ok", testWiadomMobil],
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
+        ["prz_dodaj_zdjecia", pokazWyborPlikow],
 
         // okno nowy użytkownik
         // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
@@ -144,6 +146,9 @@ function dodajAkcjePrzyciskow() {
             pokazWiadAdresyN();
         });
     });
+    
+    // wybór zdjęć do wysłania
+    $('#wybor_plikow').change(dodajZdjecia);
 }
 
 //------------------------------------------------------------------------------
@@ -181,4 +186,9 @@ function dodajAkcjeMapyTrasy() {
     divMapa.addEventListener('mousemove', mapaTrasyMouseMove);
     divMapa.addEventListener('mouseup', mapaTrasyMouseUp);
     divMapa.addEventListener('mouseout', mapaTrasyOut);
+}
+
+//------------------------------------------------------------------------------
+function dodajZdjecia() {
+    var pliki = this.files;
 }

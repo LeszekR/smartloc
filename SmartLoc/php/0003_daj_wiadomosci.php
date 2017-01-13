@@ -36,7 +36,7 @@ function dajWiadomosci($zlecenie) {
                 do_kierowcy AS do_kier, 
                 n_poz, o_poz, c_poz, 
                 tresc, 
-                zdjecie AS plik, 
+                plik, 
                 c 
 
             FROM 
@@ -53,6 +53,10 @@ function dajWiadomosci($zlecenie) {
             LEFT JOIN 
                 (SELECT id, c FROM smartloc.pozycja) poz 
                 ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
 
             ORDER BY c";
 

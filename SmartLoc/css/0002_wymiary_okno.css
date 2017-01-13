@@ -18,15 +18,22 @@
 #okno_akcje_samochodu {
     top: 27%;
     left: 35%;
-    width: 30%;
+    width: 22%;
     height: 46%;
     padding-top: 1rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
 }
 #div_akc_sam_nagl,
 #okno_akcje_samochodu .prz_akcje_samoch,
 #div_akc_sam_anuluj {
-    width: 80%;
-    margin-left: 10%;
+    width: 100%;
+}
+.okno_opis {
+    width: 30%;
+}
+.okno_tekst {
+    width: 68%;
 }
 #div_akc_sam_nagl {
     height: 4rem;
@@ -56,14 +63,14 @@
     width: 56%;
     height: 50%;
 }
-#div_filtr_sam_lewa {
+#div_filtr_lewa {
     width: 25%;
 }
-#div_filtr_sam_prawa {
+#div_filtr_prawa {
     width: 68.8%;
 }
-#div_filtr_sam_lewa, 
-#div_filtr_sam_prawa {
+#div_filtr_lewa, 
+#div_filtr_prawa {
     height: 73%;  
     float: left;
 }
@@ -72,8 +79,8 @@
     height: 10%;
     display: inline-block;
 }
-#div_filtr_sam_lewa, 
-#div_filtr_sam_prawa,
+#div_filtr_lewa, 
+#div_filtr_prawa,
 #div_filtr_sam_dol {
     padding: 1.5%;
     padding-top: 2.5%;
@@ -82,25 +89,25 @@
     padding-top: 3%;
 }*/
 /*-------------------------------------*/
-.prz_filtr_samoch,
-.div_filtr_sam_kryteria,
-.div_filtr_sam_spojnik,
-.div_filtr_sam_ok {
+.prz_filtr,
+.div_filtr_kryteria,
+.div_filtr_spojnik,
+.div_filtr_ok {
     width: 100%;
 }
 #okno_filtr_samochodow .przycisk,
 #okno_filtr_samochodow .przyc_sredni {
     margin: 0;
 }
-#div_filtr_sam_lewa .prz_filtr_samoch {
+#div_filtr_lewa .prz_filtr {
     margin: 0;
     margin-bottom: 0.5rem;
 }
-.div_filtr_sam_kryteria, 
-.div_filtr_sam_spojnik {
+.div_filtr_kryteria, 
+.div_filtr_spojnik {
     height: 1.4rem;
 }
-.div_filtr_sam_spojnik {
+.div_filtr_spojnik {
     margin-top: 1.5rem;
     margin-bottom: 0.3rem;
 }
@@ -112,7 +119,7 @@
     margin-top: 1.5rem;
     margin-bottom: 1rem;
 }
-.div_filtr_sam_ok {
+.div_filtr_ok {
     height: 5rem;
 }
 [id*="combo_filtr_sam"],
@@ -247,3 +254,14 @@
     height: 3.8rem;
     margin-bottom: 1rem;
 }
+
+/*============================================================================*/
+/* filechooser - wybór plików */
+#wybor_plikow {
+    display: none;
+    width: 60%;
+    height: 60%;
+    top: 20%;
+    left: 20%;
+}
+               

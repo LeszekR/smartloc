@@ -151,7 +151,7 @@ input, select {
     border: borderGrubyPx borderOknoKolor;
 }
 /*----------------------------------------------------------------------------*/
-#div_filtr_sam_lewa {
+#div_filtr_lewa {
     border-right: borderCienkiPx borderOknoKolor;
 }
 #div_filtr_sam_dol {

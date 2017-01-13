@@ -14,6 +14,7 @@ require '0000_baza_danych.php';
 // tablica - podawać zawsze razem z nazwą schemy - np.: 'smartloc.uzytkownik'
 // 
 // kolumny - podawać jako jeden string rozdzielony przecinkami 
+// - dla update: [kolumna] = [parametr]
 //
 // warunki - podawać jako jeden string SQL:
 // - [kolumna] [operator] [kolejny parametr, np: $2] [spójnik sql] ... itd
@@ -28,7 +29,7 @@ require '0000_baza_danych.php';
 //
 // kryteria | wartosci | kryteriaOrazWartosci - podawać jako array():
 // - każda wartość tekstowa w pojedynczym cudzysłowie / liczbowa bez cudzysłowu
-// - wspólna numeracja: najpierw po kolei kryteria, potem dalej wartości
+// - wspólna numeracja: najpierw po kolei wartości, potem dalej kryteria
 //
 /* Gdy kilka zapytań ma ma być zostać wykonanych w ramach większej transakcji należy: 
  * - najpierw wykonać BazaPostgres::sqlBegin()

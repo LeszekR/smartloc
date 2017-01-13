@@ -1,12 +1,12 @@
 //==============================================================================
 function pokazSamochody() {
- 
+
     $('#lewa').removeClass('lewa');
     $('#prawa').removeClass('prawa');
 
     $('#lewa').addClass('lewa_glowna');
     $('#prawa').addClass('prawa_glowna');
-    
+
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
     pokazMapeSamochodow();
@@ -18,7 +18,7 @@ function pokazSamochody() {
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
     var nrZlecenia = dajNrZlecenia(e);
-    
+
     tworzListeWiadomosci(nrZlecenia);
     dodajAkcje("listaWiadomosci");
 
@@ -30,7 +30,8 @@ function pokazPrzebiegZlecenia(e) {
 
     $('#lewa').addClass('lewa');
     $('#prawa').addClass('prawa');
-    
+
+    wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(nrZlecenia);
@@ -120,14 +121,14 @@ function ukryjKolory() {
 //==============================================================================
 function pokazWiadomosc() {
     ustawAdresyWiadomosc()
-    okno_wiad_html.forEach(pokazElement);
+    wyslij_wiad.forEach(pokazElement);
     ukryjElement("samoch_mapa")
 }
 
 //------------------------------------------------------------------------------
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
-    okno_wiad_html.forEach(ukryjElement);
+    wyslij_wiad.forEach(ukryjElement);
 }
 
 //==============================================================================
@@ -136,7 +137,8 @@ function pokazWiadAdresyN() {
     if (nZaznaczonych < 2) {
         pokazElement("wiad_adresy");
         ukryjElement("wiad_liczba_odb")
-    } else {
+    }
+    else {
         $("#n_samoch_wybranych").html(nZaznaczonych);
         pokazElement("wiad_liczba_odb")
         ukryjElement("wiad_adresy");
@@ -168,8 +170,10 @@ function ukryjDodajUzytkownika() {
         ukryjZapomnialem();
 }
 
-////------------------------------------------------------------------------------
-//function okDodajUzytkownika() {
-//    if (formOk)
-//        ukryjDodajUzytkownika();
-//}
+//==============================================================================
+function pokazWyborPlikow() {
+    var wyborPlikow = $('#wybor_plikow');
+    $(wyborPlikow).val('');
+    $(wyborPlikow).trigger('click');
+}
+

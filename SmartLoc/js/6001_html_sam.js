@@ -46,6 +46,7 @@ function tworzWiersz(i, teraz) {
     var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
     $(nowyWiersz).data("dane_samochodu", dane_sam[i]);
     dane_sam[i]["wiersz"] = nowyWiersz;
+    dane_sam[i]["wybierz"] = false;
 
     nowyWiersz.innerHTML = htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu);
     

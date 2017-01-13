@@ -24,6 +24,7 @@ function dodajAkcje(typ) {
         {
             Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
             Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
             dodajAkcjePrzyciskow();
             break;
         }
@@ -152,12 +153,12 @@ function dodajAkcjePrzyciskow() {
 //    canvasElem.addEventListener('mouseup', zdjecieMouseUp);
 //    canvasElem.addEventListener('mouseout', zdjecieMouseOut);
 //}
-
-//------------------------------------------------------------------------------
-function dodajAkcjeNagSamochodow(nag) {
-    nag.addEventListener('click', sortuj);
-    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
-}
+//
+////------------------------------------------------------------------------------
+//function dodajAkcjeNagSamochodow(nag) {
+//    nag.addEventListener('click', sortuj);
+//    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
+//}
 
 //------------------------------------------------------------------------------
 function dodajAkcjeListySamochodow(wrsz) {

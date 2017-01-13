@@ -32,7 +32,7 @@ function dajSlownik($czyJson) {
     $jezyk = dajJezyk();
 
     $adres = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
-    $plik = file_get_contents($adres . '/dane/json/0000_slownik_' . $jezyk . '.txt');
+    $plik = file_get_contents($adres . '/dane/slowniki/0000_slownik_' . $jezyk . '.txt');
     $plik = preg_split("/\\r\\n|\\r|\\n/", $plik);
     $slownik = [];
 

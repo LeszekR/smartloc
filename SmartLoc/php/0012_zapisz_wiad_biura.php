@@ -2,29 +2,56 @@
 
 require '0000_baza_zapytania_proste.php';
 
-if (isset($_POST['r']) && !empty($_POST['r'])) {
+if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 
-    $sam_nr_rej = htmlspecialchars($_POST['r']);
-    $tresc = htmlspecialchars($_POST['w']);
+    $samochody = htmlspecialchars($_POST['samochody']);
+    $tekst = htmlspecialchars($_POST['tekst']);
 
-    zapiszWiadBiura($sam_nr_rej, $tresc);
+    zapiszWiadBiura($samochody, $tekst);
 }
 
 //------------------------------------------------------------------------------
-function zapiszWiadBiura($sam_nr_rej, $tresc) {
+function zapiszWiadBiura($samochody, $tekst) {
 
-    // ==> UZUPEŁNIĆ: pobranie autora wiadomości = zalogowany użytkownik w tej sesji
-    if (rand(1, 10) > 5)
-        $nadawca = 'Stefan Trąba';
-    else
-        $nadawca = 'Zuzanna Kicia';
-    // **********************************************************
-    // zapisanie wiadomości na serwerze
     $czas = time();
 
-    $sam = explode(",", $sam_nr_rej);
+    session_start();
+    $nadawca = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
+    $sam = explode(",", $samochody);
+
+    // pobranie ewentualnych plików przesłanych z wiadomością
+    $zdjecia = [];
+    if (isset($_FILES) && !empty($_FILES)) {
+        $folder_zdjec = '../dane/zdjecia';
+
+        foreach ($_FILES as $klucz => $wart) {
+            if ($_FILES[$klucz]['error'] == UPLOAD_ERR_OK) {
+
+                $nazwa_tmp = $_FILES[$klucz]['tmp_name'];
+                $nazwa_oryg = htmlspecialchars($_FILES[$klucz]['name']);
+                $mime = preg_replace("/.*\./", '', $nazwa_oryg);
+                
+                $zdjecie_id = sqlIndeksInsert("nowe_zdjecie_n", 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($nazwa_oryg));
+                array_push($zdjecia, $zdjecie_id);
+
+                $zdjecie_id = str_pad($zdjecie_id, 4, '0', STR_PAD_LEFT);
+                $zdjecie = $sam[0] . '_' . $zdjecie_id . '.' . $mime;
+                
+                sqlUpdate('nazwaZdjecia', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($zdjecie, $zdjecie_id));
+                move_uploaded_file($nazwa_tmp, "$folder_zdjec/$zdjecie");
+                
+            }
+        }
+    }
+
+    // zapisanie wiadomości na serwerze
     $samoch_wiadom = [];
     $i = 0;
+    
+    $zdj = 'null';
+    if (count($zdjecia) > 0)
+        $zdj = $zdjecia[0];
+        
 
     foreach ($sam as $samochod) {
 
@@ -43,10 +70,10 @@ function zapiszWiadBiura($sam_nr_rej, $tresc) {
             $wartosci = array($samochod_id, $czas);
             $n_poz = sqlIndeksInsert("czasWiadBiura", "smartloc.pozycja", $kolumny, $parametry, $wartosci);
 
-            $kolumny = "samochod_id, do_kierowcy, nadawca, n_poz, tresc";
-            $parametry = "$1, $2, $3, $4, $5";
-            $wartosci = array($samochod_id, 1, "$nadawca", $n_poz, "$tresc");
-            $wiadomosc_id = sqlIndeksInsert("wiadomoscBiura", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
+            $kolumny = "samochod_id, do_kierowcy, nadawca, n_poz, tresc, zdjecie";
+            $parametry = "$1, $2, $3, $4, $5, $6";
+            $wartosci = array($samochod_id, 1, "$nadawca", $n_poz, "$tekst", $zdj);
+            $wiadomosc_id = sqlIndeksInsert("wiadomoscBiuraN", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
 
             $samoch_wiadom[$i][1] = $wiadomosc_id;
 
@@ -61,7 +88,7 @@ function zapiszWiadBiura($sam_nr_rej, $tresc) {
         require '0021_wyslij_wiad_kier.php';
 
         foreach ($samoch_wiadom as $sw) {
-            wyslijDoSamochodu((int) $sw[0], (int) $sw[1], $nadawca, $tresc);
+            wyslijDoSamochodu((int) $sw[0], (int) $sw[1], $nadawca, $tekst);
         }
     }
 }

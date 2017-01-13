@@ -173,12 +173,12 @@ function smartloc_init() {
 //    canvasElem.addEventListener('mouseout', zdjecieMouseOut);
 //}
 //
-////------------------------------------------------------------------------------
-//function dodajAkcjeNagSamochodow(nag) {
-//    nag.addEventListener('click', sortuj);
-//    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
-//}
-//
+//------------------------------------------------------------------------------
+function dodajAkcjeNagSamochodow(nag) {
+    nag.addEventListener('click', sortuj);
+    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
+}
+
 ////------------------------------------------------------------------------------
 //function dodajAkcjeListySamochodow(wrsz) {
 //    wrsz.addEventListener('click', wybierzWiersz);
@@ -199,6 +199,13 @@ function smartloc_init() {
 //    divMapa.addEventListener('mouseup', mapaTrasyMouseUp);
 //    divMapa.addEventListener('mouseout', mapaTrasyOut);
 //}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeCheckboxListySam (ch) {
+//    $(ch).change(function () {
+//        var o = $(this).closest(tr)[0]; //.attr('dane_samochodu')['wybierz'] = $(this).checked();
+//    });
+}
 
 //------------------------------------------------------------------------------
 function jezykPl() {
