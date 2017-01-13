@@ -1,6 +1,6 @@
 
 function MenedzerZnacznikow(mapa, opcje){
-	if(opcje === undefined){
+	if(typeof(opcje) == 'undefined' || opcje === null){
 		opcje = {};
 	}
 	// Przepisanie danych
@@ -86,7 +86,10 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa="1"){
+MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa){
+	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
+		podgrupa = "1";
+	}
 	var znacznik = this.pobierzZnacznik(znacznik);
 	
 	if (znacznik == null || this.grupy[grupa] == undefined){
@@ -349,7 +352,11 @@ MenedzerZnacznikow.prototype.powiadomOdznaczenie = function(znacznik){
 rodzaj - oba, marker, element
 funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
 */
-MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj="oba"){
+MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
+	if (typeof(rodzaj) == 'undefined' || rodzaj === null){
+		rodzaj = "oba";
+	}
+
 	(function(menedzerZnacznikow, funkcja){		
 		funkcjaPriv = function(e){
 			var element = this;
@@ -378,7 +385,11 @@ MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja,
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane=false){
+MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
+	if (typeof(tylkoWybrane) == 'undefined' || tylkoWybrane === null){
+		tylkoWybrane = false;
+	}
+
 	var graniceMapy = new google.maps.LatLngBounds();
 	var poprzednieGranice = this.mapa.getBounds();
 	var centruj = false;

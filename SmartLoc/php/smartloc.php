@@ -37,6 +37,7 @@
 
         <script src="../js/0000_aaa_test_php.js"></script>
 
+        <script src="../js/0001_ie.js"></script>
         <script src="../js/0010_zmienne.js"></script>
         <script src="../js/0013_zmienne_mapa.js"></script>
         <script src="../js/0016_cookie.js"></script>
