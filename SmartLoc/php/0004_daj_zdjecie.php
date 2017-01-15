@@ -1,5 +1,8 @@
 <?php
 
+require '0000_sanitacja.php';
+
+//------------------------------------------------------------------------------
 // adres i nazwa skąd pobrane zostanie zdjęcie
 $adresGlowny = '../dane/zdjecia/';
 $adres;
@@ -9,7 +12,7 @@ $nazwa;
 // wysłanie zdjęcia do hosta
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
-    $nazwa = htmlspecialchars($_GET["zdjecie"]);
+    $nazwa = oczyscTekst($_GET["zdjecie"]);
     $adres = $adresGlowny;
 
     if (file_exists($adres . $nazwa)) {
@@ -53,8 +56,8 @@ function zmniejszZdjecie($plik) {
             mkdir($adres);
         }
 
-        $tSzer = htmlspecialchars(($_GET["szer"]));
-        $tWys = htmlspecialchars(($_GET["wys"]));
+        $tSzer = oczyscTekst(($_GET["szer"]));
+        $tWys = oczyscTekst(($_GET["wys"]));
 
         $info = getimagesize($plik);
         $zSzer = $info[0];

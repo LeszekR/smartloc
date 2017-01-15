@@ -146,7 +146,7 @@ function bladEmail(email) {
 function silaHasla(haslo) {
 
     var slabeHaslo = '';
-    var znakiSpec = '~!@#$%^&*=+|?,.';
+    var znakiSpec = '~!@#$%^&*=+|?,';
 
     if (haslo != '') {
         if (haslo.search(/[~!@#$%^&*=+|?,.]/) === -1)

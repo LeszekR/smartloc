@@ -36,29 +36,11 @@ SELECT pg_catalog.setval('geofencing_id_seq', 1, false);
 
 ALTER TABLE grupa DISABLE TRIGGER ALL;
 
-INSERT INTO grupa VALUES (2, 'test');
-INSERT INTO grupa VALUES (9, '15');
-INSERT INTO grupa VALUES (3, 'żuczek');
-INSERT INTO grupa VALUES (4, 'żuczek');
-INSERT INTO grupa VALUES (5, 'żuczek');
-INSERT INTO grupa VALUES (6, 'krecik');
-INSERT INTO grupa VALUES (25, 'Benia Mniejsza');
-INSERT INTO grupa VALUES (26, 'Stefan Kreciołek');
-INSERT INTO grupa VALUES (28, 'Stefan Kreciołek');
-INSERT INTO grupa VALUES (10, '++Gucio Miękkaś');
-INSERT INTO grupa VALUES (11, '++Gucio Miękkaś');
-INSERT INTO grupa VALUES (12, '++Gucio Miękkaś');
-INSERT INTO grupa VALUES (7, 'MUCHOMOR plamisty');
-INSERT INTO grupa VALUES (8, 'MUCHOMOR plamisty');
-INSERT INTO grupa VALUES (32, 'Gromowład Byk');
-INSERT INTO grupa VALUES (48, 'Gromowład Byk');
-INSERT INTO grupa VALUES (49, 'Szybki Marian Kuratek');
-INSERT INTO grupa VALUES (50, 'Szybki Marian Kuratek');
-INSERT INTO grupa VALUES (51, 'Szybki Marian Kuratek');
-INSERT INTO grupa VALUES (52, 'Szybki Marian Kuratek');
-INSERT INTO grupa VALUES (53, 'Szybki Marian Kuratek');
-INSERT INTO grupa VALUES (54, 'Szybki Marian Kuratek');
-INSERT INTO grupa VALUES (55, 'Szybki Marian Kuratek');
+INSERT INTO grupa VALUES (1, 'admin');
+INSERT INTO grupa VALUES (2, 'spedytor');
+INSERT INTO grupa VALUES (3, 'klient');
+INSERT INTO grupa VALUES (4, 'przewoznik');
+INSERT INTO grupa VALUES (5, 'klient_przewoznik');
 
 
 ALTER TABLE grupa ENABLE TRIGGER ALL;
@@ -67,7 +49,7 @@ ALTER TABLE grupa ENABLE TRIGGER ALL;
 -- Name: grupa_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('grupa_id_seq', 55, true);
+SELECT pg_catalog.setval('grupa_id_seq', 5, true);
 
 
 --
@@ -76,26 +58,21 @@ SELECT pg_catalog.setval('grupa_id_seq', 55, true);
 
 ALTER TABLE uprawnienie DISABLE TRIGGER ALL;
 
+INSERT INTO uprawnienie VALUES (1, 'dodawanie uzytkownikow');
 
 
 ALTER TABLE uprawnienie ENABLE TRIGGER ALL;
 
 --
--- Data for Name: grupa_uprawnienia; Type: TABLE DATA; Schema: smartloc; Owner: -
+-- Data for Name: grupa_uprawnienie; Type: TABLE DATA; Schema: smartloc; Owner: -
 --
 
-ALTER TABLE grupa_uprawnienia DISABLE TRIGGER ALL;
+ALTER TABLE grupa_uprawnienie DISABLE TRIGGER ALL;
+
+INSERT INTO grupa_uprawnienie VALUES (1, 1);
 
 
-
-ALTER TABLE grupa_uprawnienia ENABLE TRIGGER ALL;
-
---
--- Name: grupa_uprawnienia_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
---
-
-SELECT pg_catalog.setval('grupa_uprawnienia_id_seq', 1, false);
-
+ALTER TABLE grupa_uprawnienie ENABLE TRIGGER ALL;
 
 --
 -- Data for Name: kierowca_monitorowany; Type: TABLE DATA; Schema: smartloc; Owner: -
@@ -103,6 +80,10 @@ SELECT pg_catalog.setval('grupa_uprawnienia_id_seq', 1, false);
 
 ALTER TABLE kierowca_monitorowany DISABLE TRIGGER ALL;
 
+INSERT INTO kierowca_monitorowany VALUES ('692704802', 'brak_telefonu', NULL, NULL, '1970-01-01 00:00:00', '1900-01-01 00:00:00', '1970-01-01 00:00:00');
+INSERT INTO kierowca_monitorowany VALUES ('607572007', 'brak_telefonu', NULL, NULL, '1970-01-01 00:00:00', '1900-01-01 00:00:00', '1970-01-01 00:00:00');
+INSERT INTO kierowca_monitorowany VALUES ('508899016', 'brak_telefonu', NULL, NULL, '1970-01-01 00:00:00', '1900-01-01 00:00:00', '1970-01-01 00:00:00');
+INSERT INTO kierowca_monitorowany VALUES ('504811418', 'brak_telefonu', NULL, NULL, '1970-01-01 00:00:00', '1900-01-01 00:00:00', '1970-01-01 00:00:00');
 
 
 ALTER TABLE kierowca_monitorowany ENABLE TRIGGER ALL;
@@ -568,6 +549,21 @@ INSERT INTO pozycja VALUES (1260, 2, 18.570796, 54.392895, 1475075158);
 INSERT INTO pozycja VALUES (1281, 4, 18.544316, 54.322777, 1475077858);
 INSERT INTO pozycja VALUES (1282, 4, 18.669500, 54.058937, 1475079658);
 INSERT INTO pozycja VALUES (1283, 4, 18.608517, 54.247725, 1475078758);
+INSERT INTO pozycja VALUES (1286, 5, NULL, NULL, 1483037317);
+INSERT INTO pozycja VALUES (1287, 5, NULL, NULL, 1483037406);
+INSERT INTO pozycja VALUES (1288, 5, NULL, NULL, 1483037602);
+INSERT INTO pozycja VALUES (1289, 5, NULL, NULL, 1483038240);
+INSERT INTO pozycja VALUES (1290, 5, NULL, NULL, 1483038544);
+INSERT INTO pozycja VALUES (1291, 5, NULL, NULL, 1483038596);
+INSERT INTO pozycja VALUES (1292, 5, NULL, NULL, 1483038870);
+INSERT INTO pozycja VALUES (1293, 5, NULL, NULL, 1483038944);
+INSERT INTO pozycja VALUES (1296, 6, NULL, NULL, 1483039461);
+INSERT INTO pozycja VALUES (1299, 5, NULL, NULL, 1483039669);
+INSERT INTO pozycja VALUES (1348, 2, 19.623937, 51.897617, 1475995885);
+INSERT INTO pozycja VALUES (1368, 2, NULL, NULL, 1484337845);
+INSERT INTO pozycja VALUES (1369, 2, NULL, NULL, 1484337886);
+INSERT INTO pozycja VALUES (1382, 4, NULL, NULL, 1484340930);
+INSERT INTO pozycja VALUES (1390, 5, NULL, NULL, 1484393407);
 INSERT INTO pozycja VALUES (571, 87, 11.464749, 50.957920, 1474755060);
 INSERT INTO pozycja VALUES (572, 87, 11.493978, 50.959490, 1474756860);
 INSERT INTO pozycja VALUES (573, 87, 12.164208, 50.962329, 1474758540);
@@ -873,6 +869,39 @@ INSERT INTO pozycja VALUES (1277, 5, 15.049504, 53.309902, 1474978678);
 INSERT INTO pozycja VALUES (1278, 5, 15.409306, 53.178008, 1474979578);
 INSERT INTO pozycja VALUES (1279, 5, 15.597447, 53.286928, 1474980478);
 INSERT INTO pozycja VALUES (1280, 5, 15.908516, 53.305193, 1474981378);
+INSERT INTO pozycja VALUES (1294, 6, NULL, NULL, 1483039349);
+INSERT INTO pozycja VALUES (1297, 5, NULL, NULL, 1483039539);
+INSERT INTO pozycja VALUES (1300, 5, NULL, NULL, 1483039791);
+INSERT INTO pozycja VALUES (1301, 2, NULL, NULL, 1483039945);
+INSERT INTO pozycja VALUES (1302, 5, NULL, NULL, 1483039945);
+INSERT INTO pozycja VALUES (1303, 6, NULL, NULL, 1483039945);
+INSERT INTO pozycja VALUES (1304, 4, NULL, NULL, 1483040075);
+INSERT INTO pozycja VALUES (1305, 2, NULL, NULL, 1483040075);
+INSERT INTO pozycja VALUES (1306, 5, NULL, NULL, 1483040075);
+INSERT INTO pozycja VALUES (1307, 5, NULL, NULL, 1483040075);
+INSERT INTO pozycja VALUES (1308, 6, NULL, NULL, 1483040075);
+INSERT INTO pozycja VALUES (1309, 6, NULL, NULL, 1483040075);
+INSERT INTO pozycja VALUES (1349, 2, NULL, NULL, 1484123909);
+INSERT INTO pozycja VALUES (1350, 2, NULL, NULL, 1484124012);
+INSERT INTO pozycja VALUES (1359, 5, NULL, NULL, 1484125790);
+INSERT INTO pozycja VALUES (1370, 2, NULL, NULL, 1484337994);
+INSERT INTO pozycja VALUES (1371, 2, NULL, NULL, 1484338051);
+INSERT INTO pozycja VALUES (1372, 2, NULL, NULL, 1484338187);
+INSERT INTO pozycja VALUES (1373, 2, NULL, NULL, 1484338225);
+INSERT INTO pozycja VALUES (1374, 2, NULL, NULL, 1484338303);
+INSERT INTO pozycja VALUES (1375, 4, NULL, NULL, 1484339679);
+INSERT INTO pozycja VALUES (1376, 4, NULL, NULL, 1484339892);
+INSERT INTO pozycja VALUES (1377, 4, NULL, NULL, 1484339969);
+INSERT INTO pozycja VALUES (1378, 4, NULL, NULL, 1484340028);
+INSERT INTO pozycja VALUES (1379, 4, NULL, NULL, 1484340163);
+INSERT INTO pozycja VALUES (1380, 4, NULL, NULL, 1484340190);
+INSERT INTO pozycja VALUES (1381, 4, NULL, NULL, 1484340710);
+INSERT INTO pozycja VALUES (1383, 4, NULL, NULL, 1484340967);
+INSERT INTO pozycja VALUES (1384, 4, NULL, NULL, 1484341042);
+INSERT INTO pozycja VALUES (1385, 4, NULL, NULL, 1484341146);
+INSERT INTO pozycja VALUES (1386, 4, NULL, NULL, 1484341449);
+INSERT INTO pozycja VALUES (1387, 4, NULL, NULL, 1484343139);
+INSERT INTO pozycja VALUES (1388, 4, NULL, NULL, 1484343232);
 INSERT INTO pozycja VALUES (862, 88, -0.255664, 50.482653, 1474884780);
 INSERT INTO pozycja VALUES (863, 88, -0.212835, 50.251591, 1474886580);
 INSERT INTO pozycja VALUES (864, 88, -0.184392, 50.084856, 1474887600);
@@ -1117,32 +1146,20 @@ INSERT INTO pozycja VALUES (2, 58, 21.718439, 53.722151, 1474527959);
 INSERT INTO pozycja VALUES (3, 58, 21.559717, 53.476034, 1474525160);
 INSERT INTO pozycja VALUES (4, 58, 21.666136, 53.669419, 1474515287);
 INSERT INTO pozycja VALUES (6, 58, 21.236743, 53.319482, 1474542085);
-INSERT INTO pozycja VALUES (7, 58, 21.236744, 53.319482, 1474542145);
 INSERT INTO pozycja VALUES (8, 58, 21.337001, 53.633494, 1474547518);
-INSERT INTO pozycja VALUES (9, 58, 20.370541, 53.162014, 1474552460);
-INSERT INTO pozycja VALUES (10, 58, 20.370542, 53.162014, 1474552520);
 INSERT INTO pozycja VALUES (11, 58, 20.502484, 53.376717, 1474556462);
 INSERT INTO pozycja VALUES (12, 58, 20.181703, 53.018645, 1474557725);
-INSERT INTO pozycja VALUES (13, 58, 20.181704, 53.018646, 1474557785);
 INSERT INTO pozycja VALUES (15, 58, 19.581647, 52.787084, 1474574937);
 INSERT INTO pozycja VALUES (18, 58, 18.974677, 52.776648, 1474577999);
 INSERT INTO pozycja VALUES (21, 58, 18.482353, 52.750259, 1474579369);
-INSERT INTO pozycja VALUES (22, 58, 18.482354, 52.750259, 1474579429);
 INSERT INTO pozycja VALUES (24, 58, 17.972395, 52.692317, 1474590629);
-INSERT INTO pozycja VALUES (25, 58, 17.972395, 52.692317, 1474590689);
-INSERT INTO pozycja VALUES (27, 58, 17.830872, 52.492333, 1474608215);
-INSERT INTO pozycja VALUES (28, 58, 17.830873, 52.492334, 1474608275);
 INSERT INTO pozycja VALUES (29, 58, 18.048352, 52.605088, 1474622199);
-INSERT INTO pozycja VALUES (30, 58, 17.513665, 52.294749, 1474621050);
 INSERT INTO pozycja VALUES (31, 58, 17.513666, 52.294749, 1474621110);
 INSERT INTO pozycja VALUES (32, 58, 17.628979, 52.601626, 1474622933);
-INSERT INTO pozycja VALUES (33, 58, 16.522412, 52.265367, 1474634658);
 INSERT INTO pozycja VALUES (34, 58, 16.522413, 52.265368, 1474634718);
 INSERT INTO pozycja VALUES (35, 58, 16.838488, 52.325039, 1474643849);
-INSERT INTO pozycja VALUES (36, 58, 16.444444, 52.171464, 1474639001);
 INSERT INTO pozycja VALUES (37, 58, 16.444444, 52.171465, 1474639061);
 INSERT INTO pozycja VALUES (38, 58, 16.570849, 52.245615, 1474642292);
-INSERT INTO pozycja VALUES (39, 58, 15.459539, 51.972570, 1474645190);
 INSERT INTO pozycja VALUES (40, 58, 15.459539, 51.972571, 1474645250);
 INSERT INTO pozycja VALUES (41, 58, 15.575611, 52.028581, 1474655170);
 INSERT INTO pozycja VALUES (42, 58, 14.537186, 51.807431, 1474645214);
@@ -1320,13 +1337,27 @@ INSERT INTO pozycja VALUES (1121, 74, 5.858555, 50.686759, 1475001300);
 INSERT INTO pozycja VALUES (1122, 74, 5.890381, 50.694225, 1475003100);
 INSERT INTO pozycja VALUES (1123, 74, 5.922207, 50.701691, 1475004900);
 INSERT INTO pozycja VALUES (1124, 74, 5.954032, 50.709157, 1475006700);
-INSERT INTO pozycja VALUES (1264, 2, 18.590022, 54.384802, 1475076058);
-INSERT INTO pozycja VALUES (1265, 2, 18.604442, 54.379357, 1475076958);
 INSERT INTO pozycja VALUES (1266, 2, 18.604442, 54.379357, 1475076958);
 INSERT INTO pozycja VALUES (1267, 2, 18.640705, 54.348705, 1475077858);
 INSERT INTO pozycja VALUES (1268, 2, 18.577190, 54.335399, 1475078758);
 INSERT INTO pozycja VALUES (1269, 2, 18.551655, 54.340306, 1475079658);
 INSERT INTO pozycja VALUES (1285, 6, 19.601964, 51.356288, 1475185138);
+INSERT INTO pozycja VALUES (1295, 6, NULL, NULL, 1483039461);
+INSERT INTO pozycja VALUES (1298, 5, NULL, NULL, 1483039669);
+INSERT INTO pozycja VALUES (1310, 2, NULL, NULL, 1483290627);
+INSERT INTO pozycja VALUES (1311, 5, NULL, NULL, 1483290688);
+INSERT INTO pozycja VALUES (1312, 6, NULL, NULL, 1483290688);
+INSERT INTO pozycja VALUES (1351, 4, NULL, NULL, 1484124711);
+INSERT INTO pozycja VALUES (1354, 2, NULL, NULL, 1484124711);
+INSERT INTO pozycja VALUES (1355, 5, NULL, NULL, 1484124711);
+INSERT INTO pozycja VALUES (1356, 6, NULL, NULL, 1484124711);
+INSERT INTO pozycja VALUES (1357, 4, NULL, NULL, 1484125372);
+INSERT INTO pozycja VALUES (1358, 5, NULL, NULL, 1484125372);
+INSERT INTO pozycja VALUES (1364, 2, NULL, NULL, 1484337345);
+INSERT INTO pozycja VALUES (1365, 2, NULL, NULL, 1484337503);
+INSERT INTO pozycja VALUES (1366, 2, NULL, NULL, 1484337568);
+INSERT INTO pozycja VALUES (1367, 2, NULL, NULL, 1484337715);
+INSERT INTO pozycja VALUES (1389, 4, NULL, NULL, 1484393018);
 
 
 ALTER TABLE pozycja ENABLE TRIGGER ALL;
@@ -1335,14 +1366,31 @@ ALTER TABLE pozycja ENABLE TRIGGER ALL;
 -- Name: pozycja_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('pozycja_id_seq', 1285, true);
+SELECT pg_catalog.setval('pozycja_id_seq', 1390, true);
+
+
+--
+-- Data for Name: sms_braki; Type: TABLE DATA; Schema: smartloc; Owner: -
+--
+
+ALTER TABLE sms_braki DISABLE TRIGGER ALL;
+
+
+
+ALTER TABLE sms_braki ENABLE TRIGGER ALL;
+
+--
+-- Name: sms_braki_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
+--
+
+SELECT pg_catalog.setval('sms_braki_id_seq', 1, false);
 
 
 --
 -- Name: uprawnienie_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('uprawnienie_id_seq', 1, false);
+SELECT pg_catalog.setval('uprawnienie_id_seq', 1, true);
 
 
 --
@@ -1351,6 +1399,17 @@ SELECT pg_catalog.setval('uprawnienie_id_seq', 1, false);
 
 ALTER TABLE uzytkownik DISABLE TRIGGER ALL;
 
+INSERT INTO uzytkownik VALUES (1, 'Leszek', 'Rudnicki', 52525, 'lesrudni', '$2y$11$SRuZhPVNIuPd.HLOUcbpO.52PHbyNrWcqplDzV35GNix.bYhxVkAC', 'zarzur@wp.pl', 1, NULL, NULL);
+INSERT INTO uzytkownik VALUES (2, 'Artur', 'Pieniążek', 52522, 'artpieni', '$2y$11$//Opf3sei/Tc6uTaRGaDyOQ49RRizOxpBAXaaCFhLzj8.CwzXbDDu', 'art.pieniazek@gmail.com', 1, NULL, NULL);
+INSERT INTO uzytkownik VALUES (3, 'Piotr', 'Walczak', 52522, 'piowalcz', '$2y$11$xXR03rc28LcVANtMsOfDYeU9ZrHPyV4.QzuzQ.fJkQNIb3Jpxk1ka', 'isonil11@gmail.com', 1, NULL, NULL);
+INSERT INTO uzytkownik VALUES (7, 'Piotr', 'Surowiec', 52522, 'piosurow', '$2y$11$NZ5RVtKYuDJ4U7Gu.d6ibeGX1.Cz9pFSJ1ICF0zfFJf.2rkGjGi8q', 'nieznany@nieznany.pl', 2, NULL, NULL);
+INSERT INTO uzytkownik VALUES (10, 'Wacek', 'Żużel', 52522, 'kpkpk', '$2y$11$yMCcMk0Ffb/0TVzHmdt1X.chP5MaTrXSNhldO7n8Iaj9pFjSouM7C', 'zuzu@op.pl', 5, NULL, NULL);
+INSERT INTO uzytkownik VALUES (11, 'Zuzanna', 'Kręciołek-Mucha', 52522, 'zzzkkkkk', '$2y$11$xY5srk/sdGswmnCjoB/1PeiWRtLnHspZQ9Chx9IfzCocbNtCLl3W6', 'zozo@wp.pl', 5, NULL, NULL);
+INSERT INTO uzytkownik VALUES (12, 'Stefan', 'Trąba', 52522, 'ssstttt', '$2y$11$EZSQNeVeRxCIr0uX7l2ZEOHFa.vfkpd5sC3ooTuZ3fq2W9ZVVratu', 'stetra@wp.pl', 2, NULL, NULL);
+INSERT INTO uzytkownik VALUES (4, 'Marian', 'Noga', 52522, 'klient', '$2y$11$//Opf3sei/Tc6uTaRGaDyOQ49RRizOxpBAXaaCFhLzj8.CwzXbDDu', 'mnoga@buty.pl', 3, NULL, NULL);
+INSERT INTO uzytkownik VALUES (9, 'Bolek', 'Mucha', 52523, 'ppkkk', '$2y$11$//Opf3sei/Tc6uTaRGaDyOQ49RRizOxpBAXaaCFhLzj8.CwzXbDDu', 'stefcio@grubbos.eu', 4, NULL, NULL);
+INSERT INTO uzytkownik VALUES (8, 'Ziuta', 'Maszyna', 52521, 'przewoznik', '$2y$11$//Opf3sei/Tc6uTaRGaDyOQ49RRizOxpBAXaaCFhLzj8.CwzXbDDu', 'ziumasz@gmail.com', 4, NULL, NULL);
+INSERT INTO uzytkownik VALUES (13, 'Zdzisław', 'Tuba', 52523, 'misio', '$2y$11$UGuFDELmfQ/wzjYW3qXd5.q0gCQgzGTD8KhpibM9oOohbiD.bmeIa', 'misio@zielonka.eu', 5, NULL, NULL);
 
 
 ALTER TABLE uzytkownik ENABLE TRIGGER ALL;
@@ -1359,7 +1418,7 @@ ALTER TABLE uzytkownik ENABLE TRIGGER ALL;
 -- Name: uzytkownik_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('uzytkownik_id_seq', 1, false);
+SELECT pg_catalog.setval('uzytkownik_id_seq', 13, true);
 
 
 --
@@ -1368,6 +1427,14 @@ SELECT pg_catalog.setval('uzytkownik_id_seq', 1, false);
 
 ALTER TABLE zdjecie DISABLE TRIGGER ALL;
 
+INSERT INTO zdjecie VALUES (32, 'AR10001_0032.jpg', 'zdj-01-m.jpg');
+INSERT INTO zdjecie VALUES (33, 'AR10001_0033.jpg', 'zdj-01-m.jpg');
+INSERT INTO zdjecie VALUES (34, 'AR10001_0034.jpg', 'zdj-03-m.jpg');
+INSERT INTO zdjecie VALUES (35, 'AR10001_0035.jpg', 'zdj-08-m.jpg');
+INSERT INTO zdjecie VALUES (36, 'AR10001_0036.jpg', 'zdj-03-m.jpg');
+INSERT INTO zdjecie VALUES (37, 'AR10001_0037.jpg', 'zdj-04-m.jpg');
+INSERT INTO zdjecie VALUES (38, 'AR10001_0038.jpg', 'zdj-07-m.jpg');
+INSERT INTO zdjecie VALUES (39, 'AGR6666_0039.jpg', 'zdj-06-m.jpg');
 
 
 ALTER TABLE zdjecie ENABLE TRIGGER ALL;
@@ -1378,6 +1445,95 @@ ALTER TABLE zdjecie ENABLE TRIGGER ALL;
 
 ALTER TABLE wiadomosc DISABLE TRIGGER ALL;
 
+INSERT INTO wiadomosc VALUES (1, 5, 1, 'Stefan Trąba', 1287, NULL, NULL, 'Trzecia próba.', NULL);
+INSERT INTO wiadomosc VALUES (2, 5, 1, 'Zuzanna Kicia', 1288, NULL, NULL, 'Wiadomość czwarta będzie dłuższa. Tak na próbę, żeby zobaczyć co zrobi z nią postgres. Trochę dodamy treści i trochę nie, a może kilka liczb. N.:
+
+- odległość Księżyca od Ziemi? : 5800000?
+- rozmiar buta Natalii Krościk? : 36?
+
+I temu podobne rzeczy.
+
+Dziękujemy za uwagę.', NULL);
+INSERT INTO wiadomosc VALUES (3, 5, 1, 'Zuzanna Kicia', 1289, NULL, NULL, 'Mała zmiana treści. Teraz będzie o Niedziwiedziach i Łosiach.
+Niedziwiedzie i Łosie grasują rzadko.
+Czasem trochę bardziej ale zazwyczaj to nieczęsto.
+No i jak już grasują to strzeż się kto żyw, bo żadnemu Marsowi ani Bounty nie przepuszczą, bestie przebrzydłe, no tak.
+
+Dziękujemy ponownie i zapraszamy na wydanie wieczorne.', NULL);
+INSERT INTO wiadomosc VALUES (4, 5, 1, 'Zuzanna Kicia', 1290, NULL, NULL, 'Mała zmiana treści. Teraz będzie o Niedziwiedziach i Łosiach.
+Niedziwiedzie i Łosie grasują rzadko.
+Czasem trochę bardziej ale zazwyczaj to nieczęsto.
+No i jak już grasują to strzeż się kto żyw, bo żadnemu Marsowi ani Bounty nie przepuszczą, bestie przebrzydłe, no tak.
+
+Dziękujemy ponownie i zapraszamy na wydanie wieczorne.', NULL);
+INSERT INTO wiadomosc VALUES (5, 5, 1, 'Zuzanna Kicia', 1291, NULL, NULL, 'Ok, starczy, teraz coś krótkiego. Tradycyjnie: modrzew.', NULL);
+INSERT INTO wiadomosc VALUES (6, 5, 1, 'Zuzanna Kicia', 1292, NULL, NULL, 'Ok, starczy, teraz coś krótkiego. Tradycyjnie: modrzew.', NULL);
+INSERT INTO wiadomosc VALUES (7, 5, 1, 'Zuzanna Kicia', 1293, NULL, NULL, 'Ok, starczy, teraz coś krótkiego. Tradycyjnie: modrzew.', NULL);
+INSERT INTO wiadomosc VALUES (8, 6, 1, 'Zuzanna Kicia', 1294, NULL, NULL, 'Krystyna Wielka - nasza zbawczyni, dziś bułki przyniosła. Zaraz życie spedytorskie poróżowiało. Z kiełbasą. Tera zlecenia będą szły!!', NULL);
+INSERT INTO wiadomosc VALUES (9, 6, 1, 'Zuzanna Kicia', 1295, NULL, NULL, 'Krystyna Wielka - nasza zbawczyni, dziś bułki przyniosła. Zaraz życie spedytorskie poróżowiało. Z kiełbasą. Tera zlecenia będą szły!!', NULL);
+INSERT INTO wiadomosc VALUES (10, 6, 1, 'Zuzanna Kicia', 1296, NULL, NULL, 'Krystyna Wielka - nasza zbawczyni, dziś bułki przyniosła. Zaraz życie spedytorskie poróżowiało. Z kiełbasą. Tera zlecenia będą szły!!', NULL);
+INSERT INTO wiadomosc VALUES (11, 5, 1, 'Stefan Trąba', 1297, NULL, NULL, 'Krystyna Wielka - nasza zbawczyni, dziś bułki przyniosła. Zaraz życie spedytorskie poróżowiało. Z kiełbasą. Tera zlecenia będą szły!!', NULL);
+INSERT INTO wiadomosc VALUES (12, 5, 1, 'Zuzanna Kicia', 1298, NULL, NULL, 'Misia, misia, bęc.', NULL);
+INSERT INTO wiadomosc VALUES (13, 5, 1, 'Stefan Trąba', 1299, NULL, NULL, 'Misia, misia, bęc.', NULL);
+INSERT INTO wiadomosc VALUES (14, 5, 1, 'Zuzanna Kicia', 1300, NULL, NULL, 'Misia, misia, BUM!', NULL);
+INSERT INTO wiadomosc VALUES (15, 2, 1, 'Zuzanna Kicia', 1301, NULL, NULL, 'A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..', NULL);
+INSERT INTO wiadomosc VALUES (16, 5, 1, 'Zuzanna Kicia', 1302, NULL, NULL, 'A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..', NULL);
+INSERT INTO wiadomosc VALUES (17, 6, 1, 'Zuzanna Kicia', 1303, NULL, NULL, 'A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..', NULL);
+INSERT INTO wiadomosc VALUES (18, 4, 1, 'Zuzanna Kicia', 1304, NULL, NULL, 'I jeszcze raz! A nuże, hajda!!
+
+A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..
+
+
+(Stefa, a ty kurom żryć dała wczoraj, jak my na uczelnie jechali?)', NULL);
+INSERT INTO wiadomosc VALUES (19, 2, 1, 'Zuzanna Kicia', 1305, NULL, NULL, 'I jeszcze raz! A nuże, hajda!!
+
+A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..
+
+
+(Stefa, a ty kurom żryć dała wczoraj, jak my na uczelnie jechali?)', NULL);
+INSERT INTO wiadomosc VALUES (20, 5, 1, 'Zuzanna Kicia', 1306, NULL, NULL, 'I jeszcze raz! A nuże, hajda!!
+
+A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..
+
+
+(Stefa, a ty kurom żryć dała wczoraj, jak my na uczelnie jechali?)', NULL);
+INSERT INTO wiadomosc VALUES (21, 5, 1, 'Zuzanna Kicia', 1307, NULL, NULL, 'I jeszcze raz! A nuże, hajda!!
+
+A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..
+
+
+(Stefa, a ty kurom żryć dała wczoraj, jak my na uczelnie jechali?)', NULL);
+INSERT INTO wiadomosc VALUES (22, 6, 1, 'Zuzanna Kicia', 1308, NULL, NULL, 'I jeszcze raz! A nuże, hajda!!
+
+A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..
+
+
+(Stefa, a ty kurom żryć dała wczoraj, jak my na uczelnie jechali?)', NULL);
+INSERT INTO wiadomosc VALUES (23, 6, 1, 'Zuzanna Kicia', 1309, NULL, NULL, 'I jeszcze raz! A nuże, hajda!!
+
+A tera, kursanty, skoncentronować mi sie! Bo tera naukie bedziemy uprrawiali. Ano! Z kopyta mie do tej, tam, matematyki fizyki czy jak jo tam zwo te politechnike, k..pano.. ten, tego, no..
+
+
+(Stefa, a ty kurom żryć dała wczoraj, jak my na uczelnie jechali?)', NULL);
+INSERT INTO wiadomosc VALUES (24, 2, 1, 'Zuzanna Kicia', 1310, NULL, NULL, 'Teścik na Nowy Rok. Zobaczymy jak wyjdzie. Ale tu trzeba naprodukować dużo tekstu więc wypadałoby powspominać czasy partyzantki w lasach białowieskich. Hej! To ci były czasy! Z karabinem na ramieniu i wierną szkapą człek w deszczu i błocie grzybami się żywił! A Maryna we wsi czekała. I zupę robiła i to jaką! Lepszej na tym świecie nie znajdziesz. Z borowików i prosiaka co go w obejściu hodowali, pachniało aż Niemcom automaty więdły z zazdrości. To i potem zacieklej jeszcze nas prześladowali. To my znów głębiej w las jeszcze uciekali, a potem zasadzka! zasadzka! i tak my im skórę łoili że aż pierze im z waciaków leciało, a hełmy szwabskie potem za nocniki całej wiosce służyły. No. Tak to było.', NULL);
+INSERT INTO wiadomosc VALUES (25, 5, 1, 'Zuzanna Kicia', 1311, NULL, NULL, 'No to skoro tak dobrze idzie to jeszcze dwóm innym wyślemy o partyzantach. Zobaczymy jak wyjdzie. Ale tu trzeba naprodukować dużo tekstu więc wypadałoby powspominać czasy partyzantki w lasach białowieskich. Hej! To ci były czasy! Z karabinem na ramieniu i wierną szkapą człek w deszczu i błocie grzybami się żywił! A Maryna we wsi czekała. I zupę robiła i to jaką! Lepszej na tym świecie nie znajdziesz. Z borowików i prosiaka co go w obejściu hodowali, pachniało aż Niemcom automaty więdły z zazdrości. To i potem zacieklej jeszcze nas prześladowali. To my znów głębiej w las jeszcze uciekali, a potem zasadzka! zasadzka! i tak my im skórę łoili że aż pierze im z waciaków leciało, a hełmy szwabskie potem za nocniki całej wiosce służyły. No. Tak to było.', NULL);
+INSERT INTO wiadomosc VALUES (26, 6, 1, 'Zuzanna Kicia', 1312, NULL, NULL, 'No to skoro tak dobrze idzie to jeszcze dwóm innym wyślemy o partyzantach. Zobaczymy jak wyjdzie. Ale tu trzeba naprodukować dużo tekstu więc wypadałoby powspominać czasy partyzantki w lasach białowieskich. Hej! To ci były czasy! Z karabinem na ramieniu i wierną szkapą człek w deszczu i błocie grzybami się żywił! A Maryna we wsi czekała. I zupę robiła i to jaką! Lepszej na tym świecie nie znajdziesz. Z borowików i prosiaka co go w obejściu hodowali, pachniało aż Niemcom automaty więdły z zazdrości. To i potem zacieklej jeszcze nas prześladowali. To my znów głębiej w las jeszcze uciekali, a potem zasadzka! zasadzka! i tak my im skórę łoili że aż pierze im z waciaków leciało, a hełmy szwabskie potem za nocniki całej wiosce służyły. No. Tak to było.', NULL);
+INSERT INTO wiadomosc VALUES (28, 4, 1, '''Stefan Trąba''', 1351, NULL, NULL, '''Nimożliwie grubaśne kiełbasy. I jajecznica na boczku.''', NULL);
+INSERT INTO wiadomosc VALUES (31, 2, 1, '''Stefan Trąba''', 1354, NULL, NULL, '''Nimożliwie grubaśne kiełbasy. I jajecznica na boczku.''', NULL);
+INSERT INTO wiadomosc VALUES (32, 5, 1, '''Stefan Trąba''', 1355, NULL, NULL, '''Nimożliwie grubaśne kiełbasy. I jajecznica na boczku.''', NULL);
+INSERT INTO wiadomosc VALUES (33, 6, 1, '''Stefan Trąba''', 1356, NULL, NULL, '''Nimożliwie grubaśne kiełbasy. I jajecznica na boczku.''', NULL);
+INSERT INTO wiadomosc VALUES (34, 4, 1, 'Zuzanna Kicia', 1357, NULL, NULL, 'Pociąg z bananami, ananasami, kokosami i 450-oma pętami tłustej kiełbasy ze świniaka.', NULL);
+INSERT INTO wiadomosc VALUES (35, 5, 1, 'Zuzanna Kicia', 1358, NULL, NULL, 'Pociąg z bananami, ananasami, kokosami i 450-oma pętami tłustej kiełbasy ze świniaka.', NULL);
+INSERT INTO wiadomosc VALUES (36, 5, 1, 'Zuzanna Kicia', 1359, NULL, NULL, '508899016^p14749822*15.8206*53.4272
+', NULL);
+INSERT INTO wiadomosc VALUES (37, 2, 1, 'Leszek Rudnicki', 1364, NULL, NULL, 'Test 12', NULL);
+INSERT INTO wiadomosc VALUES (38, 2, 1, 'Leszek Rudnicki', 1365, NULL, NULL, 'Test 12', NULL);
+INSERT INTO wiadomosc VALUES (39, 2, 1, 'Leszek Rudnicki', 1366, NULL, NULL, 'Test 12', NULL);
+INSERT INTO wiadomosc VALUES (40, 2, 1, 'Leszek Rudnicki', 1367, NULL, NULL, 'Test 12', NULL);
+INSERT INTO wiadomosc VALUES (56, 4, 1, 'Leszek Rudnicki', 1387, NULL, NULL, 'Test 20', 32);
+INSERT INTO wiadomosc VALUES (57, 4, 1, 'Leszek Rudnicki', 1388, NULL, NULL, 'Test 21', 33);
+INSERT INTO wiadomosc VALUES (58, 4, 1, 'Leszek Rudnicki', 1389, NULL, NULL, 'Test 21', 36);
+INSERT INTO wiadomosc VALUES (59, 5, 1, 'Ziuta Maszyna', 1390, NULL, NULL, 'Test wiadomości od Ziuty. Krótko i szybko. Albo wolniej.', 39);
 
 
 ALTER TABLE wiadomosc ENABLE TRIGGER ALL;
@@ -1386,14 +1542,14 @@ ALTER TABLE wiadomosc ENABLE TRIGGER ALL;
 -- Name: wiadomosc_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('wiadomosc_id_seq', 1, false);
+SELECT pg_catalog.setval('wiadomosc_id_seq', 59, true);
 
 
 --
 -- Name: zdjecie_id_seq; Type: SEQUENCE SET; Schema: smartloc; Owner: -
 --
 
-SELECT pg_catalog.setval('zdjecie_id_seq', 1, false);
+SELECT pg_catalog.setval('zdjecie_id_seq', 39, true);
 
 
 --

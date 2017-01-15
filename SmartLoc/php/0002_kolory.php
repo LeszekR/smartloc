@@ -1,5 +1,8 @@
 <?php
 
+require '0000_sanitacja.php';
+
+//------------------------------------------------------------------------------
 $kolory = array(
     "jestOkTlo" => array("lightgreen", "rgb(183,255,183)", "rgb(183,255,183)"),
     "ostrzezenieTlo" => array("yellow", "rgb(255,255,201)", "rgb(255,255,201)"),
@@ -39,10 +42,10 @@ $kolory = array(
 $kolor = null;
 
 if (isset($_GET['kolor']) && !empty($_GET['kolor'])) {
-    $kolor = htmlspecialchars($_GET['kolor']);
+    $kolor = oczyscTekst($_GET['kolor']);
 }
 else if (isset($_COOKIE['kolor'])) {
-    $kolor = htmlspecialchars($_COOKIE['kolor']);
+    $kolor = oczyscTekst($_COOKIE['kolor']);
 }
 else {
     $kolor = 1;

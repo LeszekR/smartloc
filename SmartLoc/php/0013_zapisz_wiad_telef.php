@@ -10,7 +10,7 @@ require '0021_wyslij_wiad_kier.php';
 //------------------------------------------------------------------------------
 if (isset($_POST['w']) && !empty($_POST['w'])) {
 
-    $w = htmlspecialchars($_POST['w']);
+    $w = oczyscTekst($_POST['w']);
 
     $wiadomosci = rozpakuj($w);
     
@@ -42,7 +42,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
                 break;
 
             case "z":
-                $zdj = htmlspecialchars($_POST['z']);
+                $zdj = oczyscTekst($_POST['z']);
                 zapiszZdjecie($telefon, $el[0], $el[1], $el[2], $el[3], $zdj);
                 break;
         }

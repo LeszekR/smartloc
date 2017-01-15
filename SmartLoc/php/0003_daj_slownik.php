@@ -2,26 +2,30 @@
 
 //------------------------------------------------------------------------------
 function dajJezyk() {
+
     $jezyk = null;
 
-    if (isset($_GET['jezyk']) && !empty($_GET['jezyk']))
-        $jezyk = htmlspecialchars($_GET['jezyk']);
+    if (isset($_GET['jezyk']) && !empty($_GET['jezyk'])) {
+        $jezyk = oczyscTekst($_GET['jezyk']);
+    }
 
     if ($jezyk == null && isset($_COOKIE['jezyk'])) {
-        $jezyk = htmlspecialchars($_COOKIE['jezyk']);
+        $jezyk = oczyscTekst($_COOKIE['jezyk']);
     }
 
     if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
-        $jezyk = explode(',', htmlspecialchars($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
+        $jezyk = explode(',', oczyscTekst($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
         $jezyk = explode('-', $jezyk)[0];
         $jezyk = strtolower($jezyk);
     }
+    
+    // Wyłączyć wszzystko co nie należy do zapisanych słowników
 
     if ($jezyk == null)
         $jezyk = 'pl';
 
     if (strlen($jezyk) > 2)
-        $jezyk = strlower(substr($jezyk, 0, 2));
+        $jezyk = strtolower(substr($jezyk, 0, 2));
 
     return $jezyk;
 }

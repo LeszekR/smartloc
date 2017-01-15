@@ -23,7 +23,7 @@ class BazaPg {
 //        global $prep_stat;
         if (!isset(self::$db)) {
 
-            $host = htmlspecialchars($_SERVER['SERVER_ADDR']);
+            $host = ($_SERVER['SERVER_ADDR']);
             $baza = 'rm_robocza';
             $uzytk = 'pg';
             $haslo = 'alpp';

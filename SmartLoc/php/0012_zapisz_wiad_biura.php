@@ -4,8 +4,8 @@ require '0000_baza_zapytania_proste.php';
 
 if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 
-    $samochody = htmlspecialchars($_POST['samochody']);
-    $tekst = htmlspecialchars($_POST['tekst']);
+    $samochody = oczyscTekst($_POST['samochody']);
+    $tekst = oczyscTekst($_POST['tekst']);
 
     zapiszWiadBiura($samochody, $tekst);
 }
@@ -28,18 +28,26 @@ function zapiszWiadBiura($samochody, $tekst) {
             if ($_FILES[$klucz]['error'] == UPLOAD_ERR_OK) {
 
                 $nazwa_tmp = $_FILES[$klucz]['tmp_name'];
-                $nazwa_oryg = htmlspecialchars($_FILES[$klucz]['name']);
+                $nazwa_oryg = $_FILES[$klucz]['name'];
                 $mime = preg_replace("/.*\./", '', $nazwa_oryg);
-                
-                $zdjecie_id = sqlIndeksInsert("nowe_zdjecie_n", 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($nazwa_oryg));
-                array_push($zdjecia, $zdjecie_id);
 
-                $zdjecie_id = str_pad($zdjecie_id, 4, '0', STR_PAD_LEFT);
-                $zdjecie = $sam[0] . '_' . $zdjecie_id . '.' . $mime;
-                
-                sqlUpdate('nazwaZdjecia', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($zdjecie, $zdjecie_id));
-                move_uploaded_file($nazwa_tmp, "$folder_zdjec/$zdjecie");
-                
+                // DODAĆ - czyszczenie z niebezpiecznych znaków nazwy zdjęcia
+                // użyć file API - js podzielić blob na małe - do zaliczenia
+                // poczytać o cross-site scripting - zabezpieczyć też stosowanie wysokich znaków z unicode, itd.
+                $rozmiar = $_FILES[$klucz]['size'];
+
+                if ($rozmiar < 2000000 && preg_match('/[(jpg)(png)(tiff)]/', $mime) === 1) {
+
+//                    $nazwa_oryg = oczyscPlik($nazwa_oryg);
+                    $zdjecie_id = sqlIndeksInsert("nowe_zdjecie_n", 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($nazwa_oryg));
+                    array_push($zdjecia, $zdjecie_id);
+
+                    $zdjecie_id = str_pad($zdjecie_id, 4, '0', STR_PAD_LEFT);
+                    $zdjecie = $sam[0] . '_' . $zdjecie_id . '.' . $mime;
+
+                    sqlUpdate('nazwaZdjecia', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($zdjecie, $zdjecie_id));
+                    move_uploaded_file($nazwa_tmp, "$folder_zdjec/$zdjecie");
+                }
             }
         }
     }
@@ -47,11 +55,11 @@ function zapiszWiadBiura($samochody, $tekst) {
     // zapisanie wiadomości na serwerze
     $samoch_wiadom = [];
     $i = 0;
-    
-    $zdj = 'null';
+
+    $zdj = null;
     if (count($zdjecia) > 0)
         $zdj = $zdjecia[0];
-        
+
 
     foreach ($sam as $samochod) {
 
@@ -88,7 +96,7 @@ function zapiszWiadBiura($samochody, $tekst) {
         require '0021_wyslij_wiad_kier.php';
 
         foreach ($samoch_wiadom as $sw) {
-            wyslijDoSamochodu((int) $sw[0], (int) $sw[1], $nadawca, $tekst);
+            wyslijDoKierowcy(null, (int) $sw[0], (int) $sw[1], $nadawca, $tekst);
         }
     }
 }

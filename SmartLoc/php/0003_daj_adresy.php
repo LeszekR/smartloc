@@ -5,11 +5,11 @@ require '0000_baza_zapytania_proste.php';
 //------------------------------------------------------------------------------
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 
-    $zlecenie = htmlspecialchars($_GET['zlecenie']);
+    $zlecenie = oczyscTekst($_GET['zlecenie']);
 
     $pelne = false;
     if (isset($_GET["pelne"]) && !empty($_GET["pelne"])) {
-        $pelne = htmlspecialchars($_GET["pelne"]);
+        $pelne = oczyscTekst($_GET["pelne"]);
     }
     $adresy = dajAdresy($zlecenie, $pelne);
 }

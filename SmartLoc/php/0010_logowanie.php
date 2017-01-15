@@ -3,18 +3,17 @@
 //------------------------------------------------------------------------------
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
-//    require htmlspecialchars($_SERVER['DOCUMENT_ROOT']) . '/php/0000_baza_zapytania_proste.php';
+//    require oczyscTekst($_SERVER['DOCUMENT_ROOT']) . '/php/0000_baza_zapytania_proste.php';
     require './0000_baza_zapytania_proste.php';
 
-    $log_login = htmlspecialchars($_POST['log_login']);
-    $log_haslo = htmlspecialchars($_POST['log_haslo']);
+    $log_login = oczyscTekst($_POST['log_login']);
+    $log_haslo = oczyscHaslo($_POST['log_haslo']);
 
     $uzytkownik = sprawdzLogowanie($log_login, $log_haslo);
 
 
     // błąd logowania
     if ($uzytkownik === false) {
-        require './0003_daj_slownik.php';
         header("HTTP/1.1 401 Unauthorised");
     }
 

@@ -4,8 +4,8 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     require '0010_logowanie.php';
 
-    $log_login = htmlspecialchars($_POST['log_login']);
-    $log_haslo = htmlspecialchars($_POST['log_haslo']);
+    $log_login = oczyscTekst($_POST['log_login']);
+    $log_haslo = oczyscHaslo($_POST['log_haslo']);
 
 
     // weryfikacja użytkownika nie powiodła się
@@ -16,16 +16,14 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     // weryfikacja ok
     else {
-        $imie = htmlspecialchars($_POST['imie']);
-        $nazwisko = htmlspecialchars($_POST['nazwisko']);
-        $firma_id = htmlspecialchars($_POST['firma_id']);
-        $login = htmlspecialchars($_POST['login']);
-        $haslo = htmlspecialchars($_POST['haslo']);
-        $mail = htmlspecialchars($_POST['mail']);
-        $grupa_id = htmlspecialchars($_POST['grupa_id']);
+        $imie = oczyscTekst($_POST['imie']);
+        $nazwisko = oczyscTekst($_POST['nazwisko']);
+        $firma_id = oczyscTekst($_POST['firma_id']);
+        $login = oczyscTekst($_POST['login']);
+        $haslo = oczyscHaslo($_POST['haslo']);
+        $mail = oczyscTekst($_POST['mail']);
+        $grupa_id = oczyscTekst($_POST['grupa_id']);
 
-//        zapiszUzytk($imie, $nazwisko, $firma_id, $login, $haslo, $mail, $grupa_id);
-  
         $options = [
             'cost' => 11,
             'salt' => mcrypt_create_iv(22, MCRYPT_DEV_URANDOM),
@@ -49,8 +47,3 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
         }
     }
 }
-
-//------------------------------------------------------------------------------
-//function zapiszUzytk($imie, $nazwisko, $firma_id, $login, $haslo, $mail, $grupa_id) {
-//    
-//}

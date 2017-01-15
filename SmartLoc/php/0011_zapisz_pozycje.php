@@ -4,10 +4,10 @@ require '0000_baza_zapytania_proste.php';
 
 if (isset($_POST['t']) && !empty($_POST['t'])) {
 
-    $t = htmlspecialchars($_POST['t']);
-    $x = htmlspecialchars($_POST['x']);
-    $y = htmlspecialchars($_POST['y']);
-    $c = htmlspecialchars($_POST['c']);
+    $t = oczyscTekst($_POST['t']);
+    $x = oczyscTekst($_POST['x']);
+    $y = oczyscTekst($_POST['y']);
+    $c = oczyscTekst($_POST['c']);
 
     zapiszPozycje($t, $x, $y, $c);
 }
