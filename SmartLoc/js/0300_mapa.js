@@ -106,7 +106,7 @@ function przewinDoElementu(element, rodzic){
   		var dolElementu = goraElementu + $(element).height();
 	
 		var srodekWidoku = (dolWidoku + goraWidoku) / 2;
-		var srodekElementu = (dolElementu + goraEelementu) / 2
+		var srodekElementu = (dolElementu + goraElementu) / 2
 		var przewiniecie = srodekElementu - srodekWidoku;
 		
 		$(rodzic).get(0).scrollTop += przewiniecie;
