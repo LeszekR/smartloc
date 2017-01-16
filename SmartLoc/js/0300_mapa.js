@@ -99,7 +99,18 @@ function czyWidocznyNaEkranie(element, rodzic){
 //------------------------------------------------------------------------------
 function przewinDoElementu(element, rodzic){
 	if (!czyWidocznyNaEkranie(element, rodzic)){
-		$(element).get(0).scrollIntoView();
+    		var goraWidoku = $(rodzic).offset().top;
+    		var dolWidoku = goraWidoku + $(rodzic).height();
+
+   		var goraElementu = $(element).offset().top;
+  		var dolElementu = goraElementu + $(element).height();
+	
+		var srodekWidoku = (dolWidoku + goraWidoku) / 2;
+		var srodekElementu = (dolElementu + goraEelementu) / 2
+		var przewiniecie = srodekElementu - srodekWidoku;
+		
+		$(rodzic).get(0).scrollTop += przewiniecie;
+		//$(element).get(0).scrollIntoView();
 	}
 }
 	
