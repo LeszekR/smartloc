@@ -4,8 +4,12 @@ var menedzerZnacznikowAut;
 
 var oknoDaneSamochodu;
 
-function pokazMapeSamochodow() {	
+function pokazMapeSamochodow() {
+	var pierwszePokazanie = false;
+	
 	if (mapaSamochodow == undefined){
+		pierwszePokazanie = true;
+		
 		mapaSamochodow = utworzMape($("#samoch_mapa"));
 		menedzerZnacznikowAut = new MenedzerZnacznikow(mapaSamochodow, {
 			zaawansowaneZaznaczanie: true
@@ -25,41 +29,47 @@ function pokazMapeSamochodow() {
 		
 		
 		menedzerZnacznikowAut.utworzGrupe("samochody", znacznikiGrup.samochody);
+	}
+	else {
+		menedzerZnacznikowAut.usunWszystkie();
+	}
+	
+	for (var i in dane_sam){
+		var samochod = dane_sam[i];
 		
-		for (var i in dane_sam){
-			var samochod = dane_sam[i];
-			
-			var pozycja = samochodLatLng(samochod);
-			if (pozycja == null){
-				continue;
-			}
-			
-			var id = samochod.nr_zlec_naszego;
-			
-			var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
-			
-			if (samochod.nowa_wiadom == "1"){
-				opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
-			}
-			else {
-				opcjeZnacznika = opcjeZnacznika.domyslny;
-			}
-			
-			var ikonaGlowna = opcjeZnacznika.domyslny;
-			var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
-			
-			var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, dane_sam[i].wiersz);
-			
-			dane_sam[i].wiersz.znacznik = znacznik;
-			
-			znacznik.ustawDane({
-				samochod: samochod,
-			});
-			
-			menedzerZnacznikowAut.dodaj(znacznik);
-			menedzerZnacznikowAut.dodajDoGrupy(znacznik, "samochody", "samochod");
+		var pozycja = samochodLatLng(samochod);
+		if (pozycja == null){
+			continue;
 		}
 		
+		var id = samochod.nr_zlec_naszego;
+		
+		var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
+		
+		if (samochod.nowa_wiadom == "1"){
+			opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
+		}
+		else {
+			opcjeZnacznika = opcjeZnacznika.domyslny;
+		}
+		
+		var ikonaGlowna = opcjeZnacznika.domyslny;
+		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
+		
+		var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, dane_sam[i].wiersz);
+		
+		dane_sam[i].wiersz.znacznik = znacznik;
+		
+		znacznik.ustawDane({
+			samochod: samochod,
+		});
+		
+		menedzerZnacznikowAut.dodaj(znacznik);
+		menedzerZnacznikowAut.dodajDoGrupy(znacznik, "samochody", "samochod");
+	}
+	
+	
+	if (pierwszePokazanie){
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
 }
@@ -130,6 +140,10 @@ function samochodLatLng(samochod){
 	var lng = samochod.ost_poz_x;
 	
 	if (lat === undefined || lng === undefined){
+		return obiektLatLng(samochod);
+	}
+	
+	if (lat === "" || lng === ""){
 		return obiektLatLng(samochod);
 	}
 	
