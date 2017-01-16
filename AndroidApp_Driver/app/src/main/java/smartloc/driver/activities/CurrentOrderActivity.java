@@ -1,5 +1,6 @@
 package smartloc.driver.activities;
 
+import android.util.Log;
 import android.widget.TextView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -9,6 +10,8 @@ import smartloc.driver.R;
 import smartloc.driver.order.Order;
 
 public class CurrentOrderActivity extends AppCompatActivity {
+    //Constants
+    private static final String LogTag = "CurrentOrderActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,5 +25,7 @@ public class CurrentOrderActivity extends AppCompatActivity {
 
             currentOrder.AddToInterface(textView);
         }
+
+        Log.v(LogTag, "CurrentOrderActivity created.");
     }
 }

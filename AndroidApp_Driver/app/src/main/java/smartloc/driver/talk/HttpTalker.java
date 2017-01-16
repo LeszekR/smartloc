@@ -9,33 +9,27 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
+import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.Map;
 
-import javax.net.ssl.HttpsURLConnection;
-
-import smartloc.driver.Main;
-
 public class HttpTalker {
-    private final String LogTag = "Talker";
-    private final String ServerURL = "127.0.0.1";
-
-    public void handleHttpMessageFromServer(String message) {
-        Main.getInstance().getTalker().handleMessageFromServer(message);
-    }
+    //Constants
+    private static final String LogTag = "HttpTalker";
 
     public void handleAsyncHttpRequestResponse(String response, MessageTypeToServer messageType, Map<String, String> params) {
-        // TODO
+        Log.v(LogTag, "Http request response: " + response);
     }
 
     public void sendHttpMessage(MessageTypeToServer messageType, Map<String, String> params) {
+        Log.v(LogTag, "Sending http message asynchronously: " + messageType);
         new AsyncHttpRequest(messageType, params).execute();
     }
 
-    public String rawHttpRequest(Map<String, String> params) {
+    public String rawHttpRequest(String URL, Map<String, String> params) {
         try {
-            URL url = new URL(ServerURL);
-            HttpsURLConnection conn = (HttpsURLConnection) url.openConnection();
+            URL url = new URL(URL);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
             conn.setReadTimeout(10000);
             conn.setConnectTimeout(15000);
@@ -45,8 +39,10 @@ public class HttpTalker {
 
             Uri.Builder builder = new Uri.Builder();
 
-            for(Map.Entry<String, String> elem : params.entrySet()) {
-                builder.appendQueryParameter(elem.getKey(), elem.getValue());
+            if(params != null) {
+                for (Map.Entry<String, String> elem : params.entrySet()) {
+                    builder.appendQueryParameter(elem.getKey(), elem.getValue());
+                }
             }
 
             String query = builder.build().getEncodedQuery();
