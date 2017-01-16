@@ -25,7 +25,8 @@ import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
 
 public class MainActivity extends AppCompatActivity {
-    private static final String TAG = "MyMainActivity";
+    //Constants
+    private static final String LogTag = "MyMainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,11 +37,11 @@ public class MainActivity extends AppCompatActivity {
         if (googleApiAvailability.isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS)
             googleApiAvailability.makeGooglePlayServicesAvailable(this);
 
-        Log.d(TAG, "Hello.");
-
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
         Intent intent = new Intent(this, MonitorService.class);
         startService(intent);
+
+        Log.v(LogTag, "MainActivity created.");
     }
 
     @Override
@@ -106,7 +107,7 @@ public class MainActivity extends AppCompatActivity {
         Intent intentService = new Intent(this, MonitorService.class);
         stopService(intentService);
 
-        Log.d(TAG, "buttonExitOnClick: Stopping everything.");
+        Log.d(LogTag, "Pressed exit button. Stopping everything.");
 
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);

@@ -6,8 +6,10 @@ import smartloc.driver.order.Status;
 import java.util.Vector;
 
 public class VolatileData {
+    //Data
     private Vector<Order> orders = new Vector<Order>();
 
+    //Getters
     public Vector<Order> getOrders() {
         return orders;
     }

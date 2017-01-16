@@ -33,7 +33,7 @@ function pokazMapeTrasy(zlecenie) {
 	
 	$("#wiadom_lista").click(wylaczZaznaczenie);
 
-        dodajAkcjeMapyTrasy();
+	dodajAkcjeMapyTrasy();
 }
 
 //------------------------------------------------------------------------------

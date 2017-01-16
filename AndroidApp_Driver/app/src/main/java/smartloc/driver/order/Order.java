@@ -9,6 +9,7 @@ import smartloc.driver.R;
 import smartloc.driver.order.entries.*;
 
 public class Order {
+    //Data
     private Vector<Entry> entries = new Vector<Entry>();
     private String id;
     private Status status;

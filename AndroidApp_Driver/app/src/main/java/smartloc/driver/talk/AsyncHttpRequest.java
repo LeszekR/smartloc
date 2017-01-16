@@ -7,6 +7,7 @@ import java.util.Map;
 import smartloc.driver.Main;
 
 public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
+    //Data
     private MessageTypeToServer messageType;
     private Map<String, String> params;
 
@@ -16,8 +17,9 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     }
 
     @Override
-    protected String doInBackground(Void... params) {
-        return Main.getInstance().getTalker().getHttpTalker().rawHttpRequest(null);
+    protected String doInBackground(Void... methodParams) {
+        String URL = ServerAddress.AddressOf(messageType);
+        return Main.getInstance().getTalker().getHttpTalker().rawHttpRequest(URL, params);
     }
 
     @Override
