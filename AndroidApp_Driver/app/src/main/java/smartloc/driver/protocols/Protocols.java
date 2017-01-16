@@ -12,7 +12,7 @@ public class Protocols {
     public void sendCurrentPosition() {
         Log.v(LogTag, "Sending current position.");
 
-        // TODO
-        Main.getInstance().getTalker().sendMessage(MessageTypeToServer.Unknown, null);
+        String message = MessageBuilder.BuildSingle(MessageTypeToServer.ReportPosition, null); // TODO
+        Main.getInstance().getTalker().sendMessage(message);
     }
 }
