@@ -21,8 +21,14 @@ public class MessageBuilder {
 
         appendHeader(sb);
 
+        boolean any = false;
+
         for(Pair<MessageTypeToServer, Vector<String>> message : messages) {
+            if(any)
+                sb.append(MessageFormat.MessageSeparator);
+
             appendRawMessage(sb, message.first, message.second);
+            any = true;
         }
 
         return sb.toString();
