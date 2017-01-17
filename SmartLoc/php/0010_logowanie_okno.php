@@ -14,8 +14,8 @@
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <link rel="stylesheet" type="text/css" href="./css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="./css/0003_przyciski.css">
-        <script src="../js/0427_okno_logowanie.js"></script>
-        <script src="../js/0050_form_pola.js"></script>
+        <script src="../js/windows/wind_log_in.js"></script>
+        <script src="../js/windows/form_field.js"></script>
 
     </head>
 
