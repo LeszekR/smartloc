@@ -41,7 +41,7 @@ $kolory = array(
 //------------------------------------------------------------------------------
 $kolor = null;
 
-if (isset($_GET['kolor']) && !empty($_GET['kolor'])) {
+if (isset($_GET['kolor']) && $_GET['kolor'] !== "") {
     $kolor = oczyscTekst($_GET['kolor']);
 }
 else if (isset($_COOKIE['kolor'])) {

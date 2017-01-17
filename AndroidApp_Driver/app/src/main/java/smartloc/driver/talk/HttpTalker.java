@@ -11,19 +11,26 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.HashMap;
 import java.util.Map;
 
 public class HttpTalker {
     //Constants
     private static final String LogTag = "HttpTalker";
+    private static final String ServerURL = "http://31.179.162.230/php/0013_zapisz_wiad_telef.php";
+    private static final String MessagePOSTFieldName = "w";
 
-    public void handleAsyncHttpRequestResponse(String response, MessageTypeToServer messageType, Map<String, String> params) {
+    public void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {
         Log.v(LogTag, "Http request response: " + response);
     }
 
-    public void sendHttpMessage(MessageTypeToServer messageType, Map<String, String> params) {
-        Log.v(LogTag, "Sending http message asynchronously: " + messageType);
-        new AsyncHttpRequest(messageType, params).execute();
+    public void sendHttpMessage(String message) {
+        Log.v(LogTag, "Sending http message asynchronously: " + message);
+
+        Map<String, String> params = new HashMap<String, String>();
+        params.put(MessagePOSTFieldName, message);
+
+        new AsyncHttpRequest(ServerURL, params).execute();
     }
 
     public String rawHttpRequest(String URL, Map<String, String> params) {
