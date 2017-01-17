@@ -36,58 +36,57 @@
         <script type="text/javascript" src="/php/0001_google_api.php"></script>
 
         <script src="../js/0000_aaa_test_php.js"></script>
+        <script src="../js/tests/test_php.js"></script>
 
-        <script src="../js/0001_ie.js"></script>
-        <script src="../js/0010_zmienne.js"></script>
-        <script src="../js/0013_zmienne_mapa.js"></script>
-        <script src="../js/0016_cookie.js"></script>
-        <script src="../js/0021_akcje.js"></script>
-        <script src="../js/0022_baza_danych.js"></script>
-        <script src="../js/0023_widoki.js"></script>
+ 
+        <script src="../js/common/ie.js"></script>
+        <script src="../js/common/variables.js"></script>
+        <script src="../js/common/database.js"></script>
 
-        <script src="../js/0102_sam_sortuj.js"></script>
-        <script src="../js/0150_sam_akcje.js"></script>
+        <script src="../js/actions/actions.js"></script>
+        <script src="../js/actions/views.js"></script>
+        <script src="../js/actions/sort.js"></script>
+        <script src="../js/actions/main_list_actions.js"></script>
 
-        <script src="../js/0300_mapa.js"></script>
-        <script src="../js/0301_znacznik.js"></script>
-        <script src="../js/0302_menedzer_znacznikow.js"></script>
-        <script src="../js/0303_mapa_grupowanie.js"></script>
-        <script src="../js/0304_mapa_informacje.js"></script>
-        <script src="../js/0310_mapa_sam.js"></script>
-        <script src="../js/0320_mapa_trasa.js"></script>
-        <script src="../js/0325_mapa_trasa_mysz.js"></script>
-        <script src="../js/0330_mapa_geofenc.js"></script>
+        <script src="../js/map/variables.js"></script>
+        <script src="../js/map/map_utils.js"></script>
+        <script src="../js/map/marker.js"></script>
+        <script src="../js/map/marker_manager.js"></script>
+        <script src="../js/map/grouping.js"></script>
+        <script src="../js/map/map_info.js"></script>
+        <script src="../js/map/main_map.js"></script>
+        <script src="../js/map/route_map.js"></script>
+        <script src="../js/map/route_mouse.js"></script>
+        <script src="../js/map/geofencing.js"></script>
 
-        <script src="../js/0420_okno_dialog.js"></script>
-        <script src="../js/0421_okno_sam_akcje.js"></script>
-        <script src="../js/0422_okno_sam_filtr.js"></script>
-        <script src="../js/0423_okno_sam_dane.js"></script>
-        <script src="../js/0424_okno_trasa_dane.js"></script>
-        <script src="../js/0425_okno_nowe_zlec.js"></script>
+        <script src="../js/windows/dialog.js"></script>
+        <script src="../js/windows/main_actions.js"></script>
+        <script src="../js/windows/main_filter.js"></script>
+        <script src="../js/windows/main_data.js"></script>
+        <script src="../js/windows/route_data.js"></script>
+        <script src="../js/windows/new_order.js"></script>
+        <script src="../js/windows/log_in.js"></script>
+        <script src="../js/windows/form_field.js"></script>
 
-        <script src="../js/0427_okno_logowanie.js"></script>
-
-        <script src="../js/0050_form_pola.js"></script>
-
-        <script src="../js/6001_html_sam.js"></script>
+        <script src="../js/html_create/main_list.js"></script>
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
-            <script src="../js/0021_akcje_sped.js"></script>
-            <script src="../js/6001_html_sam_sped.js"></script>
-            <script src="../js/6002_html_wiad_sped.js"></script>
+            <script src="../js/actions/actions_forwarder.js"></script>
+            <script src="../js/html_create/main_list_forwarder.js"></script>
+            <script src="../js/html_create/msg_list_forwarder.js"></script>
         
         <?php } else if ($gr == 3) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
-            <script src="../js/0021_akcje_klient.js"></script>
-            <script src="../js/6001_html_sam_klient.js"></script>
+            <script src="../js/actions/actions_carrier.js"></script>
+            <script src="../js/html_create/main_list_customer.js"></script>
             
         <?php } else if ($gr == 4) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
-            <script src="../js/0021_akcje_przew.js"></script>
-            <script src="../js/6001_html_sam_przew.js"></script>
-            <script src="../js/6002_html_wiad_przew.js"></script>
+            <script src="../js/actions/actions_customer.js"></script>
+            <script src="../js/html_create/main_list_carrier.js"></script>
+            <script src="../js/html_create/msg_list_carrier.js"></script>
         <?php } ?>
 
 
@@ -95,16 +94,16 @@
         <?php if($gr!=3){ ?>
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
-        <script src="../js/0250_wiad_akcje.js"></script>
-        <script src="../js/0251_zdjecie_mysz.js"></script>
-        <script src="../js/0252_zdjecie_akcje.js"></script>
-        <script src="../js/0426_okno_wiadomosc.js"></script>
-        <script src="../js/6002_html_wiad.js"></script>
+        <script src="../js/actions/msg_list_actions.js"></script>
+        <script src="../js/actions/pic_mouse.js"></script>
+        <script src="../js/actions/pic_actions.js"></script>
+        <script src="../js/windows/msg.js"></script>
+        <script src="../js/html_create/msg_list.js"></script>
         <?php } ?>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr<3){ ?>
-        <script src="../js/0428_okno_dodaj_uzytk.js"></script>
+        <script src="../js/windows/add_user.js"></script>
         <?php } ?>
 
     </head>

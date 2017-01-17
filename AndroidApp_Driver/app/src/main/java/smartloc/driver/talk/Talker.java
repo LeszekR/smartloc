@@ -2,8 +2,6 @@ package smartloc.driver.talk;
 
 import android.util.Log;
 
-import java.util.Map;
-
 public class Talker {
     //Data
     private HttpTalker httpTalker = new HttpTalker();
@@ -30,10 +28,10 @@ public class Talker {
         // TODO
     }
 
-    public void sendMessage(MessageTypeToServer messageType, Map<String, String> params) {
-        Log.v(LogTag, "Sending message: " + messageType);
+    public void sendMessage(String message) {
+        Log.v(LogTag, "Sending message: " + message);
 
         // for now only http supported
-        httpTalker.sendHttpMessage(messageType, params);
+        httpTalker.sendHttpMessage(message);
     }
 }

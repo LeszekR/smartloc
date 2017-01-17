@@ -45,37 +45,37 @@
 
         <script src="../js/0000_aaa_test_php.js"></script>
 
-        <script src="../js/0010_zmienne.js"></script>
-        <script src="../js/0013_zmienne_mapa.js"></script>
-        <script src="../js/0021_akcje.js"></script>
-        <script src="../js/0022_baza_danych.js"></script>
-        <script src="../js/0023_widoki.js"></script>
+        <script src="../js/common/variables.js"></script>
+        <script src="../js/map/map_variables.js"></script>
+        <script src="../js/actions/actions.js"></script>
+        <script src="../js/common/data_base.js"></script>
+        <script src="../js/actions/views.js"></script>
 
-        <script src="../js/0102_sam_sortuj.js"></script>
-        <script src="../js/0150_sam_akcje.js"></script>
+        <script src="../js/actions/sort.js"></script>
+        <script src="../js/actions/main_list_actions.js"></script>
 
-        <script src="../js/0250_wiad_akcje.js"></script>
-        <script src="../js/0251_zdjecie_mysz.js"></script>
-        <script src="../js/0252_zdjecie_akcje.js"></script>
+        <script src="../js/actions/msg_list_actions.js"></script>
+        <script src="../js/actions/pic_mouse.js"></script>
+        <script src="../js/actions/pic_actions.js"></script>
 
-        <script src="../js/0300_mapa.js"></script>
-        <script src="../js/0301_znacznik.js"></script>
-        <script src="../js/0302_menedzer_znacznikow.js"></script>
-        <script src="../js/0303_mapa_grupowanie.js"></script>
-        <script src="../js/0304_mapa_informacje.js"></script>
-        <script src="../js/0310_mapa_sam.js"></script>
-        <script src="../js/0320_mapa_trasa.js"></script>
-        <script src="../js/0325_mapa_trasa_mysz.js"></script>
-        <script src="../js/0330_mapa_geofenc.js"></script>
+        <script src="../js/map/map.js"></script>
+        <script src="../js/map/map_marker.js"></script>
+        <script src="../js/map/map_marker_manager.js"></script>
+        <script src="../js/map/map_grouping.js"></script>
+        <script src="../js/map/map_info.js"></script>
+        <script src="../js/map/map_main.js"></script>
+        <script src="../js/map/map_route.js"></script>
+        <script src="../js/map/map_route_mouse.js"></script>
+        <script src="../js/map/map_geofencing.js"></script>
 
-        <script src="../js/0421_okno_sam_akcje.js"></script>
-        <script src="../js/0422_okno_sam_filtr.js"></script>
-        <script src="../js/0423_okno_sam_dane.js"></script>
-        <script src="../js/0424_okno_trasa_dane.js"></script>
-        <script src="../js/0425_okno_nowe_zlec.js"></script>
+        <script src="../js/windows/wind_main_actions.js"></script>
+        <script src="../js/windows/wind_main_filter.js"></script>
+        <script src="../js/windows/wind_main_data.js"></script>
+        <script src="../js/windows/wind_route_data.js"></script>
+        <script src="../js/windows/wind_new_order.js"></script>
 
-        <script src="../js/6001_html_sam.js"></script>
-        <script src="../js/6002_html_wiad.js"></script>
+        <script src="../js/html_create/html_main.js"></script>
+        <script src="../js/html_create/html_msg.js"></script>
 
     </head>
 

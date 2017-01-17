@@ -26,7 +26,7 @@ function tworzListeSamoch() {
 //------------------------------------------------------------------------------
 function tworzWiersz(i, teraz) {
 
-    var grupa_id = dajCookie('grupa_id');
+//    var grupa_id = dajCookie('grupa_id');
     var wrsz = dane_sam[i];
 
     // czas odpytania ostatniej pozycji
