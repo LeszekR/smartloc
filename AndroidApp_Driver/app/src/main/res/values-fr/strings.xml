@@ -5,4 +5,15 @@
     <string name="button_en">En</string>
     <string name="button_fr">Fr</string>
     <string name="button_pl">PL</string>
+    <string name="button_exit">Sortie</string>
+    <string name="button_gps">GPS</string>
+    <string name="order">Ordre</string>
+    <string name="Status_Unknown">inconnu</string>
+    <string name="Status_Closed">fermé</string>
+    <string name="Status_Current">actuel</string>
+    <string name="Status_ForLater">futur</string>
+    <string name="action_settings">réglages</string>
+    <string name="button_all_orders">Tous les ordres</string>
+    <string name="button_current_order">L\'ordre actuel</string>
+    <string name="button_driving_style">Style de conduite</string>
 </resources>
