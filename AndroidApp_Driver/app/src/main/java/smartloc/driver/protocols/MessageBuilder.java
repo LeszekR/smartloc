@@ -4,14 +4,48 @@ import android.util.Pair;
 
 import java.util.Vector;
 
-import smartloc.driver.talk.MessageTypeToServer;
+import smartloc.driver.Util;
 
 public class MessageBuilder {
-    public static String BuildSingle(MessageTypeToServer messageType, Vector<String> params) {
-        return ""; // TODO
+    public static String buildSingle(MessageTypeToServer messageType, Vector<String> params) {
+        StringBuilder sb = new StringBuilder();
+
+        appendHeader(sb);
+        appendRawMessage(sb, messageType, params);
+
+        return sb.toString();
     }
 
-    public static String BuildMany(Vector<Pair<MessageTypeToServer, Vector<String>>> messages) {
-        return ""; // TODO
+    public static String buildMany(Vector<Pair<MessageTypeToServer, Vector<String>>> messages) {
+        StringBuilder sb = new StringBuilder();
+
+        appendHeader(sb);
+
+        for(Pair<MessageTypeToServer, Vector<String>> message : messages) {
+            appendRawMessage(sb, message.first, message.second);
+        }
+
+        return sb.toString();
+    }
+
+    private static void appendHeader(StringBuilder sb) {
+        sb.append(Util.getPhoneNumber());
+        sb.append(MessageFormat.MessageSeparator);
+    }
+
+    private static void appendRawMessage(StringBuilder sb, MessageTypeToServer messageType, Vector<String> params) {
+        sb.append(messageType.getID());
+
+        if(params != null) {
+            boolean any = false;
+
+            for(String param : params) {
+                if(any)
+                    sb.append(MessageFormat.EntrySeparator);
+
+                sb.append(param);
+                any = true;
+            }
+        }
     }
 }

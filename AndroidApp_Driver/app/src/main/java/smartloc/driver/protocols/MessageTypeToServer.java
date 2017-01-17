@@ -1,4 +1,4 @@
-package smartloc.driver.talk;
+package smartloc.driver.protocols;
 
 public enum MessageTypeToServer {
     Unknown('?'),
@@ -8,7 +8,7 @@ public enum MessageTypeToServer {
     private char ID;
 
     //Getters
-    public char GetID() {
+    public char getID() {
         return ID;
     }
 
