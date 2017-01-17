@@ -6,13 +6,13 @@ $okres_blokady_zadania_brakow_sms = 60 * 1000 * 10;
 $key = 'AIzaSyBft-RRY2hQZ2XlX6vwhv7poBUuS0jfFXs';
 
 //------------------------------------------------------------------------------
-function wyslijDoTelefonuSiec($telefon, $wiadomosc) {
-    $wiadomosc = kompresja($wiadomosc); 	
+function wyslijDoTelefonuSiec($phoneIdentifier, $message) {
+    $message = kompresja($message); 	
 
 	$data = array(
-		'to' => '/topics/deliveries',
+		'to' => $phoneIdentifier,
 		'data' => array(
-			'message' => $wiadomosc,
+			'message' => $message,
 		)
 	);
 
@@ -35,9 +35,9 @@ function wyslijDoTelefonuSiec($telefon, $wiadomosc) {
 
 //------------------------------------------------------------------------------
 // Obsluguje wyslanie do telefonu czegokolwiek - gzipuje, robi base64, cokolwiek co musi, ale telefon dostanie dany kawalek tekstu objety naszym protokolem
-function wyslijDoTelefonu($telefon, $wiadomosc) {
+function wyslijDoTelefonu($phoneNumber, $phoneIdentifier, $message) {
 	// WYSYLANIE SMS!
-	wyslijDoTelefonuSiec($telefon, $wiadomosc);
+	wyslijDoTelefonuSiec($phoneIdentifier, $message);
     // wyslanie PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ
     // ... protokół (czekanie na potwierdzenie itd)...
     
@@ -60,7 +60,7 @@ function wyslijDoKierowcy($telefon, $samochod_id, $wiadomosc_id, $nadawca = '', 
     // DOKOŃCZYĆ ....
 //    $wiadomosc = sqlSelect('smartloc.wiadomosc', 'nadawca, ....... ppobrać czas n_poz', $warunki, $wartosci)
 //
-//    wyslijDoTelefonu($telefon, $wiadomosc);
+//    wyslijDoTelefonu($telefon, 'IDENTYFIKATOR FIREBASE!!!!', $wiadomosc);
 }
 
 //------------------------------------------------------------------------------
@@ -98,7 +98,7 @@ function wyslijZalegleWiad($telefon) {
 
 
         // wysłanie
-        wyslijWiadomosciKierowcy($telefon, $wiadomosci);
+        wyslijWiadomosciKierowcy($telefon, 'IDENTYFIKATOR FIREBASE!!!!', $wiadomosci);
 
         // zapisanie nowego czasu ostatniego wysłania zaległych wiadomości do kierowcy
         //...==> WYKONAĆ PO TESTACH, bo będzie blokowało zrzut na parę minut - zakładam ok 10 min
@@ -106,7 +106,7 @@ function wyslijZalegleWiad($telefon) {
 }
 
 //------------------------------------------------------------------------------
-function wyslijWiadomosciKierowcy($telefon, $wiadomosci) {
+function wyslijWiadomosciKierowcy($telefon, $phoneIdentifier, $wiadomosci) {
     $wiad_wyslij = '';
 
     foreach ($wiadomosci as $w) { 
@@ -120,5 +120,5 @@ function wyslijWiadomosciKierowcy($telefon, $wiadomosci) {
     }
     $wiad_wyslij = substr($wiad_wyslij, 1);
 
-    wyslijDoTelefonu($telefon, $wiad_wyslij);
+    wyslijDoTelefonu($telefon, $phoneIdentifier, $wiad_wyslij);
 }
