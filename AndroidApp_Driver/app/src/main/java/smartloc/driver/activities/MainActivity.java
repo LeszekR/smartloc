@@ -4,14 +4,16 @@ import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.support.v4.app.ActivityCompat;
+import android.support.v4.content.ContextCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
-import android.widget.Toast;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -20,11 +22,14 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.Locale;
 
 import smartloc.driver.Main;
+import smartloc.driver.Permissions;
 import smartloc.driver.R;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity
+        extends AppCompatActivity
+        implements ActivityCompat.OnRequestPermissionsResultCallback {
     //Constants
     private static final String LogTag = "MyMainActivity";
 
@@ -32,6 +37,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        Permissions.checkPermissions(this);
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         if (googleApiAvailability.isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS)
@@ -100,14 +107,25 @@ public class MainActivity extends AppCompatActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+        Log.i(LogTag, "Pressed exit button. Stopping everything.");
+        exit();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        if(!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
+            Log.i(LogTag, "Required permissions not granted. Stopping everything.");
+            exit();
+        }
+    }
+
+    private void exit() {
+        AlarmManager alarmManager = (AlarmManager)getSystemService(ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
         PendingIntent alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
         alarmManager.cancel(alarmIntent);
         Intent intentService = new Intent(this, MonitorService.class);
         stopService(intentService);
-
-        Log.d(LogTag, "Pressed exit button. Stopping everything.");
 
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);

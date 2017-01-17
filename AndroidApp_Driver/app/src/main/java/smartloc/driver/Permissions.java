@@ -1,0 +1,49 @@
+package smartloc.driver;
+
+import android.app.Activity;
+import android.content.pm.PackageManager;
+import android.support.v4.app.ActivityCompat;
+import android.support.v4.content.ContextCompat;
+
+import java.util.Arrays;
+
+public class Permissions {
+    //Constants
+    private static final String[] RequiredPermissions = {
+            "android.permission.ACCESS_FINE_LOCATION",
+            "android.permission.ACCESS_COARSE_LOCATION",
+            "android.permission.READ_PHONE_STATE",
+            "android.permission.READ_SMS"
+    };
+
+    private static final int RequestCode = 0;
+
+    public static void checkPermissions(Activity activity) {
+        if(!allPermissionsGranted(activity))
+            ActivityCompat.requestPermissions(activity, RequiredPermissions, RequestCode);
+    }
+
+    public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        switch(requestCode) {
+            case RequestCode:
+                if(!Arrays.asList(grantResults).contains(PackageManager.PERMISSION_GRANTED))
+                    return false;
+
+            default:
+                break;
+        }
+
+        return true;
+    }
+
+    private static boolean allPermissionsGranted(Activity activity) {
+        for(String permission : RequiredPermissions) {
+            int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);
+
+            if(permissionCheck != PackageManager.PERMISSION_GRANTED)
+                return false;
+        }
+
+        return true;
+    }
+}

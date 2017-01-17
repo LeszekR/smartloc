@@ -12,4 +12,8 @@ public class Util {
         TelephonyManager tMgr = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
         return tMgr.getLine1Number();
     }
+
+    public static long getTimeEpoch() {
+        return System.currentTimeMillis();
+    }
 }

@@ -4,6 +4,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 
+import smartloc.driver.Main;
 import smartloc.driver.R;
 
 public class AllOrdersActivity extends AppCompatActivity {
@@ -16,5 +17,8 @@ public class AllOrdersActivity extends AppCompatActivity {
         setContentView(R.layout.activity_all_orders);
 
         Log.v(LogTag, "AllOrdersActivity created.");
+
+        // TEST:
+        Main.getInstance().getProtocols().sendPosition(0f, 0f);
     }
 }
