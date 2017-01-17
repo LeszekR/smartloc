@@ -11,7 +11,7 @@ public class Protocols {
     public void sendCurrentPosition() {
         Log.v(LogTag, "Sending current position.");
 
-        String message = MessageBuilder.buildSingle(MessageTypeToServer.ReportPosition, null); // TODO
+        String message = MessageBuilder.buildSingle(MessageTypeToServer.ReportPosition); // TODO
         Main.getInstance().getTalker().sendMessage(message);
     }
 }

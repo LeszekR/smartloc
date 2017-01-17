@@ -16,6 +16,16 @@ public class MessageBuilder {
         return sb.toString();
     }
 
+    public static String buildSingle(MessageTypeToServer messageType, String... params) {
+        Vector<String> paramsVector = new Vector<String>();
+
+        for(String param : params) {
+            paramsVector.add(param);
+        }
+
+        return buildSingle(messageType, paramsVector);
+    }
+
     public static String buildMany(Vector<Pair<MessageTypeToServer, Vector<String>>> messages) {
         StringBuilder sb = new StringBuilder();
 
