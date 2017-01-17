@@ -3,10 +3,41 @@
 require '0000_kompresja.php';
 
 $okres_blokady_zadania_brakow_sms = 60 * 1000 * 10;
+$key = 'AIzaSyBft-RRY2hQZ2XlX6vwhv7poBUuS0jfFXs';
 
 //------------------------------------------------------------------------------
-function wyslijDoTelefonu($telefon, $wiadomosc) {
+function wyslijDoTelefonuSiec($telefon, $wiadomosc) {
+    $wiadomosc = kompresja($wiadomosc); 	
 
+	$data = array(
+		'to' => '/topics/deliveries',
+		'data' => array(
+			'message' => $wiadomosc,
+		)
+	);
+
+	$s = curl_init(); 
+
+	curl_setopt($s, CURLOPT_URL, 'https://fcm.googleapis.com/fcm/send'); 
+	curl_setopt($s, CURLOPT_HTTPHEADER, array('Content-Type:application/json', 'Authorization:key='.$key));
+	curl_setopt($s, CURLOPT_RETURNTRANSFER, true); 
+
+	curl_setopt($s, CURLOPT_POST, true); 
+	curl_setopt($s, CURLOPT_POSTFIELDS, json_encode($data)); 
+
+	$output = curl_exec($s); 
+	$status = curl_getinfo($s,CURLINFO_HTTP_CODE); 
+	curl_close($s); 
+
+	$response = json_decode($output);
+	return $response->message_id;
+}
+
+//------------------------------------------------------------------------------
+// Obsluguje wyslanie do telefonu czegokolwiek - gzipuje, robi base64, cokolwiek co musi, ale telefon dostanie dany kawalek tekstu objety naszym protokolem
+function wyslijDoTelefonu($telefon, $wiadomosc) {
+	// WYSYLANIE SMS!
+	wyslijDoTelefonuSiec($telefon, $wiadomosc);
     // wyslanie PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ
     // ... protokół (czekanie na potwierdzenie itd)...
     
@@ -67,7 +98,7 @@ function wyslijZalegleWiad($telefon) {
 
 
         // wysłanie
-        wyslijWiadomosciKierowcy($wiadomosci);
+        wyslijWiadomosciKierowcy($telefon, $wiadomosci);
 
         // zapisanie nowego czasu ostatniego wysłania zaległych wiadomości do kierowcy
         //...==> WYKONAĆ PO TESTACH, bo będzie blokowało zrzut na parę minut - zakładam ok 10 min
@@ -75,10 +106,10 @@ function wyslijZalegleWiad($telefon) {
 }
 
 //------------------------------------------------------------------------------
-function wyslijWiadomosciKierowcy($wiadomosci) {
+function wyslijWiadomosciKierowcy($telefon, $wiadomosci) {
     $wiad_wyslij = '';
 
-    foreach ($wiadomosci as $w) {
+    foreach ($wiadomosci as $w) { 
 
         // kompresja czasu - odcięcie ostatnich 2 cyfr
         $czas = $w['czas_nad'];
@@ -89,9 +120,5 @@ function wyslijWiadomosciKierowcy($wiadomosci) {
     }
     $wiad_wyslij = substr($wiad_wyslij, 1);
 
-    // kompresja stringu GZIP
-    $wiad_wyslij = kompresja($wiad_wyslij);
-
-    // wyslanie siecią - PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ 
-    echo $wiad_wyslij;
+    wyslijDoTelefonu($telefon, $wiad_wyslij);
 }
