@@ -26,7 +26,7 @@ public class Permissions {
     public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
         switch(requestCode) {
             case RequestCode:
-                if(!Arrays.asList(grantResults).contains(PackageManager.PERMISSION_GRANTED))
+                if(Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
                     return false;
 
             default:
