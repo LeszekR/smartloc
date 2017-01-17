@@ -36,10 +36,10 @@
         <script type="text/javascript" src="/php/0001_google_api.php"></script>
 
         <script src="../js/0000_aaa_test_php.js"></script>
-
-        <script src="../js/tests/ie.js"></script>
         <script src="../js/tests/test_php.js"></script>
+
  
+        <script src="../js/common/ie.js"></script>
         <script src="../js/common/variables.js"></script>
         <script src="../js/common/data_base.js"></script>
 
@@ -48,45 +48,45 @@
         <script src="../js/actions/sort.js"></script>
         <script src="../js/actions/main_list_actions.js"></script>
 
-        <script src="../js/map/map_variables.js"></script>
+        <script src="../js/map/variables.js"></script>
         <script src="../js/map/map.js"></script>
-        <script src="../js/map/map_marker.js"></script>
-        <script src="../js/map/map_marker_manager.js"></script>
-        <script src="../js/map/map_grouping.js"></script>
-        <script src="../js/map/map_info.js"></script>
-        <script src="../js/map/map_main.js"></script>
-        <script src="../js/map/map_route.js"></script>
-        <script src="../js/map/map_route_mouse.js"></script>
-        <script src="../js/map/map_geofencing.js"></script>
+        <script src="../js/map/marker.js"></script>
+        <script src="../js/map/marker_manager.js"></script>
+        <script src="../js/map/grouping.js"></script>
+        <script src="../js/map/info.js"></script>
+        <script src="../js/map/main.js"></script>
+        <script src="../js/map/route.js"></script>
+        <script src="../js/map/route_mouse.js"></script>
+        <script src="../js/map/geofencing.js"></script>
 
-        <script src="../js/windows/wind_dialog.js"></script>
-        <script src="../js/windows/wind_main_actions.js"></script>
-        <script src="../js/windows/wind_main_filter.js"></script>
-        <script src="../js/windows/wind_main_data.js"></script>
-        <script src="../js/windows/wind_route_data.js"></script>
-        <script src="../js/windows/wind_new_order.js"></script>
-        <script src="../js/windows/wind_log_in.js"></script>
+        <script src="../js/windows/dialog.js"></script>
+        <script src="../js/windows/main_actions.js"></script>
+        <script src="../js/windows/main_filter.js"></script>
+        <script src="../js/windows/main_data.js"></script>
+        <script src="../js/windows/route_data.js"></script>
+        <script src="../js/windows/new_order.js"></script>
+        <script src="../js/windows/log_in.js"></script>
         <script src="../js/windows/form_field.js"></script>
 
-        <script src="../js/html_create/html_main.js"></script>
+        <script src="../js/html_create/main.js"></script>
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
             <script src="../js/actions/actions_forwarder.js"></script>
-            <script src="../js/html_create/html_main_forwarder.js"></script>
-            <script src="../js/html_create/html_msg_forwarder.js"></script>
+            <script src="../js/html_create/main_forwarder.js"></script>
+            <script src="../js/html_create/msg_forwarder.js"></script>
         
         <?php } else if ($gr == 3) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
             <script src="../js/actions/actions_carrier.js"></script>
-            <script src="../js/html_create/html_main_customer.js"></script>
+            <script src="../js/html_create/main_customer.js"></script>
             
         <?php } else if ($gr == 4) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
             <script src="../js/actions/actions_customer.js"></script>
-            <script src="../js/html_create/html_main_carrier.js"></script>
-            <script src="../js/html_create/html_msg_carrier.js"></script>
+            <script src="../js/html_create/main_carrier.js"></script>
+            <script src="../js/html_create/msg_carrier.js"></script>
         <?php } ?>
 
 
@@ -97,13 +97,13 @@
         <script src="../js/actions/msg_list_actions.js"></script>
         <script src="../js/actions/pic_mouse.js"></script>
         <script src="../js/actions/pic_actions.js"></script>
-        <script src="../js/windows/wind_msg.js"></script>
-        <script src="../js/html_create/html_msg.js"></script>
+        <script src="../js/windows/msg.js"></script>
+        <script src="../js/html_create/msg.js"></script>
         <?php } ?>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr<3){ ?>
-        <script src="../js/windows/wind_add_user.js"></script>
+        <script src="../js/windows/add_user.js"></script>
         <?php } ?>
 
     </head>
