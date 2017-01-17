@@ -6,7 +6,7 @@ function oczyscPlik($nazwa_pliku) {
 }
 
 //------------------------------------------------------------------------------
-function oczyscTekst($tx) {
+function sanitizeText($tx) {
     return oczysc($tx, '/[^a-zA-Z0-9\ \-~>]/', '~');
 }
 

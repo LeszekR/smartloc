@@ -42,10 +42,10 @@ $kolory = array(
 $kolor = null;
 
 if (isset($_GET['kolor']) && $_GET['kolor'] !== "") {
-    $kolor = oczyscTekst($_GET['kolor']);
+    $kolor = sanitizeText($_GET['kolor']);
 }
 else if (isset($_COOKIE['kolor'])) {
-    $kolor = oczyscTekst($_COOKIE['kolor']);
+    $kolor = sanitizeText($_COOKIE['kolor']);
 }
 else {
     $kolor = 1;

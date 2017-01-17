@@ -12,7 +12,7 @@ $nazwa;
 // wysłanie zdjęcia do hosta
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
-    $nazwa = oczyscTekst($_GET["zdjecie"]);
+    $nazwa = sanitizeText($_GET["zdjecie"]);
     $adres = $adresGlowny;
 
     if (file_exists($adres . $nazwa)) {
@@ -56,8 +56,8 @@ function zmniejszZdjecie($plik) {
             mkdir($adres);
         }
 
-        $tSzer = oczyscTekst(($_GET["szer"]));
-        $tWys = oczyscTekst(($_GET["wys"]));
+        $tSzer = sanitizeText(($_GET["szer"]));
+        $tWys = sanitizeText(($_GET["wys"]));
 
         $info = getimagesize($plik);
         $zSzer = $info[0];

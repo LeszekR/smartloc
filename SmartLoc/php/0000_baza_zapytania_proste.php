@@ -28,7 +28,7 @@ require '0000_sanitacja.php';
 // - w podwójnym cudzysłowie 
 // - każdy parametr tekstowy w pojedynczym cudzysłowie / liczbowy bez cudzysłowu
 //
-// kryteria | wartosci | kryteriaOrazWartosci - podawać jako array():
+// kryteria | wartosci | $wartosciOrazKryteria - podawać jako array():
 // - każda wartość tekstowa w pojedynczym cudzysłowie / liczbowa bez cudzysłowu
 // - wspólna numeracja: najpierw po kolei wartości, potem dalej kryteria
 //
@@ -78,11 +78,11 @@ function sqlIndeksInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci)
 }
 
 //------------------------------------------------------------------------------
-function sqlUpdate($nazwaZapyt, $tablica, $kolumny, $warunki, $kryteriaOrazWartosci) {
+function sqlUpdate($nazwaZapyt, $tablica, $kolumny, $warunki, $wartosciOrazKryteria) {
     if ($warunki != '')
         $warunki = 'WHERE ' . $warunki;
     $sql = "UPDATE $tablica SET $kolumny $warunki;";
-    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $kryteriaOrazWartosci);
+    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosciOrazKryteria);
 }
 
 //------------------------------------------------------------------------------

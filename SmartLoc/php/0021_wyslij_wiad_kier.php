@@ -34,7 +34,7 @@ function wyslijDoKierowcy($telefon, $samochod_id, $wiadomosc_id, $nadawca = '', 
 
 //------------------------------------------------------------------------------
 // wysłanie zaległych wiadomości
-function wyslijZalegleWiad($telefon) {
+function sendPendingMsgs($telefon) {
 
     global $okres_blokady_zadania_brakow_sms;
 
@@ -90,8 +90,13 @@ function wyslijWiadomosciKierowcy($wiadomosci) {
     $wiad_wyslij = substr($wiad_wyslij, 1);
 
     // kompresja stringu GZIP
-    $wiad_wyslij = kompresja($wiad_wyslij);
+    $wiad_wyslij = pack($wiad_wyslij);
 
     // wyslanie siecią - PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ 
     echo $wiad_wyslij;
+}
+
+//------------------------------------------------------------------------------
+function  sendRecivConfirm($recivConfirm) {
+    
 }

@@ -6,15 +6,15 @@ function dajJezyk() {
     $jezyk = null;
 
     if (isset($_GET['jezyk']) && !empty($_GET['jezyk'])) {
-        $jezyk = oczyscTekst($_GET['jezyk']);
+        $jezyk = sanitizeText($_GET['jezyk']);
     }
 
     if ($jezyk == null && isset($_COOKIE['jezyk'])) {
-        $jezyk = oczyscTekst($_COOKIE['jezyk']);
+        $jezyk = sanitizeText($_COOKIE['jezyk']);
     }
 
     if ($jezyk == null && isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) && !empty($_SERVER['HTTP_ACCEPT_LANGUAGE'])) {
-        $jezyk = explode(',', oczyscTekst($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
+        $jezyk = explode(',', sanitizeText($_SERVER['HTTP_ACCEPT_LANGUAGE']))[0];
         $jezyk = explode('-', $jezyk)[0];
         $jezyk = strtolower($jezyk);
     }

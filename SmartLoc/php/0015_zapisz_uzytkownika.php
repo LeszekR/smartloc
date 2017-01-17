@@ -4,7 +4,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     require '0010_logowanie.php';
 
-    $log_login = oczyscTekst($_POST['log_login']);
+    $log_login = sanitizeText($_POST['log_login']);
     $log_haslo = oczyscHaslo($_POST['log_haslo']);
 
 
@@ -16,13 +16,13 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     // weryfikacja ok
     else {
-        $imie = oczyscTekst($_POST['imie']);
-        $nazwisko = oczyscTekst($_POST['nazwisko']);
-        $firma_id = oczyscTekst($_POST['firma_id']);
-        $login = oczyscTekst($_POST['login']);
+        $imie = sanitizeText($_POST['imie']);
+        $nazwisko = sanitizeText($_POST['nazwisko']);
+        $firma_id = sanitizeText($_POST['firma_id']);
+        $login = sanitizeText($_POST['login']);
         $haslo = oczyscHaslo($_POST['haslo']);
-        $mail = oczyscTekst($_POST['mail']);
-        $grupa_id = oczyscTekst($_POST['grupa_id']);
+        $mail = sanitizeText($_POST['mail']);
+        $grupa_id = sanitizeText($_POST['grupa_id']);
 
         $options = [
             'cost' => 11,

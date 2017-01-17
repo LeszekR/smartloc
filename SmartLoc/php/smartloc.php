@@ -59,14 +59,14 @@
         <script src="../js/map/route_mouse.js"></script>
         <script src="../js/map/geofencing.js"></script>
 
-        <script src="../js/windows/dialog.js"></script>
-        <script src="../js/windows/main_actions.js"></script>
-        <script src="../js/windows/main_filter.js"></script>
-        <script src="../js/windows/main_data.js"></script>
-        <script src="../js/windows/route_data.js"></script>
-        <script src="../js/windows/new_order.js"></script>
-        <script src="../js/windows/log_in.js"></script>
-        <script src="../js/windows/form_field.js"></script>
+        <script src="../js/dialog/dialog.js"></script>
+        <script src="../js/dialog/main_actions.js"></script>
+        <script src="../js/dialog/main_filter.js"></script>
+        <script src="../js/dialog/main_data.js"></script>
+        <script src="../js/dialog/route_data.js"></script>
+        <script src="../js/dialog/new_order.js"></script>
+        <script src="../js/dialog/log_in.js"></script>
+        <script src="../js/dialog/form_field.js"></script>
 
         <script src="../js/html_create/main_list.js"></script>
         
@@ -97,13 +97,13 @@
         <script src="../js/actions/msg_list_actions.js"></script>
         <script src="../js/actions/pic_mouse.js"></script>
         <script src="../js/actions/pic_actions.js"></script>
-        <script src="../js/windows/msg.js"></script>
+        <script src="../js/dialog/msg.js"></script>
         <script src="../js/html_create/msg_list.js"></script>
         <?php } ?>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr<3){ ?>
-        <script src="../js/windows/add_user.js"></script>
+        <script src="../js/dialog/add_user.js"></script>
         <?php } ?>
 
     </head>

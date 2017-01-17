@@ -4,10 +4,10 @@ require '0000_baza_zapytania_proste.php';
 
 //------------------------------------------------------------------------------
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
-    $zlecenie = oczyscTekst($_GET['zlecenie']);
-    $wiadomosci = dajWiadomosci($zlecenie);
+    $zlecenie = sanitizeText($_GET['zlecenie']);
+    $messages = dajWiadomosci($zlecenie);
 }
-echo '{"wiadomosci":' . $wiadomosci . "}";
+echo '{"wiadomosci":' . $messages . "}";
 
 //------------------------------------------------------------------------------
 function dajWiadomosci($zlecenie) {

@@ -2,14 +2,14 @@
 
 $transakcja = true;
 
-//$prep_stat = [];
 //------------------------------------------------------------------------------
-function zapiszBlad($info) {
+function logError($info) {
     $log_bledow = "../log/bledy_bazy_danych.txt";
     BazaPg::Rollback();
     $czas = date('Y-M-D h:i:s', time());
     $blad = $czas . $info . "\n";
     error_log($blad, 3, $log_bledow);
+    return $blad;
 }
 
 //------------------------------------------------------------------------------
@@ -20,7 +20,6 @@ class BazaPg {
     //......................................................
     private static function polaczBaze() {
 
-//        global $prep_stat;
         if (!isset(self::$db)) {
 
             $host = ($_SERVER['SERVER_ADDR']);
@@ -28,7 +27,6 @@ class BazaPg {
             $uzytk = 'pg';
             $haslo = 'alpp';
 
-//        $prep_stat = [];
             self::$db = @pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
@@ -236,7 +234,7 @@ class PostgresException extends Exception {
     //......................................................
     public function __toString() {
 
-        zapiszBlad($this->message);
+        logError($this->message);
 
         $tx = $this->message . "<br>";
         $tx .= '================================================================'
