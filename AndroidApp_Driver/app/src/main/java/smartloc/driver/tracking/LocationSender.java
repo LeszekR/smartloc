@@ -15,8 +15,6 @@ import java.net.URL;
 
 import javax.net.ssl.HttpsURLConnection;
 
-import smartloc.driver.tracking.GPSTracker;
-
 public class LocationSender extends BroadcastReceiver {
     private static final String TAG = "MyLocationSender";
 
@@ -38,7 +36,7 @@ public class LocationSender extends BroadcastReceiver {
             Log.d(TAG, "sendLocation: No permission to view location.");
             return;
         }
-        Location location = new GPSTracker(context).getLocation();
+        Location location = LocationTrackerImpl.getInstance(context).getLocation();
         if (location != null) {
             Log.d(TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
             new HttpsRequestTask().execute(location.getLatitude(), location.getLongitude());
