@@ -6,6 +6,7 @@ import android.util.Pair;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Pattern;
 
 class MessageUnpacker {
     //Constants
@@ -14,7 +15,7 @@ class MessageUnpacker {
     static List<Pair<MessageTypeFromServer, List<String>>> unpack(String message) {
         List<Pair<MessageTypeFromServer, List<String>>> unpacked = new ArrayList<>();
 
-        for (String singleMessage : message.split(String.valueOf(MessageFormat.MESSAGE_SEPARATOR))) {
+        for (String singleMessage : message.split(Pattern.quote(String.valueOf(MessageFormat.MESSAGE_SEPARATOR)))) {
             if (singleMessage.isEmpty())
                 continue;
 
@@ -28,7 +29,7 @@ class MessageUnpacker {
 
             List<String> params = new ArrayList<>();
 
-            Collections.addAll(params, singleMessage.substring(1).split(String.valueOf(MessageFormat.ENTRY_SEPARATOR)));
+            Collections.addAll(params, singleMessage.substring(1).split(Pattern.quote(String.valueOf(MessageFormat.ENTRY_SEPARATOR))));
 
             unpacked.add(new Pair<>(messageType, params));
         }
