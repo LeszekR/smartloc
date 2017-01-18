@@ -24,16 +24,15 @@ public class Protocols {
     }
 
     public static void sendPositions(Set<Position> positions) {
-        List<Pair<MessageTypeToServer, List<String>>> messages = new ArrayList<>();
-        for (Position position : positions) {
-            List<String> paramsList = new ArrayList<>();
-            paramsList.add(String.valueOf(position.getTime()));
-            paramsList.add(String.valueOf(position.getLongitude()));
-            paramsList.add(String.valueOf(position.getLatitude()));
+        List<String> params = new ArrayList<>();
 
-            messages.add(new Pair<>(MessageTypeToServer.REPORT_POSITION, paramsList));
+        for (Position position : positions) {
+            params.add(String.valueOf(position.getTime()));
+            params.add(String.valueOf(position.getLongitude()));
+            params.add(String.valueOf(position.getLatitude()));
         }
-        String message = MessageBuilder.buildMany(messages);
+
+        String message = MessageBuilder.buildSingle(MessageTypeToServer.REPORT_POSITION, params);
         Main.getInstance().getTalker().sendMessage(message);
     }
 

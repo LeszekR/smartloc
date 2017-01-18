@@ -13,7 +13,7 @@ class MessageBuilder {
     //Constants
     private static final String LOG_TAG = "MessageBuilder";
 
-    private static String buildSingle(MessageTypeToServer messageType, List<String> params) {
+    static String buildSingle(MessageTypeToServer messageType, List<String> params) {
         StringBuilder sb = new StringBuilder();
 
         appendHeader(sb);
