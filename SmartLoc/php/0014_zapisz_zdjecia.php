@@ -1,6 +1,6 @@
 <?php
 
-function recDbPixHttp($reg_no) {
+function recordPixHttp($reg_no) {
 
     $pix_files_addr = '../dane/zdjecia';
 
@@ -13,14 +13,13 @@ function recDbPixHttp($reg_no) {
             $receiv_name = $_FILES[$key]['name'];
             $mime = preg_replace("/.*\./", '', $receiv_name);
 
-            // DODAĆ - czyszczenie z niebezpiecznych znaków nazwy zdjęcia
-            // użyć file API - js podzielić blob na małe - do zaliczenia
+            // użyć file API - js podzielić blob na małe - lub zwiększyć limit wielkości pliku akcept. przez php
             // poczytać o cross-site scripting - zabezpieczyć też stosowanie wysokich znaków z unicode, itd.
             $size = $_FILES[$key]['size'];
 
+//            // obsłużyć błąd zbyt dużego pliku
 //            if ($rozmiar < 2000000 && preg_match('/[(jpg)(png)(tiff)]/', $mime) === 1) {
 
-//                    $nazwa_oryg = oczyscPlik($nazwa_oryg);
                 $pic_id = sqlIndeksInsert("nowe_zdjecie_n", 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($receiv_name));
                 array_push($pix, $pic_id);
 

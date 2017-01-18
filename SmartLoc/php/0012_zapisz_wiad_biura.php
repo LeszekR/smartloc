@@ -1,6 +1,7 @@
 <?php
 
 require '0000_baza_zapytania_proste.php';
+require '0014_zapisz_zdjecia.php';
 
 if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 
@@ -22,7 +23,7 @@ function zapiszWiadBiura($samochody, $tekst) {
     // pobranie ewentualnych plików przesłanych z wiadomością
     $zdjecia = [];
     if (isset($_FILES) && !empty($_FILES)) {
-        $zdjecia = recDbPixHttp($sam[0]);
+        $zdjecia = recordPixHttp($sam[0]);
     }
 
     // zapisanie wiadomości na serwerze
@@ -69,7 +70,7 @@ function zapiszWiadBiura($samochody, $tekst) {
         require '0021_wyslij_wiad_kier.php';
 
         foreach ($samoch_wiadom as $sw) {
-            wyslijDoKierowcy(null, (int) $sw[0], (int) $sw[1], $nadawca, $tekst);
+//            sendMsgToDriver(null, (int) $sw[0], (int) $sw[1], $nadawca, $tekst);
         }
     }
 }

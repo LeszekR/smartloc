@@ -513,3 +513,5 @@ LINE 7:             SELECT przewoznik_id, przewoznik_skrot AS nazwa
 2017-Jan-Sat 01:13:04Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "null"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6);<br><br> - 0
 2017-Jan-Sat 01:13:40Postgres:<br>BŁĄD:  wstawianie lub modyfikacja na tabeli "wiadomosc" narusza klucz obcy "wiadomosc_zdjecie_fkey"
 DETAIL:  Klucz (zdjecie)=(0) nie występuje w tabeli "zdjecie".<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6);<br><br> - 0
+2017-Jan-Wed 02:45:22 - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu: 
+2017-Jan-Wed 05:01:07Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "null"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6, $7);<br><br> - 0

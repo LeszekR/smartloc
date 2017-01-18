@@ -2,101 +2,69 @@
 
 require '0000_kompresja.php';
 
-$okres_blokady_zadania_brakow_sms = 60 * 1000 * 10;
-
 //------------------------------------------------------------------------------
-function wyslijDoTelefonu($telefon, $wiadomosc) {
+function sendToPhone($phone, $msg, $waitForConf) {
+
+    // kompresja stringu GZIP
+    $msg = packMsg($msg);
+
+    // Prowizorka
+    echo $msg;
 
     // wyslanie PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ
     // ... protokół (czekanie na potwierdzenie itd)...
-    
     // wysłanie siecią - PUSH
-    
     // wysłanie przez sms
 }
 
 //------------------------------------------------------------------------------
-function wyslijDoKierowcy($telefon, $samochod_id, $wiadomosc_id, $nadawca = '', $tresc = '') {
+function sendMsgToDriver($telefon, $samochod_id, $wiadomosc_id, $nadawca = '', $msg = '') {
 
     if ($telefon === null || $telefon === '') {
         BazaPg::Begin();
         $telefon = sqlSelect("public.sl_kierowca", "telefon", "samochod_id = $samochod_id");
-        if ($tresc === '')
-            $tresc = sqlSelect("smartloc.wiadomosc", "nadawca, tresc", "id=$wiadomosc_id");
+        if ($wiadomosc_id !== null || $wiadomosc_id !== '')
+            $msgData = sqlSelect("smartloc.wiadomosc", "nadawca, tresc", "id = $wiadomosc_id");
         BazaPg::Commit();
     }
-    
+
+    if ($wiadomosc_id !== null || $wiadomosc_id !== '') {
+        $nadawca = $msgData['nadawca'];
+        $msg = $msgData['tresc'];
+    }
+
     // DOKOŃCZYĆ ....
-//    $wiadomosc = sqlSelect('smartloc.wiadomosc', 'nadawca, ....... ppobrać czas n_poz', $warunki, $wartosci)
+//    $wiadomosc = sqlSelect('smartloc.wiadomosc', 'nadawca, ....... pobrać czas n_poz', $warunki, $wartosci)
 //
-//    wyslijDoTelefonu($telefon, $wiadomosc);
+        sendToPhone($telefon, $msg, true);
 }
 
 //------------------------------------------------------------------------------
-// wysłanie zaległych wiadomości
-function sendPendingMsgs($telefon) {
+function sendMessagesToDriver($phone, $messagesArr) {
+    $msgReady = '';
 
-    global $okres_blokady_zadania_brakow_sms;
+    foreach ($messagesArr as $m) {
 
-    // sprawdzenie czy już upłynął wymagany czas od ostatniego wysłania zaległych wiadomości
-    $czas_brakow_sms = sqlSelect("smartloc.kierowca_monitorowany", "EXTRACT (EPOCH FROM czas_brakow_sms) AS czas", "telefon = $1", array($telefon));
-
-    if (time() > $czas_brakow_sms + $okres_blokady_zadania_brakow_sms) {
-
-
-        BazaPg::Begin();
-
-        // pobranie zaległych wiadomości
-        $samochod_id = sqlSelect("public.sl_kierowca", "samochod_id", "telefon = $1", array($telefon));
-
-        $sql = "SELECT w.id, nadawca, tresc, c AS czas_nad
-                FROM 
-                    (SELECT id, samochod_id, nadawca, n_poz, tresc
-                    FROM smartloc.wiadomosc
-                    WHERE 
-                        samochod_id = $samochod_id
-                        AND do_kierowcy = 1
-                        AND o_poz IS NULL AND c_poz IS NULL) w
-
-                LEFT JOIN smartloc.pozycja
-                ON pozycja.id = w.n_poz";
-
-        $wiadomosci = BazaPg::sqlZapytanie(null, $sql);
-
-        BazaPg::Commit();
-
-
-        // wysłanie
-        wyslijWiadomosciKierowcy($wiadomosci);
-
-        // zapisanie nowego czasu ostatniego wysłania zaległych wiadomości do kierowcy
-        //...==> WYKONAĆ PO TESTACH, bo będzie blokowało zrzut na parę minut - zakładam ok 10 min
-    }
-}
-
-//------------------------------------------------------------------------------
-function wyslijWiadomosciKierowcy($wiadomosci) {
-    $wiad_wyslij = '';
-
-    foreach ($wiadomosci as $w) {
-
-        // kompresja czasu - odcięcie ostatnich 2 cyfr
-        $czas = $w['czas_nad'];
-        $czas = substr($czas, 0, strlen($czas) - 2);
+//        // ==> POPRAWIĆ - odkomentowac usuwanie ostatnich 2 cyfr
+//        // kompresja czasu - odcięcie ostatnich 2 cyfr
+//        $czas = $w['czas_nad'];
+//        $czas = substr($czas, 0, strlen($czas) - 2);
 
         // string wiadomości
-        $wiad_wyslij .= '^a' . $w['id'] . '*' . $czas . '*' . $w['nadawca'] . '*' . $w['tresc'];
+        $msgReady .= '^a' . $m['id'] . '*' . $m['czas_nad'] . '*' . $m['nadawca'] . '*' . $m['tresc'];
     }
-    $wiad_wyslij = substr($wiad_wyslij, 1);
-
-    // kompresja stringu GZIP
-    $wiad_wyslij = pack($wiad_wyslij);
-
-    // wyslanie siecią - PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ 
-    echo $wiad_wyslij;
+    sendToPhone($phone, substr($msgReady, 1), true);
 }
 
 //------------------------------------------------------------------------------
-function  sendRecivConfirm($recivConfirm) {
-    
+function sendReceivConfirm($phone, $recivConfirmArr) {
+
+    // ==> UZUPEŁNIĆ : odciąć nadmiarowe 2 znaki na końcu czasów odebrania
+    // ==> być może zmienić format tej wiadomości - jeden czas i wiele id (czasów nad) wiad z telefonu
+
+    $conf = '';
+    foreach ($recivConfirmArr as $r) {
+        $conf .= '^' . $r[0] . 'o' . $r[1];
+    }
+    sendToPhone($phone, substr($conf, 1), false);
 }
