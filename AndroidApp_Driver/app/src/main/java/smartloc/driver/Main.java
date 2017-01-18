@@ -2,7 +2,6 @@ package smartloc.driver;
 
 import android.app.Application;
 import android.content.SharedPreferences;
-import android.net.wifi.WifiConfiguration;
 import android.util.Log;
 
 import smartloc.driver.protocols.Protocols;
@@ -20,7 +19,7 @@ public class Main extends Application {
     private Protocols protocols = new Protocols();
 
     //Constants
-    private static final String LogTag = "Main";
+    private static final String LOG_TAG = "Main";
 
     //Getters
     public static Main getInstance() {
@@ -50,6 +49,6 @@ public class Main extends Application {
 
         sharedPreferences = getSharedPreferences("smartloc.driver", MODE_PRIVATE);
 
-        Log.i(LogTag, "Application instance created.");
+        Log.i(LOG_TAG, "Application instance created.");
     }
 }

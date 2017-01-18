@@ -9,7 +9,7 @@ import java.util.Arrays;
 
 public class Permissions {
     //Constants
-    private static final String[] RequiredPermissions = {
+    private static final String[] REQUIRED_PERMISSIONS = {
             "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.ACCESS_COARSE_LOCATION",
             "android.permission.READ_PHONE_STATE",
@@ -20,7 +20,7 @@ public class Permissions {
 
     public static void checkPermissions(Activity activity) {
         if(!allPermissionsGranted(activity))
-            ActivityCompat.requestPermissions(activity, RequiredPermissions, RequestCode);
+            ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, RequestCode);
     }
 
     public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
@@ -37,7 +37,7 @@ public class Permissions {
     }
 
     private static boolean allPermissionsGranted(Activity activity) {
-        for(String permission : RequiredPermissions) {
+        for(String permission : REQUIRED_PERMISSIONS) {
             int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);
 
             if(permissionCheck != PackageManager.PERMISSION_GRANTED)

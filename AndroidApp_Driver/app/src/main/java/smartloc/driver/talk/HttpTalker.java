@@ -18,21 +18,21 @@ import static smartloc.server.ServerValues.SERVER_IP;
 
 public class HttpTalker {
     //Constants
-    private static final String LogTag = "HttpTalker";
-    private static final String ServerURL = "http://" + SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
-    private static final String MessagePOSTFieldName = "w";
+    private static final String LOG_TAG = "HttpTalker";
+    private static final String SERVER_URL = "http://" + SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
+    private static final String MESSAGE_POST_FIELD_NAME = "w";
 
     public void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {
-        Log.v(LogTag, "Http request response: " + response);
+        Log.v(LOG_TAG, "Http request response: " + response);
     }
 
     public void sendHttpMessage(String message) {
-        Log.v(LogTag, "Sending http message asynchronously: " + message);
+        Log.v(LOG_TAG, "Sending http message asynchronously: " + message);
 
         Map<String, String> params = new HashMap<String, String>();
-        params.put(MessagePOSTFieldName, message);
+        params.put(MESSAGE_POST_FIELD_NAME, message);
 
-        new AsyncHttpRequest(ServerURL, params).execute();
+        new AsyncHttpRequest(SERVER_URL, params).execute();
     }
 
     public String rawHttpRequest(String URL, Map<String, String> params) {
@@ -73,7 +73,7 @@ public class HttpTalker {
                         writer.close();
                 }
                 catch(Exception e) {
-                    Log.e(LogTag, "Could not close streams while sending HTTP request.", e);
+                    Log.e(LOG_TAG, "Could not close streams while sending HTTP request.", e);
                     return null;
                 }
             }
@@ -105,13 +105,13 @@ public class HttpTalker {
                         reader.close();
                 }
                 catch(Exception e) {
-                    Log.e(LogTag, "Could not close streams while sending HTTP request.", e);
+                    Log.e(LOG_TAG, "Could not close streams while sending HTTP request.", e);
                     return null;
                 }
             }
         }
         catch(Exception e) {
-            Log.e(LogTag, "Could not send HTTP request.", e);
+            Log.e(LOG_TAG, "Could not send HTTP request.", e);
             return null;
         }
     }

@@ -9,7 +9,7 @@ public class Talker {
     private PushTalker pushTalker = new PushTalker();
 
     //Constants
-    private static final String LogTag = "Talker";
+    private static final String LOG_TAG = "Talker";
 
     //Getters
     public HttpTalker getHttpTalker() {
@@ -23,13 +23,13 @@ public class Talker {
     }
 
     public void handleMessageFromServer(String message) {
-        Log.v(LogTag, "Received message: " + message);
+        Log.v(LOG_TAG, "Received message: " + message);
 
         // TODO
     }
 
     public void sendMessage(String message) {
-        Log.v(LogTag, "Sending message: " + message);
+        Log.v(LOG_TAG, "Sending message: " + message);
 
         // for now only http supported
         httpTalker.sendHttpMessage(message);

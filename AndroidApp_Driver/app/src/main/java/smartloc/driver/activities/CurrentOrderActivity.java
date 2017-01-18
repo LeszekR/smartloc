@@ -11,7 +11,7 @@ import smartloc.driver.order.Order;
 
 public class CurrentOrderActivity extends AppCompatActivity {
     //Constants
-    private static final String LogTag = "CurrentOrderActivity";
+    private static final String LOG_TAG = "CurrentOrderActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +26,6 @@ public class CurrentOrderActivity extends AppCompatActivity {
             currentOrder.AddToInterface(textView);
         }
 
-        Log.v(LogTag, "CurrentOrderActivity created.");
+        Log.v(LOG_TAG, "CurrentOrderActivity created.");
     }
 }

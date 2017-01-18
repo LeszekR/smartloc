@@ -5,7 +5,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 
 public class ServerValues {
-    private static final String TAG = "ServerValues";
+    private static final String LOG_TAG = "ServerValues";
     public static final String SERVER_IP = "31.179.162.230";
 
     static public boolean isNetworkConnected(Context context) {

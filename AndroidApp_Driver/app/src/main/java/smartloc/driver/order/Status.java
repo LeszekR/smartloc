@@ -4,10 +4,10 @@ import smartloc.driver.Util;
 import smartloc.driver.R;
 
 public enum Status {
-    Unknown,
-    Current,
-    Closed,
-    ForLater;
+    UNKNOWN,
+    CURRENT,
+    CLOSED,
+    FOR_LATER;
 
     public String translated() {
         int ordinal = ordinal();

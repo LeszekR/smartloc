@@ -21,7 +21,7 @@ public class VolatileData {
 
     public Order findCurrentOrder() {
         for (Order order : orders) {
-            if (order.getStatus() == Status.Current)
+            if (order.getStatus() == Status.CURRENT)
                 return order;
         }
 

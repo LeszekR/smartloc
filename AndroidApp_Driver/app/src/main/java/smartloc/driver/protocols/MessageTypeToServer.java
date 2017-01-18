@@ -1,8 +1,8 @@
 package smartloc.driver.protocols;
 
 public enum MessageTypeToServer {
-    Unknown('?'),
-    ReportPosition('p');
+    UNKNOWN('?'),
+    REPORT_POSITION('p');
 
     //Data
     private char ID;
@@ -12,7 +12,7 @@ public enum MessageTypeToServer {
         return ID;
     }
 
-    private MessageTypeToServer(char ID) {
+    MessageTypeToServer(char ID) {
         this.ID = ID;
     }
 }

@@ -12,10 +12,10 @@ import smartloc.driver.tracking.Position;
 
 public class Protocols {
     //Constants
-    private static final String LogTag = "Protocols";
+    private static final String LOG_TAG = "Protocols";
 
     public static void sendPosition(double longitude, double latitude) {
-        String message = MessageBuilder.buildSingle(MessageTypeToServer.ReportPosition,
+        String message = MessageBuilder.buildSingle(MessageTypeToServer.REPORT_POSITION,
                 String.valueOf(Util.getTimeEpoch()),
                 String.valueOf(longitude),
                 String.valueOf(latitude));
@@ -31,7 +31,7 @@ public class Protocols {
             paramsList.add(String.valueOf(position.getLongitude()));
             paramsList.add(String.valueOf(position.getLatitude()));
 
-            messages.add(new Pair<>(MessageTypeToServer.ReportPosition, paramsList));
+            messages.add(new Pair<>(MessageTypeToServer.REPORT_POSITION, paramsList));
         }
         String message = MessageBuilder.buildMany(messages);
         Main.getInstance().getTalker().sendMessage(message);

@@ -26,7 +26,7 @@ public class Order {
         Order order = new Order();
 
         order.id = String.valueOf(Math.abs(random.nextInt()) % 1000000);
-        order.status = Status.Current;
+        order.status = Status.CURRENT;
         order.trailorType = "plandeka abc abc";
         order.cargo = "26 palet, środki chemiczne, abc, abc, qwert, abc";
         order.loadingRefNo = "8615A / 900 - 300m / 400 m / 632 a / 924 c";
@@ -40,7 +40,7 @@ public class Order {
 
     public static Order Example_ForLater() {
         Order order = Example_Current();
-        order.status = Status.ForLater;
+        order.status = Status.FOR_LATER;
         return order;
     }
 

@@ -9,14 +9,14 @@ import smartloc.driver.R;
 
 public class AllOrdersActivity extends AppCompatActivity {
     //Constants
-    private static final String LogTag = "AllOrdersActivity";
+    private static final String LOG_TAG = "AllOrdersActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_all_orders);
 
-        Log.v(LogTag, "AllOrdersActivity created.");
+        Log.v(LOG_TAG, "AllOrdersActivity created.");
 
         // TEST:
         Main.getInstance().getProtocols().sendPosition(0f, 0f);
