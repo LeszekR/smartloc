@@ -9,7 +9,8 @@
     <string name="button_current_order">Current order</string>
     <string name="button_all_orders">All orders</string>
     <string name="button_driving_style">Driving style</string>
-    <string name="button_gps">GPS</string>
+    <string name="button_tracking_enable">Enable tracking</string>
+    <string name="button_tracking_disable">Disable tracking</string>
     <string name="button_exit">Exit</string>
 
     <string name="order">Order</string>

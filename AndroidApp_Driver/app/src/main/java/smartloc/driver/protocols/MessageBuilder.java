@@ -2,12 +2,14 @@ package smartloc.driver.protocols;
 
 import android.util.Pair;
 
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import smartloc.driver.Util;
 
-public class MessageBuilder {
-    public static String buildSingle(MessageTypeToServer messageType, Vector<String> params) {
+class MessageBuilder {
+    private static String buildSingle(MessageTypeToServer messageType, List<String> params) {
         StringBuilder sb = new StringBuilder();
 
         appendHeader(sb);
@@ -16,24 +18,21 @@ public class MessageBuilder {
         return sb.toString();
     }
 
-    public static String buildSingle(MessageTypeToServer messageType, String... params) {
-        Vector<String> paramsVector = new Vector<String>();
+    static String buildSingle(MessageTypeToServer messageType, String... params) {
+        List<String> paramsList = new ArrayList<>();
+        Collections.addAll(paramsList, params);
 
-        for(String param : params) {
-            paramsVector.add(param);
-        }
-
-        return buildSingle(messageType, paramsVector);
+        return buildSingle(messageType, paramsList);
     }
 
-    public static String buildMany(Vector<Pair<MessageTypeToServer, Vector<String>>> messages) {
+    static String buildMany(List<Pair<MessageTypeToServer, List<String>>> messages) {
         StringBuilder sb = new StringBuilder();
 
         appendHeader(sb);
 
         boolean any = false;
 
-        for(Pair<MessageTypeToServer, Vector<String>> message : messages) {
+        for(Pair<MessageTypeToServer, List<String>> message : messages) {
             if(any)
                 sb.append(MessageFormat.MessageSeparator);
 
@@ -49,7 +48,7 @@ public class MessageBuilder {
         sb.append(MessageFormat.MessageSeparator);
     }
 
-    private static void appendRawMessage(StringBuilder sb, MessageTypeToServer messageType, Vector<String> params) {
+    private static void appendRawMessage(StringBuilder sb, MessageTypeToServer messageType, List<String> params) {
         sb.append(messageType.getID());
 
         if(params != null) {

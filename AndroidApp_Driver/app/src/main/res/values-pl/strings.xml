@@ -7,7 +7,7 @@
     <string name="button_fr">Fr</string>
     <string name="button_pl">PL</string>
     <string name="order">Zlecenie</string>
-    <string name="button_gps">GPS</string>
+    <string name="button_tracking_enable">Włącz raportowanie</string>
     <string name="button_exit">Zamknij SmartLoc</string>
     <string name="button_driving_style">Mój styl jazdy</string>
     <string name="button_current_order">Zlecenie aktualne</string>
@@ -16,4 +16,5 @@
     <string name="Status_ForLater">przyszłe</string>
     <string name="Status_Current">bieżące</string>
     <string name="Status_Closed">zamknięte</string>
+    <string name="button_tracking_disable">Wyłącz raportowanie</string>
 </resources>

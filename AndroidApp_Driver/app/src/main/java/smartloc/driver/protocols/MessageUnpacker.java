@@ -2,22 +2,22 @@ package smartloc.driver.protocols;
 
 import android.util.Pair;
 
-import java.util.Vector;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 public class MessageUnpacker {
-    public static Vector<Pair<MessageTypeFromServer, Vector<String>>> unpack(String message) {
-        Vector<Pair<MessageTypeFromServer, Vector<String>>> unpacked = new Vector<>();
+    public static List<Pair<MessageTypeFromServer, List<String>>> unpack(String message) {
+        List<Pair<MessageTypeFromServer, List<String>>> unpacked = new ArrayList<>();
 
-        for(String singleMessage : message.split(String.valueOf(MessageFormat.MessageSeparator))) {
-            if(singleMessage.isEmpty())
+        for (String singleMessage : message.split(String.valueOf(MessageFormat.MessageSeparator))) {
+            if (singleMessage.isEmpty())
                 continue;
 
             MessageTypeFromServer messageType = MessageTypeFromServer.ofID(singleMessage.charAt(0));
-            Vector<String> params = new Vector<>();
+            List<String> params = new ArrayList<>();
 
-            for(String param : singleMessage.substring(1).split(String.valueOf(MessageFormat.EntrySeparator))) {
-                params.add(param);
-            }
+            Collections.addAll(params, singleMessage.substring(1).split(String.valueOf(MessageFormat.EntrySeparator)));
 
             unpacked.add(new Pair<>(messageType, params));
         }

@@ -9,7 +9,7 @@ import android.os.SystemClock;
 import android.support.annotation.Nullable;
 import android.util.Log;
 
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.Main;
 
 public class MonitorService extends Service {
     public static final String TAG = "MyMonitorService";
@@ -30,14 +30,18 @@ public class MonitorService extends Service {
         alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
         alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
+        LocationTrackerImpl.getInstance(getApplicationContext());
     }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        Log.d(TAG, "onStartCommand: Started monitor.");
-        super.onStartCommand(intent, flags, startId);
+        if (Main.getInstance().getSharedPreferences().getBoolean("tracking", false)) {
+            Log.d(TAG, "onStartCommand: Started monitor.");
+            super.onStartCommand(intent, flags, startId);
+            setAlarm();
+        } else
+            Log.d(TAG, "onStartCommand: Monitoring disabled.");
 
-        setAlarm();
         return START_STICKY;
     }
 

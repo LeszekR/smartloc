@@ -9,7 +9,7 @@ public class Util {
     }
 
     public static String getPhoneNumber() {
-        TelephonyManager tMgr = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
+        TelephonyManager tMgr = (TelephonyManager) Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
         return tMgr.getLine1Number();
     }
 
