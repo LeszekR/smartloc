@@ -36,4 +36,16 @@ public class Protocols {
         String message = MessageBuilder.buildMany(messages);
         Main.getInstance().getTalker().sendMessage(message);
     }
+
+    public static void receivedMessage(String message) {
+        List<Pair<MessageTypeFromServer, List<String>>> unpacked = MessageUnpacker.unpack(message);
+
+        for(Pair<MessageTypeFromServer, List<String>> singleMessage : unpacked) {
+            receivedMessage(singleMessage.first, singleMessage.second);
+        }
+    }
+
+    private static void receivedMessage(MessageTypeFromServer messageType, List<String> params) {
+        // TODO
+    }
 }

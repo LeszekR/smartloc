@@ -1,7 +1,14 @@
 package smartloc.driver.protocols;
 
 public enum MessageTypeFromServer {
-    UNKNOWN('?');
+    UNKNOWN('?'),
+    TEXT_MESSAGE('a'),
+    TEXT_MESSAGE_PART('b'),
+    ACTIVATION('c'),
+    SPECIFIC_REQUEST('d'),
+    CONFIRMED_RECEPTION('e'),
+    CONFIRMED_VIEW('f'),
+    MISSING_SMS_PARTS_REQUEST('g');
 
     //Data
     private char ID;

@@ -2,6 +2,8 @@ package smartloc.driver.talk;
 
 import android.util.Log;
 
+import smartloc.driver.Main;
+
 public class Talker {
     //Data
     private HttpTalker httpTalker = new HttpTalker();
@@ -12,20 +14,20 @@ public class Talker {
     private static final String LOG_TAG = "Talker";
 
     //Getters
-    public HttpTalker getHttpTalker() {
+    HttpTalker getHttpTalker() {
         return httpTalker;
     }
-    public SmsTalker getSmsTalker() {
+    SmsTalker getSmsTalker() {
         return smsTalker;
     }
-    public PushTalker getPushTalker() {
+    PushTalker getPushTalker() {
         return pushTalker;
     }
 
-    public void handleMessageFromServer(String message) {
+    void handleMessageFromServer(String message) {
         Log.v(LOG_TAG, "Received message: " + message);
 
-        // TODO
+        Main.getInstance().getProtocols().receivedMessage(message);
     }
 
     public void sendMessage(String message) {

@@ -1,5 +1,6 @@
 package smartloc.driver.protocols;
 
+import android.util.Log;
 import android.util.Pair;
 
 import java.util.ArrayList;
@@ -9,6 +10,9 @@ import java.util.List;
 import smartloc.driver.Util;
 
 class MessageBuilder {
+    //Constants
+    private static final String LOG_TAG = "MessageBuilder";
+
     private static String buildSingle(MessageTypeToServer messageType, List<String> params) {
         StringBuilder sb = new StringBuilder();
 
@@ -49,6 +53,11 @@ class MessageBuilder {
     }
 
     private static void appendRawMessage(StringBuilder sb, MessageTypeToServer messageType, List<String> params) {
+        if(messageType == MessageTypeToServer.UNKNOWN) {
+            Log.e(LOG_TAG, "Tried to build a message with unknown message type.");
+            return;
+        }
+
         sb.append(messageType.getID());
 
         if(params != null) {

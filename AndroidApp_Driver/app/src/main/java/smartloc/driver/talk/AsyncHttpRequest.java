@@ -6,12 +6,12 @@ import java.util.Map;
 
 import smartloc.driver.Main;
 
-public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
+class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Data
     private String URL;
     private Map<String, String> params;
 
-    public AsyncHttpRequest(String URL, Map<String, String> params) {
+    AsyncHttpRequest(String URL, Map<String, String> params) {
         this.URL = URL;
         this.params = params;
     }

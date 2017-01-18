@@ -14,19 +14,23 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
+import smartloc.driver.Main;
+
 import static smartloc.server.ServerValues.SERVER_IP;
 
-public class HttpTalker {
+class HttpTalker {
     //Constants
     private static final String LOG_TAG = "HttpTalker";
     private static final String SERVER_URL = "http://" + SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
     private static final String MESSAGE_POST_FIELD_NAME = "w";
 
-    public void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {
+    void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {
         Log.v(LOG_TAG, "Http request response: " + response);
+
+        Main.getInstance().getTalker().handleMessageFromServer(response);
     }
 
-    public void sendHttpMessage(String message) {
+    void sendHttpMessage(String message) {
         Log.v(LOG_TAG, "Sending http message asynchronously: " + message);
 
         Map<String, String> params = new HashMap<String, String>();
@@ -35,7 +39,7 @@ public class HttpTalker {
         new AsyncHttpRequest(SERVER_URL, params).execute();
     }
 
-    public String rawHttpRequest(String URL, Map<String, String> params) {
+    String rawHttpRequest(String URL, Map<String, String> params) {
         try {
             URL url = new URL(URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
