@@ -5,7 +5,9 @@ import android.content.SharedPreferences;
 import android.util.Log;
 
 import smartloc.driver.protocols.Protocols;
-import smartloc.driver.talk.*;
+import smartloc.driver.talk.Talker;
+import smartloc.driver.tracking.LocationTracker;
+import smartloc.driver.tracking.LocationTrackerImpl;
 
 public class Main extends Application {
     //Instance
@@ -17,6 +19,7 @@ public class Main extends Application {
     private PersistentData persistentData = new PersistentData();
     private Talker talker = new Talker();
     private Protocols protocols = new Protocols();
+    private LocationTracker locationTracker = new LocationTrackerImpl(this);
 
     //Constants
     private static final String LOG_TAG = "Main";
@@ -25,20 +28,29 @@ public class Main extends Application {
     public static Main getInstance() {
         return instance;
     }
+
     public SharedPreferences getSharedPreferences() {
         return sharedPreferences;
     }
+
     public VolatileData getVolatileData() {
         return volatileData;
     }
+
     public PersistentData getPersistentData() {
         return persistentData;
     }
+
     public Talker getTalker() {
         return talker;
     }
+
     public Protocols getProtocols() {
         return protocols;
+    }
+
+    public LocationTracker getLocationTracker() {
+        return locationTracker;
     }
 
     @Override

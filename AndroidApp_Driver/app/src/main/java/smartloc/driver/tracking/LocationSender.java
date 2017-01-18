@@ -40,7 +40,7 @@ public class LocationSender extends BroadcastReceiver {
             return;
         }
 
-        Location location = LocationTrackerImpl.getInstance(context).getPossiblyStaleLocation();
+        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
         if (location == null) {
             Log.d(LOG_TAG, "sendLocation: Location is null");
             return;
@@ -51,12 +51,10 @@ public class LocationSender extends BroadcastReceiver {
         positions.add(new Position(location));
 
         if (ServerValues.isNetworkConnected(context)) {
-            // TODO: Send stacked positions.
             Log.d(LOG_TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
             Protocols.sendPositions(positions);
             positions.clear();
         } else {
-            // TODO: Stack the position (and time?).
             Log.d(LOG_TAG, "sendLocation: Server is unreachable.");
         }
         setPreviousLocations(positions);
