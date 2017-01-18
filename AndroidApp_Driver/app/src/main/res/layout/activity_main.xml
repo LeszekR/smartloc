@@ -78,12 +78,12 @@
             android:onClick="buttonDrivingStyleOnClick" />
 
         <Button
-            android:text="@string/button_gps"
+            android:text="@string/button_tracking_enable"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_gps"
+            android:id="@+id/button_tracking"
             android:layout_weight="1"
-            android:onClick="buttonGPSOnClick" />
+            android:onClick="buttonTrackingOnClick" />
 
         <Button
             android:text="@string/button_exit"

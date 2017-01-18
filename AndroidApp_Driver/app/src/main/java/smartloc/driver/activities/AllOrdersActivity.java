@@ -4,11 +4,8 @@ import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 
-import java.util.HashMap;
-
 import smartloc.driver.Main;
 import smartloc.driver.R;
-import smartloc.driver.talk.MessageTypeToServer;
 
 public class AllOrdersActivity extends AppCompatActivity {
     //Constants
@@ -20,5 +17,8 @@ public class AllOrdersActivity extends AppCompatActivity {
         setContentView(R.layout.activity_all_orders);
 
         Log.v(LogTag, "AllOrdersActivity created.");
+
+        // TEST:
+        Main.getInstance().getProtocols().sendPosition(0f, 0f);
     }
 }

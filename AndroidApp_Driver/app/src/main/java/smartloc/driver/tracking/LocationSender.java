@@ -3,25 +3,27 @@ package smartloc.driver.tracking;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.location.Location;
-import android.os.AsyncTask;
 import android.support.v4.app.ActivityCompat;
 import android.util.Log;
 
-import java.io.DataOutputStream;
-import java.io.IOException;
-import java.net.URL;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
-import javax.net.ssl.HttpsURLConnection;
+import java.lang.reflect.Type;
+import java.util.HashSet;
+import java.util.Set;
 
-import smartloc.driver.tracking.GPSTracker;
+import smartloc.driver.Main;
+import smartloc.driver.protocols.Protocols;
+import smartloc.server.ServerValues;
 
 public class LocationSender extends BroadcastReceiver {
     private static final String TAG = "MyLocationSender";
 
-    public static final String ACTION_PULSE_SERVER_ALARM =
-            "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
+    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -33,46 +35,55 @@ public class LocationSender extends BroadcastReceiver {
         // TODO: Store locations when connection is unavailable.
         Log.d(TAG, "sendLocation: Sending my location to server.");
 
-        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED &&
-                ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             Log.d(TAG, "sendLocation: No permission to view location.");
             return;
         }
-        Location location = new GPSTracker(context).getLocation();
-        if (location != null) {
+
+        Location location = LocationTrackerImpl.getInstance(context).getPossiblyStaleLocation();
+        if (location == null) {
+            Log.d(TAG, "sendLocation: Location is null");
+            return;
+        }
+
+
+        Set<Position> positions = getPositions();
+        positions.add(new Position(location));
+
+        if (ServerValues.isNetworkConnected(context)) {
+            // TODO: Send stacked positions.
             Log.d(TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
-            new HttpsRequestTask().execute(location.getLatitude(), location.getLongitude());
-        } else
-            Log.d(TAG, "sendLocation: location is null");
+            Protocols.sendPositions(positions);
+            positions.clear();
+        } else {
+            // TODO: Stack the position (and time?).
+            Log.d(TAG, "sendLocation: Server is unreachable.");
+        }
+        setPreviousLocations(positions);
     }
 
-    private static class HttpsRequestTask extends AsyncTask<Double, Void, Void> {
-        @Override
-        protected Void doInBackground(Double... doubles) {
-            if (doubles.length < 2)
-                return null;
-            double latitude = doubles[0];
-            double longitude = doubles[1];
+    private static Set<Position> getPositions() {
+        SharedPreferences preferences = Main.getInstance().getSharedPreferences();
+        Gson gson = new Gson();
+        Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
 
-            try {
-                Log.d(TAG, "postData: Sending POST.");
-                URL url = new URL("https://posttestserver.com/post.php"); // TODO: Change to global
-                HttpsURLConnection connection = (HttpsURLConnection) url.openConnection();
-                connection.setRequestMethod("POST");
-                connection.setRequestProperty("Content-Type", "application/json");
-                String parameters = "lat=" + latitude + "&lon=" + longitude;
+        String json = preferences.getString("positions", "");
 
-                DataOutputStream stream = new DataOutputStream(connection.getOutputStream());
-                stream.writeBytes(parameters);
-                stream.flush();
-                stream.close();
+        Set<Position> positions;
+        if (json.isEmpty())
+            positions = new HashSet<>();
+        else
+            positions = gson.fromJson(json, myLocationSetType);
 
-                int responseCode = connection.getResponseCode();
-                Log.d(TAG, "postData: Response code " + responseCode + ".");
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-            return null;
-        }
+        return positions;
+    }
+
+    private static void setPreviousLocations(Set<Position> previousLocations) {
+        SharedPreferences preferences = Main.getInstance().getSharedPreferences();
+        Gson gson = new Gson();
+        Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
+
+        String json = gson.toJson(previousLocations, myLocationSetType);
+        preferences.edit().putString("positions", json).apply();
     }
 }

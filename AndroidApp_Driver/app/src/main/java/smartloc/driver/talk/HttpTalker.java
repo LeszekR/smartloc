@@ -14,10 +14,12 @@ import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
 
+import static smartloc.server.ServerValues.SERVER_IP;
+
 public class HttpTalker {
     //Constants
     private static final String LogTag = "HttpTalker";
-    private static final String ServerURL = "http://31.179.162.230/php/0013_zapisz_wiad_telef.php";
+    private static final String ServerURL = "http://" + SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
     private static final String MessagePOSTFieldName = "w";
 
     public void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {

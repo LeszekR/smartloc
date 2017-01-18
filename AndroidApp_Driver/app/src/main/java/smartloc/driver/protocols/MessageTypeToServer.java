@@ -1,14 +1,14 @@
-package smartloc.driver.talk;
+package smartloc.driver.protocols;
 
 public enum MessageTypeToServer {
     Unknown('?'),
-    ReportPosition('a');
+    ReportPosition('p');
 
     //Data
     private char ID;
 
     //Getters
-    public char GetID() {
+    public char getID() {
         return ID;
     }
 

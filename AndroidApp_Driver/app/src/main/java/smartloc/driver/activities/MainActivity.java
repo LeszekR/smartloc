@@ -7,11 +7,12 @@ import android.content.SharedPreferences;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Bundle;
+import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
-import android.widget.Toast;
+import android.widget.Button;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -20,11 +21,14 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.util.Locale;
 
 import smartloc.driver.Main;
+import smartloc.driver.Permissions;
 import smartloc.driver.R;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity
+        extends AppCompatActivity
+        implements ActivityCompat.OnRequestPermissionsResultCallback {
     //Constants
     private static final String LogTag = "MyMainActivity";
 
@@ -33,6 +37,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        Permissions.checkPermissions(this);
+
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         if (googleApiAvailability.isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS)
             googleApiAvailability.makeGooglePlayServicesAvailable(this);
@@ -40,6 +46,12 @@ public class MainActivity extends AppCompatActivity {
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
         Intent intent = new Intent(this, MonitorService.class);
         startService(intent);
+
+        final Button trackingButton = (Button) findViewById(R.id.button_tracking);
+        if (Main.getInstance().getSharedPreferences().getBoolean("tracking", false))
+            trackingButton.setText(R.string.button_tracking_disable);
+        else
+            trackingButton.setText(R.string.button_tracking_enable);
 
         Log.v(LogTag, "MainActivity created.");
     }
@@ -96,19 +108,51 @@ public class MainActivity extends AppCompatActivity {
         startActivity(new Intent(this, DrivingStyleActivity.class));
     }
 
-    public void buttonGPSOnClick(View view) {
+    public void buttonTrackingOnClick(View view) {
+        final Button button = (Button) findViewById(R.id.button_tracking);
+        SharedPreferences preferences = Main.getInstance().getSharedPreferences();
+        if (preferences.getBoolean("tracking", false)) {
+            stopTracking();
+            preferences.edit().putBoolean("tracking", false).apply();
+            button.setText(R.string.button_tracking_enable);
+        } else {
+            startTracking();
+            preferences.edit().putBoolean("tracking", true).apply();
+            button.setText(R.string.button_tracking_disable);
+        }
     }
 
-    public void buttonExitOnClick(View view) {
+    private void stopTracking() {
+        Log.i(LogTag, "Stopping tracking.");
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
         PendingIntent alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
         alarmManager.cancel(alarmIntent);
         Intent intentService = new Intent(this, MonitorService.class);
         stopService(intentService);
+    }
 
-        Log.d(LogTag, "Pressed exit button. Stopping everything.");
+    private void startTracking() {
+        Log.i(LogTag, "Starting tracking.");
+        Intent intentService = new Intent(this, MonitorService.class);
+        startService(intentService);
+    }
 
+    public void buttonExitOnClick(View view) {
+        Log.i(LogTag, "Pressed exit button. Stopping everything.");
+        exit();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
+        if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
+            Log.i(LogTag, "Required permissions not granted. Stopping everything.");
+            exit();
+        }
+    }
+
+    private void exit() {
+        stopTracking();
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }

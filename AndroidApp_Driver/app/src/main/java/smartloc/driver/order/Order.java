@@ -1,16 +1,19 @@
 package smartloc.driver.order;
 
-import java.util.Random;
-import java.util.Vector;
 import android.widget.TextView;
 
-import smartloc.driver.Util;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Random;
+
 import smartloc.driver.R;
-import smartloc.driver.order.entries.*;
+import smartloc.driver.Util;
+import smartloc.driver.order.entries.Entry;
+import smartloc.driver.order.entries.Loading;
 
 public class Order {
     //Data
-    private Vector<Entry> entries = new Vector<Entry>();
+    private List<Entry> entries = new ArrayList<>();
     private String id;
     private Status status;
     private String trailorType;
@@ -66,7 +69,7 @@ public class Order {
         textView.append('\n' + status.translated());
         textView.append("\n_____________");
 
-        for( Entry entry : entries ) {
+        for (Entry entry : entries) {
             entry.AddToInterface(textView);
         }
     }

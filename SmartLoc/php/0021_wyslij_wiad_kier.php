@@ -1,5 +1,4 @@
 <?php
-
 require '0000_kompresja.php';
 
 //------------------------------------------------------------------------------
@@ -8,13 +7,67 @@ function sendToPhone($phone, $msg, $waitForConf) {
     // kompresja stringu GZIP
     $msg = packMsg($msg);
 
-    // Prowizorka
-    echo $msg;
-
     // wyslanie PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ
     // ... protokół (czekanie na potwierdzenie itd)...
-    // wysłanie siecią - PUSH
-    // wysłanie przez sms
+    $method = 'http';
+    
+
+    switch ($method) {
+        case 'http':
+            echo $msg;
+            break;
+
+        case 'push':
+            pushToPhone($phoneIdentifier, $mesg);
+            break;
+
+        case 'sms':
+            smsToPhone($phone, $msg);
+            break;
+    }
+}
+
+//------------------------------------------------------------------------------
+function smsToPhone($phone, $msg) {
+    
+}
+
+//------------------------------------------------------------------------------
+function pushToPhone($phone, $msg) {
+
+    // ==> zapisać klucz w bazie
+    /* prowizorka */ $key = 'AIzaSyBft-RRY2hQZ2XlX6vwhv7poBUuS0jfFXs';
+
+
+    $firebaseId = sqlSelect('smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $phone");
+
+    if (!$firebaseId) {
+        // ==> obsłużyć brak firebase_id
+        // ==> obsłużyć pobieranie i zapisywanie firebase_id
+    }
+
+    $data = array(
+        'to' => $firebaseId,
+        'data' => array(
+            'message' => $msg,
+        )
+    );
+
+    $s = curl_init();
+
+    curl_setopt($s, CURLOPT_URL, 'https://fcm.googleapis.com/fcm/send');
+    curl_setopt($s, CURLOPT_HTTPHEADER, array('Content-Type:application/json', 'Authorization:key=' . $key));
+    curl_setopt($s, CURLOPT_RETURNTRANSFER, true);
+
+    curl_setopt($s, CURLOPT_POST, true);
+    curl_setopt($s, CURLOPT_POSTFIELDS, json_encode($data));
+
+    $output = curl_exec($s);
+    $status = curl_getinfo($s, CURLINFO_HTTP_CODE);
+    curl_close($s);
+
+    $response = json_decode($output);
+    return $response->message_id;
 }
 
 //------------------------------------------------------------------------------
@@ -36,7 +89,7 @@ function sendMsgToDriver($telefon, $samochod_id, $wiadomosc_id, $nadawca = '', $
     // DOKOŃCZYĆ ....
 //    $wiadomosc = sqlSelect('smartloc.wiadomosc', 'nadawca, ....... pobrać czas n_poz', $warunki, $wartosci)
 //
-        sendToPhone($telefon, $msg, true);
+    sendToPhone($telefon, $msg, true);
 }
 
 //------------------------------------------------------------------------------
@@ -49,7 +102,6 @@ function sendMessagesToDriver($phone, $messagesArr) {
 //        // kompresja czasu - odcięcie ostatnich 2 cyfr
 //        $czas = $w['czas_nad'];
 //        $czas = substr($czas, 0, strlen($czas) - 2);
-
         // string wiadomości
         $msgReady .= '^a' . $m['id'] . '*' . $m['czas_nad'] . '*' . $m['nadawca'] . '*' . $m['tresc'];
     }
