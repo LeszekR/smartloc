@@ -1,6 +1,5 @@
 //==============================================================================
 function pokazSamochody() {
-
     $('#lewa').removeClass('lewa');
     $('#prawa').removeClass('prawa');
 
@@ -15,28 +14,56 @@ function pokazSamochody() {
     pokazGeofencing(nrZlecTrasy, false);
 }
 
-//------------------------------------------------------------------------------
-function pokazPrzebiegZlecenia(e) {
-    var nrZlecenia = dajNrZlecenia(e);
+var refreshOrderViewTimer = null;
 
-    tworzListeWiadomosci(nrZlecenia);
+//------------------------------------------------------------------------------
+function refreshOrderView(orderId){
+	if (!$('#lewa').hasClass('lewa')){ // order not currently visible
+		return;
+	}
+	
+	var positionsCount = dane_poz.length
+	var messagesCount = dane_wiad.length
+
+    // pobranie danych zlecenia
+    dajPozycjeAll(orderId);
+    dajAdresy(orderId);
+    dajWiadomosci(orderId);
+    
+    if (positionsCount == dane_poz.length && messagesCount == dane_wiad.length){
+		return; // No new data
+	}
+	
+    tworzListeWiadomosci(orderId);
     dodajAkcje("listaWiadomosci");
 
     var canvas = dajElemPoId("wiadomosc_zdjecie_duze");
     canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+
+    wyslij_wiad.forEach(ukryjElement);
+    samoch_html.forEach(ukryjElement);
+    wiad_html.forEach(pokazElement);
+    pokazMapeTrasy(orderId);
+
+    pokazGeofencing(orderId, true);
+}
+
+//------------------------------------------------------------------------------
+function pokazPrzebiegZlecenia(e) {
+    var nrZlecenia = dajNrZlecenia(e);
 
     $('#lewa').removeClass('lewa_glowna');
     $('#prawa').removeClass('prawa_glowna');
 
     $('#lewa').addClass('lewa');
     $('#prawa').addClass('prawa');
-
-    wyslij_wiad.forEach(ukryjElement);
-    samoch_html.forEach(ukryjElement);
-    wiad_html.forEach(pokazElement);
-    pokazMapeTrasy(nrZlecenia);
-
-    pokazGeofencing(nrZlecenia, true);
+    
+	refreshOrderView(nrZlecenia);
+	
+	if (refreshOrderViewTimer != null){
+		clearInterval(refreshOrderViewTimer);
+	}
+    refreshOrderViewTimer = setInterval(refreshOrderView, dataRefreshInterval, orderId);
 }
 
 //==============================================================================

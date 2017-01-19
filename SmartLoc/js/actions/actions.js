@@ -9,7 +9,7 @@ var nZaznaczonych = 0;
 function smartloc_init() {
 //    ustawWymiary();
     dajSlownik();
-    tworzListeSamoch();
+    initMainList();
     dodajAkcje("init");
     obslugaPolFormularzy();
 }

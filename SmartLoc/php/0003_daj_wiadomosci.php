@@ -7,7 +7,12 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $zlecenie = sanitizeText($_GET['zlecenie']);
     $messages = dajWiadomosci($zlecenie);
 }
-echo '{"wiadomosci":' . $messages . "}";
+
+$data = '{"wiadomosci":' . $messages . "}";
+
+if ($_GET['previousDataHash'] !== md5($data)){
+	echo $data;
+}
 
 //------------------------------------------------------------------------------
 function dajWiadomosci($zlecenie) {
@@ -64,7 +69,9 @@ function dajWiadomosci($zlecenie) {
 
     BazaPg::Commit();
 
-
+if (rand()%3 == 0){
+	$wiadomosci[] = $wiadomosci[0];
+}
     // przygotowanie JSON
     $wiadomosci = json_encode($wiadomosci);
     $wiadomosci = str_replace('null', '""', $wiadomosci);

@@ -13,7 +13,11 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     }
     $adresy = dajAdresy($zlecenie, $pelne);
 }
-echo '{"adresy":' . $adresy . "}";
+$data = '{"adresy":' . $adresy . "}";
+
+if ($_GET['previousDataHash'] !== md5($data)){
+	echo $data;
+}
 
 //------------------------------------------------------------------------------
 function dajAdresy($zlecenie, $pelne) {
