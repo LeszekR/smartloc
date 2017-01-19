@@ -16,6 +16,7 @@ public class Protocols {
 
     public void sendPosition(double longitude, double latitude) {
         String message = MessageBuilder.buildSingle(MessageTypeToServer.REPORT_POSITION,
+                String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()),
                 String.valueOf(Util.getTimeEpoch()),
                 String.valueOf(longitude),
                 String.valueOf(latitude));
@@ -25,6 +26,8 @@ public class Protocols {
 
     public void sendPositions(Set<Position> positions) {
         List<String> params = new ArrayList<>();
+
+        params.add(String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()));
 
         for (Position position : positions) {
             params.add(String.valueOf(position.getTime()));

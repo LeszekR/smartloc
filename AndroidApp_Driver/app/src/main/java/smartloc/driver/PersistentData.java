@@ -12,6 +12,7 @@ public class PersistentData {
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String POSITIONS = "positions";
+    private static final String NEXT_MESSAGE_ID = "nextMessageID";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -39,5 +40,11 @@ public class PersistentData {
 
     public void setPositions(String json) {
         sharedPreferences.edit().putString(POSITIONS, json).apply();
+    }
+
+    public int takeNextMessageID() {
+        int ID = sharedPreferences.getInt(NEXT_MESSAGE_ID, 0);
+        sharedPreferences.edit().putInt(NEXT_MESSAGE_ID, ID + 1);
+        return ID;
     }
 }
