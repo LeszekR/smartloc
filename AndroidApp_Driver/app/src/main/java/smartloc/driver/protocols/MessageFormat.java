@@ -1,6 +1,6 @@
 package smartloc.driver.protocols;
 
 public class MessageFormat {
-    public static final char MessageSeparator = '^';
-    public static final char EntrySeparator = '*';
+    public static final char MESSAGE_SEPARATOR = '^';
+    public static final char ENTRY_SEPARATOR = '*';
 }

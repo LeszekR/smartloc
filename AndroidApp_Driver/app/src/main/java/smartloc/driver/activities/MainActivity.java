@@ -30,7 +30,7 @@ public class MainActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
     //Constants
-    private static final String LogTag = "MyMainActivity";
+    private static final String LOG_TAG = "MyMainActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,7 +53,7 @@ public class MainActivity
         else
             trackingButton.setText(R.string.button_tracking_enable);
 
-        Log.v(LogTag, "MainActivity created.");
+        Log.v(LOG_TAG, "MainActivity created.");
     }
 
     @Override
@@ -123,7 +123,7 @@ public class MainActivity
     }
 
     private void stopTracking() {
-        Log.i(LogTag, "Stopping tracking.");
+        Log.i(LOG_TAG, "Stopping tracking.");
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
         PendingIntent alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
@@ -133,20 +133,20 @@ public class MainActivity
     }
 
     private void startTracking() {
-        Log.i(LogTag, "Starting tracking.");
+        Log.i(LOG_TAG, "Starting tracking.");
         Intent intentService = new Intent(this, MonitorService.class);
         startService(intentService);
     }
 
     public void buttonExitOnClick(View view) {
-        Log.i(LogTag, "Pressed exit button. Stopping everything.");
+        Log.i(LOG_TAG, "Pressed exit button. Stopping everything.");
         exit();
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
         if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
-            Log.i(LogTag, "Required permissions not granted. Stopping everything.");
+            Log.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
             exit();
         }
     }

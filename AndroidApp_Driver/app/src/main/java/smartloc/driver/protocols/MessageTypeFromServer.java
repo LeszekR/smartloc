@@ -1,7 +1,14 @@
 package smartloc.driver.protocols;
 
 public enum MessageTypeFromServer {
-    Unknown('?');
+    UNKNOWN('?'),
+    TEXT_MESSAGE('a'),
+    TEXT_MESSAGE_PART('b'),
+    ACTIVATION('c'),
+    SPECIFIC_REQUEST('d'),
+    CONFIRMED_RECEPTION('e'),
+    CONFIRMED_VIEW('f'),
+    MISSING_SMS_PARTS_REQUEST('g');
 
     //Data
     private char ID;
@@ -11,7 +18,7 @@ public enum MessageTypeFromServer {
         return ID;
     }
 
-    private MessageTypeFromServer(char ID) {
+    MessageTypeFromServer(char ID) {
         this.ID = ID;
     }
 
@@ -21,6 +28,6 @@ public enum MessageTypeFromServer {
                 return messageType;
         }
 
-        return MessageTypeFromServer.Unknown;
+        return MessageTypeFromServer.UNKNOWN;
     }
 }

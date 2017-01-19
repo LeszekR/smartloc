@@ -8,13 +8,13 @@ import smartloc.driver.R;
 
 public class DrivingStyleActivity extends AppCompatActivity {
     //Constants
-    private static final String LogTag = "DrivingStyleActivity";
+    private static final String LOG_TAG = "DrivingStyleActivity";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_driving_style);
 
-        Log.v(LogTag, "DrivingStyleActivity created.");
+        Log.v(LOG_TAG, "DrivingStyleActivity created.");
     }
 }

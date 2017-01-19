@@ -21,28 +21,28 @@ import smartloc.driver.protocols.Protocols;
 import smartloc.server.ServerValues;
 
 public class LocationSender extends BroadcastReceiver {
-    private static final String TAG = "MyLocationSender";
+    private static final String LOG_TAG = "MyLocationSender";
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
 
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.d(TAG, "onReceive: Received alarm.");
+        Log.d(LOG_TAG, "onReceive: Received alarm.");
         sendLocation(context);
     }
 
     static void sendLocation(Context context) {
         // TODO: Store locations when connection is unavailable.
-        Log.d(TAG, "sendLocation: Sending my location to server.");
+        Log.d(LOG_TAG, "sendLocation: Sending my location to server.");
 
         if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            Log.d(TAG, "sendLocation: No permission to view location.");
+            Log.d(LOG_TAG, "sendLocation: No permission to view location.");
             return;
         }
 
         Location location = LocationTrackerImpl.getInstance(context).getPossiblyStaleLocation();
         if (location == null) {
-            Log.d(TAG, "sendLocation: Location is null");
+            Log.d(LOG_TAG, "sendLocation: Location is null");
             return;
         }
 
@@ -52,12 +52,12 @@ public class LocationSender extends BroadcastReceiver {
 
         if (ServerValues.isNetworkConnected(context)) {
             // TODO: Send stacked positions.
-            Log.d(TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
+            Log.d(LOG_TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
             Protocols.sendPositions(positions);
             positions.clear();
         } else {
             // TODO: Stack the position (and time?).
-            Log.d(TAG, "sendLocation: Server is unreachable.");
+            Log.d(LOG_TAG, "sendLocation: Server is unreachable.");
         }
         setPreviousLocations(positions);
     }

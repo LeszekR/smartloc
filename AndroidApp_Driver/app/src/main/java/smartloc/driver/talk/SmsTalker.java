@@ -1,5 +1,5 @@
 package smartloc.driver.talk;
 
-public class SmsTalker {
+class SmsTalker {
     // TODO
 }

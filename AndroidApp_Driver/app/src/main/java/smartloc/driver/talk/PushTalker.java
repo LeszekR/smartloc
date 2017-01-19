@@ -1,5 +1,5 @@
 package smartloc.driver.talk;
 
-public class PushTalker {
+class PushTalker {
     // TODO
 }
