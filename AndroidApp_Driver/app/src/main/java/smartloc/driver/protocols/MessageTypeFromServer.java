@@ -2,29 +2,30 @@ package smartloc.driver.protocols;
 
 public enum MessageTypeFromServer {
     UNKNOWN('?'),
-    TEXT_MESSAGE('a'),
-    TEXT_MESSAGE_PART('b'),
-    ACTIVATION('c'),
-    SPECIFIC_REQUEST('d'),
-    CONFIRMED_RECEPTION('e'),
-    CONFIRMED_VIEW('f'),
-    MISSING_SMS_PARTS_REQUEST('g');
+    ACTIVATION('a'),
+    TEXT_MESSAGE('w'),
+    TEXT_AND_IMAGE_MESSAGE('z'),
+    SPECIFIC_REQUEST('k'),
+    CONFIRMED_RECEPTION('o'),
+    CONFIRMED_VIEW('c'),
+    TEXT_MESSAGE_PART('s'),
+    MISSING_SMS_PARTS_REQUEST('b');
 
     //Data
-    private char ID;
+    private char symbol;
 
     //Getters
-    public char getID() {
-        return ID;
+    public char getSymbol() {
+        return symbol;
     }
 
-    MessageTypeFromServer(char ID) {
-        this.ID = ID;
+    MessageTypeFromServer(char symbol) {
+        this.symbol = symbol;
     }
 
-    public static MessageTypeFromServer ofID(char ID) {
+    public static MessageTypeFromServer ofSymbol(char symbol) {
         for(MessageTypeFromServer messageType : MessageTypeFromServer.values()) {
-            if(messageType.getID() == ID)
+            if(messageType.getSymbol() == symbol)
                 return messageType;
         }
 

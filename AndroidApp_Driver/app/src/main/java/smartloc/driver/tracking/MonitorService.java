@@ -35,7 +35,7 @@ public class MonitorService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        if (Main.getInstance().getSharedPreferences().getBoolean("tracking", false)) {
+        if (Main.getInstance().getPersistentData().trackingEnabled()) {
             Log.d(LOG_TAG, "onStartCommand: Started monitor.");
             super.onStartCommand(intent, flags, startId);
             setAlarm();

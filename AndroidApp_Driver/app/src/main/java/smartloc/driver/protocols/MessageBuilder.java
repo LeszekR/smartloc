@@ -16,7 +16,6 @@ class MessageBuilder {
     static String buildSingle(MessageTypeToServer messageType, List<String> params) {
         StringBuilder sb = new StringBuilder();
 
-        appendHeader(sb);
         appendRawMessage(sb, messageType, params);
 
         return sb.toString();
@@ -32,8 +31,6 @@ class MessageBuilder {
     static String buildMany(List<Pair<MessageTypeToServer, List<String>>> messages) {
         StringBuilder sb = new StringBuilder();
 
-        appendHeader(sb);
-
         boolean any = false;
 
         for(Pair<MessageTypeToServer, List<String>> message : messages) {
@@ -47,18 +44,13 @@ class MessageBuilder {
         return sb.toString();
     }
 
-    private static void appendHeader(StringBuilder sb) {
-        sb.append(Util.getPhoneNumber());
-        sb.append(MessageFormat.MESSAGE_SEPARATOR);
-    }
-
     private static void appendRawMessage(StringBuilder sb, MessageTypeToServer messageType, List<String> params) {
         if(messageType == MessageTypeToServer.UNKNOWN) {
             Log.e(LOG_TAG, "Tried to build a message with unknown message type.");
             return;
         }
 
-        sb.append(messageType.getID());
+        sb.append(messageType.getSymbol());
 
         if(params != null) {
             boolean any = false;
