@@ -11,10 +11,10 @@ function recordPosition($samochod_id, $c, $x, $y) {
 }
 
 //------------------------------------------------------------------------------
-function recordTextMsg($samochod_id, $do_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic) {
-    $columns = "samochod_id, do_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie";
+function recordTextMsg($samochod_id, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic) {
+    $columns = "samochod_id, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie";
     $params = '$1, $2, $3, $4, $5, $6, $7';
-    $values = array($samochod_id, $do_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic);
+    $values = array($samochod_id, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic);
     sqlInsert('wiadomosc', 'smartloc.wiadomosc', $columns, $params, $values);
 }
 

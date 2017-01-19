@@ -12,52 +12,53 @@ if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 }
 
 //------------------------------------------------------------------------------
-function zapiszWiadBiura($samochody, $tekst) {
+function zapiszWiadBiura($trucks, $msgTx) {
 
-    $czas = time();
+    $time = time();
 
     session_start();
-    $nadawca = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
-    $sam = explode(",", $samochody);
+    $author = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
+    $truckArr = explode(",", $trucks);
 
-    // pobranie ewentualnych plików przesłanych z wiadomością
-    $zdjecia = [];
+    
+    // get files received with the message
+    $pix = [];
     if (isset($_FILES) && !empty($_FILES)) {
-        $zdjecia = recordPixHttp($sam[0]);
+        $pix = recordPixHttp($truckArr[0]);
     }
 
-    // zapisanie wiadomości na serwerze
-    $samoch_wiadom = [];
+    // record all in database
+    $messages = [];
     $i = 0;
 
-    $zdj = null;
-    if (count($zdjecia) > 0)
-        $zdj = $zdjecia[0];
+    $pic = null;
+    if (count($pix) > 0)
+        $pic = $pix[0];
 
 
-    foreach ($sam as $samochod) {
+    foreach ($truckArr as $regNo) {
 
         BazaPg::Begin();
-        $samochod_id = sqlSelect("public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array($samochod));
+        $samochod_id = sqlSelect("public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array($regNo));
 
         if ($samochod_id === null) {
-            echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $samochod";
-            logError(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $samochod");
+            echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo";
+            logError(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo");
         }
         else {
-            $samoch_wiadom[$i][0] = $samochod_id;
+            $messages[$i][0] = $samochod_id;
 
             $kolumny = "samochod_id, c";
             $parametry = "$1, $2";
-            $wartosci = array($samochod_id, $czas);
+            $wartosci = array($samochod_id, $time);
             $n_poz = sqlIndeksInsert("czasWiadBiura", "smartloc.pozycja", $kolumny, $parametry, $wartosci);
 
-            $kolumny = "samochod_id, do_kierowcy, nadawca, n_poz, tresc, zdjecie";
+            $kolumny = "samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie";
             $parametry = "$1, $2, $3, $4, $5, $6";
-            $wartosci = array($samochod_id, 1, "$nadawca", $n_poz, "$tekst", $zdj);
+            $wartosci = array($samochod_id, 0, "$author", $n_poz, "$msgTx", $pic);
             $wiadomosc_id = sqlIndeksInsert("wiadomoscBiuraN", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
 
-            $samoch_wiadom[$i][1] = $wiadomosc_id;
+            $messages[$i][1] = $wiadomosc_id;
 
             $i++;
         }
@@ -65,12 +66,13 @@ function zapiszWiadBiura($samochody, $tekst) {
         BazaPg::Commit();
     }
 
-    // wysłanie wiadomości do kierowców
+    
+    // send all msgs to all drivers
     if ($i > 0) {
         require '0021_wyslij_wiad_kier.php';
 
-        foreach ($samoch_wiadom as $sw) {
-//            sendMsgToDriver(null, (int) $sw[0], (int) $sw[1], $nadawca, $tekst);
+        foreach ($messages as $sw) {
+            sendMsgToDriver(null, (int) $sw[0], (int) $sw[1], $author, $time, $msgTx);
         }
     }
 }

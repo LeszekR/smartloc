@@ -38,7 +38,7 @@ function dajWiadomosci($zlecenie) {
     $sql = "SELECT 
                 wiadomosc.id AS id_wiad, 
                 nadawca AS nadaw, 
-                do_kierowcy AS do_kier, 
+                od_kierowcy AS od_kier, 
                 n_poz, o_poz, c_poz, 
                 tresc, 
                 plik, 
@@ -69,9 +69,6 @@ function dajWiadomosci($zlecenie) {
 
     BazaPg::Commit();
 
-if (rand()%3 == 0){
-	$wiadomosci[] = $wiadomosci[0];
-}
     // przygotowanie JSON
     $wiadomosci = json_encode($wiadomosci);
     $wiadomosci = str_replace('null', '""', $wiadomosci);

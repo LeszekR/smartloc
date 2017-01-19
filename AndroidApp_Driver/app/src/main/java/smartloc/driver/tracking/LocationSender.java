@@ -17,6 +17,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.PersistentData;
 import smartloc.driver.protocols.Protocols;
 import smartloc.server.ServerValues;
 
@@ -35,7 +36,8 @@ public class LocationSender extends BroadcastReceiver {
         // TODO: Store locations when connection is unavailable.
         Log.d(LOG_TAG, "sendLocation: Sending my location to server.");
 
-        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             Log.d(LOG_TAG, "sendLocation: No permission to view location.");
             return;
         }
@@ -53,7 +55,7 @@ public class LocationSender extends BroadcastReceiver {
         if (ServerValues.isNetworkConnected(context)) {
             // TODO: Send stacked positions.
             Log.d(LOG_TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
-            Protocols.sendPositions(positions);
+            Main.getInstance().getProtocols().sendPositions(positions);
             positions.clear();
         } else {
             // TODO: Stack the position (and time?).
@@ -63,11 +65,11 @@ public class LocationSender extends BroadcastReceiver {
     }
 
     private static Set<Position> getPositions() {
-        SharedPreferences preferences = Main.getInstance().getSharedPreferences();
         Gson gson = new Gson();
         Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
 
-        String json = preferences.getString("positions", "");
+        PersistentData data = Main.getInstance().getPersistentData();
+        String json = data.getPositions();
 
         Set<Position> positions;
         if (json.isEmpty())
@@ -79,11 +81,11 @@ public class LocationSender extends BroadcastReceiver {
     }
 
     private static void setPreviousLocations(Set<Position> previousLocations) {
-        SharedPreferences preferences = Main.getInstance().getSharedPreferences();
         Gson gson = new Gson();
         Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
 
+        PersistentData data = Main.getInstance().getPersistentData();
         String json = gson.toJson(previousLocations, myLocationSetType);
-        preferences.edit().putString("positions", json).apply();
+        data.setPositions(json);
     }
 }

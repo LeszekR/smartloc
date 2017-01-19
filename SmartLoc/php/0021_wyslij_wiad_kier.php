@@ -1,4 +1,5 @@
 <?php
+
 require '0000_kompresja.php';
 
 //------------------------------------------------------------------------------
@@ -10,7 +11,7 @@ function sendToPhone($phone, $msg, $waitForConf) {
     // wyslanie PROWIZORKA DO TESTÓW - TU POTRZEBA ZREALIZOWAĆ PROTOKÓŁ
     // ... protokół (czekanie na potwierdzenie itd)...
     $method = 'http';
-    
+
 
     switch ($method) {
         case 'http':
@@ -18,7 +19,7 @@ function sendToPhone($phone, $msg, $waitForConf) {
             break;
 
         case 'push':
-            pushToPhone($phoneIdentifier, $mesg);
+            pushToPhone($phoneIdentifier, $msg);
             break;
 
         case 'sms':
@@ -39,7 +40,7 @@ function pushToPhone($phone, $msg) {
     /* prowizorka */ $key = 'AIzaSyBft-RRY2hQZ2XlX6vwhv7poBUuS0jfFXs';
 
 
-    $firebaseId = sqlSelect('smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $phone");
+    $firebaseId = sqlSelect('smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 
     if (!$firebaseId) {
         // ==> obsłużyć brak firebase_id
@@ -71,52 +72,66 @@ function pushToPhone($phone, $msg) {
 }
 
 //------------------------------------------------------------------------------
-function sendMsgToDriver($telefon, $samochod_id, $wiadomosc_id, $nadawca = '', $msg = '') {
+function sendMsgToDriver($telefon, $samochod_id, 
+                         $msgId, 
+                         $author = '', $sendTime = '', $text = '') {
 
-    if ($telefon === null || $telefon === '') {
-        BazaPg::Begin();
-        $telefon = sqlSelect("public.sl_kierowca", "telefon", "samochod_id = $samochod_id");
-        if ($wiadomosc_id !== null || $wiadomosc_id !== '')
-            $msgData = sqlSelect("smartloc.wiadomosc", "nadawca, tresc", "id = $wiadomosc_id");
-        BazaPg::Commit();
+    if ($telefon === null) {
+        $telefon = sqlSelect("public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
     }
+    
+    // ==> OBSŁUŻYC  brak telefonu w bazie
+    
+    $msgReady = prepareMsg($id, $msgId, $author, $sendTime, $text);
 
-    if ($wiadomosc_id !== null || $wiadomosc_id !== '') {
-        $nadawca = $msgData['nadawca'];
-        $msg = $msgData['tresc'];
-    }
-
-    // DOKOŃCZYĆ ....
-//    $wiadomosc = sqlSelect('smartloc.wiadomosc', 'nadawca, ....... pobrać czas n_poz', $warunki, $wartosci)
-//
-    sendToPhone($telefon, $msg, true);
+    sendToPhone($telefon, $msgReady, true);
 }
 
 //------------------------------------------------------------------------------
-function sendMessagesToDriver($phone, $messagesArr) {
+function prepareMessages($messagesArr) {
     $msgReady = '';
-
-    foreach ($messagesArr as $m) {
-
-//        // ==> POPRAWIĆ - odkomentowac usuwanie ostatnich 2 cyfr
-//        // kompresja czasu - odcięcie ostatnich 2 cyfr
-//        $czas = $w['czas_nad'];
-//        $czas = substr($czas, 0, strlen($czas) - 2);
-        // string wiadomości
-        $msgReady .= '^a' . $m['id'] . '*' . $m['czas_nad'] . '*' . $m['nadawca'] . '*' . $m['tresc'];
+    foreach ($messagesArr as $msg) {
+        $msgReady .= '^' . prepareMsg($msg['id'], $msg['czas_nad'], $msg['nadawca'], $msg['tresc']);
     }
-    sendToPhone($phone, substr($msgReady, 1), true);
+    return substr($msgReady, 1);
+}
+
+////------------------------------------------------------------------------------
+//function sendReceivConfirms($phone, $recivConfirmArr) {
+//
+//    $conf = cutTimeString($r[1]);
+//    foreach ($recivConfirmArr as $r) {
+//        $conf .= '*' . 'o' . $r[0];
+//    }
+//    sendToPhone($phone, substr($conf, 1), false);
+//}
+
+//------------------------------------------------------------------------------
+function prepareMsg ($id, $author = null, $sendTime = null, $text = null) {
+
+    if ($text === null) {
+        $sql = "SELECT c AS czas_nad, nadawca, tresc 
+                FROM 
+                    (SELECT nadawca, n_poz, tresc
+                    FROM smartloc.wiadomosc
+                    WHERE id = $1) w
+                
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz";
+
+        $msgData = BazaPg::sqlZapytanie('wiadomoscOdSerwera', $sql, $id);
+
+        $author = $msgData['nadawca'];
+        $sendTime = cutTimeString($msgData['czas_nad']);
+        $text = $msgData['tresc'];
+   }
+    
+    return 'a' . $id . '*' . $sendTime . '*' . $author . '*' . $text;
 }
 
 //------------------------------------------------------------------------------
-function sendReceivConfirm($phone, $recivConfirmArr) {
-
-    // ==> UZUPEŁNIĆ : odciąć nadmiarowe 2 znaki na końcu czasów odebrania
-    // ==> być może zmienić format tej wiadomości - jeden czas i wiele id (czasów nad) wiad z telefonu
-
-    $conf = '';
-    foreach ($recivConfirmArr as $r) {
-        $conf .= '^' . $r[0] . 'o' . $r[1];
-    }
-    sendToPhone($phone, substr($conf, 1), false);
+function cutTimeString($time) {
+// ==> POPRAWIĆ - odkomentowac usuwanie ostatnich 2 cyfr
+//    return substr($time, 0, strlen($time) - 2);
+    return $time;
 }
