@@ -20,7 +20,7 @@ class MessageUnpacker {
                 continue;
 
             char firstChar = singleMessage.charAt(0);
-            MessageTypeFromServer messageType = MessageTypeFromServer.ofID(firstChar);
+            MessageTypeFromServer messageType = MessageTypeFromServer.ofSymbol(firstChar);
 
             if(messageType == MessageTypeFromServer.UNKNOWN) {
                 Log.e(LOG_TAG, "Could not parse message from server. Unknown message type: " + firstChar);

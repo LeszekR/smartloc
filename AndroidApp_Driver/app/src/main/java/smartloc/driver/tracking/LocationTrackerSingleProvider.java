@@ -9,6 +9,8 @@ import android.location.LocationManager;
 import android.os.Bundle;
 import android.support.v4.app.ActivityCompat;
 
+import smartloc.driver.Util;
+
 class LocationTrackerSingleProvider implements LocationTracker, LocationListener {
     private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
     private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
@@ -31,7 +33,8 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     }
 
     private boolean checkPermission() {
-        return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED;
+        return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED;
     }
 
     @Override
@@ -55,7 +58,7 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     @Override
     public boolean hasLocation() {
         return lastLocation != null &&
-                System.currentTimeMillis() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
+                Util.getTimeEpoch() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
     }
 
     @Override
@@ -85,7 +88,7 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
 
     @Override
     public void onLocationChanged(Location location) {
-        long now = System.currentTimeMillis();
+        long now = Util.getTimeEpoch();
         lastLocation = location;
         lastTime = now;
     }

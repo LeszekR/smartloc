@@ -12,9 +12,8 @@ public class Main extends Application {
     private static Main instance;
 
     //Data
-    private SharedPreferences sharedPreferences;
     private VolatileData volatileData = new VolatileData();
-    private PersistentData persistentData = new PersistentData();
+    private PersistentData persistentData;
     private Talker talker = new Talker();
     private Protocols protocols = new Protocols();
 
@@ -24,9 +23,6 @@ public class Main extends Application {
     //Getters
     public static Main getInstance() {
         return instance;
-    }
-    public SharedPreferences getSharedPreferences() {
-        return sharedPreferences;
     }
     public VolatileData getVolatileData() {
         return volatileData;
@@ -47,7 +43,7 @@ public class Main extends Application {
 
         instance = this;
 
-        sharedPreferences = getSharedPreferences("smartloc.driver", MODE_PRIVATE);
+        persistentData = new PersistentData();
 
         Log.i(LOG_TAG, "Application instance created.");
     }

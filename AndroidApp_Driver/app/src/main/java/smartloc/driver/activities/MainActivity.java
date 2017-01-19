@@ -20,8 +20,10 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.Locale;
 
+import smartloc.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
+import smartloc.driver.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
@@ -48,7 +50,7 @@ public class MainActivity
         startService(intent);
 
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
-        if (Main.getInstance().getSharedPreferences().getBoolean("tracking", false))
+        if (Main.getInstance().getPersistentData().trackingEnabled())
             trackingButton.setText(R.string.button_tracking_disable);
         else
             trackingButton.setText(R.string.button_tracking_enable);
@@ -60,12 +62,12 @@ public class MainActivity
     protected void onResume() {
         super.onResume();
 
-        SharedPreferences prefs = Main.getInstance().getSharedPreferences();
+        PersistentData data = Main.getInstance().getPersistentData();
 
-        if (prefs.getBoolean("firstRun", true)) {
+        if (data.isFirstRun()) {
             // todo: create dialog
 
-            prefs.edit().putBoolean("firstRun", false).apply();
+            data.setFirstRun(false);
         }
     }
 
@@ -81,19 +83,19 @@ public class MainActivity
     }
 
     public void buttonPLOnClick(View view) {
-        setLocale("pl");
+        setLocale(LanguageCodes.POLISH);
     }
 
     public void buttonEnOnClick(View view) {
-        setLocale("en");
+        setLocale(LanguageCodes.ENGLISH);
     }
 
     public void buttonFrOnClick(View view) {
-        setLocale("fr");
+        setLocale(LanguageCodes.FRENCH);
     }
 
     public void buttonDeOnClick(View view) {
-        setLocale("de");
+        setLocale(LanguageCodes.GERMAN);
     }
 
     public void buttonCurrentOrderOnClick(View view) {
@@ -110,14 +112,14 @@ public class MainActivity
 
     public void buttonTrackingOnClick(View view) {
         final Button button = (Button) findViewById(R.id.button_tracking);
-        SharedPreferences preferences = Main.getInstance().getSharedPreferences();
-        if (preferences.getBoolean("tracking", false)) {
+        PersistentData data = Main.getInstance().getPersistentData();
+        if (data.trackingEnabled()) {
             stopTracking();
-            preferences.edit().putBoolean("tracking", false).apply();
+            data.setTrackingEnabled(false);
             button.setText(R.string.button_tracking_enable);
         } else {
             startTracking();
-            preferences.edit().putBoolean("tracking", true).apply();
+            data.setTrackingEnabled(true);
             button.setText(R.string.button_tracking_disable);
         }
     }
