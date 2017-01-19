@@ -52,17 +52,6 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
     // wstawienie danych zlecenia do nagłówków wiadomości
     htmlWiadomosci(zlec, nr_zlecenia, zalad_termin, rozlad_termin, zalad, rozlad);
-//    document.getElementById("wiad_nr_zlec_naszego").innerHTML = nr_zlecenia;
-//    document.getElementById("wiad_przewoznik").innerHTML = zlec["przewoznik"];
-//    document.getElementById("wiad_klient").innerHTML = zlec["klient"];
-//    document.getElementById("wiad_nr_zlec_klienta").innerHTML = zlec["nr_zlec_klienta"];
-//    document.getElementById("wiad_kierowca").innerHTML = zlec["kierowca"];
-//    document.getElementById("wiad_sam_nr_rej").innerHTML = zlec["sam_nr_rej"];
-//    document.getElementById("wiad_nacz_nr_rej").innerHTML = zlec["nacz_nr_rej"];
-//    document.getElementById("zal_termin").innerHTML = zalad_termin;
-//    document.getElementById("rozl_termin").innerHTML = rozlad_termin;
-//    document.getElementById("zal_miasto").innerHTML = zalad;
-//    document.getElementById("rozl_miasto").innerHTML = rozlad;
 
 
     // utworzenie elementów DOM dla wszystkich wiadomości
@@ -79,7 +68,7 @@ function tworzListeWiadomosci(nr_zlecenia) {
         w = dane_wiad[i];
 
         // wiadomość do/od kierowcy, autor wiadomości
-        kierunek = w.do_kier == 1 ? "wiadom_wych" : "wiadom_przych";
+        kierunek = w.od_kier == 0 ? "wiadom_wych" : "wiadom_przych";
         autor = w.nadaw;
         zdjecie = w.plik;
 

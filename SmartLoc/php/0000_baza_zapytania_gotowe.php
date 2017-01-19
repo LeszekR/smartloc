@@ -27,7 +27,7 @@ function getPendingMsgs($phone) {
                     FROM smartloc.wiadomosc
                     WHERE 
                         samochod_id = $samochod_id
-                        AND do_kierowcy = 1
+                        AND od_kierowcy = 0
                         AND o_poz IS NULL AND c_poz IS NULL) w
 
                 LEFT JOIN smartloc.pozycja

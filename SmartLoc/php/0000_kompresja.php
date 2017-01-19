@@ -23,61 +23,30 @@ function unpackMsg($zip) {
 
     // unpacking the zip
     // ==> ZROBIĆ ...
-    /* prowizorka - usunąć */ $text = $zip;
+    /*prowizorka*/ $text = $zip;
 
-    // transforming into table of many messages
-    $messages = explode("^", $text);
+    return $text;
+}
 
-    // telephone no extraction
-    $phone = $messages[0];
-    $messages = array_slice($messages, 1);
+//------------------------------------------------------------------------------
+function unpackPositions($msg) {
 
+    $n = count($msg);
+    $k = 0;
 
-    // adding removed redundant chars to every timestamp string
-    // ==> ZROBIĆ ...
-    // recreation of full x, y floats from received base and diffs
-    // ==> ZROBIĆ ...
-    // trasnforming messages into array
+    while ($k < $n) {
+        // ==> UZUPEŁNIĆ: rozpakowanie serii pozycji przez dodanie redundantnych znaków
 
-    $msg_array = [];
-    
-    foreach ($messages as $msg) {
-
-        $type = substr($msg, 0, 1);
-        $msg = substr($msg, 1);
-        $msg = explode('*', $msg);
-
-        // filling redundant zeroes in timestamp
-//        $msg[0] =  ... ==> DOKOŃCZYĆ - rekonstrukcja pełnego timestamp z bazy i przyrostu
-//        $msg[0] = (int)($msg[0] . '00');
-        $msg[0] = (int) ($msg[0]);
+//         // fill redundant 2 final fives in timestamp
+//        $msg[0 + $k] =  ... ==> DOKOŃCZYĆ - rekonstrukcja pełnego timestamp z bazy i przyrostu
+//        $msg[0 + $k] = (int)($msg[0 + $k] . '55');
+        $msg[0 + $k] = (int) ($msg[0 + $k]);
 
         // ==> DOKOŃCZYĆ - rekonstrukcja pełnych współrzędnych z bazy i przyrostu
-        // recreation of lat & lng - adding reduced redundant parts
-        $msg[1] = (float) $msg[1];
-        $msg[2] = (float) $msg[2];
+        // recreate lat & lng - add reduced redundant parts
+        $msg[1 + $k] = (float) $msg[1 + $k];
+        $msg[2 + $k] = (float) $msg[2 + $k];
 
-        // sanitizing text from dangerous chars
-        switch ($type) {
-
-            // complete text message
-            case "w":
-                $msg[3] = sanitizeText($msg[3]);
-                break;
-
-            // part of divided text message
-            case "s":
-                $msg[5] = sanitizeText($msg[5]);
-                break;
-
-            // text with picture
-            case "z":
-                $msg[3] = sanitizeText($msg[3]);
-                break;
-        }
-
-        array_push($msg_array, [$type, $msg]);
+        $k += 3;
     }
-
-    return [$phone, $msg_array];
 }

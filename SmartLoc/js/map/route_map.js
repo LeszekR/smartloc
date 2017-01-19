@@ -130,7 +130,7 @@ function narysujPunktyTrasy(adresy, zlecenie){
 
 //------------------------------------------------------------------------------
 function nadawcaWiadomosci(wiadomosc){
-	return (wiadomosc.do_kier == "1" ? "spedytor" : "kierowca");
+	return (wiadomosc.od_kier == "0" ? "spedytor" : "kierowca");
 }
 
 //------------------------------------------------------------------------------
