@@ -1,10 +1,10 @@
 
-var mainListRefreshTimer = null
+var mainListRefreshTimer = null;
 
 //------------------------------------------------------------------------------
 function initMainList(){
 	refreshMainList();
-	mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+	//mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
 }
 
 //------------------------------------------------------------------------------
@@ -242,5 +242,6 @@ function dajCzasTxt(czas, jednostka) {
 
 //------------------------------------------------------------------------------
 function refreshMainList(){
-    dajSamochody(); // dajSamochody po skończeniu pobierania wywoła tworzListeSamoch
+    dajSamochody();
+    tworzListeSamoch();
 }

@@ -38,10 +38,6 @@ function dajPozycje($zlecenie) {
                             . "ORDER BY t",
                             array($samochod_id, $start, $koniec)
                             );
-
-if (rand()%3 == 0){
-	$pozycje[] = $pozycje[0];
-}
         
         $pozycje = json_encode($pozycje);
 //        $pozycje = preg_replace( "/\"(\d+\.*\d*)\"/", '$1', $pozycje );
