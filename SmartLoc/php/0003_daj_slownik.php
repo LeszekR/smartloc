@@ -18,7 +18,7 @@ function dajJezyk() {
         $jezyk = explode('-', $jezyk)[0];
         $jezyk = strtolower($jezyk);
     }
-    
+
     // Wyłączyć wszzystko co nie należy do zapisanych słowników
 
     if ($jezyk == null)

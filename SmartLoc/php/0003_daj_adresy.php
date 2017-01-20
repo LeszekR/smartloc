@@ -15,8 +15,8 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 }
 $data = '{"adresy":' . $adresy . "}";
 
-if ($_GET['previousDataHash'] !== md5($data)){
-	echo $data;
+if ($_GET['previousDataHash'] !== md5($data)) {
+    echo $data;
 }
 
 //------------------------------------------------------------------------------
@@ -24,7 +24,8 @@ function dajAdresy($zlecenie, $pelne) {
 
     if ($pelne) {
         $kol = "zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu";
-    } else {
+    }
+    else {
         $kol = "zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t";
     }
 

@@ -112,8 +112,6 @@ function ustawSamochody(json) {
     json = sprawdzBlad(json);
 //    dialog(json);
     dane_sam = JSON.parse(json).samochody;
-    
-    tworzListeSamoch();
 }
 
 //------------------------------------------------------------------------------

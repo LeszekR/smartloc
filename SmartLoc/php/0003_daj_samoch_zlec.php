@@ -23,9 +23,7 @@ $dane = json_encode($dane);
 $dane = str_replace('null', '""', $dane);
 $dane = '{"samochody":' . $dane . '}';
 
-if ($_GET['previousDataHash'] !== md5($dane)){
-	echo $dane;
-}
+wyslij($dane);
 
 //------------------------------------------------------------------------------
 function dajZleceniaWybrane($grupa_id) {
@@ -67,6 +65,6 @@ function dajZleceniaWybrane($grupa_id) {
                 ost_poz_y
             FROM public.sl_samochod_zlecenie
             WHERE klient_id = $firma_id;";
-    
+
     return BazaPg::sqlZapytanie(null, $sql);
 }

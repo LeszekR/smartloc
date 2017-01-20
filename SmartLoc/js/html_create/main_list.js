@@ -1,10 +1,20 @@
-
-var mainListRefreshTimer = null
+// ==> ustwaić wartość - ?
+//var mainListRefreshTimer = null;
 
 //------------------------------------------------------------------------------
-function initMainList(){
-	refreshMainList();
-	mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+function initMainList() {
+    refreshMainList();
+    
+    // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
+    // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
+//    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+}
+
+
+//------------------------------------------------------------------------------
+function refreshMainList() {
+    dajSamochody();
+    tworzListeSamoch();
 }
 
 //------------------------------------------------------------------------------
@@ -57,7 +67,7 @@ function tworzWiersz(i, teraz) {
     dane_sam[i]["wybierz"] = false;
 
     nowyWiersz.innerHTML = htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu);
-    
+
     return nowyWiersz;
 }
 
@@ -239,10 +249,4 @@ function dajCzasTxt(czas, jednostka) {
         return czasGodz + ":" + czasMin;
 
     }
-}
-
-
-//------------------------------------------------------------------------------
-function refreshMainList(){
-    dajSamochody(); // dajSamochody po skończeniu pobierania wywoła tworzListeSamoch
 }
