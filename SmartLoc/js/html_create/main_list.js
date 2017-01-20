@@ -19,6 +19,8 @@ function tworzListeSamoch() {
     lista.innerHTML = "";
     lista.appendChild(listaBody);
 
+    dodajAkcje("listaSamochodow");
+
     ustawKolory(teraz);
     pokazMapeSamochodow();
 }
