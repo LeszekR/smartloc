@@ -3,17 +3,12 @@
 //------------------------------------------------------------------------------
 function packMsg($tablica) {
     // redukcja wszystkich kolejnych liczb do przyrostów względem poprzednika
-    // ==> ZROBIĆ ...
-    // usunięcie 2 zer z każdego stringu z czasem
-    // ==> ZROBIĆ ...
-    // przetworzenie tablicy na string
-    // ==> ZROBIĆ ...
-    // $tekst = ...
-    /* prowizorka - usunąć */ $tekst = $tablica;
+    // ==> ZROBIĆ usunięcie 2 zer z każdego stringu z czasem ...
+    // ==> ZROBIĆ przetworzenie tablicy na string ...
+    /*prowizorka*/ $tekst = $tablica;
 
-    // zapakowanie w zip-a
-    // ==> ZROBIĆ ...
-    /* prowizorka - usunąć */ $zip = $tekst;
+    // ==> ZROBIĆ zapakowanie w zip-a...
+    /*prowizorka*/ $zip = $tekst;
 
     return $zip;
 }
@@ -29,24 +24,22 @@ function unpackMsg($zip) {
 }
 
 //------------------------------------------------------------------------------
-function unpackPositions($msg) {
+function unpackPosition(&$msgArr, $multiple = false) {
 
-    $n = count($msg);
-    $k = 0;
+    $n = count($msgArr);
+    $k = 1;
 
-    while ($k < $n) {
-        // ==> UZUPEŁNIĆ: rozpakowanie serii pozycji przez dodanie redundantnych znaków
-
-//         // fill redundant 2 final fives in timestamp
+    do {
+         // ==> fill redundant final 2 fives in timestamp
 //        $msg[0 + $k] =  ... ==> DOKOŃCZYĆ - rekonstrukcja pełnego timestamp z bazy i przyrostu
 //        $msg[0 + $k] = (int)($msg[0 + $k] . '55');
-        $msg[0 + $k] = (int) ($msg[0 + $k]);
+        $msgArr[0 + $k] = (int) ($msgArr[0 + $k]);
 
         // ==> DOKOŃCZYĆ - rekonstrukcja pełnych współrzędnych z bazy i przyrostu
         // recreate lat & lng - add reduced redundant parts
-        $msg[1 + $k] = (float) $msg[1 + $k];
-        $msg[2 + $k] = (float) $msg[2 + $k];
+        $msgArr[1 + $k] = (float) $msgArr[1 + $k];
+        $msgArr[2 + $k] = (float) $msgArr[2 + $k];
 
         $k += 3;
-    }
+    } while ($k + 2 < $n && $multiple);
 }

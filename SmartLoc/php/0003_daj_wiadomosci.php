@@ -10,9 +10,7 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 
 $data = '{"wiadomosci":' . $messages . "}";
 
-if ($_GET['previousDataHash'] !== md5($data)){
-	echo $data;
-}
+sendHttp($data);
 
 //------------------------------------------------------------------------------
 function dajWiadomosci($zlecenie) {
@@ -20,19 +18,13 @@ function dajWiadomosci($zlecenie) {
     BazaPg::Begin();
 
     // czasy początku i końca zlecenia
-    $czas_zlecenia = sqlSelect( "smartloc.zlecenie_monitorowane", 
-                                "start,koniec", 
-                                "nr_zlec_naszego = $1",
-                                array($zlecenie));
-    
+    $czas_zlecenia = sqlSelect("smartloc.zlecenie_monitorowane", "start,koniec", "nr_zlec_naszego = $1", array($zlecenie));
+
     $start = strtotime($czas_zlecenia["start"]);
     $koniec = strtotime($czas_zlecenia["koniec"]);
 
     // id samochodu
-    $samochod_id = sqlSelect("public.sl_zlecenie", 
-                            "samochod_id", 
-                            "nr_zlec_naszego=$1", 
-                             array($zlecenie));
+    $samochod_id = sqlSelect("public.sl_zlecenie", "samochod_id", "nr_zlec_naszego=$1", array($zlecenie));
 
     // wiadomości, których pozycje nadania mieszczą się w czasie trwania zlecenia
     $sql = "SELECT 

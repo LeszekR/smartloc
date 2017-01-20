@@ -27,14 +27,13 @@ function dodajAkcje(typ) {
         case "init":
         {
             Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
             dodajAkcjePrzyciskow();
             break;
         }
         case "listaSamochodow":
         {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
             break;
         }
         case "listaWiadomosci":

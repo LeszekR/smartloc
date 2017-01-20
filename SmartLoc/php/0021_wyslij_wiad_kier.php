@@ -126,7 +126,7 @@ function prepareMsg ($id, $author = null, $sendTime = null, $text = null) {
         $text = $msgData['tresc'];
    }
     
-    return 'a' . $id . '*' . $sendTime . '*' . $author . '*' . $text;
+    return 'w' . $id . '*' . $sendTime . '*' . $author . '*' . $text;
 }
 
 //------------------------------------------------------------------------------

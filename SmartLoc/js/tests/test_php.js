@@ -28,9 +28,9 @@ function testPostgres() {
 //------------------------------------------------------------------------------
 function testWiadomMobil(tx) {
 //    var jq = $.noConflict();
-    var tx = $("#wiad_tekst").val();
-    
-    tx = tx.replace(" ", "");
+//    var tx = $("#wiad_tekst").val();
+//
+//    tx = tx.replace(" ", "");
 //    tx = tx.replace(/(\n)+/g, ",");
 //    tx = tx.split(",");
 //    var wiadomosc = {};
@@ -39,23 +39,62 @@ function testWiadomMobil(tx) {
 //        el = tx[i].split(":");
 //        wiadomosc[el[0]] = el[1];
 //    }
+//
+//
+//    $.post("../php/0013_zapisz_wiad_telef.php",
+//        {
+//            w:tx
+////            t:Number(wiadomosc["t"]),
+////            c:Number(wiadomosc["c"]),
+////            x:Number(wiadomosc["x"]),
+////            y:Number(wiadomosc["y"]),
+////            w:wiadomosc["w"],
+////            i:Number(wiadomosc["i"]),
+////            z:wiadomosc["z"],
+////            p:wiadomosc["p"],
+////            n:Number(wiadomosc["n"]),
+////            s:wiadomosc["s"],
+////            k:wiadomosc["k"]
+//        },
+//        wynikZapytBazy);
 
-    
-    $.post("../php/0013_zapisz_wiad_telef.php",
-        {
-            w:tx
-//            t:Number(wiadomosc["t"]),
-//            c:Number(wiadomosc["c"]),
-//            x:Number(wiadomosc["x"]),
-//            y:Number(wiadomosc["y"]),
-//            w:wiadomosc["w"],
-//            i:Number(wiadomosc["i"]),
-//            z:wiadomosc["z"],
-//            p:wiadomosc["p"],
-//            n:Number(wiadomosc["n"]),
-//            s:wiadomosc["s"],
-//            k:wiadomosc["k"]
-        },
-        wynikZapytBazy);
+    // tekst wiadomości
+    var tx = $("#wiad_tekst").val();
+
+    // zgromadzenie plików wybranych do wysłania z wiadomością
+    var pliki = $('#wybor_plikow');
+    var pliki = $('#wybor_plikow')[0].files;
+
+
+    var daneWyslij;
+
+
+    // jeżeli nie ma nic do wysłania
+    if ((tx === undefined || tx === '') && pliki.length === 0) {
+        dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
+        return;
+    }
+
+    // zapisanie danych w obiekcie FormData dla ajax
+    else {
+        daneWyslij = new FormData();
+        daneWyslij.append('w', tx);
+        if (pliki.length > 0) {
+            for (var i = 0; i < pliki.length; i++)
+                daneWyslij.append('plik' + i, pliki[i]);
+        }
+    }
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: "../php/0013_zapisz_wiad_telef.php",
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
 }
 

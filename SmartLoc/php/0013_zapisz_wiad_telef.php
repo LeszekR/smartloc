@@ -26,15 +26,17 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     /* prowizorka */ $phone = '692704802';
 
 
-    // prepare confirmation of reception of the message(s)
-    $recivConfirm = 'o' . cutTimeString((string) time());
+    receiveMsgFromPhone($phone);
+}
 
+//------------------------------------------------------------------------------
+function receiveMsgFromPhone($phone) {
 
     // get the truck id and the driver's name from database
-    $truckDriver = sqlSelect("public.sl_kierowca", "samochod_id, imie, nazwisko", "telefon = $1", array($phone));
+    $truckDriver = sqlSelect('public.sl_kierowca', 'samochod_id, imie, nazwisko', 'telefon = $1', array($phone));
 
     if ($truckDriver === false) {
-        echo logError(" - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu: $t");
+        echo logError(' - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:' . $t);
         exit(1);
     }
     $samochod_id = $truckDriver['samochod_id'];
@@ -45,13 +47,23 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     $pix = [];
     $pic = null;
     if (isset($_FILES) && !empty($_FILES)) {
-        $regNo = sqlSelect('public.sl_samochod', 'sam_nr_rej', "samochod_id = $samochod_id");
+
+        $regNo = sqlSelect('public.sl_samochod', 'sam_nr_rej', 'samochod_id = $1', array($samochod_id));
 
         if ($regNo === false) {
-            echo logError(" - zapisywanie zdjęcia od kierowcy - nie znaleziono w bazie samochodu dla samochod_id: $samochod_id");
+            echo logError(' - zapisywanie zdjęcia od kierowcy - '
+                    . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
         }
         else {
-            $pix = recordPixHttp($regNo);
+            require '0014_zapisz_zdjecia.php';
+
+            $orderNo = sqlSelect('public.sl_samochod_zlecenie', 'nr_zlec_naszego', 'sam_nr_rej = $1', array($regNo));
+            if ($orderNo) {
+                $pix = recordPixHttp($orderNo);
+            }
+            else {
+                $pix = recordPixHttp($regNo);
+            }
         }
     }
     if (count($pix)) {
@@ -61,7 +73,12 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     // unpack zip and trasnform messages into array
     $messages = unpackMsg($_POST['w']);
-    $messages = explode("^", $text);
+    $messages = explode("^", $messages);
+
+
+    // prepare confirmation of reception of the message(s)
+    $recivTime = cutTimeString((string) time());
+    $recivConfirm = 'o' . $recivTime;
 
 
     // record all in database
@@ -75,40 +92,44 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
             // position - single or many
             case "p":
-                addRecivConfirm($m, $recivConfirm);
-                unpackPositions($msg);
+                unpackPosition($m, true);
+                addRecivConfirm($m, $recivConfirm, $type);
 
                 $n = count($m);
                 $k = 0;
                 while ($k < $n) {
-                    recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
+                    recordPosition($samochod_id, $m[1 + $k], $m[2 + $k], $m[3 + $k]);
                     $k += 3;
                 }
                 break;
 
             // text message / text and picture message
             case "w":
-                addRecivConfirm($m, $recivConfirm);
-                unpackPositions($msg);
-                $msg[3] = sanitizeText($msg[3]);
+                unpackPosition($m);
+                $msgId = addRecivConfirm($m, $recivConfirm, $type);
+                $msg[4] = sanitizeText($m[4]);
 
-                $n_poz = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
+                $n_poz = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, $m[3], $pic);
+                recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, $m[4], $pic);
                 break;
 
             // position where the telephone RECEIVED message from the server
             case "o":
-                unpackPositions($msg);
-                $o_poz = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
-                sqlUpdate('pozycjaOdbioruWiad', 'smartloc.wiadomosc', 'o_poz', 'id=$2', array($o_poz, $m[3]));
+                unpackPosition($m);
+                $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
+                for ($i = 4; $i < count($m); $i++) {
+                    sqlUpdate('msgRecivPosition', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, (int) $m[$i]));
+                }
                 break;
 
             // position where the telephone SHOWED message from the server
             case "c":
-                unpackPositions($msg);
-                $c_poz = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
-                sqlUpdate('pozycjaOdbioruWiad', 'smartloc.wiadomosc', 'c_poz', 'id=$2', array($c_poz, $m[3]));
+                unpackPosition($m);
+                $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
+                for ($i = 4; $i < count($m); $i++) {
+                    sqlUpdate('msgReadPosition', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, (int) $m[$i]));
+                }
                 break;
 
             // part of divided sms message
@@ -122,15 +143,26 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     }
 
 
-    // send pending messages to which the server has not received reception confs. from the phone
+    // prepare pending messages to which the server has not received reception confs. from the phone
+    $pendingString = '';
     $pending = getPendingMsgs($phone);
-    if ($pending) {
-        sendToPhone($phone, prepareMessages($pending), true);
-    }
+    if ($pending)
+        $pendingString = prepareMessages($pending);
 
-    // send confirmations of reception of the messages
-    if (!preg_match('*', $recivConfirm)) {
-        pushToPhone($phone, $recivConfirm);
+    // prepare confirmations of reception of the messages
+    if (strpos($recivConfirm, '*') === false)
+        $recivConfirm = '';
+
+    // send
+    // - pending messages
+    // - reception confirmations
+    if ($pending || $recivConfirm !== '') {
+        if ($pending && $recivConfirm !== '') {
+            sendToPhone($phone, $recivConfirm . '^' . $pendingString, true);
+        }
+        else {
+            sendToPhone($phone, $recivConfirm . $pendingString, true);
+        }
     }
 
 
@@ -139,7 +171,15 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 }
 
 //------------------------------------------------------------------------------
-function addRecivConfirm($m, &$recivConfirm) {
-    $recivConfirm .= '*' . (string) $m[0];
-    $m = array_splice($m, 1);
+function addRecivConfirm(&$m, &$recivConfirm, $type) {
+
+    // not confirm reception of a single position
+    if ($type === 'p' && count($m) === 4)
+        return;
+
+    // add message reception confirmation
+    $msgId = (string) $m[0];
+    $recivConfirm .= '*' . $msgId;
+
+    return $msgId;
 }

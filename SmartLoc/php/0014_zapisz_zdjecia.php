@@ -1,8 +1,8 @@
 <?php
 
-function recordPixHttp($reg_no) {
+function recordPixHttp($transportId) {
 
-    $pix_files_addr = '../dane/zdjecia';
+    $pixFilesAddr = '../dane/zdjecia';
 
     $pix = [];
 
@@ -13,21 +13,20 @@ function recordPixHttp($reg_no) {
             $receiv_name = $_FILES[$key]['name'];
             $mime = preg_replace("/.*\./", '', $receiv_name);
 
-            // użyć file API - js podzielić blob na małe - lub zwiększyć limit wielkości pliku akcept. przez php
-            // poczytać o cross-site scripting - zabezpieczyć też stosowanie wysokich znaków z unicode, itd.
+            // ==> poczytać o cross-site scripting - zabezpieczyć też stosowanie wysokich znaków z unicode, itd.
             $size = $_FILES[$key]['size'];
 
 //            // obsłużyć błąd zbyt dużego pliku
 //            if ($rozmiar < 2000000 && preg_match('/[(jpg)(png)(tiff)]/', $mime) === 1) {
 
-                $pic_id = sqlIndeksInsert("nowe_zdjecie_n", 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($receiv_name));
-                array_push($pix, $pic_id);
+                $picId = sqlIndeksInsert('newPicture', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($receiv_name));
+                array_push($pix, $picId);
 
-                $pic_id = str_pad($pic_id, 4, '0', STR_PAD_LEFT);
-                $pic = $reg_no[0] . '_' . $pic_id . '.' . $mime;
+                $picId = str_pad($picId, 4, '0', STR_PAD_LEFT);
+                $pic = $transportId[0] . '_' . $picId . '.' . $mime;
 
-                sqlUpdate('nazwaZdjecia', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($pic, $pic_id));
-                move_uploaded_file($tmp_name, "$pix_files_addr/$pic");
+                sqlUpdate('nazwaZdjecia', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($pic, $picId));
+                move_uploaded_file($tmp_name, "$pixFilesAddr/$pic");
 //            }
         }
     }

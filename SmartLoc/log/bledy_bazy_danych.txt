@@ -515,3 +515,52 @@ LINE 7:             SELECT przewoznik_id, przewoznik_skrot AS nazwa
 DETAIL:  Klucz (zdjecie)=(0) nie występuje w tabeli "zdjecie".<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6);<br><br> - 0
 2017-Jan-Wed 02:45:22 - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu: 
 2017-Jan-Wed 05:01:07Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "null"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, do_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6, $7);<br><br> - 0
+2017-Jan-Fri 12:25:17Postgres:<br>BŁĄD:  pusta wartość w kolumnie "od_kierowcy" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (85, 6, null, Piotr Walczak, 1440, 1441, null, Panie!My tu w te zime to jechać mamy? Nu, kamion nie uciągnie ..., null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6, $7);<br><br> - 0
+2017-Jan-Fri 12:26:55Postgres:<br>BŁĄD:  pusta wartość w kolumnie "od_kierowcy" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (86, 6, null, Piotr Walczak, 1442, 1443, null, Panie!My tu w te zime to jechać mamy? Nu, kamion nie uciągnie ..., null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6, $7);<br><br> - 0
+2017-Jan-Fri 12:29:36Postgres:<br>BŁĄD:  pusta wartość w kolumnie "od_kierowcy" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (87, 6, null, Piotr Walczak, 1444, 1445, null, Panie!My tu w te zime to jechać mamy? Nu, kamion nie uciągnie ..., null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6, $7);<br><br> - 0
+2017-Jan-Fri 12:47:41Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 12:50:30Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 12:52:02Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 12:52:57Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 12:53:12Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 12:56:21Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:01:03Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:01:36Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:02:25Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:05:40Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:06:54Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:11:33Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1478, 6, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:12:08Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Panie Marcinie, pabnie Marcinie, a ja zapomniałam, Pan zabrał wódeczkę ze sobą? Bo na bramie trzeba dać, inaczej do poniedziałku będą pana trzymali..={}[]()/\<#$"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 01:12:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Panie Marcinie, pabnie Marcinie, a ja zapomniałam, Pan zabrał wódeczkę ze sobą? Bo na bramie trzeba dać, inaczej do poniedziałku będą pana trzymali..={}[]()/\<#$"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 02:00:32Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 02:01:01Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 02:02:49Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 02:04:50Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 02:05:28Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Fri 02:40:08Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Fri 02:45:12Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Fri 02:47:25Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Fri 02:48:01Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Fri 02:48:38Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Fri 02:49:34Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Fri 02:56:38Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0

@@ -1,10 +1,19 @@
-
-var mainListRefreshTimer = null;
+// ==> ustwaić wartość - ?
+//var mainListRefreshTimer = null;
 
 //------------------------------------------------------------------------------
-function initMainList(){
-	refreshMainList();
-	//mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+function initMainList() {
+    refreshMainList();
+    
+    // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
+    // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
+//    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+}
+
+//------------------------------------------------------------------------------
+function refreshMainList() {
+    dajSamochody();
+    tworzListeSamoch();
 }
 
 //------------------------------------------------------------------------------
@@ -24,6 +33,8 @@ function tworzListeSamoch() {
     var lista = document.getElementById("samoch_lista");
     lista.innerHTML = "";
     lista.appendChild(listaBody);
+
+    dodajAkcje("listaSamochodow");
 
     ustawKolory(teraz);
     pokazMapeSamochodow();
@@ -55,7 +66,7 @@ function tworzWiersz(i, teraz) {
     dane_sam[i]["wybierz"] = false;
 
     nowyWiersz.innerHTML = htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu);
-    
+
     return nowyWiersz;
 }
 
@@ -237,11 +248,4 @@ function dajCzasTxt(czas, jednostka) {
         return czasGodz + ":" + czasMin;
 
     }
-}
-
-
-//------------------------------------------------------------------------------
-function refreshMainList(){
-    dajSamochody();
-    tworzListeSamoch();
 }
