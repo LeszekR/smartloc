@@ -371,6 +371,11 @@ GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){
 //------------------------------------------------------------------------------
 GrupaZnacznikow.prototype.usun = function(znacznik){
 	var indeks = this.znaczniki.indexOf(znacznik);
+	
+	if (indeks == -1){
+		return false;
+	}
+	
 	this.znaczniki.splice(indeks, 1);
 	delete this.podgrupy[znacznik.pobierzId()];
 	

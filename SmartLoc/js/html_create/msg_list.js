@@ -18,11 +18,6 @@ function tworzListeWiadomosci(nr_zlecenia) {
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
 
-    // pobranie danych zlecenia
-    dajPozycjeAll(nr_zlecenia);
-    dajAdresy(nr_zlecenia);
-    dajWiadomosci(nr_zlecenia);
-
     // pobranie zlecenia wybranego z listy przez użytkownika
     var zlec;
     for (var i = 0; i < dane_sam.length; i++) {

@@ -7,6 +7,8 @@ var widokPozostalejTrasy = null;
 
 var oknoDanePunktuTrasy;
 
+var poprzednieZlecenie = null;
+
 function pokazMapeTrasy(zlecenie) {
 
 	if (mapaTrasy == undefined){
@@ -31,9 +33,56 @@ function pokazMapeTrasy(zlecenie) {
 	
 	narysujTrase(zlecenie);
 	
+	if (zlecenie != poprzednieZlecenie){
+		//menedzerZnacznikowTrasy.wycentrujWszystko();
+		centerOrderMap();
+	}
+	poprzednieZlecenie = zlecenie;
+	
 	$("#wiadom_lista").click(wylaczZaznaczenie);
 
 	dodajAkcjeMapyTrasy();
+}
+
+//------------------------------------------------------------------------------
+function centerOrderMap(){
+	var bounds = new google.maps.LatLngBounds();
+	
+	for(w in dane_wiad){
+		var message = dane_wiad[w];
+		
+		var locationId = idOstatniejPozycjiWiad(message);
+		if (locationId == null){
+			continue;
+		}
+		
+		var location = obiektPozycji(locationId);
+		
+		if (location == null){
+			continue;
+		}
+		bounds.extend(location);
+	}
+	
+	for(a in dane_adr){
+		var address = dane_adr[a];
+				
+		var location = obiektLatLng(address);
+		if (location == null){			
+			continue;
+		}
+		bounds.extend(location);
+	}
+	
+	for(i in dane_poz){
+		var location = obiektLatLng(dane_poz[i]);
+		if (location == null){			
+			continue;
+		}
+		bounds.extend(location);
+	}
+	
+	mapaTrasy.fitBounds(bounds);
 }
 
 //------------------------------------------------------------------------------
@@ -58,8 +107,6 @@ function narysujTrase(zlecenie){
 	
 	narysujPrzebiegTrasy(adresy, zlecenie);
 	narysujPunktyTrasy(adresy, zlecenie);
-	
-	menedzerZnacznikowTrasy.wycentrujWszystko();
 }
 
 //------------------------------------------------------------------------------
@@ -130,7 +177,7 @@ function narysujPunktyTrasy(adresy, zlecenie){
 
 //------------------------------------------------------------------------------
 function nadawcaWiadomosci(wiadomosc){
-	return (wiadomosc.od_kier == "0" ? "spedytor" : "kierowca");
+	return (wiadomosc.do_kier == "1" ? "spedytor" : "kierowca");
 }
 
 //------------------------------------------------------------------------------

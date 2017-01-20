@@ -7,8 +7,12 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $zlecenie = sanitizeText($_GET['zlecenie']);
     $pozycje = dajPozycje($zlecenie);
 }
-echo '{"pozycje":' . $pozycje . "}";
 
+$data = '{"pozycje":' . $pozycje . "}";
+
+if ($_GET['previousDataHash'] !== md5($data)){
+	echo $data;
+}
 
 //------------------------------------------------------------------------------
 function dajPozycje($zlecenie) {
@@ -35,6 +39,9 @@ function dajPozycje($zlecenie) {
                             array($samochod_id, $start, $koniec)
                             );
 
+if (rand()%3 == 0){
+	$pozycje[] = $pozycje[0];
+}
         
         $pozycje = json_encode($pozycje);
 //        $pozycje = preg_replace( "/\"(\d+\.*\d*)\"/", '$1', $pozycje );

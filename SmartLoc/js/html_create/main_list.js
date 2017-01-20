@@ -1,8 +1,14 @@
+
+var mainListRefreshTimer = null
+
+//------------------------------------------------------------------------------
+function initMainList(){
+	refreshMainList();
+	mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+}
+
 //------------------------------------------------------------------------------
 function tworzListeSamoch() {
-
-    dajSamochody();
-
     // czas bieżący w minutach
     //==> POPRAWIĆ po testach
     //    var teraz = (new Date()).getTime();
@@ -233,4 +239,10 @@ function dajCzasTxt(czas, jednostka) {
         return czasGodz + ":" + czasMin;
 
     }
+}
+
+
+//------------------------------------------------------------------------------
+function refreshMainList(){
+    dajSamochody(); // dajSamochody po skończeniu pobierania wywoła tworzListeSamoch
 }

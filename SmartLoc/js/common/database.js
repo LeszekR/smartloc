@@ -26,6 +26,41 @@ function ajaxGet(funkcja, url, async, argumenty) {
 }
 
 //------------------------------------------------------------------------------
+// Na podstawie hash'a danych stwierdzi, czy zaszly zmiany i nie wywola funkcji jezeli hash bedzie rowny staremu hashowi
+
+var dataHashes = {};
+
+function ajaxGetNewOnly(funkcja, url, async, argumenty) {
+	(function(callback, url){
+		var newOnlyCallback = function(data){
+			if (data == null || data == ''){
+				return;
+			}
+			var newHash = md5(data);
+			if (oldHash == newHash){
+				return;
+			}
+			dataHashes[url] = newHash;
+			callback(data);
+		}
+		
+		var oldHash = dataHashes[url];
+		if (oldHash !== undefined){
+			if (typeof(argumenty) == 'undefined' || argumenty === null){
+				argumenty = '';
+			}
+
+			if (argumenty != ''){
+				argumenty += "&";
+			}
+			argumenty += "previousDataHash=" + oldHash;
+		}
+		
+		ajaxGet(newOnlyCallback, url, async, argumenty);
+	})(funkcja, url);
+}
+
+//------------------------------------------------------------------------------
 function ajaxPost(funkcja, url, async, argumenty) {
 	if (typeof(argumenty) == 'undefined' || argumenty === null){
 		argumenty = '';
@@ -71,17 +106,19 @@ function ustawSlownik(json) {
 
 //------------------------------------------------------------------------------
 function dajSamochody() {
-    ajaxGet(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
+    ajaxGetNewOnly(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
 //    dialog(json);
     dane_sam = JSON.parse(json).samochody;
+    
+    tworzListeSamoch();
 }
 
 //------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia) {
-    ajaxGet(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetNewOnly(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
@@ -90,7 +127,7 @@ function ustawWiadomosci(json) {
 
 //------------------------------------------------------------------------------
 function dajPozycjeAll(nrZlecenia) {
-    ajaxGet(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetNewOnly(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawPozycjeAll(json) {
     json = sprawdzBlad(json);
@@ -99,7 +136,7 @@ function ustawPozycjeAll(json) {
 
 //------------------------------------------------------------------------------
 function dajAdresy(nrZlecenia) {
-    ajaxGet(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetNewOnly(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {
     json = sprawdzBlad(json);

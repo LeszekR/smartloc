@@ -22,8 +22,10 @@ else {
 $dane = json_encode($dane);
 $dane = str_replace('null', '""', $dane);
 $dane = '{"samochody":' . $dane . '}';
-echo $dane;
 
+if ($_GET['previousDataHash'] !== md5($dane)){
+	echo $dane;
+}
 
 //------------------------------------------------------------------------------
 function dajZleceniaWybrane($grupa_id) {
