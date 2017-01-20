@@ -36,7 +36,6 @@
         
         <script type="text/javascript" src="/php/0001_google_api.php"></script>
 
-        <script src="../js/0000_aaa_test_php.js"></script>
         <script src="../js/tests/test_php.js"></script>
 
  

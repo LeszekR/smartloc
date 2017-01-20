@@ -10,7 +10,7 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 
 $data = '{"pozycje":' . $pozycje . "}";
 
-wyslij($dane);
+sendHttp($data);
 
 //------------------------------------------------------------------------------
 function dajPozycje($zlecenie) {
@@ -24,14 +24,24 @@ function dajPozycje($zlecenie) {
         $start = $okres['start'];
         $koniec = $okres['koniec'];
 
-        $pozycje = sqlSelect("smartloc.pozycja", "id,c AS t,x,y", "samochod_id = $1 AND c >= $2 AND c <= $3 "
-                . "ORDER BY t", array($samochod_id, $start, $koniec)
-        );
-
-        if (rand() % 3 == 0) {
-            $pozycje[] = $pozycje[0];
-        }
-
+//<<<<<<< HEAD
+//        $pozycje = sqlSelect("smartloc.pozycja", "id,c AS t,x,y", "samochod_id = $1 AND c >= $2 AND c <= $3 "
+//                . "ORDER BY t", array($samochod_id, $start, $koniec)
+//        );
+//
+//        if (rand() % 3 == 0) {
+//            $pozycje[] = $pozycje[0];
+//        }
+//
+//=======
+        $pozycje = sqlSelect('smartloc.pozycja', 
+                            'id,c AS t,x,y', 
+                            'samochod_id = $1 AND c >= $2 AND c <= $3 '
+                            . 'ORDER BY t',
+                            array($samochod_id, $start, $koniec)
+                            );
+        
+//>>>>>>> 8e17f06c037a6f82f686d7de9da672bb8235f702
         $pozycje = json_encode($pozycje);
 //        $pozycje = preg_replace( "/\"(\d+\.*\d*)\"/", '$1', $pozycje );
 //        $pozycje = tworzJSON($pozycje);

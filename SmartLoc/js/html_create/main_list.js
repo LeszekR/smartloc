@@ -10,7 +10,6 @@ function initMainList() {
 //    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
 }
 
-
 //------------------------------------------------------------------------------
 function refreshMainList() {
     dajSamochody();

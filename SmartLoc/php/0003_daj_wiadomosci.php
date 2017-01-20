@@ -10,7 +10,7 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 
 $data = '{"wiadomosci":' . $messages . "}";
 
-wyslij($dane);
+sendHttp($data);
 
 //------------------------------------------------------------------------------
 function dajWiadomosci($zlecenie) {

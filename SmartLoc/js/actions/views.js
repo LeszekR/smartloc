@@ -63,7 +63,7 @@ function pokazPrzebiegZlecenia(e) {
 	if (refreshOrderViewTimer != null){
 		clearInterval(refreshOrderViewTimer);
 	}
-    refreshOrderViewTimer = setInterval(refreshOrderView, dataRefreshInterval, orderId);
+    //refreshOrderViewTimer = setInterval(refreshOrderView, dataRefreshInterval, orderId);
 }
 
 //==============================================================================

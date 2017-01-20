@@ -10,20 +10,20 @@ $grupa_id = $_SESSION['grupa_id'];
 
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika
 if ($grupa_id === 1 || $grupa_id === 2) {
-    $dane = sqlSelect("public.sl_samochod_zlecenie");
+    $data = sqlSelect("public.sl_samochod_zlecenie");
 }
 else if ($grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
-    $dane = dajZleceniaWybrane($grupa_id);
+    $data = dajZleceniaWybrane($grupa_id);
 }
 else {
     exit(1);
 }
 
-$dane = json_encode($dane);
-$dane = str_replace('null', '""', $dane);
-$dane = '{"samochody":' . $dane . '}';
+$data = json_encode($data);
+$data = str_replace('null', '""', $data);
+$data = '{"samochody":' . $data . '}';
 
-wyslij($dane);
+sendHttp($data);
 
 //------------------------------------------------------------------------------
 function dajZleceniaWybrane($grupa_id) {
