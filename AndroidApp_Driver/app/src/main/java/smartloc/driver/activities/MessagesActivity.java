@@ -57,6 +57,8 @@ public class MessagesActivity extends AppCompatActivity {
 
     @Override
     protected void onPause() {
+        super.onPause();
+
         activeActivity = null;
     }
 

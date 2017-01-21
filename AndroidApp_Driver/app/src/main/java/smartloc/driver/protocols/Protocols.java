@@ -86,7 +86,7 @@ public class Protocols {
                 break;
 
             case TEXT_MESSAGE:
-                ReceivedMessageWorker.receivedTextMessage(Integer.valueOf(params.get(0)), Long.valueOf(params.get(2)), params.get(1), params.get(3));
+                ReceivedMessageWorker.receivedTextMessage(Integer.valueOf(params.get(0)), Long.valueOf(params.get(1)), params.get(2), params.get(3));
                 break;
         }
     }
