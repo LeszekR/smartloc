@@ -2,6 +2,7 @@ package smartloc.driver.messages;
 
 public class Message implements Comparable<Message> {
     //Data
+    private int ID = -1;
     private String message;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
@@ -9,6 +10,18 @@ public class Message implements Comparable<Message> {
     private boolean fromServer;
 
     //Getters
+    public int getIDAssignedByMe() {
+        if( isFromServer() )
+            return -1;
+
+        return ID;
+    }
+    public int getIDAssignedByServer() {
+        if( !isFromServer() )
+            return -1;
+
+        return ID;
+    }
     public String getMessage() {
         return message;
     }
@@ -26,6 +39,9 @@ public class Message implements Comparable<Message> {
     }
 
     //Setters
+    public void setID(int ID) {
+        this.ID = ID;
+    }
     public void setSentTimestampSeconds(long sentTimestampSeconds) {
         this.sentTimestampSeconds = sentTimestampSeconds;
     }

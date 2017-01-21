@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.Util;
 import smartloc.driver.tracking.Position;
 
 public class Protocols {
@@ -40,31 +39,32 @@ public class Protocols {
         Main.getInstance().getTalker().sendMessage(message);
     }
 
-    public void sendTextMessage(String text) {
+    public int sendTextMessage(String text) {
+        String longitude;
+        String latitude;
+
         Location location = Main.getInstance().getLocationTracker().getLocation();
-
-        if( location == null ) // TODO: remove
-        {
-            String message = MessageBuilder.buildSingle(MessageTypeToServer.TEXT_MESSAGE,
-                    String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()),
-                    String.valueOf(currentTimestamp()),
-                    "0",
-                    "0",
-                    text);
-
-            Main.getInstance().getTalker().sendMessage(message);
+        if( location != null ) {
+            longitude = String.valueOf(location.getLongitude());
+            latitude = String.valueOf(location.getLatitude());
         }
-        else
-        {
-            String message = MessageBuilder.buildSingle(MessageTypeToServer.TEXT_MESSAGE,
-                    String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()),
-                    String.valueOf(millisToSeconds(location.getTime())),
-                    String.valueOf(location.getLongitude()),
-                    String.valueOf(location.getLatitude()),
-                    text);
-
-            Main.getInstance().getTalker().sendMessage(message);
+        else {
+            longitude = "";
+            latitude = "";
         }
+
+        int ID = Main.getInstance().getPersistentData().takeNextMessageID();
+
+        String message = MessageBuilder.buildSingle(MessageTypeToServer.TEXT_MESSAGE,
+                String.valueOf(ID),
+                String.valueOf(currentTimestamp()),
+                longitude,
+                latitude,
+                text);
+
+        Main.getInstance().getTalker().sendMessage(message);
+
+        return ID;
     }
 
     public void receivedMessage(String message) {
@@ -76,7 +76,19 @@ public class Protocols {
     }
 
     private void receivedMessage(MessageTypeFromServer messageType, List<String> params) {
-        // TODO
+        switch( messageType ) {
+            case CONFIRMED_RECEPTION:
+                ReceivedMessageWorker.receivedConfirmedReception(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1)));
+                break;
+
+            case CONFIRMED_VIEW:
+                ReceivedMessageWorker.receivedConfirmedView(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1)));
+                break;
+
+            case TEXT_MESSAGE:
+                ReceivedMessageWorker.receivedTextMessage(Integer.valueOf(params.get(0)), Long.valueOf(params.get(2)), params.get(1), params.get(3));
+                break;
+        }
     }
 
     private long millisToSeconds(long millis) {

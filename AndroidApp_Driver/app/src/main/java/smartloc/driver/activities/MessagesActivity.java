@@ -23,8 +23,15 @@ import smartloc.driver.R;
 import smartloc.driver.messages.Message;
 
 public class MessagesActivity extends AppCompatActivity {
+    //Data
+    private static MessagesActivity activeActivity;
+
     //Constants
     private static final String LOG_TAG = "MessagesActivity";
+
+    public static MessagesActivity getActiveActivity() {
+        return activeActivity;
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +47,19 @@ public class MessagesActivity extends AppCompatActivity {
         Log.v(LOG_TAG, "MessagesActivity created.");
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        activeActivity = this;
+        rebuildMessagesView();
+    }
+
+    @Override
+    protected void onPause() {
+        activeActivity = null;
+    }
+
     public void buttonSendMessageOnClick(View view) {
         EditText editText = (EditText)findViewById(R.id.edit_text_new_message);
 
@@ -52,7 +72,7 @@ public class MessagesActivity extends AppCompatActivity {
         }
     }
 
-    private void rebuildMessagesView() {
+    public void rebuildMessagesView() {
         StringBuilder sb = new StringBuilder();
 
         List<Message> messages = new ArrayList<>(Main.getInstance().getPersistentData().getMessages());
@@ -114,11 +134,12 @@ public class MessagesActivity extends AppCompatActivity {
     }
 
     private void sendAndRegister(String message) {
-        Main.getInstance().getProtocols().sendTextMessage(message);
+        int ID = Main.getInstance().getProtocols().sendTextMessage(message);
 
         PersistentData data = Main.getInstance().getPersistentData();
 
         Message newMessage = new Message(message, false);
+        newMessage.setID(ID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
 
         Set<Message> messages = data.getMessages();
