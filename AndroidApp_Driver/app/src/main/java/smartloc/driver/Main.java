@@ -1,11 +1,12 @@
 package smartloc.driver;
 
 import android.app.Application;
-import android.content.SharedPreferences;
 import android.util.Log;
 
 import smartloc.driver.protocols.Protocols;
-import smartloc.driver.talk.*;
+import smartloc.driver.talk.Talker;
+import smartloc.driver.tracking.LocationTracker;
+import smartloc.driver.tracking.LocationTrackerImpl;
 
 public class Main extends Application {
     //Instance
