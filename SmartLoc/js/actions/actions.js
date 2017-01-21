@@ -143,7 +143,7 @@ function addButtonActionsCommon() {
         ["prz_dialog_ok", ukryjDialog],
     ];
     button_acts.forEach(function (p) {
-        console.log(p[0]);
+//        console.log(p[0]);
         document.getElementById(p[0]).addEventListener('click', p[1]);
     });
 

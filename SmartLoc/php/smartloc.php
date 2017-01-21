@@ -341,7 +341,7 @@
 
                     <?php if($gr<3){ ?> 
                     <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="zlecenia" value=" ">
-                    <input id="prz_zlec_przydziel" type="button" class="przycisk ukryty" data-tx="przydziel_zlecenia" value=" ">
+                    <input id="prz_zlec_przydziel" type="button" class="przycisk ukryj" data-tx="przydziel_zlecenia" value=" ">
                     <?php } ?>
 
                     <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value=" ">
