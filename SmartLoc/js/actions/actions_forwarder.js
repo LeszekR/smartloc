@@ -129,7 +129,10 @@ function dodajAkcjePrzyciskow() {
     ];
 
     akcje_przyciskow.forEach(function (p) {
-        document.getElementById(p[0]).addEventListener('click', p[1]);
+		var element = document.getElementById(p[0]);
+		if (element !== undefined){
+			element.addEventListener('click', p[1]);
+		}
     });
 
     dodajAkcjeZdjeciaDuzego();

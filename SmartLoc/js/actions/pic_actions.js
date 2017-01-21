@@ -2,6 +2,7 @@ var wiadZrodlowa;
 var xMyszStart, yMyszStart, xMyszNowy, yMyszNowy;
 var czytajRuchMyszy = false;
 var canvasRect;
+var zoomZdjecia;
 
 //==============================================================================
 function wstawZdjecie(canvasElem, zdjeciePlik, duze) {
@@ -83,23 +84,30 @@ function zmniejszZdjecie() {
 function skalujZdjecie(e) {
     var e = window.event || e;
     var skala = Math.max(-1, Math.min(1, (e.wheelDelta || -e.detail)));
+        
     if (skala > 0)
         powiekszZdjecie();
     else if (skala < 0)
         zmniejszZdjecie();
+        
+    var delta = krokZoomZdjecia * (skala > 0 ? 1 : -1);
+    var dx = e.layerX * delta;
+    var dy = e.layerY * delta;
+    przesunZdjecieXY(dx, dy);
+        
+    e.preventDefault();
+        
     return false;
 }
 
 //------------------------------------------------------------------------------
-function przesunZdjecie(x, y) {
-    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
-    canvasElem.style.left = -xZdjeciePrzesun + 'px';
-    canvasElem.style.top = -yZdjeciePrzesun + 'px';
+function przesunZdjecieXY(x, y) {
+	$("#zdjecie_tekst").scrollLeft($("#zdjecie_tekst").scrollLeft() + x);
+	$("#zdjecie_tekst").scrollTop($("#zdjecie_tekst").scrollTop	() + y);
 }
 
 //------------------------------------------------------------------------------
 function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
-
     if (ramka == undefined)
         ramka = canvasElem;
 
@@ -121,7 +129,6 @@ function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
 
     // rozmiar canvas
     if (skaluj) {
-
         cSzer = cSzer * zoomZdjecia;
         cWys = cWys * zoomZdjecia;
 
@@ -156,13 +163,12 @@ function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
 
 //------------------------------------------------------------------------------
 function przesunZdjecieStart(e) {
-    
-    
     xMyszStart = e.clientX;
     yMyszStart = e.clientY;
 
-    if (canvasRect == undefined)
+    if (canvasRect == undefined){
         canvasRect = dajElemPoId("wiadomosc_zdjecie_duze").getBoundingClientRect();
+	}
 
     czytajRuchMyszy = true;
 }
@@ -171,13 +177,14 @@ function przesunZdjecie(e) {
         xMyszNowy = e.clientX;
         yMyszNowy = e.clientY;
 
-        canvasRect.left += xMyszNowy - xMyszStart;
-        canvasRect.top += yMyszNowy - yMyszStart;
+        var dx = -(xMyszNowy - xMyszStart);
+        var dy = -(yMyszNowy - yMyszStart);        
+        przesunZdjecieXY(dx, dy);
 
         xMyszStart = xMyszNowy;
         yMyszStart = yMyszNowy;
     }
 }
-function przesunZdjecieStop () {
+function przesunZdjecieStop (e) {
     czytajRuchMyszy = false;
 }

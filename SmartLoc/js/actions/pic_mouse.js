@@ -42,7 +42,7 @@ function zdjecieMouseUp(e) {
         pozycjaMyszy(e);
         switch (przycisk) {
             case 1:
-                przesunZdjecieStop()
+                przesunZdjecieStop(e)
                 break;
             case 2:
                 break;
