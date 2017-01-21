@@ -1,6 +1,6 @@
 package smartloc.driver.messages;
 
-public class Message {
+public class Message implements Comparable<Message> {
     //Data
     private String message;
     private long sentTimestampSeconds = -1;
@@ -39,5 +39,19 @@ public class Message {
     public Message(String message, boolean fromServer) {
         this.message = message;
         this.fromServer = fromServer;
+    }
+
+    @Override
+    public int compareTo(Message other) {
+        return new Long(getTimeForComparison()).compareTo(other.getTimeForComparison());
+    }
+
+    private long getTimeForComparison() {
+        if( fromServer )
+            return sentTimestampSeconds;
+        else if( receivedTimestampSeconds >= 0 )
+            return receivedTimestampSeconds;
+        else
+            return sentTimestampSeconds;
     }
 }

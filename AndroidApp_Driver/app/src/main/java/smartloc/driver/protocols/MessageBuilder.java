@@ -59,9 +59,16 @@ class MessageBuilder {
                 if(any)
                     sb.append(MessageFormat.ENTRY_SEPARATOR);
 
-                sb.append(param);
+                sb.append(sanitize(param));
                 any = true;
             }
         }
+    }
+
+    private static String sanitize(String string) {
+        string = string.replace(MessageFormat.ENTRY_SEPARATOR, '.');
+        string = string.replace(MessageFormat.MESSAGE_SEPARATOR, '.');
+
+        return string;
     }
 }

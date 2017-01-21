@@ -12,7 +12,15 @@ import android.webkit.WebView;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Set;
+
+import smartloc.driver.Main;
+import smartloc.driver.PersistentData;
 import smartloc.driver.R;
+import smartloc.driver.messages.Message;
 
 public class MessagesActivity extends AppCompatActivity {
     //Constants
@@ -34,16 +42,25 @@ public class MessagesActivity extends AppCompatActivity {
 
     public void buttonSendMessageOnClick(View view) {
         EditText editText = (EditText)findViewById(R.id.edit_text_new_message);
-        editText.setText("");
 
-        rebuildMessagesView();
+        String text = editText.getText().toString();
+
+        if( !text.isEmpty() ) {
+            sendAndRegister(text);
+            editText.setText("");
+            rebuildMessagesView();
+        }
     }
 
     private void rebuildMessagesView() {
-        //String htmlAsString = "<div style=\"text-align: left; border-radius: 25px; border: 1px solid black;\">abc</div><div style=\"text-align: right;\">test4</div>";
         StringBuilder sb = new StringBuilder();
-        appendMessage(sb, "test1<br>tesdfsdfsdst2", true, null);
-        appendMessage(sb, "test2", false, null);
+
+        List<Message> messages = new ArrayList<>(Main.getInstance().getPersistentData().getMessages());
+        Collections.sort(messages);
+
+        for(Message message : messages) {
+            appendMessage(sb, message.getMessage(), message.isFromServer(), null);
+        }
 
         WebView webView = (WebView)findViewById(R.id.web_view_messages);
         webView.loadDataWithBaseURL(null, sb.toString(), "text/html", "utf-8", null);
@@ -94,5 +111,18 @@ public class MessagesActivity extends AppCompatActivity {
         sb.append("</div>");
 
         sb.append("<div style=\"clear: both;\"></div>");
+    }
+
+    private void sendAndRegister(String message) {
+        Main.getInstance().getProtocols().sendTextMessage(message);
+
+        PersistentData data = Main.getInstance().getPersistentData();
+
+        Message newMessage = new Message(message, false);
+        newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
+
+        Set<Message> messages = data.getMessages();
+        messages.add(newMessage);
+        data.setMessages(messages);
     }
 }

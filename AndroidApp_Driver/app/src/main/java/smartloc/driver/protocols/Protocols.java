@@ -1,5 +1,6 @@
 package smartloc.driver.protocols;
 
+import android.location.Location;
 import android.util.Pair;
 
 import java.util.ArrayList;
@@ -37,6 +38,33 @@ public class Protocols {
 
         String message = MessageBuilder.buildSingle(MessageTypeToServer.REPORT_POSITION, params);
         Main.getInstance().getTalker().sendMessage(message);
+    }
+
+    public void sendTextMessage(String text) {
+        Location location = Main.getInstance().getLocationTracker().getLocation();
+
+        if( location == null ) // TODO: remove
+        {
+            String message = MessageBuilder.buildSingle(MessageTypeToServer.TEXT_MESSAGE,
+                    String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()),
+                    String.valueOf(currentTimestamp()),
+                    "0",
+                    "0",
+                    text);
+
+            Main.getInstance().getTalker().sendMessage(message);
+        }
+        else
+        {
+            String message = MessageBuilder.buildSingle(MessageTypeToServer.TEXT_MESSAGE,
+                    String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()),
+                    String.valueOf(millisToSeconds(location.getTime())),
+                    String.valueOf(location.getLongitude()),
+                    String.valueOf(location.getLatitude()),
+                    text);
+
+            Main.getInstance().getTalker().sendMessage(message);
+        }
     }
 
     public void receivedMessage(String message) {
