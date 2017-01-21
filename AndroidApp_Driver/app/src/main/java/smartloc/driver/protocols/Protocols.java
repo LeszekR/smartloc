@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.Position;
 
 public class Protocols {
@@ -43,12 +44,11 @@ public class Protocols {
         String longitude;
         String latitude;
 
-        Location location = Main.getInstance().getLocationTracker().getLocation();
-        if( location != null ) {
+        Location location = LocationTrackerImpl.getInstance(Main.getInstance().getApplicationContext()).getPossiblyStaleLocation();
+        if (location != null) {
             longitude = String.valueOf(location.getLongitude());
             latitude = String.valueOf(location.getLatitude());
-        }
-        else {
+        } else {
             longitude = "";
             latitude = "";
         }
@@ -70,13 +70,13 @@ public class Protocols {
     public void receivedMessage(String message) {
         List<Pair<MessageTypeFromServer, List<String>>> unpacked = MessageUnpacker.unpack(message);
 
-        for(Pair<MessageTypeFromServer, List<String>> singleMessage : unpacked) {
+        for (Pair<MessageTypeFromServer, List<String>> singleMessage : unpacked) {
             receivedMessage(singleMessage.first, singleMessage.second);
         }
     }
 
     private void receivedMessage(MessageTypeFromServer messageType, List<String> params) {
-        switch( messageType ) {
+        switch (messageType) {
             case CONFIRMED_RECEPTION:
                 ReceivedMessageWorker.receivedConfirmedReception(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1))); // TODO: sequence
                 break;
