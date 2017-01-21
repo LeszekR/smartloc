@@ -1,6 +1,8 @@
 package smartloc.driver.activities;
 
+import android.content.Intent;
 import android.util.Log;
+import android.view.View;
 import android.widget.TextView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -21,11 +23,15 @@ public class CurrentOrderActivity extends AppCompatActivity {
         Order currentOrder = Main.getInstance().getVolatileData().findCurrentOrder();
 
         if(currentOrder != null) {
-            TextView textView = (TextView)findViewById(R.id.contents);
+            TextView textView = (TextView)findViewById(R.id.text_view_current_order);
 
-            currentOrder.AddToInterface(textView);
+            currentOrder.addToInterface(textView);
         }
 
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
+    }
+
+    public void buttonMessagesOnClick(View view) {
+        startActivity(new Intent(this, MessagesActivity.class));
     }
 }

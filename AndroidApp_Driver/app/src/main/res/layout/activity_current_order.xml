@@ -10,12 +10,35 @@
     android:paddingTop="@dimen/activity_vertical_margin"
     tools:context="smartloc.driver.activities.CurrentOrderActivity">
 
-    <TextView
+    <LinearLayout
+        android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/contents"
-        android:layout_alignParentBottom="true"
-        android:layout_alignParentLeft="true"
-        android:layout_alignParentStart="true"
-        android:textSize="24sp" />
+        android:layout_margin="0dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/text_view_current_order"
+            android:layout_weight="1"
+            android:scrollbars="vertical"
+            android:textSize="24sp" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_weight="0.04"
+            android:layout_height="60dp">
+
+            <Button
+                android:text="@string/button_messages"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/button_messages"
+                android:layout_weight="1"
+                android:onClick="buttonMessagesOnClick" />
+        </LinearLayout>
+
+    </LinearLayout>
+
 </RelativeLayout>

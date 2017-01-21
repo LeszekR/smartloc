@@ -20,7 +20,7 @@ public class Order {
     private String cargo;
     private String loadingRefNo;
 
-    public static Order Example_Current() {
+    public static Order example_Current() {
         Random random = new Random();
 
         Order order = new Order();
@@ -38,8 +38,8 @@ public class Order {
         return order;
     }
 
-    public static Order Example_ForLater() {
-        Order order = Example_Current();
+    public static Order example_ForLater() {
+        Order order = example_Current();
         order.status = Status.FOR_LATER;
         return order;
     }
@@ -64,13 +64,13 @@ public class Order {
         return loadingRefNo;
     }
 
-    public void AddToInterface(TextView textView) {
+    public void addToInterface(TextView textView) {
         textView.append(Util.translate(R.string.order) + ' ' + id);
         textView.append('\n' + status.translated());
         textView.append("\n_____________");
 
         for (Entry entry : entries) {
-            entry.AddToInterface(textView);
+            entry.addToInterface(textView);
         }
     }
 }
