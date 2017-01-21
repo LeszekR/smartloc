@@ -473,6 +473,10 @@ function showLeftPanel(){
 			google.maps.event.trigger(mapaTrasy, "resize");
 		}
 	});
+	$("#prawa_przyciski").animate({
+		width: '50%'
+	}, 400);
+	
 	
 	$("#lewa").animate({
 		width: '50%'
@@ -502,6 +506,7 @@ function hideLeftPanel(){
 		width: '0%'
 	}, 400);
 	
+	
 	$("#prawa").animate({
 		width: '100%'
 	}, 400, function(){
@@ -510,6 +515,10 @@ function hideLeftPanel(){
 			google.maps.event.trigger(mapaTrasy, "resize");
 		}
 	});
+	
+	$("#prawa_przyciski").animate({
+		width: '100%'
+	}, 400);
 	
 	ukryjElement("prz_hideLeftPanel");
 	pokazElement("prz_showLeftPanel");
