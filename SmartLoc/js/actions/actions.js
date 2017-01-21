@@ -7,10 +7,15 @@ var nZaznaczonych = 0;
 
 //==============================================================================
 function smartloc_init() {
-//    ustawWymiary();
     dajSlownik();
     initMainList();
-    dodajAkcje("init");
+
+    addActionsCommon('init');
+    addButtonActionsCommon();
+    
+    addActions('init');
+    addButtonActions();
+    
     obslugaPolFormularzy();
 }
 
@@ -33,65 +38,69 @@ function smartloc_init() {
 //    new PoleLogowania('log_haslo', 'blad_hasla');
 //}
 
-////==============================================================================
-//function dodajAkcje(typ) {
-//    switch (typ) {
-//        case "init":
-//        {
-//            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-//            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-//            dodajAkcjePrzyciskow();
-//            break;
-//        }
-//        case "listaSamochodow":
-//        {
-//            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-//            break;
-//        }
+//==============================================================================
+function addActionsCommon(type) {
+    switch (type) {
+        case "init":
+        {
+            Array.from(document.getElementById("samoch_nag_body").children).forEach(addActionsHeaders);
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
+            $('#samoch_lista_body input:checkbox').each(addActionsChkbTruckList);
+            addButtonActionsCommon();
+            break;
+        }
+        case "listaSamochodow":
+        {
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
+            break;
+        }
 //        case "listaWiadomosci":
 //        {
 //            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
 //            break;
 //        }
-//    }
-//}
-//
-////------------------------------------------------------------------------------
-//function dodajAkcjePrzyciskow() {
-//    var akcje_przyciskow = [
-//
-//        // górny pasek - przyciski
-//        ["prz_pl", jezykPl],
-//        ["prz_en", jezykEn],
-//        ["prz_fr", jezykFr],
-//        ["prz_ustawienia", pokazMenu],
-//
-//        // menu
-//        ["prz_zmien_haslo", ],
+    }
+}
+
+//------------------------------------------------------------------------------
+function addButtonActionsCommon() {
+    var button_acts = [
+
+        // górny pasek - przyciski
+        ["prz_showLeftPanel", showLeftPanel],
+        ["prz_hideLeftPanel", hideLeftPanel],
+        ["prz_pl", jezykPl],
+        ["prz_en", jezykEn],
+        ["prz_fr", jezykFr],
+        ["prz_ustawienia", pokazMenu],
+
+        // menu
+        ["prz_zmien_haslo", ],
 //        ["prz_ust_kontr_aut", ],
 //        ["prz_alarmy", ],
 //        ["prz_dodaj_uzytk", pokazDodajUzytkownika],
-//        ["prz_kolory", pokazKolory],
+        ["prz_kolory", pokazKolory],
 //
-//        // ekran samochody
-//        ["prz_sam_zaznacz", zaznaczChkb],
+        // ekran samochody
+        ["prz_sam_zaznacz", zaznaczChkb],
 //        ["prz_sam_pozycja", ],
 //        ["prz_sam_wiadomosc", pokazWiadomosc],
 //        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-//        ["prz_sam_odswiez", tworzListeSamoch],
-//
+        ["prz_sam_odswiez", tworzListeSamoch],
+
 //        // ekran trasa
-//        ["prz_wiad_akcje", ],
-//        ["prz_wiad_mapa", ],
-//        ["prz_wiad_samochody", ],
+//        ["prz_wiad_samochody", pokazSamochody],
+//        ["prz_wiad_mapa", schowajZdjecie],
+//        ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
 //
-//        // okno kolory
-//        ["prz_szary", kolorSzary],
-//        ["prz_zielony", kolorZielony],
-//        ["prz_rozowy", kolorRozowy],
-//        ["prz_kolory_ok", zapiszKolory],
-//        ["prz_kolory_anuluj", anulujKolory],
-//
+        // okno kolory
+        ["prz_szary", kolorSzary],
+        ["prz_zielony", kolorZielony],
+        ["prz_rozowy", kolorRozowy],
+        ["prz_blekitny", kolorBlekitny],
+        ["prz_kolory_ok", zapiszKolory],
+        ["prz_kolory_anuluj", anulujKolory],
+
 //        // okno akcje samochodu
 //        ["prz_zadzwon_kierowca", ],
 //        ["prz_zadzwon_przewoznik", ],
@@ -113,36 +122,31 @@ function smartloc_init() {
 //        ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
 //        ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
 //
-//        // dialog
-//        ["prz_dialog_ok", ukryjDialog],
-//
-//        ["prz_wiad_samochody", pokazSamochody],
-//        ["prz_wiad_mapa", schowajZdjecie],
-//
-//        ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
-//
-//        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-//        ["prz_text_combo_1", zamienTekstCombo],
-//        ["prz_text_combo_2", zamienTekstCombo],
-//        ["prz_text_combo_3", zamienTekstCombo],
-//        ["prz_filtr_sam_ok", filtruj],
-//        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
-//        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
-//        ["prz_niepuste", ukryjPusteSamoch],
-//        ["prz_puste", ukryjPelneSamoch],
-//
+        // filtr samochodów
+        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
+        ["prz_text_combo_1", zamienTekstCombo],
+        ["prz_text_combo_2", zamienTekstCombo],
+        ["prz_text_combo_3", zamienTekstCombo],
+        ["prz_filtr_sam_ok", filtruj],
+        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
+        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
+        ["prz_niepuste", ukryjPusteSamoch],
+        ["prz_puste", ukryjPelneSamoch],
+
+        // zdjęcie do wiadomości
 //        ["prz_poprzednie", zdjeciePoprzednie],
 //        ["prz_nastepne", zdjecieNastepne],
 //        ["prz_powieksz", powiekszZdjecie],
 //        ["prz_zmniejsz", zmniejszZdjecie],
-////        ["prz_sam_pozycja", atrStat],
-////        ["prz_wiad_akcje", atrStat],
 //
-//    ];
-//    akcje_przyciskow.forEach(function (p) {
-//        document.getElementById(p[0]).addEventListener('click', p[1]);
-//    });
-//
+        // dialog
+        ["prz_dialog_ok", ukryjDialog],
+    ];
+    button_acts.forEach(function (p) {
+        console.log(p[0]);
+        document.getElementById(p[0]).addEventListener('click', p[1]);
+    });
+
 //    dodajAkcjeZdjeciaDuzego();
 //
 //    // czyszczenie tekstu wiadomości z niedozwolonych znaków
@@ -161,7 +165,7 @@ function smartloc_init() {
 //            pokazWiadAdresyN();
 //        });
 //    });
-//}
+}
 
 ////------------------------------------------------------------------------------
 //function dodajAkcjeZdjeciaDuzego() {
@@ -174,18 +178,18 @@ function smartloc_init() {
 //}
 //
 //------------------------------------------------------------------------------
-function dodajAkcjeNagSamochodow(nag) {
-    nag.addEventListener('click', sortuj);
-    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
+function addActionsHeaders(head) {
+    head.addEventListener('click', sortuj);
+    head.addEventListener('contextmenu', pokazFiltrSamochodow);
 }
 
-////------------------------------------------------------------------------------
-//function dodajAkcjeListySamochodow(wrsz) {
-//    wrsz.addEventListener('click', wybierzWiersz);
+//------------------------------------------------------------------------------
+function addActionsTruckListCommon(row) {
+    row.addEventListener('click', wybierzWiersz);
 //    wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
 //    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
-//}
-//
+}
+
 ////------------------------------------------------------------------------------
 //function dodajAkcjeListyWiadomosci(foto) {
 //    foto.addEventListener('dblclick', klikZdjecieWiad);
@@ -201,7 +205,7 @@ function dodajAkcjeNagSamochodow(nag) {
 //}
 
 //------------------------------------------------------------------------------
-function dodajAkcjeCheckboxListySam (ch) {
+function addActionsChkbTruckList (ch) {
 //    $(ch).change(function () {
 //        var o = $(this).closest(tr)[0]; //.attr('dane_samochodu')['wybierz'] = $(this).checked();
 //    });
@@ -319,7 +323,7 @@ function dajTekstDaty(data) {
 }
 
 //==============================================================================
-function nowyWezel(typ) {
+function newNode(typ) {
     var w = document.createElement(typ);
 
     for (var i = 1; i < arguments.length; i++)
@@ -345,6 +349,10 @@ function kolorZielony() {
 }
 function kolorRozowy() {
     nowyKolorGUI = 2;
+    dajKolory(nowyKolorGUI);
+}
+function kolorBlekitny() {
+    nowyKolorGUI = 3;
     dajKolory(nowyKolorGUI);
 }
 

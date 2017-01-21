@@ -10,6 +10,7 @@ var yZdjeciePrzesun = 0;
 // dane
 //var dane_sam = JSON.parse(dane_sam_JSON).samochody_z_bazy;
 var dane_sam = [];
+var dane_zlec = [];
 var dane_wiad = [];
 var dane_poz = [];
 var dane_adr = [];

@@ -564,3 +564,27 @@ DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzglę
 2017-Jan-Fri 02:48:38Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
 2017-Jan-Fri 02:49:34Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
 2017-Jan-Fri 02:56:38Postgres:<br>BŁĄD:  przygotowane wyrażenie "msgRecivReadPosition" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET o_poz WHERE id=$2;<br><br> - 0
+2017-Jan-Sat 05:36:59Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1517, 6, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Sat 05:37:32Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1519, 6, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Sat 05:40:01Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1521, 6, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
+2017-Jan-Sat 09:05:09Postgres:<br>BŁĄD:  operator nie jest unikalny: date + unknown
+LINE 4:                 (zal_kli_start_data + ' ' + zal_kli_start_go...
+                                            ^
+HINT:  Nie można wybrać najlepiej pasującego operatora. Być może należy dodać jawne rzutowanie typów.<br><br>Zapytanie SQL:<br>SELECT 
+                klient, 
+                kli_zlec_nr,
+                (zal_kli_start_data + ' ' + zal_kli_start_godz) AS zal_kli_termin,
+                zal_kod_poczt,
+                (zal_miasto + ' (' + zal_liczba_miejsc + ')') AS zal_miasto_liczba,
+                (rozl_kli_start_data + ' ' + rozl_kli_start_godz) AS rozl_kli_termin,
+                rozl_kod_poczt,
+                (rozl_miasto + ' (' + rozl_liczba_miejsc + ')') AS rozl_miasto_liczba,
+                (kli_cena + ' ' + kli_wal) AS kli_cena_wal,
+                nr_zlec_naszego,
+                status,
+                sped_kli,
+                sped_auto
+            FROM public.sl_zlecenie;<br><br> - 0

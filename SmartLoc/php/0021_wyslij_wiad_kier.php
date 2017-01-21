@@ -82,7 +82,7 @@ function sendMsgToDriver($telefon, $samochod_id,
     
     // ==> OBSŁUŻYC  brak telefonu w bazie
     
-    $msgReady = prepareMsg($id, $msgId, $author, $sendTime, $text);
+    $msgReady = prepareMsg($msgId, $author, $sendTime, $text);
 
     sendToPhone($telefon, $msgReady, true);
 }
@@ -107,7 +107,7 @@ function prepareMessages($messagesArr) {
 //}
 
 //------------------------------------------------------------------------------
-function prepareMsg ($id, $author = null, $sendTime = null, $text = null) {
+function prepareMsg ($id, $sendTime = null, $author = null, $text = null) {
 
     if ($text === null) {
         $sql = "SELECT c AS czas_nad, nadawca, tresc 

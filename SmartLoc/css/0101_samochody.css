@@ -5,17 +5,17 @@
 
 /*----------------------------------------------------------------------------*/
 #samochody, 
-#naglowki,
-#samoch_nag {
+.naglowki,
+.nag {
     overflow: hidden;
 }
-#lista,
-#samoch_lista,
-#samoch_lista_body {
+.lista,
+.lista_tab,
+.lista_body {
     overflow-y: scroll;
 }
 /*-------------------------------*/
-#samoch_nag_body td {
+.nag_body td {
     display: table-cell;
     overflow: hidden;
 
@@ -24,16 +24,16 @@
     font-weight: bold;
     text-align: center;
 }
-#samoch_nag_body td > div {
+.nag_body td > div {
     display: table-cell;
     height: 100%;
 }
 /*-------------------------------*/
-#samoch_lista_body {
+.lista_body {
     overflow-x: hidden;
     overflow-y: scroll;
 }
-#samoch_lista_body td {
+.lista_body td {
     font-size: 0.7rem;
     font-family: "Arial Narrow", serif;
 }
@@ -51,7 +51,7 @@
 [id*="nr_zlec_naszego"], 
 #ost_odpyt, 
 #wybierz, 
-#samoch_lista_body [id*="sam_"], 
+.lista_body [id*="sam_"], 
 [id*="czas_dojazdu"], 
 [id*="spedytorzy"] {
     text-align: center;

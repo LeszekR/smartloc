@@ -114,6 +114,15 @@ function ustawSamochody(json) {
 }
 
 //------------------------------------------------------------------------------
+function getOrders() {
+    ajaxGetNewOnly(readOrders, '/php/0003_daj_zlecenia.php', false);
+}
+function readOrders(json) {
+    json = sprawdzBlad(json);
+    dane_zlec = JSON.parse(json).zlecenia;
+}
+
+//------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia) {
     ajaxGetNewOnly(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }

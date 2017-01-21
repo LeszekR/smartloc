@@ -96,9 +96,9 @@ function receiveMsgFromPhone($phone) {
                 addRecivConfirm($m, $recivConfirm, $type);
 
                 $n = count($m);
-                $k = 0;
+                $k = 1;
                 while ($k < $n) {
-                    recordPosition($samochod_id, $m[1 + $k], $m[2 + $k], $m[3 + $k]);
+                    recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
                     $k += 3;
                 }
                 break;
