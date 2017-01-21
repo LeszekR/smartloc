@@ -6,6 +6,8 @@ en::En
 fr::Fr
 A::A
 a::a
+zwin::fold
+rozwin::unfold
 zmien_haslo::change password
 ustawienia_kontroli_aut::regular monitoring settings
 alarmy::alarms
@@ -15,8 +17,6 @@ szary::gray
 zielony::green
 rozowy::pink
 blekitny::blue
-zwin::fold
-rozwin::unfold
 czas_od_odpyt::loc.
 nr_zlec_naszego::our~order No
 klient::customer
@@ -79,33 +79,28 @@ ostatnia_pozycja::last location
 zlecenie::order
 zaladunek::loading
 rozladunek::unloading
-nastepne::next
-poprzednie::previous
 akcje::actions
 mapa::map
 samochody::trucks
+nastepne::next
+poprzednie::previous
 autor::author
 nadana::sent
 odebrana::received
 przeczytana::read
-wyjdz::back
 zdjecie::picture
-geofencing_wstaw::Set geofencing point here. The system will notify you when the truck passes it.
+geofencing_wstaw::Geofencing point here. The system will notify you when the truck passes it.
 geofencing_promien::Set the distance from the point at which the system will react
 geofencing_kontakt_1::When this point is passed text
 geofencing_kontakt_2::Text also
 zapisz::save
 usun::delete
 Sprawdz_pozycje::Locate
-sms_odpytaj::locate with textmessage if there is no answer
-sms_koszty_ostrzezenie::Text generates costs. Option for emergency only!
+potwierdz_odpytanie_cz1_jeden::Since the last locating request of vehicle:
+potwierdz_odpytanie_cz1_wiele::Since the last locating request of vehicles:
+_::
+_<[]>_::
 Wiadomosc_do_kierowcy::Message for the driver
-czas_odb::received on
-liczba_wyslan::number of sendings
-ostatnio_wyslano::last sent on
-zestaw::truck and trailor
-nasze_zlecenie::our order No
-nr_zlecenia_klienta::customer order No
 wiad_do_n_aut::You are sending the message to
 samochodow.::trucks.
 czy_zal_skonczony::Is loading finished?
@@ -119,12 +114,13 @@ wyslij::send
 nie_wybrano_aut::You have not chosen any trucks to receve the message.
 brak_tekstu_wiadomosci::The message is empty nothing to send.
 zlecenia::orders
-termin_zaladunku::loading date
-zaladunek_kod::load. postal code
-miasto_zaladunku::loading city
-termin_rozladunku::unloading date
-rozladunek_kod::unload. postal code
-miasto_rozladunku::unloading city
+nr_zlec._klienta::customer ord. No
+zalad_termin::loading date
+zalad_kod::load. code
+zalad_miasto::loading city
+rozlad_termin::unload. date
+rozlad_kod::unload. code
+rozlad_miasto::unloading city
 cena::price
 przewoźnik::
 s::
@@ -138,6 +134,7 @@ naczepa::trailor
 od::from
 do::to
 akcje_samochodu::Truck actions
+zestaw::truck and trailor
 zadzwon_kierowca::call the driver
 zadzwon_przewoznik::call the carrier
 monitoruj_start::start monitoring
@@ -156,8 +153,6 @@ brak_cyfr::Add min. 1 digit.
 brak_liter::Add min. 1 letter.
 malo_znakow::The password must be min. 6 characters long.
 blad_hasla::Incorrect password.
-email::email
-blad_email::Incorrect e-mail address.
 zapomnialem_haslo::I forgot my password
 zaloguj::log in
 blad_logowania::Incorrect login or password.
@@ -170,13 +165,13 @@ grupa::group
 imie::first name
 nazwisko::surename
 mail::e-mail
+blad_email::Incorrect e-mail address.
 nowy_login::new login
 uzytkownik_istnieje::Such user has already been added.
 nowe_haslo::new password
 haslo_slabe::Password too short. Min.: 6 characters.
 hasla_niezgodne::Repeated password is different.
 puste_pola::Fill all obligatory fields.
-błąd_email::
 zapis_uzytk_ok::New user has been added: 
 zapis_uzytk_blad::Failed adding of new user: 
 kontrola_aut::Cyclical locating of all

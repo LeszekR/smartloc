@@ -417,6 +417,9 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
 	
 	if (centruj){
 		this.mapa.fitBounds(graniceMapy);
+		if (this.mapa.getZoom() > 15){
+			this.mapa.setZoom(15);
+		}
 	}
 }
 

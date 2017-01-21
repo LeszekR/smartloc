@@ -71,7 +71,10 @@
         <script src="../js/html_create/main_list.js"></script>
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <?php if ($gr < 3 || $gr == 5) { ?>
+        <?php if ($gr < 3) { ?>
+            <script src="../js/html_create/order_list.js"></script>
+
+        <?php } if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
             <script src="../js/actions/actions_forwarder.js"></script>
             <script src="../js/html_create/main_list_forwarder.js"></script>
@@ -116,10 +119,10 @@
             <div id="lewa" class="lewa_glowna">
 
                 <!--=========================================================-->
-                <div id="samochody">
-                    <div id="naglowki">
-                        <table id="samoch_nag">
-                        <tbody id="samoch_nag_body">
+                <div id="samochody" class="ukry">
+                    <div id="samoch_naglowki" class="naglowki">
+                        <table id="samoch_nag" class="nag">
+                        <tbody id="samoch_nag_body" class="nag_body">
                         <tr>
                             <td id="nag_wybierz" class="td_wybierz"></td>
                             <td id="nag_ost_odpyt" class="td_ost_odpyt" data-tx="czas_od_odpyt"></td>
@@ -160,11 +163,46 @@
                         </tbody>
                         </table>
                     </div>
-                    <div id="lista">
-                        <table id="samoch_lista">
+                    <div id="samoch_lista" class="lista">
+                        <table id="samoch_lista_tab" class="lista_tab">
                         </table>
                     </div>
                 </div>
+
+                <?php if($gr<3){ ?>
+                <!--=========================================================-->
+                <div id="zlecenia" class="ukryj">
+                    <div id="zlec_naglowki" class="naglowki">
+                        <table id="zlec_nag" class="nag">
+                        <tbody id="zlec_nag_body" class="nag_body">
+                        <tr>
+                            <td id="zlec_klient" class="zlec_klient" data-tx="klient"></td>
+                            <td id="zlec_nr_klienta" class="zlec_nr_klienta" data-tx="nr_zlec._klienta"></td>
+                            
+                            <td id="zlec_term_zalad" class="zlec_term_zalad" data-tx="zalad_termin"></td>
+                            <td id="zlec_zalad_kod" class="zlec_zalad_kod" data-tx="zalad_kod"></td>
+                            <td id="zlec_miasto_zalad" class="zlec_miasto_zalad" data-tx="zalad_miasto"></td>
+                            
+                            <td id="zlec_termin_rozlad" class="zlec_termin_rozlad" data-tx="rozlad_termin"></td>
+                            <td id="zlec_rozlad_kod" class="zlec_rozlad_kod" data-tx="rozlad_kod"></td>
+                            <td id="zlec_miasto_rozlad" class="zlec_miasto_rozlad" data-tx="rozlad_miasto"></td>
+                            
+                            <td id="zlec_cena" class="zlec_cena" data-tx="cena"></td>
+                            <td id="zlec_przewoz" class="zlec_przewoz" data-tx="przewoźnik"></td>
+                            
+                            <td id="zlec_status" class="zlec_status" data-tx="s"></td>
+                            <td id="zlec_spd" class="zlec_spd" data-tx="spd."></td>
+                            <td id="nag_ostatni" class="td_ostatni"></td>
+                        </tr>
+                        </tbody>
+                        </table>
+                    </div>
+                    <div id="zlec_lista" class="lista">
+                        <table id="zlec_lista_tab" class="lista_tab">
+                        </table>
+                    </div>
+                </div>
+                <?php } ?>
 
                 <?php if($gr!=3){ ?>
                 <!--=========================================================-->
@@ -302,7 +340,8 @@
                     <?php } ?>
 
                     <?php if($gr<3){ ?> 
-                    <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia" value=" ">
+                    <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="zlecenia" value=" ">
+                    <input id="prz_zlec_przydziel" type="button" class="przycisk ukryty" data-tx="przydziel_zlecenia" value=" ">
                     <?php } ?>
 
                     <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value=" ">

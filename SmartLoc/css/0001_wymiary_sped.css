@@ -1,6 +1,8 @@
 .lewa_glowna {width: 50%}
 .prawa_glowna {width: 50%}
 
+
+/* trucks list */
 [class*="td_wybierz"] {width: 2.04%; min-width: 2.04%; max-width: 2.04%;}
 [class*="td_ost_odpyt"] {width: 4.9%; min-width: 4.9%; max-width: 4.9%;}
 [class*="nr_zlec_naszego"] {width: 9.9%; min-width: 9.9%; max-width: 9.9%;}
@@ -16,3 +18,18 @@
 [class*="td_tel_aktywny"] {width: 3.06%; min-width: 3.06%; max-width: 3.06%;}
 
 #nag_ostatni {width: 20px;}
+
+
+/* orders list */
+[class*="zlec_klient"] {width: 12%; min-width: 12%; max-width: 12%;}
+[class*="zlec_nr_klienta"] {width: 7%; min-width: 7%; max-width: 7%;}
+[class*="zlec_term_zalad"] {width: 8%; min-width: 8%; max-width: 8%;}
+[class*="zlec_zalad_kod"] {width: 6%; min-width: 6%; max-width: 6%;}
+[class*="zlec_miasto_zalad"] {width: 15%; min-width: 15%; max-width: 15%;}
+[class*="zlec_termin_rozlad"] {width: 8%; min-width: 8%; max-width: 8%;}
+[class*="zlec_rozlad_kod"] {width: 6%; min-width: 6%; max-width: 6%;}
+[class*="zlec_miasto_rozlad"] {width: 15%; min-width: 15%; max-width: 15%;}
+[class*="zlec_cena"] {width: 6%; min-width: 6%; max-width: 6%;}
+[class*="zlec_przewoz"] {width: 12%; min-width: 12%; max-width: 12%;}
+[class*="zlec_s"] {width: 2%; min-width: 2%; max-width: 2%;}
+[class*="zlec_spd"] {width: 3%; min-width: 3%; max-width: 3%;}

@@ -88,7 +88,7 @@
 
                 <!--=========================================================-->
                 <div id="samochody">
-                    <div id="naglowki">
+                    <div id="samoch_naglowki">
                         <table id="samoch_nag">
                             <tbody id="samoch_nag_body">
                                 <tr>
@@ -110,8 +110,8 @@
                             </tbody>
                         </table>
                     </div>
-                    <div id="lista">
-                        <table id="samoch_lista">
+                    <div id="samoch_lista">
+                        <table id="samoch_lista_tab">
                             <!--<tbody id="samoch_lista_body"></tbody>-->
                         </table>
                     </div>
@@ -188,7 +188,7 @@
                 <div id="lewa_przyciski" class="pokaz">
                     <input id="prz_sam_pozycja" type="button" class="przycisk" data-tx="sprawdz_pozycje" value=" ">
                     <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom" value=" ">
-                    <input id="prz_sam_przydz_zlec" type="button" class="przycisk" data-tx="przydziel_zlecenia" value=" ">
+                    <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="przydziel_zlecenia" value=" ">
                     <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value=" ">
 
                     <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje" value=" ">

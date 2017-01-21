@@ -6,6 +6,8 @@ en::En
 fr::Fr
 A::A
 a::a
+zwin::zwiń
+rozwin::rozwiń
 zmien_haslo::zmień hasło
 ustawienia_kontroli_aut::ustawienia kontroli aut
 alarmy::alarmy
@@ -15,8 +17,6 @@ szary::szary
 zielony::zielony
 rozowy::różowy
 blekitny::błękitny
-zwin::zwiń
-rozwin::rozwiń
 czas_od_odpyt::odp.
 nr_zlec_naszego::nr zlecenia~naszego
 klient::klient
@@ -79,33 +79,28 @@ ostatnia_pozycja::ostatnia pozycja
 zlecenie::zlecenie
 zaladunek::załadunek
 rozladunek::rozładunek
-nastepne::następne
-poprzednie::poprzednie
 akcje::akcje
 mapa::mapa
 samochody::samochody
+nastepne::następne
+poprzednie::poprzednie
 autor::autor
 nadana::nadana
 odebrana::odebrana
 przeczytana::przeczytana
-wyjdz::wyjdź
 zdjecie::zdjęcie
-geofencing_wstaw::Wstaw tutaj punkt kontrolny na trasie. System poinformuje cię o jego przekroczeniu przez samochód.
+geofencing_wstaw::Punkt kontrolny na trasie. System poinformuje cię o jego przekroczeniu przez samochód.
 geofencing_promien::Podaj odległość od tego punktu, w której system zareaguje
 geofencing_kontakt_1::Po przejechaniu tego punktu wyślij sms do
 geofencing_kontakt_2::Wyślij sms także do
 zapisz::zapisz
 usun::usuń
 Sprawdz_pozycje::Sprawdź pozycję
-sms_odpytaj::odpytaj również przez sms jeśli nie będzie odpowiedzi
-sms_koszty_ostrzezenie::SMS generuje koszty - opcja na wyjątkowe sytuacje!
+potwierdz_odpytanie_cz1_jeden::Od ostatniego sprawdzenia pozycji samochodu:
+potwierdz_odpytanie_cz1_wiele::Od ostatniego sprawdzenia pozycji samochodów:
+_:: 
+_<[]>_:: <[]> 
 Wiadomosc_do_kierowcy::Wiadomość do kierowcy
-czas_odb::czas odebrania
-liczba_wyslan::liczba wysłań
-ostatnio_wyslano::ostatnio wysłano
-zestaw::zestaw
-nasze_zlecenie::nasze zlecenie
-nr_zlecenia_klienta::nr zlecenia klienta
 wiad_do_n_aut::Wysyłasz wiadomość do
 samochodow.::samochodow.
 czy_zal_skonczony::Czy załadunek zakończony?
@@ -119,12 +114,13 @@ wyslij::wyślij
 nie_wybrano_aut::Nie wybrano żadnych samochodów jako odbiorców wiadomości.
 brak_tekstu_wiadomosci::Wiadomość jest pusta nie ma czego wysłać.
 zlecenia::zlecenia
-termin_zaladunku::termin załadunku
-zaladunek_kod::załadunek kod
-miasto_zaladunku::miasto załadunku
-termin_rozladunku::termin rozładunku
-rozladunek_kod::rozładunek kod
-miasto_rozladunku::miasto rozładunku
+nr_zlec._klienta::nr zlec. klienta
+zalad_termin::załad. termin
+zalad_kod::załad. kod
+zalad_miasto::załadunek~miasto
+rozlad_termin::rozład. termin
+rozlad_kod::rozład. kod
+rozlad_miasto::rozładunek~miasto 
 cena::cena
 przewoźnik::przewoźnik
 s::s
@@ -138,6 +134,7 @@ naczepa::naczepa
 od::od
 do::do
 akcje_samochodu::Akcje samochodu
+zestaw::zestaw
 zadzwon_kierowca::zadzwoń do kierowcy
 zadzwon_przewoznik::zadzwoń do przewoźnika
 monitoruj_start::rozpocznij monitorowanie samochodu
@@ -156,8 +153,6 @@ brak_cyfr::Dodaj min. 1 cyfrę.
 brak_liter::Dodaj min. 1 literę.
 malo_znakow::Haslo musi mieć min. 6 znaków.
 blad_hasla::Nieprawidłowe hasło.
-email::email
-blad_email::Nieprawidłowy adres mailowy.
 zapomnialem_haslo::zapomniałem hasło
 zaloguj::zaloguj
 blad_logowania::Nieprawidłowy login lub hasło.
@@ -170,13 +165,13 @@ grupa::grupa
 imie::imię
 nazwisko::nazwisko
 mail::e-mail
+blad_email::Nieprawidłowy adres mailowy.
 nowy_login::nowy login
 uzytkownik_istnieje::Taki użytkownik już jest.
 nowe_haslo::nowe hasło
 haslo_slabe::Hasło jest za krótkie. Minimum: 6 znaków.
 hasla_niezgodne::Powtórzone hasło jest inne
 puste_pola::Wypełnij wymagane pola.
-błąd_email::błąd email
 zapis_uzytk_ok::Zapisano nowego użytkownika: 
 zapis_uzytk_blad::Nie udało się zapisać nowego użytkownika: 
 kontrola_aut::Kontrola aut

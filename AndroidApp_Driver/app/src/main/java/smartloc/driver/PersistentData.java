@@ -3,6 +3,16 @@ package smartloc.driver;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
+
+import java.lang.reflect.Type;
+import java.util.HashSet;
+import java.util.Set;
+
+import smartloc.driver.messages.Message;
+import smartloc.driver.tracking.Position;
+
 public class PersistentData {
     //Data
     private SharedPreferences sharedPreferences;
@@ -13,6 +23,7 @@ public class PersistentData {
     private static final String FIRST_RUN = "firstRun";
     private static final String POSITIONS = "positions";
     private static final String NEXT_MESSAGE_ID = "nextMessageID";
+    private static final String MESSAGES = "messages";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -34,11 +45,23 @@ public class PersistentData {
         sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
     }
 
-    public String getPositions() {
-        return sharedPreferences.getString(POSITIONS, "");
+    public Set<Position> getPositions() {
+        Gson gson = new Gson();
+        String json = sharedPreferences.getString(POSITIONS, "");
+
+        if (json.isEmpty())
+            return new HashSet<>();
+        else {
+            Type myLocationSetType = new TypeToken<Set<Position>>() { }.getType();
+            return gson.fromJson(json, myLocationSetType);
+        }
     }
 
-    public void setPositions(String json) {
+    public void setPositions(Set<Position> positions) {
+        Gson gson = new Gson();
+        Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
+        String json = gson.toJson(positions, myLocationSetType);
+
         sharedPreferences.edit().putString(POSITIONS, json).apply();
     }
 
@@ -46,5 +69,25 @@ public class PersistentData {
         int ID = sharedPreferences.getInt(NEXT_MESSAGE_ID, 0);
         sharedPreferences.edit().putInt(NEXT_MESSAGE_ID, ID + 1);
         return ID;
+    }
+
+    public Set<Message> getMessages() {
+        Gson gson = new Gson();
+        String json = sharedPreferences.getString(MESSAGES, "");
+
+        if (json.isEmpty())
+            return new HashSet<>();
+        else {
+            Type myLocationSetType = new TypeToken<Set<Message>>() { }.getType();
+            return gson.fromJson(json, myLocationSetType);
+        }
+    }
+
+    public void setMessages(Set<Message> messages) {
+        Gson gson = new Gson();
+        Type myLocationSetType = new TypeToken<Set<Message>>() {}.getType();
+        String json = gson.toJson(messages, myLocationSetType);
+
+        sharedPreferences.edit().putString(MESSAGES, json).apply();
     }
 }

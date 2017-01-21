@@ -63,27 +63,14 @@ public class LocationSender extends BroadcastReceiver {
     }
 
     private static Set<Position> getPositions() {
-        Gson gson = new Gson();
-        Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
-
         PersistentData data = Main.getInstance().getPersistentData();
-        String json = data.getPositions();
-
-        Set<Position> positions;
-        if (json.isEmpty())
-            positions = new HashSet<>();
-        else
-            positions = gson.fromJson(json, myLocationSetType);
+        Set<Position> positions = data.getPositions();
 
         return positions;
     }
 
     private static void setPreviousLocations(Set<Position> previousLocations) {
-        Gson gson = new Gson();
-        Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
-
         PersistentData data = Main.getInstance().getPersistentData();
-        String json = gson.toJson(previousLocations, myLocationSetType);
-        data.setPositions(json);
+        data.setPositions(previousLocations);
     }
 }

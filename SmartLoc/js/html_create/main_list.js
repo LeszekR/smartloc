@@ -1,4 +1,3 @@
-// ==> ustwaić wartość - ?
 //var mainListRefreshTimer = null;
 
 //------------------------------------------------------------------------------
@@ -25,7 +24,7 @@ function tworzListeSamoch() {
     //==<
     teraz = Math.round(teraz / 1000 / 60);
 
-    var listaBody = nowyWezel("tbody", ["id", "samoch_lista_body"]);
+    var listaBody = newNode("tbody", ["id", "samoch_lista_body"],["class", "lista_body"]);
 
     for (i = 0; i < dane_sam.length; i++)
         listaBody.appendChild(tworzWiersz(i, teraz));
@@ -34,7 +33,7 @@ function tworzListeSamoch() {
     lista.innerHTML = "";
     lista.appendChild(listaBody);
 
-    dodajAkcje("listaSamochodow");
+    addActions("listaSamochodow");
 
     ustawKolory(teraz);
     pokazMapeSamochodow();
@@ -60,7 +59,7 @@ function tworzWiersz(i, teraz) {
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-    var nowyWiersz = nowyWezel("tr", ["id", "wiersz_" + i]);
+    var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);
     $(nowyWiersz).data("dane_samochodu", dane_sam[i]);
     dane_sam[i]["wiersz"] = nowyWiersz;
     dane_sam[i]["wybierz"] = false;

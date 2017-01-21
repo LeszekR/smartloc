@@ -1,7 +1,3 @@
-function ustawWymiary () {
-    
-}
-
 //==============================================================================
 function obslugaPolFormularzy() {
     
@@ -22,18 +18,17 @@ function obslugaPolFormularzy() {
 }
 
 //==============================================================================
-function dodajAkcje(typ) {
-    switch (typ) {
-        case "init":
-        {
-            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-            dodajAkcjePrzyciskow();
-            break;
-        }
+function addActions(type) {
+    switch (type) {
+//        case "init":
+//        {
+//            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
+//            dodajAkcjePrzyciskow();
+//            break;
+//        }
         case "listaSamochodow":
         {
-            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
+            Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckList);
             break;
         }
         case "listaWiadomosci":
@@ -41,47 +36,53 @@ function dodajAkcje(typ) {
             Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
             break;
         }
+        case "listaZlecen":
+        {
+            Array.from(document.getElementById("zlec_nag_body").children).forEach(addActionsHeaders);
+            break;
+        }
     }
 }
 
 //------------------------------------------------------------------------------
-function dodajAkcjePrzyciskow() {
-    var akcje_przyciskow = [
+function addButtonActions() {
+    var button_acts = [
 
         // górny pasek - przyciski
-        ["prz_showLeftPanel", showLeftPanel],
-        ["prz_hideLeftPanel", hideLeftPanel],
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
         ["prz_fr", jezykFr],
         ["prz_ustawienia", pokazMenu],
 
         // menu
-        ["prz_zmien_haslo", ],
+//        ["prz_zmien_haslo", ],
         ["prz_ust_kontr_aut", ],
         ["prz_alarmy", ],
         ["prz_dodaj_uzytk", pokazDodajUzytkownika],
-        ["prz_kolory", pokazKolory],
+//        ["prz_kolory", pokazKolory],
 
         // ekran samochody
-        ["prz_sam_zaznacz", zaznaczChkb],
+//        ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_sam_odswiez", tworzListeSamoch],
+        ["prz_sam_zlecenia", showOrders], // TODO: tymczasowa zmiana
+//        ["prz_sam_odswiez", tworzListeSamoch],
+
+        // ekran zlecenia
+        ["prz_zlec_przydziel", wZasieguZlecenia], // TODO: tymczasowa zmiana
 
         // ekran trasa
         ["prz_wiad_akcje", ],
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
 
-        // okno kolory
-        ["prz_szary", kolorSzary],
-        ["prz_zielony", kolorZielony],
-        ["prz_rozowy", kolorRozowy],
-        ["prz_blekitny", kolorBlekitny],
-        ["prz_kolory_ok", zapiszKolory],
-        ["prz_kolory_anuluj", anulujKolory],
+//        // okno kolory
+//        ["prz_szary", kolorSzary],
+//        ["prz_zielony", kolorZielony],
+//        ["prz_rozowy", kolorRozowy],
+//        ["prz_blekitny", kolorBlekitny],
+//        ["prz_kolory_ok", zapiszKolory],
+//        ["prz_kolory_anuluj", anulujKolory],
 
         // okno akcje samochodu
         ["prz_zadzwon_kierowca", ],
@@ -122,18 +123,16 @@ function dodajAkcjePrzyciskow() {
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
-//        ["prz_sam_pozycja", atrStat],
-//        ["prz_wiad_akcje", atrStat],
 
         // dialog
-        ["prz_dialog_ok", ukryjDialog],
+//        ["prz_dialog_ok", ukryjDialog],
     ];
 
-    akcje_przyciskow.forEach(function (p) {
-		var element = document.getElementById(p[0]);
-		if (element !== undefined){
-			element.addEventListener('click', p[1]);
-		}
+    button_acts.forEach(function (p) {
+        var element = document.getElementById(p[0]);
+        if (element !== undefined){
+                element.addEventListener('click', p[1]);
+        }
     });
 
     dodajAkcjeZdjeciaDuzego();
@@ -176,10 +175,10 @@ function dodajAkcjeZdjeciaDuzego() {
 //}
 
 //------------------------------------------------------------------------------
-function dodajAkcjeListySamochodow(wrsz) {
-    wrsz.addEventListener('click', wybierzWiersz);
-    wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
-    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
+function addActionsTruckList(row) {
+//    wrsz.addEventListener('click', wybierzWiersz);
+    row.addEventListener('dblclick', pokazPrzebiegZlecenia);
+    row.addEventListener('contextmenu', pokazAkcjeSamochodu);
 }
 
 //------------------------------------------------------------------------------

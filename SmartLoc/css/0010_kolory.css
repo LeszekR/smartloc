@@ -41,15 +41,15 @@ input, select {
 /*============================================================================*/
 /* samochody */
 
-#samoch_lista, 
-#samoch_lista_body,
-#samoch_lista_body td {
+.lista_tab, 
+.lista_body,
+.lista_body td {
     border-bottom: borderTabPx borderTabKolor;
     border-left: none;
     border-right: none;
     border-collapse: collapse;
 }
-#naglowki,
+.naglowki,
 #prawa_menu {
     border-top: borderCienkiPx borderOknoKolor;
     border-left: none;
@@ -57,26 +57,26 @@ input, select {
     border-right: none;
     background-color: oknoTlo;
 }    
-#samoch_nag_body td:hover  {
+.nag_body td:hover  {
     background-color: przyHoverTlo;
     color: przyHoverTekst;
 }
 
 /*-----------------------------------*/
-#samoch_lista_body td {
+.lista_body td {
     border-top: none;
     /*background-color: samTlo;*/
 }
 [id*="_wybierz"] {
     border-left: none;
 }
-#samoch_lista_body > tr.wybrany > * {
+.lista_body > tr.wybrany > * {
     background-color: samWybrTlo;
 }
-#samoch_lista_body > tr.zaznaczChkb > * {
+.lista_body > tr.zaznaczChkb > * {
     background-color: samChkbTlo;
 }
-#samoch_lista_body > tr:hover > * {
+.lista_body > tr:hover > * {
     background-color: samHoverTlo;
 }
 .wrsz_wybrany {
