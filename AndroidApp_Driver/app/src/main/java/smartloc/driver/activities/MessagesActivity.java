@@ -9,6 +9,7 @@ import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.View;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -86,6 +87,14 @@ public class MessagesActivity extends AppCompatActivity {
 
         WebView webView = (WebView)findViewById(R.id.web_view_messages);
         webView.loadDataWithBaseURL(null, sb.toString(), "text/html", "utf-8", null);
+
+        // scroll to bottom
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                view.scrollTo(0, Integer.MAX_VALUE);
+            }
+        });
     }
 
     private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
