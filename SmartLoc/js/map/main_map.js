@@ -85,6 +85,7 @@ function zmienWidocznoscZnacznikaSamochodu(znacznik, widoczny){
 function odswiezMapeSamPoFiltrowaniu(){
 	menedzerZnacznikowAut.odznaczWszystko();
 	menedzerZnacznikowAut.wycentrujWszystko(true);
+	menedzerZnacznikowAut.odswiezGrupy();
 }
 
 //------------------------------------------------------------------------------

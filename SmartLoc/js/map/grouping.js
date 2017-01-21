@@ -61,20 +61,23 @@ WarstwaGrupZnacznikow.prototype.onRemove = function() {
 
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.odswiez = function() {
-	if (this.poprzedniZoom < this.mapa.getZoom()){
-		// Bliżej - rozbijamy grupę?
-		
-		for(var i = 0; i < this.grupy.length; i++){
-			var grupa = this.grupy[i];
-			var pozycjaGrupy = grupa.pozycja;
-		
-			for(var j = 0; j < grupa.wszystkieZnaczniki().length; j++){
-				var znacznik = grupa.wszystkieZnaczniki()[j];
-				var pozycjaZnacznika = znacznik.pobierzPozycje();
-				
-				if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) > promienGrupowaniaPx){ // Wyjmujemy znacznik z grupy
-					grupa.usun(znacznik);
-				}
+	// Bliżej - rozbijamy grupę?
+	
+	for(var i = 0; i < this.grupy.length; i++){
+		var grupa = this.grupy[i];
+		var pozycjaGrupy = grupa.pozycja;
+	
+		for(var j = 0; j < grupa.wszystkieZnaczniki().length; j++){
+			var znacznik = grupa.wszystkieZnaczniki()[j];
+			var pozycjaZnacznika = znacznik.pobierzPozycje();
+			
+			if (!znacznik.czyWidoczny()){
+				grupa.usun(znacznik);
+				continue;
+			}
+			
+			if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) > promienGrupowaniaPx){ // Wyjmujemy znacznik z grupy
+				grupa.usun(znacznik);
 			}
 		}
 	}

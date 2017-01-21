@@ -1,5 +1,6 @@
 
 var iloscTrwajacychObliczenCzasuDojazdu;
+var ostatnieDaneNowychZlecen = null;
 
 //------------------------------------------------------------------------------
 // Funkcja asynchroniczna! Po zakończeniu woła pokazSamochodyWZasieguZlecenia
@@ -77,6 +78,7 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 				
 				iloscTrwajacychObliczenCzasuDojazdu--;
 				if (iloscTrwajacychObliczenCzasuDojazdu == 0){
+					ostatnieDaneNowychZlecen = dane;
 					pokazSamochodyWZasieguZlecenia(dane);
 				}
 			});
@@ -118,11 +120,12 @@ function zaznaczAutaWZasiegu(dane){
 }
 
 //------------------------------------------------------------------------------
-function ukryjAutaWZasiegu(dane){
+function ukryjAutaWZasiegu(){
 	menedzerZnacznikowAut.zaznaczWybrane([]);
 	menedzerZnacznikowAut.pokazWszystkie();
 	
-	dane.znacznik.pobierzZnacznik().setMap(null);
+	ostatnieDaneNowychZlecen.znacznik.pobierzZnacznik().setMap(null);
+	ostatnieDaneNowychZlecen = null;
 }
 
 //------------------------------------------------------------------------------
@@ -131,7 +134,7 @@ function test(){ // TODO: usunąć
 }
 
 //------------------------------------------------------------------------------
-function wZasieguZlecenia(){
+function wZasieguZlecenia(){ // TODO: usunąć
 	var samochod = menedzerZnacznikowAut.pobierzZaznaczone()[0].pobierzDane().samochod;
 	if (samochod != undefined){
 		var latlng = samochodLatLng(samochod);
