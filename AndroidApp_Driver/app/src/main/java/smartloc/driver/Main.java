@@ -55,7 +55,7 @@ public class Main extends Application {
 
         persistentData = new PersistentData();
 
-        locationTracker = new LocationTrackerImpl(this.getApplicationContext());
+        locationTracker = new LocationTrackerImpl(getApplicationContext());
 
         Log.i(LOG_TAG, "Application instance created.");
     }
