@@ -473,10 +473,17 @@ function showLeftPanel(){
 			google.maps.event.trigger(mapaTrasy, "resize");
 		}
 	});
+	
 	$("#lewa").animate({
 		width: '50%'
 	}, 400, function(){
 		$("#lewa>*").css("width", "100%");
+	});
+	
+	$("#lewa_przyciski").animate({
+		width: '50%'
+	}, 400, function(){	
+		$("#lewa_przyciski").css("overflow", "auto");
 	});
 	
 	ukryjElement("prz_showLeftPanel");
@@ -489,6 +496,12 @@ function hideLeftPanel(){
 	$("#lewa").animate({
 		width: '0%'
 	}, 400);
+	
+	$("#lewa_przyciski").css("overflow", "hidden");
+	$("#lewa_przyciski").animate({
+		width: '0%'
+	}, 400);
+	
 	$("#prawa").animate({
 		width: '100%'
 	}, 400, function(){
