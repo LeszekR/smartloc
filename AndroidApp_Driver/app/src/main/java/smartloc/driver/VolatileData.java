@@ -29,8 +29,8 @@ public class VolatileData {
     }
 
     private void addExampleOrders() {
-        orders.add(Order.Example_Current());
-        orders.add(Order.Example_ForLater());
-        orders.add(Order.Example_ForLater());
+        orders.add(Order.example_Current());
+        orders.add(Order.example_ForLater());
+        orders.add(Order.example_ForLater());
     }
 }

@@ -473,11 +473,25 @@ function showLeftPanel(){
 		width: '50%'
 	}, 400, function(){
 		google.maps.event.trigger(mapaSamochodow, "resize");
+		if (mapaTrasy != null){
+			google.maps.event.trigger(mapaTrasy, "resize");
+		}
 	});
+	$("#prawa_przyciski").animate({
+		width: '50%'
+	}, 400);
+	
+	
 	$("#lewa").animate({
 		width: '50%'
 	}, 400, function(){
 		$("#lewa>*").css("width", "100%");
+	});
+	
+	$("#lewa_przyciski").animate({
+		width: '50%'
+	}, 400, function(){	
+		$("#lewa_przyciski").css("overflow", "auto");
 	});
 	
 	ukryjElement("prz_showLeftPanel");
@@ -490,11 +504,25 @@ function hideLeftPanel(){
 	$("#lewa").animate({
 		width: '0%'
 	}, 400);
+	
+	$("#lewa_przyciski").css("overflow", "hidden");
+	$("#lewa_przyciski").animate({
+		width: '0%'
+	}, 400);
+	
+	
 	$("#prawa").animate({
 		width: '100%'
 	}, 400, function(){
 		google.maps.event.trigger(mapaSamochodow, "resize");
+		if (mapaTrasy != null){
+			google.maps.event.trigger(mapaTrasy, "resize");
+		}
 	});
+	
+	$("#prawa_przyciski").animate({
+		width: '100%'
+	}, 400);
 	
 	ukryjElement("prz_hideLeftPanel");
 	pokazElement("prz_showLeftPanel");
