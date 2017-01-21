@@ -64,7 +64,8 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 							dane.samochody[dane.samochody.length] = {
 								dane: samochod,
 								koniecZlecenia: parseInt(samochod.rozlad_termin),
-								czasPrzybycia: czasPrzybycia
+								czasPrzybycia: czasPrzybycia,
+								odleglosc: odleglosc,
 							};
 						}	
 					}
@@ -103,12 +104,22 @@ function pokazSamochodyWZasieguZlecenia(dane){
 //------------------------------------------------------------------------------
 function zaznaczAutaWZasiegu(dane){
 	var znaczniki = [];
+	var idWZasiegu = [];
 	for(var i in dane.samochody){
 		var znacznik = dane.samochody[i].dane.wiersz.znacznik;
 		if (znacznik === undefined){
 			continue;
 		}
 		znaczniki[znaczniki.length] = znacznik;
+		idWZasiegu[idWZasiegu.length] = dane.samochody[i].dane.nr_zlec_naszego;
+	}
+	
+	for(i in dane_sam){
+		var samochod = dane_sam[i];
+		
+		if (idWZasiegu.indexOf(samochod.nr_zlec_naszego) === -1){
+			$(samochod.wiersz).addClass("ukryj");
+		}
 	}
 	
 	var ikonaGlowna = opcjeZnacznikow.samochody.noweZlecenie.domyslny;
@@ -121,6 +132,12 @@ function zaznaczAutaWZasiegu(dane){
 
 //------------------------------------------------------------------------------
 function ukryjAutaWZasiegu(){
+	for(var i in dane.samochody){
+		var samochod = dane.samochody[i];
+		
+		$(samochod.dane.wiersz).removeClass("ukryty");
+	}
+	
 	menedzerZnacznikowAut.zaznaczWybrane([]);
 	menedzerZnacznikowAut.pokazWszystkie();
 	
