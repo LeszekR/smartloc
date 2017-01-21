@@ -14,6 +14,7 @@ kolory::colors
 szary::gray
 zielony::green
 rozowy::pink
+blekitny::blue
 zwin::fold
 rozwin::unfold
 czas_od_odpyt::loc.

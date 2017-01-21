@@ -89,6 +89,7 @@ function smartloc_init() {
 //        ["prz_szary", kolorSzary],
 //        ["prz_zielony", kolorZielony],
 //        ["prz_rozowy", kolorRozowy],
+//        ["prz_blekitny", kolorBlekitny],
 //        ["prz_kolory_ok", zapiszKolory],
 //        ["prz_kolory_anuluj", anulujKolory],
 //
@@ -340,6 +341,10 @@ function kolorZielony() {
 }
 function kolorRozowy() {
     nowyKolorGUI = 2;
+    dajKolory(nowyKolorGUI);
+}
+function kolorBlekitny() {
+    nowyKolorGUI = 3;
     dajKolory(nowyKolorGUI);
 }
 
