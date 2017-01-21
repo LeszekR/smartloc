@@ -462,13 +462,14 @@ function policzZaznaczone() {
 //------------------------------------------------------------------------------
 function showLeftPanel(){
 	$("#prawa").animate({
-			width: '50%'
-	}, 400);
+		width: '50%'
+	}, 400, function(){
+		google.maps.event.trigger(mapaSamochodow, "resize");
+	});
 	$("#lewa").animate({
-			width: '50%'
+		width: '50%'
 	}, 400, function(){
 		$("#lewa>*").css("width", "100%");
-		google.maps.event.trigger(mapaSamochodow, "resize");
 	});
 	
 	ukryjElement("prz_showLeftPanel");
@@ -479,12 +480,13 @@ function showLeftPanel(){
 function hideLeftPanel(){
 	$("#lewa>*").css("width", $("#lewa").width() + "px");
 	$("#lewa").animate({
-			width: '0%'
+		width: '0%'
 	}, 400);
 	$("#prawa").animate({
-			width: '100%'
-			google.maps.event.trigger(mapaSamochodow, "resize");
-	}, 400);
+		width: '100%'
+	}, 400, function(){
+		google.maps.event.trigger(mapaSamochodow, "resize");
+	});
 	
 	ukryjElement("prz_hideLeftPanel");
 	pokazElement("prz_showLeftPanel");
