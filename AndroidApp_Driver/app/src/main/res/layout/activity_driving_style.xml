@@ -10,4 +10,23 @@
     android:paddingTop="@dimen/activity_vertical_margin"
     tools:context="smartloc.driver.activities.DrivingStyleActivity">
 
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <Button
+            android:text="Send current position"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button2"
+            android:onClick="buttonSendCurrentPositionOnClick (DrivingStyleActivity)" />
+
+        <Button
+            android:text="Send fake route"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button3"
+            android:onClick="buttonSendFakeRouteOnClick (DrivingStyleActivity)" />
+    </LinearLayout>
 </RelativeLayout>
