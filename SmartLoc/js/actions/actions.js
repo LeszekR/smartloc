@@ -89,7 +89,6 @@ function smartloc_init() {
 //        ["prz_szary", kolorSzary],
 //        ["prz_zielony", kolorZielony],
 //        ["prz_rozowy", kolorRozowy],
-//        ["prz_blekitny", kolorBlekitny],
 //        ["prz_kolory_ok", zapiszKolory],
 //        ["prz_kolory_anuluj", anulujKolory],
 //
@@ -291,6 +290,11 @@ function wstawOpis(element) {
 
 //    console.log(indexTekstu);
 
+	if (slownik[indexTekstu] == undefined){
+		slownik[indexTekstu] = indexTekstu;
+		console.log("Brak tłumaczenia \"" + indexTekstu + "\"!");
+	}
+
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 
 //    console.log(" : " + tekst);
@@ -341,10 +345,6 @@ function kolorZielony() {
 }
 function kolorRozowy() {
     nowyKolorGUI = 2;
-    dajKolory(nowyKolorGUI);
-}
-function kolorBlekitny() {
-    nowyKolorGUI = 3;
     dajKolory(nowyKolorGUI);
 }
 
@@ -459,3 +459,35 @@ function policzZaznaczone() {
     nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
 }
 
+//------------------------------------------------------------------------------
+function showLeftPanel(){
+	$("#prawa").animate({
+		width: '50%'
+	}, 400, function(){
+		google.maps.event.trigger(mapaSamochodow, "resize");
+	});
+	$("#lewa").animate({
+		width: '50%'
+	}, 400, function(){
+		$("#lewa>*").css("width", "100%");
+	});
+	
+	ukryjElement("prz_showLeftPanel");
+	pokazElement("prz_hideLeftPanel");
+}
+
+//------------------------------------------------------------------------------
+function hideLeftPanel(){
+	$("#lewa>*").css("width", $("#lewa").width() + "px");
+	$("#lewa").animate({
+		width: '0%'
+	}, 400);
+	$("#prawa").animate({
+		width: '100%'
+	}, 400, function(){
+		google.maps.event.trigger(mapaSamochodow, "resize");
+	});
+	
+	ukryjElement("prz_hideLeftPanel");
+	pokazElement("prz_showLeftPanel");
+}

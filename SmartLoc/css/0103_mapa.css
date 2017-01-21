@@ -9,6 +9,9 @@
 #prawa_menu > input {
     float: right;
 }
+#prawa_menu > input.przyc_lewy {
+    float: left;
+}
 #samoch_mapa, #trasa_mapa {
     /*display: block;*/
 }

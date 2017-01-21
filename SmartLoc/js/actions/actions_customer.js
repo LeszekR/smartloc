@@ -46,6 +46,8 @@ function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
 
         // górny pasek - przyciski
+        ["prz_showLeftPanel", showLeftPanel],
+        ["prz_hideLeftPanel", hideLeftPanel],
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
         ["prz_fr", jezykFr],
@@ -121,8 +123,10 @@ function dodajAkcjePrzyciskow() {
 
     ];
     akcje_przyciskow.forEach(function (p) {
-        console.log(p[0]);
-        document.getElementById(p[0]).addEventListener('click', p[1]);
+		var element = document.getElementById(p[0]);
+		if (element !== undefined){
+			element.addEventListener('click', p[1]);
+		}
     });
 
 //    dodajAkcjeZdjeciaDuzego();
