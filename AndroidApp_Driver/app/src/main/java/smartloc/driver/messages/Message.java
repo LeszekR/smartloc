@@ -1,0 +1,43 @@
+package smartloc.driver.messages;
+
+public class Message {
+    //Data
+    private String message;
+    private long sentTimestampSeconds = -1;
+    private long receivedTimestampSeconds = -1;
+    private long viewedTimestampSeconds = -1;
+    private boolean fromServer;
+
+    //Getters
+    public String getMessage() {
+        return message;
+    }
+    public long getSentTimestampSeconds() {
+        return sentTimestampSeconds;
+    }
+    public long getReceivedTimestampSeconds() {
+        return receivedTimestampSeconds;
+    }
+    public long getViewedTimestampSeconds() {
+        return viewedTimestampSeconds;
+    }
+    public boolean isFromServer() {
+        return fromServer;
+    }
+
+    //Setters
+    public void setSentTimestampSeconds(long sentTimestampSeconds) {
+        this.sentTimestampSeconds = sentTimestampSeconds;
+    }
+    public void setReceivedTimestampSeconds(long receivedTimestampSeconds) {
+        this.receivedTimestampSeconds = receivedTimestampSeconds;
+    }
+    public void setViewedTimestampSeconds(long viewedTimestampSeconds) {
+        this.viewedTimestampSeconds = viewedTimestampSeconds;
+    }
+
+    public Message(String message, boolean fromServer) {
+        this.message = message;
+        this.fromServer = fromServer;
+    }
+}
