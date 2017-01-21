@@ -216,6 +216,9 @@
 
                 <!--=========================================================-->
                 <div id="prawa_menu">
+                    <input id="prz_showLeftPanel" type="button" class="przyc_sredni przyc_lewy ukryj" data-tx=">" value=" ">
+                    <input id="prz_hideLeftPanel" type="button" class="przyc_sredni przyc_lewy" data-tx="<" value=" ">
+                    
                     <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">
                     <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value=" ">
 

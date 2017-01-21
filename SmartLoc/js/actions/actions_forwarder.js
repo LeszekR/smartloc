@@ -49,6 +49,8 @@ function dodajAkcjePrzyciskow() {
     var akcje_przyciskow = [
 
         // górny pasek - przyciski
+        ["prz_showLeftPanel", showLeftPanel],
+        ["prz_hideLeftPanel", hideLeftPanel],
         ["prz_pl", jezykPl],
         ["prz_en", jezykEn],
         ["prz_fr", jezykFr],
