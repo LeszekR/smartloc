@@ -2,7 +2,7 @@ package smartloc.driver.tracking;
 
 import android.location.Location;
 
-interface LocationTracker {
+public interface LocationTracker {
     void start();
 
     void stop();

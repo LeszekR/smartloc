@@ -13,9 +13,10 @@ public class Main extends Application {
 
     //Data
     private VolatileData volatileData = new VolatileData();
-    private PersistentData persistentData;
+    private PersistentData persistentData = new PersistentData();
     private Talker talker = new Talker();
     private Protocols protocols = new Protocols();
+    private LocationTracker locationTracker = new LocationTrackerImpl(this);
 
     //Constants
     private static final String LOG_TAG = "Main";
@@ -24,17 +25,25 @@ public class Main extends Application {
     public static Main getInstance() {
         return instance;
     }
+
     public VolatileData getVolatileData() {
         return volatileData;
     }
+
     public PersistentData getPersistentData() {
         return persistentData;
     }
+
     public Talker getTalker() {
         return talker;
     }
+
     public Protocols getProtocols() {
         return protocols;
+    }
+
+    public LocationTracker getLocationTracker() {
+        return locationTracker;
     }
 
     @Override
