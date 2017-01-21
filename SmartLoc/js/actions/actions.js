@@ -237,7 +237,7 @@ function dajDzieckoPoId(parentElem, idLista) {
     var chldr = parentElem.children;
 
 	var id = idLista[0];
-	var inneId = idLista.splice(1);
+	var inneId = idLista.slice(1);
 
     for (var i in chldr)
         if (chldr[i].id == id) {
@@ -257,7 +257,7 @@ function dajDzieckoPoKlasie(parentElem, klLista) {
     var chldr = parentElem.children;
 
 	var kl = klLista[0];
-	var inneKl = klLista.splice(1);
+	var inneKl = klLista.slice(1);
 
     for (var i in chldr)
         if (chldr[i].classList.contains(kl)) {
