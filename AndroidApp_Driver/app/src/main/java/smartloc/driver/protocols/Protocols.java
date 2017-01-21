@@ -78,11 +78,11 @@ public class Protocols {
     private void receivedMessage(MessageTypeFromServer messageType, List<String> params) {
         switch( messageType ) {
             case CONFIRMED_RECEPTION:
-                ReceivedMessageWorker.receivedConfirmedReception(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1)));
+                ReceivedMessageWorker.receivedConfirmedReception(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1))); // TODO: sequence
                 break;
 
             case CONFIRMED_VIEW:
-                ReceivedMessageWorker.receivedConfirmedView(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1)));
+                ReceivedMessageWorker.receivedConfirmedView(Long.valueOf(params.get(0)), Integer.valueOf(params.get(1))); // TODO: sequence
                 break;
 
             case TEXT_MESSAGE:
