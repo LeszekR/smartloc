@@ -1,7 +1,7 @@
 package smartloc.driver.activities;
 
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
 
@@ -11,6 +11,7 @@ import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.messages.Message;
+import smartloc.driver.tracking.LocationSender;
 
 public class DrivingStyleActivity extends AppCompatActivity {
     //Constants
@@ -25,7 +26,7 @@ public class DrivingStyleActivity extends AppCompatActivity {
     }
 
     public void buttonSendCurrentPositionOnClick(View view) {
-        // TODO
+        LocationSender.sendLocation(getApplicationContext());
     }
 
     public void buttonSendFakeRouteOnClick(View view) {

@@ -12,5 +12,6 @@ public class InstanceIDService extends FirebaseInstanceIdService {
     public void onTokenRefresh() {
         String refreshedToken = FirebaseInstanceId.getInstance().getToken();
         Log.d(LOG_TAG, "Refreshed token: " + refreshedToken);
+        //TODO: Register to server providing phone number and token.
     }
 }

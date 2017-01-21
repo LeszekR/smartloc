@@ -32,7 +32,7 @@ public class LocationSender extends BroadcastReceiver {
         sendLocation(context);
     }
 
-    static void sendLocation(Context context) {
+    public static void sendLocation(Context context) {
         // TODO: Store locations when connection is unavailable.
         Log.d(LOG_TAG, "sendLocation: Sending my location to server.");
 
