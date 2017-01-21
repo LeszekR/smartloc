@@ -18,7 +18,7 @@ input, select {
     color: przyTekst;
 }
 .przyc_menu {
-    background-color: oknoTlo;
+    background-color: rgba(0,0,0,0);
     border: none;
     color: przyTekst;
 }
