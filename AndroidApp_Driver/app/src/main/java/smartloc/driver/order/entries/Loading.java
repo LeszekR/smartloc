@@ -25,6 +25,6 @@ public class Loading extends Entry {
     }
 
     @Override
-    public void AddToInterface(TextView textView) {
+    public void addToInterface(TextView textView) {
     }
 }

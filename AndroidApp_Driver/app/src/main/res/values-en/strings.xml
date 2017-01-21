@@ -18,4 +18,6 @@
     <string name="Status_Current">current</string>
     <string name="Status_ForLater">for later</string>
     <string name="button_messages">Messages</string>
+    <string name="edit_view_hint_new_message">New message...</string>
+    <string name="text_view_messages_title">Messages</string>
 </resources>

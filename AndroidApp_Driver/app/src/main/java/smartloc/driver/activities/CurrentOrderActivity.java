@@ -23,9 +23,9 @@ public class CurrentOrderActivity extends AppCompatActivity {
         Order currentOrder = Main.getInstance().getVolatileData().findCurrentOrder();
 
         if(currentOrder != null) {
-            TextView textView = (TextView)findViewById(R.id.contents);
+            TextView textView = (TextView)findViewById(R.id.text_view_current_order);
 
-            currentOrder.AddToInterface(textView);
+            currentOrder.addToInterface(textView);
         }
 
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
