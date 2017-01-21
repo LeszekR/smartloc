@@ -72,19 +72,19 @@ function pushToPhone($phone, $msg) {
 }
 
 //------------------------------------------------------------------------------
-function sendMsgToDriver($telefon, $samochod_id, 
+function sendMsgToDriver($phone, $samochod_id, 
                          $msgId, 
                          $author = '', $sendTime = '', $text = '') {
 
-    if ($telefon === null) {
-        $telefon = sqlSelect("public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
+    if ($phone === null) {
+        $phone = sqlSelect("public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
     }
     
     // ==> OBSŁUŻYC  brak telefonu w bazie
     
     $msgReady = prepareMsg($msgId, $author, $sendTime, $text);
 
-    sendToPhone($telefon, $msgReady, true);
+    pushToPhone($phone, $msgReady);
 }
 
 //------------------------------------------------------------------------------

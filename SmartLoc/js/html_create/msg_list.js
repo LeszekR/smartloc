@@ -78,31 +78,31 @@ function tworzListeWiadomosci(nr_zlecenia) {
         // utworzenie pojedynczej wiadomości
 
         // czasy i autor wiadomości - wchodzą przez float:right dlatego odwrotna kolejność
-        var divPrzeczytana = nowyWezel("div", ["class", "wiadom_czasy" + c_tlo]);
-        var hPrzeczytanaTx = nowyWezel("h5", ["data-tx", "przeczytana"]);
-        var hPrzeczytanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+        var divPrzeczytana = newNode("div", ["class", "wiadom_czasy" + c_tlo]);
+        var hPrzeczytanaTx = newNode("h5", ["data-tx", "przeczytana"]);
+        var hPrzeczytanaCzas = newNode("h4", ["class", "wiad_czas_tx"]);
         hPrzeczytanaCzas.innerHTML = c_czas;
         dodajWezly(divPrzeczytana, hPrzeczytanaTx, hPrzeczytanaCzas);
 
-        var divOdebrana = nowyWezel("div", ["class", "wiadom_czasy" + o_tlo]);
-        var hOdebranaTx = nowyWezel("h5", ["data-tx", "odebrana"]);
-        var hOdebranaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+        var divOdebrana = newNode("div", ["class", "wiadom_czasy" + o_tlo]);
+        var hOdebranaTx = newNode("h5", ["data-tx", "odebrana"]);
+        var hOdebranaCzas = newNode("h4", ["class", "wiad_czas_tx"]);
         hOdebranaCzas.innerHTML = o_czas;
         dodajWezly(divOdebrana, hOdebranaTx, hOdebranaCzas);
 
-        var divNadana = nowyWezel("div", ["class", "wiadom_czasy"]);
-        var hNadanaTx = nowyWezel("h5", ["data-tx", "nadana"]);
-        var hNadanaCzas = nowyWezel("h4", ["class", "wiad_czas_tx"]);
+        var divNadana = newNode("div", ["class", "wiadom_czasy"]);
+        var hNadanaTx = newNode("h5", ["data-tx", "nadana"]);
+        var hNadanaCzas = newNode("h4", ["class", "wiad_czas_tx"]);
         hNadanaCzas.innerHTML = n_czas;
         dodajWezly(divNadana, hNadanaTx, hNadanaCzas);
 
-        var divAutor = nowyWezel("div", ["class", "wiadom_autor"]);
-        var hAutorTx = nowyWezel("h5", ["data-tx", "autor"]);
-        var hAutorAutor = nowyWezel("h4", ["class", "wiad_autor_tx"]);
+        var divAutor = newNode("div", ["class", "wiadom_autor"]);
+        var hAutorTx = newNode("h5", ["data-tx", "autor"]);
+        var hAutorAutor = newNode("h4", ["class", "wiad_autor_tx"]);
         hAutorAutor.innerHTML = autor;
         dodajWezly(divAutor, hAutorTx, hAutorAutor);
 
-        var divWiadomInfo = nowyWezel("div", ["class", "wiadom_info"]);
+        var divWiadomInfo = newNode("div", ["class", "wiadom_info"]);
         dodajWezly(divWiadomInfo, divPrzeczytana,
                 divOdebrana,
                 divNadana,
@@ -110,29 +110,29 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
 
         // tekst i zdjęcie wiadomości
-        var divWiadomTrescZdjecie = nowyWezel("div", ["class", "wiadom_tresc_zdjecie"]);
+        var divWiadomTrescZdjecie = newNode("div", ["class", "wiadom_tresc_zdjecie"]);
 
         if (zdjecie != "") {
-            var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_waska"]);
+            var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_waska"]);
 
-            var canvZdjecieWiad = nowyWezel("canvas", ["class", "wiadom_zdjecie"]);
+            var canvZdjecieWiad = newNode("canvas", ["class", "wiadom_zdjecie"]);
             wstawZdjecie(canvZdjecieWiad, zdjecie, false);
             dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
 
         } else {
-            var divWiadomTresc = nowyWezel("div", ["class", "wiadom_tresc wiadom_szeroka"]);
+            var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_szeroka"]);
             dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
         }
         divWiadomTresc.innerHTML = w.tresc;
 
 
         // wstawienie treści ze zdjęciem  +  czasów z autorem
-        var wiad = nowyWezel("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
+        var wiad = newNode("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
         dodajWezly(wiad, divWiadomTrescZdjecie, divWiadomInfo);
 
 
         // wstawienie gotowej wiadomości do ramki elementu listy wiadomości
-        var wiadomosc = nowyWezel("div", ["class", "wiadomosc"]);
+        var wiadomosc = newNode("div", ["class", "wiadomosc"]);
         wiadomosc.appendChild(wiad);
 
         dane_wiad[i]["wiadomosc"] = wiad;
