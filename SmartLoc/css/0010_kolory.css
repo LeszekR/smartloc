@@ -18,7 +18,7 @@ input, select {
     color: przyTekst;
 }
 .przyc_menu {
-    background-color: oknoTlo;
+    background-color: rgba(0,0,0,0);
     border: none;
     color: przyTekst;
 }
@@ -159,13 +159,16 @@ input, select {
 }
 /*----------------------------------------------------------------------------*/
 #prz_szary {
-    background-color: oknoTlo;
+    background-color: lightgray;
 }
 #prz_zielony {
     background-color: lightgreen;
 }
 #prz_rozowy {
     background-color: pink;
+}
+#prz_blekitny {
+    background-color: lightblue;
 }
 /*============================================================================*/
 #okno_dialog {

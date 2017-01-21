@@ -3,29 +3,15 @@ package smartloc.driver.tracking;
 import android.content.Context;
 import android.location.Location;
 
-class LocationTrackerImpl implements LocationTracker {
-    private static volatile LocationTracker instance = null;
-
+public class LocationTrackerImpl implements LocationTracker {
     private boolean isRunning;
 
     private LocationTrackerSingleProvider gps;
     private LocationTrackerSingleProvider network;
 
-    private LocationTrackerImpl(Context context) {
+    public LocationTrackerImpl(Context context) {
         gps = new LocationTrackerSingleProvider(context, LocationTrackerSingleProvider.ProviderType.GPS);
         network = new LocationTrackerSingleProvider(context, LocationTrackerSingleProvider.ProviderType.Network);
-    }
-
-    static LocationTracker getInstance(Context context) {
-        if (instance == null) {
-            synchronized (LocationTrackerImpl.class) {
-                if (instance == null) {
-                    instance = new LocationTrackerImpl(context);
-                    instance.start();
-                }
-            }
-        }
-        return instance;
     }
 
     @Override

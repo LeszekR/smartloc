@@ -109,7 +109,7 @@ function ustawKolory(teraz) {
         wiersz = dajElemPoId("wiersz_" + i);
 
         // sygnalizacja, że dawno nie odpytano pozycji
-        pole = dajDzieckoPoKlasie(wiersz, "td_ost_odpyt", "div_ost_odpyt");
+        pole = dajDzieckoPoKlasie(wiersz, ["td_ost_odpyt", "div_ost_odpyt"]);
         czasOdpytania = dane_sam[i]["ost_odpyt"];
 
         if (czasOdpytania == '') {
@@ -130,7 +130,7 @@ function ustawKolory(teraz) {
         }
 
         // informacja o nie odczytanej wiadomości
-        pole = dajDzieckoPoKlasie(wiersz, "td_nowa_wiadom", "div_nowa_wiadom");
+        pole = dajDzieckoPoKlasie(wiersz, ["td_nowa_wiadom", "div_nowa_wiadom"]);
 
         if (dane_sam[i]["nowa_wiadom"] == "1")
             pole.classList.add("jestOk");
@@ -139,7 +139,7 @@ function ustawKolory(teraz) {
 
 
         // ostrzeżenie przed możliwym spóźnieniem
-        pole = dajDzieckoPoKlasie(wiersz, "td_czas_dojazdu", "div_czas_dojazdu");
+        pole = dajDzieckoPoKlasie(wiersz, ["td_czas_dojazdu", "div_czas_dojazdu"]);
         alarm = alarmSpoznienia(dane_sam[i], teraz);
 
         if (alarm == 2) {
@@ -156,7 +156,7 @@ function ustawKolory(teraz) {
         }
 
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
-        pole = dajDzieckoPoKlasie(wiersz, "td_tel_aktywny", "div_tel_aktywny");
+        pole = dajDzieckoPoKlasie(wiersz, ["td_tel_aktywny", "div_tel_aktywny"]);
         var akt = dane_sam[i]["tel_aktywny"];
 
         if (akt == 'aktywny') {

@@ -237,7 +237,7 @@ function dajDzieckoPoId(parentElem, idLista) {
     var chldr = parentElem.children;
 
 	var id = idLista[0];
-	var inneId = idLista.splice(1);
+	var inneId = idLista.slice(1);
 
     for (var i in chldr)
         if (chldr[i].id == id) {
@@ -257,7 +257,7 @@ function dajDzieckoPoKlasie(parentElem, klLista) {
     var chldr = parentElem.children;
 
 	var kl = klLista[0];
-	var inneKl = klLista.splice(1);
+	var inneKl = klLista.slice(1);
 
     for (var i in chldr)
         if (chldr[i].classList.contains(kl)) {
@@ -289,6 +289,11 @@ function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
 
 //    console.log(indexTekstu);
+
+	if (slownik[indexTekstu] == undefined){
+		slownik[indexTekstu] = indexTekstu;
+		console.log("Brak tłumaczenia \"" + indexTekstu + "\"!");
+	}
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 
@@ -454,3 +459,35 @@ function policzZaznaczone() {
     nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
 }
 
+//------------------------------------------------------------------------------
+function showLeftPanel(){
+	$("#prawa").animate({
+		width: '50%'
+	}, 400, function(){
+		google.maps.event.trigger(mapaSamochodow, "resize");
+	});
+	$("#lewa").animate({
+		width: '50%'
+	}, 400, function(){
+		$("#lewa>*").css("width", "100%");
+	});
+	
+	ukryjElement("prz_showLeftPanel");
+	pokazElement("prz_hideLeftPanel");
+}
+
+//------------------------------------------------------------------------------
+function hideLeftPanel(){
+	$("#lewa>*").css("width", $("#lewa").width() + "px");
+	$("#lewa").animate({
+		width: '0%'
+	}, 400);
+	$("#prawa").animate({
+		width: '100%'
+	}, 400, function(){
+		google.maps.event.trigger(mapaSamochodow, "resize");
+	});
+	
+	ukryjElement("prz_hideLeftPanel");
+	pokazElement("prz_showLeftPanel");
+}

@@ -216,6 +216,9 @@
 
                 <!--=========================================================-->
                 <div id="prawa_menu">
+                    <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" data-tx=">" value=" ">
+                    <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" data-tx="<" value=" ">
+                    
                     <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">
                     <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value=" ">
 
@@ -448,6 +451,7 @@
                         <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">
                         <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value=" ">
                         <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy" value=" ">
+                        <input id="prz_blekitny" type="button" class="przycisk" data-tx="blekitny" value=" ">
                     </div>
                     <div id="okno_kolory_dol">                        
                         <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
