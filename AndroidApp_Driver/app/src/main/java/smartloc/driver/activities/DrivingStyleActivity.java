@@ -5,7 +5,12 @@ import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 
+import java.util.Set;
+
+import smartloc.driver.Main;
+import smartloc.driver.PersistentData;
 import smartloc.driver.R;
+import smartloc.driver.messages.Message;
 
 public class DrivingStyleActivity extends AppCompatActivity {
     //Constants
@@ -25,5 +30,13 @@ public class DrivingStyleActivity extends AppCompatActivity {
 
     public void buttonSendFakeRouteOnClick(View view) {
         // TODO
+    }
+
+    public void buttonRemoveAllMessagesOnClick(View view) {
+        PersistentData data = Main.getInstance().getPersistentData();
+
+        Set<Message> messages = data.getMessages();
+        messages.clear();
+        data.setMessages(messages);
     }
 }
