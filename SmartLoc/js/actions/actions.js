@@ -465,6 +465,9 @@ function showLeftPanel(){
 		width: '50%'
 	}, 400, function(){
 		google.maps.event.trigger(mapaSamochodow, "resize");
+		if (mapaTrasy != null){
+			google.maps.event.trigger(mapaTrasy, "resize");
+		}
 	});
 	$("#lewa").animate({
 		width: '50%'
@@ -486,6 +489,9 @@ function hideLeftPanel(){
 		width: '100%'
 	}, 400, function(){
 		google.maps.event.trigger(mapaSamochodow, "resize");
+		if (mapaTrasy != null){
+			google.maps.event.trigger(mapaTrasy, "resize");
+		}
 	});
 	
 	ukryjElement("prz_hideLeftPanel");
