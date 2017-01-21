@@ -17,7 +17,7 @@ public class Protocols {
     public void sendPosition(double longitude, double latitude) {
         String message = MessageBuilder.buildSingle(MessageTypeToServer.REPORT_POSITION,
                 String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()),
-                String.valueOf(Util.getTimeEpoch()),
+                String.valueOf(currentTimestamp()),
                 String.valueOf(longitude),
                 String.valueOf(latitude));
 
@@ -30,7 +30,7 @@ public class Protocols {
         params.add(String.valueOf(Main.getInstance().getPersistentData().takeNextMessageID()));
 
         for (Position position : positions) {
-            params.add(String.valueOf(position.getTime()));
+            params.add(String.valueOf(millisToSeconds(position.getTime())));
             params.add(String.valueOf(position.getLongitude()));
             params.add(String.valueOf(position.getLatitude()));
         }
@@ -49,5 +49,13 @@ public class Protocols {
 
     private void receivedMessage(MessageTypeFromServer messageType, List<String> params) {
         // TODO
+    }
+
+    private long millisToSeconds(long millis) {
+        return millis / 1000;
+    }
+
+    private long currentTimestamp() {
+        return millisToSeconds(System.currentTimeMillis());
     }
 }

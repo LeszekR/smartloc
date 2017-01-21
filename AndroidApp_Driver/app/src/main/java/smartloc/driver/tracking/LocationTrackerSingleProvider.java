@@ -58,7 +58,7 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     @Override
     public boolean hasLocation() {
         return lastLocation != null &&
-                Util.getTimeEpoch() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
+                System.currentTimeMillis() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
     }
 
     @Override
@@ -88,7 +88,7 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
 
     @Override
     public void onLocationChanged(Location location) {
-        long now = Util.getTimeEpoch();
+        long now = System.currentTimeMillis();
         lastLocation = location;
         lastTime = now;
     }

@@ -1,6 +1,8 @@
 package smartloc.driver.activities;
 
+import android.content.Intent;
 import android.util.Log;
+import android.view.View;
 import android.widget.TextView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -27,5 +29,9 @@ public class CurrentOrderActivity extends AppCompatActivity {
         }
 
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
+    }
+
+    public void buttonMessagesOnClick(View view) {
+        startActivity(new Intent(this, MessagesActivity.class));
     }
 }

@@ -17,4 +17,5 @@
     <string name="Status_Closed">closed</string>
     <string name="Status_Current">current</string>
     <string name="Status_ForLater">for later</string>
+    <string name="button_messages">Messages</string>
 </resources>

@@ -17,4 +17,5 @@
     <string name="Status_Current">bieżące</string>
     <string name="Status_Closed">zamknięte</string>
     <string name="button_tracking_disable">Wyłącz raportowanie</string>
+    <string name="button_messages">Wiadomości</string>
 </resources>
