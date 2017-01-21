@@ -208,6 +208,32 @@
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="wiadom_lista" class="ukryj"></div>
                 <?php } ?>
+
+                <?php if($gr<3){ ?>
+                <!--=========================================================-->
+                <div id="zlecenia"  class="ukryj">
+                    <div id="naglowki_zlecenia">
+                        <table id="zlec_nag">
+                        <tbody id="zlec_nag_body">
+                        <tr>
+                            <td id="nag_wybierz" class="td_wybierz"></td>
+                            <td id="nag_ost_odpyt" class="td_ost_odpyt" data-tx="czas_od_odpyt"></td>
+                            <td id="nag_sam_nr_rej" class="td_sam_nr_rej" data-tx="samochod"></td>
+                            <td id="nag_status" class="td_status" data-tx="status_zalad_rozlad"></td>
+                            <td id="nag_czas_dojazdu" class="td_czas_dojazdu" data-tx="czas_dojazdu"></td>
+                            <td id="nag_spedytorzy" class="td_spedytorzy" data-tx="spedytor"></td>
+                            <td id="nag_tel_aktywny" class="td_tel_aktywny" data-tx="apk_tel_aktywna"></td>
+                            <td id="nag_ostatni" class="td_ostatni"></td>
+                        </tr>
+                        </tbody>
+                        </table>
+                    </div>
+                    <div id="order_list">
+                        <table id="order_table">
+                        </table>
+                    </div>
+                </div>
+                <?php } ?>
             </div>
 
 
