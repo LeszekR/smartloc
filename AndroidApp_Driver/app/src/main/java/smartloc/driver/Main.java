@@ -14,10 +14,10 @@ public class Main extends Application {
 
     //Data
     private VolatileData volatileData = new VolatileData();
-    private PersistentData persistentData = new PersistentData();
+    private PersistentData persistentData;
     private Talker talker = new Talker();
     private Protocols protocols = new Protocols();
-    private LocationTracker locationTracker = new LocationTrackerImpl(this);
+    private LocationTracker locationTracker;
 
     //Constants
     private static final String LOG_TAG = "Main";
@@ -54,6 +54,8 @@ public class Main extends Application {
         instance = this;
 
         persistentData = new PersistentData();
+
+        locationTracker = new LocationTrackerImpl(this.getApplicationContext());
 
         Log.i(LOG_TAG, "Application instance created.");
     }
