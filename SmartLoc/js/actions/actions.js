@@ -152,19 +152,19 @@ function addButtonActionsCommon() {
 //    // czyszczenie tekstu wiadomości z niedozwolonych znaków
 //    $("#wiad_tekst").change(usunZleZnaki);
 //
-//    // zaznaczanie kolorem wierszy z wybranym checkboxem
-//    $("#samoch_lista_body").find("tr").each(function () {
-//        var wrsz = $(this);
-//        $(this).find("input[type=checkbox]").change(function () {
-//            if ($(this).prop("checked") === true) {
-//                wrsz.addClass("zaznaczChkb");
-//            }
-//            else {
-//                wrsz.removeClass("zaznaczChkb");
-//            }
-//            pokazWiadAdresyN();
-//        });
-//    });
+    // zaznaczanie kolorem wierszy z wybranym checkboxem
+    $("#samoch_lista_body").find("tr").each(function () {
+        var wrsz = $(this);
+        $(this).find("input[type=checkbox]").change(function () {
+            if ($(this).prop("checked") === true) {
+                wrsz.addClass("zaznaczChkb");
+            }
+            else {
+                wrsz.removeClass("zaznaczChkb");
+            }
+            pokazWiadAdresyN();
+        });
+    });
 }
 
 ////------------------------------------------------------------------------------

@@ -48,11 +48,11 @@ function addActions(type) {
 function addButtonActions() {
     var button_acts = [
 
-        // górny pasek - przyciski
-        ["prz_pl", jezykPl],
-        ["prz_en", jezykEn],
-        ["prz_fr", jezykFr],
-        ["prz_ustawienia", pokazMenu],
+//        // górny pasek - przyciski
+//        ["prz_pl", jezykPl],
+//        ["prz_en", jezykEn],
+//        ["prz_fr", jezykFr],
+//        ["prz_ustawienia", pokazMenu],
 
         // menu
 //        ["prz_zmien_haslo", ],
@@ -107,16 +107,16 @@ function addButtonActions() {
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
         ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
 
-        // filtr samochodów
-        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-        ["prz_text_combo_1", zamienTekstCombo],
-        ["prz_text_combo_2", zamienTekstCombo],
-        ["prz_text_combo_3", zamienTekstCombo],
-        ["prz_filtr_sam_ok", filtruj],
-        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
-        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
-        ["prz_niepuste", ukryjPusteSamoch],
-        ["prz_puste", ukryjPelneSamoch],
+//        // filtr samochodów
+//        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
+//        ["prz_text_combo_1", zamienTekstCombo],
+//        ["prz_text_combo_2", zamienTekstCombo],
+//        ["prz_text_combo_3", zamienTekstCombo],
+//        ["prz_filtr_sam_ok", filtruj],
+//        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
+//        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
+//        ["prz_niepuste", ukryjPusteSamoch],
+//        ["prz_puste", ukryjPelneSamoch],
 
         // zdjęcie do wiadomości
         ["prz_poprzednie", zdjeciePoprzednie],
@@ -140,19 +140,19 @@ function addButtonActions() {
     // czyszczenie tekstu wiadomości z niedozwolonych znaków
     $("#wiad_tekst").change(usunZleZnaki);
 
-    // zaznaczanie kolorem wierszy z wybranym checkboxem
-    $("#samoch_lista_body").find("tr").each(function () {
-        var wrsz = $(this);
-        $(this).find("input[type=checkbox]").change(function () {
-            if ($(this).prop("checked") === true) {
-                wrsz.addClass("zaznaczChkb");
-            }
-            else {
-                wrsz.removeClass("zaznaczChkb");
-            }
-            pokazWiadAdresyN();
-        });
-    });
+//    // zaznaczanie kolorem wierszy z wybranym checkboxem
+//    $("#samoch_lista_body").find("tr").each(function () {
+//        var wrsz = $(this);
+//        $(this).find("input[type=checkbox]").change(function () {
+//            if ($(this).prop("checked") === true) {
+//                wrsz.addClass("zaznaczChkb");
+//            }
+//            else {
+//                wrsz.removeClass("zaznaczChkb");
+//            }
+//            pokazWiadAdresyN();
+//        });
+//    });
     
 //    // wybór zdjęć do wysłania
 //    $('#wybor_plikow').change(dodajZdjecia);

@@ -18,16 +18,16 @@ function obslugaPolFormularzy() {
 }
 
 //==============================================================================
-function dodajAkcje(typ) {
-    switch (typ) {
-        case "init":
-        {
-            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
-            dodajAkcjePrzyciskow();
-            break;
-        }
+function addActions(type) {
+    switch (type) {
+//        case "init":
+//        {
+//            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
+//            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
+//            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
+//            dodajAkcjePrzyciskow();
+//            break;
+//        }
         case "listaSamochodow":
         {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
@@ -42,26 +42,26 @@ function dodajAkcje(typ) {
 }
 
 //------------------------------------------------------------------------------
-function dodajAkcjePrzyciskow() {
-    var akcje_przyciskow = [
+function addButtonActions() {
+    var button_acts = [
 
-        // górny pasek - przyciski
-        ["prz_showLeftPanel", showLeftPanel],
-        ["prz_hideLeftPanel", hideLeftPanel],
-        ["prz_pl", jezykPl],
-        ["prz_en", jezykEn],
-        ["prz_fr", jezykFr],
-        ["prz_ustawienia", pokazMenu],
+//        // górny pasek - przyciski
+//        ["prz_showLeftPanel", showLeftPanel],
+//        ["prz_hideLeftPanel", hideLeftPanel],
+//        ["prz_pl", jezykPl],
+//        ["prz_en", jezykEn],
+//        ["prz_fr", jezykFr],
+//        ["prz_ustawienia", pokazMenu],
 
         // menu
-        ["prz_zmien_haslo", ],
+//        ["prz_zmien_haslo", ],
 //        ["prz_ust_kontr_aut", ],
 //        ["prz_alarmy", ],
 //        ["prz_dodaj_uzytk", pokazDodajUzytkownika],
-        ["prz_kolory", pokazKolory],
+//        ["prz_kolory", pokazKolory],
 
         // ekran samochody
-        ["prz_sam_zaznacz", zaznaczChkb],
+//        ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
 //        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
@@ -103,16 +103,16 @@ function dodajAkcjePrzyciskow() {
 //        ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
 //        ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
 
-        // filtr samochodów
-        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-        ["prz_text_combo_1", zamienTekstCombo],
-        ["prz_text_combo_2", zamienTekstCombo],
-        ["prz_text_combo_3", zamienTekstCombo],
-        ["prz_filtr_sam_ok", filtruj],
-        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
-        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
-        ["prz_niepuste", ukryjPusteSamoch],
-        ["prz_puste", ukryjPelneSamoch],
+//        // filtr samochodów
+//        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
+//        ["prz_text_combo_1", zamienTekstCombo],
+//        ["prz_text_combo_2", zamienTekstCombo],
+//        ["prz_text_combo_3", zamienTekstCombo],
+//        ["prz_filtr_sam_ok", filtruj],
+//        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
+//        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
+//        ["prz_niepuste", ukryjPusteSamoch],
+//        ["prz_puste", ukryjPelneSamoch],
 
         // zdjęcie do wiadomości
         ["prz_poprzednie", zdjeciePoprzednie],
@@ -122,11 +122,11 @@ function dodajAkcjePrzyciskow() {
 //        ["prz_sam_pozycja", atrStat],
 //        ["prz_wiad_akcje", atrStat],
 
-        // dialog
-        ["prz_dialog_ok", ukryjDialog],
+//        // dialog
+//        ["prz_dialog_ok", ukryjDialog],
 
     ];
-    akcje_przyciskow.forEach(function (p) {
+    button_acts.forEach(function (p) {
 		var element = document.getElementById(p[0]);
 		if (element !== undefined){
 			element.addEventListener('click', p[1]);
@@ -138,19 +138,19 @@ function dodajAkcjePrzyciskow() {
     // czyszczenie tekstu wiadomości z niedozwolonych znaków
     $("#wiad_tekst").change(usunZleZnaki);
 
-    // zaznaczanie kolorem wierszy z wybranym checkboxem
-    $("#samoch_lista_body").find("tr").each(function () {
-        var wrsz = $(this);
-        $(this).find("input[type=checkbox]").change(function () {
-            if ($(this).prop("checked") === true) {
-                wrsz.addClass("zaznaczChkb");
-            }
-            else {
-                wrsz.removeClass("zaznaczChkb");
-            }
-            pokazWiadAdresyN();
-        });
-    });
+//    // zaznaczanie kolorem wierszy z wybranym checkboxem
+//    $("#samoch_lista_body").find("tr").each(function () {
+//        var wrsz = $(this);
+//        $(this).find("input[type=checkbox]").change(function () {
+//            if ($(this).prop("checked") === true) {
+//                wrsz.addClass("zaznaczChkb");
+//            }
+//            else {
+//                wrsz.removeClass("zaznaczChkb");
+//            }
+//            pokazWiadAdresyN();
+//        });
+//    });
     
     // wybór zdjęć do wysłania
     $('#wybor_plikow').change(dodajZdjecia);
@@ -174,7 +174,7 @@ function dodajAkcjeNagSamochodow(nag) {
 
 //------------------------------------------------------------------------------
 function dodajAkcjeListySamochodow(wrsz) {
-    wrsz.addEventListener('click', wybierzWiersz);
+//    wrsz.addEventListener('click', wybierzWiersz);
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
 //    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
 }

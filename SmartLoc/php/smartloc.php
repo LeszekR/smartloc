@@ -82,12 +82,12 @@
         
         <?php } else if ($gr == 3) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
-            <script src="../js/actions/actions_carrier.js"></script>
+            <script src="../js/actions/actions_customer.js"></script>
             <script src="../js/html_create/main_list_customer.js"></script>
             
         <?php } else if ($gr == 4) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
-            <script src="../js/actions/actions_customer.js"></script>
+            <script src="../js/actions/actions_carrier.js"></script>
             <script src="../js/html_create/main_list_carrier.js"></script>
             <script src="../js/html_create/msg_list_carrier.js"></script>
         <?php } ?>
