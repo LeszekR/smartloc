@@ -30,6 +30,7 @@ public class MonitorService extends Service {
         alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
         alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
+        LocationTrackerImpl.getInstance(getApplicationContext());
     }
 
     @Override
