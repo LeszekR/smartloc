@@ -198,7 +198,9 @@ function typAdresu(adres){
 
 //------------------------------------------------------------------------------
 function statusAdresu(adres){
-	return (adres.t == "" ? "domyslny" : "odwiedzony");
+	//return (adres.t == "" ? "domyslny" : "odwiedzony");
+        //!!!!!!!!
+        return (adres.zal_rozl == "zal" ? "domyslny" : "odwiedzony");
 }
 
 //------------------------------------------------------------------------------
@@ -229,7 +231,7 @@ function narysujPrzebiegTrasy(adresy, zlecenie){
 	
 	var pozostaleAdresy = [];
 	for(i in adresy){
-		if (adresy[i].t == ""){
+		if (statusAdresu(adresy[i]) != "odwiedzony"){
 			pozostaleAdresy[pozostaleAdresy.length] = adresy[i];
 		}
 	}

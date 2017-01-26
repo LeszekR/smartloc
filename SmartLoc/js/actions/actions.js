@@ -294,10 +294,10 @@ function wstawOpis(element) {
 
 //    console.log(indexTekstu);
 
-	if (slownik[indexTekstu] == undefined){
-		slownik[indexTekstu] = indexTekstu;
-		console.log("Brak tłumaczenia \"" + indexTekstu + "\"!");
-	}
+//	if (slownik[indexTekstu] == undefined){
+//		slownik[indexTekstu] = indexTekstu;
+//		console.log("Brak tłumaczenia \"" + indexTekstu + "\"!");
+//	}
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 
@@ -467,10 +467,13 @@ function policzZaznaczone() {
     nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
 }
 
+var oldLeftWidth = null;
+var oldRightWidth = null;
+
 //------------------------------------------------------------------------------
 function showLeftPanel(){
 	$("#prawa").animate({
-		width: '50%'
+		width: oldRightWidth
 	}, 400, function(){
 		google.maps.event.trigger(mapaSamochodow, "resize");
 		if (mapaTrasy != null){
@@ -483,7 +486,7 @@ function showLeftPanel(){
 	
 	
 	$("#lewa").animate({
-		width: '50%'
+		width: oldLeftWidth
 	}, 400, function(){
 		$("#lewa>*").css("width", "100%");
 	});
@@ -500,6 +503,11 @@ function showLeftPanel(){
 
 //------------------------------------------------------------------------------
 function hideLeftPanel(){
+        if (oldLeftWidth == null){
+            oldLeftWidth = $("#lewa").css("width");
+            oldRightWidth = $("#prawa").css("width");
+        }
+    
 	$("#lewa>*").css("width", $("#lewa").width() + "px");
 	$("#lewa").animate({
 		width: '0%'

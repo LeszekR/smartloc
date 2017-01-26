@@ -28,6 +28,11 @@ function dajAdresy($zlecenie, $pelne) {
     }
 
     $adresy = sqlSelect("public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
+    
+    // OBEJSCIE USUNAC!!!!!!!!!!!!!!!!!!!
+    /*foreach($adresy as $i=>$foo){
+        $adresy[$i]['t'] = ($adresy[$i]['zal_rozl'] == 'rozl' ? "" : "5");
+    }*/
 
     $adresy = json_encode($adresy);
     $adresy = str_replace('null', '""', $adresy);

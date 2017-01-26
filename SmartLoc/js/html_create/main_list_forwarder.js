@@ -4,7 +4,8 @@ var samoch_html = [
     "samoch_mapa",
     "prz_sam_pozycja",
     "prz_sam_wiadomosc",
-    "prz_sam_zlecenia",
+    "prz_zlec_przydziel",
+//    "prz_sam_zlecenia",
     "prz_sam_odswiez",
     "samoch_mapa",
     "prz_sam_zaznacz"];
@@ -12,8 +13,7 @@ var samoch_html = [
 var zlec_html = [
     "zlecenia", 
     "samoch_mapa",
-    "prz_wiad_samochody",
-    "prz_zlec_przydziel"];
+    "prz_wiad_samochody"];
 
 var wiad_html = [
     "wiadom_naglowki", 

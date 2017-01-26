@@ -119,7 +119,7 @@
             <div id="lewa" class="lewa_glowna">
 
                 <!--=========================================================-->
-                <div id="samochody" class="ukry">
+                <div id="samochody">
                     <div id="samoch_naglowki" class="naglowki">
                         <table id="samoch_nag" class="nag">
                         <tbody id="samoch_nag_body" class="nag_body">
@@ -206,7 +206,7 @@
 
                 <?php if($gr!=3){ ?>
                 <!--=========================================================-->
-                <div id="wiadom_naglowki"  class="ukryj">
+                <div id="wiadom_naglowki" class="ukryj">
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2 data-tx="zlecenie"></h2>
                         <h3 id="wiad_nr_zlec_naszego"></h3>
@@ -254,8 +254,8 @@
 
                 <!--=========================================================-->
                 <div id="prawa_menu">
-                    <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" data-tx=">" value=" ">
-                    <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" data-tx="<" value=" ">
+                    <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
+                    <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
                     
                     <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">
                     <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value=" ">
@@ -340,8 +340,8 @@
                     <?php } ?>
 
                     <?php if($gr<3){ ?> 
-                    <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="zlecenia" value=" ">
-                    <input id="prz_zlec_przydziel" type="button" class="przycisk ukryj" data-tx="przydziel_zlecenia" value=" ">
+                    <input id="prz_sam_zlecenia" type="button" class="przycisk ukryj" data-tx="zlecenia" value=" ">
+                    <input id="prz_zlec_przydziel" type="button" class="przycisk" data-tx="przydziel_zlecenia" value=" ">
                     <?php } ?>
 
                     <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value=" ">
