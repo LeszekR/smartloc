@@ -15,17 +15,17 @@ sendHttp($data);
 //------------------------------------------------------------------------------
 function dajPozycje($zlecenie) {
 
-    $samochod_id = sqlSelect("public.sl_zlecenie", "samochod_id", "nr_zlec_naszego=$1", array($zlecenie));
+    $samochod_id = sqlSelect('',"public.sl_zlecenie", "samochod_id", "nr_zlec_naszego=$1", array($zlecenie));
 
     $okres = [];
-    $okres = sqlSelect("smartloc.zlecenie_monitorowane", "EXTRACT(epoch from start) AS start, EXTRACT(epoch from koniec) AS koniec", "nr_zlec_naszego=$1", array($zlecenie));
+    $okres = sqlSelect('',"smartloc.zlecenie_monitorowane", "EXTRACT(epoch from start) AS start, EXTRACT(epoch from koniec) AS koniec", "nr_zlec_naszego=$1", array($zlecenie));
 
     if ($okres != false) {
         $start = $okres['start'];
         $koniec = $okres['koniec'];
 
 //<<<<<<< HEAD
-//        $pozycje = sqlSelect("smartloc.pozycja", "id,c AS t,x,y", "samochod_id = $1 AND c >= $2 AND c <= $3 "
+//        $pozycje = sqlSelect('',"smartloc.pozycja", "id,c AS t,x,y", "samochod_id = $1 AND c >= $2 AND c <= $3 "
 //                . "ORDER BY t", array($samochod_id, $start, $koniec)
 //        );
 //
@@ -34,7 +34,7 @@ function dajPozycje($zlecenie) {
 //        }
 //
 //=======
-        $pozycje = sqlSelect('smartloc.pozycja', 
+        $pozycje = sqlSelect('','smartloc.pozycja', 
                             'id,c AS t,x,y', 
                             'samochod_id = $1 AND c >= $2 AND c <= $3 '
                             . 'ORDER BY t',

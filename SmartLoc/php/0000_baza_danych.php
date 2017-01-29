@@ -16,6 +16,7 @@ function logError($info) {
 class BazaPg {
 
     public static $db;
+    private static $prep_stat = [];
 
     //......................................................
     private static function polaczBaze() {
@@ -37,6 +38,8 @@ class BazaPg {
 
     //......................................................
     public static function prepareStatment($nazwaZapyt, $sql) {
+
+        self::polaczBaze();
 
         // sprawdzenie czy w bazie jest już ten prepared statement
         if ($nazwaZapyt !== '') {
@@ -124,8 +127,7 @@ class BazaPg {
     }
 
     //......................................................
-    private static function sqlZapyt($nazwaZapyt, $sql, $wartosci = null) {
-        static $prep_stat = [];
+    private static function sqlZapyt($nazwaZapyt, $sql = null, $wartosci = null) {
 
         self::polaczBaze();
 
@@ -135,6 +137,9 @@ class BazaPg {
             // zapytanie bez parametrów od użytkownika - proste
             $result = @pg_query(self::$db, $sql);
         }
+        else if ($nazwaZapyt === '') {
+            $result = pg_query_params(self::$db, $sql, $wartosci);
+        }
         else {
 
             $nowy_prep_stat;
@@ -142,16 +147,15 @@ class BazaPg {
             // jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
             if (!in_array($nazwaZapyt, $prep_stat)) {
                 $nowy_prep_stat = self::prepareStatment($nazwaZapyt, $sql);
+
+                // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
+                if ($nowy_prep_stat !== false) {
+                    array_push($prep_stat, $nazwaZapyt);
+                }
             }
 
-//            if ($nowy_prep_stat !== false) {
-            // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
-            if ($nazwaZapyt !== '') {
-                array_push($prep_stat, $nazwaZapyt);
-            }
             // wykonanie zapytania z parametrami od użytkownika
             $result = pg_execute(self::$db, $nazwaZapyt, $wartosci);
-//            }
         }
 
 

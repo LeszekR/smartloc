@@ -16,7 +16,7 @@
 //}
 //
 ////------------------------------------------------------------------------------
-//function sqlSelect($tablica, $kolumny, $warunki) {
+//function sqlSelect('',$tablica, $kolumny, $warunki) {
 //    
 //    
 //}

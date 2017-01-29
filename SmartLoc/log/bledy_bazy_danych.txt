@@ -588,3 +588,11 @@ HINT:  Nie można wybrać najlepiej pasującego operatora. Być może należy do
                 sped_kli,
                 sped_auto
             FROM public.sl_zlecenie;<br><br> - 0
+2017-Jan-Sun 06:11:46Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0
+2017-Jan-Sun 06:13:25Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0
+2017-Jan-Sun 06:14:06Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0
+2017-Jan-Sun 06:17:24Postgres:<br>BŁĄD:  nienazwane przygotowane wyrażenie nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0
+2017-Jan-Sun 06:22:26Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 1 parametrów, zaś przygotowane wyrażenie "" wymaga 0<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0
+2017-Jan-Sun 06:24:19Postgres:<br>BŁĄD:  błąd składni w lub blisko "="
+LINE 1: ..., firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;
+                                                                   ^<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0

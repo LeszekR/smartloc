@@ -27,7 +27,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 //------------------------------------------------------------------------------
 function sprawdzLogowanie($log_login, $log_haslo) {
 
-    $uzytkownik = sqlSelect('smartloc.uzytkownik', 'imie, nazwisko, haslo, firma_id, grupa_id', "login=$1", array($log_login));
+    $uzytkownik = sqlSelect('','smartloc.uzytkownik', 'imie, nazwisko, haslo, firma_id, grupa_id', "login=$1", array($log_login));
 
     if (password_verify($log_haslo, $uzytkownik['haslo'])) {
         

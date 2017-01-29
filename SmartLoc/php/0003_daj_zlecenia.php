@@ -10,7 +10,7 @@ require '0000_baza_zapytania_proste.php';
 //
 //// pobranie zestawu danych zależnych od grupy i firmy użytkownika
 //if ($grupa_id === 1 || $grupa_id === 2) {
-//    $data = sqlSelect("public.sl_samochod_zlecenie");
+//    $data = sqlSelect('',"public.sl_samochod_zlecenie");
 //}
 //else if ($grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
     $data = getOrdersAll();

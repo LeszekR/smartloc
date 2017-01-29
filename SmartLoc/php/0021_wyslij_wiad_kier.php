@@ -40,7 +40,7 @@ function pushToPhone($phone, $msg) {
     /* prowizorka */ $key = 'AIzaSyBft-RRY2hQZ2XlX6vwhv7poBUuS0jfFXs';
 
 
-    $firebaseId = sqlSelect('smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
+    $firebaseId = sqlSelect('','smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 
     if (!$firebaseId) {
         // ==> obsłużyć brak firebase_id
@@ -77,7 +77,7 @@ function sendMsgToDriver($phone, $samochod_id,
                          $author = '', $sendTime = '', $text = '') {
 
     if ($phone === null) {
-        $phone = sqlSelect("public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
+        $phone = sqlSelect('',"public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
     }
     
     // ==> OBSŁUŻYC  brak telefonu w bazie

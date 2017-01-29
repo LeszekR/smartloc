@@ -27,7 +27,7 @@ function dajAdresy($zlecenie, $pelne) {
         $kol = "zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t";
     }
 
-    $adresy = sqlSelect("public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
+    $adresy = sqlSelect('',"public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
     
     // OBEJSCIE USUNAC!!!!!!!!!!!!!!!!!!!
     /*foreach($adresy as $i=>$foo){

@@ -11,7 +11,7 @@ function getPendingMsgs($phone) {
     global $okres_blokady_zadania_brakow_sms;
 
     // sprawdzenie czy już upłynął wymagany czas od ostatniego wysłania zaległych wiadomości
-    $czas_brakow_sms = sqlSelect("smartloc.kierowca_monitorowany", "EXTRACT (EPOCH FROM czas_brakow_sms) AS czas", "telefon = $1", array($phone));
+    $czas_brakow_sms = sqlSelect('',"smartloc.kierowca_monitorowany", "EXTRACT (EPOCH FROM czas_brakow_sms) AS czas", "telefon = $1", array($phone));
 
     if (time() > $czas_brakow_sms + $okres_blokady_zadania_brakow_sms) {
 
@@ -19,7 +19,7 @@ function getPendingMsgs($phone) {
         BazaPg::Begin();
 
         // pobranie zaległych wiadomości
-        $samochod_id = sqlSelect("public.sl_kierowca", "samochod_id", "telefon = $1", array($phone));
+        $samochod_id = sqlSelect('',"public.sl_kierowca", "samochod_id", "telefon = $1", array($phone));
 
         $sql = "SELECT w.id, nadawca, tresc, c AS czas_nad
                 FROM 

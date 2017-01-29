@@ -39,7 +39,7 @@ function zapiszWiadBiura($trucks, $msgTx) {
     foreach ($truckArr as $regNo) {
 
         BazaPg::Begin();
-        $samochod_id = sqlSelect("public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array($regNo));
+        $samochod_id = sqlSelect('',"public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array($regNo));
 
         if ($samochod_id === null) {
             echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo";

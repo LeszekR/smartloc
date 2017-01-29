@@ -45,13 +45,13 @@ require '0000_wyslij_dane.php';
 // 1. jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
 // 2. jeżeli zapytano o jeden lub więcej rekordów - zwraca tablicę asocjacyjną
 //
-function sqlSelect($tablica, $kolumny = '', $warunki = '', $wartosci = []) {
+function sqlSelect($nazwaZapyt, $tablica, $kolumny = '', $warunki = '', $wartosci = []) {
     if ($kolumny === '')
         $kolumny = '*';
     if ($warunki != '')
-        $warunki = 'WHERE ' . $warunki;
-    $sql = "SELECT $kolumny FROM $tablica $warunki;";
-    return BazaPg::sqlZapytanie('', $sql, $wartosci);
+        $warunki = ' WHERE ' . $warunki;
+    $sql = 'SELECT ' . $kolumny . ' FROM ' . $tablica . $warunki . ';';
+    return BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosci);
 }
 
 //------------------------------------------------------------------------------
@@ -66,7 +66,7 @@ function sqlIndeksInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci)
     BazaPg::Begin();
     $ok = sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci);
     if ($ok) {
-        $i = sqlSelect("$tablica", "MAX(id) AS id");
+        $i = sqlSelect('',"$tablica", "MAX(id) AS id");
     }
     BazaPg::Commit();
 
@@ -81,17 +81,25 @@ function sqlIndeksInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci)
 //------------------------------------------------------------------------------
 function sqlUpdate($nazwaZapyt, $tablica, $kolumny, $warunki, $wartosciOrazKryteria) {
     if ($warunki != '')
-        $warunki = 'WHERE ' . $warunki;
-    $sql = "UPDATE $tablica SET $kolumny $warunki;";
+        $warunki = ' WHERE ' . $warunki;
+    $sql = 'UPDATE ' . $tablica . ' SET ' . $kolumny . $warunki . ';';
     BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosciOrazKryteria);
 }
 
 //------------------------------------------------------------------------------
 function sqlDelete($nazwaZapyt, $tablica, $warunki, $kryteria) {
     if ($warunki != '')
-        $warunki = 'WHERE ' . $warunki;
-    $sql = "DELETE FROM $tablica $warunki;";
+        $warunki = ' WHERE ' . $warunki;
+    $sql = 'DELETE FROM ' . $tablica . $warunki . ';';
     BazaPg::sqlZapytanie($nazwaZapyt, $sql, $kryteria);
+}
+
+//------------------------------------------------------------------------------
+function sqlExists($nazwaZapyt, $tablica, $warunki, $kryteria) {
+    if ($warunki != '')
+        $warunki = ' WHERE ' . $warunki;
+    $sql = 'SELECT EXISTS (SELECT * FROM ' . $tablica . $warunki . ');';
+    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $Kryteria);
 }
 
 //------------------------------------------------------------------------------
