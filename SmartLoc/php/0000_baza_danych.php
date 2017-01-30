@@ -145,12 +145,12 @@ class BazaPg {
             $nowy_prep_stat;
 
             // jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
-            if (!in_array($nazwaZapyt, $prep_stat)) {
+            if (!in_array($nazwaZapyt, self::$prep_stat)) {
                 $nowy_prep_stat = self::prepareStatment($nazwaZapyt, $sql);
 
                 // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
                 if ($nowy_prep_stat !== false) {
-                    array_push($prep_stat, $nazwaZapyt);
+                    array_push(self::$prep_stat, $nazwaZapyt);
                 }
             }
 

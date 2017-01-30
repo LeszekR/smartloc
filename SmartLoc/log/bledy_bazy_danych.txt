@@ -596,3 +596,20 @@ HINT:  Nie można wybrać najlepiej pasującego operatora. Być może należy do
 2017-Jan-Sun 06:24:19Postgres:<br>BŁĄD:  błąd składni w lub blisko "="
 LINE 1: ..., firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;
                                                                    ^<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownikWHERE login=$1;<br><br> - 0
+2017-Jan-Mon 07:12:29Postgres:<br>BŁĄD:  przygotowane wyrażenie "pendingTimes" nie istnieje<br><br>Zapytanie SQL:<br>SELECT (SELECT czas_wysl_nieodebr FROM smartloc.kierowca_monitorowany WHERE telefon = $1) + (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) < (SELECT EXTRACT(EPOCH FROM CURRENT_TIMESTAMP));<br><br> - 0
+2017-Jan-Mon 07:17:29Postgres:<br>BŁĄD:  odmowa dostępu do relacji zmienne_globalne<br><br>Zapytanie SQL:<br>SELECT EXTRACT (EPOCH FROM(SELECT czas_wysl_nieodebr FROM smartloc.kierowca_monitorowany WHERE telefon = $1)) + (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) < (SELECT EXTRACT(EPOCH FROM CURRENT_TIMESTAMP));<br><br> - 0
+2017-Jan-Mon 07:18:56Postgres:<br>BŁĄD:  przygotowane wyrażenie "lastTimeOldMsgsRepeat" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr WHERE telefon=$1;<br><br> - 0
+2017-Jan-Mon 07:21:37Postgres:<br>BŁĄD:  przygotowane wyrażenie "lastTimeOldMsgsRepeat" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr WHERE telefon=$1;<br><br> - 0
+2017-Jan-Mon 07:24:12Postgres:<br>BŁĄD:  przygotowane wyrażenie "lastTimeOldMsgsRepeat" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr WHERE telefon=$1;<br><br> - 0
+2017-Jan-Mon 07:25:03Postgres:<br>BŁĄD:  przygotowane wyrażenie "lastTimeOldMsgsRepeat" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $ 1 WHERE telefon=$2;<br><br> - 0
+2017-Jan-Mon 07:25:33Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1485800733"
+HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
+2017-Jan-Mon 07:26:25Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1485800785"
+HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
+2017-Jan-Mon 07:31:24Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1485801084"
+HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
+2017-Jan-Mon 07:39:54Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1485801594"
+HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
+2017-Jan-Mon 07:54:14Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1485802429"
+HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
+2017-Jan-Mon 08:03:00Postgres:<br>BŁĄD:  wartość data/czas "current" nie jest już wspierana<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0

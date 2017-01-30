@@ -80,7 +80,6 @@ function receiveMsgFromPhone($phone) {
     // prepare confirmation of reception of the message(s)
     $recivTime = cutTimeString((string) time());
     $o_pos = null;
-//    $recivConfirm = 'o' . $recivTime;
     $recivConfirm = [];
     array_push($recivConfirm, [$recivTime, '']);
 
@@ -170,20 +169,40 @@ function receiveMsgFromPhone($phone) {
 
 
     // prepare pending messages to which the server has not received reception confs. from the phone
+    $sql = "SELECT (
+                (SELECT czas_wysl_nieodebr FROM smartloc.kierowca_monitorowany WHERE telefon = $1) 
+                + 
+                (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) * INTERVAL '1 second'
+                < 
+                CURRENT_TIMESTAMP
+            );";
+    $itsTimeForPending = BazaPg::sqlZapytanie('pendingRetransmTime', $sql, array($phone));
+
+    $pending = false;
     $pendingString = '';
-    $pending = getPendingMsgs($phone);
-    if ($pending)
-        $pendingString = prepareMessages($pending);
+    if ($itsTimeForPending === 't') {
+
+        $pending = getPendingMsgs($phone);
+        if ($pending)
+            $pendingString = prepareMessages($pending);
+
+        //...==> PO TESTACH przestawić w smartloc.zmienne_globalne.interwal_wysl_nieodebr = 300 (s - zakładam 5 min)
+        // updating the time of last sending of pending msgs. in the database
+        $sql = 'UPDATE smartloc.kierowca_monitorowany
+                SET czas_wysl_nieodebr = CURRENT_TIMESTAMP
+                WHERE telefon = $1;';
+        BazaPg::sqlZapytanie('lastTimeOldMsgs', $sql, array($phone));
+    }
 
     // prepare confirmations of reception of the messages
-    $recivConfirmStr = 'o';
+    $recivConfirmStr = '';
     foreach ($recivConfirm as $rconf) {
         if (strpos($rconf[1], '*') !== false) {
-            $recivConfirmStr .= '^' . $rconf[0] . $rconf[1];
+            $recivConfirmStr .= '^o' . $rconf[0] . $rconf[1];
         }
     }
-    if ($recivConfirmStr === 'o') {
-        $recivConfirmStr = '';
+    if ($recivConfirmStr !== '') {
+        $recivConfirmStr = substr($recivConfirmStr, 1);
     }
 
     // send
@@ -199,8 +218,6 @@ function receiveMsgFromPhone($phone) {
     }
 
 
-    //     // updating the time of last sending of pending msgs. in the database
-    //...==> WYKONAĆ PO TESTACH, bo będzie blokowało zrzut na parę minut - zakładam ok 5 min
 }
 
 //------------------------------------------------------------------------------
