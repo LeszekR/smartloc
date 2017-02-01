@@ -69,7 +69,7 @@ function zapiszWiadBiura($trucks, $msgTx) {
     
     // send all msgs to all drivers
     if ($i > 0) {
-        require '0021_wyslij_wiad_kier.php';
+        require '0021_wyslij_wiad_telef.php';
 
         foreach ($messages as $sw) {
             sendMsgToDriver(null, (int) $sw[0], (int) $sw[1], $author, $time, $msgTx);

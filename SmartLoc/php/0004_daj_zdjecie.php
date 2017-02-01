@@ -1,95 +1,67 @@
 <?php
 
-//require '0000_sanitacja.php';
-// set the sime max upload size in php.ini !
-$maxPicSize = 3000000;
-
 
 //------------------------------------------------------------------------------
-// adres i nazwa skąd pobrane zostanie zdjęcie
-$adresGlowny = '../dane/zdjecia/';
-$adres;
-$nazwa;
+$pixDir;
+$picPath;
+$picName;
 
 //------------------------------------------------------------------------------
-// wysłanie zdjęcia do hosta
+// record new pic
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
-    $nazwa = sanitizeText($_GET["zdjecie"]);
-    $adres = $adresGlowny;
+    global $pixDir;
+    global $picPath;
+    global $picName;
 
-    if (file_exists($adres . $nazwa)) {
+    $pixDir = getGlobalVar('folder_zdjec');
+    $picPath = $pixDir;
+    $picName = sanitizeText($_GET["zdjecie"]);
 
-        // w przypadku zmniejszenia tutaj zmienia się adres zdjęcia na 'tmp'
+    if (file_exists($picPath . $picName)) {
+
+        // in case of downsizing the pic's address here is being changed to 'tmp'
         if (isset($_GET["szer"]) && !empty($_GET["szer"])) {
-            zmniejszZdjecie($adres . $nazwa);
+            downsizeNewPic($picPath . $picName);
             $typPliku = 'image/jpeg';
         }
         else {
-            $info = getimagesize($adres . $nazwa);
+            $info = getimagesize($picPath . $picName);
             $typPliku = $info['mime'];
         }
 
-        // wysłanie zdjęcia do hosta
+        // send the pic to host
         header('Accept-Ranges:bytes');
         header('Content-Type:image/' . $typPliku);
-        header('Content-Length: ' . filesize($adres . $nazwa));
-        readfile($adres . $nazwa);
+        header('Content-Length: ' . filesize($picPath . $picName));
+        readfile($picPath . $picName);
 
         exit;
     }
 }
 
 //------------------------------------------------------------------------------
-function zmniejszZdjecie($plik) {
+function downsizeNewPic($plik) {
 
-    global $adresGlowny;
-    global $adres;
-    global $nazwa;
+    global $pixDir;
+    global $picPath;
+    global $picName;
 
-    // przestawienie adresu na tymczasowy
-    $adres = $adresGlowny . 'tmp/';
+    // switch the address to 'tmp'
+    $picPath = $pixDir . 'tmp/';
 
 
-    // zmniejszenie zdjęcia, jeżeli nie znaleziono gotowej miniatury
-    if (!file_exists($adres . $nazwa)) {
+    // downsize the pic if no ready miniaturized version of it has been found in tmp dir
+    if (!file_exists($picPath . $picName)) {
 
-        // utworzenie katalogu na tymczasowe małe zdjęcie
-        if (!file_exists($adres)) {
-            mkdir($adres);
+        // make sure the tmp dir exists
+        if (!file_exists($picPath)) {
+            mkdir($picPath);
         }
 
         $tSzer = sanitizeText(($_GET["szer"]));
         $tWys = sanitizeText(($_GET["wys"]));
-        downsizePic($adres . $nazwa, $tSzer, $tWys);
-
-
-//        $info = getimagesize($plik);
-//        $zSzer = $info[0];
-//        $zWys = $info[1];
-//
-//        if ($tWys / $tSzer > $zWys / $zSzer) {
-//            $tWys = $tSzer * $zWys / $zSzer;
-//        } else {
-//            $tSzer = $tWys * $zSzer / $zWys;
-//        }
-//
-//        switch ($info['mime']) {
-//            case 'image/jpeg':
-//                $zdj = imagecreatefromjpeg($plik);
-//                break;
-//            case 'image/gif':
-//                $zdj = imagecreatefromgif($plik);
-//                break;
-//            case 'image/png':
-//                $zdj = imagecreatefrompng($plik);
-//                break;
-//        }
-//
-//        // utworzenie zmniejszonego zdjęcia i zapisanie w katalogu tymczasowym
-//        $tmp = imagecreatetruecolor($tSzer, $tWys);
-//        $ok = imagecopyresized($tmp, $zdj, 0, 0, 0, 0, $tSzer, $tWys, $zSzer, $zWys);
-//        imagejpeg($tmp, $adres . $nazwa);
+        downsizePic($picPath . $picName, $tSzer, $tWys);
     }
 }
 
@@ -99,12 +71,11 @@ function zmniejszZdjecie($plik) {
 //        header('Expires: 0');
 //        header('Cache-Control: must-revalidate');
 //        header('Pragma: public');
+
 //------------------------------------------------------------------------------
 // Either width and height or size must be passed here
-//
 function downsizePic($file, $width = null, $height = null, $size = null) {
 
-    global $maxPicSize;
     $oldFile = $file;
     $quality;
 
@@ -112,7 +83,7 @@ function downsizePic($file, $width = null, $height = null, $size = null) {
     $pxWidth = $info[0];
     $pxHeight = $info[1];
 
-    // option 1. downsizing to size required by GET client
+    // option 1. downsize to size required by GET client
     if ($size === null) {
         if ($height / $width > $pxHeight / $pxWidth) {
             $height = $width * $pxHeight / $pxWidth;
@@ -122,8 +93,10 @@ function downsizePic($file, $width = null, $height = null, $size = null) {
         }
     }
 
-    // option 2. downsizing to max-php-upload file size
+    // option 2. downsize to max-php-upload file size
     else {
+        $maxPicSize = getGlobalVar('max_wielk_zdjecia');
+    
 //        $ratio = sqrt(sqrt($maxPicSize / $size));
 //        $width = (int) ($ratio * $pxWidth);
 //        $height = (int) ($ratio * $pxHeight);
@@ -151,6 +124,7 @@ function downsizePic($file, $width = null, $height = null, $size = null) {
     }
 
     // create smaller file and record it in temporary directory
+
 //    $tmp = imagecreatetruecolor($width, $height);
 //    $ok = imagecopyresized($tmp, $pic, 0, 0, 0, 0, $width, $height, $pxWidth, $pxHeight);
 ////    $ok = imagecopyresampled($tmp, $pic, 0, 0, 0, 0, $width, $height, $pxWidth, $pxHeight);
@@ -168,6 +142,7 @@ function downsizePic($file, $width = null, $height = null, $size = null) {
     // ... quick version - turn it on for speed - the recorded pictures will be unnecces. small though
 //    imagejpeg($pic, $file, 75);
 
+    
     // restore temp name of the pic
     rename($file, $oldFile);
 }

@@ -613,3 +613,134 @@ HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie S
 2017-Jan-Mon 07:54:14Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1485802429"
 HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
 2017-Jan-Mon 08:03:00Postgres:<br>BŁĄD:  wartość data/czas "current" nie jest już wspierana<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_wysl_nieodebr = $1 WHERE telefon=$2;<br><br> - 0
+2017-Feb-Wed 10:50:09Postgres:<br>BŁĄD:  błąd składni w lub blisko "s"
+LINE 10:                         WHERE telefon = $1) s
+                                                     ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.kierowca 
+                        WHERE telefon = $1) s
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 10:51:59Postgres:<br>BŁĄD:  błąd składni w lub blisko "s"
+LINE 10:                         WHERE telefon = $1) s
+                                                     ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.kierowca 
+                        WHERE telefon = $1) s
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 10:55:01Postgres:<br>BŁĄD:  błąd składni w lub blisko "s"
+LINE 10:                         WHERE telefon = $1) s
+                                                     ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.kierowca 
+                        WHERE telefon = $1) s
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 10:55:26Postgres:<br>BŁĄD:  błąd składni w lub blisko "s"
+LINE 10:                         WHERE telefon = $1) s
+                                                     ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.sl_kierowca 
+                        WHERE telefon = $1) s
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 10:56:59Postgres:<br>BŁĄD:  brak parametru $1
+LINE 10:                         WHERE telefon = $1) 
+                                                 ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.sl_kierowca 
+                        WHERE telefon = $1) 
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 10:58:23Postgres:<br>BŁĄD:  brak parametru $1
+LINE 10:                         WHERE telefon = $1) 
+                                                 ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.sl_kierowca 
+                        WHERE telefon = $1) 
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 10:59:19Postgres:<br>BŁĄD:  brak parametru $1
+LINE 10:                         WHERE telefon = $1) 
+                                                 ^<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad
+                FROM 
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.sl_kierowca 
+                        WHERE telefon = $1) 
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
+
+                LEFT JOIN smartloc.pozycja
+                ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Wed 11:18:24Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobal" nie istnieje<br><br>Zapytanie SQL:<br>SELECT Array FROM smartloc.zmianne_globalne;<br><br> - 0
+2017-Feb-Wed 11:18:46Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobal" nie istnieje<br><br>Zapytanie SQL:<br>SELECT Array FROM smartloc.zmianne_globalne;<br><br> - 0
+2017-Feb-Wed 11:25:44Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobalVar" nie istnieje<br><br>Zapytanie SQL:<br>SELECT firebase_key FROM smartloc.zmianne_globalne;<br><br> - 0
+2017-Feb-Wed 11:27:24Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobalVar" nie istnieje<br><br>Zapytanie SQL:<br>SELECT firebase_key FROM smartloc.zmianne_globalne;<br><br> - 0
+2017-Feb-Wed 11:30:39Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobalVar" nie istnieje<br><br>Zapytanie SQL:<br>SELECT firebase_key FROM smartloc.zmianne_globalne;<br><br> - 0

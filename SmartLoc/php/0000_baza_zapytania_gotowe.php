@@ -1,43 +1,129 @@
 <?php
 
-
-// ==> ZASTĄPIĆ pobraniem tej zmiennej z bazy danych
-/* prowizorka */ $okres_blokady_zadania_brakow_sms = 60 * 1000 * 10;
+require '0000_baza_zapytania_proste.php';
 
 //------------------------------------------------------------------------------
-// pobranie zaległych wiadomości
-function getPendingMsgs($phone) {
+function getGlobalVar($variable_name) {
+    return sqlSelect('getGlobalVar', 'smartloc.zmienne_globalne', $variable_name);
+}
 
-    global $okres_blokady_zadania_brakow_sms;
+//------------------------------------------------------------------------------
+function selTruckDriver($phone) {
+    return sqlSelect('selTruckDriver', 'public.sl_kierowca', 'samochod_id, imie, nazwisko', 'telefon = $1', array($phone));
+}
 
-    // sprawdzenie czy już upłynął wymagany czas od ostatniego wysłania zaległych wiadomości
-    $czas_brakow_sms = sqlSelect('',"smartloc.kierowca_monitorowany", "EXTRACT (EPOCH FROM czas_brakow_sms) AS czas", "telefon = $1", array($phone));
+//------------------------------------------------------------------------------
+function selRegNo($samochod_id) {
+    return sqlSelect('selRegNo', 'public.sl_samochod', 'sam_nr_rej', 'samochod_id = $1', array($samochod_id));
+}
 
-    if (time() > $czas_brakow_sms + $okres_blokady_zadania_brakow_sms) {
+//------------------------------------------------------------------------------
+function selOrderNo($regNo) {
+    return sqlSelect('selOrderNo', 'public.sl_samochod_zlecenie', 'nr_zlec_naszego', 'sam_nr_rej = $1', array($regNo));
+}
 
+//------------------------------------------------------------------------------
+function insMsgPosition($type, $position, $msgId) {
+    sqlUpdate('insMsgPosition', 'smartloc.wiadomosc', $type . '=$1', 'id=$2', array($position, $msgId));
+}
 
-        BazaPg::Begin();
+//------------------------------------------------------------------------------
+function insIdPic($picReceivedName) {
+    return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($picReceivedName));
+}
 
-        // pobranie zaległych wiadomości
-        $samochod_id = sqlSelect('',"public.sl_kierowca", "samochod_id", "telefon = $1", array($phone));
+//------------------------------------------------------------------------------
+function updPicName($picNewName, $picId) {
+    sqlUpdate('updPicName', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($picNewName, $picId));
+}
 
-        $sql = "SELECT w.id, nadawca, tresc, c AS czas_nad
+//------------------------------------------------------------------------------
+function isTimeForPending($phone) {
+
+    //...==> PO TESTACH przestawić w smartloc.zmienne_globalne.interwal_wysl_nieodebr = 300 (s - zakładam 5 min)
+
+    $sql = "SELECT (
+                (SELECT czas_wysl_brakow FROM smartloc.kierowca_monitorowany WHERE telefon = $1) 
+                + 
+                (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) * INTERVAL '1 second'
+                < 
+                CURRENT_TIMESTAMP
+            );";
+    return BazaPg::sqlZapytanie('isTimeForPending', $sql, array($phone));
+}
+
+//------------------------------------------------------------------------------
+function updPendingTime($phone) {
+    $sql = 'UPDATE smartloc.kierowca_monitorowany
+                SET czas_wysl_brakow = CURRENT_TIMESTAMP
+                WHERE telefon = $1;';
+    BazaPg::sqlZapytanie('updPendingTime', $sql, array($phone));
+}
+
+//------------------------------------------------------------------------------
+function selPendingMsgs($phone) {
+
+    $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad
                 FROM 
-                    (SELECT id, samochod_id, nadawca, n_poz, tresc
-                    FROM smartloc.wiadomosc
-                    WHERE 
-                        samochod_id = $samochod_id
-                        AND od_kierowcy = 0
-                        AND o_poz IS NULL AND c_poz IS NULL) w
+                
+                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE 
+                    samochod_id = 
+                        (SELECT samochod_id 
+                        FROM public.sl_kierowca 
+                        WHERE telefon = $1) 
+                    AND od_kierowcy = 0
+                    AND o_poz IS NULL AND c_poz IS NULL
+                ) w
 
                 LEFT JOIN smartloc.pozycja
-                ON pozycja.id = w.n_poz";
+                ON pozycja.id = w.n_poz';
 
-        $messages = BazaPg::sqlZapytanie(null, $sql);
+    return BazaPg::sqlZapytanie('selPendingMsgs', $sql, array($phone));
+}
 
-        BazaPg::Commit();
+//------------------------------------------------------------------------------
+function selSmsGaps($phone) {
 
+    // ==> UZUPEŁNIĆ dla obsłużenia wiadomości dzielonych dla sms-ów
+//    $sql = 'SELECT ...
+//                FROM ...
+//                ...';
+//    return BazaPg::sqlZapytanie(null, $sql);
+    // ==> USUNĄĆ po uzupełnieniu obsługi dzielonych sms
+    return false;
+}
 
-        return $messages;
-    }
+//------------------------------------------------------------------------------
+function selMsgRecivTime($msgId, $samochod_id) {
+
+    $sql = 'SELECT c AS recTime 
+            FROM smartloc.pozycja 
+            WHERE id = 
+                (SELECT o_poz 
+                 FROM smartloc.wiadomosc
+                 WHERE od_kierowcy = $1 AND samochod_id = $2);';
+
+    return BazaPg::sqlZapytanie('selMsgRecivTime', $sql, array($msgId, $samochod_id));
+}
+
+//------------------------------------------------------------------------------
+function selMsgData($sql, $id) {
+
+    $sql = "SELECT c AS czas_nad, nadawca, tresc 
+            FROM 
+                (SELECT nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE id = $1) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz";
+
+    return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
+}
+
+//------------------------------------------------------------------------------
+function selFirebaseId($phone) {
+    return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 }

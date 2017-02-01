@@ -1,7 +1,5 @@
 <?php
 
-require '0000_baza_zapytania_proste.php';
-
 //------------------------------------------------------------------------------
 function recordPosition($samochod_id, $c, $x, $y) {
     if ($x == '') $x = null;

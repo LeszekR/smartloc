@@ -20,13 +20,13 @@ function recordPixHttp($transportId) {
             // ==> poczytać o cross-site scripting - zabezpieczyć też stosowanie wysokich znaków z unicode, itd.
 
             // zapisanie nazw zdjęcia - oryginalnej i nowej, nadanej przez system
-            $picId = sqlIndeksInsert('newPicture', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($receiv_name));
+            $picId = insIdPic($receiv_name);
             array_push($pix, $picId);
 
             $picId = str_pad($picId, 4, '0', STR_PAD_LEFT);
-            $pic = $transportId[0] . '_' . $picId . '.' . $mime;
+            $picName = $transportId[0] . '_' . $picId . '.' . $mime;
 
-            sqlUpdate('nazwaZdjecia', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($pic, $picId));
+            updPicName($picName, $picId);
 
             // if picture too big - downsize it
             $size = $_FILES[$key]['size'];
@@ -35,7 +35,7 @@ function recordPixHttp($transportId) {
             }
 
             // save the file
-            move_uploaded_file($tmp_name, $pixFilesAddr . '/' . $pic);
+            move_uploaded_file($tmp_name, $pixFilesAddr . '/' . $picName);
         }
     }
 

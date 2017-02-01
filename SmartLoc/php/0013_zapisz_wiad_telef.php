@@ -16,8 +16,11 @@
 if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     require '0000_baza_zapytania_gotowe.php';
+    require '0000_daj_wiad_do_wyslania.php';
+    require '0000_kompresja.php';
     require '0011_zapisz_pozycje.php';
-    require '0021_wyslij_wiad_kier.php';
+    require '0021_wyslij_wiad_telef.php';
+
 
 
     // ==> WYMIENIĆ na pobieranie telefonu z otwartej sesji
@@ -27,14 +30,14 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     /* prowizorka */ $phone = '607572007';
 
 
-    receiveMsgFromPhone($phone);
-}
-
-//------------------------------------------------------------------------------
-function receiveMsgFromPhone($phone) {
+//    receiveMsgFromPhone($phone);
+//}
+//
+////------------------------------------------------------------------------------
+//function receiveMsgFromPhone($phone) {
 
     // get the truck id and the driver's name from database
-    $truckDriver = sqlSelect('', 'public.sl_kierowca', 'samochod_id, imie, nazwisko', 'telefon = $1', array($phone));
+    $truckDriver = selTruckDriver($phone);
 
     if ($truckDriver === false) {
         echo logError(' - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:' . $t);
@@ -49,7 +52,7 @@ function receiveMsgFromPhone($phone) {
     $pic = null;
     if (isset($_FILES) && !empty($_FILES)) {
 
-        $regNo = sqlSelect('', 'public.sl_samochod', 'sam_nr_rej', 'samochod_id = $1', array($samochod_id));
+        $regNo = selRegNo($samochod_id);
 
         if ($regNo === false) {
             echo logError(' - zapisywanie zdjęcia od kierowcy - '
@@ -58,7 +61,7 @@ function receiveMsgFromPhone($phone) {
         else {
             require '0014_zapisz_zdjecia.php';
 
-            $orderNo = sqlSelect('', 'public.sl_samochod_zlecenie', 'nr_zlec_naszego', 'sam_nr_rej = $1', array($regNo));
+            $orderNo = selOrderNo($regNo);
             if ($orderNo) {
                 $pix = recordPixHttp($orderNo);
             }
@@ -100,19 +103,19 @@ function receiveMsgFromPhone($phone) {
 
                 if ($msgId !== false) {
 
-                    $n = count($m);
+                    $nAttempts = count($m);
                     $k = 1;
                     $n_poz;
-                    while ($k < $n) {
+                    while ($k < $nAttempts) {
                         $n_poz = recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
                         $k += 3;
                     }
 
                     // record reception time of this series of positions
-                    if ($n > 4) {
+                    if ($nAttempts > 4) {
                         if ($o_pos === null)
                             $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                        recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
+                        recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($nAttempts / 3) . ')', $pic);
                     }
                 }
                 break;
@@ -141,7 +144,7 @@ function receiveMsgFromPhone($phone) {
                 unpackPosition($m);
                 $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    sqlUpdate('msgRecivPosition', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, (int) $m[$i]));
+                    insMsgPosition('o_poz', $position, (int) $m[$i]);
                 }
                 break;
 
@@ -151,7 +154,7 @@ function receiveMsgFromPhone($phone) {
                 unpackPosition($m);
                 $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    sqlUpdate('msgReadPosition', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, (int) $m[$i]));
+                    insMsgPosition('c_poz', $position, (int) $m[$i]);
                 }
                 break;
 
@@ -168,33 +171,9 @@ function receiveMsgFromPhone($phone) {
     }
 
 
-    // prepare pending messages to which the server has not received reception confs. from the phone
-    $sql = "SELECT (
-                (SELECT czas_wysl_nieodebr FROM smartloc.kierowca_monitorowany WHERE telefon = $1) 
-                + 
-                (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) * INTERVAL '1 second'
-                < 
-                CURRENT_TIMESTAMP
-            );";
-    $itsTimeForPending = BazaPg::sqlZapytanie('pendingRetransmTime', $sql, array($phone));
-
-    $pending = false;
-    $pendingString = '';
-    if ($itsTimeForPending === 't') {
-
-        $pending = getPendingMsgs($phone);
-        if ($pending)
-            $pendingString = prepareMessages($pending);
-
-        //...==> PO TESTACH przestawić w smartloc.zmienne_globalne.interwal_wysl_nieodebr = 300 (s - zakładam 5 min)
-        // updating the time of last sending of pending msgs. in the database
-        $sql = 'UPDATE smartloc.kierowca_monitorowany
-                SET czas_wysl_nieodebr = CURRENT_TIMESTAMP
-                WHERE telefon = $1;';
-        BazaPg::sqlZapytanie('lastTimeOldMsgs', $sql, array($phone));
-    }
-
     // prepare confirmations of reception of the messages
+    $sendAll = [];
+
     $recivConfirmStr = '';
     foreach ($recivConfirm as $rconf) {
         if (strpos($rconf[1], '*') !== false) {
@@ -202,22 +181,47 @@ function receiveMsgFromPhone($phone) {
         }
     }
     if ($recivConfirmStr !== '') {
-        $recivConfirmStr = substr($recivConfirmStr, 1);
+        array_push($sendAll, substr($recivConfirmStr, 1));
+    }
+
+
+    // check if it is time to send pending msgs or ask for sms gaps
+    $isTimeForPending = isTimeForPending($phone);
+
+
+    // prepare 
+    // - pending messages to which the server has not received reception confs. from the phone
+    // - gaps in sms waiting for being filled
+    $pendingMsgs = '';
+    if ($isTimeForPending === 't') {
+
+        $pendingMsgs = selPendingMsgs($phone);
+        if ($pendingMsgs)
+            array_push($sendAll, preparePendingMsgs($pendingMsgs));
+
+        $smsGaps = selSmsGaps($phone);
+        if ($smsGaps)
+            array_push($sendAll, prepareSmsGaps($smsGaps));
+
+        // updating the time of last sending of pending msgs. in the database
+        if (count($sendAll))
+            updPendingTime($phone);
     }
 
     // send
-    // - pending messages
     // - reception confirmations
-    if ($pending || $recivConfirmStr !== '') {
-        if ($pending && $recivConfirmStr !== '') {
-            sendToPhone($phone, $recivConfirmStr . '^' . $pendingString, true);
-        }
-        else {
-            sendToPhone($phone, $recivConfirmStr . $pendingString, true);
-        }
+    // - pending messages
+    // - request for lacking parts of sms msgs. (sms gaps)
+    if (count($sendAll)) {
+        
+        $nAttempts = getGlobalVar('n_prob_wyslania_siec');
+        
+        $sendAllString = '';
+        foreach ($sendAll as $str)
+            $sendAllString .= '^' . $str;
+        
+        sendToPhone($phone, substr($sendAllString, 1), 'http', $nAttempts);
     }
-
-
 }
 
 //------------------------------------------------------------------------------
@@ -232,13 +236,7 @@ function addRecivConfirm(&$m, $samochod_id, &$recivConfirm, $type) {
 
 
     // check if the message has already been received
-    $sql = 'SELECT c AS recTime '
-            . 'FROM smartloc.pozycja '
-            . 'WHERE id = '
-            . '    (SELECT o_poz '
-            . '     FROM smartloc.wiadomosc'
-            . '     WHERE od_kierowcy = $1 AND samochod_id = $2);';
-    $msgRecivTime = BazaPg::sqlZapytanie('msgRecivTimeS', $sql, array($msgId, $samochod_id));
+    $msgRecivTime = selMsgRecivTime($msgId, $samochod_id);
 
 
     // add message reception confirmation
