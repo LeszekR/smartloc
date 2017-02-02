@@ -3,8 +3,23 @@
 require '0000_baza_zapytania_proste.php';
 
 //------------------------------------------------------------------------------
-function getGlobalVar($variable_name) {
-    return sqlSelect('getGlobalVar', 'smartloc.zmienne_globalne', $variable_name);
+function getGlobalVar($variableName) {
+    return sqlSelect(null, 'smartloc.zmienne_globalne', $variableName);
+}
+
+//------------------------------------------------------------------------------
+function selFirebaseId($phone) {
+    return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
+}
+
+//------------------------------------------------------------------------------
+function updPhoneStatus($status, $phone) {
+    return sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $2", array($status, $phone));
+}
+
+//------------------------------------------------------------------------------
+function selPhoneStatus($phone) {
+    return sqlSelect('selPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $1", array($phone));
 }
 
 //------------------------------------------------------------------------------
@@ -15,6 +30,11 @@ function selTruckDriver($phone) {
 //------------------------------------------------------------------------------
 function selRegNo($samochod_id) {
     return sqlSelect('selRegNo', 'public.sl_samochod', 'sam_nr_rej', 'samochod_id = $1', array($samochod_id));
+}
+
+//------------------------------------------------------------------------------
+function selPhone($samochod_id) {
+    return sqlSelect('selPhone', "public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
 }
 
 //------------------------------------------------------------------------------
@@ -123,7 +143,3 @@ function selMsgData($sql, $id) {
     return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
 }
 
-//------------------------------------------------------------------------------
-function selFirebaseId($phone) {
-    return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
-}

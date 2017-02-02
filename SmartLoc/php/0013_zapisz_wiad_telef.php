@@ -30,12 +30,6 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     /* prowizorka */ $phone = '607572007';
 
 
-//    receiveMsgFromPhone($phone);
-//}
-//
-////------------------------------------------------------------------------------
-//function receiveMsgFromPhone($phone) {
-
     // get the truck id and the driver's name from database
     $truckDriver = selTruckDriver($phone);
 
@@ -173,6 +167,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     // prepare confirmations of reception of the messages
     $sendAll = [];
+    $sendAllString = '';
 
     $recivConfirmStr = '';
     foreach ($recivConfirm as $rconf) {
@@ -187,52 +182,47 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     // check if it is time to send pending msgs or ask for sms gaps
     $isTimeForPending = isTimeForPending($phone);
+    $nToSend = count($sendAll);
 
 
-    // prepare 
+    // prepare: 
     // - pending messages to which the server has not received reception confs. from the phone
     // - gaps in sms waiting for being filled
-    $pendingMsgs = '';
     if ($isTimeForPending === 't') {
 
-        $pendingMsgs = selPendingMsgs($phone);
-        if ($pendingMsgs)
-            array_push($sendAll, preparePendingMsgs($pendingMsgs));
+        $sendAllString = preparePendingMsgsSms($phone, $sendAll);
 
-        $smsGaps = selSmsGaps($phone);
-        if ($smsGaps)
-            array_push($sendAll, prepareSmsGaps($smsGaps));
-
-        // updating the time of last sending of pending msgs. in the database
-        if (count($sendAll))
+        // update the time of last sending of pending msgs.
+        if (count($sendAll) > $nToSend){
             updPendingTime($phone);
+        }
+    }
+    else {
+        $sendAllString = $sendAll[0];
     }
 
-    // send
+    // send:
     // - reception confirmations
     // - pending messages
-    // - request for lacking parts of sms msgs. (sms gaps)
-    if (count($sendAll)) {
-        
+    // - request for sms-gaps (lacking parts of sms msgs.)
+    if ($sendAllString !== '') {
+
         $nAttempts = getGlobalVar('n_prob_wyslania_siec');
-        
-        $sendAllString = '';
-        foreach ($sendAll as $str)
-            $sendAllString .= '^' . $str;
-        
-        sendToPhone($phone, substr($sendAllString, 1), 'http', $nAttempts);
+
+        sendToPhone($phone, $sendAllString, 'http', $nAttempts);
     }
 }
 
+
 //------------------------------------------------------------------------------
-function addRecivConfirm(&$m, $samochod_id, &$recivConfirm, $type) {
+function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {
 
     // do not confirm reception of a single position
-    if ($type === 'p' && count($m) === 4)
+    if ($type === 'p' && count($msg) === 4)
         return true;
 
     // msg id
-    $msgId = (string) $m[0];
+    $msgId = (string) $msg[0];
 
 
     // check if the message has already been received

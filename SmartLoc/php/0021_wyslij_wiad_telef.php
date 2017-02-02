@@ -4,56 +4,48 @@ require '0000_push_to_desktop.php';
 require '0003_daj_slownik.php';
 
 //------------------------------------------------------------------------------
-function sendToPhone($phone, $msg, $method, $nAttempts) {
+function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
+
+    if ($interval === null)
+        $interval = getGlobalVar('czekaj_na_odb_wiadomosci');
 
     // string GZIP compression
-    $msg = packMsg($msg);
-
+    $msgPacked = packMsg($msg);
 
     // send string of messages
     switch ($method) {
         case 'http':
-            echo $msg;
+            echo $msgPacked;
             break;
 
         case 'push':
-            pushToPhone($phone, $msg);
+            pushToPhone($phone, $msgPacked);
             break;
 
         case 'sms':
-            smsToPhone($phone, $msg);
+            smsToPhone($phone, $msgPacked);
             break;
     }
 
-
-    // wait for reception confirmation
     $nAttempts --;
+
+    // switch to sending via sms - if http unsuccessful & no network reaction from the phone
+    if ($nAttempts === 0 && $method !== 'sms' /* && $phoneNetworkOff */) {
+        $nAttempts = getGlobalVar('n_prob_wyslania_sms');
+        $method = 'sms';
+    }
+
+    // wait for confirmation of reception
     if ($nAttempts) {
-        $interval = getGlobalVar('czekaj_na_odb_wiadomosci');
+
         sleep($interval);
+//        echo '<br><br>';
 
+        // get all pending msgs and sms-gaps
+        $msg = preparePendingMsgsSms($phone);
 
-        // get all pending msgs and sms gaps to be filled
-        $sendAll = [];
-
-        $pendingMsgs = selPendingMsgs($phone);
-        if ($pendingMsgs)
-            array_push($sendAll, preparePendingMsgs($pendingMsgs));
-
-        $smsGaps = selSmsGaps($phone);
-        if ($smsGaps)
-            array_push($sendAll, prepareSmsGaps($smsGaps));
-
-
-        // repeat sending messages and/or request for sms gaps
-        if (count($sendAll)) {
-
-            $sendAllString = '';
-            foreach ($sendAll as $str)
-                $sendAllString .= '^' . $str;
-
-            sendToPhone($phone, substr($sendAllString, 1), $method, $nAttempts);
-        }
+        if ($msg !== '')
+            sendToPhone($phone, $msg, $method, $nAttempts, $interval);
     }
 }
 
@@ -103,11 +95,15 @@ function pushToPhone($phone, $msg) {
 //------------------------------------------------------------------------------
 function sendMsgToDriver($phone, $samochod_id, $msgId, $author = '', $sendTime = '', $text = '') {
 
-    if ($phone === null) {
-        $phone = sqlSelect('', "public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
-    }
+    if ($phone === null)
+        $phone = selPhone($samochod_id);
 
     // ==> OBSŁUŻYC  brak telefonu w bazie
+    if (!$phone) {
+        $slownik = dajSlownik(false);
+        echo $slownik['brak_telefonu'] . ' ' . $phone . '.';
+        exit(1);
+    }
 
     $msg = prepareMsg($msgId, $author, $sendTime, $text);
 

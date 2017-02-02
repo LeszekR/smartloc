@@ -115,6 +115,7 @@ nie_wybrano_aut::Nie wybrano żadnych samochodów jako odbiorców wiadomości.
 brak_tekstu_wiadomosci::Wiadomość jest pusta nie ma czego wysłać.
 brak_firebase::Brak firebase id dla telefonu:
 nie_wyslano::Wiadomość nie została wysłana do kierowcy.
+brak_telefonu::Brak takiego nr telefonu w bazie danych:
 zlecenia::zlecenia
 nr_zlec._klienta::nr zlec. klienta
 zalad_termin::załad. termin

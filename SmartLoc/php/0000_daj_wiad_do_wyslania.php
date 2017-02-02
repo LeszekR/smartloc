@@ -35,3 +35,30 @@ function cutTimeString($time) {
 //    return substr($time, 0, strlen($time) - 2);
     return $time;
 }
+
+//------------------------------------------------------------------------------
+function preparePendingMsgsSms($phone, &$sendAll = null) {
+
+    if ($sendAll === null)
+        $sendAll = [];
+
+    $pendingMsgs = selPendingMsgs($phone);
+    if ($pendingMsgs)
+        array_push($sendAll, preparePendingMsgs($pendingMsgs));
+
+    $smsGaps = selSmsGaps($phone);
+    if ($smsGaps)
+        array_push($sendAll, prepareSmsGaps($smsGaps));
+
+
+    $sendAllString = '';
+    if (count($sendAll)) {
+
+        foreach ($sendAll as $str)
+            $sendAllString .= '^' . $str;
+
+        $sendAllString = substr($sendAllString, 1);
+    }
+
+    return $sendAllString;
+}

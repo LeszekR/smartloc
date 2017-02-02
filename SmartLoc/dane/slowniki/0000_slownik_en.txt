@@ -115,6 +115,7 @@ nie_wybrano_aut::You have not chosen any trucks to receve the message.
 brak_tekstu_wiadomosci::The message is empty nothing to send.
 brak_firebase::No firebase id for the phone:
 nie_wyslano::Failed to send the message to the driver.
+brak_telefonu::No such phone number in database:
 zlecenia::orders
 nr_zlec._klienta::customer ord. No
 zalad_termin::loading date
