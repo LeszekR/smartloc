@@ -2,6 +2,7 @@
 
 require '0000_push_to_desktop.php';
 require '0003_daj_slownik.php';
+require_once './Send.php';
 
 //------------------------------------------------------------------------------
 function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
@@ -37,6 +38,10 @@ function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
 
     // wait for confirmation of reception
     if ($nAttempts) {
+        
+//        $send = new Send();
+//        $send->run();
+//    }
 
         sleep($interval);
 //        echo '<br><br>';
