@@ -143,3 +143,9 @@ function selMsgData($sql, $id) {
     return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
 }
 
+//------------------------------------------------------------------------------
+function updPendingIds($phone, $msg) {
+    // ==> UZUPEŁNIC - zapisz w smartloc.kierowca_monitorowany string
+    // zawierający id wszystkich oczekujących na potweirdzenie odbioru wiadomości
+    // oraz wszystkich brakujących sms-gaps
+}

@@ -13,21 +13,13 @@
 // 2. only send 1 pic per message, otherwise the office will only ever see the first one
 //    
 //------------------------------------------------------------------------------
-if (isset($_POST['w']) && !empty($_POST['w'])) {
+function receiveMsgFromPhone($phone, $messages = null) {
 
     require '0000_baza_zapytania_gotowe.php';
     require '0000_daj_wiad_do_wyslania.php';
     require '0000_kompresja.php';
     require '0011_zapisz_pozycje.php';
     require '0021_wyslij_wiad_telef.php';
-
-
-
-    // ==> WYMIENIĆ na pobieranie telefonu z otwartej sesji
-//    session_start();
-//    $phone = sanitizeText($_SESSION['phone']);
-//    /* prowizorka */ $phone = '692704802';
-    /* prowizorka */ $phone = '607572007';
 
 
     // get the truck id and the driver's name from database
@@ -41,37 +33,47 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     $kierowca = $truckDriver['imie'] . ' ' . $truckDriver['nazwisko'];
 
 
-    // record pictures if any have been received too
+    // prepare reply ingredients
     $pix = [];
     $pic = null;
-    if (isset($_FILES) && !empty($_FILES)) {
+    $replyMethod = 'sms';
 
-        $regNo = selRegNo($samochod_id);
+    
+    // if msgs came by http
+    if ($messages === null) {
 
-        if ($regNo === false) {
-            echo logError(' - zapisywanie zdjęcia od kierowcy - '
-                    . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
-        }
-        else {
-            require '0014_zapisz_zdjecia.php';
+        $replyMethod = 'http';
 
-            $orderNo = selOrderNo($regNo);
-            if ($orderNo) {
-                $pix = recordPixHttp($orderNo);
+        // unpack zip and trasnform messages into array
+        $messages = unpackMsg($_POST['w']);
+        $messages = explode("^", $messages);
+
+
+        // record pictures if any have been received too
+        if (isset($_FILES) && !empty($_FILES)) {
+
+            $regNo = selRegNo($samochod_id);
+
+            if ($regNo === false) {
+                echo logError(' - zapisywanie zdjęcia od kierowcy - '
+                        . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
             }
             else {
-                $pix = recordPixHttp($regNo);
+                require '0014_zapisz_zdjecia.php';
+
+                $orderNo = selOrderNo($regNo);
+                if ($orderNo) {
+                    $pix = recordPixHttp($orderNo);
+                }
+                else {
+                    $pix = recordPixHttp($regNo);
+                }
             }
         }
+        if (count($pix)) {
+            $pic = $pix[0];
+        }
     }
-    if (count($pix)) {
-        $pic = $pix[0];
-    }
-
-
-    // unpack zip and trasnform messages into array
-    $messages = unpackMsg($_POST['w']);
-    $messages = explode("^", $messages);
 
 
     // prepare confirmation of reception of the message(s)
@@ -97,19 +99,19 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
                 if ($msgId !== false) {
 
-                    $nAttempts = count($m);
+                    $n = count($m);
                     $k = 1;
                     $n_poz;
-                    while ($k < $nAttempts) {
+                    while ($k < $n) {
                         $n_poz = recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
                         $k += 3;
                     }
 
                     // record reception time of this series of positions
-                    if ($nAttempts > 4) {
+                    if ($n > 4) {
                         if ($o_pos === null)
                             $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                        recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($nAttempts / 3) . ')', $pic);
+                        recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
                     }
                 }
                 break;
@@ -164,6 +166,18 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
         }
     }
 
+//    // prepare confirmations of reception of the messages
+//    $recivConfirmStr = '';
+//
+//    foreach ($recivConfirm as $rconf) {
+//        if (strpos($rconf[1], '*') !== false) {
+//            $recivConfirmStr .= '^o' . $rconf[0] . $rconf[1];
+//        }
+//    }
+//
+//    if ($recivConfirmStr !== '')
+//        sendToPhone($phone, substr($recivConfirmStr, 1), $replyMethod);
+
 
     // prepare confirmations of reception of the messages
     $sendAll = [];
@@ -190,7 +204,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     // - gaps in sms waiting for being filled
     if ($isTimeForPending === 't') {
 
-        $sendAllString = preparePendingMsgsSms($phone, $sendAll);
+        $sendAllString = preparePendingMsgsSms($phone, $replyMethod, $sendAll);
 
         // update the time of last sending of pending msgs.
         if (count($sendAll) > $nToSend){
@@ -205,14 +219,9 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     // - reception confirmations
     // - pending messages
     // - request for sms-gaps (lacking parts of sms msgs.)
-    if ($sendAllString !== '') {
-
-        $nAttempts = getGlobalVar('n_prob_wyslania_siec');
-
-        sendToPhone($phone, $sendAllString, 'http', $nAttempts);
-    }
+    if ($sendAllString !== '')
+        sendToPhone($phone, $sendAllString, $replyMethod);
 }
-
 
 //------------------------------------------------------------------------------
 function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {

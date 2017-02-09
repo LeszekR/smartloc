@@ -37,7 +37,7 @@ function cutTimeString($time) {
 }
 
 //------------------------------------------------------------------------------
-function preparePendingMsgsSms($phone, &$sendAll = null) {
+function preparePendingMsgsSms($phone, $sendMethod, &$sendAll = null) {
 
     if ($sendAll === null)
         $sendAll = [];
@@ -53,7 +53,12 @@ function preparePendingMsgsSms($phone, &$sendAll = null) {
 
     $sendAllString = '';
     if (count($sendAll)) {
-
+        
+        if ($sendMethod !== 'sms') {
+            // ==> UZUPEŁNIĆ - zapisać w kierowca_monitorowany.pending_msgs_sms 
+            // identyfikatory wysyłanych wiadomości i części sms - jako string odddzielony przecinkami
+        }
+        
         foreach ($sendAll as $str)
             $sendAllString .= '^' . $str;
 

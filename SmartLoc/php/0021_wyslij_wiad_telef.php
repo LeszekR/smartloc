@@ -2,21 +2,18 @@
 
 require '0000_push_to_desktop.php';
 require '0003_daj_slownik.php';
-require_once './Send.php';
 
 //------------------------------------------------------------------------------
-function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
+//function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
+function sendToPhone($phone, $msg, $method) {
 
-    if ($interval === null)
-        $interval = getGlobalVar('czekaj_na_odb_wiadomosci');
-
-    // string GZIP compression
     $msgPacked = packMsg($msg);
 
     // send string of messages
     switch ($method) {
         case 'http':
             echo $msgPacked;
+//                pushToDesktop('Push z serwera do biura po otrzymaniu wiadomości z telefonu.');
             break;
 
         case 'push':
@@ -26,31 +23,6 @@ function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
         case 'sms':
             smsToPhone($phone, $msgPacked);
             break;
-    }
-
-    $nAttempts --;
-
-    // switch to sending via sms - if http unsuccessful & no network reaction from the phone
-    if ($nAttempts === 0 && $method !== 'sms' /* && $phoneNetworkOff */) {
-        $nAttempts = getGlobalVar('n_prob_wyslania_sms');
-        $method = 'sms';
-    }
-
-    // wait for confirmation of reception
-    if ($nAttempts) {
-        
-//        $send = new Send();
-//        $send->run();
-//    }
-
-        sleep($interval);
-//        echo '<br><br>';
-
-        // get all pending msgs and sms-gaps
-        $msg = preparePendingMsgsSms($phone);
-
-        if ($msg !== '')
-            sendToPhone($phone, $msg, $method, $nAttempts, $interval);
     }
 }
 
@@ -95,6 +67,8 @@ function pushToPhone($phone, $msg) {
 
     $response = json_decode($output);
     return $response->message_id;
+    
+    
 }
 
 //------------------------------------------------------------------------------
