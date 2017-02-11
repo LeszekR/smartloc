@@ -13,67 +13,11 @@
 // 2. only send 1 pic per message, otherwise the office will only ever see the first one
 //    
 //------------------------------------------------------------------------------
-function receiveMsgFromPhone($phone, $messages = null) {
+function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) {
 
-    require '0000_baza_zapytania_gotowe.php';
     require '0000_daj_wiad_do_wyslania.php';
-    require '0000_kompresja.php';
     require '0011_zapisz_pozycje.php';
     require '0021_wyslij_wiad_telef.php';
-
-
-    // get the truck id and the driver's name from database
-    $truckDriver = selTruckDriver($phone);
-
-    if ($truckDriver === false) {
-        echo logError(' - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:' . $t);
-        exit(1);
-    }
-    $samochod_id = $truckDriver['samochod_id'];
-    $kierowca = $truckDriver['imie'] . ' ' . $truckDriver['nazwisko'];
-
-
-    // prepare reply ingredients
-    $pix = [];
-    $pic = null;
-    $replyMethod = 'sms';
-
-    
-    // if msgs came by http
-    if ($messages === null) {
-
-        $replyMethod = 'http';
-
-        // unpack zip and trasnform messages into array
-        $messages = unpackMsg($_POST['w']);
-        $messages = explode("^", $messages);
-
-
-        // record pictures if any have been received too
-        if (isset($_FILES) && !empty($_FILES)) {
-
-            $regNo = selRegNo($samochod_id);
-
-            if ($regNo === false) {
-                echo logError(' - zapisywanie zdjęcia od kierowcy - '
-                        . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
-            }
-            else {
-                require '0014_zapisz_zdjecia.php';
-
-                $orderNo = selOrderNo($regNo);
-                if ($orderNo) {
-                    $pix = recordPixHttp($orderNo);
-                }
-                else {
-                    $pix = recordPixHttp($regNo);
-                }
-            }
-        }
-        if (count($pix)) {
-            $pic = $pix[0];
-        }
-    }
 
 
     // prepare confirmation of reception of the message(s)
@@ -81,6 +25,11 @@ function receiveMsgFromPhone($phone, $messages = null) {
     $o_pos = null;
     $recivConfirm = [];
     array_push($recivConfirm, [$recivTime, '']);
+
+
+    // unpack zip and trasnform messages into array
+    $messages = unpackMsg($_POST['w']);
+    $messages = explode("^", $messages);
 
 
     // record all in database
@@ -166,23 +115,7 @@ function receiveMsgFromPhone($phone, $messages = null) {
         }
     }
 
-//    // prepare confirmations of reception of the messages
-//    $recivConfirmStr = '';
-//
-//    foreach ($recivConfirm as $rconf) {
-//        if (strpos($rconf[1], '*') !== false) {
-//            $recivConfirmStr .= '^o' . $rconf[0] . $rconf[1];
-//        }
-//    }
-//
-//    if ($recivConfirmStr !== '')
-//        sendToPhone($phone, substr($recivConfirmStr, 1), $replyMethod);
-
-
     // prepare confirmations of reception of the messages
-    $sendAll = [];
-    $sendAllString = '';
-
     $recivConfirmStr = '';
     foreach ($recivConfirm as $rconf) {
         if (strpos($rconf[1], '*') !== false) {
@@ -194,33 +127,19 @@ function receiveMsgFromPhone($phone, $messages = null) {
     }
 
 
-    // check if it is time to send pending msgs or ask for sms gaps
-    $isTimeForPending = isTimeForPending($phone);
-    $nToSend = count($sendAll);
-
-
-    // prepare: 
-    // - pending messages to which the server has not received reception confs. from the phone
-    // - gaps in sms waiting for being filled
-    if ($isTimeForPending === 't') {
-
-        $sendAllString = preparePendingMsgsSms($phone, $replyMethod, $sendAll);
-
-        // update the time of last sending of pending msgs.
-        if (count($sendAll) > $nToSend){
-            updPendingTime($phone);
-        }
-    }
-    else {
-        $sendAllString = $sendAll[0];
-    }
-
     // send:
-    // - reception confirmations
     // - pending messages
     // - request for sms-gaps (lacking parts of sms msgs.)
-    if ($sendAllString !== '')
+    // - reception confirmations
+    if (count($sendAll)) {
+
+        $sendAllString = '';
+        foreach ($sendAll as $str)
+            $sendAllString .= '^' . $str;
+        $sendAllString = substr($sendAllString, 1);
+
         sendToPhone($phone, $sendAllString, $replyMethod);
+    }
 }
 
 //------------------------------------------------------------------------------

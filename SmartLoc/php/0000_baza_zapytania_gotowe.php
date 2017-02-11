@@ -8,6 +8,26 @@ function getGlobalVar($variableName) {
 }
 
 //------------------------------------------------------------------------------
+function updCronNetCounter($phone, $counter) {
+    sqlUpdate('', 'smartloc.kierowca_monitorowany', 'cron_net_counter=$2', 'telefon=$1', array($phone, $counter));
+}
+
+//------------------------------------------------------------------------------
+function resetCronNetCounter($phone) {
+    $sql = 'UPDATE smartloc.kierowca_monitorowany 
+            SET cron_net_counter = 
+                (SELECT cron_net_max 
+                FROM smartloc.zmienne_globalne)
+            WHERE telefon = $1';
+    BazaPg::sqlZapytanie('', $sql, array($phone));
+}
+
+//------------------------------------------------------------------------------
+function updViaSms($msgId) {
+    sqlUpdate('updViaSms', 'smartloc.wiadomosc', 'sent_via_sms=$2', 'id=$1', array($msgId, true));
+}
+
+//------------------------------------------------------------------------------
 function selFirebaseId($phone) {
     return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 }
@@ -57,36 +77,40 @@ function updPicName($picNewName, $picId) {
     sqlUpdate('updPicName', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($picNewName, $picId));
 }
 
+////------------------------------------------------------------------------------
+//function isTimeForPending($phone) {
+//
+//    //...==> PO TESTACH przestawić w smartloc.zmienne_globalne.interwal_wysl_nieodebr = 300 (s - zakładam 5 min)
+//
+//    $sql = "SELECT (
+//                (SELECT czas_wysl_brakow FROM smartloc.kierowca_monitorowany WHERE telefon = $1) 
+//                + 
+//                (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) * INTERVAL '1 second'
+//                < 
+//                CURRENT_TIMESTAMP
+//            );";
+//    return BazaPg::sqlZapytanie('isTimeForPending', $sql, array($phone));
+//}
+//
+////------------------------------------------------------------------------------
+//function updPendingTime($phone) {
+//    $sql = 'UPDATE smartloc.kierowca_monitorowany
+//                SET czas_wysl_brakow = CURRENT_TIMESTAMP
+//                WHERE telefon = $1;';
+//    BazaPg::sqlZapytanie('updPendingTime', $sql, array($phone));
+//}
+
 //------------------------------------------------------------------------------
-function isTimeForPending($phone) {
+function selPendingMsgs($phone, $smsOnly=false) {
 
-    //...==> PO TESTACH przestawić w smartloc.zmienne_globalne.interwal_wysl_nieodebr = 300 (s - zakładam 5 min)
-
-    $sql = "SELECT (
-                (SELECT czas_wysl_brakow FROM smartloc.kierowca_monitorowany WHERE telefon = $1) 
-                + 
-                (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) * INTERVAL '1 second'
-                < 
-                CURRENT_TIMESTAMP
-            );";
-    return BazaPg::sqlZapytanie('isTimeForPending', $sql, array($phone));
-}
-
-//------------------------------------------------------------------------------
-function updPendingTime($phone) {
-    $sql = 'UPDATE smartloc.kierowca_monitorowany
-                SET czas_wysl_brakow = CURRENT_TIMESTAMP
-                WHERE telefon = $1;';
-    BazaPg::sqlZapytanie('updPendingTime', $sql, array($phone));
-}
-
-//------------------------------------------------------------------------------
-function selPendingMsgs($phone) {
+    $sms = '';
+    if ($smsOnly === true)
+        $sms = ' AND sent_via_sms = FALSE';
 
     $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad
                 FROM 
                 
-                (SELECT id, samochod_id, nadawca, n_poz, tresc
+                (SELECT id, samochod_id, nadawca, n_poz, tresc, zdj
                 FROM smartloc.wiadomosc
                 WHERE 
                     samochod_id = 
@@ -94,7 +118,7 @@ function selPendingMsgs($phone) {
                         FROM public.sl_kierowca 
                         WHERE telefon = $1) 
                     AND od_kierowcy = 0
-                    AND o_poz IS NULL AND c_poz IS NULL
+                    AND o_poz IS NULL AND c_poz IS NULL' . $sms . '
                 ) w
 
                 LEFT JOIN smartloc.pozycja
@@ -104,7 +128,11 @@ function selPendingMsgs($phone) {
 }
 
 //------------------------------------------------------------------------------
-function selSmsGaps($phone) {
+function selSmsGaps($phone, $smsOnly) {
+
+    $sms = '';
+    if ($smsOnly === true)
+        $sms = ' AND sent_via_sms = FALSE';
 
     // ==> UZUPEŁNIĆ dla obsłużenia wiadomości dzielonych dla sms-ów
 //    $sql = 'SELECT ...
@@ -129,9 +157,9 @@ function selMsgRecivTime($msgId, $samochod_id) {
 }
 
 //------------------------------------------------------------------------------
-function selMsgData($sql, $id) {
+function selMsgData($id) {
 
-    $sql = "SELECT c AS czas_nad, nadawca, tresc 
+    $sql = "SELECT c AS czas_nad, nadawca, tresc, zdjecie 
             FROM 
                 (SELECT nadawca, n_poz, tresc
                 FROM smartloc.wiadomosc
@@ -141,11 +169,4 @@ function selMsgData($sql, $id) {
             ON pozycja.id = w.n_poz";
 
     return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
-}
-
-//------------------------------------------------------------------------------
-function updPendingIds($phone, $msg) {
-    // ==> UZUPEŁNIC - zapisz w smartloc.kierowca_monitorowany string
-    // zawierający id wszystkich oczekujących na potweirdzenie odbioru wiadomości
-    // oraz wszystkich brakujących sms-gaps
 }

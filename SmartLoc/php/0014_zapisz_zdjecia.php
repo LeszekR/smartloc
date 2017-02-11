@@ -6,7 +6,7 @@ function recordPixHttp($transportId) {
 
     global $maxPicSize;
     
-    $pixFilesAddr = '../dane/zdjecia';
+    $pixDir = getGlobalVar('folder_zdjec');
 
     $pix = [];
 
@@ -35,7 +35,7 @@ function recordPixHttp($transportId) {
             }
 
             // save the file
-            move_uploaded_file($tmp_name, $pixFilesAddr . '/' . $picName);
+            move_uploaded_file($tmp_name, $pixDir . '/' . $picName);
         }
     }
 

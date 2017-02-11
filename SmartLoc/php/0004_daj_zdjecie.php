@@ -7,7 +7,6 @@ $picPath;
 $picName;
 
 //------------------------------------------------------------------------------
-// record new pic
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
     global $pixDir;

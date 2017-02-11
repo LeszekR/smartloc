@@ -1,6 +1,5 @@
 <?php
 
-require '0000_push_to_desktop.php';
 require '0003_daj_slownik.php';
 
 //------------------------------------------------------------------------------
@@ -13,7 +12,6 @@ function sendToPhone($phone, $msg, $method) {
     switch ($method) {
         case 'http':
             echo $msgPacked;
-//                pushToDesktop('Push z serwera do biura po otrzymaniu wiadomości z telefonu.');
             break;
 
         case 'push':
@@ -67,24 +65,24 @@ function pushToPhone($phone, $msg) {
 
     $response = json_decode($output);
     return $response->message_id;
-    
-    
 }
 
 //------------------------------------------------------------------------------
-function sendMsgToDriver($phone, $samochod_id, $msgId, $author = '', $sendTime = '', $text = '') {
+function sendMsgToTruck($samochod_id, $msgId, $sendTime = null, $author = null, $msg = null, $pic = null) {
 
-    if ($phone === null)
-        $phone = selPhone($samochod_id);
+    $phone = selPhone($samochod_id);
 
-    // ==> OBSŁUŻYC  brak telefonu w bazie
     if (!$phone) {
         $slownik = dajSlownik(false);
         echo $slownik['brak_telefonu'] . ' ' . $phone . '.';
         exit(1);
     }
+    
+    sendMsgToPhone($phone, $msgId, $sendTime, $author, $msg, $pic);
+}
 
-    $msg = prepareMsg($msgId, $author, $sendTime, $text);
-
-    pushToPhone($phone, $msg);
+//------------------------------------------------------------------------------
+function sendMsgToPhone($phone, $msgId, $sendTime = null, $author = null, $msg = null, $pic = null) {
+    $msgStr = prepareMsg($msgId, $sendTime, $author, $msg, $pic);
+    sendToPhone($phone, $msgStr, 'push');
 }
