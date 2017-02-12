@@ -744,3 +744,43 @@ LINE 10:                         WHERE telefon = $1)
 2017-Feb-Wed 11:25:44Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobalVar" nie istnieje<br><br>Zapytanie SQL:<br>SELECT firebase_key FROM smartloc.zmianne_globalne;<br><br> - 0
 2017-Feb-Wed 11:27:24Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobalVar" nie istnieje<br><br>Zapytanie SQL:<br>SELECT firebase_key FROM smartloc.zmianne_globalne;<br><br> - 0
 2017-Feb-Wed 11:30:39Postgres:<br>BŁĄD:  przygotowane wyrażenie "getGlobalVar" nie istnieje<br><br>Zapytanie SQL:<br>SELECT firebase_key FROM smartloc.zmianne_globalne;<br><br> - 0
+2017-Feb-Sun 04:09:56Postgres:<br>BŁĄD:  przygotowane wyrażenie "selMsgData" nie istnieje<br><br>Zapytanie SQL:<br>SELECT c AS czas_nad, nadawca, tresc, zdjecie 
+            FROM 
+                (SELECT nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE id = $1) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Sun 04:11:19Postgres:<br>BŁĄD:  przygotowane wyrażenie "selMsgData" nie istnieje<br><br>Zapytanie SQL:<br>SELECT c AS czas_nad, nadawca, tresc, zdjecie 
+            FROM 
+                (SELECT nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE id = $1) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Sun 04:13:05Postgres:<br>BŁĄD:  przygotowane wyrażenie "selMsgData" nie istnieje<br><br>Zapytanie SQL:<br>SELECT c AS czas_nad, nadawca, tresc, zdjecie 
+            FROM 
+                (SELECT nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE id = $1) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Sun 04:16:23Postgres:<br>BŁĄD:  przygotowane wyrażenie "selMsgData" nie istnieje<br><br>Zapytanie SQL:<br>SELECT c AS czas_nad, nadawca, tresc, zdjecie 
+            FROM 
+                (SELECT nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE id = $1) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Sun 04:17:48Postgres:<br>BŁĄD:  przygotowane wyrażenie "selMsgData" nie istnieje<br><br>Zapytanie SQL:<br>SELECT c AS czas_nad, nadawca, tresc, zdjecie 
+            FROM 
+                (SELECT nadawca, n_poz, tresc
+                FROM smartloc.wiadomosc
+                WHERE id = $1) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz<br><br> - 0

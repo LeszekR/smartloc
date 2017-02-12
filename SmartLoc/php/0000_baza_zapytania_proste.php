@@ -1,9 +1,5 @@
 <?php
 
-require '0000_baza_danych.php';
-require '0000_sanitacja.php';
-require '0000_wyslij_dane.php';
-
 //------------------------------------------------------------------------------
 // UWAGI:
 //
@@ -38,6 +34,10 @@ require '0000_wyslij_dane.php';
  * - teraz wykonać wszytkie potrzebne składniki transakcji
  * - zakończyc przez  BazaPostgres::sqlCommit() 
  */
+
+require '0000_baza_danych.php';
+require '0000_sanitacja.php';
+require '0000_wyslij_dane.php';
 
 //------------------------------------------------------------------------------
 // zwraca 2 możliwe wartości:

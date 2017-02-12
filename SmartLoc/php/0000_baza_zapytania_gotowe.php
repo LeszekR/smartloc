@@ -14,9 +14,9 @@ function getGlobalVar($variableName) {
 //------------------------------------------------------------------------------
 function setCronSms($phone, $activateSms) {
     $sql = 'UPDATE smartloc.kierowca_monitorowany 
-            SET cron_sms = ' . $activateSms . '
-            WHERE telefon = $1';
-    BazaPg::sqlZapytanie('setCronSms', $sql, array($phone));
+            SET cron_sms = $1 
+            WHERE telefon = $2';
+    BazaPg::sqlZapytanie('setCronSms', $sql, array($activateSms, $phone));
 }
 
 //------------------------------------------------------------------------------
@@ -77,15 +77,23 @@ function updPicName($picNewName, $picId) {
 //------------------------------------------------------------------------------
 function selPendingMsgs($phone, $cronWaitWithSms = null) {
 
+    // $cronWaitWithSms : 
+    // - time in seconds
+    // - which cron should wait for reception confirmation after push
+    // - before it sends sms if the confirmation is still not in db
+    
+    
     $noSms = '';
     $noPushConfirm = '';
+    $prepStatName = 'selPendingMsgs';
 
     if ($cronWaitWithSms !== null) {
         $noSms = ' AND sent_via_sms = FALSE';
         $noPushConfirm = '  WHERE c < ' . time() - $cronWaitWithSms;
+        $prepStatName = 'selPendingMsgsBeforeSms';
     }
 
-    $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad
+    $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad, zdjecie
             FROM 
 
             (SELECT id, samochod_id, nadawca, n_poz, tresc, zdjecie
@@ -102,15 +110,19 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
             LEFT JOIN smartloc.pozycja
             ON pozycja.id = w.n_poz' . $noPushConfirm;
 
-    return BazaPg::sqlZapytanie('selPendingMsgs', $sql, array($phone));
+    return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone));
 }
 
 //------------------------------------------------------------------------------
-function selSmsGaps($phone, $smsOnly) {
+function selSmsGaps($phone, $cronWaitWithSms = null) {
 
-    $sms = '';
-    if ($smsOnly === true)
-        $sms = ' AND sent_via_sms = FALSE';
+    $noSms = '';
+    $noPushConfirm = '';
+
+    if ($cronWaitWithSms !== null) {
+        $noSms = ' AND sent_via_sms = FALSE';
+        $noPushConfirm = '  WHERE c < ' . time() - $cronWaitWithSms;
+    }
 
     // ==> UZUPEŁNIĆ dla obsłużenia wiadomości dzielonych dla sms-ów
 //    $sql = 'SELECT ...
@@ -139,7 +151,7 @@ function selMsgData($id) {
 
     $sql = "SELECT c AS czas_nad, nadawca, tresc, zdjecie 
             FROM 
-                (SELECT nadawca, n_poz, tresc
+                (SELECT nadawca, n_poz, tresc, zdjecie
                 FROM smartloc.wiadomosc
                 WHERE id = $1) w
 

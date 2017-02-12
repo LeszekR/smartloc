@@ -89,7 +89,7 @@ function testWiadomMobil(tx) {
     $.ajax(
             {
                 type: 'POST',
-                url: "../php/0013_zapisz_wiad_telef.php",
+                url: "../php/0031_odb_tel_http.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,

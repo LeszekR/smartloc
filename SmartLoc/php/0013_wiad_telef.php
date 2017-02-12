@@ -13,9 +13,8 @@
 // 2. only send 1 pic per message, otherwise the office will only ever see the first one
 //    
 //------------------------------------------------------------------------------
-function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) {
+function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = null, $pic = '') {
 
-    require '0000_daj_wiad_do_wyslania.php';
     require '0011_zapisz_pozycje.php';
     require '0021_wyslij_wiad_telef.php';
 
@@ -24,15 +23,18 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
     $recivTime = cutTimeString((string) time());
     $o_pos = null;
     $recivConfirm = [];
+    $deliveredMsgsIds = [];
     array_push($recivConfirm, [$recivTime, '']);
 
     
-    // record id of every confirmed msg to clear them from sms-table in db
-    $receivedMsgsIds = [];
-    
+    // retrieve truck data
+    $phone = $phoneData['telefon'];
+    $samochod_id = $phoneData['samochod_id'];
+    $kierowca = $phoneData['imie'] . ' ' . $phoneData['nazwisko'];
+
     
     // unpack zip and trasnform messages into array
-    $messages = unpackMsg($_POST['w']);
+    $messages = unpackMsg($messages);
     $messages = explode("^", $messages);
 
 
@@ -91,10 +93,10 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
             // position where the telephone RECEIVED message from the server
             case "o":
                 unpackPosition($m);
-                $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
+                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    insMsgPosition('o_poz', $position, (int) $m[$i]);
-                    array_push($receivedMsgsIds, (int) $m[$i]);
+                    insMsgPosition('o_poz', $posId, (int) $m[$i]);
+                    array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
                 break;
 
@@ -102,10 +104,10 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
             // position where the telephone SHOWED message from the server
             case "c":
                 unpackPosition($m);
-                $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
+                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    insMsgPosition('c_poz', $position, (int) $m[$i]);
-                    array_push($receivedMsgsIds, (int) $m[$i]);
+                    insMsgPosition('c_poz', $posId, (int) $m[$i]);
+                    array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
                 break;
 
@@ -135,24 +137,14 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
 
     // send:
     // - pending messages
-    // - request for sms-gaps (lacking parts of sms msgs.)
+    // - request for sms-gaps (missing parts of sms msgs.)
     // - reception confirmations
     prepareSendToPhone($phone, $sendAll, $replyMethod);
     
-//    if (count($sendAll)) {
-//
-//        $sendAllString = '';
-//        foreach ($sendAll as $str)
-//            $sendAllString .= '^' . $str;
-//        $sendAllString = substr($sendAllString, 1);
-//
-//        sendToPhone($phone, $sendAllString, $replyMethod);
-//    }
-    
    
     // clear sms-texts from db where all parts of sms have been delivered
-    if (count($receivedMsgsIds))
-        clearReceivedSms($receivedMsgsIds);
+    if (count($deliveredMsgsIds))
+        clearReceivedSms($deliveredMsgsIds);
 }
 
 //------------------------------------------------------------------------------

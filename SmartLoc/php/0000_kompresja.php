@@ -30,13 +30,13 @@ function unpackPosition(&$msgArr, $multiple = false) {
     $k = 1;
 
     do {
-        // ==> fill redundant final 2 fives in timestamp
+        // ==> DOKOŃCZYĆ: uzupełnić redundantne ostatnie 2 znaki czasu 5-kami
         // ==> DOKOŃCZYĆ: rekonstrukcja pełnego timestamp z bazy i przyrostu
 //        $msg[0 + $k] =  ... 
 //        $msg[0 + $k] = (int)($msg[0 + $k] . '55');
         $msgArr[0 + $k] = (int) ($msgArr[0 + $k]);
 
-        // ==> DOKOŃCZYĆ - rekonstrukcja pełnych współrzędnych z bazy i przyrostu
+        // ==> DOKOŃCZYĆ: rekonstrukcja pełnych współrzędnych z bazy i przyrostu
         // recreate lat & lng - add reduced redundant parts
         $msgArr[1 + $k] = (float) $msgArr[1 + $k];
         $msgArr[2 + $k] = (float) $msgArr[2 + $k];

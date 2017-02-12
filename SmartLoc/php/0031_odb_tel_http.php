@@ -14,17 +14,15 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
 
     // get the truck id and the driver's name from database
-    $truckDriver = selTruckDriver($phone);
-    if ($truckDriver === false) {
-        echo logError(' - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:' . $t);
-        exit(1);
-    }
-    $samochod_id = $truckDriver['samochod_id'];
-    $kierowca = $truckDriver['imie'] . ' ' . $truckDriver['nazwisko'];
+    require '0030_daj_samoch_tel.php';
+    $phoneData = getPhoneData($phone);
+    $samochod_id = $phoneData['samochod_id'];
 
 
     // *** get string + pix from http message
-    // unpack zip and trasnform messages into array
+    
+    
+    // unpack zip and transform messages into array
     require '0000_kompresja.php';
     $messages = sanitizeText($_POST['w']);
 
@@ -58,6 +56,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
 
     // *** get pending-msgs + sms-gaps + pix - all
+    require '0000_daj_wiad_do_wyslania.php';
     $sendAll = &getPendingMsgsSms($phone);
 
     
@@ -68,5 +67,5 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     // *** record the message in db and prepare reception confs.
     require '0013_wiad_telef.php';
-    receiveMsgFromPhone($phone, $messages, 'http', $sendAll);
+    receiveMsgFromPhone($phoneData, $messages, 'http', $sendAll, $pic);
 }

@@ -19,6 +19,7 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
     // sms : return msgs to be sent via sms + their ids to be marked "sent_via_sms"
     if ($cronWaitWithSms !== null) {
 
+        // if $cronWaitWithSms !== null then preparePendingSms returns 
         $msgIdArr = [];
         foreach ($pendingMsgs as $pm)
             array_push($msgIdArr, $pm['id']);
@@ -60,9 +61,9 @@ function &prepareSms($msg) {
 }
 
 //------------------------------------------------------------------------------
-function prepareMsg($id, $sendTime = null, $author = null, $msg = null, $pic = null) {
+function prepareMsg($id, $sendTime = null, $author = null, $msg = null, $pic = '') {
 
-    if ($sendTime !== null) {
+    if ($sendTime === null) {
         $msgData = selMsgData($id);
 
         $sendTime = cutTimeString($msgData['czas_nad']);
@@ -71,10 +72,10 @@ function prepareMsg($id, $sendTime = null, $author = null, $msg = null, $pic = n
         $pic = $msgData['zdjecie'];
     }
 
-    if ($pic !== null && $pic !== '')
+    if ($pic !== '')
         $pic = '*' . $pic;
 
-    return 'w' . $id . '*' . $sendTime . '*' . $author . '*' . $msg . $picAddr;
+    return 'w' . $id . '*' . $sendTime . '*' . $author . '*' . $msg . $pic;
 }
 
 //------------------------------------------------------------------------------
@@ -86,13 +87,13 @@ function cutTimeString($time) {
 
 //------------------------------------------------------------------------------
 function prepareSendToPhone($phone, $sendAll, $replyMethod) {
+    
     if (count($sendAll)) {
 
         $sendAllString = '';
         foreach ($sendAll as $str)
             $sendAllString .= '^' . $str;
-        $sendAllString = substr($sendAllString, 1);
 
-        sendToPhone($phone, $sendAllString, $replyMethod);
+        sendToPhone($phone, substr($sendAllString, 1), $replyMethod);
     }
 }

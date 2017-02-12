@@ -5,5 +5,9 @@
 // ==> UZUPEŁNIĆ - pobranie wiadomości przysłanych sms-em
 /* prowizorka */ $messages = '';
 
+// get the truck id and the driver's name from database
+require '0030_daj_samoch_tel.php';
+$phoneData = getPhoneData($phone);
+
 require '0013_wiad_telef.php';
-receiveMsgFromPhone($phone, $messages, 'sms');
+receiveMsgFromPhone($phoneData, $messages, 'sms');

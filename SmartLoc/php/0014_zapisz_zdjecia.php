@@ -23,8 +23,8 @@ function recordPixHttp($transportId) {
             $picId = insIdPic($receiv_name);
             array_push($pix, $picId);
 
-            $picId = str_pad($picId, 4, '0', STR_PAD_LEFT);
-            $picName = $transportId[0] . '_' . $picId . '.' . $mime;
+            $picId = str_pad($picId, 5, '0', STR_PAD_LEFT);
+            $picName = $transportId . '_' . $picId . '.' . $mime;
 
             updPicName($picName, $picId);
 
