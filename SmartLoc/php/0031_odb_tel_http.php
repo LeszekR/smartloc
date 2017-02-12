@@ -58,7 +58,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
 
     // *** get pending-msgs + sms-gaps + pix - all
-    $sendAll = &getPendingMsgsSms($phone, false);
+    $sendAll = &getPendingMsgsSms($phone);
 
     
     // *** if there is anything to send => set "cron_sms = true"

@@ -137,15 +137,17 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
     // - pending messages
     // - request for sms-gaps (lacking parts of sms msgs.)
     // - reception confirmations
-    if (count($sendAll)) {
-
-        $sendAllString = '';
-        foreach ($sendAll as $str)
-            $sendAllString .= '^' . $str;
-        $sendAllString = substr($sendAllString, 1);
-
-        sendToPhone($phone, $sendAllString, $replyMethod);
-    }
+    prepareSendToPhone($phone, $sendAll, $replyMethod);
+    
+//    if (count($sendAll)) {
+//
+//        $sendAllString = '';
+//        foreach ($sendAll as $str)
+//            $sendAllString .= '^' . $str;
+//        $sendAllString = substr($sendAllString, 1);
+//
+//        sendToPhone($phone, $sendAllString, $replyMethod);
+//    }
     
    
     // clear sms-texts from db where all parts of sms have been delivered

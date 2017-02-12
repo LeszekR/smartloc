@@ -1,19 +1,34 @@
 <?php
 
 //------------------------------------------------------------------------------
-function &getPendingMsgsSms($phone, $smsOnly) {
+function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
 
-    $sendAll = [];
+    $msgArr = [];
 
-    $pendingMsgs = selPendingMsgs($phone, $smsOnly);
+
+    // get pending-msgs and sms-gaps
+    $pendingMsgs = selPendingMsgs($phone, $cronWaitWithSms);
     if ($pendingMsgs)
-        array_push($sendAll, preparePendingMsgs($pendingMsgs));
+        array_push($msgArr, preparePendingMsgs($pendingMsgs));
 
-    $smsGaps = selSmsGaps($phone, $smsOnly);
+    $smsGaps = selSmsGaps($phone, $cronWaitWithSms);
     if ($smsGaps)
-        array_push($sendAll, prepareSmsGaps($smsGaps));
+        array_push($msgArr, prepareSmsGaps($smsGaps));
 
-    return $sendAll;
+
+    // sms : return msgs to be sent via sms + their ids to be marked "sent_via_sms"
+    if ($cronWaitWithSms !== null) {
+
+        $msgIdArr = [];
+        foreach ($pendingMsgs as $pm)
+            array_push($msgIdArr, $pm['id']);
+
+        return [$msgArr, $msgIdArr];
+    }
+
+    // http : return only msgs if they are to be sent via http
+    else
+        return $msgArr;
 }
 
 //------------------------------------------------------------------------------
@@ -37,24 +52,25 @@ function &prepareSms($msg) {
     // ==> UZUPEŁNIĆ: podzielić wiadomość na mniejsze jeśli jest za duża na 1 sms
     // zapisać wszystkie części w db
     // wysłać je po kolei smsami
-    
+
     $smsArr = [];
     /* prowizorka */ array_push($smsArr, $msg);
 
     return $smsArr;
 }
+
 //------------------------------------------------------------------------------
-function prepareMsg($id, $sendTime=null, $author = null, $msg = null, $pic = null) {
+function prepareMsg($id, $sendTime = null, $author = null, $msg = null, $pic = null) {
 
     if ($sendTime !== null) {
         $msgData = selMsgData($id);
-        
+
         $sendTime = cutTimeString($msgData['czas_nad']);
         $author = $msgData['nadawca'];
         $msg = $msgData['tresc'];
         $pic = $msgData['zdjecie'];
     }
-    
+
     if ($pic !== null && $pic !== '')
         $pic = '*' . $pic;
 
@@ -68,4 +84,15 @@ function cutTimeString($time) {
     return $time;
 }
 
+//------------------------------------------------------------------------------
+function prepareSendToPhone($phone, $sendAll, $replyMethod) {
+    if (count($sendAll)) {
 
+        $sendAllString = '';
+        foreach ($sendAll as $str)
+            $sendAllString .= '^' . $str;
+        $sendAllString = substr($sendAllString, 1);
+
+        sendToPhone($phone, $sendAllString, $replyMethod);
+    }
+}

@@ -19,13 +19,13 @@
  * 
  * - wysłanie nowej wiadomości
  *      najpierw zawsze wywołuje jej push
- *      następnie czeka "wait_before_sms" minut na potwierdzenie odbioru
+ *      następnie czeka "cron_wait_with_sms" minut na potwierdzenie odbioru
  *      jeżeli nie przyszło - cron wysyła tę wiadomość drugi i ostatni raz - sms-em
  *      jeżeli mimo to długo nie dotrze potwierdzenie odbioru - spedytor może zawsze wysłać tę wiadomość ponownie
  * 
  * - cron pracuje w 2 fazach, identyfikowanych przez zmienną dla danego telefonu "cron_sms": 
  *      sms         (cron_sms = true) - zbiera tylko to, co jeszcze nie poszło smsem oraz 
- *                                      od chwili push upłynęło "wait_before_sms" min oczekiwania na potwierdzenie
+ *                                      od chwili push upłynęło "cron_wait_with_sms" min oczekiwania na potwierdzenie
  *                                      i wysyła przez sms
  *      uśpienie    (cron_sms = false) - nic nie robi
  * - te fazy są indywidualne dla każdego telefonu - steruje nimi zmienna "cron_sms" zapisana w bazie
@@ -33,7 +33,7 @@
  * - cron co "cron_interval" minut pobiera wszystkie telefony i dla każdego 
  *      sprawdza w jakiej jest fazie
  *      jeśli w fazie sms - wysyła smsy
- *      "cron_interval" może być inny niż "wait_before_sms" - np. krótszy
+ *      "cron_interval" może być inny niż "cron_wait_with_sms" - np. krótszy
  *      obsługuje telefony zawsze w tej samej kolejności
  * 
  * - cron przestawia cron_sms na 0 zawsze, gdy:
@@ -42,8 +42,8 @@
  * 
  * - otrzymanie czegokolwiek siecią powoduje natychmiastowe wysłanie wszystkich zaległych wiadomości w odpowiedzi http
  * 
- * - zdjęcia wysyłamy tylko przez http - telefon dowiaduje się o nich z otrzymanych wiadomości 
- *      i kieruje do serwera zapytanie o zdjęcie
+ * - zdjęcia wysyłamy tylko przez http 
+ * - telefon dowiaduje się o nich z otrzymanych wiadomości i kieruje do serwera zapytanie o zdjęcie
  * 
  * 1 cron obsługuje wszystkie telefony w kolejności posortowanej po ich nr - jeśli nie zdąży w czasie swojego 
  * interwału, to uruchomi się kolejna instancja, ale tu pierwszy telefon będzie już obsłużony przez poprzednią
@@ -51,6 +51,9 @@
  */
             
             
+//==============================================================================
+// ALGORITHM - all paths of sending msgs to phone
+
     // sending new message to the phone
         // record new message and new pix in db (with default "sent_via_sms = false" in each)
         // prepare string for sending
@@ -74,17 +77,62 @@
             // send only reception confs. via sms
 
     // cron
-        // get "wait_before_sms" 
+        // get "cron_wait_with_sms" 
         // get all phones and their "cron_sms"s and sort them by phone
         // for each phone:
             // if "cron_sms === true"
                 // get pending-msgs + sms-gaps - only those where 
                                                     // "sent_via_sms === false" 
-                                                    // and was pushed more than "wait_before_sms" minutes ago
+                                                    // and was pushed more than "cron_wait_with_sms" minutes ago
                 // if there is anything to send
                     // prepare string for sending
                     // send sms
-                    // for every pending-msg and sms-gap just sent - set "sent_via_sms = true" 
+                    // for every pending-msg just sent - set "sent_via_sms = true" 
                 // set "cron_sms = false"
 
 //==============================================================================
+require '0000_baza_zapytania_gotowe.php';
+require '0000_daj_wiad_do_wyslania.php';
+
+
+// ==> UZUPEŁNIĆ: obsłużyć cron na przypadek wielu firm korzystających z wielu baz SmartLoc
+
+
+// *** get "cron_wait_with_sms"
+$cronWaitWithSms = getGlobalVar('cron_wait_with_sms');
+
+
+// *** get all phones and their "cron_sms"s and sort them by phone
+$phonesAll = selPhonesAll();
+
+
+// *** for each phone:
+foreach ($phonesAll as $phoneData) {
+
+    // *** if "cron_sms === true"
+    if ($phoneData['cron_sms'] === 't') {
+
+        // *** get pending-msgs + sms-gaps - only those where 
+        // *** "sent_via_sms === false" 
+        // *** and was pushed more than "cron_wait_with_sms" minutes ago
+        $pendingMsgsSms = &getPendingMsgsSms($phoneData, $cronWaitWithSms);
+
+
+        // *** if there is anything to send
+        if (count($pendingMsgsSms[0])) {
+
+            // *** prepare string for sending
+            // *** send sms
+            prepareSendToPhone($phoneData['telefon'], $pendingMsgsSms[0], 'sms');
+
+            // *** for every pending-msg just sent - set "sent_via_sms = true" 
+            foreach ($pendingMsgsSms[1] as $pm)
+                updViaSms($pm);
+        }
+
+        // *** set "cron_sms = false"
+        setCronSms($phoneData['telefon'], false);
+    }
+}
+
+

@@ -7,17 +7,16 @@ function getGlobalVar($variableName) {
     return sqlSelect(null, 'smartloc.zmienne_globalne', $variableName);
 }
 
-//------------------------------------------------------------------------------
-function updCronNetCounter($phone, $counter) {
-    sqlUpdate('', 'smartloc.kierowca_monitorowany', 'cron_net_counter=$2', 'telefon=$1', array($phone, $counter));
-}
-
+////------------------------------------------------------------------------------
+//function updCronNetCounter($phone, $counter) {
+//    sqlUpdate('updCronNetCounter', 'smartloc.kierowca_monitorowany', 'cron_net_counter=$2', 'telefon=$1', array($phone, $counter));
+//}
 //------------------------------------------------------------------------------
 function setCronSms($phone, $activateSms) {
     $sql = 'UPDATE smartloc.kierowca_monitorowany 
             SET cron_sms = ' . $activateSms . '
             WHERE telefon = $1';
-    BazaPg::sqlZapytanie('', $sql, array($phone));
+    BazaPg::sqlZapytanie('setCronSms', $sql, array($phone));
 }
 
 //------------------------------------------------------------------------------
@@ -76,28 +75,32 @@ function updPicName($picNewName, $picId) {
 }
 
 //------------------------------------------------------------------------------
-function selPendingMsgs($phone, $smsOnly=false) {
+function selPendingMsgs($phone, $cronWaitWithSms = null) {
 
-    $sms = '';
-    if ($smsOnly === true)
-        $sms = ' AND sent_via_sms = FALSE';
+    $noSms = '';
+    $noPushConfirm = '';
+
+    if ($cronWaitWithSms !== null) {
+        $noSms = ' AND sent_via_sms = FALSE';
+        $noPushConfirm = '  WHERE c < ' . time() - $cronWaitWithSms;
+    }
 
     $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad
-                FROM 
-                
-                (SELECT id, samochod_id, nadawca, n_poz, tresc, zdj
-                FROM smartloc.wiadomosc
-                WHERE 
-                    samochod_id = 
-                        (SELECT samochod_id 
-                        FROM public.sl_kierowca 
-                        WHERE telefon = $1) 
-                    AND od_kierowcy = 0
-                    AND o_poz IS NULL AND c_poz IS NULL' . $sms . '
-                ) w
+            FROM 
 
-                LEFT JOIN smartloc.pozycja
-                ON pozycja.id = w.n_poz';
+            (SELECT id, samochod_id, nadawca, n_poz, tresc, zdjecie
+            FROM smartloc.wiadomosc
+            WHERE 
+                samochod_id = 
+                    (SELECT samochod_id 
+                    FROM public.sl_kierowca 
+                    WHERE telefon = $1) 
+                AND od_kierowcy = 0
+                AND o_poz IS NULL AND c_poz IS NULL' . $noSms . '
+            ) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz' . $noPushConfirm;
 
     return BazaPg::sqlZapytanie('selPendingMsgs', $sql, array($phone));
 }
@@ -144,4 +147,22 @@ function selMsgData($id) {
             ON pozycja.id = w.n_poz";
 
     return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
+}
+
+//------------------------------------------------------------------------------
+function selPhonesAll() {
+
+    $sql = 'SELECT telefon, cron_sms 
+            FROM smartloc.kierowca_monitorowany 
+            ORDER BY telefon;';
+
+    return BazaPg::sqlZapytanie(null, $sql);
+}
+
+//------------------------------------------------------------------------------
+function delOldSms() {
+    // ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
+    // czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone
+    // tylko nie dotarło potwierdzenie, albo nie zostały doręczone i już takie pozostaną
+    // obsłużyć też przypadek wielu firm korzystających z wielu baz SmartLoc
 }
