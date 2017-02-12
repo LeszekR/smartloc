@@ -3,11 +3,11 @@
 //------------------------------------------------------------------------------
 function packMsg($tablica) {
     // reduce all subsequent number-strings to differences-only in relation to the preceding one
-    // ==> ZROBIĆ usunięcie 2 zer z każdego stringu z czasem ...
-    // ==> ZROBIĆ przetworzenie tablicy na string ...
+    // ==> ZROBIĆ: usunięcie 2 zer z każdego stringu z czasem ...
+    // ==> ZROBIĆ: przetworzenie tablicy na string ...
     /*prowizorka*/ $tekst = $tablica;
 
-    // ==> ZROBIĆ zapakowanie w zip-a...
+    // ==> ZROBIĆ: zapakowanie w zip-a
     /*prowizorka*/ $zip = $tekst;
 
     return $zip;
@@ -17,7 +17,7 @@ function packMsg($tablica) {
 function unpackMsg($zip) {
 
     // unpacking the zip
-    // ==> ZROBIĆ ...
+    // ==> ZROBIĆ: rozpakowanie zipa
     /*prowizorka*/ $text = $zip;
 
     return $text;
@@ -30,8 +30,9 @@ function unpackPosition(&$msgArr, $multiple = false) {
     $k = 1;
 
     do {
-         // ==> fill redundant final 2 fives in timestamp
-//        $msg[0 + $k] =  ... ==> DOKOŃCZYĆ - rekonstrukcja pełnego timestamp z bazy i przyrostu
+        // ==> fill redundant final 2 fives in timestamp
+        // ==> DOKOŃCZYĆ: rekonstrukcja pełnego timestamp z bazy i przyrostu
+//        $msg[0 + $k] =  ... 
 //        $msg[0 + $k] = (int)($msg[0 + $k] . '55');
         $msgArr[0 + $k] = (int) ($msgArr[0 + $k]);
 

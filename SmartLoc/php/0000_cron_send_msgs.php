@@ -1,45 +1,49 @@
 <?php
 
 
-/* UWAGA - zmienić 
- * - usunąć liczenie cron - tylko raz push i raz sms potem śpi
- * - dodać czas wyłączenia wiadomości z cron-sms - taki, żeby zdążyła przyjść odpowiedź
- *      po pushu zanim wiadomość pójdzie smsem, 
- * - pozostałe mają iść smsem, żeby nowe wiadomości nie blokowały wysyłania starych gdy telefon poza siecią
- */
-
-
-
 //==============================================================================
 
 /* Założenia
- * - każda wiadomość tekstowa ma w bazie info czy była wysłana przez sms: "sent_via_sms = true/false"
- * - dzięki temu przez sms wysyłamy każdą wiadomość tylko raz
- * - ale może ona być wysyłana dowolnie dużo razy siecią
+ * - każda wiadomość wysyłana jest raz przez push i - jeśli trzeba - raz przez sms
+ * - każda wiadomość ma w bazie info czy była wysłana przez sms: "sent_via_sms = true/false"
+ *      dzięki temu przez sms wysyłamy każdą wiadomość tylko raz
  * - wiadomość uznawana jest za doręczoną, gdy w bazie pojawi się pozycja jej odbioru przez telefon,
  * 
- * - cron pracuje w 3 fazach, identyfikowanych przez zmienną globalną dla danego telefonu "cron_net_counter": 
- *      push        (cron_net_counter > 1) - zbiera wszystko, co nie ma pozycji odbioru i wysyła przez push
- *      sms         (cron_net_counter = 1) - zbiera tylko to, co jeszcze nie poszło smsem i wysyła przez sms
- *      uśpienie    (cron_net_counter = 0) - nic nie robi
- * 
- * - kazdy push cron-a dekrementuje cron_net_counter
- * - cron przestawia cron_net_counter na 0 zawsze, gdy:
- *      wyśle sms
- *      lub nie znajdzie nic do wysłania 
+ * - ponieważ
+ *      sms może zawierać wiele wiadomości (po złączeniu i kompresji)
+ *      i może być podzielony na części, z których któraś może nie dotrzeć (razem z innymi)
+ *      i dlatego trzeba przechowywać postać skompresowanego sms, jaka została wysłana
+ * - każda część wiadomości sms jest zapisywana osobno w specjalnej tablicy
+ * - wezwanie z do uzupełnienia brakującej części sms powoduje pobranie wiadomości o tym smsId z tej tablicy,
+ * - po otrzymaniu potwierdzeń wszystkich składników sms - zostają one usunięte z bazy
  * 
  * - wysłanie nowej wiadomości
- *      najpierw zawsze wywołuje jej push, a następnie:
- *      jeżeli cron jest w stanie > 0 - pozostawia go bez zmian - dzięki temu nie powstanie
- *          sytuacja gdy kolejne próby wysłania wiadomości spowodują utrzymywanie cron w stanie > 1
- *          przez co narastająca liczba wiadomości będzie w nieskończoność oczekiwać na wysłanie przez sms 
- *          (np. wiadomość wysłana, w fazie cron_net_counter = 1 po pierwszym push zaraz zostanie wysłana przez sms)
- *      jeżeli cron jest w stanie 0 - przestawia cron_net_counter na max, dzięki temu cron będzie 
- *          próbował ją wysłać kilka razy przez push, a na końcu przez sms
+ *      najpierw zawsze wywołuje jej push
+ *      następnie czeka "wait_before_sms" minut na potwierdzenie odbioru
+ *      jeżeli nie przyszło - cron wysyła tę wiadomość drugi i ostatni raz - sms-em
+ *      jeżeli mimo to długo nie dotrze potwierdzenie odbioru - spedytor może zawsze wysłać tę wiadomość ponownie
  * 
- * - otrzymanie czegokolwiek siecią przestawia cron_net_counter na max, bo znaczy że telefon jest w sieci
+ * - cron pracuje w 2 fazach, identyfikowanych przez zmienną dla danego telefonu "cron_sms": 
+ *      sms         (cron_sms = true) - zbiera tylko to, co jeszcze nie poszło smsem oraz 
+ *                                      od chwili push upłynęło "wait_before_sms" min oczekiwania na potwierdzenie
+ *                                      i wysyła przez sms
+ *      uśpienie    (cron_sms = false) - nic nie robi
+ * - te fazy są indywidualne dla każdego telefonu - steruje nimi zmienna "cron_sms" zapisana w bazie
  * 
- * - zdjęcia wysyłamy tylko przez push
+ * - cron co "cron_interval" minut pobiera wszystkie telefony i dla każdego 
+ *      sprawdza w jakiej jest fazie
+ *      jeśli w fazie sms - wysyła smsy
+ *      "cron_interval" może być inny niż "wait_before_sms" - np. krótszy
+ *      obsługuje telefony zawsze w tej samej kolejności
+ * 
+ * - cron przestawia cron_sms na 0 zawsze, gdy:
+ *      wyśle smsy dla tego telefonu
+ *      lub nie znajdzie nic do wysłania 
+ * 
+ * - otrzymanie czegokolwiek siecią powoduje natychmiastowe wysłanie wszystkich zaległych wiadomości w odpowiedzi http
+ * 
+ * - zdjęcia wysyłamy tylko przez http - telefon dowiaduje się o nich z otrzymanych wiadomości 
+ *      i kieruje do serwera zapytanie o zdjęcie
  * 
  * 1 cron obsługuje wszystkie telefony w kolejności posortowanej po ich nr - jeśli nie zdąży w czasie swojego 
  * interwału, to uruchomi się kolejna instancja, ale tu pierwszy telefon będzie już obsłużony przez poprzednią
@@ -52,46 +56,35 @@
         // prepare string for sending
         // prepare pix for sending
         // push
-        // get "cron_net_counter" 
-        // if "cron_net_counter === 0" 
-            // set "cron_net_counter = max (3)"
+        // set "cron_sms = true"
     
     // response to received msg from the phone 
         // if the msg came via http
-            // set "cron_net_counter = max (3)"
             // get string + pix from http message
-            // get pending-msgs + sms-gaps + pix - all
-            // prepare string for sending
-            // prepare pix for sending
+            // get pending-msgs + sms-gaps - all
+            // if there is anything to send => set "cron_sms = true"
         // else
             // get string from sms message
         // record the message in db and prepare reception confs.
         // if the msg came via http
-            // add reception confs. to the string to be sent back
-            // send string + pix via http
+            // prepare string from pending-msg + sms-gaps (if there are any) 
+            // add reception confs. to the string
+            // send string via http
         // else
             // send only reception confs. via sms
 
     // cron
-        // get all phones and sort them
+        // get "wait_before_sms" 
+        // get all phones and their "cron_sms"s and sort them by phone
         // for each phone:
-            // get "cron_net_counter" 
-            // if "cron_net_counter > 1"
-                // get pending-msgs + sms-gaps + pix - all
-                // if there is anything to send
-                    // prepare string for sending
-                    // prepare pix for sending
-                    // push string + pix
-                    // decrement "cron_net_counter"
-                // else 
-                    // set "cron_net_counter = 0"
-            // else if "cron_net_counter === 1"
-                // get pending-msgs + sms-gaps - only where "sent_via_sms === false"
+            // if "cron_sms === true"
+                // get pending-msgs + sms-gaps - only those where 
+                                                    // "sent_via_sms === false" 
+                                                    // and was pushed more than "wait_before_sms" minutes ago
                 // if there is anything to send
                     // prepare string for sending
                     // send sms
                     // for every pending-msg and sms-gap just sent - set "sent_via_sms = true" 
-                // set "cron_net_counter = 0"
+                // set "cron_sms = false"
 
 //==============================================================================
-

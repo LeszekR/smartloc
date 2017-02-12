@@ -7,8 +7,8 @@
 // 
 // IMPORTANT
 // 
-// 1. only send pics in a message containing a single text-message, otherwise
-// the same pic will show many times as sent with all texts included in multi-text message
+// 1. only send pics from the phone in a message containing a single text-message, otherwise
+// the same pic will show many times as if sent with all texts included in multi-text message
 // 
 // 2. only send 1 pic per message, otherwise the office will only ever see the first one
 //    
@@ -26,7 +26,11 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
     $recivConfirm = [];
     array_push($recivConfirm, [$recivTime, '']);
 
-
+    
+    // record id of every confirmed msg to clear them from sms-table in db
+    $receivedMsgsIds = [];
+    
+    
     // unpack zip and trasnform messages into array
     $messages = unpackMsg($_POST['w']);
     $messages = explode("^", $messages);
@@ -90,6 +94,7 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
                 $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
                     insMsgPosition('o_poz', $position, (int) $m[$i]);
+                    array_push($receivedMsgsIds, (int) $m[$i]);
                 }
                 break;
 
@@ -100,6 +105,7 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
                 $position = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
                     insMsgPosition('c_poz', $position, (int) $m[$i]);
+                    array_push($receivedMsgsIds, (int) $m[$i]);
                 }
                 break;
 
@@ -140,6 +146,11 @@ function receiveMsgFromPhone($phone, $messages, $replyMethod, &$sendAll = null) 
 
         sendToPhone($phone, $sendAllString, $replyMethod);
     }
+    
+   
+    // clear sms-texts from db where all parts of sms have been delivered
+    if (count($receivedMsgsIds))
+        clearReceivedSms($receivedMsgsIds);
 }
 
 //------------------------------------------------------------------------------
@@ -177,4 +188,10 @@ function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {
         }
         return false;
     }
+}
+
+//------------------------------------------------------------------------------
+function clearReceivedSms($receivedMsgsIds) {
+    // UZUPEŁNIĆ: sprawdzić czy wypełniły się luki w odbiorze jakichś sms
+    // i usunąć z bazy danych wszystkie sms, które zostały w całości potwierdzone
 }

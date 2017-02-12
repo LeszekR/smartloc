@@ -23,11 +23,6 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     $kierowca = $truckDriver['imie'] . ' ' . $truckDriver['nazwisko'];
 
 
-
-    // *** set "cron_net_counter = max"
-    resetCronNetCounter($phone);
-
-
     // *** get string + pix from http message
     // unpack zip and trasnform messages into array
     require '0000_kompresja.php';
@@ -63,10 +58,15 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
 
     // *** get pending-msgs + sms-gaps + pix - all
-    $sendAll[] = &getPendingMsgsSms($phone, false);
+    $sendAll = &getPendingMsgsSms($phone, false);
+
+    
+    // *** if there is anything to send => set "cron_sms = true"
+    if (count($sendAll))
+        setCronSms($phone, true);
 
 
-
+    // *** record the message in db and prepare reception confs.
     require '0013_wiad_telef.php';
     receiveMsgFromPhone($phone, $messages, 'http', $sendAll);
 }

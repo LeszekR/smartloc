@@ -13,11 +13,9 @@ function updCronNetCounter($phone, $counter) {
 }
 
 //------------------------------------------------------------------------------
-function resetCronNetCounter($phone) {
+function setCronSms($phone, $activateSms) {
     $sql = 'UPDATE smartloc.kierowca_monitorowany 
-            SET cron_net_counter = 
-                (SELECT cron_net_max 
-                FROM smartloc.zmienne_globalne)
+            SET cron_sms = ' . $activateSms . '
             WHERE telefon = $1';
     BazaPg::sqlZapytanie('', $sql, array($phone));
 }
@@ -76,29 +74,6 @@ function insIdPic($picReceivedName) {
 function updPicName($picNewName, $picId) {
     sqlUpdate('updPicName', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($picNewName, $picId));
 }
-
-////------------------------------------------------------------------------------
-//function isTimeForPending($phone) {
-//
-//    //...==> PO TESTACH przestawić w smartloc.zmienne_globalne.interwal_wysl_nieodebr = 300 (s - zakładam 5 min)
-//
-//    $sql = "SELECT (
-//                (SELECT czas_wysl_brakow FROM smartloc.kierowca_monitorowany WHERE telefon = $1) 
-//                + 
-//                (SELECT interwal_wysl_nieodebr FROM smartloc.zmienne_globalne) * INTERVAL '1 second'
-//                < 
-//                CURRENT_TIMESTAMP
-//            );";
-//    return BazaPg::sqlZapytanie('isTimeForPending', $sql, array($phone));
-//}
-//
-////------------------------------------------------------------------------------
-//function updPendingTime($phone) {
-//    $sql = 'UPDATE smartloc.kierowca_monitorowany
-//                SET czas_wysl_brakow = CURRENT_TIMESTAMP
-//                WHERE telefon = $1;';
-//    BazaPg::sqlZapytanie('updPendingTime', $sql, array($phone));
-//}
 
 //------------------------------------------------------------------------------
 function selPendingMsgs($phone, $smsOnly=false) {

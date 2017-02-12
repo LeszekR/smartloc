@@ -77,9 +77,7 @@ function receiveMsgFromOffice($trucks, $msg) {
     }
 
 
-    // take care of cron to cycle the messages through push and finally sms
-    // *** get "cron_net_counter" 
-    // *** if "cron_net_counter === 0" set "cron_net_counter = max (3)"
-    if (getGlobalVar('cron_net_counter') === 0)
-        resetCronNetCounter($phone);
+    // take care of cron to send the message via sms if receiv. conf. does not come soon enough
+    // *** set "cron_sms = true"
+    setCronSms($phone, true);
 }

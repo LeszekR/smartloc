@@ -6,12 +6,8 @@ function &getPendingMsgsSms($phone, $smsOnly) {
     $sendAll = [];
 
     $pendingMsgs = selPendingMsgs($phone, $smsOnly);
-    if ($pendingMsgs) {
+    if ($pendingMsgs)
         array_push($sendAll, preparePendingMsgs($pendingMsgs));
-
-        // ==> UZUPEŁNIĆ: pobranie / przygotowanie zdjęć do wysłania przez http lub push
-        // wykorzystać do http 0004_daj_zdjecie.php
-    }
 
     $smsGaps = selSmsGaps($phone, $smsOnly);
     if ($smsGaps)
@@ -32,10 +28,21 @@ function preparePendingMsgs($messagesArr) {
 //------------------------------------------------------------------------------
 function prepareSmsGaps($smsGaps) {
 
-    // ==> UZUPEŁNIĆ dla obsłużenia wiadomości dzielonych dla sms-ów
+    // ==> UZUPEŁNIĆ: pobranie z bazy brakujących części sms-ów
     return false;
 }
 
+//------------------------------------------------------------------------------
+function &prepareSms($msg) {
+    // ==> UZUPEŁNIĆ: podzielić wiadomość na mniejsze jeśli jest za duża na 1 sms
+    // zapisać wszystkie części w db
+    // wysłać je po kolei smsami
+    
+    $smsArr = [];
+    /* prowizorka */ array_push($smsArr, $msg);
+
+    return $smsArr;
+}
 //------------------------------------------------------------------------------
 function prepareMsg($id, $sendTime=null, $author = null, $msg = null, $pic = null) {
 

@@ -26,7 +26,11 @@ function sendToPhone($phone, $msg, $method) {
 
 //------------------------------------------------------------------------------
 function smsToPhone($phone, $msg) {
+    $smsArr = &prepareSms($msg);
     
+    // UZUPEŁNIĆ: wysłać części sms po kolei smsami
+//    foreach ($smsArr as $sms)
+//        ......
 }
 
 //------------------------------------------------------------------------------
