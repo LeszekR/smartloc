@@ -105,15 +105,16 @@ foreach ($phonesAll as $phoneData) {
 
         $pendingMsgsSms = &getPendingMsgsSms($phone, $cronWaitWithSms);
 
-        if (count($pendingMsgsSms[0])) {
-            prepareSendToPhone($phoneData['telefon'], $pendingMsgsSms[0], 'sms');
-//            /* ==> prowizorka*/ prepareSendToPhone($phone, $pendingMsgsSms[0], 'http');
+        if (count($pendingMsgsSms['msgsAndSms'])) {
+//            prepareSendToPhone($phoneData['telefon'], $pendingMsgsSms['msgsAndSms'], 'sms');
+            /* ==> prowizorka */ prepareSendToPhone($phoneData['telefon'], $pendingMsgsSms['msgsAndSms'], 'http');
 
-            foreach ($pendingMsgsSms[1] as $pm)
+            foreach ($pendingMsgsSms['msgIds'] as $pm)
                 updViaSms($pm);
         }
 
-        setCronSms($phone, 'false');
+        if ($pendingMsgsSms['wait'] === false)
+            setCronSms($phone, 'false');
     }
 }
 

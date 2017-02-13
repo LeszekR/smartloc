@@ -84,16 +84,16 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
     
     
     $noSms = '';
-    $noPushConfirm = '';
+    $wait = '';
     $prepStatName = 'selPendingMsgs';
 
     if ($cronWaitWithSms !== null) {
         $noSms = ' AND sent_via_sms = FALSE';
-        $noPushConfirm = ' WHERE c < ' . (string)(time() - $cronWaitWithSms);
+        $wait = ', (c > ' . (string)(time() - $cronWaitWithSms) . ') AS wyslij ';
         $prepStatName = 'selPendingMsgsBeforeSms';
     }
 
-    $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad, zdjecie
+    $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad, zdjecie ' . $wait . '
             FROM 
 
             (SELECT id, samochod_id, nadawca, n_poz, tresc, zdjecie
@@ -108,11 +108,9 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
             ) w
 
             LEFT JOIN smartloc.pozycja
-            ON pozycja.id = w.n_poz '
-            
-            . $noPushConfirm;
+            ON pozycja.id = w.n_poz ';
 
-    return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone));
+    return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone), false);
 }
 
 //------------------------------------------------------------------------------

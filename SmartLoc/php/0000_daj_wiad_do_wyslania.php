@@ -20,14 +20,23 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
     // sms : return msgs to be sent via sms + their ids to be marked "sent_via_sms"
     if ($cronWaitWithSms !== null) {
 
-        // if $cronWaitWithSms !== null then preparePendingSms returns 
-        $msgIdArr = [];
-        if ($pendingMsgs !== false)
-            foreach ($pendingMsgs as $pm)
-                array_push($msgIdArr, $pm['id']);
 
-        $msgIdArr = [$msgArr, $msgIdArr];
-        return $msgIdArr;
+        // if $cronWaitWithSms !== null then preparePendingSms returns 
+        $wait = false;
+        $msgIdArr = [];
+
+        if ($pendingMsgs) {
+            foreach ($pendingMsgs as $pm) {
+                if ($pm['wyslij'] = 't') {
+                    array_push($msgIdArr, $pm['id']);
+                }
+                else {
+                    $wait = true;
+                }
+            }
+        }
+        $pendingMsgSms = ['msgsAndSms' => $msgArr, 'msgIds' => $msgIdArr, 'wait' => $wait];
+        return $pendingMsgSms;
     }
 
     // http : return only msgs if they are to be sent via http
@@ -39,7 +48,8 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
 function preparePendingMsgs($messagesArr) {
     $msgReady = '';
     foreach ($messagesArr as $msg) {
-        $msgReady .= '^' . prepareMsg($msg['id'], $msg['czas_nad'], $msg['nadawca'], $msg['tresc'], $msg['zdjecie']);
+        if ($msg['wyslij'])
+            $msgReady .= '^' . prepareMsg($msg['id'], $msg['czas_nad'], $msg['nadawca'], $msg['tresc'], $msg['zdjecie']);
     }
     return substr($msgReady, 1);
 }

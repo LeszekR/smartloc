@@ -90,7 +90,7 @@ class BazaPg {
     }
 
     //......................................................
-    public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null) {
+    public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null,  $redukujWymiary = true) {
         global $transakcja;
         $maxCzasProbowania = 2;
         $czasStart = microtime(true);
@@ -101,7 +101,7 @@ class BazaPg {
 //                if ($transakcja) {
 //                    self::sqlZapyt(null, 'BEGIN;');
 //                }
-                $wynik = self::sqlZapyt($nazwaZapyt, $sql, $wartosci);
+                $wynik = self::sqlZapyt($nazwaZapyt, $sql, $wartosci, $redukujWymiary);
 //                if ($transakcja) {
 //                    self::sqlZapyt(null, 'COMMIT;');
 //                }
@@ -127,7 +127,7 @@ class BazaPg {
     }
 
     //......................................................
-    private static function sqlZapyt($nazwaZapyt, $sql = null, $wartosci = null) {
+    private static function sqlZapyt($nazwaZapyt, $sql = null, $wartosci = null, $redukujWymiary = true) {
 
         self::polaczBaze();
 
@@ -182,12 +182,12 @@ class BazaPg {
             }
 
             // jeżeli wynik jest pusty
-            if (sizeof($wynik) === 0) {
+            if (sizeof($wynik) === 0 && $redukujWymiary) {
                 return false;
             }
 
             // jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
-            else if (sizeof($wynik) === 1) {
+            else if (sizeof($wynik) === 1 && $redukujWymiary) {
 
                 if (sizeof($wynik[0]) === 1) {
                     return $wynik[0][key($wynik[0])];

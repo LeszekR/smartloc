@@ -831,3 +831,24 @@ LINE 10:                         WHERE telefon = $1)
             SET cron_sms = $1 
             WHERE telefon = $2<br><br> - 0
 2017-Feb-Mon 05:23:29Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "GD104HC_00149.jpg"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6);<br><br> - 0
+2017-Feb-Mon 07:15:25Postgres:<br>BŁĄD:  przygotowane wyrażenie "selPendingMsgsBeforeSms" nie istnieje<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad, zdjecie (c > 1487009695) AS wyslij 
+            FROM 
+
+            (SELECT id, samochod_id, nadawca, n_poz, tresc, zdjecie
+            FROM smartloc.wiadomosc
+            WHERE 
+                samochod_id = 
+                    (SELECT samochod_id 
+                    FROM public.sl_kierowca 
+                    WHERE telefon = $1) 
+                AND od_kierowcy = 0
+                AND o_poz IS NULL AND c_poz IS NULL AND sent_via_sms = FALSE
+            ) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz <br><br> - 0
+2017-Feb-Mon 07:18:59Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
+2017-Feb-Mon 07:20:55Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
+2017-Feb-Mon 07:23:40Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
+2017-Feb-Mon 07:29:12Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
+2017-Feb-Mon 07:30:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
