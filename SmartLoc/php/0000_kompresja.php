@@ -5,10 +5,10 @@ function packMsg($tablica) {
     // reduce all subsequent number-strings to differences-only in relation to the preceding one
     // ==> ZROBIĆ: usunięcie 2 zer z każdego stringu z czasem ...
     // ==> ZROBIĆ: przetworzenie tablicy na string ...
-    /*prowizorka*/ $tekst = $tablica;
+    /* ==> prowizorka*/ $tekst = $tablica;
 
     // ==> ZROBIĆ: zapakowanie w zip-a
-    /*prowizorka*/ $zip = $tekst;
+    /* ==> prowizorka*/ $zip = $tekst;
 
     return $zip;
 }
@@ -18,7 +18,7 @@ function unpackMsg($zip) {
 
     // unpacking the zip
     // ==> ZROBIĆ: rozpakowanie zipa
-    /*prowizorka*/ $text = $zip;
+    /* ==> prowizorka*/ $text = $zip;
 
     return $text;
 }

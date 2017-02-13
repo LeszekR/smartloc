@@ -36,9 +36,8 @@
         
         <script type="text/javascript" src="/php/0001_google_api.php"></script>
 
-        <script src="../js/tests/event_source.js"></script>
+        <!--<script src="../js/tests/event_source.js"></script>-->
         <script src="../js/tests/test_php.js"></script>
-
  
         <script src="../js/common/ie.js"></script>
         <script src="../js/common/variables.js"></script>

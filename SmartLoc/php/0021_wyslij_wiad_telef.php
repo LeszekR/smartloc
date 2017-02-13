@@ -27,7 +27,7 @@ function sendToPhone($phone, $msg, $method) {
 //------------------------------------------------------------------------------
 function smsToPhone($phone, $msg) {
     $smsArr = &prepareSms($msg);
-    
+
     // UZUPEŁNIĆ: wysłać części sms po kolei smsami
 //    foreach ($smsArr as $sms)
 //        ......
@@ -81,12 +81,17 @@ function sendMsgToTruck($samochod_id, $msgId, $sendTime = null, $author = null, 
         echo $slownik['brak_telefonu'] . ' ' . $phone . '.';
         exit(1);
     }
-    
+
     sendMsgToPhone($phone, $msgId, $sendTime, $author, $msg, $pic);
+
+    // take care of cron to send the message via sms if receiv. conf. does not come soon enough
+    // *** set "cron_sms = true"
+    setCronSms($phone, true);
 }
 
 //------------------------------------------------------------------------------
 function sendMsgToPhone($phone, $msgId, $sendTime = null, $author = null, $msg = null, $pic = null) {
     $msgStr = prepareMsg($msgId, $sendTime, $author, $msg, $pic);
-    sendToPhone($phone, $msgStr, 'push');
+//    sendToPhone($phone, $msgStr, 'push');
+    /* ==> prowizorka */ sendToPhone($phone, $msgStr, 'http');
 }

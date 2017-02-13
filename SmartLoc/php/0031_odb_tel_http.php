@@ -4,17 +4,20 @@
 if (isset($_POST['w']) && !empty($_POST['w'])) {
 
     require '0000_baza_zapytania_gotowe.php';
+    require '0000_kompresja.php';
+    require '0000_daj_wiad_do_wyslania.php';
+    require '0013_wiad_telef.php';
+    require '0030_daj_samoch_tel.php';
 
+    
     // ==> WYMIENIĆ na pobieranie telefonu z otwartej sesji
 //    session_start();
 //    $phone = sanitizeText($_SESSION['phone']);
-//    /* prowizorka */ $phone = '692704802';
-    /* prowizorka */ $phone = '607572007';
-
+//    /* ==> prowizorka */ $phone = '692704802';
+    /* ==> prowizorka */ $phone = '607572007';
 
 
     // get the truck id and the driver's name from database
-    require '0030_daj_samoch_tel.php';
     $phoneData = getPhoneData($phone);
     $samochod_id = $phoneData['samochod_id'];
 
@@ -23,7 +26,6 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     
     
     // unpack zip and transform messages into array
-    require '0000_kompresja.php';
     $messages = sanitizeText($_POST['w']);
 
 
@@ -56,7 +58,6 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
 
     // *** get pending-msgs + sms-gaps + pix - all
-    require '0000_daj_wiad_do_wyslania.php';
     $sendAll = &getPendingMsgsSms($phone);
 
     
@@ -66,6 +67,5 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 
 
     // *** record the message in db and prepare reception confs.
-    require '0013_wiad_telef.php';
     receiveMsgFromPhone($phoneData, $messages, 'http', $sendAll, $pic);
 }

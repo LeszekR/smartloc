@@ -98,3 +98,36 @@ function testWiadomMobil(tx) {
             });
 }
 
+//------------------------------------------------------------------------------
+function testCron() {
+
+    var daneWyslij;
+
+//    // jeżeli nie ma nic do wysłania
+//    if ((tx === undefined || tx === '') && pliki.length === 0) {
+//        dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
+//        return;
+//    }
+//
+//    // zapisanie danych w obiekcie FormData dla ajax
+//    else {
+//        daneWyslij = new FormData();
+//        daneWyslij.append('w', tx);
+//        if (pliki.length > 0) {
+//            for (var i = 0; i < pliki.length; i++)
+//                daneWyslij.append('plik' + i, pliki[i]);
+//        }
+//    }
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: "../php/0000_cron_send_msgs.php",
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+}

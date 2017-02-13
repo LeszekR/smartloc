@@ -784,3 +784,50 @@ LINE 10:                         WHERE telefon = $1)
 
             LEFT JOIN smartloc.pozycja
             ON pozycja.id = w.n_poz<br><br> - 0
+2017-Feb-Mon 10:55:56Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Feb-Mon 12:57:21Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:01:28Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:11:48Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:14:41Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:18:08Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:18:46Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:20:48Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:24:17Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:28:25Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:34:30Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:36:25Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:37:35Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:41:11Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:42:04Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 01:43:18Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu logicznego: ""<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany 
+            SET cron_sms = $1 
+            WHERE telefon = $2<br><br> - 0
+2017-Feb-Mon 05:23:29Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "GD104HC_00149.jpg"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie) VALUES ($1, $2, $3, $4, $5, $6);<br><br> - 0

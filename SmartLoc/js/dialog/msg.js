@@ -102,14 +102,14 @@ function wyslijWiadomosc() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../php/0012_zapisz_wiad_biura.php",
+                url: "../php/0012_wiad_biura.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
                 processData: false,
                 success: wynikZapytBazy
             });
-//    $.post("../php/0012_zapisz_wiad_biura.php",
+//    $.post("../php/0012_wiad_biura.php",
 //    {
 //        r: samochody,
 //        w: tx,

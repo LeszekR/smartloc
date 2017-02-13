@@ -88,7 +88,7 @@ function addButtonActions() {
         ["prz_zadzwon_kierowca", ],
         ["prz_zadzwon_przewoznik", ],
         ["prz_monitoruj_start", ],
-        ["prz_monitoruj_stop", ],
+        ["prz_monitoruj_stop", testCron],
         ["prz_sms_aktywacja", testWiadomMobil],
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
 

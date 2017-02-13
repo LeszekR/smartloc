@@ -89,7 +89,7 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
 
     if ($cronWaitWithSms !== null) {
         $noSms = ' AND sent_via_sms = FALSE';
-        $noPushConfirm = '  WHERE c < ' . time() - $cronWaitWithSms;
+        $noPushConfirm = ' WHERE c < ' . (string)(time() - $cronWaitWithSms);
         $prepStatName = 'selPendingMsgsBeforeSms';
     }
 
@@ -108,7 +108,9 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
             ) w
 
             LEFT JOIN smartloc.pozycja
-            ON pozycja.id = w.n_poz' . $noPushConfirm;
+            ON pozycja.id = w.n_poz '
+            
+            . $noPushConfirm;
 
     return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone));
 }
@@ -172,7 +174,7 @@ function selPhonesAll() {
 }
 
 //------------------------------------------------------------------------------
-function delOldSms() {
+function delSmsOld() {
     // ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
     // czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone
     // tylko nie dotarło potwierdzenie, albo nie zostały doręczone i już takie pozostaną

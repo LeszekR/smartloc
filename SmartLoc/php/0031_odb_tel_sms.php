@@ -3,11 +3,11 @@
 //------------------------------------------------------------------------------
 // get msg from sms
 // ==> UZUPEŁNIĆ - pobranie wiadomości przysłanych sms-em
-/* prowizorka */ $messages = '';
+/* ==> prowizorka */ $messages = '';
 
 // get the truck id and the driver's name from database
-require '0030_daj_samoch_tel.php';
-$phoneData = getPhoneData($phone);
-
 require '0013_wiad_telef.php';
+require '0030_daj_samoch_tel.php';
+
+$phoneData = getPhoneData($phone);
 receiveMsgFromPhone($phoneData, $messages, 'sms');

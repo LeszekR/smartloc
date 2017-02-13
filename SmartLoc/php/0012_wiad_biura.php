@@ -1,8 +1,10 @@
 <?php
 
 require '0000_baza_zapytania_gotowe.php';
-require '0014_zapisz_zdjecia.php';
-
+require '0000_daj_wiad_do_wyslania.php';
+require '0000_kompresja.php';
+//require '0013_wiad_telef.php';
+//require '0030_daj_samoch_tel.php';
 //------------------------------------------------------------------------------
 if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 
@@ -25,6 +27,7 @@ function receiveMsgFromOffice($trucks, $msg) {
     // get files received with the message
     $pix = [];
     if (isset($_FILES) && !empty($_FILES)) {
+        require '0014_zapisz_zdjecia.php';
         $pix = recordPixHttp($truckArr[0]);
     }
 
@@ -72,12 +75,8 @@ function receiveMsgFromOffice($trucks, $msg) {
     if ($i > 0) {
         require '0021_wyslij_wiad_telef.php';
 
-        foreach ($messages as $m)
+        foreach ($messages as $m) {
             sendMsgToTruck($m[0], $m[1], $sendTime, $author, $msg, $pic);
+        }
     }
-
-
-    // take care of cron to send the message via sms if receiv. conf. does not come soon enough
-    // *** set "cron_sms = true"
-    setCronSms($phone, true);
 }

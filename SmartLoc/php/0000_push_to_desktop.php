@@ -1,9 +1,9 @@
 <?php
 
-header('Content-Type: text/event-stream');
-header('Cache-Control: no-cache');
-echo "data: Połączenie z serwerem. " . time();
-flush();
+//header('Content-Type: text/event-stream');
+//header('Cache-Control: no-cache');
+//echo "data: Połączenie z serwerem. " . time();
+//flush();
 
 //session_start();
 //

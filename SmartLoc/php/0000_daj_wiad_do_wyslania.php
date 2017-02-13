@@ -8,23 +8,26 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
 
     // get pending-msgs and sms-gaps
     $pendingMsgs = selPendingMsgs($phone, $cronWaitWithSms);
-    if ($pendingMsgs)
+    if ($pendingMsgs) {
         array_push($msgArr, preparePendingMsgs($pendingMsgs));
+    }
 
     $smsGaps = selSmsGaps($phone, $cronWaitWithSms);
-    if ($smsGaps)
+    if ($smsGaps) {
         array_push($msgArr, prepareSmsGaps($smsGaps));
-
+    }
 
     // sms : return msgs to be sent via sms + their ids to be marked "sent_via_sms"
     if ($cronWaitWithSms !== null) {
 
         // if $cronWaitWithSms !== null then preparePendingSms returns 
         $msgIdArr = [];
-        foreach ($pendingMsgs as $pm)
-            array_push($msgIdArr, $pm['id']);
+        if ($pendingMsgs !== false)
+            foreach ($pendingMsgs as $pm)
+                array_push($msgIdArr, $pm['id']);
 
-        return [$msgArr, $msgIdArr];
+        $msgIdArr = [$msgArr, $msgIdArr];
+        return $msgIdArr;
     }
 
     // http : return only msgs if they are to be sent via http
@@ -55,7 +58,7 @@ function &prepareSms($msg) {
     // wysłać je po kolei smsami
 
     $smsArr = [];
-    /* prowizorka */ array_push($smsArr, $msg);
+    /* ==> prowizorka */ array_push($smsArr, $msg);
 
     return $smsArr;
 }
@@ -72,7 +75,7 @@ function prepareMsg($id, $sendTime = null, $author = null, $msg = null, $pic = '
         $pic = $msgData['zdjecie'];
     }
 
-    if ($pic !== '')
+    if ($pic !== null)
         $pic = '*' . $pic;
 
     return 'w' . $id . '*' . $sendTime . '*' . $author . '*' . $msg . $pic;
@@ -87,7 +90,7 @@ function cutTimeString($time) {
 
 //------------------------------------------------------------------------------
 function prepareSendToPhone($phone, $sendAll, $replyMethod) {
-    
+
     if (count($sendAll)) {
 
         $sendAllString = '';
