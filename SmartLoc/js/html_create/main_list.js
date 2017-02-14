@@ -4,19 +4,74 @@
 function initMainList() {
     refreshMainList();
     
-    // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
-    // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
-//    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
 }
 
 //------------------------------------------------------------------------------
 function refreshMainList() {
+	var old_dane_sam = dane_sam;
     dajSamochody();
-    tworzListeSamoch();
+    
+    // Uzupełnianie pól, dodawanie HTMLa
+    for(var i in dane_sam){
+		var newData = dane_sam[i];
+		var oldData = null;
+		
+		for(var j in old_dane_sam){
+			if (old_dane_sam[j]['nr_zlec_naszego'] == newData['nr_zlec_naszego']){
+				oldData = old_dane_sam[j];
+				break;
+			}			
+		}
+	
+		if (oldData != null ){
+			for(var key in oldData){ // Przeniesienie pól wiersz, wybierz, znacznik itp
+				if (!(key in newData)){
+					dane_sam[i][key] = oldData[key];
+				}
+			}
+		}
+	}
+	
+	// Usuwanie
+	for(var i in old_dane_sam){
+		var oldData = old_dane_sam[i];
+		var newData = null;
+		
+		for(var j in dane_sam){
+			if (dane_sam[j]['nr_zlec_naszego'] == oldData['nr_zlec_naszego']){
+				newData = dane_sam[j];
+				break;
+			}			
+		}
+	
+		if (newData == undefined){
+			$(oldData.wiersz).remove();
+		}		
+	}
+    
+    refreshTrucksList();
+	
+	// Sortowanie
+    refreshSorting();
+	
+	// Filtrowanie
+    refreshFiltering();
 }
 
 //------------------------------------------------------------------------------
-function tworzListeSamoch() {
+function refreshTrucksList() {
+	var listaBody = $("#samoch_lista_body");
+	if ($("#samoch_lista_body").length == 0){
+		listaBody = newNode("tbody", ["id", "samoch_lista_body"],["class", "lista_body"]);
+
+		var lista = document.getElementById("samoch_lista");
+		lista.innerHTML = "";
+		lista.appendChild(listaBody);
+	}
+	else {
+		litaBody = listaBody.get(0);
+	}
     // czas bieżący w minutach
     //==> POPRAWIĆ po testach
     //    var teraz = (new Date()).getTime();
@@ -24,78 +79,85 @@ function tworzListeSamoch() {
     //==<
     teraz = Math.round(teraz / 1000 / 60);
 
-    var listaBody = newNode("tbody", ["id", "samoch_lista_body"],["class", "lista_body"]);
+    for (i = 0; i < dane_sam.length; i++){
+		refreshTruckData(i, teraz);
+	}
 
-    for (i = 0; i < dane_sam.length; i++)
-        listaBody.appendChild(tworzWiersz(i, teraz));
-
-    var lista = document.getElementById("samoch_lista");
-    lista.innerHTML = "";
-    lista.appendChild(listaBody);
-
-    addActions("listaSamochodow");
+    addActions("listaSamochodow"); // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
 
     ustawKolory(teraz);
     pokazMapeSamochodow();
 }
 
 //------------------------------------------------------------------------------
-function tworzWiersz(i, teraz) {
+function refreshTruckData(i, teraz) {
 
 //    var grupa_id = dajCookie('grupa_id');
-    var wrsz = dane_sam[i];
+    var dane = dane_sam[i];
 
     // czas odpytania ostatniej pozycji
     // zakładam, ze czas pozycji będzie rejestrowany w bazie w sekundach
-    var czasOdpyt = wrsz["ost_odpyt"];
+    var czasOdpyt = dane["ost_odpyt"];
     if (czasOdpyt != '')
         czasOdpyt = dajCzasTxt((teraz * 60 - parseInt(czasOdpyt)), 'ms');
 
     // szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
     // zakładam, że czas zostanie pobrany z Google Maps w minutach
-    var czasDojazdu = czasDojazduNastMiejsce(wrsz, false);
+    var czasDojazdu = czasDojazduNastMiejsce(dane, false); // TODO: do wywalenia (serwer ma to liczyć)
     czasDojazdu = dajCzasTxt(czasDojazdu, 'm');
 
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-    var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);
-    $(nowyWiersz).data("dane_samochodu", dane_sam[i]);
-    dane_sam[i]["wiersz"] = nowyWiersz;
-    dane_sam[i]["wybierz"] = false;
+	var wiersz = dane_sam[i]["wiersz"];
+	if (wiersz == undefined){
+		wiersz = newNode("tr", ["id", "wiersz_" + i]);
+		$(wiersz).data("dane_samochodu", dane);
+		dane_sam[i]["wiersz"] = wiersz;
+		dane_sam[i]["wybierz"] = false;
+		
+		$("#samoch_lista_body").append(wiersz);
+	}
 
-    nowyWiersz.innerHTML = htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu);
-
-    return nowyWiersz;
+    htmlWierszSamochod(wiersz, dane, czasOdpyt, czasDojazdu);
 }
 
 //------------------------------------------------------------------------------
-function wstawTekst(id, tekst) {
-    var pole = "";
-    pole = pole + "<td class=\"" + id + "\">";
-    pole = pole + tekst;
-    pole = pole + "</td>\n";
-    return pole;
+function wstawTekst(wrsz, id, tekst) {
+	if ($("."+id, $(wrsz)).length == 0){
+		var pole = "";
+		pole += "<td class=\"" + id + "\">";
+		pole += "</td>\n";
+		
+		$(wrsz).append(pole);
+	}
+	$("."+id, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawPoleKolor(id, tekst) {
-    var pole = "";
-    pole = pole + "<td  class=\"td_" + id + "\">";
-    pole = pole + "<div class=\"div_" + id + "\">";
-    pole = pole + tekst;
-    pole = pole + "</div></td>\n";
-    return pole;
+function wstawPoleKolor(wrsz, id, tekst) {
+	if ($(".td_"+id, $(wrsz)).length == 0){
+		var pole = "";
+		pole += "<td  class=\"td_" + id + "\">";
+		pole += "<div class=\"div_" + id + "\">";
+		pole += "</div></td>\n";
+		
+		$(wrsz).append(pole);
+	}
+	$(".div_"+id, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawChkb(id) {
-    var chk = "";
-    chk = chk + "<td  class=\"td_" + id + "\">";
-    chk = chk + "<div class=\"div_" + id + "\">";
-    chk = chk + "<input class=\"" + id + "\" type=\"checkbox\"></input>";
-    chk = chk + "</div></td>\n";
-    return chk;
+function wstawChkb(wrsz, id) {
+	if ($(".td_"+id, $(wrsz)).length == 0){
+		var chk = "";
+		chk += "<td  class=\"td_" + id + "\">";
+		chk += "<div class=\"div_" + id + "\">";
+		chk += "<input class=\"" + id + "\" type=\"checkbox\"></input>";
+		chk += "</div></td>\n";
+		
+		$(wrsz).append(chk);
+	}
 }
 
 //------------------------------------------------------------------------------

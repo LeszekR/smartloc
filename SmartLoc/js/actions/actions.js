@@ -86,7 +86,7 @@ function addButtonActionsCommon() {
 //        ["prz_sam_pozycja", ],
 //        ["prz_sam_wiadomosc", pokazWiadomosc],
 //        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_sam_odswiez", tworzListeSamoch],
+        ["prz_sam_odswiez", refreshMainList],
 
 //        // ekran trasa
 //        ["prz_wiad_samochody", pokazSamochody],

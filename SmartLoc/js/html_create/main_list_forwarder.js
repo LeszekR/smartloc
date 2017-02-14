@@ -38,22 +38,18 @@ var wyslij_wiad = [
     "prz_wiad_anuluj"];
 
 //==============================================================================
-function htmlWierszSamochod(wrsz, czasOdpyt, czasDojazdu) {
-
-    var wr = ""
-    wr = wr + wstawChkb("wybierz");
-    wr = wr + wstawPoleKolor("ost_odpyt", czasOdpyt);
-    wr = wr + wstawTekst("nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
-    wr = wr + wstawTekst("klient", wrsz["klient"]);
-    wr = wr + wstawTekst("nr_zlec_klienta", wrsz["nr_zlec_klienta"]);
-    wr = wr + wstawTekst("przewoznik", wrsz["przewoznik"]);
-    wr = wr + wstawTekst("kierowca", wrsz["kierowca"]);
-    wr = wr + wstawTekst("sam_nr_rej", wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
-    wr = wr + wstawTekst("status", wrsz["status"]);
-    wr = wr + wstawPoleKolor("czas_dojazdu", czasDojazdu);
-    wr = wr + wstawTekst("spedytorzy", wrsz["spedytorzy"]);
-    wr = wr + wstawPoleKolor("nowa_wiadom", "");
-    wr = wr + wstawPoleKolor("tel_aktywny", "");
-
-    return wr;
+function htmlWierszSamochod(wiersz, dane, czasOdpyt, czasDojazdu) {
+    wstawChkb(wiersz, "wybierz");
+    wstawPoleKolor(wiersz, "ost_odpyt", czasOdpyt);
+    wstawTekst(wiersz, "nr_zlec_naszego", dane["nr_zlec_naszego"]);
+    wstawTekst(wiersz, "klient", dane["klient"]);
+    wstawTekst(wiersz, "nr_zlec_klienta", dane["nr_zlec_klienta"]);
+    wstawTekst(wiersz, "przewoznik", dane["przewoznik"]);
+    wstawTekst(wiersz, "kierowca", dane["kierowca"]);
+    wstawTekst(wiersz, "sam_nr_rej", dane["sam_nr_rej"] + " " + dane["nacz_nr_rej"]);
+    wstawTekst(wiersz, "status", dane["status"]);
+    wstawPoleKolor(wiersz, "czas_dojazdu", czasDojazdu);
+    wstawTekst(wiersz, "spedytorzy", dane["spedytorzy"]);
+    wstawPoleKolor(wiersz, "nowa_wiadom", "");
+    wstawPoleKolor(wiersz, "tel_aktywny", "");
 }

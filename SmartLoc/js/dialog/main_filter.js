@@ -90,8 +90,25 @@ function tworzFiltrSamochodow() {
 }
 
 //==============================================================================
-function zamknijOknoIFiltruj() {
-    ukryjFiltrSamochodow();
+function refreshFiltering(filters, background) {
+	if (background == undefined){
+		background = true;
+	}
+	
+	if (filters == undefined){
+		filters = filtryAktualne;
+	}
+	if (!Array.isArray(filters)){
+		filters = [filters];
+	}
+	
+	for (var f in filters){
+		var filter = filters[f];
+		
+		for (var i in dane_sam){
+			filtrujWiersz(filter, i);
+		}
+	}
 
     var wiersz;
     for (var i in dane_sam) {
@@ -109,15 +126,17 @@ function zamknijOknoIFiltruj() {
         }
     }
 
-    odswiezMapeSamPoFiltrowaniu();
+    odswiezMapeSamPoFiltrowaniu(background);
 }
 
 //------------------------------------------------------------------------------
 function odkryjFiltryAllSamoch() {
-    for (var i in dane_sam)
-        dane_sam[i]["filtry"] = "1111111111111";
+	for(var kolumna in filtryAktualne){
+		filtryAktualne[kolumna] = dajPustyFiltr();
+	}
 
-    zamknijOknoIFiltruj();
+    ukryjFiltrSamochodow();
+    refreshFiltering(false);
 }
 
 //------------------------------------------------------------------------------
@@ -125,7 +144,8 @@ function odkryjFiltrKolumnySamoch() {
     for (var i in dane_sam)
         zapiszFiltrKolumny(dane_sam, kolumna, i, true)
 
-    zamknijOknoIFiltruj();
+    ukryjFiltrSamochodow();
+    refreshFiltering(false);
 }
 
 //------------------------------------------------------------------------------
@@ -142,7 +162,8 @@ function filtrujSamochody(pokazPelne) {
         else
             zapiszFiltrKolumny(dane_sam, kolumna, i, !pokazPelne)
 
-    zamknijOknoIFiltruj();
+    ukryjFiltrSamochodow();
+    refreshFiltering(false);
 }
 
 //==============================================================================
@@ -327,12 +348,8 @@ function filtruj() {
     // zapamiętanie ustawień tego filtra
     filtryAktualne[kolumna] = filtr;
 
-    // wybranie samochodów do wyświetlenia
-    for (var i in dane_sam)
-        filtrujWiersz(filtr, i)
-
-    // wyświetlenie przefiltrowanej listy
-    zamknijOknoIFiltruj();
+    ukryjFiltrSamochodow();
+    refreshFiltering(filtr, false);
 }
 
 //------------------------------------------------------------------------------

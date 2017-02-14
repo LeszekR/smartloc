@@ -19,6 +19,8 @@ var sortMem = {
     teraz: 0
 }
 
+var currentSortFunc = null;
+
 //------------------------------------------------------------------------------
 function sortuj(e) {
     var naglowek = e.target.id;
@@ -27,19 +29,26 @@ function sortuj(e) {
     sortMem.kierunek = sortMem[naglowek];
     sortMem[naglowek] = -sortMem[naglowek];
     
-    var sortFunc = sortTekst; 
+    var currentSortFunc = sortTekst; 
     if (sortMem.kolumna == "czas_dojazdu") {
     //==> WYMIENIĆ po testach
     //    var teraz = (new Date()).getTime();
         var teraz = Date.parse("Sep 29, 2016, 10:00");
     //==<
         sortMem.teraz = Math.round(teraz / 1000 / 60);
-        sortFunc = sortCzasDojazdu;
+        currentSortFunc = sortCzasDojazdu;
     }
     
-    dane_sam.sort(sortFunc);
+    refreshSorting();
+}
+
+
+//------------------------------------------------------------------------------
+function refreshSorting(){
+    dane_sam.sort(currentSortFunc);
     sortujListeSamoch();
 }
+
 
 //------------------------------------------------------------------------------
 function sortTekst(wiersz_1, wiersz_2) {

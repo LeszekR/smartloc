@@ -8,7 +8,6 @@ function getRealDriverTime($time, $distance){
  * from/to - arrays with two fields - lat and lng
  * realDriverTime - boolean flat enabling the use of getRealDriverTime
  */
-
 function getRouteDuration($from, $to, $realDriverTime=false){
     $results = getRawRouteData($from, $to);
     

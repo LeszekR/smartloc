@@ -48,7 +48,7 @@ var godz_od_odpyt_czerwony = 6;
 var min_od_odpyt_czerwony = 0;
 var godz_od_odpyt_zolty = 3;
 var min_od_odpyt_zolty = 0;
-var dataRefreshInterval = 2000;
+var dataRefreshInterval = 15000;
 
 // przeliczenie progowych czasów na minuty
 czas_dojazdu_zolty = czas_dojazdu_zolty * 60;

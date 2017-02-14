@@ -6,6 +6,7 @@ var oknoDaneSamochodu;
 
 function pokazMapeSamochodow() {
 	var pierwszePokazanie = false;
+	pokazElement("samoch_mapa");
 	
 	if (mapaSamochodow == undefined){
 		pierwszePokazanie = true;
@@ -82,9 +83,15 @@ function zmienWidocznoscZnacznikaSamochodu(znacznik, widoczny){
 }
 
 //------------------------------------------------------------------------------
-function odswiezMapeSamPoFiltrowaniu(){
+function odswiezMapeSamPoFiltrowaniu(background){
+	if (background == undefined){
+		background = true;
+	}
+		
 	menedzerZnacznikowAut.odznaczWszystko();
-	menedzerZnacznikowAut.wycentrujWszystko(true);
+	if (!background){
+		menedzerZnacznikowAut.wycentrujWszystko();
+	}
 	menedzerZnacznikowAut.odswiezGrupy();
 }
 

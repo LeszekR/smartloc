@@ -406,7 +406,7 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
 	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
 		
-		if (!tylkoWybrane || znacznik.czyZaznaczony()){
+		if ((!tylkoWybrane || znacznik.czyZaznaczony()) && znacznik.czyWidoczny()){
 			graniceMapy.extend(znacznik.pobierzPozycje());
 			
 			if (!centruj && !poprzednieGranice.contains(znacznik.pobierzPozycje())){
