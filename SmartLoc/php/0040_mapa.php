@@ -38,5 +38,3 @@ function getRawRouteData($from, $to){
     
     return new SimpleXMLElement($routeData);
 }
-
-echo getRouteDuration(array('lat'=>'52.2207407', 'lng'=>'20.9588839'), array('lat'=>'52.1417079', 'lng'=>'21.2885052'));
