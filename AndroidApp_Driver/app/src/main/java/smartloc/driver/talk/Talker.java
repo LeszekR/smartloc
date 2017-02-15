@@ -8,7 +8,6 @@ public class Talker {
     //Data
     private HttpTalker httpTalker = new HttpTalker();
     private SmsTalker smsTalker = new SmsTalker();
-    private PushTalker pushTalker = new PushTalker();
 
     //Constants
     private static final String LOG_TAG = "Talker";
@@ -20,9 +19,6 @@ public class Talker {
     SmsTalker getSmsTalker() {
         return smsTalker;
     }
-    PushTalker getPushTalker() {
-        return pushTalker;
-    }
 
     void handleMessageFromServer(String message) {
         Log.v(LOG_TAG, "Received message: " + message);
@@ -30,10 +26,9 @@ public class Talker {
         Main.getInstance().getProtocols().receivedMessage(message);
     }
 
-    public void sendMessage(String message) {
+    public void trySendMessage(String message) {
         Log.v(LOG_TAG, "Sending message: " + message);
 
-        // for now only http supported
         httpTalker.sendHttpMessage(message);
     }
 }

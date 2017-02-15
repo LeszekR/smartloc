@@ -5,6 +5,8 @@ import android.util.Log;
 
 import smartloc.driver.protocols.Protocols;
 import smartloc.driver.talk.Talker;
+import smartloc.driver.tracking.LocationTracker;
+import smartloc.driver.tracking.LocationTrackerImpl;
 
 public class Main extends Application {
     //Instance
@@ -15,6 +17,7 @@ public class Main extends Application {
     private PersistentData persistentData;
     private Talker talker = new Talker();
     private Protocols protocols = new Protocols();
+    private LocationTracker locationTracker;
 
     //Constants
     private static final String LOG_TAG = "Main";
@@ -40,6 +43,10 @@ public class Main extends Application {
         return protocols;
     }
 
+    public LocationTracker getLocationTracker() {
+        return locationTracker;
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -47,6 +54,9 @@ public class Main extends Application {
         instance = this;
 
         persistentData = new PersistentData();
+
+        locationTracker = new LocationTrackerImpl(getApplicationContext());
+        locationTracker.start();
 
         Log.i(LOG_TAG, "Application instance created.");
     }

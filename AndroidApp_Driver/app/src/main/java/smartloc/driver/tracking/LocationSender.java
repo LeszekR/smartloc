@@ -34,7 +34,7 @@ public class LocationSender extends BroadcastReceiver {
             return;
         }
 
-        Location location = LocationTrackerImpl.getInstance(context).getPossiblyStaleLocation();
+        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
         if (location == null) {
             Log.d(LOG_TAG, "sendLocation: Location is null");
             return;

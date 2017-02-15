@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.Position;
 
 public class Protocols {
@@ -22,7 +21,7 @@ public class Protocols {
                 String.valueOf(longitude),
                 String.valueOf(latitude));
 
-        Main.getInstance().getTalker().sendMessage(message);
+        Main.getInstance().getTalker().trySendMessage(message);
     }
 
     public void sendPositions(Set<Position> positions) {
@@ -37,14 +36,14 @@ public class Protocols {
         }
 
         String message = MessageBuilder.buildSingle(MessageTypeToServer.REPORT_POSITION, params);
-        Main.getInstance().getTalker().sendMessage(message);
+        Main.getInstance().getTalker().trySendMessage(message);
     }
 
     public int sendTextMessage(String text) {
         String longitude;
         String latitude;
 
-        Location location = LocationTrackerImpl.getInstance(Main.getInstance().getApplicationContext()).getPossiblyStaleLocation();
+        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
         if (location != null) {
             longitude = String.valueOf(location.getLongitude());
             latitude = String.valueOf(location.getLatitude());
@@ -62,7 +61,7 @@ public class Protocols {
                 latitude,
                 text);
 
-        Main.getInstance().getTalker().sendMessage(message);
+        Main.getInstance().getTalker().trySendMessage(message);
 
         return ID;
     }

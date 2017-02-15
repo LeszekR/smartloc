@@ -28,7 +28,7 @@
         <activity android:name=".activities.AllOrdersActivity" />
         <activity android:name=".activities.DrivingStyleActivity" />
 
-        <service android:name=".tracking.MessagingService">
+        <service android:name=".talk.PushTalker">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
