@@ -135,17 +135,17 @@
     width: 52%;
     height: 100%;
 }
-#okno_filtr_samochodow [id*="txt_filtr_sam_elementy"] {
-    width: 52%;
-    height: 87%;
-    padding-left: 0.3rem;
-
+[id*="txt_filtr_sam_elementy"] {
+    width: 50%;
+    height: 92%;
+    padding-left: 1%;
+ 
     text-align: left;
     float: left;
 }
 .prz_regex {
-    width: 13%;
     height: 65%;
+    padding: 0;
     float:left;
     font-size: 0.6rem;
 }

@@ -4,7 +4,8 @@
 function initMainList() {
     refreshMainList();
     
-    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+// ==> POPRAWIĆ I ODKOMENTOWAĆ:  obecnie przywraca mapę gdy próbuje się napisać wiadomość
+// mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
 }
 
 //------------------------------------------------------------------------------

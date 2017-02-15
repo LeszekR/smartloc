@@ -29,8 +29,10 @@
     width: 15rem;
     /*text-align: left;*/
 }
+.prz_regex {
+    width: 18%;
+}
 #prz_sam_zaznacz {
-    min-width: 4.9rem;
     margin-right: 1rem;
     float: left;
 }

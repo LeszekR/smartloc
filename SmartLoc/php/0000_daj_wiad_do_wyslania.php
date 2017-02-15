@@ -27,7 +27,7 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
 
         if ($pendingMsgs) {
             foreach ($pendingMsgs as $pm) {
-                if ($pm['wyslij'] = 't') {
+                if ($pm['wyslij'] === 't') {
                     array_push($msgIdArr, $pm['id']);
                 }
                 else {
@@ -35,6 +35,7 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
                 }
             }
         }
+        /*==> prowizorka do testów*/ $wait = true;
         $pendingMsgSms = ['msgsAndSms' => $msgArr, 'msgIds' => $msgIdArr, 'wait' => $wait];
         return $pendingMsgSms;
     }

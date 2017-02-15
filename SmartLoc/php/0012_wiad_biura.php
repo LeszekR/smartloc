@@ -17,7 +17,9 @@ if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 //------------------------------------------------------------------------------
 function receiveMsgFromOffice($trucks, $msg) {
 
-    $sendTime = time();
+//    $sendTime = time();
+    $date = new DateTime(null, new DateTimeZone('Europe/Amsterdam'));
+    $sendTime = $date->getTimestamp() + $date->getOffset();
 
     session_start();
     $author = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];

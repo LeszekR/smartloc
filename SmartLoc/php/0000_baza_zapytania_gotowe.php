@@ -82,14 +82,16 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
     // - which cron should wait for reception confirmation after push
     // - before it sends sms if the confirmation is still not in db
     
+    $date = new DateTime(null, new DateTimeZone('Europe/Amsterdam'));
+    $time = (string)($date->getTimestamp() + $date->getOffset() - $cronWaitWithSms);
     
     $noSms = '';
     $wait = '';
     $prepStatName = 'selPendingMsgs';
 
     if ($cronWaitWithSms !== null) {
+        $wait = ', (c > ' . $time . ') AS wyslij ';
         $noSms = ' AND sent_via_sms = FALSE';
-        $wait = ', (c > ' . (string)(time() - $cronWaitWithSms) . ') AS wyslij ';
         $prepStatName = 'selPendingMsgsBeforeSms';
     }
 
