@@ -32,9 +32,9 @@ apk_tel_aktywna::a
 n_aut_w_punkcie_mapy::aut. Przybliż mapę, żeby zobaczyć poszczególne samochody.
 wszystkie::wszystkie
 zaden::żaden
-sprawdz_pozycje::sprawdź pozycję
-wyslij_wiadom::wyślij wiadomość
-przydziel_zlecenia::przydziel zlecenia
+sprawdz_pozycje::pozycja
+wyslij_wiadom::wiadomość
+przydziel_zlecenia::zlecenia
 odswiez_dane::odśwież
 zlecenia_otwarte::zlecenia otwarte
 zlecenia_zamkniete::zlecenia zamknięte

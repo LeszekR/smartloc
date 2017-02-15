@@ -32,9 +32,9 @@ apk_tel_aktywna::a
 n_aut_w_punkcie_mapy::trucks. Zoom the map to see them separately.
 wszystkie::all
 zaden::none
-sprawdz_pozycje::locate now
-wyslij_wiadom::send message
-przydziel_zlecenia::assign orders
+sprawdz_pozycje::locate
+wyslij_wiadom::message
+przydziel_zlecenia::orders
 odswiez_dane::refresh
 zlecenia_otwarte::open orders
 zlecenia_zamkniete::closed orders

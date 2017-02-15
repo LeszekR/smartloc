@@ -33,6 +33,9 @@ body,
     height: 1.85rem;
     padding-top: 0.15rem;
 }
+#lewa_przyciski > .przycisk {
+    width: 4rem;
+}
 
 /*============================================================================*/
 #samochody,
