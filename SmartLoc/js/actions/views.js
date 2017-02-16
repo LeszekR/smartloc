@@ -1,57 +1,65 @@
-var routeTimer = null;
+var timer = null;
 
-
-//==============================================================================
-//function showMainScreen(show) {
-//    if (show) {
-//        $('#lewa').removeClass('lewa');
-//        $('#prawa').removeClass('prawa');
-//        $('#lewa').addClass('lewa_glowna');
-//        $('#prawa').addClass('prawa_glowna');
-//    } else {
-//        $('#lewa').removeClass('lewa_glowna');
-//        $('#prawa').removeClass('prawa_glowna');
-//        $('#lewa').addClass('lewa');
-//        $('#prawa').addClass('prawa');
-//    }
-//}
 
 //------------------------------------------------------------------------------
+function stopTimer() {
+    if (timer != null)
+        clearInterval(timer);
+}
+
+//------------------------------------------------------------------------------
+function isShowing(element) {
+    return !$('#' + element).hasClass('ukryj');
+}
+
+//==============================================================================
 function pokazSamochody() {
-    stopRefreshing(routeTimer);
+    stopTimer();
 
     // show trucks list
     samoch_html.forEach(pokazElement);
+    pokazElement('samoch_mapa');
     pokazMapeSamochodow();
-    pokazGeofencing(nrZlecTrasy, false);
 
     // hide route view
     wiad_html.forEach(ukryjElement);
+    ukryjElement('trasa_mapa');
     zdjecie_html.forEach(ukryjElement);
+
+    timer = setInterval(refreshMainList, refreshInterval);
 }
 
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
+    stopTimer();
+
     var orderId = dajNrZlecenia(e);
     refreshRouteView(orderId, false);
+    timer = setInterval(refreshRouteView, refreshInterval, orderId, true);
+
     samoch_html.forEach(ukryjElement);
-    
-    if (routeTimer != null)
-        clearInterval(routeTimer);
-    routeTimer = setInterval(refreshRouteView, refreshInterval, orderId, true);
+    ukryjElement('samoch_mapa');
 }
 
 //------------------------------------------------------------------------------
 function refreshRouteView(orderId, refresh) {
+
     tworzListeWiadomosci(orderId, refresh);
-    clearBigPic();
-    
-    wyslij_wiad.forEach(ukryjElement);
-    samoch_html.forEach(ukryjElement);
-    
-    wiad_html.forEach(pokazElement);
-    pokazMapeTrasy(orderId);
-    pokazGeofencing(orderId, true);
+
+    if (!refresh) {
+        wyslij_wiad.forEach(ukryjElement);
+        samoch_html.forEach(ukryjElement);
+        ukryjElement('samoch_mapa');
+
+        clearBigPic();
+        wiad_html.forEach(pokazElement);
+        pokazElement('trasa_mapa');
+    }
+
+    if (isShowing('trasa_mapa')) {
+        pokazMapeTrasy(orderId);
+        pokazGeofencing(orderId, true);
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -64,24 +72,20 @@ function showOrders() {
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
     wiadZrodlowa = powiazanaWiadomosc;
-
     zdj = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
-
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
-
     wstawZdjecie(canvasElem, zdj, true);
+
+    zdjecie_html.forEach(pokazElement);
 
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
-    zdjecie_html.forEach(pokazElement);
 }
 
 //------------------------------------------------------------------------------
 function schowajZdjecie() {
-    var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
-    canvasElem.getContext('2d').clearRect(0, 0, canvasElem.width, canvasElem.height);
-
+    clearBigPic();
     zdjecie_html.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 }
@@ -114,13 +118,10 @@ function ukryjFiltrSamochodow() {
 function pokazMenu() {
     var przycisk = dajElemPoId("prz_ustawienia");
     var menu = dajElemPoId("okno_menu");
-
     var przycRect = przycisk.getBoundingClientRect();
     var szerPrzy = przycRect.right - przycRect.left;
-
     menu.style.left = (przycisk.offsetLeft + szerPrzy - 190).toString() + "px";
     menu.style.top = "-0.2rem";
-
     pokazElement("szyba_menu");
 }
 
@@ -159,7 +160,8 @@ function pokazWiadAdresyN() {
     if (nZaznaczonych < 2) {
         pokazElement("wiad_adresy");
         ukryjElement("wiad_liczba_odb")
-    } else {
+    }
+    else {
         $("#n_samoch_wybranych").html(nZaznaczonych);
         pokazElement("wiad_liczba_odb")
         ukryjElement("wiad_adresy");
@@ -196,10 +198,4 @@ function pokazWyborPlikow() {
     var wyborPlikow = $('#wybor_plikow');
     $(wyborPlikow).val('');
     $(wyborPlikow).trigger('click');
-}
-
-//------------------------------------------------------------------------------
-function stopRefreshing(timer) {
-    if (timer != null)
-        clearInterval(timer);
 }

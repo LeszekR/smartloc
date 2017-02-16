@@ -31,7 +31,7 @@ function ajaxGet(funkcja, url, async, argumenty) {
 var dataHashes = {};
 
 function ajaxGetNewOnly(funkcja, url, async, argumenty) {
-//	(function(callback, url){
+	(function(callback, url){
 		var newOnlyCallback = function(data){
 			if (data == null || data == ''){
 				return;
@@ -41,8 +41,8 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
 				return;
 			}
 			dataHashes[url] = newHash;
-//			callback(data);
-			funkcja(data);
+			callback(data);
+//			funkcja(data);
 		}
 		
 		var oldHash = dataHashes[url];
@@ -57,7 +57,7 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
 		}
 		
 		ajaxGet(newOnlyCallback, url, async, argumenty);
-//	})(funkcja, url);
+	})(funkcja, url);
 }
 
 //------------------------------------------------------------------------------

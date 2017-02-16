@@ -4,7 +4,7 @@
 //------------------------------------------------------------------------------
 $pixDir;
 $picPath;
-$picName;
+//$picName;
 
 //------------------------------------------------------------------------------
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
@@ -13,7 +13,7 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
     global $pixDir;
     global $picPath;
-    global $picName;
+//    global $picName;
 
     $pixDir = getGlobalVar('folder_zdjec');
     $picPath = $pixDir;
@@ -23,7 +23,7 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 
         // in case of downsizing the pic's address here is being changed to 'tmp'
         if (isset($_GET["szer"]) && !empty($_GET["szer"])) {
-            downsizeNewPic($picPath . $picName);
+            downsizeNewPic($picName);
             $typPliku = 'image/jpeg';
         }
         else {
@@ -42,11 +42,11 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
 }
 
 //------------------------------------------------------------------------------
-function downsizeNewPic($plik) {
+function downsizeNewPic($picName) {
 
     global $pixDir;
     global $picPath;
-    global $picName;
+//    global $picName;
 
     // switch the address to 'tmp'
     $picPath = $pixDir . 'tmp/';
@@ -62,16 +62,11 @@ function downsizeNewPic($plik) {
 
         $tSzer = sanitizeText(($_GET["szer"]));
         $tWys = sanitizeText(($_GET["wys"]));
+        
+        copy($pixDir . $picName, $picPath . $picName);
         downsizePic($picPath . $picName, $tSzer, $tWys);
     }
 }
-
-//        header('Content-Description: File Transfer');
-//        header('Content-Type: application/octet-stream');
-//        header('Content-Disposition: attachment; filename="' . basename($file) . '"');
-//        header('Expires: 0');
-//        header('Cache-Control: must-revalidate');
-//        header('Pragma: public');
 
 //------------------------------------------------------------------------------
 // Either width and height or size must be passed here
