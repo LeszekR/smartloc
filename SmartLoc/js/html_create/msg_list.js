@@ -1,10 +1,10 @@
+var currentOrderId;
+
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
-    stopTimer();
-    var orderId = dajNrZlecenia(e);
+    var currentOrderId = dajNrZlecenia(e);
     showRoute();
-    refreshRouteView(orderId, false);
-    timer = setInterval(refreshRouteView, refreshInterval, orderId, true);
+    refreshRouteView(currentOrderId, false);
 }
     
 //------------------------------------------------------------------------------

@@ -90,20 +90,13 @@ function tworzFiltrSamochodow() {
 }
 
 //==============================================================================
-function refreshFiltering(filters, background) {
+function refreshFiltering(background) {
 	if (background == undefined){
 		background = true;
 	}
 	
-	if (filters == undefined){
-		filters = filtryAktualne;
-	}
-	if (!Array.isArray(filters)){
-		filters = [filters];
-	}
-	
-	for (var f in filters){
-		var filter = filters[f];
+	for (var f in filtryAktualne){
+		var filter = filtryAktualne[f];
 		
 		for (var i in dane_sam){
 			filtrujWiersz(filter, i);

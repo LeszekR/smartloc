@@ -3,8 +3,9 @@ var timer = null;
 
 //------------------------------------------------------------------------------
 function stopTimer() {
-    if (timer != null)
+    if (timer != null){
         clearInterval(timer);
+	}
 }
 
 //------------------------------------------------------------------------------
@@ -31,6 +32,8 @@ function pokazSamochody() {
 
 //------------------------------------------------------------------------------
 function showRoute() {
+    stopTimer();
+    
     wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
     ukryjElement('samoch_mapa');
@@ -41,10 +44,14 @@ function showRoute() {
 
     samoch_html.forEach(ukryjElement);
     ukryjElement('samoch_mapa');
+    
+    timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
 }
 
 //------------------------------------------------------------------------------
 function showOrders() {
+    stopTimer();
+    
     refreshOrderList();
     samoch_html.forEach(ukryjElement);
     zlec_html.forEach(pokazElement);
@@ -52,6 +59,8 @@ function showOrders() {
 
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
+    stopTimer();
+    
     wiadZrodlowa = powiazanaWiadomosc;
     zdj = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
@@ -66,9 +75,13 @@ function pokazZdjecie(powiazanaWiadomosc) {
 
 //------------------------------------------------------------------------------
 function schowajZdjecie() {
+    stopTimer();
+    
     clearBigPic();
     zdjecie_html.forEach(ukryjElement);
     pokazElement("trasa_mapa");
+    
+    timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
 }
 
 //==============================================================================
