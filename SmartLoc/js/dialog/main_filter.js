@@ -107,15 +107,15 @@ function refreshFiltering(background) {
     for (var i in dane_sam) {
 
         wiersz = dane_sam[i]["wiersz"];
+        var znacznik = dane_sam[i].znacznik
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");
-            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], true)
-
+            zmienWidocznoscZnacznikaSamochodu(znacznik, true);
         }
         else {
-            dane_sam[i]["wiersz"].classList.add("ukryj");
-            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], false)
+            wiersz.classList.add("ukryj");
+            zmienWidocznoscZnacznikaSamochodu(znacznik, false);
         }
     }
 
