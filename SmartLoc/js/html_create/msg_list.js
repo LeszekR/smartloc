@@ -1,4 +1,20 @@
 //------------------------------------------------------------------------------
+function pokazPrzebiegZlecenia(e) {
+    stopTimer();
+    var orderId = dajNrZlecenia(e);
+    showRoute();
+    refreshRouteView(orderId, false);
+    timer = setInterval(refreshRouteView, refreshInterval, orderId, true);
+}
+    
+//------------------------------------------------------------------------------
+function refreshRouteView(orderId, refresh) {
+    tworzListeWiadomosci(orderId, refresh);
+    pokazMapeTrasy(orderId);
+    pokazGeofencing(orderId, refresh);
+}
+
+//------------------------------------------------------------------------------
 function dajPozycje(nr_pozycji) {
     var pozycja;
     for (var i in dane_poz) {

@@ -30,36 +30,17 @@ function pokazSamochody() {
 }
 
 //------------------------------------------------------------------------------
-function pokazPrzebiegZlecenia(e) {
-    stopTimer();
+function showRoute() {
+    wyslij_wiad.forEach(ukryjElement);
+    samoch_html.forEach(ukryjElement);
+    ukryjElement('samoch_mapa');
 
-    var orderId = dajNrZlecenia(e);
-    refreshRouteView(orderId, false);
-    timer = setInterval(refreshRouteView, refreshInterval, orderId, true);
+    clearBigPic();
+    wiad_html.forEach(pokazElement);
+    pokazElement('trasa_mapa');
 
     samoch_html.forEach(ukryjElement);
     ukryjElement('samoch_mapa');
-}
-
-//------------------------------------------------------------------------------
-function refreshRouteView(orderId, refresh) {
-
-    tworzListeWiadomosci(orderId, refresh);
-
-    if (!refresh) {
-        wyslij_wiad.forEach(ukryjElement);
-        samoch_html.forEach(ukryjElement);
-        ukryjElement('samoch_mapa');
-
-        clearBigPic();
-        wiad_html.forEach(pokazElement);
-        pokazElement('trasa_mapa');
-    }
-
-    if (isShowing('trasa_mapa')) {
-        pokazMapeTrasy(orderId);
-        pokazGeofencing(orderId, true);
-    }
 }
 
 //------------------------------------------------------------------------------
