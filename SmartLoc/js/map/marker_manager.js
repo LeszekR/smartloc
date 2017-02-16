@@ -148,7 +148,9 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 		return false;
 	}
 	
-	if (grupaZnacznika(this.znaczniki[indeks]) != null){
+	var id = this.znaczniki[indeks].pobierzId();
+	
+	if (this.grupyZnacznikow[id] != null){
 		this.usunZGrupy(this.znaczniki[indeks]);
 		this.odswiezGrupy();	
 	}

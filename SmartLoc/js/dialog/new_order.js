@@ -106,18 +106,18 @@ function zaznaczAutaWZasiegu(dane){
 	var znaczniki = [];
 	var idWZasiegu = [];
 	for(var i in dane.samochody){
-		var znacznik = dane.samochody[i].dane.wiersz.znacznik;
+		var znacznik = dane.samochody[i].dane.znacznik;
 		if (znacznik === undefined){
 			continue;
 		}
 		znaczniki[znaczniki.length] = znacznik;
-		idWZasiegu[idWZasiegu.length] = dane.samochody[i].dane.nr_zlec_naszego;
+		idWZasiegu[idWZasiegu.length] = dane.samochody[i].dane.sam_nr_rej;
 	}
 	
 	for(i in dane_sam){
 		var samochod = dane_sam[i];
 		
-		if (idWZasiegu.indexOf(samochod.nr_zlec_naszego) === -1){
+		if (idWZasiegu.indexOf(samochod.sam_nr_rej) === -1){
 			$(samochod.wiersz).addClass("ukryj");
 		}
 	}

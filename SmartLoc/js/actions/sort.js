@@ -29,7 +29,7 @@ function sortuj(e) {
     sortMem.kierunek = sortMem[naglowek];
     sortMem[naglowek] = -sortMem[naglowek];
     
-    var currentSortFunc = sortTekst; 
+    currentSortFunc = sortTekst; 
     if (sortMem.kolumna == "czas_dojazdu") {
     //==> WYMIENIĆ po testach
     //    var teraz = (new Date()).getTime();
