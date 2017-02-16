@@ -1,20 +1,20 @@
 //------------------------------------------------------------------------------
 function initOrderList() {
-    refreshOrderList();
+    makeOrderList(false);
     
     // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
     // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
-//    mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+//    mainListRefreshTimer = setInterval(refreshOrderList, refreshInterval);
 }
 
 //------------------------------------------------------------------------------
 function refreshOrderList() {
-    getOrders();
-    makeOrderList();
+    makeOrderList(true);
 }
 
 //------------------------------------------------------------------------------
-function makeOrderList() {
+function makeOrderList(refresh) {
+    getOrders(refresh);
 
     var listBody = newNode("tbody", ["id", "zlec_lista_body"],["class", "lista_body"]);
 

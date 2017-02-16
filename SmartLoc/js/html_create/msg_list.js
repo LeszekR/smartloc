@@ -10,8 +10,25 @@ function dajPozycje(nr_pozycji) {
 }
 
 //------------------------------------------------------------------------------
-function tworzListeWiadomosci(nr_zlecenia) {
+function tworzListeWiadomosci(nr_zlecenia, refresh) {
 
+    if (refresh) {
+        var positionsCount = dane_poz.length
+        var messagesCount = dane_wiad.length
+    }
+
+    // pobranie danych zlecenia
+    dajPozycjeAll(nr_zlecenia, refresh);
+    dajAdresy(nr_zlecenia, refresh);
+    dajWiadomosci(nr_zlecenia, refresh);
+
+    // stop if there is nothing new to show
+    if (refresh) {
+        if (positionsCount == dane_poz.length && messagesCount == dane_wiad.length) {
+            return; // No new data
+        }
+    }
+    
     // zapamiętanie nr zlecenia dla geofencingu
     nrZlecTrasy = nr_zlecenia;
 
@@ -142,6 +159,9 @@ function tworzListeWiadomosci(nr_zlecenia) {
 
     // wstawienie opisów
     wstawOpisyElementu(wiadom_lista);
+    
+    // actions
+    addActions("listaWiadomosci");
 }
 
 //------------------------------------------------------------------------------
@@ -156,7 +176,7 @@ function dajTekstDatyPozycji(id_pozycji) {
 // pobranie miejsc i terminów załadunku i rozładunku
 //function dajZaladRozlad(nr_zlecenia) {
 //    
-//    dajAdresy(nr_zlecenia);
+//    dajAdresy(nr_zlecenia, false);
 //
 //    var zalad = "";
 //    var rozlad = "";

@@ -1,79 +1,62 @@
-var refreshOrderViewTimer = null;
+var routeTimer = null;
 
 
 //==============================================================================
-function showMainScreen(show) {
-    if (show) {
-        $('#lewa').removeClass('lewa');
-        $('#prawa').removeClass('prawa');
-        $('#lewa').addClass('lewa_glowna');
-        $('#prawa').addClass('prawa_glowna');
-    }
-    else {
-        $('#lewa').removeClass('lewa_glowna');
-        $('#prawa').removeClass('prawa_glowna');
-        $('#lewa').addClass('lewa');
-        $('#prawa').addClass('prawa');
-    }
-}
+//function showMainScreen(show) {
+//    if (show) {
+//        $('#lewa').removeClass('lewa');
+//        $('#prawa').removeClass('prawa');
+//        $('#lewa').addClass('lewa_glowna');
+//        $('#prawa').addClass('prawa_glowna');
+//    } else {
+//        $('#lewa').removeClass('lewa_glowna');
+//        $('#prawa').removeClass('prawa_glowna');
+//        $('#lewa').addClass('lewa');
+//        $('#prawa').addClass('prawa');
+//    }
+//}
 
 //------------------------------------------------------------------------------
 function pokazSamochody() {
-    showMainScreen(true);
+    stopRefreshing(routeTimer);
+
+    // show trucks list
     samoch_html.forEach(pokazElement);
     pokazMapeSamochodow();
     pokazGeofencing(nrZlecTrasy, false);
+
+    // hide route view
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
 }
 
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
-    var nrZlecenia = dajNrZlecenia(e);
-    showMainScreen(false);
-    refreshRouteView(nrZlecenia);
-    if (refreshOrderViewTimer != null) {
-        clearInterval(refreshOrderViewTimer);
-    }
-    //refreshOrderViewTimer = setInterval(refreshOrderView, dataRefreshInterval, orderId);
+    var orderId = dajNrZlecenia(e);
+    refreshRouteView(orderId, false);
+    samoch_html.forEach(ukryjElement);
+    
+    if (routeTimer != null)
+        clearInterval(routeTimer);
+    routeTimer = setInterval(refreshRouteView, refreshInterval, orderId, true);
 }
 
 //------------------------------------------------------------------------------
-function refreshRouteView(orderId) {
-    if (!$('#lewa').hasClass('lewa')) { // order not currently visible
-        return;
-    }
-
-    var positionsCount = dane_poz.length
-    var messagesCount = dane_wiad.length
-
-    // pobranie danych zlecenia
-    dajPozycjeAll(orderId);
-    dajAdresy(orderId);
-    dajWiadomosci(orderId);
-
-    if (positionsCount == dane_poz.length && messagesCount == dane_wiad.length) {
-        return; // No new data
-    }
-
-    tworzListeWiadomosci(orderId);
-    addActions("listaWiadomosci");
-
-    var canvas = dajElemPoId("wiadomosc_zdjecie_duze");
-    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
-
+function refreshRouteView(orderId, refresh) {
+    tworzListeWiadomosci(orderId, refresh);
+    clearBigPic();
+    
     wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
+    
     wiad_html.forEach(pokazElement);
     pokazMapeTrasy(orderId);
-
     pokazGeofencing(orderId, true);
 }
 
 //------------------------------------------------------------------------------
 function showOrders() {
     refreshOrderList();
-    showMainScreen(true);
     samoch_html.forEach(ukryjElement);
     zlec_html.forEach(pokazElement);
 }
@@ -176,8 +159,7 @@ function pokazWiadAdresyN() {
     if (nZaznaczonych < 2) {
         pokazElement("wiad_adresy");
         ukryjElement("wiad_liczba_odb")
-    }
-    else {
+    } else {
         $("#n_samoch_wybranych").html(nZaznaczonych);
         pokazElement("wiad_liczba_odb")
         ukryjElement("wiad_adresy");
@@ -216,3 +198,8 @@ function pokazWyborPlikow() {
     $(wyborPlikow).trigger('click');
 }
 
+//------------------------------------------------------------------------------
+function stopRefreshing(timer) {
+    if (timer != null)
+        clearInterval(timer);
+}

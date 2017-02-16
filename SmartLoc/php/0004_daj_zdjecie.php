@@ -8,6 +8,8 @@ $picName;
 
 //------------------------------------------------------------------------------
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
+    
+    require '0000_baza_zapytania_gotowe.php';
 
     global $pixDir;
     global $picPath;
