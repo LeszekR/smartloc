@@ -16,16 +16,16 @@ public class Permissions {
             "android.permission.READ_SMS"
     };
 
-    private static final int RequestCode = 0;
+    private static final int REQUEST_CODE = 0;
 
     public static void checkPermissions(Activity activity) {
         if(!allPermissionsGranted(activity))
-            ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, RequestCode);
+            ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, REQUEST_CODE);
     }
 
     public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
         switch(requestCode) {
-            case RequestCode:
+            case REQUEST_CODE:
                 if(Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
                     return false;
 

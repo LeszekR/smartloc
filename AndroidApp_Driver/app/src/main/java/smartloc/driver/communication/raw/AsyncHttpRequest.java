@@ -1,4 +1,4 @@
-package smartloc.driver.talk;
+package smartloc.driver.communication.raw;
 
 import android.os.AsyncTask;
 
@@ -18,12 +18,12 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     @Override
     protected String doInBackground(Void... methodParams) {
-        return Main.getInstance().getTalker().getHttpTalker().rawHttpRequest(URL, params);
+        return Main.getInstance().getSender().getRawSender().getHttpRawSender().rawHttpRequest(URL, params);
     }
 
     @Override
     protected void onPostExecute(String s) {
         if(s != null)
-            Main.getInstance().getTalker().getHttpTalker().handleAsyncHttpRequestResponse(s, params);
+            Main.getInstance().getSender().getRawSender().getHttpRawSender().handleAsyncHttpRequestResponse(s, URL, params);
     }
 }

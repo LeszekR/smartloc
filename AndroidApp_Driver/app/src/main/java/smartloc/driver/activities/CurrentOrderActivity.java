@@ -32,6 +32,6 @@ public class CurrentOrderActivity extends AppCompatActivity {
     }
 
     public void buttonMessagesOnClick(View view) {
-        startActivity(new Intent(this, MessagesActivity.class));
+        startActivity(new Intent(this, TextMessagesActivity.class));
     }
 }

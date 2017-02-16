@@ -4,14 +4,11 @@ import android.graphics.Color;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.Html;
-import android.text.Spanned;
-import android.text.method.ScrollingMovementMethod;
 import android.util.Log;
 import android.view.View;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
-import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -21,18 +18,19 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
 import smartloc.driver.R;
-import smartloc.driver.messages.Message;
+import smartloc.driver.textMessages.TextMessage;
 
-public class MessagesActivity extends AppCompatActivity {
+public class TextMessagesActivity extends AppCompatActivity {
     //Data
-    private static MessagesActivity activeActivity;
+    private static TextMessagesActivity activeActivity;
     private String previousWebViewContents;
 
     //Constants
-    private static final String LOG_TAG = "MessagesActivity";
+    private static final String LOG_TAG = "TextMessagesActivity";
 
-    public static MessagesActivity getActiveActivity() {
-        return activeActivity;
+    public static void rebuildMessagesViewInActiveActivity() {
+        if( activeActivity != null )
+            activeActivity.rebuildMessagesView();
     }
 
     @Override
@@ -46,7 +44,7 @@ public class MessagesActivity extends AppCompatActivity {
 
         rebuildMessagesView();
 
-        Log.v(LOG_TAG, "MessagesActivity created.");
+        Log.v(LOG_TAG, "TextMessagesActivity created.");
     }
 
     @Override
@@ -79,10 +77,10 @@ public class MessagesActivity extends AppCompatActivity {
     public void rebuildMessagesView() {
         StringBuilder sb = new StringBuilder();
 
-        List<Message> messages = new ArrayList<>(Main.getInstance().getPersistentData().getMessages());
+        List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
         Collections.sort(messages);
 
-        for(Message message : messages) {
+        for(TextMessage message : messages) {
             appendMessage(sb, message.getMessage(), message.isFromServer(), null);
         }
 
@@ -156,16 +154,16 @@ public class MessagesActivity extends AppCompatActivity {
     }
 
     private void sendAndRegister(String message) {
-        int ID = Main.getInstance().getProtocols().sendTextMessage(message);
+        int packetID = Main.getInstance().getSender().sendTextMessage(message);
 
         PersistentData data = Main.getInstance().getPersistentData();
 
-        Message newMessage = new Message(message, false);
-        newMessage.setID(ID);
+        TextMessage newMessage = new TextMessage(message, false);
+        newMessage.setPacketID(packetID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
 
-        Set<Message> messages = data.getMessages();
+        Set<TextMessage> messages = data.getTextMessages();
         messages.add(newMessage);
-        data.setMessages(messages);
+        data.setTextMessages(messages);
     }
 }

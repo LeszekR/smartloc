@@ -12,8 +12,7 @@ public enum Status {
     public String translated() {
         int ordinal = ordinal();
 
-        switch(ordinal)
-        {
+        switch(ordinal) {
             case 1: return Util.translate(R.string.Status_Current);
             case 2: return Util.translate(R.string.Status_Closed);
             case 3: return Util.translate(R.string.Status_ForLater);
