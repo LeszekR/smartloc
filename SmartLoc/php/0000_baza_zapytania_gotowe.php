@@ -60,8 +60,13 @@ function selOrderNo($regNo) {
 }
 
 //------------------------------------------------------------------------------
-function insMsgPosition($type, $position, $msgId) {
-    sqlUpdate('insMsgPosition', 'smartloc.wiadomosc', $type . '=$1', 'id=$2', array($position, $msgId));
+function insMsgPositionO($position, $msgId) {
+    sqlUpdate('insMsgPositionO', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, $msgId));
+}
+
+//------------------------------------------------------------------------------
+function insMsgPositionC($position, $msgId) {
+    sqlUpdate('insMsgPositionC', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, $msgId));
 }
 
 //------------------------------------------------------------------------------
@@ -75,24 +80,24 @@ function updPicName($picNewName, $picId) {
 }
 
 //------------------------------------------------------------------------------
-function selPendingMsgs($phone, $cronWaitWithSms = null) {
+function selPendingMsgs($phone, $time = null) {
 
     // $cronWaitWithSms : 
     // - time in seconds
     // - which cron should wait for reception confirmation after push
     // - before it sends sms if the confirmation is still not in db
     
-    $date = new DateTime(null, new DateTimeZone('Europe/Amsterdam'));
-    $time = (string)($date->getTimestamp() + $date->getOffset() - $cronWaitWithSms);
     
-    $noSms = '';
     $wait = '';
+    $noSms = '';
     $prepStatName = 'selPendingMsgs';
+    $params = array($phone);
 
-    if ($cronWaitWithSms !== null) {
-        $wait = ', (c > ' . $time . ') AS wyslij ';
+    if ($time !== null) {
+        $wait = ', (c > $2) AS czekaj ';
         $noSms = ' AND sent_via_sms = FALSE';
         $prepStatName = 'selPendingMsgsBeforeSms';
+        array_push($params, $time);
     }
 
     $sql = 'SELECT w.id, nadawca, tresc, c AS czas_nad, zdjecie ' . $wait . '
@@ -112,19 +117,12 @@ function selPendingMsgs($phone, $cronWaitWithSms = null) {
             LEFT JOIN smartloc.pozycja
             ON pozycja.id = w.n_poz ';
 
-    return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone), false);
+    return BazaPg::sqlZapytanie($prepStatName, $sql, $params, false);
 }
 
 //------------------------------------------------------------------------------
 function selSmsGaps($phone, $cronWaitWithSms = null) {
 
-    $noSms = '';
-    $noPushConfirm = '';
-
-    if ($cronWaitWithSms !== null) {
-        $noSms = ' AND sent_via_sms = FALSE';
-        $noPushConfirm = '  WHERE c < ' . time() - $cronWaitWithSms;
-    }
 
     // ==> UZUPEŁNIĆ dla obsłużenia wiadomości dzielonych dla sms-ów
 //    $sql = 'SELECT ...

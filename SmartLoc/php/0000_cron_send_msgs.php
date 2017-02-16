@@ -63,12 +63,11 @@
     // response to received msg from the phone 
         // if the msg came via http
             // get string + pix from http message
-            // get pending-msgs + sms-gaps - all
-            // if there is anything to send => set "cron_sms = true"
         // else
             // get string from sms message
         // record the message in db and prepare reception confs.
         // if the msg came via http
+            // get pending-msgs + sms-gaps - all
             // prepare string from pending-msg + sms-gaps (if there are any) 
             // add reception confs. to the string
             // send string via http
@@ -98,7 +97,7 @@ require '0021_wyslij_wiad_telef.php';
 
 // ==> UZUPEŁNIĆ: obsłużyć cron na przypadek wielu firm korzystających z wielu baz SmartLoc
 
-$cronWaitWithSms = getGlobalVar('cron_wait_with_sms');
+$time = time() - getGlobalVar('cron_wait_with_sms');
 $phonesAll = selPhonesAll();
 
 foreach ($phonesAll as $phoneData) {
@@ -107,7 +106,7 @@ foreach ($phonesAll as $phoneData) {
 
         $phone = $phoneData['telefon'];
 
-        $pendingMsgsSms = &getPendingMsgsSms($phone, $cronWaitWithSms);
+        $pendingMsgsSms = &getPendingMsgsSms($phone, $time);
 
         if (count($pendingMsgsSms['msgsAndSms'])) {
 //            prepareSendToPhone($phoneData['telefon'], $pendingMsgsSms['msgsAndSms'], 'sms');

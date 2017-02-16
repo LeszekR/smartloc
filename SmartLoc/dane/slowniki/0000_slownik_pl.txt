@@ -85,9 +85,9 @@ samochody::samochody
 nastepne::następne
 poprzednie::poprzednie
 autor::autor
-nadana::nadana
-odebrana::odebrana
-przeczytana::przeczytana
+nadana::nad.
+odebrana::odebr.
+przeczytana::czyt.
 zdjecie::zdjęcie
 geofencing_wstaw::Punkt kontrolny na trasie. System poinformuje cię o jego przekroczeniu przez samochód.
 geofencing_promien::Podaj odległość od tego punktu, w której system zareaguje

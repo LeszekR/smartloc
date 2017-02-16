@@ -1,41 +1,38 @@
 <?php
 
 //------------------------------------------------------------------------------
-function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
+function getPendingMsgsSms($phone, $time = null) {
 
     $msgArr = [];
 
 
     // get pending-msgs and sms-gaps
-    $pendingMsgs = selPendingMsgs($phone, $cronWaitWithSms);
+    $pendingMsgs = selPendingMsgs($phone, $time);
     if ($pendingMsgs) {
-        array_push($msgArr, preparePendingMsgs($pendingMsgs));
+        array_push($msgArr, preparePendingMsgs($pendingMsgs, $time));
     }
 
-    $smsGaps = selSmsGaps($phone, $cronWaitWithSms);
+    $smsGaps = selSmsGaps($phone, $time);
     if ($smsGaps) {
-        array_push($msgArr, prepareSmsGaps($smsGaps));
+        array_push($msgArr, prepareSmsGaps($smsGaps, $time));
     }
 
     // sms : return msgs to be sent via sms + their ids to be marked "sent_via_sms"
-    if ($cronWaitWithSms !== null) {
+        if ($time !== null) {
 
-
-        // if $cronWaitWithSms !== null then preparePendingSms returns 
         $wait = false;
         $msgIdArr = [];
 
         if ($pendingMsgs) {
             foreach ($pendingMsgs as $pm) {
-                if ($pm['wyslij'] === 't') {
-                    array_push($msgIdArr, $pm['id']);
+                if ($pm['czekaj'] === 't') {
+                    $wait = true;
                 }
                 else {
-                    $wait = true;
+                    array_push($msgIdArr, $pm['id']);
                 }
             }
         }
-        /*==> prowizorka do testów*/ $wait = true;
         $pendingMsgSms = ['msgsAndSms' => $msgArr, 'msgIds' => $msgIdArr, 'wait' => $wait];
         return $pendingMsgSms;
     }
@@ -46,17 +43,21 @@ function &getPendingMsgsSms($phone, $cronWaitWithSms = null) {
 }
 
 //------------------------------------------------------------------------------
-function preparePendingMsgs($messagesArr) {
+function preparePendingMsgs($messagesArr, $time = null) {
     $msgReady = '';
-    foreach ($messagesArr as $msg) {
-        if ($msg['wyslij'])
+    if ($time === null)
+        foreach ($messagesArr as $msg)
             $msgReady .= '^' . prepareMsg($msg['id'], $msg['czas_nad'], $msg['nadawca'], $msg['tresc'], $msg['zdjecie']);
-    }
+    else
+        foreach ($messagesArr as $msg) {
+            if ($msg['czekaj'] === 'f')
+                $msgReady .= '^' . prepareMsg($msg['id'], $msg['czas_nad'], $msg['nadawca'], $msg['tresc'], $msg['zdjecie']);
+        }
     return substr($msgReady, 1);
 }
 
 //------------------------------------------------------------------------------
-function prepareSmsGaps($smsGaps) {
+function prepareSmsGaps($smsGaps, $time = null) {
 
     // ==> UZUPEŁNIĆ: pobranie z bazy brakujących części sms-ów
     return false;

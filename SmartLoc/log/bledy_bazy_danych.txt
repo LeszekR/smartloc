@@ -852,3 +852,19 @@ LINE 10:                         WHERE telefon = $1)
 2017-Feb-Mon 07:23:40Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
 2017-Feb-Mon 07:29:12Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
 2017-Feb-Mon 07:30:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "L"<br><br>Zapytanie SQL:<br>UPDATE smartloc.wiadomosc SET sent_via_sms=$2 WHERE id=$1;<br><br> - 0
+2017-Feb-Thu 10:15:10Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 2 parametrów, zaś przygotowane wyrażenie "selPendingMsgs" wymaga 1<br><br>Zapytanie SQL:<br>SELECT w.id, nadawca, tresc, c AS czas_nad, zdjecie 
+            FROM 
+
+            (SELECT id, samochod_id, nadawca, n_poz, tresc, zdjecie
+            FROM smartloc.wiadomosc
+            WHERE 
+                samochod_id = 
+                    (SELECT samochod_id 
+                    FROM public.sl_kierowca 
+                    WHERE telefon = $1) 
+                AND od_kierowcy = 0
+                AND o_poz IS NULL AND c_poz IS NULL
+            ) w
+
+            LEFT JOIN smartloc.pozycja
+            ON pozycja.id = w.n_poz <br><br> - 0
