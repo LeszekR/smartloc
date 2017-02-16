@@ -26,6 +26,7 @@ import smartloc.driver.messages.Message;
 public class MessagesActivity extends AppCompatActivity {
     //Data
     private static MessagesActivity activeActivity;
+    private String previousWebViewContents;
 
     //Constants
     private static final String LOG_TAG = "MessagesActivity";
@@ -85,16 +86,26 @@ public class MessagesActivity extends AppCompatActivity {
             appendMessage(sb, message.getMessage(), message.isFromServer(), null);
         }
 
-        WebView webView = (WebView)findViewById(R.id.web_view_messages);
-        webView.loadDataWithBaseURL(null, sb.toString(), "text/html", "utf-8", null);
+        String newContents = sb.toString();
 
-        // scroll to bottom
-        webView.setWebViewClient(new WebViewClient() {
-            @Override
-            public void onPageCommitVisible(WebView view, String url) {
-                view.scrollTo(0, Integer.MAX_VALUE);
-            }
-        });
+        if(!newContents.equals(previousWebViewContents)) {
+            WebView webView = (WebView) findViewById(R.id.web_view_messages);
+            webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
+            previousWebViewContents = newContents;
+
+            // scroll to bottom
+            webView.setWebViewClient(new WebViewClient() {
+                @Override
+                public void onPageCommitVisible(WebView view, String url) {
+                    view.scrollTo(0, Integer.MAX_VALUE);
+                }
+
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    view.scrollTo(0, Integer.MAX_VALUE);
+                }
+            });
+        }
     }
 
     private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
