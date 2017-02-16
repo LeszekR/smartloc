@@ -2,16 +2,22 @@
 
 //------------------------------------------------------------------------------
 function initMainList() {
-    refreshMainList();
+    makeMainList(false);
     
 // ==> POPRAWIĆ I ODKOMENTOWAĆ:  obecnie przywraca mapę gdy próbuje się napisać wiadomość
-// mainListRefreshTimer = setInterval(refreshMainList, dataRefreshInterval);
+// mainListRefreshTimer = setInterval(refreshMainList, refreshInterval);
 }
 
 //------------------------------------------------------------------------------
 function refreshMainList() {
+    makeMainList(true);
+}
+
+//------------------------------------------------------------------------------
+function makeMainList(refresh) {
 	var old_dane_sam = dane_sam;
-    dajSamochody();
+
+    dajSamochody(refresh);
     
     // Uzupełnianie pól, dodawanie HTMLa
     for(var i in dane_sam){

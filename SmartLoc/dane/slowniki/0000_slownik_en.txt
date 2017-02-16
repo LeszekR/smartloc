@@ -86,7 +86,7 @@ nastepne::next
 poprzednie::previous
 autor::author
 nadana::sent
-odebrana::received
+odebrana::recvd
 przeczytana::read
 zdjecie::picture
 geofencing_wstaw::Geofencing point here. The system will notify you when the truck passes it.

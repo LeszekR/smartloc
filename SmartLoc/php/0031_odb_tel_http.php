@@ -57,15 +57,6 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
     }
 
 
-    // *** get pending-msgs + sms-gaps + pix - all
-    $sendAll = &getPendingMsgsSms($phone);
-
-    
-    // *** if there is anything to send => set "cron_sms = true"
-    if (count($sendAll))
-        setCronSms($phone, true);
-
-
     // *** record the message in db and prepare reception confs.
-    receiveMsgFromPhone($phoneData, $messages, 'http', $sendAll, $pic);
+    receiveMsgFromPhone($phoneData, $messages, 'http', $pic);
 }

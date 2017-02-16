@@ -42,6 +42,7 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
 			}
 			dataHashes[url] = newHash;
 			callback(data);
+//			funkcja(data);
 		}
 		
 		var oldHash = dataHashes[url];
@@ -49,8 +50,7 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
 			if (typeof(argumenty) == 'undefined' || argumenty === null){
 				argumenty = '';
 			}
-
-			if (argumenty != ''){
+			else if (argumenty != ''){
 				argumenty += "&";
 			}
 			argumenty += "previousDataHash=" + oldHash;
@@ -105,8 +105,10 @@ function ustawSlownik(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajSamochody() {
-    ajaxGetNewOnly(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
+function dajSamochody(refresh) {
+    var dataSource = ajaxGet;
+    if (refresh) dataSource = ajaxGetNewOnly;
+    dataSource(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
@@ -114,8 +116,10 @@ function ustawSamochody(json) {
 }
 
 //------------------------------------------------------------------------------
-function getOrders() {
-    ajaxGetNewOnly(readOrders, '/php/0003_daj_zlecenia.php', false);
+function getOrders(refresh) {
+    var dataSource = ajaxGet;
+    if (refresh) dataSource = ajaxGetNewOnly;
+    dataSource(readOrders, '/php/0003_daj_zlecenia.php', false);
 }
 function readOrders(json) {
     json = sprawdzBlad(json);
@@ -123,8 +127,10 @@ function readOrders(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajWiadomosci(nrZlecenia) {
-    ajaxGetNewOnly(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
+function dajWiadomosci(nrZlecenia, refresh) {
+    var dataSource = ajaxGet;
+    if (refresh) dataSource = ajaxGetNewOnly;
+    dataSource(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
@@ -132,8 +138,10 @@ function ustawWiadomosci(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajPozycjeAll(nrZlecenia) {
-    ajaxGetNewOnly(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
+function dajPozycjeAll(nrZlecenia, refresh) {
+    var dataSource = ajaxGet;
+    if (refresh) dataSource = ajaxGetNewOnly;
+    dataSource(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawPozycjeAll(json) {
     json = sprawdzBlad(json);
@@ -141,8 +149,10 @@ function ustawPozycjeAll(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajAdresy(nrZlecenia) {
-    ajaxGetNewOnly(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+function dajAdresy(nrZlecenia, refresh) {
+    var dataSource = ajaxGet;
+    if (refresh) dataSource = ajaxGetNewOnly;
+    dataSource(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {
     json = sprawdzBlad(json);

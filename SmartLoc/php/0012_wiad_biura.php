@@ -17,9 +17,7 @@ if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 //------------------------------------------------------------------------------
 function receiveMsgFromOffice($trucks, $msg) {
 
-//    $sendTime = time();
-    $date = new DateTime(null, new DateTimeZone('Europe/Amsterdam'));
-    $sendTime = $date->getTimestamp() + $date->getOffset();
+    $sendTime = time();
 
     session_start();
     $author = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
@@ -61,7 +59,7 @@ function receiveMsgFromOffice($trucks, $msg) {
 
             $kolumny = "samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie";
             $parametry = "$1, $2, $3, $4, $5, $6";
-            $wartosci = array($samochod_id, 0, "$author", $n_poz, "$msg", $pic);
+            $wartosci = array($samochod_id, 0, $author, $n_poz, $msg, $pic);
             $wiadomosc_id = sqlIndeksInsert("wiadomoscBiuraN", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
 
             $messages[$i][1] = (int) $wiadomosc_id;

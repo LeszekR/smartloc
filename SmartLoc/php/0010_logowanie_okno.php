@@ -24,7 +24,11 @@
             <div id="okno_logowanie" class="okno">
                 <div class="okno_tytul">SmartLoc</div>
                 <form id="form_logowanie" class="log_dane">
-                    <?php require '0010_logowanie_html.php'; ?>
+                    <?php
+                    require '0003_daj_slownik.php';
+                    $slownik = dajSlownik(false);
+                    require '0010_logowanie_html.php';
+                    ?>
             </div>
         </div>
     </body>

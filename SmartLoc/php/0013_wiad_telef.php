@@ -13,7 +13,7 @@
 // 2. only send 1 pic per message, otherwise the office will only ever see the first one
 //    
 //------------------------------------------------------------------------------
-function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = null, $pic = '') {
+function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
     require '0011_zapisz_pozycje.php';
     require '0021_wyslij_wiad_telef.php';
@@ -26,13 +26,13 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = nu
     $deliveredMsgsIds = [];
     array_push($recivConfirm, [$recivTime, '']);
 
-    
+
     // retrieve truck data
     $phone = $phoneData['telefon'];
     $samochod_id = $phoneData['samochod_id'];
     $kierowca = $phoneData['imie'] . ' ' . $phoneData['nazwisko'];
 
-    
+
     // unpack zip and trasnform messages into array
     $messages = unpackMsg($messages);
     $messages = explode("^", $messages);
@@ -95,7 +95,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = nu
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    insMsgPosition('o_poz', $posId, (int) $m[$i]);
+                    insMsgPositionO($posId, (int) $m[$i]);
                     array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
                 break;
@@ -106,7 +106,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = nu
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    insMsgPosition('c_poz', $posId, (int) $m[$i]);
+                    insMsgPositionC($posId, (int) $m[$i]);
                     array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
                 break;
@@ -114,14 +114,23 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = nu
 
             // part of divided sms message
             case "s":
+                // ==> UZUPEŁNIĆ: zapisywanie części sms
                 break;
 
 
             // request for missing parts of divided sms message
             case "b":
+                // ==> UZUPEŁNIĆ: odpowiedź na żądanie dosłania części sms
                 break;
         }
     }
+
+    $sendAll = [];
+
+    // *** get pending-msgs + sms-gaps + pix - all
+    if ($replyMethod === 'http')
+        $sendAll = getPendingMsgsSms($phone);
+
 
     // prepare confirmations of reception of the messages
     $recivConfirmStr = '';
@@ -140,8 +149,8 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, &$sendAll = nu
     // - request for sms-gaps (missing parts of sms msgs.)
     // - reception confirmations
     prepareSendToPhone($phone, $sendAll, $replyMethod);
-    
-   
+
+
     // clear sms-texts from db where all parts of sms have been delivered
     if (count($deliveredMsgsIds))
         clearReceivedSms($deliveredMsgsIds);

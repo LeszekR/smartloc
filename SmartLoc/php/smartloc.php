@@ -499,7 +499,10 @@
                 </div>
             </div>
 
-            <?php if ($gr < 3) { ?>
+            <?php if ($gr < 3) { 
+            require '0003_daj_slownik.php';
+            $slownik = dajSlownik(false);
+            ?>
             <!--=============================================================-->
             <div id="szyba_dodaj_uzytk" class="ukryj">
                 <div id="okno_dodaj_uzytk" class="okno">

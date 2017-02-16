@@ -1,7 +1,3 @@
-<?php
-require '0003_daj_slownik.php';
-$slownik = dajSlownik(false);
-?>
     <!--.................................................................... -->
     <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
     <input id="log_login" type="text" name="log_login" class="pole_tekst wymagane">

@@ -4,18 +4,15 @@ var samoch_html = [
     "samoch_mapa",
     "prz_sam_pozycja",
     "prz_sam_wiadomosc",
-//    "prz_sam_przydz_zlec",
-    "prz_sam_odswiez",
-    "samoch_mapa"];
+    "prz_sam_przydz_zlec",
+    "prz_sam_odswiez"];
 
 var wiad_html = [
     "wiadom_naglowki", 
     "wiadom_lista", 
-    "trasa_mapa",
     "prz_wiad_akcje",
     "prz_wiad_mapa",
-    "prz_wiad_samochody",
-    "trasa_mapa"];
+    "prz_wiad_samochody"];
 
 var zdjecie_html = [
     "zdjecie_tekst",
