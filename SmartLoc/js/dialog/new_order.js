@@ -152,11 +152,16 @@ function test(){ // TODO: usunąć
 
 //------------------------------------------------------------------------------
 function wZasieguZlecenia(){ // TODO: usunąć
-	var samochod = menedzerZnacznikowAut.pobierzZaznaczone()[0].pobierzDane().samochod;
-	if (samochod != undefined){
-		var latlng = samochodLatLng(samochod);
-		var czas = samochod.rozlad_termin;
-		
-		sprawdzSamochodyWZasieguZlecenia(latlng.lat, latlng.lng, czas)
-	}
+//	var samochod = menedzerZnacznikowAut.pobierzZaznaczone()[0].pobierzDane().samochod;
+//	if (samochod != undefined){
+//		var latlng = samochodLatLng(samochod);
+//		var czas = samochod.rozlad_termin;
+//		
+//		sprawdzSamochodyWZasieguZlecenia(latlng.lat, latlng.lng, czas)
+//	}
+    
+    var lat = 45.5;
+    var lng = 3;
+    var t = 24589999;
+    sprawdzSamochodyWZasieguZlecenia(lat, lng, t);
 }

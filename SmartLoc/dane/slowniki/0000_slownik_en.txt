@@ -34,7 +34,7 @@ wszystkie::all
 zaden::none
 sprawdz_pozycje::locate
 wyslij_wiadom::message
-przydziel_zlecenia::orders
+zlecenia::orders
 odswiez_dane::refresh
 zlecenia_otwarte::open orders
 zlecenia_zamkniete::closed orders
@@ -116,7 +116,6 @@ brak_tekstu_wiadomosci::The message is empty nothing to send.
 brak_firebase::No firebase id for the phone:
 nie_wyslano::Failed to send the message to the driver.
 brak_telefonu::No such phone number in database:
-zlecenia::orders
 nr_zlec._klienta::customer ord. No
 zalad_termin::loading date
 zalad_kod::load. code
@@ -128,9 +127,9 @@ cena::price
 przewoźnik::
 s::
 spd.::
-mozliwe_auta::possible trucks
-samochody_wszystkie::all trucks
-samochody_wybrane::chosen trucks
+szukaj::search
+wybrane::chosen
+odswiez_zlecenia::refresh
 wybierz_zlec_zamkn::Select closed orders
 samochód::
 naczepa::trailor

@@ -332,6 +332,7 @@
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="lewa_przyciski" class="pokaz">
+                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody" value=" ">
                     <input id="prz_sam_zaznacz" type="button" class="przycisk" data-tx="wszystkie" value=" ">
                     <input id="prz_sam_pozycja" type="button" class="przycisk" data-tx="sprawdz_pozycje" value=" ">
                     
@@ -340,8 +341,9 @@
                     <?php } ?>
 
                     <?php if($gr<3){ ?> 
-                    <input id="prz_sam_zlecenia" type="button" class="przycisk ukryj" data-tx="zlecenia" value=" ">
-                    <input id="prz_zlec_przydziel" type="button" class="przycisk" data-tx="przydziel_zlecenia" value=" ">
+                    <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="zlecenia" value=" ">
+                    <input id="prz_zlec_szukaj" type="button" class="przycisk ukryj" data-tx="szukaj" value=" ">
+                    <input id="prz_zlec_odswiez" type="button" class="przycisk ukryj" data-tx="odswiez_zlecenia">
                     <?php } ?>
 
                     <input id="prz_sam_odswiez" type="button" class="przycisk" data-tx="odswiez_dane" value=" ">
@@ -350,8 +352,6 @@
                     <input id="prz_wiad_akcje" type="button" class="przycisk ukryj" data-tx="akcje" value=" ">
                     <input id="prz_wiad_mapa" type="button" class="przycisk ukryj" data-tx="mapa" value=" ">
                     <?php } ?>
-                    
-                    <input id="prz_wiad_samochody" type="button" class="przycisk ukryj" data-tx="samochody" value=" ">
                 </div>
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->

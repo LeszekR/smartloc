@@ -27,7 +27,11 @@ var samoch_html = [
 //    "prz_wiad_anuluj"];
 
 //==============================================================================
-function htmlWierszSamochod(wiersz, dane, czasOdpyt, czasDojazdu) {
+function htmlWierszSamochod(dane, czasOdpyt) {
+    
+    var wiersz = dane["wiersz"];
+    var newRow = $(wiersz).data("newRow");
+
     wstawChkb(wiersz, "wybierz");
     wstawPoleKolor(wiersz, "ost_odpyt", czasOdpyt);
 //  wstawTekst(wiersz, "nr_zlec_naszego", dane["nr_zlec_naszego"]);
@@ -37,8 +41,10 @@ function htmlWierszSamochod(wiersz, dane, czasOdpyt, czasDojazdu) {
 //  wstawTekst(wiersz, "kierowca", dane["kierowca"]);
     wstawTekst(wiersz, "sam_nr_rej", dane["sam_nr_rej"] + " " + dane["nacz_nr_rej"]);
     wstawTekst(wiersz, "status", dane["status"]);
-    wstawPoleKolor(wiersz, "czas_dojazdu", czasDojazdu);
+    wstawPoleKolor(wiersz, "czas_dojazdu", dane["czas_dojazdu"]);
     wstawTekst(wiersz, "spedytorzy", dane["spedytorzy"]);
     wstawPoleKolor(wiersz, "nowa_wiadom", "");
     wstawPoleKolor(wiersz, "tel_aktywny", "");
+
+    $(wiersz).data("newRow", false);
 }

@@ -65,11 +65,12 @@ function addButtonActions() {
 //        ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-        ["prz_sam_zlecenia", showOrders], // TODO: tymczasowa zmiana
-//        ["prz_sam_odswiez", tworzListeSamoch],
+        ["prz_sam_zlecenia", showOrders],
+        ["prz_sam_odswiez", refreshMainList],
 
         // ekran zlecenia
-        ["prz_zlec_przydziel", wZasieguZlecenia], // TODO: tymczasowa zmiana
+        ["prz_zlec_szukaj", wZasieguZlecenia], // TODO: tymczasowa zmiana
+        ["prz_zlec_odswiez", refreshOrderList],
 
         // ekran trasa
         ["prz_wiad_akcje", ],
