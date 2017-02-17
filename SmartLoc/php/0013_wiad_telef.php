@@ -25,6 +25,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
     $recivConfirm = [];
     $deliveredMsgsIds = [];
     array_push($recivConfirm, [$recivTime, '']);
+    $newPosition = false;
 
 
     // retrieve truck data
@@ -49,6 +50,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
             // position - single or many
             case "p":
+                $newPosition = true;
                 unpackPosition($m, true);
                 $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 
@@ -74,6 +76,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
             // text message / text and picture message
             case "w":
+                $newPosition = true;
                 unpackPosition($m);
                 $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 
@@ -92,6 +95,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
             // position where the telephone RECEIVED message from the server
             case "o":
+                $newPosition = true;
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
@@ -103,6 +107,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
             // position where the telephone SHOWED message from the server
             case "c":
+                $newPosition = true;
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
@@ -154,6 +159,13 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
     // clear sms-texts from db where all parts of sms have been delivered
     if (count($deliveredMsgsIds))
         clearReceivedSms($deliveredMsgsIds);
+
+    
+    // update estimated route to the next route stop duration 
+    if ($newPosition) {
+        require '0041_upd_arriv_time.php';
+        newRouteDuration($samochod_id);
+    }
 }
 
 //------------------------------------------------------------------------------
