@@ -28,6 +28,7 @@ function showRoute() {
 
     wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
+    ukryjElement("samoch_mapa");
 
     clearBigPic();
     wiad_html.forEach(pokazElement);
