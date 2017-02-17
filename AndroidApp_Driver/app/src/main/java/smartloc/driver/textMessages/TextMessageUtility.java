@@ -5,7 +5,7 @@ import java.util.Set;
 import smartloc.driver.Main;
 
 public class TextMessageUtility {
-    public static boolean messageExistsSentFromServer(int textMessageID) {
+    public static boolean textMessageExistsSentFromServer(int textMessageID) {
         Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
 
         for(TextMessage message : messages) {
@@ -16,7 +16,7 @@ public class TextMessageUtility {
         return false;
     }
 
-    public static boolean messageExistsSentToServer(int textMessageID) {
+    public static boolean textMessageExistsSentToServer(int textMessageID) {
         Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
 
         for(TextMessage message : messages) {

@@ -51,7 +51,7 @@ class ReceivedPacketWorker {
     }
 
     static void receivedTextMessage(int textMessageID, long timestamp, String sender, String text) {
-        if( TextMessageUtility.messageExistsSentFromServer(textMessageID) )
+        if( TextMessageUtility.textMessageExistsSentFromServer(textMessageID) )
             return; // just don't do anything if we already have it
 
         PersistentData data = Main.getInstance().getPersistentData();
