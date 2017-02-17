@@ -2,28 +2,30 @@ package smartloc.driver.communication.raw;
 
 import android.os.AsyncTask;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import smartloc.driver.Main;
+import smartloc.driver.communication.CompositePacket;
 
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Data
-    private String URL;
-    private Map<String, String> params;
+    private CompositePacket compositePacket;
 
-    AsyncHttpRequest(String URL, Map<String, String> params) {
-        this.URL = URL;
-        this.params = params;
+    AsyncHttpRequest(CompositePacket compositePacket) {
+        this.compositePacket = compositePacket;
     }
 
     @Override
     protected String doInBackground(Void... methodParams) {
-        return Main.getInstance().getSender().getRawSender().getHttpRawSender().rawHttpRequest(URL, params);
+        Map<String, String> params = new HashMap<>();
+        params.put(RawSender.PARAM_KEY_TO_HANDLE, compositePacket.toSendableString());
+
+        return Main.getInstance().getSender().getRawSender().getHttpRawSender().rawHttpRequest(params);
     }
 
     @Override
     protected void onPostExecute(String s) {
-        if(s != null)
-            Main.getInstance().getSender().getRawSender().getHttpRawSender().handleAsyncHttpRequestResponse(s, URL, params);
+        Main.getInstance().getSender().getRawSender().getHttpRawSender().handleAsyncHttpRequestResponse(s, compositePacket);
     }
 }

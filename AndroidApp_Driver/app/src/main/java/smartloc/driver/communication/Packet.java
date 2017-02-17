@@ -1,0 +1,117 @@
+package smartloc.driver.communication;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Pattern;
+
+public class Packet {
+    //Data
+    private int internalPacketID = -1;
+    private boolean fromServer;
+    private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
+    private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
+    private List<String> vars;
+
+    //Getters
+    public int getInternalPacketID() {
+        return internalPacketID;
+    }
+
+    public boolean isFromServer() {
+        return fromServer;
+    }
+
+    public PacketTypeFromServer getPacketTypeFromServer() {
+        return packetTypeFromServer;
+    }
+
+    public PacketTypeToServer getPacketTypeToServer() {
+        return packetTypeToServer;
+    }
+
+    public List<String> getVars() {
+        return vars;
+    }
+
+    public Packet(String sendableString, int internalPacketID, boolean fromServer) {
+        this.internalPacketID = internalPacketID;
+        this.fromServer = fromServer;
+        vars = new ArrayList<>();
+
+        if( sendableString.length() > 0 ) {
+            char firstChar = sendableString.charAt(0);
+
+            if( fromServer )
+                packetTypeFromServer = PacketTypeFromServer.ofSymbol(firstChar);
+            else
+                packetTypeToServer = PacketTypeToServer.ofSymbol(firstChar);
+
+            Collections.addAll(vars, sendableString
+                    .substring(1)
+                    .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR))));
+        }
+    }
+
+    public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, List<String> vars) {
+        this.packetTypeFromServer = packetTypeFromServer;
+        this.internalPacketID = internalPacketID;
+        this.vars = vars;
+        fromServer = true;
+    }
+
+    public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, String... vars) {
+        List<String> varsList = new ArrayList<>();
+        Collections.addAll(varsList, vars);
+
+        this.packetTypeFromServer = packetTypeFromServer;
+        this.internalPacketID = internalPacketID;
+        this.vars = varsList;
+        fromServer = true;
+    }
+
+    public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, List<String> vars) {
+        this.packetTypeToServer = packetTypeToServer;
+        this.internalPacketID = internalPacketID;
+        this.vars = vars;
+        fromServer = false;
+    }
+
+    public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, String... vars) {
+        List<String> varsList = new ArrayList<>();
+        Collections.addAll(varsList, vars);
+
+        this.packetTypeToServer = packetTypeToServer;
+        this.internalPacketID = internalPacketID;
+        this.vars = varsList;
+        fromServer = false;
+    }
+
+    public String toSendableString() {
+        StringBuilder sb = new StringBuilder();
+
+        if( fromServer )
+            sb.append(packetTypeFromServer.getSymbol());
+        else
+            sb.append(packetTypeToServer.getSymbol());
+
+        boolean any = false;
+
+        for(String var : vars) {
+            if(any)
+                sb.append(PacketFormat.VARIABLE_SEPARATOR);
+
+            sb.append(sanitize(var));
+            any = true;
+        }
+
+        return sb.toString();
+    }
+
+    private static String sanitize(String string) {
+        string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
+        string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
+
+        return string;
+    }
+}

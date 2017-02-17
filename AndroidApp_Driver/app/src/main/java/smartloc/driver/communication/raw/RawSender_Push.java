@@ -24,7 +24,7 @@ public class RawSender_Push extends FirebaseMessagingService {
             if (messageData.containsKey(RawSender.PARAM_KEY_TO_HANDLE)) {
                 String messageString = messageData.get(RawSender.PARAM_KEY_TO_HANDLE);
                 Log.v(LOG_TAG, "Received push message: " + messageString);
-                Main.getInstance().getSender().getRawSender().handleRawDataFromServer(messageString);
+                Main.getInstance().getSender().getRawSender().handleMessageFromServer(messageString);
             }
             else
                 Log.d(LOG_TAG, "Push message doesn't contain key " + RawSender.PARAM_KEY_TO_HANDLE);

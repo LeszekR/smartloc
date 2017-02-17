@@ -21,4 +21,13 @@ enum PacketTypeToServer {
     PacketTypeToServer(char symbol) {
         this.symbol = symbol;
     }
+
+    static PacketTypeToServer ofSymbol(char symbol) {
+        for(PacketTypeToServer packetType : PacketTypeToServer.values()) {
+            if(packetType.getSymbol() == symbol)
+                return packetType;
+        }
+
+        return PacketTypeToServer.UNKNOWN;
+    }
 }

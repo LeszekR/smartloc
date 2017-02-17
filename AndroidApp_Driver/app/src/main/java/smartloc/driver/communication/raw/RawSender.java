@@ -3,6 +3,7 @@ package smartloc.driver.communication.raw;
 import android.util.Log;
 
 import smartloc.driver.Main;
+import smartloc.driver.communication.CompositePacket;
 
 public class RawSender {
     //Data
@@ -23,15 +24,16 @@ public class RawSender {
         return sms;
     }
 
-    void handleRawDataFromServer(String data) {
-        Log.v(LOG_TAG, "Received data from server: " + data);
+    void handleMessageFromServer(String message) {
+        Log.v(LOG_TAG, "Received message from server: " + message);
 
-        Main.getInstance().getSender().receivedCompositePacket(data);
+        CompositePacket compositePacket = new CompositePacket(message, true);
+        Main.getInstance().getSender().receivedCompositePacket(compositePacket);
     }
 
-    public void trySendData(String data) {
-        Log.v(LOG_TAG, "Sending data to server: " + data);
+    public void trySendCompositePacket(CompositePacket compositePacket) {
+        Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
 
-        http.sendHttpRequest(data);
+        http.trySendCompositePacket(compositePacket);
     }
 }

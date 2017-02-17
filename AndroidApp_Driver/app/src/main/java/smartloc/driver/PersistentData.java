@@ -22,6 +22,7 @@ public class PersistentData {
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String POSITIONS = "positions";
+    private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
     private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
     private static final String TEXT_MESSAGES = "textMessages";
     private static final String PASSWORD = "password";
@@ -76,7 +77,11 @@ public class PersistentData {
 
     public int takeNextTextMessageID() {
         int ID = peekAtNextTextMessageID();
-        sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1);
+
+        // increment only if this was a valid ID (not -1)
+        if( ID >= 0 )
+            sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1);
+
         return ID;
     }
 
@@ -86,6 +91,16 @@ public class PersistentData {
 
     public void setNextTextMessageID(int ID) {
         sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
+    }
+
+    public int takeNextInternalPacketID() {
+        int ID = peekAtNextInternalPacketID();
+        sharedPreferences.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1);
+        return ID;
+    }
+
+    public int peekAtNextInternalPacketID() {
+        return sharedPreferences.getInt(NEXT_INTERNAL_PACKET_ID, 0);
     }
 
     public boolean accountConfirmed() {

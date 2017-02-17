@@ -13,32 +13,33 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CompletionService;
 
 import smartloc.driver.Main;
+import smartloc.driver.communication.CompositePacket;
 
 class RawSender_Http {
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
     private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
 
-    void handleAsyncHttpRequestResponse(String response, String URL, Map<String, String> sentParams) {
+    void handleAsyncHttpRequestResponse(String response, CompositePacket sentCompositePacket) {
         Log.v(LOG_TAG, "Http request response: " + response);
 
-        Main.getInstance().getSender().getRawSender().handleRawDataFromServer(response);
+        //TODO: add status code handling
+
+        Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
     }
 
-    void sendHttpRequest(String request) {
-        Log.v(LOG_TAG, "Sending http request asynchronously: " + request);
+    void trySendCompositePacket(CompositePacket compositePacket) {
+        Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
-        Map<String, String> params = new HashMap<>();
-        params.put(RawSender.PARAM_KEY_TO_HANDLE, request);
-
-        new AsyncHttpRequest(SERVER_URL, params).execute();
+        new AsyncHttpRequest(compositePacket).execute();
     }
 
-    String rawHttpRequest(String URL, Map<String, String> params) {
+    String rawHttpRequest(Map<String, String> params) {
         try {
-            URL url = new URL(URL);
+            URL url = new URL(SERVER_URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
             conn.setReadTimeout(10000);
