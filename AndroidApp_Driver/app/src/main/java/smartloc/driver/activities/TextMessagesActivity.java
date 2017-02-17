@@ -154,12 +154,12 @@ public class TextMessagesActivity extends AppCompatActivity {
     }
 
     private void sendAndRegister(String message) {
-        int packetID = Main.getInstance().getSender().sendTextMessage(message);
+        int textMessageID = Main.getInstance().getSender().sendTextMessage(message);
 
         PersistentData data = Main.getInstance().getPersistentData();
 
         TextMessage newMessage = new TextMessage(message, false);
-        newMessage.setPacketID(packetID);
+        newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
 
         Set<TextMessage> messages = data.getTextMessages();

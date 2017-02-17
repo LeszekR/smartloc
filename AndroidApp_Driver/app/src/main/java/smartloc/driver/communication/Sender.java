@@ -17,6 +17,7 @@ import smartloc.driver.tracking.Position;
 public class Sender {
     //Data
     private RawSender rawSender = new RawSender();
+    private SenderScheduler scheduler = new SenderScheduler();
 
     //Constants
     private static final String LOG_TAG = "Sender";
@@ -34,18 +35,16 @@ public class Sender {
 
     public void sendPosition(double longitude, double latitude) {
         String compositePacket = CompositePacketBuilder.buildSingle(PacketTypeToServer.REPORT_POSITION,
-                String.valueOf(Main.getInstance().getPersistentData().takeNextPacketID()),
+                String.valueOf(Main.getInstance().getPersistentData().takeNextTextMessageID()),
                 String.valueOf(currentTimestamp()),
                 String.valueOf(longitude),
                 String.valueOf(latitude));
 
-        rawSender.trySendData(compositePacket);
+        scheduler.sendNowOrLater(compositePacket);
     }
 
     public void sendPositions(Set<Position> positions) {
         List<String> vars = new ArrayList<>();
-
-        vars.add(String.valueOf(Main.getInstance().getPersistentData().takeNextPacketID()));
 
         for (Position position : positions) {
             vars.add(String.valueOf(millisToSeconds(position.getTime())));
@@ -54,7 +53,7 @@ public class Sender {
         }
 
         String compositePacket = CompositePacketBuilder.buildSingle(PacketTypeToServer.REPORT_POSITION, vars);
-        rawSender.trySendData(compositePacket);
+        scheduler.sendNowOrLater(compositePacket);
     }
 
     public int sendTextMessage(String text) {
@@ -70,7 +69,7 @@ public class Sender {
             latitude = "";
         }
 
-        int ID = Main.getInstance().getPersistentData().takeNextPacketID();
+        int ID = Main.getInstance().getPersistentData().takeNextTextMessageID();
 
         String compositePacket = CompositePacketBuilder.buildSingle(PacketTypeToServer.TEXT_MESSAGE,
                 String.valueOf(ID),
@@ -79,7 +78,7 @@ public class Sender {
                 latitude,
                 text);
 
-        rawSender.trySendData(compositePacket);
+        scheduler.sendNowOrLater(compositePacket);
 
         return ID;
     }
@@ -94,12 +93,12 @@ public class Sender {
 
     private void receivedPacket(PacketTypeFromServer packetType, List<String> vars) {
         switch (packetType) {
-            case CONFIRMED_RECEPTION:
-                ReceivedPacketWorker.receivedConfirmedReception(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
+            case CONFIRMED_TEXT_MESSAGE_RECEPTION:
+                ReceivedPacketWorker.receivedConfirmedTextMessageReception(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
                 break;
 
-            case CONFIRMED_VIEW:
-                ReceivedPacketWorker.receivedConfirmedView(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
+            case CONFIRMED_TEXT_MESSAGE_VIEW:
+                ReceivedPacketWorker.receivedConfirmedTextMessageView(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
                 break;
 
             case TEXT_MESSAGE:

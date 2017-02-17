@@ -2,7 +2,7 @@ package smartloc.driver.textMessages;
 
 public class TextMessage implements Comparable<TextMessage> {
     //Data
-    private int packetID = -1;
+    private int textMessageID = -1;
     private String message;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
@@ -10,17 +10,17 @@ public class TextMessage implements Comparable<TextMessage> {
     private boolean fromServer;
 
     //Getters
-    public int getPacketIDAssignedByMe() {
+    public int getTextMessageIDAssignedByMe() {
         if( isFromServer() )
             return -1;
 
-        return packetID;
+        return textMessageID;
     }
-    public int getPacketIDAssignedByServer() {
+    public int getTextMessageIDAssignedByServer() {
         if( !isFromServer() )
             return -1;
 
-        return packetID;
+        return textMessageID;
     }
     public String getMessage() {
         return message;
@@ -39,8 +39,8 @@ public class TextMessage implements Comparable<TextMessage> {
     }
 
     //Setters
-    public void setPacketID(int packetID) {
-        this.packetID = packetID;
+    public void setTextMessageID(int textMessageID) {
+        this.textMessageID = textMessageID;
     }
     public void setSentTimestampSeconds(long sentTimestampSeconds) {
         this.sentTimestampSeconds = sentTimestampSeconds;

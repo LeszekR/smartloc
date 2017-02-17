@@ -22,8 +22,9 @@ public class PersistentData {
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String POSITIONS = "positions";
-    private static final String NEXT_PACKET_ID = "nextPacketID";
+    private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
     private static final String TEXT_MESSAGES = "textMessages";
+    private static final String PASSWORD = "password";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -65,20 +66,30 @@ public class PersistentData {
         sharedPreferences.edit().putString(POSITIONS, json).apply();
     }
 
-    public boolean canTakeNextPacketID() {
-        int ID = sharedPreferences.getInt(NEXT_PACKET_ID, -1);
-        return ID >= 0;
+    public String getPassword() {
+        return sharedPreferences.getString(PASSWORD, null);
     }
 
-    public int takeNextPacketID() {
-        int ID = sharedPreferences.getInt(NEXT_PACKET_ID, -1);
+    public void setPassword(String password) {
+        sharedPreferences.edit().putString(PASSWORD, password).apply();
+    }
 
-        //TODO: uncomment
-        //if(ID == -1)
-            //throw new RuntimeException("Can't take next packet ID because we don't know which one to use yet.");
-
-        sharedPreferences.edit().putInt(NEXT_PACKET_ID, ID + 1);
+    public int takeNextTextMessageID() {
+        int ID = peekAtNextTextMessageID();
+        sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1);
         return ID;
+    }
+
+    public int peekAtNextTextMessageID() {
+        return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, -1);
+    }
+
+    public void setNextTextMessageID(int ID) {
+        sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
+    }
+
+    public boolean accountConfirmed() {
+        return getPassword() != null && peekAtNextTextMessageID() >= 0;
     }
 
     public Set<TextMessage> getTextMessages() {

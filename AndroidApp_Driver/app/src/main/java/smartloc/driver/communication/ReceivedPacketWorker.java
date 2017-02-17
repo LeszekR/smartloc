@@ -14,12 +14,12 @@ class ReceivedPacketWorker {
     //Constants
     private static final String LOG_TAG = "ReceivedPacketWorker";
 
-    static void receivedConfirmedReception(long timestamp, int messageID) {
+    static void receivedConfirmedTextMessageReception(long timestamp, int textMessageID) {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();
 
         for(TextMessage message : messages) {
-            if( message.getPacketIDAssignedByMe() == messageID ) {
+            if( message.getTextMessageIDAssignedByMe() == textMessageID ) {
                 message.setReceivedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
@@ -29,15 +29,15 @@ class ReceivedPacketWorker {
             }
         }
 
-        Log.e(LOG_TAG, "Could not find message of ID " + messageID);
+        Log.e(LOG_TAG, "Could not find text message of ID " + textMessageID);
     }
 
-    static void receivedConfirmedView(long timestamp, int messageID) {
+    static void receivedConfirmedTextMessageView(long timestamp, int textMessageID) {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();
 
         for(TextMessage message : messages) {
-            if( message.getPacketIDAssignedByMe() == messageID ) {
+            if( message.getTextMessageIDAssignedByMe() == textMessageID ) {
                 message.setViewedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
@@ -47,18 +47,18 @@ class ReceivedPacketWorker {
             }
         }
 
-        Log.e(LOG_TAG, "Could not find message of ID " + messageID);
+        Log.e(LOG_TAG, "Could not find text message of ID " + textMessageID);
     }
 
-    static void receivedTextMessage(int messageID, long timestamp, String sender, String text) {
-        if( TextMessageUtility.messageExistsSentFromServer(messageID) )
+    static void receivedTextMessage(int textMessageID, long timestamp, String sender, String text) {
+        if( TextMessageUtility.messageExistsSentFromServer(textMessageID) )
             return; // just don't do anything if we already have it
 
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();
 
         TextMessage newMessage = new TextMessage(text, true);
-        newMessage.setPacketID(messageID);
+        newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(timestamp);
         newMessage.setReceivedTimestampSeconds(System.currentTimeMillis() / 1000);
 
