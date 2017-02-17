@@ -4,7 +4,6 @@ import android.app.Application;
 import android.util.Log;
 
 import smartloc.driver.communication.Sender;
-import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
 

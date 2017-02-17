@@ -8,8 +8,10 @@ import java.util.regex.Pattern;
 import smartloc.driver.Main;
 
 public class CompositePacket {
+    //Data
     private List<Packet> packets;
 
+    //Getters
     public List<Packet> getPackets() {
         return packets;
     }

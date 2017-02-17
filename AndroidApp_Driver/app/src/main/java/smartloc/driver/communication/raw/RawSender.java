@@ -28,12 +28,12 @@ public class RawSender {
         Log.v(LOG_TAG, "Received message from server: " + message);
 
         CompositePacket compositePacket = new CompositePacket(message, true);
-        Main.getInstance().getSender().receivedCompositePacket(compositePacket);
+        Main.getInstance().getSender().received(compositePacket);
     }
 
-    public void trySendCompositePacket(CompositePacket compositePacket) {
+    public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
 
-        http.trySendCompositePacket(compositePacket);
+        http.trySend(compositePacket);
     }
 }

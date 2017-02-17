@@ -31,7 +31,7 @@ class RawSender_Http {
         Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
     }
 
-    void trySendCompositePacket(CompositePacket compositePacket) {
+    void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
         new AsyncHttpRequest(compositePacket).execute();
