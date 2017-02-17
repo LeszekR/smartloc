@@ -20,7 +20,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.util.Locale;
 
-import smartloc.LanguageCodes;
+import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
 import smartloc.driver.PersistentData;

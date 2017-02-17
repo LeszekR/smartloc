@@ -10,7 +10,7 @@ import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Set;
 
-import smartloc.driver.messages.Message;
+import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
 
 public class PersistentData {
@@ -22,8 +22,8 @@ public class PersistentData {
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String POSITIONS = "positions";
-    private static final String NEXT_MESSAGE_ID = "nextMessageID";
-    private static final String MESSAGES = "messages";
+    private static final String NEXT_PACKET_ID = "nextPacketID";
+    private static final String TEXT_MESSAGES = "textMessages";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -65,29 +65,39 @@ public class PersistentData {
         sharedPreferences.edit().putString(POSITIONS, json).apply();
     }
 
-    public int takeNextMessageID() {
-        int ID = sharedPreferences.getInt(NEXT_MESSAGE_ID, 0);
-        sharedPreferences.edit().putInt(NEXT_MESSAGE_ID, ID + 1);
+    public boolean canTakeNextPacketID() {
+        int ID = sharedPreferences.getInt(NEXT_PACKET_ID, -1);
+        return ID >= 0;
+    }
+
+    public int takeNextPacketID() {
+        int ID = sharedPreferences.getInt(NEXT_PACKET_ID, -1);
+
+        //TODO: uncomment
+        //if(ID == -1)
+            //throw new RuntimeException("Can't take next packet ID because we don't know which one to use yet.");
+
+        sharedPreferences.edit().putInt(NEXT_PACKET_ID, ID + 1);
         return ID;
     }
 
-    public Set<Message> getMessages() {
+    public Set<TextMessage> getTextMessages() {
         Gson gson = new Gson();
-        String json = sharedPreferences.getString(MESSAGES, "");
+        String json = sharedPreferences.getString(TEXT_MESSAGES, "");
 
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type myLocationSetType = new TypeToken<Set<Message>>() { }.getType();
+            Type myLocationSetType = new TypeToken<Set<TextMessage>>() { }.getType();
             return gson.fromJson(json, myLocationSetType);
         }
     }
 
-    public void setMessages(Set<Message> messages) {
+    public void setTextMessages(Set<TextMessage> messages) {
         Gson gson = new Gson();
-        Type myLocationSetType = new TypeToken<Set<Message>>() {}.getType();
+        Type myLocationSetType = new TypeToken<Set<TextMessage>>() {}.getType();
         String json = gson.toJson(messages, myLocationSetType);
 
-        sharedPreferences.edit().putString(MESSAGES, json).apply();
+        sharedPreferences.edit().putString(TEXT_MESSAGES, json).apply();
     }
 }

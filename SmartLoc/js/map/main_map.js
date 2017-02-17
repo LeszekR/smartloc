@@ -30,49 +30,55 @@ function pokazMapeSamochodow() {
 		
 		
 		menedzerZnacznikowAut.utworzGrupe("samochody", znacznikiGrup.samochody);
-	}
-	else {
-		menedzerZnacznikowAut.usunWszystkie();
-	}
-	
-	for (var i in dane_sam){
-		var samochod = dane_sam[i];
 		
-		var pozycja = samochodLatLng(samochod);
-		if (pozycja == null){
-			continue;
+		for (var i in dane_sam){
+			var samochod = dane_sam[i];
+			addOrderOntoMap(samochod);
 		}
-		
-		var id = samochod.nr_zlec_naszego;
-		
-		var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
-		
-		if (samochod.nowa_wiadom == "1"){
-			opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
-		}
-		else {
-			opcjeZnacznika = opcjeZnacznika.domyslny;
-		}
-		
-		var ikonaGlowna = opcjeZnacznika.domyslny;
-		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
-		
-		var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, dane_sam[i].wiersz);
-		
-		dane_sam[i].wiersz.znacznik = znacznik;
-		
-		znacznik.ustawDane({
-			samochod: samochod,
-		});
-		
-		menedzerZnacznikowAut.dodaj(znacznik);
-		menedzerZnacznikowAut.dodajDoGrupy(znacznik, "samochody", "samochod");
 	}
 	
 	
 	if (pierwszePokazanie){
 		menedzerZnacznikowAut.wycentrujWszystko();
 	}
+}
+
+//------------------------------------------------------------------------------
+function addOrderOntoMap(samochod){
+	var pozycja = samochodLatLng(samochod);
+	if (pozycja == null){
+		return;
+	}
+	
+	var id = samochod.sam_nr_rej;
+	
+	var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
+	
+	if (samochod.nowa_wiadom == "1"){
+		opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
+	}
+	else {
+		opcjeZnacznika = opcjeZnacznika.domyslny;
+	}
+	
+	var ikonaGlowna = opcjeZnacznika.domyslny;
+	var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
+	
+	var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, samochod.wiersz);
+	
+	samochod.znacznik = znacznik;
+	
+	znacznik.ustawDane({
+		samochod: samochod,
+	});
+	
+	menedzerZnacznikowAut.dodaj(znacznik);
+	menedzerZnacznikowAut.dodajDoGrupy(znacznik, "samochody", "samochod");
+}
+
+//------------------------------------------------------------------------------
+function deleteOrderFromMap(samochod){
+	menedzerZnacznikowAut.usun(samochod.sam_nr_rej);
 }
 
 //------------------------------------------------------------------------------
@@ -88,11 +94,11 @@ function odswiezMapeSamPoFiltrowaniu(background){
 		background = true;
 	}
 		
-	menedzerZnacznikowAut.odznaczWszystko();
 	if (!background){
+		menedzerZnacznikowAut.odznaczWszystko();
 		menedzerZnacznikowAut.wycentrujWszystko();
+		menedzerZnacznikowAut.odswiezGrupy();
 	}
-	menedzerZnacznikowAut.odswiezGrupy();
 }
 
 //------------------------------------------------------------------------------

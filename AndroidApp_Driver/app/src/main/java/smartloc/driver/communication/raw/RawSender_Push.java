@@ -1,4 +1,4 @@
-package smartloc.driver.talk;
+package smartloc.driver.communication.raw;
 
 import android.util.Log;
 
@@ -8,11 +8,10 @@ import com.google.firebase.messaging.RemoteMessage;
 import java.util.Map;
 
 import smartloc.driver.Main;
-import smartloc.server.ServerValues;
 
-public class PushTalker extends FirebaseMessagingService {
+public class RawSender_Push extends FirebaseMessagingService {
     //Constants
-    private static final String LOG_TAG = "PushTalker";
+    private static final String LOG_TAG = "RawSender_Push";
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
@@ -22,13 +21,13 @@ public class PushTalker extends FirebaseMessagingService {
             Map<String, String> messageData = remoteMessage.getData();
             Log.d(LOG_TAG, "Push message data payload: " + messageData);
 
-            if (messageData.containsKey(ServerValues.MESSAGE_KEY_TO_HANDLE)) {
-                String messageString = messageData.get(ServerValues.MESSAGE_KEY_TO_HANDLE);
+            if (messageData.containsKey(RawSender.PARAM_KEY_TO_HANDLE)) {
+                String messageString = messageData.get(RawSender.PARAM_KEY_TO_HANDLE);
                 Log.v(LOG_TAG, "Received push message: " + messageString);
-                Main.getInstance().getTalker().handleMessageFromServer(messageString);
+                Main.getInstance().getSender().getRawSender().handleRawDataFromServer(messageString);
             }
             else
-                Log.d(LOG_TAG, "Push message doesn't contain key " + ServerValues.MESSAGE_KEY_TO_HANDLE);
+                Log.d(LOG_TAG, "Push message doesn't contain key " + RawSender.PARAM_KEY_TO_HANDLE);
         }
         else
             Log.d(LOG_TAG, "Push message is empty.");

@@ -1,4 +1,4 @@
-package smartloc.driver.talk;
+package smartloc.driver.communication.raw;
 
 import android.net.Uri;
 import android.util.Log;
@@ -15,26 +15,23 @@ import java.util.HashMap;
 import java.util.Map;
 
 import smartloc.driver.Main;
-import smartloc.server.ServerValues;
 
-import static smartloc.server.ServerValues.SERVER_IP;
-
-class HttpTalker {
+class RawSender_Http {
     //Constants
-    private static final String LOG_TAG = "HttpTalker";
-    private static final String SERVER_URL = "http://" + SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
+    private static final String LOG_TAG = "RawSender_Http";
+    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
 
-    void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {
+    void handleAsyncHttpRequestResponse(String response, String URL, Map<String, String> sentParams) {
         Log.v(LOG_TAG, "Http request response: " + response);
 
-        Main.getInstance().getTalker().handleMessageFromServer(response);
+        Main.getInstance().getSender().getRawSender().handleRawDataFromServer(response);
     }
 
-    void sendHttpMessage(String message) {
-        Log.v(LOG_TAG, "Sending http message asynchronously: " + message);
+    void sendHttpRequest(String request) {
+        Log.v(LOG_TAG, "Sending http request asynchronously: " + request);
 
-        Map<String, String> params = new HashMap<String, String>();
-        params.put(ServerValues.MESSAGE_KEY_TO_HANDLE, message);
+        Map<String, String> params = new HashMap<>();
+        params.put(RawSender.PARAM_KEY_TO_HANDLE, request);
 
         new AsyncHttpRequest(SERVER_URL, params).execute();
     }

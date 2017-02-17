@@ -90,20 +90,13 @@ function tworzFiltrSamochodow() {
 }
 
 //==============================================================================
-function refreshFiltering(filters, background) {
+function refreshFiltering(background) {
 	if (background == undefined){
 		background = true;
 	}
 	
-	if (filters == undefined){
-		filters = filtryAktualne;
-	}
-	if (!Array.isArray(filters)){
-		filters = [filters];
-	}
-	
-	for (var f in filters){
-		var filter = filters[f];
+	for (var f in filtryAktualne){
+		var filter = filtryAktualne[f];
 		
 		for (var i in dane_sam){
 			filtrujWiersz(filter, i);
@@ -114,15 +107,15 @@ function refreshFiltering(filters, background) {
     for (var i in dane_sam) {
 
         wiersz = dane_sam[i]["wiersz"];
+        var znacznik = dane_sam[i].znacznik
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");
-            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], true)
-
+            zmienWidocznoscZnacznikaSamochodu(znacznik, true);
         }
         else {
-            dane_sam[i]["wiersz"].classList.add("ukryj");
-            zmienWidocznoscZnacznikaSamochodu(wiersz["znacznik"], false)
+            wiersz.classList.add("ukryj");
+            zmienWidocznoscZnacznikaSamochodu(znacznik, false);
         }
     }
 

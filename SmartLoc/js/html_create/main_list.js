@@ -1,11 +1,15 @@
-//var mainListRefreshTimer = null;
 
 //------------------------------------------------------------------------------
 function initMainList() {
+	listaBody = newNode("tbody", ["id", "samoch_lista_body"],["class", "lista_body"]);
+
+	var lista = document.getElementById("samoch_lista");
+	lista.innerHTML = "";
+	lista.appendChild(listaBody);
+	
     makeMainList(false);
-    
-// ==> POPRAWIĆ I ODKOMENTOWAĆ:  obecnie przywraca mapę gdy próbuje się napisać wiadomość
-// mainListRefreshTimer = setInterval(refreshMainList, refreshInterval);
+    stopTimer();
+    timer = setInterval(refreshMainList, refreshInterval);
 }
 
 //------------------------------------------------------------------------------
@@ -38,6 +42,21 @@ function makeMainList(refresh) {
 				}
 			}
 		}
+		else {
+			var wiersz = dane_sam[i]["wiersz"];
+			if (wiersz == undefined){
+				wiersz = newNode("tr", ["id", "wiersz_" + i]);
+				$(wiersz).data("dane_samochodu", newData);
+				dane_sam[i]["wiersz"] = wiersz;
+				dane_sam[i]["wybierz"] = false;
+				
+				$("#samoch_lista_body").append(wiersz);
+			}
+			
+			if (refresh){
+				addOrderOntoMap(newData);
+			}
+		}
 	}
 	
 	// Usuwanie
@@ -54,31 +73,24 @@ function makeMainList(refresh) {
 	
 		if (newData == undefined){
 			$(oldData.wiersz).remove();
+			deleteOrderFromMap(oldData);
 		}		
 	}
     
     refreshTrucksList();
 	
-	// Sortowanie
-    refreshSorting();
-	
-	// Filtrowanie
-    refreshFiltering();
+	if (refresh){
+		// Sortowanie
+		refreshSorting();
+		
+		// Filtrowanie
+		refreshFiltering();
+	}
 }
 
 //------------------------------------------------------------------------------
 function refreshTrucksList() {
-	var listaBody = $("#samoch_lista_body");
-	if ($("#samoch_lista_body").length == 0){
-		listaBody = newNode("tbody", ["id", "samoch_lista_body"],["class", "lista_body"]);
-
-		var lista = document.getElementById("samoch_lista");
-		lista.innerHTML = "";
-		lista.appendChild(listaBody);
-	}
-	else {
-		litaBody = listaBody.get(0);
-	}
+	var listaBody = $("#samoch_lista_body").get(0);
     // czas bieżący w minutach
     //==> POPRAWIĆ po testach
     //    var teraz = (new Date()).getTime();
@@ -117,14 +129,6 @@ function refreshTruckData(i, teraz) {
     dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
 	var wiersz = dane_sam[i]["wiersz"];
-	if (wiersz == undefined){
-		wiersz = newNode("tr", ["id", "wiersz_" + i]);
-		$(wiersz).data("dane_samochodu", dane);
-		dane_sam[i]["wiersz"] = wiersz;
-		dane_sam[i]["wybierz"] = false;
-		
-		$("#samoch_lista_body").append(wiersz);
-	}
 
     htmlWierszSamochod(wiersz, dane, czasOdpyt, czasDojazdu);
 }

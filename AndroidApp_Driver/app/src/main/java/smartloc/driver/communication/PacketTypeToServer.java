@@ -1,6 +1,6 @@
-package smartloc.driver.protocols;
+package smartloc.driver.communication;
 
-public enum MessageTypeToServer {
+enum PacketTypeToServer {
     UNKNOWN('?'),
     TEXT_MESSAGE('w'),
     TEXT_AND_IMAGE_MESSAGE('z'),
@@ -14,11 +14,11 @@ public enum MessageTypeToServer {
     private char symbol;
 
     //Getters
-    public char getSymbol() {
+    char getSymbol() {
         return symbol;
     }
 
-    MessageTypeToServer(char symbol) {
+    PacketTypeToServer(char symbol) {
         this.symbol = symbol;
     }
 }
