@@ -4,6 +4,7 @@ import android.content.Context;
 import android.location.Location;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.telephony.TelephonyManager;
 import android.util.Log;
 import android.util.Pair;
 
@@ -36,6 +37,22 @@ public class Sender {
         ConnectivityManager connMan = (ConnectivityManager)Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
+    }
+
+    public boolean canSendSmsNow() {
+        TelephonyManager manager = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
+
+        // can't send sms ever
+        if ( manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE )
+            return false;
+
+        int simState = manager.getSimState();
+
+        // sim not ready
+        if( simState != TelephonyManager.SIM_STATE_READY )
+            return false;
+
+        return true;
     }
 
     public void sendPosition(double longitude, double latitude) {

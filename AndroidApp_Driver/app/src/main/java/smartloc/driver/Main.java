@@ -28,7 +28,7 @@ public class Main extends Application {
 
     //Constants
     private static final String LOG_TAG = "Main";
-    private static final int UPDATE_DELTA_MS = 100;
+    public static final int UPDATE_DELTA_MS = 100;
 
     //Getters
     public static Main getInstance() {
