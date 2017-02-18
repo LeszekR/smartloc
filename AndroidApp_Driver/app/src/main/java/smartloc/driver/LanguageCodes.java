@@ -1,4 +1,4 @@
-package smartloc;
+package smartloc.driver;
 
 public class LanguageCodes {
     public static final String POLISH = "pl";

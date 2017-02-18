@@ -12,7 +12,6 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
-import smartloc.server.ServerValues;
 
 public class LocationSender extends BroadcastReceiver {
     private static final String LOG_TAG = "MyLocationSender";
@@ -44,9 +43,9 @@ public class LocationSender extends BroadcastReceiver {
         Set<Position> positions = getPositions();
         positions.add(new Position(location));
 
-        if (ServerValues.isNetworkConnected(context)) {
+        if (Main.getInstance().getSender().isNetworkConnected()) {
             Log.d(LOG_TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
-            Main.getInstance().getProtocols().sendPositions(positions);
+            Main.getInstance().getSender().sendPositions(positions);
             positions.clear();
         } else {
             Log.d(LOG_TAG, "sendLocation: Server is unreachable.");

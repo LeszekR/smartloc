@@ -1,12 +1,12 @@
 
 //------------------------------------------------------------------------------
 function initMainList() {
-	listaBody = newNode("tbody", ["id", "samoch_lista_body"],["class", "lista_body"]);
+    listaBody = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
 
-	var lista = document.getElementById("samoch_lista");
-	lista.innerHTML = "";
-	lista.appendChild(listaBody);
-	
+    var lista = document.getElementById("samoch_lista");
+    lista.innerHTML = "";
+    lista.appendChild(listaBody);
+
     makeMainList(false);
     stopTimer();
     timer = setInterval(refreshMainList, refreshInterval);
@@ -19,10 +19,10 @@ function refreshMainList() {
 
 //------------------------------------------------------------------------------
 function makeMainList(refresh) {
-	var old_dane_sam = dane_sam;
+    var old_dane_sam = dane_sam;
 
     dajSamochody(refresh);
-    
+
     // Uzupełnianie pól, dodawanie HTMLa
     for(var i in dane_sam){
 		var newData = dane_sam[i];
@@ -47,6 +47,7 @@ function makeMainList(refresh) {
 			if (wiersz == undefined){
 				wiersz = newNode("tr", ["id", "wiersz_" + i]);
 				$(wiersz).data("dane_samochodu", newData);
+                $(wiersz).data("newRow", true);
 				dane_sam[i]["wiersz"] = wiersz;
 				dane_sam[i]["wybierz"] = false;
 				
@@ -78,19 +79,19 @@ function makeMainList(refresh) {
 	}
     
     refreshTrucksList();
-	
-	if (refresh){
-		// Sortowanie
-		refreshSorting();
-		
-		// Filtrowanie
-		refreshFiltering();
-	}
+
+    if (refresh) {
+        // Sortowanie
+        refreshSorting();
+
+        // Filtrowanie
+        refreshFiltering();
+    }
 }
 
 //------------------------------------------------------------------------------
 function refreshTrucksList() {
-	var listaBody = $("#samoch_lista_body").get(0);
+    var listaBody = $("#samoch_lista_body").get(0);
     // czas bieżący w minutach
     //==> POPRAWIĆ po testach
     //    var teraz = (new Date()).getTime();
@@ -98,9 +99,9 @@ function refreshTrucksList() {
     //==<
     teraz = Math.round(teraz / 1000 / 60);
 
-    for (i = 0; i < dane_sam.length; i++){
-		refreshTruckData(i, teraz);
-	}
+    for (i = 0; i < dane_sam.length; i++) {
+        refreshTruckData(i, teraz);
+    }
 
     addActions("listaSamochodow"); // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
 
@@ -126,49 +127,47 @@ function refreshTruckData(i, teraz) {
     czasDojazdu = dajCzasTxt(czasDojazdu, 'm');
 
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
-    dane_sam[i]["czas_dojazdu"] = czasDojazdu;
+//    dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 
-	var wiersz = dane_sam[i]["wiersz"];
-
-    htmlWierszSamochod(wiersz, dane, czasOdpyt, czasDojazdu);
+    htmlWierszSamochod(dane, czasOdpyt);
 }
 
 //------------------------------------------------------------------------------
-function wstawTekst(wrsz, id, tekst) {
-	if ($("."+id, $(wrsz)).length == 0){
-		var pole = "";
-		pole += "<td class=\"" + id + "\">";
-		pole += "</td>\n";
-		
-		$(wrsz).append(pole);
-	}
-	$("."+id, $(wrsz)).html(tekst);
+function wstawTekst(wrsz, newRow, id, tekst) {
+    if (newRow) {
+        var pole = "";
+        pole += "<td class=\"" + id + "\">";
+        pole += "</td>\n";
+
+        $(wrsz).append(pole);
+    }
+    $("." + id, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawPoleKolor(wrsz, id, tekst) {
-	if ($(".td_"+id, $(wrsz)).length == 0){
-		var pole = "";
-		pole += "<td  class=\"td_" + id + "\">";
-		pole += "<div class=\"div_" + id + "\">";
-		pole += "</div></td>\n";
-		
-		$(wrsz).append(pole);
-	}
-	$(".div_"+id, $(wrsz)).html(tekst);
+function wstawPoleKolor(wrsz, newRow, id, tekst) {
+    if (newRow) {
+        var pole = "";
+        pole += "<td  class=\"td_" + id + "\">";
+        pole += "<div class=\"div_" + id + "\">";
+        pole += "</div></td>\n";
+
+        $(wrsz).append(pole);
+    }
+    $(".div_" + id, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawChkb(wrsz, id) {
-	if ($(".td_"+id, $(wrsz)).length == 0){
-		var chk = "";
-		chk += "<td  class=\"td_" + id + "\">";
-		chk += "<div class=\"div_" + id + "\">";
-		chk += "<input class=\"" + id + "\" type=\"checkbox\"></input>";
-		chk += "</div></td>\n";
-		
-		$(wrsz).append(chk);
-	}
+function wstawChkb(wrsz, newRow, id) {
+    if (newRow) {
+        var chk = "";
+        chk += "<td  class=\"td_" + id + "\">";
+        chk += "<div class=\"div_" + id + "\">";
+        chk += "<input class=\"" + id + "\" type=\"checkbox\"></input>";
+        chk += "</div></td>\n";
+
+        $(wrsz).append(chk);
+    }
 }
 
 //------------------------------------------------------------------------------

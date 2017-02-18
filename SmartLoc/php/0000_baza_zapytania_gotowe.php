@@ -86,8 +86,8 @@ function selPendingMsgs($phone, $time = null) {
     // - time in seconds
     // - which cron should wait for reception confirmation after push
     // - before it sends sms if the confirmation is still not in db
-    
-    
+
+
     $wait = '';
     $noSms = '';
     $prepStatName = 'selPendingMsgs';
@@ -177,4 +177,41 @@ function delSmsOld() {
     // czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone
     // tylko nie dotarło potwierdzenie, albo nie zostały doręczone i już takie pozostaną
     // obsłużyć też przypadek wielu firm korzystających z wielu baz SmartLoc
+}
+
+//------------------------------------------------------------------------------
+function selTruckOrders($samochod_id) {
+    $sql = 'SELECT nr_zlec_naszego
+            FROM public.sl_zlecenie
+            WHERE samochod_id = $1';
+    return BazaPg::sqlZapytanie('ordersOfTruck', $sql, array($samochod_id), false);
+}
+
+//------------------------------------------------------------------------------
+function selLastPosition($samochod_id) {
+    $sql = 'SELECT ost_poz_x AS lng, ost_poz_y AS lat, ost_poz_c
+            FROM public.sl_samochod_zlecenie
+            WHERE sam_nr_rej = 
+                    (SELECT sam_nr_rej 
+                    FROM public.sl_samochod
+                    WHERE samochod_id = $1);';
+    return BazaPg::sqlZapytanie('lastPosition', $sql, array($samochod_id));
+}
+
+//------------------------------------------------------------------------------
+function selNextStop($ord) {
+    $sql = 'SELECT x AS lng, y AS lat, przew_start, kolejn
+            FROM public.sl_adres
+            WHERE	
+                zrealizowane = FALSE	
+                AND nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn
+            LIMIT 1;';
+    return BazaPg::sqlZapytanie('nextStop', $sql, array($ord));
+}
+
+//------------------------------------------------------------------------------
+function updRouteDuration($time, $ord) {
+    sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 
+              'dojazd=$1', 'nr_zlec_naszego=$2', array($time, $ord));
 }

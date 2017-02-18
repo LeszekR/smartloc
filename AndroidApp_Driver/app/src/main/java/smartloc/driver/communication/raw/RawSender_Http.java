@@ -1,4 +1,4 @@
-package smartloc.driver.talk;
+package smartloc.driver.communication.raw;
 
 import android.net.Uri;
 import android.util.Log;
@@ -13,35 +13,33 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.CompletionService;
 
 import smartloc.driver.Main;
-import smartloc.server.ServerValues;
+import smartloc.driver.communication.CompositePacket;
 
-import static smartloc.server.ServerValues.SERVER_IP;
-
-class HttpTalker {
+class RawSender_Http {
     //Constants
-    private static final String LOG_TAG = "HttpTalker";
-    private static final String SERVER_URL = "http://" + SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
+    private static final String LOG_TAG = "RawSender_Http";
+    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
 
-    void handleAsyncHttpRequestResponse(String response, Map<String, String> sentParams) {
+    void handleAsyncHttpRequestResponse(String response, CompositePacket sentCompositePacket) {
         Log.v(LOG_TAG, "Http request response: " + response);
 
-        Main.getInstance().getTalker().handleMessageFromServer(response);
+        //TODO: add status code handling
+
+        Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
     }
 
-    void sendHttpMessage(String message) {
-        Log.v(LOG_TAG, "Sending http message asynchronously: " + message);
+    void trySend(CompositePacket compositePacket) {
+        Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
-        Map<String, String> params = new HashMap<String, String>();
-        params.put(ServerValues.MESSAGE_KEY_TO_HANDLE, message);
-
-        new AsyncHttpRequest(SERVER_URL, params).execute();
+        new AsyncHttpRequest(compositePacket).execute();
     }
 
-    String rawHttpRequest(String URL, Map<String, String> params) {
+    String rawHttpRequest(Map<String, String> params) {
         try {
-            URL url = new URL(URL);
+            URL url = new URL(SERVER_URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
             conn.setReadTimeout(10000);

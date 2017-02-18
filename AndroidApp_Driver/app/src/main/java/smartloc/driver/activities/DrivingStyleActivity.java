@@ -10,7 +10,7 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
 import smartloc.driver.R;
-import smartloc.driver.messages.Message;
+import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.LocationSender;
 
 public class DrivingStyleActivity extends AppCompatActivity {
@@ -36,8 +36,8 @@ public class DrivingStyleActivity extends AppCompatActivity {
     public void buttonRemoveAllMessagesOnClick(View view) {
         PersistentData data = Main.getInstance().getPersistentData();
 
-        Set<Message> messages = data.getMessages();
+        Set<TextMessage> messages = data.getTextMessages();
         messages.clear();
-        data.setMessages(messages);
+        data.setTextMessages(messages);
     }
 }

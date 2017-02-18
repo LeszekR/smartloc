@@ -2,7 +2,7 @@ var currentOrderId;
 
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
-    var currentOrderId = dajNrZlecenia(e);
+    currentOrderId = dajNrZlecenia(e);
     showRoute();
     refreshRouteView(currentOrderId, false);
 }

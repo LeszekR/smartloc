@@ -5,6 +5,16 @@
 // ewentualne NAGŁOWKI do zapytania http trzeba podać jako dodatkowe argumenty 
 // tej funkcji w postaci "naglowek=tresc" i oddzielić kolejnymi przecinkami
 //
+
+//------------------------------------------------------------------------------
+function ajaxGetFlex(refresh, funkcja, url, async, argumenty) {
+    var dataSource = ajaxGet;
+    if (refresh) 
+        dataSource = ajaxGetNewOnly;
+    dataSource(funkcja, url, async, argumenty);
+}
+
+//------------------------------------------------------------------------------
 function ajaxGet(funkcja, url, async, argumenty) {
 	if (typeof(argumenty) == 'undefined' || argumenty === null){
 		argumenty = '';
@@ -106,9 +116,7 @@ function ustawSlownik(json) {
 
 //------------------------------------------------------------------------------
 function dajSamochody(refresh) {
-    var dataSource = ajaxGet;
-    if (refresh) dataSource = ajaxGetNewOnly;
-    dataSource(ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
+    ajaxGetFlex(refresh, ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
@@ -117,9 +125,7 @@ function ustawSamochody(json) {
 
 //------------------------------------------------------------------------------
 function getOrders(refresh) {
-    var dataSource = ajaxGet;
-    if (refresh) dataSource = ajaxGetNewOnly;
-    dataSource(readOrders, '/php/0003_daj_zlecenia.php', false);
+    ajaxGetFlex(refresh, readOrders, '/php/0003_daj_zlecenia.php', false);
 }
 function readOrders(json) {
     json = sprawdzBlad(json);
@@ -128,9 +134,7 @@ function readOrders(json) {
 
 //------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia, refresh) {
-    var dataSource = ajaxGet;
-    if (refresh) dataSource = ajaxGetNewOnly;
-    dataSource(ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetFlex(refresh, ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
@@ -139,9 +143,7 @@ function ustawWiadomosci(json) {
 
 //------------------------------------------------------------------------------
 function dajPozycjeAll(nrZlecenia, refresh) {
-    var dataSource = ajaxGet;
-    if (refresh) dataSource = ajaxGetNewOnly;
-    dataSource(ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetFlex(refresh, ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawPozycjeAll(json) {
     json = sprawdzBlad(json);
@@ -150,9 +152,7 @@ function ustawPozycjeAll(json) {
 
 //------------------------------------------------------------------------------
 function dajAdresy(nrZlecenia, refresh) {
-    var dataSource = ajaxGet;
-    if (refresh) dataSource = ajaxGetNewOnly;
-    dataSource(ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetFlex(refresh, ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {
     json = sprawdzBlad(json);

@@ -1,8 +1,8 @@
-package smartloc.driver.messages;
+package smartloc.driver.textMessages;
 
-public class Message implements Comparable<Message> {
+public class TextMessage implements Comparable<TextMessage> {
     //Data
-    private int ID = -1;
+    private int textMessageID = -1;
     private String message;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
@@ -10,17 +10,17 @@ public class Message implements Comparable<Message> {
     private boolean fromServer;
 
     //Getters
-    public int getIDAssignedByMe() {
+    public int getTextMessageIDAssignedByMe() {
         if( isFromServer() )
             return -1;
 
-        return ID;
+        return textMessageID;
     }
-    public int getIDAssignedByServer() {
+    public int getTextMessageIDAssignedByServer() {
         if( !isFromServer() )
             return -1;
 
-        return ID;
+        return textMessageID;
     }
     public String getMessage() {
         return message;
@@ -39,8 +39,8 @@ public class Message implements Comparable<Message> {
     }
 
     //Setters
-    public void setID(int ID) {
-        this.ID = ID;
+    public void setTextMessageID(int textMessageID) {
+        this.textMessageID = textMessageID;
     }
     public void setSentTimestampSeconds(long sentTimestampSeconds) {
         this.sentTimestampSeconds = sentTimestampSeconds;
@@ -52,13 +52,13 @@ public class Message implements Comparable<Message> {
         this.viewedTimestampSeconds = viewedTimestampSeconds;
     }
 
-    public Message(String message, boolean fromServer) {
+    public TextMessage(String message, boolean fromServer) {
         this.message = message;
         this.fromServer = fromServer;
     }
 
     @Override
-    public int compareTo(Message other) {
+    public int compareTo(TextMessage other) {
         return new Long(getTimeForComparison()).compareTo(other.getTimeForComparison());
     }
 

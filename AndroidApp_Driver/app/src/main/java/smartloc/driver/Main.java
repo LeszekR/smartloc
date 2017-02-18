@@ -3,8 +3,7 @@ package smartloc.driver;
 import android.app.Application;
 import android.util.Log;
 
-import smartloc.driver.protocols.Protocols;
-import smartloc.driver.talk.Talker;
+import smartloc.driver.communication.Sender;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
 
@@ -15,8 +14,7 @@ public class Main extends Application {
     //Data
     private VolatileData volatileData = new VolatileData();
     private PersistentData persistentData;
-    private Talker talker = new Talker();
-    private Protocols protocols = new Protocols();
+    private Sender sender = new Sender();
     private LocationTracker locationTracker;
 
     //Constants
@@ -35,12 +33,8 @@ public class Main extends Application {
         return persistentData;
     }
 
-    public Talker getTalker() {
-        return talker;
-    }
-
-    public Protocols getProtocols() {
-        return protocols;
+    public Sender getSender() {
+        return sender;
     }
 
     public LocationTracker getLocationTracker() {

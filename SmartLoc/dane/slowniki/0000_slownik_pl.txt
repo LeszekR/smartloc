@@ -34,7 +34,7 @@ wszystkie::wszystkie
 zaden::żaden
 sprawdz_pozycje::pozycja
 wyslij_wiadom::wiadomość
-przydziel_zlecenia::zlecenia
+zlecenia::zlecenia
 odswiez_dane::odśwież
 zlecenia_otwarte::zlecenia otwarte
 zlecenia_zamkniete::zlecenia zamknięte
@@ -116,7 +116,6 @@ brak_tekstu_wiadomosci::Wiadomość jest pusta nie ma czego wysłać.
 brak_firebase::Brak firebase id dla telefonu:
 nie_wyslano::Wiadomość nie została wysłana do kierowcy.
 brak_telefonu::Brak takiego nr telefonu w bazie danych:
-zlecenia::zlecenia
 nr_zlec._klienta::nr zlec. klienta
 zalad_termin::załad. termin
 zalad_kod::załad. kod
@@ -128,9 +127,9 @@ cena::cena
 przewoźnik::przewoźnik
 s::s
 spd.::spd.
-mozliwe_auta::możliwe auta
-samochody_wszystkie::samochody wszystkie
-samochody_wybrane::samochody wybrane
+szukaj::szukaj
+wybrane::wybrane
+odswiez_zlecenia::odśwież
 wybierz_zlec_zamkn::Wybierz zlecenia zamknięte
 samochód::samochód
 naczepa::naczepa

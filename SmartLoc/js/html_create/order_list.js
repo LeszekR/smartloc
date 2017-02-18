@@ -1,10 +1,10 @@
 //------------------------------------------------------------------------------
 function initOrderList() {
     makeOrderList(false);
-    
+
     // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
     // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
-//    mainListRefreshTimer = setInterval(refreshOrderList, refreshInterval);
+//    orderListRefreshTimer = setInterval(refreshOrderList, refreshInterval);
 }
 
 //------------------------------------------------------------------------------
@@ -16,7 +16,7 @@ function refreshOrderList() {
 function makeOrderList(refresh) {
     getOrders(refresh);
 
-    var listBody = newNode("tbody", ["id", "zlec_lista_body"],["class", "lista_body"]);
+    var listBody = newNode("tbody", ["id", "zlec_lista_body"], ["class", "lista_body"]);
 
     for (i = 0; i < dane_zlec.length; i++)
         listBody.appendChild(makeOrderListRow(i));
@@ -32,44 +32,44 @@ function makeOrderList(refresh) {
 function makeOrderListRow(i) {
 
 //    var grupa_id = dajCookie('grupa_id');
-    var wrsz = dane_zlec[i];
+    var dane = dane_zlec[i];
 
     var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);
     $(nowyWiersz).data("dane_zlecenia", dane_zlec[i]);
+    $(nowyWiersz).data("newRow", true);
     dane_zlec[i]["wiersz"] = nowyWiersz;
     dane_zlec[i]["wybierz"] = false;
 
-    nowyWiersz.innerHTML = htmlOrderListRow(wrsz);
-
+    htmlOrderListRow(dane);
+    
     return nowyWiersz;
 }
 
 //------------------------------------------------------------------------------
-function htmlOrderListRow(wrsz) {
+function htmlOrderListRow(dane) {
 
-    var rw = ""
-//    rw = rw + wstawTekst("kierowca", wrsz["kierowca"]);
-//    rw = rw + wstawTekst("sam_nr_rej", wrsz["sam_nr_rej"] + " " + wrsz["nacz_nr_rej"]);
+    var wiersz = dane["wiersz"];
+    var newRow = $(wiersz).data("newRow");
 
-    rw = rw + wstawTekst("zlec_klient", wrsz["klient"]);
-    rw = rw + wstawTekst("zlec_nr_klienta", wrsz["kli_zlec_nr"]);
+    wstawTekst(wiersz, newRow, "zlec_klient", dane["klient"]);
+    wstawTekst(wiersz, newRow, "zlec_nr_klienta", dane["kli_zlec_nr"]);
 
-    rw = rw + wstawTekst("zlec_term_zalad", wrsz["zal_kli_start_data"] + ' ' + wrsz["zal_kli_start_godz"]);
-    rw = rw + wstawTekst("zlec_zalad_kod", wrsz["zal_kod_poczt"]);
-    rw = rw + wstawTekst("zlec_miasto_zalad", wrsz["zal_miasto"] + ' (' + wrsz["zal_liczba_miejsc"] + ')');
-    
-    rw = rw + wstawTekst("zlec_termin_rozlad", wrsz["rozl_kli_start_data"] + ' ' + wrsz["rozl_kli_start_godz"]);
-    rw = rw + wstawTekst("zlec_rozlad_kod", wrsz["rozl_kod_poczt"]);
-    rw = rw + wstawTekst("zlec_miasto_rozlad", wrsz["rozl_miasto"] + ' (' + wrsz["rozl_liczba_miejsc"] + ')');
-    
-    rw = rw + wstawTekst("zlec_cena", wrsz["kli_wal"] + ' ' + wrsz["kli_wal"]);
-    rw = rw + wstawTekst("zlec_przewoz", wrsz["przewoznik"]);
-    
-//    rw = rw + wstawTekst("nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
-    rw = rw + wstawTekst("zlec_status", wrsz["status"]);
-    rw = rw + wstawTekst("zlec_spd", wrsz["sped_kli"] + ' ' + wrsz["sped_auto"]);
+    wstawTekst(wiersz, newRow, "zlec_term_zalad", dane["zal_kli_start_data"] + ' ' + dane["zal_kli_start_godz"]);
+    wstawTekst(wiersz, newRow, "zlec_zalad_kod", dane["zal_kod_poczt"]);
+    wstawTekst(wiersz, newRow, "zlec_miasto_zalad", dane["zal_miasto"] + ' (' + dane["zal_liczba_miejsc"] + ')');
 
-    return rw;
+    wstawTekst(wiersz, newRow, "zlec_termin_rozlad", dane["rozl_kli_start_data"] + ' ' + dane["rozl_kli_start_godz"]);
+    wstawTekst(wiersz, newRow, "zlec_rozlad_kod", dane["rozl_kod_poczt"]);
+    wstawTekst(wiersz, newRow, "zlec_miasto_rozlad", dane["rozl_miasto"] + ' (' + dane["rozl_liczba_miejsc"] + ')');
+
+    wstawTekst(wiersz, newRow, "zlec_cena", dane["kli_wal"] + ' ' + dane["kli_wal"]);
+    wstawTekst(wiersz, newRow, "zlec_przewoz", dane["przewoznik"]);
+
+//    wstawTekst(wiesrz, newRow, "nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
+    wstawTekst(wiersz, newRow, "zlec_status", dane["status"]);
+    wstawTekst(wiersz, newRow, "zlec_spd", dane["sped_kli"] + ' ' + dane["sped_auto"]);
+
+    $(wiersz).data("newRow", false);
 }
 
 

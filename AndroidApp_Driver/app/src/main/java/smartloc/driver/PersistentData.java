@@ -10,7 +10,7 @@ import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Set;
 
-import smartloc.driver.messages.Message;
+import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
 
 public class PersistentData {
@@ -22,8 +22,10 @@ public class PersistentData {
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String POSITIONS = "positions";
-    private static final String NEXT_MESSAGE_ID = "nextMessageID";
-    private static final String MESSAGES = "messages";
+    private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
+    private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
+    private static final String TEXT_MESSAGES = "textMessages";
+    private static final String PASSWORD = "password";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -65,29 +67,63 @@ public class PersistentData {
         sharedPreferences.edit().putString(POSITIONS, json).apply();
     }
 
-    public int takeNextMessageID() {
-        int ID = sharedPreferences.getInt(NEXT_MESSAGE_ID, 0);
-        sharedPreferences.edit().putInt(NEXT_MESSAGE_ID, ID + 1);
+    public String getPassword() {
+        return sharedPreferences.getString(PASSWORD, null);
+    }
+
+    public void setPassword(String password) {
+        sharedPreferences.edit().putString(PASSWORD, password).apply();
+    }
+
+    public int takeNextTextMessageID() {
+        int ID = peekAtNextTextMessageID();
+
+        // increment only if this was a valid ID (not -1)
+        if( ID >= 0 )
+            sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1);
+
         return ID;
     }
 
-    public Set<Message> getMessages() {
+    public int peekAtNextTextMessageID() {
+        return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, -1);
+    }
+
+    public void setNextTextMessageID(int ID) {
+        sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
+    }
+
+    public int takeNextInternalPacketID() {
+        int ID = peekAtNextInternalPacketID();
+        sharedPreferences.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1);
+        return ID;
+    }
+
+    public int peekAtNextInternalPacketID() {
+        return sharedPreferences.getInt(NEXT_INTERNAL_PACKET_ID, 0);
+    }
+
+    public boolean accountConfirmed() {
+        return getPassword() != null && peekAtNextTextMessageID() >= 0;
+    }
+
+    public Set<TextMessage> getTextMessages() {
         Gson gson = new Gson();
-        String json = sharedPreferences.getString(MESSAGES, "");
+        String json = sharedPreferences.getString(TEXT_MESSAGES, "");
 
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type myLocationSetType = new TypeToken<Set<Message>>() { }.getType();
+            Type myLocationSetType = new TypeToken<Set<TextMessage>>() { }.getType();
             return gson.fromJson(json, myLocationSetType);
         }
     }
 
-    public void setMessages(Set<Message> messages) {
+    public void setTextMessages(Set<TextMessage> messages) {
         Gson gson = new Gson();
-        Type myLocationSetType = new TypeToken<Set<Message>>() {}.getType();
+        Type myLocationSetType = new TypeToken<Set<TextMessage>>() {}.getType();
         String json = gson.toJson(messages, myLocationSetType);
 
-        sharedPreferences.edit().putString(MESSAGES, json).apply();
+        sharedPreferences.edit().putString(TEXT_MESSAGES, json).apply();
     }
 }

@@ -1,31 +1,23 @@
 var timer = null;
 
-
 //------------------------------------------------------------------------------
 function stopTimer() {
-    if (timer != null){
+    if (timer != null)
         clearInterval(timer);
-	}
-}
-
-//------------------------------------------------------------------------------
-function isShowing(element) {
-    return !$('#' + element).hasClass('ukryj');
 }
 
 //==============================================================================
 function pokazSamochody() {
     stopTimer();
 
-    // show trucks list
     samoch_html.forEach(pokazElement);
-    pokazElement('samoch_mapa');
+    pokazElement("samoch_mapa");
     pokazMapeSamochodow();
 
-    // hide route view
     wiad_html.forEach(ukryjElement);
-    ukryjElement('trasa_mapa');
     zdjecie_html.forEach(ukryjElement);
+
+    zlec_html.forEach(ukryjElement);
 
     timer = setInterval(refreshMainList, refreshInterval);
 }
@@ -33,34 +25,31 @@ function pokazSamochody() {
 //------------------------------------------------------------------------------
 function showRoute() {
     stopTimer();
-    
+
     wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
-    ukryjElement('samoch_mapa');
+    ukryjElement("samoch_mapa");
 
     clearBigPic();
     wiad_html.forEach(pokazElement);
-    pokazElement('trasa_mapa');
 
-    samoch_html.forEach(ukryjElement);
-    ukryjElement('samoch_mapa');
-    
     timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
 }
 
 //------------------------------------------------------------------------------
 function showOrders() {
     stopTimer();
-    
-    refreshOrderList();
+
+    initOrderList();
     samoch_html.forEach(ukryjElement);
     zlec_html.forEach(pokazElement);
+    pokazElement("samoch_mapa");
 }
 
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
     stopTimer();
-    
+
     wiadZrodlowa = powiazanaWiadomosc;
     zdj = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
@@ -76,11 +65,11 @@ function pokazZdjecie(powiazanaWiadomosc) {
 //------------------------------------------------------------------------------
 function schowajZdjecie() {
     stopTimer();
-    
+
     clearBigPic();
     zdjecie_html.forEach(ukryjElement);
     pokazElement("trasa_mapa");
-    
+
     timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
 }
 
@@ -137,8 +126,8 @@ function ukryjKolory() {
 
 //==============================================================================
 function pokazWiadomosc() {
-	stopTimer();
-	
+    stopTimer();
+
     ustawAdresyWiadomosc()
     wyslij_wiad.forEach(pokazElement);
     ukryjElement("samoch_mapa")
