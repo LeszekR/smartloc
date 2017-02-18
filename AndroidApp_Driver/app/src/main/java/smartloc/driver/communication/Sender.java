@@ -4,6 +4,7 @@ import android.content.Context;
 import android.location.Location;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.util.Log;
 import android.util.Pair;
 
 import java.util.ArrayList;
@@ -101,18 +102,23 @@ public class Sender {
     private void received(Packet packet) {
         List<String> vars = packet.getVars();
 
-        switch (packet.getPacketTypeFromServer()) {
-            case CONFIRMED_TEXT_MESSAGE_RECEPTION:
-                ReceivedPacketWorker.receivedConfirmedTextMessageReception(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
-                break;
+        try {
+            switch (packet.getPacketTypeFromServer()) {
+                case CONFIRMED_TEXT_MESSAGE_RECEPTION:
+                    ReceivedPacketWorker.receivedConfirmedTextMessageReception(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
+                    break;
 
-            case CONFIRMED_TEXT_MESSAGE_VIEW:
-                ReceivedPacketWorker.receivedConfirmedTextMessageView(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
-                break;
+                case CONFIRMED_TEXT_MESSAGE_VIEW:
+                    ReceivedPacketWorker.receivedConfirmedTextMessageView(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
+                    break;
 
-            case TEXT_MESSAGE:
-                ReceivedPacketWorker.receivedTextMessage(Integer.valueOf(vars.get(0)), Long.valueOf(vars.get(1)), vars.get(2), vars.get(3));
-                break;
+                case TEXT_MESSAGE:
+                    ReceivedPacketWorker.receivedTextMessage(Integer.valueOf(vars.get(0)), Long.valueOf(vars.get(1)), vars.get(2), vars.get(3));
+                    break;
+            }
+        }
+        catch( Exception e ) {
+            Log.e(LOG_TAG, "Could not parse received packet: " + e);
         }
     }
 

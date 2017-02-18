@@ -21,15 +21,17 @@ import smartloc.driver.communication.CompositePacket;
 class RawSender_Http {
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
-    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0013_zapisz_wiad_telef.php";
+    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0031_odb_tel_http.php";
 
     void handleAsyncHttpRequestResponse(String response, CompositePacket sentCompositePacket) {
         Log.v(LOG_TAG, "Http request response: " + response);
 
         //TODO: add status code handling
 
-        if( response != null )
+        if( response != null ) {
+            response = response.trim(); // for some reason it ends with a newline
             Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
+        }
     }
 
     void trySend(CompositePacket compositePacket) {
