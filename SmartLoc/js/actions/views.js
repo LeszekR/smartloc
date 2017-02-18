@@ -1,15 +1,45 @@
 var timer = null;
 
+// mainList
+// route
+// orders
+// picture
+// newMessage
+var activeView = "mainList";
+
 //------------------------------------------------------------------------------
 function stopTimer() {
     if (timer != null)
         clearInterval(timer);
 }
 
+//------------------------------------------------------------------------------
+function setActiveView(viewName) {
+    stopTimer();
+    
+    switch(viewName){
+		case "mainList":
+			timer = setInterval(refreshMainList, refreshInterval);
+		break;
+		
+		case "route":
+			timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
+		break;
+		
+		case "orders":
+		case "picture":
+		case "newMessage":
+		break;
+		
+		default:
+			console.log("Invalid view name: " + viewName);
+			return;
+	}
+	activeView = viewName;
+}
+
 //==============================================================================
 function pokazSamochody() {
-    stopTimer();
-
     samoch_html.forEach(pokazElement);
     pokazElement("samoch_mapa");
     pokazMapeSamochodow();
@@ -19,37 +49,34 @@ function pokazSamochody() {
 
     zlec_html.forEach(ukryjElement);
 
-    timer = setInterval(refreshMainList, refreshInterval);
+    setActiveView("mainList");
 }
 
 //------------------------------------------------------------------------------
 function showRoute() {
-    stopTimer();
-
     wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
 
     clearBigPic();
     wiad_html.forEach(pokazElement);
+    
 
-    timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
+    setActiveView("route");
 }
 
 //------------------------------------------------------------------------------
 function showOrders() {
-    stopTimer();
-
     initOrderList();
     samoch_html.forEach(ukryjElement);
     zlec_html.forEach(pokazElement);
     pokazElement("samoch_mapa");
+    
+    setActiveView("orders");
 }
 
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
-    stopTimer();
-
     wiadZrodlowa = powiazanaWiadomosc;
     zdj = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
@@ -60,17 +87,17 @@ function pokazZdjecie(powiazanaWiadomosc) {
 
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
+    
+    setActiveView("picture");
 }
 
 //------------------------------------------------------------------------------
 function schowajZdjecie() {
-    stopTimer();
-
     clearBigPic();
     zdjecie_html.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 
-    timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
+    setActiveView("route");
 }
 
 //==============================================================================
@@ -126,17 +153,19 @@ function ukryjKolory() {
 
 //==============================================================================
 function pokazWiadomosc() {
-    stopTimer();
-
     ustawAdresyWiadomosc()
     wyslij_wiad.forEach(pokazElement);
-    ukryjElement("samoch_mapa")
+    ukryjElement("samoch_mapa");
+    
+    setActiveView("newMessage");
 }
 
 //------------------------------------------------------------------------------
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     wyslij_wiad.forEach(ukryjElement);
+    
+    setActiveView("mainList");
 }
 
 //==============================================================================
