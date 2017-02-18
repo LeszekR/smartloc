@@ -58,7 +58,6 @@ public class Sender {
     public void sendPosition(double longitude, double latitude) {
         Packet packet = new Packet(PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                String.valueOf(Main.getInstance().getPersistentData().takeNextTextMessageID()),
                 String.valueOf(currentTimestamp()),
                 String.valueOf(longitude),
                 String.valueOf(latitude));
