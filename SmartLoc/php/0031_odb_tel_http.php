@@ -14,7 +14,7 @@ if (isset($_POST['w']) && !empty($_POST['w'])) {
 //    session_start();
 //    $phone = sanitizeText($_SESSION['phone']);
     /* ==> prowizorka */ $phone = '692704802';
-    if (isset($_POST['tel']){
+    if (isset($_POST['tel'])){
 		$phone = $_POST['tel'];
 	}
 //    /* ==> prowizorka */ $phone = '607572007';
