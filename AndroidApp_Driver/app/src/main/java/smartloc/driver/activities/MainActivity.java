@@ -3,28 +3,20 @@ package smartloc.driver.activities;
 import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.content.Intent;
-import android.content.res.Configuration;
-import android.content.res.Resources;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
-import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
-
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.GoogleApiAvailability;
-import com.google.firebase.messaging.FirebaseMessaging;
-
-import java.util.Locale;
 
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
 import smartloc.driver.PersistentData;
 import smartloc.driver.R;
+import smartloc.driver.Util;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
 
@@ -41,36 +33,13 @@ public class MainActivity
 
         Main.getInstance().checkLateInit(this);
 
-        final Button trackingButton = (Button) findViewById(R.id.button_tracking);
-        if (Main.getInstance().getPersistentData().trackingEnabled())
-            trackingButton.setText(R.string.button_tracking_disable);
-        else
-            trackingButton.setText(R.string.button_tracking_enable);
+        updateTrackingButtonText();
 
         Log.v(LOG_TAG, "MainActivity created.");
     }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        if (data.isFirstRun()) {
-            // todo: create dialog
-
-            data.setFirstRun(false);
-        }
-    }
-
     public void setLocale(String lang) {
-        Locale newLocale = new Locale(lang);
-        Resources res = getResources();
-        DisplayMetrics dm = res.getDisplayMetrics();
-        Configuration conf = res.getConfiguration();
-        conf.locale = newLocale;
-        res.updateConfiguration(conf, dm);
-        Intent refresh = getIntent();
+        Util.setLocale(lang);
         recreate();
     }
 
@@ -103,17 +72,17 @@ public class MainActivity
     }
 
     public void buttonTrackingOnClick(View view) {
-        final Button button = (Button) findViewById(R.id.button_tracking);
         PersistentData data = Main.getInstance().getPersistentData();
+
         if (data.trackingEnabled()) {
             stopTracking();
             data.setTrackingEnabled(false);
-            button.setText(R.string.button_tracking_enable);
         } else {
             startTracking();
             data.setTrackingEnabled(true);
-            button.setText(R.string.button_tracking_disable);
         }
+
+        updateTrackingButtonText();
     }
 
     private void stopTracking() {
@@ -149,5 +118,14 @@ public class MainActivity
         stopTracking();
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
+    }
+
+    private void updateTrackingButtonText() {
+        final Button trackingButton = (Button) findViewById(R.id.button_tracking);
+
+        if (Main.getInstance().getPersistentData().trackingEnabled())
+            trackingButton.setText(R.string.button_tracking_disable);
+        else
+            trackingButton.setText(R.string.button_tracking_enable);
     }
 }

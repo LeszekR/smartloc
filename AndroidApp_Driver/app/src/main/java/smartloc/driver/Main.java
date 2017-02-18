@@ -102,6 +102,13 @@ public class Main extends Application {
         Intent intent = new Intent(firstActivity, MonitorService.class);
         startService(intent);
 
+        // show first-run dialog
+        PersistentData data = Main.getInstance().getPersistentData();
+        if (data.isFirstRun()) {
+            //TODO: create dialog
+            data.setFirstRun(false);
+        }
+
         lateInitDone = true;
     }
 
