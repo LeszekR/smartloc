@@ -10,6 +10,7 @@ import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Set;
 
+import smartloc.driver.communication.Packet;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
 
@@ -26,6 +27,7 @@ public class PersistentData {
     private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
     private static final String TEXT_MESSAGES = "textMessages";
     private static final String PASSWORD = "password";
+    private static final String PACKETS_TO_SEND = "packetsToSend";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -54,15 +56,15 @@ public class PersistentData {
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type myLocationSetType = new TypeToken<Set<Position>>() { }.getType();
-            return gson.fromJson(json, myLocationSetType);
+            Type setType = new TypeToken<Set<Position>>() { }.getType();
+            return gson.fromJson(json, setType);
         }
     }
 
     public void setPositions(Set<Position> positions) {
         Gson gson = new Gson();
-        Type myLocationSetType = new TypeToken<Set<Position>>() {}.getType();
-        String json = gson.toJson(positions, myLocationSetType);
+        Type setType = new TypeToken<Set<Position>>() {}.getType();
+        String json = gson.toJson(positions, setType);
 
         sharedPreferences.edit().putString(POSITIONS, json).apply();
     }
@@ -114,16 +116,36 @@ public class PersistentData {
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type myLocationSetType = new TypeToken<Set<TextMessage>>() { }.getType();
-            return gson.fromJson(json, myLocationSetType);
+            Type setType = new TypeToken<Set<TextMessage>>() { }.getType();
+            return gson.fromJson(json, setType);
         }
     }
 
     public void setTextMessages(Set<TextMessage> messages) {
         Gson gson = new Gson();
-        Type myLocationSetType = new TypeToken<Set<TextMessage>>() {}.getType();
-        String json = gson.toJson(messages, myLocationSetType);
+        Type setType = new TypeToken<Set<TextMessage>>() {}.getType();
+        String json = gson.toJson(messages, setType);
 
         sharedPreferences.edit().putString(TEXT_MESSAGES, json).apply();
+    }
+
+    public Set<Packet> getPacketsToSend() {
+        Gson gson = new Gson();
+        String json = sharedPreferences.getString(PACKETS_TO_SEND, "");
+
+        if (json.isEmpty())
+            return new HashSet<>();
+        else {
+            Type setType = new TypeToken<Set<Packet>>() { }.getType();
+            return gson.fromJson(json, setType);
+        }
+    }
+
+    public void setPacketsToSend(Set<Packet> packets) {
+        Gson gson = new Gson();
+        Type setType = new TypeToken<Set<Packet>>() {}.getType();
+        String json = gson.toJson(packets, setType);
+
+        sharedPreferences.edit().putString(PACKETS_TO_SEND, json).apply();
     }
 }

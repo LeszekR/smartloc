@@ -1,10 +1,15 @@
 package smartloc.driver.communication;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Set;
 
 import smartloc.driver.Main;
 
 class SenderScheduler {
+    void update() {
+        //TODO: try send from time to time
+    }
+
     void schedule(CompositePacket compositePacket, boolean tryToSendImmediately) {
         // we need to split them anyway, because we may want to send all other scheduled
         // packets in one composite packet
@@ -17,14 +22,17 @@ class SenderScheduler {
     }
 
     void schedule(Packet packet, boolean tryToSendImmediately) {
-        //TODO: add to scheduled
-        Main.getInstance().getSender().getRawSender().trySend(new CompositePacket(packet)); //TODO: remove
+        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        packetsToSend.add(packet);
 
         if( tryToSendImmediately )
             trySendAllScheduledPackets();
     }
 
     private void trySendAllScheduledPackets() {
-        //TODO: send all scheduled
+        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        CompositePacket compositePacket = new CompositePacket(new ArrayList<>(packetsToSend));
+
+        Main.getInstance().getSender().getRawSender().trySend(compositePacket);
     }
 }

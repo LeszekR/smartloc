@@ -27,6 +27,10 @@ public class Sender {
         return rawSender;
     }
 
+    public void update() {
+        scheduler.update();
+    }
+
     public boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager)Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
