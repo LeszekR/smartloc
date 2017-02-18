@@ -29,7 +29,7 @@ function makeMainList(refresh) {
 		var oldData = null;
 		
 		for(var j in old_dane_sam){
-			if (old_dane_sam[j]['nr_zlec_naszego'] == newData['nr_zlec_naszego']){
+			if (old_dane_sam[j]['sam_nr_rej'] == newData['sam_nr_rej']){
 				oldData = old_dane_sam[j];
 				break;
 			}			
@@ -66,7 +66,7 @@ function makeMainList(refresh) {
 		var newData = null;
 		
 		for(var j in dane_sam){
-			if (dane_sam[j]['nr_zlec_naszego'] == oldData['nr_zlec_naszego']){
+			if (dane_sam[j]['sam_nr_rej'] == oldData['sam_nr_rej']){
 				newData = dane_sam[j];
 				break;
 			}			
