@@ -19,6 +19,9 @@ function utworzMape(kontener){
 //------------------------------------------------------------------------------
 function obiektPozycji(idPozycji){
 	var pozycja = dajPozycje(idPozycji);
+	if (pozycja == null){
+		return null;
+	}
 	return obiektLatLng(pozycja);
 }
 
