@@ -12,87 +12,144 @@
         android:orientation="vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_margin="20dp">
+        android:background="@android:color/black">
 
         <LinearLayout
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="60dp"
-            android:layout_weight="0.04">
+            android:layout_height="match_parent"
+            android:layout_marginTop="30dp"
+            android:layout_marginBottom="30dp">
+
+            <LinearLayout
+                android:orientation="horizontal"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_weight="0.04">
+
+                <Button
+                    android:text="@string/button_pl"
+                    android:background="@drawable/button"
+                    android:layout_marginRight="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:id="@+id/button_pl"
+                    android:layout_weight="1"
+                    android:onClick="buttonPLOnClick" />
+
+                <Button
+                    android:text="@string/button_en"
+                    android:background="@drawable/button"
+                    android:layout_marginLeft="6dp"
+                    android:layout_marginRight="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:id="@+id/button_en"
+                    android:layout_weight="1"
+                    android:onClick="buttonEnOnClick" />
+
+                <Button
+                    android:text="@string/button_fr"
+                    android:background="@drawable/button"
+                    android:layout_marginLeft="6dp"
+                    android:layout_marginRight="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:id="@+id/button_fr"
+                    android:layout_weight="1"
+                    android:onClick="buttonFrOnClick" />
+
+                <Button
+                    android:text="@string/button_de"
+                    android:background="@drawable/button"
+                    android:layout_marginLeft="6dp"
+                    android:layout_marginBottom="6dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:id="@+id/button_de"
+                    android:layout_weight="1"
+                    android:onClick="buttonDeOnClick" />
+            </LinearLayout>
 
             <Button
-                android:text="@string/button_pl"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:id="@+id/button_pl"
+                android:text="@string/button_current_order"
+                android:background="@drawable/button_tracking"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:paddingLeft="120dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/button_current_order"
                 android:layout_weight="1"
-                android:onClick="buttonPLOnClick" />
+                android:onClick="buttonCurrentOrderOnClick"
+                android:textStyle="normal"
+                android:textSize="16sp"
+                android:textAlignment="viewStart" />
 
             <Button
-                android:text="@string/button_en"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:id="@+id/button_en"
+                android:text="@string/button_all_orders"
+                android:background="@drawable/button_tracking"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:paddingLeft="120dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/button_all_orders"
                 android:layout_weight="1"
-                android:onClick="buttonEnOnClick" />
+                android:onClick="buttonAllOrdersOnClick"
+                android:textStyle="normal"
+                android:textSize="16sp"
+                android:textAlignment="viewStart" />
 
             <Button
-                android:text="@string/button_fr"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:id="@+id/button_fr"
+                android:text="@string/button_driving_style"
+                android:background="@drawable/button_tracking"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:paddingLeft="120dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/button_driving_style"
                 android:layout_weight="1"
-                android:onClick="buttonFrOnClick" />
+                android:onClick="buttonDrivingStyleOnClick"
+                android:textStyle="normal"
+                android:textSize="16sp"
+                android:textAlignment="viewStart" />
 
             <Button
-                android:text="@string/button_de"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:id="@+id/button_de"
+                android:text="@string/button_tracking_enable"
+                android:background="@drawable/button_tracking"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:paddingLeft="120dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/button_tracking"
                 android:layout_weight="1"
-                android:onClick="buttonDeOnClick" />
+                android:onClick="buttonTrackingOnClick"
+                android:textStyle="normal"
+                android:textSize="16sp"
+                android:textAlignment="viewStart" />
+
+            <Button
+                android:text="@string/button_exit"
+                android:background="@drawable/button_exit"
+                android:layout_marginTop="6dp"
+                android:paddingLeft="120dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/button_exit"
+                android:layout_weight="1"
+                android:onClick="buttonExitOnClick"
+                android:textSize="16sp"
+                android:textStyle="normal"
+                android:textColor="#900"
+                android:textAlignment="viewStart" />
+
         </LinearLayout>
-
-        <Button
-            android:text="@string/button_current_order"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/button_current_order"
-            android:layout_weight="1"
-            android:onClick="buttonCurrentOrderOnClick" />
-
-        <Button
-            android:text="@string/button_all_orders"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/button_all_orders"
-            android:layout_weight="1"
-            android:onClick="buttonAllOrdersOnClick" />
-
-        <Button
-            android:text="@string/button_driving_style"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/button_driving_style"
-            android:layout_weight="1"
-            android:onClick="buttonDrivingStyleOnClick" />
-
-        <Button
-            android:text="@string/button_tracking_enable"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/button_tracking"
-            android:layout_weight="1"
-            android:onClick="buttonTrackingOnClick" />
-
-        <Button
-            android:text="@string/button_exit"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/button_exit"
-            android:layout_weight="1"
-            android:onClick="buttonExitOnClick" />
-
     </LinearLayout>
 
 </android.support.design.widget.CoordinatorLayout>

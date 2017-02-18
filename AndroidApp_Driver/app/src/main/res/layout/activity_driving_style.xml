@@ -20,6 +20,7 @@
 
         <Button
             android:text="Send current position"
+            android:background="@drawable/button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/button2"
@@ -27,6 +28,7 @@
 
         <Button
             android:text="Send fake route"
+            android:background="@drawable/button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/button3"
@@ -34,6 +36,7 @@
 
         <Button
             android:text="Remove all messages"
+            android:background="@drawable/button"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/button4"

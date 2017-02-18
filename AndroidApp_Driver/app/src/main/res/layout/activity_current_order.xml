@@ -32,6 +32,7 @@
 
             <Button
                 android:text="@string/button_messages"
+                android:background="@drawable/button"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:id="@+id/button_messages"
