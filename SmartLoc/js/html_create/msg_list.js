@@ -39,10 +39,8 @@ function tworzListeWiadomosci(nr_zlecenia, refresh) {
     dajWiadomosci(nr_zlecenia, refresh);
 
     // stop if there is nothing new to show
-    if (refresh) {
-        if (positionsCount == dane_poz.length && messagesCount == dane_wiad.length) {
-            return; // No new data
-        }
+    if (refresh && positionsCount == dane_poz.length && messagesCount == dane_wiad.length) {
+		return; // No new data
     }
     
     // zapamiętanie nr zlecenia dla geofencingu
@@ -181,11 +179,15 @@ function tworzListeWiadomosci(nr_zlecenia, refresh) {
 }
 
 //------------------------------------------------------------------------------
-function dajTekstDatyPozycji(id_pozycji) {
-    if (id_pozycji == "")
+function dajTekstDatyPozycji(locationId) {
+    if (locationId == ""){
         return "";
-    else
-        return dajTekstDaty(dajPozycje(id_pozycji).t);
+	}
+	var location = dajPozycje(locationId);
+    if (location == null){
+        return "";
+	}
+	return dajTekstDaty(location.t);
 }
 
 //------------------------------------------------------------------------------
