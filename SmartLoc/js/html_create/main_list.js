@@ -54,7 +54,7 @@ function makeMainList(refresh) {
 			}
 			
 			if (refresh){
-				addOrderOntoMap(newData);
+				addCarOntoMap(newData);
 			}
 		}
 	}
@@ -73,7 +73,7 @@ function makeMainList(refresh) {
 	
 		if (newData == undefined){
 			$(oldData.wiersz).remove();
-			deleteOrderFromMap(oldData);
+			deleteCarFromMap(oldData);
 		}		
 	}
     

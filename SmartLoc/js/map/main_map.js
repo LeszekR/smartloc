@@ -33,7 +33,7 @@ function pokazMapeSamochodow() {
 		
 		for (var i in dane_sam){
 			var samochod = dane_sam[i];
-			addOrderOntoMap(samochod);
+			addCarOntoMap(samochod);
 		}
 	}
 	
@@ -44,7 +44,7 @@ function pokazMapeSamochodow() {
 }
 
 //------------------------------------------------------------------------------
-function addOrderOntoMap(samochod){
+function addCarOntoMap(samochod){
 	var pozycja = samochodLatLng(samochod);
 	if (pozycja == null){
 		return;
@@ -77,7 +77,7 @@ function addOrderOntoMap(samochod){
 }
 
 //------------------------------------------------------------------------------
-function deleteOrderFromMap(samochod){
+function deleteCarFromMap(samochod){
 	menedzerZnacznikowAut.usun(samochod.sam_nr_rej);
 }
 
