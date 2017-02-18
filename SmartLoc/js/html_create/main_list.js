@@ -41,6 +41,10 @@ function makeMainList(refresh) {
 					dane_sam[i][key] = oldData[key];
 				}
 			}
+			
+			if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y){
+				refreshCarOnMap(newData);
+			}
 		}
 		else {
 			var wiersz = dane_sam[i]["wiersz"];

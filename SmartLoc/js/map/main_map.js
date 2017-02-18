@@ -77,6 +77,12 @@ function addCarOntoMap(samochod){
 }
 
 //------------------------------------------------------------------------------
+function refreshCarOnMap(samochod){
+	deleteCarFromMap(samochod);
+	addCarOntoMap(samochod);
+}
+
+//------------------------------------------------------------------------------
 function deleteCarFromMap(samochod){
 	menedzerZnacznikowAut.usun(samochod.sam_nr_rej);
 }
