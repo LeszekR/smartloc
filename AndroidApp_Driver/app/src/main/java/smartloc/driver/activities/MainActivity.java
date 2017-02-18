@@ -39,15 +39,7 @@ public class MainActivity
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        Permissions.checkPermissions(this);
-
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        if (googleApiAvailability.isGooglePlayServicesAvailable(this) != ConnectionResult.SUCCESS)
-            googleApiAvailability.makeGooglePlayServicesAvailable(this);
-
-        FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
-        Intent intent = new Intent(this, MonitorService.class);
-        startService(intent);
+        Main.getInstance().checkLateInit(this);
 
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
         if (Main.getInstance().getPersistentData().trackingEnabled())

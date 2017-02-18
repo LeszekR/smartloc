@@ -1,18 +1,26 @@
 package smartloc.driver;
 
+import android.app.Activity;
 import android.app.Application;
+import android.content.Intent;
 import android.os.Handler;
 import android.util.Log;
+
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GoogleApiAvailability;
+import com.google.firebase.messaging.FirebaseMessaging;
 
 import smartloc.driver.communication.Sender;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
+import smartloc.driver.tracking.MonitorService;
 
 public class Main extends Application {
     //Instance
     private static Main instance;
 
     //Data
+    private boolean lateInitDone;
     private VolatileData volatileData = new VolatileData();
     private PersistentData persistentData;
     private Sender sender = new Sender();
@@ -47,8 +55,14 @@ public class Main extends Application {
     public void onCreate() {
         super.onCreate();
 
-        // assign instance
         instance = this;
+        init();
+
+        Log.i(LOG_TAG, "Application instance created.");
+    }
+
+    private void init() {
+        Log.v(LOG_TAG, "Initializing.");
 
         // instantiate late-created components
         persistentData = new PersistentData();
@@ -67,8 +81,28 @@ public class Main extends Application {
                 }
             }
         }, UPDATE_DELTA_MS);
+    }
 
-        Log.i(LOG_TAG, "Application instance created.");
+    public void checkLateInit(Activity firstActivity) {
+        if( lateInitDone )
+            return;
+
+        Log.v(LOG_TAG, "Late init.");
+
+        // check permissions
+        Permissions.checkPermissions(firstActivity);
+
+        // ensure google api available
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (googleApiAvailability.isGooglePlayServicesAvailable(firstActivity) != ConnectionResult.SUCCESS)
+            googleApiAvailability.makeGooglePlayServicesAvailable(firstActivity);
+
+        // init firebase
+        FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+        Intent intent = new Intent(firstActivity, MonitorService.class);
+        startService(intent);
+
+        lateInitDone = true;
     }
 
     private void update() {
