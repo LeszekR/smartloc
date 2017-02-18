@@ -34,8 +34,7 @@ function pokazMapeTrasy(zlecenie) {
 	narysujTrase(zlecenie);
 	
 	if (zlecenie != poprzednieZlecenie){
-		//menedzerZnacznikowTrasy.wycentrujWszystko();
-		centerOrderMap();
+		centerRouteMap();
 	}
 	poprzednieZlecenie = zlecenie;
 	
@@ -45,7 +44,7 @@ function pokazMapeTrasy(zlecenie) {
 }
 
 //------------------------------------------------------------------------------
-function centerOrderMap(){
+function centerRouteMap(){
 	var bounds = new google.maps.LatLngBounds();
 	
 	for(w in dane_wiad){
