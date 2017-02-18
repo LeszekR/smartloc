@@ -163,7 +163,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
     
     // update estimated route to the next route stop duration 
     if ($newPosition) {
-        require '0041_upd_arriv_time.php';
+        require '0040_route_duration.php';
         newRouteDuration($samochod_id);
     }
 }
