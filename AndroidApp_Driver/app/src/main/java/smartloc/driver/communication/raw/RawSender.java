@@ -31,9 +31,20 @@ public class RawSender {
         Main.getInstance().getSender().received(compositePacket);
     }
 
-    public void trySend(CompositePacket compositePacket) {
+    public void trySend(CompositePacket compositePacket, RawSendMethod method) {
         Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
 
-        http.trySend(compositePacket);
+        switch(method) {
+            case NETWORK:
+                http.trySend(compositePacket);
+                break;
+
+            case SMS:
+                //TODO
+                break;
+
+            default:
+                throw new RuntimeException("Unhandled RawSendMethod: " + method);
+        }
     }
 }

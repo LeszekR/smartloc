@@ -44,7 +44,7 @@ public class LocationSender extends BroadcastReceiver {
         positions.add(new Position(location));
 
         if (Main.getInstance().getSender().isNetworkConnected()) {
-            Log.d(LOG_TAG, "sendLocation: lat:" + location.getLatitude() + " lon: " + location.getLongitude());
+            Log.d(LOG_TAG, "sendLocation: lat: " + location.getLatitude() + " lon: " + location.getLongitude());
             Main.getInstance().getSender().sendPositions(positions);
             positions.clear();
         } else {
