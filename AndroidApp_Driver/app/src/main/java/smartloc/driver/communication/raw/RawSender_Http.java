@@ -28,7 +28,8 @@ class RawSender_Http {
 
         //TODO: add status code handling
 
-        Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
+        if( response != null )
+            Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
     }
 
     void trySend(CompositePacket compositePacket) {

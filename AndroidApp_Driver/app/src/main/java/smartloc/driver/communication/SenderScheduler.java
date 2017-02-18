@@ -31,8 +31,10 @@ class SenderScheduler {
 
     private void trySendAllScheduledPackets() {
         Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
-        CompositePacket compositePacket = new CompositePacket(new ArrayList<>(packetsToSend));
 
-        Main.getInstance().getSender().getRawSender().trySend(compositePacket);
+        if( !packetsToSend.isEmpty() ) {
+            CompositePacket compositePacket = new CompositePacket(new ArrayList<>(packetsToSend));
+            Main.getInstance().getSender().getRawSender().trySend(compositePacket);
+        }
     }
 }

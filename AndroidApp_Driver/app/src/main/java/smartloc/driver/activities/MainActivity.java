@@ -1,7 +1,10 @@
 package smartloc.driver.activities;
 
 import android.app.AlarmManager;
+import android.app.Notification;
+import android.app.NotificationManager;
 import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
@@ -86,6 +89,10 @@ public class MainActivity
     }
 
     private void stopTracking() {
+        PersistentData data = Main.getInstance().getPersistentData();
+        if( !data.trackingEnabled() )
+            return;
+
         Log.i(LOG_TAG, "Stopping tracking.");
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
@@ -93,12 +100,27 @@ public class MainActivity
         alarmManager.cancel(alarmIntent);
         Intent intentService = new Intent(this, MonitorService.class);
         stopService(intentService);
+
+        // remove status bar icon
+        ((NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE)).cancel(1);
     }
 
     private void startTracking() {
+        PersistentData data = Main.getInstance().getPersistentData();
+        if( data.trackingEnabled() )
+            return;
+
         Log.i(LOG_TAG, "Starting tracking.");
         Intent intentService = new Intent(this, MonitorService.class);
         startService(intentService);
+
+        // add status bar icon
+        Notification notification = new Notification(android.R.drawable.stat_notify_sync_noanim,
+                Util.translate(R.string.app_name),
+                System.currentTimeMillis());
+        notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
+        NotificationManager notifier = (NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE);
+        notifier.notify(1, notification);
     }
 
     public void buttonExitOnClick(View view) {
