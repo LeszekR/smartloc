@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw;
+package smartloc.driver.communication.raw.internet;
 
 import android.util.Log;
 
@@ -8,10 +8,11 @@ import com.google.firebase.messaging.RemoteMessage;
 import java.util.Map;
 
 import smartloc.driver.Main;
+import smartloc.driver.communication.raw.RawSender;
 
-public class RawSender_Push extends FirebaseMessagingService {
+public class RawReceiver_Push extends FirebaseMessagingService {
     //Constants
-    private static final String LOG_TAG = "RawSender_Push";
+    private static final String LOG_TAG = "RawReceiver_Push";
 
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="smartloc.driver">
+          package="smartloc.driver">
 
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
+    <uses-permission android:name="android.permission.READ_SMS"/>
 
     <application
         android:name=".Main"
@@ -19,35 +19,43 @@
             android:label="@string/app_name"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+                <action android:name="android.intent.action.MAIN"/>
 
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <activity android:name=".activities.CurrentOrderActivity" />
-        <activity android:name=".activities.AllOrdersActivity" />
-        <activity android:name=".activities.DrivingStyleActivity" />
+        <activity android:name=".activities.CurrentOrderActivity"/>
+        <activity android:name=".activities.AllOrdersActivity"/>
+        <activity android:name=".activities.DrivingStyleActivity"/>
 
-        <service android:name=".communication.raw.RawSender_Push">
+        <service android:name=".communication.raw.internet.RawReceiver_Push">
             <intent-filter>
-                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+                <action android:name="com.google.firebase.MESSAGING_EVENT"/>
             </intent-filter>
         </service>
         <service android:name=".tracking.InstanceIDService">
             <intent-filter>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT"/>
             </intent-filter>
         </service>
 
         <receiver android:name=".tracking.LocationSender">
             <intent-filter>
-                <action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM" />
+                <action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM"/>
             </intent-filter>
         </receiver>
 
-        <service android:name=".tracking.MonitorService" />
+        <receiver
+            android:name=".communication.raw.sms.RawReceiver_Sms"
+            android:enabled="true">
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED"/>
+            </intent-filter>
+        </receiver>
 
-        <activity android:name=".activities.TextMessagesActivity"></activity>
+        <service android:name=".tracking.MonitorService"/>
+
+        <activity android:name=".activities.TextMessagesActivity"/>
     </application>
 
 </manifest>

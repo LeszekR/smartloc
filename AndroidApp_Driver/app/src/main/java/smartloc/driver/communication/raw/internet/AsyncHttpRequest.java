@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw;
+package smartloc.driver.communication.raw.internet;
 
 import android.os.AsyncTask;
 
@@ -7,6 +7,7 @@ import java.util.Map;
 
 import smartloc.driver.Main;
 import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.raw.RawSender;
 
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Data

@@ -1,0 +1,47 @@
+package smartloc.driver.communication.raw.sms;
+
+import android.content.BroadcastReceiver;
+import android.content.Context;
+import android.content.Intent;
+import android.os.Bundle;
+import android.telephony.SmsMessage;
+import android.util.Log;
+
+import smartloc.driver.Main;
+
+import static smartloc.driver.communication.raw.RawSender.SERVER_PHONE;
+
+public class RawReceiver_Sms extends BroadcastReceiver {
+    private static final String LOG_TAG = "RawReceiver_Sms";
+    private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        if (intent.getAction().equals(SMS_RECEIVED)) {
+            Bundle bundle = intent.getExtras();
+            if (bundle != null) {
+                // Get message objects.
+                Object[] pdus = (Object[]) bundle.get("pdus");
+
+                if (pdus == null || pdus.length == 0 ||
+                        !SmsMessage.createFromPdu((byte[]) pdus[0]).
+                                getOriginatingAddress().equals(SERVER_PHONE)) {
+                    return;
+                }
+
+                abortBroadcast(); // Do not show message to user.
+
+                // Merge multiple messages.
+                StringBuilder message = new StringBuilder();
+                for (Object pdu : pdus) {
+                    message.append(SmsMessage.createFromPdu((byte[]) pdu).getMessageBody());
+                }
+
+                Log.v(LOG_TAG, "Received packet via sms: " + message.toString());
+
+                Main.getInstance().getSender().getRawSender()
+                        .handleMessageFromServer(message.toString());
+            }
+        }
+    }
+}

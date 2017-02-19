@@ -4,6 +4,8 @@ import android.util.Log;
 
 import smartloc.driver.Main;
 import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.raw.internet.RawSender_Http;
+import smartloc.driver.communication.raw.sms.RawSender_Sms;
 
 public class RawSender {
     //Data
@@ -12,11 +14,12 @@ public class RawSender {
 
     //Constants
     private static final String LOG_TAG = "RawSender";
-    static final String SERVER_IP = "31.179.162.230";
-    static final String PARAM_KEY_TO_HANDLE = "w";
+    public static final String SERVER_IP = "31.179.162.230";
+    public static final String SERVER_PHONE = "123456789";
+    public static final String PARAM_KEY_TO_HANDLE = "w";
 
     //Getters
-    RawSender_Http getHttpRawSender() {
+    public RawSender_Http getHttpRawSender() {
         return http;
     }
 
@@ -24,7 +27,7 @@ public class RawSender {
         return sms;
     }
 
-    void handleMessageFromServer(String message) {
+    public void handleMessageFromServer(String message) {
         Log.v(LOG_TAG, "Received message from server: " + message);
 
         CompositePacket compositePacket = new CompositePacket(message, true);
@@ -34,13 +37,13 @@ public class RawSender {
     public void trySend(CompositePacket compositePacket, RawSendMethod method) {
         Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
 
-        switch(method) {
+        switch (method) {
             case NETWORK:
                 http.trySend(compositePacket);
                 break;
 
             case SMS:
-                //TODO
+                sms.trySend(compositePacket);
                 break;
 
             default:

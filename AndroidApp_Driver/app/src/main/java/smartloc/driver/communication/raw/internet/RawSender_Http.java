@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw;
+package smartloc.driver.communication.raw.internet;
 
 import android.net.Uri;
 import android.util.Log;
@@ -11,14 +11,13 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.CompletionService;
 
 import smartloc.driver.Main;
 import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.raw.RawSender;
 
-class RawSender_Http {
+public class RawSender_Http {
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
     private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0031_odb_tel_http.php";
@@ -34,7 +33,7 @@ class RawSender_Http {
         }
     }
 
-    void trySend(CompositePacket compositePacket) {
+    public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
         new AsyncHttpRequest(compositePacket).execute();
