@@ -194,7 +194,8 @@ function selLastPosition($samochod_id) {
             WHERE sam_nr_rej = 
                     (SELECT sam_nr_rej 
                     FROM public.sl_samochod
-                    WHERE samochod_id = $1);';
+                    WHERE samochod_id = $1)
+            LIMIT 1';
     return BazaPg::sqlZapytanie('lastPosition', $sql, array($samochod_id));
 }
 

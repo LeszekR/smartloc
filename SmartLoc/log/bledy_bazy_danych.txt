@@ -979,3 +979,43 @@ LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
 2017-Feb-Fri 08:34:10Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
 LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
                       ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Sun 05:17:57Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>SELECT x AS lng, y AS lat, przew_start, kolejn
+            FROM public.sl_adres
+            WHERE	
+                zrealizowane = FALSE	
+                AND nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn
+            LIMIT 1;<br><br> - 0
+2017-Feb-Sun 05:22:14Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>SELECT x AS lng, y AS lat, przew_start, kolejn
+            FROM public.sl_adres
+            WHERE	
+                zrealizowane = FALSE	
+                AND nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn
+            LIMIT 1;<br><br> - 0
+2017-Feb-Sun 05:23:36Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>SELECT x AS lng, y AS lat, przew_start, kolejn
+            FROM public.sl_adres
+            WHERE	
+                zrealizowane = FALSE	
+                AND nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn
+            LIMIT 1;<br><br> - 0
+2017-Feb-Sun 05:23:47Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
+2017-Feb-Sun 05:30:39Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
+2017-Feb-Sun 05:30:44Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 2 parametrów, zaś przygotowane wyrażenie "lastPosition" wymaga 1<br><br>Zapytanie SQL:<br>SELECT ost_poz_x AS lng, ost_poz_y AS lat, ost_poz_c
+            FROM public.sl_samochod_zlecenie
+            WHERE sam_nr_rej = 
+                    (SELECT sam_nr_rej 
+                    FROM public.sl_samochod
+                    WHERE samochod_id = $1)
+            LIMIT 1<br><br> - 0
+2017-Feb-Sun 05:31:02Postgres:<br>BŁĄD:  komunikat dowiązania dostarcza 2 parametrów, zaś przygotowane wyrażenie "lastPosition" wymaga 1<br><br>Zapytanie SQL:<br>SELECT ost_poz_x AS lng, ost_poz_y AS lat, ost_poz_c
+            FROM public.sl_samochod_zlecenie
+            WHERE sam_nr_rej = 
+                    (SELECT sam_nr_rej 
+                    FROM public.sl_samochod
+                    WHERE samochod_id = $1)
+            LIMIT 1<br><br> - 0
+2017-Feb-Sun 05:31:51Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
+2017-Feb-Sun 05:32:16Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
+2017-Feb-Sun 05:33:51Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0

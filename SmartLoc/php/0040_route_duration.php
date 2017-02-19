@@ -12,14 +12,14 @@ function newRouteDuration($samochod_id) {
         $lastPosition = selLastPosition($samochod_id);
 
         foreach ($orders as $ord) {
-            $nextStop = selNextStop($ord);
+            $nextStop = selNextStop($ord['nr_zlec_naszego']);
             $time = getRouteDuration($lastPosition, $nextStop);
 
             // substract time that passed since recording of the last position
             $time -= (time() - $lastPosition['ost_poz_c']);
 
             // update expected time to the next order point in database
-            updRouteDuration($time, $ord);
+            updRouteDuration($time, $ord['nr_zlec_naszego']);
         }
     }
 }
