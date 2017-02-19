@@ -161,7 +161,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
         clearReceivedSms($deliveredMsgsIds);
 
     
-    // update estimated route to the next route stop duration 
+    // update estimated time to the next route stop duration 
     if ($newPosition) {
         require '0040_route_duration.php';
         newRouteDuration($samochod_id);
