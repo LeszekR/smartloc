@@ -56,7 +56,7 @@ public class PersistentData {
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type setType = new TypeToken<Set<Position>>() { }.getType();
+            Type setType = new TypeToken<Set<Position>>() {}.getType();
             return gson.fromJson(json, setType);
         }
     }
@@ -81,7 +81,7 @@ public class PersistentData {
         int ID = peekAtNextTextMessageID();
 
         // increment only if this was a valid ID (not -1)
-        if( ID >= 0 )
+        if (ID >= 0)
             sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1);
 
         return ID;
@@ -116,7 +116,7 @@ public class PersistentData {
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type setType = new TypeToken<Set<TextMessage>>() { }.getType();
+            Type setType = new TypeToken<Set<TextMessage>>() {}.getType();
             return gson.fromJson(json, setType);
         }
     }
@@ -136,7 +136,7 @@ public class PersistentData {
         if (json.isEmpty())
             return new HashSet<>();
         else {
-            Type setType = new TypeToken<Set<Packet>>() { }.getType();
+            Type setType = new TypeToken<Set<Packet>>() {}.getType();
             return gson.fromJson(json, setType);
         }
     }

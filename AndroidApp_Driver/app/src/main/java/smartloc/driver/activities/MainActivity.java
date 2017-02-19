@@ -36,6 +36,7 @@ public class MainActivity
 
         Main.getInstance().checkLateInit(this);
 
+        assureTracking();
         updateTrackingButtonText();
 
         Log.v(LOG_TAG, "MainActivity created.");
@@ -75,23 +76,12 @@ public class MainActivity
     }
 
     public void buttonTrackingOnClick(View view) {
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        if (data.trackingEnabled()) {
-            stopTracking();
-            data.setTrackingEnabled(false);
-        } else {
-            startTracking();
-            data.setTrackingEnabled(true);
-        }
-
+        toggleTracking();
         updateTrackingButtonText();
     }
 
     private void stopTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
-        if( !data.trackingEnabled() )
-            return;
 
         Log.i(LOG_TAG, "Stopping tracking.");
         AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
@@ -102,13 +92,11 @@ public class MainActivity
         stopService(intentService);
 
         // remove status bar icon
-        ((NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE)).cancel(1);
+        ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(1);
     }
 
     private void startTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
-        if( data.trackingEnabled() )
-            return;
 
         Log.i(LOG_TAG, "Starting tracking.");
         Intent intentService = new Intent(this, MonitorService.class);
@@ -119,7 +107,7 @@ public class MainActivity
                 Util.translate(R.string.app_name),
                 System.currentTimeMillis());
         notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
-        NotificationManager notifier = (NotificationManager)getSystemService(Context.NOTIFICATION_SERVICE);
+        NotificationManager notifier = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         notifier.notify(1, notification);
     }
 
@@ -149,5 +137,25 @@ public class MainActivity
             trackingButton.setText(R.string.button_tracking_disable);
         else
             trackingButton.setText(R.string.button_tracking_enable);
+    }
+
+    private void assureTracking() {
+        PersistentData data = Main.getInstance().getPersistentData();
+        if (data.trackingEnabled())
+            startTracking();
+        else
+            stopTracking();
+    }
+
+    private void toggleTracking() {
+        PersistentData data = Main.getInstance().getPersistentData();
+
+        if (data.trackingEnabled()) {
+            stopTracking();
+            data.setTrackingEnabled(false);
+        } else {
+            startTracking();
+            data.setTrackingEnabled(true);
+        }
     }
 }
