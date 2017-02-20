@@ -212,6 +212,7 @@ function newMessage(w, i) {
 
     // wstawienie opisów
     wstawOpisyElementu(wiad);
+    $("#wiadom_lista").on("scroll", onMessagesScroll);
 }
 
 //------------------------------------------------------------------------------
@@ -259,6 +260,34 @@ function dajTekstDatyPozycji(locationId) {
         return "";
 	}
 	return dajTekstDaty(location.t);
+}
+
+
+//------------------------------------------------------------------------------
+function onMessagesScroll(e){
+	var list = $("#wiadom_lista");
+	
+    for (var i = 0; i < dane_wiad.length; i++) {
+        var message = dane_wiad[i];
+        
+		if (message.od_kier == 0){
+			continue;
+		}
+        
+		if (message.c_poz != ""){
+			continue;
+		}
+		
+		var element = $("#wiad_" + message.id_wiad);
+		if (czyWidocznyNaEkranie(element, list)){
+			messageRead(message);
+		}
+    }
+}
+
+//------------------------------------------------------------------------------
+function messageRead(message){
+	console.log("Message " + message.id_wiad + " read!");
 }
 
 //------------------------------------------------------------------------------
