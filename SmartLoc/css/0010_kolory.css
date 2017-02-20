@@ -70,13 +70,15 @@ input, select {
 [id*="_wybierz"] {
     border-left: none;
 }
-.lista_body > tr.wybrany > * {
+.lista_body > tr.wybrany > *,
+.zlec_lista_body > tr.wybrany > * {
     background-color: samWybrTlo;
 }
 .lista_body > tr.zaznaczChkb > * {
     background-color: samChkbTlo;
 }
-.lista_body > tr:hover > * {
+.lista_body > tr:hover > *,
+.zlec_lista_body > tr:hover {
     background-color: samHoverTlo;
 }
 .wrsz_wybrany {

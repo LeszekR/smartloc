@@ -62,7 +62,8 @@ function dajZleceniaWybrane($grupa_id) {
                 prz_zalad_termin,
                 prz_rozlad_termin,
                 ost_poz_x,
-                ost_poz_y
+                ost_poz_y,
+                czas_dojazdu
             FROM public.sl_samochod_zlecenie
             WHERE klient_id = $firma_id;";
 

@@ -49,7 +49,7 @@ function htmlWierszSamochod(dane, czasOdpyt) {
     wstawTekst(wiersz, newRow, "kierowca", dane["kierowca"]);
     wstawTekst(wiersz, newRow, "sam_nr_rej", dane["sam_nr_rej"] + " " + dane["nacz_nr_rej"]);
     wstawTekst(wiersz, newRow, "status", dane["status"]);
-    wstawPoleKolor(wiersz, newRow, "czas_dojazdu", dane["czas_dojazdu"]);
+    wstawPoleKolor(wiersz, newRow, "czas_dojazdu", dajCzasTxt(dane["czas_dojazdu"],'s'));
     wstawTekst(wiersz, newRow, "spedytorzy", dane["spedytorzy"]);
     wstawPoleKolor(wiersz, newRow, "nowa_wiadom", "");
     wstawPoleKolor(wiersz, newRow, "tel_aktywny", "");

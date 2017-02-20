@@ -1,10 +1,10 @@
 //------------------------------------------------------------------------------
 function ustawAdresyWiadomosc() {
 
-    if (zlecenieWybrane === undefined)
+    if (samochodWybrany === undefined)
         return;
 
-    dajAdresyPelne(zlecenieWybrane);
+    dajAdresyPelne(samochodWybrany);
 
     var zalad = "", rozlad = "";
 

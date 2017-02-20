@@ -164,7 +164,7 @@ function samochodLatLng(samochod){
 	}
 	
 	if (lat === "" || lng === ""){
-		return obiektLatLng(samochod);
+		return null;
 	}
 	
 	lat = parseFloat(lat.replace(",", "."));
