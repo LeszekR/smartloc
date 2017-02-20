@@ -42,6 +42,7 @@
         <script src="../js/common/ie.js"></script>
         <script src="../js/common/variables.js"></script>
         <script src="../js/common/database.js"></script>
+        <script src="../js/common/arrayComparator.js"></script>
 
         <script src="../js/actions/actions.js"></script>
         <script src="../js/actions/views.js"></script>
