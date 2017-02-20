@@ -121,6 +121,10 @@ function tworzListeWiadomosci(nr_zlecenia) {
     
     // actions
     addActions("listaWiadomosci");
+   
+    $("#wiadom_lista").on("scroll", onMessagesScroll);
+    
+    onMessagesScroll();
 }
 
 //------------------------------------------------------------------------------
@@ -212,7 +216,8 @@ function newMessage(w, i) {
 
     // wstawienie opisów
     wstawOpisyElementu(wiad);
-    $("#wiadom_lista").on("scroll", onMessagesScroll);
+    
+    onMessagesScroll();
 }
 
 //------------------------------------------------------------------------------
@@ -230,17 +235,17 @@ function messageUpdated(oldW, oldI, w, i, modifiedFields) {
 	c_czas = dajTekstDatyPozycji(w.c_poz);
 	
 	if (c_czas === ""){
-		$(".czas_c", wiad).removeClass("wiadom_czasy").addClass("wiadom_czasy" + czerwona);
+		$(".czas_c", wiad).addClass(czerwona);
 	}
 	else {
-		$(".czas_c", wiad).removeClass("wiadom_czasy" + czerwona).addClass("wiadom_czasy");
+		$(".czas_c", wiad).removeClass(czerwona);
 	}
 	
 	if (o_czas === ""){
-		$(".czas_o", wiad).removeClass("wiadom_czasy").addClass("wiadom_czasy" + czerwona);
+		$(".czas_o", wiad).addClass(czerwona);
 	}
 	else {
-		$(".czas_o", wiad).removeClass("wiadom_czasy" + czerwona).addClass("wiadom_czasy");
+		$(".czas_o", wiad).removeClass(czerwona);
 	}
 	
 	$(".czas_c h4", wiad).html(c_czas);
@@ -264,8 +269,10 @@ function dajTekstDatyPozycji(locationId) {
 
 
 //------------------------------------------------------------------------------
-function onMessagesScroll(e){
+function onMessagesScroll(){
 	var list = $("#wiadom_lista");
+	
+	var refresh = false;
 	
     for (var i = 0; i < dane_wiad.length; i++) {
         var message = dane_wiad[i];
@@ -273,28 +280,19 @@ function onMessagesScroll(e){
 		if (message.od_kier == 0){
 			continue;
 		}
+		
+		var element = $("#wiad_" + message.id_wiad);
         
-		if (message.c_poz != ""){
+		if (!$(".czas_c", element).hasClass("alarm")){
 			continue;
 		}
 		
-		var element = $("#wiad_" + message.id_wiad);
 		if (czyWidocznyNaEkranie(element, list)){
-			messageRead(message, i);
+			markMessageAsRead(message);
+			
+			$(".czas_c", element).removeClass("alarm");
 		}
     }
-}
-
-//------------------------------------------------------------------------------
-function messageRead(message, i){
-	console.log("Message " + message.id_wiad + " read!");
-	
-	// Zapisać nową datę
-	// Tu jest problem, bo musisz zgłosić pozycję do serwera, żeby dostać jej id, żeby messageUpdated mógł ją pobrać z listy pozycji, żeby móć następnie pokazać datę w HMTLu
-	// Oczywiście możesz też sam ustawić datę w HTMLu (zamiast wywoływać messageUpdated), i mieć nadzieje, że kolejny cykl odświeżania Ci tego nie zepsuje (jeśli odświeży, a serwer powie, że wiadomość nie była odczytana - chyba się nie zdarzy)
-	// Inną opcją jest ręczne dodanie wpisu do dane_wiad oraz dane_poz - wtedy również zadziała messageUpdated, ale znowu pytanie, czy cykl odświeżania czegoś nei zepsuje
-	
-	messageUpdated(message, i); // Odświeża HTMLa
 }
 
 //------------------------------------------------------------------------------

@@ -221,3 +221,12 @@ function zapiszUzytk() {
             },
             wynikZapytBazy);
 }
+
+//------------------------------------------------------------------------------
+function markMessageAsRead(message) {
+    $.post('../php/0012_biuro_potw_przeczyt.php',
+		{
+			id: message.id_wiad
+		},
+		wynikZapytBazy);
+}
