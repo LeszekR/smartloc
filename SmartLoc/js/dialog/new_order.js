@@ -23,6 +23,7 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 	};
 		
 	iloscTrwajacychObliczenCzasuDojazdu = 0;
+	iloscSprawdzanychAut = 0;
 	
 	for(var i in dane_sam){
 		var samochod = dane_sam[i];
@@ -55,6 +56,7 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 		};
 		
 		iloscTrwajacychObliczenCzasuDojazdu++;
+		iloscSprawdzanychAut++;
 		
 		(function(dane, samochod){
 			var directionsService = new google.maps.DirectionsService();
@@ -92,6 +94,10 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 				}
 			});
 		})(dane, samochod);
+	}
+	
+	if (iloscSprawdzanychAut == 0){
+		pokazSamochodyWZasieguZlecenia(dane);
 	}
 }
 
