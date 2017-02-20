@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw.internet;
+package smartloc.driver.communication.raw.network;
 
 import android.os.AsyncTask;
 

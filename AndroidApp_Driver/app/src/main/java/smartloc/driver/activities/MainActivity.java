@@ -22,6 +22,7 @@ import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.MonitorService;
+import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity
         extends AppCompatActivity
@@ -37,14 +38,8 @@ public class MainActivity
         Main.getInstance().checkLateInit(this);
 
         assureTracking();
-        updateTrackingButtonText();
 
         Log.v(LOG_TAG, "MainActivity created.");
-    }
-
-    public void setLocale(String lang) {
-        Util.setLocale(lang);
-        recreate();
     }
 
     public void buttonPLOnClick(View view) {
@@ -77,38 +72,11 @@ public class MainActivity
 
     public void buttonTrackingOnClick(View view) {
         toggleTracking();
-        updateTrackingButtonText();
     }
 
-    private void stopTracking() {
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        Log.i(LOG_TAG, "Stopping tracking.");
-        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
-        Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
-        PendingIntent alarmIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
-        alarmManager.cancel(alarmIntent);
-        Intent intentService = new Intent(this, MonitorService.class);
-        stopService(intentService);
-
-        // remove status bar icon
-        ((NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE)).cancel(1);
-    }
-
-    private void startTracking() {
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        Log.i(LOG_TAG, "Starting tracking.");
-        Intent intentService = new Intent(this, MonitorService.class);
-        startService(intentService);
-
-        // add status bar icon
-        Notification notification = new Notification(android.R.drawable.stat_notify_sync_noanim,
-                Util.translate(R.string.app_name),
-                System.currentTimeMillis());
-        notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
-        NotificationManager notifier = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-        notifier.notify(1, notification);
+    private void setLocale(String lang) {
+        Util.setLocale(lang);
+        recreate();
     }
 
     public void buttonExitOnClick(View view) {
@@ -125,7 +93,7 @@ public class MainActivity
     }
 
     private void exit() {
-        stopTracking();
+        TrackingUtility.stopTracking(this);
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }
@@ -142,20 +110,21 @@ public class MainActivity
     private void assureTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
         if (data.trackingEnabled())
-            startTracking();
+            TrackingUtility.startTracking(this);
         else
-            stopTracking();
+            TrackingUtility.stopTracking(this);
+
+        updateTrackingButtonText();
     }
 
     private void toggleTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
 
-        if (data.trackingEnabled()) {
-            stopTracking();
-            data.setTrackingEnabled(false);
-        } else {
-            startTracking();
-            data.setTrackingEnabled(true);
-        }
+        if (data.trackingEnabled())
+            TrackingUtility.stopTracking(this);
+        else
+            TrackingUtility.startTracking(this);
+
+        updateTrackingButtonText();
     }
 }

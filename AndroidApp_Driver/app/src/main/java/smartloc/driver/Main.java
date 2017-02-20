@@ -10,6 +10,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
@@ -24,6 +25,7 @@ public class Main extends Application {
     private VolatileData volatileData = new VolatileData();
     private PersistentData persistentData;
     private Sender sender = new Sender();
+    private Receiver receiver = new Receiver();
     private LocationTracker locationTracker;
 
     //Constants
@@ -45,6 +47,10 @@ public class Main extends Application {
 
     public Sender getSender() {
         return sender;
+    }
+
+    public Receiver getReceiver() {
+        return receiver;
     }
 
     public LocationTracker getLocationTracker() {
