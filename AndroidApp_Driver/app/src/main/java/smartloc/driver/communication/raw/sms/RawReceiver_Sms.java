@@ -39,8 +39,8 @@ public class RawReceiver_Sms extends BroadcastReceiver {
 
                 Log.v(LOG_TAG, "Received packet via sms: " + message.toString());
 
-                Main.getInstance().getSender().getRawSender()
-                        .handleMessageFromServer(message.toString());
+                Main.getInstance().getReceiver().getRawReceiver()
+                        .received(message.toString());
             }
         }
     }

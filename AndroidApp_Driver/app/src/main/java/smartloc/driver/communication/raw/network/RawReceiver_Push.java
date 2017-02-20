@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw.internet;
+package smartloc.driver.communication.raw.network;
 
 import android.util.Log;
 
@@ -25,7 +25,7 @@ public class RawReceiver_Push extends FirebaseMessagingService {
             if (messageData.containsKey(RawSender.PARAM_KEY_TO_HANDLE)) {
                 String messageString = messageData.get(RawSender.PARAM_KEY_TO_HANDLE);
                 Log.v(LOG_TAG, "Received push message: " + messageString);
-                Main.getInstance().getSender().getRawSender().handleMessageFromServer(messageString);
+                Main.getInstance().getReceiver().getRawReceiver().received(messageString);
             }
             else
                 Log.d(LOG_TAG, "Push message doesn't contain key " + RawSender.PARAM_KEY_TO_HANDLE);

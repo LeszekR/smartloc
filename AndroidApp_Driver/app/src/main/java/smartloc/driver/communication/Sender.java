@@ -109,35 +109,6 @@ public class Sender {
         return textMessageID;
     }
 
-    public void received(CompositePacket compositePacket) {
-        for (Packet packet : compositePacket.getPackets()) {
-            received(packet);
-        }
-    }
-
-    private void received(Packet packet) {
-        List<String> vars = packet.getVars();
-
-        try {
-            switch (packet.getPacketTypeFromServer()) {
-                case CONFIRMED_TEXT_MESSAGE_RECEPTION:
-                    ReceivedPacketWorker.receivedConfirmedTextMessageReception(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
-                    break;
-
-                case CONFIRMED_TEXT_MESSAGE_VIEW:
-                    ReceivedPacketWorker.receivedConfirmedTextMessageView(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
-                    break;
-
-                case TEXT_MESSAGE:
-                    ReceivedPacketWorker.receivedTextMessage(Integer.valueOf(vars.get(0)), Long.valueOf(vars.get(1)), vars.get(2), vars.get(3));
-                    break;
-            }
-        }
-        catch( Exception e ) {
-            Log.e(LOG_TAG, "Could not parse received packet: " + e);
-        }
-    }
-
     private long millisToSeconds(long millis) {
         return millis / 1000;
     }

@@ -10,9 +10,9 @@ import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
 
-class ReceivedPacketWorker {
+class ReceivedPacketInterpreter {
     //Constants
-    private static final String LOG_TAG = "ReceivedPacketWorker";
+    private static final String LOG_TAG = "ReceivedPacketInterpreter";
 
     static void receivedConfirmedTextMessageReception(long timestamp, int textMessageID) {
         PersistentData data = Main.getInstance().getPersistentData();

@@ -4,7 +4,7 @@ import android.util.Log;
 
 import smartloc.driver.Main;
 import smartloc.driver.communication.CompositePacket;
-import smartloc.driver.communication.raw.internet.RawSender_Http;
+import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.communication.raw.sms.RawSender_Sms;
 
 public class RawSender {
@@ -25,13 +25,6 @@ public class RawSender {
 
     RawSender_Sms getSmsRawSender() {
         return sms;
-    }
-
-    public void handleMessageFromServer(String message) {
-        Log.v(LOG_TAG, "Received message from server: " + message);
-
-        CompositePacket compositePacket = new CompositePacket(message, true);
-        Main.getInstance().getSender().received(compositePacket);
     }
 
     public void trySend(CompositePacket compositePacket, RawSendMethod method) {

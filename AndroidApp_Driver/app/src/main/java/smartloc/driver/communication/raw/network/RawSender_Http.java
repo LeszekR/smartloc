@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw.internet;
+package smartloc.driver.communication.raw.network;
 
 import android.net.Uri;
 import android.util.Log;
@@ -29,7 +29,7 @@ public class RawSender_Http {
 
         if( response != null ) {
             response = response.trim(); // for some reason it ends with a newline
-            Main.getInstance().getSender().getRawSender().handleMessageFromServer(response);
+            Main.getInstance().getReceiver().getRawReceiver().received(response);
         }
     }
 
