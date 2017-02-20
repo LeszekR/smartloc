@@ -280,14 +280,21 @@ function onMessagesScroll(e){
 		
 		var element = $("#wiad_" + message.id_wiad);
 		if (czyWidocznyNaEkranie(element, list)){
-			messageRead(message);
+			messageRead(message, i);
 		}
     }
 }
 
 //------------------------------------------------------------------------------
-function messageRead(message){
+function messageRead(message, i){
 	console.log("Message " + message.id_wiad + " read!");
+	
+	// Zapisać nową datę
+	// Tu jest problem, bo musisz zgłosić pozycję do serwera, żeby dostać jej id, żeby messageUpdated mógł ją pobrać z listy pozycji, żeby móć następnie pokazać datę w HMTLu
+	// Oczywiście możesz też sam ustawić datę w HTMLu (zamiast wywoływać messageUpdated), i mieć nadzieje, że kolejny cykl odświeżania Ci tego nie zepsuje (jeśli odświeży, a serwer powie, że wiadomość nie była odczytana - chyba się nie zdarzy)
+	// Inną opcją jest ręczne dodanie wpisu do dane_wiad oraz dane_poz - wtedy również zadziała messageUpdated, ale znowu pytanie, czy cykl odświeżania czegoś nei zepsuje
+	
+	messageUpdated(message, i); // Odświeża HTMLa
 }
 
 //------------------------------------------------------------------------------
