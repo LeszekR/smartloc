@@ -1,6 +1,6 @@
 var kolorGUI = 0;
 var nowyKolorGUI;
-var zlecenieWybrane;
+var samochodWybrany;
 var wlaczEventy = true;
 var zaznaczSamochody = true;
 var nZaznaczonych = 0;
@@ -423,7 +423,7 @@ function pozycjaMyszy(e) {
 
 //------------------------------------------------------------------------------
 function wybierzWiersz(e) {
-    zlecenieWybrane = dajNrZlecenia(e);
+    samochodWybrany = dajNrZlecenia(e);
     if (!$("#okno_wiadomosc").hasClass("ukryj"))
         ustawAdresyWiadomosc();
 }

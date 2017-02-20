@@ -73,6 +73,7 @@
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if ($gr < 3) { ?>
             <script src="../js/html_create/order_list.js"></script>
+            <script src="../js/actions/order_list_actions.js"></script>
 
         <?php } if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 

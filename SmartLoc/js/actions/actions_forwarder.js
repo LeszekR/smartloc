@@ -39,6 +39,7 @@ function addActions(type) {
         case "listaZlecen":
         {
             Array.from(document.getElementById("zlec_nag_body").children).forEach(addActionsHeaders);
+            Array.from(document.getElementById("zlec_lista_body").children).forEach(addActionsOrderList);
             break;
         }
     }
@@ -199,4 +200,16 @@ function dodajAkcjeMapyTrasy() {
 //------------------------------------------------------------------------------
 function dodajZdjecia() {
     var pliki = this.files;
+}
+
+//------------------------------------------------------------------------------
+function wybierzZlecenie(e) {
+    zlecenieWybrane = dajNrZlecenia(e);
+    if (!$("#okno_wiadomosc").hasClass("ukryj"))
+        ustawAdresyWiadomosc();
+}
+
+//------------------------------------------------------------------------------
+function addActionsOrderList(row) {
+    row.addEventListener('click', wybierzZlecZListy);
 }
