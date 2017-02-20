@@ -8,5 +8,9 @@ function wybierzZlecZListy(e) {
 //    zlecenieWybrane = $(wrsz).data('dane_zlecenia')['nr_zlec_naszego'];
     zlecenieWybrane = $(wrsz).data('dane_zlecenia');
     $(wrsz).addClass('wybrany');
+    
+    dajAdresy(zlecenieWybrane['nr_zlec_naszego'], false);
+    
+    // ==> UZUPEŁNIĆ: wyświetlić na mapie samochodów trasę tego zlecenia
 }
 

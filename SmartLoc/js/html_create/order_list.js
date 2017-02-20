@@ -54,22 +54,33 @@ function htmlOrderListRow(dane) {
     wstawTekst(wiersz, newRow, "zlec_klient", dane["klient"]);
     wstawTekst(wiersz, newRow, "zlec_nr_klienta", dane["kli_zlec_nr"]);
 
-    wstawTekst(wiersz, newRow, "zlec_term_zalad", dane["zal_kli_start_data"] + ' ' + dane["zal_kli_start_godz"]);
-    wstawTekst(wiersz, newRow, "zlec_zalad_kod", dane["zal_kod_poczt"]);
-    wstawTekst(wiersz, newRow, "zlec_miasto_zalad", dane["zal_miasto"] + ' (' + dane["zal_liczba_miejsc"] + ')');
+    wstawTekst(wiersz, newRow, "zlec_term_zalad", dane["zal_kli_start_data"] + '<br>' + formatTime(dane["zal_kli_start_godz"]));
+    wstawTekst(wiersz, newRow, "zlec_zalad_kod", formatPostCode(dane["zal_kod_poczt"]));
+    wstawTekst(wiersz, newRow, "zlec_miasto_zalad", dane["zal_miasto"] + '<br>(' + dane["zal_liczba_miejsc"] + ')');
 
-    wstawTekst(wiersz, newRow, "zlec_termin_rozlad", dane["rozl_kli_start_data"] + ' ' + dane["rozl_kli_start_godz"]);
-    wstawTekst(wiersz, newRow, "zlec_rozlad_kod", dane["rozl_kod_poczt"]);
-    wstawTekst(wiersz, newRow, "zlec_miasto_rozlad", dane["rozl_miasto"] + ' (' + dane["rozl_liczba_miejsc"] + ')');
+    wstawTekst(wiersz, newRow, "zlec_termin_rozlad", dane["rozl_kli_start_data"] + '<br>' + formatTime(dane["rozl_kli_start_godz"]));
+    wstawTekst(wiersz, newRow, "zlec_rozlad_kod", formatPostCode(dane["rozl_kod_poczt"]));
+    wstawTekst(wiersz, newRow, "zlec_miasto_rozlad", dane["rozl_miasto"] + '<br>(' + dane["rozl_liczba_miejsc"] + ')');
 
-    wstawTekst(wiersz, newRow, "zlec_cena", dane["kli_wal"] + ' ' + dane["kli_wal"]);
+    wstawTekst(wiersz, newRow, "zlec_cena", dane["kli_cena"] + '<br>' + dane["kli_wal"]);
     wstawTekst(wiersz, newRow, "zlec_przewoz", dane["przewoznik"]);
 
 //    wstawTekst(wiesrz, newRow, "nr_zlec_naszego", wrsz["nr_zlec_naszego"]);
     wstawTekst(wiersz, newRow, "zlec_status", dane["status"]);
-    wstawTekst(wiersz, newRow, "zlec_spd", dane["sped_kli"] + ' ' + dane["sped_auto"]);
+    wstawTekst(wiersz, newRow, "zlec_spd", dane["sped_kli"] + '<br>' + dane["sped_auto"]);
 
     $(wiersz).data("newRow", false);
 }
 
+//------------------------------------------------------------------------------
+function formatPostCode(kod_poczt) {
+    var kod = kod_poczt.split("-");
+    return kod[0] + '<br>' + kod[1];
+}
+
+//------------------------------------------------------------------------------
+function formatTime(time) {
+    var t = time.split(":");
+    return t[0] + ':' + t[1];
+}
 

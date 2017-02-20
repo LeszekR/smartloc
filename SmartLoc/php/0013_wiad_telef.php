@@ -99,7 +99,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    insMsgPositionO($posId, (int) $m[$i]);
+                    updMsgPositionO($posId, (int) $m[$i]);
                     array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
                 break;
@@ -111,7 +111,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                 for ($i = 4; $i < count($m); $i++) {
-                    insMsgPositionC($posId, (int) $m[$i]);
+                    updMsgPositionC($posId, (int) $m[$i]);
                     array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
                 break;

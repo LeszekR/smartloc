@@ -60,13 +60,13 @@ function selOrderNo($regNo) {
 }
 
 //------------------------------------------------------------------------------
-function insMsgPositionO($position, $msgId) {
-    sqlUpdate('insMsgPositionO', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, $msgId));
+function updMsgPositionO($position, $msgId) {
+    sqlUpdate('updMsgPositionO', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, $msgId));
 }
 
 //------------------------------------------------------------------------------
-function insMsgPositionC($position, $msgId) {
-    sqlUpdate('insMsgPositionC', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, $msgId));
+function updMsgPositionC($position, $msgId) {
+    sqlUpdate('updMsgPositionC', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, $msgId));
 }
 
 //------------------------------------------------------------------------------
@@ -213,6 +213,18 @@ function selNextStop($ord) {
 
 //------------------------------------------------------------------------------
 function updRouteDuration($time, $ord) {
-    sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 
-              'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
+    sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
+}
+
+//------------------------------------------------------------------------------
+function selMsgDataId($msgId) {
+    return sqlSelect('', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
+}
+
+//------------------------------------------------------------------------------
+function insMsgOfficeReadTime($samochod_id, $sendTime) {
+    $kolumny = "samochod_id, c";
+    $parametry = "$1, $2";
+    $wartosci = array($samochod_id, $sendTime);
+    return sqlIndeksInsert('insMsgReadTime', 'smartloc.pozycja', $kolumny, $parametry, $wartosci);
 }

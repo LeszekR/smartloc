@@ -24,7 +24,7 @@ function dajAdresy($zlecenie, $pelne) {
         $kol = "zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu";
     }
     else {
-        $kol = "zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t";
+        $kol = "zal_rozl,kolejn,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec";
     }
 
     $adresy = sqlSelect('',"public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));

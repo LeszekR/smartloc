@@ -31,13 +31,14 @@ function receiveMsgFromOffice($trucks, $msg) {
         $pix = recordPixHttp($truckArr[0]);
     }
 
-    // record all in database
-    $messages = [];
-    $i = 0;
-
     $pic = null;
     if (count($pix) > 0)
         $pic = $pix[0];
+
+
+    // record all in database
+    $messages = [];
+    $i = 0;
 
 
     foreach ($truckArr as $regNo) {

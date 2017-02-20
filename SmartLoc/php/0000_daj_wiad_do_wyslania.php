@@ -101,6 +101,12 @@ function cutTimeString($time) {
 }
 
 //------------------------------------------------------------------------------
+function prepareReadConfMsg($time, $msgId) {
+    $time = cutTimeString($time);
+    return 'c' . $time . '*' . $msgId;
+}
+
+//------------------------------------------------------------------------------
 function prepareSendToPhone($phone, $sendAll, $replyMethod) {
 
     if (count($sendAll)) {

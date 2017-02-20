@@ -3,6 +3,14 @@ var iloscTrwajacychObliczenCzasuDojazdu;
 var ostatnieDaneNowychZlecen = null;
 
 //------------------------------------------------------------------------------
+function wZasieguZlecenia(){ // TODO: usunąć
+    var lat = dane_adr[0]['y'];
+    var lng = dane_adr[0]['x'];
+    var t_koniec = dane_adr[0]['t_koniec'];
+    sprawdzSamochodyWZasieguZlecenia(lat, lng, t_koniec);
+}
+
+//------------------------------------------------------------------------------
 // Funkcja asynchroniczna! Po zakończeniu woła pokazSamochodyWZasieguZlecenia
 function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas){
 	var dane = {
@@ -150,10 +158,4 @@ function ukryjAutaWZasiegu(){
 //	sprawdzSamochodyWZasieguZlecenia(45.5, 3, 24589999);
 //}
 
-//------------------------------------------------------------------------------
-function wZasieguZlecenia(){ // TODO: usunąć
-    var lat = zlecenieWybrane[];
-    var lng = 3;
-    var t = 24589999;
-    sprawdzSamochodyWZasieguZlecenia(lat, lng, t);
-}
+
