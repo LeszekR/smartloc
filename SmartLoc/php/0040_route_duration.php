@@ -4,7 +4,7 @@ require_once '0000_baza_zapytania_gotowe.php';
 
 //------------------------------------------------------------------------------
 function newRouteDuration($samochod_id) {
-
+    
     // one truck may be assigned to more orders than one
     $orders = selTruckOrders($samochod_id);
 
@@ -16,7 +16,7 @@ function newRouteDuration($samochod_id) {
             $time = getRouteDuration($lastPosition, $nextStop);
 
             // substract time that passed since recording of the last position
-            $time -= (time() - $lastPosition['ost_poz_c']);
+//            $time -= (time() - $lastPosition['ost_poz_c']);
 
             // update expected time to the next order point in database
             updRouteDuration($time, $ord['nr_zlec_naszego']);

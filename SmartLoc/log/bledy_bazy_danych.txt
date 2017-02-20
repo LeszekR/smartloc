@@ -1019,3 +1019,6 @@ LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
 2017-Feb-Sun 05:31:51Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
 2017-Feb-Sun 05:32:16Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
 2017-Feb-Sun 05:33:51Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Array"<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0
+2017-Feb-Mon 02:58:49Postgres:<br>BŁĄD:  odmowa dostępu do relacji sl_samochod_zlecenie<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Mon 02:59:05Postgres:<br>BŁĄD:  odmowa dostępu do relacji sl_samochod_zlecenie<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Mon 03:10:04Postgres:<br>BŁĄD:  przygotowane wyrażenie "updArrivTime" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.zlecenie_monitorowane SET dojazd=$1 WHERE nr_zlec_naszego=$2;<br><br> - 0

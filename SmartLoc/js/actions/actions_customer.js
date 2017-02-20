@@ -187,7 +187,7 @@ function addButtonActions() {
 //}
 //------------------------------------------------------------------------------
 //function wybierzWiersz(e) {
-//    zlecenieWybrane = dajNrZlecenia(e);
+//    samochodWybrany = dajNrZlecenia(e);
 ////    if (!$("#okno_wiadomosc").hasClass("ukryj"))
 ////        ustawAdresyWiadomosc();
 //}

@@ -99,11 +99,11 @@ function refreshTruckData(i, teraz) {
     if (czasOdpyt != '')
         czasOdpyt = dajCzasTxt((teraz * 60 - parseInt(czasOdpyt)), 'ms');
 
-    // szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
-    // zakładam, że czas zostanie pobrany z Google Maps w minutach
-    var czasDojazdu = czasDojazduNastMiejsce(dane, false); // TODO: do wywalenia (serwer ma to liczyć)
-    czasDojazdu = dajCzasTxt(czasDojazdu, 'm');
-
+//    // szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
+//    // zakładam, że czas zostanie pobrany z Google Maps w minutach
+//    var czasDojazdu = czasDojazduNastMiejsce(dane, false); // TODO: do wywalenia (serwer ma to liczyć)
+//    czasDojazdu = dajCzasTxt(czasDojazdu, 'm');
+//
     // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
 //    dane_sam[i]["czas_dojazdu"] = czasDojazdu;
 

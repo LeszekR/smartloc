@@ -18,3 +18,4 @@ function dajNrRejNrZlec(e) {
     return $(wrsz).data('dane_samochodu')['sam_nr_rej'];
 }
 
+

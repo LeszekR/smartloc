@@ -214,5 +214,5 @@ function selNextStop($ord) {
 //------------------------------------------------------------------------------
 function updRouteDuration($time, $ord) {
     sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 
-              'dojazd=$1', 'nr_zlec_naszego=$2', array($time, $ord));
+              'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
 }
