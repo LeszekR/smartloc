@@ -4,6 +4,8 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.Telephony;
+import android.telephony.PhoneNumberUtils;
 import android.telephony.SmsMessage;
 import android.util.Log;
 
@@ -19,15 +21,17 @@ public class RawReceiver_Sms extends BroadcastReceiver {
     public void onReceive(Context context, Intent intent) {
         if (intent.getAction().equals(SMS_RECEIVED)) {
             Bundle bundle = intent.getExtras();
+
             if (bundle != null) {
                 // Get message objects.
                 Object[] pdus = (Object[]) bundle.get("pdus");
 
-                if (pdus == null || pdus.length == 0 ||
-                        !SmsMessage.createFromPdu((byte[]) pdus[0]).
-                                getOriginatingAddress().equals(SERVER_PHONE)) {
+                if (pdus == null || pdus.length == 0 )
                     return;
-                }
+
+                SmsMessage sms = SmsMessage.createFromPdu((byte[]) pdus[0]);
+                if( !SERVER_PHONE.equals(sms.getOriginatingAddress()) )
+                    return;
 
                 abortBroadcast(); // Do not show message to user.
 

@@ -2,6 +2,7 @@ package smartloc.driver.communication.raw.network;
 
 import android.net.Uri;
 import android.util.Log;
+import android.util.Pair;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
@@ -11,35 +12,70 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.PersistentData;
 import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.raw.RawSender;
 
 public class RawSender_Http {
+    //Working vars
+    public List<Packet> packetsBeingSent = new ArrayList<>();
+
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
     private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0031_odb_tel_http.php";
 
-    void handleAsyncHttpRequestResponse(String response, CompositePacket sentCompositePacket) {
-        Log.v(LOG_TAG, "Http request response: " + response);
+    void handleAsyncHttpRequestResponse(String response, int statusCode, CompositePacket sentCompositePacket) {
+        Log.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
-        //TODO: add status code handling
+        List<Packet> sentPackets = sentCompositePacket.getPackets();
 
-        if( response != null ) {
-            response = response.trim(); // for some reason it ends with a newline
-            Main.getInstance().getReceiver().getRawReceiver().received(response);
+        // remove from packets being sent
+        packetsBeingSent.removeAll(sentPackets);
+
+        if( statusCode == 200 ) {
+            PersistentData data = Main.getInstance().getPersistentData();
+            Set<Packet> packetsToSend = data.getPacketsToSend();
+
+            // remove from packets to send, because sent successfully
+            packetsToSend.removeAll(sentPackets);
+            data.setPacketsToSend(packetsToSend);
+
+            // handle message if any
+            if (response != null) {
+                response = response.trim(); // for some reason it ends with a newline
+
+                if (!response.isEmpty())
+                    Main.getInstance().getReceiver().getRawReceiver().received(response);
+            }
         }
     }
 
     public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
-        new AsyncHttpRequest(compositePacket).execute();
+        packetsBeingSent.addAll(compositePacket.getPackets());
+
+        try {
+            new AsyncHttpRequest(compositePacket).execute();
+        }
+        catch(Exception e) {
+            Log.e(LOG_TAG, "Could not create an async http request: " + e);
+            packetsBeingSent.removeAll(compositePacket.getPackets());
+        }
     }
 
-    String rawHttpRequest(Map<String, String> params) {
+    public boolean isBeingSent(Packet packet) {
+        return packetsBeingSent.contains(packet);
+    }
+
+    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
         try {
             URL url = new URL(SERVER_URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -99,7 +135,7 @@ public class RawSender_Http {
                     buffer.append(line + '\n');
                 }
 
-                return buffer.toString();
+                return new Pair<>(buffer.toString(), conn.getResponseCode());
             }
             finally {
                 conn.disconnect();
