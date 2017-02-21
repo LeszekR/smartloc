@@ -118,6 +118,14 @@ public class Packet {
         return sb.toString();
     }
 
+    @Override
+    public boolean equals(Object other) {
+        if( !(other instanceof Packet) )
+            return false;
+
+        return internalPacketID == ((Packet)other).internalPacketID;
+    }
+
     private static String sanitize(String string) {
         string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
         string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
