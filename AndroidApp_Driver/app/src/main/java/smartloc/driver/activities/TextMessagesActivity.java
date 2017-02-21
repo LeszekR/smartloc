@@ -1,11 +1,15 @@
 package smartloc.driver.activities;
 
+import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.os.Handler;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.Html;
 import android.util.Log;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.EditText;
@@ -23,6 +27,7 @@ import smartloc.driver.textMessages.TextMessage;
 public class TextMessagesActivity extends AppCompatActivity {
     //Data
     private static TextMessagesActivity activeActivity;
+    private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
     //Constants
@@ -37,6 +42,9 @@ public class TextMessagesActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_messages);
+
+        if( fadeInAnimation == null )
+            fadeInAnimation = AnimationUtils.loadAnimation(Main.getInstance(), R.anim.fade_in);
 
         WebView webView = (WebView)findViewById(R.id.web_view_messages);
         webView.getSettings();
@@ -89,18 +97,16 @@ public class TextMessagesActivity extends AppCompatActivity {
         if(!newContents.equals(previousWebViewContents)) {
             WebView webView = (WebView) findViewById(R.id.web_view_messages);
             webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
+            webView.setVisibility(View.INVISIBLE);
             previousWebViewContents = newContents;
 
             // scroll to bottom
             webView.setWebViewClient(new WebViewClient() {
                 @Override
-                public void onPageCommitVisible(WebView view, String url) {
-                    view.scrollTo(0, Integer.MAX_VALUE);
-                }
-
-                @Override
                 public void onPageFinished(WebView view, String url) {
                     view.scrollTo(0, Integer.MAX_VALUE);
+                    view.setVisibility(View.VISIBLE);
+                    view.startAnimation(fadeInAnimation);
                 }
             });
         }
