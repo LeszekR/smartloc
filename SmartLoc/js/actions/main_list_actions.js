@@ -13,7 +13,7 @@ function dajNrZlecenia(e) {
 }
 
 //------------------------------------------------------------------------------
-function dajNrRejNrZlec(e) {
+function dajNrRejWiersza(e) {
     var wrsz = dajWiersz(e);
     return $(wrsz).data('dane_samochodu')['sam_nr_rej'];
 }

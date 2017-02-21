@@ -9,16 +9,16 @@
 //------------------------------------------------------------------------------
 function ajaxGetFlex(refresh, funkcja, url, async, argumenty) {
     var dataSource = ajaxGet;
-    if (refresh) 
+    if (refresh)
         dataSource = ajaxGetNewOnly;
     dataSource(funkcja, url, async, argumenty);
 }
 
 //------------------------------------------------------------------------------
 function ajaxGet(funkcja, url, async, argumenty) {
-	if (typeof(argumenty) == 'undefined' || argumenty === null){
-		argumenty = '';
-	}
+    if (typeof (argumenty) == 'undefined' || argumenty === null) {
+        argumenty = '';
+    }
 
     if (argumenty != '')
         url += "?" + argumenty;
@@ -41,40 +41,40 @@ function ajaxGet(funkcja, url, async, argumenty) {
 var dataHashes = {};
 
 function ajaxGetNewOnly(funkcja, url, async, argumenty) {
-	(function(callback, url){
-		var newOnlyCallback = function(data){
-			if (data == null || data == ''){
-				return;
-			}
-			var newHash = md5(data);
-			if (oldHash == newHash){
-				return;
-			}
-			dataHashes[url] = newHash;
-			callback(data);
+    (function (callback, url) {
+        var newOnlyCallback = function (data) {
+            if (data == null || data == '') {
+                return;
+            }
+            var newHash = md5(data);
+            if (oldHash == newHash) {
+                return;
+            }
+            dataHashes[url] = newHash;
+            callback(data);
 //			funkcja(data);
-		}
-		
-		var oldHash = dataHashes[url];
-		if (oldHash !== undefined){
-			if (typeof(argumenty) == 'undefined' || argumenty === null){
-				argumenty = '';
-			}
-			else if (argumenty != ''){
-				argumenty += "&";
-			}
-			argumenty += "previousDataHash=" + oldHash;
-		}
-		
-		ajaxGet(newOnlyCallback, url, async, argumenty);
-	})(funkcja, url);
+        }
+
+        var oldHash = dataHashes[url];
+        if (oldHash !== undefined) {
+            if (typeof (argumenty) == 'undefined' || argumenty === null) {
+                argumenty = '';
+            }
+            else if (argumenty != '') {
+                argumenty += "&";
+            }
+            argumenty += "previousDataHash=" + oldHash;
+        }
+
+        ajaxGet(newOnlyCallback, url, async, argumenty);
+    })(funkcja, url);
 }
 
 //------------------------------------------------------------------------------
 function ajaxPost(funkcja, url, async, argumenty) {
-	if (typeof(argumenty) == 'undefined' || argumenty === null){
-		argumenty = '';
-	}
+    if (typeof (argumenty) == 'undefined' || argumenty === null) {
+        argumenty = '';
+    }
 
     var xhttp = new XMLHttpRequest();
     xhttp.open("POST", url, async);
@@ -210,7 +210,6 @@ function zapiszUzytk() {
             {
                 log_login: $(form).find('#log_login').val(),
                 log_haslo: $(form).find('#log_haslo').val(),
-
                 imie: $(form).find('#imie').val(),
                 nazwisko: $(form).find('#nazwisko').val(),
                 firma_id: $(form).find('#firma').val(),
@@ -219,14 +218,14 @@ function zapiszUzytk() {
                 mail: $(form).find('#mail').val(),
                 grupa_id: $(form).find('#grupa').val()
             },
-            wynikZapytBazy);
+    wynikZapytBazy);
 }
 
 //------------------------------------------------------------------------------
 function markMessageAsRead(message) {
     $.post('../php/0012_biuro_potw_przeczyt.php',
-		{
-			id: message.id_wiad
-		},
-		wynikZapytBazy);
+            {
+                id: message.id_wiad
+            },
+    wynikZapytBazy);
 }

@@ -23,7 +23,7 @@ function makeMainList(refresh) {
 
     dajSamochody(refresh);
 
-	mergeArrays(old_dane_sam, dane_sam, 'sam_nr_rej', newCar, carDeleted, carModified, true, {refresh: refresh});
+    mergeArrays(old_dane_sam, dane_sam, 'sam_nr_rej', newCar, carDeleted, carModified, true, {refresh: refresh});
 
     refreshTrucksList();
 
@@ -37,34 +37,34 @@ function makeMainList(refresh) {
 }
 
 //------------------------------------------------------------------------------
-function newCar(carData, index, additionalEventArgs){
-	var wiersz = carData["wiersz"];
-	if (wiersz == undefined){
-		wiersz = newNode("tr", ["id", "wiersz_" + index]);
-		$(wiersz).data("dane_samochodu", carData);
-		$(wiersz).data("newRow", true);
-		carData["wiersz"] = wiersz;
-		carData["wybierz"] = false;
-		
-		$("#samoch_lista_body").append(wiersz);
-	}
-	
-	if (additionalEventArgs.refresh){
-		addCarOntoMap(carData);
-	}
+function newCar(carData, index, additionalEventArgs) {
+    var wiersz = carData["wiersz"];
+    if (wiersz == undefined) {
+        wiersz = newNode("tr", ["id", "wiersz_" + index]);
+        $(wiersz).data("dane_samochodu", carData);
+        $(wiersz).data("newRow", true);
+        carData["wiersz"] = wiersz;
+        carData["wybierz"] = false;
+
+        $("#samoch_lista_body").append(wiersz);
+    }
+
+    if (additionalEventArgs.refresh) {
+        addCarOntoMap(carData);
+    }
 }
 
 //------------------------------------------------------------------------------
-function carDeleted(carData, index, additionalEventArgs){
-	$(carData.wiersz).remove();
-	deleteCarFromMap(carData);
+function carDeleted(carData, index, additionalEventArgs) {
+    $(carData.wiersz).remove();
+    deleteCarFromMap(carData);
 }
 
 //------------------------------------------------------------------------------
-function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, additionalEventArgs){
-	if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y){
-		refreshCarOnMap(newData);
-	}
+function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, additionalEventArgs) {
+    if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y) {
+        refreshCarOnMap(newData);
+    }
 }
 
 //------------------------------------------------------------------------------

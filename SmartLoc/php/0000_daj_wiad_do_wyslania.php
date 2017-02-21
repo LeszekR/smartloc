@@ -18,7 +18,7 @@ function getPendingMsgsSms($phone, $time = null) {
     }
 
     // sms : return msgs to be sent via sms + their ids to be marked "sent_via_sms"
-        if ($time !== null) {
+    if ($time !== null) {
 
         $wait = false;
         $msgIdArr = [];
@@ -117,4 +117,106 @@ function prepareSendToPhone($phone, $sendAll, $replyMethod) {
 
         sendToPhone($phone, substr($sendAllString, 1), $replyMethod);
     }
+}
+
+//------------------------------------------------------------------------------
+function prepareTransportOrder($ordNo) {
+    
+    $ordData = selTrpOrderData($ordNo);
+    $addrData = selTrpAddrData($ordNo);
+    $ferryData = selTrpFerryData($ordNo);
+
+
+    // basic data
+    $order = $ordData['nr_zlec_naszego'] . '*'
+            . $ordData['ladunek'] . '*'
+            . $ordData['typ_nacz'] . '*'
+            . $ordData['nr_referencyjny'] . '*'
+            . $ordData['uwagi_spec'];
+
+
+    // addresses
+    $addrLoad = '';
+    $addrUnload = '';
+    $addrCustBord = '';
+    $addrCustFinal = '';
+
+    $nLoad = 0;
+    $nUnload = 0;
+    $nCustBord = 0;
+    $nCustFinal = 0;
+
+    foreach ($addrData as $a) {
+        switch ($a['zal_rozl']) {
+            case 'zaladunek':
+                $nLoad ++;
+                addAddress($addrLoad, $a);
+                break;
+            case 'rozladunek':
+                $nUnload ++;
+                addAddress($addrUnload, $a);
+                break;
+            case 'odprawa_granica':
+                $nCustBord ++;
+                addAddress($addrCustBord, $a);
+                break;
+            case 'odprawa_ostateczna':
+                $nCustFinal ++;
+                addAddress($addrCustFinal, $a);
+                break;
+        }
+    }
+
+    $addrLoad = '*' . $nLoad . $addrLoad;
+    $addrUnload = '*' . $nUnload . $addrUnload;
+
+    if ($nCustBord) {
+        $addrCustBord = '*' . $nCustBord . $addrCustBord;
+    }
+
+    if ($nCustFinal) {
+        $addrCustFinal = '*' . $nCustFinal . $addrCustFinal;
+    }
+
+
+    // ferries
+    $ferry = '';
+    if ($ferryData) {
+
+        $ferry = count($ferryData);
+
+        foreach ($ferryData as $f) {
+            $ferry .= '*' .
+                    $ferryData['port_wyplyniecia'] .
+                    $ferryData['port_docelowy'] .
+                    $ferryData['armator'] .
+                    $ferryData['data_godz_wypl'];
+        }
+    }
+
+
+    // full string with transport order
+    return    $order
+            . $ferry
+            . $addrLoad
+            . $addrUnload
+            . $addrCustBord
+            . $addrCustFinal;
+}
+
+//------------------------------------------------------------------------------
+function addAddress(&$string, $address) {
+    $string .= '*' .
+            $address['kolejn'] . '*' .
+            $address['przew_start'] . '*' .
+            $address['przew_end'] . '*' .
+            $address['nazwa_firmy'] . '*' .
+            $address['miasto'] . '*' .
+            $address['kod'] . '*' .
+            $address['kod_2'] . '*' .
+            $address['ulica'] . '*' .
+            $address['nr_domu'] . '*' .
+            $address['nr_lokalu'] . '*' .
+            $address['x'] . '*' .
+            $address['y'];
 }

@@ -53,15 +53,9 @@ function receiveMsgFromOffice($trucks, $msg) {
         else {
             $messages[$i][0] = (int) $samochod_id;
 
-            $kolumny = "samochod_id, c";
-            $parametry = "$1, $2";
-            $wartosci = array($samochod_id, $sendTime);
-            $n_poz = sqlIndeksInsert("czasWiadBiura", "smartloc.pozycja", $kolumny, $parametry, $wartosci);
+            $n_poz = insIdCzasWiadBiura($samochod_id, $sendTime);
 
-            $kolumny = "samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie";
-            $parametry = "$1, $2, $3, $4, $5, $6";
-            $wartosci = array($samochod_id, 0, $author, $n_poz, $msg, $pic);
-            $wiadomosc_id = sqlIndeksInsert("wiadomoscBiuraN", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
+            $wiadomosc_id = insIdNewMsg($samochod_id, 0, $author, $n_poz, $msg, $pic);
 
             $messages[$i][1] = (int) $wiadomosc_id;
 

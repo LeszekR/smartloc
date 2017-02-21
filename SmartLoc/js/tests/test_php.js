@@ -137,3 +137,24 @@ function testPotwPrzeczyt() {
                 success: wynikZapytBazy
             });
 }    
+
+
+//------------------------------------------------------------------------------
+function testUsunPozOdbioru() {
+
+  
+    var daneWyslij = new FormData();
+    daneWyslij.append('sam_nr_rej', 6);
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: "../test/usun_poz_odbioru.php",
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+}    

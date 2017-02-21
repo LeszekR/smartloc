@@ -18,11 +18,11 @@
 #okno_akcje_samochodu {
     top: 27%;
     left: 35%;
-    width: 22%;
+    width: 28%;
     height: 46%;
     padding-top: 1rem;
-    padding-left: 2.5rem;
-    padding-right: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
 }
 #div_akc_sam_nagl,
 #okno_akcje_samochodu .prz_akcje_samoch,

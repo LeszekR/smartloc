@@ -454,6 +454,7 @@
                         <div class="okno_opis"><h3 data-tx="zestaw"></h3></div>
                         <div class="okno_tekst" id="akc_sam_zestaw"><h2></h2></div>
                     </div>
+                    <input id="prz_wyslij_zlecenie" type="button" class="przycisk prz_akcje_samoch" data-tx="wyslij_zlecenie" value=" ">
                     <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca" value=" ">
                     <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik" value=" ">
                     <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start" value=" ">

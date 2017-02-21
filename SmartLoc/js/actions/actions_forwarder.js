@@ -1,6 +1,6 @@
 //==============================================================================
 function obslugaPolFormularzy() {
-    
+
     // okno "Dodaj użytkownika"
     new PoleTekstNiepuste('grupa');
     new PoleTekstNiepuste('firma');
@@ -48,7 +48,6 @@ function addActions(type) {
 //------------------------------------------------------------------------------
 function addButtonActions() {
     var button_acts = [
-
 //        // górny pasek - przyciski
 //        ["prz_pl", jezykPl],
 //        ["prz_en", jezykEn],
@@ -68,16 +67,13 @@ function addButtonActions() {
         ["prz_sam_wiadomosc", pokazWiadomosc],
         ["prz_sam_zlecenia", showOrders],
         ["prz_sam_odswiez", refreshMainList],
-
         // ekran zlecenia
         ["prz_zlec_szukaj", wZasieguZlecenia], // TODO: tymczasowa zmiana
         ["prz_zlec_odswiez", refreshOrderList],
-
         // ekran trasa
         ["prz_wiad_akcje", ],
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
-
 //        // okno kolory
 //        ["prz_szary", kolorSzary],
 //        ["prz_zielony", kolorZielony],
@@ -87,13 +83,13 @@ function addButtonActions() {
 //        ["prz_kolory_anuluj", anulujKolory],
 
         // okno akcje samochodu
+        ["prz_wyslij_zlecenie", sendTrpOrder],
         ["prz_zadzwon_kierowca", ],
-        ["prz_zadzwon_przewoznik", ],
-        ["prz_monitoruj_start", testPotwPrzeczyt],
-        ["prz_monitoruj_stop", testCron],
-        ["prz_sms_aktywacja", testWiadomMobil],
+        ["prz_zadzwon_przewoznik", testUsunPozOdbioru], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_monitoruj_start", testPotwPrzeczyt], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
+        ["prz_monitoruj_stop", testCron], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_sms_aktywacja", testWiadomMobil], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
-
         // okno wyślij wiadomość
         ["prz_czy_zal_skonczony", ],
         ["prz_czy_rozl_skonczony", ],
@@ -103,12 +99,10 @@ function addButtonActions() {
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
-
         // okno nowy użytkownik
         // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
         ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
-
 //        // filtr samochodów
 //        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
 //        ["prz_text_combo_1", zamienTekstCombo],
@@ -125,15 +119,14 @@ function addButtonActions() {
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
-
-        // dialog
+                // dialog
 //        ["prz_dialog_ok", ukryjDialog],
     ];
 
     button_acts.forEach(function (p) {
         var element = document.getElementById(p[0]);
-        if (element !== undefined){
-                element.addEventListener('click', p[1]);
+        if (element !== undefined) {
+            element.addEventListener('click', p[1]);
         }
     });
 
@@ -155,7 +148,7 @@ function addButtonActions() {
 //            pokazWiadAdresyN();
 //        });
 //    });
-    
+
 //    // wybór zdjęć do wysłania
 //    $('#wybor_plikow').change(dodajZdjecia);
 }
@@ -212,4 +205,24 @@ function wybierzZlecenie(e) {
 //------------------------------------------------------------------------------
 function addActionsOrderList(row) {
     row.addEventListener('click', wybierzZlecZListy);
+}
+
+//------------------------------------------------------------------------------
+function sendTrpOrder() {
+//    ajaxPost(wynikZapytBazy, '../php/0012_wyslij_zlecenie.php', false, 'nr_zlec_naszego=' + zlecenieWybrane);
+
+    var daneWyslij = new FormData();
+    daneWyslij.append('nr_zlec_naszego', zlecenieWybrane);
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: '../php/0012_wyslij_zlecenie.php',
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
 }

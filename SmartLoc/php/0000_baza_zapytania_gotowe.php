@@ -2,15 +2,12 @@
 
 require '0000_baza_zapytania_proste.php';
 
+//==============================================================================
 //------------------------------------------------------------------------------
 function getGlobalVar($variableName) {
     return sqlSelect(null, 'smartloc.zmienne_globalne', $variableName);
 }
 
-////------------------------------------------------------------------------------
-//function updCronNetCounter($phone, $counter) {
-//    sqlUpdate('updCronNetCounter', 'smartloc.kierowca_monitorowany', 'cron_net_counter=$2', 'telefon=$1', array($phone, $counter));
-//}
 //------------------------------------------------------------------------------
 function setCronSms($phone, $activateSms) {
     $sql = 'UPDATE smartloc.kierowca_monitorowany 
@@ -19,19 +16,10 @@ function setCronSms($phone, $activateSms) {
     BazaPg::sqlZapytanie('setCronSms', $sql, array($activateSms, $phone));
 }
 
-//------------------------------------------------------------------------------
-function updViaSms($msgId) {
-    sqlUpdate('updViaSms', 'smartloc.wiadomosc', 'sent_via_sms=$2', 'id=$1', array($msgId, true));
-}
-
+//==============================================================================
 //------------------------------------------------------------------------------
 function selFirebaseId($phone) {
     return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
-}
-
-//------------------------------------------------------------------------------
-function updPhoneStatus($status, $phone) {
-    return sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $2", array($status, $phone));
 }
 
 //------------------------------------------------------------------------------
@@ -50,6 +38,11 @@ function selRegNo($samochod_id) {
 }
 
 //------------------------------------------------------------------------------
+function selTruckId($ordNo) {
+    return sqlSelect('selTruckId', "public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $1", array($ordNo));
+}
+
+//------------------------------------------------------------------------------
 function selPhone($samochod_id) {
     return sqlSelect('selPhone', "public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
 }
@@ -60,23 +53,78 @@ function selOrderNo($regNo) {
 }
 
 //------------------------------------------------------------------------------
-function updMsgPositionO($position, $msgId) {
-    sqlUpdate('updMsgPositionO', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, $msgId));
+function selTrpOrderData($ord) {
+    $sql = 'SELECT 
+                nr_zlec_naszego, 
+                ladunek, 
+                typ_nacz, 
+                nr_referencyjny, 
+                uwagi_spec
+            FROM public.sl_zlecenie
+            WHERE nr_zlec_naszego = $1';
+    return BazaPg::sqlZapytanie('selTrpOrderData', $sql, array($ord));
 }
 
 //------------------------------------------------------------------------------
-function updMsgPositionC($position, $msgId) {
-    sqlUpdate('updMsgPositionC', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, $msgId));
+function selTrpAddrData($ord) {
+    $sql = 'SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;';
+    return BazaPg::sqlZapytanie('selTrpAddrData', $sql, array($ord), false);
 }
 
 //------------------------------------------------------------------------------
-function insIdPic($picReceivedName) {
-    return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($picReceivedName));
+function selTrpFerryData($ord) {
+    $sql = 'SELECT *
+            FROM public.sl_prom_zlecenie
+            WHERE nr_zlec_naszego = $1';
+    return BazaPg::sqlZapytanie('selTrpFerryData', $sql, array($ord));
 }
 
 //------------------------------------------------------------------------------
-function updPicName($picNewName, $picId) {
-    sqlUpdate('updPicName', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($picNewName, $picId));
+function selOrdersAll() {
+    $sql = "SELECT 
+                klient, 
+                kli_zlec_nr,
+                
+                zal_kli_start_data,
+                zal_kli_start_godz,
+                zal_kod_poczt,
+                zal_miasto,
+                zal_liczba_miejsc,
+                
+                rozl_kli_start_data,
+                rozl_kli_start_godz,
+                rozl_kod_poczt,
+                rozl_miasto,
+                rozl_liczba_miejsc,
+                
+                kli_cena, 
+                kli_wal,
+                
+                przewoznik,
+                
+                nr_zlec_naszego,
+                status,
+                sped_kli,
+                sped_auto
+                
+            FROM public.sl_zlecenie;";
+
+    return BazaPg::sqlZapytanie(null, $sql);
 }
 
 //------------------------------------------------------------------------------
@@ -172,14 +220,6 @@ function selPhonesAll() {
 }
 
 //------------------------------------------------------------------------------
-function delSmsOld() {
-    // ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
-    // czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone
-    // tylko nie dotarło potwierdzenie, albo nie zostały doręczone i już takie pozostaną
-    // obsłużyć też przypadek wielu firm korzystających z wielu baz SmartLoc
-}
-
-//------------------------------------------------------------------------------
 function selTruckOrders($samochod_id) {
     $sql = 'SELECT nr_zlec_naszego
             FROM public.sl_zlecenie
@@ -212,13 +252,14 @@ function selNextStop($ord) {
 }
 
 //------------------------------------------------------------------------------
-function updRouteDuration($time, $ord) {
-    sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
+function selMsgDataId($msgId) {
+    return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
 
+//==============================================================================
 //------------------------------------------------------------------------------
-function selMsgDataId($msgId) {
-    return sqlSelect('', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
+function insIdPic($picReceivedName) {
+    return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($picReceivedName));
 }
 
 //------------------------------------------------------------------------------
@@ -227,4 +268,65 @@ function insMsgOfficeReadTime($samochod_id, $sendTime) {
     $parametry = "$1, $2";
     $wartosci = array($samochod_id, $sendTime);
     return sqlIndeksInsert('insMsgReadTime', 'smartloc.pozycja', $kolumny, $parametry, $wartosci);
+}
+
+//------------------------------------------------------------------------------
+function insOrderMsg($ordNo) {
+    return 0;
+}
+
+//------------------------------------------------------------------------------
+function insIdCzasWiadBiura($samochod_id, $sendTime) {
+    $kolumny = "samochod_id, c";
+    $parametry = "$1, $2";
+    $wartosci = array($samochod_id, $sendTime);
+    return sqlIndeksInsert("insIdCzasWiadBiura", "smartloc.pozycja", $kolumny, $parametry, $wartosci);
+}
+
+//------------------------------------------------------------------------------
+function insIdNewMsg($samochod_id, $msgId, $author, $n_poz, $msg, $pic) {
+    $kolumny = "samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie";
+    $parametry = "$1, $2, $3, $4, $5, $6";
+    $wartosci = array($samochod_id, $msgId, $author, $n_poz, $msg, $pic);
+    return sqlIndeksInsert("insIdNewMsg", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
+}
+
+//==============================================================================
+//------------------------------------------------------------------------------
+function updViaSms($msgId) {
+    sqlUpdate('updViaSms', 'smartloc.wiadomosc', 'sent_via_sms=$2', 'id=$1', array($msgId, true));
+}
+
+//------------------------------------------------------------------------------
+function updPhoneStatus($status, $phone) {
+    return sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $2", array($status, $phone));
+}
+
+//------------------------------------------------------------------------------
+function updMsgPositionO($position, $msgId) {
+    sqlUpdate('updMsgPositionO', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, $msgId));
+}
+
+//------------------------------------------------------------------------------
+function updMsgPositionC($position, $msgId) {
+    sqlUpdate('updMsgPositionC', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, $msgId));
+}
+
+//------------------------------------------------------------------------------
+function updPicName($picNewName, $picId) {
+    sqlUpdate('updPicName', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($picNewName, $picId));
+}
+
+//------------------------------------------------------------------------------
+function updRouteDuration($time, $ord) {
+    sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
+}
+
+//==============================================================================
+//------------------------------------------------------------------------------
+function delSmsOld() {
+// ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
+// czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone
+// tylko nie dotarło potwierdzenie, albo nie zostały doręczone i już takie pozostaną
+// obsłużyć też przypadek wielu firm korzystających z wielu baz SmartLoc
 }

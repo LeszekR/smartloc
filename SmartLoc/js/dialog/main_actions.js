@@ -15,6 +15,9 @@ function dajNaglowek(evn) {
 
 //------------------------------------------------------------------------------
 function tworzAkcjeSamochodu(powiazanyWrsz) {
+    
+    zlecenieWybrane = $(powiazanyWrsz).data('dane_samochodu')['nr_zlec_naszego'];
+    
     var przewoznik = dajDzieckoPoKlasie(powiazanyWrsz, "przewoznik").innerHTML;
     dajElemPoId("akc_sam_przewoznik").children[0].innerHTML = przewoznik;
 
