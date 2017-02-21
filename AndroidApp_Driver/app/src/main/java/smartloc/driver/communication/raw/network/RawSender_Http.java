@@ -19,6 +19,7 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
+import smartloc.driver.Util;
 import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.raw.RawSender;
@@ -66,7 +67,7 @@ public class RawSender_Http {
             new AsyncHttpRequest(compositePacket).execute();
         }
         catch(Exception e) {
-            Log.e(LOG_TAG, "Could not create an async http request: " + e);
+            Log.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
             packetsBeingSent.removeAll(compositePacket.getPackets());
         }
     }
@@ -113,7 +114,7 @@ public class RawSender_Http {
                         writer.close();
                 }
                 catch(Exception e) {
-                    Log.e(LOG_TAG, "Could not close streams while sending HTTP request.", e);
+                    Log.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
                     return null;
                 }
             }
@@ -145,13 +146,13 @@ public class RawSender_Http {
                         reader.close();
                 }
                 catch(Exception e) {
-                    Log.e(LOG_TAG, "Could not close streams while sending HTTP request.", e);
+                    Log.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
                     return null;
                 }
             }
         }
         catch(Exception e) {
-            Log.e(LOG_TAG, "Could not send HTTP request.", e);
+            Log.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
             return null;
         }
     }
