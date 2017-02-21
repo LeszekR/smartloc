@@ -10,6 +10,7 @@ import java.util.Arrays;
 public class Permissions {
     //Constants
     private static final String[] REQUIRED_PERMISSIONS = {
+            "android.permission.ACCESS_NETWORK_STATE",
             "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.ACCESS_COARSE_LOCATION",
             "android.permission.READ_PHONE_STATE",
