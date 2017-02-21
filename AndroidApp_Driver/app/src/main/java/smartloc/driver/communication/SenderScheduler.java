@@ -6,6 +6,7 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
+import smartloc.driver.Util;
 import smartloc.driver.communication.raw.RawSendMethod;
 import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.communication.raw.network.RawSender_Http;
@@ -56,7 +57,7 @@ class SenderScheduler {
     }
 
     private void trySendScheduledPackets_network() {
-        if( !Main.getInstance().getSender().isNetworkConnected() )
+        if( !Util.isNetworkConnected() )
             return;
 
         Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
@@ -82,7 +83,9 @@ class SenderScheduler {
     }
 
     private void trySendScheduledPackets_sms() {
-        if( !Main.getInstance().getSender().canSendSmsNow() )
+        RawSender rawSender = Main.getInstance().getSender().getRawSender();
+
+        if( !rawSender.getSmsRawSender().canSendSmsNow() )
             return;
 
         Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
@@ -114,7 +117,7 @@ class SenderScheduler {
             // try send if there are any
             if( !filteredPacketsToSend.isEmpty() ) {
                 CompositePacket compositePacket = new CompositePacket(filteredPacketsToSend);
-                Main.getInstance().getSender().getRawSender().trySend(compositePacket, RawSendMethod.SMS);
+                rawSender.trySend(compositePacket, RawSendMethod.SMS);
             }
         }
     }

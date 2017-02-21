@@ -4,7 +4,7 @@ enum PacketTypeToServer {
     UNKNOWN('?', false),
     TEXT_MESSAGE('w', true),
     TEXT_AND_IMAGE_MESSAGE('z', false),
-    REPORT_POSITION('p', true),
+    REPORT_POSITION('p', false),
     POSITION_WHEN_RECEIVED_TEXT_MESSAGE('o', true),
     POSITION_WHEN_VIEWED_TEXT_MESSAGE('c', true),
     TEXT_MESSAGE_PART('s', true),

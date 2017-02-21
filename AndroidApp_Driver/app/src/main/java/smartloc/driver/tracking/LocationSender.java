@@ -12,6 +12,7 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
+import smartloc.driver.Util;
 
 public class LocationSender extends BroadcastReceiver {
     private static final String LOG_TAG = "MyLocationSender";
@@ -43,7 +44,7 @@ public class LocationSender extends BroadcastReceiver {
         Set<Position> positions = getPositions();
         positions.add(new Position(location));
 
-        if (Main.getInstance().getSender().isNetworkConnected()) {
+        if (Util.isNetworkConnected()) {
             Log.d(LOG_TAG, "sendLocation: lat: " + location.getLatitude() + " lon: " + location.getLongitude());
             Main.getInstance().getSender().sendPositions(positions);
             positions.clear();

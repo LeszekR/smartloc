@@ -3,9 +3,13 @@ package smartloc.driver;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import java.util.Locale;
 
 public class Util {
@@ -25,5 +29,21 @@ public class Util {
         Configuration conf = res.getConfiguration();
         conf.locale = newLocale;
         res.updateConfiguration(conf, dm);
+    }
+
+    public static boolean isNetworkConnected() {
+        ConnectivityManager connMan = (ConnectivityManager)Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
+        NetworkInfo netInfo = connMan.getActiveNetworkInfo();
+        return netInfo != null && netInfo.isConnected();
+    }
+
+    public static String exceptionToString(Exception e) {
+        if( e == null )
+            return "null";
+
+        StringWriter sw = new StringWriter();
+        e.printStackTrace(new PrintWriter(sw));
+
+        return e.getMessage() + "\n" + sw.toString();
     }
 }
