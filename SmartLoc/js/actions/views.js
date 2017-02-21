@@ -54,15 +54,15 @@ function pokazSamochody() {
 
 //------------------------------------------------------------------------------
 function showRoute() {
-    wyslij_wiad.forEach(ukryjElement);
-    samoch_html.forEach(ukryjElement);
-    ukryjElement("samoch_mapa");
+	wyslij_wiad.forEach(ukryjElement);
+	samoch_html.forEach(ukryjElement);
+	ukryjElement("samoch_mapa");
 
-    clearBigPic();
-    wiad_html.forEach(pokazElement);
-    
+	clearBigPic();
+	wiad_html.forEach(pokazElement);
+	
 
-    setActiveView("route");
+	setActiveView("route");
 }
 
 //------------------------------------------------------------------------------

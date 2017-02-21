@@ -4,10 +4,12 @@ var ostatnieDaneNowychZlecen = null;
 
 //------------------------------------------------------------------------------
 function wZasieguZlecenia(){ // TODO: usunąć
-    var lat = dane_adr[0]['y'];
-    var lng = dane_adr[0]['x'];
-    var t_koniec = dane_adr[0]['t_koniec'];
-    sprawdzSamochodyWZasieguZlecenia(lat, lng, t_koniec);
+	wczytaj(function(){
+		var lat = dane_adr[0]['y'];
+		var lng = dane_adr[0]['x'];
+		var t_koniec = dane_adr[0]['t_koniec'];
+		sprawdzSamochodyWZasieguZlecenia(lat, lng, t_koniec);
+	});
 }
 
 //------------------------------------------------------------------------------

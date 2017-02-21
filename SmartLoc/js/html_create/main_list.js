@@ -13,6 +13,13 @@ function initMainList() {
 }
 
 //------------------------------------------------------------------------------
+function refreshMainListGui() {
+	wczytaj(function(){
+		makeMainList(true);
+	});
+}
+
+//------------------------------------------------------------------------------
 function refreshMainList() {
     makeMainList(true);
 }
