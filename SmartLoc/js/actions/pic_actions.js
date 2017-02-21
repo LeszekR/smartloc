@@ -73,7 +73,7 @@ function powiekszZdjecie() {
 
 function zmniejszZdjecie() {
     if (zoomZdjecia > 1) {
-        zoomZdjecia /= 1 + krokZoomZdjecia
+        zoomZdjecia *= 1 - krokZoomZdjecia
         wyswietlZdjecie(zdjecieDuze,
                 dajElemPoId("wiadomosc_zdjecie_duze"),
                 dajElemPoId("zdjecie_tekst"),
@@ -86,15 +86,23 @@ function skalujZdjecie(e) {
     var e = window.event || e;
     var skala = Math.max(-1, Math.min(1, (e.wheelDelta || -e.detail)));
 
-    if (skala > 0)
+    var scrollBeforeX = $("#zdjecie_tekst").scrollLeft();
+    var scrollBeforeY = $("#zdjecie_tekst").scrollTop();
+
+
+    if (skala > 0){
         powiekszZdjecie();
-    else if (skala < 0)
+	}
+    else if (skala < 0){
         zmniejszZdjecie();
+	}
 
     var delta = krokZoomZdjecia * (skala > 0 ? 1 : -1);
     var dx = e.layerX * delta;
     var dy = e.layerY * delta;
-    przesunZdjecieXY(dx, dy);
+    
+    $("#zdjecie_tekst").scrollLeft(scrollBeforeX + dx);
+    $("#zdjecie_tekst").scrollTop(scrollBeforeY + dy);
 
     e.preventDefault();
 
@@ -123,33 +131,27 @@ function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
     var cWys = wys;
 
     // ustawienie proporcji granic zdjęcia na canvas
-    if (cSzer / cWys < zSzer / zWys)
+    if (cSzer / cWys < zSzer / zWys){
         cWys = cSzer * zWys / zSzer;
-    else
+	}
+    else {
         cSzer = cWys * zSzer / zWys;
+	}
 
+	
     // rozmiar canvas
     if (skaluj) {
-        cSzer = cSzer * zoomZdjecia;
-        cWys = cWys * zoomZdjecia;
-
-        if (cSzer > szer)
-            canvasElem.width = cSzer;
-        if (cWys > wys)
-            canvasElem.height = cWys;
-
-    } else {
-        canvasElem.width = szer;
-        canvasElem.height = wys;
+		canvasElem.width = szer * zoomZdjecia;
+		canvasElem.height = wys * zoomZdjecia;
     }
+    else {
+		canvasElem.width = szer;
+		canvasElem.height = wys;
+	}
 
     // wyśrodkowanie zdjęcia
-    var cX = 0;
-    var cY = 0;
-    if (cSzer < szer)
-        cX = (szer - cSzer) / 2;
-    if (cWys < wys)
-        cY = (wys - cWys) / 2;
+    var cX = (szer - cSzer) / 2;
+    var cY = (wys - cWys) / 2;
 
     // wycentrowanie całego canvas w ramce
 //    xZdjeciePrzesun = (cSzer - szer) / 2;
@@ -159,7 +161,7 @@ function wyswietlZdjecie(zdjecie, canvasElem, ramka, skaluj) {
     // wyświetlenie zdjęcia
     var ctx = canvasElem.getContext('2d');
     ctx.clearRect(0, 0, canvasElem.width, canvasElem.height);
-    ctx.drawImage(zdjecie, cX, cY, cSzer, cWys);
+    ctx.drawImage(zdjecie, cX * zoomZdjecia, cY * zoomZdjecia, cSzer * zoomZdjecia, cWys * zoomZdjecia);
 }
 
 //------------------------------------------------------------------------------
