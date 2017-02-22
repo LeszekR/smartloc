@@ -175,6 +175,11 @@ public class TextMessagesActivity extends AppCompatActivity {
     private void sendAndRegister(String message) {
         int textMessageID = Main.getInstance().getPersistentData().takeNextTextMessageID();
 
+        if( textMessageID < 0 ) {
+            Log.e(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
+            return;
+        }
+
         Main.getInstance().getSender().sendTextMessage(message, textMessageID);
 
         PersistentData data = Main.getInstance().getPersistentData();

@@ -20,6 +20,7 @@ public class Order {
     private String trailorType;
     private String cargo;
     private String loadingRefNo;
+    private String extraInfo;
 
     public int getRevision() {
         return revision;
@@ -45,10 +46,27 @@ public class Order {
         return loadingRefNo;
     }
 
+    public String getExtraInfo() {
+        return extraInfo;
+    }
+
+    public Order(int revision, String orderID, Status status, String trailorType, String cargo, String loadingRefNo, String extraInfo) {
+        this.revision = revision;
+        this.orderID = orderID;
+        this.status = status;
+        this.trailorType = trailorType;
+        this.cargo = cargo;
+        this.loadingRefNo = loadingRefNo;
+        this.extraInfo = extraInfo;
+    }
+
     public void addToInterface(TextView textView) {
         textView.append(Util.translate(R.string.order) + ' ' + orderID);
         textView.append('\n' + status.translated());
-        textView.append("\n_____________");
+        textView.append('\n' + trailorType);
+        textView.append('\n' + cargo);
+        textView.append('\n' + loadingRefNo);
+        textView.append('\n' + extraInfo);
 
         for (Entry entry : entries) {
             entry.addToInterface(textView);

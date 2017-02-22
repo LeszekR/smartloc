@@ -41,6 +41,14 @@ public class Receiver {
                 case TEXT_MESSAGE:
                     ReceivedPacketInterpreter.receivedTextMessage(Integer.valueOf(vars.get(0)), Long.valueOf(vars.get(1)), vars.get(2), vars.get(3));
                     break;
+
+                case ORDER:
+                    ReceivedPacketInterpreter.receivedOrder(Integer.valueOf(vars.get(0)),
+                            vars.get(1),
+                            vars.get(2),
+                            vars.get(3),
+                            vars.get(4),
+                            vars.get(5));
             }
         }
         catch( Exception e ) {
