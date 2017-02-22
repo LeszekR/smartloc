@@ -9,6 +9,7 @@ import android.telephony.PhoneNumberUtils;
 import android.telephony.SmsMessage;
 import android.util.Log;
 
+import smartloc.driver.DebugSettings;
 import smartloc.driver.Main;
 
 import static smartloc.driver.communication.raw.RawSender.SERVER_PHONE;
@@ -19,6 +20,9 @@ public class RawReceiver_Sms extends BroadcastReceiver {
 
     @Override
     public void onReceive(Context context, Intent intent) {
+        if( !DebugSettings.USE_SMS )
+            return;
+
         if (intent.getAction().equals(SMS_RECEIVED)) {
             Bundle bundle = intent.getExtras();
 

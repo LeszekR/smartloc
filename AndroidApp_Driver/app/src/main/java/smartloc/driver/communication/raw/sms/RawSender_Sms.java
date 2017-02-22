@@ -7,6 +7,7 @@ import android.util.Log;
 
 import java.util.Set;
 
+import smartloc.driver.DebugSettings;
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
 import smartloc.driver.Util;
@@ -20,6 +21,11 @@ public class RawSender_Sms {
 
     public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
+
+        if( !DebugSettings.USE_SMS ) {
+            Log.v(LOG_TAG, "Not sending because sms functionality disabled via debug settings.");
+            return;
+        }
 
         try {
             SmsManager smsManager = SmsManager.getDefault();
@@ -38,6 +44,9 @@ public class RawSender_Sms {
     }
 
     public boolean canSendSmsNow() {
+        if( !DebugSettings.USE_SMS )
+            return false;
+
         TelephonyManager manager = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
 
         // can't send sms ever
