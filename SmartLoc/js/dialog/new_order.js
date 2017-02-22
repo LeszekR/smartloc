@@ -87,6 +87,7 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas) {
                                 koniecZlecenia: samTerminRozl,
                                 czasPrzybycia: czasPrzybycia,
                                 odleglosc: odleglosc,
+                                czas: czas,
                             };
                         }
                     }
