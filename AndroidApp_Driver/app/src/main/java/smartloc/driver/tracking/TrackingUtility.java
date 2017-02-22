@@ -7,6 +7,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.support.v4.app.NotificationCompat;
 import android.util.Log;
 
 import smartloc.driver.Main;
@@ -16,6 +17,7 @@ import smartloc.driver.Util;
 public class TrackingUtility {
     //Constants
     private static final String LOG_TAG = "TrackingUtility";
+    private static final int NOTIFICATION_ID = 1;
 
     public static void startTracking(Activity activity) {
         Log.i(LOG_TAG, "Starting tracking.");
@@ -24,12 +26,20 @@ public class TrackingUtility {
         activity.startService(intentService);
 
         // add status bar icon
-        Notification notification = new Notification(android.R.drawable.stat_notify_sync_noanim,
-                Util.translate(R.string.app_name),
-                System.currentTimeMillis());
+        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(activity)
+                .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
+                .setContentTitle(Util.translate(R.string.app_name));
+        Intent resultIntent = new Intent(activity, activity.getClass());
+        PendingIntent resultPendingIntent = PendingIntent.getActivity(
+                activity,
+                0,
+                resultIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT);
+        mBuilder.setContentIntent(resultPendingIntent);
+        Notification notification = mBuilder.build();
         notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
-        NotificationManager notifier = (NotificationManager)activity.getSystemService(Context.NOTIFICATION_SERVICE);
-        notifier.notify(1, notification);
+        NotificationManager mNotifyMgr = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
+        mNotifyMgr.notify(NOTIFICATION_ID, notification);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
     }
@@ -45,7 +55,7 @@ public class TrackingUtility {
         activity.stopService(intentService);
 
         // remove status bar icon
-        ((NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(1);
+        ((NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(false);
     }
