@@ -40,6 +40,12 @@ function setActiveView(viewName) {
 
 //==============================================================================
 function pokazSamochody() {
+	if (activeView == "orders"){
+		zlec_html.forEach(ukryjElement);
+	}
+	
+	ukryjAutaWZasiegu();
+	
     samoch_html.forEach(pokazElement);
     pokazElement("samoch_mapa");
     pokazMapeSamochodow();
@@ -54,15 +60,15 @@ function pokazSamochody() {
 
 //------------------------------------------------------------------------------
 function showRoute() {
-    wyslij_wiad.forEach(ukryjElement);
-    samoch_html.forEach(ukryjElement);
-    ukryjElement("samoch_mapa");
+	wyslij_wiad.forEach(ukryjElement);
+	samoch_html.forEach(ukryjElement);
+	ukryjElement("samoch_mapa");
 
-    clearBigPic();
-    wiad_html.forEach(pokazElement);
-    
+	clearBigPic();
+	wiad_html.forEach(pokazElement);
+	
 
-    setActiveView("route");
+	setActiveView("route");
 }
 
 //------------------------------------------------------------------------------

@@ -2,7 +2,7 @@
     text-align: center;
 }
 #zdjecie_tekst {
-    overflow: auto;
+    overflow: scroll;
 }
 #wiadomosc_zdjecie_duze {
     position: relative;

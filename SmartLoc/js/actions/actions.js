@@ -5,18 +5,36 @@ var wlaczEventy = true;
 var zaznaczSamochody = true;
 var nZaznaczonych = 0;
 
+
 //==============================================================================
 function smartloc_init() {
-    dajSlownik();
-    initMainList();
+	wczytaj(function(){
+		dajSlownik();
+		initMainList();
 
-    addActionsCommon('init');
-    addButtonActionsCommon();
-    
-    addActions('init');
-    addButtonActions();
-    
-    obslugaPolFormularzy();
+		addActionsCommon('init');
+		addButtonActionsCommon();
+		
+		addActions('init');
+		addButtonActions();
+		
+		obslugaPolFormularzy();
+	});
+}
+
+//==============================================================================
+function wczytaj(funkcja){
+	pokazElement("szyba_wczytywanie");
+	setTimeout(function(){
+		try {
+			funkcja();
+			ukryjElement("szyba_wczytywanie");
+		}
+		catch(ex){
+			ukryjElement("szyba_wczytywanie");
+			throw ex;
+		}
+	}, 1);
 }
 
 ////==============================================================================
@@ -86,7 +104,7 @@ function addButtonActionsCommon() {
 //        ["prz_sam_pozycja", ],
 //        ["prz_sam_wiadomosc", pokazWiadomosc],
 //        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_sam_odswiez", refreshMainList],
+        ["prz_sam_odswiez", refreshMainListGui],
 
 //        // ekran trasa
 //        ["prz_wiad_samochody", pokazSamochody],

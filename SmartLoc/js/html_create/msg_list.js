@@ -2,9 +2,11 @@ var currentOrderId;
 
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
-    currentOrderId = dajNrZlecenia(e);
-    showRoute();
-    initRouteView(currentOrderId);
+	wczytaj(function(){
+		currentOrderId = dajNrZlecenia(e);
+		showRoute();
+		initRouteView(currentOrderId);
+	});
 }
     
 //------------------------------------------------------------------------------

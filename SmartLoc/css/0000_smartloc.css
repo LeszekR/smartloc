@@ -32,4 +32,21 @@ body > div {
     -khtml-user-select: none; /* webkit (konqueror) */
     -ms-user-select: none; /* IE10+ */
 }
-
+/*----------------------------------------------------------------------------*/
+#szyba_wczytywanie {
+	background-color: rgba(50, 50, 50, 0.5);
+	display: table;
+}
+#szyba_wczytywanie.ukryj {
+	display: none;
+}
+#szyba_wczytywanie div {
+	display: table-cell;
+	vertical-align: middle;
+	text-align: center;
+}
+#szyba_wczytywanie span {
+	font-weight: bold;
+	font-size: 30px;
+	color: white;
+}

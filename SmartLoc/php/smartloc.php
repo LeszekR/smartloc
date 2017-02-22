@@ -568,6 +568,13 @@
                 </div>
             </div>
 
+            <!--=============================================================-->
+            <div id="szyba_wczytywanie" class="ukryj">
+				<div>
+					<span>Wczytywanie...</span>
+				</div>
+            </div>
+
         </div>
     </body>
 </html>
