@@ -56,6 +56,7 @@ function sqlSelect($nazwaZapyt, $tablica, $kolumny = '', $warunki = '', $wartosc
 
 //------------------------------------------------------------------------------
 function sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci) {
+    $parametry = paramString($kolumny);
     $sql = "INSERT INTO $tablica ($kolumny) VALUES ($parametry);";
     return BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosci);
 }
@@ -106,4 +107,15 @@ function sqlExists($nazwaZapyt, $tablica, $warunki, $kryteria) {
 function alert($tekst) {
     echo $tekst;
     exit(1);
+}
+
+//------------------------------------------------------------------------------
+function paramString($kolumny) {
+    $params = '';
+    str_replace(' ', '', $kolumny);
+    $kl = split(',', $kolumny);
+    for ($i = 1; $i <= count($kl); $i++) {
+        $params .= ',$' . $i;
+    }
+    return substr($params, 1);
 }

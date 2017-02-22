@@ -85,6 +85,7 @@ function pokazZdjecie(powiazanaWiadomosc) {
 
     zdjecie_html.forEach(pokazElement);
 
+    wyslij_wiad.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
     
@@ -95,6 +96,7 @@ function pokazZdjecie(powiazanaWiadomosc) {
 function schowajZdjecie() {
     clearBigPic();
     zdjecie_html.forEach(ukryjElement);
+    wyslij_wiad.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 
     setActiveView("route");
@@ -155,7 +157,9 @@ function ukryjKolory() {
 function pokazWiadomosc() {
     ustawAdresyWiadomosc()
     wyslij_wiad.forEach(pokazElement);
+    zdjecie_html.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
+    ukryjElement("trasa_mapa");
     
     setActiveView("newMessage");
 }

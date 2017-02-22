@@ -101,6 +101,12 @@ function dodajNaglowki(xhttp, arg) {
     }
 }
 
+////------------------------------------------------------------------------------
+//function ustawDane(json, zmienna, atrybut) {
+//    json = sprawdzBlad(json);
+//    zmienna = JSON.parse(json)[atrybut];
+//}
+
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
@@ -139,6 +145,15 @@ function dajWiadomosci(nrZlecenia, refresh) {
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
     dane_wiad = JSON.parse(json).wiadomosci;
+}
+
+//------------------------------------------------------------------------------
+function dajZlecenieWyslane (wiadomosc_id) {
+    ajaxGet(ustawZlecWyslane, '/php/0003_daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
+}
+function ustawZlecWyslane(json) {
+    json = sprawdzBlad(json);
+    dane_zlec_wysl = JSON.parse(json).zlecenie;
 }
 
 //------------------------------------------------------------------------------

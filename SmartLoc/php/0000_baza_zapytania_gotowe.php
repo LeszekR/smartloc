@@ -256,6 +256,19 @@ function selMsgDataId($msgId) {
     return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
 
+//------------------------------------------------------------------------------
+function selLastVersion($ordNo) {
+    $sql = 'SELECT count(nr_zlec_naszego) 
+            FROM smartloc.zlecenie_wyslane 
+            WHERE nr_zlec_naszego = $1';
+    return BazaPg::sqlZapytanie('selLastVersion', $sql, array($ordNo));
+}
+
+//------------------------------------------------------------------------------
+function selOrderSent($wiadomosc_id) {
+    return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
+}
+
 
 //==============================================================================
 //------------------------------------------------------------------------------
@@ -290,6 +303,13 @@ function insIdNewMsg($samochod_id, $msgId, $author, $n_poz, $msg, $pic) {
     $parametry = "$1, $2, $3, $4, $5, $6";
     $wartosci = array($samochod_id, $msgId, $author, $n_poz, $msg, $pic);
     return sqlIndeksInsert("insIdNewMsg", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
+}
+
+//------------------------------------------------------------------------------
+function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
+    $kolumny = "wiadomosc_id, nr_zlec_naszego, tresc";
+    $wartosci = array($wiadomosc_id, $ordNo, $orderMsg);
+    return sqlIndeksInsert('insIdOrderSent', "smartloc.zlecenie_wyslane", $kolumny, null, $wartosci);
 }
 
 //==============================================================================
