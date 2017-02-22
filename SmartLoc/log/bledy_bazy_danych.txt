@@ -1251,3 +1251,51 @@ LINE 34:             ORDER BY c
 2017-Feb-Wed 03:19:36Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT tresc FROM smartloc.zlecenie_wyslane WHERE wiadomosc_id=$1;<br><br> - 0
 2017-Feb-Wed 03:20:15Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT tresc FROM smartloc.zlecenie_wyslane WHERE wiadomosc_id=$1;<br><br> - 0
 2017-Feb-Wed 03:22:12Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT tresc FROM smartloc.zlecenie_wyslane WHERE wiadomosc_id=$1;<br><br> - 0
+2017-Feb-Wed 05:02:25Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:02:40Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:02:55Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:07:40Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:07:55Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:08:10Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:08:25Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:08:40Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:08:55Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:09:10Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:09:25Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:09:40Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:09:55Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:10:10Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:10:25Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 05:10:40Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0

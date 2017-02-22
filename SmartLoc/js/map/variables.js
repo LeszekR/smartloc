@@ -174,6 +174,6 @@ var znacznikiGrup = {
 
 
 
-var maksOdlegloscKm = 200; // Dalej niż na tyle kilometrów kierowca nie pojedzie do nowego zlecenia
+var maksOdlegloscKm = 300; // Dalej niż na tyle kilometrów kierowca nie pojedzie do nowego zlecenia
 var czasRozladunku = 120; // W minutach
-var maksPredkoscSrednia = 140; // km/h - może być blizej niż maksOdlegloscKm od danego miejsca, ale ma nie jechać jak wariat
+var maksPredkoscSrednia = 80; // km/h - może być blizej niż maksOdlegloscKm od danego miejsca, ale ma nie jechać jak wariat
