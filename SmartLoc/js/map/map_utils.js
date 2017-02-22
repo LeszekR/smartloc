@@ -180,9 +180,9 @@ function odlegloscM(latlng1, latlng2) {
 //------------------------------------------------------------------------------
 // Czas w minutach, odleglosc w kilometrach - ile kierowca będzie jechał wliczając w to przerwy itp?
 function czasJazdyKierowcy(czas, odleglosc){
-	var przerwy = Math.floor(czas / (8 * 60));
+	var przerwy = Math.floor(czas / (4 * 60));
 	
-	czas += przerwy * 2 * 60; // Co 8 godzin jazdy przerwa 2 godziny. Trzeba zmienić
+	czas += przerwy * 1 * 60; // Co 4 godzin jazdy przerwa 1 godzina. Trzeba zmienić
 	
 	return czas;
 }

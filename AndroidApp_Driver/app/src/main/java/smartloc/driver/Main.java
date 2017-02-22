@@ -82,6 +82,9 @@ public class Main extends Application {
                 try {
                     update();
                 }
+                catch(Exception e) {
+                    Log.e(LOG_TAG, "Unhandled exception in update(): " + Util.exceptionToString(e));
+                }
                 finally {
                     updateHandler.postDelayed(this, UPDATE_DELTA_MS);
                 }

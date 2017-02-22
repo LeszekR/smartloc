@@ -12,6 +12,7 @@ public class Packet {
     private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
     private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
     private List<String> vars;
+    private long timestampWhenFirstScheduledToSend;
 
     //Getters
     public int getInternalPacketID() {
@@ -32,6 +33,15 @@ public class Packet {
 
     public List<String> getVars() {
         return vars;
+    }
+
+    public long getTimestampWhenFirstScheduledToSend() {
+        return timestampWhenFirstScheduledToSend;
+    }
+
+    //Setters
+    public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
+        this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
     }
 
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
@@ -106,6 +116,14 @@ public class Packet {
         }
 
         return sb.toString();
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if( !(other instanceof Packet) )
+            return false;
+
+        return internalPacketID == ((Packet)other).internalPacketID;
     }
 
     private static String sanitize(String string) {

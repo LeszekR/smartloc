@@ -36,6 +36,7 @@ function addActions(type) {
         case "listaWiadomosci":
         {
             Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
+            Array.from(document.getElementsByClassName("wiadom_tresc")).forEach(dodajAkcjeTekstuWiadomosci);
             break;
         }
     }
@@ -182,6 +183,11 @@ function dodajAkcjeListySamochodow(wrsz) {
 //------------------------------------------------------------------------------
 function dodajAkcjeListyWiadomosci(foto) {
     foto.addEventListener('dblclick', klikZdjecieWiad);
+}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeTekstuWiadomosci(row) {
+    row.addEventListener('dblclick', showMessage);
 }
 
 //------------------------------------------------------------------------------

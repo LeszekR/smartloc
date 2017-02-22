@@ -1,9 +1,17 @@
 package smartloc.driver.communication.raw.sms;
 
+import android.content.Context;
 import android.telephony.SmsManager;
+import android.telephony.TelephonyManager;
 import android.util.Log;
 
+import java.util.Set;
+
+import smartloc.driver.Main;
+import smartloc.driver.PersistentData;
+import smartloc.driver.Util;
 import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.Packet;
 
 import static smartloc.driver.communication.raw.RawSender.SERVER_PHONE;
 
@@ -13,7 +21,35 @@ public class RawSender_Sms {
     public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
 
-        SmsManager smsManager = SmsManager.getDefault();
-        smsManager.sendTextMessage(SERVER_PHONE, null, compositePacket.toSendableString(), null, null);
+        try {
+            SmsManager smsManager = SmsManager.getDefault();
+            smsManager.sendTextMessage(SERVER_PHONE, null, compositePacket.toSendableString(), null, null);
+
+            // we assume that it always succeeds if there was no exception,
+            // so we can remove these packets from the packets to send
+            PersistentData data = Main.getInstance().getPersistentData();
+            Set<Packet> packetsToSend = data.getPacketsToSend();
+            packetsToSend.removeAll(compositePacket.getPackets());
+            data.setPacketsToSend(packetsToSend);
+        }
+        catch(Exception e) {
+            Log.e(LOG_TAG, "Could not send sms: " + Util.exceptionToString(e));
+        }
+    }
+
+    public boolean canSendSmsNow() {
+        TelephonyManager manager = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
+
+        // can't send sms ever
+        if ( manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE )
+            return false;
+
+        int simState = manager.getSimState();
+
+        // sim not ready
+        if( simState != TelephonyManager.SIM_STATE_READY )
+            return false;
+
+        return true;
     }
 }

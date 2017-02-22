@@ -33,28 +33,6 @@ public class Sender {
         scheduler.update();
     }
 
-    public boolean isNetworkConnected() {
-        ConnectivityManager connMan = (ConnectivityManager)Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo netInfo = connMan.getActiveNetworkInfo();
-        return netInfo != null && netInfo.isConnected();
-    }
-
-    public boolean canSendSmsNow() {
-        TelephonyManager manager = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
-
-        // can't send sms ever
-        if ( manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE )
-            return false;
-
-        int simState = manager.getSimState();
-
-        // sim not ready
-        if( simState != TelephonyManager.SIM_STATE_READY )
-            return false;
-
-        return true;
-    }
-
     public void sendPosition(double longitude, double latitude) {
         Packet packet = new Packet(PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),

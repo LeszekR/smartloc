@@ -34,6 +34,7 @@ function addActions(type) {
         case "listaWiadomosci":
         {
             Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
+            Array.from(document.getElementsByClassName("wiadom_tresc")).forEach(dodajAkcjeTekstuWiadomosci);
             break;
         }
         case "listaZlecen":
@@ -177,8 +178,13 @@ function addActionsTruckList(row) {
 }
 
 //------------------------------------------------------------------------------
-function dodajAkcjeListyWiadomosci(foto) {
-    foto.addEventListener('dblclick', klikZdjecieWiad);
+function dodajAkcjeListyWiadomosci(row) {
+    row.addEventListener('dblclick', klikZdjecieWiad);
+}
+
+//------------------------------------------------------------------------------
+function dodajAkcjeTekstuWiadomosci(row) {
+    row.addEventListener('dblclick', showMessage);
 }
 
 //------------------------------------------------------------------------------

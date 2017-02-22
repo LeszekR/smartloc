@@ -23,7 +23,7 @@ public class RawSender {
         return http;
     }
 
-    RawSender_Sms getSmsRawSender() {
+    public RawSender_Sms getSmsRawSender() {
         return sms;
     }
 

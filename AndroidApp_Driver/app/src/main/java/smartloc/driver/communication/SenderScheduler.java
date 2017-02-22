@@ -1,11 +1,15 @@
 package smartloc.driver.communication;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.PersistentData;
+import smartloc.driver.Util;
 import smartloc.driver.communication.raw.RawSendMethod;
+import smartloc.driver.communication.raw.RawSender;
+import smartloc.driver.communication.raw.network.RawSender_Http;
 
 class SenderScheduler {
     //Data
@@ -13,6 +17,7 @@ class SenderScheduler {
 
     //Constants
     private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
+    private static final int MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000 * 60;
 
     void update() {
         msUntilTrySend -= Main.UPDATE_DELTA_MS;
@@ -36,6 +41,7 @@ class SenderScheduler {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<Packet> packetsToSend = data.getPacketsToSend();
 
+        packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
         packetsToSend.add(packet);
         data.setPacketsToSend(packetsToSend);
 
@@ -51,28 +57,68 @@ class SenderScheduler {
     }
 
     private void trySendScheduledPackets_network() {
-        if( !Main.getInstance().getSender().isNetworkConnected() )
+        if( !Util.isNetworkConnected() )
             return;
 
-        PersistentData data = Main.getInstance().getPersistentData();
         Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
 
+        // if there are any packets...
         if (!packetsToSend.isEmpty()) {
-            CompositePacket compositePacket = new CompositePacket(new ArrayList<>(packetsToSend));
-            Main.getInstance().getSender().getRawSender().trySend(compositePacket, RawSendMethod.NETWORK);
+            RawSender rawSender = Main.getInstance().getSender().getRawSender();
+            RawSender_Http httpRawSender = rawSender.getHttpRawSender();
 
-            packetsToSend.clear();
-            data.setPacketsToSend(packetsToSend);
+            // leave only those which are not being sent by the http sender right now
+            List<Packet> filteredPacketsToSend = new ArrayList<>();
+            for(Packet packet : packetsToSend) {
+                if( !httpRawSender.isBeingSent(packet) )
+                    filteredPacketsToSend.add(packet);
+            }
+
+            // try send if there are any
+            if( !filteredPacketsToSend.isEmpty() ) {
+                CompositePacket compositePacket = new CompositePacket(filteredPacketsToSend);
+                rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
+            }
         }
     }
 
     private void trySendScheduledPackets_sms() {
-        if( !Main.getInstance().getSender().canSendSmsNow() )
+        RawSender rawSender = Main.getInstance().getSender().getRawSender();
+
+        if( !rawSender.getSmsRawSender().canSendSmsNow() )
             return;
 
-        PersistentData data = Main.getInstance().getPersistentData();
         Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
 
-        //TODO: send only if packet type allows it, and at least 1 such packet was scheduled >15 mins ago
+        // if there are any packets...
+        if( !packetsToSend.isEmpty() ) {
+            // let's see if is at least 1 packet which can be sent via sms
+            // and which was first tried to send a long time ago
+            boolean anyLongTimeAgo = false;
+            for(Packet packet : packetsToSend) {
+                if( packet.getPacketTypeToServer().getCanBeSentViaSms()
+                        && System.currentTimeMillis() - packet.getTimestampWhenFirstScheduledToSend() >= MS_UNTIL_TRY_TO_SEND_VIA_SMS )
+                {
+                    anyLongTimeAgo = true;
+                    break;
+                }
+            }
+
+            // no need to send sms
+            if( !anyLongTimeAgo )
+                return;
+
+            List<Packet> filteredPacketsToSend = new ArrayList<>();
+            for(Packet packet : packetsToSend) {
+                if( packet.getPacketTypeToServer().getCanBeSentViaSms() )
+                    filteredPacketsToSend.add(packet);
+            }
+
+            // try send if there are any
+            if( !filteredPacketsToSend.isEmpty() ) {
+                CompositePacket compositePacket = new CompositePacket(filteredPacketsToSend);
+                rawSender.trySend(compositePacket, RawSendMethod.SMS);
+            }
+        }
     }
 }

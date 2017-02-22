@@ -4,6 +4,7 @@ import android.util.Log;
 
 import java.util.List;
 
+import smartloc.driver.Util;
 import smartloc.driver.communication.raw.RawReceiver;
 
 public class Receiver {
@@ -43,7 +44,7 @@ public class Receiver {
             }
         }
         catch( Exception e ) {
-            Log.e(LOG_TAG, "Could not parse received packet: " + e);
+            Log.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));
         }
     }
 }

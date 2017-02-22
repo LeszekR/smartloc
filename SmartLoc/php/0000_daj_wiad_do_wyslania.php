@@ -187,19 +187,19 @@ function prepareTransportOrder($ordNo) {
 
         foreach ($ferryData as $f) {
             $ferry .= '*' .
-                    $ferryData['port_wyplyniecia'] .
-                    $ferryData['port_docelowy'] .
-                    $ferryData['armator'] .
-                    $ferryData['data_godz_wypl'];
+                    $f['port_wyplyniecia'] . '*' .
+                    $f['port_docelowy'] . '*' . 
+                    $f['armator'] . '*' .
+                    $f['data_godz_wypl'];
         }
     }
 
 
     // full string with transport order
     return    $order
-            . $ferry
             . $addrLoad
             . $addrUnload
+            . $ferry
             . $addrCustBord
             . $addrCustFinal;
 }
@@ -207,7 +207,6 @@ function prepareTransportOrder($ordNo) {
 //------------------------------------------------------------------------------
 function addAddress(&$string, $address) {
     $string .= '*' .
-            $address['kolejn'] . '*' .
             $address['przew_start'] . '*' .
             $address['przew_end'] . '*' .
             $address['nazwa_firmy'] . '*' .

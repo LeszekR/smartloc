@@ -34,7 +34,9 @@ function dajWiadomosci($zlecenie) {
                 n_poz, o_poz, c_poz, 
                 tresc, 
                 plik, 
-                c 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
 
             FROM 
 
@@ -54,7 +56,7 @@ function dajWiadomosci($zlecenie) {
             LEFT JOIN 
                 (SELECT * FROM smartloc.zdjecie) zdj 
                 ON wiadomosc.zdjecie = zdj.id 
-
+                
             ORDER BY c";
 
     $wiadomosci = BazaPg::sqlZapytanie("", $sql, array($samochod_id, $start, $koniec));
