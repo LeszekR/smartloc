@@ -85,7 +85,7 @@ function addButtonActions() {
 
         // okno akcje samochodu
         ["prz_wyslij_zlecenie", sendTrpOrder],
-        ["prz_zadzwon_kierowca", ],
+        ["prz_zadzwon_kierowca", testUsunOstPozycje], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_zadzwon_przewoznik", testUsunPozOdbioru], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_monitoruj_start", testPotwPrzeczyt], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
         ["prz_monitoruj_stop", testCron], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka

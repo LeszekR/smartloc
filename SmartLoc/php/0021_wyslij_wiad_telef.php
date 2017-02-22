@@ -92,6 +92,6 @@ function sendMsgToTruck($samochod_id, $msgId, $sendTime = null, $author = null, 
 //------------------------------------------------------------------------------
 function sendMsgToPhone($phone, $msgId, $sendTime = null, $author = null, $msg = null, $pic = null) {
     $msgStr = prepareMsg($msgId, $sendTime, $author, $msg, $pic);
-//    sendToPhone($phone, $msgStr, 'push');
-    /* ==> prowizorka */ sendToPhone($phone, $msgStr, 'http');
+    sendToPhone($phone, $msgStr, 'push');
+//    /* ==> prowizorka */ sendToPhone($phone, $msgStr, 'http');
 }

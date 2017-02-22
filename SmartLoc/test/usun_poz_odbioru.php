@@ -1,13 +1,13 @@
 <?php
 
 
-if (isset($_POST['sam_nr_rej'])) {
-    usunPozOdbioru($_POST['sam_nr_rej']);
+if (isset($_POST['samochod_id'])) {
+    usunPozOdbioru($_POST['samochod_id']);
 }
 
 //------------------------------------------------------------------------------
 // ==> USUNĄĆ - funkcja tylko do testów
-function usunPozOdbioru($nrRej) {
+function usunPozOdbioru($samochod_id) {
 
     require '../php/0000_baza_danych.php';
 
@@ -15,5 +15,7 @@ function usunPozOdbioru($nrRej) {
             SET o_poz = NULL, c_poz = NULL
             WHERE samochod_id = $1';
 
-    BazaPg::sqlZapytanie('usunPozOdbCzyt', $sql, array($nrRej));
+    BazaPg::sqlZapytanie('usunPozOdbCzyt', $sql, array($samochod_id));
+    
+    echo 'Pozycje odbioru i przeczytania dla samochodu: ' . $samochod_id . ' zostały usunięte z bazy.';
 }

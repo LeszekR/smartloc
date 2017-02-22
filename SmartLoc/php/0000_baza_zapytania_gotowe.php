@@ -53,6 +53,29 @@ function selTruckId($ordNo) {
 }
 
 //------------------------------------------------------------------------------
+function selTruckIdFromReg($regNo) {
+    return sqlSelect('selTruckId', "public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array(regNo));
+}
+
+//------------------------------------------------------------------------------
+function selMsgDataId($msgId) {
+    return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
+}
+
+//------------------------------------------------------------------------------
+function selOrderSent($wiadomosc_id) {
+    return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
+}
+
+//------------------------------------------------------------------------------
+function selLastVersion($ordNo) {
+    $sql = 'SELECT count(nr_zlec_naszego) 
+            FROM smartloc.zlecenie_wyslane 
+            WHERE nr_zlec_naszego = $1';
+    return BazaPg::sqlZapytanie('selLastVersion', $sql, array($ordNo));
+}
+
+//------------------------------------------------------------------------------
 function selTrpOrderData($ord) {
     $sql = 'SELECT 
                 nr_zlec_naszego, 
@@ -249,24 +272,6 @@ function selNextStop($ord) {
             ORDER BY przew_start, kolejn
             LIMIT 1;';
     return BazaPg::sqlZapytanie('nextStop', $sql, array($ord));
-}
-
-//------------------------------------------------------------------------------
-function selMsgDataId($msgId) {
-    return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
-}
-
-//------------------------------------------------------------------------------
-function selLastVersion($ordNo) {
-    $sql = 'SELECT count(nr_zlec_naszego) 
-            FROM smartloc.zlecenie_wyslane 
-            WHERE nr_zlec_naszego = $1';
-    return BazaPg::sqlZapytanie('selLastVersion', $sql, array($ordNo));
-}
-
-//------------------------------------------------------------------------------
-function selOrderSent($wiadomosc_id) {
-    return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
 }
 
 

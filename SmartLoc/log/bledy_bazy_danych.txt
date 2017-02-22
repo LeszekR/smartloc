@@ -1299,3 +1299,25 @@ LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
 2017-Feb-Wed 05:10:40Postgres:<br>BŁĄD:  relacja "public.sl_samochod_zlecenie" nie istnieje
 LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
                       ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Feb-Wed 07:11:26Postgres:<br>BŁĄD:  modyfikacja lub usunięcie na tabeli "pozycja" narusza klucz obcy "wiadomosc_c_poz_fkey" tabeli "wiadomosc"
+DETAIL:  Klucz (id)=(1956) ma wciąż odwołanie w tabeli "wiadomosc".<br><br>Zapytanie SQL:<br>DELETE FROM smartloc.pozycja 
+            WHERE samochod_id = $1 
+            AND id > 1945<br><br> - 0
+2017-Feb-Wed 07:16:38Postgres:<br>BŁĄD:  modyfikacja lub usunięcie na tabeli "pozycja" narusza klucz obcy "wiadomosc_c_poz_fkey" tabeli "wiadomosc"
+DETAIL:  Klucz (id)=(1956) ma wciąż odwołanie w tabeli "wiadomosc".<br><br>Zapytanie SQL:<br>DELETE FROM smartloc.pozycja 
+            WHERE samochod_id = $1 
+            AND id > 1960 AND NOT EXISTS (
+                SELECT * FROM smartloc.wiadomosc
+                WHERE o_poz = pozycja.id OR c_poz = pozycja.id)<br><br> - 0
+2017-Feb-Wed 07:16:49Postgres:<br>BŁĄD:  modyfikacja lub usunięcie na tabeli "pozycja" narusza klucz obcy "wiadomosc_c_poz_fkey" tabeli "wiadomosc"
+DETAIL:  Klucz (id)=(1956) ma wciąż odwołanie w tabeli "wiadomosc".<br><br>Zapytanie SQL:<br>DELETE FROM smartloc.pozycja 
+            WHERE samochod_id = $1 
+            AND id > 1960 AND NOT EXISTS (
+                SELECT * FROM smartloc.wiadomosc
+                WHERE o_poz = pozycja.id OR c_poz = pozycja.id)<br><br> - 0
+2017-Feb-Wed 07:17:35Postgres:<br>BŁĄD:  modyfikacja lub usunięcie na tabeli "pozycja" narusza klucz obcy "wiadomosc_c_poz_fkey" tabeli "wiadomosc"
+DETAIL:  Klucz (id)=(1956) ma wciąż odwołanie w tabeli "wiadomosc".<br><br>Zapytanie SQL:<br>DELETE FROM smartloc.pozycja 
+            WHERE samochod_id = $1 
+            AND pozycja.id > 1960 AND NOT EXISTS (
+                SELECT * FROM smartloc.wiadomosc
+                WHERE o_poz = pozycja.id OR c_poz = pozycja.id)<br><br> - 0

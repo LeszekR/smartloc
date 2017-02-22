@@ -5,6 +5,7 @@ require '0000_kompresja.php';
 require '0000_daj_wiad_do_wyslania.php';
 require '0021_wyslij_wiad_telef.php';
 
+//------------------------------------------------------------------------------
 if (isset($_POST['id']) && !empty($_POST['id'])) {
 
     $msgId = sanitizeText($_POST['id']);
@@ -34,5 +35,4 @@ function recivOfficeReadCofirm($msgId) {
     $msg = prepareReadConfMsg($time, $msgId);
 
     sendToPhone($phone, $msg, 'push');
-
 }

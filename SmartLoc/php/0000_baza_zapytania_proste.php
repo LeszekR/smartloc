@@ -113,7 +113,7 @@ function alert($tekst) {
 function paramString($kolumny) {
     $params = '';
     str_replace(' ', '', $kolumny);
-    $kl = split(',', $kolumny);
+    $kl = explode(',', $kolumny);
     for ($i = 1; $i <= count($kl); $i++) {
         $params .= ',$' . $i;
     }
