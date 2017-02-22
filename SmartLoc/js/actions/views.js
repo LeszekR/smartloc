@@ -40,6 +40,12 @@ function setActiveView(viewName) {
 
 //==============================================================================
 function pokazSamochody() {
+	if (activeView == "orders"){
+		zlec_html.forEach(ukryjElement);
+	}
+	
+	ukryjAutaWZasiegu();
+	
     samoch_html.forEach(pokazElement);
     pokazElement("samoch_mapa");
     pokazMapeSamochodow();
