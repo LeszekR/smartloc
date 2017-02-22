@@ -9,7 +9,7 @@ import java.util.Set;
 
 import smartloc.driver.DebugSettings;
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
 import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.Packet;

@@ -1,15 +1,14 @@
-package smartloc.driver;
+package smartloc.driver.persistentData;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 
-import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.Set;
 
+import smartloc.driver.Main;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessage;
@@ -18,6 +17,10 @@ import smartloc.driver.tracking.Position;
 public class PersistentData {
     //Data
     private SharedPreferences sharedPreferences;
+    private PersistentDataJsonEntry<Set<Position>> positionsData;
+    private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
+    private PersistentDataJsonEntry<Set<Packet>> packetsToSendData;
+    private PersistentDataJsonEntry<Set<Order>> ordersData;
 
     //Constants
     private static final String SHARED_PREFERENCES_NAME = "smartloc.driver";
@@ -33,6 +36,11 @@ public class PersistentData {
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+
+        positionsData = new PersistentDataJsonEntry<Set<Position>>(POSITIONS, sharedPreferences, new HashSet<Position>(), new TypeToken<Set<Position>>(){}.getType());
+        textMessagesData = new PersistentDataJsonEntry<Set<TextMessage>>(TEXT_MESSAGES, sharedPreferences, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>(){}.getType());
+        packetsToSendData = new PersistentDataJsonEntry<Set<Packet>>(PACKETS_TO_SEND, sharedPreferences, new HashSet<Packet>(), new TypeToken<Set<Packet>>(){}.getType());
+        ordersData = new PersistentDataJsonEntry<Set<Order>>(ORDERS, sharedPreferences, new HashSet<Order>(), new TypeToken<Set<Order>>(){}.getType());
     }
 
     public boolean trackingEnabled() {
@@ -49,26 +57,6 @@ public class PersistentData {
 
     public void setFirstRun(boolean value) {
         sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
-    }
-
-    public Set<Position> getPositions() {
-        Gson gson = new Gson();
-        String json = sharedPreferences.getString(POSITIONS, "");
-
-        if (json.isEmpty())
-            return new HashSet<>();
-        else {
-            Type setType = new TypeToken<Set<Position>>() {}.getType();
-            return gson.fromJson(json, setType);
-        }
-    }
-
-    public void setPositions(Set<Position> positions) {
-        Gson gson = new Gson();
-        Type setType = new TypeToken<Set<Position>>() {}.getType();
-        String json = gson.toJson(positions, setType);
-
-        sharedPreferences.edit().putString(POSITIONS, json).apply();
     }
 
     public String getPassword() {
@@ -111,63 +99,35 @@ public class PersistentData {
         return getPassword() != null && peekAtNextTextMessageID() >= 0;
     }
 
-    public Set<TextMessage> getTextMessages() {
-        Gson gson = new Gson();
-        String json = sharedPreferences.getString(TEXT_MESSAGES, "");
+    public Set<Position> getPositions() {
+        return positionsData.get();
+    }
 
-        if (json.isEmpty())
-            return new HashSet<>();
-        else {
-            Type setType = new TypeToken<Set<TextMessage>>() {}.getType();
-            return gson.fromJson(json, setType);
-        }
+    public void setPositions(Set<Position> positions) {
+        positionsData.set(positions);
+    }
+
+    public Set<TextMessage> getTextMessages() {
+        return textMessagesData.get();
     }
 
     public void setTextMessages(Set<TextMessage> messages) {
-        Gson gson = new Gson();
-        Type setType = new TypeToken<Set<TextMessage>>() {}.getType();
-        String json = gson.toJson(messages, setType);
-
-        sharedPreferences.edit().putString(TEXT_MESSAGES, json).apply();
+        textMessagesData.set(messages);
     }
 
     public Set<Packet> getPacketsToSend() {
-        Gson gson = new Gson();
-        String json = sharedPreferences.getString(PACKETS_TO_SEND, "");
-
-        if (json.isEmpty())
-            return new HashSet<>();
-        else {
-            Type setType = new TypeToken<Set<Packet>>() {}.getType();
-            return gson.fromJson(json, setType);
-        }
+        return packetsToSendData.get();
     }
 
     public void setPacketsToSend(Set<Packet> packets) {
-        Gson gson = new Gson();
-        Type setType = new TypeToken<Set<Packet>>() {}.getType();
-        String json = gson.toJson(packets, setType);
-
-        sharedPreferences.edit().putString(PACKETS_TO_SEND, json).apply();
+        packetsToSendData.set(packets);
     }
 
     public Set<Order> getOrders() {
-        Gson gson = new Gson();
-        String json = sharedPreferences.getString(ORDERS, "");
-
-        if (json.isEmpty())
-            return new HashSet<>();
-        else {
-            Type setType = new TypeToken<Set<Order>>() {}.getType();
-            return gson.fromJson(json, setType);
-        }
+        return ordersData.get();
     }
 
     public void setOrders(Set<Order> orders) {
-        Gson gson = new Gson();
-        Type setType = new TypeToken<Set<Order>>() {}.getType();
-        String json = gson.toJson(orders, setType);
-
-        sharedPreferences.edit().putString(ORDERS, json).apply();
+        ordersData.set(orders);
     }
 }

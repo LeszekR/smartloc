@@ -12,6 +12,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.MonitorService;

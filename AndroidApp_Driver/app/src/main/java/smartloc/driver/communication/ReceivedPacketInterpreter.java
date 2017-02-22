@@ -5,7 +5,7 @@ import android.util.Log;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUtility;

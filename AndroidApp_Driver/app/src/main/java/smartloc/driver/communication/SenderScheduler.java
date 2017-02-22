@@ -5,7 +5,7 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
 import smartloc.driver.communication.raw.RawSendMethod;
 import smartloc.driver.communication.raw.RawSender;

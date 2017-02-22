@@ -1,8 +1,6 @@
 package smartloc.driver.activities;
 
-import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.os.Handler;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.Html;
@@ -20,7 +18,7 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.textMessages.TextMessage;
 

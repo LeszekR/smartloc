@@ -11,7 +11,7 @@ import android.util.Log;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
 
 public class LocationSender extends BroadcastReceiver {
