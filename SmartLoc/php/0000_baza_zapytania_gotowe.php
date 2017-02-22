@@ -38,11 +38,6 @@ function selRegNo($samochod_id) {
 }
 
 //------------------------------------------------------------------------------
-function selTruckId($ordNo) {
-    return sqlSelect('selTruckId', "public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $1", array($ordNo));
-}
-
-//------------------------------------------------------------------------------
 function selPhone($samochod_id) {
     return sqlSelect('selPhone', "public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
 }
@@ -50,6 +45,11 @@ function selPhone($samochod_id) {
 //------------------------------------------------------------------------------
 function selOrderNo($regNo) {
     return sqlSelect('selOrderNo', 'public.sl_samochod_zlecenie', 'nr_zlec_naszego', 'sam_nr_rej = $1', array($regNo));
+}
+
+//------------------------------------------------------------------------------
+function selTruckId($ordNo) {
+    return sqlSelect('selTruckId', "public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $1", array($ordNo));
 }
 
 //------------------------------------------------------------------------------
@@ -255,6 +255,7 @@ function selNextStop($ord) {
 function selMsgDataId($msgId) {
     return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
+
 
 //==============================================================================
 //------------------------------------------------------------------------------
