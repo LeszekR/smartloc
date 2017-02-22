@@ -84,9 +84,10 @@ function sprawdzSamochodyWZasieguZlecenia(lat, lng, czas) {
                         if (czasPrzybycia <= dane.czas) {
                             dane.samochody[dane.samochody.length] = {
                                 dane: samochod,
-                                koniecZlecenia: samTerminRozl,
+                                koniecZlecenia: samTerminRozl + czasRozladunku,
                                 czasPrzybycia: czasPrzybycia,
                                 odleglosc: odleglosc,
+                                czas: czas,
                             };
                         }
                     }

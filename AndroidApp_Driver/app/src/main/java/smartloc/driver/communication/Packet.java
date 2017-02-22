@@ -126,6 +126,11 @@ public class Packet {
         return internalPacketID == ((Packet)other).internalPacketID;
     }
 
+    @Override
+    public int hashCode() {
+        return internalPacketID;
+    }
+
     private static String sanitize(String string) {
         string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
         string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
