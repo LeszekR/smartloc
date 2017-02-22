@@ -1321,3 +1321,4 @@ DETAIL:  Klucz (id)=(1956) ma wciąż odwołanie w tabeli "wiadomosc".<br><br>Za
             AND pozycja.id > 1960 AND NOT EXISTS (
                 SELECT * FROM smartloc.wiadomosc
                 WHERE o_poz = pozycja.id OR c_poz = pozycja.id)<br><br> - 0
+2017-Feb-Wed 08:37:34Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "19.533333"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0

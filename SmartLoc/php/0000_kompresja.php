@@ -27,7 +27,8 @@ function unpackMsg($zip) {
 function unpackPosition(&$msgArr, $multiple = false) {
 
     $n = count($msgArr);
-    $k = 1;
+//    $k = 1;
+    $k = 0;
 
     do {
         // ==> DOKOŃCZYĆ: uzupełnić redundantne ostatnie 2 znaki czasu 5-kami

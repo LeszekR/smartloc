@@ -52,12 +52,13 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "p":
                 $newPosition = true;
                 unpackPosition($m, true);
-                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
+//                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 
-                if ($msgId !== false) {
+//                if ($msgId !== false) {
 
                     $n = count($m);
-                    $k = 1;
+//                    $k = 1;
+                    $k = 0;
                     $n_poz;
                     while ($k < $n) {
                         $n_poz = recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
@@ -69,7 +70,7 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                         if ($o_pos === null)
                             $o_poz = recordPosition($samochod_id, $recivTime, null, null);
                         recordTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
-                    }
+//                    }
                 }
                 break;
 

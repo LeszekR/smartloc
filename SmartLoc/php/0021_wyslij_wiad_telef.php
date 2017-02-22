@@ -47,11 +47,15 @@ function pushToPhone($phone, $msg) {
     }
 
     // send the message
+//    $data = array(
+//        'to' => $firebaseId,
+//        'data' => array(
+//            'message' => $msg,
+//        )
+//    );
     $data = array(
         'to' => $firebaseId,
-        'data' => array(
-            'message' => $msg,
-        )
+        'data' => array('w' => $msg)
     );
 
     $s = curl_init();
@@ -63,12 +67,16 @@ function pushToPhone($phone, $msg) {
     curl_setopt($s, CURLOPT_POST, true);
     curl_setopt($s, CURLOPT_POSTFIELDS, json_encode($data));
 
+    curl_setopt($s, CURLOPT_SSL_VERIFYHOST, 0);
+    curl_setopt($s, CURLOPT_SSL_VERIFYPEER, 0);
+    
     $output = curl_exec($s);
     $status = curl_getinfo($s, CURLINFO_HTTP_CODE);
+    $err = curl_error($s);
     curl_close($s);
 
     $response = json_decode($output);
-    return $response->message_id;
+    return $response->multicast_id;
 }
 
 //------------------------------------------------------------------------------
