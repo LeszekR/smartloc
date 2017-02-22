@@ -22,7 +22,6 @@ public class Main extends Application {
 
     //Data
     private boolean lateInitDone;
-    private VolatileData volatileData = new VolatileData();
     private PersistentData persistentData;
     private Sender sender = new Sender();
     private Receiver receiver = new Receiver();
@@ -35,10 +34,6 @@ public class Main extends Application {
     //Getters
     public static Main getInstance() {
         return instance;
-    }
-
-    public VolatileData getVolatileData() {
-        return volatileData;
     }
 
     public PersistentData getPersistentData() {

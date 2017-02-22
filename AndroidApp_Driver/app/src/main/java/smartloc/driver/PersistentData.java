@@ -11,6 +11,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import smartloc.driver.communication.Packet;
+import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
 
@@ -28,6 +29,7 @@ public class PersistentData {
     private static final String TEXT_MESSAGES = "textMessages";
     private static final String PASSWORD = "password";
     private static final String PACKETS_TO_SEND = "packetsToSend";
+    private static final String ORDERS = "orders";
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -82,13 +84,13 @@ public class PersistentData {
 
         // increment only if this was a valid ID (not -1)
         if (ID >= 0)
-            sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1);
+            sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1).apply();
 
         return ID;
     }
 
     public int peekAtNextTextMessageID() {
-        return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, -1);
+        return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, 0); //TODO: change default to -1
     }
 
     public void setNextTextMessageID(int ID) {
@@ -97,7 +99,7 @@ public class PersistentData {
 
     public int takeNextInternalPacketID() {
         int ID = peekAtNextInternalPacketID();
-        sharedPreferences.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1);
+        sharedPreferences.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1).apply();
         return ID;
     }
 
@@ -147,5 +149,25 @@ public class PersistentData {
         String json = gson.toJson(packets, setType);
 
         sharedPreferences.edit().putString(PACKETS_TO_SEND, json).apply();
+    }
+
+    public Set<Order> getOrders() {
+        Gson gson = new Gson();
+        String json = sharedPreferences.getString(ORDERS, "");
+
+        if (json.isEmpty())
+            return new HashSet<>();
+        else {
+            Type setType = new TypeToken<Set<Order>>() {}.getType();
+            return gson.fromJson(json, setType);
+        }
+    }
+
+    public void setOrders(Set<Order> orders) {
+        Gson gson = new Gson();
+        Type setType = new TypeToken<Set<Order>>() {}.getType();
+        String json = gson.toJson(orders, setType);
+
+        sharedPreferences.edit().putString(ORDERS, json).apply();
     }
 }

@@ -2,7 +2,7 @@ package smartloc.driver.textMessages;
 
 public class TextMessage implements Comparable<TextMessage> {
     //Data
-    private int textMessageID = -1;
+    private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
     private String message;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
@@ -55,6 +55,22 @@ public class TextMessage implements Comparable<TextMessage> {
     public TextMessage(String message, boolean fromServer) {
         this.message = message;
         this.fromServer = fromServer;
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if( !(other instanceof TextMessage) )
+            return false;
+
+        TextMessage otherMessage = (TextMessage)other;
+
+        return textMessageID == otherMessage.textMessageID
+                && fromServer == otherMessage.fromServer;
+    }
+
+    @Override
+    public int hashCode() {
+        return textMessageID;
     }
 
     @Override

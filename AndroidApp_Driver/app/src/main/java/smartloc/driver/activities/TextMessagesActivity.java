@@ -35,7 +35,7 @@ public class TextMessagesActivity extends AppCompatActivity {
 
     public static void rebuildMessagesViewInActiveActivity() {
         if( activeActivity != null )
-            activeActivity.rebuildMessagesView();
+            activeActivity.rebuildMessagesView(false);
     }
 
     @Override
@@ -50,7 +50,7 @@ public class TextMessagesActivity extends AppCompatActivity {
         webView.getSettings();
         webView.setBackgroundColor(Color.TRANSPARENT);
 
-        rebuildMessagesView();
+        rebuildMessagesView(true);
 
         Log.v(LOG_TAG, "TextMessagesActivity created.");
     }
@@ -60,7 +60,7 @@ public class TextMessagesActivity extends AppCompatActivity {
         super.onResume();
 
         activeActivity = this;
-        rebuildMessagesView();
+        rebuildMessagesView(true);
     }
 
     @Override
@@ -78,38 +78,51 @@ public class TextMessagesActivity extends AppCompatActivity {
         if( !text.isEmpty() ) {
             sendAndRegister(text);
             editText.setText("");
-            rebuildMessagesView();
+            rebuildMessagesView(false);
         }
     }
 
-    public void rebuildMessagesView() {
-        StringBuilder sb = new StringBuilder();
+    public void rebuildMessagesView(final boolean useAnimation) {
+        //TODO: HACK
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
 
-        List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
-        Collections.sort(messages);
+                StringBuilder sb = new StringBuilder();
 
-        for(TextMessage message : messages) {
-            appendMessage(sb, message.getMessage(), message.isFromServer(), null);
-        }
+                List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
+                Collections.sort(messages);
 
-        String newContents = sb.toString();
-
-        if(!newContents.equals(previousWebViewContents)) {
-            WebView webView = (WebView) findViewById(R.id.web_view_messages);
-            webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
-            webView.setVisibility(View.INVISIBLE);
-            previousWebViewContents = newContents;
-
-            // scroll to bottom
-            webView.setWebViewClient(new WebViewClient() {
-                @Override
-                public void onPageFinished(WebView view, String url) {
-                    view.scrollTo(0, Integer.MAX_VALUE);
-                    view.setVisibility(View.VISIBLE);
-                    view.startAnimation(fadeInAnimation);
+                for(TextMessage message : messages) {
+                    appendMessage(sb, message.getMessage(), message.isFromServer(), null);
                 }
-            });
-        }
+
+                String newContents = sb.toString();
+
+                if(!newContents.equals(previousWebViewContents)) {
+                    WebView webView = (WebView) findViewById(R.id.web_view_messages);
+                    webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
+
+                    if( useAnimation )
+                        webView.setVisibility(View.INVISIBLE);
+
+                    previousWebViewContents = newContents;
+
+                    // scroll to bottom
+                    webView.setWebViewClient(new WebViewClient() {
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            view.scrollTo(0, Integer.MAX_VALUE);
+
+                            if( useAnimation ) {
+                                view.setVisibility(View.VISIBLE);
+                                view.startAnimation(fadeInAnimation);
+                            }
+                        }
+                    });
+                }
+            }
+        });
     }
 
     private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
@@ -160,7 +173,9 @@ public class TextMessagesActivity extends AppCompatActivity {
     }
 
     private void sendAndRegister(String message) {
-        int textMessageID = Main.getInstance().getSender().sendTextMessage(message);
+        int textMessageID = Main.getInstance().getPersistentData().takeNextTextMessageID();
+
+        Main.getInstance().getSender().sendTextMessage(message, textMessageID);
 
         PersistentData data = Main.getInstance().getPersistentData();
 
