@@ -98,8 +98,8 @@ usun::delete
 Sprawdz_pozycje::Locate
 potwierdz_odpytanie_cz1_jeden::Since the last locating request of vehicle:
 potwierdz_odpytanie_cz1_wiele::Since the last locating request of vehicles:
-_::
-_<[]>_::
+potw_odpyt_cz2::upłynęło mniej niż-/-less than
+potw_odpyt_cz3::minutes passed. Do you want to locate them again right now?
 Wiadomosc_do_kierowcy::Message for the driver
 wiad_do_n_aut::You are sending the message to
 samochodow.::trucks.
@@ -116,6 +116,17 @@ brak_tekstu_wiadomosci::The message is empty nothing to send.
 brak_firebase::No firebase id for the phone:
 nie_wyslano::Failed to send the message to the driver.
 brak_telefonu::No such phone number in database:
+zlecenie_wlk::TRANSPORT ORDER
+typ_naczepy::TRAILOR TYPE
+ladunek::CARGO
+nr_ref::REFERENCE NO.
+zaladunek_wlk::LOADING PLACE
+clo_granica_wlk::CUSTOMS (BORDER)
+clo_koncowa_wlk::CUSTOMS (FINAL)
+rozladunek_wlk::UNLOADING PLACE
+promy_wlk::FERRIES
+uwagi_spec::SPECIAL INSTRUCTIONS
+wspolrz_gps::GPS
 nr_zlec._klienta::customer ord. No
 zalad_termin::loading date
 zalad_kod::load. code

@@ -30,8 +30,8 @@ if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {
     $orderMsg = 'z' . $wiadomosc_id . '*' . $orderMsg;
     
 
-//    sendToPhone($phone, $orderMsg, 'push');
+    sendToPhone($phone, $orderMsg, 'push');
 
-    echo $orderMsg;
+//    echo $orderMsg;
 }    
 

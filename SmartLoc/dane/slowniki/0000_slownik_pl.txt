@@ -98,8 +98,8 @@ usun::usuń
 Sprawdz_pozycje::Sprawdź pozycję
 potwierdz_odpytanie_cz1_jeden::Od ostatniego sprawdzenia pozycji samochodu:
 potwierdz_odpytanie_cz1_wiele::Od ostatniego sprawdzenia pozycji samochodów:
-_:: 
-_<[]>_:: <[]> 
+potw_odpyt_cz2::potw_odpyt_cz2
+potw_odpyt_cz3::minut. Czy chcesz je odpytać ponownie już teraz?
 Wiadomosc_do_kierowcy::Wiadomość do kierowcy
 wiad_do_n_aut::Wysyłasz wiadomość do
 samochodow.::samochodow.
@@ -116,6 +116,17 @@ brak_tekstu_wiadomosci::Wiadomość jest pusta nie ma czego wysłać.
 brak_firebase::Brak firebase id dla telefonu:
 nie_wyslano::Wiadomość nie została wysłana do kierowcy.
 brak_telefonu::Brak takiego nr telefonu w bazie danych:
+zlecenie_wlk::ZLECENIE
+typ_naczepy::TYP NACZEPY
+ladunek::ŁADUNEK
+nr_ref::NR REFERENC.
+zaladunek_wlk::ZAŁADUNEK
+clo_granica_wlk::CŁO (GRANICA)
+clo_koncowa_wlk::CŁO (ODPR. KOŃCOWA)
+rozladunek_wlk::ROZŁADUNEK
+promy_wlk::PROMY
+uwagi_spec::UWAGI SPECJALNE
+wspolrz_gps::GPS
 nr_zlec._klienta::nr zlec. klienta
 zalad_termin::załad. termin
 zalad_kod::załad. kod

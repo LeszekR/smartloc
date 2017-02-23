@@ -183,7 +183,7 @@ function prepareTransportOrder($ordNo) {
     $ferry = '';
     if ($ferryData) {
 
-        $ferry = count($ferryData);
+        $ferry = '*' . strval(count($ferryData));
 
         foreach ($ferryData as $f) {
             $ferry .= '*' .
