@@ -9,7 +9,8 @@ enum PacketTypeFromServer {
     CONFIRMED_TEXT_MESSAGE_RECEPTION('o'),
     CONFIRMED_TEXT_MESSAGE_VIEW('c'),
     TEXT_MESSAGE_PART('s'),
-    MISSING_SMS_PARTS_REQUEST('b');
+    MISSING_SMS_PARTS_REQUEST('b'),
+    ORDER('z');
 
     //Data
     private char symbol;

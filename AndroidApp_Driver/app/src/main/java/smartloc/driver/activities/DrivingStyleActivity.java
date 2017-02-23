@@ -8,7 +8,7 @@ import android.view.View;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.LocationSender;

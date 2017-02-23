@@ -5,8 +5,11 @@ import android.util.Log;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.activities.TextMessagesActivity;
+import smartloc.driver.order.Order;
+import smartloc.driver.order.OrderUtility;
+import smartloc.driver.order.Status;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
 
@@ -66,5 +69,18 @@ class ReceivedPacketInterpreter {
         data.setTextMessages(messages);
 
         TextMessagesActivity.rebuildMessagesViewInActiveActivity();
+    }
+
+    static void receivedOrder(int revision, String orderID, String trailorType, String cargo, String loadingRefNo, String extraInfo) {
+        if( OrderUtility.orderExists(revision) )
+            return; // just don't do anything if we already have it
+
+        PersistentData data = Main.getInstance().getPersistentData();
+        Set<Order> orders = data.getOrders();
+
+        Order newOrder = new Order(revision, orderID, Status.CURRENT, trailorType, cargo, loadingRefNo, extraInfo);
+
+        orders.add(newOrder);
+        data.setOrders(orders);
     }
 }

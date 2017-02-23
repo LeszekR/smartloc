@@ -12,6 +12,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.MonitorService;
@@ -22,7 +23,6 @@ public class Main extends Application {
 
     //Data
     private boolean lateInitDone;
-    private VolatileData volatileData = new VolatileData();
     private PersistentData persistentData;
     private Sender sender = new Sender();
     private Receiver receiver = new Receiver();
@@ -35,10 +35,6 @@ public class Main extends Application {
     //Getters
     public static Main getInstance() {
         return instance;
-    }
-
-    public VolatileData getVolatileData() {
-        return volatileData;
     }
 
     public PersistentData getPersistentData() {

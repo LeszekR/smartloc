@@ -7,9 +7,12 @@ import android.widget.TextView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 
+import java.util.Set;
+
 import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.order.Order;
+import smartloc.driver.order.Status;
 
 public class CurrentOrderActivity extends AppCompatActivity {
     //Constants
@@ -20,7 +23,7 @@ public class CurrentOrderActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_current_order);
 
-        Order currentOrder = Main.getInstance().getVolatileData().findCurrentOrder();
+        Order currentOrder = findCurrentOrder();
 
         if(currentOrder != null) {
             TextView textView = (TextView)findViewById(R.id.text_view_current_order);
@@ -33,5 +36,16 @@ public class CurrentOrderActivity extends AppCompatActivity {
 
     public void buttonMessagesOnClick(View view) {
         startActivity(new Intent(this, TextMessagesActivity.class));
+    }
+
+    private Order findCurrentOrder() {
+        Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
+
+        for(Order order : orders) {
+            if( order.getStatus() == Status.CURRENT )
+                return order;
+        }
+
+        return null;
     }
 }

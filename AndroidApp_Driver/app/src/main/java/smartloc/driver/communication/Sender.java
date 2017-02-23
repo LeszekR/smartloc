@@ -59,7 +59,7 @@ public class Sender {
         scheduler.schedule(packet, true);
     }
 
-    public int sendTextMessage(String text) {
+    public int sendTextMessage(String text, int textMessageID) {
         String longitude;
         String latitude;
 
@@ -71,8 +71,6 @@ public class Sender {
             longitude = "";
             latitude = "";
         }
-
-        int textMessageID = Main.getInstance().getPersistentData().takeNextTextMessageID();
 
         Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),

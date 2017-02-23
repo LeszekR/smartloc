@@ -1,10 +1,5 @@
 package smartloc.driver.activities;
 
-import android.app.AlarmManager;
-import android.app.Notification;
-import android.app.NotificationManager;
-import android.app.PendingIntent;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
@@ -17,11 +12,9 @@ import android.widget.Button;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
-import smartloc.driver.PersistentData;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.Util;
-import smartloc.driver.tracking.LocationSender;
-import smartloc.driver.tracking.MonitorService;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity
