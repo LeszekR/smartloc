@@ -20,10 +20,12 @@ function setActiveView(viewName) {
     switch(viewName){
 		case "mainList":
 			timer = setInterval(refreshMainList, refreshInterval);
+			refreshMap(mapaSamochodow);
 		break;
 		
 		case "route":
 			timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
+			refreshMap(mapaTrasy);
 		break;
 		
 		case "orders":

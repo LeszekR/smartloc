@@ -485,6 +485,14 @@ function policzZaznaczone() {
     nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
 }
 
+//------------------------------------------------------------------------------
+function refreshMap(map){
+	if (map != null){
+		google.maps.event.trigger(map, "resize");
+	}
+}
+
+
 var oldLeftWidth = null;
 var oldRightWidth = null;
 
@@ -493,10 +501,8 @@ function showLeftPanel(){
 	$("#prawa").animate({
 		width: oldRightWidth
 	}, 400, function(){
-		google.maps.event.trigger(mapaSamochodow, "resize");
-		if (mapaTrasy != null){
-			google.maps.event.trigger(mapaTrasy, "resize");
-		}
+		refreshMap(mapaSamochodow);
+		refreshMap(mapaTrasy);
 	});
 	$("#prawa_przyciski").animate({
 		width: '50%'
