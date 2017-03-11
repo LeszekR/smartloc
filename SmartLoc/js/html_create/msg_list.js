@@ -35,23 +35,14 @@ function refreshRouteView(orderId) {
     
     var updateMap = false;
     
-    var messagesDataDelta = mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
-    if (!updateMap && deltaNotEmpty(messagesDataDelta)){
+	var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id_poz', null, null, null, false, {});
+	if (deltaNotEmpty(locationsDataDelta)){
 		updateMap = true;
 	}
 	
-    if (!updateMap){    
-		var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id_poz', null, null, null, false, {});
-		if (deltaNotEmpty(locationsDataDelta)){
-			updateMap = true;
-		}
-	}
-	
-    if (!updateMap){    
-		var addressesDataDelta = mergeArrays(old_dane_adr, dane_adr, 'id_adr', null, null, null, false, {});
-		if (deltaNotEmpty(addressesDataDelta)){
-			updateMap = true;
-		}
+    if (updateMap){ // Były zmiany - trzeba wszystko odświeżyć
+		mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
+		mergeArrays(old_dane_adr, dane_adr, 'id_adr', null, null, null, false, {});
 	}
     
     if (updateMap){

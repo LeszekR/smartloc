@@ -25,7 +25,7 @@ function setActiveView(viewName) {
 		
 		case "route":
 			timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
-			refreshMap(mapaTrasy);
+			refreshMap(routeMap);
 		break;
 		
 		case "orders":
