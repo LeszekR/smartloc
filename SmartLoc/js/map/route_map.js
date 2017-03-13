@@ -378,6 +378,6 @@ function newRouteAddress(address, index){
 
 //------------------------------------------------------------------------------
 function routeAddressUpdate(oldAddress, oldIndex, address, index, modifiedFields){
-	routeMapMarkerManager.usun("W" + oldIndex);
+	routeMapMarkerManager.usun("A" + oldIndex);
 	newRouteAddress(address, index);
 }
