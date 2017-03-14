@@ -17,7 +17,7 @@ function initRouteView(orderId) {
     
     tworzListeWiadomosci(orderId);
     
-    pokazMapeTrasy(orderId);
+    showRouteMap(orderId);
     pokazGeofencing(orderId, false);
 }
 
@@ -35,27 +35,20 @@ function refreshRouteView(orderId) {
     
     var updateMap = false;
     
-    var messagesDataDelta = mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
-    if (!updateMap && deltaNotEmpty(messagesDataDelta)){
+	var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id_poz', null, null, null, false, {});
+	if (!isDeltaEmpty(locationsDataDelta)){
 		updateMap = true;
 	}
 	
-    if (!updateMap){    
-		var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id_poz', null, null, null, false, {});
-		if (deltaNotEmpty(locationsDataDelta)){
-			updateMap = true;
-		}
-	}
-	
-    if (!updateMap){    
-		var addressesDataDelta = mergeArrays(old_dane_adr, dane_adr, 'id_adr', null, null, null, false, {});
-		if (deltaNotEmpty(addressesDataDelta)){
-			updateMap = true;
-		}
+	var messagesDataDelta;
+	var addressesDataDelta;
+    if (updateMap){ // Były zmiany - trzeba wszystko odświeżyć
+		mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
+		mergeArrays(old_dane_adr, dane_adr, 'id_adr', newRouteAddress, null, routeAddressUpdate, false, {});
 	}
     
     if (updateMap){
-		pokazMapeTrasy(orderId);
+		refreshRouteMap(orderId, locationsDataDelta);
 		pokazGeofencing(orderId, true);
 	}
 }
@@ -220,6 +213,8 @@ function newMessage(w, i) {
     wstawOpisyElementu(wiad);
     
     onMessagesScroll();
+    
+    newMapMessage(w, i);
 }
 
 //------------------------------------------------------------------------------
@@ -255,6 +250,7 @@ function messageUpdated(oldW, oldI, w, i, modifiedFields) {
 	$(".czas_n h4", wiad).html(n_czas);
 	
 	// tekst, autor, zdjęcie wiadomości nie zmieniają się
+	messageMapUpdate(oldW, oldI, w, i, modifiedFields);
 }
 
 //------------------------------------------------------------------------------

@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-function mapaTrasyMouseDown(e) {
+function routeMapMouseDown(e) {
 
     // obsługa IE
     przyciskMyszy(e);
@@ -21,7 +21,7 @@ function mapaTrasyMouseDown(e) {
 }
 
 //------------------------------------------------------------------------------
-function mapaTrasyMouseMove(e) {
+function routeMapMouseMove(e) {
     if (czytajRuchMyszy) {
         pozycjaMyszy(e);
         switch (przycisk) {
@@ -37,7 +37,7 @@ function mapaTrasyMouseMove(e) {
 }
 
 //------------------------------------------------------------------------------
-function mapaTrasyMouseUp(e) {
+function routeMapMouseUp(e) {
     if (czytajRuchMyszy) {
         pozycjaMyszy(e);
         switch (przycisk) {
@@ -53,7 +53,7 @@ function mapaTrasyMouseUp(e) {
 }
 
 //------------------------------------------------------------------------------
-function mapaTrasyOut(e) {
+function routeMapOut(e) {
     if (czytajRuchMyszy) {
 
         switch (przycisk) {

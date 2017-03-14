@@ -1,46 +1,47 @@
-var mapaTrasy;
-var menedzerZnacznikowTrasy;
+var routeMap;
+var routeMapMarkerManager;
 
 var directionsService;
-var widokTrasy = null;
-var widokPozostalejTrasy = null;
+var routeViewPolyline = null;
+var remainingRouteViewPolyline = null;
 
-var oknoDanePunktuTrasy;
-
-var poprzednieZlecenie = null;
-
-function pokazMapeTrasy(zlecenie) {
-
-	if (mapaTrasy == undefined){
-		mapaTrasy = utworzMape($("#trasa_mapa"));
-		menedzerZnacznikowTrasy = new MenedzerZnacznikow(mapaTrasy);
+function showRouteMap(order) {
+	if (routeMap == undefined){
+		routeMap = utworzMape($("#trasa_mapa"));
+		routeMapMarkerManager = new MenedzerZnacznikow(routeMap);
 		
-		menedzerZnacznikowTrasy.sluchajZdarzenia("selected", ustawZaznaczenieTrasa);
-		menedzerZnacznikowTrasy.sluchajZdarzenia("deselected", usunZaznaczenieTrasa);
+		routeMapMarkerManager.sluchajZdarzenia("selected", setRouteMarkerSelection);
+		routeMapMarkerManager.sluchajZdarzenia("deselected", unsetRouteMarkerSelection);
 		
-		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseenter", pokazDymekPunktuTrasy, "marker");
-		menedzerZnacznikowTrasy.sluchajZdarzenia("click", pokazDymekPunktuTrasy, "marker");
-		menedzerZnacznikowTrasy.sluchajZdarzenia("mouseout", ukryjDymekTrasy, "marker");
+		routeMapMarkerManager.sluchajZdarzenia("mouseenter", showRoutePointDataWindow, "marker");
+		routeMapMarkerManager.sluchajZdarzenia("click", showRoutePointDataWindow, "marker");
+		routeMapMarkerManager.sluchajZdarzenia("mouseout", hideRoutePointDataWindow, "marker");
 		
-		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupyPunktowTrasy);
-		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("click", pokazDymekGrupyPunktowTrasy);
-		menedzerZnacznikowTrasy.sluchajZdarzeniaGrup("mouseout", ukryjDymekTrasy);
+		routeMapMarkerManager.sluchajZdarzeniaGrup("mouseenter", showRoutePointsGroupDataWindow);
+		routeMapMarkerManager.sluchajZdarzeniaGrup("click", showRoutePointsGroupDataWindow);
+		routeMapMarkerManager.sluchajZdarzeniaGrup("mouseout", hideRoutePointDataWindow);
 		
-		menedzerZnacznikowTrasy.utworzGrupe("trasa", znacznikiGrup.trasa);
+		routeMapMarkerManager.utworzGrupe("trasa", znacznikiGrup.trasa);
 		
 		directionsService = new google.maps.DirectionsService();
 	}
 	
-	narysujTrase(zlecenie);
+	drawRoute(order);
 	
-	if (zlecenie != poprzednieZlecenie){
-		centerRouteMap();
-	}
-	poprzednieZlecenie = zlecenie;
+	centerRouteMap();
 	
-	$("#wiadom_lista").click(wylaczZaznaczenie);
+	$("#wiadom_lista").click(unselectAllMessages);
 
 	dodajAkcjeMapyTrasy();
+}
+
+function refreshRouteMap(order, locationsDataDelta) {
+	if (!isDeltaEmpty(locationsDataDelta)){
+		var addressesList = dane_adr;
+		addressesList.sort(addressesDateIdSortFunction);
+		
+		drawRoutePolyline(addressesList, order);
+	}
 }
 
 //------------------------------------------------------------------------------
@@ -50,7 +51,7 @@ function centerRouteMap(){
 	for(w in dane_wiad){
 		var message = dane_wiad[w];
 		
-		var locationId = idOstatniejPozycjiWiad(message);
+		var locationId = getMessageLocationId(message);
 		if (locationId == null){
 			continue;
 		}
@@ -81,181 +82,123 @@ function centerRouteMap(){
 		bounds.extend(location);
 	}
 	
-	mapaTrasy.fitBounds(bounds);
+	routeMap.fitBounds(bounds);
 }
 
 //------------------------------------------------------------------------------
-function zresetujMapeTrasy(){
-	if (widokTrasy != null){
-		widokTrasy.setMap(null);
-		if (widokPozostalejTrasy != null){
-			widokPozostalejTrasy.setMap(null);
-		}
-		
-		menedzerZnacznikowTrasy.usunWszystkie();
-	}
-}
-
-//------------------------------------------------------------------------------
-function narysujTrase(zlecenie){
-//	var adresy = dajAdresyZlecenia(zlecenie);
-	var adresy = dane_adr;
-	adresy.sort(sortujDataId);
+function drawRoute(order){
+	var addressesList = dane_adr;
+	addressesList.sort(addressesDateIdSortFunction);
 	
-	zresetujMapeTrasy();
+	routeMapMarkerManager.usunWszystkie();
 	
-	narysujPrzebiegTrasy(adresy, zlecenie);
-	narysujPunktyTrasy(adresy, zlecenie);
+	drawRoutePolyline(addressesList, order);
+	showRouteMarkers(addressesList, order);
 }
 
 //------------------------------------------------------------------------------
-function narysujPunktyTrasy(adresy, zlecenie){
+function showRouteMarkers(addressesList, order){
 	for(w in dane_wiad){
-		var wiadomosc = dane_wiad[w];
-		
-		var idPozycji = idOstatniejPozycjiWiad(wiadomosc);
-		if (idPozycji == null){
-			continue;
-		}
-		
-		var pozycja = obiektPozycji(idPozycji);
-		
-		if (pozycja == null){
-			continue;
-		}
-			
-		var id = "W" + w;
-		
-		var opcjeZnacznika = opcjeZnacznikow.trasa.wiadomosc;
-		
-		var ikonaGlowna = opcjeZnacznika.domyslny;
-		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
-			
-		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, $($(".wiadomosc>*")[w]));
-		
-		znacznik.ustawDane({
-			typ: "wiadomosc",
-			wiadomosc: wiadomosc,
-		});
-			
-		menedzerZnacznikowTrasy.dodaj(znacznik);
-		menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "trasa", "wiadomosc");
+		var message = dane_wiad[w];
+		newMapMessage(message, w);
 	}
 	
-	for(a in adresy){
-		var adres = adresy[a];
-				
-		var pozycja = obiektLatLng(adres);
-		if (pozycja == null){			
-			continue;
-		}
-		
-		var typ = (adres.zal_rozl == "zal" ? "zaladunek" : "rozladunek");
-			
-		var id = "A" + a;
-		
-		var opcjeZnacznika = opcjeZnacznikow.trasa[typAdresu(adres)][statusAdresu(adres)];
-		
-		var ikonaGlowna = opcjeZnacznika.domyslny;
-		var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
-		
-		var znacznik = new Znacznik(id, pozycja, mapaTrasy, ikonaGlowna, ikonaZaznaczenie, null);
-		
-		znacznik.ustawDane({
-			typ: typ,
-			adres: adres,
-		});
-			
-		menedzerZnacznikowTrasy.dodaj(znacznik);
-		
-		menedzerZnacznikowTrasy.dodajDoGrupy(znacznik, "trasa", typ);
+	for(a in addressesList){
+		var address = addressesList[a];
+		newRouteAddress(address, a);
 	}
 	
-	menedzerZnacznikowTrasy.wycentrujWszystko();
+	routeMapMarkerManager.wycentrujWszystko();
 }
 
 //------------------------------------------------------------------------------
-function nadawcaWiadomosci(wiadomosc){
-	return (wiadomosc.do_kier == "1" ? "spedytor" : "kierowca");
+function messageSender(message){
+	return (message.do_kier == "1" ? "spedytor" : "kierowca");
 }
 
 //------------------------------------------------------------------------------
-function statusWiadomosci(wiadomosc){
-	if (wiadomosc.c_poz != ""){
+function getMessageStatus(message){
+	if (message.c_poz != ""){
 		return "przeczytana";
 	}
-	if (wiadomosc.o_poz != ""){
+	if (message.o_poz != ""){
 		return "odebrana";
 	}
 	return "nadana";
 }
 
 //------------------------------------------------------------------------------
-function typAdresu(adres){
+function getAddressType(adres){
 	return (adres.zal_rozl == "zal" ? "zaladunek" : "rozladunek");
 }
 
 //------------------------------------------------------------------------------
-function statusAdresu(adres){
-	//return (adres.t == "" ? "domyslny" : "odwiedzony");
-        //!!!!!!!!
-        return (adres.zal_rozl == "zal" ? "domyslny" : "odwiedzony");
+function getAddressStatus(address){
+	return (address.status == "t" ? "odwiedzony" : "domyslny");
 }
 
 //------------------------------------------------------------------------------
-function narysujPrzebiegTrasy(adresy, zlecenie){
-	var prawidlowePozycje = [];
+function drawRoutePolyline(addressesList, order){
+	if (routeViewPolyline != null){
+		routeViewPolyline.setMap(null);
+		if (remainingRouteViewPolyline != null){
+			remainingRouteViewPolyline.setMap(null);
+		}
+	}
+	
+	
+	var correctPositions = [];
 	for(i in dane_poz){
 		if (obiektLatLng(dane_poz[i]) != null){
-			prawidlowePozycje[prawidlowePozycje.length] = dane_poz[i];
+			correctPositions[correctPositions.length] = dane_poz[i];
 		}
 	}
 	  
-	var trasa = [];
+	var route = [];
 	
-	for(i in prawidlowePozycje){
-		var pozycja = prawidlowePozycje[i];
-		trasa[trasa.length] = obiektLatLng(pozycja);
+	for(i in correctPositions){
+		var position = correctPositions[i];
+		route[route.length] = obiektLatLng(position);
 	}
 	
-	widokTrasy = new google.maps.Polyline({
-		path: trasa,
+	routeViewPolyline = new google.maps.Polyline({
+		path: route,
 		geodesic: true,
 		strokeColor: trasaPrzejKolor,
 		strokeOpacity: trasaPrzejPrzezrocz,
 		strokeWeight: trasaPrzejGrubosc
 	});
 
-	widokTrasy.setMap(mapaTrasy);	
+	routeViewPolyline.setMap(routeMap);	
 	
-	var pozostaleAdresy = [];
-	for(i in adresy){
-		if (statusAdresu(adresy[i]) != "odwiedzony"){
-			pozostaleAdresy[pozostaleAdresy.length] = adresy[i];
+	var remainingAddresses = [];
+	for(i in addressesList){
+		if (getAddressStatus(addressesList[i]) != "odwiedzony"){
+			remainingAddresses[remainingAddresses.length] = addressesList[i];
 		}
 	}
-	pozostaleAdresy.sort(sortujAdresy);
+	remainingAddresses.sort(addressesSortFunction);
 	
-	var ostatniaZnanaPozycja = obiektLatLng(prawidlowePozycje[prawidlowePozycje.length - 1]);
+	var lastKnownPosition = obiektLatLng(correctPositions[correctPositions.length - 1]);
 	
-	var punktyPosrednie = pozostaleAdresy.slice(0, pozostaleAdresy.length - 1)
-	for(i in punktyPosrednie){
-		punktyPosrednie[i] = {
-			location: obiektLatLng(punktyPosrednie[i]),
+	var waypoints = remainingAddresses.slice(0, remainingAddresses.length - 1)
+	for(i in waypoints){
+		waypoints[i] = {
+			location: obiektLatLng(waypoints[i]),
 			stopover: true,
 		};
 	}
 	
-	var dane = {
-		origin: ostatniaZnanaPozycja,
-		waypoints: punktyPosrednie,
-		destination: obiektLatLng(pozostaleAdresy[pozostaleAdresy.length - 1]),
+	var data = {
+		origin: lastKnownPosition,
+		waypoints: waypoints,
+		destination: obiektLatLng(remainingAddresses[remainingAddresses.length - 1]),
 		travelMode: 'DRIVING'
 	};
 	
-	directionsService.route(dane, function(result, status) {
+	directionsService.route(data, function(result, status) {
 		if (result.routes[0] !== undefined){
-			widokPozostalejTrasy = new google.maps.Polyline({
+			remainingRouteViewPolyline = new google.maps.Polyline({
 				path: result.routes[0].overview_path,
 				geodesic: true,
 				strokeColor: trasaNiePrzejKolor,
@@ -263,102 +206,101 @@ function narysujPrzebiegTrasy(adresy, zlecenie){
 				strokeWeight: trasaNiePrzejGrubosc
 			});
 
-			widokPozostalejTrasy.setMap(mapaTrasy);	
+			remainingRouteViewPolyline.setMap(routeMap);	
 		}
 		else {
-			widokPozostalejTrasy = null;
+			remainingRouteViewPolyline = null;
 		}
 	});
 }
 
 
 //------------------------------------------------------------------------------
-function idOstatniejPozycjiWiad(wiadomosc){
-	if (wiadomosc.c_poz != ""){
-		return wiadomosc.c_poz;
+function getMessageLocationId(message){
+	if (message.do_kier == "1"){
+		if (message.c_poz != ""){
+			return message.c_poz;
+		}
+		if (message.o_poz != ""){
+			return message.o_poz;
+		}
 	}
-	if (wiadomosc.o_poz != ""){
-		return wiadomosc.o_poz;
-	}
-	if (wiadomosc.n_poz != ""){
-		return wiadomosc.n_poz;
-	}
-	return null;
+	return message.n_poz;
 }
 
 //------------------------------------------------------------------------------
-function ustawZaznaczenieTrasa(znacznik){
-	if (znacznik.pobierzDane().typ != "wiadomosc"){
+function setRouteMarkerSelection(marker){
+	if (marker.pobierzDane().typ != "wiadomosc"){
 		return;
 	}
-	znacznik.pobierzElement().addClass("wybrany");
-	przewinDoElementu(znacznik.pobierzElement(), $("#wiadom_lista"));
-	menedzerZnacznikowTrasy.wycentrujJeden(znacznik);
+	marker.pobierzElement().addClass("wybrany");
+	przewinDoElementu(marker.pobierzElement(), $("#wiadom_lista"));
+	routeMapMarkerManager.wycentrujJeden(marker);
 }
 
 //------------------------------------------------------------------------------
-function usunZaznaczenieTrasa(znacznik){	
-	if (znacznik.pobierzDane().typ != "wiadomosc"){
+function unsetRouteMarkerSelection(marker){	
+	if (marker.pobierzDane().typ != "wiadomosc"){
 		return;
 	}
-	znacznik.pobierzElement().removeClass("wybrany");
+	marker.pobierzElement().removeClass("wybrany");
 }
 
 //------------------------------------------------------------------------------
-function wylaczZaznaczenie(e){
+function unselectAllMessages(e){
 	if ($(e.target).is("#wiadom_lista")){
-		menedzerZnacznikowTrasy.odznaczWszystko();
+		routeMapMarkerManager.odznaczWszystko();
 	}
 }
 
 //------------------------------------------------------------------------------
-function pokazDymekPunktuTrasy(znacznik){
-	var dane = przygotujDaneTrasy([znacznik]);
-	var opoznienie;
+function showRoutePointDataWindow(marker){
+	var data = prepareRouteData([marker]);
+	var delay;
 	
-	if (znacznik.pobierzDane().typ == "wiadomosc"){
-		opoznienie = czas_opozn_dymkow_mapy_wiad;
+	if (marker.pobierzDane().typ == "wiadomosc"){
+		delay = czas_opozn_dymkow_mapy_wiad;
 	}
 	else {
-		opoznienie = czas_opozn_dymkow_mapy_adres;
+		delay = czas_opozn_dymkow_mapy_adres;
 	}
 
-	menedzerZnacznikowTrasy.pokazInformacje(znacznik, dane, opoznienie);
+	routeMapMarkerManager.pokazInformacje(marker, data, delay);
 }
 
 //------------------------------------------------------------------------------
-function pokazDymekGrupyPunktowTrasy(grupa){
-	var dane = przygotujDaneTrasy(grupa.wszystkieZnaczniki());
+function showRoutePointsGroupDataWindow(grupa){
+	var data = prepareRouteData(grupa.wszystkieZnaczniki());
 	
-	menedzerZnacznikowTrasy.pokazInformacje(grupa, dane, czas_opozn_dymkow_mapy_wiad);
+	routeMapMarkerManager.pokazInformacje(grupa, data, czas_opozn_dymkow_mapy_wiad);
 }
 
 //------------------------------------------------------------------------------
-function ukryjDymekTrasy(){
-	menedzerZnacznikowTrasy.ukryjInformacje();
+function hideRoutePointDataWindow(){
+	routeMapMarkerManager.ukryjInformacje();
 }
 
 //------------------------------------------------------------------------------
-function przygotujDaneTrasy(znaczniki){
-	var dane = [];
+function prepareRouteData(markers){
+	var data = [];
 	
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
+	for(i in markers){
+		var marker = markers[i];
 		
-		if (znacznik.pobierzDane().typ == "wiadomosc"){
-			dane[i] = znacznik.pobierzDane().wiadomosc;
+		if (marker.pobierzDane().typ == "wiadomosc"){
+			data[i] = marker.pobierzDane().wiadomosc;
 		}
 		else {
-			dane[i] = znacznik.pobierzDane().adres;
+			data[i] = marker.pobierzDane().adres;
 		}
-		dane[i].typ = znacznik.pobierzDane().typ;
+		data[i].typ = marker.pobierzDane().typ;
 	}
 	
-	return tworzOknoDaneTrasy(dane);
+	return tworzOknoDaneTrasy(data);
 }
 
 //------------------------------------------------------------------------------
-function sortujDataId(a, b){
+function addressesDateIdSortFunction(a, b){
 	if (a.t != b.t){
 		return parseInt(a.t) - parseInt(b.t);
 	}
@@ -366,6 +308,76 @@ function sortujDataId(a, b){
 }
 
 //------------------------------------------------------------------------------
-function sortujAdresy(a, b){
+function addressesSortFunction(a, b){
 	return parseInt(a.kolejn) - parseInt(b.kolejn);
+}
+
+//------------------------------------------------------------------------------
+function newMapMessage(message, index){
+	var locationId = getMessageLocationId(message);
+	if (locationId == null){
+		return;
+	}
+	
+	var location = obiektPozycji(locationId);
+	
+	if (location == null){
+		return;
+	}
+		
+	var id = "W" + index;
+	
+	var markerOptions = opcjeZnacznikow.trasa.wiadomosc;
+	
+	var mainIcon = markerOptions.domyslny;
+	var iconSelected = markerOptions.zaznaczony;
+		
+	var marker = new Znacznik(id, location, routeMap, mainIcon, iconSelected, $($(".wiadomosc>*")[index]));
+	
+	marker.ustawDane({
+		typ: "wiadomosc",
+		wiadomosc: message,
+	});
+		
+	routeMapMarkerManager.dodaj(marker);
+	routeMapMarkerManager.dodajDoGrupy(marker, "trasa", "wiadomosc");
+}
+
+//------------------------------------------------------------------------------
+function messageMapUpdate(oldMessage, oldIndex, message, index, modifiedFields){
+	routeMapMarkerManager.usun("W" + oldIndex);
+	newMapMessage(message, index);
+}
+
+//------------------------------------------------------------------------------
+function newRouteAddress(address, index){
+	var location = obiektLatLng(address);
+	if (location == null){			
+		return;
+	}
+	
+	var typ = (address.zal_rozl == "zal" ? "zaladunek" : "rozladunek");
+		
+	var id = "A" + a;
+	
+	var markerOptions = opcjeZnacznikow.trasa[getAddressType(address)][getAddressStatus(address)];
+	
+	var mainIcon = markerOptions.domyslny;
+	var iconSelected = markerOptions.zaznaczony;
+	
+	var marker = new Znacznik(id, location, routeMap, mainIcon, iconSelected, null);
+	
+	marker.ustawDane({
+		typ: typ,
+		adres: address,
+	});
+		
+	routeMapMarkerManager.dodaj(marker);
+	routeMapMarkerManager.dodajDoGrupy(marker, "trasa", typ);
+}
+
+//------------------------------------------------------------------------------
+function routeAddressUpdate(oldAddress, oldIndex, address, index, modifiedFields){
+	routeMapMarkerManager.usun("W" + oldIndex);
+	newRouteAddress(address, index);
 }

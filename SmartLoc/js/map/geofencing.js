@@ -21,7 +21,7 @@ function wspolrzedne(e) {
     x = e.pageX - xMapy;
     y = e.pageY - yMapy;
     punkt = new google.maps.Point(x / skalaMapy + dolLewa, y / skalaMapy + goraPrawa);
-    return mapaTrasy.getProjection().fromPointToLatLng(punkt);
+    return routeMap.getProjection().fromPointToLatLng(punkt);
 }
 
 //------------------------------------------------------------------------------
@@ -45,9 +45,9 @@ function odleglosc(p1, p2) {
 function tworzGeofencing(e) {
 
     // zapamiętanie aktualnych koordynatów mapy
-    goraPrawa = mapaTrasy.getProjection().fromLatLngToPoint(mapaTrasy.getBounds().getNorthEast()).y;
-    dolLewa = mapaTrasy.getProjection().fromLatLngToPoint(mapaTrasy.getBounds().getSouthWest()).x;
-    skalaMapy = Math.pow(2, mapaTrasy.getZoom());
+    goraPrawa = routeMap.getProjection().fromLatLngToPoint(routeMap.getBounds().getNorthEast()).y;
+    dolLewa = routeMap.getProjection().fromLatLngToPoint(routeMap.getBounds().getSouthWest()).x;
+    skalaMapy = Math.pow(2, routeMap.getZoom());
 
     var divMapa = dajElemPoId("trasa_mapa");
     xMapy = divMapa.getBoundingClientRect().left;
@@ -76,7 +76,7 @@ function rysujOkragGeofenc(e) {
         fillColor: "#0000FF",
         fillOpacity: 0.2
     });
-    geoFenc.setMap(mapaTrasy);
+    geoFenc.setMap(routeMap);
 }
 
 //------------------------------------------------------------------------------
@@ -123,7 +123,7 @@ function pokazGeofencing(nrZlecenia, pokaz) {
 
         var mp;
         if (pokaz) {
-            mp = mapaTrasy;
+            mp = routeMap;
         } else {
             mp = null;
         }

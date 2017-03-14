@@ -190,10 +190,10 @@ function dodajAkcjeTekstuWiadomosci(row) {
 //------------------------------------------------------------------------------
 function dodajAkcjeMapyTrasy() {
     var divMapa = dajElemPoId("trasa_mapa");
-    divMapa.addEventListener('mousedown', mapaTrasyMouseDown);
-    divMapa.addEventListener('mousemove', mapaTrasyMouseMove);
-    divMapa.addEventListener('mouseup', mapaTrasyMouseUp);
-    divMapa.addEventListener('mouseout', mapaTrasyOut);
+    divMapa.addEventListener('mousedown', routeMapMouseDown);
+    divMapa.addEventListener('mousemove', routeMapMouseMove);
+    divMapa.addEventListener('mouseup', routeMapMouseUp);
+    divMapa.addEventListener('mouseout', routeMapOut);
 }
 
 //------------------------------------------------------------------------------
