@@ -24,7 +24,7 @@ function dajAdresy($zlecenie, $pelne) {
         $kol = "zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu";
     }
     else {
-        $kol = "zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,"
+        $kol = "id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,"
                 . "klient_start AS t, klient_end AS t_koniec";
     }
 
