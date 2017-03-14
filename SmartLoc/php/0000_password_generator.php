@@ -7,7 +7,9 @@ function generatePassword($configuration){
 	
 	// Parse character sets
 	foreach($configuration['characterGroups'] as $k=>$group){
-		$configuration['characterGroups'][$k]['charactersList'] = getCharactersMatching($characterSet, $group['characters']);
+		if (!isset($group['charactersList'])){
+			$configuration['characterGroups'][$k]['charactersList'] = getCharactersMatching($characterSet, $group['characters']);
+		}
 	}
 	
 	// Minimum quantities
@@ -48,12 +50,14 @@ function getCharactersMatching($characterSet, $regex){
 
 function getPasswordCharacterSet(){
 	$result = '';
-	for($i = 32; $i < 125; $i++){ // All non-whitespace and space
+	for($i = 32; $i < 127; $i++){ // All non-whitespace and space
 		$result .= chr($i);
 	}
 	return $result;
 }
 
+
+// Full list:  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
 $sampleConfiguration = array(
 	'minLength' => 8,
 	'characterGroups' => array(
@@ -69,9 +73,13 @@ $sampleConfiguration = array(
 			'minQuantity' => 1,
 			'characters' => '[^a-zA-Z0-9]'
 		),
-		array(
+		/*array(
 			'minQuantity' => 0,
 			'characters' => '.'
+		),*/
+		array(
+			'minQuantity' => 0,
+			'charactersList' => '!#$%&*+-/0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\^_abcdefghijklmnopqrstuvwxyza'
 		),
 	)
 );
