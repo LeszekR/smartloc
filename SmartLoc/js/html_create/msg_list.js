@@ -35,7 +35,7 @@ function refreshRouteView(orderId) {
     
     var updateMap = false;
     
-	var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id_poz', null, null, null, false, {});
+	var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false, {});
 	if (!isDeltaEmpty(locationsDataDelta)){
 		updateMap = true;
 	}
@@ -44,7 +44,7 @@ function refreshRouteView(orderId) {
 	var addressesDataDelta;
     if (updateMap){ // Były zmiany - trzeba wszystko odświeżyć
 		mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
-		mergeArrays(old_dane_adr, dane_adr, 'id_adr', newRouteAddress, null, routeAddressUpdate, false, {});
+		mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
 	}
     
     if (updateMap){

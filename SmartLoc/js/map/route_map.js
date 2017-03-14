@@ -48,7 +48,7 @@ function refreshRouteMap(order, locationsDataDelta) {
 function centerRouteMap(){
 	var bounds = new google.maps.LatLngBounds();
 	
-	for(w in dane_wiad){
+	for(var w in dane_wiad){
 		var message = dane_wiad[w];
 		
 		var locationId = getMessageLocationId(message);
@@ -64,7 +64,7 @@ function centerRouteMap(){
 		bounds.extend(location);
 	}
 	
-	for(a in dane_adr){
+	for(var a in dane_adr){
 		var address = dane_adr[a];
 				
 		var location = obiektLatLng(address);
@@ -74,7 +74,7 @@ function centerRouteMap(){
 		bounds.extend(location);
 	}
 	
-	for(i in dane_poz){
+	for(var i in dane_poz){
 		var location = obiektLatLng(dane_poz[i]);
 		if (location == null){			
 			continue;
@@ -98,12 +98,12 @@ function drawRoute(order){
 
 //------------------------------------------------------------------------------
 function showRouteMarkers(addressesList, order){
-	for(w in dane_wiad){
+	for(var w in dane_wiad){
 		var message = dane_wiad[w];
 		newMapMessage(message, w);
 	}
 	
-	for(a in addressesList){
+	for(var a in addressesList){
 		var address = addressesList[a];
 		newRouteAddress(address, a);
 	}
@@ -284,7 +284,7 @@ function hideRoutePointDataWindow(){
 function prepareRouteData(markers){
 	var data = [];
 	
-	for(i in markers){
+	for(var i in markers){
 		var marker = markers[i];
 		
 		if (marker.pobierzDane().typ == "wiadomosc"){
@@ -325,7 +325,7 @@ function newMapMessage(message, index){
 		return;
 	}
 		
-	var id = "W" + index;
+	var id = "W" + message.id_wiad;
 	
 	var markerOptions = opcjeZnacznikow.trasa.wiadomosc;
 	
@@ -345,7 +345,7 @@ function newMapMessage(message, index){
 
 //------------------------------------------------------------------------------
 function messageMapUpdate(oldMessage, oldIndex, message, index, modifiedFields){
-	routeMapMarkerManager.usun("W" + oldIndex);
+	routeMapMarkerManager.usun("W" + message.id_wiad);
 	newMapMessage(message, index);
 }
 
@@ -358,7 +358,7 @@ function newRouteAddress(address, index){
 	
 	var typ = (address.zal_rozl == "zal" ? "zaladunek" : "rozladunek");
 		
-	var id = "A" + a;
+	var id = "A" + address.id;
 	
 	var markerOptions = opcjeZnacznikow.trasa[getAddressType(address)][getAddressStatus(address)];
 	
@@ -378,6 +378,6 @@ function newRouteAddress(address, index){
 
 //------------------------------------------------------------------------------
 function routeAddressUpdate(oldAddress, oldIndex, address, index, modifiedFields){
-	routeMapMarkerManager.usun("A" + oldIndex);
+	routeMapMarkerManager.usun("A" + address.id);
 	newRouteAddress(address, index);
 }
