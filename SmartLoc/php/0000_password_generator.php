@@ -49,39 +49,59 @@ function getCharactersMatching($characterSet, $regex){
 }
 
 function getPasswordCharacterSet(){
-	$result = '';
-	for($i = 32; $i < 127; $i++){ // All non-whitespace and space
-		$result .= chr($i);
-	}
-	return $result;
+	return '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,';
 }
 
+function generateSmartlocApiKey(){ // klucze będą wysyłane przez telefon w ramach naszych porotokołów, dlatego nie mogę używać znaków ^ oraz *
+	$configuration = array(
+		'minLength' => 20,
+		'characterGroups' => array(
+			array(
+				'minQuantity' => 1,
+				'characters' => '[a-zA-Z]'
+			),
+			array(
+				'minQuantity' => 1,
+				'characters' => '[0-9]'
+			),
+			array(
+				'minQuantity' => 1,
+				'characters' => '[^^*a-zA-Z0-9]'
+			),
+			array(
+				'minQuantity' => 0,
+				'characters' => '[^^*]'
+			),
+		)
+	);
 
-// Full list:  !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\]^_`abcdefghijklmnopqrstuvwxyz{|}~
-$sampleConfiguration = array(
-	'minLength' => 8,
-	'characterGroups' => array(
-		array(
-			'minQuantity' => 1,
-			'characters' => '[a-zA-Z]'
-		),
-		array(
-			'minQuantity' => 1,
-			'characters' => '[0-9]'
-		),
-		array(
-			'minQuantity' => 1,
-			'characters' => '[^a-zA-Z0-9]'
-		),
-		/*array(
-			'minQuantity' => 0,
-			'characters' => '.'
-		),*/
-		array(
-			'minQuantity' => 0,
-			'charactersList' => '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,'
-		),
-	)
-);
+	return generatePassword($configuration);
+}
 
-echo generatePassword($sampleConfiguration);
+function generateUserPassword(){
+	$configuration = array(
+		'minLength' => 8,
+		'characterGroups' => array(
+			array(
+				'minQuantity' => 1,
+				'characters' => '[a-zA-Z]'
+			),
+			array(
+				'minQuantity' => 1,
+				'characters' => '[0-9]'
+			),
+			array(
+				'minQuantity' => 1,
+				'characters' => '[^a-zA-Z0-9]'
+			),
+			array(
+				'minQuantity' => 0,
+				'characters' => '.'
+			),
+		)
+	);
+
+	return generatePassword($configuration);
+}
+
+echo generateSmartlocApiKey();
