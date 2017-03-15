@@ -79,7 +79,7 @@ $sampleConfiguration = array(
 		),*/
 		array(
 			'minQuantity' => 0,
-			'charactersList' => '!#$%&*+-/0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ\\^_abcdefghijklmnopqrstuvwxyza'
+			'charactersList' => '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,'
 		),
 	)
 );
