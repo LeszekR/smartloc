@@ -55,17 +55,17 @@ function sqlSelect($nazwaZapyt, $tablica, $kolumny = '', $warunki = '', $wartosc
 }
 
 //------------------------------------------------------------------------------
-function sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci) {
+function sqlInsert($nazwaZapyt, $tablica, $kolumny, $wartosci) {
     $parametry = paramString($kolumny);
     $sql = "INSERT INTO $tablica ($kolumny) VALUES ($parametry);";
     return BazaPg::sqlZapytanie($nazwaZapyt, $sql, $wartosci);
 }
 
 //------------------------------------------------------------------------------
-function sqlIndeksInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci) {
+function sqlIndeksInsert($nazwaZapyt, $tablica, $kolumny, $wartosci) {
 
     BazaPg::Begin();
-    $ok = sqlInsert($nazwaZapyt, $tablica, $kolumny, $parametry, $wartosci);
+    $ok = sqlInsert($nazwaZapyt, $tablica, $kolumny, $wartosci);
     if ($ok) {
         $i = sqlSelect('',"$tablica", "MAX(id) AS id");
     }

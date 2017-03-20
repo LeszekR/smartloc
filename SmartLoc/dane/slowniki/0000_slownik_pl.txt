@@ -151,6 +151,7 @@ zadzwon_przewoznik::zadzwoń do przewoźnika
 monitoruj_start::rozpocznij monitorowanie samochodu
 monitoruj_stop::odłącz samochód z monitorowania
 sms_aktywacja::wyślij sms aktywujący
+sms_aktywujacy::Sms programu Smartloc - nie usuwaj go. Zainstaluj program SmartLoc z:
 potw_odlaczenie::Potwierdź odłączenie samochodu
 potwierdz_odlaczenie::Czy na pewno chcesz odłączyć monitorowanie samochodu?
 logowanie::logowanie

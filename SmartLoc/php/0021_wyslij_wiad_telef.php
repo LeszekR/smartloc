@@ -6,6 +6,11 @@ require '0003_daj_slownik.php';
 //function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
 function sendToPhone($phone, $msg, $method) {
 
+    // ==> PRZEŁĄCZYĆ na push do testów Piotra
+    // $method = 'push';
+    // ==> WYŁĄCZYĆ po testach
+    /* ==> PROWIZORKA: */ $method = 'http';
+
     $msgPacked = packMsg($msg);
 
     // send string of messages

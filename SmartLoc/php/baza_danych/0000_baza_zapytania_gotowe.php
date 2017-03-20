@@ -7,7 +7,6 @@ require 'baza_danych/0000_baza_zapytania_proste.php';
 function getGlobalVar($variableName) {
     return sqlSelect(null, 'smartloc.zmienne_globalne', $variableName);
 }
-
 //------------------------------------------------------------------------------
 function setCronSms($phone, $activateSms) {
     $sql = 'UPDATE smartloc.kierowca_monitorowany 
@@ -21,62 +20,54 @@ function setCronSms($phone, $activateSms) {
 function selFirebaseId($phone) {
     return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 }
-
 //------------------------------------------------------------------------------
 function selPhoneStatus($phone) {
     return sqlSelect('selPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $1", array($phone));
 }
-
 //------------------------------------------------------------------------------
 function selTruckDriver($phone) {
     return sqlSelect('selTruckDriver', 'public.sl_kierowca', 'samochod_id, imie, nazwisko', 'telefon = $1', array($phone));
 }
-
+//------------------------------------------------------------------------------
+function selPhonePassword($phone) {
+    return sqlSelect('selTruckDriver', 'public.kierowca_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
+}
 //------------------------------------------------------------------------------
 function selPhoneLanguage($phone) {
     return sqlSelect('selLanguage', 'public.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
 }
-
 //------------------------------------------------------------------------------
-function selSendPassword($phone) {
-    return sqlSelect('selSendPassword', 'public.kierowca_monitorowany', 'wyslij_haslo_tel', 'telefon = $1', array($phone));
+function selSendNewPass($phone) {
+    return sqlSelect('selNewPassAllowed', 'public.kierowca_monitorowany', 'mozna_nowe_haslo', 'telefon = $1', array($phone));
 }
-
 //------------------------------------------------------------------------------
 function selRegNo($samochod_id) {
     return sqlSelect('selRegNo', 'public.sl_samochod', 'sam_nr_rej', 'samochod_id = $1', array($samochod_id));
 }
-
 //------------------------------------------------------------------------------
 function selPhone($samochod_id) {
     return sqlSelect('selPhone', "public.sl_kierowca", "telefon", "samochod_id = $1", array($samochod_id));
 }
-
 //------------------------------------------------------------------------------
 function selOrderNo($regNo) {
     return sqlSelect('selOrderNo', 'public.sl_samochod_zlecenie', 'nr_zlec_naszego', 'sam_nr_rej = $1', array($regNo));
 }
-
 //------------------------------------------------------------------------------
 function selTruckId($ordNo) {
     return sqlSelect('selTruckId', "public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $1", array($ordNo));
 }
-
 //------------------------------------------------------------------------------
 function selTruckIdFromReg($regNo) {
     return sqlSelect('selTruckId', "public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array(regNo));
 }
-
 //------------------------------------------------------------------------------
 function selMsgDataId($msgId) {
     return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
-
 //------------------------------------------------------------------------------
 function selOrderSent($wiadomosc_id) {
     return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
 }
-
 //------------------------------------------------------------------------------
 function selLastVersion($ordNo) {
     $sql = 'SELECT count(nr_zlec_naszego) 
@@ -84,7 +75,6 @@ function selLastVersion($ordNo) {
             WHERE nr_zlec_naszego = $1';
     return BazaPg::sqlZapytanie('selLastVersion', $sql, array($ordNo));
 }
-
 //------------------------------------------------------------------------------
 function selTrpOrderData($ord) {
     $sql = 'SELECT 
@@ -97,7 +87,6 @@ function selTrpOrderData($ord) {
             WHERE nr_zlec_naszego = $1';
     return BazaPg::sqlZapytanie('selTrpOrderData', $sql, array($ord));
 }
-
 //------------------------------------------------------------------------------
 function selTrpAddrData($ord) {
     $sql = 'SELECT 
@@ -118,7 +107,6 @@ function selTrpAddrData($ord) {
             ORDER BY przew_start, kolejn;';
     return BazaPg::sqlZapytanie('selTrpAddrData', $sql, array($ord), false);
 }
-
 //------------------------------------------------------------------------------
 function selTrpFerryData($ord) {
     $sql = 'SELECT *
@@ -126,7 +114,6 @@ function selTrpFerryData($ord) {
             WHERE nr_zlec_naszego = $1';
     return BazaPg::sqlZapytanie('selTrpFerryData', $sql, array($ord));
 }
-
 //------------------------------------------------------------------------------
 function selOrdersAll() {
     $sql = "SELECT 
@@ -159,7 +146,6 @@ function selOrdersAll() {
 
     return BazaPg::sqlZapytanie(null, $sql);
 }
-
 //------------------------------------------------------------------------------
 function selPendingMsgs($phone, $time = null) {
 
@@ -198,9 +184,8 @@ function selPendingMsgs($phone, $time = null) {
             LEFT JOIN smartloc.pozycja
             ON pozycja.id = w.n_poz ';
 
-    return BazaPg::sqlZapytanie($prepStatName, $sql, $params, false);
+    return BazaPg::sqlZapytanie($prepStatName, $sql, false);
 }
-
 //------------------------------------------------------------------------------
 function selSmsGaps($phone, $cronWaitWithSms = null) {
 
@@ -213,7 +198,6 @@ function selSmsGaps($phone, $cronWaitWithSms = null) {
     // ==> USUNĄĆ po uzupełnieniu obsługi dzielonych sms
     return false;
 }
-
 //------------------------------------------------------------------------------
 function selMsgRecivTime($msgId, $samochod_id) {
 
@@ -226,7 +210,6 @@ function selMsgRecivTime($msgId, $samochod_id) {
 
     return BazaPg::sqlZapytanie('selMsgRecivTime', $sql, array($msgId, $samochod_id));
 }
-
 //------------------------------------------------------------------------------
 function selMsgData($id) {
 
@@ -241,7 +224,6 @@ function selMsgData($id) {
 
     return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
 }
-
 //------------------------------------------------------------------------------
 function selPhonesAll() {
 
@@ -251,7 +233,6 @@ function selPhonesAll() {
 
     return BazaPg::sqlZapytanie(null, $sql);
 }
-
 //------------------------------------------------------------------------------
 function selTruckOrders($samochod_id) {
     $sql = 'SELECT nr_zlec_naszego
@@ -259,7 +240,6 @@ function selTruckOrders($samochod_id) {
             WHERE samochod_id = $1';
     return BazaPg::sqlZapytanie('ordersOfTruck', $sql, array($samochod_id), false);
 }
-
 //------------------------------------------------------------------------------
 function selLastPosition($samochod_id) {
     $sql = 'SELECT ost_poz_x AS lng, ost_poz_y AS lat, ost_poz_c
@@ -271,7 +251,6 @@ function selLastPosition($samochod_id) {
             LIMIT 1';
     return BazaPg::sqlZapytanie('lastPosition', $sql, array($samochod_id));
 }
-
 //------------------------------------------------------------------------------
 function selNextStop($ord) {
     $sql = 'SELECT x AS lng, y AS lat, przew_start, kolejn
@@ -283,43 +262,58 @@ function selNextStop($ord) {
             LIMIT 1;';
     return BazaPg::sqlZapytanie('nextStop', $sql, array($ord));
 }
-
+//------------------------------------------------------------------------------
+function selLastMsgId($phone) {
+    $sql = 'SELECT MAX(od_kierowcy) FROM smartloc.wiadomosc WHERE telefon = $1 LIMIT 1';
+    return BazaPg::sqlZapytanie('LastMsgId', $sql, array($phone));
+}
 
 //==============================================================================
+//------------------------------------------------------------------------------
+function insFirebaseId($firebaseId, $phone) {
+    $columns = "firebase_id";
+    $values = array($firebaseId);
+    sqlInsert('insFirebaseId', 'smartloc.kierowca_monitorowany', $columns, $values);
+}
+//------------------------------------------------------------------------------
+function insIdPosition($samochod_id, $c, $x, $y) {
+    $columns = "samochod_id, c, x, y";
+    $values = array($samochod_id, $c, $x, $y);
+    return sqlIndeksInsert('recordPosition', "smartloc.pozycja", $columns, $values);
+}
+//------------------------------------------------------------------------------
+function insTextMsg($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic) {
+    $columns = "samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie";
+    $values = array($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic);
+    sqlInsert('message', 'smartloc.wiadomosc', $columns, $values);
+}
 //------------------------------------------------------------------------------
 function insIdPic($picReceivedName) {
     return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($picReceivedName));
 }
-
 //------------------------------------------------------------------------------
 function insMsgOfficeReadTime($samochod_id, $sendTime) {
     $kolumny = "samochod_id, c";
-    $parametry = "$1, $2";
     $wartosci = array($samochod_id, $sendTime);
-    return sqlIndeksInsert('insMsgReadTime', 'smartloc.pozycja', $kolumny, $parametry, $wartosci);
+    return sqlIndeksInsert('insMsgReadTime', 'smartloc.pozycja', $kolumny, $wartosci);
 }
-
 //------------------------------------------------------------------------------
 function insOrderMsg($ordNo) {
+    // ==> PO CO TO JEST?: rozstrzygnąć i usunąć lub uzupełnić
     return 0;
 }
-
 //------------------------------------------------------------------------------
 function insIdCzasWiadBiura($samochod_id, $sendTime) {
     $kolumny = "samochod_id, c";
-    $parametry = "$1, $2";
     $wartosci = array($samochod_id, $sendTime);
-    return sqlIndeksInsert("insIdCzasWiadBiura", "smartloc.pozycja", $kolumny, $parametry, $wartosci);
+    return sqlIndeksInsert("insIdCzasWiadBiura", "smartloc.pozycja", $kolumny, $wartosci);
 }
-
 //------------------------------------------------------------------------------
 function insIdNewMsg($samochod_id, $msgId, $author, $n_poz, $msg, $pic) {
     $kolumny = "samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie";
-    $parametry = "$1, $2, $3, $4, $5, $6";
     $wartosci = array($samochod_id, $msgId, $author, $n_poz, $msg, $pic);
-    return sqlIndeksInsert("insIdNewMsg", "smartloc.wiadomosc", $kolumny, $parametry, $wartosci);
+    return sqlIndeksInsert("insIdNewMsg", "smartloc.wiadomosc", $kolumny, $wartosci);
 }
-
 //------------------------------------------------------------------------------
 function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
     $kolumny = "wiadomosc_id, nr_zlec_naszego, tresc";
@@ -332,32 +326,32 @@ function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
 function updViaSms($msgId) {
     sqlUpdate('updViaSms', 'smartloc.wiadomosc', 'sent_via_sms=$2', 'id=$1', array($msgId, true));
 }
-
 //------------------------------------------------------------------------------
 function updPhoneStatus($status, $phone) {
     return sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $2", array($status, $phone));
 }
-
 //------------------------------------------------------------------------------
 function updMsgPositionO($position, $msgId) {
     sqlUpdate('updMsgPositionO', 'smartloc.wiadomosc', 'o_poz=$1', 'id=$2', array($position, $msgId));
 }
-
 //------------------------------------------------------------------------------
 function updMsgPositionC($position, $msgId) {
     sqlUpdate('updMsgPositionC', 'smartloc.wiadomosc', 'c_poz=$1', 'id=$2', array($position, $msgId));
 }
-
 //------------------------------------------------------------------------------
 function updPicName($picNewName, $picId) {
     sqlUpdate('updPicName', 'smartloc.zdjecie', 'plik = $1', 'id = $2', array($picNewName, $picId));
 }
-
 //------------------------------------------------------------------------------
 function updRouteDuration($time, $ord) {
     sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
 }
-
+//------------------------------------------------------------------------------
+function updPhonePassword($hash, $phone) {
+    sqlUpdate('updPhonePassword', 'smartloc.kierowca_monitorowany', 
+                'haslo_http=$1, mozna_nowe_haslo=false', 
+                'telefon=$2', array($hash, $phone));
+}
 //==============================================================================
 //------------------------------------------------------------------------------
 function delSmsOld() {

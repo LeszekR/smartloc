@@ -151,6 +151,7 @@ zadzwon_przewoznik::call the carrier
 monitoruj_start::start monitoring
 monitoruj_stop::stop monitoring
 sms_aktywacja::send connection message
+sms_aktywujacy::SmartLoc application message - do not delete. Install program SmartLoc from:
 potw_odlaczenie::Confirm stop monitoring
 potwierdz_odlaczenie::Do you confirm that you want to stop monitoring of the truck?
 logowanie::

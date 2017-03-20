@@ -1,9 +1,18 @@
 <?php
 
 //------------------------------------------------------------------------------
-function generateSmartlocApiKey() { // klucze będą wysyłane przez telefon w ramach naszych porotokołów, dlatego nie mogę używać znaków ^ oraz *
+echo generateSmartlocApiKey();
+
+//------------------------------------------------------------------------------
+function getPasswordCharacterSet() {
+    return '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,';
+}
+
+//------------------------------------------------------------------------------
+// klucze będą wysyłane przez telefon w ramach naszych porotokołów, dlatego nie mogę używać znaków ^ oraz *
+function generateSmartlocApiKey() { 
     $configuration = array(
-        'minLength' => 6,
+        'minLength' => 20,
         'characterGroups' => array(
             array(
                 'minQuantity' => 1,
@@ -28,6 +37,33 @@ function generateSmartlocApiKey() { // klucze będą wysyłane przez telefon w r
 }
 
 //------------------------------------------------------------------------------
+function generateUserPassword() {
+    $configuration = array(
+        'minLength' => 8,
+        'characterGroups' => array(
+            array(
+                'minQuantity' => 1,
+                'characters' => '[a-zA-Z]'
+            ),
+            array(
+                'minQuantity' => 1,
+                'characters' => '[0-9]'
+            ),
+            array(
+                'minQuantity' => 1,
+                'characters' => '[^a-zA-Z0-9]'
+            ),
+            array(
+                'minQuantity' => 0,
+                'characters' => '.'
+            ),
+        )
+    );
+
+    return generatePassword($configuration);
+}
+
+//------------------------------------------------------------------------------
 function generatePassword($configuration) {
     $characterSet = getPasswordCharacterSet();
 
@@ -36,7 +72,8 @@ function generatePassword($configuration) {
     // Parse character sets
     foreach ($configuration['characterGroups'] as $k => $group) {
         if (!isset($group['charactersList'])) {
-            $configuration['characterGroups'][$k]['charactersList'] = getCharactersMatching($characterSet, $group['characters']);
+            $configuration['characterGroups'][$k]['charactersList'] = 
+                    getCharactersMatching($characterSet, $group['characters']);
         }
     }
 
@@ -75,38 +112,3 @@ function getCharactersMatching($characterSet, $regex) {
     }
     return $result;
 }
-
-//------------------------------------------------------------------------------
-function getPasswordCharacterSet() {
-    return '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,';
-}
-
-//------------------------------------------------------------------------------
-function generateUserPassword() {
-    $configuration = array(
-        'minLength' => 8,
-        'characterGroups' => array(
-            array(
-                'minQuantity' => 1,
-                'characters' => '[a-zA-Z]'
-            ),
-            array(
-                'minQuantity' => 1,
-                'characters' => '[0-9]'
-            ),
-            array(
-                'minQuantity' => 1,
-                'characters' => '[^a-zA-Z0-9]'
-            ),
-            array(
-                'minQuantity' => 0,
-                'characters' => '.'
-            ),
-        )
-    );
-
-    return generatePassword($configuration);
-}
-
-//------------------------------------------------------------------------------
-echo generateSmartlocApiKey();

@@ -31,9 +31,8 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
         $hash = password_hash($haslo, PASSWORD_BCRYPT, $options);
 
         $kolumny = 'imie, nazwisko, firma_id, login, haslo, mail, grupa_id';
-        $parametry = "$1, $2, $3, $4, $5, $6, $7";
         $wartosci = array($imie, $nazwisko, $firma_id, $login, $hash, $mail, $grupa_id);
-        $ok = sqlInsert('', 'smartloc.uzytkownik', $kolumny, $parametry, $wartosci);
+        $ok = sqlInsert('', 'smartloc.uzytkownik', $kolumny, $wartosci);
         
         
         // komunikat dla użytkownika o rezultacie zapisu
