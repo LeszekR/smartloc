@@ -6,7 +6,7 @@ $slownik;
 //------------------------------------------------------------------------------
 if (isset($_GET["wiadomosc_id"]) && !empty($_GET["wiadomosc_id"])) {
 
-    require '0000_baza_zapytania_gotowe.php';
+    require 'baza_danych/0000_baza_zapytania_gotowe.php';
     require '0003_daj_slownik.php';
 
     $wiadomosc_id = sanitizeText($_GET['wiadomosc_id']);

@@ -35,7 +35,7 @@
  * - zakończyc przez  BazaPostgres::sqlCommit() 
  */
 
-require '0000_baza_danych.php';
+require 'baza_danych/0000_baza_danych.php';
 require '0000_sanitacja.php';
 require '0000_wyslij_dane.php';
 

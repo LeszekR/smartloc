@@ -119,14 +119,12 @@ brak_telefonu::No such phone number in database:
 zlecenie_wlk::TRANSPORT ORDER
 typ_naczepy::TRAILOR TYPE
 ladunek::CARGO
-nr_ref::REFERENCE NO.
 zaladunek_wlk::LOADING PLACE
 clo_granica_wlk::CUSTOMS (BORDER)
 clo_koncowa_wlk::CUSTOMS (FINAL)
 rozladunek_wlk::UNLOADING PLACE
 promy_wlk::FERRIES
 uwagi_spec::SPECIAL INSTRUCTIONS
-wspolrz_gps::GPS
 nr_zlec._klienta::customer ord. No
 zalad_termin::loading date
 zalad_kod::load. code

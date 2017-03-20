@@ -3,8 +3,8 @@
 //------------------------------------------------------------------------------
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
-//    require oczyscTekst($_SERVER['DOCUMENT_ROOT']) . '/php/0000_baza_zapytania_proste.php';
-    require './0000_baza_zapytania_proste.php';
+//    require oczyscTekst($_SERVER['DOCUMENT_ROOT']) . '/php/baza_danych/0000_baza_zapytania_proste.php';
+    require './baza_danych/0000_baza_zapytania_proste.php';
 
     $log_login = sanitizeText($_POST['log_login']);
     $log_haslo = oczyscHaslo($_POST['log_haslo']);

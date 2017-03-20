@@ -1,6 +1,6 @@
 <?php
 
-require '0000_baza_zapytania_gotowe.php';
+require 'baza_danych/0000_baza_zapytania_gotowe.php';
 require '0000_kompresja.php';
 require '0000_daj_wiad_do_wyslania.php';
 require '0021_wyslij_wiad_telef.php';

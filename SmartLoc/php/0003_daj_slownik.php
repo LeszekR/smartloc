@@ -31,9 +31,11 @@ function dajJezyk() {
 }
 
 //------------------------------------------------------------------------------
-function dajSlownik($czyJson) {
+function dajSlownik($czyJson, $jezyk = null) {
 
-    $jezyk = dajJezyk();
+    if ($jezyk === null) {
+        $jezyk = dajJezyk();
+    }
 
     $adres = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
     $plik = file_get_contents($adres . '/dane/slowniki/0000_slownik_' . $jezyk . '.txt');
@@ -49,8 +51,7 @@ function dajSlownik($czyJson) {
         ob_clean();
         setcookie('jezyk', $jezyk, -1, "/");
         echo json_encode($slownik);
-    }
-    else {
+    } else {
         return $slownik;
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-require '0000_baza_zapytania_proste.php';
+require 'baza_danych/0000_baza_zapytania_proste.php';
 
 //------------------------------------------------------------------------------
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {

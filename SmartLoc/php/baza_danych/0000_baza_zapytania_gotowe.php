@@ -1,6 +1,6 @@
 <?php
 
-require '0000_baza_zapytania_proste.php';
+require 'baza_danych/0000_baza_zapytania_proste.php';
 
 //==============================================================================
 //------------------------------------------------------------------------------
@@ -30,6 +30,16 @@ function selPhoneStatus($phone) {
 //------------------------------------------------------------------------------
 function selTruckDriver($phone) {
     return sqlSelect('selTruckDriver', 'public.sl_kierowca', 'samochod_id, imie, nazwisko', 'telefon = $1', array($phone));
+}
+
+//------------------------------------------------------------------------------
+function selPhoneLanguage($phone) {
+    return sqlSelect('selLanguage', 'public.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
+}
+
+//------------------------------------------------------------------------------
+function selSendPassword($phone) {
+    return sqlSelect('selSendPassword', 'public.kierowca_monitorowany', 'wyslij_haslo_tel', 'telefon = $1', array($phone));
 }
 
 //------------------------------------------------------------------------------

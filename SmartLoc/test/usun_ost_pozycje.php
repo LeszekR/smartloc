@@ -9,7 +9,7 @@ if (isset($_POST['samochod_id'])) {
 // ==> USUNĄĆ - funkcja tylko do testów
 function usunOstPozycje($samochod_id) {
 
-    require '../php/0000_baza_danych.php';
+    require '../php/baza_danych/0000_baza_danych.php';
 
     $sql = 'DELETE FROM smartloc.pozycja 
             WHERE samochod_id = $1 
