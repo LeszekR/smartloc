@@ -216,10 +216,10 @@ function addActionsTruckListCommon(row) {
 ////------------------------------------------------------------------------------
 //function dodajAkcjeMapyTrasy() {
 //    var divMapa = dajElemPoId("trasa_mapa");
-//    divMapa.addEventListener('mousedown', mapaTrasyMouseDown);
-//    divMapa.addEventListener('mousemove', mapaTrasyMouseMove);
-//    divMapa.addEventListener('mouseup', mapaTrasyMouseUp);
-//    divMapa.addEventListener('mouseout', mapaTrasyOut);
+//    divMapa.addEventListener('mousedown', routeMapMouseDown);
+//    divMapa.addEventListener('mousemove', routeMapMouseMove);
+//    divMapa.addEventListener('mouseup', routeMapMouseUp);
+//    divMapa.addEventListener('mouseout', routeMapOut);
 //}
 
 //------------------------------------------------------------------------------
@@ -485,6 +485,14 @@ function policzZaznaczone() {
     nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
 }
 
+//------------------------------------------------------------------------------
+function refreshMap(map){
+	if (map != null){
+		google.maps.event.trigger(map, "resize");
+	}
+}
+
+
 var oldLeftWidth = null;
 var oldRightWidth = null;
 
@@ -493,10 +501,8 @@ function showLeftPanel(){
 	$("#prawa").animate({
 		width: oldRightWidth
 	}, 400, function(){
-		google.maps.event.trigger(mapaSamochodow, "resize");
-		if (mapaTrasy != null){
-			google.maps.event.trigger(mapaTrasy, "resize");
-		}
+		refreshMap(mapaSamochodow);
+		refreshMap(routeMap);
 	});
 	$("#prawa_przyciski").animate({
 		width: '50%'
@@ -541,8 +547,8 @@ function hideLeftPanel(){
 		width: '100%'
 	}, 400, function(){
 		google.maps.event.trigger(mapaSamochodow, "resize");
-		if (mapaTrasy != null){
-			google.maps.event.trigger(mapaTrasy, "resize");
+		if (routeMap != null){
+			google.maps.event.trigger(routeMap, "resize");
 		}
 	});
 	

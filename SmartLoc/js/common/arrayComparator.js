@@ -83,7 +83,7 @@ function mergeArrays(left, right, rowIdFieldName, onNewElement, onDeleteElement,
 }
 
 //------------------------------------------------------------------------------
-function deltaNotEmpty(delta){
+function isDeltaEmpty(delta){
 	if (delta.created.length > 0){
 		return false;
 	}
