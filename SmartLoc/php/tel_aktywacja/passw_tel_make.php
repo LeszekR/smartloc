@@ -1,20 +1,22 @@
 <?php
 
 require_once '../baza_danych/0000_baza_zapytania_gotowe.php';
-require_once 'password_generator.php';
+require_once 'utils/password_generator.php';
 
 //------------------------------------------------------------------------------
-function newPhonePassMsg($phone) {
+function phonePasswMsg($phone) {
 
     // check in DB if the phone is authorised to get new password
-    $sendNewPassword = selSendNewPass($phone);
-    $msg = '';
+    $activSmsTime = selActivSmsTime($phone);
+    $maxTime = getGlobalVar('czas_na_nowe_haslo');
 
-    if (!$sendNewPassword) {
-        $msg = 'odmowa';
+    
+    // the time window for sending new password was not open or it already passed
+    if ($activSmsTime === null || $activSmsTime + $maxTime < now()) {
+        $msg = false;
     }
-
-
+    
+    // time window OK
     else {
 
         $password = generateUserPassword();
@@ -26,7 +28,8 @@ function newPhonePassMsg($phone) {
             'salt' => mcrypt_create_iv(22, MCRYPT_DEV_URANDOM)
         ];
         $hash = password_hash($password, PASSWORD_BCRYPT, $options);
-        updPhonePassword($hash, $phone);
+        $time = time();
+        updPhonePassword($hash, $time, $phone);
 
 
         // get the id of the last msg received from this phone
@@ -36,4 +39,6 @@ function newPhonePassMsg($phone) {
         // send the driver the password and the last msg id
         $msg = 'a' . $password . '*' . $lastMsgId;
     }
+
+    return $msg;
 }

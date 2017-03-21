@@ -30,15 +30,19 @@ function selTruckDriver($phone) {
 }
 //------------------------------------------------------------------------------
 function selPhonePassword($phone) {
-    return sqlSelect('selTruckDriver', 'public.kierowca_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
+    return sqlSelect('selTruckDriver', 'smartloc.kierowca_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
 }
 //------------------------------------------------------------------------------
 function selPhoneLanguage($phone) {
-    return sqlSelect('selLanguage', 'public.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
+    return sqlSelect('selLanguage', 'smartloc.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
 }
+////------------------------------------------------------------------------------
+//function selSendNewPass($phone) {
+//    return sqlSelect('selNewPassAllowed', 'smartloc.kierowca_monitorowany', 'mozna_nowe_haslo', 'telefon = $1', array($phone));
+//}
 //------------------------------------------------------------------------------
-function selSendNewPass($phone) {
-    return sqlSelect('selNewPassAllowed', 'public.kierowca_monitorowany', 'mozna_nowe_haslo', 'telefon = $1', array($phone));
+function selActivSmsTime($phone) {
+    return sqlSelect('selActivSmsTime', 'smartloc.kierowca_monitorowany', 'czas_ost_sms_aktyw', 'telefon = $1', array($phone));
 }
 //------------------------------------------------------------------------------
 function selRegNo($samochod_id) {
@@ -347,10 +351,10 @@ function updRouteDuration($time, $ord) {
     sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
 }
 //------------------------------------------------------------------------------
-function updPhonePassword($hash, $phone) {
+function updPhonePassword($hash, $time, $phone) {
     sqlUpdate('updPhonePassword', 'smartloc.kierowca_monitorowany', 
-                'haslo_http=$1, mozna_nowe_haslo=false', 
-                'telefon=$2', array($hash, $phone));
+                'haslo_http=$1, czas_ost_sms_aktyw=$2', 
+                'telefon=$3', array($hash, $time, $phone));
 }
 //==============================================================================
 //------------------------------------------------------------------------------

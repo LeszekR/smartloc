@@ -13,11 +13,12 @@
 // 2. only send 1 pic per message, otherwise the office will only ever see the first one
 //    
 //------------------------------------------------------------------------------
-function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
+function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
 //    require '0011_zapisz_pozycje.php';
+    require '0000_kompresja.php';
     require '0021_wyslij_wiad_telef.php';
-    require_once 'utils/password_generator.php';
+    require '0000_daj_wiad_do_wyslania.php';
 
 
     // prepare confirmation of reception of the message(s)
@@ -40,10 +41,6 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
     $messages = explode("^", $messages);
 
 
-    // send new password
-    $newPassword = false;
-
-
     // record all in database
     foreach ($messages as $msg) {
 
@@ -53,20 +50,19 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
         switch ($type) {
 
-            // request for new password for the telephone
-            case 'a':
-                $newPosition = true;
-                unpackPosition($m, true);
-                recordPosition($samochod_id, $m[0], $m[1], $m[2]);
-
-                $firebaseId = $m[3];
-                insFirebaseId($firebaseId, $phone);
-
-                $newPassword = true;
-
-                break;
-
-
+//            // request for new password for the telephone
+//            case 'a':
+//                $newPosition = true;
+//                unpackPosition($m, true);
+//                recordPosition($samochod_id, $m[0], $m[1], $m[2]);
+//
+//                $firebaseId = $m[3];
+//                insFirebaseId($firebaseId, $phone);
+//
+//                $newPassword = true;
+//
+//                break;
+//
             // position - single or many
             case "p":
                 $newPosition = true;
@@ -150,68 +146,48 @@ function receiveMsgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
     }
 
 
-    // case 1: new password for the phone - first time or password renewal
-    if ($newPassword) {
-        $msg = newPhonePassMsg($phone);
+    $sendAll = [];
 
-        if ($msg === 'odmowa') {
-            require '/utils/error_response.php';
-            sendHttpAccessDenied($msg);
+    // *** get pending-msgs + sms-gaps + pix - all
+    if ($replyMethod === 'http') {
+        $sendAll = getPendingMsgsSms($phone);
+    }
+
+    // prepare confirmations of reception of the messages
+    $recivConfirmStr = '';
+    foreach ($recivConfirm as $rconf) {
+        if (strpos($rconf[1], '*') !== false) {
+            $recivConfirmStr .= '^o' . $rconf[0] . $rconf[1];
         }
-        else {
-            sendToPhone($phone, $msg, 'sms');
-        }
+    }
+    if ($recivConfirmStr !== '') {
+        array_push($sendAll, substr($recivConfirmStr, 1));
     }
 
 
-    // case 2: regular msg traffic
-    else {
-        $sendAll = [];
-
-        // *** get pending-msgs + sms-gaps + pix - all
-        if ($replyMethod === 'http')
-            $sendAll = getPendingMsgsSms($phone);
-
-
-        // prepare confirmations of reception of the messages
-        $recivConfirmStr = '';
-        foreach ($recivConfirm as $rconf) {
-            if (strpos($rconf[1], '*') !== false) {
-                $recivConfirmStr .= '^o' . $rconf[0] . $rconf[1];
-            }
-        }
-        if ($recivConfirmStr !== '') {
-            array_push($sendAll, substr($recivConfirmStr, 1));
-        }
-
-
-        // send:
-        // - pending messages
-        // - request for sms-gaps (missing parts of sms msgs.)
-        // - reception confirmations
-        prepareSendToPhone($phone, $sendAll, $replyMethod);
+    // send:
+    // - pending messages
+    // - request for sms-gaps (missing parts of sms msgs.)
+    // - reception confirmations
+    prepareSendToPhone($phone, $sendAll, $replyMethod);
 
 
 
-        // clear sms-texts from db where all parts of sms have been delivered
-        if (count($deliveredMsgsIds))
-            clearReceivedSms($deliveredMsgsIds);
+    // clear sms-texts from db where all parts of sms have been delivered
+    if (count($deliveredMsgsIds)) {
+        clearReceivedSms($deliveredMsgsIds);
     }
 
-
-    // update estimated time to the next route stop duration 
-    if ($newPosition) {
-        require '0040_route_duration.php';
-        newRouteDuration($samochod_id);
-    }
+    return $newPosition;
 }
 
 //------------------------------------------------------------------------------
 function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {
 
     // do not confirm reception of a single position
-    if ($type === 'p' && count($msg) === 4)
+    if ($type === 'p' && count($msg) === 4) {
         return true;
+    }
 
     // msg id
     $msgId = (string) $msg[0];
@@ -251,10 +227,12 @@ function clearReceivedSms($receivedMsgsIds) {
 
 //------------------------------------------------------------------------------
 function recordPosition($samochod_id, $c, $x, $y) {
-    if ($x == '')
+    if ($x == '') {
         $x = null;
-    if ($y == '')
+    }
+    if ($y == '') {
         $y = null;
+    }
     if ($x < -10 && $x > -20 || $y > 60 && $y < 80) {
         $x = null;
         $y = null;

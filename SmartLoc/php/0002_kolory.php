@@ -1,6 +1,6 @@
 <?php
 
-require '0000_sanitacja.php';
+require '/utils/0000_sanitacja.php';
 
 //------------------------------------------------------------------------------
 $kolory = array(

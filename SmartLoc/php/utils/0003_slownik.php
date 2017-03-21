@@ -8,6 +8,9 @@ function dajJezyk() {
     if (isset($_GET['jezyk']) && !empty($_GET['jezyk'])) {
         $jezyk = sanitizeText($_GET['jezyk']);
     }
+    else if (isset($_POST['jezyk']) && !empty($_POST['jezyk'])) {
+        $jezyk = sanitizeText($_GET['jezyk']);
+    }
 
     if ($jezyk == null && isset($_COOKIE['jezyk'])) {
         $jezyk = sanitizeText($_COOKIE['jezyk']);
@@ -19,13 +22,18 @@ function dajJezyk() {
         $jezyk = strtolower($jezyk);
     }
 
-    // Wyłączyć wszzystko co nie należy do zapisanych słowników
-
+    // domyślny język - polski
     if ($jezyk == null)
         $jezyk = 'pl';
 
     if (strlen($jezyk) > 2)
         $jezyk = strtolower(substr($jezyk, 0, 2));
+
+    
+    // zamiana wszystkich języków których nie ma w słownikach programu na angielski
+    $slowniki = 'pl,en';
+    if (!strpos($slowniki, $jezyk));
+        $jezyk = 'en';
 
     return $jezyk;
 }
@@ -51,7 +59,8 @@ function dajSlownik($czyJson, $jezyk = null) {
         ob_clean();
         setcookie('jezyk', $jezyk, -1, "/");
         echo json_encode($slownik);
-    } else {
+    }
+    else {
         return $slownik;
     }
 }

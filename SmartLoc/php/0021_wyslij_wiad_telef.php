@@ -1,6 +1,6 @@
 <?php
 
-require '0003_daj_slownik.php';
+require '/utils/0003_slownik.php';
 
 //------------------------------------------------------------------------------
 //function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {

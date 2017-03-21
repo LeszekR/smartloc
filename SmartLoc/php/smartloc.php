@@ -503,7 +503,7 @@
             </div>
 
             <?php if ($gr < 3) { 
-            require '0003_daj_slownik.php';
+            require '/utils/0003_slownik.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->
@@ -548,7 +548,7 @@
                         <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
 
 
-                        <?php require '0010_logowanie_html.php'; ?>
+                        <?php require '/logowanie/0010_logowanie_html.php'; ?>
                 </div>
             </div>
             <?php } ?>

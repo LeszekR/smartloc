@@ -36,8 +36,8 @@
  */
 
 require 'baza_danych/0000_baza_danych.php';
-require '0000_sanitacja.php';
-require '0000_wyslij_dane.php';
+require '/utils/0000_sanitacja.php';
+require './utils/0000_wyslij_dane.php';
 
 //------------------------------------------------------------------------------
 // zwraca 2 możliwe wartości:

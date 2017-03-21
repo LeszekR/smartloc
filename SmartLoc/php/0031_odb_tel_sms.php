@@ -10,4 +10,4 @@ require '0013_wiad_telef.php';
 require '0030_daj_samoch_tel.php';
 
 $phoneData = getPhoneData($phone);
-receiveMsgFromPhone($phoneData, $messages, 'sms');
+msgFromPhone($phoneData, $messages, 'sms');

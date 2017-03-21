@@ -1,86 +1,117 @@
 <?php
 
-//------------------------------------------------------------------------------
-if (isset($_POST['w']) && !empty($_POST['w'])) {
+require './utils/send_http_response.php';
 
-    // nie ma nr telefonu lub hasła
+receiveMsgFromPhone();
+
+//------------------------------------------------------------------------------
+function receiveMsgFromPhone() {
+
+    $newPassword = false;
+
+    // phone missing - exit
     if (!isset($_POST['t'])) {
-        header('HTTP/1.1 401 Access Denied');
-        echo 'Brak telefonu lub hasła. Serwer odrzucił połączenie http.'
-        . '\n'
-        . 'Missing phone No. or password. The server rejected http connection.';
+        sendHttpResponse(400, 'brak_tel_w_http');
+    }
+
+    // get phone data from DB - exit if missing
+    require './baza_danych/0000_baza_zapytania_gotowe.php';
+    require 'utils/0000_sanitacja.php';
+    require '0030_daj_samoch_tel.php';
+    
+    $phone = sanitizeText($_POST['t']);
+    $phoneData = getPhoneData($phone);
+    if ($phoneData === false) {
+        sendHttpResponse(400, 'brak_tel_w_db');
+    }
+
+    // password missing - send new password (if allowed)
+    if (!isset($_POST['t'])) {
+        $newPassword = true;
+    }
+
+    // password empty - exit
+    else if (empty($_POST['t'])) {
+        sendHttpResponse(400, 'brak_hasla_w_http');
+    }
+
+    // check the password - exit if incorrect
+    $password = sanitizeText($_POST['p']);
+    $hash = selPhonePassword($phone);
+    if (!password_verify($password, $hash)) {
+        sendHttpResponse(401, 'blad_hasla_http');
+    }
+
+    // no message - exit
+    if (!isset($_POST['w']) || empty($_POST['w'])) {
+        sendHttpResponse(400, 'brak_wiadomosci_http');
     }
 
 
-    // jest nr telefonu i hasło
+    //--------------------------------------------------------------------------
+    // request for new password
+    if ($newPassword) {
+
+        // get message 
+        $messages = sanitizeText($_POST['w']);
+
+        require 'tel_aktywacja/passw_tel_request.php';
+        $newPosition = phonePasswRequest($phoneData, $messages);
+    }
+    
+
+    //--------------------------------------------------------------------------
+    // regular msg traffic
     else {
-        require 'baza_danych/0000_baza_zapytania_gotowe.php';
-        require '0000_kompresja.php';
-        require '0030_daj_samoch_tel.php';
+        require '0013_wiad_telef.php';
 
-        $phone = sanitizeText($_POST['t']);
-//      /* ==> PROWIZORKA DO TESTÓW */ $phone = '607572007';
-        /* ==> PROWIZORKA DO TESTÓW */ $phone = '692704802';
-        $password = sanitizeText($_POST['p']);
-        $hash = selPhonePassword($phone);
+        // *** get string + pix from http message
 
-        
-        // wrong password - message for the driver
-        if (!password_verify($password, $hash)) {
-            header('HTTP/1.1 401 Access Denied');
-            echo 'Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.'
-            . '\n'
-            . 'Wrong password. Server rejected http connection. Call the office - new activation sms is necessary.';
-        }
+        // get message 
+        $messages = sanitizeText($_POST['w']);
 
 
-        // password ok - proceed with recording and responsing to the msg
-        else {
-
-            require '0000_daj_wiad_do_wyslania.php';
-            require '0013_wiad_telef.php';
-
-            // *** get string + pix from http message
-            // get message 
-            $messages = sanitizeText($_POST['w']);
+        // get the truck id and the driver's name from database
+        $samochod_id = $phoneData['samochod_id'];
 
 
-            // get the truck id and the driver's name from database
-            $phoneData = getPhoneData($phone);
-            $samochod_id = $phoneData['samochod_id'];
+        // record pictures if any have been received too
+        $pix = [];
+        $pic = null;
+        if (isset($_FILES) && !empty($_FILES)) {
 
+            $regNo = selRegNo($samochod_id);
 
-            // record pictures if any have been received too
-            $pix = [];
-            $pic = null;
-            if (isset($_FILES) && !empty($_FILES)) {
+            if ($regNo === false) {
+                echo logError(' - zapisywanie zdjęcia od kierowcy - '
+                        . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
+            }
+            else {
+                require '0014_zapisz_zdjecia.php';
 
-                $regNo = selRegNo($samochod_id);
-
-                if ($regNo === false) {
-                    echo logError(' - zapisywanie zdjęcia od kierowcy - '
-                            . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
+                $orderNo = selOrderNo($regNo);
+                if ($orderNo) {
+                    $pix = recordPixHttp($orderNo);
                 }
                 else {
-                    require '0014_zapisz_zdjecia.php';
-
-                    $orderNo = selOrderNo($regNo);
-                    if ($orderNo) {
-                        $pix = recordPixHttp($orderNo);
-                    }
-                    else {
-                        $pix = recordPixHttp($regNo);
-                    }
+                    $pix = recordPixHttp($regNo);
                 }
             }
-
-            if (count($pix)) {
-                $pic = $pix[0];
-            }
-
-
-            // *** record the message in db and prepare reception confs.
-            receiveMsgFromPhone($phoneData, $messages, 'http', $pic);
         }
+
+        if (count($pix)) {
+            $pic = $pix[0];
+        }
+
+
+        // *** record the message in db and prepare reception confs.
+        $newPosition = msgFromPhone($phoneData, $messages, 'http', $pic);
+    }
+
+    
+    // update estimated time to the next route stop duration 
+    if ($newPosition) {
+        require '0040_route_duration.php';
+        newRouteDuration($samochod_id);
     }
 }

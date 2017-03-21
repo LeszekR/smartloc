@@ -1,4 +1,10 @@
 anuluj::cancel
+brak_tel_w_http::Missing phone No. The server rejected http connection.
+brak_tel_w_db::No such phone No. in database. The server rejected http connection.
+brak_hasla_w_http::
+blad_hasla_http::Incorrect password. Server rejected http connection. Call the office - new activation sms is necessary.
+brak_wiadomosci_http::No message in http request.
+brak_sms_aktyw::Deadline for sending new password has passed. Call the office to enable new password for you.
 zamknij::close
 ustawienia::settings
 pl::PL

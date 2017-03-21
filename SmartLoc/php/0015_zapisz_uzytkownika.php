@@ -2,7 +2,7 @@
 
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
-    require '0010_logowanie.php';
+    require '/logowanie/0010_logowanie.php';
 
     $log_login = sanitizeText($_POST['log_login']);
     $log_haslo = oczyscHaslo($_POST['log_haslo']);
@@ -10,7 +10,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     // weryfikacja użytkownika nie powiodła się
     if (sprawdzLogowanie($log_login, $log_haslo) === false) {
-        require '0003_daj_slownik.php';
+        require '/utils/0003_slownik.php';
         echo dajSlownik(false)['blad_logowania'];
     }
 
