@@ -1,8 +1,8 @@
 <?php
 
 require $ROOT . '0000_kompresja.php';
-require $ROOT . 'phone_msg/send_to_phone.php';
-require $ROOT . 'phone_msg/passw_phone_make.php';
+require $ROOT . 'phone_msg\send_to_phone.php';
+require $ROOT . 'phone_msg\passw_phone_make.php';
 
 //------------------------------------------------------------------------------
 function phonePasswRequest($phoneData, $messages) {
@@ -27,7 +27,7 @@ function phonePasswRequest($phoneData, $messages) {
     
     // the time window for sending new password was not open or it already passed
     if ($msg === false) {
-        require $ROOT . 'utils/send_http_response.php';
+        require $ROOT . 'utils\send_http_response.php';
         sendHttpResponse(401, 'brak_sms_aktyw',false);
     }
     

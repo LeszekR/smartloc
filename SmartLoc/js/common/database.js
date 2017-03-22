@@ -5,6 +5,9 @@
 // ewentualne NAGŁOWKI do zapytania http trzeba podać jako dodatkowe argumenty 
 // tej funkcji w postaci "naglowek=tresc" i oddzielić kolejnymi przecinkami
 //
+// Na podstawie hash'a danych stwierdzi, czy zaszly zmiany i nie wywola funkcji jezeli hash bedzie rowny staremu hashowi
+var dataHashes = {};
+
 
 //------------------------------------------------------------------------------
 function ajaxGetFlex(refresh, funkcja, url, async, argumenty) {
@@ -36,10 +39,6 @@ function ajaxGet(funkcja, url, async, argumenty, naglowki) {
 }
 
 //------------------------------------------------------------------------------
-// Na podstawie hash'a danych stwierdzi, czy zaszly zmiany i nie wywola funkcji jezeli hash bedzie rowny staremu hashowi
-
-var dataHashes = {};
-
 function ajaxGetNewOnly(funkcja, url, async, argumenty) {
     (function (callback, url) {
         var newOnlyCallback = function (data) {
@@ -72,18 +71,40 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
 //------------------------------------------------------------------------------
 function ajaxPost(funkcja, url, async, argumenty, naglowki) {
 
-    if (typeof (argumenty) == 'undefined' || argumenty === null) {
-        argumenty = '';
+//    if (typeof (argumenty) == 'undefined' || argumenty === null) {
+//        argumenty = '';
+//    }
+//    var xhttp = new XMLHttpRequest();
+//    xhttp.onreadystatechange = function () {
+//        if (this.readyState == 4 && this.status == 200)
+//            funkcja(this.responseText);
+//    };
+//    xhttp.open("POST", url, async);
+//    dodajNaglowki(xhttp, naglowki);
+//    xhttp.send(argumenty);
+
+    arg = argumenty.split(',');
+    var daneWyslij = new FormData();
+    for (var i = 0; i < arg.length; i++) {
+        a = arg[i].split('=');
+        daneWyslij.append(a[0], a[1]);
     }
-    var xhttp = new XMLHttpRequest();
-    xhttp.onreadystatechange = function () {
-        if (this.readyState == 4 && this.status == 200)
-            funkcja(this.responseText);
-    };
-    xhttp.open("POST", url, async);
-    dodajNaglowki(xhttp, naglowki);
-    xhttp.send(argumenty);
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: url,
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                async: async,
+                success: wynikZapytBazy,
+                error: wynikZapytBazy
+            });
 }
+
 
 //------------------------------------------------------------------------------
 function dodajNaglowki(xhttp, naglowki) {
@@ -107,9 +128,9 @@ function dodajNaglowki(xhttp, naglowki) {
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
-        ajaxGet(ustawSlownik, './php/0000_daj_slownik.php', false);
+        ajaxGet(ustawSlownik, './php/get_data/0000_daj_slownik.php', false);
     else
-        ajaxGet(ustawSlownik, './php/0000_daj_slownik.php', true, 'jezyk=' + jezyk);
+        ajaxGet(ustawSlownik, './php/get_data/0000_daj_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
     json = sprawdzBlad(json);

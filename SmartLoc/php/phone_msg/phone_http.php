@@ -1,6 +1,6 @@
 <?php
 
-require $ROOT . 'utils/send_http_response.php';
+require $ROOT . 'utils\send_http_response.php';
 
 receiveMsgFromPhone();
 
@@ -15,8 +15,8 @@ function receiveMsgFromPhone() {
     }
 
     // get phone data from DB - exit if missing
-    require $ROOT . 'database/database_zapytania_gotowe.php';
-    require $ROOT . 'utils/0000_sanitacja.php';
+    require $ROOT . 'database\database_zapytania_gotowe.php';
+    require $ROOT . 'utils\0000_sanitacja.php';
     require $ROOT . '0030_daj_samoch_tel.php';
     
     $phone = sanitizeText($_POST['t']);
@@ -55,7 +55,7 @@ function receiveMsgFromPhone() {
         // get message 
         $messages = sanitizeText($_POST['w']);
 
-        require $ROOT . 'phone_msg/passw_phone_request.php';
+        require $ROOT . 'phone_msg\passw_phone_request.php';
         $newPosition = phonePasswRequest($phoneData, $messages);
     }
     
@@ -63,7 +63,7 @@ function receiveMsgFromPhone() {
     //--------------------------------------------------------------------------
     // regular msg traffic
     else {
-        require $ROOT . 'phone_msg/receive_from_phone.php';
+        require $ROOT . 'phone_msg\receive_from_phone.php';
 
         // *** get string + pix from http message
 

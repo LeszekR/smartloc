@@ -1,6 +1,6 @@
 <?php
 
-require $ROOT . 'database/database_zapytania_proste.php';
+require $ROOT . 'database\database_zapytania_proste.php';
 
 //------------------------------------------------------------------------------
 //polaczBaze();

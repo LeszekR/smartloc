@@ -1,7 +1,7 @@
 <?php
 
-require_once $ROOT . 'database/database_zapytania_gotowe.php';
-require_once $ROOT . 'utils/password_generator.php';
+require_once $ROOT . 'database\database_zapytania_gotowe.php';
+require_once $ROOT . 'utils\password_generator.php';
 
 //------------------------------------------------------------------------------
 function phonePasswMsg($phone) {

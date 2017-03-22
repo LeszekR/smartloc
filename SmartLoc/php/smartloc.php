@@ -505,7 +505,7 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
             </div>
 
             <?php if ($gr < 3) { 
-            require $ROOT . 'utils/0003_slownik.php';
+            require $ROOT . 'utils\dictionary.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->

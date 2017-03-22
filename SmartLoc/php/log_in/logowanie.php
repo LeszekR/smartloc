@@ -4,7 +4,7 @@
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-    require $ROOT . 'database/database_zapytania_proste.php';
+    require $ROOT . 'database\database_zapytania_proste.php';
 
     $log_login = sanitizeText($_POST['log_login']);
     $log_haslo = oczyscHaslo($_POST['log_haslo']);

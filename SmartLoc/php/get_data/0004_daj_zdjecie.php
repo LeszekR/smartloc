@@ -9,7 +9,7 @@ $picPath;
 //------------------------------------------------------------------------------
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
     
-    require $ROOT . 'database/database_zapytania_gotowe.php';
+    require $ROOT . 'database\database_zapytania_gotowe.php';
 
     global $pixDir;
     global $picPath;

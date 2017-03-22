@@ -1,9 +1,9 @@
 <?php
 
-require $ROOT . 'database/database_zapytania_gotowe.php';
+require $ROOT . 'database\database_zapytania_gotowe.php';
 require $ROOT . '0000_kompresja.php';
 require $ROOT . '0000_daj_wiad_do_wyslania.php';
-require $ROOT . 'phone_msg/send_to_phone.php';
+require $ROOT . 'phone_msg\send_to_phone.php';
 
 //------------------------------------------------------------------------------
 if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {

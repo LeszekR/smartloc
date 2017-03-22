@@ -26,7 +26,7 @@
                 <form id="form_logowanie" class="log_dane">
                     <?php
                     $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-                    require $ROOT . 'utils/0003_slownik.php';
+                    require $ROOT . 'utils\dictionary.php';
                     $slownik = dajSlownik(false);
                     require $ROOT . 'log_in/log_in_html.php';
                     ?>
