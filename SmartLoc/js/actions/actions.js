@@ -136,7 +136,7 @@ function addButtonActionsCommon() {
 //        ["prz_wiad_anuluj", ukryjWiadomosc],
 //
 //        // okno nowy użytkownik
-//        // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
+//        // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
 //        ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
 //        ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
 //
@@ -312,14 +312,7 @@ function wstawOpis(element) {
 
 //    console.log(indexTekstu);
 
-//	if (slownik[indexTekstu] == undefined){
-//		slownik[indexTekstu] = indexTekstu;
-//		console.log("Brak tłumaczenia \"" + indexTekstu + "\"!");
-//	}
-
     var tekst = slownik[indexTekstu].replace("~", "<br>");
-
-//    console.log(" : " + tekst);
 
     if (element.tagName == "INPUT")
         element.setAttribute("value", tekst);

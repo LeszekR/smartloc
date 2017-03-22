@@ -36,87 +36,92 @@ function pelnyAdres(miejsce) {
 
 //------------------------------------------------------------------------------
 function dajSamNrRej(element) {
-    var wr = element.closest("tr");
     return element.closest("tr").data("dane_samochodu")["sam_nr_rej"];
 }
 
 //------------------------------------------------------------------------------
+function sendActivationSms() {
+    ajaxPost(wynikZapytBazy, '../php/phone_msg/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybr);
+    ukryjAkcjeSamochodu();
+}
+
+//------------------------------------------------------------------------------
 function wyslijWiadomosc() {
-	wczytaj(function(){
-		// utworzenie tablicy adresatów
-		// ... najpierw pobierani są adresaci, gdzie zaznaczono checkbox
-		var samochody = '';
-		var sam;
-		$("#samoch_lista_body").find("input[type=checkbox]:checked").each(function () {
-			sam = dajSamNrRej($(this));
-			if (sam != '')
-				samochody += sam + ",";
-		})
+    wczytaj(function () {
+        // utworzenie tablicy adresatów
+        // ... najpierw pobierani są adresaci, gdzie zaznaczono checkbox
+        var samochody = '';
+        var sam;
+        $("#samoch_lista_body").find("input[type=checkbox]:checked").each(function () {
+            sam = dajSamNrRej($(this));
+            if (sam != '')
+                samochody += sam + ",";
+        })
 
-		// ... jeżeli nie zaznaczono żadnego checkboxu to pobierany jest samochód wybrany klinięciem wiersza
-		if (samochody === '') {
-			$("#samoch_lista_body").find("tr.wybrany").each(function () {
-				sam = dajSamNrRej($(this));
-				if (sam != '')
-					samochody += sam + ",";
-			})
-		}
+        // ... jeżeli nie zaznaczono żadnego checkboxu to pobierany jest samochód wybrany klinięciem wiersza
+        if (samochody === '') {
+            $("#samoch_lista_body").find("tr.wybrany").each(function () {
+                sam = dajSamNrRej($(this));
+                if (sam != '')
+                    samochody += sam + ",";
+            })
+        }
 
-		// jeżeli nie znaleziono adresatów - dialog i koniec
-		if (samochody === '') {
-			dialog(slownik["nie_wybrano_aut"], 30, 20, true);
-			return;
-		}
-
-
-		// tekst wiadomości
-		var tx = $("#wiad_tekst").val();
+        // jeżeli nie znaleziono adresatów - dialog i koniec
+        if (samochody === '') {
+            dialog(slownik["nie_wybrano_aut"], 30, 20, true);
+            return;
+        }
 
 
-		// zgromadzenie plików wybranych do wysłania z wiadomością
-		var pliki = $('#wybor_plikow');
-		var pliki = $('#wybor_plikow')[0].files;
+        // tekst wiadomości
+        var tx = $("#wiad_tekst").val();
 
 
-		var daneWyslij;
+        // zgromadzenie plików wybranych do wysłania z wiadomością
+        var pliki = $('#wybor_plikow');
+        var pliki = $('#wybor_plikow')[0].files;
 
 
-		// jeżeli nie ma nic do wysłania
-		if ((tx == undefined || tx == '') && pliki.length === 0) {
-			dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
-			return;
-		}
-		
-		// zapisanie danych w obiekcie FormData dla ajax
-		else {
-			daneWyslij = new FormData();
-			daneWyslij.append('samochody', samochody.substr(0, samochody.length - 1));
-			daneWyslij.append('tekst', tx);
-			if (pliki.length > 0) {
-				for (var i = 0; i < pliki.length; i++)
-					daneWyslij.append('plik' + i, pliki[i]);
-			}
-		}
+        var daneWyslij;
 
-		// wysłanie do serwera
-		$.ajax(
-				{
-					type: 'POST',
-					url: "../php/0012_wiad_biura.php",
-					data: daneWyslij,
-					cache: false,
-					contentType: false,
-					processData: false,
-					success: wynikZapytBazy
-				});
-	//    $.post("../php/0012_wiad_biura.php",
-	//    {
-	//        r: samochody,
-	//        w: tx,
-	//        data: plikiWyslij
-	//    },
-	//    wynikZapytBazy);
-	});
+
+        // jeżeli nie ma nic do wysłania
+        if ((tx == undefined || tx == '') && pliki.length === 0) {
+            dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
+            return;
+        }
+
+        // zapisanie danych w obiekcie FormData dla ajax
+        else {
+            daneWyslij = new FormData();
+            daneWyslij.append('samochody', samochody.substr(0, samochody.length - 1));
+            daneWyslij.append('tekst', tx);
+            if (pliki.length > 0) {
+                for (var i = 0; i < pliki.length; i++)
+                    daneWyslij.append('plik' + i, pliki[i]);
+            }
+        }
+
+        // wysłanie do serwera
+        $.ajax(
+                {
+                    type: 'POST',
+                    url: "../php/0012_wiad_biura.php",
+                    data: daneWyslij,
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    success: wynikZapytBazy
+                });
+        //    $.post("../php/0012_wiad_biura.php",
+        //    {
+        //        r: samochody,
+        //        w: tx,
+        //        data: plikiWyslij
+        //    },
+        //    wynikZapytBazy);
+    });
 }
 
 //------------------------------------------------------------------------------

@@ -35,9 +35,10 @@
  * - zakończyc przez  BazaPostgres::sqlCommit() 
  */
 
-require 'baza_danych/0000_baza_danych.php';
-require '/utils/0000_sanitacja.php';
-require './utils/0000_wyslij_dane.php';
+$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+require $ROOT . 'database/database_engine.php';
+require $ROOT . 'utils/0000_sanitacja.php';
+require $ROOT . 'utils/0000_wyslij_dane.php';
 
 //------------------------------------------------------------------------------
 // zwraca 2 możliwe wartości:

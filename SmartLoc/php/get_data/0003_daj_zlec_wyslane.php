@@ -6,8 +6,8 @@ $slownik;
 //------------------------------------------------------------------------------
 if (isset($_GET["wiadomosc_id"]) && !empty($_GET["wiadomosc_id"])) {
 
-    require './baza_danych/0000_baza_zapytania_gotowe.php';
-    require '/utils/0003_slownik.php';
+    require $ROOT . 'database/database_zapytania_gotowe.php';
+    require $ROOT . 'utils/0003_slownik.php';
 
     $wiadomosc_id = sanitizeText($_GET['wiadomosc_id']);
     $ordSent = selOrderSent($wiadomosc_id);

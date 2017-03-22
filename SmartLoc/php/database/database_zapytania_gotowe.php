@@ -1,6 +1,6 @@
 <?php
 
-require 'baza_danych/0000_baza_zapytania_proste.php';
+require $ROOT . 'database/database_zapytania_proste.php';
 
 //==============================================================================
 //------------------------------------------------------------------------------
@@ -35,6 +35,12 @@ function selPhonePassword($phone) {
 //------------------------------------------------------------------------------
 function selPhoneLanguage($phone) {
     return sqlSelect('selLanguage', 'smartloc.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
+}
+//------------------------------------------------------------------------------
+function selTruckPhone($truckRegNo) {
+    $sql = 'SELECT telefon FROM public.sl_kierowca WHERE samochod_id = '
+            . '(SELECT samochod_id FROM public.sl_samochod WHERE sam_nr_rej = $1)';
+    return BazaPg::sqlZapytanie('selTruckPhone', $sql, array($truckRegNo));
 }
 ////------------------------------------------------------------------------------
 //function selSendNewPass($phone) {
@@ -269,7 +275,7 @@ function selNextStop($ord) {
 //------------------------------------------------------------------------------
 function selLastMsgId($phone) {
     $sql = 'SELECT MAX(od_kierowcy) FROM smartloc.wiadomosc WHERE telefon = $1 LIMIT 1';
-    return BazaPg::sqlZapytanie('LastMsgId', $sql, array($phone));
+    return BazaPg::sqlZapytanie('selLastMsgId', $sql, array($phone));
 }
 
 //==============================================================================
@@ -351,10 +357,14 @@ function updRouteDuration($time, $ord) {
     sqlUpdate('updArrivTime', 'smartloc.zlecenie_monitorowane', 'czas_dojazdu=$1', 'nr_zlec_naszego=$2', array($time, $ord));
 }
 //------------------------------------------------------------------------------
-function updPhonePassword($hash, $time, $phone) {
+function updActivSms($time, $phone) {
+    sqlUpdate('updActivSms', 'smartloc.kierowca_monitorowany', 'czas_ost_sms_aktyw=$1', 'telefon=$2', array($time, $phone));
+}
+//------------------------------------------------------------------------------
+function updPhonePassword($hash, $phone) {
     sqlUpdate('updPhonePassword', 'smartloc.kierowca_monitorowany', 
-                'haslo_http=$1, czas_ost_sms_aktyw=$2', 
-                'telefon=$3', array($hash, $time, $phone));
+                'haslo_http=$1, czas_ost_sms_aktyw=null', 
+                'telefon=$2', array($hash, $phone));
 }
 //==============================================================================
 //------------------------------------------------------------------------------

@@ -9,7 +9,7 @@ if (isset($_POST['samochod_id'])) {
 // ==> USUNĄĆ - funkcja tylko do testów
 function usunPozOdbioru($samochod_id) {
 
-    require '../php/baza_danych/0000_baza_danych.php';
+    require $ROOT . 'database/database_engine.php';
 
     $sql = 'UPDATE smartloc.wiadomosc 
             SET o_poz = NULL, c_poz = NULL

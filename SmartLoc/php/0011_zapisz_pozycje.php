@@ -1,4 +1,4 @@
 <?php
 
-//require_once 'baza_danych/0000_baza_zapytania_gotowe.php';
+//require_once $ROOT . 'database/database_zapytania_gotowe.php';
 

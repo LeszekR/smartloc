@@ -15,10 +15,10 @@
 //------------------------------------------------------------------------------
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
-//    require '0011_zapisz_pozycje.php';
-    require '0000_kompresja.php';
-    require '0021_wyslij_wiad_telef.php';
-    require '0000_daj_wiad_do_wyslania.php';
+//    require $ROOT . '0011_zapisz_pozycje.php';
+    require $ROOT . '0000_kompresja.php';
+    require $ROOT . 'phone_msg/send_to_phone.php';
+    require $ROOT . '0000_daj_wiad_do_wyslania.php';
 
 
     // prepare confirmation of reception of the message(s)

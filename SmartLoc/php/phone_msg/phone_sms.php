@@ -6,8 +6,8 @@
 /* ==> prowizorka */ $messages = '';
 
 // get the truck id and the driver's name from database
-require '0013_wiad_telef.php';
-require '0030_daj_samoch_tel.php';
+require $ROOT . 'phone_msg/receive_from_phone.php';
+require $ROOT . '0030_daj_samoch_tel.php';
 
 $phoneData = getPhoneData($phone);
 msgFromPhone($phoneData, $messages, 'sms');

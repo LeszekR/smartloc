@@ -1,6 +1,6 @@
 <?php
 
-require '0004_daj_zdjecie.php';
+require $ROOT . '0004_daj_zdjecie.php';
 
 function recordPixHttp($transportId) {
 

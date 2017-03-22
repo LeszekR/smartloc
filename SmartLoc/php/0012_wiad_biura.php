@@ -1,10 +1,10 @@
 <?php
 
-require './baza_danych/0000_baza_zapytania_gotowe.php';
-require '0000_daj_wiad_do_wyslania.php';
-require '0000_kompresja.php';
-//require '0013_wiad_telef.php';
-//require '0030_daj_samoch_tel.php';
+require $ROOT . 'database/database_zapytania_gotowe.php';
+require $ROOT . '0000_daj_wiad_do_wyslania.php';
+require $ROOT . '0000_kompresja.php';
+//require $ROOT . 'phone_msg/receive_from_phone.php';
+//require $ROOT . '0030_daj_samoch_tel.php';
 //------------------------------------------------------------------------------
 if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 
@@ -27,7 +27,7 @@ function receiveMsgFromOffice($trucks, $msg) {
     // get files received with the message
     $pix = [];
     if (isset($_FILES) && !empty($_FILES)) {
-        require '0014_zapisz_zdjecia.php';
+        require $ROOT . '0014_zapisz_zdjecia.php';
         $pix = recordPixHttp($truckArr[0]);
     }
 
@@ -68,7 +68,7 @@ function receiveMsgFromOffice($trucks, $msg) {
 
     // send all msgs to all drivers
     if ($i > 0) {
-        require '0021_wyslij_wiad_telef.php';
+        require $ROOT . 'phone_msg/send_to_phone.php';
 
         foreach ($messages as $m) {
             sendMsgToTruck($m[0], $m[1], $sendTime, $author, $msg, $pic);

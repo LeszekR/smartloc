@@ -88,8 +88,9 @@ function addButtonActions() {
         ["prz_zadzwon_kierowca", testUsunOstPozycje], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_zadzwon_przewoznik", testUsunPozOdbioru], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_monitoruj_start", testPotwPrzeczyt], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
-        ["prz_monitoruj_stop", testCron], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_sms_aktywacja", testWiadomMobil], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
+//        ["prz_monitoruj_stop", testCron], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_monitoruj_stop", testWiadomMobil], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_sms_aktywacja", sendActivationSms], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
         // okno wyślij wiadomość
         ["prz_czy_zal_skonczony", ],
@@ -101,7 +102,7 @@ function addButtonActions() {
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
         // okno nowy użytkownik
-        // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i 0010_logowanie_html.php
+        // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
         ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
 //        // filtr samochodów

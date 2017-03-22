@@ -30,10 +30,14 @@ function tworzAkcjeSamochodu(powiazanyWrsz) {
     if (zestawTx.replace(" ", "") != "") {
         zestawTx = zestawTx.split(" ");
         sam_nr_rej = zestawTx[0];
+        samochodWybr = sam_nr_rej;
         if (zestawTx.length > 1)
             nacz_nr_rej = " / " + zestawTx[1];
 
         zestawTx = sam_nr_rej + nacz_nr_rej;
     }
+    else 
+        samochodWybr = zestawTx;
+    
     dajElemPoId("akc_sam_zestaw").children[0].innerHTML = zestawTx;
 }

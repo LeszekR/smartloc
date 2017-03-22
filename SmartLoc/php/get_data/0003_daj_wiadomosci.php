@@ -1,6 +1,7 @@
 <?php
 
-require 'baza_danych/0000_baza_zapytania_proste.php';
+$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+require $ROOT . 'database/database_zapytania_proste.php';
 
 //------------------------------------------------------------------------------
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {

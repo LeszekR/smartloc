@@ -1,11 +1,11 @@
 <?php
 
-require '/utils/0000_sanitacja.php';
+require $ROOT . 'utils/0000_sanitacja.php';
 
 //------------------------------------------------------------------------------
 $kolory = array(
     "jestOkTlo" => array("lightgreen", "rgb(183,255,183)", "rgb(255,183,255)", "rgb(183,183,255)"),
-    "ostrzezenieTlo" => array("yellow", "rgb(255,255,201)", "rgb(255,201,255)", "rgb(201,201,255)"),
+    "ostrzezenieTlo" => array("yellow", "rgb(255,25 5,201)", "rgb(255,201,255)", "rgb(201,201,255)"),
     "alarmTlo" => array("white", "rgb(255,143,143)", "rgb(255,176,255)", "rgb(176,176,255)"),
     //
     "przyTlo" => array("linear-gradient(white, #e8e8e8)", "rgb(255,226,101)", "white", "white"),

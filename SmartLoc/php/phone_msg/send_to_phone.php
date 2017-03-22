@@ -1,6 +1,6 @@
 <?php
 
-require '/utils/0003_slownik.php';
+require $ROOT . 'utils/0003_slownik.php';
 
 //------------------------------------------------------------------------------
 //function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {

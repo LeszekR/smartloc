@@ -89,10 +89,11 @@
                 // set "cron_sms = false"
 
 //==============================================================================
-require './baza_danych/0000_baza_zapytania_gotowe.php';
-require '0000_daj_wiad_do_wyslania.php';
-require '0000_kompresja.php';
-require '0021_wyslij_wiad_telef.php';
+$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+require $ROOT . 'database/database_zapytania_gotowe.php';
+require $ROOT . '0000_daj_wiad_do_wyslania.php';
+require $ROOT . '0000_kompresja.php';
+require $ROOT . 'phone_msg/send_to_phone.php';
 
 
 // ==> UZUPEŁNIĆ: obsłużyć cron na przypadek wielu firm korzystających z wielu baz SmartLoc

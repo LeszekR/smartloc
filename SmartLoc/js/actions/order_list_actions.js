@@ -1,4 +1,5 @@
 var zlecenieWybrane;
+var samochodWybr;
 
 //------------------------------------------------------------------------------
 function wybierzZlecZListy(e) {

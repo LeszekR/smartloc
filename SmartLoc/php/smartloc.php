@@ -3,7 +3,9 @@
     Author     : LR
 -->
 
-<?php $gr = $_SESSION['grupa_id']; ?>
+<?php $gr = $_SESSION['grupa_id']; 
+$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+?>
 
 <!DOCTYPE html>
 <html>
@@ -503,7 +505,7 @@
             </div>
 
             <?php if ($gr < 3) { 
-            require '/utils/0003_slownik.php';
+            require $ROOT . 'utils/0003_slownik.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->
@@ -548,7 +550,7 @@
                         <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
 
 
-                        <?php require '/logowanie/0010_logowanie_html.php'; ?>
+                        <?php require $ROOT . 'log_in/log_in_html.php'; ?>
                 </div>
             </div>
             <?php } ?>

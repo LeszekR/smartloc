@@ -4,7 +4,8 @@ $transakcja = true;
 
 //------------------------------------------------------------------------------
 function logError($info) {
-    $log_bledow = "../log/bledy_bazy_danych.txt";
+    $adr = preg_replace('/\\\\php.*/', '', __DIR__);
+    $log_bledow = $adr . "/log/bledy_bazy_danych.txt";
     BazaPg::Rollback();
     $czas = date('Y-M-D h:i:s', time());
     $blad = $czas . $info . "\n";

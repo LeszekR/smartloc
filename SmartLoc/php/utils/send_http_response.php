@@ -1,6 +1,7 @@
 <?php
 
-require '../0000_daj_slownik.php';
+require_once $ROOT . 'database/database_engine.php';
+require $ROOT . '0000_daj_slownik.php';
 
 //------------------------------------------------------------------------------
 function sendHttpResponse($status, $dictionaryKey, $terminate = true) {
@@ -11,6 +12,9 @@ function sendHttpResponse($status, $dictionaryKey, $terminate = true) {
     
     // header
     switch ($status) {
+
+        /* dodać wszystkie potrzebne headery w miarę ich pojawiania się w programie */
+
         case 400:
             header('HTTP/1.1 400 Bad Request');
             break;

@@ -4,7 +4,7 @@ brak_tel_w_db::No such phone No. in database. The server rejected http connectio
 brak_hasla_w_http::
 blad_hasla_http::Incorrect password. Server rejected http connection. Call the office - new activation sms is necessary.
 brak_wiadomosci_http::No message in http request.
-brak_sms_aktyw::Deadline for sending new password has passed. Call the office to enable new password for you.
+brak_zgody_na_nowe_haslo::Deadline for sending new password has passed. Call the office to enable new password for you.
 zamknij::close
 ustawienia::settings
 pl::PL
@@ -158,6 +158,8 @@ monitoruj_start::start monitoring
 monitoruj_stop::stop monitoring
 sms_aktywacja::send connection message
 sms_aktywujacy::SmartLoc application message - do not delete. Install program SmartLoc from:
+wyslano_sms_aktyw::Activating sms has been sent to the driver.
+blad_sms_aktyw::Error: sending of activating sms to the driver FAILED.
 potw_odlaczenie::Confirm stop monitoring
 potwierdz_odlaczenie::Do you confirm that you want to stop monitoring of the truck?
 logowanie::

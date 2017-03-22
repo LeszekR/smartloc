@@ -15,7 +15,7 @@ function ajaxGetFlex(refresh, funkcja, url, async, argumenty) {
 }
 
 //------------------------------------------------------------------------------
-function ajaxGet(funkcja, url, async, argumenty) {
+function ajaxGet(funkcja, url, async, argumenty, naglowki) {
     if (typeof (argumenty) == 'undefined' || argumenty === null) {
         argumenty = '';
     }
@@ -26,7 +26,7 @@ function ajaxGet(funkcja, url, async, argumenty) {
     var xhttp = new XMLHttpRequest();
     xhttp.open("GET", url, async);
 
-    dodajNaglowki(xhttp, arguments);
+    dodajNaglowki(xhttp, naglowki);
 
     xhttp.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200)
@@ -59,8 +59,7 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
         if (oldHash !== undefined) {
             if (typeof (argumenty) == 'undefined' || argumenty === null) {
                 argumenty = '';
-            }
-            else if (argumenty != '') {
+            } else if (argumenty != '') {
                 argumenty += "&";
             }
             argumenty += "previousDataHash=" + oldHash;
@@ -71,34 +70,32 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
 }
 
 //------------------------------------------------------------------------------
-function ajaxPost(funkcja, url, async, argumenty) {
+function ajaxPost(funkcja, url, async, argumenty, naglowki) {
+
     if (typeof (argumenty) == 'undefined' || argumenty === null) {
         argumenty = '';
     }
-
     var xhttp = new XMLHttpRequest();
-    xhttp.open("POST", url, async);
-
-    dodajNaglowki(xhttp, arguments);
-
     xhttp.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200)
             funkcja(this.responseText);
     };
+    xhttp.open("POST", url, async);
+    dodajNaglowki(xhttp, naglowki);
     xhttp.send(argumenty);
 }
 
 //------------------------------------------------------------------------------
-function dodajNaglowki(xhttp, arg) {
-    if (arg.length > 5) {
-        var i = 5, naglowek;
-        do {
-            naglowek = arg[i].split('=');
-            xhttp.setRequestHeader(naglowek[0], naglowek[1]);
-            i++;
+function dodajNaglowki(xhttp, naglowki) {
+    if (naglowki !== undefined && naglowki !== null)
+        if (naglowki.length > 5) {
+            var i = 5, naglowek;
+            do {
+                naglowek = naglowki[i].split('=');
+                xhttp.setRequestHeader(naglowek[0], naglowek[1]);
+                i++;
+            } while (i < naglowki.length)
         }
-        while (i < arg.length)
-    }
 }
 
 ////------------------------------------------------------------------------------
@@ -110,9 +107,9 @@ function dodajNaglowki(xhttp, arg) {
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
-        ajaxGet(ustawSlownik, './php/0000_slownik.php', false);
+        ajaxGet(ustawSlownik, './php/0000_daj_slownik.php', false);
     else
-        ajaxGet(ustawSlownik, './php/0000_slownik.php', true, 'jezyk=' + jezyk);
+        ajaxGet(ustawSlownik, './php/0000_daj_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
     json = sprawdzBlad(json);
@@ -122,7 +119,7 @@ function ustawSlownik(json) {
 
 //------------------------------------------------------------------------------
 function dajSamochody(refresh) {
-    ajaxGetFlex(refresh, ustawSamochody, '/php/0003_daj_samoch_zlec.php', false);
+    ajaxGetFlex(refresh, ustawSamochody, '/php/get_data/0003_daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
@@ -131,7 +128,7 @@ function ustawSamochody(json) {
 
 //------------------------------------------------------------------------------
 function getOrders(refresh) {
-    ajaxGetFlex(refresh, readOrders, '/php/0003_daj_zlecenia.php', false);
+    ajaxGetFlex(refresh, readOrders, '/php/get_data/0003_daj_zlecenia.php', false);
 }
 function readOrders(json) {
     json = sprawdzBlad(json);
@@ -140,7 +137,7 @@ function readOrders(json) {
 
 //------------------------------------------------------------------------------
 function dajWiadomosci(nrZlecenia, refresh) {
-    ajaxGetFlex(refresh, ustawWiadomosci, '/php/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetFlex(refresh, ustawWiadomosci, '/php/get_data/0003_daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
@@ -148,8 +145,8 @@ function ustawWiadomosci(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajZlecenieWyslane (wiadomosc_id) {
-    ajaxGet(ustawZlecWyslane, '/php/0003_daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
+function dajZlecenieWyslane(wiadomosc_id) {
+    ajaxGet(ustawZlecWyslane, '/php/get_data/0003_daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
 }
 function ustawZlecWyslane(json) {
     json = sprawdzBlad(json);
@@ -158,7 +155,7 @@ function ustawZlecWyslane(json) {
 
 //------------------------------------------------------------------------------
 function dajPozycjeAll(nrZlecenia, refresh) {
-    ajaxGetFlex(refresh, ustawPozycjeAll, '/php/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetFlex(refresh, ustawPozycjeAll, '/php/get_data/0003_daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawPozycjeAll(json) {
     json = sprawdzBlad(json);
@@ -167,7 +164,7 @@ function ustawPozycjeAll(json) {
 
 //------------------------------------------------------------------------------
 function dajAdresy(nrZlecenia, refresh) {
-    ajaxGetFlex(refresh, ustawAdresy, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+    ajaxGetFlex(refresh, ustawAdresy, '/php/get_data/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {
     json = sprawdzBlad(json);
@@ -176,7 +173,7 @@ function ustawAdresy(json) {
 
 //------------------------------------------------------------------------------
 function dajAdresyPelne(nrZlecenia) {
-    ajaxGet(ustawAdresyPelne, '/php/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
+    ajaxGet(ustawAdresyPelne, '/php/get_data/0003_daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
 }
 function ustawAdresyPelne(json) {
     json = sprawdzBlad(json);
@@ -190,7 +187,7 @@ function dajKolory(kolor) {
 
 //------------------------------------------------------------------------------
 function dajGrupy() {
-    ajaxGet(ustawGrupy, '/php/0003_daj_grupy.php', false, '');
+    ajaxGet(ustawGrupy, '/php/get_data/0003_daj_grupy.php', false, '');
 }
 function ustawGrupy(json) {
     json = sprawdzBlad(json);
@@ -199,7 +196,7 @@ function ustawGrupy(json) {
 
 //------------------------------------------------------------------------------
 function dajKontrahentow() {
-    ajaxGet(ustawKontrah, '/php/0003_daj_kontrahentow.php', false, '');
+    ajaxGet(ustawKontrah, '/php/get_data/0003_daj_kontrahentow.php', false, '');
 }
 function ustawKontrah(json) {
     json = sprawdzBlad(json);
@@ -233,7 +230,7 @@ function zapiszUzytk() {
                 mail: $(form).find('#mail').val(),
                 grupa_id: $(form).find('#grupa').val()
             },
-    wynikZapytBazy);
+            wynikZapytBazy);
 }
 
 //------------------------------------------------------------------------------
@@ -242,5 +239,5 @@ function markMessageAsRead(message) {
             {
                 id: message.id_wiad
             },
-    wynikZapytBazy);
+            wynikZapytBazy);
 }

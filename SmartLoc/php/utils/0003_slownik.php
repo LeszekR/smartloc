@@ -32,7 +32,7 @@ function dajJezyk() {
     
     // zamiana wszystkich języków których nie ma w słownikach programu na angielski
     $slowniki = 'pl,en';
-    if (!strpos($slowniki, $jezyk));
+    if (strpos($slowniki, $jezyk) === false)
         $jezyk = 'en';
 
     return $jezyk;
@@ -45,8 +45,9 @@ function dajSlownik($czyJson, $jezyk = null) {
         $jezyk = dajJezyk();
     }
 
-    $adres = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
-    $plik = file_get_contents($adres . '/dane/slowniki/0000_slownik_' . $jezyk . '.txt');
+//    $adres = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
+    $adres = preg_replace('/\\\\SmartLoc\\\\.*/', '\\SmartLoc\\', __DIR__);
+    $plik = file_get_contents($adres . '/slowniki/0000_slownik_' . $jezyk . '.txt');
     $plik = preg_split("/\\r\\n|\\r|\\n/", $plik);
     $slownik = [];
 

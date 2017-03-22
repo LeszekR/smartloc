@@ -4,7 +4,7 @@ brak_tel_w_db::Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
 brak_hasla_w_http::Brak hasła. Serwer odrzucił połączenie http.Missing password. The server rejected http connection.
 blad_hasla_http::Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
 brak_wiadomosci_http::Brak wiadomości.
-brak_sms_aktyw::Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+brak_zgody_na_nowe_haslo::Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
 zamknij::zamknij
 ustawienia::ustawienia
 pl::PL
@@ -158,6 +158,8 @@ monitoruj_start::rozpocznij monitorowanie samochodu
 monitoruj_stop::odłącz samochód z monitorowania
 sms_aktywacja::wyślij sms aktywujący
 sms_aktywujacy::Sms programu Smartloc - nie usuwaj go. Zainstaluj program SmartLoc z:
+wyslano_sms_aktyw::Sms aktywacyjny został wysłany do kierowcy.
+blad_sms_aktyw::BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
 potw_odlaczenie::Potwierdź odłączenie samochodu
 potwierdz_odlaczenie::Czy na pewno chcesz odłączyć monitorowanie samochodu?
 logowanie::logowanie

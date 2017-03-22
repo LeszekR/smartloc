@@ -1,7 +1,7 @@
 <?php
 
-require_once '../baza_danych/0000_baza_zapytania_gotowe.php';
-require_once 'utils/password_generator.php';
+require_once $ROOT . 'database/database_zapytania_gotowe.php';
+require_once $ROOT . 'utils/password_generator.php';
 
 //------------------------------------------------------------------------------
 function phonePasswMsg($phone) {
@@ -28,8 +28,7 @@ function phonePasswMsg($phone) {
             'salt' => mcrypt_create_iv(22, MCRYPT_DEV_URANDOM)
         ];
         $hash = password_hash($password, PASSWORD_BCRYPT, $options);
-        $time = time();
-        updPhonePassword($hash, $time, $phone);
+        updPhonePassword($hash, $phone);
 
 
         // get the id of the last msg received from this phone

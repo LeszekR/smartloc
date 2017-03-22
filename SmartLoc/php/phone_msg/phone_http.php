@@ -1,6 +1,6 @@
 <?php
 
-require './utils/send_http_response.php';
+require $ROOT . 'utils/send_http_response.php';
 
 receiveMsgFromPhone();
 
@@ -15,9 +15,9 @@ function receiveMsgFromPhone() {
     }
 
     // get phone data from DB - exit if missing
-    require './baza_danych/0000_baza_zapytania_gotowe.php';
-    require 'utils/0000_sanitacja.php';
-    require '0030_daj_samoch_tel.php';
+    require $ROOT . 'database/database_zapytania_gotowe.php';
+    require $ROOT . 'utils/0000_sanitacja.php';
+    require $ROOT . '0030_daj_samoch_tel.php';
     
     $phone = sanitizeText($_POST['t']);
     $phoneData = getPhoneData($phone);
@@ -25,7 +25,7 @@ function receiveMsgFromPhone() {
         sendHttpResponse(400, 'brak_tel_w_db');
     }
 
-    // password missing - send new password (if allowed)
+    // password missing - send new password, checking if it's allowed first
     if (!isset($_POST['t'])) {
         $newPassword = true;
     }
@@ -55,7 +55,7 @@ function receiveMsgFromPhone() {
         // get message 
         $messages = sanitizeText($_POST['w']);
 
-        require 'tel_aktywacja/passw_tel_request.php';
+        require $ROOT . 'phone_msg/passw_phone_request.php';
         $newPosition = phonePasswRequest($phoneData, $messages);
     }
     
@@ -63,7 +63,7 @@ function receiveMsgFromPhone() {
     //--------------------------------------------------------------------------
     // regular msg traffic
     else {
-        require '0013_wiad_telef.php';
+        require $ROOT . 'phone_msg/receive_from_phone.php';
 
         // *** get string + pix from http message
 
@@ -87,7 +87,7 @@ function receiveMsgFromPhone() {
                         . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
             }
             else {
-                require '0014_zapisz_zdjecia.php';
+                require $ROOT . '0014_zapisz_zdjecia.php';
 
                 $orderNo = selOrderNo($regNo);
                 if ($orderNo) {
@@ -111,7 +111,7 @@ function receiveMsgFromPhone() {
     
     // update estimated time to the next route stop duration 
     if ($newPosition) {
-        require '0040_route_duration.php';
+        require $ROOT . '0040_route_duration.php';
         newRouteDuration($samochod_id);
     }
 }

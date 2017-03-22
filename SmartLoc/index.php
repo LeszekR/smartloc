@@ -1,6 +1,7 @@
 <?php
 
-$adr = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
-//$adr = '.';
-require $adr . '/php/0000_sanitacja.php';
-require $adr . '/php/logowanie/0010_logowanie_okno.php';
+//$adr = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
+$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+
+require $ROOT . 'utils/0000_sanitacja.php';
+require $ROOT . 'log_in/log_in_window.php';
