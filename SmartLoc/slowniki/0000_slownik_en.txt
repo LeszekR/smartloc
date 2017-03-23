@@ -157,7 +157,7 @@ zadzwon_przewoznik::call the carrier
 monitoruj_start::start monitoring
 monitoruj_stop::stop monitoring
 sms_aktywacja::send connection message
-sms_aktywujacy::SmartLoc application message - do not delete. Install program SmartLoc from:
+sms_aktywujacy::SmartLoc application message - do not delete. Install the application from:
 wyslano_sms_aktyw::Activating sms has been sent to the driver.
 blad_sms_aktyw::Error: sending of activating sms to the driver FAILED.
 potw_odlaczenie::Confirm stop monitoring

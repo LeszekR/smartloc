@@ -500,13 +500,20 @@ GrupaZnacznikow.prototype.opcjeZnacznika = function() {
 
 //------------------------------------------------------------------------------
 GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
+//	for(i in opcjeGrupy.podgrupy){
+//		var podgrupa = opcjeGrupy.podgrupy[i];
+//		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+//			return false;
+//		}
+//	}
+//	return true;
 	for(i in opcjeGrupy.podgrupy){
 		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-			return false;
+		if (this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+			return true;
 		}
 	}
-	return true;
+	return false;
 }
 
 //------------------------------------------------------------------------------

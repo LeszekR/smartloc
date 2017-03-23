@@ -129,7 +129,7 @@ function testPotwPrzeczyt() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../php/0012_biuro_potw_przeczyt.php",
+                url: "../php/msg_office\office_read_confirm.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,

@@ -17,7 +17,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
         <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="php/0002_kolory.php?kolor=1"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="php/webpage/colours.php?kolor=1"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
@@ -39,7 +39,7 @@
 <!--        <script src="../dane/json/0002_dane_wiad.js"></script>
         <script src="../dane/json/0003_dane_pozycje.js"></script>-->
 
-        <script type="text/javascript" src="php/0001_google_api.php"></script>
+        <script type="text/javascript" src="php/webpage/google_api.php"></script>
 
         <script src="../dane/json/0004_dane_adresy.js"></script>
 
@@ -52,9 +52,9 @@
         <script src="../js/actions/views.js"></script>
 
         <script src="../js/actions/sort.js"></script>
-        <script src="../js/actions/main_list_actions.js"></script>
+        <script src="../js/actions/list_truck_actions.js"></script>
 
-        <script src="../js/actions/msg_list_actions.js"></script>
+        <script src="../js/actions/list_route_actions.js"></script>
         <script src="../js/actions/pic_mouse.js"></script>
         <script src="../js/actions/pic_actions.js"></script>
 
@@ -68,14 +68,14 @@
         <script src="../js/map/map_route_mouse.js"></script>
         <script src="../js/map/map_geofencing.js"></script>
 
-        <script src="../js/windows/wind_main_actions.js"></script>
-        <script src="../js/windows/wind_main_filter.js"></script>
-        <script src="../js/windows/wind_main_data.js"></script>
+        <script src="../js/windows/wind_truck_actions.js"></script>
+        <script src="../js/windows/wind_truck_filter.js"></script>
+        <script src="../js/windows/wind_truck_data.js"></script>
         <script src="../js/windows/wind_route_data.js"></script>
         <script src="../js/windows/wind_new_order.js"></script>
 
-        <script src="../js/html_create/html_main.js"></script>
-        <script src="../js/html_create/html_msg.js"></script>
+        <script src="../js/screen_trucks/html_main.js"></script>
+        <script src="../js/screen_trucks/html_msg.js"></script>
 
     </head>
 

@@ -41,7 +41,7 @@ function dajSamNrRej(element) {
 
 //------------------------------------------------------------------------------
 function sendActivationSms() {
-    ajaxPost(wynikZapytBazy, '../php/phone_msg/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybr);
+    ajaxPost(wynikZapytBazy, '../php/msg_phone/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybr);
     ukryjAkcjeSamochodu();
 }
 
@@ -107,14 +107,14 @@ function wyslijWiadomosc() {
         $.ajax(
                 {
                     type: 'POST',
-                    url: "../php/0012_wiad_biura.php",
+                    url: "../php/msg_office/office_msg.php",
                     data: daneWyslij,
                     cache: false,
                     contentType: false,
                     processData: false,
                     success: wynikZapytBazy
                 });
-        //    $.post("../php/0012_wiad_biura.php",
+        //    $.post("../php/msg_office/office_msg.php",
         //    {
         //        r: samochody,
         //        w: tx,

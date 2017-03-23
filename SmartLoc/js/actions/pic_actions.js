@@ -26,8 +26,7 @@ function wstawZdjecie(canvasElem, zdjeciePlik, duze) {
     if (!duze)
         pole = "&szer=" + canvasElem.width + "&wys=" + canvasElem.height;
 
-//    zdj.src = document.location.hostname + '/php/0004_daj_zdjecie.php?zdjecie=' + zdjeciePlik + pole;
-    zdj.src = '/php/0004_daj_zdjecie.php?zdjecie=' + zdjeciePlik + pole;
+    zdj.src = '/php/get_data/daj_zdjecie.php?zdjecie=' + zdjeciePlik + pole;
 }
 
 //------------------------------------------------------------------------------

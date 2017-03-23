@@ -1353,3 +1353,19 @@ DETAIL:  Klucz (id)=(1956) ma wciąż odwołanie w tabeli "wiadomosc".<br><br>Za
 2017-Mar-Wed 10:21:20ERROR: HTTP status 400; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
 2017-Mar-Wed 10:23:46ERROR: HTTP status 400; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
 2017-Mar-Wed 10:25:40ERROR: HTTP status 400; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Thu 10:57:11Postgres:<br>BŁĄD:  wartość pola daty/czasu poza zakresem: "1490263031"
+HINT:  Być może potrzebujesz innego ustawienia "datestyle".<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET czas_ost_sms_aktyw=$1 WHERE telefon=$2;<br><br> - 0
+2017-Mar-Thu 01:51:59Postgres:<br>BŁĄD:  pusta wartość w kolumnie "telefon" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (250, 2, 0, Leszek Rudnicki, 1973, null, null, Test przed feriami., null, f, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, od_kierowcy, nadawca, n_poz, tresc, zdjecie) VALUES ($1,$2,$3,$4,$5,$6);<br><br> - 0
+2017-Mar-Thu 02:05:08 - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: GD104HC
+2017-Mar-Thu 02:05:31Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "GD104HC"<br><br>Zapytanie SQL:<br>SELECT sl_samochod.samochod_id, telefon FROM public.sl_samochod
+            LEFT JOIN public.sl_kierowca ON sl_samochod.samochod_id = sl_kierowca.samochod_id
+            WHERE sl_samochod.samochod_id = $1<br><br> - 0
+2017-Mar-Thu 02:06:15Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "GD104HC"<br><br>Zapytanie SQL:<br>SELECT sl_samochod.samochod_id, telefon FROM public.sl_samochod
+            LEFT JOIN public.sl_kierowca ON sl_samochod.samochod_id = sl_kierowca.samochod_id
+            WHERE sl_samochod.sam_nr_rej=$1<br><br> - 0
+2017-Mar-Thu 02:07:21Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "GD104HC"<br><br>Zapytanie SQL:<br>SELECT sl_samochod.samochod_id, telefon FROM public.sl_samochod
+            LEFT JOIN public.sl_kierowca ON sl_samochod.samochod_id = sl_kierowca.samochod_id
+            WHERE sl_samochod.sam_nr_rej=$1<br><br> - 0
+2017-Mar-Thu 02:07:51Postgres:<br>BŁĄD:  pusta wartość w kolumnie "samochod_id" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1974, null, null, null, 1490274470).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0

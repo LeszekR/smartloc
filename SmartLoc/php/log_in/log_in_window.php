@@ -6,7 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <link rel="stylesheet" type="text/css" href="./css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="/php/0002_kolory.php"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="/php/webpage/colours.php"> 
 
         <script src="../js/lib/jquery-3.1.1.min.js"></script>
         <script src="../js/lib/jquery-ui.min.js"></script>

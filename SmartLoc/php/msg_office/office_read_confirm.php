@@ -1,0 +1,39 @@
+<?php
+
+$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+require $ROOT . 'database\database_ready_functions.php';
+require $ROOT . 'utils\compression.php';
+require $ROOT . 'msg_office\get_pendig_msgs.php';
+require $ROOT . 'msg_phone\send_to_phone.php';
+
+//------------------------------------------------------------------------------
+if (isset($_POST['id']) && !empty($_POST['id'])) {
+
+    $msgId = sanitizeText($_POST['id']);
+    
+    recivOfficeReadCofirm($msgId);
+}
+
+//------------------------------------------------------------------------------
+function recivOfficeReadCofirm($msgId) {
+    $time = time();
+
+    BazaPg::Begin();
+
+    $msgData = selMsgDataId($msgId);
+    $samochod_id = $msgData['samochod_id'];
+
+    $c_poz = insMsgOfficeReadTime($samochod_id, $time);
+
+    updMsgPositionC($c_poz, $msgId);
+
+    BazaPg::Commit();
+
+
+    $od_kierowcy = $msgData['od_kierowcy'];
+    $phone = selPhone($samochod_id);
+    
+    $msg = prepareReadConfMsg($time, $msgId);
+
+    sendToPhone($phone, $msg, 'push');
+}

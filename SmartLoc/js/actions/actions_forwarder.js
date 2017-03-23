@@ -216,7 +216,7 @@ function addActionsOrderList(row) {
 
 //------------------------------------------------------------------------------
 function sendTrpOrder() {
-//    ajaxPost(wynikZapytBazy, '../php/0012_wyslij_zlecenie.php', false, 'nr_zlec_naszego=' + zlecenieWybrane);
+//    ajaxPost(wynikZapytBazy, '../php/msg_office\send_trp_order.php', false, 'nr_zlec_naszego=' + zlecenieWybrane);
 
     var daneWyslij = new FormData();
     daneWyslij.append('nr_zlec_naszego', zlecenieWybrane);
@@ -225,7 +225,7 @@ function sendTrpOrder() {
     $.ajax(
             {
                 type: 'POST',
-                url: '../php/0012_wyslij_zlecenie.php',
+                url: '../php/msg_office\send_trp_order.php',
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
