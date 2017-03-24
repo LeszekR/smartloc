@@ -86,11 +86,11 @@ MenedzerZnacznikow.prototype.dodaj = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodajDoGrupy = function(znacznik, grupa, podgrupa){
+MenedzerZnacznikow.prototype.dodajDoGrupy = function(marker, grupa, podgrupa){
 	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
 		podgrupa = "1";
 	}
-	var znacznik = this.pobierzZnacznik(znacznik);
+	var znacznik = this.pobierzZnacznik(marker);
 	
 	if (znacznik == null || this.grupy[grupa] == undefined){
 		return false;
@@ -155,9 +155,7 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 		this.odswiezGrupy();	
 	}
 	this.znaczniki[indeks].ustawWidocznosc(false);
-	
 	this.znaczniki.splice(indeks, 1);
-	
 	return true;
 }
 
@@ -170,10 +168,7 @@ MenedzerZnacznikow.prototype.usunWszystkie = function(znacznik){
 		znacznik.ustawWidocznosc(false);
 	}
 	this.odswiezGrupy();
-	
 	this.znaczniki = [];
-	
-	
 	return true;
 }
 

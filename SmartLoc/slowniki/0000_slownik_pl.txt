@@ -125,12 +125,14 @@ brak_telefonu::Brak takiego nr telefonu w bazie danych:
 zlecenie_wlk::ZLECENIE
 typ_naczepy::TYP NACZEPY
 ladunek::ŁADUNEK
+nr_ref::NR REFERENC.
 zaladunek_wlk::ZAŁADUNEK
 clo_granica_wlk::CŁO (GRANICA)
 clo_koncowa_wlk::CŁO (ODPR. KOŃCOWA)
 rozladunek_wlk::ROZŁADUNEK
 promy_wlk::PROMY
 uwagi_spec::UWAGI SPECJALNE
+wspolrz_gps::GPS
 nr_zlec._klienta::nr zlec. klienta
 zalad_termin::załad. termin
 zalad_kod::załad. kod
@@ -152,6 +154,7 @@ od::od
 do::do
 akcje_samochodu::Akcje samochodu
 zestaw::zestaw
+wybierz_1_auto::Wybierz tylko 1 samochód.
 zadzwon_kierowca::zadzwoń do kierowcy
 zadzwon_przewoznik::zadzwoń do przewoźnika
 monitoruj_start::rozpocznij monitorowanie samochodu

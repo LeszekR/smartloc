@@ -50,3 +50,4 @@ function zapiszNowyUzytk() {
         zapiszUzytk();
     }
 }
+

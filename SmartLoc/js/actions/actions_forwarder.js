@@ -1,5 +1,5 @@
 //==============================================================================
-function obslugaPolFormularzy() {
+function addFormFieldActions() {
 
     // okno "Dodaj użytkownika"
     new PoleTekstNiepuste('grupa');
@@ -62,20 +62,23 @@ function addButtonActions() {
         ["prz_dodaj_uzytk", pokazDodajUzytkownika],
 //        ["prz_kolory", pokazKolory],
 
-        // ekran samochody
+        // screen trucks
 //        ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
         ["prz_sam_zlecenia", showOrders],
         ["prz_sam_odswiez", refreshMainList],
-        // ekran zlecenia
-        ["prz_zlec_szukaj", wZasieguZlecenia], // TODO: tymczasowa zmiana
-        ["prz_zlec_odswiez", refreshOrderList],
-        // ekran trasa
-        ["prz_wiad_akcje", ],
+        
+        // screen route
+        ["prz_wiad_akcje", pokazAkcjeSamochodu],
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
-//        // okno kolory
+        
+        // screen orders
+        ["prz_zlec_szukaj", wZasieguZlecenia], // TODO: tymczasowa zmiana
+        ["prz_zlec_odswiez", refreshOrderList],
+        
+          // okno kolory
 //        ["prz_szary", kolorSzary],
 //        ["prz_zielony", kolorZielony],
 //        ["prz_rozowy", kolorRozowy],
@@ -92,6 +95,7 @@ function addButtonActions() {
         ["prz_monitoruj_stop", testWiadomMobil], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_sms_aktywacja", sendActivationSms], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
+        
         // okno wyślij wiadomość
         ["prz_czy_zal_skonczony", ],
         ["prz_czy_rozl_skonczony", ],
@@ -101,11 +105,13 @@ function addButtonActions() {
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
+        
         // okno nowy użytkownik
         // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
         ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
-//        // filtr samochodów
+        
+        // filtr samochodów
 //        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
 //        ["prz_text_combo_1", zamienTekstCombo],
 //        ["prz_text_combo_2", zamienTekstCombo],
@@ -121,7 +127,8 @@ function addButtonActions() {
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
-                // dialog
+        
+        // dialog
 //        ["prz_dialog_ok", ukryjDialog],
     ];
 
@@ -185,7 +192,7 @@ function dodajAkcjeListyWiadomosci(row) {
 
 //------------------------------------------------------------------------------
 function dodajAkcjeTekstuWiadomosci(row) {
-    row.addEventListener('dblclick', showMessage);
+    row.addEventListener('dblclick', showMessageText);
 }
 
 //------------------------------------------------------------------------------

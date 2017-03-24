@@ -18,43 +18,9 @@ function smartloc_init() {
 		addActions('init');
 		addButtonActions();
 		
-		obslugaPolFormularzy();
+		addFormFieldsActions();
 	});
 }
-
-//==============================================================================
-function wczytaj(funkcja){
-	pokazElement("szyba_wczytywanie");
-	setTimeout(function(){
-		try {
-			funkcja();
-			ukryjElement("szyba_wczytywanie");
-		}
-		catch(ex){
-			ukryjElement("szyba_wczytywanie");
-			throw ex;
-		}
-	}, 1);
-}
-
-////==============================================================================
-//function obslugaPolFormularzy() {
-//    
-//    // okno "Dodaj użytkownika"
-//    new PoleTekstNiepuste('grupa');
-//    new PoleTekstNiepuste('firma');
-//
-//    new PoleTekstNiepuste('imie');
-//    new PoleTekstNiepuste('nazwisko');
-//    new PoleEmail('mail', 'blad_email');
-//
-//    new PoleTekstNiepuste('login');
-//    new PoleHaslo('haslo', 'powtorz_haslo', 'blad_haslo_nowe');
-//    new PoleHasloPowt('powtorz_haslo', 'blad_haslo_nowe');
-//
-//    new PoleLogowania('log_login', 'blad_hasla');
-//    new PoleLogowania('log_haslo', 'blad_hasla');
-//}
 
 //==============================================================================
 function addActionsCommon(type) {

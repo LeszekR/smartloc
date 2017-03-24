@@ -6,6 +6,7 @@ $slownik;
 //------------------------------------------------------------------------------
 if (isset($_GET["wiadomosc_id"]) && !empty($_GET["wiadomosc_id"])) {
 
+    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
     require $ROOT . 'database\database_ready_functions.php';
     require $ROOT . 'utils\dictionary.php';
 

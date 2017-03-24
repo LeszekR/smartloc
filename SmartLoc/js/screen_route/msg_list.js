@@ -20,7 +20,6 @@ function initRouteView(orderId) {
     pokazGeofencing(orderId, false);
 }
 
-
 //------------------------------------------------------------------------------
 function refreshRouteView(orderId) {
     var old_dane_poz = dane_poz;
@@ -39,8 +38,8 @@ function refreshRouteView(orderId) {
         updateMap = true;
     }
 
-    var messagesDataDelta;
-    var addressesDataDelta;
+//    var messagesDataDelta;
+//    var addressesDataDelta;
     if (updateMap) { // Były zmiany - trzeba wszystko odświeżyć
         mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
         mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});

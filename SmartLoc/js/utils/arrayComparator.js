@@ -1,6 +1,10 @@
 
 //------------------------------------------------------------------------------
-function mergeArrays(left, right, rowIdFieldName, onNewElement, onDeleteElement, onModifyElement, fillLackingFields, additionalEventArgs){
+function mergeArrays(left, right, 
+                    rowIdFieldName, 
+                    onNewElement, onDeleteElement, onModifyElement, 
+                    fillLackingFields, additionalEventArgs){
+    
     // Uzupełnianie pól, dodawanie HTMLa
     
 	var deltaSummary = {

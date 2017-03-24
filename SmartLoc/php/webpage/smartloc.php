@@ -15,6 +15,11 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        <!-- WYŁĄCZENIE pobiernia ikony programu do zakładki przeglądarki -->
+        <!-- konwerter obrazów do ikon tutaj: http://convertico.com/ -->
+        <link rel="icon" href="data:,">
+        
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
@@ -35,10 +40,11 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <!--<script src="../js/tests/event_source.js"></script>-->
         <script src="../js/tests/test_php.js"></script>
  
+        <script src="../js/utils/arrayComparator.js"></script>
+        <script src="../js/utils/database.js"></script>
+        <script src="../js/utils/getData.js"></script>
         <script src="../js/utils/ie.js"></script>
         <script src="../js/utils/variables.js"></script>
-        <script src="../js/utils/database.js"></script>
-        <script src="../js/utils/arrayComparator.js"></script>
 
         <script src="../js/actions/actions.js"></script>
         <script src="../js/actions/views.js"></script>
@@ -62,7 +68,7 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <script src="../js/dialog/dialog.js"></script>
         <script src="../js/dialog/window_truck_actions.js"></script>
         <script src="../js/screen_trucks/truck_filter.js"></script>
-        <script src="../js/screen_truck/truck_data.js"></script>
+        <script src="../js/screen_trucks/truck_data.js"></script>
         <script src="../js/screen_route/route_data.js"></script>
         <script src="../js/screen_orders/new_order.js"></script>
         <script src="../js/dialog/window_log_in.js"></script>

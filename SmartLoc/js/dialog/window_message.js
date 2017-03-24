@@ -120,8 +120,19 @@ function wyslijWiadomosc() {
 }
 
 //------------------------------------------------------------------------------
-function wczytajWiadomosc() {
+function showMessageText() {
+    var dane = dane_wiad[dajWrszDaneWiad(e)];
 
+    var tx;
+    if (dane['zlec'] === 'f')
+        tx = dane['tresc'];
+    else {
+        dajZlecenieWyslane(dane['id_wiad']);
+        tx = dane_zlec_wysl;
+    }
+    
+    $('#wiad_tekst').val(tx);
+    pokazWiadomosc();
 }
 
 //------------------------------------------------------------------------------

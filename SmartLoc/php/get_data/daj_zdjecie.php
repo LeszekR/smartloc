@@ -4,18 +4,18 @@
 //------------------------------------------------------------------------------
 $pixDir;
 $picPath;
-//$picName;
 
 //------------------------------------------------------------------------------
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
     
+    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
     require $ROOT . 'database\database_ready_functions.php';
 
     global $pixDir;
     global $picPath;
-//    global $picName;
 
-    $pixDir = getGlobalVar('folder_zdjec');
+    $adr = preg_replace('/\\\\php.*/', '', __DIR__) . '\\';
+    $pixDir = $adr . getGlobalVar('folder_zdjec');
     $picPath = $pixDir;
     $picName = sanitizeText($_GET["zdjecie"]);
 
@@ -46,7 +46,6 @@ function downsizeNewPic($picName) {
 
     global $pixDir;
     global $picPath;
-//    global $picName;
 
     // switch the address to 'tmp'
     $picPath = $pixDir . 'tmp/';

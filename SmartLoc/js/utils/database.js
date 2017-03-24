@@ -10,15 +10,15 @@ var dataHashes = {};
 
 
 //------------------------------------------------------------------------------
-function ajaxGetFlex(refresh, funkcja, url, async, argumenty) {
+function ajaxGetFlex(refresh, funkcja, url, asynch, argumenty) {
     var dataSource = ajaxGet;
     if (refresh)
         dataSource = ajaxGetNewOnly;
-    dataSource(funkcja, url, async, argumenty);
+    dataSource(funkcja, url, asynch, argumenty);
 }
 
 //------------------------------------------------------------------------------
-function ajaxGet(funkcja, url, async, argumenty, naglowki) {
+function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
     if (typeof (argumenty) == 'undefined' || argumenty === null) {
         argumenty = '';
     }
@@ -27,7 +27,7 @@ function ajaxGet(funkcja, url, async, argumenty, naglowki) {
         url += "?" + argumenty;
 
     var xhttp = new XMLHttpRequest();
-    xhttp.open("GET", url, async);
+    xhttp.open("GET", url, asynch);
 
     dodajNaglowki(xhttp, naglowki);
 
@@ -39,7 +39,7 @@ function ajaxGet(funkcja, url, async, argumenty, naglowki) {
 }
 
 //------------------------------------------------------------------------------
-function ajaxGetNewOnly(funkcja, url, async, argumenty) {
+function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
     (function (callback, url) {
         var newOnlyCallback = function (data) {
             if (data == null || data == '') {
@@ -64,12 +64,12 @@ function ajaxGetNewOnly(funkcja, url, async, argumenty) {
             argumenty += "previousDataHash=" + oldHash;
         }
 
-        ajaxGet(newOnlyCallback, url, async, argumenty);
+        ajaxGet(newOnlyCallback, url, asynch, argumenty);
     })(funkcja, url);
 }
 
 //------------------------------------------------------------------------------
-function ajaxPost(funkcja, url, async, argumenty, naglowki) {
+function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
 
 //    if (typeof (argumenty) == 'undefined' || argumenty === null) {
 //        argumenty = '';
@@ -79,11 +79,17 @@ function ajaxPost(funkcja, url, async, argumenty, naglowki) {
 //        if (this.readyState == 4 && this.status == 200)
 //            funkcja(this.responseText);
 //    };
-//    xhttp.open("POST", url, async);
+//    xhttp.open("POST", url, asynch);
 //    dodajNaglowki(xhttp, naglowki);
+//    arg = argumenty.split('&');
+//    var dane = {};
+//    for (var i = 0; i < arg.length; i++) {
+//        a = arg[i].split('=');
+//        dane[a[0]] = a[1];
+//    }
 //    xhttp.send(argumenty);
 
-    arg = argumenty.split(',');
+    arg = argumenty.split('&');
     var daneWyslij = new FormData();
     for (var i = 0; i < arg.length; i++) {
         a = arg[i].split('=');
@@ -99,8 +105,8 @@ function ajaxPost(funkcja, url, async, argumenty, naglowki) {
                 cache: false,
                 contentType: false,
                 processData: false,
-                async: async,
-                success: wynikZapytBazy,
+                async: asynch,
+                success: funkcja,
                 error: wynikZapytBazy
             });
 }

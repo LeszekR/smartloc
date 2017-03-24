@@ -1,40 +1,4 @@
-var timer = null;
-var activeView = "mainList";
-
 //------------------------------------------------------------------------------
-function stopTimer() {
-    if (timer != null)
-        clearInterval(timer);
-}
-
-//------------------------------------------------------------------------------
-function setActiveView(viewName) {
-    stopTimer();
-
-    switch (viewName) {
-        case "mainList":
-            timer = setInterval(refreshMainList, refreshInterval);
-            refreshMap(mapaSamochodow);
-            break;
-
-        case "route":
-            timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
-            refreshMap(routeMap);
-            break;
-
-        case "orders":
-        case "picture":
-        case "newMessage":
-            break;
-
-        default:
-            console.log("Invalid view name: " + viewName);
-            return;
-    }
-    activeView = viewName;
-}
-
-//==============================================================================
 function pokazSamochody() {
     if (activeView == "orders") {
         zlec_html.forEach(ukryjElement);
@@ -110,6 +74,16 @@ function pokazAkcjeSamochodu(e) {
     evn.preventDefault();
     tworzAkcjeSamochodu(e.target.parentNode);
     pokazElement("szyba_akcje_samochodu");
+}
+
+//------------------------------------------------------------------------------
+function showTruckActionsButton() {
+    if (nZaznaczonych === 0) {
+        dialog(slownik['nie_wybrano_aut']);
+    } else {
+        tworzAkcjeSamochodu(e.target.parentNode);
+        pokazElement("szyba_akcje_samochodu");
+    }
 }
 
 //------------------------------------------------------------------------------

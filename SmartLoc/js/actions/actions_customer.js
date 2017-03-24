@@ -1,20 +1,7 @@
 //==============================================================================
-function obslugaPolFormularzy() {
-    
-    // okno "Dodaj użytkownika"
-//    new PoleTekstNiepuste('grupa');
-//    new PoleTekstNiepuste('firma');
-//
-//    new PoleTekstNiepuste('imie');
-//    new PoleTekstNiepuste('nazwisko');
-//    new PoleEmail('mail', 'blad_email');
-//
-//    new PoleTekstNiepuste('login');
-//    new PoleHaslo('haslo', 'powtorz_haslo', 'blad_haslo_nowe');
-//    new PoleHasloPowt('powtorz_haslo', 'blad_haslo_nowe');
-//
-//    new PoleLogowania('log_login', 'blad_hasla');
-//    new PoleLogowania('log_haslo', 'blad_hasla');
+function addFormFieldsActions() {
+    // ta metoda musi być, jest wywoływana przez wspólną funkcję init
+    // będzie pusta dopóki nie pojawi się formularz dla klienta zawierający pola z obsługą
 }
 
 //==============================================================================

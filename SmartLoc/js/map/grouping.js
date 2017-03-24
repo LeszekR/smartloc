@@ -494,26 +494,21 @@ GrupaZnacznikow.prototype.opcjeZnacznika = function() {
 			return opcje.znacznik.domyslny;
 		}
 	}
-	
 	return null;
 }
 
 //------------------------------------------------------------------------------
 GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
-//	for(i in opcjeGrupy.podgrupy){
-//		var podgrupa = opcjeGrupy.podgrupy[i];
-//		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-//			return false;
-//		}
-//	}
-//	return true;
 	for(i in opcjeGrupy.podgrupy){
 		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-			return true;
+		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+			return false;
+//		if (this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+//			return true;
 		}
 	}
-	return false;
+	return true;
+//	return false;
 }
 
 //------------------------------------------------------------------------------
