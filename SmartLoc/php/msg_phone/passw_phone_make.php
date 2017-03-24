@@ -1,7 +1,7 @@
 <?php
 
-require_once $ROOT . 'database\database_ready_functions.php';
-require_once $ROOT . 'utils\password_generator.php';
+//require $ROOT . 'database\database_ready_functions.php';
+require $ROOT . 'utils\password_generator.php';
 
 //------------------------------------------------------------------------------
 function phonePasswMsg($phone) {
@@ -12,7 +12,7 @@ function phonePasswMsg($phone) {
 
     
     // the time window for sending new password was not open or it already passed
-    if ($activSmsTime === null || $activSmsTime + $maxTime < now()) {
+    if ($activSmsTime === null || $activSmsTime + $maxTime < time()) {
         $msg = false;
     }
     

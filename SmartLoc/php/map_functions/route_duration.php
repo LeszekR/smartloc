@@ -1,6 +1,6 @@
 <?php
 
-require_once $ROOT . 'database\database_ready_functions.php';
+//require $ROOT . 'database\database_ready_functions.php';
 
 //------------------------------------------------------------------------------
 function newRouteDuration($samochod_id) {

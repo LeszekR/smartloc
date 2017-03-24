@@ -4,6 +4,8 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
 require $ROOT . 'database\database_ready_functions.php';
 require $ROOT . 'utils\send_http_response.php';
 require $ROOT . 'utils\compression.php';
+require $ROOT . 'utils\dictionary.php';
+
 
 //------------------------------------------------------------------------------
 // czy jest nr telefonu w zapytaniu

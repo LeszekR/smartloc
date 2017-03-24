@@ -1,7 +1,7 @@
 <?php
 
 //------------------------------------------------------------------------------
-echo generateSmartlocApiKey();
+//echo generateSmartlocApiKey();
 
 //------------------------------------------------------------------------------
 function getPasswordCharacterSet() {

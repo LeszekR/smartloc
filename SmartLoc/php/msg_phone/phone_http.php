@@ -1,11 +1,17 @@
 <?php
 
-require $ROOT . 'utils\send_http_response.php';
-
 receiveMsgFromPhone();
 
 //------------------------------------------------------------------------------
 function receiveMsgFromPhone() {
+
+    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+    require $ROOT . 'database\database_ready_functions.php';
+    require $ROOT . 'utils\dictionary.php';
+    require $ROOT . 'utils\send_http_response.php';
+    require $ROOT . 'utils\compression.php';
+    require $ROOT . 'msg_phone\send_to_phone.php';
+    require $ROOT . 'msg_phone\receive_from_phone.php';
 
     $newPassword = false;
 
@@ -15,10 +21,9 @@ function receiveMsgFromPhone() {
     }
 
     // get phone data from DB - exit if missing
-    require $ROOT . 'database\database_ready_functions.php';
-    require $ROOT . 'utils\sanitation.php';
     require $ROOT . 'database\get_phone_data.php';
-    
+//    require $ROOT . 'utils\sanitation.php';
+
     $phone = sanitizeText($_POST['t']);
     $phoneData = getPhoneData($phone);
     if ($phoneData === false) {
@@ -26,7 +31,7 @@ function receiveMsgFromPhone() {
     }
 
     // password missing - send new password, checking if it's allowed first
-    if (!isset($_POST['t'])) {
+    if (!isset($_POST['p'])) {
         $newPassword = true;
     }
 
@@ -36,10 +41,12 @@ function receiveMsgFromPhone() {
     }
 
     // check the password - exit if incorrect
-    $password = sanitizeText($_POST['p']);
-    $hash = selPhonePassword($phone);
-    if (!password_verify($password, $hash)) {
-        sendHttpResponse(401, 'blad_hasla_http');
+    else {
+        $password = sanitizeText($_POST['p']);
+        $hash = selPhonePassword($phone);
+        if (!password_verify($password, $hash)) {
+            sendHttpResponse(401, 'blad_hasla_http');
+        }
     }
 
     // no message - exit
@@ -58,15 +65,13 @@ function receiveMsgFromPhone() {
         require $ROOT . 'msg_phone\passw_phone_request.php';
         $newPosition = phonePasswRequest($phoneData, $messages);
     }
-    
+
 
     //--------------------------------------------------------------------------
     // regular msg traffic
     else {
-        require $ROOT . 'msg_phone\receive_from_phone.php';
 
         // *** get string + pix from http message
-
         // get message 
         $messages = sanitizeText($_POST['w']);
 
@@ -108,10 +113,10 @@ function receiveMsgFromPhone() {
         $newPosition = msgFromPhone($phoneData, $messages, 'http', $pic);
     }
 
-    
+
     // update estimated time to the next route stop duration 
     if ($newPosition) {
         require $ROOT . 'map_functions\route_duration.php';
-        newRouteDuration($samochod_id);
+        newRouteDuration($phoneData['samochod_id']);
     }
 }

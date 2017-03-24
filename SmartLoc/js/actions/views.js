@@ -72,16 +72,17 @@ function schowajZdjecie() {
 function pokazAkcjeSamochodu(e) {
     var evn = e || window.event;
     evn.preventDefault();
-    tworzAkcjeSamochodu(e.target.parentNode);
+    wybierzWiersz(e);
+    tworzAkcjeSamochodu();
     pokazElement("szyba_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------
 function showTruckActionsButton() {
-    if (nZaznaczonych === 0) {
-        dialog(slownik['nie_wybrano_aut']);
+    if (nZaznaczonychAut !== 0) {
+        dialog(slownik['wybierz_1_auto']);
     } else {
-        tworzAkcjeSamochodu(e.target.parentNode);
+        tworzAkcjeSamochodu();
         pokazElement("szyba_akcje_samochodu");
     }
 }
@@ -149,11 +150,11 @@ function ukryjWiadomosc() {
 //==============================================================================
 function pokazWiadAdresyN() {
     policzZaznaczone();
-    if (nZaznaczonych < 2) {
+    if (nZaznaczonychAut < 2) {
         pokazElement("wiad_adresy");
         ukryjElement("wiad_liczba_odb")
     } else {
-        $("#n_samoch_wybranych").html(nZaznaczonych);
+        $("#n_samoch_wybranych").html(nZaznaczonychAut);
         pokazElement("wiad_liczba_odb")
         ukryjElement("wiad_adresy");
     }

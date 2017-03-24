@@ -16,8 +16,8 @@
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
 //    require $ROOT . '0011_zapisz_pozycje.php';
-    require $ROOT . 'utils\compression.php';
-    require $ROOT . 'msg_phone\send_to_phone.php';
+//    require $ROOT . 'utils\compression.php';
+//    require $ROOT . 'msg_phone\send_to_phone.php';
     require $ROOT . 'msg_office\get_pendig_msgs.php';
 
 

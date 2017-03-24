@@ -1,7 +1,5 @@
 <?php
 
-//require $ROOT . 'utils\dictionary.php';
-
 //------------------------------------------------------------------------------
 function sendHttpResponse($status, $dictionaryKey, $terminate = true) {
 

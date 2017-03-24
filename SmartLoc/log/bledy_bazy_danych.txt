@@ -1369,3 +1369,27 @@ DETAIL:  Niepoprawne ograniczenia wiersza (250, 2, 0, Leszek Rudnicki, 1973, nul
             WHERE sl_samochod.sam_nr_rej=$1<br><br> - 0
 2017-Mar-Thu 02:07:51Postgres:<br>BŁĄD:  pusta wartość w kolumnie "samochod_id" narusza ograniczenie wymaganej wartości
 DETAIL:  Niepoprawne ograniczenia wiersza (1974, null, null, null, 1490274470).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Fri 10:38:30ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+2017-Mar-Fri 10:59:53ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+2017-Mar-Fri 11:02:05ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+2017-Mar-Fri 11:03:07ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+2017-Mar-Fri 11:04:33ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Fri 11:07:02ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Fri 11:08:16ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Fri 11:19:19Postgres:<br>BŁĄD:  pusta wartość w kolumnie "telefon" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (null, brak_telefonu, null, null, 1970-01-01 00:00:00, 0, f, 1, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.kierowca_monitorowany (firebase_id) VALUES ($1);<br><br> - 0
+2017-Mar-Fri 11:23:42Postgres:<br>BŁĄD:  przygotowane wyrażenie "updFirebaseId" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE smartloc.kierowca_monitorowany SET firebase_id WHERE telefon=$2;<br><br> - 0
+2017-Mar-Fri 11:26:15ERROR: HTTP status 401; msg:
+2017-Mar-Fri 11:28:35ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:31:15ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:33:29ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:34:19ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:34:42ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:35:34Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1989, 2, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Fri 11:37:24Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
+DETAIL:  Niepoprawne ograniczenia wiersza (1990, 2, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Fri 11:38:27ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:38:44ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:41:07ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Fri 11:42:46ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.

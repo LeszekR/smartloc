@@ -291,12 +291,6 @@ function selLastMsgId($phone) {
 
 //==============================================================================
 //------------------------------------------------------------------------------
-function insFirebaseId($firebaseId, $phone) {
-    $columns = "firebase_id";
-    $values = array($firebaseId);
-    sqlInsert('insFirebaseId', 'smartloc.kierowca_monitorowany', $columns, $values);
-}
-//------------------------------------------------------------------------------
 function insIdPosition($samochod_id, $c, $x, $y) {
     $columns = "samochod_id, c, x, y";
     $values = array($samochod_id, $c, $x, $y);
@@ -349,7 +343,11 @@ function updViaSms($msgId) {
 }
 //------------------------------------------------------------------------------
 function updPhoneStatus($status, $phone) {
-    return sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $2", array($status, $phone));
+    sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna=$1', "telefon = $2", array($status, $phone));
+}
+//------------------------------------------------------------------------------
+function updFirebaseId($firebaseId, $phone) {
+    sqlUpdate('updFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id=$1', 'telefon=$2', array($firebaseId, $phone));
 }
 //------------------------------------------------------------------------------
 function updMsgPositionO($position, $msgId) {

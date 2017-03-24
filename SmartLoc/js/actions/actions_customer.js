@@ -174,7 +174,7 @@ function addButtonActions() {
 //}
 //------------------------------------------------------------------------------
 //function wybierzWiersz(e) {
-//    samochodWybrany = dajNrZlecenia(e);
+//    currentOrderId = dajNrZlecenia(e);
 ////    if (!$("#okno_wiadomosc").hasClass("ukryj"))
 ////        ustawAdresyWiadomosc();
 //}

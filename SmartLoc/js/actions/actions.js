@@ -1,9 +1,13 @@
 var kolorGUI = 0;
 var nowyKolorGUI;
+
+var currentOrderId;
 var samochodWybrany;
+var wierszWybrany;
+
 var wlaczEventy = true;
 var zaznaczSamochody = true;
-var nZaznaczonych = 0;
+var nZaznaczonychAut = 0;
 
 
 //==============================================================================
@@ -18,7 +22,7 @@ function smartloc_init() {
 		addActions('init');
 		addButtonActions();
 		
-		addFormFieldsActions();
+		addFormFieldActions();
 	});
 }
 
@@ -400,7 +404,8 @@ function pozycjaMyszy(e) {
 
 //------------------------------------------------------------------------------
 function wybierzWiersz(e) {
-    samochodWybrany = dajNrZlecenia(e);
+    currentOrderId = dajNrZlecenia(e);
+    wierszWybrany = e.target.parentNode;
     if (!$("#okno_wiadomosc").hasClass("ukryj"))
         ustawAdresyWiadomosc();
 }
@@ -441,7 +446,7 @@ function zaznaczChkb() {
 
 //------------------------------------------------------------------------------
 function policzZaznaczone() {
-    nZaznaczonych = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
+    nZaznaczonychAut = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
 }
 
 //------------------------------------------------------------------------------

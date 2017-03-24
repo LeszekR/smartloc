@@ -89,7 +89,7 @@ function testWiadomMobil(tx) {
     $.ajax(
             {
                 type: 'POST',
-                url: "../php/0031_odb_tel_http.php",
+                url: "../php/msg_phone/phone_http.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
@@ -173,3 +173,12 @@ function testUsunOstPozycje() {
                 success: wynikZapytBazy
             });
 }    
+
+//------------------------------------------------------------------------------
+function testZadanieHaslaTel() {
+//    var tx = dajElemPoId('#wiad_tekst').innerHTML;
+    var nr = Math.floor(Math.random() * 1000);
+    var data = new Date();
+    var tx = data.getTime() + '*' + '18.613699*54.371708*firebaseId:' + nr;
+    ajaxPost(wynikZapytBazy, '../php/msg_phone/phone_http.php', false, 't=607572007&w=' + tx);
+}

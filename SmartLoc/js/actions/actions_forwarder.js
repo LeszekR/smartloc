@@ -70,7 +70,7 @@ function addButtonActions() {
         ["prz_sam_odswiez", refreshMainList],
         
         // screen route
-        ["prz_wiad_akcje", pokazAkcjeSamochodu],
+        ["prz_wiad_akcje", showTruckActionsButton],
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
         
@@ -88,7 +88,8 @@ function addButtonActions() {
 
         // okno akcje samochodu
         ["prz_wyslij_zlecenie", sendTrpOrder],
-        ["prz_zadzwon_kierowca", testUsunOstPozycje], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+//        ["prz_zadzwon_kierowca", testUsunOstPozycje], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_zadzwon_kierowca", testZadanieHaslaTel], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_zadzwon_przewoznik", testUsunPozOdbioru], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_monitoruj_start", testPotwPrzeczyt], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
 //        ["prz_monitoruj_stop", testCron], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
@@ -209,12 +210,12 @@ function dodajZdjecia() {
     var pliki = this.files;
 }
 
-//------------------------------------------------------------------------------
-function wybierzZlecenie(e) {
-    zlecenieWybrane = dajNrZlecenia(e);
-    if (!$("#okno_wiadomosc").hasClass("ukryj"))
-        ustawAdresyWiadomosc();
-}
+////------------------------------------------------------------------------------
+//function wybierzZlecenie(e) {
+//    currentOrderId = dajNrZlecenia(e);
+//    if (!$("#okno_wiadomosc").hasClass("ukryj"))
+//        ustawAdresyWiadomosc();
+//}
 
 //------------------------------------------------------------------------------
 function addActionsOrderList(row) {
@@ -223,10 +224,10 @@ function addActionsOrderList(row) {
 
 //------------------------------------------------------------------------------
 function sendTrpOrder() {
-//    ajaxPost(wynikZapytBazy, '../php/msg_office\send_trp_order.php', false, 'nr_zlec_naszego=' + zlecenieWybrane);
+//    ajaxPost(wynikZapytBazy, '../php/msg_office\send_trp_order.php', false, 'nr_zlec_naszego=' + currentOrderId);
 
     var daneWyslij = new FormData();
-    daneWyslij.append('nr_zlec_naszego', zlecenieWybrane);
+    daneWyslij.append('nr_zlec_naszego', currentOrderId);
 
     // wysłanie do serwera
     postSendTrpOrder(daneWyslij);

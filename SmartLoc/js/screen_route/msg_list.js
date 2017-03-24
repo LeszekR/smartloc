@@ -1,8 +1,7 @@
-var currentOrderId;
-
 //------------------------------------------------------------------------------
 function pokazPrzebiegZlecenia(e) {
     wczytaj(function () {
+        wierszWybrany = e.target.parentNode;
         currentOrderId = dajNrZlecenia(e);
         showRoute();
         initRouteView(currentOrderId);
