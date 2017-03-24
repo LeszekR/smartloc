@@ -14,8 +14,8 @@
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <link rel="stylesheet" type="text/css" href="./css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="./css/0003_przyciski.css">
-        <script src="../js/dialog/log_in.js"></script>
-        <script src="../js/dialog/form_field.js"></script>
+        <script src="../js/dialog/window_log_in.js"></script>
+        <script src="../js/components/form_field.js"></script>
 
     </head>
 

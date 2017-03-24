@@ -262,3 +262,17 @@ function markMessageAsRead(message) {
             },
             wynikZapytBazy);
 }
+
+//------------------------------------------------------------------------------
+function postSendTrpOrder(data) {
+    $.ajax(
+            {
+                type: 'POST',
+                url: '../php/msg_office/send_trp_order.php',
+                data: data,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+}

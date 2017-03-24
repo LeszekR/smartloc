@@ -35,15 +35,15 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <!--<script src="../js/tests/event_source.js"></script>-->
         <script src="../js/tests/test_php.js"></script>
  
-        <script src="../js/common/ie.js"></script>
-        <script src="../js/common/variables.js"></script>
-        <script src="../js/common/database.js"></script>
-        <script src="../js/common/arrayComparator.js"></script>
+        <script src="../js/utils/ie.js"></script>
+        <script src="../js/utils/variables.js"></script>
+        <script src="../js/utils/database.js"></script>
+        <script src="../js/utils/arrayComparator.js"></script>
 
         <script src="../js/actions/actions.js"></script>
         <script src="../js/actions/views.js"></script>
         <script src="../js/actions/sort.js"></script>
-        <script src="../js/actions/list_truck_actions.js"></script>
+        <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
         <script src="../js/map/variables.js"></script>
         <script src="../js/map/map_utils.js"></script>
@@ -53,42 +53,42 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <script src="../js/map/map_info.js"></script>
       
         <script src="../js/screen_trucks/truck_map.js"></script>
-        <script src="../js/screen_trucks/list_truck.js"></script>
+        <script src="../js/screen_trucks/truck_list.js"></script>
         
         <script src="../js/screen_route/route_map.js"></script>
-        <script src="../js/screen_route/route_mouse.js"></script>
+        <script src="../js/screen_route/actions_route_mouse.js"></script>
         <script src="../js/screen_route/geofencing.js"></script>
 
         <script src="../js/dialog/dialog.js"></script>
-        <script src="../js/dialog/truck_actions.js"></script>
-        <script src="../js/dialog/truck_filter.js"></script>
-        <script src="../js/dialog/truck_data.js"></script>
-        <script src="../js/dialog/route_data.js"></script>
-        <script src="../js/dialog/new_order.js"></script>
-        <script src="../js/dialog/log_in.js"></script>
-        <script src="../js/dialog/form_field.js"></script>
+        <script src="../js/dialog/window_truck_actions.js"></script>
+        <script src="../js/screen_trucks/truck_filter.js"></script>
+        <script src="../js/screen_truck/truck_data.js"></script>
+        <script src="../js/screen_route/route_data.js"></script>
+        <script src="../js/screen_orders/new_order.js"></script>
+        <script src="../js/dialog/window_log_in.js"></script>
+        <script src="../js/components/form_field.js"></script>
 
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if ($gr < 3) { ?>
             <script src="../js/screen_orders/order_list.js"></script>
-            <script src="../js/actions/list_order_actions.js"></script>
+            <script src="../js/screen_orders/actions_order_list.js"></script>
 
         <?php } if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
             <script src="../js/actions/actions_forwarder.js"></script>
-            <script src="../js/screen_trucks/list_truck_forwarder.js"></script>
+            <script src="../js/screen_trucks/truck_list_forwarder.js"></script>
             <script src="../js/screen_route/msg_list_forwarder.js"></script>
         
         <?php } else if ($gr == 3) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
             <script src="../js/actions/actions_customer.js"></script>
-            <script src="../js/screen_trucks/list_truck_customer.js"></script>
+            <script src="../js/screen_trucks/truck_list_customer.js"></script>
             
         <?php } else if ($gr == 4) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
             <script src="../js/actions/actions_carrier.js"></script>
-            <script src="../js/screen_trucks/list_truck_carrier.js"></script>
+            <script src="../js/screen_trucks/truck_list_carrier.js"></script>
             <script src="../js/screen_route/msg_list_carrier.js"></script>
         <?php } ?>
 
@@ -97,16 +97,16 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <?php if($gr!=3){ ?>
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
-        <script src="../js/actions/list_route_actions.js"></script>
-        <script src="../js/actions/pic_mouse.js"></script>
+        <script src="../js/screen_route/actions_msg_list.js"></script>
+        <script src="../js/actions/pic_mouse_actions.js"></script>
         <script src="../js/actions/pic_actions.js"></script>
-        <script src="../js/dialog/msg.js"></script>
+        <script src="../js/dialog/window_message.js"></script>
         <script src="../js/screen_route/msg_list.js"></script>
         <?php } ?>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr<3){ ?>
-        <script src="../js/dialog/add_user.js"></script>
+        <script src="../js/dialog/window_add_user.js"></script>
         <?php } ?>
 
     </head>

@@ -1,5 +1,4 @@
-
-
+//------------------------------------------------------------------------------
 function tworzOknoDaneSamochodow(samochody){
 	if (ostatnieDaneNowychZlecen == null || activeView != "orders"){
 		return createCarDataWindow(samochody);
@@ -64,6 +63,7 @@ function createCarDataWindowForOrder(samochody){
 	return wynik;
 }
 
+//------------------------------------------------------------------------------
 function data(czas){
 	date = new Date(czas*60000);
 	return date.toLocaleDateString() + " " + date.toLocaleTimeString();

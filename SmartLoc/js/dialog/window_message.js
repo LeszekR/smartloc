@@ -22,6 +22,7 @@ function ustawAdresyWiadomosc() {
     $('#wiad_rozladunek h2').html(rozlad);
 }
 
+//------------------------------------------------------------------------------
 function pelnyAdres(miejsce) {
     var adres =
             miejsce["kod"] + "-" +
@@ -37,12 +38,6 @@ function pelnyAdres(miejsce) {
 //------------------------------------------------------------------------------
 function dajSamNrRej(element) {
     return element.closest("tr").data("dane_samochodu")["sam_nr_rej"];
-}
-
-//------------------------------------------------------------------------------
-function sendActivationSms() {
-    ajaxPost(wynikZapytBazy, '../php/msg_phone/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybr);
-    ukryjAkcjeSamochodu();
 }
 
 //------------------------------------------------------------------------------

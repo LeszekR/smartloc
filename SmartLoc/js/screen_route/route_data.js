@@ -1,5 +1,4 @@
 
-
 function tworzOknoDaneTrasy(punkty){
 	var wynik = "<div>";
 	

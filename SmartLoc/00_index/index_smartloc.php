@@ -45,17 +45,17 @@
 
         <script src="../js/0000_aaa_test_php.js"></script>
 
-        <script src="../js/common/variables.js"></script>
+        <script src="../js/utils/variables.js"></script>
         <script src="../js/map/map_variables.js"></script>
         <script src="../js/actions/actions.js"></script>
-        <script src="../js/common/data_base.js"></script>
+        <script src="../js/utils/data_base.js"></script>
         <script src="../js/actions/views.js"></script>
 
         <script src="../js/actions/sort.js"></script>
-        <script src="../js/actions/list_truck_actions.js"></script>
+        <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
-        <script src="../js/actions/list_route_actions.js"></script>
-        <script src="../js/actions/pic_mouse.js"></script>
+        <script src="../js/screen_route/actions_msg_list.js"></script>
+        <script src="../js/actions/pic_mouse_actions_actions.js"></script>
         <script src="../js/actions/pic_actions.js"></script>
 
         <script src="../js/map/map.js"></script>
@@ -65,17 +65,17 @@
         <script src="../js/map/map_info.js"></script>
         <script src="../js/map/map_main.js"></script>
         <script src="../js/map/map_route.js"></script>
-        <script src="../js/map/map_route_mouse.js"></script>
+        <script src="../js/map/map_actions_route_mouse.js"></script>
         <script src="../js/map/map_geofencing.js"></script>
 
-        <script src="../js/windows/wind_truck_actions.js"></script>
+        <script src="../js/windows/wind_window_truck_actions.js"></script>
         <script src="../js/windows/wind_truck_filter.js"></script>
         <script src="../js/windows/wind_truck_data.js"></script>
         <script src="../js/windows/wind_route_data.js"></script>
         <script src="../js/windows/wind_new_order.js"></script>
 
         <script src="../js/screen_trucks/html_main.js"></script>
-        <script src="../js/screen_trucks/html_msg.js"></script>
+        <script src="../js/screen_trucks/html_window_message.js"></script>
 
     </head>
 

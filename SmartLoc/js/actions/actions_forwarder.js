@@ -222,14 +222,5 @@ function sendTrpOrder() {
     daneWyslij.append('nr_zlec_naszego', zlecenieWybrane);
 
     // wysłanie do serwera
-    $.ajax(
-            {
-                type: 'POST',
-                url: '../php/msg_office\send_trp_order.php',
-                data: daneWyslij,
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: wynikZapytBazy
-            });
+    postSendTrpOrder(daneWyslij);
 }

@@ -1,10 +1,4 @@
 var timer = null;
-
-// mainList
-// route
-// orders
-// picture
-// newMessage
 var activeView = "mainList";
 
 //------------------------------------------------------------------------------
@@ -168,7 +162,6 @@ function pokazWiadomosc() {
     zdjecie_html.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
-
     setActiveView("newMessage");
 }
 
@@ -176,7 +169,6 @@ function pokazWiadomosc() {
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     wyslij_wiad.forEach(ukryjElement);
-
     setActiveView("mainList");
 }
 

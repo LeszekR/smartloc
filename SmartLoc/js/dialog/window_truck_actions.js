@@ -41,3 +41,9 @@ function tworzAkcjeSamochodu(powiazanyWrsz) {
     
     dajElemPoId("akc_sam_zestaw").children[0].innerHTML = zestawTx;
 }
+
+//------------------------------------------------------------------------------
+function sendActivationSms() {
+    ajaxPost(wynikZapytBazy, '../php/msg_phone/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybr);
+    ukryjAkcjeSamochodu();
+}
