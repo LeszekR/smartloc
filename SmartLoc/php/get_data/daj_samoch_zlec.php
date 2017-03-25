@@ -1,7 +1,7 @@
 <?php
 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-require $ROOT . 'database\database_simple_requests.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/database/database_simple_requests.php';
 
 
 //------------------------------------------------------------------------------

@@ -1,12 +1,12 @@
 <?php
 
-//$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 $transakcja = true;
 
 //------------------------------------------------------------------------------
 function logError($info) {
-    $adr = preg_replace('/\\\\php.*/', '', __DIR__);
-    $log_bledow = $adr . "/log/bledy_bazy_danych.txt";
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));;
+    $log_bledow = $ROOT . '/log/bledy_bazy_danych.txt';
     BazaPg::Rollback();
     $czas = date('Y-M-D h:i:s', time());
     $blad = $czas . $info . "\n";

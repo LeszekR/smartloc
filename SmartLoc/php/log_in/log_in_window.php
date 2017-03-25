@@ -25,10 +25,10 @@
                 <div class="okno_tytul">SmartLoc</div>
                 <form id="form_logowanie" class="log_dane">
                     <?php
-                    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-                    require $ROOT . 'utils\dictionary.php';
+                    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+                    require $ROOT . '/php/utils/dictionary.php';
                     $slownik = dajSlownik(false);
-                    require $ROOT . 'log_in/log_in_html.php';
+                    require $ROOT . '/php/log_in/log_in_html.php';
                     ?>
             </div>
         </div>

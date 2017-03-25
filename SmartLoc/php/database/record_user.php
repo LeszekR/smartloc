@@ -2,7 +2,7 @@
 
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
-    require $ROOT . 'log_in/log_in.php';
+    require $ROOT . '/php/log_in/log_in.php';
 
     $log_login = sanitizeText($_POST['log_login']);
     $log_haslo = oczyscHaslo($_POST['log_haslo']);
@@ -10,7 +10,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     // weryfikacja użytkownika nie powiodła się
     if (sprawdzLogowanie($log_login, $log_haslo) === false) {
-        require $ROOT . 'utils\dictionary.php';
+        require $ROOT . '/php/utils/dictionary.php';
         echo dajSlownik(false)['blad_logowania'];
     }
 

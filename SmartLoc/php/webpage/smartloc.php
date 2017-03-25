@@ -4,7 +4,7 @@
 -->
 
 <?php $gr = $_SESSION['grupa_id']; 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 ?>
 
 <!DOCTYPE html>
@@ -510,7 +510,7 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
             </div>
 
             <?php if ($gr < 3) { 
-            require $ROOT . 'utils\dictionary.php';
+            require $ROOT . '/php/utils/dictionary.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->
@@ -555,7 +555,7 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
                         <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
 
 
-                        <?php require $ROOT . 'log_in/log_in_html.php'; ?>
+                        <?php require $ROOT . '/php/log_in/log_in_html.php'; ?>
                 </div>
             </div>
             <?php } ?>

@@ -1,10 +1,10 @@
 <?php
 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-require $ROOT . 'database\database_ready_functions.php';
-require $ROOT . 'utils\send_http_response.php';
-require $ROOT . 'utils\compression.php';
-require $ROOT . 'utils\dictionary.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/database/database_ready_functions.php';
+require $ROOT . '/php/utils/send_http_response.php';
+require $ROOT . '/php/utils/compression.php';
+require $ROOT . '/php/utils/dictionary.php';
 
 
 //------------------------------------------------------------------------------
@@ -13,7 +13,7 @@ if (!isset($_POST['sam_nr_rej']) || empty($_POST['sam_nr_rej'])) {
     sendHttpResponse(400, 'blad_sms_aktyw');
 }
 else {
-    require $ROOT . 'msg_phone\send_to_phone.php';
+    require $ROOT . '/php/msg_phone/send_to_phone.php';
 
     $truckRegNo = sanitizeText($_POST['sam_nr_rej']);
     if (!$truckRegNo)

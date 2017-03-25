@@ -15,10 +15,10 @@
 //------------------------------------------------------------------------------
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
-//    require $ROOT . '0011_zapisz_pozycje.php';
-//    require $ROOT . 'utils\compression.php';
-//    require $ROOT . 'msg_phone\send_to_phone.php';
-    require $ROOT . 'msg_office\get_pendig_msgs.php';
+//    require $ROOT . '/php/0011_zapisz_pozycje.php';
+//    require $ROOT . '/php/utils/compression.php';
+//    require $ROOT . '/php/msg_phone/send_to_phone.php';
+    require $ROOT . '/php/msg_office/get_pendig_msgs.php';
 
 
     // prepare confirmation of reception of the message(s)

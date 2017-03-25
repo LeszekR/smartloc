@@ -3,8 +3,8 @@
 //------------------------------------------------------------------------------
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
-    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-    require $ROOT . 'database\database_simple_requests.php';
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    require $ROOT . '/php/database/database_simple_requests.php';
 
     $log_login = sanitizeText($_POST['log_login']);
     $log_haslo = oczyscHaslo($_POST['log_haslo']);
@@ -20,7 +20,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
     // logowanie prawidłowe
     else {
         ob_clean();
-        require $ROOT . 'webpage\smartloc.php';
+        require $ROOT . '/php/webpage/smartloc.php';
     }
 }
 

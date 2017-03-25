@@ -1,9 +1,10 @@
 <?php
 
-require $ROOT . 'database\database_ready_functions.php';
-require $ROOT . 'utils\compression.php';
-require $ROOT . 'msg_office\get_pendig_msgs.php';
-require $ROOT . 'msg_phone\send_to_phone.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/database/database_ready_functions.php';
+require $ROOT . '/php/utils/compression.php';
+require $ROOT . '/php/msg_office/get_pendig_msgs.php';
+require $ROOT . '/php/msg_phone/send_to_phone.php';
 
 //------------------------------------------------------------------------------
 if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {
@@ -22,7 +23,7 @@ if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {
     
     BazaPg::Begin();
     $n_poz = insIdCzasWiadBiura($samochod_id, time());
-    $wiadomosc_id = insIdNewMsg($samochod_id, 0, $author, $n_poz, $version, null);
+    $wiadomosc_id = insIdNewMsg($samochod_id, $phone, 0, $author, $n_poz, $version, null);
     BazaPg::Commit();
     
     $orderSent = insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg);

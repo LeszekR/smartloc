@@ -1,7 +1,7 @@
 <?php
 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-require $ROOT . 'utils\sanitation.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/utils/sanitation.php';
 
 //------------------------------------------------------------------------------
 $kolory = array(
@@ -55,8 +55,7 @@ $kolor = intval($kolor);
 
 
 //------------------------------------------------------------------------------
-$adr = preg_replace('/\\\\php.*/', '', __DIR__) . '\\';
-$plik = $adr . "css/0010_kolory.css";
+$plik = $ROOT . '/css/0010_kolory.css';
 
 $klucze = array_keys($kolory);
 

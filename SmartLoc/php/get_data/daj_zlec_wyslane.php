@@ -6,9 +6,9 @@ $slownik;
 //------------------------------------------------------------------------------
 if (isset($_GET["wiadomosc_id"]) && !empty($_GET["wiadomosc_id"])) {
 
-    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-    require $ROOT . 'database\database_ready_functions.php';
-    require $ROOT . 'utils\dictionary.php';
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    require $ROOT . '/php/database/database_ready_functions.php';
+    require $ROOT . '/php/utils/dictionary.php';
 
     $wiadomosc_id = sanitizeText($_GET['wiadomosc_id']);
     $ordSent = selOrderSent($wiadomosc_id);
