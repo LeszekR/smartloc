@@ -1,9 +1,6 @@
 <?php
 
 //------------------------------------------------------------------------------
-//echo generateSmartlocApiKey();
-
-//------------------------------------------------------------------------------
 function getPasswordCharacterSet() {
     return '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,';
 }
@@ -39,7 +36,7 @@ function generateSmartlocApiKey() {
 //------------------------------------------------------------------------------
 function generateUserPassword() {
     $configuration = array(
-        'minLength' => 8,
+        'minLength' => 6,
         'characterGroups' => array(
             array(
                 'minQuantity' => 1,

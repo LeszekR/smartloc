@@ -1395,3 +1395,14 @@ DETAIL:  Niepoprawne ograniczenia wiersza (1990, 2, null, null, null).<br><br>Za
 2017-Mar-Fri 11:42:46ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
 2017-Mar-Sat 10:48:36Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
 2017-Mar-Sat 01:58:04ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Sat 08:52:00Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Sat 08:54:10Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Sat 08:54:44Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Sat 08:55:20Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Sat 09:00:07Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
+2017-Mar-Sat 09:13:53Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0

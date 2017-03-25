@@ -317,11 +317,6 @@ function insMsgOfficeReadTime($samochod_id, $sendTime) {
     return sqlIndeksInsert('insMsgReadTime', 'smartloc.pozycja', $kolumny, $wartosci);
 }
 //------------------------------------------------------------------------------
-function insOrderMsg($ordNo) {
-    // ==> PO CO TO JEST?: rozstrzygnąć i usunąć lub uzupełnić
-    return 0;
-}
-//------------------------------------------------------------------------------
 function insIdCzasWiadBiura($samochod_id, $sendTime) {
     $kolumny = "samochod_id, c";
     $wartosci = array($samochod_id, $sendTime);
@@ -337,7 +332,7 @@ function insIdNewMsg($samochod_id, $phone, $msgId, $author, $n_poz, $msg, $pic) 
 function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
     $kolumny = "wiadomosc_id, nr_zlec_naszego, tresc";
     $wartosci = array($wiadomosc_id, $ordNo, $orderMsg);
-    return sqlIndeksInsert('insIdOrderSent', "smartloc.zlecenie_wyslane", $kolumny, null, $wartosci);
+    return sqlIndeksInsert('insIdOrderSent', "smartloc.zlecenie_wyslane", $kolumny, $wartosci);
 }
 
 //==============================================================================

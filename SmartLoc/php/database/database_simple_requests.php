@@ -101,7 +101,7 @@ function sqlExists($nazwaZapyt, $tablica, $warunki, $kryteria) {
     if ($warunki != '')
         $warunki = ' WHERE ' . $warunki;
     $sql = 'SELECT EXISTS (SELECT * FROM ' . $tablica . $warunki . ');';
-    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $Kryteria);
+    return BazaPg::sqlZapytanie($nazwaZapyt, $sql, $kryteria);
 }
 
 //------------------------------------------------------------------------------

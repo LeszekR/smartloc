@@ -227,9 +227,10 @@ function clearReceivedSms($receivedMsgsIds) {
 
 //------------------------------------------------------------------------------
 function recordPosition($samochod_id, $c, $x, $y) {
-
-    if (existsPosition($samochod_id, $c) === 't')
+    $gg = existsPosition($samochod_id, $c);
+    if (existsPosition($samochod_id, $c) === 't') {
         return;
+    }
 
     if ($x == '') {
         $x = null;
