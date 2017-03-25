@@ -51,12 +51,15 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
         <script src="../js/actions/sort.js"></script>
         <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
-        <script src="../js/map/variables.js"></script>
-        <script src="../js/map/map_utils.js"></script>
-        <script src="../js/map/marker.js"></script>
-        <script src="../js/map/marker_manager.js"></script>
-        <script src="../js/map/grouping.js"></script>
         <script src="../js/map/map_info.js"></script>
+        <script src="../js/map/map_utils.js"></script>
+
+        <script src="../js/map/marker.js"></script>
+        <script src="../js/map/marker_group.js"></script>
+        <script src="../js/map/marker_group_layer.js"></script>
+        <script src="../js/map/marker_manager.js"></script>
+        <script src="../js/map/marker_utils.js"></script>
+        <script src="../js/map/marker_variables.js"></script>
       
         <script src="../js/screen_trucks/truck_map.js"></script>
         <script src="../js/screen_trucks/truck_list.js"></script>

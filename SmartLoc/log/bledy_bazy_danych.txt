@@ -1393,3 +1393,5 @@ DETAIL:  Niepoprawne ograniczenia wiersza (1990, 2, null, null, null).<br><br>Za
 2017-Mar-Fri 11:38:44ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
 2017-Mar-Fri 11:41:07ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
 2017-Mar-Fri 11:42:46ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Sat 10:48:36Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Mar-Sat 01:58:04ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.

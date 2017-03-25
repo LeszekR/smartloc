@@ -32,8 +32,6 @@ function selPhonePassword($phone) {
 function selPhoneLanguage($phone) {
     return sqlSelect('selLanguage', 'smartloc.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
 }
-
-
 //------------------------------------------------------------------------------
 function selTruckDriver($phone) {
     return sqlSelect('selTruckDriver', 'public.sl_kierowca', 'samochod_id, imie, nazwisko', 'telefon = $1', array($phone));
@@ -287,6 +285,12 @@ function selNextStop($ord) {
 function selLastMsgId($phone) {
     $sql = 'SELECT MAX(od_kierowcy) FROM smartloc.wiadomosc WHERE telefon = $1 LIMIT 1';
     return BazaPg::sqlZapytanie('selLastMsgId', $sql, array($phone));
+}
+
+//==============================================================================
+//------------------------------------------------------------------------------
+function existsPosition($samochod_id, $c) {
+    return sqlExists('existsPosition', 'smartloc.pozycja', 'samochod_id=$1 AND c=$2', array($samochod_id, $c));
 }
 
 //==============================================================================
