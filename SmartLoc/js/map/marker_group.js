@@ -1,12 +1,28 @@
 //------------------------------------------------------------------------------
 function GrupaZnacznikow(mapa, warstwaGrup){
-	this.mapa = mapa;
-	this.warstwaGrup = warstwaGrup;
-	this.znaczniki = []; 
-	this.podgrupy = {}; // Id znacznika -> podgrupa
-	this.pozycja = {};
+
+        // czy to ta sama mapa, na którą wskaźnik przechowuje również warstwaGrup?
+        // czemu tu jest osobny wskaźnik, skoro można go brac z warstwyGrup?
+        this.mapa = mapa;
 	
+        this.warstwaGrup = warstwaGrup;
+	this.znaczniki = []; 
+        
+        // przydział znaczników do podgrup, którymi mogą być:
+        // - "wiadomosc"
+        // - "zaladunek"
+        // - "rozladunek"
+        //  w tablicy kluczami są wszystkie znaczniki, a każdemu przypisana jest nazwa jego podgrupy
+	this.podgrupy = {}; // Id znacznika -> podgrupa
+
+        this.pozycja = {};
+	
+        // Co to? Ikona?
 	var element = $(document.createElement("img"));
+        
+        // "element" warstwyGrup to jest obiekt DOM
+        // "element" grupy znaczników to jest jej ikona
+        // czemu mają taką samą nazwę? czy w jakiś sposób są swoimi odpowiednikami?
 	warstwaGrup.pobierzElement().get(0).appendChild($(element).get(0));
 	
 	this.element = element;
@@ -84,6 +100,9 @@ GrupaZnacznikow.prototype.zawiera = function(znacznik){
 
 //------------------------------------------------------------------------------
 GrupaZnacznikow.prototype.odswiez = function() {	
+    
+        // obliczenie położenia x, y znacznika tej grupy 
+        // (średnia z położeń znaczników w tej grupie)
 	var lat = 0;
 	var lng = 0;
 	for(i in this.znaczniki){
@@ -97,12 +116,14 @@ GrupaZnacznikow.prototype.odswiez = function() {
 	
 	this.pozycja = {lat: lat, lng: lng};
 	
+        // narysowanie znacznika tej grupy na mapie
 	if (this.warstwaGrup.gotowy){
 		this.rysuj();
 	}
 }
 
 //------------------------------------------------------------------------------
+// Narysowanie znacznika grupy na mapie
 GrupaZnacznikow.prototype.rysuj = function() {
 	var overlayProjection = this.warstwaGrup.getProjection();
 

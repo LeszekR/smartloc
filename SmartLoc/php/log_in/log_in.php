@@ -7,7 +7,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
     require $ROOT . '/php/database/database_simple_requests.php';
 
     $log_login = sanitizeText($_POST['log_login']);
-    $log_haslo = oczyscHaslo($_POST['log_haslo']);
+    $log_haslo = sanitizePassword($_POST['log_haslo']);
 
     $uzytkownik = sprawdzLogowanie($log_login, $log_haslo);
 

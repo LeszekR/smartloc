@@ -2,25 +2,25 @@
 
 //------------------------------------------------------------------------------
 function getPasswordCharacterSet() {
-    return '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%^&*=+|?,';
+    return '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz~!@#$%&=+|?,';
 }
 
 //------------------------------------------------------------------------------
 // klucze będą wysyłane przez telefon w ramach naszych porotokołów, dlatego nie mogę używać znaków ^ oraz *
 function generateSmartlocApiKey() { 
     $configuration = array(
-        'minLength' => 20,
+        'length' => 20,
         'characterGroups' => array(
             array(
-                'minQuantity' => 1,
+                'minQuantity' => 2,
                 'characters' => '[a-zA-Z]'
             ),
             array(
-                'minQuantity' => 1,
+                'minQuantity' => 2,
                 'characters' => '[0-9]'
             ),
             array(
-                'minQuantity' => 1,
+                'minQuantity' => 2,
                 'characters' => '[^^*a-zA-Z0-9]'
             ),
             array(
@@ -36,7 +36,7 @@ function generateSmartlocApiKey() {
 //------------------------------------------------------------------------------
 function generateUserPassword() {
     $configuration = array(
-        'minLength' => 6,
+        'length' => 6,
         'characterGroups' => array(
             array(
                 'minQuantity' => 1,
@@ -82,7 +82,7 @@ function generatePassword($configuration) {
     }
 
     // Other characters
-    for ($i = count($passwordParts); $i < $configuration['minLength']; $i++) {
+    for ($i = count($passwordParts); $i < $configuration['length']; $i++) {
         $group = rand(0, count($configuration['characterGroups']) - 1);
         $passwordParts[] = $configuration['characterGroups'][$group]['charactersList'];
     }

@@ -4,33 +4,50 @@ WarstwaGrupZnacznikow.prototype = new google.maps.OverlayView();
 //------------------------------------------------------------------------------
 function WarstwaGrupZnacznikow(mapa, menedzerMarkerow, opcjeGrup){
 	this.mapa = mapa;
+        
+        // => Co to?
 	this.opcjeGrup = opcjeGrup;
 	
+        // Czy to są znaczniki nie należące do żadnych grup?
+        // Jesli tak, to dlaczego przechowywane są w obiekcie, który nazywa się warstwa grup skoro nie należą do grup?
+        // Jeśli tak to chyba powinna nazywać się WarstwaZnaczników? A w niej znaczniki solo i grup.
 	this.znaczniki = [];
-	this.grupy = []; // Grupy
-	this.podgrupy = {}; // Znacznik -> symbol podgrupy
+        this.podgrupy = {}; // Znacznik -> symbol podgrupy
+
+        // Grupy 
+        // => Co to? - znaczniki zagregowane, gdy leżą zbyt blisko siebie na ekranie?
+        this.grupy = [];    
 	
 	this.sluchacze = [];
 	
+        // element = element DOM strony
 	this.element = $(document.createElement("div"));
 	this.element.css("position", "absolute");
 
 	this.poprzedniZoom = 0;
-	
 	this.gotowy = false;
+        
+        // Dziedziczy po API Google
 	this.setMap(mapa);
 	
-	(function(warstwaGrupZnacznikow){
-		var zmianaZaznaczenia = function(){
-			for(i in warstwaGrupZnacznikow.grupy){
-				var grupa = warstwaGrupZnacznikow.grupy[i];
-				grupa.odswiez();
-			}
-		};
-		
-		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
-		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
-	})(this);
+//	(function(warstwaGrupZnacznikow){
+//		var zmianaZaznaczenia = function(){
+//			for(i in warstwaGrupZnacznikow.grupy){
+//				var grupa = warstwaGrupZnacznikow.grupy[i];
+//				grupa.odswiez();
+//			}
+//		};
+//		
+//		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
+//		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
+//	})(this);
+        var warstwa = this;
+        var zmianaZaznaczenia = function(){
+            for(i in warstwa.grupy)
+                warstwa.grupy[i].odswiez();
+        };
+        menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
+        menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
 }
 
 //------------------------------------------------------------------------------
@@ -42,11 +59,15 @@ WarstwaGrupZnacznikow.prototype.onAdd = function() {
 	
 	this.gotowy = true;
 	
-	(function(warstwaGrupZnacznikow){
-		warstwaGrupZnacznikow.mapa.addListener("zoom_changed", function(){
-			warstwaGrupZnacznikow.odswiez();
-		});
-	})(this);
+//	(function(warstwaGrupZnacznikow){
+//		warstwaGrupZnacznikow.mapa.addListener("zoom_changed", function(){
+//			warstwaGrupZnacznikow.odswiez();
+//		});
+//	})(this);
+        var un = this;
+        this.mapa.addListener("zoom_changed", function(){
+                un.odswiez();
+        });
 };
 
 //------------------------------------------------------------------------------

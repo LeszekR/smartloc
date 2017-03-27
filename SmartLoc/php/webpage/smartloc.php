@@ -44,6 +44,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         <script src="../js/utils/database.js"></script>
         <script src="../js/utils/getData.js"></script>
         <script src="../js/utils/ie.js"></script>
+        <script src="../js/utils/setKeyAction.js"></script>
         <script src="../js/utils/variables.js"></script>
 
         <script src="../js/actions/actions.js"></script>

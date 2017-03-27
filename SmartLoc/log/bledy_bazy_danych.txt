@@ -1406,3 +1406,55 @@ DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie 
 2017-Mar-Sat 09:00:07Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
 DETAIL:  Klucz (c, samochod_id)=(2147483647, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1,$2,$3,$4);<br><br> - 0
 2017-Mar-Sat 09:13:53Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Mar-Mon 08:13:08Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "54.371708"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Mon 09:17:26ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 11:12:08ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 11:12:31ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 11:12:44ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 11:13:39ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 04:25:22ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+2017-Mar-Mon 04:27:32ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+2017-Mar-Mon 04:30:02ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:32:28ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:33:22ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:40:53ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:43:53ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:44:26ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:45:25ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:46:48ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:47:34ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:47:35ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 04:47:39ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 04:48:42ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 04:58:39ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Mon 05:03:55Postgres:<br>BŁĄD:  ponad jeden wiersz zwrócony przez podzapytanie użyte jako wyrażenie<br><br>Zapytanie SQL:<br>SELECT c AS recTime 
+            FROM smartloc.pozycja 
+            WHERE id = 
+                (SELECT o_poz 
+                 FROM smartloc.wiadomosc
+                 WHERE od_kierowcy = $1 AND samochod_id = $2);<br><br> - 0
+2017-Mar-Mon 05:08:26Postgres:<br>BŁĄD:  ponad jeden wiersz zwrócony przez podzapytanie użyte jako wyrażenie<br><br>Zapytanie SQL:<br>SELECT c AS recTime 
+            FROM smartloc.pozycja 
+            WHERE id = 
+                (SELECT o_poz 
+                 FROM smartloc.wiadomosc
+                 WHERE od_kierowcy = $1 AND samochod_id = $2);<br><br> - 0
+2017-Mar-Mon 05:20:08Postgres:<br>BŁĄD:  wartość "1490627969219" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Mon 05:34:53ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 05:44:26Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629466, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:44:26Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629466, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:44:26Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629466, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:44:27Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629467, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:44:27Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629467, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:44:28Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629468, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:44:28Postgres:<br>BŁĄD:  podwójna wartość klucza narusza ograniczenie unikalności "pozycja_samoch_czas_idx"
+DETAIL:  Klucz (c, samochod_id)=(1490629468, 2) już istnieje.<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c) VALUES ($1,$2);<br><br> - 0
+2017-Mar-Mon 05:54:48ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 05:55:00ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Mon 05:55:29ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.

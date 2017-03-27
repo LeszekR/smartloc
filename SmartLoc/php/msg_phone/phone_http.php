@@ -8,10 +8,10 @@ function receiveMsgFromPhone() {
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require $ROOT . '/php/database/database_ready_functions.php';
     require $ROOT . '/php/utils/dictionary.php';
-    require $ROOT . '/php/utils/send_http_response.php';
     require $ROOT . '/php/utils/compression.php';
-    require $ROOT . '/php/msg_phone/send_to_phone.php';
+    require $ROOT . '/php/utils/send_http_response.php';
     require $ROOT . '/php/msg_phone/receive_from_phone.php';
+    require $ROOT . '/php/msg_phone/send_to_phone.php';
 
     $newPassword = false;
 
@@ -42,7 +42,7 @@ function receiveMsgFromPhone() {
 
     // check the password - exit if incorrect
     else {
-        $password = sanitizeText($_POST['p']);
+        $password = sanitizePassword($_POST['p']);
         $hash = selPhonePassword($phone);
         if (!password_verify($password, $hash)) {
             sendHttpResponse(401, 'blad_hasla_http');

@@ -35,6 +35,17 @@ function addActionsCommon(type) {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
             $('#samoch_lista_body input:checkbox').each(addActionsChkbTruckList);
             addButtonActionsCommon();
+//             ==> DOKOŃCZYĆ: ustawianie akcji enter i esc dla okien dialogowych i wszystkich innych
+//            document.getElementById("smartloc").addEventListener("keypress", function(){
+//               var a = document.activeElement;
+//               var b = a.tagName;
+//               var c = a + b;
+//            });
+//            document.getElementById("szyba_dialog").addEventListener("keypress", function(){
+//               var a = document.activeElement;
+//               var b = a.tagName;
+//               var c = a + b;
+//            });            setKeydownAction('okno_dialog', 'enter', ukryjDialog);
             break;
         }
         case "listaSamochodow":

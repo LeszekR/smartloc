@@ -15,6 +15,7 @@
 //------------------------------------------------------------------------------
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 //    require $ROOT . '/php/0011_zapisz_pozycje.php';
 //    require $ROOT . '/php/utils/compression.php';
 //    require $ROOT . '/php/msg_phone/send_to_phone.php';
@@ -83,7 +84,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                 if ($n > 4) {
                     if ($o_pos === null)
                         $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                    insTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
+                    insIdPhoneMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
 //                    }
                 }
                 break;
@@ -102,7 +103,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                     $n_poz = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                     if ($o_pos === null)
                         $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                    insTextMsg($samochod_id, $phone, $msgId, $kierowca, $n_poz, $o_poz, $m[4], $pic);
+                    insIdPhoneMsg($samochod_id, $phone, $msgId, $kierowca, $n_poz, $o_poz, $m[4], $pic);
                 }
                 break;
 
@@ -227,11 +228,10 @@ function clearReceivedSms($receivedMsgsIds) {
 
 //------------------------------------------------------------------------------
 function recordPosition($samochod_id, $c, $x, $y) {
-    $gg = existsPosition($samochod_id, $c);
-    if (existsPosition($samochod_id, $c) === 't') {
-        return;
-    }
 
+    // Baza danych sprawdza sama czy taka pozycja jest już zapisana.
+    // Jeżeli jest nie zapisze jej.
+    
     if ($x == '') {
         $x = null;
     }

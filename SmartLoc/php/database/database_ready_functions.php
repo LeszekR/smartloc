@@ -26,7 +26,7 @@ function selPhoneStatus($phone) {
 }
 //------------------------------------------------------------------------------
 function selPhonePassword($phone) {
-    return sqlSelect('selTruckDriver', 'smartloc.kierowca_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
+    return sqlSelect('selPhonePassword', 'smartloc.kierowca_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
 }
 //------------------------------------------------------------------------------
 function selPhoneLanguage($phone) {
@@ -203,7 +203,7 @@ function selPendingMsgs($phone, $time = null) {
             LEFT JOIN smartloc.pozycja
             ON pozycja.id = w.n_poz ';
 
-    return BazaPg::sqlZapytanie($prepStatName, $sql, false);
+    return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone), false);
 }
 //------------------------------------------------------------------------------
 function selSmsGaps($phone, $cronWaitWithSms = null) {
@@ -296,34 +296,25 @@ function existsPosition($samochod_id, $c) {
 //==============================================================================
 //------------------------------------------------------------------------------
 function insIdPosition($samochod_id, $c, $x, $y) {
-    $columns = "samochod_id, c, x, y";
-    $values = array($samochod_id, $c, $x, $y);
-    return sqlIndeksInsert('recordPosition', "smartloc.pozycja", $columns, $values);
+    return BazaPg::sqlZapytanie(
+            'insIdPosition', "SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)", array($samochod_id, $x, $y, $c));
 }
 //------------------------------------------------------------------------------
-function insTextMsg($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic) {
-    $columns = "samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie";
-    $values = array($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic);
-    sqlInsert('message', 'smartloc.wiadomosc', $columns, $values);
+function insMsgOfficeReadTime($samochod_id, $sendTime) {
+    return insIdPosition($samochod_id, $sendTime, null, null);
 }
 //------------------------------------------------------------------------------
 function insIdPic($picReceivedName) {
     return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($picReceivedName));
 }
 //------------------------------------------------------------------------------
-function insMsgOfficeReadTime($samochod_id, $sendTime) {
-    $kolumny = "samochod_id, c";
-    $wartosci = array($samochod_id, $sendTime);
-    return sqlIndeksInsert('insMsgReadTime', 'smartloc.pozycja', $kolumny, $wartosci);
+function insIdPhoneMsg($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic) {
+    $columns = "samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie";
+    $values = array($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic);
+    sqlInsert('message', 'smartloc.wiadomosc', $columns, $values);
 }
 //------------------------------------------------------------------------------
-function insIdCzasWiadBiura($samochod_id, $sendTime) {
-    $kolumny = "samochod_id, c";
-    $wartosci = array($samochod_id, $sendTime);
-    return sqlIndeksInsert("insIdCzasWiadBiura", "smartloc.pozycja", $kolumny, $wartosci);
-}
-//------------------------------------------------------------------------------
-function insIdNewMsg($samochod_id, $phone, $msgId, $author, $n_poz, $msg, $pic) {
+function insIdOfficeMsg($samochod_id, $phone, $msgId, $author, $n_poz, $msg, $pic) {
     $kolumny = "samochod_id, telefon, od_kierowcy, nadawca, n_poz, tresc, zdjecie";
     $wartosci = array($samochod_id, $phone, $msgId, $author, $n_poz, $msg, $pic);
     return sqlIndeksInsert("insIdNewMsg", "smartloc.wiadomosc", $kolumny, $wartosci);

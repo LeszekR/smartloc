@@ -23,7 +23,7 @@ if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {
     
     BazaPg::Begin();
     $n_poz = insIdCzasWiadBiura($samochod_id, time());
-    $wiadomosc_id = insIdNewMsg($samochod_id, $phone, 0, $author, $n_poz, $version, null);
+    $wiadomosc_id = insIdOfficeMsg($samochod_id, $phone, 0, $author, $n_poz, $version, null);
     BazaPg::Commit();
     
     $orderSent = insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg);

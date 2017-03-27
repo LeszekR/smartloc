@@ -146,10 +146,10 @@ function bladEmail(email) {
 function silaHasla(haslo) {
 
     var slabeHaslo = '';
-    var znakiSpec = '~!@#$%^&*=+|?,';
+    var znakiSpec = '~!@#$%&=+|?,'; 
 
     if (haslo != '') {
-        if (haslo.search(/[~!@#$%^&*=+|?,.]/) === -1)
+        if (haslo.search(/[~!@#$%&=+|?,.]/) === -1)
             slabeHaslo = tworzKomunikat(slabeHaslo, slownik['brak_znakow_spec'] + znakiSpec);
         if (haslo.search(/[0-9]/) === -1)
             slabeHaslo = tworzKomunikat(slabeHaslo, slownik['brak_cyfr']);
