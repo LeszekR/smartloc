@@ -364,7 +364,12 @@ GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){
 	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
 		podgrupa = "1";
 	}
-
+	
+	if (this.podgrupy[znacznik.pobierzId()] != undefined){
+		debugLog("Marker " + znacznik.pobierzId() + " is already in this group!");
+		return;
+	}
+	
 	this.znaczniki[this.znaczniki.length] = znacznik
 	this.podgrupy[znacznik.pobierzId()] = podgrupa;
 	

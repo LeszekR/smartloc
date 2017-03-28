@@ -5,6 +5,7 @@
 
 <?php $gr = $_SESSION['grupa_id']; 
 $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
+$ROOT = preg_replace('/\\/php.*/', '', $ROOT) . '/php/';
 ?>
 
 <!DOCTYPE html>
@@ -42,6 +43,7 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
  
         <script src="../js/utils/arrayComparator.js"></script>
         <script src="../js/utils/database.js"></script>
+        <script src="../js/utils/debugLog.js"></script>
         <script src="../js/utils/getData.js"></script>
         <script src="../js/utils/ie.js"></script>
         <script src="../js/utils/variables.js"></script>
@@ -507,7 +509,7 @@ $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
             </div>
 
             <?php if ($gr < 3) { 
-            require $ROOT . 'utils\dictionary.php';
+            require $ROOT . 'utils/dictionary.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->

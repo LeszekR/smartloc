@@ -98,10 +98,10 @@ function drawRoute(order){
 
 //------------------------------------------------------------------------------
 function showRouteMarkers(addressesList, order){
-	for(var w in dane_wiad){
+	/*for(var w in dane_wiad){
 		var message = dane_wiad[w];
 		newMapMessage(message, w);
-	}
+	}*/
 	
 	for(var a in addressesList){
 		var address = addressesList[a];
