@@ -35,10 +35,10 @@
  * - zakończyc przez  BazaPostgres::sqlCommit() 
  */
 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-require $ROOT . 'database\database_engine.php';
-require $ROOT . 'utils\sanitation.php';
-require $ROOT . 'utils\send_data.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/database/database_engine.php';
+require $ROOT . '/php/utils/sanitation.php';
+require $ROOT . '/php/utils/send_data.php';
 
 //------------------------------------------------------------------------------
 // zwraca 2 możliwe wartości:
@@ -101,7 +101,7 @@ function sqlExists($nazwaZapyt, $tablica, $warunki, $kryteria) {
     if ($warunki != '')
         $warunki = ' WHERE ' . $warunki;
     $sql = 'SELECT EXISTS (SELECT * FROM ' . $tablica . $warunki . ');';
-    BazaPg::sqlZapytanie($nazwaZapyt, $sql, $Kryteria);
+    return BazaPg::sqlZapytanie($nazwaZapyt, $sql, $kryteria);
 }
 
 //------------------------------------------------------------------------------

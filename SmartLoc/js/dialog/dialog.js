@@ -8,9 +8,9 @@ function dialog(tekst, x, y, centruj) {
     if (centruj === undefined)
         centruj = false;
 
+    var di = dajElemPoId("okno_dialog");
 
     if (tekst != '') {
-        var di = dajElemPoId("okno_dialog");
 
         var szer = x / 100 * $(document).width();
         var wys = y / 100 * $(document).height();
@@ -30,6 +30,7 @@ function dialog(tekst, x, y, centruj) {
 
         if (centruj)
             $("#dialog_tresc").css({'text-align': 'center', 'vertical_align': 'center'});
+
 
         pokazDialog();
     }

@@ -7,7 +7,8 @@ function WarstwaInformacji(mapa, menedzerMarkerow){
 	this.pozycja = "";
 	this.dane = "";
 	this.wysokoscZnacznika = 0;
-	
+        
+        // dymek
 	this.element = nowyDymekInformacji();
 	
 	this.setMap(mapa);

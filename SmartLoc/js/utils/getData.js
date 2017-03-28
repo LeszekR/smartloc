@@ -7,10 +7,8 @@ function wczytaj(funkcja){
 	setTimeout(function(){
 		try {
 			funkcja();
-//			ukryjElement("szyba_wczytywanie");
 		}
 		catch(ex){
-//			ukryjElement("szyba_wczytywanie");    
 			throw ex;
 		} 
                 finally {

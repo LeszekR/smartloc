@@ -8,14 +8,13 @@ $picPath;
 //------------------------------------------------------------------------------
 if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
     
-    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-    require $ROOT . 'database\database_ready_functions.php';
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    require $ROOT . '/php/database/database_ready_functions.php';
 
     global $pixDir;
     global $picPath;
 
-    $adr = preg_replace('/\\\\php.*/', '', __DIR__) . '\\';
-    $pixDir = $adr . getGlobalVar('folder_zdjec');
+    $pixDir = $ROOT . '/' . getGlobalVar('folder_zdjec');
     $picPath = $pixDir;
     $picName = sanitizeText($_GET["zdjecie"]);
 

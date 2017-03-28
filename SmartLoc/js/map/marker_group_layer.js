@@ -1,35 +1,53 @@
 
 WarstwaGrupZnacznikow.prototype = new google.maps.OverlayView();
 	  
+//------------------------------------------------------------------------------
 function WarstwaGrupZnacznikow(mapa, menedzerMarkerow, opcjeGrup){
 	this.mapa = mapa;
+        
+        // => Co to?
 	this.opcjeGrup = opcjeGrup;
 	
+        // Czy to są znaczniki nie należące do żadnych grup?
+        // Jesli tak, to dlaczego przechowywane są w obiekcie, który nazywa się warstwa grup skoro nie należą do grup?
+        // Jeśli tak to chyba powinna nazywać się WarstwaZnaczników? A w niej znaczniki solo i grup.
 	this.znaczniki = [];
-	this.grupy = []; // Grupy
-	this.podgrupy = {}; // Znacznik -> symbol podgrupy
+        this.podgrupy = {}; // Znacznik -> symbol podgrupy
+
+        // Grupy 
+        // => Co to? - znaczniki zagregowane, gdy leżą zbyt blisko siebie na ekranie?
+        this.grupy = [];    
 	
 	this.sluchacze = [];
 	
+        // element = element DOM strony
 	this.element = $(document.createElement("div"));
 	this.element.css("position", "absolute");
 
 	this.poprzedniZoom = 0;
-	
 	this.gotowy = false;
+        
+        // Dziedziczy po API Google
 	this.setMap(mapa);
 	
-	(function(warstwaGrupZnacznikow){
-		var zmianaZaznaczenia = function(){
-			for(i in warstwaGrupZnacznikow.grupy){
-				var grupa = warstwaGrupZnacznikow.grupy[i];
-				grupa.odswiez();
-			}
-		};
-		
-		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
-		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
-	})(this);
+//	(function(warstwaGrupZnacznikow){
+//		var zmianaZaznaczenia = function(){
+//			for(i in warstwaGrupZnacznikow.grupy){
+//				var grupa = warstwaGrupZnacznikow.grupy[i];
+//				grupa.odswiez();
+//			}
+//		};
+//		
+//		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
+//		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
+//	})(this);
+        var warstwa = this;
+        var zmianaZaznaczenia = function(){
+            for(i in warstwa.grupy)
+                warstwa.grupy[i].odswiez();
+        };
+        menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
+        menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
 }
 
 //------------------------------------------------------------------------------
@@ -41,11 +59,15 @@ WarstwaGrupZnacznikow.prototype.onAdd = function() {
 	
 	this.gotowy = true;
 	
-	(function(warstwaGrupZnacznikow){
-		warstwaGrupZnacznikow.mapa.addListener("zoom_changed", function(){
-			warstwaGrupZnacznikow.odswiez();
-		});
-	})(this);
+//	(function(warstwaGrupZnacznikow){
+//		warstwaGrupZnacznikow.mapa.addListener("zoom_changed", function(){
+//			warstwaGrupZnacznikow.odswiez();
+//		});
+//	})(this);
+        var un = this;
+        this.mapa.addListener("zoom_changed", function(){
+                un.odswiez();
+        });
 };
 
 //------------------------------------------------------------------------------
@@ -311,7 +333,6 @@ WarstwaGrupZnacznikow.prototype.pobierzElement = function() {
 	return $(this.element);
 };
 
-
 //------------------------------------------------------------------------------
 WarstwaGrupZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
 	for(var i in this.grupy){
@@ -344,196 +365,3 @@ WarstwaGrupZnacznikow.prototype.sluchajZdarzeniaPriv = function(grupa, zdarzenie
 	})(grupa, funkcja);
 }
 
-
-//==============================================================================
-function GrupaZnacznikow(mapa, warstwaGrup){
-	this.mapa = mapa;
-	this.warstwaGrup = warstwaGrup;
-	this.znaczniki = []; 
-	this.podgrupy = {}; // Id znacznika -> podgrupa
-	this.pozycja = {};
-	
-	var element = $(document.createElement("img"));
-	warstwaGrup.pobierzElement().get(0).appendChild($(element).get(0));
-	
-	this.element = element;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){	
-	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
-		podgrupa = "1";
-	}
-	
-	if (this.podgrupy[znacznik.pobierzId()] != undefined){
-		debugLog("Marker " + znacznik.pobierzId() + " is already in this group!");
-		return;
-	}
-	
-	this.znaczniki[this.znaczniki.length] = znacznik
-	this.podgrupy[znacznik.pobierzId()] = podgrupa;
-	
-	znacznik.pobierzZnacznik().setMap(null);
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.usun = function(znacznik){
-	var indeks = this.znaczniki.indexOf(znacznik);
-	
-	if (indeks == -1){
-		return false;
-	}
-	
-	this.znaczniki.splice(indeks, 1);
-	delete this.podgrupy[znacznik.pobierzId()];
-	
-	if (znacznik.czyWidoczny()){
-		znacznik.pobierzZnacznik().setMap(this.mapa);
-	}
-	if (this.znaczniki.length == 0){
-		this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
-	}
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.usunWszystkie = function(){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		if (znacznik.czyWidoczny()){
-			znacznik.pobierzZnacznik().setMap(this.mapa);
-		}
-	}
-	
-	this.znaczniki = [];
-	this.podgrupy = {};
-	this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.iloscZnacznikow = function(){
-	return this.znaczniki.length;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.wszystkieZnaczniki = function(){
-	return this.znaczniki;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.ukryj = function(){
-	this.element.remove();
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.pobierzElement = function(){
-	return this.element;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.zawiera = function(znacznik){
-	return (this.podgrupy[znacznik.pobierzId()] != null);
-}
-
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.odswiez = function() {	
-	var lat = 0;
-	var lng = 0;
-	for(i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		var latlng = obiektLatLng(znacznik.pobierzPozycje());
-		lat += latlng.lat;
-		lng += latlng.lng;
-	}
-	lat /= this.znaczniki.length;
-	lng /= this.znaczniki.length;
-	
-	this.pozycja = {lat: lat, lng: lng};
-	
-	if (this.warstwaGrup.gotowy){
-		this.rysuj();
-	}
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.rysuj = function() {
-	var overlayProjection = this.warstwaGrup.getProjection();
-
-	var pozycjaZnacznika = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.pozycja));
-	
-	var element = this.element;
-	
-	var daneIkony = this.opcjeZnacznika();
-	
-	var szerokosc = daneIkony.szerokosc;
-	var wysokosc = daneIkony.wysokosc;
-	
-	element.attr("src", stworzIkoneZnacznika(daneIkony));
-	element.css("position", "absolute");
-	element.css("width", szerokosc + "px");
-	element.css("height", wysokosc + "px");
-	
-	element.css("left", (pozycjaZnacznika.x - szerokosc/2) + "px");
-	element.css("top", (pozycjaZnacznika.y - wysokosc) + "px");
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.pobierzPozycje = function() {
-	return this.pozycja;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.wysokoscZnacznika = function() {
-	return this.opcjeZnacznika().wysokosc;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.opcjeZnacznika = function() {
-	for(i in this.warstwaGrup.opcjeGrup){
-		var opcje = this.warstwaGrup.opcjeGrup[i];
-		
-		if (this.opcjePasuja(opcje)){
-			if (this.zawieraZaznaczonyZnacznik(this.znaczniki)){
-				return opcje.znacznik.zaznaczony;
-			}
-			return opcje.znacznik.domyslny;
-		}
-	}
-	return null;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
-	for(i in opcjeGrupy.podgrupy){
-		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-			return false;
-//		if (this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-//			return true;
-		}
-	}
-	return true;
-//	return false;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.istniejeZnacznikPodgrupy = function(znaczniki, podgrupa) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (this.podgrupy[znacznik.id] == podgrupa){
-			return true;
-		}
-	}
-	return false;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.zawieraZaznaczonyZnacznik = function(znaczniki) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (znacznik.czyZaznaczony()){
-			return true;
-		}
-	}
-	return false;
-}

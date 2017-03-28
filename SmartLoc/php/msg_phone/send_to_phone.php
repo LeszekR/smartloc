@@ -1,6 +1,6 @@
 <?php
 
-//require $ROOT . 'utils\dictionary.php';
+//require $ROOT . '/php/utils/dictionary.php';
 
 //------------------------------------------------------------------------------
 //function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {

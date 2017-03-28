@@ -8,7 +8,6 @@ var trasaNiePrzejKolor = "#FF0000";
 var trasaNiePrzejGrubosc = 5;
 var trasaNiePrzejPrzezrocz = 1.0;
 
-
 var klikSamTmpPodswietlKolor = "rgba(255, 0, 0, 0.5)";
 var klikSamAnimacjaCzas = 750;
 
@@ -21,66 +20,16 @@ var domyslnaWysokoscZnacznika = 34;
 
 var dolnyMarginesDymkow = 5;
 
-function zncz(kolor, oznaczenie, gwiazdka, szerokosc, wysokosc){
-	if (oznaczenie === undefined){
-		oznaczenie = "";
-	}
-	if (szerokosc === undefined){
-		szerokosc = domyslnaSzerokoscZnacznika;
-	}
-	if (wysokosc === undefined){
-		wysokosc = domyslnaWysokoscZnacznika;
-	}
+var maksOdlegloscKm = 300; // Dalej niż na tyle kilometrów kierowca nie pojedzie do nowego zlecenia
+var czasRozladunku = 120; // W minutach
+var maksPredkoscSrednia = 80; // km/h - może być blizej niż maksOdlegloscKm od danego miejsca, ale ma nie jechać jak wariat
 
-	return {
-		kolor: kolor, 
-		oznaczenie: oznaczenie,
-		gwiazdka: gwiazdka,
-		szerokosc: szerokosc,
-		wysokosc: wysokosc,
-	};
-}
+//------------------------------------------------------------------------------
+var domyslnaSzerokoscZnacznikaGrupy = 1.2 * domyslnaSzerokoscZnacznika;
+var domyslnaWysokoscZnacznikaGrupy = 1.2 * domyslnaWysokoscZnacznika;
+var promienGrupowaniaPx = 25;
 
-function znacznikGwiazdka(kolor, gwiazdka, szerokosc, wysokosc){
-	if (szerokosc === undefined){
-		szerokosc = domyslnaSzerokoscZnacznika;
-	}
-	if (wysokosc === undefined){
-		wysokosc = domyslnaWysokoscZnacznika;
-	}
-
-	return {
-		kolor: kolor, 
-		oznaczenie: "",
-		gwiazdka: gwiazdka,
-		szerokosc: szerokosc,
-		wysokosc: wysokosc,
-	};
-}
-
-function rozszerzZnacznik(kolor, oznaczenie, gwiazdka, szerokosc, wysokosc, znacznik){
-	var dane = {
-		kolor: kolor, 
-		oznaczenie: oznaczenie,
-		gwiazdka: gwiazdka,
-		szerokosc: szerokosc,
-		wysokosc: wysokosc,
-	};
-	
-	// Przepisanie brakujących danych
-	for (klucz in znacznik){
-		if (dane[klucz] == undefined){
-			dane[klucz] = znacznik[klucz];
-		}
-	}
-	
-	return dane;
-}
-
-function powiekszZnacznik(szerokosc, wysokosc, znacznik){
-	return rozszerzZnacznik(null, null, null, szerokosc, wysokosc, znacznik);
-}
-
+//------------------------------------------------------------------------------
 // Zamiast danych znacznika (znacznik(...)) może być ścieżka do obrazka, np {domyslny: {link: "../graphics/samochody/samochod.png"}, zaznaczony: {link: "../graphics/samochody/samochod_zaznaczony.png"}, wysokosc: 20, szerokosc: 20}
 var opcjeZnacznikow = {
 	samochody: {
@@ -127,10 +76,7 @@ var opcjeZnacznikow = {
 	}
 }
 
-var domyslnaSzerokoscZnacznikaGrupy = 1.2 * domyslnaSzerokoscZnacznika;
-var domyslnaWysokoscZnacznikaGrupy = 1.2 * domyslnaWysokoscZnacznika;
-var promienGrupowaniaPx = 25;
-
+//------------------------------------------------------------------------------
 // Sprawdzane od góry do dołu - jeśli grupa zawiera znaczniki wszystkich podgrup, to wybierany jest odpowiedni rodzaj znacznika
 // Struktura danych znacznika taka jak powyżej - dane są osobne dla typu "domyslny" i "zaznaczony". Ustawienia ikony też takie jak powyżej
 var znacznikiGrup = {
@@ -172,8 +118,3 @@ var znacznikiGrup = {
 	],
 };
 
-
-
-var maksOdlegloscKm = 300; // Dalej niż na tyle kilometrów kierowca nie pojedzie do nowego zlecenia
-var czasRozladunku = 120; // W minutach
-var maksPredkoscSrednia = 80; // km/h - może być blizej niż maksOdlegloscKm od danego miejsca, ale ma nie jechać jak wariat

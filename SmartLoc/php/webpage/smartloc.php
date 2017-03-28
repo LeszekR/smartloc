@@ -4,8 +4,7 @@
 -->
 
 <?php $gr = $_SESSION['grupa_id']; 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-$ROOT = preg_replace('/\\/php.*/', '', $ROOT) . '/php/';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 ?>
 
 <!DOCTYPE html>
@@ -46,6 +45,7 @@ $ROOT = preg_replace('/\\/php.*/', '', $ROOT) . '/php/';
         <script src="../js/utils/debugLog.js"></script>
         <script src="../js/utils/getData.js"></script>
         <script src="../js/utils/ie.js"></script>
+        <script src="../js/utils/setKeyAction.js"></script>
         <script src="../js/utils/variables.js"></script>
 
         <script src="../js/actions/actions.js"></script>
@@ -53,12 +53,15 @@ $ROOT = preg_replace('/\\/php.*/', '', $ROOT) . '/php/';
         <script src="../js/actions/sort.js"></script>
         <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
-        <script src="../js/map/variables.js"></script>
-        <script src="../js/map/map_utils.js"></script>
-        <script src="../js/map/marker.js"></script>
-        <script src="../js/map/marker_manager.js"></script>
-        <script src="../js/map/grouping.js"></script>
         <script src="../js/map/map_info.js"></script>
+        <script src="../js/map/map_utils.js"></script>
+
+        <script src="../js/map/marker.js"></script>
+        <script src="../js/map/marker_group.js"></script>
+        <script src="../js/map/marker_group_layer.js"></script>
+        <script src="../js/map/marker_manager.js"></script>
+        <script src="../js/map/marker_utils.js"></script>
+        <script src="../js/map/marker_variables.js"></script>
       
         <script src="../js/screen_trucks/truck_map.js"></script>
         <script src="../js/screen_trucks/truck_list.js"></script>
@@ -509,7 +512,7 @@ $ROOT = preg_replace('/\\/php.*/', '', $ROOT) . '/php/';
             </div>
 
             <?php if ($gr < 3) { 
-            require $ROOT . 'utils/dictionary.php';
+				require $ROOT . '/php/utils/dictionary.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->
@@ -554,7 +557,7 @@ $ROOT = preg_replace('/\\/php.*/', '', $ROOT) . '/php/';
                         <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
 
 
-                        <?php require $ROOT . 'log_in/log_in_html.php'; ?>
+                        <?php require $ROOT . '/php/log_in/log_in_html.php'; ?>
                 </div>
             </div>
             <?php } ?>

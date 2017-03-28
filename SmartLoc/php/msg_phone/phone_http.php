@@ -5,13 +5,13 @@ receiveMsgFromPhone();
 //------------------------------------------------------------------------------
 function receiveMsgFromPhone() {
 
-    $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-    require $ROOT . 'database\database_ready_functions.php';
-    require $ROOT . 'utils\dictionary.php';
-    require $ROOT . 'utils\send_http_response.php';
-    require $ROOT . 'utils\compression.php';
-    require $ROOT . 'msg_phone\send_to_phone.php';
-    require $ROOT . 'msg_phone\receive_from_phone.php';
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    require $ROOT . '/php/database/database_ready_functions.php';
+    require $ROOT . '/php/utils/dictionary.php';
+    require $ROOT . '/php/utils/compression.php';
+    require $ROOT . '/php/utils/send_http_response.php';
+    require $ROOT . '/php/msg_phone/receive_from_phone.php';
+    require $ROOT . '/php/msg_phone/send_to_phone.php';
 
     $newPassword = false;
 
@@ -21,8 +21,8 @@ function receiveMsgFromPhone() {
     }
 
     // get phone data from DB - exit if missing
-    require $ROOT . 'database\get_phone_data.php';
-//    require $ROOT . 'utils\sanitation.php';
+    require $ROOT . '/php/database/get_phone_data.php';
+//    require $ROOT . '/php/utils/sanitation.php';
 
     $phone = sanitizeText($_POST['t']);
     $phoneData = getPhoneData($phone);
@@ -42,7 +42,7 @@ function receiveMsgFromPhone() {
 
     // check the password - exit if incorrect
     else {
-        $password = sanitizeText($_POST['p']);
+        $password = sanitizePassword($_POST['p']);
         $hash = selPhonePassword($phone);
         if (!password_verify($password, $hash)) {
             sendHttpResponse(401, 'blad_hasla_http');
@@ -62,7 +62,7 @@ function receiveMsgFromPhone() {
         // get message 
         $messages = sanitizeText($_POST['w']);
 
-        require $ROOT . 'msg_phone\passw_phone_request.php';
+        require $ROOT . '/php/msg_phone/passw_phone_request.php';
         $newPosition = phonePasswRequest($phoneData, $messages);
     }
 
@@ -92,7 +92,7 @@ function receiveMsgFromPhone() {
                         . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
             }
             else {
-                require $ROOT . 'database\record_pics.php';
+                require $ROOT . '/php/database/record_pics.php';
 
                 $orderNo = selOrderNo($regNo);
                 if ($orderNo) {
@@ -116,7 +116,7 @@ function receiveMsgFromPhone() {
 
     // update estimated time to the next route stop duration 
     if ($newPosition) {
-        require $ROOT . 'map_functions\route_duration.php';
+        require $ROOT . '/php/map_functions/route_duration.php';
         newRouteDuration($phoneData['samochod_id']);
     }
 }

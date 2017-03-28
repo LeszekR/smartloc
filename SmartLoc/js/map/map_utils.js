@@ -53,37 +53,6 @@ function obiektLatLng(obiekt){
 }
 
 //------------------------------------------------------------------------------
-function indeksMarkera(markery, marker){
-	for(i in markery){
-		if (markery[i].marker == marker){
-			return i;
-		}
-	}
-	return null;
-}
-
-//------------------------------------------------------------------------------
-function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
-	return new MarkerClusterer(mapa, markery, {
-		imagePath: sciezkaIkon,
-		averageCenter: true,
-	});
-}
-
-//------------------------------------------------------------------------------
-function ustawKolorMarkera(marker, kolor){
-	var opcje = {
-		width: mark_ik_szer,
-		height: mark_ik_wys,
-		primaryColor: kolor, cornercolor:kolor
-	};
-	
-	var ikona = MapIconMaker.createMarkerIcon(opcje);
-		
-	marker.setImage(getIcon(kolor).image);
-}
-
-//------------------------------------------------------------------------------
 function moznaPrzewinac(elem){
 	return $(elem).get(0).scrollHeight > $(elem).height();
 }
@@ -122,30 +91,6 @@ function przewinDoElementu(element, rodzic){
 }
 	
 //==============================================================================
-
-//------------------------------------------------------------------------------
-function stworzIkoneZnacznika(dane){
-	if (dane.link === undefined){
-		var oznaczenie = dane.oznaczenie;
-		if (oznaczenie == null){
-			oznaczenie = "";
-		}
-		var kolor = dane.kolor.replace("#", "");
-		var gwiazdka = dane.gwiazdka;
-		
-		if (gwiazdka != null){
-			gwiazdka = gwiazdka.replace("#", "");
-		
-			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + oznaczenie + "|" + kolor + "|000000|" + gwiazdka
-		}
-		else {
-			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
-		}
-	}
-	
-	return dane.link;
-}
-
 //------------------------------------------------------------------------------
 function metryNaPixel(lat, zoom){
 	return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom)

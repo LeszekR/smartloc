@@ -15,10 +15,11 @@
 //------------------------------------------------------------------------------
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
-//    require $ROOT . '0011_zapisz_pozycje.php';
-//    require $ROOT . 'utils\compression.php';
-//    require $ROOT . 'msg_phone\send_to_phone.php';
-    require $ROOT . 'msg_office\get_pendig_msgs.php';
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//    require $ROOT . '/php/0011_zapisz_pozycje.php';
+//    require $ROOT . '/php/utils/compression.php';
+//    require $ROOT . '/php/msg_phone/send_to_phone.php';
+    require $ROOT . '/php/msg_office/get_pendig_msgs.php';
 
 
     // prepare confirmation of reception of the message(s)
@@ -83,7 +84,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                 if ($n > 4) {
                     if ($o_pos === null)
                         $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                    insTextMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
+                    insIdPhoneMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
 //                    }
                 }
                 break;
@@ -102,7 +103,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                     $n_poz = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
                     if ($o_pos === null)
                         $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                    insTextMsg($samochod_id, $phone, $msgId, $kierowca, $n_poz, $o_poz, $m[4], $pic);
+                    insIdPhoneMsg($samochod_id, $phone, $msgId, $kierowca, $n_poz, $o_poz, $m[4], $pic);
                 }
                 break;
 
@@ -227,6 +228,10 @@ function clearReceivedSms($receivedMsgsIds) {
 
 //------------------------------------------------------------------------------
 function recordPosition($samochod_id, $c, $x, $y) {
+
+    // Baza danych sprawdza sama czy taka pozycja jest już zapisana.
+    // Jeżeli jest nie zapisze jej.
+    
     if ($x == '') {
         $x = null;
     }

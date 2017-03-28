@@ -89,11 +89,11 @@
                 // set "cron_sms = false"
 
 //==============================================================================
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-require $ROOT . 'database\database_ready_functions.php';
-require $ROOT . 'msg_office\get_pendig_msgs.php';
-require $ROOT . 'utils\compression.php';
-require $ROOT . 'msg_phone\send_to_phone.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/database/database_ready_functions.php';
+require $ROOT . '/php/msg_office/get_pendig_msgs.php';
+require $ROOT . '/php/utils/compression.php';
+require $ROOT . '/php/msg_phone/send_to_phone.php';
 
 
 // ==> UZUPEŁNIĆ: obsłużyć cron na przypadek wielu firm korzystających z wielu baz SmartLoc

@@ -245,7 +245,7 @@ function wynikZapytBazy(tekst) {
 function zapiszUzytk() {
     var form = $('#form_nowy_uzytk');
 
-    $.post('../php/database\record_user.php',
+    $.post('../php/database/record_user.php',
             {
                 log_login: $(form).find('#log_login').val(),
                 log_haslo: $(form).find('#log_haslo').val(),
@@ -262,7 +262,7 @@ function zapiszUzytk() {
 
 //------------------------------------------------------------------------------
 function markMessageAsRead(message) {
-    $.post('../php/msg_office\office_read_confirm.php',
+    $.post('../php/msg_office/office_read_confirm.php',
             {
                 id: message.id_wiad
             },

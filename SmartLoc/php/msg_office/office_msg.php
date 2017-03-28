@@ -1,9 +1,9 @@
 <?php
 
-$ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-require $ROOT . 'database\database_ready_functions.php';
-require $ROOT . 'msg_office\get_pendig_msgs.php';
-require $ROOT . 'utils\compression.php';
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/database/database_ready_functions.php';
+require $ROOT . '/php/msg_office/get_pendig_msgs.php';
+require $ROOT . '/php/utils/compression.php';
 
 //------------------------------------------------------------------------------
 if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
@@ -27,7 +27,7 @@ function receiveMsgFromOffice($trucks, $msg) {
     // get files received with the message
     $pix = [];
     if (isset($_FILES) && !empty($_FILES)) {
-        require $ROOT . 'database\record_pics.php';
+        require $ROOT . '/php/database/record_pics.php';
         $pix = recordPixHttp($truckArr[0]);
     }
 
@@ -60,7 +60,7 @@ function receiveMsgFromOffice($trucks, $msg) {
 
             $n_poz = insIdCzasWiadBiura($samochod_id, $sendTime);
 
-            $wiadomosc_id = insIdNewMsg($samochod_id, $telefon, 0, $author, $n_poz, $msg, $pic);
+            $wiadomosc_id = insIdOfficeMsg($samochod_id, $telefon, 0, $author, $n_poz, $msg, $pic);
 
             $messages[$i][1] = (int) $wiadomosc_id;
 
@@ -73,8 +73,8 @@ function receiveMsgFromOffice($trucks, $msg) {
 
     // send all msgs to all drivers
     if ($i > 0) {
-        $ROOT = preg_replace('/\\\\php.*/', '', __DIR__) . '\\php\\';
-        require $ROOT . 'msg_phone\send_to_phone.php';
+        $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+        require $ROOT . '/php/msg_phone/send_to_phone.php';
 
         foreach ($messages as $m) {
             sendMsgToTruck($m[0], $m[1], $sendTime, $author, $msg, $pic);

@@ -120,7 +120,7 @@ function wyslijWiadomosc() {
 }
 
 //------------------------------------------------------------------------------
-function showMessageText() {
+function showMessageText(e) {
     var dane = dane_wiad[dajWrszDaneWiad(e)];
 
     var tx;

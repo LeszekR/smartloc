@@ -1,3 +1,81 @@
+//------------------------------------------------------------------------------
+var password;
+var lastMsgId;
+
+function testZadanieHaslaTel() {
+    var nr = Math.floor(Math.random() * 1000);
+    var data = new Date();
+    var tx = data.getTime() + '*18.613699*54.371708*firebaseId:' + nr;
+    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=607572007&w=' + tx);
+    ukryjAkcjeSamochodu();
+}
+
+function setPassword(msg) {
+    tx = msg.split('*');
+    password = tx[0].substr(1);
+    lastMsgId = tx[1];
+    wynikZapytBazy('ostatnia wiadomość: ' + lastMsgId + '   ==> hasło: ' + password);
+}
+
+//------------------------------------------------------------------------------
+function testWiadomMobil(tx) {
+
+    // tekst wiadomości
+    var tx = $("#wiad_tekst").val();
+    var nrWiad = (parseInt(lastMsgId) + 1);
+    var data = new Date();
+    var czas = data.getTime().toString().substr(0, 10);
+    tx = tx.substr(0,1)  + nrWiad + '*' + czas + '*18.61*54.37*' + tx.substr(2);
+    
+    // zgromadzenie plików wybranych do wysłania z wiadomością
+    var pliki = $('#wybor_plikow');
+    var pliki = $('#wybor_plikow')[0].files;
+
+
+    var daneWyslij;
+
+
+    // jeżeli nie ma nic do wysłania
+    if ((tx === undefined || tx === '') && pliki.length === 0) {
+        dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
+        return;
+    }
+    // jeżeli nie ma hasła
+    else if (password === null || password === '') {
+        dialog('Brak hasła');
+        return;
+    }
+    
+    // zapisanie danych w obiekcie FormData dla ajax
+    else {
+        daneWyslij = new FormData();
+        daneWyslij.append('w', tx);
+        if (pliki.length > 0) {
+            for (var i = 0; i < pliki.length; i++)
+                daneWyslij.append('plik' + i, pliki[i]);
+        }
+    }
+
+    // nr telefonu i hasło
+    daneWyslij.append('t','607572007');
+    daneWyslij.append('p',password);
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: "../php/msg_phone/phone_http.php",
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+            
+    ukryjAkcjeSamochodu();
+}
+
+//------------------------------------------------------------------------------
 function atrStat() {
     var idTab = [];
     var a;
@@ -23,79 +101,6 @@ function atrStat() {
 //------------------------------------------------------------------------------
 function testPostgres() {
     ajaxGet(dialog, '/php/0000_aaa_test_postgres.php', false);
-}
-
-//------------------------------------------------------------------------------
-function testWiadomMobil(tx) {
-//    var jq = $.noConflict();
-//    var tx = $("#wiad_tekst").val();
-//
-//    tx = tx.replace(" ", "");
-//    tx = tx.replace(/(\n)+/g, ",");
-//    tx = tx.split(",");
-//    var wiadomosc = {};
-//    var el;
-//    for (var i = 0; i < tx.length; i++) {
-//        el = tx[i].split(":");
-//        wiadomosc[el[0]] = el[1];
-//    }
-//
-//
-//    $.post("../php/0013_zapisz_wiad_telef.php",
-//        {
-//            w:tx
-////            t:Number(wiadomosc["t"]),
-////            c:Number(wiadomosc["c"]),
-////            x:Number(wiadomosc["x"]),
-////            y:Number(wiadomosc["y"]),
-////            w:wiadomosc["w"],
-////            i:Number(wiadomosc["i"]),
-////            z:wiadomosc["z"],
-////            p:wiadomosc["p"],
-////            n:Number(wiadomosc["n"]),
-////            s:wiadomosc["s"],
-////            k:wiadomosc["k"]
-//        },
-//        wynikZapytBazy);
-
-    // tekst wiadomości
-    var tx = $("#wiad_tekst").val();
-
-    // zgromadzenie plików wybranych do wysłania z wiadomością
-    var pliki = $('#wybor_plikow');
-    var pliki = $('#wybor_plikow')[0].files;
-
-
-    var daneWyslij;
-
-
-    // jeżeli nie ma nic do wysłania
-    if ((tx === undefined || tx === '') && pliki.length === 0) {
-        dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
-        return;
-    }
-
-    // zapisanie danych w obiekcie FormData dla ajax
-    else {
-        daneWyslij = new FormData();
-        daneWyslij.append('w', tx);
-        if (pliki.length > 0) {
-            for (var i = 0; i < pliki.length; i++)
-                daneWyslij.append('plik' + i, pliki[i]);
-        }
-    }
-
-    // wysłanie do serwera
-    $.ajax(
-            {
-                type: 'POST',
-                url: "../php/msg_phone/phone_http.php",
-                data: daneWyslij,
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: wynikZapytBazy
-            });
 }
 
 //------------------------------------------------------------------------------
@@ -129,7 +134,7 @@ function testPotwPrzeczyt() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../php/msg_office\office_read_confirm.php",
+                url: "../php/msg_office/office_read_confirm.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
@@ -174,11 +179,3 @@ function testUsunOstPozycje() {
             });
 }    
 
-//------------------------------------------------------------------------------
-function testZadanieHaslaTel() {
-//    var tx = dajElemPoId('#wiad_tekst').innerHTML;
-    var nr = Math.floor(Math.random() * 1000);
-    var data = new Date();
-    var tx = data.getTime() + '*' + '18.613699*54.371708*firebaseId:' + nr;
-    ajaxPost(wynikZapytBazy, '../php/msg_phone/phone_http.php', false, 't=607572007&w=' + tx);
-}
