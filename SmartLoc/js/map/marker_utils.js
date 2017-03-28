@@ -86,6 +86,7 @@ function powiekszZnacznik(szerokosc, wysokosc, znacznik){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNA FUNKCJA
 function indeksMarkera(markery, marker){
 	for(i in markery){
 		if (markery[i].marker == marker){
@@ -96,6 +97,7 @@ function indeksMarkera(markery, marker){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNA FUNKCJA
 function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
 	return new MarkerClusterer(mapa, markery, {
 		imagePath: sciezkaIkon,
@@ -104,6 +106,7 @@ function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNA FUNKCJA
 function ustawKolorMarkera(marker, kolor){
 	var opcje = {
 		width: mark_ik_szer,

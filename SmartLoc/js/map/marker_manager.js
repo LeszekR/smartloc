@@ -103,6 +103,7 @@ MenedzerZnacznikow.prototype.dodajDoGrupy = function(marker, grupa, podgrupa){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
 MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
 	var znacznik = this.pobierzZnacznik(znacznik);
 	var grupa = this.grupyZnacznikow[znacznik.pobierzId()];
@@ -160,6 +161,7 @@ MenedzerZnacznikow.prototype.usun = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
 MenedzerZnacznikow.prototype.usunWszystkie = function(znacznik){
 	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
@@ -308,6 +310,7 @@ MenedzerZnacznikow.prototype.zaznaczWybrane = function(wybrane){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
 MenedzerZnacznikow.prototype.odznaczWszystko = function(wybrane){
 	for(var i in this.znaczniki){
 		var znacznik = this.znaczniki[i];
@@ -421,6 +424,7 @@ MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
 }
 
 //------------------------------------------------------------------------------
+// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
 MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
 	var znacznik = this.pobierzZnacznik(znacznik);
 	
