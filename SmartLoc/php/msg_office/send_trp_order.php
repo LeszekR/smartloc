@@ -22,7 +22,7 @@ if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {
     $version = 'Zlecenie: ' . $ordNo . ' (v. ' . $version . ')';
     
     BazaPg::Begin();
-    $n_poz = insIdCzasWiadBiura($samochod_id, time());
+    $n_poz = insOfficeMsgTime($samochod_id, time());
     $wiadomosc_id = insIdOfficeMsg($samochod_id, $phone, 0, $author, $n_poz, $version, null);
     BazaPg::Commit();
     

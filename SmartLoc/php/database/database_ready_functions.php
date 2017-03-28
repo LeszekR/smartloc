@@ -300,7 +300,7 @@ function insIdPosition($samochod_id, $c, $x, $y) {
             'insIdPosition', "SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)", array($samochod_id, $x, $y, $c));
 }
 //------------------------------------------------------------------------------
-function insMsgOfficeReadTime($samochod_id, $sendTime) {
+function insOfficeMsgTime($samochod_id, $sendTime) {
     return insIdPosition($samochod_id, $sendTime, null, null);
 }
 //------------------------------------------------------------------------------

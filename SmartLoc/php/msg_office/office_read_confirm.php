@@ -23,7 +23,7 @@ function recivOfficeReadCofirm($msgId) {
     $msgData = selMsgDataId($msgId);
     $samochod_id = $msgData['samochod_id'];
 
-    $c_poz = insMsgOfficeReadTime($samochod_id, $time);
+    $c_poz = insOfficeMsgTime($samochod_id, $time);
 
     updMsgPositionC($c_poz, $msgId);
 
