@@ -8,7 +8,7 @@ function pokazSamochody() {
 
     samoch_html.forEach(pokazElement);
     pokazElement("samoch_mapa");
-    pokazMapeSamochodow();
+    showTruckMap();
 
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);

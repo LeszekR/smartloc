@@ -30,7 +30,7 @@ function setActiveView(viewName) {
     switch (viewName) {
         case "mainList":
             timer = setInterval(refreshMainList, refreshInterval);
-            refreshMap(mapaSamochodow);
+            refreshMap(truckMap);
             break;
 
         case "route":

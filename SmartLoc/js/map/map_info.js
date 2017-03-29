@@ -1,81 +1,81 @@
 
-WarstwaInformacji.prototype = new google.maps.OverlayView();
+MarkerInformationLayer.prototype = new google.maps.OverlayView();
 	  
-function WarstwaInformacji(mapa, menedzerMarkerow){
-	this.mapa = mapa;
+function MarkerInformationLayer(map, markerManager){
+	this.map = map;
 	
-	this.pozycja = "";
-	this.dane = "";
-	this.wysokoscZnacznika = 0;
+	this.location = ""; // Gdzie shować dymek
+	this.contents = ""; // Dane do showania
+	this.markerHeight = 0;
         
-        // dymek
-	this.element = nowyDymekInformacji();
+	// dymek
+	this.node = newMarkerInformationWindow();
 	
-	this.setMap(mapa);
+	this.setMap(map);
 }
 
 //------------------------------------------------------------------------------
-WarstwaInformacji.prototype.onAdd = function() {
+MarkerInformationLayer.prototype.onAdd = function() {
 	var panes = this.getPanes();
-	panes.floatPane.appendChild($(this.element).get(0));
+	panes.floatPane.appendChild($(this.node).get(0));
 	
-	this.poprzedniZoom = this.mapa.getZoom();
+	this.previousZoom = this.map.getZoom();
 		
-	(function(warstwaInformacji){
-		warstwaInformacji.mapa.addListener("zoom_changed", function(){
-			warstwaInformacji.ukryj();
+	(function(markerInformationLayer){
+		markerInformationLayer.map.addListener("zoom_changed", function(){
+			markerInformationLayer.hide();
 		});
 	})(this);
 };
 
 //------------------------------------------------------------------------------
-WarstwaInformacji.prototype.draw = function() {
-	if (this.pozycja != null){
-		this.odswiez(this.pozycja, this.dane, this.wysokoscZnacznika);
+MarkerInformationLayer.prototype.draw = function() {
+	if (this.location != null){
+		this.refresh(this.location, this.contents, this.markerHeight);
 	}
 };
 
 //------------------------------------------------------------------------------
-WarstwaInformacji.prototype.onRemove = function() {
-	this.element.remove();
-	this.element = null;
+MarkerInformationLayer.prototype.onRemove = function() {
+	this.node.remove();
+	this.node = null;
 };
 
 //------------------------------------------------------------------------------
-WarstwaInformacji.prototype.pokaz = function(element, dane) {
-	this.odswiez(element.pobierzPozycje(), dane, element.wysokoscZnacznika());
+MarkerInformationLayer.prototype.show = function(node, contents) {
+	this.refresh(node.getLocation(), contents, node.markerHeight());
 };
 
 //------------------------------------------------------------------------------
-WarstwaInformacji.prototype.odswiez = function(pozycja, dane, wysokoscZnacznika) {
-	this.pozycja = pozycja;
-	this.dane = dane;
-	this.wysokoscZnacznika = wysokoscZnacznika;
+MarkerInformationLayer.prototype.refresh = function(location, contents, markerHeight) {
+	this.location = location;
+	this.contents = contents;
+	this.markerHeight = markerHeight;
 	
-	if (this.element.parent() == null){
+	if (this.node.parent() == null){
 		return;
 	}
 	
 	var overlayProjection = this.getProjection();
-	var pozycjaMapa = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.pozycja));
+	var mapHtmlPosition = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.location));
 		
-	this.element.html(dane);
+	this.node.html(contents);
 	
-	var szerokosc = this.element.outerWidth();
-	var wysokosc = this.element.outerHeight();
+	var width = this.node.outerWidth();
+	var height = this.node.outerHeight();
 	
-	//this.element.css("width", szerokosc + "px");
-	//this.element.css("height", wysokosc + "px");
+	//this.node.css("width", width + "px");
+	//this.node.css("height", height + "px");
 	
-	this.element.css("left", (pozycjaMapa.x - szerokosc/2) + "px");
-	this.element.css("top", (pozycjaMapa.y - wysokosc - wysokoscZnacznika - dolnyMarginesDymkow) + "px");
+	this.node.css("left", (mapHtmlPosition.x - width/2) + "px");
+	this.node.css("top", (mapHtmlPosition.y - height - markerHeight - bottomMarkerInfoBorder) + "px");
 	
 	
-	this.element.removeClass("ukryj");
+	this.node.removeClass("ukryj");
 };
 
 //------------------------------------------------------------------------------
-WarstwaInformacji.prototype.ukryj = function(dane) {
-	this.element.addClass("ukryj");
-	this.pozycja = null;
+MarkerInformationLayer.prototype.hide = function() {
+	this.node.addClass("ukryj");
+	this.location = null;
 };

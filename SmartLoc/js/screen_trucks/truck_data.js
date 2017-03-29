@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-function tworzOknoDaneSamochodow(samochody){
-	if (ostatnieDaneNowychZlecen == null || activeView != "orders"){
+function createTruckInformationWindow(samochody){
+	if (lastNewOrderData == null || activeView != "orders"){
 		return createCarDataWindow(samochody);
 	}
 	return createCarDataWindowForOrder(samochody);
@@ -37,8 +37,8 @@ function createCarDataWindowForOrder(samochody){
 		}
 				
 		var dane;
-		for(j in ostatnieDaneNowychZlecen.samochody){
-			var daneSam = ostatnieDaneNowychZlecen.samochody[j];
+		for(j in lastNewOrderData.samochody){
+			var daneSam = lastNewOrderData.samochody[j];
 			if (samochod.sam_nr_rej != undefined && daneSam.dane.sam_nr_rej == samochod.sam_nr_rej){
 				dane = daneSam;
 				break;
@@ -54,7 +54,7 @@ function createCarDataWindowForOrder(samochody){
 		wynik += "<p>Czas przejazdu " + dajCzasTxt(dane.czas * 60, "s") + "</p>";
 		wynik += "<p>Odległość: " + dane.odleglosc + "km</p>";
 		
-		wynik += "<p>Zapas czasu " + dajCzasTxt((ostatnieDaneNowychZlecen.czas - dane.czasPrzybycia) * 60, "s") + "</p>";
+		wynik += "<p>Zapas czasu " + dajCzasTxt((lastNewOrderData.czas - dane.czasPrzybycia) * 60, "s") + "</p>";
 		
 		wynik += "</div>";
 	}

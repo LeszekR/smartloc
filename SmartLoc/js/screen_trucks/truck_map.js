@@ -1,96 +1,96 @@
 
-var mapaSamochodow;
-var menedzerZnacznikowAut;
+var truckMap;
+var truckMapMarkerManager;
 
-var oknoDaneSamochodu;
+var truckDataWindow;
 
-function pokazMapeSamochodow() {
-	var pierwszePokazanie = false;
+function showTruckMap() {
+	var isInitialization = false;
 	pokazElement("samoch_mapa");
 	
-	if (mapaSamochodow == undefined){
-		pierwszePokazanie = true;
+	if (truckMap == undefined){
+		isInitialization = true;
 		
-		mapaSamochodow = utworzMape($("#samoch_mapa"));
-		menedzerZnacznikowAut = new MenedzerZnacznikow(mapaSamochodow, {
-			zaawansowaneZaznaczanie: true
+		truckMap = createMap($("#samoch_mapa"));
+		truckMapMarkerManager = new MarkerManager(truckMap, {
+			advancedSelectionEnabled: true
 		});
 		
-		menedzerZnacznikowAut.sluchajZdarzenia("selected", ustawZaznaczenieSamochod);
-		menedzerZnacznikowAut.sluchajZdarzenia("deselected", usunZaznaczenieSamochod);
+		truckMapMarkerManager.addEventListener("selected", selectTruck);
+		truckMapMarkerManager.addEventListener("deselected", unselectTruck);
 		
-		menedzerZnacznikowAut.sluchajZdarzenia("rightclick", akcjeSamochodu, "marker");
-		menedzerZnacznikowAut.sluchajZdarzenia("mouseenter", pokazDymekSamochodu, "marker");
-		menedzerZnacznikowAut.sluchajZdarzenia("click", pokazDymekSamochodu, "marker");
-		menedzerZnacznikowAut.sluchajZdarzenia("mouseout", ukryjDymekSamochodow, "marker");
+		truckMapMarkerManager.addEventListener("rightclick", truckActions, "marker");
+		truckMapMarkerManager.addEventListener("mouseenter", showTruckInformation, "marker");
+		truckMapMarkerManager.addEventListener("click", showTruckInformation, "marker");
+		truckMapMarkerManager.addEventListener("mouseout", hideDymekSamochodow, "marker");
 		
-		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseenter", pokazDymekGrupySamochodow);
-		menedzerZnacznikowAut.sluchajZdarzeniaGrup("click", pokazDymekGrupySamochodow);
-		menedzerZnacznikowAut.sluchajZdarzeniaGrup("mouseout", ukryjDymekSamochodow);
+		truckMapMarkerManager.addEventListenerGrup("mouseenter", showTruckGroupInformation);
+		truckMapMarkerManager.addEventListenerGrup("click", showTruckGroupInformation);
+		truckMapMarkerManager.addEventListenerGrup("mouseout", hideDymekSamochodow);
 		
 		
-		menedzerZnacznikowAut.utworzGrupe("samochody", znacznikiGrup.samochody);
+		truckMapMarkerManager.utworzGrupe("trucks", groupsIconsData.trucks);
 		
 		for (var i in dane_sam){
-			var samochod = dane_sam[i];
-			addCarOntoMap(samochod);
+			var truck = dane_sam[i];
+			addCarOntoMap(truck);
 		}
 	}
 	
 	
-	if (pierwszePokazanie){
-		menedzerZnacznikowAut.wycentrujWszystko();
+	if (isInitialization){
+		truckMapMarkerManager.centerAllMarkers();
 	}
 }
 
 //------------------------------------------------------------------------------
-function addCarOntoMap(samochod){
-	var pozycja = samochodLatLng(samochod);
-	if (pozycja == null){
+function addCarOntoMap(truck){
+	var location = getTruckLatLngObject(truck);
+	if (location == null){
 		return;
 	}
 	
-	var id = samochod.sam_nr_rej;
+	var id = truck.sam_nr_rej;
 	
-	var opcjeZnacznika = opcjeZnacznikow.samochody.samochod;
+	var iconData = markerIconsData.trucks.truck;
 	
-	if (samochod.nowa_wiadom == "1"){
-		opcjeZnacznika = opcjeZnacznika.nowaWiadomosc;
+	if (truck.nowa_wiadom == "1"){
+		iconData = iconData.newMessage;
 	}
 	else {
-		opcjeZnacznika = opcjeZnacznika.domyslny;
+		iconData = iconData._default;
 	}
 	
-	var ikonaGlowna = opcjeZnacznika.domyslny;
-	var ikonaZaznaczenie = opcjeZnacznika.zaznaczony;
+	var mainIcon = iconData._default;
+	var selectedIcon = iconData.isSelected;
 	
-	var znacznik = new Znacznik(id, pozycja, mapaSamochodow, ikonaGlowna, ikonaZaznaczenie, samochod.wiersz);
+	var marker = new Marker(id, location, truckMap, mainIcon, selectedIcon, truck.wiersz);
 	
-	samochod.znacznik = znacznik;
+	truck.marker = marker;
 	
-	znacznik.ustawDane({
-		samochod: samochod,
+	marker.setData({
+		truck: truck,
 	});
 	
-	menedzerZnacznikowAut.dodaj(znacznik);
-	menedzerZnacznikowAut.dodajDoGrupy(znacznik, "samochody", "samochod");
+	truckMapMarkerManager.addMarker(marker);
+	truckMapMarkerManager.addMarkerDoGrupy(marker, "trucks", "truck");
 }
 
 //------------------------------------------------------------------------------
-function refreshCarOnMap(samochod){
-	deleteCarFromMap(samochod);
-	addCarOntoMap(samochod);
+function refreshCarOnMap(truck){
+	deleteCarFromMap(truck);
+	addCarOntoMap(truck);
 }
 
 //------------------------------------------------------------------------------
-function deleteCarFromMap(samochod){
-	menedzerZnacznikowAut.usun(samochod.sam_nr_rej);
+function deleteCarFromMap(truck){
+	truckMapMarkerManager.deleteMarker(truck.sam_nr_rej);
 }
 
 //------------------------------------------------------------------------------
-function zmienWidocznoscZnacznikaSamochodu(znacznik, widoczny){
-	if (znacznik.czyWidoczny() != widoczny){
-		znacznik.ustawWidocznosc(widoczny);
+function zmienWidocznoscZnacznikaSamochodu(marker, visible){
+	if (marker.isVisible() != visible){
+		marker.setVisibility(visible);
 	}
 }
 
@@ -101,66 +101,66 @@ function odswiezMapeSamPoFiltrowaniu(background){
 	}
 		
 	if (!background){
-		menedzerZnacznikowAut.odznaczWszystko();
-		menedzerZnacznikowAut.wycentrujWszystko();
-		menedzerZnacznikowAut.odswiezGrupy();
+		truckMapMarkerManager.deselectAll();
+		truckMapMarkerManager.centerAllMarkers();
+		truckMapMarkerManager.odswiezGrupy();
 	}
 }
 
 //------------------------------------------------------------------------------
-function ustawZaznaczenieSamochod(znacznik){
-	$(znacznik.pobierzElement()).addClass("wybrany");
-	przewinDoElementu(znacznik.pobierzElement(), $("#samoch_lista"));
+function selectTruck(marker){
+	$(marker.getDomNode()).addClass("wybrany");
+	przewinDoElementu(marker.getDomNode(), $("#samoch_lista"));
 }
 
 //------------------------------------------------------------------------------
-function usunZaznaczenieSamochod(znacznik){
-	$(znacznik.pobierzElement()).removeClass("wybrany");
+function unselectTruck(marker){
+	$(marker.getDomNode()).removeClass("wybrany");
 }
 
 //------------------------------------------------------------------------------
-function akcjeSamochodu(znacznik){
-	tworzAkcjeSamochodu($(znacznik.pobierzElement()).get(0));
+function truckActions(marker){
+	tworzAkcjeSamochodu($(marker.getDomNode()).get(0));
     pokazElement("szyba_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------
-function pokazDymekSamochodu(znacznik){
-	var dane = przygotujDaneSamochodow([znacznik]);
+function showTruckInformation(marker){
+	var data = prepareTruckInformation([marker]);
 
-	menedzerZnacznikowAut.pokazInformacje(znacznik, dane, czas_opozn_dymkow_mapy_sam);
+	truckMapMarkerManager.showMarkerInformation(marker, data, czas_opozn_dymkow_mapy_sam);
 }
 
 //------------------------------------------------------------------------------
-function pokazDymekGrupySamochodow(grupa){
-	var dane = przygotujDaneSamochodow(grupa.wszystkieZnaczniki());
+function showTruckGroupInformation(group){
+	var data = prepareTruckInformation(group.getAllMarkers());
 
-	menedzerZnacznikowAut.pokazInformacje(grupa, dane, czas_opozn_dymkow_mapy_sam);
+	truckMapMarkerManager.showMarkerInformation(group, data, czas_opozn_dymkow_mapy_sam);
 }
 
 //------------------------------------------------------------------------------
-function przygotujDaneSamochodow(znaczniki){
-	var dane = [];
+function prepareTruckInformation(markers){
+	var data = [];
 	
-	for(i in znaczniki){
-		dane[i] = znaczniki[i].pobierzDane().samochod;
+	for(i in markers){
+		data[i] = markers[i].getData().truck;
 	}
 	
-	return tworzOknoDaneSamochodow(dane);
+	return createTruckInformationWindow(data);
 }
 
 //------------------------------------------------------------------------------
-function ukryjDymekSamochodow(){
-	menedzerZnacznikowAut.ukryjInformacje();
+function hideDymekSamochodow(){
+	truckMapMarkerManager.hideMarkerInformation();
 }
 
 //------------------------------------------------------------------------------
-function samochodLatLng(samochod){	
-	var lat = samochod.ost_poz_y;
-	var lng = samochod.ost_poz_x;
+function getTruckLatLngObject(truck){	
+	var lat = truck.ost_poz_y;
+	var lng = truck.ost_poz_x;
 	
 	if (lat === undefined || lng === undefined){
-		return obiektLatLng(samochod);
+		return getLatLngObject(truck);
 	}
 	
 	if (lat === "" || lng === ""){

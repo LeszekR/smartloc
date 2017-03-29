@@ -1,12 +1,12 @@
 // rysowanie mapy
-//var trasaPrzejKolor = "#00FF00";
-var trasaPrzejKolor = "rgb(0,128,0)";
-var trasaPrzejGrubosc = 5;
-var trasaPrzejPrzezrocz = 1.0;
+//var routePrzejKolor = "#00FF00";
+var routePrzejKolor = "rgb(0,128,0)";
+var routePrzejGrubosc = 5;
+var routePrzejPrzezrocz = 1.0;
 
-var trasaNiePrzejKolor = "#FF0000";
-var trasaNiePrzejGrubosc = 5;
-var trasaNiePrzejPrzezrocz = 1.0;
+var routeNiePrzejKolor = "#FF0000";
+var routeNiePrzejGrubosc = 5;
+var routeNiePrzejPrzezrocz = 1.0;
 
 var klikSamTmpPodswietlKolor = "rgba(255, 0, 0, 0.5)";
 var klikSamAnimacjaCzas = 750;
@@ -15,105 +15,105 @@ var czas_opozn_dymkow_mapy_sam = 300;
 var czas_opozn_dymkow_mapy_wiad = 500;
 var czas_opozn_dymkow_mapy_adres = 500;
 
-var domyslnaSzerokoscZnacznika = 20;
-var domyslnaWysokoscZnacznika = 34;
+var defaultMarkerWidth = 20;
+var defaultMarkerHeight = 34;
 
-var dolnyMarginesDymkow = 5;
+var bottomMarkerInfoBorder = 5;
 
 var maksOdlegloscKm = 300; // Dalej niż na tyle kilometrów kierowca nie pojedzie do nowego zlecenia
 var czasRozladunku = 120; // W minutach
-var maksPredkoscSrednia = 80; // km/h - może być blizej niż maksOdlegloscKm od danego miejsca, ale ma nie jechać jak wariat
+var maksPredkoscSrednia = 80; // km/h - może być blizej niż maksOdlegloscKm od datago miejsca, ale ma nie jechać jak wariat
 
 //------------------------------------------------------------------------------
-var domyslnaSzerokoscZnacznikaGrupy = 1.2 * domyslnaSzerokoscZnacznika;
-var domyslnaWysokoscZnacznikaGrupy = 1.2 * domyslnaWysokoscZnacznika;
-var promienGrupowaniaPx = 25;
+var defaultGroupMarkerWidth = 1.2 * defaultMarkerWidth;
+var defaultGroupMarkerHeight = 1.2 * defaultMarkerHeight;
+var groupingDistancePx = 25;
 
 //------------------------------------------------------------------------------
-// Zamiast danych znacznika (znacznik(...)) może być ścieżka do obrazka, np {domyslny: {link: "../graphics/samochody/samochod.png"}, zaznaczony: {link: "../graphics/samochody/samochod_zaznaczony.png"}, wysokosc: 20, szerokosc: 20}
-var opcjeZnacznikow = {
-	samochody: {
-		samochod: {
-			domyslny: {
-				domyslny: zncz("#FF0000"),
-				zaznaczony: zncz("#FFFF00"),
+// Zamiast danych markera (marker(...)) może być ścieżka do obrazka, np {_default: {link: "../graphics/trucks/truck.png"}, isSelected: {link: "../graphics/trucks/truck_isSelected.png"}, height: 20, width: 20}
+var markerIconsData = {
+	trucks: {
+		truck: {
+			_default: {
+				_default: mrk("#FF0000"),
+				isSelected: mrk("#FFFF00"),
 			},
-			nowaWiadomosc: {
-				domyslny: znacznikGwiazdka("#FF0000", "#FF0000"),
-				zaznaczony: znacznikGwiazdka("#FFFF00", "#FF0000"),
+			newMessage: {
+				_default: starMarker("#FF0000", "#FF0000"),
+				isSelected: starMarker("#FFFF00", "#FF0000"),
 			}
 		},
-		noweZlecenie: {
-			domyslny: zncz("#0000FF"),
-			zaznaczony: zncz("#0000CC"),
+		newOrder: {
+			_default: mrk("#0000FF"),
+			isSelected: mrk("#0000CC"),
 		}
 	},
-	trasa: {
-		wiadomosc: {
-			domyslny: zncz("#0000FF"),
-			zaznaczony: zncz("#FF00FF"),
+	route: {
+		message: {
+			_default: mrk("#0000FF"),
+			isSelected: mrk("#FF00FF"),
 		},
-		zaladunek: {
-			domyslny: {
-				domyslny: zncz("#FF0000", "!"),
-				zaznaczony: zncz("#FFFF00", "!"),
+		loadingPoint: {
+			_default: {
+				_default: mrk("#FF0000", "!"),
+				isSelected: mrk("#FFFF00", "!"),
 			},
-			odwiedzony: {
-				domyslny: zncz("#FF0000"),
-				zaznaczony: zncz("#FFFF00"),
+			visited: {
+				_default: mrk("#FF0000"),
+				isSelected: mrk("#FFFF00"),
 			}
 		},
-		rozladunek: {
-			domyslny: {
-				domyslny: zncz("#00FF00", "!"),
-				zaznaczony: zncz("#00FFFF", "!"),
+		unloadingPoint: {
+			_default: {
+				_default: mrk("#00FF00", "!"),
+				isSelected: mrk("#00FFFF", "!"),
 			},
-			odwiedzony: {
-				domyslny: zncz("#00FF00"),
-				zaznaczony: zncz("#00FFFF"),
+			visited: {
+				_default: mrk("#00FF00"),
+				isSelected: mrk("#00FFFF"),
 			}
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-// Sprawdzane od góry do dołu - jeśli grupa zawiera znaczniki wszystkich podgrup, to wybierany jest odpowiedni rodzaj znacznika
-// Struktura danych znacznika taka jak powyżej - dane są osobne dla typu "domyslny" i "zaznaczony". Ustawienia ikony też takie jak powyżej
-var znacznikiGrup = {
-	samochody: [
+// Sprawdzane od góry do dołu - jeśli grupa contains markers wszystkich podgrup, to wybierany jest odpowiedni rodzaj markera
+// Struktura danych markera taka jak powyżej - data są osobne dla typu "_default" i "isSelected". Ustawienia ikony też takie jak powyżej
+var groupsIconsData = {
+	trucks: [
 		{
-			podgrupy: [], // default
-			znacznik: {
-				//domyslny: powiekszZnacznik(domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
-				domyslny: rozszerzZnacznik("#cccc00", null, null, domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.domyslny),
-				zaznaczony: powiekszZnacznik(domyslnaSzerokoscZnacznikaGrupy, domyslnaWysokoscZnacznikaGrupy, opcjeZnacznikow.samochody.samochod.domyslny.zaznaczony),
+			subgroups: [], // default
+			marker: {
+				//_default: enlargeMarker(defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default._default),
+				_default: extendMarkerData("#cccc00", null, null, defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default._default),
+				isSelected: enlargeMarker(defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default.isSelected),
 			}
 		},
 	],	
-	trasa: [
+	route: [
 		{
-			podgrupy: ["wiadomosc", "zaladunek", "rozladunek"],
-			znacznik: opcjeZnacznikow.trasa.zaladunek.odwiedzony
+			subgroups: ["message", "loadingPoint", "unloadingPoint"],
+			marker: markerIconsData.route.loadingPoint.visited
 		},
 		{
-			podgrupy: ["wiadomosc", "zaladunek"],
-			znacznik: opcjeZnacznikow.trasa.zaladunek.odwiedzony
+			subgroups: ["message", "loadingPoint"],
+			marker: markerIconsData.route.loadingPoint.visited
 		},
 		{
-			podgrupy: ["wiadomosc", "rozladunek"],
-			znacznik: opcjeZnacznikow.trasa.rozladunek.odwiedzony
+			subgroups: ["message", "unloadingPoint"],
+			marker: markerIconsData.route.unloadingPoint.visited
 		},
 		{
-			podgrupy: ["wiadomosc"],
-			znacznik: opcjeZnacznikow.trasa.wiadomosc
+			subgroups: ["message"],
+			marker: markerIconsData.route.message
 		},
 		{
-			podgrupy: ["zaladunek"],
-			znacznik: opcjeZnacznikow.trasa.zaladunek.odwiedzony
+			subgroups: ["loadingPoint"],
+			marker: markerIconsData.route.loadingPoint.visited
 		},
 		{
-			podgrupy: ["rozladunek"],
-			znacznik: opcjeZnacznikow.trasa.rozladunek.odwiedzony
+			subgroups: ["unloadingPoint"],
+			marker: markerIconsData.route.unloadingPoint.visited
 		},
 	],
 };

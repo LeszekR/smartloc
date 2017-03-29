@@ -107,7 +107,7 @@ function refreshFiltering(background) {
     for (var i in dane_sam) {
 
         wiersz = dane_sam[i]["wiersz"];
-        var znacznik = dane_sam[i].znacznik
+        var znacznik = dane_sam[i].marker
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");

@@ -91,7 +91,7 @@ function refreshTrucksList() {
     addActions("listaSamochodow"); // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
 
     ustawKolory(teraz);
-    pokazMapeSamochodow();
+    showTruckMap();
 }
 
 //------------------------------------------------------------------------------
