@@ -42,6 +42,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
  
         <script src="../js/utils/arrayComparator.js"></script>
         <script src="../js/utils/database.js"></script>
+        <script src="../js/utils/debugLog.js"></script>
         <script src="../js/utils/getData.js"></script>
         <script src="../js/utils/ie.js"></script>
         <script src="../js/utils/setKeyAction.js"></script>
@@ -511,7 +512,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
             </div>
 
             <?php if ($gr < 3) { 
-            require $ROOT . '/php/utils/dictionary.php';
+				require $ROOT . '/php/utils/dictionary.php';
             $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->
