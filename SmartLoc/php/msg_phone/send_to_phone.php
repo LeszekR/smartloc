@@ -9,7 +9,8 @@ function sendToPhone($phone, $msg, $method) {
     // ==> PRZEŁĄCZYĆ na push do testów Piotra
     // $method = 'push';
     // ==> WYŁĄCZYĆ po testach
-    /* ==> PROWIZORKA: */ $method = 'http';
+//    /* ==> PROWIZORKA: */ $method = 'http';
+    /* ==> PROWIZORKA: */ if ($method === 'sms') $method = 'push';
 
     $msgPacked = packMsg($msg);
 

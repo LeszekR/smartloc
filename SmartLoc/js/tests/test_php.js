@@ -5,7 +5,7 @@ var lastMsgId;
 function testZadanieHaslaTel() {
     var nr = Math.floor(Math.random() * 1000);
     var data = new Date();
-    var tx = data.getTime() + '*18.613699*54.371708*firebaseId:' + nr;
+    var tx = data.getTime().toString().substr(0, 10) + '*18.613699*54.371708*firebaseId:' + nr;
     ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=607572007&w=' + tx);
     ukryjAkcjeSamochodu();
 }
@@ -13,20 +13,26 @@ function testZadanieHaslaTel() {
 function setPassword(msg) {
     tx = msg.split('*');
     password = tx[0].substr(1);
-    lastMsgId = tx[1];
+    lastMsgId = parseInt(tx[1]);
     wynikZapytBazy('ostatnia wiadomość: ' + lastMsgId + '   ==> hasło: ' + password);
 }
 
 //------------------------------------------------------------------------------
-function testWiadomMobil(tx) {
+function testWiadomMobil() {
 
     // tekst wiadomości
     var tx = $("#wiad_tekst").val();
-    var nrWiad = (parseInt(lastMsgId) + 1);
+    var typ = tx.substr(0, 1);
+
+    var msgId = '';
+    if (typ !== 'p') {
+        lastMsgId++;
+        msgId = lastMsgId + '*';
+    }
     var data = new Date();
     var czas = data.getTime().toString().substr(0, 10);
-    tx = tx.substr(0,1)  + nrWiad + '*' + czas + '*18.61*54.37*' + tx.substr(2);
-    
+    tx = typ + msgId + czas + '*18.61*54.37*' + tx.substr(2) ;
+
     // zgromadzenie plików wybranych do wysłania z wiadomością
     var pliki = $('#wybor_plikow');
     var pliki = $('#wybor_plikow')[0].files;
@@ -45,7 +51,7 @@ function testWiadomMobil(tx) {
         dialog('Brak hasła');
         return;
     }
-    
+
     // zapisanie danych w obiekcie FormData dla ajax
     else {
         daneWyslij = new FormData();
@@ -57,8 +63,8 @@ function testWiadomMobil(tx) {
     }
 
     // nr telefonu i hasło
-    daneWyslij.append('t','607572007');
-    daneWyslij.append('p',password);
+    daneWyslij.append('t', '607572007');
+    daneWyslij.append('p', password);
 
     // wysłanie do serwera
     $.ajax(
@@ -71,7 +77,7 @@ function testWiadomMobil(tx) {
                 processData: false,
                 success: wynikZapytBazy
             });
-            
+
     ukryjAkcjeSamochodu();
 }
 
@@ -126,7 +132,7 @@ function testPotwPrzeczyt() {
 
     // id wiadomości
     var id = $("#wiad_tekst").val();
-    
+
     var daneWyslij = new FormData();
     daneWyslij.append('id', id);
 
@@ -141,12 +147,12 @@ function testPotwPrzeczyt() {
                 processData: false,
                 success: wynikZapytBazy
             });
-}    
+}
 
 
 //------------------------------------------------------------------------------
 function testUsunPozOdbioru() {
-  
+
     var daneWyslij = new FormData();
     daneWyslij.append('samochod_id', 6);
 
@@ -160,7 +166,7 @@ function testUsunPozOdbioru() {
                 processData: false,
                 success: wynikZapytBazy
             });
-}    
+}
 
 
 //------------------------------------------------------------------------------
@@ -177,5 +183,5 @@ function testUsunOstPozycje() {
                 processData: false,
                 success: wynikZapytBazy
             });
-}    
+}
 

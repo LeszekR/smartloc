@@ -5,10 +5,10 @@ function packMsg($tablica) {
     // reduce all subsequent number-strings to differences-only in relation to the preceding one
     // ==> ZROBIĆ: usunięcie 2 zer z każdego stringu z czasem ...
     // ==> ZROBIĆ: przetworzenie tablicy na string ...
-    /* ==> prowizorka*/ $tekst = $tablica;
+    /* ==> prowizorka */ $tekst = $tablica;
 
     // ==> ZROBIĆ: zapakowanie w zip-a
-    /* ==> prowizorka*/ $zip = $tekst;
+    /* ==> prowizorka */ $zip = $tekst;
 
     return $zip;
 }
@@ -18,18 +18,23 @@ function unpackMsg($zip) {
 
     // unpacking the zip
     // ==> ZROBIĆ: rozpakowanie zipa
-    /* ==> prowizorka*/ $text = $zip;
+    /* ==> prowizorka */ $text = $zip;
 
     return $text;
 }
 
 //------------------------------------------------------------------------------
-function unpackPosition(&$msgArr, $multiple = false) {
+function unpackPosition(&$msgArr, $hasMsgId = false) {
 
     $n = count($msgArr);
-//    $k = 1;
+
     $k = 0;
 
+    // first index is different when there is the message id in $msgArr
+    if ($hasMsgId) {
+        $k = 1;
+    }
+    
     do {
         // ==> DOKOŃCZYĆ: uzupełnić redundantne ostatnie 2 znaki czasu 5-kami
         // ==> DOKOŃCZYĆ: rekonstrukcja pełnego timestamp z bazy i przyrostu
@@ -43,5 +48,6 @@ function unpackPosition(&$msgArr, $multiple = false) {
         $msgArr[2 + $k] = (float) $msgArr[2 + $k];
 
         $k += 3;
-    } while ($k + 2 < $n && $multiple);
+    }
+    while ($k + 2 < $n && !$hasMsgId);
 }

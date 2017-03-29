@@ -58,7 +58,7 @@ function receiveMsgFromOffice($trucks, $msg) {
             
             $messages[$i][0] = (int) $samochod_id;
 
-            $n_poz = insIdCzasWiadBiura($samochod_id, $sendTime);
+            $n_poz = insOfficeMsgTime($samochod_id, $sendTime);
 
             $wiadomosc_id = insIdOfficeMsg($samochod_id, $telefon, 0, $author, $n_poz, $msg, $pic);
 

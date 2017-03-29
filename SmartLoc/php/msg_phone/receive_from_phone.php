@@ -16,9 +16,6 @@
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//    require $ROOT . '/php/0011_zapisz_pozycje.php';
-//    require $ROOT . '/php/utils/compression.php';
-//    require $ROOT . '/php/msg_phone/send_to_phone.php';
     require $ROOT . '/php/msg_office/get_pendig_msgs.php';
 
 
@@ -51,49 +48,38 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
         switch ($type) {
 
-//            // request for new password for the telephone
-//            case 'a':
-//                $newPosition = true;
-//                unpackPosition($m, true);
-//                recordPosition($samochod_id, $m[0], $m[1], $m[2]);
-//
-//                $firebaseId = $m[3];
-//                insFirebaseId($firebaseId, $phone);
-//
-//                $newPassword = true;
-//
-//                break;
-//
             // position - single or many
             case "p":
                 $newPosition = true;
-                unpackPosition($m, true);
+                unpackPosition($m);
+                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 //                if ($msgId !== false) {
 
                 $n = count($m);
-//                    $k = 1;
+                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+//                $k = 1;
                 $k = 0;
                 $n_poz;
-                while ($k < $n) {
+                while ($k + 2 < $n) {
                     $n_poz = recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
                     $k += 3;
                 }
-
-                // record reception time of this series of positions
-                if ($n > 4) {
-                    if ($o_pos === null)
-                        $o_poz = recordPosition($samochod_id, $recivTime, null, null);
-                    insIdPhoneMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
+                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+//                // record reception time of this series of positions
+//                if ($n > 4) {
+//                    if ($o_pos === null)
+//                        $o_poz = recordPosition($samochod_id, $recivTime, null, null);
+//                    insIdPhoneMsg($samochod_id, $msgId, $kierowca, $n_poz, $o_poz, 'gps (' . (int) ($n / 3) . ')', $pic);
 //                    }
-                }
+//                }
                 break;
 
 
             // text message / text and picture message
             case "w":
                 $newPosition = true;
-                unpackPosition($m);
+                unpackPosition($m, true);
                 $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 
                 if ($msgId) {
@@ -201,6 +187,8 @@ function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {
     // add message reception confirmation
     if ($msgRecivTime === false) {
         $recivConfirm[0][1] .= '*' . $msgId;
+
+        // the message has not been recorded yet - it will be recorded with this id:
         return $msgId;
     }
     else {
@@ -216,6 +204,8 @@ function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {
         if ($i === $n) {
             array_push($recivConfirm, [$msgRecivTime, '*' . $msgId]);
         }
+
+        // this message has already been recorded in db - it will not be recorded again
         return false;
     }
 }
@@ -229,9 +219,9 @@ function clearReceivedSms($receivedMsgsIds) {
 //------------------------------------------------------------------------------
 function recordPosition($samochod_id, $c, $x, $y) {
 
-    // Baza danych sprawdza sama czy taka pozycja jest już zapisana.
-    // Jeżeli jest nie zapisze jej.
-    
+    // Baza danych sprawdza sama czy taka pozycja jest już zapisana 
+    // database/functions: smartloc.zapisz_pozycje(...) will not record position found in database.
+
     if ($x == '') {
         $x = null;
     }

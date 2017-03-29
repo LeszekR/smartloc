@@ -12,7 +12,7 @@ function phonePasswRequest($phoneData, $messages) {
     $m = unpackMsg(explode('*', $messages));
 
     // record truck position and firebase id
-    unpackPosition($m, true);
+    unpackPosition($m);
     recordPosition($samochod_id, $m[0], $m[1], $m[2]);
     updFirebaseId($m[3], $phone);
 

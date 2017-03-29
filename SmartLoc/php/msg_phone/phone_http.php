@@ -22,7 +22,6 @@ function receiveMsgFromPhone() {
 
     // get phone data from DB - exit if missing
     require $ROOT . '/php/database/get_phone_data.php';
-//    require $ROOT . '/php/utils/sanitation.php';
 
     $phone = sanitizeText($_POST['t']);
     $phoneData = getPhoneData($phone);

@@ -1458,3 +1458,25 @@ DETAIL:  Klucz (c, samochod_id)=(1490629468, 2) już istnieje.<br><br>Zapytanie 
 2017-Mar-Mon 05:54:48ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
 2017-Mar-Mon 05:55:00ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
 2017-Mar-Mon 05:55:29ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Mar-Wed 01:23:17Postgres:<br>BŁĄD:  wartość "1490786590032" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:25:43Postgres:<br>BŁĄD:  wartość "1490786743634" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:26:54Postgres:<br>BŁĄD:  wartość "1490786814162" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:28:41Postgres:<br>BŁĄD:  wartość "1490786891275" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:29:02Postgres:<br>BŁĄD:  wartość "1490786930679" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:30:03Postgres:<br>BŁĄD:  wartość "1490786999017" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:30:14Postgres:<br>BŁĄD:  wartość "1490787010625" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:32:04ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Mar-Wed 01:58:29Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 01:59:23Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: ""<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 02:05:49Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: ""<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 02:06:15Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: ""<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 02:06:49Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: ""<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 02:10:11Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "18.61"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 02:10:31Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: ""<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Mar-Wed 02:44:48Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Leszek Rudnicki"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1,$2,$3,$4,$5,$6,$7,$8);<br><br> - 0
+2017-Mar-Wed 02:51:05Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Leszek Rudnicki"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1,$2,$3,$4,$5,$6,$7,$8);<br><br> - 0
+2017-Mar-Wed 03:22:18ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
