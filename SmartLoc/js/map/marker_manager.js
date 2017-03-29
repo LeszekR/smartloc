@@ -1,201 +1,191 @@
 
-function MenedzerZnacznikow(mapa, opcje){
-	if(typeof(opcje) == 'undefined' || opcje === null){
-		opcje = {};
+function MarkerManager(map, options){
+	if(typeof(options) == 'undefined' || options === null){
+		options = {};
 	}
 	// Przepisanie danych
-	this.mapa = mapa;
+	this.map = map;
 	
 	// Inicjalizacja danych
-	this.znaczniki = [];
-	this.grupy = {};
-	this.grupyZnacznikow = {};
+	this.markers = []; // Wszystkie markers mapy
+	this.groups = {}; // Lista osobnych grup markerów (warstw)
+	this.markersGroupsMap = {}; // map marker->group
 	
-	this.licznikPokazaniaDanych = null;
+	this.markerInformationTimer = null; // rączka od setTimeout używana przy showywaniu dymków
 	
-	// {zdarzenie: "", rodzaj: "znacznik|element|oba", funkcja: "", funkcjaPriv: "", rodzajObiektu="znacznik|grupa"}
-	// funkcjaPriv ma za zadanie wywołać funkcję
-	this.sluchacze = [];
+	// {eventType: "", eventScope: "marker|node|oba", callback: "", callbackPriv: "", eventSenderType="marker|group"}
+	// callbackPriv ma za zadanie wywołać funkcję
+	this.eventListeners = [];
 	
-	this.informacje = new WarstwaInformacji(this.mapa, this);
+	this.markerInformationLayer = new MarkerInformationLayer(this.map, this);
 	
 	this.ctrl = false; // Google mapy nie przekazują tych danych w eventach
 	this.shift = false;
 	
-	if (opcje.zaawansowaneZaznaczanie === true){
+	if (options.advancedSelectionEnabled === true){
 		// Zaznaczanie z ctrl i shift
-		// Shift działa dzięki sprawdzaniu kolejności powiązanych elementów
-		(function(menedzerZnacznikow){
+		// Shift działa dzięki sprawdzaniu kolejności powiązanych nodeów
+		(function(markerManager){
 			$(window).keydown(function(e){
 				if(e.which == 16){
-					menedzerZnacznikow.shift = true;
+					markerManager.shift = true;
 				}
 				if(e.which == 17){
-					menedzerZnacznikow.ctrl = true;
+					markerManager.ctrl = true;
 				}
 			});
 			$(window).keyup(function(e){
 				if(e.which == 16){
-					menedzerZnacznikow.shift = false;
+					markerManager.shift = false;
 				}
 				if(e.which == 17){
-					menedzerZnacznikow.ctrl = false;
+					markerManager.ctrl = false;
 				}
 			});
 		})(this);
 	}
 	
-	(function(menedzerZnacznikow){
-		menedzerZnacznikow.sluchajZdarzenia("click", function(znacznik, menedzerZnacznikow){
-			menedzerZnacznikow.zaznaczenieZdarzenie(znacznik);
+	(function(markerManager){
+		markerManager.addEventListener("click", function(marker, markerManager){
+			markerManager.selectionEvent(marker);
 		});
-		menedzerZnacznikow.sluchajZdarzeniaGrup("click", function(grupa){
-			menedzerZnacznikow.zaznaczenieZdarzenie(grupa);
+		markerManager.addEventListenerGrup("click", function(group){
+			markerManager.selectionEvent(group);
 		});
 	})(this);
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodaj = function(znacznik){
-	this.znaczniki[this.znaczniki.length] = znacznik;
+MarkerManager.prototype.addMarker = function(marker){
+	this.markers[this.markers.length] = marker;
 	
-	for(var i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
+	for(var i in this.eventListeners){
+		var listener = this.eventListeners[i];
 		
-		if (sluchacz.rodzajObiektu != "znacznik"){
+		if (listener.eventSenderType != "marker"){
 			continue;
 		}
-		if (sluchacz.zdarzenie == "selected" || sluchacz.zdarzenie == "deselected"){ // Customowe zdarzenie
-			continue;
-		}
-		
-		var zdarzenie = sluchacz.zdarzenie;
-		var funkcjaPriv = sluchacz.funkcjaPriv;
-		var rodzaj = sluchacz.rodzaj;
-		
-		znacznik.sluchajZdarzenia(zdarzenie, funkcjaPriv, rodzaj);
-	}
-
-	/*(function(menedzerZnacznikow){
-		znacznik.sluchajZdarzenia("click", function(){
-			var element = this;
-			var znacznik = menedzerZnacznikow.pobierzZnacznik(element);
-			menedzerZnacznikow.zaznaczWybrane([znacznik]);
-		});
-	})(this);*/
-}
-
-//------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.dodajDoGrupy = function(marker, grupa, podgrupa){
-	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
-		podgrupa = "1";
-	}
-	var znacznik = this.pobierzZnacznik(marker);
-	
-	if (znacznik == null || this.grupy[grupa] == undefined){
-		return false;
-	}
-	
-	this.grupy[grupa].dodajZnacznik(znacznik, podgrupa);
-	this.grupyZnacznikow[znacznik.pobierzId()] = grupa;
-	
-	return true;
-}
-
-//------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
-MenedzerZnacznikow.prototype.usunZGrupy = function(znacznik){
-	var znacznik = this.pobierzZnacznik(znacznik);
-	var grupa = this.grupyZnacznikow[znacznik.pobierzId()];
-	
-	if (znacznik == null || grupa === undefined){
-		return false;
-	}
-	
-	var widocznyPrzed = znacznik.czyWidoczny();
-	
-	this.grupy[grupa].usunZnacznik(znacznik);
-	delete this.grupyZnacznikow[znacznik.pobierzId()];
-	
-	znacznik.ustawWidocznosc(widocznyPrzed);
-	
-	return true;
-}
-
-//------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.utworzGrupe = function(id, opcjeZnacznikow){	
-	var grupa = new WarstwaGrupZnacznikow(this.mapa, this, opcjeZnacznikow);
-	
-	for(var i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
-		
-		if (sluchacz.rodzajObiektu != "grupa"){
+		if (listener.eventType == "selected" || listener.eventType == "deselected"){ // Customowe eventType
 			continue;
 		}
 		
-		var zdarzenie = sluchacz.zdarzenie;
-		var funkcja = sluchacz.funkcja;
+		var eventType = listener.eventType;
+		var callbackPriv = listener.callbackPriv;
+		var eventScope = listener.eventScope;
 		
-		grupa.sluchajZdarzenia(zdarzenie, funkcja);
+		marker.addEventListener(eventType, callbackPriv, eventScope);
 	}
-	
-	this.grupy[id] = grupa;
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.usun = function(znacznik){
-	var indeks = this.pobierzIndeksZnacznika(znacznik);
-	if (indeks == null){
+MarkerManager.prototype.addMarkerDoGrupy = function(marker, group, podgroup){
+	if (typeof(podgroup) == 'undefined' || podgroup === null){
+		podgroup = "1";
+	}
+	var marker = this.getMarker(marker);
+	
+	if (marker == null || this.groups[group] == undefined){
 		return false;
 	}
 	
-	var id = this.znaczniki[indeks].pobierzId();
+	this.groups[group].addMarker(marker, podgroup);
+	this.markersGroupsMap[marker.getId()] = group;
 	
-	if (this.grupyZnacznikow[id] != null){
-		this.usunZGrupy(this.znaczniki[indeks]);
-		this.odswiezGrupy();	
-	}
-	this.znaczniki[indeks].ustawWidocznosc(false);
-	this.znaczniki.splice(indeks, 1);
 	return true;
 }
 
 //------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
-MenedzerZnacznikow.prototype.usunWszystkie = function(znacznik){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
+MarkerManager.prototype.deleteZGrupy = function(marker){
+	var marker = this.getMarker(marker);
+	var group = this.markersGroupsMap[marker.getId()];
 	
-		this.usunZGrupy(znacznik);
-		znacznik.ustawWidocznosc(false);
+	if (marker == null || group === undefined){
+		return false;
 	}
-	this.odswiezGrupy();
-	this.znaczniki = [];
+	
+	var wasPreviouslyVisible = marker.isVisible();
+	
+	this.groups[group].deleteMarker(marker);
+	delete this.markersGroupsMap[marker.getId()];
+	
+	marker.setVisibility(wasPreviouslyVisible);
+	
 	return true;
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.pobierzZnacznik = function(znacznik){
-	var indeks = this.pobierzIndeksZnacznika(znacznik);
-	if (indeks == null){
+MarkerManager.prototype.utworzGrupe = function(id, markerIconsData){	
+	var group = new MarkerGroupsLayer(this.map, this, markerIconsData);
+	
+	for(var i in this.eventListeners){
+		var listener = this.eventListeners[i];
+		
+		if (listener.eventSenderType != "group"){
+			continue;
+		}
+		
+		var eventType = listener.eventType;
+		var callback = listener.callback;
+		
+		group.addEventListener(eventType, callback);
+	}
+	
+	this.groups[id] = group;
+}
+
+//------------------------------------------------------------------------------
+MarkerManager.prototype.delete = function(marker){
+	var index = this.getMarkerIndex(marker);
+	if (index == null){
+		return false;
+	}
+	
+	var id = this.markers[index].getId();
+	
+	if (this.markersGroupsMap[id] != null){
+		this.deleteZGrupy(this.markers[index]);
+		this.refreshGroups();	
+	}
+	this.markers[index].setVisibility(false);
+	this.markers.splice(index, 1);
+	return true;
+}
+
+//------------------------------------------------------------------------------
+MarkerManager.prototype.deleteAll = function(){
+	for(var i in this.markers){
+		var marker = this.markers[i];
+	
+		this.deleteZGrupy(marker);
+		marker.setVisibility(false);
+	}
+	this.refreshGroups();
+	this.markers = [];
+	return true;
+}
+
+//------------------------------------------------------------------------------
+MarkerManager.prototype.getMarker = function(marker){
+	var index = this.getMarkerIndex(marker);
+	if (index == null){
 		return null;
 	}
-	return this.znaczniki[indeks];
+	return this.markers[index];
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.pobierzIndeksZnacznika = function(znacznik){
-	for(var i in this.znaczniki){
-		if (this.znaczniki[i] == znacznik){
+MarkerManager.prototype.getMarkerIndex = function(marker){
+	for(var i in this.markers){
+		if (this.markers[i] == marker){
 			return i;
 		}
-		if (this.znaczniki[i].pobierzId() == znacznik){
+		if (this.markers[i].getId() == marker){
 			return i;
 		}
-		if (this.znaczniki[i].pobierzZnacznik() == znacznik){
+		if (this.markers[i].getMarker() == marker){
 			return i;
 		}
-		if ($(this.znaczniki[i].pobierzElement()).is(znacznik)){
+		if ($(this.markers[i].getDomNode()).is(marker)){
 			return i;
 		}
 	}
@@ -203,295 +193,293 @@ MenedzerZnacznikow.prototype.pobierzIndeksZnacznika = function(znacznik){
 }
 
 //------------------------------------------------------------------------------
-// Element - znacznik albo grupa
-MenedzerZnacznikow.prototype.zaznaczenieZdarzenie = function(element){
-	var znaczniki;
-	if (element.__proto__.constructor == Znacznik){ // Znacznik
-		znaczniki = [element]
+// Element - marker albo group
+MarkerManager.prototype.selectionEvent = function(node){
+	var markers;
+	if (node.__proto__.constructor == Marker){ // Marker
+		markers = [node]
 	}
 	else { // Grupa
-		znaczniki = element.wszystkieZnaczniki();
+		markers = node.getAllMarkers();
 	}
 	
-	var wybrane = [];
+	var chosen = [];
 	
 	if (this.ctrl){
-		wybrane = this.pobierzZaznaczone();
+		chosen = this.getSelectedMarkers();
 	}
 	if (this.shift){
 		document.getSelection().removeAllRanges();
 		
-		if (znaczniki.length == 1){
-			var zaznaczone = this.pobierzZaznaczone();
+		if (markers.length == 1){
+			var selected = this.getSelectedMarkers();
 			
-			var poczatek = $(zaznaczone[zaznaczone.length - 1].pobierzElement()).index();
-			var koniec = $(znaczniki[0].pobierzElement()).index();
+			var from = $(selected[selected.length - 1].getDomNode()).index();
+			var to = $(markers[0].getDomNode()).index();
 			
-			if (koniec < poczatek){
-				var tmp = poczatek;
-				poczatek = koniec;
-				koniec = tmp;
+			if (to < from){
+				var tmp = from;
+				from = to;
+				to = tmp;
 			}
 			
 			if (!this.ctrl){
-				wybrane = [zaznaczone[zaznaczone.length - 1]];
+				chosen = [selected[selected.length - 1]];
 			}
 			
-			for(i in this.znaczniki){
-				var znacznik = this.znaczniki[i];
-				var pozycja = $(znacznik.pobierzElement()).index();
+			for(i in this.markers){
+				var marker = this.markers[i];
+				var location = $(marker.getDomNode()).index();
 				
-				if (poczatek < pozycja && pozycja <= koniec){
-					if (wybrane.indexOf(znacznik) < 0){
-						wybrane[wybrane.length] = znacznik;
+				if (from < location && location <= to){
+					if (chosen.indexOf(marker) < 0){
+						chosen[chosen.length] = marker;
 					}
 				}
 			}
 		}
 	}
 	else {
-		var zaznacz = false;
-		for(var i in znaczniki){
-			var znacznik = znaczniki[i];
+		var select = false;
+		for(var i in markers){
+			var marker = markers[i];
 				
-			if (!znacznik.czyZaznaczony()){
-				zaznacz = true;
+			if (!marker.isSelected()){
+				select = true;
 			}
 		}
 		
-		if (zaznacz){
-			for(var i in znaczniki){
-				var znacznik = znaczniki[i];
+		if (select){
+			for(var i in markers){
+				var marker = markers[i];
 				
-				if (wybrane.indexOf(znacznik) < 0){
-					wybrane[wybrane.length] = znacznik;
+				if (chosen.indexOf(marker) < 0){
+					chosen[chosen.length] = marker;
 				}
 			}
 		}
-		else { // usuń zaznaczenie
-			for(var i in znaczniki){
-				var znacznik = znaczniki[i];
+		else { // usuń selectenie
+			for(var i in markers){
+				var marker = markers[i];
 				
-				var indeks = wybrane.indexOf(znacznik)
+				var index = chosen.indexOf(marker)
 				
-				if (indeks >= 0){
-					wybrane.splice(indeks, 1);
+				if (index >= 0){
+					chosen.splice(index, 1);
 				}
 			}
 		}
 	}
 	
-	this.zaznaczWybrane(wybrane);
-	this.wycentrujWszystko(true);
+	this.selectMarkers(chosen);
+	this.centerAllMarkers(true);
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.zaznaczWybrane = function(wybrane){
-	var indeksy = [];
+MarkerManager.prototype.selectMarkers = function(chosen){
+	var indexy = [];
 	
-	for(var i in wybrane){
-		indeksy[indeksy.length] = this.pobierzIndeksZnacznika(wybrane[i]);
+	for(var i in chosen){
+		indexy[indexy.length] = this.getMarkerIndex(chosen[i]);
 	}
 
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
+	for(var i in this.markers){
+		var marker = this.markers[i];
 		
-		if (indeksy.indexOf(i) >= 0){
-			znacznik.ustawZaznaczenie(true);
-			this.powiadomZaznaczenie(znacznik);
+		if (indexy.indexOf(i) >= 0){
+			marker.setSelection(true);
+			this.notifySelection(marker);
 		}
 		else {
-			if (znacznik.czyZaznaczony()){
-				znacznik.ustawZaznaczenie(false);
-				this.powiadomOdznaczenie(znacznik);
+			if (marker.isSelected()){
+				marker.setSelection(false);
+				this.notifyDeselection(marker);
 			}
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
-MenedzerZnacznikow.prototype.odznaczWszystko = function(wybrane){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		if (znacznik.czyZaznaczony()){
-			znacznik.ustawZaznaczenie(false);
-			this.powiadomOdznaczenie(znacznik);
+MarkerManager.prototype.deselectAll = function(){
+	for(var i in this.markers){
+		var marker = this.markers[i];
+		if (marker.isSelected()){
+			marker.setSelection(false);
+			this.notifyDeselection(marker);
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.powiadomZaznaczenie = function(znacznik){
-	for(var i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
+MarkerManager.prototype.notifySelection = function(marker){
+	for(var i in this.eventListeners){
+		var listener = this.eventListeners[i];
 		
-		if (sluchacz.rodzajObiektu != "znacznik"){
+		if (listener.eventSenderType != "marker"){
 			continue;
 		}
-		if (sluchacz.zdarzenie != "selected"){
+		if (listener.eventType != "selected"){
 			continue;
 		}
 		
-		sluchacz.funkcja(znacznik);
+		listener.callback(marker);
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.powiadomOdznaczenie = function(znacznik){
-	for(var i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
+MarkerManager.prototype.notifyDeselection = function(marker){
+	for(var i in this.eventListeners){
+		var listener = this.eventListeners[i];
 		
-		if (sluchacz.rodzajObiektu != "znacznik"){
+		if (listener.eventSenderType != "marker"){
 			continue;
 		}
-		if (sluchacz.zdarzenie != "deselected"){
+		if (listener.eventType != "deselected"){
 			continue;
 		}
 		
-		sluchacz.funkcja(znacznik);
+		listener.callback(marker);
 	}
 }
 
 //------------------------------------------------------------------------------
 /*
-rodzaj - oba, marker, element
-funkcja dostanie dwa parametry - znacznik i wysyłajacy menedzer znacznikow
+eventScope - oba, marker, node
+callback dostanie dwa parametry - marker i wysyłajacy menedzer markerow
 */
-MenedzerZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
-	if (typeof(rodzaj) == 'undefined' || rodzaj === null){
-		rodzaj = "oba";
+MarkerManager.prototype.addEventListener = function(eventType, callback){
+	if (typeof(eventScope) == 'undefined' || eventScope === null){
+		eventScope = "oba";
 	}
 
-	(function(menedzerZnacznikow, funkcja){		
-		funkcjaPriv = function(e){
-			var element = this;
-			var znacznik = menedzerZnacznikow.pobierzZnacznik(element);
-			funkcja(znacznik, menedzerZnacznikow);
+	(function(markerManager, callback){		
+		callbackPriv = function(e){
+			var node = this;
+			var marker = markerManager.getMarker(node);
+			callback(marker, markerManager);
 		};
 		
-		menedzerZnacznikow.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj, funkcjaPriv, "znacznik");
-	})(this, funkcja);
+		markerManager.addEventListenerPriv(eventType, callback, eventScope, callbackPriv, "marker");
+	})(this, callback);
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.sluchajZdarzeniaGrup = function(zdarzenie, funkcja){
-	this.sluchajZdarzeniaPriv(zdarzenie, funkcja, "", funkcja, "grupa");
+MarkerManager.prototype.addEventListenerGrup = function(eventType, callback){
+	this.addEventListenerPriv(eventType, callback, "", callback, "group");
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj, funkcjaPriv, rodzajObiektu){
-	this.sluchacze[this.sluchacze.length] = {
-		zdarzenie: zdarzenie,
-		funkcja: funkcja,
-		funkcjaPriv: funkcjaPriv,
-		rodzaj: rodzaj,
-		rodzajObiektu: rodzajObiektu,
+MarkerManager.prototype.addEventListenerPriv = function(eventType, callback, eventScope, callbackPriv, eventSenderType){
+	this.eventListeners[this.eventListeners.length] = {
+		eventType: eventType,
+		callback: callback,
+		callbackPriv: callbackPriv,
+		eventScope: eventScope,
+		eventSenderType: eventSenderType,
 	};
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.wycentrujWszystko = function(tylkoWybrane){
-	if (typeof(tylkoWybrane) == 'undefined' || tylkoWybrane === null){
-		tylkoWybrane = false;
+MarkerManager.prototype.centerAllMarkers = function(selectedOnly){
+	if (typeof(selectedOnly) == 'undefined' || selectedOnly === null){
+		selectedOnly = false;
 	}
 
-	var graniceMapy = new google.maps.LatLngBounds();
-	var poprzednieGranice = this.mapa.getBounds();
-	var centruj = false;
-	if (poprzednieGranice === undefined){
-		centruj = true;
+	var mapBounds = new google.maps.LatLngBounds();
+	var previousBounds = this.map.getBounds();
+	var center = false;
+	if (previousBounds === undefined){
+		center = true;
 	}
 	
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
+	for(var i in this.markers){
+		var marker = this.markers[i];
 		
-		if ((!tylkoWybrane || znacznik.czyZaznaczony()) && znacznik.czyWidoczny()){
-			graniceMapy.extend(znacznik.pobierzPozycje());
+		if ((!selectedOnly || marker.isSelected()) && marker.isVisible()){
+			mapBounds.extend(marker.getLocation());
 			
-			if (!centruj && !poprzednieGranice.contains(znacznik.pobierzPozycje())){
-				centruj = true;
+			if (!center && !previousBounds.contains(marker.getLocation())){
+				center = true;
 			}
 		}
 	}
 	
-	if (centruj){
-		this.mapa.fitBounds(graniceMapy);
-		if (this.mapa.getZoom() > 15){
-			this.mapa.setZoom(15);
+	if (center){
+		this.map.fitBounds(mapBounds);
+		if (this.map.getZoom() > 15){
+			this.map.setZoom(15);
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNY ARGUMENT FUNKCJI
-MenedzerZnacznikow.prototype.wycentrujJeden = function(znacznik){
-	var znacznik = this.pobierzZnacznik(znacznik);
+MarkerManager.prototype.centerOnMarker = function(marker){
+	var marker = this.getMarker(marker);
 	
-	if (this.mapa.getBounds() !== undefined && !this.mapa.getBounds().contains(znacznik.pobierzPozycje())){
-		this.mapa.setCenter(znacznik.pobierzPozycje());
+	if (this.map.getBounds() !== undefined && !this.map.getBounds().contains(marker.getLocation())){
+		this.map.setCenter(marker.getLocation());
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.pobierzZaznaczone = function(){
-	var wynik = [];
+MarkerManager.prototype.getSelectedMarkers = function(){
+	var result = [];
 	
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		if (znacznik.czyZaznaczony()){
-			wynik[wynik.length] = znacznik;
+	for(var i in this.markers){
+		var marker = this.markers[i];
+		if (marker.isSelected()){
+			result[result.length] = marker;
 		}
 	}
 	
-	return wynik;
+	return result;
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.pokazWszystkie = function(){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		if (!znacznik.czyWidoczny()){
-			znacznik.ustawWidocznosc(true);
+MarkerManager.prototype.showAllMarkers = function(){
+	for(var i in this.markers){
+		var marker = this.markers[i];
+		if (!marker.isVisible()){
+			marker.setVisibility(true);
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.pokazZaznaczone = function(){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
+MarkerManager.prototype.showSelectedOnly = function(){
+	for(var i in this.markers){
+		var marker = this.markers[i];
 		
-		var widoczny = znacznik.czyWidoczny();
-		var zaznaczony = znacznik.czyZaznaczony();
+		var isVisible = marker.isVisible();
+		var isSelected = marker.isSelected();
 		
-		if (widoczny != zaznaczony){
-			znacznik.ustawWidocznosc(zaznaczony);
+		if (isVisible != isSelected){
+			marker.setVisibility(isSelected);
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.pokazInformacje = function(element, dane, opoznienie){
-	clearTimeout(this.licznikPokazaniaDanych);
+MarkerManager.prototype.showMarkerInformation = function(node, data, delay){
+	clearTimeout(this.markerInformationTimer);
 	
-	var informacje = this.informacje;
+	var markerInformationLayer = this.markerInformationLayer;
 	
-	this.licznikPokazaniaDanych = setTimeout(function(){
-		informacje.pokaz(element, dane);
-	}, opoznienie);
+	this.markerInformationTimer = setTimeout(function(){
+		markerInformationLayer.show(node, data);
+	}, delay);
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.ukryjInformacje = function(){
-	clearTimeout(this.licznikPokazaniaDanych);
-	this.informacje.ukryj();
+MarkerManager.prototype.hideMarkerInformation = function(){
+	clearTimeout(this.markerInformationTimer);
+	this.markerInformationLayer.hide();
 }
 
 //------------------------------------------------------------------------------
-MenedzerZnacznikow.prototype.odswiezGrupy = function(){
-	for(var i in this.grupy){
-		this.grupy[i].odswiez();
+MarkerManager.prototype.refreshGroups = function(){
+	for(var i in this.groups){
+		this.groups[i].refresh();
 	}
 }
 

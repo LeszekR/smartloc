@@ -1,276 +1,276 @@
 
-WarstwaGrupZnacznikow.prototype = new google.maps.OverlayView();
+MarkerGroupsLayer.prototype = new google.maps.OverlayView();
 	  
-function WarstwaGrupZnacznikow(mapa, menedzerMarkerow, opcjeGrup){
-	this.mapa = mapa;
-	this.opcjeGrup = opcjeGrup;
+function MarkerGroupsLayer(map, markerManager, groupIconsData){
+	this.map = map;
+	this.groupIconsData = groupIconsData;
 	
-	this.znaczniki = [];
-	this.grupy = []; // Grupy
-	this.podgrupy = {}; // Znacznik -> symbol podgrupy
+	this.markers = [];
+	this.groups = []; // Grupy
+	this.subgroups = {}; // Marker -> symbol subgroups
 	
-	this.sluchacze = [];
+	this.eventListeners = [];
 	
-	this.element = $(document.createElement("div"));
-	this.element.css("position", "absolute");
+	this.node = $(document.createElement("div"));
+	this.node.css("position", "absolute");
 
-	this.poprzedniZoom = 0;
+	this.previousZoom = 0;
 	
-	this.gotowy = false;
-	this.setMap(mapa);
+	this.ready = false;
+	this.setMap(map);
 	
-	(function(warstwaGrupZnacznikow){
-		var zmianaZaznaczenia = function(){
-			for(i in warstwaGrupZnacznikow.grupy){
-				var grupa = warstwaGrupZnacznikow.grupy[i];
-				grupa.odswiez();
+	(function(markerGroupLayer){
+		var selectionChangedListener = function(){
+			for(i in markerGroupLayer.groups){
+				var group = markerGroupLayer.groups[i];
+				group.refresh();
 			}
 		};
 		
-		menedzerMarkerow.sluchajZdarzenia("selected", zmianaZaznaczenia);
-		menedzerMarkerow.sluchajZdarzenia("deselected", zmianaZaznaczenia);
+		markerManager.addEventListener("selected", selectionChangedListener);
+		markerManager.addEventListener("deselected", selectionChangedListener);
 	})(this);
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.onAdd = function() {
+MarkerGroupsLayer.prototype.onAdd = function() {
 	var panes = this.getPanes();
-	panes.floatPane.appendChild($(this.element).get(0));
+	panes.floatPane.appendChild($(this.node).get(0));
 	
-	this.poprzedniZoom = this.mapa.getZoom();
+	this.previousZoom = this.map.getZoom();
 	
-	this.gotowy = true;
+	this.ready = true;
 	
-	(function(warstwaGrupZnacznikow){
-		warstwaGrupZnacznikow.mapa.addListener("zoom_changed", function(){
-			warstwaGrupZnacznikow.odswiez();
+	(function(markerGroupLayer){
+		markerGroupLayer.map.addListener("zoom_changed", function(){
+			markerGroupLayer.refresh();
 		});
 	})(this);
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.draw = function() {
-	this.odswiez();
+MarkerGroupsLayer.prototype.draw = function() {
+	this.refresh();
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.onRemove = function() {
-	this.element.remove();
-	this.element = null;
+MarkerGroupsLayer.prototype.onRemove = function() {
+	this.node.remove();
+	this.node = null;
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.odswiez = function() {
+MarkerGroupsLayer.prototype.refresh = function() {
 	// Bliżej - rozbijamy grupę?
 	
-	for(var i = 0; i < this.grupy.length; i++){
-		var grupa = this.grupy[i];
-		var pozycjaGrupy = grupa.pozycja;
+	for(var i = 0; i < this.groups.length; i++){
+		var group = this.groups[i];
+		var groupLocation = group.location;
 	
-		for(var j = 0; j < grupa.wszystkieZnaczniki().length; j++){
-			var znacznik = grupa.wszystkieZnaczniki()[j];
-			var pozycjaZnacznika = znacznik.pobierzPozycje();
+		for(var j = 0; j < group.getAllMarkers().length; j++){
+			var marker = group.getAllMarkers()[j];
+			var markerLocation = marker.getLocation();
 			
-			if (!znacznik.czyWidoczny()){
-				grupa.usun(znacznik);
+			if (!marker.isVisible()){
+				group.deleteMarker(marker);
 				continue;
 			}
 			
-			if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) > promienGrupowaniaPx){ // Wyjmujemy znacznik z grupy
-				grupa.usun(znacznik);
+			if (this.distanceInPixels(markerLocation, groupLocation) > groupingDistancePx){ // Wyjmujemy marker z groups
+				group.deleteMarker(marker);
 			}
 		}
 	}
 	
-	// Zarówno po rozbiciu grup jak i po oddaleniu - łączymy znaczniki lub dodajemy je do grup?
+	// Zarówno po rozbiciu grup jak i po oddaleniu - łączymy markers lub addMarkeremy je do grup?
 	//do {
-		var zmiana = false;
+		var anyChange = false;
 		
-		for(var i = 0; i < this.znaczniki.length; i++){
-			var znacznik1 = this.znaczniki[i];
+		for(var i = 0; i < this.markers.length; i++){
+			var marker1 = this.markers[i];
 			
-			if (this.grupaZnacznika(znacznik1) != null){
+			if (this.getMarkerGroup(marker1) != null){
 				continue;
 			}
-			if (!znacznik1.czyWidoczny()){
+			if (!marker1.isVisible()){
 				continue;
 			}
 			
-			var pozycjaZnacznika1 = znacznik1.pobierzPozycje();
+			var markerLocation1 = marker1.getLocation();
 			
-			var dodany = false;
+			var added = false;
 			
-			for(var j = 0; j < this.grupy.length; j++){
-				var grupa = this.grupy[j];
-				var pozycjaGrupy = grupa.pozycja;
+			for(var j = 0; j < this.groups.length; j++){
+				var group = this.groups[j];
+				var groupLocation = group.location;
 				
-				if (this.odlegloscPx(pozycjaZnacznika1, pozycjaGrupy) < promienGrupowaniaPx){ 
-					grupa.dodaj(znacznik1, this.podgrupaZnacznika(znacznik1));
-					dodany = true;
-					zmiana = true;
+				if (this.distanceInPixels(markerLocation1, groupLocation) < groupingDistancePx){ 
+					group.addMarker(marker1, this.podgetMarkerGroup(marker1));
+					added = true;
+					anyChange = true;
 					break;
 				}
 			}
 				
 			
-			if (!dodany){ // Jak nie możemy dodać do grupy, to może uda się połączyć z innym znacznikiem w nową grupę?
-				for(var j = i + 1; j < this.znaczniki.length; j++){
-					var znacznik2 = this.znaczniki[j];
+			if (!added){ // Jak nie możemy dodać do groups, to może uda się połączyć z innym markersem w nową grupę?
+				for(var j = i + 1; j < this.markers.length; j++){
+					var marker2 = this.markers[j];
 					
-					if (this.grupaZnacznika(znacznik2) != null){
+					if (this.getMarkerGroup(marker2) != null){
 						continue;
 					}
-					if (!znacznik2.czyWidoczny()){
+					if (!marker2.isVisible()){
 						continue;
 					}
 				
-					var pozycjaZnacznika2 = znacznik2.pobierzPozycje();
-					var odl = this.odlegloscPx(pozycjaZnacznika1, pozycjaZnacznika2);
-					if (odl < promienGrupowaniaPx){ // Łączymy znaczniki w grupę
-						this.nowaGrupa([znacznik1, znacznik2]);
-						zmiana = true;
+					var markerLocation2 = marker2.getLocation();
+					var odl = this.distanceInPixels(markerLocation1, markerLocation2);
+					if (odl < groupingDistancePx){ // Łączymy markers w grupę
+						this.addGroup([marker1, marker2]);
+						anyChange = true;
 						break;
 					}					
 				}
 			}
 		}
 		
-		// A może łączymy grupy?
+		// A może łączymy groups?
 		
-		for(var i = 0; i < this.grupy.length; i++){
-			var grupa1 = this.grupy[i];
-			var pozycjaGrupy1 = grupa1.pozycja;
+		for(var i = 0; i < this.groups.length; i++){
+			var group1 = this.groups[i];
+			var groupLocation1 = group1.location;
 			
-			for(var j = i + 1; j < this.grupy.length; j++){
-				var grupa2 = this.grupy[j];
-				var pozycjaGrupy2 = grupa2.pozycja;
+			for(var j = i + 1; j < this.groups.length; j++){
+				var group2 = this.groups[j];
+				var groupLocation2 = group2.location;
 				
-				if (grupa2 == undefined || grupa1 == grupa2){
+				if (group2 == undefined || group1 == group2){
 					continue;
 				}
 									
-				if (this.odlegloscPx(pozycjaGrupy1, pozycjaGrupy2) < promienGrupowaniaPx){ // Łączymy grupy
-					var znaczniki = grupa2.wszystkieZnaczniki().slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
+				if (this.distanceInPixels(groupLocation1, groupLocation2) < groupingDistancePx){ // Łączymy groups
+					var markers = group2.getAllMarkers().slice(); // Slice robi kopię tablicy, inaczej mielibyśmy referencję
 				
-					grupa2.usunWszystkie(); // Potem zostanie usunięta całkowicie
+					group2.deleteAll(); // Potem zostanie deleteMarkerięta całkowicie
 	
-					for(var k = 0; k < znaczniki.length; k++){
-						var znacznik = znaczniki[k];
-						grupa1.dodaj(znacznik, this.podgrupaZnacznika(znacznik));
-						zmiana = true;
+					for(var k = 0; k < markers.length; k++){
+						var marker = markers[k];
+						group1.addMarker(marker, this.podgetMarkerGroup(marker));
+						anyChange = true;
 					}
 				}
 			}
 		}
-	//} while(zmiana);
-	this.poprzedniZoom = this.mapa.getZoom();
+	//} while(anyChange);
+	this.previousZoom = this.map.getZoom();
 	
-	var kopiaGrup = this.grupy.slice();
-	for(i in kopiaGrup){
-		var grupa = kopiaGrup[i];
+	var groupsCopy = this.groups.slice();
+	for(i in groupsCopy){
+		var group = groupsCopy[i];
 		
-		if (grupa.iloscZnacznikow() <= 1){
-			grupa.usunWszystkie();
+		if (group.getMarkersCount() <= 1){
+			group.deleteAll();
 			
-			var indeks = this.grupy.indexOf(grupa);
-			this.grupy.splice(indeks, 1);
+			var index = this.groups.indexOf(group);
+			this.groups.splice(index, 1);
 			
-			grupa.ukryj();
+			group.hide();
 		}
 	}
 	
-	for(i in this.grupy){
-		var grupa = this.grupy[i];
-		grupa.odswiez();
+	for(i in this.groups){
+		var group = this.groups[i];
+		group.refresh();
 	}
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.nowaGrupa = function(znaczniki){
-	var grupa = new GrupaZnacznikow(this.mapa, this);
+MarkerGroupsLayer.prototype.addGroup = function(markers){
+	var group = new MarkerGroup(this.map, this);
 	
-	this.grupy[this.grupy.length] = grupa;
+	this.groups[this.groups.length] = group;
 
-	for(var i in znaczniki){
-		var znacznik = znaczniki[i];
-		grupa.dodaj(znacznik, this.podgrupaZnacznika(znacznik));
+	for(var i in markers){
+		var marker = markers[i];
+		group.addMarker(marker, this.podgetMarkerGroup(marker));
 	}
 	
-	this.sluchajWszystkieZdarzenia(grupa);
+	this.addAllEventsListener(group);
 	
-	grupa.odswiez();
+	group.refresh();
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.grupaZnacznika = function(znacznik) {
-	for(var i in this.grupy){
-		var grupa = this.grupy[i];
-		if (grupa.zawiera(znacznik)){
-			return grupa;
+MarkerGroupsLayer.prototype.getMarkerGroup = function(marker) {
+	for(var i in this.groups){
+		var group = this.groups[i];
+		if (group.contains(marker)){
+			return group;
 		}
 	}
 	return null;
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.podgrupaZnacznika = function(znacznik) {
-	return this.podgrupy[znacznik.pobierzId()];
+MarkerGroupsLayer.prototype.podgetMarkerGroup = function(marker) {
+	return this.subgroups[marker.getId()];
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
-	this.znaczniki[this.znaczniki.length] = znacznik;
-	this.podgrupy[znacznik.id] = podgrupa;
+MarkerGroupsLayer.prototype.addMarker = function(marker, subgroup) {
+	this.markers[this.markers.length] = marker;
+	this.subgroups[marker.id] = subgroup;
 	
 	var overlayProjection = this.getProjection();
 	
-	var pozycjaZnacznika = znacznik.pobierzPozycje();
+	var markerLocation = marker.getLocation();
 	
-	var wybranaGrupa;
-	for(i in this.grupy){
-		var grupa = this.grupy[i];
-		var pozycjaGrupy = grupa.pozycja;
+	var chosenGroup;
+	for(i in this.groups){
+		var group = this.groups[i];
+		var groupLocation = group.location;
 		
-		if (this.odlegloscPx(pozycjaZnacznika, pozycjaGrupy) < promienGrupowaniaPx){
-			wybranaGrupa = grupa;
+		if (this.distanceInPixels(markerLocation, groupLocation) < groupingDistancePx){
+			chosenGroup = group;
 			break;
 		}
 	}
-	if (wybranaGrupa === undefined){
-		for(var i in this.znaczniki){
-			var znacznik2 = this.znaczniki[i];
+	if (chosenGroup === undefined){
+		for(var i in this.markers){
+			var marker2 = this.markers[i];
 			
-			if (znacznik == znacznik2){
+			if (marker == marker2){
 				continue;
 			}
-			if (this.grupaZnacznika(znacznik2) != null){
+			if (this.getMarkerGroup(marker2) != null){
 				continue;
 			}
 			
-			var pozycjaZnacznika2 = znacznik2.pobierzPozycje();
+			var markerLocation2 = marker2.getLocation();
 			
-			if (this.odlegloscPx(pozycjaZnacznika, pozycjaZnacznika2) < promienGrupowaniaPx){
-				wybranaGrupa = this.nowaGrupa([znacznik, znacznik2]);
+			if (this.distanceInPixels(markerLocation, markerLocation2) < groupingDistancePx){
+				chosenGroup = this.addGroup([marker, marker2]);
 				break;
 			}
 		}
 	}
 	
-	if (wybranaGrupa !== undefined){
-		grupa.dodaj(znacznik, podgrupa);
-		wybranaGrupa.odswiez();
+	if (chosenGroup !== undefined){
+		group.addMarker(marker, subgroup);
+		chosenGroup.refresh();
 	}
 	
 	
-	(function(warstwaGrupZnacznikow){
-		znacznik.sluchajZdarzenia("togglevisibility", function(znacznik){
-			if (znacznik.czyWidoczny()){
-				warstwaGrupZnacznikow.odswiez();
+	(function(markerGroupLayer){
+		marker.addEventListener("togglevisibility", function(marker){
+			if (marker.isVisible()){
+				markerGroupLayer.refresh();
 			}
 			else {
-				var grupa = warstwaGrupZnacznikow.grupaZnacznika(znacznik);
-				if (grupa != null){
-					grupa.usun(znacznik);
+				var group = markerGroupLayer.getMarkerGroup(marker);
+				if (group != null){
+					group.deleteMarker(marker);
 				}
 			}
 		});
@@ -278,259 +278,69 @@ WarstwaGrupZnacznikow.prototype.dodajZnacznik = function(znacznik, podgrupa) {
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.odlegloscPx = function(latlng1, latlng2) {
-	latlng1 = obiektLatLng(latlng1);
-	latlng2 = obiektLatLng(latlng2);
+MarkerGroupsLayer.prototype.distanceInPixels = function(latlng1, latlng2) {
+	latlng1 = getLatLngObject(latlng1);
+	latlng2 = getLatLngObject(latlng2);
 	
-	var res = odlegloscM(latlng1, latlng2) / metryNaPixel(latlng1.lat, this.mapa.getZoom());
+	var res = getDistanceInMeters(latlng1, latlng2) / getMetersPerPixel(latlng1.lat, this.map.getZoom());
 	//console.log(res);
 	return res;
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.usunZnacznik = function(znacznik) {	
-	var indeks = this.znaczniki.indexOf(znacznik);
-	if (indeks == -1){
+MarkerGroupsLayer.prototype.deleteMarkerMarker = function(marker) {	
+	var index = this.markers.indexOf(marker);
+	if (index == -1){
 		return false;
 	}
 	
-	this.znaczniki.splice(indeks, 1);
+	this.markers.splice(index, 1);
 	
-	var grupa = this.grupaZnacznika(znacznik);
-	if (grupa == null){
+	var group = this.getMarkerGroup(marker);
+	if (group == null){
 		return true;
 	}
-	grupa.usun(znacznik);
-	grupa.odswiez();
+	group.deleteMarker(marker);
+	group.refresh();
 	
 	return true;
 };
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.pobierzElement = function() {
-	return $(this.element);
+MarkerGroupsLayer.prototype.getDomNode = function() {
+	return $(this.node);
 };
 
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.sluchajZdarzenia = function(zdarzenie, funkcja){
-	for(var i in this.grupy){
-		this.sluchajZdarzeniaPriv(this.grupy[i], zdarzenie, funkcja);
+MarkerGroupsLayer.prototype.addEventListener = function(eventType, callback){
+	for(var i in this.groups){
+		this.addEventListenerPriv(this.groups[i], eventType, callback);
 	}
 	
-	this.sluchacze[this.sluchacze.length] = {
-		zdarzenie: zdarzenie,
-		funkcja: funkcja,
+	this.eventListeners[this.eventListeners.length] = {
+		eventType: eventType,
+		callback: callback,
 	};
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.sluchajWszystkieZdarzenia = function(grupa){
-	for(var i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
+MarkerGroupsLayer.prototype.addAllEventsListener = function(group){
+	for(var i in this.eventListeners){
+		var listener = this.eventListeners[i];
 		
-		this.sluchajZdarzeniaPriv(grupa, sluchacz.zdarzenie, sluchacz.funkcja);
+		this.addEventListenerPriv(group, listener.eventType, listener.callback);
 	}
 }
 
 //------------------------------------------------------------------------------
-WarstwaGrupZnacznikow.prototype.sluchajZdarzeniaPriv = function(grupa, zdarzenie, funkcja){
-	var element = grupa.element;
+MarkerGroupsLayer.prototype.addEventListenerPriv = function(group, eventType, callback){
+	var node = group.node;
 	
-	(function(grupa, funkcja){
-		element.on(zdarzenie, function(){
-			funkcja(grupa);
+	(function(group, callback){
+		node.on(eventType, function(){
+			callback(group);
 		});
-	})(grupa, funkcja);
+	})(group, callback);
 }
 
-
-//==============================================================================
-function GrupaZnacznikow(mapa, warstwaGrup){
-	this.mapa = mapa;
-	this.warstwaGrup = warstwaGrup;
-	this.znaczniki = []; 
-	this.podgrupy = {}; // Id znacznika -> podgrupa
-	this.pozycja = {};
-	
-	var element = $(document.createElement("img"));
-	warstwaGrup.pobierzElement().get(0).appendChild($(element).get(0));
-	
-	this.element = element;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){	
-	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
-		podgrupa = "1";
-	}
-	
-	if (this.podgrupy[znacznik.pobierzId()] != undefined){
-		debugLog("Marker " + znacznik.pobierzId() + " is already in this group!");
-		return;
-	}
-	
-	this.znaczniki[this.znaczniki.length] = znacznik
-	this.podgrupy[znacznik.pobierzId()] = podgrupa;
-	
-	znacznik.pobierzZnacznik().setMap(null);
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.usun = function(znacznik){
-	var indeks = this.znaczniki.indexOf(znacznik);
-	
-	if (indeks == -1){
-		return false;
-	}
-	
-	this.znaczniki.splice(indeks, 1);
-	delete this.podgrupy[znacznik.pobierzId()];
-	
-	if (znacznik.czyWidoczny()){
-		znacznik.pobierzZnacznik().setMap(this.mapa);
-	}
-	if (this.znaczniki.length == 0){
-		this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
-	}
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.usunWszystkie = function(){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		if (znacznik.czyWidoczny()){
-			znacznik.pobierzZnacznik().setMap(this.mapa);
-		}
-	}
-	
-	this.znaczniki = [];
-	this.podgrupy = {};
-	this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.iloscZnacznikow = function(){
-	return this.znaczniki.length;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.wszystkieZnaczniki = function(){
-	return this.znaczniki;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.ukryj = function(){
-	this.element.remove();
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.pobierzElement = function(){
-	return this.element;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.zawiera = function(znacznik){
-	return (this.podgrupy[znacznik.pobierzId()] != null);
-}
-
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.odswiez = function() {	
-	var lat = 0;
-	var lng = 0;
-	for(i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		var latlng = obiektLatLng(znacznik.pobierzPozycje());
-		lat += latlng.lat;
-		lng += latlng.lng;
-	}
-	lat /= this.znaczniki.length;
-	lng /= this.znaczniki.length;
-	
-	this.pozycja = {lat: lat, lng: lng};
-	
-	if (this.warstwaGrup.gotowy){
-		this.rysuj();
-	}
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.rysuj = function() {
-	var overlayProjection = this.warstwaGrup.getProjection();
-
-	var pozycjaZnacznika = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.pozycja));
-	
-	var element = this.element;
-	
-	var daneIkony = this.opcjeZnacznika();
-	
-	var szerokosc = daneIkony.szerokosc;
-	var wysokosc = daneIkony.wysokosc;
-	
-	element.attr("src", stworzIkoneZnacznika(daneIkony));
-	element.css("position", "absolute");
-	element.css("width", szerokosc + "px");
-	element.css("height", wysokosc + "px");
-	
-	element.css("left", (pozycjaZnacznika.x - szerokosc/2) + "px");
-	element.css("top", (pozycjaZnacznika.y - wysokosc) + "px");
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.pobierzPozycje = function() {
-	return this.pozycja;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.wysokoscZnacznika = function() {
-	return this.opcjeZnacznika().wysokosc;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.opcjeZnacznika = function() {
-	for(i in this.warstwaGrup.opcjeGrup){
-		var opcje = this.warstwaGrup.opcjeGrup[i];
-		
-		if (this.opcjePasuja(opcje)){
-			if (this.zawieraZaznaczonyZnacznik(this.znaczniki)){
-				return opcje.znacznik.zaznaczony;
-			}
-			return opcje.znacznik.domyslny;
-		}
-	}
-	return null;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
-	for(i in opcjeGrupy.podgrupy){
-		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-			return false;
-		}
-	}
-	return true;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.istniejeZnacznikPodgrupy = function(znaczniki, podgrupa) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (this.podgrupy[znacznik.id] == podgrupa){
-			return true;
-		}
-	}
-	return false;
-}
-
-//------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.zawieraZaznaczonyZnacznik = function(znaczniki) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (znacznik.czyZaznaczony()){
-			return true;
-		}
-	}
-	return false;
-}

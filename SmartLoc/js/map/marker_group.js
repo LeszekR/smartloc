@@ -1,179 +1,177 @@
 //==============================================================================
-function GrupaZnacznikow(mapa, warstwaGrup){
-	this.mapa = mapa;
-	this.warstwaGrup = warstwaGrup;
-	this.znaczniki = []; 
-	this.podgrupy = {}; // Id znacznika -> podgrupa
-	this.pozycja = {};
+function MarkerGroup(map, markerGroupLayer){
+	this.map = map;
+	this.markerGroupLayer = markerGroupLayer; // Nadrzędna warstwa grup
+	this.markers = []; // Markeri w grupie
+	this.subgroups = {}; // map Id markera -> subgroup
+	this.location = {}; // Pozycja groups
 	
-	var element = $(document.createElement("img"));
-	warstwaGrup.pobierzElement().get(0).appendChild($(element).get(0));
+	// Ikona groups
+	var node = $(document.createElement("img"));
+	markerGroupLayer.getDomNode().get(0).appendChild($(node).get(0));
 	
-	this.element = element;
+	this.node = node;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.dodaj = function(znacznik, podgrupa){	
-	if (typeof(podgrupa) == 'undefined' || podgrupa === null){
-		podgrupa = "1";
+MarkerGroup.prototype.addMarker = function(marker, subgroup){	
+	if (typeof(subgroup) == 'undefined' || subgroup === null){
+		subgroup = "1";
 	}
 	
-	if (this.podgrupy[znacznik.pobierzId()] != undefined){
-		debugLog("Marker " + znacznik.pobierzId() + " is already in this group!");
+	if (this.subgroups[marker.getId()] != undefined){
+		debugLog("Marker " + marker.getId() + " is already in this group!");
 		return;
 	}
 	
-	this.znaczniki[this.znaczniki.length] = znacznik
-	this.podgrupy[znacznik.pobierzId()] = podgrupa;
+	this.markers[this.markers.length] = marker
+	this.subgroups[marker.getId()] = subgroup;
 	
-	znacznik.pobierzZnacznik().setMap(null);
+	marker.getMarker().setMap(null);
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.usun = function(znacznik){
-	var indeks = this.znaczniki.indexOf(znacznik);
+MarkerGroup.prototype.deleteMarker = function(marker){
+	var index = this.markers.indexOf(marker);
 	
-	if (indeks == -1){
+	if (index == -1){
 		return false;
 	}
 	
-	this.znaczniki.splice(indeks, 1);
-	delete this.podgrupy[znacznik.pobierzId()];
+	this.markers.splice(index, 1);
+	delete this.subgroups[marker.getId()];
 	
-	if (znacznik.czyWidoczny()){
-		znacznik.pobierzZnacznik().setMap(this.mapa);
+	if (marker.isVisible()){
+		marker.getMarker().setMap(this.map);
 	}
-	if (this.znaczniki.length == 0){
-		this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
+	if (this.markers.length == 0){
+		this.hide(); // Usunięty zostanie przy odświeżaniu mapy
 	}
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.usunWszystkie = function(){
-	for(var i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		if (znacznik.czyWidoczny()){
-			znacznik.pobierzZnacznik().setMap(this.mapa);
+MarkerGroup.prototype.deleteAll = function(){
+	for(var i in this.markers){
+		var marker = this.markers[i];
+		if (marker.isVisible()){
+			marker.getMarker().setMap(this.map);
 		}
 	}
 	
-	this.znaczniki = [];
-	this.podgrupy = {};
-	this.ukryj(); // Usunięty zostanie przy odświeżaniu mapy
+	this.markers = [];
+	this.subgroups = {};
+	this.hide(); // Usunięty zostanie przy odświeżaniu mapy
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.iloscZnacznikow = function(){
-	return this.znaczniki.length;
+MarkerGroup.prototype.getMarkersCount = function(){
+	return this.markers.length;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.wszystkieZnaczniki = function(){
-	return this.znaczniki;
+MarkerGroup.prototype.getAllMarkers = function(){
+	return this.markers;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.ukryj = function(){
-	this.element.remove();
+MarkerGroup.prototype.hide = function(){
+	this.node.remove();
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.pobierzElement = function(){
-	return this.element;
+MarkerGroup.prototype.getDomNode = function(){
+	return this.node;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.zawiera = function(znacznik){
-	return (this.podgrupy[znacznik.pobierzId()] != null);
+MarkerGroup.prototype.contains = function(marker){
+	return (this.subgroups[marker.getId()] != null);
 }
 
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.odswiez = function() {	
+MarkerGroup.prototype.refresh = function() {	
 	var lat = 0;
 	var lng = 0;
-	for(i in this.znaczniki){
-		var znacznik = this.znaczniki[i];
-		var latlng = obiektLatLng(znacznik.pobierzPozycje());
+	for(i in this.markers){
+		var marker = this.markers[i];
+		var latlng = getLatLngObject(marker.getLocation());
 		lat += latlng.lat;
 		lng += latlng.lng;
 	}
-	lat /= this.znaczniki.length;
-	lng /= this.znaczniki.length;
+	lat /= this.markers.length;
+	lng /= this.markers.length;
 	
-	this.pozycja = {lat: lat, lng: lng};
+	this.location = {lat: lat, lng: lng};
 	
-	if (this.warstwaGrup.gotowy){
-		this.rysuj();
+	if (this.markerGroupLayer.ready){
+		this.draw();
 	}
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.rysuj = function() {
-	var overlayProjection = this.warstwaGrup.getProjection();
+MarkerGroup.prototype.draw = function() {
+	var overlayProjection = this.markerGroupLayer.getProjection();
 
-	var pozycjaZnacznika = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.pozycja));
+	var markerLocation = overlayProjection.fromLatLngToDivPixel(new google.maps.LatLng(this.location));
 	
-	var element = this.element;
+	var node = this.node;
 	
-	var daneIkony = this.opcjeZnacznika();
+	var iconData = this.getMarkerOptions();
 	
-	var szerokosc = daneIkony.szerokosc;
-	var wysokosc = daneIkony.wysokosc;
+	var width = iconData.width;
+	var height = iconData.height;
 	
-	element.attr("src", stworzIkoneZnacznika(daneIkony));
-	element.css("position", "absolute");
-	element.css("width", szerokosc + "px");
-	element.css("height", wysokosc + "px");
+	node.attr("src", createMarkerIcon(iconData));
+	node.css("position", "absolute");
+	node.css("width", width + "px");
+	node.css("height", height + "px");
 	
-	element.css("left", (pozycjaZnacznika.x - szerokosc/2) + "px");
-	element.css("top", (pozycjaZnacznika.y - wysokosc) + "px");
+	node.css("left", (markerLocation.x - width/2) + "px");
+	node.css("top", (markerLocation.y - height) + "px");
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.pobierzPozycje = function() {
-	return this.pozycja;
+MarkerGroup.prototype.getLocation = function() {
+	return this.location;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.wysokoscZnacznika = function() {
-	return this.opcjeZnacznika().wysokosc;
+MarkerGroup.prototype.markerHeight = function() {
+	return this.getMarkerOptions().height;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.opcjeZnacznika = function() {
-	for(i in this.warstwaGrup.opcjeGrup){
-		var opcje = this.warstwaGrup.opcjeGrup[i];
+MarkerGroup.prototype.getMarkerOptions = function() {
+	for(i in this.markerGroupLayer.groupIconsData){
+		var options = this.markerGroupLayer.groupIconsData[i];
 		
-		if (this.opcjePasuja(opcje)){
-			if (this.zawieraZaznaczonyZnacznik(this.znaczniki)){
-				return opcje.znacznik.zaznaczony;
+		if (this.isGroupIconValid(options)){
+			if (this.hasSelecterMarker(this.markers)){
+				return options.marker.isSelected;
 			}
-			return opcje.znacznik.domyslny;
+			return options.marker._default;
 		}
 	}
 	return null;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.opcjePasuja = function(opcjeGrupy) {
-	for(i in opcjeGrupy.podgrupy){
-		var podgrupa = opcjeGrupy.podgrupy[i];
-		if (!this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
+MarkerGroup.prototype.isGroupIconValid = function(groupIconData) {
+	for(i in groupIconData.subgroups){
+		var subgroup = groupIconData.subgroups[i];
+		if (!this.hasSubGroupMarker(this.markers, subgroup)){
 			return false;
-//		if (this.istniejeZnacznikPodgrupy(this.znaczniki, podgrupa)){
-//			return true;
 		}
 	}
 	return true;
-//	return false;
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.istniejeZnacznikPodgrupy = function(znaczniki, podgrupa) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (this.podgrupy[znacznik.id] == podgrupa){
+MarkerGroup.prototype.hasSubGroupMarker = function(markers, subgroup) {
+	for(i in markers){
+		var marker = markers[i];
+		if (this.subgroups[marker.id] == subgroup){
 			return true;
 		}
 	}
@@ -181,10 +179,10 @@ GrupaZnacznikow.prototype.istniejeZnacznikPodgrupy = function(znaczniki, podgrup
 }
 
 //------------------------------------------------------------------------------
-GrupaZnacznikow.prototype.zawieraZaznaczonyZnacznik = function(znaczniki) {
-	for(i in znaczniki){
-		var znacznik = znaczniki[i];
-		if (znacznik.czyZaznaczony()){
+MarkerGroup.prototype.hasSelecterMarker = function(markers) {
+	for(i in markers){
+		var marker = markers[i];
+		if (marker.isSelected()){
 			return true;
 		}
 	}

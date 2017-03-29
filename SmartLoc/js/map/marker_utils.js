@@ -1,122 +1,87 @@
 //------------------------------------------------------------------------------
-function stworzIkoneZnacznika(dane){
-	if (dane.link === undefined){
-		var oznaczenie = dane.oznaczenie;
-		if (oznaczenie == null){
-			oznaczenie = "";
+function createMarkerIcon(data){
+	if (data.link === undefined){
+		var letter = data.letter;
+		if (letter == null){
+			letter = "";
 		}
-		var kolor = dane.kolor.replace("#", "");
-		var gwiazdka = dane.gwiazdka;
+		var color = data.color.replace("#", "");
+		var starColor = data.starColor;
 		
-		if (gwiazdka != null){
-			gwiazdka = gwiazdka.replace("#", "");
+		if (starColor != null){
+			starColor = starColor.replace("#", "");
 		
-			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + oznaczenie + "|" + kolor + "|000000|" + gwiazdka
+			return "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + letter + "|" + color + "|000000|" + starColor
 		}
 		else {
-			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + oznaczenie + "|" + kolor
+			return "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + letter + "|" + color
 		}
 	}
 	
-	return dane.link;
+	return data.link;
 }
 
 //------------------------------------------------------------------------------
-function zncz(kolor, oznaczenie, gwiazdka, szerokosc, wysokosc){
-	if (oznaczenie === undefined){
-		oznaczenie = "";
+function mrk(color, letter, starColor, width, height){
+	if (letter === undefined){
+		letter = "";
 	}
-	if (szerokosc === undefined){
-		szerokosc = domyslnaSzerokoscZnacznika;
+	if (width === undefined){
+		width = defaultMarkerWidth;
 	}
-	if (wysokosc === undefined){
-		wysokosc = domyslnaWysokoscZnacznika;
+	if (height === undefined){
+		height = defaultMarkerHeight;
 	}
 
 	return {
-		kolor: kolor, 
-		oznaczenie: oznaczenie,
-		gwiazdka: gwiazdka,
-		szerokosc: szerokosc,
-		wysokosc: wysokosc,
+		color: color, 
+		letter: letter,
+		starColor: starColor,
+		width: width,
+		height: height,
 	};
 }
 
 //------------------------------------------------------------------------------
-function znacznikGwiazdka(kolor, gwiazdka, szerokosc, wysokosc){
-	if (szerokosc === undefined){
-		szerokosc = domyslnaSzerokoscZnacznika;
+function starMarker(color, starColor, width, height){
+	if (width === undefined){
+		width = defaultMarkerWidth;
 	}
-	if (wysokosc === undefined){
-		wysokosc = domyslnaWysokoscZnacznika;
+	if (height === undefined){
+		height = defaultMarkerHeight;
 	}
 
 	return {
-		kolor: kolor, 
-		oznaczenie: "",
-		gwiazdka: gwiazdka,
-		szerokosc: szerokosc,
-		wysokosc: wysokosc,
+		color: color, 
+		letter: "",
+		starColor: starColor,
+		width: width,
+		height: height,
 	};
 }
 
 //------------------------------------------------------------------------------
-function rozszerzZnacznik(kolor, oznaczenie, gwiazdka, szerokosc, wysokosc, znacznik){
-	var dane = {
-		kolor: kolor, 
-		oznaczenie: oznaczenie,
-		gwiazdka: gwiazdka,
-		szerokosc: szerokosc,
-		wysokosc: wysokosc,
+function extendMarkerData(color, letter, starColor, width, height, extendedData){
+	var data = {
+		color: color, 
+		letter: letter,
+		starColor: starColor,
+		width: width,
+		height: height,
 	};
 	
 	// Przepisanie brakujących danych
-	for (klucz in znacznik){
-		if (dane[klucz] == undefined){
-			dane[klucz] = znacznik[klucz];
+	for (key in extendedData){
+		if (data[key] == undefined){
+			data[key] = extendedData[key];
 		}
 	}
 	
-	return dane;
+	return data;
 }
 
 //------------------------------------------------------------------------------
-function powiekszZnacznik(szerokosc, wysokosc, znacznik){
-	return rozszerzZnacznik(null, null, null, szerokosc, wysokosc, znacznik);
+function enlargeMarker(width, height, extendedData){
+	return extendMarkerData(null, null, null, width, height, extendedData);
 }
-
-//------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNA FUNKCJA
-function indeksMarkera(markery, marker){
-	for(i in markery){
-		if (markery[i].marker == marker){
-			return i;
-		}
-	}
-	return null;
-}
-
-//------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNA FUNKCJA
-function utworzGrupeMarkerow(mapa, markery, sciezkaIkon){
-	return new MarkerClusterer(mapa, markery, {
-		imagePath: sciezkaIkon,
-		averageCenter: true,
-	});
-}
-
-//------------------------------------------------------------------------------
-// ===> NIEPOTRZEBNA FUNKCJA
-function ustawKolorMarkera(marker, kolor){
-	var opcje = {
-		width: mark_ik_szer,
-		height: mark_ik_wys,
-		primaryColor: kolor, cornercolor:kolor
-	};
-	
-	var ikona = MapIconMaker.createMarkerIcon(opcje);
-		
-	marker.setImage(getIcon(kolor).image);
-}
-
 

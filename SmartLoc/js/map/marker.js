@@ -1,170 +1,170 @@
 
-function Znacznik(id, pozycja, mapa, ikonaGlowna, ikonaZaznaczenie, powiazanyElement){
+function Marker(id, location, map, mainIcon, selectedIcon, domNode){
 	// Przepisanie danych
 	this.id = id;
-	this.mapa = mapa;
+	this.map = map;
 	
-	this.ikonaGlownaDane = ikonaGlowna;
-	this.ikonaGlowna = stworzIkoneZnacznika(ikonaGlowna);
+	this.mainIconDane = mainIcon;
+	this.mainIcon = createMarkerIcon(mainIcon);
 	
-	this.ikonaZaznaczenieDane = ikonaZaznaczenie;
-	this.ikonaZaznaczenie = stworzIkoneZnacznika(ikonaZaznaczenie);
+	this.selectedIconDane = selectedIcon;
+	this.selectedIcon = createMarkerIcon(selectedIcon);
 	
-	this.powiazanyElement = powiazanyElement;
-	this.dane = {};
+	this.domNode = domNode;
+	this.data = {};
 	
-	// Inicjalizacja znacznika
-	this.znacznik = new google.maps.Marker({
-		position: pozycja,
-		map: mapa,
+	// Inicjalizacja markera
+	this.marker = new google.maps.Marker({
+		position: location,
+		map: map,
 		clickable: false,
 	});
-	this.znacznik.setIcon(this.ikonaGlowna);
+	this.marker.setIcon(this.mainIcon);
 	
 	// Zdarzenia
-	this.sluchacze = [];
+	this.eventListeners = [];
 	
 	// Inicjalizacja danych
-	this.widoczny = true;
-	this.zaznaczony = false;
+	this.visible = true;
+	this.selected = false;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.ustawDane = function(dane){
-	this.dane = dane;
+Marker.prototype.setData = function(data){
+	this.data = data;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.pobierzDane = function(){
-	return this.dane;
+Marker.prototype.getData = function(){
+	return this.data;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.pobierzId = function(){
+Marker.prototype.getId = function(){
 	return this.id;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.pobierzPozycje = function(){
-	return obiektLatLng(this.znacznik.getPosition());
+Marker.prototype.getLocation = function(){
+	return getLatLngObject(this.marker.getPosition());
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.ustawElement = function(element){
-	this.powiazanyElement = element;
+Marker.prototype.setDomNode = function(node){
+	this.domNode = node;
 	
-	for(i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
-		google.maps.event.clearListeners(this.znacznik, sluchacz.rodzaj);
+	for(i in this.eventListeners){
+		var listener = this.eventListeners[i];
+		google.maps.event.clearListeners(this.marker, listener.eventScope);
 	}
 	
-	for(i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
-		this.sluchajZdarzeniaPriv(sluchacz.zdarzenie, sluchacz.funkcja, sluchacz.rodzaj);
+	for(i in this.eventListeners){
+		var listener = this.eventListeners[i];
+		this.addEventListenerPriv(listener.eventType, listener.callback, listener.eventScope);
 	}
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.pobierzElement = function(){
-	return this.powiazanyElement;
+Marker.prototype.getDomNode = function(){
+	return this.domNode;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.pobierzZnacznik = function(){
-	return this.znacznik;
+Marker.prototype.getMarker = function(){
+	return this.marker;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.wysokoscZnacznika = function(){
-	return this.ikonaGlownaDane.wysokosc;
+Marker.prototype.markerHeight = function(){
+	return this.mainIconDane.height;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.ustawZaznaczenie = function(zaznaczony){
-	this.zaznaczony = zaznaczony;
+Marker.prototype.setSelection = function(selected){
+	this.selected = selected;
 	
-	if (zaznaczony){
-		this.znacznik.setIcon(this.ikonaZaznaczenie);
+	if (selected){
+		this.marker.setIcon(this.selectedIcon);
 	}
 	else {
-		this.znacznik.setIcon(this.ikonaGlowna)
+		this.marker.setIcon(this.mainIcon)
 	}
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.czyZaznaczony = function(){
-	return this.zaznaczony;
+Marker.prototype.isSelected = function(){
+	return this.selected;
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.ustawWidocznosc = function(widoczny){
-	if (widoczny){
-		this.znacznik.setMap(this.mapa);
+Marker.prototype.setVisibility = function(visible){
+	if (visible){
+		this.marker.setMap(this.map);
 	}
 	else {
-		this.znacznik.setMap(null);
+		this.marker.setMap(null);
 	}
-	this.widoczny = widoczny;
+	this.visible = visible;
 	
-	for(i in this.sluchacze){
-		var sluchacz = this.sluchacze[i];
-		if (sluchacz.zdarzenie == "togglevisibility"){
-			sluchacz.funkcja(this);
+	for(i in this.eventListeners){
+		var listener = this.eventListeners[i];
+		if (listener.eventType == "togglevisibility"){
+			listener.callback(this);
 		}
 	}
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.czyWidoczny = function(){
-	return this.widoczny;
+Marker.prototype.isVisible = function(){
+	return this.visible;
 }
 
 //------------------------------------------------------------------------------
 /*
-rodzaj - oba, marker, element
+eventScope - oba, marker, node
 */
-Znacznik.prototype.sluchajZdarzenia = function(zdarzenie, funkcja, rodzaj){
-	if (rodzaj === undefined){
-		rodzaj = "oba";
+Marker.prototype.addEventListener = function(eventType, callback, eventScope){
+	if (eventScope === undefined){
+		eventScope = "oba";
 	}
 
-	this.sluchajZdarzeniaPriv(zdarzenie, funkcja, rodzaj);
+	this.addEventListenerPriv(eventType, callback, eventScope);
 	
-	this.sluchacze[this.sluchacze.length] = {
-		zdarzenie: zdarzenie,
-		funkcja: funkcja,
-		rodzaj: rodzaj,
+	this.eventListeners[this.eventListeners.length] = {
+		eventType: eventType,
+		callback: callback,
+		eventScope: eventScope,
 	};
 }
 
 //------------------------------------------------------------------------------
-Znacznik.prototype.sluchajZdarzeniaPriv = function(zdarzenie, funkcja, rodzaj){
-	if (rodzaj === undefined){
-		rodzaj = "oba";
+Marker.prototype.addEventListenerPriv = function(eventType, callback, eventScope){
+	if (eventScope === undefined){
+		eventScope = "oba";
 	}
 
-	var zdarzenieMarker = zdarzenie;
-	var zdarzenieElement = zdarzenie;
+	var eventTypeMarker = eventType;
+	var eventTypeElement = eventType;
 	
-	if (zdarzenieElement == "rightclick"){
-		zdarzenieElement = "contextmenu"
+	if (eventTypeElement == "rightclick"){
+		eventTypeElement = "contextmenu"
 	}
-	if (zdarzenieElement == "mouseenter"){
-		zdarzenieMarker = "mouseover"
+	if (eventTypeElement == "mouseenter"){
+		eventTypeMarker = "mouseover"
 	}
-	if (zdarzenieElement == "togglevisibility"){ // Customowe zdarzenie
+	if (eventTypeElement == "togglevisibility"){ // Customowe eventType
 		return;
 	}
 	
-	if (rodzaj == "oba" || rodzaj == "marker"){
-		this.znacznik.setClickable(true);
+	if (eventScope == "oba" || eventScope == "marker"){
+		this.marker.setClickable(true);
 		
-		this.znacznik.addListener(zdarzenieMarker, funkcja);
+		this.marker.addListener(eventTypeMarker, callback);
 	}
 	
-	if (rodzaj == "oba" || rodzaj == "element"){
-		if (this.powiazanyElement != null && zdarzenieElement != null){
-			$(this.powiazanyElement).on(zdarzenieElement, funkcja);
+	if (eventScope == "oba" || eventScope == "node"){
+		if (this.domNode != null && eventTypeElement != null){
+			$(this.domNode).on(eventTypeElement, callback);
 		}
 	}
 }
