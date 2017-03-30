@@ -57,6 +57,12 @@ function MarkerManager(map, options){
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.addMarker = function(marker){
+	var existingMarker = this.getMarker(marker);
+	if (existingMarker != null){
+		debugLog("Marker " + existingMarker.getId() + " is already in the marker manager! It will be automatically removed now");
+		this.deleteMarker(marker);
+	}
+	
 	this.markers[this.markers.length] = marker;
 	
 	for(var i in this.eventListeners){
@@ -95,7 +101,7 @@ MarkerManager.prototype.addMarkerToGroup = function(marker, group, podgroup){
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.deleteZGrupy = function(marker){
+MarkerManager.prototype.deleteMarkerFromGroup = function(marker){
 	var marker = this.getMarker(marker);
 	var group = this.markersGroupsMap[marker.getId()];
 	
@@ -134,7 +140,7 @@ MarkerManager.prototype.utworzGrupe = function(id, markerIconsData){
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.delete = function(marker){
+MarkerManager.prototype.deleteMarker = function(marker){
 	var index = this.getMarkerIndex(marker);
 	if (index == null){
 		return false;
@@ -143,7 +149,7 @@ MarkerManager.prototype.delete = function(marker){
 	var id = this.markers[index].getId();
 	
 	if (this.markersGroupsMap[id] != null){
-		this.deleteZGrupy(this.markers[index]);
+		this.deleteMarkerFromGroup(this.markers[index]);
 		this.refreshGroups();	
 	}
 	this.markers[index].setVisibility(false);
@@ -156,7 +162,7 @@ MarkerManager.prototype.deleteAll = function(){
 	for(var i in this.markers){
 		var marker = this.markers[i];
 	
-		this.deleteZGrupy(marker);
+		this.deleteMarkerFromGroup(marker);
 		marker.setVisibility(false);
 	}
 	this.refreshGroups();

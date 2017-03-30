@@ -235,7 +235,7 @@ function setRouteMarkerSelection(marker){
 	}
 	marker.getDomNode().addClass("wybrany");
 	przewinDoElementu(marker.getDomNode(), $("#wiadom_lista"));
-	routeMapMarkerManager.wycentrujJeden(marker);
+	routeMapMarkerManager.centerOnMarker(marker);
 }
 
 //------------------------------------------------------------------------------
@@ -332,7 +332,7 @@ function newMapMessage(message, index){
 	var mainIcon = markerOptions._default;
 	var iconSelected = markerOptions.selected;
 		
-	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".message>*")[index]));
+	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".wiadomosc>*")[index]));
 	
 	marker.setData({
 		typ: "message",
