@@ -78,7 +78,7 @@ MarkerManager.prototype.addMarker = function(marker){
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.addMarkerDoGrupy = function(marker, group, podgroup){
+MarkerManager.prototype.addMarkerToGroup = function(marker, group, podgroup){
 	if (typeof(podgroup) == 'undefined' || podgroup === null){
 		podgroup = "1";
 	}

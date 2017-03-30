@@ -93,10 +93,10 @@ function searchForTrucksWithinRange(lat, lng, czas) {
                     }
                 }
                 else {
-                    console.log("Błąd pobierania danych z google maps!");
-                    console.log("result:");
-                    console.log(result);
-                    console.log("status:" + status);
+                    debugLog("Błąd pobierania danych z google maps!");
+                    debugLog("result:");
+                    debugLog(result);
+                    debugLog("status:" + status);
                 }
 
                 pendingTruckChecksCount--;
@@ -121,10 +121,10 @@ function showTrucksWithinRange(data) {
 
     for (var i in data.trucks) {
         var s = data.trucks[i];
-        console.log("============" + i + "============");
-        console.log(s.data);
-        console.log("koniecZlecenia: " + s.koniecZlecenia);
-        console.log("czasPrzybycia: " + s.czasPrzybycia);
+        debugLog("============" + i + "============");
+        debugLog(s.data);
+        debugLog("koniecZlecenia: " + s.koniecZlecenia);
+        debugLog("czasPrzybycia: " + s.czasPrzybycia);
     }
 }
 

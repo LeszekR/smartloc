@@ -340,7 +340,7 @@ function newMapMessage(message, index){
 	});
 		
 	routeMapMarkerManager.addMarker(marker);
-	routeMapMarkerManager.addMarkerDoGrupy(marker, "route", "message");
+	routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");
 }
 
 //------------------------------------------------------------------------------
@@ -373,7 +373,7 @@ function newRouteAddress(address, index){
 	});
 		
 	routeMapMarkerManager.addMarker(marker);
-	routeMapMarkerManager.addMarkerDoGrupy(marker, "route", typ);
+	routeMapMarkerManager.addMarkerToGroup(marker, "route", typ);
 }
 
 //------------------------------------------------------------------------------
