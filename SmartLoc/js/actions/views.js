@@ -4,7 +4,7 @@ function pokazSamochody() {
         zlec_html.forEach(ukryjElement);
     }
 
-    ukryjAutaWZasiegu();
+    clearCarsWithinRangeView();
 
     samoch_html.forEach(pokazElement);
     pokazElement("samoch_mapa");

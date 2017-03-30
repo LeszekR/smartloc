@@ -148,7 +148,7 @@ MarkerGroup.prototype.getMarkerOptions = function() {
 		
 		if (this.isGroupIconValid(options)){
 			if (this.hasSelecterMarker(this.markers)){
-				return options.marker.isSelected;
+				return options.marker.selected;
 			}
 			return options.marker._default;
 		}

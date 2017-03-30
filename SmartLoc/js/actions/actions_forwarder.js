@@ -75,7 +75,7 @@ function addButtonActions() {
         ["prz_wiad_mapa", schowajZdjecie],
         
         // screen orders
-        ["prz_zlec_szukaj", wZasieguZlecenia], // TODO: tymczasowa zmiana
+        ["prz_zlec_szukaj", showTrucksWithinRange], // TODO: tymczasowa zmiana
         ["prz_zlec_odswiez", refreshOrderList],
         
           // okno kolory

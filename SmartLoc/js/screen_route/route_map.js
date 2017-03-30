@@ -330,7 +330,7 @@ function newMapMessage(message, index){
 	var markerOptions = markerIconsData.route.message;
 	
 	var mainIcon = markerOptions._default;
-	var iconSelected = markerOptions.isSelected;
+	var iconSelected = markerOptions.selected;
 		
 	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".message>*")[index]));
 	
@@ -363,7 +363,7 @@ function newRouteAddress(address, index){
 	var markerOptions = markerIconsData.route[getAddressType(address)][getAddressStatus(address)];
 	
 	var mainIcon = markerOptions._default;
-	var iconSelected = markerOptions.isSelected;
+	var iconSelected = markerOptions.selected;
 	
 	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, null);
 	
