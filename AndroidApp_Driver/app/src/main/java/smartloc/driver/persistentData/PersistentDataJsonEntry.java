@@ -23,30 +23,29 @@ public class PersistentDataJsonEntry<T> {
     }
 
     public T get() {
-        if( hasCachedData )
-            return cachedData;
+        if( !hasCachedData ) {
+            String json = sharedPreferences.getString(key, "");
 
-        String json = sharedPreferences.getString(key, "");
+            if (json.isEmpty())
+                cachedData = defaultValue;
+            else {
+                Gson gson = new Gson();
+                cachedData = gson.fromJson(json, typeTokenType);
+            }
 
-        if (json.isEmpty())
-            return defaultValue;
-        else {
-            Gson gson = new Gson();
-
-            cachedData = gson.fromJson(json, typeTokenType);
             hasCachedData = true;
-
-            return cachedData;
         }
+
+        return cachedData;
     }
 
-    public void set(T positions) {
+    public void set(T data) {
         Gson gson = new Gson();
-        String json = gson.toJson(positions, typeTokenType);
+        String json = gson.toJson(data, typeTokenType);
 
         sharedPreferences.edit().putString(key, json).apply();
 
-        cachedData = positions;
+        cachedData = data;
         hasCachedData = true;
     }
 }

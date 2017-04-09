@@ -30,7 +30,7 @@ public class RawSender_Http {
 
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
-    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/0031_odb_tel_http.php";
+    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/msg_phone/phone_http.php";
 
     void handleAsyncHttpRequestResponse(String response, int statusCode, CompositePacket sentCompositePacket) {
         Log.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
