@@ -35,7 +35,7 @@ function receiveMsgFromPhone() {
     }
 
     // password empty - exit
-    else if (empty($_POST['t'])) {
+    else if (empty($_POST['p'])) {
         sendHttpResponse(400, 'brak_hasla_w_http');
     }
 
