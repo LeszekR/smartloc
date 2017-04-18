@@ -7,8 +7,10 @@ import java.util.HashMap;
 import java.util.Map;
 
 import smartloc.driver.Main;
+import smartloc.driver.Util;
 import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.raw.RawSender;
+import smartloc.driver.persistentData.PersistentData;
 
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Data
@@ -24,8 +26,12 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     @Override
     protected String doInBackground(Void... methodParams) {
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+
         Map<String, String> params = new HashMap<>();
-        params.put(RawSender.PARAM_KEY_TO_HANDLE, compositePacket.toSendableString());
+        params.put(RawSender.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
+        params.put(RawSender.PASSWORD_KEY, persistentData.getPassword());
+        params.put(RawSender.PHONE_NUMBER_KEY, Util.getPhoneNumber());
 
         Pair<String, Integer> result = Main.getInstance()
                 .getSender()

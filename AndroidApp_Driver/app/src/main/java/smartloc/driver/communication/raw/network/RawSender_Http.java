@@ -123,10 +123,22 @@ public class RawSender_Http {
 
             BufferedReader reader = null;
             try {
-                InputStream inputStream = conn.getInputStream();
+                InputStream inputStream;
+
+                try {
+                    inputStream = conn.getInputStream();
+                }
+                catch(Exception e) {
+                    try {
+                        inputStream = conn.getErrorStream();
+                    }
+                    catch(Exception e2) {
+                        inputStream = null;
+                    }
+                }
 
                 if(inputStream == null)
-                    return null;
+                    return new Pair<>(null, conn.getResponseCode());
 
                 StringBuffer buffer = new StringBuffer();
                 reader = new BufferedReader(new InputStreamReader(inputStream));

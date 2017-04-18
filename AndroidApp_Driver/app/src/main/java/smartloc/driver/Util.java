@@ -18,6 +18,9 @@ public class Util {
     }
 
     public static String getPhoneNumber() {
+        if( DebugSettings.USE_FAKE_PHONE_NUMBER )
+            return DebugSettings.FAKE_PHONE_NUMBER;
+
         TelephonyManager tMgr = (TelephonyManager) Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
         return tMgr.getLine1Number();
     }
