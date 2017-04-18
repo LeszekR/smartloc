@@ -73,7 +73,7 @@ public class MainActivity
     }
 
     public void buttonExitOnClick(View view) {
-        Log.i(LOG_TAG, "Pressed exit button. Stopping everything.");
+        Log.i(LOG_TAG, "Pressed exit button_menu. Stopping everything.");
         exit();
     }
 
