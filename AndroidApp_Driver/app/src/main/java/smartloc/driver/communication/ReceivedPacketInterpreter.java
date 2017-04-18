@@ -1,10 +1,12 @@
 package smartloc.driver.communication;
 
 import android.util.Log;
+import android.webkit.WebView;
 
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.order.Order;
@@ -26,7 +28,7 @@ class ReceivedPacketInterpreter {
                 message.setReceivedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
-                TextMessagesActivity.rebuildMessagesViewInActiveActivity();
+                WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
 
                 return;
             }
@@ -44,7 +46,7 @@ class ReceivedPacketInterpreter {
                 message.setViewedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
-                TextMessagesActivity.rebuildMessagesViewInActiveActivity();
+                WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
 
                 return;
             }
@@ -68,7 +70,7 @@ class ReceivedPacketInterpreter {
         messages.add(newMessage);
         data.setTextMessages(messages);
 
-        TextMessagesActivity.rebuildMessagesViewInActiveActivity();
+        WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
     }
 
     static void receivedOrder(int revision, String orderID, String trailorType, String cargo, String loadingRefNo, String extraInfo) {
