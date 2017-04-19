@@ -1,15 +1,11 @@
 package smartloc.driver.order;
 
-import android.widget.TextView;
-
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.order.entries.Entry;
-import smartloc.driver.order.entries.Loading;
 
 public class Order {
     //Data
@@ -60,16 +56,16 @@ public class Order {
         this.extraInfo = extraInfo;
     }
 
-    public void addToInterface(TextView textView) {
-        textView.append(Util.translate(R.string.order) + ' ' + orderID);
-        textView.append('\n' + status.translated());
-        textView.append('\n' + trailorType);
-        textView.append('\n' + cargo);
-        textView.append('\n' + loadingRefNo);
-        textView.append('\n' + extraInfo);
+    public void addToInterface(StringBuilder sb) {
+        sb.append(Util.translate(R.string.order) + ' ' + orderID);
+        sb.append('\n' + status.translated());
+        sb.append('\n' + trailorType);
+        sb.append('\n' + cargo);
+        sb.append('\n' + loadingRefNo);
+        sb.append('\n' + extraInfo);
 
         for (Entry entry : entries) {
-            entry.addToInterface(textView);
+            entry.addToInterface(sb);
         }
     }
 

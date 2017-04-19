@@ -3,6 +3,7 @@ package smartloc.driver.activities;
 import android.content.Intent;
 import android.util.Log;
 import android.view.View;
+import android.webkit.WebView;
 import android.widget.TextView;
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
@@ -14,22 +15,33 @@ import smartloc.driver.R;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.Status;
 
-public class CurrentOrderActivity extends AppCompatActivity {
+public class CurrentOrderActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "CurrentOrderActivity";
+
+    @Override
+    protected int getWebViewId() {
+        return R.id.web_view_current_order;
+    }
+
+    @Override
+    protected String getWebViewContents() {
+        StringBuilder sb = new StringBuilder();
+
+        Order currentOrder = findCurrentOrder();
+
+        if(currentOrder != null)
+            currentOrder.addToInterface(sb);
+
+        return sb.toString();
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_current_order);
 
-        Order currentOrder = findCurrentOrder();
-
-        if(currentOrder != null) {
-            TextView textView = (TextView)findViewById(R.id.text_view_current_order);
-
-            currentOrder.addToInterface(textView);
-        }
+        doWebViewInit();
 
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
     }

@@ -4,10 +4,10 @@
     android:id="@+id/activity_present_order"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingBottom="@dimen/activity_vertical_margin"
-    android:paddingLeft="@dimen/activity_horizontal_margin"
-    android:paddingRight="@dimen/activity_horizontal_margin"
-    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingBottom="0px"
+    android:paddingLeft="0px"
+    android:paddingRight="0px"
+    android:paddingTop="0px"
     tools:context="smartloc.driver.activities.CurrentOrderActivity">
 
     <LinearLayout
@@ -16,13 +16,11 @@
         android:layout_height="match_parent"
         android:layout_margin="0dp">
 
-        <TextView
+        <WebView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:id="@+id/text_view_current_order"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:scrollbars="vertical"
-            android:textSize="24sp" />
+            android:id="@+id/web_view_current_order" />
 
         <LinearLayout
             android:orientation="horizontal"

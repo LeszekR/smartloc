@@ -19,7 +19,6 @@ public abstract class WebViewActivity extends AppCompatActivity {
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
-    //This can't be a generic method because Java is a ridiculously stupid language
     public static void rebuildMessagesViewInActiveActivity(Class type) {
         if( activeActivity != null && activeActivity.getClass() == type )
             activeActivity.rebuildMessagesView(false);
@@ -71,7 +70,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
                 String newContents = getWebViewContents();
 
                 if(!newContents.equals(previousWebViewContents)) {
-                    WebView webView = (WebView) findViewById(R.id.web_view_messages);
+                    WebView webView = (WebView) findViewById(getWebViewId());
                     webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
 
                     if( useAnimation )
