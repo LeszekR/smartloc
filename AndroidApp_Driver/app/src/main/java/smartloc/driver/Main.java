@@ -114,6 +114,8 @@ public class Main extends Application {
             data.setFirstRun(false);
         }
 
+        DebugSettings.doDebugInit();
+
         lateInitDone = true;
     }
 

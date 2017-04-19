@@ -73,25 +73,24 @@ public abstract class WebViewActivity extends AppCompatActivity {
                     WebView webView = (WebView) findViewById(getWebViewId());
                     webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
 
+                    previousWebViewContents = newContents;
+
                     if( useAnimation )
                         webView.setVisibility(View.INVISIBLE);
 
-                    previousWebViewContents = newContents;
-
                     // scroll to bottom
-                    if( scrollToBottomInitially() ) {
-                        webView.setWebViewClient(new WebViewClient() {
-                            @Override
-                            public void onPageFinished(WebView view, String url) {
+                    webView.setWebViewClient(new WebViewClient() {
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            if( scrollToBottomInitially() )
                                 view.scrollTo(0, Integer.MAX_VALUE);
 
-                                if (useAnimation) {
-                                    view.setVisibility(View.VISIBLE);
-                                    view.startAnimation(fadeInAnimation);
-                                }
+                            if (useAnimation) {
+                                view.setVisibility(View.VISIBLE);
+                                view.startAnimation(fadeInAnimation);
                             }
-                        });
-                    }
+                        }
+                    });
                 }
             }
         });

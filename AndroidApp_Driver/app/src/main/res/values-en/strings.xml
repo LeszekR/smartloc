@@ -20,4 +20,8 @@
     <string name="button_messages">Messages</string>
     <string name="edit_view_hint_new_message">New message...</string>
     <string name="text_view_messages_title">Messages</string>
+    <string name="trailor_type">trailor type</string>
+    <string name="cargo">cargo</string>
+    <string name="loading_ref_no">loading ref no</string>
+    <string name="extra_info">extra info</string>
 </resources>

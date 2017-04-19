@@ -67,7 +67,7 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
-        sb.append("<div style=\"float: ");
+        sb.append("<div style='float: ");
         {
             if (alignLeft)
                 sb.append("left");
@@ -88,29 +88,29 @@ public class TextMessagesActivity extends WebViewActivity {
             else
                 sb.append("white");
 
-            sb.append("; border-radius: 18px; border: 1px solid lightgray; padding: 10px;\">");
+            sb.append("; border-radius: 18px; border: 1px solid lightgray; padding: 10px;'>");
 
             sb.append(Html.fromHtml(message).toString());
         }
         sb.append("</div>");
 
-        sb.append("<div style=\"clear: both;\"></div>");
+        sb.append("<div style='clear: both;'></div>");
 
-        sb.append("<div style=\"float: ");
+        sb.append("<div style='float: ");
         {
             if (alignLeft)
                 sb.append("left");
             else
                 sb.append("right");
 
-            sb.append("; height: 1em; color: gray;\">");
+            sb.append("; height: 1em; color: gray;'>");
 
             if( extraText != null )
                 sb.append(Html.fromHtml(extraText).toString());
         }
         sb.append("</div>");
 
-        sb.append("<div style=\"clear: both;\"></div>");
+        sb.append("<div style='clear: both;'></div>");
     }
 
     private void sendAndRegister(String message) {

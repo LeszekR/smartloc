@@ -3,10 +3,13 @@ package smartloc.driver.communication;
 import android.util.Log;
 import android.webkit.WebView;
 
+import java.util.ArrayList;
 import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.activities.WebViewActivity;
+import smartloc.driver.order.entries.Entry;
+import smartloc.driver.order.entries.Loading;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.order.Order;
@@ -80,7 +83,7 @@ class ReceivedPacketInterpreter {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<Order> orders = data.getOrders();
 
-        Order newOrder = new Order(revision, orderID, Status.CURRENT, trailorType, cargo, loadingRefNo, extraInfo);
+        Order newOrder = new Order(revision, orderID, Status.CURRENT, trailorType, cargo, loadingRefNo, extraInfo, new ArrayList<Loading>());
 
         orders.add(newOrder);
         data.setOrders(orders);

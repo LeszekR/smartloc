@@ -2,6 +2,9 @@ package smartloc.driver.order.entries;
 
 import java.util.Date;
 
+import smartloc.driver.R;
+import smartloc.driver.Util;
+
 public class Loading extends Entry {
     //Data
     private Date startDate;
@@ -23,7 +26,20 @@ public class Loading extends Entry {
         return endHasExactTime;
     }
 
+    public Loading() {
+    }
+
+    public Loading(Date startDate, Date endDate, boolean startHasExactTime, boolean endHasExactTime) {
+        this.startDate = startDate;
+        this.endDate = endDate;
+        this.startHasExactTime = startHasExactTime;
+        this.endHasExactTime = endHasExactTime;
+    }
+
     @Override
     public void addToInterface(StringBuilder sb) {
+        super.addToInterface(sb);
+
+        // TODO
     }
 }

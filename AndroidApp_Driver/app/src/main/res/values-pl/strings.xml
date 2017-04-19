@@ -20,4 +20,8 @@
     <string name="button_messages">Wiadomości</string>
     <string name="edit_view_hint_new_message">Napisz wiadomość...</string>
     <string name="text_view_messages_title">Wiadomości</string>
+    <string name="trailor_type">typ naczepy</string>
+    <string name="cargo">ładunek</string>
+    <string name="loading_ref_no">nr załadunku</string>
+    <string name="extra_info">dodatkowe informacje</string>
 </resources>
