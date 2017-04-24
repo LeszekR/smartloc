@@ -24,4 +24,6 @@
     <string name="cargo">cargo</string>
     <string name="loading_ref_no">loading ref no</string>
     <string name="extra_info">extra info</string>
+    <string name="entry_number">no.</string>
+    <string name="order_loading">LOADING</string>
 </resources>

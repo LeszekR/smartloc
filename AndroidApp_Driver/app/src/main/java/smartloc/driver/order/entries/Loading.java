@@ -4,6 +4,7 @@ import java.util.Date;
 
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.order.Order;
 
 public class Loading extends Entry {
     //Data
@@ -37,9 +38,14 @@ public class Loading extends Entry {
     }
 
     @Override
-    public void addToInterface(StringBuilder sb) {
-        super.addToInterface(sb);
+    public void addToInterface(StringBuilder sb, Order order) {
+        super.addToInterface(sb, order);
 
         // TODO
+    }
+
+    @Override
+    protected int getLabelId() {
+        return R.string.order_loading;
     }
 }

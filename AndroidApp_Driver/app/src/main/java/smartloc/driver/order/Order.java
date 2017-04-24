@@ -128,7 +128,7 @@ public class Order {
 
         //Entries
         for (Entry entry : entries) {
-            entry.addToInterface(sb);
+            entry.addToInterface(sb, this);
         }
     }
 
