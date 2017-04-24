@@ -34,7 +34,7 @@ public class CurrentOrderActivity extends WebViewActivity {
             Order currentOrder = findCurrentOrder();
 
             if (currentOrder != null)
-                currentOrder.addToInterface(sb);
+                currentOrder.addToInterface(sb, false);
         }
         sb.append("</div>");
         sb.append("</body>");

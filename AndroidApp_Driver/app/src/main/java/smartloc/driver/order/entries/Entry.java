@@ -9,11 +9,11 @@ import smartloc.driver.order.Order;
 public abstract class Entry {
     protected abstract int getLabelId();
 
-    public void addToInterface(StringBuilder sb, Order order) {
+    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         int number = getNumberToShow(order);
 
         //Title
-        sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
+        sb.append("<div style='background-color: #eaeaea; border-bottom: 1px solid gray; padding: 10px;'>");
         {
             sb.append(Util.translate(getLabelId()));
 

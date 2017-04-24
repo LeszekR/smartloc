@@ -30,7 +30,7 @@ public class AllOrdersActivity extends WebViewActivity {
             Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
             for (Order order : orders) {
-                order.addToInterface(sb);
+                order.addToInterface(sb, true);
             }
         }
         sb.append("</div>");

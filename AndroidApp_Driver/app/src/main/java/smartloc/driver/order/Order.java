@@ -73,62 +73,67 @@ public class Order {
         this.entries = entries;
     }
 
-    public void addToInterface(StringBuilder sb) {
-        //Order ID
+    public void addToInterface(StringBuilder sb, boolean compact) {
+        //Order ID and status
         sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
         {
             sb.append(Util.translate(R.string.order) + ' ' + orderID);
-            sb.append("<br/>");
 
-            sb.append(status.translated());
+            //Status
+            if( !compact ) {
+                sb.append("<br/>");
+                sb.append(status.translated());
+            }
         }
         sb.append("</div>");
 
-        //Trailor type
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(Util.translate(R.string.trailor_type) + ':');
-            sb.append("<br/>");
-
-            sb.append(trailorType);
-        }
-        sb.append("</div>");
-
-        //Cargo
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(Util.translate(R.string.cargo) + ':');
-            sb.append("<br/>");
-
-            sb.append(cargo);
-        }
-        sb.append("</div>");
-
-        //Loading ref no
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(Util.translate(R.string.loading_ref_no) + ':');
-            sb.append("<br/>");
-
-            sb.append(loadingRefNo);
-        }
-        sb.append("</div>");
-
-        //Extra info
-        if( extraInfo != null && !extraInfo.isEmpty() ) {
+        if( !compact ) {
+            //Trailor type
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                sb.append(Util.translate(R.string.extra_info) + ':');
+                sb.append(Util.translate(R.string.trailor_type) + ':');
                 sb.append("<br/>");
 
-                sb.append(extraInfo);
+                sb.append(trailorType);
             }
             sb.append("</div>");
+
+            //Cargo
+            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+            {
+                sb.append(Util.translate(R.string.cargo) + ':');
+                sb.append("<br/>");
+
+                sb.append(cargo);
+            }
+            sb.append("</div>");
+
+            //Loading ref no
+            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+            {
+                sb.append(Util.translate(R.string.loading_ref_no) + ':');
+                sb.append("<br/>");
+
+                sb.append(loadingRefNo);
+            }
+            sb.append("</div>");
+
+            //Extra info
+            if (extraInfo != null && !extraInfo.isEmpty()) {
+                sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+                {
+                    sb.append(Util.translate(R.string.extra_info) + ':');
+                    sb.append("<br/>");
+
+                    sb.append(extraInfo);
+                }
+                sb.append("</div>");
+            }
         }
 
         //Entries
         for (Entry entry : entries) {
-            entry.addToInterface(sb, this);
+            entry.addToInterface(sb, compact, this);
         }
     }
 

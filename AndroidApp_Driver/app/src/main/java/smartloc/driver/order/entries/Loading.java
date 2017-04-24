@@ -38,8 +38,8 @@ public class Loading extends Entry {
     }
 
     @Override
-    public void addToInterface(StringBuilder sb, Order order) {
-        super.addToInterface(sb, order);
+    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
+        super.addToInterface(sb, compact, order);
 
         // TODO
     }
