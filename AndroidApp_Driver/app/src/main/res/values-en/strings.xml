@@ -26,4 +26,7 @@
     <string name="extra_info">extra info</string>
     <string name="entry_number">no.</string>
     <string name="order_loading">LOADING</string>
+    <string name="order_unloading">UNLOADING</string>
+    <string name="order_final_customs">FINAL CUSTOMS CLEARANCE</string>
+    <string name="order_border_customs">CUSTOMS CLEARANCE ON BORDER</string>
 </resources>

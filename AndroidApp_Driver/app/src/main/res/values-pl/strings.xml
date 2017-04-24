@@ -26,4 +26,7 @@
     <string name="extra_info">dodatkowe informacje</string>
     <string name="entry_number">nr</string>
     <string name="order_loading">ZAŁADUNEK</string>
+    <string name="order_unloading">ROZŁADUNEK</string>
+    <string name="order_final_customs">ODPRAWA CELNA KOŃCOWA</string>
+    <string name="order_border_customs">ODPRAWA CELNA NA GRANICY</string>
 </resources>
