@@ -3,6 +3,7 @@ package smartloc.driver.persistentData;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import java.util.HashSet;

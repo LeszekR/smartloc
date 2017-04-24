@@ -3,11 +3,15 @@ package smartloc.driver.persistentData;
 import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.lang.reflect.Type;
 
+import smartloc.driver.order.Order;
+
 public class PersistentDataJsonEntry<T> {
     //Data
+    private Gson gson;
     private String key;
     private SharedPreferences sharedPreferences;
     private T defaultValue;
@@ -20,6 +24,12 @@ public class PersistentDataJsonEntry<T> {
         this.sharedPreferences = sharedPreferences;
         this.defaultValue = defaultValue;
         this.typeTokenType = typeTokenType;
+
+        GsonBuilder gsonBilder = new GsonBuilder();
+        //Unfortunately you have to register type adapter for all abstract classes manually
+        //because gson doesn't handle them by default for some reason
+        gsonBilder.registerTypeAdapter(Order.class, new InterfaceAdapter<Order>());
+        gson = gsonBilder.create();
     }
 
     public T get() {
@@ -28,10 +38,8 @@ public class PersistentDataJsonEntry<T> {
 
             if (json.isEmpty())
                 cachedData = defaultValue;
-            else {
-                Gson gson = new Gson();
+            else
                 cachedData = gson.fromJson(json, typeTokenType);
-            }
 
             hasCachedData = true;
         }
@@ -40,7 +48,6 @@ public class PersistentDataJsonEntry<T> {
     }
 
     public void set(T data) {
-        Gson gson = new Gson();
         String json = gson.toJson(data, typeTokenType);
 
         sharedPreferences.edit().putString(key, json).apply();

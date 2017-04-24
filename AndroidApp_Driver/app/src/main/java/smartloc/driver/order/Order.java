@@ -8,11 +8,10 @@ import java.util.List;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.order.entries.Entry;
-import smartloc.driver.order.entries.Loading;
 
 public class Order {
     //Data
-    private List<Loading> entries; // TODO: change to Entry
+    private List<Entry> entries;
     private int revision; // unique
     private String orderID;
     private Status status;
@@ -49,7 +48,7 @@ public class Order {
         return extraInfo;
     }
 
-    public List<Loading> getEntries() { // TODO: change to Entry
+    public List<Entry> getEntries() {
         return entries;
     }
 
@@ -63,7 +62,7 @@ public class Order {
                  String cargo,
                  String loadingRefNo,
                  String extraInfo,
-                 List<Loading> entries) { // TODO: change to Entry
+                 List<Entry> entries) {
         this.revision = revision;
         this.orderID = orderID;
         this.status = status;
@@ -75,66 +74,62 @@ public class Order {
     }
 
     public void addToInterface(StringBuilder sb) {
-        sb.append("<body style='margin: 0; font-size: 18pt;'>");
+        //Order ID
+        sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
         {
-            //Order ID
-            sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
-            {
-                sb.append(Util.translate(R.string.order) + ' ' + orderID);
-                sb.append("<br/>");
+            sb.append(Util.translate(R.string.order) + ' ' + orderID);
+            sb.append("<br/>");
 
-                sb.append(status.translated());
-            }
-            sb.append("</div>");
-
-            //Trailor type
-            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-            {
-                sb.append(Util.translate(R.string.trailor_type) + ':');
-                sb.append("<br/>");
-
-                sb.append(trailorType);
-            }
-            sb.append("</div>");
-
-            //Cargo
-            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-            {
-                sb.append(Util.translate(R.string.cargo) + ':');
-                sb.append("<br/>");
-
-                sb.append(cargo);
-            }
-            sb.append("</div>");
-
-            //Loading ref no
-            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-            {
-                sb.append(Util.translate(R.string.loading_ref_no) + ':');
-                sb.append("<br/>");
-
-                sb.append(loadingRefNo);
-            }
-            sb.append("</div>");
-
-            //Extra info
-            if( extraInfo != null && !extraInfo.isEmpty() ) {
-                sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-                {
-                    sb.append(Util.translate(R.string.extra_info) + ':');
-                    sb.append("<br/>");
-
-                    sb.append(extraInfo);
-                }
-                sb.append("</div>");
-            }
-
-            //Entries
-            for (Entry entry : entries) {
-                entry.addToInterface(sb);
-            }
+            sb.append(status.translated());
         }
-        sb.append("</body>");
+        sb.append("</div>");
+
+        //Trailor type
+        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+        {
+            sb.append(Util.translate(R.string.trailor_type) + ':');
+            sb.append("<br/>");
+
+            sb.append(trailorType);
+        }
+        sb.append("</div>");
+
+        //Cargo
+        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+        {
+            sb.append(Util.translate(R.string.cargo) + ':');
+            sb.append("<br/>");
+
+            sb.append(cargo);
+        }
+        sb.append("</div>");
+
+        //Loading ref no
+        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+        {
+            sb.append(Util.translate(R.string.loading_ref_no) + ':');
+            sb.append("<br/>");
+
+            sb.append(loadingRefNo);
+        }
+        sb.append("</div>");
+
+        //Extra info
+        if( extraInfo != null && !extraInfo.isEmpty() ) {
+            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+            {
+                sb.append(Util.translate(R.string.extra_info) + ':');
+                sb.append("<br/>");
+
+                sb.append(extraInfo);
+            }
+            sb.append("</div>");
+        }
+
+        //Entries
+        for (Entry entry : entries) {
+            entry.addToInterface(sb);
+        }
     }
 
     @Override

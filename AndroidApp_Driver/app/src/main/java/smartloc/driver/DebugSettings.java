@@ -4,6 +4,7 @@ import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -25,12 +26,12 @@ public class DebugSettings {
     private static void addExampleOrder() {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        Set<Order> orders = persistentData.getOrders();
+        Set<Order> orders = new HashSet<>();//persistentData.getOrders();
 
         if( !orders.isEmpty() )
             return;
 
-        List<Loading> entries = new ArrayList<>();
+        List<Entry> entries = new ArrayList<>();
 
         Loading loading = new Loading(new Date(), new Date(), true, true);
 

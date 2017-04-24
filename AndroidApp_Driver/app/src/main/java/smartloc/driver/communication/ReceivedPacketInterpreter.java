@@ -83,7 +83,7 @@ class ReceivedPacketInterpreter {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<Order> orders = data.getOrders();
 
-        Order newOrder = new Order(revision, orderID, Status.CURRENT, trailorType, cargo, loadingRefNo, extraInfo, new ArrayList<Loading>());
+        Order newOrder = new Order(revision, orderID, Status.CURRENT, trailorType, cargo, loadingRefNo, extraInfo, new ArrayList<Entry>());
 
         orders.add(newOrder);
         data.setOrders(orders);

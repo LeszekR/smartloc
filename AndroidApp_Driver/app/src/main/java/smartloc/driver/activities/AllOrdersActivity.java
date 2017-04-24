@@ -24,11 +24,17 @@ public class AllOrdersActivity extends WebViewActivity {
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
 
-        Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
+        sb.append("<body style='margin: 0; font-size: 18pt;'>");
+        sb.append("<div style='overflow-x: hidden;'>");
+        {
+            Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
-        for(Order order : orders) {
-            order.addToInterface(sb);
+            for (Order order : orders) {
+                order.addToInterface(sb);
+            }
         }
+        sb.append("</div>");
+        sb.append("</body>");
 
         return sb.toString();
     }

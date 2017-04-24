@@ -28,10 +28,16 @@ public class CurrentOrderActivity extends WebViewActivity {
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
 
-        Order currentOrder = findCurrentOrder();
+        sb.append("<body style='margin: 0; font-size: 18pt;'>");
+        sb.append("<div style='overflow-x: hidden;'>");
+        {
+            Order currentOrder = findCurrentOrder();
 
-        if(currentOrder != null)
-            currentOrder.addToInterface(sb);
+            if (currentOrder != null)
+                currentOrder.addToInterface(sb);
+        }
+        sb.append("</div>");
+        sb.append("</body>");
 
         return sb.toString();
     }

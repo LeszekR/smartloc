@@ -29,12 +29,18 @@ public class TextMessagesActivity extends WebViewActivity {
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
 
-        List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
-        Collections.sort(messages);
+        sb.append("<body>");
+        sb.append("<div style='overflow-x: hidden;'>");
+        {
+            List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
+            Collections.sort(messages);
 
-        for(TextMessage message : messages) {
-            appendMessage(sb, message.getMessage(), message.isFromServer(), null);
+            for (TextMessage message : messages) {
+                appendMessage(sb, message.getMessage(), message.isFromServer(), null);
+            }
         }
+        sb.append("</div>");
+        sb.append("</body>");
 
         return sb.toString();
     }
