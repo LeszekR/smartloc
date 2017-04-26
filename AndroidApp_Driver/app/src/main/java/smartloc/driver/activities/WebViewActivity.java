@@ -7,9 +7,11 @@ import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import smartloc.driver.GlobalJavascriptInterface;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 
@@ -58,6 +60,13 @@ public abstract class WebViewActivity extends AppCompatActivity {
         WebView webView = (WebView)findViewById(getWebViewId());
 
         webView.setBackgroundColor(Color.TRANSPARENT);
+
+        WebSettings settings = webView.getSettings();
+        settings.setJavaScriptEnabled(true);
+
+        webView.addJavascriptInterface(Main.getInstance().getJavascriptInterface(),
+                GlobalJavascriptInterface.NAME_IN_JAVASCRIPT);
+
         rebuildMessagesView(true);
     }
 

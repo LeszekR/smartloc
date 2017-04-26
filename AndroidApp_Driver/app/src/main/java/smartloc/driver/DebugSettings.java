@@ -33,7 +33,14 @@ public class DebugSettings {
 
         List<Entry> entries = new ArrayList<>();
 
-        Loading loading = new Loading(new Date(), new Date(), true, true);
+        Loading loading = new Loading(new Date(),
+                true,
+                new Date(),
+                true,
+                "Fabryka mebli skórzanych \"Fotelik\"",
+                "PL-80-307\nul. Prosty Zakręt 8/40",
+                90.349f,
+                -39.12f);
 
         entries.add(loading);
 

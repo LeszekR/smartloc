@@ -5,6 +5,7 @@ import android.app.Application;
 import android.content.Intent;
 import android.os.Handler;
 import android.util.Log;
+import android.webkit.JavascriptInterface;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -27,6 +28,7 @@ public class Main extends Application {
     private Sender sender = new Sender();
     private Receiver receiver = new Receiver();
     private LocationTracker locationTracker;
+    private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
 
     //Constants
     private static final String LOG_TAG = "Main";
@@ -51,6 +53,10 @@ public class Main extends Application {
 
     public LocationTracker getLocationTracker() {
         return locationTracker;
+    }
+
+    public GlobalJavascriptInterface getJavascriptInterface() {
+        return javascriptInterface;
     }
 
     @Override

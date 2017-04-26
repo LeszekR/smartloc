@@ -1,5 +1,7 @@
 package smartloc.driver.order.entries;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
 
 import smartloc.driver.R;
@@ -8,6 +10,7 @@ import smartloc.driver.order.Order;
 
 public abstract class Entry {
     protected abstract int getLabelId();
+    protected String getFirstSectionExtraInfo() { return null; }
 
     public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         int number = getNumberToShow(order);
@@ -23,6 +26,10 @@ public abstract class Entry {
                 sb.append(' ');
                 sb.append(number);
             }
+
+            String extraInfo = getFirstSectionExtraInfo();
+            if( extraInfo != null )
+                sb.append(extraInfo);
         }
         sb.append("</div>");
     }
@@ -47,5 +54,12 @@ public abstract class Entry {
             return -1;
 
         return myIndex + 1;
+    }
+
+    protected String formatDate(Date date, boolean hasExactTime) {
+        if( hasExactTime )
+            return new SimpleDateFormat("d MMM HH:mm").format(date);
+        else
+            return new SimpleDateFormat("d MMM").format(date);
     }
 }

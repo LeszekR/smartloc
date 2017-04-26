@@ -1,5 +1,7 @@
 package smartloc.driver;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
@@ -48,5 +50,25 @@ public class Util {
         e.printStackTrace(new PrintWriter(sw));
 
         return e.getMessage() + "\n" + sw.toString();
+    }
+
+    public static String latitudeToString(float latitude) {
+        if( latitude >= 0f )
+            return latitude + " °N";
+        else
+            return (-latitude) + " °S";
+    }
+
+    public static String longitudeToString(float longitude) {
+        if( longitude >= 0f )
+            return longitude + " °E";
+        else
+            return (-longitude) + " °W";
+    }
+
+    public static void copyToClipboard(String text) {
+        ClipboardManager clipboard = (ClipboardManager)Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipData clip = ClipData.newPlainText(text, text);
+        clipboard.setPrimaryClip(clip);
     }
 }
