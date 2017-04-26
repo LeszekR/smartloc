@@ -78,41 +78,43 @@ public class Loading extends Entry {
         }
         sb.append("</div>");
 
-        //Place address
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(placeAddress.replace("\n", "<br/>"));
-
-            sb.append("<br/>");
-
-            //Latitude/longitude
-            sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
+        if( !compact ) {
+            //Place address
+            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                sb.append("<table style='width: 100%; text-align: center;'>");
-                {
-                    sb.append("<tr onClick=\"Android.copyLocation(" + latitude + ", " + longitude + ");\">");
-                    {
-                        //Latitude
-                        sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");
-                        {
-                            sb.append(Util.latitudeToString(latitude));
-                        }
-                        sb.append("</td>");
+                sb.append(placeAddress.replace("\n", "<br/>"));
 
-                        //Longitude
-                        sb.append("<td>");
+                sb.append("<br/>");
+
+                //Latitude/longitude
+                sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
+                {
+                    sb.append("<table style='width: 100%; text-align: center;'>");
+                    {
+                        sb.append("<tr onClick=\"Android.copyLocation(" + latitude + ", " + longitude + ");\">");
                         {
-                            sb.append(Util.longitudeToString(longitude));
+                            //Latitude
+                            sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");
+                            {
+                                sb.append(Util.latitudeToString(latitude));
+                            }
+                            sb.append("</td>");
+
+                            //Longitude
+                            sb.append("<td>");
+                            {
+                                sb.append(Util.longitudeToString(longitude));
+                            }
+                            sb.append("</td>");
                         }
-                        sb.append("</td>");
+                        sb.append("</tr>");
                     }
-                    sb.append("</tr>");
+                    sb.append("</table>");
                 }
-                sb.append("</table");
+                sb.append("</div>");
             }
             sb.append("</div>");
         }
-        sb.append("</div>");
     }
 
     @Override

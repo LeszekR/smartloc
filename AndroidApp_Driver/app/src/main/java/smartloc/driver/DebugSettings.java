@@ -33,7 +33,7 @@ public class DebugSettings {
 
         List<Entry> entries = new ArrayList<>();
 
-        Loading loading = new Loading(new Date(),
+        Loading loading1 = new Loading(new Date(),
                 true,
                 new Date(),
                 true,
@@ -42,7 +42,18 @@ public class DebugSettings {
                 90.349f,
                 -39.12f);
 
-        entries.add(loading);
+        entries.add(loading1);
+
+        Loading loading2 = new Loading(new Date(),
+                true,
+                new Date(),
+                true,
+                "Jakieś miejsce",
+                "Ulica jakaśtam 1/2",
+                -35.859f,
+                71.94f);
+
+        entries.add(loading2);
 
         Order order = new Order(0,
                 "16000286",
