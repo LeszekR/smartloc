@@ -9,31 +9,54 @@ public class TextMessage implements Comparable<TextMessage> {
     private long viewedTimestampSeconds = -1;
     private boolean fromServer;
 
+    public TextMessage(String message, boolean fromServer) {
+        this.message = message;
+        this.fromServer = fromServer;
+    }
+
     //Getters
     public int getTextMessageIDAssignedByMe() {
-        if( isFromServer() )
+        if (isFromServer())
             return -1;
 
         return textMessageID;
     }
+
     public int getTextMessageIDAssignedByServer() {
-        if( !isFromServer() )
+        if (!isFromServer())
             return -1;
 
         return textMessageID;
     }
+
     public String getMessage() {
         return message;
     }
+
     public long getSentTimestampSeconds() {
         return sentTimestampSeconds;
     }
+
+    public void setSentTimestampSeconds(long sentTimestampSeconds) {
+        this.sentTimestampSeconds = sentTimestampSeconds;
+    }
+
     public long getReceivedTimestampSeconds() {
         return receivedTimestampSeconds;
     }
+
+    public void setReceivedTimestampSeconds(long receivedTimestampSeconds) {
+        this.receivedTimestampSeconds = receivedTimestampSeconds;
+    }
+
     public long getViewedTimestampSeconds() {
         return viewedTimestampSeconds;
     }
+
+    public void setViewedTimestampSeconds(long viewedTimestampSeconds) {
+        this.viewedTimestampSeconds = viewedTimestampSeconds;
+    }
+
     public boolean isFromServer() {
         return fromServer;
     }
@@ -42,27 +65,13 @@ public class TextMessage implements Comparable<TextMessage> {
     public void setTextMessageID(int textMessageID) {
         this.textMessageID = textMessageID;
     }
-    public void setSentTimestampSeconds(long sentTimestampSeconds) {
-        this.sentTimestampSeconds = sentTimestampSeconds;
-    }
-    public void setReceivedTimestampSeconds(long receivedTimestampSeconds) {
-        this.receivedTimestampSeconds = receivedTimestampSeconds;
-    }
-    public void setViewedTimestampSeconds(long viewedTimestampSeconds) {
-        this.viewedTimestampSeconds = viewedTimestampSeconds;
-    }
-
-    public TextMessage(String message, boolean fromServer) {
-        this.message = message;
-        this.fromServer = fromServer;
-    }
 
     @Override
     public boolean equals(Object other) {
-        if( !(other instanceof TextMessage) )
+        if (!(other instanceof TextMessage))
             return false;
 
-        TextMessage otherMessage = (TextMessage)other;
+        TextMessage otherMessage = (TextMessage) other;
 
         return textMessageID == otherMessage.textMessageID
                 && fromServer == otherMessage.fromServer;
@@ -79,9 +88,9 @@ public class TextMessage implements Comparable<TextMessage> {
     }
 
     private long getTimeForComparison() {
-        if( fromServer )
+        if (fromServer)
             return sentTimestampSeconds;
-        else if( receivedTimestampSeconds >= 0 )
+        else if (receivedTimestampSeconds >= 0)
             return receivedTimestampSeconds;
         else
             return sentTimestampSeconds;

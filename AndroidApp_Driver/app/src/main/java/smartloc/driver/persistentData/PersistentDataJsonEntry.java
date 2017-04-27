@@ -33,7 +33,7 @@ public class PersistentDataJsonEntry<T> {
     }
 
     public T get() {
-        if( !hasCachedData ) {
+        if (!hasCachedData) {
             String json = sharedPreferences.getString(key, "");
 
             if (json.isEmpty())

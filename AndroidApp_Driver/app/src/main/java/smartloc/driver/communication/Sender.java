@@ -1,12 +1,7 @@
 package smartloc.driver.communication;
 
-import android.content.Context;
 import android.location.Location;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.telephony.TelephonyManager;
 import android.util.Log;
-import android.util.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -16,13 +11,14 @@ import smartloc.driver.Main;
 import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.tracking.Position;
 
+import static smartloc.driver.tracking.LocationSender.getLocation;
+
 public class Sender {
+    //Constants
+    private static final String LOG_TAG = "Sender";
     //Data
     private RawSender rawSender = new RawSender();
     private SenderScheduler scheduler = new SenderScheduler();
-
-    //Constants
-    private static final String LOG_TAG = "Sender";
 
     //Getters
     public RawSender getRawSender() {
@@ -60,16 +56,13 @@ public class Sender {
     }
 
     public int sendTextMessage(String text, int textMessageID) {
-        String longitude;
-        String latitude;
+        String longitude = "";
+        String latitude = "";
 
         Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
         if (location != null) {
             longitude = String.valueOf(location.getLongitude());
             latitude = String.valueOf(location.getLatitude());
-        } else {
-            longitude = "";
-            latitude = "";
         }
 
         Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE,
@@ -83,6 +76,22 @@ public class Sender {
         scheduler.schedule(packet, true);
 
         return textMessageID;
+    }
+
+    public void sendPasswordRequest(String firebaseId) {
+        Location location = null;
+
+        if (Main.getInstance().getPersistentData().trackingEnabled())
+            location = getLocation();
+
+        Packet packet = new Packet(PacketTypeToServer.ACTIVATE,
+                0,
+                location != null ? String.valueOf(location.getTime()) : "",
+                location != null ? String.valueOf(location.getLongitude()): "",
+                location != null ? String.valueOf(location.getLatitude()): "",
+                firebaseId);
+        Log.d(LOG_TAG, "Password request: " + packet.toSendableString());
+        scheduler.schedule(packet, true);
     }
 
     private long millisToSeconds(long millis) {

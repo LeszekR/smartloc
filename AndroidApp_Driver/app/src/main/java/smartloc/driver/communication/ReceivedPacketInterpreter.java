@@ -1,7 +1,6 @@
 package smartloc.driver.communication;
 
 import android.util.Log;
-import android.webkit.WebView;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -9,30 +8,30 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
+import smartloc.driver.order.Order;
+import smartloc.driver.order.OrderUtility;
+import smartloc.driver.order.Status;
 import smartloc.driver.order.entries.BorderCustoms;
 import smartloc.driver.order.entries.Entry;
 import smartloc.driver.order.entries.FinalCustoms;
 import smartloc.driver.order.entries.Loading;
 import smartloc.driver.order.entries.Unloading;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.activities.TextMessagesActivity;
-import smartloc.driver.order.Order;
-import smartloc.driver.order.OrderUtility;
-import smartloc.driver.order.Status;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
 
 class ReceivedPacketInterpreter {
     //Constants
-    private static final String LOG_TAG = "ReceivedPacketInterpreter";
+    private static final String LOG_TAG = "ReceivedPacketInterpret";
 
     static void receivedConfirmedTextMessageReception(long timestamp, int textMessageID) {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();
 
-        for(TextMessage message : messages) {
-            if( message.getTextMessageIDAssignedByMe() == textMessageID ) {
+        for (TextMessage message : messages) {
+            if (message.getTextMessageIDAssignedByMe() == textMessageID) {
                 message.setReceivedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
@@ -49,8 +48,8 @@ class ReceivedPacketInterpreter {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();
 
-        for(TextMessage message : messages) {
-            if( message.getTextMessageIDAssignedByMe() == textMessageID ) {
+        for (TextMessage message : messages) {
+            if (message.getTextMessageIDAssignedByMe() == textMessageID) {
                 message.setViewedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
@@ -64,7 +63,7 @@ class ReceivedPacketInterpreter {
     }
 
     static void receivedTextMessage(int textMessageID, long timestamp, String sender, String text) {
-        if( TextMessageUtility.textMessageExistsSentFromServer(textMessageID) )
+        if (TextMessageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
         PersistentData data = Main.getInstance().getPersistentData();
@@ -84,7 +83,7 @@ class ReceivedPacketInterpreter {
     static void receivedOrder(List<String> vars) {
         int revision = Integer.valueOf(vars.get(0));
 
-        if( OrderUtility.orderExists(revision) )
+        if (OrderUtility.orderExists(revision))
             return; // just don't do anything if we already have it
 
         String orderID = vars.get(1);
@@ -98,18 +97,29 @@ class ReceivedPacketInterpreter {
         int loadingsCount = Integer.valueOf(vars.get(6));
         int curIndex = 7;
 
-        for( int i = 0; i < loadingsCount; i++ ) {
-            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            String company = vars.get(curIndex); curIndex++;
-            String city = vars.get(curIndex); curIndex++;
-            String code1 = vars.get(curIndex); curIndex++;
-            String code2 = vars.get(curIndex); curIndex++;
-            String street = vars.get(curIndex); curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+        for (int i = 0; i < loadingsCount; i++) {
+            long startDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            String company = vars.get(curIndex);
+            curIndex++;
+            String city = vars.get(curIndex);
+            curIndex++;
+            String code1 = vars.get(curIndex);
+            curIndex++;
+            String code2 = vars.get(curIndex);
+            curIndex++;
+            String street = vars.get(curIndex);
+            curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
 
             entries.add(new Loading(new Date(startDate),
                     true,
@@ -129,23 +139,39 @@ class ReceivedPacketInterpreter {
         int unloadingsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
-        for( int i = 0; i < unloadingsCount; i++ ) {
-            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            String company = vars.get(curIndex); curIndex++;
-            String city = vars.get(curIndex); curIndex++;
-            String code1 = vars.get(curIndex); curIndex++;
-            String code2 = vars.get(curIndex); curIndex++;
-            String street = vars.get(curIndex); curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
-            int ferryCount = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            String port = vars.get(curIndex); curIndex++;
-            String targetPort = vars.get(curIndex); curIndex++;
-            String shipowner = vars.get(curIndex); curIndex++;
-            long departureDate = Long.valueOf(curIndex); curIndex++;
+        for (int i = 0; i < unloadingsCount; i++) {
+            long startDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            String company = vars.get(curIndex);
+            curIndex++;
+            String city = vars.get(curIndex);
+            curIndex++;
+            String code1 = vars.get(curIndex);
+            curIndex++;
+            String code2 = vars.get(curIndex);
+            curIndex++;
+            String street = vars.get(curIndex);
+            curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
+            int ferryCount = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            String port = vars.get(curIndex);
+            curIndex++;
+            String targetPort = vars.get(curIndex);
+            curIndex++;
+            String shipowner = vars.get(curIndex);
+            curIndex++;
+            long departureDate = Long.valueOf(curIndex);
+            curIndex++;
 
             entries.add(new Unloading(new Date(startDate),
                     true,
@@ -170,18 +196,29 @@ class ReceivedPacketInterpreter {
         int borderCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
-        for( int i = 0; i < borderCustomsCount; i++ ) {
-            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            String company = vars.get(curIndex); curIndex++;
-            String city = vars.get(curIndex); curIndex++;
-            String code1 = vars.get(curIndex); curIndex++;
-            String code2 = vars.get(curIndex); curIndex++;
-            String street = vars.get(curIndex); curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+        for (int i = 0; i < borderCustomsCount; i++) {
+            long startDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            String company = vars.get(curIndex);
+            curIndex++;
+            String city = vars.get(curIndex);
+            curIndex++;
+            String code1 = vars.get(curIndex);
+            curIndex++;
+            String code2 = vars.get(curIndex);
+            curIndex++;
+            String street = vars.get(curIndex);
+            curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
 
             entries.add(new BorderCustoms(new Date(startDate),
                     true,
@@ -201,18 +238,29 @@ class ReceivedPacketInterpreter {
         int finalCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
-        for( int i = 0; i < finalCustomsCount; i++ ) {
-            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
-            String company = vars.get(curIndex); curIndex++;
-            String city = vars.get(curIndex); curIndex++;
-            String code1 = vars.get(curIndex); curIndex++;
-            String code2 = vars.get(curIndex); curIndex++;
-            String street = vars.get(curIndex); curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+        for (int i = 0; i < finalCustomsCount; i++) {
+            long startDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex));
+            curIndex++;
+            String company = vars.get(curIndex);
+            curIndex++;
+            String city = vars.get(curIndex);
+            curIndex++;
+            String code1 = vars.get(curIndex);
+            curIndex++;
+            String code2 = vars.get(curIndex);
+            curIndex++;
+            String street = vars.get(curIndex);
+            curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex));
+            curIndex++;
 
             entries.add(new FinalCustoms(new Date(startDate),
                     true,
@@ -246,5 +294,10 @@ class ReceivedPacketInterpreter {
             orders.add(newOrder);
             data.setOrders(orders);
         }
+    }
+
+    static void receivedActivation(String password, String lastMessageID) {
+        Main.getInstance().getPersistentData().setPassword(password);
+        Main.getInstance().getPersistentData().setNextTextMessageID(Integer.valueOf(lastMessageID) + 1);
     }
 }

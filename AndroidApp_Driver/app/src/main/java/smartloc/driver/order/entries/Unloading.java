@@ -3,7 +3,6 @@ package smartloc.driver.order.entries;
 import java.util.Date;
 
 import smartloc.driver.R;
-import smartloc.driver.order.Order;
 
 public class Unloading extends EntryWithAddress {
     //Data
@@ -12,10 +11,6 @@ public class Unloading extends EntryWithAddress {
     private String targetPort;
     private String shipowner;
     private Date departureDate;
-
-    public int getFerryCount() {
-        return ferryCount;
-    }
 
     public Unloading(Date startDate,
                      boolean startHasExactTime,
@@ -42,6 +37,10 @@ public class Unloading extends EntryWithAddress {
         this.targetPort = targetPort;
         this.shipowner = shipowner;
         this.departureDate = departureDate;
+    }
+
+    public int getFerryCount() {
+        return ferryCount;
     }
 
     @Override

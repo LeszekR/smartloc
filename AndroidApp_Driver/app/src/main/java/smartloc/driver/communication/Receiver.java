@@ -8,11 +8,10 @@ import smartloc.driver.Util;
 import smartloc.driver.communication.raw.RawReceiver;
 
 public class Receiver {
-    //Data
-    private RawReceiver rawReceiver = new RawReceiver();
-
     //Constants
     private static final String LOG_TAG = "Receiver";
+    //Data
+    private RawReceiver rawReceiver = new RawReceiver();
 
     //Getters
     public RawReceiver getRawReceiver() {
@@ -44,9 +43,11 @@ public class Receiver {
 
                 case ORDER:
                     ReceivedPacketInterpreter.receivedOrder(vars);
+
+                case ACTIVATION:
+                    ReceivedPacketInterpreter.receivedActivation(vars.get(0), vars.get(1));
             }
-        }
-        catch( Exception e ) {
+        } catch (Exception e) {
             Log.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));
         }
     }

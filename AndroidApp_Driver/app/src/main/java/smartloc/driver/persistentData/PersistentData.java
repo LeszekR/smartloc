@@ -3,7 +3,6 @@ package smartloc.driver.persistentData;
 import android.content.Context;
 import android.content.SharedPreferences;
 
-import com.google.gson.GsonBuilder;
 import com.google.gson.reflect.TypeToken;
 
 import java.util.HashSet;
@@ -16,13 +15,6 @@ import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
 
 public class PersistentData {
-    //Data
-    private SharedPreferences sharedPreferences;
-    private PersistentDataJsonEntry<Set<Position>> positionsData;
-    private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
-    private PersistentDataJsonEntry<Set<Packet>> packetsToSendData;
-    private PersistentDataJsonEntry<Set<Order>> ordersData;
-
     //Constants
     private static final String SHARED_PREFERENCES_NAME = "smartloc.driver";
     private static final String TRACKING = "tracking";
@@ -34,14 +26,20 @@ public class PersistentData {
     private static final String PASSWORD = "password";
     private static final String PACKETS_TO_SEND = "packetsToSend";
     private static final String ORDERS = "orders";
+    //Data
+    private SharedPreferences sharedPreferences;
+    private PersistentDataJsonEntry<Set<Position>> positionsData;
+    private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
+    private PersistentDataJsonEntry<Set<Packet>> packetsToSendData;
+    private PersistentDataJsonEntry<Set<Order>> ordersData;
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
-        positionsData = new PersistentDataJsonEntry<Set<Position>>(POSITIONS, sharedPreferences, new HashSet<Position>(), new TypeToken<Set<Position>>(){}.getType());
-        textMessagesData = new PersistentDataJsonEntry<Set<TextMessage>>(TEXT_MESSAGES, sharedPreferences, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>(){}.getType());
-        packetsToSendData = new PersistentDataJsonEntry<Set<Packet>>(PACKETS_TO_SEND, sharedPreferences, new HashSet<Packet>(), new TypeToken<Set<Packet>>(){}.getType());
-        ordersData = new PersistentDataJsonEntry<Set<Order>>(ORDERS, sharedPreferences, new HashSet<Order>(), new TypeToken<Set<Order>>(){}.getType());
+        positionsData = new PersistentDataJsonEntry<Set<Position>>(POSITIONS, sharedPreferences, new HashSet<Position>(), new TypeToken<Set<Position>>() {}.getType());
+        textMessagesData = new PersistentDataJsonEntry<Set<TextMessage>>(TEXT_MESSAGES, sharedPreferences, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>() {}.getType());
+        packetsToSendData = new PersistentDataJsonEntry<Set<Packet>>(PACKETS_TO_SEND, sharedPreferences, new HashSet<Packet>(), new TypeToken<Set<Packet>>() {}.getType());
+        ordersData = new PersistentDataJsonEntry<Set<Order>>(ORDERS, sharedPreferences, new HashSet<Order>(), new TypeToken<Set<Order>>() {}.getType());
     }
 
     public boolean trackingEnabled() {

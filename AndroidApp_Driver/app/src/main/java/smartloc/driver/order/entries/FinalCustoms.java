@@ -3,7 +3,6 @@ package smartloc.driver.order.entries;
 import java.util.Date;
 
 import smartloc.driver.R;
-import smartloc.driver.order.Order;
 
 public class FinalCustoms extends EntryWithAddress {
     public FinalCustoms(Date startDate,

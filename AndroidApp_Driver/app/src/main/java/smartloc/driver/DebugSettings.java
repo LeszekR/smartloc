@@ -1,7 +1,5 @@
 package smartloc.driver;
 
-import android.util.Log;
-
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashSet;
@@ -29,7 +27,7 @@ public class DebugSettings {
 
         Set<Order> orders = new HashSet<>();//persistentData.getOrders();
 
-        if( !orders.isEmpty() )
+        if (!orders.isEmpty())
             return;
 
         Order order1;

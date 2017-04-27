@@ -2,7 +2,6 @@ package smartloc.driver.order.entries;
 
 import java.util.Date;
 
-import smartloc.driver.R;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUIUtility;
 
@@ -21,47 +20,6 @@ public abstract class EntryWithAddress extends Entry {
     private int apartmentNumber;
     private float latitude;
     private float longitude;
-
-    //Getters
-    public Date getStartDate() {
-        return startDate;
-    }
-    public boolean getStartHasExactTime() {
-        return startHasExactTime;
-    }
-    public Date getEndDate() {
-        return endDate;
-    }
-    public boolean getEndHasExactTime() {
-        return endHasExactTime;
-    }
-    public String getCompany() {
-        return company;
-    }
-    public String getCity() {
-        return city;
-    }
-    public String getCode1() {
-        return code1;
-    }
-    public String getCode2() {
-        return code2;
-    }
-    public String getStreet() {
-        return street;
-    }
-    public int getHouseNumber() {
-        return houseNumber;
-    }
-    public int getApartmentNumber() {
-        return apartmentNumber;
-    }
-    public float getLatitude() {
-        return latitude;
-    }
-    public float getLongitude() {
-        return longitude;
-    }
 
     public EntryWithAddress(Date startDate,
                             boolean startHasExactTime,
@@ -91,6 +49,59 @@ public abstract class EntryWithAddress extends Entry {
         this.longitude = longitude;
     }
 
+    //Getters
+    public Date getStartDate() {
+        return startDate;
+    }
+
+    public boolean getStartHasExactTime() {
+        return startHasExactTime;
+    }
+
+    public Date getEndDate() {
+        return endDate;
+    }
+
+    public boolean getEndHasExactTime() {
+        return endHasExactTime;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public String getCity() {
+        return city;
+    }
+
+    public String getCode1() {
+        return code1;
+    }
+
+    public String getCode2() {
+        return code2;
+    }
+
+    public String getStreet() {
+        return street;
+    }
+
+    public int getHouseNumber() {
+        return houseNumber;
+    }
+
+    public int getApartmentNumber() {
+        return apartmentNumber;
+    }
+
+    public float getLatitude() {
+        return latitude;
+    }
+
+    public float getLongitude() {
+        return longitude;
+    }
+
     @Override
     public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         super.addToInterface(sb, compact, order);
@@ -102,7 +113,7 @@ public abstract class EntryWithAddress extends Entry {
         }
         sb.append("</div>");
 
-        if( !compact ) {
+        if (!compact) {
             //Place address
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
@@ -120,7 +131,7 @@ public abstract class EntryWithAddress extends Entry {
                 sb.append(street);
                 sb.append(' ');
                 sb.append(houseNumber);
-                if( apartmentNumber != -1 ) {
+                if (apartmentNumber != -1) {
                     sb.append('/');
                     sb.append(apartmentNumber);
                 }

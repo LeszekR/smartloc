@@ -2,7 +2,6 @@ package smartloc.driver.communication.raw;
 
 import android.util.Log;
 
-import smartloc.driver.Main;
 import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.communication.raw.sms.RawSender_Sms;
