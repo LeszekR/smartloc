@@ -1,6 +1,7 @@
 package smartloc.driver.communication;
 
 import android.location.Location;
+import android.util.Log;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,6 +10,8 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.tracking.Position;
+
+import static smartloc.driver.tracking.LocationSender.getLocation;
 
 public class Sender {
     //Constants
@@ -53,16 +56,13 @@ public class Sender {
     }
 
     public int sendTextMessage(String text, int textMessageID) {
-        String longitude;
-        String latitude;
+        String longitude = "";
+        String latitude = "";
 
         Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
         if (location != null) {
             longitude = String.valueOf(location.getLongitude());
             latitude = String.valueOf(location.getLatitude());
-        } else {
-            longitude = "";
-            latitude = "";
         }
 
         Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE,
@@ -76,6 +76,22 @@ public class Sender {
         scheduler.schedule(packet, true);
 
         return textMessageID;
+    }
+
+    public void sendPasswordRequest(String firebaseId) {
+        Location location = null;
+
+        if (Main.getInstance().getPersistentData().trackingEnabled())
+            location = getLocation();
+
+        Packet packet = new Packet(PacketTypeToServer.ACTIVATE,
+                0,
+                location != null ? String.valueOf(location.getTime()) : "",
+                location != null ? String.valueOf(location.getLongitude()): "",
+                location != null ? String.valueOf(location.getLatitude()): "",
+                firebaseId);
+        Log.d(LOG_TAG, "Password request: " + packet.toSendableString());
+        scheduler.schedule(packet, true);
     }
 
     private long millisToSeconds(long millis) {

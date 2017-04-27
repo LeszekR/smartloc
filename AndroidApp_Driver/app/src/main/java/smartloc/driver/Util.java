@@ -24,7 +24,7 @@ public class Util {
             return DebugSettings.FAKE_PHONE_NUMBER;
 
         TelephonyManager tMgr = (TelephonyManager) Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
-        return tMgr.getLine1Number();
+        return tMgr.getLine1Number(); // Does not work. TODO: Make a popup asking for number.
     }
 
     public static void setLocale(String lang) {

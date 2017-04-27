@@ -43,6 +43,9 @@ public class Receiver {
 
                 case ORDER:
                     ReceivedPacketInterpreter.receivedOrder(vars);
+
+                case ACTIVATION:
+                    ReceivedPacketInterpreter.receivedActivation(vars.get(0), vars.get(1));
             }
         } catch (Exception e) {
             Log.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));

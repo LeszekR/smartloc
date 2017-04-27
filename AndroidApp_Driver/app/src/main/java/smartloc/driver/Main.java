@@ -10,6 +10,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import smartloc.driver.communication.Authentication;
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
 import smartloc.driver.persistentData.PersistentData;
@@ -114,6 +115,8 @@ public class Main extends Application {
             //TODO: create dialog
             data.setFirstRun(false);
         }
+
+        Authentication.checkPassword(data.getPassword());
 
         DebugSettings.doDebugInit();
 

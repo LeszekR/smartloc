@@ -1,6 +1,6 @@
 package smartloc.driver.communication;
 
-enum PacketTypeToServer {
+public enum PacketTypeToServer {
     UNKNOWN('?', false),
     TEXT_MESSAGE('w', true),
     TEXT_AND_IMAGE_MESSAGE('z', false),
@@ -8,7 +8,8 @@ enum PacketTypeToServer {
     POSITION_WHEN_RECEIVED_TEXT_MESSAGE('o', true),
     POSITION_WHEN_VIEWED_TEXT_MESSAGE('c', true),
     TEXT_MESSAGE_PART('s', true),
-    MISSING_SMS_PARTS_REQUEST('b', true);
+    MISSING_SMS_PARTS_REQUEST('b', true),
+    ACTIVATE('a', true);
 
     //Data
     private char symbol;
@@ -29,7 +30,7 @@ enum PacketTypeToServer {
     }
 
     //Getters
-    char getSymbol() {
+    public char getSymbol() {
         return symbol;
     }
 

@@ -24,7 +24,7 @@ import smartloc.driver.textMessages.TextMessageUtility;
 
 class ReceivedPacketInterpreter {
     //Constants
-    private static final String LOG_TAG = "ReceivedPacketInterpreter";
+    private static final String LOG_TAG = "ReceivedPacketInterpret";
 
     static void receivedConfirmedTextMessageReception(long timestamp, int textMessageID) {
         PersistentData data = Main.getInstance().getPersistentData();
@@ -294,5 +294,10 @@ class ReceivedPacketInterpreter {
             orders.add(newOrder);
             data.setOrders(orders);
         }
+    }
+
+    static void receivedActivation(String password, String lastMessageID) {
+        Main.getInstance().getPersistentData().setPassword(password);
+        Main.getInstance().getPersistentData().setNextTextMessageID(Integer.valueOf(lastMessageID) + 1);
     }
 }

@@ -9,6 +9,7 @@ import java.util.Map;
 import smartloc.driver.Main;
 import smartloc.driver.Util;
 import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.PacketTypeToServer;
 import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.persistentData.PersistentData;
 
@@ -30,7 +31,8 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
         Map<String, String> params = new HashMap<>();
         params.put(RawSender.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
-        params.put(RawSender.PASSWORD_KEY, persistentData.getPassword());
+        if (compositePacket.toSendableString().charAt(0) != PacketTypeToServer.ACTIVATE.getSymbol())
+            params.put(RawSender.PASSWORD_KEY, persistentData.getPassword());
         params.put(RawSender.PHONE_NUMBER_KEY, Util.getPhoneNumber());
 
         Pair<String, Integer> result = Main.getInstance()
