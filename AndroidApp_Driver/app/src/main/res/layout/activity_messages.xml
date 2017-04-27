@@ -71,7 +71,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/button_quick_messages"
-            android:layout_weight="0.04" />
+            android:layout_weight="0.04"
+            android:onClick="buttonQuickMessagesOnClick" />
 
         <LinearLayout
             android:orientation="horizontal"
@@ -85,7 +86,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:id="@+id/button_new_photo"
-                android:layout_weight="0.5" />
+                android:layout_weight="0.5"
+                android:onClick="buttonNewPhotoOnClick" />
 
             <Button
                 android:text="@string/button_photo_from_gallery"
@@ -93,7 +95,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:id="@+id/button_photo_from_gallery"
-                android:layout_weight="0.5" />
+                android:layout_weight="0.5"
+                android:onClick="buttonPhotoFromGalleryOnClick" />
         </LinearLayout>
 
     </LinearLayout>

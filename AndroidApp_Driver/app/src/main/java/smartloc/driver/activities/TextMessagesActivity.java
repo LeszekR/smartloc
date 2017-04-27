@@ -1,5 +1,6 @@
 package smartloc.driver.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Html;
 import android.util.Log;
@@ -70,6 +71,18 @@ public class TextMessagesActivity extends WebViewActivity {
             editText.setText("");
             rebuildMessagesView(false);
         }
+    }
+
+    public void buttonQuickMessagesOnClick(View view) {
+        startActivity(new Intent(this, QuickMessagesActivity.class));
+    }
+
+    public void buttonNewPhotoOnClick(View view) {
+        // TODO
+    }
+
+    public void buttonPhotoFromGalleryOnClick(View view) {
+        // TODO
     }
 
     private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
