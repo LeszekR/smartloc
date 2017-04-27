@@ -38,7 +38,12 @@ public class DebugSettings {
                 new Date(),
                 true,
                 "Fabryka mebli skórzanych \"Fotelik\"",
-                "PL-80-307\nul. Prosty Zakręt 8/40",
+                "Miasto jakieś",
+                "80",
+                "307",
+                "Prosty Zakręt",
+                8,
+                40,
                 90.349f,
                 -39.12f);
 
@@ -48,8 +53,13 @@ public class DebugSettings {
                 true,
                 new Date(),
                 true,
-                "Jakieś miejsce",
-                "Ulica jakaśtam 1/2",
+                "Fabryka jakaśtam",
+                "Jakieś miasto",
+                "30",
+                "100",
+                "Ulica ABC",
+                1,
+                2,
                 -35.859f,
                 71.94f);
 

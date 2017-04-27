@@ -43,12 +43,7 @@ public class Receiver {
                     break;
 
                 case ORDER:
-                    ReceivedPacketInterpreter.receivedOrder(Integer.valueOf(vars.get(0)),
-                            vars.get(1),
-                            vars.get(2),
-                            vars.get(3),
-                            vars.get(4),
-                            vars.get(5));
+                    ReceivedPacketInterpreter.receivedOrder(vars);
             }
         }
         catch( Exception e ) {

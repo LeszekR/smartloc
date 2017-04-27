@@ -55,11 +55,4 @@ public abstract class Entry {
 
         return myIndex + 1;
     }
-
-    protected String formatDate(Date date, boolean hasExactTime) {
-        if( hasExactTime )
-            return new SimpleDateFormat("d MMM HH:mm").format(date);
-        else
-            return new SimpleDateFormat("d MMM").format(date);
-    }
 }

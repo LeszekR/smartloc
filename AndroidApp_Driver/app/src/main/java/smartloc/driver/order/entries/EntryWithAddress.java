@@ -1,0 +1,143 @@
+package smartloc.driver.order.entries;
+
+import java.util.Date;
+
+import smartloc.driver.R;
+import smartloc.driver.order.Order;
+import smartloc.driver.order.OrderUIUtility;
+
+public abstract class EntryWithAddress extends Entry {
+    //Data
+    private Date startDate;
+    private boolean startHasExactTime;
+    private Date endDate;
+    private boolean endHasExactTime;
+    private String company;
+    private String city;
+    private String code1;
+    private String code2;
+    private String street;
+    private int houseNumber;
+    private int apartmentNumber;
+    private float latitude;
+    private float longitude;
+
+    //Getters
+    public Date getStartDate() {
+        return startDate;
+    }
+    public boolean getStartHasExactTime() {
+        return startHasExactTime;
+    }
+    public Date getEndDate() {
+        return endDate;
+    }
+    public boolean getEndHasExactTime() {
+        return endHasExactTime;
+    }
+    public String getCompany() {
+        return company;
+    }
+    public String getCity() {
+        return city;
+    }
+    public String getCode1() {
+        return code1;
+    }
+    public String getCode2() {
+        return code2;
+    }
+    public String getStreet() {
+        return street;
+    }
+    public int getHouseNumber() {
+        return houseNumber;
+    }
+    public int getApartmentNumber() {
+        return apartmentNumber;
+    }
+    public float getLatitude() {
+        return latitude;
+    }
+    public float getLongitude() {
+        return longitude;
+    }
+
+    public EntryWithAddress(Date startDate,
+                            boolean startHasExactTime,
+                            Date endDate,
+                            boolean endHasExactTime,
+                            String company,
+                            String city,
+                            String code1,
+                            String code2,
+                            String street,
+                            int houseNumber,
+                            int apartmentNumber,
+                            float latitude,
+                            float longitude) {
+        this.startDate = startDate;
+        this.startHasExactTime = startHasExactTime;
+        this.endDate = endDate;
+        this.endHasExactTime = endHasExactTime;
+        this.company = company;
+        this.city = city;
+        this.code1 = code1;
+        this.code2 = code2;
+        this.street = street;
+        this.houseNumber = houseNumber;
+        this.apartmentNumber = apartmentNumber;
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+
+    @Override
+    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
+        super.addToInterface(sb, compact, order);
+
+        //Company
+        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+        {
+            sb.append(company);
+        }
+        sb.append("</div>");
+
+        if( !compact ) {
+            //Place address
+            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+            {
+                //Code
+                sb.append(code1);
+                sb.append('-');
+                sb.append(code2);
+
+                //City
+                sb.append("<br/>");
+                sb.append(city);
+
+                //Street
+                sb.append("<br/>");
+                sb.append(street);
+                sb.append(' ');
+                sb.append(houseNumber);
+                if( apartmentNumber != -1 ) {
+                    sb.append('/');
+                    sb.append(apartmentNumber);
+                }
+
+                //Latitude/longitude
+                sb.append("<br/>");
+                OrderUIUtility.addLatLongBox(sb, latitude, longitude);
+            }
+            sb.append("</div>");
+        }
+    }
+
+    @Override
+    protected String getFirstSectionExtraInfo() {
+        return "<br/>"
+                + OrderUIUtility.formatDate(startDate, startHasExactTime)
+                + " - "
+                + OrderUIUtility.formatDate(endDate, endHasExactTime);
+    }
+}

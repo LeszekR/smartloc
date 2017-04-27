@@ -4,12 +4,17 @@ import android.util.Log;
 import android.webkit.WebView;
 
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.activities.WebViewActivity;
+import smartloc.driver.order.entries.BorderCustoms;
 import smartloc.driver.order.entries.Entry;
+import smartloc.driver.order.entries.FinalCustoms;
 import smartloc.driver.order.entries.Loading;
+import smartloc.driver.order.entries.Unloading;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.order.Order;
@@ -76,16 +81,170 @@ class ReceivedPacketInterpreter {
         WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
     }
 
-    static void receivedOrder(int revision, String orderID, String trailorType, String cargo, String loadingRefNo, String extraInfo) {
+    static void receivedOrder(List<String> vars) {
+        int revision = Integer.valueOf(vars.get(0));
+
         if( OrderUtility.orderExists(revision) )
             return; // just don't do anything if we already have it
 
-        PersistentData data = Main.getInstance().getPersistentData();
-        Set<Order> orders = data.getOrders();
+        String orderID = vars.get(1);
+        String trailorType = vars.get(2);
+        String cargo = vars.get(3);
+        String loadingRefNo = vars.get(4);
+        String extraInfo = vars.get(5);
 
-        Order newOrder = new Order(revision, orderID, Status.CURRENT, trailorType, cargo, loadingRefNo, extraInfo, new ArrayList<Entry>());
+        List<Entry> entries = new ArrayList<>();
 
-        orders.add(newOrder);
-        data.setOrders(orders);
+        int loadingsCount = Integer.valueOf(vars.get(6));
+        int curIndex = 7;
+
+        for( int i = 0; i < loadingsCount; i++ ) {
+            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            String company = vars.get(curIndex); curIndex++;
+            String city = vars.get(curIndex); curIndex++;
+            String code1 = vars.get(curIndex); curIndex++;
+            String code2 = vars.get(curIndex); curIndex++;
+            String street = vars.get(curIndex); curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+
+            entries.add(new Loading(new Date(startDate),
+                    true,
+                    new Date(endDate),
+                    true,
+                    company,
+                    city,
+                    code1,
+                    code2,
+                    street,
+                    houseNumber,
+                    apartmentNumber,
+                    latitude,
+                    longitude));
+        }
+
+        int unloadingsCount = Integer.valueOf(vars.get(curIndex));
+        curIndex++;
+
+        for( int i = 0; i < unloadingsCount; i++ ) {
+            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            String company = vars.get(curIndex); curIndex++;
+            String city = vars.get(curIndex); curIndex++;
+            String code1 = vars.get(curIndex); curIndex++;
+            String code2 = vars.get(curIndex); curIndex++;
+            String street = vars.get(curIndex); curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+            int ferryCount = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            String port = vars.get(curIndex); curIndex++;
+            String targetPort = vars.get(curIndex); curIndex++;
+            String shipowner = vars.get(curIndex); curIndex++;
+            long departureDate = Long.valueOf(curIndex); curIndex++;
+
+            entries.add(new Unloading(new Date(startDate),
+                    true,
+                    new Date(endDate),
+                    true,
+                    company,
+                    city,
+                    code1,
+                    code2,
+                    street,
+                    houseNumber,
+                    apartmentNumber,
+                    latitude,
+                    longitude,
+                    ferryCount,
+                    port,
+                    targetPort,
+                    shipowner,
+                    new Date(departureDate)));
+        }
+
+        int borderCustomsCount = Integer.valueOf(vars.get(curIndex));
+        curIndex++;
+
+        for( int i = 0; i < borderCustomsCount; i++ ) {
+            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            String company = vars.get(curIndex); curIndex++;
+            String city = vars.get(curIndex); curIndex++;
+            String code1 = vars.get(curIndex); curIndex++;
+            String code2 = vars.get(curIndex); curIndex++;
+            String street = vars.get(curIndex); curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+
+            entries.add(new BorderCustoms(new Date(startDate),
+                    true,
+                    new Date(endDate),
+                    true,
+                    company,
+                    city,
+                    code1,
+                    code2,
+                    street,
+                    houseNumber,
+                    apartmentNumber,
+                    latitude,
+                    longitude));
+        }
+
+        int finalCustomsCount = Integer.valueOf(vars.get(curIndex));
+        curIndex++;
+
+        for( int i = 0; i < finalCustomsCount; i++ ) {
+            long startDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            long endDate = Long.valueOf(vars.get(curIndex)); curIndex++;
+            String company = vars.get(curIndex); curIndex++;
+            String city = vars.get(curIndex); curIndex++;
+            String code1 = vars.get(curIndex); curIndex++;
+            String code2 = vars.get(curIndex); curIndex++;
+            String street = vars.get(curIndex); curIndex++;
+            int houseNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            int apartmentNumber = Integer.valueOf(vars.get(curIndex)); curIndex++;
+            float longitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+            float latitude = Float.valueOf(vars.get(curIndex)); curIndex++;
+
+            entries.add(new FinalCustoms(new Date(startDate),
+                    true,
+                    new Date(endDate),
+                    true,
+                    company,
+                    city,
+                    code1,
+                    code2,
+                    street,
+                    houseNumber,
+                    apartmentNumber,
+                    latitude,
+                    longitude));
+        }
+
+        //Add
+        {
+            PersistentData data = Main.getInstance().getPersistentData();
+            Set<Order> orders = data.getOrders();
+
+            Order newOrder = new Order(revision,
+                    orderID,
+                    Status.CURRENT,
+                    trailorType,
+                    cargo,
+                    loadingRefNo,
+                    extraInfo,
+                    entries);
+
+            orders.add(newOrder);
+            data.setOrders(orders);
+        }
     }
 }

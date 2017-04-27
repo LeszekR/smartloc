@@ -5,42 +5,21 @@ import java.util.Date;
 import smartloc.driver.R;
 import smartloc.driver.order.Order;
 
-public class BorderCustoms extends Entry {
-    //Data
-    private Date startDate;
-    private Date endDate;
-    private boolean startHasExactTime;
-    private boolean endHasExactTime;
-
-    //Getters
-    public Date getStartDate() {
-        return startDate;
-    }
-    public Date getEndDate() {
-        return endDate;
-    }
-    public boolean getStartHasExactTime() {
-        return startHasExactTime;
-    }
-    public boolean getEndHasExactTime() {
-        return endHasExactTime;
-    }
-
-    public BorderCustoms() {
-    }
-
-    public BorderCustoms(Date startDate, Date endDate, boolean startHasExactTime, boolean endHasExactTime) {
-        this.startDate = startDate;
-        this.endDate = endDate;
-        this.startHasExactTime = startHasExactTime;
-        this.endHasExactTime = endHasExactTime;
-    }
-
-    @Override
-    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
-        super.addToInterface(sb, compact, order);
-
-        // TODO
+public class BorderCustoms extends EntryWithAddress {
+    public BorderCustoms(Date startDate,
+                         boolean startHasExactTime,
+                         Date endDate,
+                         boolean endHasExactTime,
+                         String company,
+                         String city,
+                         String code1,
+                         String code2,
+                         String street,
+                         int houseNumber,
+                         int apartmentNumber,
+                         float latitude,
+                         float longitude) {
+        super(startDate, startHasExactTime, endDate, endHasExactTime, company, city, code1, code2, street, houseNumber, apartmentNumber, latitude, longitude);
     }
 
     @Override
