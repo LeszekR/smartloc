@@ -7,7 +7,7 @@ import smartloc.driver.Util;
 
 public class OrderUIUtility {
     public static String formatDate(Date date, boolean hasExactTime) {
-        if( hasExactTime )
+        if (hasExactTime)
             return new SimpleDateFormat("d MMM HH:mm").format(date);
         else
             return new SimpleDateFormat("d MMM").format(date);

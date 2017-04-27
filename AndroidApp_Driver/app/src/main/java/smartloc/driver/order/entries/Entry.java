@@ -1,7 +1,5 @@
 package smartloc.driver.order.entries;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
 import java.util.List;
 
 import smartloc.driver.R;
@@ -10,7 +8,10 @@ import smartloc.driver.order.Order;
 
 public abstract class Entry {
     protected abstract int getLabelId();
-    protected String getFirstSectionExtraInfo() { return null; }
+
+    protected String getFirstSectionExtraInfo() {
+        return null;
+    }
 
     public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         int number = getNumberToShow(order);
@@ -20,7 +21,7 @@ public abstract class Entry {
         {
             sb.append(Util.translate(getLabelId()));
 
-            if( number >= 0 ) {
+            if (number >= 0) {
                 sb.append(' ');
                 sb.append(Util.translate(R.string.entry_number));
                 sb.append(' ');
@@ -28,7 +29,7 @@ public abstract class Entry {
             }
 
             String extraInfo = getFirstSectionExtraInfo();
-            if( extraInfo != null )
+            if (extraInfo != null)
                 sb.append(extraInfo);
         }
         sb.append("</div>");
@@ -41,16 +42,15 @@ public abstract class Entry {
         int myIndex = -1;
         Class myClass = getClass();
 
-        for( int i = 0; i < entries.size(); i++ ) {
-            if( entries.get(i) == this ) {
+        for (int i = 0; i < entries.size(); i++) {
+            if (entries.get(i) == this) {
                 myIndex = i;
                 countSame++;
-            }
-            else if( entries.get(i).getClass() == myClass )
+            } else if (entries.get(i).getClass() == myClass)
                 countSame++;
         }
 
-        if( countSame <= 1 )
+        if (countSame <= 1)
             return -1;
 
         return myIndex + 1;

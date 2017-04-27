@@ -11,19 +11,12 @@ import android.util.Log;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
+import smartloc.driver.persistentData.PersistentData;
 
 public class LocationSender extends BroadcastReceiver {
-    private static final String LOG_TAG = "MyLocationSender";
-
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        Log.d(LOG_TAG, "onReceive: Received alarm.");
-        sendLocation(context);
-    }
+    private static final String LOG_TAG = "MyLocationSender";
 
     public static void sendLocation(Context context) {
         Log.d(LOG_TAG, "sendLocation: Sending my location to server.");
@@ -63,5 +56,11 @@ public class LocationSender extends BroadcastReceiver {
     private static void setPreviousLocations(Set<Position> previousLocations) {
         PersistentData data = Main.getInstance().getPersistentData();
         data.setPositions(previousLocations);
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Log.d(LOG_TAG, "onReceive: Received alarm.");
+        sendLocation(context);
     }
 }

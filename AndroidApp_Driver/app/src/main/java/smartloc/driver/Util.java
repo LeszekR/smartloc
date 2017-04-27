@@ -20,7 +20,7 @@ public class Util {
     }
 
     public static String getPhoneNumber() {
-        if( DebugSettings.USE_FAKE_PHONE_NUMBER )
+        if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
 
         TelephonyManager tMgr = (TelephonyManager) Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
@@ -37,13 +37,13 @@ public class Util {
     }
 
     public static boolean isNetworkConnected() {
-        ConnectivityManager connMan = (ConnectivityManager)Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
+        ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
     }
 
     public static String exceptionToString(Exception e) {
-        if( e == null )
+        if (e == null)
             return "null";
 
         StringWriter sw = new StringWriter();
@@ -53,21 +53,21 @@ public class Util {
     }
 
     public static String latitudeToString(float latitude) {
-        if( latitude >= 0f )
+        if (latitude >= 0f)
             return latitude + " °N";
         else
             return (-latitude) + " °S";
     }
 
     public static String longitudeToString(float longitude) {
-        if( longitude >= 0f )
+        if (longitude >= 0f)
             return longitude + " °E";
         else
             return (-longitude) + " °W";
     }
 
     public static void copyToClipboard(String text) {
-        ClipboardManager clipboard = (ClipboardManager)Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipboardManager clipboard = (ClipboardManager) Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
     }

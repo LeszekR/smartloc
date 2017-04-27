@@ -14,6 +14,20 @@ enum PacketTypeToServer {
     private char symbol;
     private boolean canBeSentViaSms;
 
+    PacketTypeToServer(char symbol, boolean canBeSentViaSms) {
+        this.symbol = symbol;
+        this.canBeSentViaSms = canBeSentViaSms;
+    }
+
+    static PacketTypeToServer ofSymbol(char symbol) {
+        for (PacketTypeToServer packetType : PacketTypeToServer.values()) {
+            if (packetType.getSymbol() == symbol)
+                return packetType;
+        }
+
+        return PacketTypeToServer.UNKNOWN;
+    }
+
     //Getters
     char getSymbol() {
         return symbol;
@@ -21,19 +35,5 @@ enum PacketTypeToServer {
 
     boolean getCanBeSentViaSms() {
         return canBeSentViaSms;
-    }
-
-    PacketTypeToServer(char symbol, boolean canBeSentViaSms) {
-        this.symbol = symbol;
-        this.canBeSentViaSms = canBeSentViaSms;
-    }
-
-    static PacketTypeToServer ofSymbol(char symbol) {
-        for(PacketTypeToServer packetType : PacketTypeToServer.values()) {
-            if(packetType.getSymbol() == symbol)
-                return packetType;
-        }
-
-        return PacketTypeToServer.UNKNOWN;
     }
 }

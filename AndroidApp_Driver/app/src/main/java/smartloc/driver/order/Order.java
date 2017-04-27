@@ -1,8 +1,5 @@
 package smartloc.driver.order;
 
-import android.util.Log;
-
-import java.util.ArrayList;
 import java.util.List;
 
 import smartloc.driver.R;
@@ -19,6 +16,27 @@ public class Order {
     private String cargo;
     private String loadingRefNo;
     private String extraInfo;
+
+    public Order() {
+    }
+
+    public Order(int revision,
+                 String orderID,
+                 Status status,
+                 String trailorType,
+                 String cargo,
+                 String loadingRefNo,
+                 String extraInfo,
+                 List<Entry> entries) {
+        this.revision = revision;
+        this.orderID = orderID;
+        this.status = status;
+        this.trailorType = trailorType;
+        this.cargo = cargo;
+        this.loadingRefNo = loadingRefNo;
+        this.extraInfo = extraInfo;
+        this.entries = entries;
+    }
 
     public int getRevision() {
         return revision;
@@ -52,27 +70,6 @@ public class Order {
         return entries;
     }
 
-    public Order() {
-    }
-
-    public Order(int revision,
-                 String orderID,
-                 Status status,
-                 String trailorType,
-                 String cargo,
-                 String loadingRefNo,
-                 String extraInfo,
-                 List<Entry> entries) {
-        this.revision = revision;
-        this.orderID = orderID;
-        this.status = status;
-        this.trailorType = trailorType;
-        this.cargo = cargo;
-        this.loadingRefNo = loadingRefNo;
-        this.extraInfo = extraInfo;
-        this.entries = entries;
-    }
-
     public void addToInterface(StringBuilder sb, boolean compact) {
         //Order ID and status
         sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
@@ -80,14 +77,14 @@ public class Order {
             sb.append(Util.translate(R.string.order) + ' ' + orderID);
 
             //Status
-            if( !compact ) {
+            if (!compact) {
                 sb.append("<br/>");
                 sb.append(status.translated());
             }
         }
         sb.append("</div>");
 
-        if( !compact ) {
+        if (!compact) {
             //Trailor type
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
@@ -139,10 +136,10 @@ public class Order {
 
     @Override
     public boolean equals(Object other) {
-        if( !(other instanceof Order) )
+        if (!(other instanceof Order))
             return false;
 
-        return revision == ((Order)other).revision;
+        return revision == ((Order) other).revision;
     }
 
     @Override

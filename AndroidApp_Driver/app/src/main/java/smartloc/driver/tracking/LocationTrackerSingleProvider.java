@@ -9,22 +9,16 @@ import android.location.LocationManager;
 import android.os.Bundle;
 import android.support.v4.app.ActivityCompat;
 
-import smartloc.driver.Util;
-
 class LocationTrackerSingleProvider implements LocationTracker, LocationListener {
     private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
     private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
 
     private LocationManager locationManager;
-
-    enum ProviderType {Network, GPS}
-
     private String provider;
     private Location lastLocation;
     private long lastTime;
     private boolean isRunning;
     private Context context;
-
     LocationTrackerSingleProvider(Context context, ProviderType type) {
         this.context = context;
         locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
@@ -104,4 +98,6 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     @Override
     public void onProviderDisabled(String s) {
     }
+
+    enum ProviderType {Network, GPS}
 }

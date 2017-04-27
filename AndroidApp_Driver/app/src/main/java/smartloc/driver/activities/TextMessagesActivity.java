@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.R;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 
 public class TextMessagesActivity extends WebViewActivity {
@@ -62,11 +62,11 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     public void buttonSendMessageOnClick(View view) {
-        EditText editText = (EditText)findViewById(R.id.edit_text_new_message);
+        EditText editText = (EditText) findViewById(R.id.edit_text_new_message);
 
         String text = editText.getText().toString();
 
-        if( !text.isEmpty() ) {
+        if (!text.isEmpty()) {
             sendAndRegister(text);
             editText.setText("");
             rebuildMessagesView(false);
@@ -124,7 +124,7 @@ public class TextMessagesActivity extends WebViewActivity {
 
             sb.append("; height: 1em; color: gray;'>");
 
-            if( extraText != null )
+            if (extraText != null)
                 sb.append(Html.fromHtml(extraText).toString());
         }
         sb.append("</div>");
@@ -135,7 +135,7 @@ public class TextMessagesActivity extends WebViewActivity {
     private void sendAndRegister(String message) {
         int textMessageID = Main.getInstance().getPersistentData().takeNextTextMessageID();
 
-        if( textMessageID < 0 ) {
+        if (textMessageID < 0) {
             Log.e(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
             return;
         }

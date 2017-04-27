@@ -1,12 +1,6 @@
 package smartloc.driver.communication;
 
-import android.content.Context;
 import android.location.Location;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
-import android.telephony.TelephonyManager;
-import android.util.Log;
-import android.util.Pair;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,12 +11,11 @@ import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.tracking.Position;
 
 public class Sender {
+    //Constants
+    private static final String LOG_TAG = "Sender";
     //Data
     private RawSender rawSender = new RawSender();
     private SenderScheduler scheduler = new SenderScheduler();
-
-    //Constants
-    private static final String LOG_TAG = "Sender";
 
     //Getters
     public RawSender getRawSender() {

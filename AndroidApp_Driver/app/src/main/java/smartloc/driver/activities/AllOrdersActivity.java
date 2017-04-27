@@ -1,6 +1,5 @@
 package smartloc.driver.activities;
 
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.util.Log;
 
@@ -10,7 +9,6 @@ import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.order.Order;
-import smartloc.driver.order.Status;
 
 public class AllOrdersActivity extends WebViewActivity {
     //Constants
@@ -30,12 +28,11 @@ public class AllOrdersActivity extends WebViewActivity {
         {
             Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
-            if( !orders.isEmpty() ) {
+            if (!orders.isEmpty()) {
                 for (Order order : orders) {
                     order.addToInterface(sb, true);
                 }
-            }
-            else {
+            } else {
                 sb.append("<div style='text-align: center; color: gray; padding-top: 30px;'>");
                 sb.append(Util.translate(R.string.no_orders));
                 sb.append("</div>");

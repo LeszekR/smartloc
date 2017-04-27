@@ -1,12 +1,9 @@
 package smartloc.driver.activities;
 
 import android.content.Intent;
+import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
-import android.webkit.WebView;
-import android.widget.TextView;
-import android.support.v7.app.AppCompatActivity;
-import android.os.Bundle;
 
 import java.util.Set;
 
@@ -65,8 +62,8 @@ public class CurrentOrderActivity extends WebViewActivity {
     private Order findCurrentOrder() {
         Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
-        for(Order order : orders) {
-            if( order.getStatus() == Status.CURRENT )
+        for (Order order : orders) {
+            if (order.getStatus() == Status.CURRENT)
                 return order;
         }
 

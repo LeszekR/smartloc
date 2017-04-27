@@ -12,9 +12,9 @@ import android.widget.Button;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
-import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity

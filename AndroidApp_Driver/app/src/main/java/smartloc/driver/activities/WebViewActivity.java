@@ -3,7 +3,6 @@ package smartloc.driver.activities;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
-import android.util.Log;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -22,11 +21,12 @@ public abstract class WebViewActivity extends AppCompatActivity {
     private String previousWebViewContents;
 
     public static void rebuildMessagesViewInActiveActivity(Class type) {
-        if( activeActivity != null && activeActivity.getClass() == type )
+        if (activeActivity != null && activeActivity.getClass() == type)
             activeActivity.rebuildMessagesView(false);
     }
 
     protected abstract int getWebViewId();
+
     protected abstract String getWebViewContents();
 
     protected boolean scrollToBottomInitially() {
@@ -37,7 +37,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        if( fadeInAnimation == null )
+        if (fadeInAnimation == null)
             fadeInAnimation = AnimationUtils.loadAnimation(Main.getInstance(), R.anim.fade_in);
     }
 
@@ -57,7 +57,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
     }
 
     protected void doWebViewInit() {
-        WebView webView = (WebView)findViewById(getWebViewId());
+        WebView webView = (WebView) findViewById(getWebViewId());
 
         webView.setBackgroundColor(Color.TRANSPARENT);
 
@@ -78,20 +78,20 @@ public abstract class WebViewActivity extends AppCompatActivity {
 
                 String newContents = getWebViewContents();
 
-                if(!newContents.equals(previousWebViewContents)) {
+                if (!newContents.equals(previousWebViewContents)) {
                     WebView webView = (WebView) findViewById(getWebViewId());
                     webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
 
                     previousWebViewContents = newContents;
 
-                    if( useAnimation )
+                    if (useAnimation)
                         webView.setVisibility(View.INVISIBLE);
 
                     // scroll to bottom
                     webView.setWebViewClient(new WebViewClient() {
                         @Override
                         public void onPageFinished(WebView view, String url) {
-                            if( scrollToBottomInitially() )
+                            if (scrollToBottomInitially())
                                 view.scrollTo(0, Integer.MAX_VALUE);
 
                             if (useAnimation) {
