@@ -32,5 +32,9 @@
     <string name="order_border_customs">CUSTOMS CLEARANCE ON BORDER</string>
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
+    <string name="button_quick_messages">Quick messages</string>
+    <string name="quick_messages">Quick messages</string>
+    <string name="button_new_photo">New photo</string>
+    <string name="button_photo_from_gallery">Photo from gallery</string>
 
 </resources>
