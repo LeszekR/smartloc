@@ -8,6 +8,7 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
+import smartloc.driver.Util;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.Status;
 
@@ -29,8 +30,15 @@ public class AllOrdersActivity extends WebViewActivity {
         {
             Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
-            for (Order order : orders) {
-                order.addToInterface(sb, true);
+            if( !orders.isEmpty() ) {
+                for (Order order : orders) {
+                    order.addToInterface(sb, true);
+                }
+            }
+            else {
+                sb.append("<div style='text-align: center; color: gray; padding-top: 30px;'>");
+                sb.append(Util.translate(R.string.no_orders));
+                sb.append("</div>");
             }
         }
         sb.append("</div>");

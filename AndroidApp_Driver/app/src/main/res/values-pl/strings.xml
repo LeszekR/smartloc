@@ -29,4 +29,6 @@
     <string name="order_unloading">ROZŁADUNEK</string>
     <string name="order_final_customs">ODPRAWA CELNA KOŃCOWA</string>
     <string name="order_border_customs">ODPRAWA CELNA NA GRANICY</string>
+    <string name="no_current_order">Brak aktualnego zlecenia</string>
+    <string name="no_orders">Brak zleceń</string>
 </resources>
