@@ -10,6 +10,7 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import smartloc.driver.communication.Authentication;
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
 import smartloc.driver.persistentData.PersistentData;
@@ -18,19 +19,18 @@ import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.MonitorService;
 
 public class Main extends Application {
+    public static final int UPDATE_DELTA_MS = 100;
+    //Constants
+    private static final String LOG_TAG = "Main";
     //Instance
     private static Main instance;
-
     //Data
     private boolean lateInitDone;
     private PersistentData persistentData;
     private Sender sender = new Sender();
     private Receiver receiver = new Receiver();
     private LocationTracker locationTracker;
-
-    //Constants
-    private static final String LOG_TAG = "Main";
-    public static final int UPDATE_DELTA_MS = 100;
+    private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
 
     //Getters
     public static Main getInstance() {
@@ -53,6 +53,10 @@ public class Main extends Application {
         return locationTracker;
     }
 
+    public GlobalJavascriptInterface getJavascriptInterface() {
+        return javascriptInterface;
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
@@ -73,15 +77,13 @@ public class Main extends Application {
 
         // set update timer
         final Handler updateHandler = new Handler();
-        updateHandler.postDelayed(new Runnable(){
+        updateHandler.postDelayed(new Runnable() {
             public void run() {
                 try {
                     update();
-                }
-                catch(Exception e) {
+                } catch (Exception e) {
                     Log.e(LOG_TAG, "Unhandled exception in update(): " + Util.exceptionToString(e));
-                }
-                finally {
+                } finally {
                     updateHandler.postDelayed(this, UPDATE_DELTA_MS);
                 }
             }
@@ -89,7 +91,7 @@ public class Main extends Application {
     }
 
     public void checkLateInit(Activity firstActivity) {
-        if( lateInitDone )
+        if (lateInitDone)
             return;
 
         Log.v(LOG_TAG, "Late init.");
@@ -113,6 +115,10 @@ public class Main extends Application {
             //TODO: create dialog
             data.setFirstRun(false);
         }
+
+        Authentication.checkPassword(data.getPassword());
+
+        DebugSettings.doDebugInit();
 
         lateInitDone = true;
     }

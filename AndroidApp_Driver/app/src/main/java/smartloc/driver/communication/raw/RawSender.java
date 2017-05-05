@@ -2,7 +2,6 @@ package smartloc.driver.communication.raw;
 
 import android.util.Log;
 
-import smartloc.driver.Main;
 import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.communication.raw.sms.RawSender_Sms;
@@ -16,7 +15,9 @@ public class RawSender {
     private static final String LOG_TAG = "RawSender";
     public static final String SERVER_IP = "31.179.162.230";
     public static final String SERVER_PHONE = "123456789";
-    public static final String PARAM_KEY_TO_HANDLE = "w";
+    public static final String COMPOSITE_PACKET_KEY = "w";
+    public static final String PASSWORD_KEY = "p";
+    public static final String PHONE_NUMBER_KEY = "t";
 
     //Getters
     public RawSender_Http getHttpRawSender() {

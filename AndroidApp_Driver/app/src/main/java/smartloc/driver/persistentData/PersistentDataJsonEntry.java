@@ -3,11 +3,15 @@ package smartloc.driver.persistentData;
 import android.content.SharedPreferences;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.lang.reflect.Type;
 
+import smartloc.driver.order.Order;
+
 public class PersistentDataJsonEntry<T> {
     //Data
+    private Gson gson;
     private String key;
     private SharedPreferences sharedPreferences;
     private T defaultValue;
@@ -20,33 +24,35 @@ public class PersistentDataJsonEntry<T> {
         this.sharedPreferences = sharedPreferences;
         this.defaultValue = defaultValue;
         this.typeTokenType = typeTokenType;
+
+        GsonBuilder gsonBilder = new GsonBuilder();
+        //Unfortunately you have to register type adapter for all abstract classes manually
+        //because gson doesn't handle them by default for some reason
+        gsonBilder.registerTypeAdapter(Order.class, new InterfaceAdapter<Order>());
+        gson = gsonBilder.create();
     }
 
     public T get() {
-        if( hasCachedData )
-            return cachedData;
+        if (!hasCachedData) {
+            String json = sharedPreferences.getString(key, "");
 
-        String json = sharedPreferences.getString(key, "");
+            if (json.isEmpty())
+                cachedData = defaultValue;
+            else
+                cachedData = gson.fromJson(json, typeTokenType);
 
-        if (json.isEmpty())
-            return defaultValue;
-        else {
-            Gson gson = new Gson();
-
-            cachedData = gson.fromJson(json, typeTokenType);
             hasCachedData = true;
-
-            return cachedData;
         }
+
+        return cachedData;
     }
 
-    public void set(T positions) {
-        Gson gson = new Gson();
-        String json = gson.toJson(positions, typeTokenType);
+    public void set(T data) {
+        String json = gson.toJson(data, typeTokenType);
 
         sharedPreferences.edit().putString(key, json).apply();
 
-        cachedData = positions;
+        cachedData = data;
         hasCachedData = true;
     }
 }

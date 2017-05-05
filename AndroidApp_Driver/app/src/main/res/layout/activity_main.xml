@@ -29,18 +29,19 @@
 
                 <Button
                     android:text="@string/button_pl"
-                    android:background="@drawable/button"
+                    android:background="@drawable/button_misc"
                     android:layout_marginRight="6dp"
                     android:layout_marginBottom="6dp"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:id="@+id/button_pl"
                     android:layout_weight="1"
-                    android:onClick="buttonPLOnClick" />
+                    android:onClick="buttonPLOnClick"
+                    android:textSize="18sp" />
 
                 <Button
                     android:text="@string/button_en"
-                    android:background="@drawable/button"
+                    android:background="@drawable/button_misc"
                     android:layout_marginLeft="6dp"
                     android:layout_marginRight="6dp"
                     android:layout_marginBottom="6dp"
@@ -48,11 +49,12 @@
                     android:layout_height="match_parent"
                     android:id="@+id/button_en"
                     android:layout_weight="1"
-                    android:onClick="buttonEnOnClick" />
+                    android:onClick="buttonEnOnClick"
+                    android:textSize="18sp" />
 
                 <Button
                     android:text="@string/button_fr"
-                    android:background="@drawable/button"
+                    android:background="@drawable/button_misc"
                     android:layout_marginLeft="6dp"
                     android:layout_marginRight="6dp"
                     android:layout_marginBottom="6dp"
@@ -60,23 +62,25 @@
                     android:layout_height="match_parent"
                     android:id="@+id/button_fr"
                     android:layout_weight="1"
-                    android:onClick="buttonFrOnClick" />
+                    android:onClick="buttonFrOnClick"
+                    android:textSize="18sp" />
 
                 <Button
                     android:text="@string/button_de"
-                    android:background="@drawable/button"
+                    android:background="@drawable/button_misc"
                     android:layout_marginLeft="6dp"
                     android:layout_marginBottom="6dp"
                     android:layout_width="wrap_content"
                     android:layout_height="match_parent"
                     android:id="@+id/button_de"
                     android:layout_weight="1"
-                    android:onClick="buttonDeOnClick" />
+                    android:onClick="buttonDeOnClick"
+                    android:textSize="18sp" />
             </LinearLayout>
 
             <Button
                 android:text="@string/button_current_order"
-                android:background="@drawable/button_tracking"
+                android:background="@drawable/button_menu_current_order"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="6dp"
                 android:paddingLeft="120dp"
@@ -86,12 +90,12 @@
                 android:layout_weight="1"
                 android:onClick="buttonCurrentOrderOnClick"
                 android:textStyle="normal"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textAlignment="viewStart" />
 
             <Button
                 android:text="@string/button_all_orders"
-                android:background="@drawable/button_tracking"
+                android:background="@drawable/button_menu_all_orders"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="6dp"
                 android:paddingLeft="120dp"
@@ -101,12 +105,12 @@
                 android:layout_weight="1"
                 android:onClick="buttonAllOrdersOnClick"
                 android:textStyle="normal"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textAlignment="viewStart" />
 
             <Button
                 android:text="@string/button_driving_style"
-                android:background="@drawable/button_tracking"
+                android:background="@drawable/button_menu_driving_style"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="6dp"
                 android:paddingLeft="120dp"
@@ -116,12 +120,12 @@
                 android:layout_weight="1"
                 android:onClick="buttonDrivingStyleOnClick"
                 android:textStyle="normal"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textAlignment="viewStart" />
 
             <Button
                 android:text="@string/button_tracking_enable"
-                android:background="@drawable/button_tracking"
+                android:background="@drawable/button_menu_tracking"
                 android:layout_marginTop="6dp"
                 android:layout_marginBottom="6dp"
                 android:paddingLeft="120dp"
@@ -131,12 +135,12 @@
                 android:layout_weight="1"
                 android:onClick="buttonTrackingOnClick"
                 android:textStyle="normal"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textAlignment="viewStart" />
 
             <Button
                 android:text="@string/button_exit"
-                android:background="@drawable/button_exit"
+                android:background="@drawable/button_menu_exit"
                 android:layout_marginTop="6dp"
                 android:paddingLeft="120dp"
                 android:layout_width="match_parent"
@@ -144,7 +148,7 @@
                 android:id="@+id/button_exit"
                 android:layout_weight="1"
                 android:onClick="buttonExitOnClick"
-                android:textSize="16sp"
+                android:textSize="18sp"
                 android:textStyle="normal"
                 android:textColor="#900"
                 android:textAlignment="viewStart" />

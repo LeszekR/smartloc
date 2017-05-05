@@ -14,45 +14,15 @@ public class Packet {
     private List<String> vars;
     private long timestampWhenFirstScheduledToSend;
 
-    //Getters
-    public int getInternalPacketID() {
-        return internalPacketID;
-    }
-
-    public boolean isFromServer() {
-        return fromServer;
-    }
-
-    public PacketTypeFromServer getPacketTypeFromServer() {
-        return packetTypeFromServer;
-    }
-
-    public PacketTypeToServer getPacketTypeToServer() {
-        return packetTypeToServer;
-    }
-
-    public List<String> getVars() {
-        return vars;
-    }
-
-    public long getTimestampWhenFirstScheduledToSend() {
-        return timestampWhenFirstScheduledToSend;
-    }
-
-    //Setters
-    public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
-        this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
-    }
-
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
         this.internalPacketID = internalPacketID;
         this.fromServer = fromServer;
         vars = new ArrayList<>();
 
-        if( sendableString.length() > 0 ) {
+        if (sendableString.length() > 0) {
             char firstChar = sendableString.charAt(0);
 
-            if( fromServer )
+            if (fromServer)
                 packetTypeFromServer = PacketTypeFromServer.ofSymbol(firstChar);
             else
                 packetTypeToServer = PacketTypeToServer.ofSymbol(firstChar);
@@ -97,18 +67,55 @@ public class Packet {
         fromServer = false;
     }
 
+    private static String sanitize(String string) {
+        string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
+        string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
+
+        return string;
+    }
+
+    //Getters
+    public int getInternalPacketID() {
+        return internalPacketID;
+    }
+
+    public boolean isFromServer() {
+        return fromServer;
+    }
+
+    public PacketTypeFromServer getPacketTypeFromServer() {
+        return packetTypeFromServer;
+    }
+
+    public PacketTypeToServer getPacketTypeToServer() {
+        return packetTypeToServer;
+    }
+
+    public List<String> getVars() {
+        return vars;
+    }
+
+    public long getTimestampWhenFirstScheduledToSend() {
+        return timestampWhenFirstScheduledToSend;
+    }
+
+    //Setters
+    public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
+        this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
+    }
+
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
-        if( fromServer )
+        if (fromServer)
             sb.append(packetTypeFromServer.getSymbol());
         else
             sb.append(packetTypeToServer.getSymbol());
 
         boolean any = false;
 
-        for(String var : vars) {
-            if(any)
+        for (String var : vars) {
+            if (any)
                 sb.append(PacketFormat.VARIABLE_SEPARATOR);
 
             sb.append(sanitize(var));
@@ -120,21 +127,14 @@ public class Packet {
 
     @Override
     public boolean equals(Object other) {
-        if( !(other instanceof Packet) )
+        if (!(other instanceof Packet))
             return false;
 
-        return internalPacketID == ((Packet)other).internalPacketID;
+        return internalPacketID == ((Packet) other).internalPacketID;
     }
 
     @Override
     public int hashCode() {
         return internalPacketID;
-    }
-
-    private static String sanitize(String string) {
-        string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
-        string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
-
-        return string;
     }
 }

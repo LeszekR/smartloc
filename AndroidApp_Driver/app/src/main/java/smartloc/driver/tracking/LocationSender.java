@@ -3,38 +3,34 @@ package smartloc.driver.tracking;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.location.Location;
-import android.support.v4.app.ActivityCompat;
 import android.util.Log;
 
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
+import smartloc.driver.persistentData.PersistentData;
 
 public class LocationSender extends BroadcastReceiver {
+    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "MyLocationSender";
 
-    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
-
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        Log.d(LOG_TAG, "onReceive: Received alarm.");
-        sendLocation(context);
+    public static Location getLocation() {
+        return Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
     }
 
     public static void sendLocation(Context context) {
         Log.d(LOG_TAG, "sendLocation: Sending my location to server.");
 
-        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            Log.d(LOG_TAG, "sendLocation: No permission to view location.");
-            return;
-        }
+//        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+//                && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+//            Log.d(LOG_TAG, "sendLocation: No permission to view location.");
+//            return;
+//        }
 
-        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
+//        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
+        Location location = getLocation();
         if (location == null) {
             Log.d(LOG_TAG, "sendLocation: Location is null");
             return;
@@ -63,5 +59,11 @@ public class LocationSender extends BroadcastReceiver {
     private static void setPreviousLocations(Set<Position> previousLocations) {
         PersistentData data = Main.getInstance().getPersistentData();
         data.setPositions(previousLocations);
+    }
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Log.d(LOG_TAG, "onReceive: Received alarm.");
+        sendLocation(context);
     }
 }

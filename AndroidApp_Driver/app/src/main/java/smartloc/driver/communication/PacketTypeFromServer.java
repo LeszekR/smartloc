@@ -15,21 +15,21 @@ enum PacketTypeFromServer {
     //Data
     private char symbol;
 
-    //Getters
-    char getSymbol() {
-        return symbol;
-    }
-
     PacketTypeFromServer(char symbol) {
         this.symbol = symbol;
     }
 
     static PacketTypeFromServer ofSymbol(char symbol) {
-        for(PacketTypeFromServer packetType : PacketTypeFromServer.values()) {
-            if(packetType.getSymbol() == symbol)
+        for (PacketTypeFromServer packetType : PacketTypeFromServer.values()) {
+            if (packetType.getSymbol() == symbol)
                 return packetType;
         }
 
         return PacketTypeFromServer.UNKNOWN;
+    }
+
+    //Getters
+    char getSymbol() {
+        return symbol;
     }
 }

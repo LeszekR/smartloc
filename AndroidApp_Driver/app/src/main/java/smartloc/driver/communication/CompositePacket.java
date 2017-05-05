@@ -11,11 +11,6 @@ public class CompositePacket {
     //Data
     private List<Packet> packets;
 
-    //Getters
-    public List<Packet> getPackets() {
-        return packets;
-    }
-
     public CompositePacket(String sendableString, boolean fromServer) {
         packets = new ArrayList<>();
 
@@ -37,13 +32,18 @@ public class CompositePacket {
         Collections.addAll(packets, packetsArgs);
     }
 
+    //Getters
+    public List<Packet> getPackets() {
+        return packets;
+    }
+
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
         boolean any = false;
 
-        for(Packet packet : packets) {
-            if(any)
+        for (Packet packet : packets) {
+            if (any)
                 sb.append(PacketFormat.PACKET_SEPARATOR);
 
             sb.append(packet.toSendableString());

@@ -8,8 +8,8 @@ public class TextMessageUtility {
     public static boolean textMessageExistsSentFromServer(int textMessageID) {
         Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
 
-        for(TextMessage message : messages) {
-            if( message.getTextMessageIDAssignedByServer() == textMessageID )
+        for (TextMessage message : messages) {
+            if (message.getTextMessageIDAssignedByServer() == textMessageID)
                 return true;
         }
 
@@ -19,8 +19,8 @@ public class TextMessageUtility {
     public static boolean textMessageExistsSentToServer(int textMessageID) {
         Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
 
-        for(TextMessage message : messages) {
-            if( message.getTextMessageIDAssignedByMe() == textMessageID )
+        for (TextMessage message : messages) {
+            if (message.getTextMessageIDAssignedByMe() == textMessageID)
                 return true;
         }
 

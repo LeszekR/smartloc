@@ -1,0 +1,43 @@
+package smartloc.driver.order;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
+import smartloc.driver.Util;
+
+public class OrderUIUtility {
+    public static String formatDate(Date date, boolean hasExactTime) {
+        if (hasExactTime)
+            return new SimpleDateFormat("d MMM HH:mm").format(date);
+        else
+            return new SimpleDateFormat("d MMM").format(date);
+    }
+
+    public static void addLatLongBox(StringBuilder sb, float latitude, float longitude) {
+        sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
+        {
+            sb.append("<table style='width: 100%; text-align: center;'>");
+            {
+                sb.append("<tr onClick=\"Android.copyLocation(" + latitude + ", " + longitude + ");\">");
+                {
+                    //Latitude
+                    sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");
+                    {
+                        sb.append(Util.latitudeToString(latitude));
+                    }
+                    sb.append("</td>");
+
+                    //Longitude
+                    sb.append("<td>");
+                    {
+                        sb.append(Util.longitudeToString(longitude));
+                    }
+                    sb.append("</td>");
+                }
+                sb.append("</tr>");
+            }
+            sb.append("</table>");
+        }
+        sb.append("</div>");
+    }
+}
