@@ -35,4 +35,9 @@
     <string name="quick_messages">Szybkie wiadomości</string>
     <string name="button_new_photo">Nowe zdjęcie</string>
     <string name="button_photo_from_gallery">Zdjęcie z galerii</string>
+    <string name="authentication_error_contents">Serwer odrzucił żądanie. Skontaktuj się z biurem.</string>
+    <string name="authentication_error_title">Błąd uwierzytelniania</string>
+    <string name="default_network_error_contents">Serwer zwrócił błąd. Skontaktuj się z biurem</string>
+    <string name="default_network_error_title">Błąd serwera</string>
+    <string name="dialog_ok">OK</string>
 </resources>

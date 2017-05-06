@@ -7,4 +7,5 @@
     <string name="button_fr">FR</string>
     <string name="button_pl">PL</string>
     <string name="Status_Unknown"></string>
+    <string name="dialog_ok">OK</string>
 </resources>

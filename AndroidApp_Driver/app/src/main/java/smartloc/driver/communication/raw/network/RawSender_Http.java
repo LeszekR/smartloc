@@ -40,8 +40,12 @@ public class RawSender_Http {
         // remove from packets being sent
         packetsBeingSent.removeAll(sentPackets);
 
+        PersistentData data = Main.getInstance().getPersistentData();
+
+        data.setLastNetworkSendStatusCode(statusCode);
+        data.setLastNetworkSendResponse(response);
+
         if( statusCode == 200 ) {
-            PersistentData data = Main.getInstance().getPersistentData();
             Set<Packet> packetsToSend = data.getPacketsToSend();
 
             // remove from packets to send, because sent successfully

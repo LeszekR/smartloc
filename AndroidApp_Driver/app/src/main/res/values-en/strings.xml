@@ -35,4 +35,5 @@
     <string name="quick_messages">Quick messages</string>
     <string name="button_new_photo">New photo</string>
     <string name="button_photo_from_gallery">Photo from gallery</string>
+    <string name="dialog_ok">OK</string>
 </resources>

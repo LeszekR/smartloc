@@ -36,5 +36,10 @@
     <string name="quick_messages">Quick messages</string>
     <string name="button_new_photo">New photo</string>
     <string name="button_photo_from_gallery">Photo from gallery</string>
+    <string name="authentication_error_title">Authentication Error</string>
+    <string name="authentication_error_contents">Server rejected request. Please contact the office.</string>
+    <string name="default_network_error_contents">Server returned an error. Please contact the office.</string>
+    <string name="default_network_error_title">Server Error</string>
+    <string name="dialog_ok">OK</string>
 
 </resources>
