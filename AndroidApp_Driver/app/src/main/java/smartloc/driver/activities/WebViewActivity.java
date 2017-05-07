@@ -6,6 +6,7 @@ import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
+import android.webkit.ClientCertRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -61,6 +62,29 @@ public abstract class WebViewActivity extends AppCompatActivity {
 
         webView.setBackgroundColor(Color.TRANSPARENT);
 
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+
+                if (scrollToBottomInitially())
+                    view.scrollTo(0, Integer.MAX_VALUE);
+
+                if (view.getVisibility() == View.INVISIBLE) {
+                    view.setVisibility(View.VISIBLE);
+                    view.startAnimation(fadeInAnimation);
+                }
+            }
+
+            @Override
+            public void onPageCommitVisible(WebView view, String url) {
+                super.onPageCommitVisible(view, url);
+
+                if (scrollToBottomInitially())
+                    view.scrollTo(0, Integer.MAX_VALUE);
+            }
+        });
+
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
 
@@ -80,26 +104,13 @@ public abstract class WebViewActivity extends AppCompatActivity {
 
                 if (!newContents.equals(previousWebViewContents)) {
                     WebView webView = (WebView) findViewById(getWebViewId());
-                    webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
-
-                    previousWebViewContents = newContents;
 
                     if (useAnimation)
                         webView.setVisibility(View.INVISIBLE);
 
-                    // scroll to bottom
-                    webView.setWebViewClient(new WebViewClient() {
-                        @Override
-                        public void onPageFinished(WebView view, String url) {
-                            if (scrollToBottomInitially())
-                                view.scrollTo(0, Integer.MAX_VALUE);
+                    webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
 
-                            if (useAnimation) {
-                                view.setVisibility(View.VISIBLE);
-                                view.startAnimation(fadeInAnimation);
-                            }
-                        }
-                    });
+                    previousWebViewContents = newContents;
                 }
             }
         });
