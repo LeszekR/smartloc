@@ -16,7 +16,7 @@
         android:layout_height="match_parent">
 
         <TextView
-            android:text="@string/text_view_messages_title"
+            android:text="@string/quick_messages"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/text_view_messages_title"
@@ -24,79 +24,68 @@
             android:layout_weight="0.04" />
 
         <Button
-            android:text="@string/button_current_order"
+            android:text="@string/button_loading_in_progress"
             android:background="@drawable/button_misc"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
-            android:paddingLeft="120dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_current_order"
+            android:id="@+id/button_loading_in_progress"
             android:layout_weight="1"
-            android:onClick="buttonCurrentOrderOnClick"
+            android:onClick="buttonLoadingInProgressOnClick"
             android:textStyle="normal"
-            android:textSize="18sp"
-            android:textAlignment="viewStart" />
+            android:textSize="18sp" />
 
         <Button
-            android:text="@string/button_all_orders"
+            android:text="@string/button_loading_completed"
             android:background="@drawable/button_misc"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
-            android:paddingLeft="120dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_all_orders"
+            android:id="@+id/button_loading_completed"
             android:layout_weight="1"
-            android:onClick="buttonAllOrdersOnClick"
+            android:onClick="buttonLoadingCompletedOnClick"
             android:textStyle="normal"
-            android:textSize="18sp"
-            android:textAlignment="viewStart" />
+            android:textSize="18sp" />
 
         <Button
-            android:text="@string/button_driving_style"
+            android:text="@string/button_unloading_in_progress"
             android:background="@drawable/button_misc"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
-            android:paddingLeft="120dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_driving_style"
+            android:id="@+id/button_unloading_in_progress"
             android:layout_weight="1"
-            android:onClick="buttonDrivingStyleOnClick"
+            android:onClick="buttonUnloadingInProgressOnClick"
             android:textStyle="normal"
-            android:textSize="18sp"
-            android:textAlignment="viewStart" />
+            android:textSize="18sp" />
 
         <Button
-            android:text="@string/button_tracking_enable"
+            android:text="@string/button_unloading_not_completed"
             android:background="@drawable/button_misc"
             android:layout_marginTop="6dp"
             android:layout_marginBottom="6dp"
-            android:paddingLeft="120dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_tracking"
+            android:id="@+id/button_unloading_not_completed"
             android:layout_weight="1"
-            android:onClick="buttonTrackingOnClick"
+            android:onClick="buttonUnloadingNotCompletedOnClick"
             android:textStyle="normal"
-            android:textSize="18sp"
-            android:textAlignment="viewStart" />
+            android:textSize="18sp" />
 
         <Button
-            android:text="@string/button_exit"
+            android:text="@string/button_contact_me_now"
             android:background="@drawable/button_misc"
             android:layout_marginTop="6dp"
-            android:paddingLeft="120dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/button_exit"
+            android:id="@+id/button_contact_me_now"
             android:layout_weight="1"
-            android:onClick="buttonExitOnClick"
+            android:onClick="buttonContactMeNowOnClick"
             android:textSize="18sp"
-            android:textStyle="normal"
-            android:textColor="#900"
-            android:textAlignment="viewStart" />
+            android:textStyle="normal" />
 
     </LinearLayout>
 

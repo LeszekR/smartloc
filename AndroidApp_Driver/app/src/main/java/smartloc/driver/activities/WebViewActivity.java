@@ -20,9 +20,9 @@ public abstract class WebViewActivity extends AppCompatActivity {
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
-    public static void rebuildMessagesViewInActiveActivity(Class type) {
+    public static void rebuildWebViewInActiveActivity(Class type) {
         if (activeActivity != null && activeActivity.getClass() == type)
-            activeActivity.rebuildMessagesView(false);
+            activeActivity.rebuildWebView(false);
     }
 
     protected abstract int getWebViewId();
@@ -46,7 +46,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
         super.onResume();
 
         activeActivity = this;
-        rebuildMessagesView(true);
+        rebuildWebView(true);
     }
 
     @Override
@@ -67,10 +67,10 @@ public abstract class WebViewActivity extends AppCompatActivity {
         webView.addJavascriptInterface(Main.getInstance().getJavascriptInterface(),
                 GlobalJavascriptInterface.NAME_IN_JAVASCRIPT);
 
-        rebuildMessagesView(true);
+        rebuildWebView(true);
     }
 
-    protected void rebuildMessagesView(final boolean useAnimation) {
+    protected void rebuildWebView(final boolean useAnimation) {
         //TODO: HACK
         this.runOnUiThread(new Runnable() {
             @Override

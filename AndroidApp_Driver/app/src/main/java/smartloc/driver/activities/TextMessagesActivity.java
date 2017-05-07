@@ -16,6 +16,7 @@ import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
+import smartloc.driver.textMessages.TextMessageUtility;
 
 public class TextMessagesActivity extends WebViewActivity {
     //Constants
@@ -67,9 +68,8 @@ public class TextMessagesActivity extends WebViewActivity {
         String text = editText.getText().toString();
 
         if (!text.isEmpty()) {
-            sendAndRegister(text);
+            TextMessageUtility.sendAndRegister(text);
             editText.setText("");
-            rebuildMessagesView(false);
         }
     }
 
@@ -130,26 +130,5 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
 
         sb.append("<div style='clear: both;'></div>");
-    }
-
-    private void sendAndRegister(String message) {
-        int textMessageID = Main.getInstance().getPersistentData().takeNextTextMessageID();
-
-        if (textMessageID < 0) {
-            Log.e(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
-            return;
-        }
-
-        Main.getInstance().getSender().sendTextMessage(message, textMessageID);
-
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        TextMessage newMessage = new TextMessage(message, false);
-        newMessage.setTextMessageID(textMessageID);
-        newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
-
-        Set<TextMessage> messages = data.getTextMessages();
-        messages.add(newMessage);
-        data.setTextMessages(messages);
     }
 }

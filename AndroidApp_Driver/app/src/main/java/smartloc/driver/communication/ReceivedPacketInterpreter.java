@@ -35,7 +35,7 @@ class ReceivedPacketInterpreter {
                 message.setReceivedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
-                WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
+                WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
 
                 return;
             }
@@ -53,7 +53,7 @@ class ReceivedPacketInterpreter {
                 message.setViewedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
-                WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
+                WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
 
                 return;
             }
@@ -77,7 +77,7 @@ class ReceivedPacketInterpreter {
         messages.add(newMessage);
         data.setTextMessages(messages);
 
-        WebViewActivity.rebuildMessagesViewInActiveActivity(TextMessagesActivity.class);
+        WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
     }
 
     static void receivedOrder(List<String> vars) {

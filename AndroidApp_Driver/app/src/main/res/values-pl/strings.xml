@@ -40,4 +40,9 @@
     <string name="default_network_error_contents">Serwer zwrócił błąd. Skontaktuj się z biurem</string>
     <string name="default_network_error_title">Błąd serwera</string>
     <string name="dialog_ok">OK</string>
+    <string name="button_loading_in_progress">Jestem na załadunku</string>
+    <string name="button_loading_completed">Załadunek zakończony</string>
+    <string name="button_unloading_in_progress">Jestem na rozładunku</string>
+    <string name="button_unloading_not_completed">Rozładunek niezakończony</string>
+    <string name="button_contact_me_now">Proszę o pilny kontakt</string>
 </resources>

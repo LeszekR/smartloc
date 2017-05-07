@@ -41,5 +41,10 @@
     <string name="default_network_error_contents">Server returned an error. Please contact the office.</string>
     <string name="default_network_error_title">Server Error</string>
     <string name="dialog_ok">OK</string>
+    <string name="button_loading_in_progress">Loading in progress</string>
+    <string name="button_loading_completed">Loading completed</string>
+    <string name="button_unloading_in_progress">Unloading in progress</string>
+    <string name="button_unloading_not_completed">Unloading not completed</string>
+    <string name="button_contact_me_now">Please contact me now</string>
 
 </resources>
