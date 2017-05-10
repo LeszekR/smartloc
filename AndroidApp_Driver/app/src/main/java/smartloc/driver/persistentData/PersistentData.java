@@ -28,6 +28,7 @@ public class PersistentData {
     private static final String ORDERS = "orders";
     private static final String LAST_NETWORK_SEND_STATUS_CODE = "statusCode";
     private static final String LAST_NETWORK_SEND_RESPONSE = "response";
+    private static final String PHONE_NUMBER = "phoneNumber";
     //Data
     private SharedPreferences sharedPreferences;
     private PersistentDataJsonEntry<Set<Position>> positionsData;
@@ -139,4 +140,8 @@ public class PersistentData {
     public String getLastNetworkSendResponse() { return sharedPreferences.getString(LAST_NETWORK_SEND_RESPONSE, null); }
 
     public void setLastNetworkSendResponse(String response) { sharedPreferences.edit().putString(LAST_NETWORK_SEND_RESPONSE, response).apply(); }
+
+    public String getPhoneNumber() { return sharedPreferences.getString(PHONE_NUMBER, null); }
+
+    public void setPhoneNumber(String phoneNumber) { sharedPreferences.edit().putString(PHONE_NUMBER, phoneNumber).apply(); }
 }

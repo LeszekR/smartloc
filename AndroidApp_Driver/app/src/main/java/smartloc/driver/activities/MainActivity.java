@@ -1,10 +1,11 @@
 package smartloc.driver.activities;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
-import android.support.v4.app.DialogFragment;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
@@ -16,6 +17,7 @@ import smartloc.driver.Permissions;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.dialogs.NetworkErrorDialog;
+import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
@@ -41,25 +43,26 @@ public class MainActivity
     protected void onResume() {
         super.onResume();
 
-
-        PersistentData data = Main.getInstance().getPersistentData();
+        final PersistentData data = Main.getInstance().getPersistentData();
 
         int statusCode = data.getLastNetworkSendStatusCode();
 
-        Log.v(LOG_TAG, "MainActivity resumed." + statusCode);
+
+        if (Util.getPhoneNumber() == null) {
+            AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(this);
+            phoneNumberDialog.show();
+        }
 
         if (statusCode != 200){
-
             String response = data.getLastNetworkSendResponse();
 
-            DialogFragment networkErrorDialog = NetworkErrorDialog.newInstance(statusCode, response);
-            networkErrorDialog.show(getSupportFragmentManager(), "networkErrorDialog");
+            AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(this, statusCode, response);
+            networkErrorDialog.show();
 
             data.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
             data.setLastNetworkSendResponse(null);
         }
     }
-
 
     public void buttonPLOnClick(View view) {
         setLocale(LanguageCodes.POLISH);

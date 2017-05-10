@@ -14,6 +14,8 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Locale;
 
+import smartloc.driver.persistentData.PersistentData;
+
 public class Util {
     public static String translate(int id) {
         return Main.getInstance().getString(id);
@@ -23,8 +25,8 @@ public class Util {
         if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
 
-        TelephonyManager tMgr = (TelephonyManager) Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
-        return tMgr.getLine1Number(); // Does not work. TODO: Make a popup asking for number.
+        PersistentData data = Main.getInstance().getPersistentData();
+        return data.getPhoneNumber();
     }
 
     public static void setLocale(String lang) {
