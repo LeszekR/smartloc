@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
+import android.support.v4.app.DialogFragment;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
@@ -12,9 +13,10 @@ import android.widget.Button;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
-import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.dialogs.NetworkErrorDialog;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity
@@ -34,6 +36,30 @@ public class MainActivity
 
         Log.v(LOG_TAG, "MainActivity created.");
     }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+
+        PersistentData data = Main.getInstance().getPersistentData();
+
+        int statusCode = data.getLastNetworkSendStatusCode();
+
+        Log.v(LOG_TAG, "MainActivity resumed." + statusCode);
+
+        if (statusCode != 200){
+
+            String response = data.getLastNetworkSendResponse();
+
+            DialogFragment networkErrorDialog = NetworkErrorDialog.newInstance(statusCode, response);
+            networkErrorDialog.show(getSupportFragmentManager(), "networkErrorDialog");
+
+            data.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
+            data.setLastNetworkSendResponse(null);
+        }
+    }
+
 
     public void buttonPLOnClick(View view) {
         setLocale(LanguageCodes.POLISH);
@@ -73,7 +99,7 @@ public class MainActivity
     }
 
     public void buttonExitOnClick(View view) {
-        Log.i(LOG_TAG, "Pressed exit button. Stopping everything.");
+        Log.i(LOG_TAG, "Pressed exit button_menu. Stopping everything.");
         exit();
     }
 

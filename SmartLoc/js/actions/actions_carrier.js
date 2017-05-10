@@ -52,7 +52,7 @@ function addButtonActions() {
 //        ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_pozycja", ],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-//        ["prz_sam_przydz_zlec", wZasieguZlecenia], // TODO: tymczasowa zmiana
+//        ["prz_sam_przydz_zlec", showTrucksWithinRange], // TODO: tymczasowa zmiana
         ["prz_sam_odswiez", tworzListeSamoch],
 
         // ekran trasa

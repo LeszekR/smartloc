@@ -21,14 +21,14 @@ public class Permissions {
     private static final int REQUEST_CODE = 0;
 
     public static void checkPermissions(Activity activity) {
-        if(!allPermissionsGranted(activity))
+        if (!allPermissionsGranted(activity))
             ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, REQUEST_CODE);
     }
 
     public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
-        switch(requestCode) {
+        switch (requestCode) {
             case REQUEST_CODE:
-                if(Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
+                if (Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
                     return false;
 
             default:
@@ -39,10 +39,10 @@ public class Permissions {
     }
 
     private static boolean allPermissionsGranted(Activity activity) {
-        for(String permission : REQUIRED_PERMISSIONS) {
+        for (String permission : REQUIRED_PERMISSIONS) {
             int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);
 
-            if(permissionCheck != PackageManager.PERMISSION_GRANTED)
+            if (permissionCheck != PackageManager.PERMISSION_GRANTED)
                 return false;
         }
 

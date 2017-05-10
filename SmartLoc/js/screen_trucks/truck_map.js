@@ -62,7 +62,7 @@ function addCarOntoMap(truck){
 	}
 	
 	var mainIcon = iconData._default;
-	var selectedIcon = iconData.isSelected;
+	var selectedIcon = iconData.selected;
 	
 	var marker = new Marker(id, location, truckMap, mainIcon, selectedIcon, truck.wiersz);
 	
@@ -73,7 +73,7 @@ function addCarOntoMap(truck){
 	});
 	
 	truckMapMarkerManager.addMarker(marker);
-	truckMapMarkerManager.addMarkerDoGrupy(marker, "trucks", "truck");
+	truckMapMarkerManager.addMarkerToGroup(marker, "trucks", "truck");
 }
 
 //------------------------------------------------------------------------------
@@ -88,14 +88,14 @@ function deleteCarFromMap(truck){
 }
 
 //------------------------------------------------------------------------------
-function zmienWidocznoscZnacznikaSamochodu(marker, visible){
+function changeTruckMarkerVisibility(marker, visible){
 	if (marker.isVisible() != visible){
 		marker.setVisibility(visible);
 	}
 }
 
 //------------------------------------------------------------------------------
-function odswiezMapeSamPoFiltrowaniu(background){
+function refreshTruckMapAfterFiltering(background){
 	if (background == undefined){
 		background = true;
 	}

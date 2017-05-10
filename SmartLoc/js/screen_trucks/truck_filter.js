@@ -111,15 +111,15 @@ function refreshFiltering(background) {
 
         if (pokazWiersz(dane_sam, i)) {
             wiersz.classList.remove("ukryj");
-            zmienWidocznoscZnacznikaSamochodu(znacznik, true);
+            changeTruckMarkerVisibility(znacznik, true);
         }
         else {
             wiersz.classList.add("ukryj");
-            zmienWidocznoscZnacznikaSamochodu(znacznik, false);
+            changeTruckMarkerVisibility(znacznik, false);
         }
     }
 
-    odswiezMapeSamPoFiltrowaniu(background);
+    refreshTruckMapAfterFiltering(background);
 }
 
 //------------------------------------------------------------------------------

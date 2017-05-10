@@ -1,0 +1,28 @@
+package smartloc.driver.order.entries;
+
+import java.util.Date;
+
+import smartloc.driver.R;
+
+public class BorderCustoms extends EntryWithAddress {
+    public BorderCustoms(Date startDate,
+                         boolean startHasExactTime,
+                         Date endDate,
+                         boolean endHasExactTime,
+                         String company,
+                         String city,
+                         String code1,
+                         String code2,
+                         String street,
+                         int houseNumber,
+                         int apartmentNumber,
+                         float latitude,
+                         float longitude) {
+        super(startDate, startHasExactTime, endDate, endHasExactTime, company, city, code1, code2, street, houseNumber, apartmentNumber, latitude, longitude);
+    }
+
+    @Override
+    protected int getLabelId() {
+        return R.string.order_border_customs;
+    }
+}

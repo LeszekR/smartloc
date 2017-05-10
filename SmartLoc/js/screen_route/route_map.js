@@ -235,7 +235,7 @@ function setRouteMarkerSelection(marker){
 	}
 	marker.getDomNode().addClass("wybrany");
 	przewinDoElementu(marker.getDomNode(), $("#wiadom_lista"));
-	routeMapMarkerManager.wycentrujJeden(marker);
+	routeMapMarkerManager.centerOnMarker(marker);
 }
 
 //------------------------------------------------------------------------------
@@ -330,9 +330,9 @@ function newMapMessage(message, index){
 	var markerOptions = markerIconsData.route.message;
 	
 	var mainIcon = markerOptions._default;
-	var iconSelected = markerOptions.isSelected;
+	var iconSelected = markerOptions.selected;
 		
-	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".message>*")[index]));
+	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".wiadomosc>*")[index]));
 	
 	marker.setData({
 		typ: "message",
@@ -340,7 +340,7 @@ function newMapMessage(message, index){
 	});
 		
 	routeMapMarkerManager.addMarker(marker);
-	routeMapMarkerManager.addMarkerDoGrupy(marker, "route", "message");
+	routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");
 }
 
 //------------------------------------------------------------------------------
@@ -363,7 +363,7 @@ function newRouteAddress(address, index){
 	var markerOptions = markerIconsData.route[getAddressType(address)][getAddressStatus(address)];
 	
 	var mainIcon = markerOptions._default;
-	var iconSelected = markerOptions.isSelected;
+	var iconSelected = markerOptions.selected;
 	
 	var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, null);
 	
@@ -373,7 +373,7 @@ function newRouteAddress(address, index){
 	});
 		
 	routeMapMarkerManager.addMarker(marker);
-	routeMapMarkerManager.addMarkerDoGrupy(marker, "route", typ);
+	routeMapMarkerManager.addMarkerToGroup(marker, "route", typ);
 }
 
 //------------------------------------------------------------------------------

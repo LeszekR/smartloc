@@ -4,7 +4,7 @@ function tworzOknoDaneTrasy(punkty){
 	
 	for(i in punkty){
 		var punkt = punkty[i];
-		if (punkt.typ == "wiadomosc"){ // wiadomosc/zaladunek/rozladunek
+		if (punkt.typ == "message"){ // message/loadingPoint/unloadingPoint
 			var wiadomosc = punkt;
 			wynik += "<div>" + wiadomosc.tresc + "</div>";
 		}

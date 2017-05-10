@@ -1,6 +1,6 @@
 package smartloc.driver.communication;
 
-enum PacketTypeToServer {
+public enum PacketTypeToServer {
     UNKNOWN('?', false),
     TEXT_MESSAGE('w', true),
     TEXT_AND_IMAGE_MESSAGE('z', false),
@@ -8,20 +8,12 @@ enum PacketTypeToServer {
     POSITION_WHEN_RECEIVED_TEXT_MESSAGE('o', true),
     POSITION_WHEN_VIEWED_TEXT_MESSAGE('c', true),
     TEXT_MESSAGE_PART('s', true),
-    MISSING_SMS_PARTS_REQUEST('b', true);
+    MISSING_SMS_PARTS_REQUEST('b', true),
+    ACTIVATE('a', true);
 
     //Data
     private char symbol;
     private boolean canBeSentViaSms;
-
-    //Getters
-    char getSymbol() {
-        return symbol;
-    }
-
-    boolean getCanBeSentViaSms() {
-        return canBeSentViaSms;
-    }
 
     PacketTypeToServer(char symbol, boolean canBeSentViaSms) {
         this.symbol = symbol;
@@ -29,11 +21,20 @@ enum PacketTypeToServer {
     }
 
     static PacketTypeToServer ofSymbol(char symbol) {
-        for(PacketTypeToServer packetType : PacketTypeToServer.values()) {
-            if(packetType.getSymbol() == symbol)
+        for (PacketTypeToServer packetType : PacketTypeToServer.values()) {
+            if (packetType.getSymbol() == symbol)
                 return packetType;
         }
 
         return PacketTypeToServer.UNKNOWN;
+    }
+
+    //Getters
+    public char getSymbol() {
+        return symbol;
+    }
+
+    boolean getCanBeSentViaSms() {
+        return canBeSentViaSms;
     }
 }

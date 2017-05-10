@@ -3,7 +3,7 @@ var pendingTruckChecksCount;
 var lastNewOrderData = null;
 
 //------------------------------------------------------------------------------
-function wZasieguZlecenia(){
+function showTrucksWithinRange(){
 	wczytaj(function(){
 		var lat = data_adr[0]['y'];
 		var lng = data_adr[0]['x'];
@@ -15,7 +15,7 @@ function wZasieguZlecenia(){
 //------------------------------------------------------------------------------
 // Funkcja asynchroniczna! Po zakończeniu woła showTrucksWithinRange
 function searchForTrucksWithinRange(lat, lng, czas) {
-	ukryjAutaWZasiegu();
+	clearCarsWithinRangeView();
 
     // wszystkie czasy w minutach
     var czas = Date.parse(czas) / 60000;
@@ -32,8 +32,8 @@ function searchForTrucksWithinRange(lat, lng, czas) {
     pendingTruckChecksCount = 0;
     checkedTrucksCount = 0;
 
-    for (var i in data_sam) {
-        var truck = data_sam[i];
+    for (var i in dane_sam) {
+        var truck = dane_sam[i];
 
         var locationSamochodu = getTruckLatLngObject(truck);
         if (locationSamochodu == null) {
@@ -93,10 +93,10 @@ function searchForTrucksWithinRange(lat, lng, czas) {
                     }
                 }
                 else {
-                    console.log("Błąd pobierania danych z google maps!");
-                    console.log("result:");
-                    console.log(result);
-                    console.log("status:" + status);
+                    debugLog("Błąd pobierania danych z google maps!");
+                    debugLog("result:");
+                    debugLog(result);
+                    debugLog("status:" + status);
                 }
 
                 pendingTruckChecksCount--;
@@ -121,10 +121,10 @@ function showTrucksWithinRange(data) {
 
     for (var i in data.trucks) {
         var s = data.trucks[i];
-        console.log("============" + i + "============");
-        console.log(s.data);
-        console.log("koniecZlecenia: " + s.koniecZlecenia);
-        console.log("czasPrzybycia: " + s.czasPrzybycia);
+        debugLog("============" + i + "============");
+        debugLog(s.data);
+        debugLog("koniecZlecenia: " + s.koniecZlecenia);
+        debugLog("czasPrzybycia: " + s.czasPrzybycia);
     }
 }
 
@@ -141,29 +141,29 @@ function selectTrucksWithinRange(data) {
         trucksInRangeIdentifiers[trucksInRangeIdentifiers.length] = data.trucks[i].data.sam_nr_rej;
     }
 
-    for (i in data_sam) {
-        var truck = data_sam[i];
+    for (i in dane_sam) {
+        var truck = dane_sam[i];
 
         if (trucksInRangeIdentifiers.indexOf(truck.sam_nr_rej) === -1) {
             $(truck.wiersz).addClass("ukryj");
         }
     }
 
-    var mainIcon = opcjeMarkerow.trucks.newOrder._default;
-    var selectedIcon = opcjeMarkerow.trucks.newOrder.zaznaczony;
+    var mainIcon = markerIconsData.trucks.newOrder._default;
+    var selectedIcon = markerIconsData.trucks.newOrder.selected;
 
     truckMapMarkerManager.selectMarkers(markers);
-    truckMapMarkerManager.showSelected();
+    truckMapMarkerManager.showSelectedOnly();
     
     data.marker = new Marker("newOrder", data.location, truckMap, mainIcon, selectedIcon, null);
 	truckMapMarkerManager.addMarker(data.marker);
 }
 
 //------------------------------------------------------------------------------
-function ukryjAutaWZasiegu() {
+function clearCarsWithinRangeView() {
 	if (lastNewOrderData != null){
-		for (var i in data_sam) {
-			var truck = data_sam[i];
+		for (var i in dane_sam) {
+			var truck = dane_sam[i];
 
 			$(truck.wiersz).removeClass("ukryj");
 		}

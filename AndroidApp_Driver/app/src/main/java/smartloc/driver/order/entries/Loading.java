@@ -1,30 +1,28 @@
 package smartloc.driver.order.entries;
 
 import java.util.Date;
-import android.widget.TextView;
 
-public class Loading extends Entry {
-    //Data
-    private Date startDate;
-    private Date endDate;
-    private boolean startHasExactTime;
-    private boolean endHasExactTime;
+import smartloc.driver.R;
 
-    //Getters
-    public Date getStartDate() {
-        return startDate;
-    }
-    public Date getEndDate() {
-        return endDate;
-    }
-    public boolean getStartHasExactTime() {
-        return startHasExactTime;
-    }
-    public boolean getEndHasExactTime() {
-        return endHasExactTime;
+public class Loading extends EntryWithAddress {
+    public Loading(Date startDate,
+                   boolean startHasExactTime,
+                   Date endDate,
+                   boolean endHasExactTime,
+                   String company,
+                   String city,
+                   String code1,
+                   String code2,
+                   String street,
+                   int houseNumber,
+                   int apartmentNumber,
+                   float latitude,
+                   float longitude) {
+        super(startDate, startHasExactTime, endDate, endHasExactTime, company, city, code1, code2, street, houseNumber, apartmentNumber, latitude, longitude);
     }
 
     @Override
-    public void addToInterface(TextView textView) {
+    protected int getLabelId() {
+        return R.string.order_loading;
     }
 }

@@ -45,7 +45,7 @@ function setActiveView(viewName) {
             break;
 
         default:
-            console.log("Invalid view name: " + viewName);
+            debugLog("Invalid view name: " + viewName);
             return;
     }
     activeView = viewName;

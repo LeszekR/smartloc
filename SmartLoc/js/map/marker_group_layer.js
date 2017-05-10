@@ -105,7 +105,7 @@ MarkerGroupsLayer.prototype.refresh = function() {
 				var groupLocation = group.location;
 				
 				if (this.distanceInPixels(markerLocation1, groupLocation) < groupingDistancePx){ 
-					group.addMarker(marker1, this.podgetMarkerGroup(marker1));
+					group.addMarker(marker1, this.getMarkerSubgroup(marker1));
 					added = true;
 					anyChange = true;
 					break;
@@ -156,7 +156,7 @@ MarkerGroupsLayer.prototype.refresh = function() {
 	
 					for(var k = 0; k < markers.length; k++){
 						var marker = markers[k];
-						group1.addMarker(marker, this.podgetMarkerGroup(marker));
+						group1.addMarker(marker, this.getMarkerSubgroup(marker));
 						anyChange = true;
 					}
 				}
@@ -193,7 +193,7 @@ MarkerGroupsLayer.prototype.addGroup = function(markers){
 
 	for(var i in markers){
 		var marker = markers[i];
-		group.addMarker(marker, this.podgetMarkerGroup(marker));
+		group.addMarker(marker, this.getMarkerSubgroup(marker));
 	}
 	
 	this.addAllEventsListener(group);
@@ -213,7 +213,7 @@ MarkerGroupsLayer.prototype.getMarkerGroup = function(marker) {
 }
 
 //------------------------------------------------------------------------------
-MarkerGroupsLayer.prototype.podgetMarkerGroup = function(marker) {
+MarkerGroupsLayer.prototype.getMarkerSubgroup = function(marker) {
 	return this.subgroups[marker.getId()];
 }
 
@@ -288,7 +288,7 @@ MarkerGroupsLayer.prototype.distanceInPixels = function(latlng1, latlng2) {
 };
 
 //------------------------------------------------------------------------------
-MarkerGroupsLayer.prototype.deleteMarkerMarker = function(marker) {	
+MarkerGroupsLayer.prototype.deleteMarker = function(marker) {	
 	var index = this.markers.indexOf(marker);
 	if (index == -1){
 		return false;
