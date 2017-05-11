@@ -15,7 +15,7 @@ import smartloc.driver.persistentData.PersistentData;
 
 public class DebugSettings {
     public static final boolean USE_SMS = false;
-    public static final boolean USE_FAKE_PHONE_NUMBER = true;
+    public static final boolean USE_FAKE_PHONE_NUMBER = false;
     public static final String FAKE_PHONE_NUMBER = "692704802";
 
     public static void doDebugInit() {
