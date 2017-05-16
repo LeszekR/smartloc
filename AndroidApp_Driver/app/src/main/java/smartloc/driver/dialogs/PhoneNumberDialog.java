@@ -3,16 +3,16 @@ package smartloc.driver.dialogs;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.os.Bundle;
 import android.text.InputType;
 import android.widget.EditText;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
+import smartloc.driver.Util;
 import smartloc.driver.persistentData.PersistentData;
 
 public class PhoneNumberDialog {
-    public static AlertDialog newInstance(Activity activity){
+    public static AlertDialog newInstance(Activity activity) {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 
         final EditText input = new EditText(activity);
@@ -28,7 +28,7 @@ public class PhoneNumberDialog {
         builder.setPositiveButton(R.string.dialog_ok, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
                 String phoneNumber = input.getText().toString();
-                if (phoneNumber.isEmpty()){
+                if (phoneNumber.isEmpty()) {
                     return;
                 }
 
@@ -48,8 +48,7 @@ public class PhoneNumberDialog {
         dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
             @Override
             public void onDismiss(DialogInterface dialogInterface) {
-                PersistentData data = Main.getInstance().getPersistentData();
-                if (data.getPhoneNumber() == null) {
+                if (Util.getPhoneNumber() == null) {
                     dialog.show();
                 }
             }
