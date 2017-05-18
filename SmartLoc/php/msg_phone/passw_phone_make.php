@@ -33,6 +33,10 @@ function phonePasswMsg($phone) {
 
         // get the id of the last msg received from this phone
         $lastMsgId = selLastMsgId($phone);
+        
+        if ($lastMsgId == null){
+			$lastMsgId = 0;
+		}
 
 
         // send the driver the password and the last msg id
