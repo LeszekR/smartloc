@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.activities.AllOrdersActivity;
+import smartloc.driver.activities.CurrentOrderActivity;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.order.Order;
@@ -293,6 +295,9 @@ class ReceivedPacketInterpreter {
 
             orders.add(newOrder);
             data.setOrders(orders);
+
+            WebViewActivity.rebuildWebViewInActiveActivity(AllOrdersActivity.class);
+            WebViewActivity.rebuildWebViewInActiveActivity(CurrentOrderActivity.class);
         }
     }
 
