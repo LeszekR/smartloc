@@ -29,6 +29,7 @@ public class PersistentData {
     private static final String LAST_NETWORK_SEND_STATUS_CODE = "statusCode";
     private static final String LAST_NETWORK_SEND_RESPONSE = "response";
     private static final String PHONE_NUMBER = "phoneNumber";
+    private static final String EVER_HAD_PASSWORD = "everHadPassword";
     //Data
     private SharedPreferences sharedPreferences;
     private PersistentDataJsonEntry<Set<Position>> positionsData;
@@ -133,15 +134,35 @@ public class PersistentData {
         ordersData.set(orders);
     }
 
-    public Integer getLastNetworkSendStatusCode() { return sharedPreferences.getInt(LAST_NETWORK_SEND_STATUS_CODE, 200); }
+    public Integer getLastNetworkSendStatusCode() {
+        return sharedPreferences.getInt(LAST_NETWORK_SEND_STATUS_CODE, 200);
+    }
 
-    public void setLastNetworkSendStatusCode(int statusCode) { sharedPreferences.edit().putInt(LAST_NETWORK_SEND_STATUS_CODE, statusCode).apply(); }
+    public void setLastNetworkSendStatusCode(int statusCode) {
+        sharedPreferences.edit().putInt(LAST_NETWORK_SEND_STATUS_CODE, statusCode).apply();
+    }
 
-    public String getLastNetworkSendResponse() { return sharedPreferences.getString(LAST_NETWORK_SEND_RESPONSE, null); }
+    public String getLastNetworkSendResponse() {
+        return sharedPreferences.getString(LAST_NETWORK_SEND_RESPONSE, null);
+    }
 
-    public void setLastNetworkSendResponse(String response) { sharedPreferences.edit().putString(LAST_NETWORK_SEND_RESPONSE, response).apply(); }
+    public void setLastNetworkSendResponse(String response) {
+        sharedPreferences.edit().putString(LAST_NETWORK_SEND_RESPONSE, response).apply();
+    }
 
-    public String getPhoneNumber() { return sharedPreferences.getString(PHONE_NUMBER, null); }
+    public String getPhoneNumber() {
+        return sharedPreferences.getString(PHONE_NUMBER, null);
+    }
 
-    public void setPhoneNumber(String phoneNumber) { sharedPreferences.edit().putString(PHONE_NUMBER, phoneNumber).apply(); }
+    public void setPhoneNumber(String phoneNumber) {
+        sharedPreferences.edit().putString(PHONE_NUMBER, phoneNumber).apply();
+    }
+
+    public boolean hasEverHadPassword() {
+        return sharedPreferences.getBoolean(EVER_HAD_PASSWORD, false);
+    }
+
+    public void setEverHadPassword(boolean value) {
+        sharedPreferences.edit().putBoolean(EVER_HAD_PASSWORD, value).apply();
+    }
 }

@@ -1,7 +1,6 @@
 package smartloc.driver.activities;
 
 import android.app.AlertDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
@@ -53,7 +52,7 @@ public class MainActivity
             phoneNumberDialog.show();
         }
 
-        if (statusCode != 200){
+        if (statusCode != 200) {
             String response = data.getLastNetworkSendResponse();
 
             AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(this, statusCode, response);
