@@ -342,8 +342,10 @@ class ReceivedPacketInterpreter {
     }
 
     static void receivedActivation(String password, String lastMessageID) {
-        Main.getInstance().getPersistentData().setPassword(password);
-        Main.getInstance().getPersistentData().setEverHadPassword(true);
-        Main.getInstance().getPersistentData().setNextTextMessageID(Integer.valueOf(lastMessageID) + 1);
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+
+        persistentData.setPassword(password);
+        persistentData.setEverHadPassword(true);
+        persistentData.setNextTextMessageID(Integer.valueOf(lastMessageID) + 1);
     }
 }
