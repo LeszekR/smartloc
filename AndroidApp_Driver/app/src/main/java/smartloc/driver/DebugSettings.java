@@ -19,7 +19,7 @@ public class DebugSettings {
     public static final String FAKE_PHONE_NUMBER = "692704802";
 
     public static void doDebugInit() {
-        addExampleOrder();
+        //addExampleOrder();
     }
 
     private static void addExampleOrder() {
