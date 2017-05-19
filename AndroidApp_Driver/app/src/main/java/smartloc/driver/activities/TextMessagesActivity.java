@@ -7,13 +7,17 @@ import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
+import smartloc.driver.Util;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
@@ -37,8 +41,17 @@ public class TextMessagesActivity extends WebViewActivity {
             List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
             Collections.sort(messages);
 
+            Date previousMessageDate = null;
+
             for (TextMessage message : messages) {
+                Date sent = message.getSentDate();
+
+                if( previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate) )
+                    appendDate(sb, sent);
+
                 appendMessage(sb, message.getMessage(), message.isFromServer(), null);
+
+                previousMessageDate = sent;
             }
         }
         sb.append("</div>");
@@ -83,6 +96,22 @@ public class TextMessagesActivity extends WebViewActivity {
 
     public void buttonPhotoFromGalleryOnClick(View view) {
         // TODO
+    }
+
+    private void appendDate(StringBuilder sb, Date date) {
+        String text;
+        if( Util.isToday(date) )
+            text = Util.translate(R.string.today);
+        else if( Util.isYesterday(date) )
+            text = Util.translate(R.string.yesterday);
+        else
+            text = new SimpleDateFormat("d MMM").format(date);
+
+        sb.append("<div style='color: gray; text-align: center; margin-bottom: 13px;'>");
+        {
+            sb.append(text);
+        }
+        sb.append("</div>");
     }
 
     private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {

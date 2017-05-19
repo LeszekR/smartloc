@@ -49,5 +49,7 @@
     <string name="authentication_error_message">Server rejected request.</string>
     <string name="default_network_error_message">Server returned an error. Please contact the office.</string>
     <string name="contact_office">Please contact the office.</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
 
 </resources>

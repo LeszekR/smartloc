@@ -8,6 +8,6 @@ public class GlobalJavascriptInterface {
 
     @JavascriptInterface
     public void copyLocation(float latitude, float longitude) {
-        Util.copyToClipboard(Util.latitudeToString(latitude) + " " + Util.longitudeToString(longitude));
+        Util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
     }
 }

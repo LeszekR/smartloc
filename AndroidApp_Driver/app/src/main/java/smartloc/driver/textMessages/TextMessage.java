@@ -1,5 +1,7 @@
 package smartloc.driver.textMessages;
 
+import java.util.Date;
+
 public class TextMessage implements Comparable<TextMessage> {
     //Data
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
@@ -37,6 +39,10 @@ public class TextMessage implements Comparable<TextMessage> {
         return sentTimestampSeconds;
     }
 
+    public Date getSentDate() {
+        return new Date(sentTimestampSeconds * 1000L);
+    }
+
     public void setSentTimestampSeconds(long sentTimestampSeconds) {
         this.sentTimestampSeconds = sentTimestampSeconds;
     }
@@ -45,12 +51,20 @@ public class TextMessage implements Comparable<TextMessage> {
         return receivedTimestampSeconds;
     }
 
+    public Date getReceivedDate() {
+        return new Date(receivedTimestampSeconds * 1000L);
+    }
+
     public void setReceivedTimestampSeconds(long receivedTimestampSeconds) {
         this.receivedTimestampSeconds = receivedTimestampSeconds;
     }
 
     public long getViewedTimestampSeconds() {
         return viewedTimestampSeconds;
+    }
+
+    public Date getViewedDate() {
+        return new Date(viewedTimestampSeconds * 1000L);
     }
 
     public void setViewedTimestampSeconds(long viewedTimestampSeconds) {

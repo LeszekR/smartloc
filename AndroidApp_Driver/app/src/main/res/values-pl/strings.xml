@@ -46,4 +46,6 @@
     <string name="authentication_error_message">Serwer odrzucił żądanie.</string>
     <string name="default_network_error_message">Serwer zwrócił błąd. Skontaktuj się z biurem</string>
     <string name="contact_office">Proszę skontaktować się z biurem.</string>
+    <string name="today">Dzisiaj</string>
+    <string name="yesterday">Wczoraj</string>
 </resources>

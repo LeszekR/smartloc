@@ -44,7 +44,7 @@ public abstract class Entry {
 
         for (int i = 0; i < entries.size(); i++) {
             if (entries.get(i) == this) {
-                myIndex = i;
+                myIndex = countSame;
                 countSame++;
             } else if (entries.get(i).getClass() == myClass)
                 countSame++;
