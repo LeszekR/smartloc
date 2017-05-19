@@ -41,5 +41,45 @@
             android:layout_height="wrap_content"
             android:id="@+id/button4"
             android:onClick="buttonRemoveAllMessagesOnClick" />
+
+        <Button
+            android:text="Clear password"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button5"
+            android:onClick="buttonClearPasswordOnClick" />
+
+        <Button
+            android:text="Clear orders"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button6"
+            android:onClick="buttonClearOrdersOnClick" />
+
+        <Button
+            android:text="Clear text messages"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button7"
+            android:onClick="buttonClearTextMessagesOnClick" />
+
+        <Button
+            android:text="Clear queued packets to send"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button8"
+            android:onClick="buttonClearQueuedPacketsToSendOnClick" />
+
+        <Button
+            android:text="Set next text message ID to 0"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button9"
+            android:onClick="buttonSetNextTextMessageIDTo0OnClick" />
     </LinearLayout>
 </RelativeLayout>
