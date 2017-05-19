@@ -1,5 +1,7 @@
 package smartloc.driver.textMessages;
 
+import android.util.Log;
+
 import java.util.Date;
 
 public class TextMessage implements Comparable<TextMessage> {
@@ -10,6 +12,10 @@ public class TextMessage implements Comparable<TextMessage> {
     private long receivedTimestampSeconds = -1;
     private long viewedTimestampSeconds = -1;
     private boolean fromServer;
+    private boolean viewConfirmationSentToServer;
+
+    //Constants
+    private static final String LOG_TAG = "TextMessage";
 
     public TextMessage(String message, boolean fromServer) {
         this.message = message;
@@ -75,9 +81,20 @@ public class TextMessage implements Comparable<TextMessage> {
         return fromServer;
     }
 
+    public boolean getViewConfirmationSentToServer() {
+        return viewConfirmationSentToServer;
+    }
+
     //Setters
     public void setTextMessageID(int textMessageID) {
         this.textMessageID = textMessageID;
+    }
+
+    public void setViewConfirmationSentToServer(boolean viewConfirmationSentToServer) {
+        if( viewConfirmationSentToServer && !fromServer )
+            Log.e(LOG_TAG, "View confirmation sent to server but it's not a text message from server.");
+
+        this.viewConfirmationSentToServer = viewConfirmationSentToServer;
     }
 
     @Override

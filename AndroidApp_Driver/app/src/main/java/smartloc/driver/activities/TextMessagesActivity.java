@@ -61,6 +61,24 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     @Override
+    protected void rebuildWebView(final boolean useAnimation) {
+        super.rebuildWebView(useAnimation);
+
+        // send view confirmation
+        boolean changedAnything = false;
+        Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
+        for( TextMessage message : messages ) {
+            if( message.isFromServer() && !message.getViewConfirmationSentToServer() ) {
+                Main.getInstance().getSender().sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                message.setViewConfirmationSentToServer(true);
+                changedAnything = true;
+            }
+        }
+        if( changedAnything )
+            Main.getInstance().getPersistentData().setTextMessages(messages);
+    }
+
+    @Override
     protected boolean scrollToBottomInitially() {
         return true;
     }

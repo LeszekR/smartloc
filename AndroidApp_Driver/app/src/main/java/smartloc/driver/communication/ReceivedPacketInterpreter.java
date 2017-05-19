@@ -79,6 +79,9 @@ class ReceivedPacketInterpreter {
         messages.add(newMessage);
         data.setTextMessages(messages);
 
+        // send confirmation
+        Main.getInstance().getSender().sendConfirmedTextMessageReception(textMessageID);
+
         WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
     }
 
