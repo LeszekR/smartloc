@@ -49,7 +49,7 @@ public class TextMessagesActivity extends WebViewActivity {
                 if( previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate) )
                     appendDate(sb, sent);
 
-                appendMessage(sb, message.getMessage(), message.isFromServer(), null);
+                appendMessage(sb, message.getMessage(), message.isFromServer(), sent);
 
                 previousMessageDate = sent;
             }
@@ -114,8 +114,8 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
-        sb.append("<div style='float: ");
+    private void appendMessage(StringBuilder sb, String message, boolean alignLeft, Date date) {
+        sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
                 sb.append("left");
@@ -139,22 +139,13 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append("; border-radius: 18px; border: 1px solid lightgray; padding: 10px;'>");
 
             sb.append(Html.fromHtml(message).toString());
-        }
-        sb.append("</div>");
 
-        sb.append("<div style='clear: both;'></div>");
-
-        sb.append("<div style='float: ");
-        {
-            if (alignLeft)
-                sb.append("left");
-            else
-                sb.append("right");
-
-            sb.append("; height: 1em; color: gray;'>");
-
-            if (extraText != null)
-                sb.append(Html.fromHtml(extraText).toString());
+            sb.append("<br/>");
+            sb.append("<div style='font-size: 12px; color: lightgray; text-align: right;'>");
+            {
+                sb.append(new SimpleDateFormat("HH:mm").format(date));
+            }
+            sb.append("</div>");
         }
         sb.append("</div>");
 
