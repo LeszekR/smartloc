@@ -4,7 +4,7 @@ enum PacketTypeFromServer {
     UNKNOWN('?'),
     ACTIVATION('a'),
     TEXT_MESSAGE('w'),
-    TEXT_AND_IMAGE_MESSAGE('z'),
+    //TEXT_AND_IMAGE_MESSAGE('z'),
     SPECIFIC_REQUEST('k'),
     CONFIRMED_TEXT_MESSAGE_RECEPTION('o'),
     CONFIRMED_TEXT_MESSAGE_VIEW('c'),
