@@ -16,8 +16,8 @@ public abstract class EntryWithAddress extends Entry {
     private String code1;
     private String code2;
     private String street;
-    private int houseNumber;
-    private int apartmentNumber;
+    private String houseNumber;
+    private String apartmentNumber;
     private float latitude;
     private float longitude;
 
@@ -30,8 +30,8 @@ public abstract class EntryWithAddress extends Entry {
                             String code1,
                             String code2,
                             String street,
-                            int houseNumber,
-                            int apartmentNumber,
+                            String houseNumber,
+                            String apartmentNumber,
                             float latitude,
                             float longitude) {
         this.startDate = startDate;
@@ -86,11 +86,11 @@ public abstract class EntryWithAddress extends Entry {
         return street;
     }
 
-    public int getHouseNumber() {
+    public String getHouseNumber() {
         return houseNumber;
     }
 
-    public int getApartmentNumber() {
+    public String getApartmentNumber() {
         return apartmentNumber;
     }
 
@@ -131,7 +131,7 @@ public abstract class EntryWithAddress extends Entry {
                 sb.append(street);
                 sb.append(' ');
                 sb.append(houseNumber);
-                if (apartmentNumber != -1) {
+                if (apartmentNumber != null && apartmentNumber.length() > 0) {
                     sb.append('/');
                     sb.append(apartmentNumber);
                 }

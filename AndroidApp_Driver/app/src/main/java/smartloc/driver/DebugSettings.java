@@ -43,8 +43,8 @@ public class DebugSettings {
                     "80",
                     "307",
                     "Prosty Zakręt",
-                    8,
-                    40,
+                    "8",
+                    "40",
                     90.349f,
                     -39.12f);
 
@@ -59,8 +59,8 @@ public class DebugSettings {
                     "30",
                     "100",
                     "Ulica ABC",
-                    1,
-                    2,
+                    "1",
+                    "2",
                     -35.859f,
                     71.94f);
 
@@ -75,8 +75,8 @@ public class DebugSettings {
                     "30",
                     "100",
                     "Ulica ABC",
-                    1,
-                    2,
+                    "1",
+                    "2",
                     -35.859f,
                     71.94f);
 
@@ -105,8 +105,8 @@ public class DebugSettings {
                     "80",
                     "307",
                     "Prosty Zakręt",
-                    8,
-                    40,
+                    "8",
+                    "40",
                     90.349f,
                     -39.12f);
 
@@ -121,8 +121,8 @@ public class DebugSettings {
                     "30",
                     "100",
                     "Ulica ABC",
-                    1,
-                    2,
+                    "1",
+                    "2",
                     -35.859f,
                     71.94f);
 

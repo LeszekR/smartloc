@@ -136,9 +136,9 @@ class ReceivedPacketInterpreter {
             curIndex++;
             String street = vars.get(curIndex);
             curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            String houseNumber = vars.get(curIndex);
             curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            String apartmentNumber = vars.get(curIndex);
             curIndex++;
             float longitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
@@ -192,9 +192,9 @@ class ReceivedPacketInterpreter {
             curIndex++;
             String street = vars.get(curIndex);
             curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            String houseNumber = vars.get(curIndex);
             curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            String apartmentNumber = vars.get(curIndex);
             curIndex++;
             float longitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
@@ -253,9 +253,9 @@ class ReceivedPacketInterpreter {
             curIndex++;
             String street = vars.get(curIndex);
             curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            String houseNumber = vars.get(curIndex);
             curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            String apartmentNumber = vars.get(curIndex);
             curIndex++;
             float longitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
@@ -295,9 +295,9 @@ class ReceivedPacketInterpreter {
             curIndex++;
             String street = vars.get(curIndex);
             curIndex++;
-            int houseNumber = Integer.valueOf(vars.get(curIndex));
+            String houseNumber = vars.get(curIndex);
             curIndex++;
-            int apartmentNumber = Integer.valueOf(vars.get(curIndex));
+            String apartmentNumber = vars.get(curIndex);
             curIndex++;
             float longitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
