@@ -2,6 +2,7 @@ package smartloc.driver.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.Html;
 import android.util.Log;
 import android.view.View;
@@ -25,6 +26,8 @@ import smartloc.driver.textMessages.TextMessageUtility;
 public class TextMessagesActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "TextMessagesActivity";
+    private static final int TAKE_PHOTO_REQUEST_CODE = 0;
+    private static final int PICK_IMAGE_REQUEST_CODE = 1;
 
     @Override
     protected int getWebViewId() {
@@ -109,11 +112,17 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     public void buttonNewPhotoOnClick(View view) {
-        // TODO
+        Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
     }
 
     public void buttonPhotoFromGalleryOnClick(View view) {
-        // TODO
+        Intent intent = new Intent();
+        intent.setType("image/*");
+        intent.setAction(Intent.ACTION_GET_CONTENT);
+
+        startActivityForResult(Intent.createChooser(intent, Util.translate(R.string.select_picture)),
+                PICK_IMAGE_REQUEST_CODE);
     }
 
     private void appendDate(StringBuilder sb, Date date) {
@@ -168,5 +177,19 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
 
         sb.append("<div style='clear: both;'></div>");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if( resultCode == RESULT_OK ) {
+            if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
+                // TODO: send picture
+            }
+            else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
+                // TODO: send image
+            }
+        }
     }
 }
