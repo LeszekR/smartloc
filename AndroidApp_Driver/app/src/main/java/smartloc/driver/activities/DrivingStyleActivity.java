@@ -63,6 +63,10 @@ public class DrivingStyleActivity extends AppCompatActivity {
         Main.getInstance().getPersistentData().setPacketsToSend(new HashSet<Packet>());
     }
 
+    public void buttonClearPhoneNumberOnClick(View view) {
+        Main.getInstance().getPersistentData().setPhoneNumber(null);
+    }
+
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
         Main.getInstance().getPersistentData().setNextTextMessageID(0);
     }

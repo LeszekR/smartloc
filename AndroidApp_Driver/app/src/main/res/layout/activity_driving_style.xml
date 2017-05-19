@@ -75,11 +75,20 @@
             android:onClick="buttonClearQueuedPacketsToSendOnClick" />
 
         <Button
+            android:text="Clear phone number"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button10"
+            android:onClick="buttonClearPhoneNumberOnClick" />
+
+        <Button
             android:text="Set next text message ID to 0"
             android:background="@drawable/button_misc"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/button9"
             android:onClick="buttonSetNextTextMessageIDTo0OnClick" />
+
     </LinearLayout>
 </RelativeLayout>
