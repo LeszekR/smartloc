@@ -11,9 +11,14 @@ public class Authentication {
 
     public static void checkPassword(String password) {
         if (password == null) {
-            Main.getInstance().getSender()
-                    .sendPasswordRequest(FirebaseInstanceId.getInstance().getToken());
-            Log.d(LOG_TAG, "Sent password request.");
+            String firebaseId = FirebaseInstanceId.getInstance().getToken();
+
+            if( firebaseId != null ) {
+                Main.getInstance().getSender().sendPasswordRequest(firebaseId);
+                Log.d(LOG_TAG, "Sent password request.");
+            }
+            else
+                Log.e(LOG_TAG, "Can't send Firebase ID because it's null.");
         } else
             Log.d(LOG_TAG, "Password already set.");
     }
