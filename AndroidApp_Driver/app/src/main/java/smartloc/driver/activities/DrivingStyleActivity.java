@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
+import android.widget.Toast;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -69,5 +70,14 @@ public class DrivingStyleActivity extends AppCompatActivity {
 
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
         Main.getInstance().getPersistentData().setNextTextMessageID(0);
+    }
+
+    public void buttonShowPasswordOnClick(View view) {
+        String password = Main.getInstance().getPersistentData().getPassword();
+
+        if( password == null )
+            password = "null";
+
+        Toast.makeText(this, password, Toast.LENGTH_SHORT).show();
     }
 }

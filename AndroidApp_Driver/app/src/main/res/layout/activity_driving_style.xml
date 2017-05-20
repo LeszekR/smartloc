@@ -90,5 +90,13 @@
             android:id="@+id/button9"
             android:onClick="buttonSetNextTextMessageIDTo0OnClick" />
 
+        <Button
+            android:text="Show password"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button11"
+            android:onClick="buttonShowPasswordOnClick" />
+
     </LinearLayout>
 </RelativeLayout>
