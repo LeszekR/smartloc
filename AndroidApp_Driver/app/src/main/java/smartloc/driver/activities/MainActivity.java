@@ -95,15 +95,9 @@ public class MainActivity
         toggleTracking();
     }
 
-    private void restartActivity() {
-        Intent intent = getIntent();
-        finish();
-        startActivity(intent);
-    }
-
     private void setLocale(String lang) {
         Util.setLocale(lang);
-        restartActivity();
+        recreate();
     }
 
     public void buttonExitOnClick(View view) {
