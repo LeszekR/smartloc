@@ -2,18 +2,23 @@ package smartloc.driver.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.text.Html;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collections;
+import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
+import smartloc.driver.Util;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
@@ -21,6 +26,8 @@ import smartloc.driver.textMessages.TextMessageUtility;
 public class TextMessagesActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "TextMessagesActivity";
+    private static final int TAKE_PHOTO_REQUEST_CODE = 0;
+    private static final int PICK_IMAGE_REQUEST_CODE = 1;
 
     @Override
     protected int getWebViewId() {
@@ -37,14 +44,41 @@ public class TextMessagesActivity extends WebViewActivity {
             List<TextMessage> messages = new ArrayList<>(Main.getInstance().getPersistentData().getTextMessages());
             Collections.sort(messages);
 
+            Date previousMessageDate = null;
+
             for (TextMessage message : messages) {
-                appendMessage(sb, message.getMessage(), message.isFromServer(), null);
+                Date sent = message.getSentDate();
+
+                if( previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate) )
+                    appendDate(sb, sent);
+
+                appendMessage(sb, message.getMessage(), message.isFromServer(), sent);
+
+                previousMessageDate = sent;
             }
         }
         sb.append("</div>");
         sb.append("</body>");
 
         return sb.toString();
+    }
+
+    @Override
+    protected void rebuildWebView(final boolean useAnimation) {
+        super.rebuildWebView(useAnimation);
+
+        // send view confirmation
+        boolean changedAnything = false;
+        Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
+        for( TextMessage message : messages ) {
+            if( message.isFromServer() && !message.getViewConfirmationSentToServer() ) {
+                Main.getInstance().getSender().sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                message.setViewConfirmationSentToServer(true);
+                changedAnything = true;
+            }
+        }
+        if( changedAnything )
+            Main.getInstance().getPersistentData().setTextMessages(messages);
     }
 
     @Override
@@ -78,15 +112,37 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     public void buttonNewPhotoOnClick(View view) {
-        // TODO
+        Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
     }
 
     public void buttonPhotoFromGalleryOnClick(View view) {
-        // TODO
+        Intent intent = new Intent();
+        intent.setType("image/*");
+        intent.setAction(Intent.ACTION_GET_CONTENT);
+
+        startActivityForResult(Intent.createChooser(intent, Util.translate(R.string.select_picture)),
+                PICK_IMAGE_REQUEST_CODE);
     }
 
-    private void appendMessage(StringBuilder sb, String message, boolean alignLeft, String extraText) {
-        sb.append("<div style='float: ");
+    private void appendDate(StringBuilder sb, Date date) {
+        String text;
+        if( Util.isToday(date) )
+            text = Util.translate(R.string.today);
+        else if( Util.isYesterday(date) )
+            text = Util.translate(R.string.yesterday);
+        else
+            text = new SimpleDateFormat("d MMM").format(date);
+
+        sb.append("<div style='color: gray; text-align: center; margin-bottom: 13px;'>");
+        {
+            sb.append(text);
+        }
+        sb.append("</div>");
+    }
+
+    private void appendMessage(StringBuilder sb, String message, boolean alignLeft, Date date) {
+        sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
                 sb.append("left");
@@ -110,25 +166,30 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append("; border-radius: 18px; border: 1px solid lightgray; padding: 10px;'>");
 
             sb.append(Html.fromHtml(message).toString());
+
+            sb.append("<br/>");
+            sb.append("<div style='font-size: 12px; color: lightgray; text-align: right;'>");
+            {
+                sb.append(new SimpleDateFormat("HH:mm").format(date));
+            }
+            sb.append("</div>");
         }
         sb.append("</div>");
 
         sb.append("<div style='clear: both;'></div>");
+    }
 
-        sb.append("<div style='float: ");
-        {
-            if (alignLeft)
-                sb.append("left");
-            else
-                sb.append("right");
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
 
-            sb.append("; height: 1em; color: gray;'>");
-
-            if (extraText != null)
-                sb.append(Html.fromHtml(extraText).toString());
+        if( resultCode == RESULT_OK ) {
+            if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
+                // TODO: send picture
+            }
+            else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
+                // TODO: send image
+            }
         }
-        sb.append("</div>");
-
-        sb.append("<div style='clear: both;'></div>");
     }
 }

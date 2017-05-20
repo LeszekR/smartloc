@@ -12,6 +12,8 @@ import android.util.DisplayMetrics;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.Locale;
 
 import smartloc.driver.persistentData.PersistentData;
@@ -72,5 +74,27 @@ public class Util {
         ClipboardManager clipboard = (ClipboardManager) Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
+    }
+
+    public static boolean isSameDay(Date date1, Date date2) {
+        Calendar cal1 = Calendar.getInstance();
+        cal1.setTime(date1);
+
+        Calendar cal2 = Calendar.getInstance();
+        cal2.setTime(date2);
+
+        return cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR)
+                && cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR);
+    }
+
+    public static boolean isToday(Date date) {
+        return isSameDay(date, new Date());
+    }
+
+    public static boolean isYesterday(Date date) {
+        Date yesterday = new Date();
+        yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
+
+        return isSameDay(date, yesterday);
     }
 }

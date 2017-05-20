@@ -8,6 +8,7 @@ import com.google.gson.GsonBuilder;
 import java.lang.reflect.Type;
 
 import smartloc.driver.order.Order;
+import smartloc.driver.order.entries.Entry;
 
 public class PersistentDataJsonEntry<T> {
     //Data
@@ -28,7 +29,7 @@ public class PersistentDataJsonEntry<T> {
         GsonBuilder gsonBilder = new GsonBuilder();
         //Unfortunately you have to register type adapter for all abstract classes manually
         //because gson doesn't handle them by default for some reason
-        gsonBilder.registerTypeAdapter(Order.class, new InterfaceAdapter<Order>());
+        gsonBilder.registerTypeAdapter(Entry.class, new InterfaceAdapter<Entry>());
         gson = gsonBilder.create();
     }
 

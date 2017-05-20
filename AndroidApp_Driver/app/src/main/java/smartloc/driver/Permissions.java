@@ -9,13 +9,15 @@ import java.util.Arrays;
 
 public class Permissions {
     //Constants
+    // permissions must match those in AndroidManifest.xml
     private static final String[] REQUIRED_PERMISSIONS = {
             "android.permission.ACCESS_NETWORK_STATE",
             "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.ACCESS_COARSE_LOCATION",
             "android.permission.READ_PHONE_STATE",
             "android.permission.READ_SMS",
-            "android.permission.SEND_SMS"
+            "android.permission.SEND_SMS",
+            "android.permission.CAMERA"
     };
 
     private static final int REQUEST_CODE = 0;

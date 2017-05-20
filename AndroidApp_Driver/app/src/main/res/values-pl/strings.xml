@@ -43,6 +43,10 @@
     <string name="button_unloading_in_progress">Jestem na rozładunku</string>
     <string name="button_unloading_not_completed">Rozładunek niezakończony</string>
     <string name="button_contact_me_now">Proszę o pilny kontakt</string>
-    <string name="authentication_error_message">Serwer odrzucił żądanie. Skontaktuj się z biurem.</string>
+    <string name="authentication_error_message">Serwer odrzucił żądanie.</string>
     <string name="default_network_error_message">Serwer zwrócił błąd. Skontaktuj się z biurem</string>
+    <string name="contact_office">Proszę skontaktować się z biurem.</string>
+    <string name="today">Dzisiaj</string>
+    <string name="yesterday">Wczoraj</string>
+    <string name="select_picture">Wybierz zdjęcie</string>
 </resources>

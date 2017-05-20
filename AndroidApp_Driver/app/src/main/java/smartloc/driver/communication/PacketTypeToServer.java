@@ -5,8 +5,8 @@ public enum PacketTypeToServer {
     TEXT_MESSAGE('w', true),
     TEXT_AND_IMAGE_MESSAGE('z', false),
     REPORT_POSITION('p', false),
-    POSITION_WHEN_RECEIVED_TEXT_MESSAGE('o', true),
-    POSITION_WHEN_VIEWED_TEXT_MESSAGE('c', true),
+    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true),
+    CONFIRMED_TEXT_MESSAGE_VIEW('c', true),
     TEXT_MESSAGE_PART('s', true),
     MISSING_SMS_PARTS_REQUEST('b', true),
     ACTIVATE('a', true);

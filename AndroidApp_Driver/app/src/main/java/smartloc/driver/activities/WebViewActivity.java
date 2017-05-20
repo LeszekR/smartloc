@@ -67,6 +67,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
 
+                // we need to do this in many places, because WebView is weird
                 if (scrollToBottomInitially())
                     view.scrollTo(0, Integer.MAX_VALUE);
 
@@ -80,6 +81,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
             public void onPageCommitVisible(WebView view, String url) {
                 super.onPageCommitVisible(view, url);
 
+                // we need to do this in many places, because WebView is weird
                 if (scrollToBottomInitially())
                     view.scrollTo(0, Integer.MAX_VALUE);
             }
@@ -109,6 +111,10 @@ public abstract class WebViewActivity extends AppCompatActivity {
                         webView.setVisibility(View.INVISIBLE);
 
                     webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
+
+                    // we need to do this in many places, because WebView is weird
+                    if (scrollToBottomInitially())
+                        webView.scrollTo(0, Integer.MAX_VALUE);
 
                     previousWebViewContents = newContents;
                 }

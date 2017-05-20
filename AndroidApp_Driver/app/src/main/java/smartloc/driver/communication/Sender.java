@@ -94,6 +94,50 @@ public class Sender {
         scheduler.schedule(packet, true);
     }
 
+    public int sendConfirmedTextMessageReception(int textMessageID) {
+        String longitude = "";
+        String latitude = "";
+
+        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
+        if (location != null) {
+            longitude = String.valueOf(location.getLongitude());
+            latitude = String.valueOf(location.getLatitude());
+        }
+
+        Packet packet = new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                String.valueOf(currentTimestamp()),
+                longitude,
+                latitude,
+                String.valueOf(textMessageID));
+
+        scheduler.schedule(packet, true);
+
+        return textMessageID;
+    }
+
+    public int sendConfirmedTextMessageView(int textMessageID) {
+        String longitude = "";
+        String latitude = "";
+
+        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
+        if (location != null) {
+            longitude = String.valueOf(location.getLongitude());
+            latitude = String.valueOf(location.getLatitude());
+        }
+
+        Packet packet = new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                String.valueOf(currentTimestamp()),
+                longitude,
+                latitude,
+                String.valueOf(textMessageID));
+
+        scheduler.schedule(packet, true);
+
+        return textMessageID;
+    }
+
     private long millisToSeconds(long millis) {
         return millis / 1000;
     }
