@@ -81,7 +81,7 @@ public class PersistentData {
     }
 
     public int peekAtNextTextMessageID() {
-        return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, 0); //TODO: change default to -1
+        return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, -1);
     }
 
     public void setNextTextMessageID(int ID) {
