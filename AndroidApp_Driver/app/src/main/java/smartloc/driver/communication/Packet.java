@@ -68,6 +68,9 @@ public class Packet {
     }
 
     private static String sanitize(String string) {
+        if( string == null )
+            return "";
+
         string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
         string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
 
