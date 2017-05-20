@@ -8,6 +8,7 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 
 import smartloc.driver.LanguageCodes;
@@ -45,7 +46,6 @@ public class MainActivity
         final PersistentData data = Main.getInstance().getPersistentData();
 
         int statusCode = data.getLastNetworkSendStatusCode();
-
 
         if (Util.getPhoneNumber() == null) {
             AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(this);
@@ -95,15 +95,9 @@ public class MainActivity
         toggleTracking();
     }
 
-    private void restartActivity() {
-        Intent intent = getIntent();
-        finish();
-        startActivity(intent);
-    }
-
     private void setLocale(String lang) {
         Util.setLocale(lang);
-        restartActivity();
+        Util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
     }
 
     public void buttonExitOnClick(View view) {
