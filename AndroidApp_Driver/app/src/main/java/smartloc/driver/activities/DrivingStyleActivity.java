@@ -6,6 +6,8 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
+import com.google.firebase.iid.FirebaseInstanceId;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -79,5 +81,14 @@ public class DrivingStyleActivity extends AppCompatActivity {
             password = "null";
 
         Toast.makeText(this, password, Toast.LENGTH_SHORT).show();
+    }
+
+    public void buttonShowFirebaseIDOnClick(View view) {
+        String firebaseID = FirebaseInstanceId.getInstance().getToken();
+
+        if( firebaseID == null )
+            firebaseID = "null";
+
+        Toast.makeText(this, firebaseID, Toast.LENGTH_SHORT).show();
     }
 }

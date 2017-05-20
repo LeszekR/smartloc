@@ -98,5 +98,13 @@
             android:id="@+id/button11"
             android:onClick="buttonShowPasswordOnClick" />
 
+        <Button
+            android:text="Show Firebase ID"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button12"
+            android:onClick="buttonShowFirebaseIDOnClick" />
+
     </LinearLayout>
 </RelativeLayout>
