@@ -106,6 +106,7 @@ public class Sender {
 
         Packet packet = new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                String.valueOf(currentTimestamp()),
                 longitude,
                 latitude,
                 String.valueOf(textMessageID));
@@ -127,6 +128,7 @@ public class Sender {
 
         Packet packet = new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                String.valueOf(currentTimestamp()),
                 longitude,
                 latitude,
                 String.valueOf(textMessageID));
