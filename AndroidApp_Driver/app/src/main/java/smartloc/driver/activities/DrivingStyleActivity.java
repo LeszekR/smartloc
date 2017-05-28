@@ -91,4 +91,10 @@ public class DrivingStyleActivity extends AppCompatActivity {
 
         Toast.makeText(this, firebaseID, Toast.LENGTH_SHORT).show();
     }
+
+    public void buttonShowNextMessageIDOnClick(View view) {
+        int nextMessageID = Main.getInstance().getPersistentData().peekAtNextTextMessageID();
+
+        Toast.makeText(this, String.valueOf(nextMessageID), Toast.LENGTH_SHORT).show();
+    }
 }

@@ -1,5 +1,6 @@
 package smartloc.driver;
 
+import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -9,6 +10,7 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
+import android.view.View;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -38,6 +40,13 @@ public class Util {
         Configuration conf = res.getConfiguration();
         conf.locale = newLocale;
         res.updateConfiguration(conf, dm);
+    }
+
+    public static void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
+        View vg = activity.findViewById (mainViewId);
+        vg.invalidate();
+
+        activity.setContentView(activityLayoutId);
     }
 
     public static boolean isNetworkConnected() {

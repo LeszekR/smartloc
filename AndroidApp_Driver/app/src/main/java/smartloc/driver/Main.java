@@ -19,11 +19,13 @@ import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.MonitorService;
 
 public class Main extends Application {
-    public static final int UPDATE_DELTA_MS = 100;
     //Constants
+    public static final int UPDATE_DELTA_MS = 100;
     private static final String LOG_TAG = "Main";
+
     //Instance
     private static Main instance;
+
     //Data
     private boolean lateInitDone;
     private PersistentData persistentData;
