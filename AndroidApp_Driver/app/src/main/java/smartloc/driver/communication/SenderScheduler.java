@@ -15,6 +15,7 @@ class SenderScheduler {
     //Constants
     private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
     private static final int MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000 * 60;
+
     //Data
     private int msUntilTrySend;
 

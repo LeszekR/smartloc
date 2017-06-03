@@ -3,19 +3,16 @@ package smartloc.driver;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
-import android.app.Dialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Handler;
 import android.util.Log;
 
-import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
 
-import smartloc.driver.communication.Authentication;
+import smartloc.driver.communication.AuthenticationChecker;
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
 import smartloc.driver.dialogs.NetworkErrorDialog;
@@ -40,6 +37,7 @@ public class Main extends Application {
     private Receiver receiver = new Receiver();
     private LocationTracker locationTracker;
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
+    private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
 
     //Getters
     public static Main getInstance() {
@@ -149,37 +147,37 @@ public class Main extends Application {
         startService(intent);
 
         // show first-run dialog
-        PersistentData data = Main.getInstance().getPersistentData();
-        if (data.isFirstRun()) {
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+        if (persistentData.isFirstRun()) {
             //TODO: create dialog
-            data.setFirstRun(false);
+            persistentData.setFirstRun(false);
         }
-
-        Authentication.checkPassword(data.getPassword());
 
         // debug late init
         DebugSettings.doDebugLateInit();
     }
 
     private void update() {
+        authenticationChecker.update();
         sender.update();
     }
 
     private void ensureGooglePlayServicesAvailable(Activity activity) {
-        if( !Util.isGooglePlayServicesAvailable() ) {
-            GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if( Util.isGooglePlayServicesAvailable() )
+            return;
 
-            googleApiAvailability.makeGooglePlayServicesAvailable(activity)
-                    .addOnCompleteListener(new OnCompleteListener<Void>() {
-                        @Override
-                        public void onComplete(Task<Void> task) {
-                            if (task.isSuccessful())
-                                tryInitEverythingWhichDependsOnGooglePlayServices();
-                            else
-                                Util.exit();
-                        }
-                    });
-        }
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+
+        googleApiAvailability.makeGooglePlayServicesAvailable(activity)
+                .addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(Task<Void> task) {
+                        if (task.isSuccessful())
+                            tryInitEverythingWhichDependsOnGooglePlayServices();
+                        else
+                            Util.exit();
+                    }
+                });
     }
 
     private void tryInitEverythingWhichDependsOnGooglePlayServices() {
