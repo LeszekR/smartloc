@@ -59,7 +59,8 @@
 
         <activity android:name=".activities.TextMessagesActivity" />
         <activity android:name=".activities.QuickMessagesActivity" />
-        <activity android:name=".activities.DebugActivity"></activity>
+        <activity android:name=".activities.DebugActivity" />
+        <activity android:name=".activities.LogActivity"></activity>
     </application>
 
 </manifest>

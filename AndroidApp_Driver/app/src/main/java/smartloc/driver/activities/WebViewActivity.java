@@ -41,6 +41,8 @@ public abstract class WebViewActivity extends BaseActivity {
 
         if (fadeInAnimation == null)
             fadeInAnimation = AnimationUtils.loadAnimation(Main.getInstance(), R.anim.fade_in);
+
+        doWebViewInit();
     }
 
     @Override
@@ -50,7 +52,7 @@ public abstract class WebViewActivity extends BaseActivity {
         rebuildWebView(true);
     }
 
-    protected void doWebViewInit() {
+    private void doWebViewInit() {
         WebView webView = (WebView) findViewById(getWebViewId());
 
         webView.setBackgroundColor(Color.TRANSPARENT);

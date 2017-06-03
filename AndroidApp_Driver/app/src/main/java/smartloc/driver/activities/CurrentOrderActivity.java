@@ -54,8 +54,6 @@ public class CurrentOrderActivity extends WebViewActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        doWebViewInit();
-
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
     }
 

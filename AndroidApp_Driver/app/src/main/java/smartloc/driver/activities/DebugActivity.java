@@ -1,5 +1,6 @@
 package smartloc.driver.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
@@ -8,6 +9,9 @@ import android.widget.Toast;
 
 import com.google.firebase.iid.FirebaseInstanceId;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -15,6 +19,7 @@ import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.communication.Packet;
+import smartloc.driver.communication.Sender;
 import smartloc.driver.order.Order;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
@@ -41,7 +46,18 @@ public class DebugActivity extends BaseActivity {
     }
 
     public void buttonSendFakeRouteOnClick(View view) {
-        // TODO
+        Sender sender = Main.getInstance().getSender();
+
+        sender.sendPosition(0.0, 0.0);
+        try { Thread.sleep(100); } catch(InterruptedException e) { }
+
+        sender.sendPosition(30.0, 0.0);
+        try { Thread.sleep(100); } catch(InterruptedException e) { }
+
+        sender.sendPosition(30.0, 30.0);
+        try { Thread.sleep(100); } catch(InterruptedException e) { }
+
+        sender.sendPosition(15.0, 30.0);
     }
 
     public void buttonRemoveAllTextMessagesOnClick(View view) {
@@ -111,5 +127,21 @@ public class DebugActivity extends BaseActivity {
 
     public void buttonSetPasswordToAbcOnClick(View view) {
         Main.getInstance().getPersistentData().setPassword("abc");
+    }
+
+    public void buttonShowLogOnClick(View view) {
+        startActivity(new Intent(this, LogActivity.class));
+    }
+
+    public void buttonClearLogOnClick(View view) {
+        try {
+            new ProcessBuilder()
+                    .command("logcat", "-c")
+                    .redirectErrorStream(true)
+                    .start();
+        }
+        catch( IOException e ) {
+            Log.e(LOG_TAG, "Could not clear log.", e);
+        }
     }
 }

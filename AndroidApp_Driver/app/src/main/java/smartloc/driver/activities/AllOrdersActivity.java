@@ -53,8 +53,6 @@ public class AllOrdersActivity extends WebViewActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        doWebViewInit();
-
         Log.v(LOG_TAG, "AllOrdersActivity created.");
     }
 }

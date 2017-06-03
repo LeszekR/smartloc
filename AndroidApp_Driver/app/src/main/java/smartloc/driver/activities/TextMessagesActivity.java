@@ -95,8 +95,6 @@ public class TextMessagesActivity extends WebViewActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        doWebViewInit();
-
         Log.v(LOG_TAG, "TextMessagesActivity created.");
     }
 
