@@ -16,12 +16,18 @@ public class LocationSender extends BroadcastReceiver {
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "MyLocationSender";
 
-    public static Location getLocation() {
-        return Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
+    public static Location getLocationToSend() {
+        Main main = Main.getInstance();
+
+        // null if disabled, even if we could get the position
+        if( !main.getPersistentData().trackingEnabled() )
+            return null;
+
+        return main.getLocationTracker().getPossiblyStaleLocation();
     }
 
-    public static void sendLocation(Context context) {
-        Log.d(LOG_TAG, "sendLocation: Sending my location to server.");
+    public static void sendLocationIfCan(Context context) {
+        Log.d(LOG_TAG, "sendLocation: Sending my location to server (if can).");
 
 //        if (ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
 //                && ActivityCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
@@ -30,7 +36,7 @@ public class LocationSender extends BroadcastReceiver {
 //        }
 
 //        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
-        Location location = getLocation();
+        Location location = getLocationToSend();
         if (location == null) {
             Log.d(LOG_TAG, "sendLocation: Location is null");
             return;
@@ -50,6 +56,16 @@ public class LocationSender extends BroadcastReceiver {
         setPreviousLocations(positions);
     }
 
+    public static void sendCurrentLocationNow() {
+        Location location = getLocationToSend();
+
+        if( location != null ) {
+            Main.getInstance().getSender().sendPosition(location.getLongitude(),
+                    location.getLatitude(),
+                    location.getTime() / 1000);
+        }
+    }
+
     private static Set<Position> getPositions() {
         PersistentData data = Main.getInstance().getPersistentData();
 
@@ -64,6 +80,6 @@ public class LocationSender extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         Log.d(LOG_TAG, "onReceive: Received alarm.");
-        sendLocation(context);
+        sendLocationIfCan(context);
     }
 }

@@ -1,5 +1,6 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
+import android.location.Location;
 import android.util.Log;
 
 import java.util.List;
@@ -14,7 +15,7 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
         String request = vars.get(0);
 
         if( request == "p" )
-            LocationSender.sendLocation(Main.getInstance());
+            LocationSender.sendCurrentLocationNow();
         else
             Log.e(LOG_TAG, "Unknown request (SPECIFIC_REQUEST packet type): " + request);
     }
