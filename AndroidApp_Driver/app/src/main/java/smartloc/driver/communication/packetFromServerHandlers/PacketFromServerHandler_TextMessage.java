@@ -26,7 +26,7 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
         TextMessage newMessage = new TextMessage(text, true);
         newMessage.setSender(sender);
         newMessage.setTextMessageID(textMessageID);
-        newMessage.setSentTimestampSeconds(timestamp * 100); // 2 last digits are ignored
+        newMessage.setSentTimestampSeconds(timestamp);
         newMessage.setReceivedTimestampSeconds(System.currentTimeMillis() / 1000);
 
         messages.add(newMessage);

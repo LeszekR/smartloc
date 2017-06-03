@@ -85,12 +85,12 @@ public class Sender {
             location = getLocation();
 
         Packet packet = new Packet(PacketTypeToServer.ACTIVATE,
-                0,
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 location != null ? String.valueOf(location.getTime()) : "",
                 location != null ? String.valueOf(location.getLongitude()): "",
                 location != null ? String.valueOf(location.getLatitude()): "",
                 firebaseId);
-        Log.d(LOG_TAG, "Password request: " + packet.toSendableString());
+
         scheduler.schedule(packet, true);
     }
 
