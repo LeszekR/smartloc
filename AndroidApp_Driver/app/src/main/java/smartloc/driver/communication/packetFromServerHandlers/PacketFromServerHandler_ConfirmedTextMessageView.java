@@ -2,6 +2,7 @@ package smartloc.driver.communication.packetFromServerHandlers;
 
 import android.util.Log;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -14,24 +15,30 @@ import smartloc.driver.textMessages.TextMessage;
 public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFromServerHandler {
     @Override
     public void received(List<String> vars) {
-        received(Long.valueOf(vars.get(0)), Integer.valueOf(vars.get(1))); // TODO: sequence
+        List<Integer> textMessageIDs = new ArrayList<>();
+
+        for( int i = 1; i < vars.size(); i++ ) {
+            textMessageIDs.add(Integer.valueOf(vars.get(i)));
+        }
+
+        received(Long.valueOf(vars.get(0)), textMessageIDs);
     }
 
-    private void received(long timestamp, int textMessageID) {
+    private void received(long timestamp, List<Integer> textMessageIDs) {
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();
+        boolean changedAnything = false;
 
         for (TextMessage message : messages) {
-            if (message.getTextMessageIDAssignedByMe() == textMessageID) {
+            if (!message.isFromServer() && textMessageIDs.contains(message.getTextMessageIDAssignedByMe()) ) {
                 message.setViewedTimestampSeconds(timestamp);
-
-                data.setTextMessages(messages);
-                WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
-
-                return;
+                changedAnything = true;
             }
         }
 
-        Log.e(LOG_TAG, "Could not find text message of ID " + textMessageID);
+        if( changedAnything ) {
+            data.setTextMessages(messages);
+            WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
+        }
     }
 }

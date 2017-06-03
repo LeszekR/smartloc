@@ -42,7 +42,7 @@ public class DebugActivity extends BaseActivity {
     }
 
     public void buttonSendCurrentPositionOnClick(View view) {
-        LocationSender.sendLocation(getApplicationContext());
+        LocationSender.sendLocation(Main.getInstance());
     }
 
     public void buttonSendFakeRouteOnClick(View view) {
