@@ -21,6 +21,7 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.MonitorService;
+import smartloc.driver.tracking.TrackingUtility;
 
 public class Main extends Application {
     //Constants
@@ -105,6 +106,13 @@ public class Main extends Application {
 
     public void onActivityCreated(Activity activity) {
         checkLateInit(activity);
+
+        // make sure that the tracking status is correct
+        PersistentData data = Main.getInstance().getPersistentData();
+        if (data.trackingEnabled())
+            TrackingUtility.startTracking();
+        else
+            TrackingUtility.stopTracking();
     }
 
     public void onActivityResumed(Activity activity) {

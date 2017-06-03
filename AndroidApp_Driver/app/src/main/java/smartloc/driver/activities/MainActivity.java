@@ -23,11 +23,9 @@ import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
-public class MainActivity
-        extends BaseActivity
-        implements ActivityCompat.OnRequestPermissionsResultCallback {
+public class MainActivity extends BaseActivity {
     //Constants
-    private static final String LOG_TAG = "MyMainActivity";
+    private static final String LOG_TAG = "MainActivity";
 
     @Override
     protected int getLayoutID() {
@@ -39,7 +37,7 @@ public class MainActivity
         super.onCreate(savedInstanceState);
 
         addDebugButton();
-        assureTracking();
+        updateTrackingButtonText();
 
         Log.v(LOG_TAG, "MainActivity created.");
     }
@@ -86,14 +84,6 @@ public class MainActivity
         Util.exit();
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
-        if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
-            Log.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
-            Util.exit();
-        }
-    }
-
     private void updateTrackingButtonText() {
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
 
@@ -101,16 +91,6 @@ public class MainActivity
             trackingButton.setText(R.string.button_tracking_disable);
         else
             trackingButton.setText(R.string.button_tracking_enable);
-    }
-
-    private void assureTracking() {
-        PersistentData data = Main.getInstance().getPersistentData();
-        if (data.trackingEnabled())
-            TrackingUtility.startTracking();
-        else
-            TrackingUtility.stopTracking();
-
-        updateTrackingButtonText();
     }
 
     private void toggleTracking() {
