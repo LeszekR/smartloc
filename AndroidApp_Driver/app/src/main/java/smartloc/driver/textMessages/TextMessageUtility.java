@@ -6,6 +6,7 @@ import android.webkit.WebView;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.Util;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.persistentData.PersistentData;
@@ -55,6 +56,7 @@ public class TextMessageUtility {
         main.getSender().sendTextMessage(message, textMessageID);
 
         TextMessage newMessage = new TextMessage(message, false);
+        newMessage.setSender(Util.getPhoneNumber());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
 

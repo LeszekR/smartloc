@@ -6,7 +6,6 @@ enum PacketTypeFromServer {
     UNKNOWN('?', new PacketFromServerHandler_Unknown()),
     ACTIVATION('a', new PacketFromServerHandler_Activation()),
     TEXT_MESSAGE('w', new PacketFromServerHandler_TextMessage()),
-    //TEXT_AND_IMAGE_MESSAGE('z'),
     SPECIFIC_REQUEST('k', new PacketFromServerHandler_SpecificRequest()),
     CONFIRMED_TEXT_MESSAGE_RECEPTION('o', new PacketFromServerHandler_ConfirmedTextMessageReception()),
     CONFIRMED_TEXT_MESSAGE_VIEW('c', new PacketFromServerHandler_ConfirmedTextMessageView()),
