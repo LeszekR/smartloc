@@ -59,11 +59,8 @@ public class LocationSender extends BroadcastReceiver {
     public static void sendCurrentLocationNow() {
         Location location = getLocationToSend();
 
-        if( location != null ) {
-            Main.getInstance().getSender().sendPosition(location.getLongitude(),
-                    location.getLatitude(),
-                    location.getTime() / 1000);
-        }
+        if( location != null )
+            Main.getInstance().getSender().sendPosition(location);
     }
 
     private static Set<Position> getPositions() {

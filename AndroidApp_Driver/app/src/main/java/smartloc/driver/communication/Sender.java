@@ -28,6 +28,12 @@ public class Sender {
         scheduler.update();
     }
 
+    public void sendPosition(Location location) {
+        sendPosition(location.getLongitude(),
+                location.getLatitude(),
+                millisToSeconds(location.getTime()));
+    }
+
     public void sendPosition(double longitude, double latitude, long timestamp) {
         Packet packet = new Packet(PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
@@ -80,7 +86,7 @@ public class Sender {
 
         Packet packet = new Packet(PacketTypeToServer.ACTIVATE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                location != null ? String.valueOf(location.getTime()) : "",
+                location != null ? String.valueOf(millisToSeconds(location.getTime())) : "",
                 location != null ? String.valueOf(location.getLongitude()): "",
                 location != null ? String.valueOf(location.getLatitude()): "",
                 firebaseId);
