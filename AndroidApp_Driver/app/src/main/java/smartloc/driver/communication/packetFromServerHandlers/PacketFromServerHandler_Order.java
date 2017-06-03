@@ -272,8 +272,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             orders.add(newOrder);
             data.setOrders(orders);
 
-            WebViewActivity.rebuildWebViewInActiveActivity(AllOrdersActivity.class);
-            WebViewActivity.rebuildWebViewInActiveActivity(CurrentOrderActivity.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(AllOrdersActivity.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
         }
     }
 }

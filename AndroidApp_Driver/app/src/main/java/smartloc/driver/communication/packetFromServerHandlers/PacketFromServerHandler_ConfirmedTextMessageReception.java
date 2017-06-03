@@ -26,7 +26,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageReception extends Packe
                 message.setReceivedTimestampSeconds(timestamp);
 
                 data.setTextMessages(messages);
-                WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
+                WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
 
                 return;
             }

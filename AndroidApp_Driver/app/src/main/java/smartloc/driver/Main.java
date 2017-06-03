@@ -1,6 +1,7 @@
 package smartloc.driver;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Handler;
@@ -13,6 +14,8 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import smartloc.driver.communication.Authentication;
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
+import smartloc.driver.dialogs.NetworkErrorDialog;
+import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
@@ -92,23 +95,50 @@ public class Main extends Application {
         }, UPDATE_DELTA_MS);
     }
 
-    public void checkLateInit(Activity firstActivity) {
+    public void onActivityCreated(Activity activity) {
+        checkLateInit(activity);
+    }
+
+    public void onActivityResumed(Activity activity) {
+        // ensure google api available
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (googleApiAvailability.isGooglePlayServicesAvailable(activity) != ConnectionResult.SUCCESS)
+            googleApiAvailability.makeGooglePlayServicesAvailable(activity);
+
+        final PersistentData data = Main.getInstance().getPersistentData();
+
+        int statusCode = data.getLastNetworkSendStatusCode();
+
+        if (Util.getPhoneNumber() == null) {
+            AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
+            phoneNumberDialog.show();
+        }
+
+        if (statusCode != 200) {
+            String response = data.getLastNetworkSendResponse();
+
+            AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(activity, statusCode, response);
+            networkErrorDialog.show();
+
+            data.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
+            data.setLastNetworkSendResponse(null);
+        }
+    }
+
+    private void checkLateInit(Activity activity) {
         if (lateInitDone)
             return;
+
+        lateInitDone = true;
 
         Log.v(LOG_TAG, "Late init.");
 
         // check permissions
-        Permissions.checkPermissions(firstActivity);
-
-        // ensure google api available
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        if (googleApiAvailability.isGooglePlayServicesAvailable(firstActivity) != ConnectionResult.SUCCESS)
-            googleApiAvailability.makeGooglePlayServicesAvailable(firstActivity);
+        Permissions.checkPermissions(activity);
 
         // init firebase
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
-        Intent intent = new Intent(firstActivity, MonitorService.class);
+        Intent intent = new Intent(activity, MonitorService.class);
         startService(intent);
 
         // show first-run dialog
@@ -121,8 +151,6 @@ public class Main extends Application {
         Authentication.checkPassword(data.getPassword());
 
         DebugSettings.doDebugInit();
-
-        lateInitDone = true;
     }
 
     private void update() {

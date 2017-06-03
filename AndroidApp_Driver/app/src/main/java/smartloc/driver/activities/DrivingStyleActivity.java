@@ -19,14 +19,18 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.LocationSender;
 
-public class DrivingStyleActivity extends AppCompatActivity {
+public class DrivingStyleActivity extends BaseActivity {
     //Constants
     private static final String LOG_TAG = "DrivingStyleActivity";
 
     @Override
+    protected int getLayoutID() {
+        return R.layout.activity_driving_style;
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_driving_style);
 
         Log.v(LOG_TAG, "DrivingStyleActivity created.");
     }

@@ -34,6 +34,6 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
         // send confirmation
         Main.getInstance().getSender().sendConfirmedTextMessageReception(textMessageID);
 
-        WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
+        WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
     }
 }

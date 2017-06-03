@@ -30,6 +30,11 @@ public class TextMessagesActivity extends WebViewActivity {
     private static final int PICK_IMAGE_REQUEST_CODE = 1;
 
     @Override
+    protected int getLayoutID() {
+        return R.layout.activity_messages;
+    }
+
+    @Override
     protected int getWebViewId() {
         return R.id.web_view_messages;
     }
@@ -89,7 +94,6 @@ public class TextMessagesActivity extends WebViewActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_messages);
 
         doWebViewInit();
 

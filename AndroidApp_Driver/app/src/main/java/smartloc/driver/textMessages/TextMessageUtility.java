@@ -56,6 +56,6 @@ public class TextMessageUtility {
         messages.add(newMessage);
         data.setTextMessages(messages);
 
-        WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
+        WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
     }
 }

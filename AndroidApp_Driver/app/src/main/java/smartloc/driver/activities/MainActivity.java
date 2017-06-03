@@ -22,45 +22,23 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity
-        extends AppCompatActivity
+        extends BaseActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
     //Constants
     private static final String LOG_TAG = "MyMainActivity";
 
     @Override
+    protected int getLayoutID() {
+        return R.layout.activity_main;
+    }
+
+    @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_main);
-
-        Main.getInstance().checkLateInit(this);
 
         assureTracking();
 
         Log.v(LOG_TAG, "MainActivity created.");
-    }
-
-    @Override
-    protected void onResume() {
-        super.onResume();
-
-        final PersistentData data = Main.getInstance().getPersistentData();
-
-        int statusCode = data.getLastNetworkSendStatusCode();
-
-        if (Util.getPhoneNumber() == null) {
-            AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(this);
-            phoneNumberDialog.show();
-        }
-
-        if (statusCode != 200) {
-            String response = data.getLastNetworkSendResponse();
-
-            AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(this, statusCode, response);
-            networkErrorDialog.show();
-
-            data.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
-            data.setLastNetworkSendResponse(null);
-        }
     }
 
     public void buttonPLOnClick(View view) {

@@ -15,15 +15,16 @@ import smartloc.driver.GlobalJavascriptInterface;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 
-public abstract class WebViewActivity extends AppCompatActivity {
+public abstract class WebViewActivity extends BaseActivity {
     //Data
-    private static WebViewActivity activeActivity;
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
-    public static void rebuildWebViewInActiveActivity(Class type) {
-        if (activeActivity != null && activeActivity.getClass() == type)
-            activeActivity.rebuildWebView(false);
+    public static void rebuildWebViewInCurrentActivity(Class type) {
+        BaseActivity currentActivity = getCurrentActivity();
+
+        if (currentActivity != null && currentActivity.getClass() == type)
+            ((WebViewActivity)currentActivity).rebuildWebView(false);
     }
 
     protected abstract int getWebViewId();
@@ -46,15 +47,7 @@ public abstract class WebViewActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
 
-        activeActivity = this;
         rebuildWebView(true);
-    }
-
-    @Override
-    protected void onPause() {
-        super.onPause();
-
-        activeActivity = null;
     }
 
     protected void doWebViewInit() {
