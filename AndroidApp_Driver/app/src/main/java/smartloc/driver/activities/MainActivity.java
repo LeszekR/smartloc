@@ -80,7 +80,7 @@ public class MainActivity extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        Log.i(LOG_TAG, "Pressed exit button_menu. Stopping everything.");
+        Log.i(LOG_TAG, "Pressed exit button. Stopping everything.");
         Util.exit();
     }
 
