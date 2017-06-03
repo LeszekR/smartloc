@@ -3,12 +3,16 @@ package smartloc.driver;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
+import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Handler;
 import android.util.Log;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
 
 import smartloc.driver.communication.Authentication;
@@ -80,6 +84,12 @@ public class Main extends Application {
         locationTracker = new LocationTrackerImpl(getApplicationContext());
         locationTracker.start();
 
+        // init everything which depends on google play services
+        tryInitEverythingWhichDependsOnGooglePlayServices();
+
+        // debug init
+        DebugSettings.doDebugInit();
+
         // set update timer
         final Handler updateHandler = new Handler();
         updateHandler.postDelayed(new Runnable() {
@@ -100,28 +110,26 @@ public class Main extends Application {
     }
 
     public void onActivityResumed(Activity activity) {
-        // ensure google api available
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        if (googleApiAvailability.isGooglePlayServicesAvailable(activity) != ConnectionResult.SUCCESS)
-            googleApiAvailability.makeGooglePlayServicesAvailable(activity);
+        // ensure google play services available
+        ensureGooglePlayServicesAvailable(activity);
 
-        final PersistentData data = Main.getInstance().getPersistentData();
-
-        int statusCode = data.getLastNetworkSendStatusCode();
-
+        // show phone number dialog
         if (Util.getPhoneNumber() == null) {
             AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
             phoneNumberDialog.show();
         }
 
+        // show network error dialog
+        final PersistentData persistentData = Main.getInstance().getPersistentData();
+        int statusCode = persistentData.getLastNetworkSendStatusCode();
         if (statusCode != 200) {
-            String response = data.getLastNetworkSendResponse();
+            String response = persistentData.getLastNetworkSendResponse();
 
             AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(activity, statusCode, response);
             networkErrorDialog.show();
 
-            data.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
-            data.setLastNetworkSendResponse(null);
+            persistentData.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
+            persistentData.setLastNetworkSendResponse(null);
         }
     }
 
@@ -136,8 +144,7 @@ public class Main extends Application {
         // check permissions
         Permissions.checkPermissions(activity);
 
-        // init firebase
-        FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+        // init MonitorService (position tracking)
         Intent intent = new Intent(activity, MonitorService.class);
         startService(intent);
 
@@ -150,10 +157,36 @@ public class Main extends Application {
 
         Authentication.checkPassword(data.getPassword());
 
-        DebugSettings.doDebugInit();
+        // debug late init
+        DebugSettings.doDebugLateInit();
     }
 
     private void update() {
         sender.update();
+    }
+
+    private void ensureGooglePlayServicesAvailable(Activity activity) {
+        if( !Util.isGooglePlayServicesAvailable() ) {
+            GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+
+            googleApiAvailability.makeGooglePlayServicesAvailable(activity)
+                    .addOnCompleteListener(new OnCompleteListener<Void>() {
+                        @Override
+                        public void onComplete(Task<Void> task) {
+                            if (task.isSuccessful())
+                                tryInitEverythingWhichDependsOnGooglePlayServices();
+                            else
+                                Util.exit();
+                        }
+                    });
+        }
+    }
+
+    private void tryInitEverythingWhichDependsOnGooglePlayServices() {
+        if( !Util.isGooglePlayServicesAvailable() )
+            return;
+
+        // init firebase
+        FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
 }

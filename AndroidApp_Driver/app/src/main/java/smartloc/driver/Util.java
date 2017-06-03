@@ -12,6 +12,9 @@ import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
 import android.view.View;
 
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.GoogleApiAvailability;
+
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.util.Calendar;
@@ -19,6 +22,7 @@ import java.util.Date;
 import java.util.Locale;
 
 import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.tracking.TrackingUtility;
 
 public class Util {
     public static String translate(int id) {
@@ -105,5 +109,16 @@ public class Util {
         yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
 
         return isSameDay(date, yesterday);
+    }
+
+    public static boolean isGooglePlayServicesAvailable() {
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
+    }
+
+    public static void exit() {
+        TrackingUtility.stopTracking();
+        android.os.Process.killProcess(android.os.Process.myPid());
+        System.exit(1);
     }
 }

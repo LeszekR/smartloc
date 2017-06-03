@@ -80,21 +80,15 @@ public class MainActivity
 
     public void buttonExitOnClick(View view) {
         Log.i(LOG_TAG, "Pressed exit button_menu. Stopping everything.");
-        exit();
+        Util.exit();
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
         if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
             Log.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
-            exit();
+            Util.exit();
         }
-    }
-
-    private void exit() {
-        TrackingUtility.stopTracking(this);
-        android.os.Process.killProcess(android.os.Process.myPid());
-        System.exit(1);
     }
 
     private void updateTrackingButtonText() {
@@ -109,9 +103,9 @@ public class MainActivity
     private void assureTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
         if (data.trackingEnabled())
-            TrackingUtility.startTracking(this);
+            TrackingUtility.startTracking();
         else
-            TrackingUtility.stopTracking(this);
+            TrackingUtility.stopTracking();
 
         updateTrackingButtonText();
     }
@@ -120,9 +114,9 @@ public class MainActivity
         PersistentData data = Main.getInstance().getPersistentData();
 
         if (data.trackingEnabled())
-            TrackingUtility.stopTracking(this);
+            TrackingUtility.stopTracking();
         else
-            TrackingUtility.startTracking(this);
+            TrackingUtility.startTracking();
 
         updateTrackingButtonText();
     }

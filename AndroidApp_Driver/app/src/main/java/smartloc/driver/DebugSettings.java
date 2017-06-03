@@ -16,10 +16,13 @@ import smartloc.driver.persistentData.PersistentData;
 public class DebugSettings {
     public static final boolean USE_SMS = false;
     public static final boolean USE_FAKE_PHONE_NUMBER = false;
-    public static final String FAKE_PHONE_NUMBER = "692704802";
+    public static final String FAKE_PHONE_NUMBER = "123456789";
 
     public static void doDebugInit() {
         //addExampleOrder();
+    }
+
+    public static void doDebugLateInit() {
     }
 
     private static void addExampleOrder() {
