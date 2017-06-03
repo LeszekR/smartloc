@@ -58,7 +58,8 @@
         <service android:name=".tracking.MonitorService" />
 
         <activity android:name=".activities.TextMessagesActivity" />
-        <activity android:name=".activities.QuickMessagesActivity"></activity>
+        <activity android:name=".activities.QuickMessagesActivity" />
+        <activity android:name=".activities.DebugActivity"></activity>
     </application>
 
 </manifest>

@@ -112,6 +112,9 @@ public class Util {
     }
 
     public static boolean isGooglePlayServicesAvailable() {
+        if( DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK )
+            return true;
+
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
     }

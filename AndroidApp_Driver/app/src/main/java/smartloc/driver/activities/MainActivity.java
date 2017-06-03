@@ -10,7 +10,9 @@ import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.Toast;
 
+import smartloc.driver.DebugSettings;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
@@ -36,6 +38,7 @@ public class MainActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        addDebugButton();
         assureTracking();
 
         Log.v(LOG_TAG, "MainActivity created.");
@@ -119,5 +122,21 @@ public class MainActivity
             TrackingUtility.startTracking();
 
         updateTrackingButtonText();
+    }
+
+    private void addDebugButton() {
+        if( !DebugSettings.ADD_DEBUG_BUTTON )
+            return;
+
+        final MainActivity activity = this;
+
+        Button button = (Button)findViewById(R.id.button_exit);
+        button.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View view) {
+                startActivity(new Intent(activity, DebugActivity.class));
+                return false;
+            }}
+        );
     }
 }
