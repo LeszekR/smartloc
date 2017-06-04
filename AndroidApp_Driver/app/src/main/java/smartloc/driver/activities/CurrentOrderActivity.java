@@ -18,6 +18,11 @@ public class CurrentOrderActivity extends WebViewActivity {
     private static final String LOG_TAG = "CurrentOrderActivity";
 
     @Override
+    protected int getLayoutID() {
+        return R.layout.activity_current_order;
+    }
+
+    @Override
     protected int getWebViewId() {
         return R.id.web_view_current_order;
     }
@@ -48,9 +53,6 @@ public class CurrentOrderActivity extends WebViewActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_current_order);
-
-        doWebViewInit();
 
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
     }

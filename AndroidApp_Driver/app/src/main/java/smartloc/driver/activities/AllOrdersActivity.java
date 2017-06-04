@@ -15,6 +15,11 @@ public class AllOrdersActivity extends WebViewActivity {
     private static final String LOG_TAG = "AllOrdersActivity";
 
     @Override
+    protected int getLayoutID() {
+        return R.layout.activity_all_orders;
+    }
+
+    @Override
     protected int getWebViewId() {
         return R.id.web_view_all_orders;
     }
@@ -47,9 +52,6 @@ public class AllOrdersActivity extends WebViewActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_all_orders);
-
-        doWebViewInit();
 
         Log.v(LOG_TAG, "AllOrdersActivity created.");
     }

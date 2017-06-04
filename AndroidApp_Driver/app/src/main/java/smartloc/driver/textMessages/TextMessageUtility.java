@@ -6,6 +6,7 @@ import android.webkit.WebView;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.Util;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.persistentData.PersistentData;
@@ -37,25 +38,32 @@ public class TextMessageUtility {
     }
 
     public static void sendAndRegister(String message) {
-        int textMessageID = Main.getInstance().getPersistentData().takeNextTextMessageID();
+        Main main = Main.getInstance();
+        PersistentData persistentData = main.getPersistentData();
+
+        int textMessageID = persistentData.takeNextTextMessageID();
 
         if (textMessageID < 0) {
-            Log.e(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
+            Log.i(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
             return;
         }
 
-        Main.getInstance().getSender().sendTextMessage(message, textMessageID);
+        if( persistentData.getPassword() == null ) {
+            Log.i(LOG_TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
+            return;
+        }
 
-        PersistentData data = Main.getInstance().getPersistentData();
+        main.getSender().sendTextMessage(message, textMessageID);
 
         TextMessage newMessage = new TextMessage(message, false);
+        newMessage.setSender(Util.getPhoneNumber());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
 
-        Set<TextMessage> messages = data.getTextMessages();
+        Set<TextMessage> messages = persistentData.getTextMessages();
         messages.add(newMessage);
-        data.setTextMessages(messages);
+        persistentData.setTextMessages(messages);
 
-        WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
+        WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
     }
 }

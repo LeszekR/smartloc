@@ -11,6 +11,7 @@ public class Permissions {
     //Constants
     // permissions must match those in AndroidManifest.xml
     private static final String[] REQUIRED_PERMISSIONS = {
+            "android.permission.INTERNET",
             "android.permission.ACCESS_NETWORK_STATE",
             "android.permission.ACCESS_FINE_LOCATION",
             "android.permission.ACCESS_COARSE_LOCATION",

@@ -1,22 +1,25 @@
 package smartloc.driver.communication;
 
+import smartloc.driver.communication.packetFromServerHandlers.*;
+
 enum PacketTypeFromServer {
-    UNKNOWN('?'),
-    ACTIVATION('a'),
-    TEXT_MESSAGE('w'),
-    //TEXT_AND_IMAGE_MESSAGE('z'),
-    SPECIFIC_REQUEST('k'),
-    CONFIRMED_TEXT_MESSAGE_RECEPTION('o'),
-    CONFIRMED_TEXT_MESSAGE_VIEW('c'),
-    TEXT_MESSAGE_PART('s'),
-    MISSING_SMS_PARTS_REQUEST('b'),
-    ORDER('z');
+    UNKNOWN('?', new PacketFromServerHandler_Unknown()),
+    ACTIVATION('a', new PacketFromServerHandler_Activation()),
+    TEXT_MESSAGE('w', new PacketFromServerHandler_TextMessage()),
+    SPECIFIC_REQUEST('k', new PacketFromServerHandler_SpecificRequest()),
+    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', new PacketFromServerHandler_ConfirmedTextMessageReception()),
+    CONFIRMED_TEXT_MESSAGE_VIEW('c', new PacketFromServerHandler_ConfirmedTextMessageView()),
+    TEXT_MESSAGE_PART('s', new PacketFromServerHandler_TextMessagePart()),
+    MISSING_SMS_PARTS_REQUEST('b', new PacketFromServerHandler_MissingSMSPartsRequest()),
+    ORDER('z', new PacketFromServerHandler_Order());
 
     //Data
     private char symbol;
+    private PacketFromServerHandler handler;
 
-    PacketTypeFromServer(char symbol) {
+    PacketTypeFromServer(char symbol, PacketFromServerHandler handler) {
         this.symbol = symbol;
+        this.handler = handler;
     }
 
     static PacketTypeFromServer ofSymbol(char symbol) {
@@ -31,5 +34,9 @@ enum PacketTypeFromServer {
     //Getters
     char getSymbol() {
         return symbol;
+    }
+
+    PacketFromServerHandler getHandler() {
+        return handler;
     }
 }

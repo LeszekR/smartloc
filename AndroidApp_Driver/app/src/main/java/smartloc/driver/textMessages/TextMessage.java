@@ -8,6 +8,7 @@ public class TextMessage implements Comparable<TextMessage> {
     //Data
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
     private String message;
+    private String sender;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
     private long viewedTimestampSeconds = -1;
@@ -41,12 +42,20 @@ public class TextMessage implements Comparable<TextMessage> {
         return message;
     }
 
+    public String getSender() {
+        return sender;
+    }
+
     public long getSentTimestampSeconds() {
         return sentTimestampSeconds;
     }
 
     public Date getSentDate() {
         return new Date(sentTimestampSeconds * 1000L);
+    }
+
+    public void setSender(String sender) {
+        this.sender = sender;
     }
 
     public void setSentTimestampSeconds(long sentTimestampSeconds) {

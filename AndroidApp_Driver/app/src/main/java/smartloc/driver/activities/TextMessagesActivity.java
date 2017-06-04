@@ -19,6 +19,7 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.communication.Sender;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
@@ -28,6 +29,11 @@ public class TextMessagesActivity extends WebViewActivity {
     private static final String LOG_TAG = "TextMessagesActivity";
     private static final int TAKE_PHOTO_REQUEST_CODE = 0;
     private static final int PICK_IMAGE_REQUEST_CODE = 1;
+
+    @Override
+    protected int getLayoutID() {
+        return R.layout.activity_messages;
+    }
 
     @Override
     protected int getWebViewId() {
@@ -52,7 +58,10 @@ public class TextMessagesActivity extends WebViewActivity {
                 if( previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate) )
                     appendDate(sb, sent);
 
-                appendMessage(sb, message.getMessage(), message.isFromServer(), sent);
+                // don't show sender if it's us
+                String sender = message.isFromServer() ? message.getSender() : null;
+
+                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent);
 
                 previousMessageDate = sent;
             }
@@ -67,18 +76,22 @@ public class TextMessagesActivity extends WebViewActivity {
     protected void rebuildWebView(final boolean useAnimation) {
         super.rebuildWebView(useAnimation);
 
+        Main main = Main.getInstance();
+        Sender sender = main.getSender();
+        PersistentData persistentData = main.getPersistentData();
+
         // send view confirmation
         boolean changedAnything = false;
-        Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
+        Set<TextMessage> messages = persistentData.getTextMessages();
         for( TextMessage message : messages ) {
             if( message.isFromServer() && !message.getViewConfirmationSentToServer() ) {
-                Main.getInstance().getSender().sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                sender.sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
         }
         if( changedAnything )
-            Main.getInstance().getPersistentData().setTextMessages(messages);
+            persistentData.setTextMessages(messages);
     }
 
     @Override
@@ -89,9 +102,6 @@ public class TextMessagesActivity extends WebViewActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_messages);
-
-        doWebViewInit();
 
         Log.v(LOG_TAG, "TextMessagesActivity created.");
     }
@@ -125,6 +135,14 @@ public class TextMessagesActivity extends WebViewActivity {
                 PICK_IMAGE_REQUEST_CODE);
     }
 
+    private void appendSender(StringBuilder sb, String sender) {
+        sb.append("<div style='color: gray; text-align: center; margin-bottom: 13px;'>");
+        {
+            sb.append(Html.fromHtml(sender).toString());
+        }
+        sb.append("</div>");
+    }
+
     private void appendDate(StringBuilder sb, Date date) {
         String text;
         if( Util.isToday(date) )
@@ -141,7 +159,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, boolean alignLeft, Date date) {
+    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -168,7 +186,21 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append(Html.fromHtml(message).toString());
 
             sb.append("<br/>");
-            sb.append("<div style='font-size: 12px; color: lightgray; text-align: right;'>");
+
+            // space
+            sb.append("<div style='height: 5px;'></div>");
+
+            // sender
+            if( sender != null ) {
+                sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
+                {
+                    sb.append(sender);
+                }
+                sb.append("</div>");
+            }
+
+            // date
+            sb.append("<div style='font-size: 12px; color: #a0a0a0; text-align: right;'>");
             {
                 sb.append(new SimpleDateFormat("HH:mm").format(date));
             }

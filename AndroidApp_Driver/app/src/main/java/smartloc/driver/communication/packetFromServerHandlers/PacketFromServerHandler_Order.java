@@ -1,6 +1,4 @@
-package smartloc.driver.communication;
-
-import android.util.Log;
+package smartloc.driver.communication.packetFromServerHandlers;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -13,7 +11,6 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.activities.AllOrdersActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
-import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUtility;
@@ -24,71 +21,10 @@ import smartloc.driver.order.entries.FinalCustoms;
 import smartloc.driver.order.entries.Loading;
 import smartloc.driver.order.entries.Unloading;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.textMessages.TextMessage;
-import smartloc.driver.textMessages.TextMessageUtility;
 
-class ReceivedPacketInterpreter {
-    //Constants
-    private static final String LOG_TAG = "ReceivedPacketInterpret";
-
-    static void receivedConfirmedTextMessageReception(long timestamp, int textMessageID) {
-        PersistentData data = Main.getInstance().getPersistentData();
-        Set<TextMessage> messages = data.getTextMessages();
-
-        for (TextMessage message : messages) {
-            if (message.getTextMessageIDAssignedByMe() == textMessageID) {
-                message.setReceivedTimestampSeconds(timestamp);
-
-                data.setTextMessages(messages);
-                WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
-
-                return;
-            }
-        }
-
-        Log.e(LOG_TAG, "Could not find text message of ID " + textMessageID);
-    }
-
-    static void receivedConfirmedTextMessageView(long timestamp, int textMessageID) {
-        PersistentData data = Main.getInstance().getPersistentData();
-        Set<TextMessage> messages = data.getTextMessages();
-
-        for (TextMessage message : messages) {
-            if (message.getTextMessageIDAssignedByMe() == textMessageID) {
-                message.setViewedTimestampSeconds(timestamp);
-
-                data.setTextMessages(messages);
-                WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
-
-                return;
-            }
-        }
-
-        Log.e(LOG_TAG, "Could not find text message of ID " + textMessageID);
-    }
-
-    static void receivedTextMessage(int textMessageID, long timestamp, String sender, String text) {
-        if (TextMessageUtility.textMessageExistsSentFromServer(textMessageID))
-            return; // just don't do anything if we already have it
-
-        PersistentData data = Main.getInstance().getPersistentData();
-        Set<TextMessage> messages = data.getTextMessages();
-
-        TextMessage newMessage = new TextMessage(text, true);
-        newMessage.setTextMessageID(textMessageID);
-        newMessage.setSentTimestampSeconds(timestamp);
-        newMessage.setReceivedTimestampSeconds(System.currentTimeMillis() / 1000);
-
-        messages.add(newMessage);
-        data.setTextMessages(messages);
-
-        // send confirmation
-        Main.getInstance().getSender().sendConfirmedTextMessageReception(textMessageID);
-
-        WebViewActivity.rebuildWebViewInActiveActivity(TextMessagesActivity.class);
-    }
-
-    static void receivedOrder(List<String> vars) {
+public class PacketFromServerHandler_Order extends PacketFromServerHandler {
+    @Override
+    public void received(List<String> vars) {
         int revision = Integer.valueOf(vars.get(0));
 
         if (OrderUtility.orderExists(revision))
@@ -232,7 +168,7 @@ class ReceivedPacketInterpreter {
                     "",//targetPort,
                     "",//shipowner,
                     null//new Date(departureDate)
-                    ));
+            ));
         }
 
         int borderCustomsCount = 0;//Integer.valueOf(vars.get(curIndex)); TODO: not sent
@@ -336,20 +272,8 @@ class ReceivedPacketInterpreter {
             orders.add(newOrder);
             data.setOrders(orders);
 
-            WebViewActivity.rebuildWebViewInActiveActivity(AllOrdersActivity.class);
-            WebViewActivity.rebuildWebViewInActiveActivity(CurrentOrderActivity.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(AllOrdersActivity.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
         }
-    }
-
-    static void receivedActivation(String password, String lastMessageID) {
-        PersistentData persistentData = Main.getInstance().getPersistentData();
-
-        // already active, we can't set lastMessageID because it can be outdated
-        if( persistentData.getPassword() != null )
-            return;
-
-        persistentData.setPassword(password);
-        persistentData.setEverHadPassword(true);
-        persistentData.setNextTextMessageID(Integer.valueOf(lastMessageID) + 1);
     }
 }

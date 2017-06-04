@@ -9,9 +9,8 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.communication.raw.RawSender;
+import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.Position;
-
-import static smartloc.driver.tracking.LocationSender.getLocation;
 
 public class Sender {
     //Constants
@@ -29,10 +28,16 @@ public class Sender {
         scheduler.update();
     }
 
-    public void sendPosition(double longitude, double latitude) {
+    public void sendPosition(Location location) {
+        sendPosition(location.getLongitude(),
+                location.getLatitude(),
+                millisToSeconds(location.getTime()));
+    }
+
+    public void sendPosition(double longitude, double latitude, long timestamp) {
         Packet packet = new Packet(PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                String.valueOf(currentTimestamp()),
+                String.valueOf(timestamp),
                 String.valueOf(longitude),
                 String.valueOf(latitude));
 
@@ -43,6 +48,11 @@ public class Sender {
         List<String> vars = new ArrayList<>();
 
         for (Position position : positions) {
+            if( position == null ) {
+                Log.e(LOG_TAG, "One of the positions we tried to send was null.");
+                continue;
+            }
+
             vars.add(String.valueOf(millisToSeconds(position.getTime())));
             vars.add(String.valueOf(position.getLongitude()));
             vars.add(String.valueOf(position.getLatitude()));
@@ -56,21 +66,14 @@ public class Sender {
     }
 
     public int sendTextMessage(String text, int textMessageID) {
-        String longitude = "";
-        String latitude = "";
-
-        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
-        if (location != null) {
-            longitude = String.valueOf(location.getLongitude());
-            latitude = String.valueOf(location.getLatitude());
-        }
+        Location location = LocationSender.getLocationToSend();
 
         Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
                 String.valueOf(currentTimestamp()),
-                longitude,
-                latitude,
+                location != null ? String.valueOf(location.getLongitude()) : "",
+                location != null ? String.valueOf(location.getLatitude()) : "",
                 text);
 
         scheduler.schedule(packet, true);
@@ -79,36 +82,26 @@ public class Sender {
     }
 
     public void sendPasswordRequest(String firebaseId) {
-        Location location = null;
-
-        if (Main.getInstance().getPersistentData().trackingEnabled())
-            location = getLocation();
+        Location location = LocationSender.getLocationToSend();
 
         Packet packet = new Packet(PacketTypeToServer.ACTIVATE,
-                0,
-                location != null ? String.valueOf(location.getTime()) : "",
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                location != null ? String.valueOf(millisToSeconds(location.getTime())) : "",
                 location != null ? String.valueOf(location.getLongitude()): "",
                 location != null ? String.valueOf(location.getLatitude()): "",
                 firebaseId);
-        Log.d(LOG_TAG, "Password request: " + packet.toSendableString());
+
         scheduler.schedule(packet, true);
     }
 
     public int sendConfirmedTextMessageReception(int textMessageID) {
-        String longitude = "";
-        String latitude = "";
-
-        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
-        if (location != null) {
-            longitude = String.valueOf(location.getLongitude());
-            latitude = String.valueOf(location.getLatitude());
-        }
+        Location location = LocationSender.getLocationToSend();
 
         Packet packet = new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(currentTimestamp()),
-                longitude,
-                latitude,
+                location != null ? String.valueOf(location.getLongitude()) : "",
+                location != null ? String.valueOf(location.getLatitude()) : "",
                 String.valueOf(textMessageID));
 
         scheduler.schedule(packet, true);
@@ -117,20 +110,13 @@ public class Sender {
     }
 
     public int sendConfirmedTextMessageView(int textMessageID) {
-        String longitude = "";
-        String latitude = "";
-
-        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
-        if (location != null) {
-            longitude = String.valueOf(location.getLongitude());
-            latitude = String.valueOf(location.getLatitude());
-        }
+        Location location = LocationSender.getLocationToSend();
 
         Packet packet = new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(currentTimestamp()),
-                longitude,
-                latitude,
+                location != null ? String.valueOf(location.getLongitude()) : "",
+                location != null ? String.valueOf(location.getLatitude()) : "",
                 String.valueOf(textMessageID));
 
         scheduler.schedule(packet, true);
@@ -142,7 +128,7 @@ public class Sender {
         return millis / 1000;
     }
 
-    private long currentTimestamp() {
+    public long currentTimestamp() {
         return millisToSeconds(System.currentTimeMillis());
     }
 }

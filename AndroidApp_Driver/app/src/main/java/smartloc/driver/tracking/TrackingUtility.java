@@ -19,43 +19,47 @@ public class TrackingUtility {
     private static final String LOG_TAG = "TrackingUtility";
     private static final int NOTIFICATION_ID = 1;
 
-    public static void startTracking(Activity activity) {
+    public static void startTracking() {
         Log.i(LOG_TAG, "Starting tracking.");
 
-        Intent intentService = new Intent(activity, MonitorService.class);
-        activity.startService(intentService);
+        Context context = Main.getInstance();
+
+        Intent intentService = new Intent(context, MonitorService.class);
+        context.startService(intentService);
 
         // add status bar icon
-        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(activity)
+        NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
                 .setContentTitle(Util.translate(R.string.app_name));
-        Intent resultIntent = new Intent(activity, activity.getClass());
+        Intent resultIntent = new Intent(context, context.getClass());
         PendingIntent resultPendingIntent = PendingIntent.getActivity(
-                activity,
+                context,
                 0,
                 resultIntent,
                 PendingIntent.FLAG_UPDATE_CURRENT);
         mBuilder.setContentIntent(resultPendingIntent);
         Notification notification = mBuilder.build();
         notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
-        NotificationManager mNotifyMgr = (NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE);
+        NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         mNotifyMgr.notify(NOTIFICATION_ID, notification);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
     }
 
-    public static void stopTracking(Activity activity) {
+    public static void stopTracking() {
         Log.i(LOG_TAG, "Stopping tracking.");
 
-        AlarmManager alarmManager = (AlarmManager) activity.getSystemService(Context.ALARM_SERVICE);
+        Context context = Main.getInstance();
+
+        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
-        PendingIntent alarmIntent = PendingIntent.getBroadcast(activity, 0, intent, 0);
+        PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
         alarmManager.cancel(alarmIntent);
-        Intent intentService = new Intent(activity, MonitorService.class);
-        activity.stopService(intentService);
+        Intent intentService = new Intent(context, MonitorService.class);
+        context.stopService(intentService);
 
         // remove status bar icon
-        ((NotificationManager) activity.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
+        ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(false);
     }

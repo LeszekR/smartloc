@@ -2,6 +2,7 @@ package smartloc.driver.activities;
 
 import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 
 import smartloc.driver.R;
@@ -9,12 +10,20 @@ import smartloc.driver.Util;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
 
-public class QuickMessagesActivity extends AppCompatActivity {
+public class QuickMessagesActivity extends BaseActivity {
+    //Constants
+    private static final String LOG_TAG = "QuickMessagesActivity";
+
+    @Override
+    protected int getLayoutID() {
+        return R.layout.activity_quick_messages;
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        setContentView(R.layout.activity_quick_messages);
+        Log.v(LOG_TAG, "QuickMessagesActivity created.");
     }
 
     public void buttonLoadingInProgressOnClick(View view) {

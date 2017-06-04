@@ -1,0 +1,81 @@
+package smartloc.driver.activities;
+
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.text.Html;
+import android.util.Log;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+
+import smartloc.driver.R;
+
+public class LogActivity extends WebViewActivity {
+    //Constants
+    private static final String LOG_TAG = "LogActivity";
+
+    @Override
+    protected int getLayoutID() {
+        return R.layout.activity_log;
+    }
+
+    @Override
+    protected int getWebViewId() {
+        return R.id.web_view_log;
+    }
+
+    @Override
+    protected boolean scrollToBottomInitially() {
+        return true;
+    }
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        Log.v(LOG_TAG, "LogActivity created.");
+    }
+
+    @Override
+    protected String getWebViewContents() {
+        StringBuilder sb = new StringBuilder();
+
+        sb.append("<body style='margin: 0; font-size: 10pt;'>");
+        sb.append("<div style='overflow-x: hidden;'>");
+        {
+            sb.append(getLogHtml());
+        }
+        sb.append("</div>");
+        sb.append("</body>");
+
+        return sb.toString();
+    }
+
+    private String getLogHtml() {
+        StringBuilder sb = new StringBuilder();
+
+        String processId = Integer.toString(android.os.Process.myPid());
+
+        try {
+            String[] command = new String[] { "logcat", "-d", "-v", "threadtime" };
+
+            Process process = Runtime.getRuntime().exec(command);
+
+            BufferedReader bufferedReader = new BufferedReader(
+                    new InputStreamReader(process.getInputStream()));
+
+            String line;
+            while ((line = bufferedReader.readLine()) != null) {
+                if (line.contains(processId)) {
+                    sb.append(Html.fromHtml(line).toString());
+                    sb.append("<br/><br/>");
+                }
+            }
+        } catch (IOException e) {
+            Log.e(LOG_TAG, "Could not get log.", e);
+        }
+
+        return sb.toString();
+    }
+}
