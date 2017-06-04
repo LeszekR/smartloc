@@ -147,7 +147,7 @@ public class DebugActivity extends BaseActivity {
         }
     }
 
-    public void buttonShowLocationWeCanSendOnClick(View view) {
+    public void buttonShowLocationWeCanSendNowOnClick(View view) {
         Location location = LocationSender.getLocationToSend();
 
         showLocation(location);
