@@ -80,7 +80,7 @@ public class Main extends Application {
 
         // instantiate late-created components
         persistentData = new PersistentData();
-        locationTracker = new LocationTrackerImpl(getApplicationContext());
+        locationTracker = new LocationTrackerImpl(this);
         locationTracker.start();
 
         // init everything which depends on google play services
