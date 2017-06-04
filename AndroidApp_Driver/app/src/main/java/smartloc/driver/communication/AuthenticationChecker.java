@@ -16,7 +16,7 @@ public class AuthenticationChecker {
 
     //Constants
     private static final String LOG_TAG = "AuthenticationChecker";
-    private static final int MS_BETWEEN_CHECK_PASSWORD = 500;
+    private static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
 
     public void update() {
         msUntilCheckPassword -= Main.UPDATE_DELTA_MS;

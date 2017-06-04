@@ -19,6 +19,7 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.communication.Sender;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
@@ -75,18 +76,22 @@ public class TextMessagesActivity extends WebViewActivity {
     protected void rebuildWebView(final boolean useAnimation) {
         super.rebuildWebView(useAnimation);
 
+        Main main = Main.getInstance();
+        Sender sender = main.getSender();
+        PersistentData persistentData = main.getPersistentData();
+
         // send view confirmation
         boolean changedAnything = false;
-        Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
+        Set<TextMessage> messages = persistentData.getTextMessages();
         for( TextMessage message : messages ) {
             if( message.isFromServer() && !message.getViewConfirmationSentToServer() ) {
-                Main.getInstance().getSender().sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                sender.sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
         }
         if( changedAnything )
-            Main.getInstance().getPersistentData().setTextMessages(messages);
+            persistentData.setTextMessages(messages);
     }
 
     @Override
