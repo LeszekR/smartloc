@@ -23,7 +23,7 @@ public class LocationSender extends BroadcastReceiver {
         if( !main.getPersistentData().trackingEnabled() )
             return null;
 
-        return main.getLocationTracker().getPossiblyStaleLocation();
+        return main.getLocationTracker().getLocation();
     }
 
     public static void sendLocationIfCan(Context context) {

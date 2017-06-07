@@ -154,7 +154,7 @@ public class DebugActivity extends BaseActivity {
     }
 
     public void buttonShowLocationOnClick(View view) {
-        Location location = Main.getInstance().getLocationTracker().getPossiblyStaleLocation();
+        Location location = Main.getInstance().getLocationTracker().getLocation();
 
         showLocation(location);
     }
