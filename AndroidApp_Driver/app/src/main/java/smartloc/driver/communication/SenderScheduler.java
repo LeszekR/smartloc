@@ -76,8 +76,11 @@ class SenderScheduler {
 
             // try send if there are any
             if (!filteredPacketsToSend.isEmpty()) {
-                CompositePacket compositePacket = new CompositePacket(filteredPacketsToSend);
-                rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
+                List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
+
+                for( CompositePacket compositePacket : compositePackets ) {
+                    rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
+                }
             }
         }
     }
@@ -92,8 +95,8 @@ class SenderScheduler {
 
         // if there are any packets...
         if (!packetsToSend.isEmpty()) {
-            // let's see if is at least 1 packet which can be sent via sms
-            // and which was first tried to send a long time ago
+            // let's see if there's at least 1 packet which can be sent via sms
+            // and which we first tried to send a long time ago
             boolean anyLongTimeAgo = false;
             for (Packet packet : packetsToSend) {
                 if (packet.getPacketTypeToServer().getCanBeSentViaSms()
@@ -115,9 +118,35 @@ class SenderScheduler {
 
             // try send if there are any
             if (!filteredPacketsToSend.isEmpty()) {
-                CompositePacket compositePacket = new CompositePacket(filteredPacketsToSend);
-                rawSender.trySend(compositePacket, RawSendMethod.SMS);
+                List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
+
+                for( CompositePacket compositePacket : compositePackets ) {
+                    rawSender.trySend(compositePacket, RawSendMethod.SMS);
+                }
             }
         }
+    }
+
+    // note that normally we could just merge them into a single CompositePacket which would be trivial,
+    // however some packets have to be sent individually like the authorization packet
+    private List<CompositePacket> mergeIntoCompositePackets(List<Packet> packets) {
+        List<CompositePacket> compositePackets = new ArrayList<>();
+
+        // first, get all the packets which have to be sent individually
+        for( Packet packet : packets ) {
+            if( packet.getPacketTypeToServer().getHasToBeSentIndividually() )
+                compositePackets.add(new CompositePacket(packet));
+        }
+
+        // then, merge the rest into a single composite packet
+        List<Packet> remainingPackets = new ArrayList<>();
+        for( Packet packet : packets ) {
+            if( !packet.getPacketTypeToServer().getHasToBeSentIndividually() )
+                remainingPackets.add(packet);
+        }
+        if( !remainingPackets.isEmpty() )
+            compositePackets.add(new CompositePacket(remainingPackets));
+
+        return compositePackets;
     }
 }

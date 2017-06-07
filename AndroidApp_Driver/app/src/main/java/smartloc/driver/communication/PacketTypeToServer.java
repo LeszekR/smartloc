@@ -1,23 +1,25 @@
 package smartloc.driver.communication;
 
 public enum PacketTypeToServer {
-    UNKNOWN('?', false),
-    TEXT_MESSAGE('w', true),
-    TEXT_AND_IMAGE_MESSAGE('z', false),
-    REPORT_POSITION('p', false),
-    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true),
-    CONFIRMED_TEXT_MESSAGE_VIEW('c', true),
-    TEXT_MESSAGE_PART('s', true),
-    MISSING_SMS_PARTS_REQUEST('b', true),
-    ACTIVATE('a', true);
+    UNKNOWN('?', false, false),
+    TEXT_MESSAGE('w', true, false),
+    TEXT_AND_IMAGE_MESSAGE('z', false, false),
+    REPORT_POSITION('p', false, false),
+    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false),
+    CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false),
+    TEXT_MESSAGE_PART('s', true, false),
+    MISSING_SMS_PARTS_REQUEST('b', true, false),
+    ACTIVATE('a', true, true);
 
     //Data
     private char symbol;
     private boolean canBeSentViaSms;
+    private boolean hasToBeSentIndividually;
 
-    PacketTypeToServer(char symbol, boolean canBeSentViaSms) {
+    PacketTypeToServer(char symbol, boolean canBeSentViaSms, boolean hasToBeSentIndividually) {
         this.symbol = symbol;
         this.canBeSentViaSms = canBeSentViaSms;
+        this.hasToBeSentIndividually = hasToBeSentIndividually;
     }
 
     static PacketTypeToServer ofSymbol(char symbol) {
@@ -36,5 +38,9 @@ public enum PacketTypeToServer {
 
     boolean getCanBeSentViaSms() {
         return canBeSentViaSms;
+    }
+
+    boolean getHasToBeSentIndividually() {
+        return hasToBeSentIndividually;
     }
 }
