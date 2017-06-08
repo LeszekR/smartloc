@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 //------------------------------------------------------------------------------
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
@@ -31,7 +32,6 @@ function sprawdzLogowanie($log_login, $log_haslo) {
 
     if (password_verify($log_haslo, $uzytkownik['haslo'])) {
         
-        session_start();
         $_SESSION['grupa_id'] = (int)$uzytkownik['grupa_id'];
         $_SESSION['firma_id'] = (int)$uzytkownik['firma_id'];
         $_SESSION['imie'] = $uzytkownik['imie'];

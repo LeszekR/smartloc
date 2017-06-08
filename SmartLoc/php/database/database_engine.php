@@ -24,7 +24,7 @@ class BazaPg {
     private static $baza = "";
 
     //......................................................
-    private function setDataBaseAddr() {
+    private static function setDataBaseAddr() {
 
 //        $ip = gethostbyname('www.example.com');
         $long = ip2long('192.168.2.220');
@@ -56,6 +56,10 @@ class BazaPg {
 
             $host = self::$host;
             $baza = self::$baza;
+
+//            $host = ($_SERVER['SERVER_ADDR']);
+//            $baza = 'rm_robocza';
+
             $uzytk = 'pg';
             $haslo = 'alpp';
 
