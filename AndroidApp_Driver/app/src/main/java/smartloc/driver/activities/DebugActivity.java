@@ -164,6 +164,23 @@ public class DebugActivity extends BaseActivity {
         showLocation(location);
     }
 
+    public void buttonShowQueuedPacketsToSendOnClick(View view) {
+        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+
+        StringBuilder sb = new StringBuilder();
+        int index = 0;
+        for(Packet packet : packetsToSend) {
+            if( sb.length() > 0 )
+                sb.append("\n\n");
+
+            sb.append(String.valueOf(index + 1) + ") " + packet.toSendableString());
+
+            index++;
+        }
+
+        Toast.makeText(this, sb.toString(), Toast.LENGTH_SHORT).show();
+    }
+
     private void showLocation(Location location) {
         String text;
         if( location != null )
