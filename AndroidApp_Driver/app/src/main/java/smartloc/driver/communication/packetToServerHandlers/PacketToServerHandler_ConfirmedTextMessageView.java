@@ -1,10 +1,27 @@
 package smartloc.driver.communication.packetToServerHandlers;
 
+import android.location.Location;
+
 import java.util.List;
 
+import smartloc.driver.Main;
+import smartloc.driver.Util;
 import smartloc.driver.communication.Packet;
+import smartloc.driver.communication.PacketTypeToServer;
+import smartloc.driver.tracking.LocationSender;
 
 public class PacketToServerHandler_ConfirmedTextMessageView extends PacketToServerHandler {
+    public static Packet build(int textMessageID) {
+        Location location = LocationSender.getLocationToSend();
+
+        return new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                String.valueOf(Util.getCurrentTimestamp()),
+                location != null ? String.valueOf(location.getLongitude()) : "",
+                location != null ? String.valueOf(location.getLatitude()) : "",
+                String.valueOf(textMessageID));
+    }
+
     @Override
     public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
         List<String> vars = packet.getVars();

@@ -1,10 +1,44 @@
 package smartloc.driver.communication.packetToServerHandlers;
 
-import java.util.List;
+import android.util.Log;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Set;
+
+import smartloc.driver.Main;
 import smartloc.driver.communication.Packet;
+import smartloc.driver.communication.PacketTypeToServer;
+import smartloc.driver.tracking.Position;
 
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {
+    public static Packet build(long timestamp, double longitude, double latitude) {
+        return new Packet(PacketTypeToServer.REPORT_POSITION,
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                String.valueOf(timestamp),
+                String.valueOf(longitude),
+                String.valueOf(latitude));
+    }
+
+    public static Packet build(Set<Position> positions) {
+        List<String> vars = new ArrayList<>();
+
+        for (Position position : positions) {
+            if( position == null ) {
+                Log.e(LOG_TAG, "One of the positions we tried to send was null.");
+                continue;
+            }
+
+            vars.add(String.valueOf(position.getTime() / 1000));
+            vars.add(String.valueOf(position.getLongitude()));
+            vars.add(String.valueOf(position.getLatitude()));
+        }
+
+        return new Packet(PacketTypeToServer.REPORT_POSITION,
+                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                vars);
+    }
+
     @Override
     public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
         packet.getVars().addAll(otherPacketVars); // just append all timestamp/longitude/latitude entries

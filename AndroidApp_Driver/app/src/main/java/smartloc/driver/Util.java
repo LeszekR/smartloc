@@ -124,4 +124,8 @@ public class Util {
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }
+
+    public static long getCurrentTimestamp() {
+        return System.currentTimeMillis() / 1000;
+    }
 }

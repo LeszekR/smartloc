@@ -55,16 +55,16 @@ public class DebugActivity extends BaseActivity {
     public void buttonSendFakeRouteOnClick(View view) {
         Sender sender = Main.getInstance().getSender();
 
-        sender.sendPosition(0.0, 0.0, sender.currentTimestamp());
+        sender.sendPosition(0.0, 0.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.sendPosition(30.0, 0.0, sender.currentTimestamp());
+        sender.sendPosition(30.0, 0.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.sendPosition(30.0, 30.0, sender.currentTimestamp());
+        sender.sendPosition(30.0, 30.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.sendPosition(15.0, 30.0, sender.currentTimestamp());
+        sender.sendPosition(15.0, 30.0, Util.getCurrentTimestamp());
     }
 
     public void buttonRemoveAllTextMessagesOnClick(View view) {
