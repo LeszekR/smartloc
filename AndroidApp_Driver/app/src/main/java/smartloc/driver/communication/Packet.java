@@ -13,6 +13,7 @@ public class Packet {
     private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
     private List<String> vars;
     private long timestampWhenFirstScheduledToSend;
+    private boolean absorbedByAnotherPacket;
 
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
         this.internalPacketID = internalPacketID;
@@ -102,9 +103,17 @@ public class Packet {
         return timestampWhenFirstScheduledToSend;
     }
 
+    public boolean getAbsorbedByAnotherPacket() {
+        return absorbedByAnotherPacket;
+    }
+
     //Setters
     public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
         this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
+    }
+
+    public void setAbsorbedByAnotherPacket(boolean absorbedByAnotherPacket) {
+        this.absorbedByAnotherPacket = absorbedByAnotherPacket;
     }
 
     public String toSendableString() {

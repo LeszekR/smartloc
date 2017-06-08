@@ -44,6 +44,11 @@ public class DebugActivity extends BaseActivity {
     }
 
     public void buttonSendCurrentPositionOnClick(View view) {
+        if( !Main.getInstance().getPersistentData().trackingEnabled() ) {
+            Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         LocationSender.sendCurrentLocationNow();
     }
 

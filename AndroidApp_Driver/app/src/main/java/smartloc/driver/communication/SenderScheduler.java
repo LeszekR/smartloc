@@ -1,5 +1,7 @@
 package smartloc.driver.communication;
 
+import android.util.Log;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -13,6 +15,7 @@ import smartloc.driver.persistentData.PersistentData;
 
 class SenderScheduler {
     //Constants
+    private static final String LOG_TAG = "SenderScheduler";
     private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
     private static final long MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000L * 60L * 60L * 24L * 3L; // 3 days
 
@@ -38,12 +41,28 @@ class SenderScheduler {
     }
 
     void schedule(Packet packet, boolean tryToSendImmediately) {
-        PersistentData data = Main.getInstance().getPersistentData();
+        Main main = Main.getInstance();
+
+        if( main.getSender().getRawSender().getHttpRawSender().packetsBeingSent.contains(packet) ) {
+            Log.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
+            return;
+        }
+
+        PersistentData data = main.getPersistentData();
         Set<Packet> packetsToSend = data.getPacketsToSend();
 
+        if( packetsToSend.contains(packet) ) {
+            Log.e(LOG_TAG, "Tried to schedule the same packet twice.");
+            return;
+        }
+
         packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
-        packetsToSend.add(packet);
-        data.setPacketsToSend(packetsToSend);
+
+        if( !tryMergeWithExistingPacket(packet) ) {
+            // if couldn't merge with any existing packet, add as a new one
+            packetsToSend.add(packet);
+            data.setPacketsToSend(packetsToSend);
+        }
 
         if (tryToSendImmediately)
             trySendScheduledPackets();
@@ -148,5 +167,32 @@ class SenderScheduler {
             compositePackets.add(new CompositePacket(remainingPackets));
 
         return compositePackets;
+    }
+
+    private boolean tryMergeWithExistingPacket(Packet packet) {
+        Main main = Main.getInstance();
+        PersistentData data = main.getPersistentData();
+        RawSender_Http httpRawSender = main.getSender().getRawSender().getHttpRawSender();
+        List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
+        Set<Packet> packetsToSend = data.getPacketsToSend();
+
+        for( Packet packetToSend : packetsToSend ) {
+            // we can't merge it with packets of different type
+            if( packetToSend.getPacketTypeToServer() != packet.getPacketTypeToServer() )
+                continue;
+
+            // if this packet is already being sent, then we can't modify it
+            if( packetsBeingSent.contains(packetToSend) )
+                continue;
+
+            if( packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet.getVars()) ) {
+                // successfully merged!
+                packet.setAbsorbedByAnotherPacket(true);
+                data.setPacketsToSend(packetsToSend); // set again, because packetToSend has changed
+                return true;
+            }
+        }
+
+        return false;
     }
 }
