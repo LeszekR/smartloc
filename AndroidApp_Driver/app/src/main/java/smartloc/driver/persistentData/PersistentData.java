@@ -19,7 +19,6 @@ public class PersistentData {
     private static final String SHARED_PREFERENCES_NAME = "smartloc.driver";
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
-    private static final String POSITIONS = "positions";
     private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
     private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
     private static final String TEXT_MESSAGES = "textMessages";
@@ -32,7 +31,6 @@ public class PersistentData {
     private static final String EVER_HAD_PASSWORD = "everHadPassword";
     //Data
     private SharedPreferences sharedPreferences;
-    private PersistentDataJsonEntry<Set<Position>> positionsData;
     private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
     private PersistentDataJsonEntry<Set<Packet>> packetsToSendData;
     private PersistentDataJsonEntry<Set<Order>> ordersData;
@@ -40,7 +38,6 @@ public class PersistentData {
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
-        positionsData = new PersistentDataJsonEntry<Set<Position>>(POSITIONS, sharedPreferences, new HashSet<Position>(), new TypeToken<Set<Position>>() {}.getType());
         textMessagesData = new PersistentDataJsonEntry<Set<TextMessage>>(TEXT_MESSAGES, sharedPreferences, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>() {}.getType());
         packetsToSendData = new PersistentDataJsonEntry<Set<Packet>>(PACKETS_TO_SEND, sharedPreferences, new HashSet<Packet>(), new TypeToken<Set<Packet>>() {}.getType());
         ordersData = new PersistentDataJsonEntry<Set<Order>>(ORDERS, sharedPreferences, new HashSet<Order>(), new TypeToken<Set<Order>>() {}.getType());
@@ -96,18 +93,6 @@ public class PersistentData {
 
     public int peekAtNextInternalPacketID() {
         return sharedPreferences.getInt(NEXT_INTERNAL_PACKET_ID, 0);
-    }
-
-    public boolean accountConfirmed() {
-        return getPassword() != null && peekAtNextTextMessageID() >= 0;
-    }
-
-    public Set<Position> getPositions() {
-        return positionsData.get();
-    }
-
-    public void setPositions(Set<Position> positions) {
-        positionsData.set(positions);
     }
 
     public Set<TextMessage> getTextMessages() {
