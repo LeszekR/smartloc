@@ -1,20 +1,30 @@
 package smartloc.driver.activities;
 
+import android.content.ContentResolver;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Matrix;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Html;
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
+import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
+import java.util.zip.GZIPOutputStream;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
@@ -29,6 +39,9 @@ public class TextMessagesActivity extends WebViewActivity {
     private static final String LOG_TAG = "TextMessagesActivity";
     private static final int TAKE_PHOTO_REQUEST_CODE = 0;
     private static final int PICK_IMAGE_REQUEST_CODE = 1;
+    private static final int PHOTO_SIZE_LIMIT = 1073741824; // 1MB
+    private Uri imageUri;
+    private File photo;
 
     @Override
     protected int getLayoutID() {
@@ -55,7 +68,7 @@ public class TextMessagesActivity extends WebViewActivity {
             for (TextMessage message : messages) {
                 Date sent = message.getSentDate();
 
-                if( previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate) )
+                if (previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate))
                     appendDate(sb, sent);
 
                 // don't show sender if it's us
@@ -83,14 +96,14 @@ public class TextMessagesActivity extends WebViewActivity {
         // send view confirmation
         boolean changedAnything = false;
         Set<TextMessage> messages = persistentData.getTextMessages();
-        for( TextMessage message : messages ) {
-            if( message.isFromServer() && !message.getViewConfirmationSentToServer() ) {
+        for (TextMessage message : messages) {
+            if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
                 sender.sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
         }
-        if( changedAnything )
+        if (changedAnything)
             persistentData.setTextMessages(messages);
     }
 
@@ -121,8 +134,33 @@ public class TextMessagesActivity extends WebViewActivity {
         startActivity(new Intent(this, QuickMessagesActivity.class));
     }
 
+    private File createTemporaryFile(String part, String ext) throws IOException {
+        File tempDir = new File(
+                Environment.getExternalStorageDirectory().getAbsolutePath()
+                        + "/.temp/"
+        );
+        if (!tempDir.exists())
+            tempDir.mkdirs();
+
+        return File.createTempFile(part, ext, tempDir);
+    }
+
     public void buttonNewPhotoOnClick(View view) {
+        try {
+            photo = this.createTemporaryFile("picture", ".jpg");
+        } catch (IOException e) {
+            Log.e(LOG_TAG, "Error while saving file: " + e.getMessage());
+            Toast.makeText(
+                    getCurrentActivity(),
+                    "Something is broken. Cannot take image shot.",
+                    Toast.LENGTH_LONG
+            ).show();
+            return;
+        }
+
+        imageUri = Uri.fromFile(photo);
         Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+        cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri);
         startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
     }
 
@@ -145,9 +183,9 @@ public class TextMessagesActivity extends WebViewActivity {
 
     private void appendDate(StringBuilder sb, Date date) {
         String text;
-        if( Util.isToday(date) )
+        if (Util.isToday(date))
             text = Util.translate(R.string.today);
-        else if( Util.isYesterday(date) )
+        else if (Util.isYesterday(date))
             text = Util.translate(R.string.yesterday);
         else
             text = new SimpleDateFormat("d MMM").format(date);
@@ -191,7 +229,7 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append("<div style='height: 5px;'></div>");
 
             // sender
-            if( sender != null ) {
+            if (sender != null) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
                     sb.append(sender);
@@ -211,17 +249,80 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("<div style='clear: both;'></div>");
     }
 
+    private static Bitmap resizePhoto(Bitmap photo) {
+        float width = photo.getWidth();
+        float height = photo.getHeight();
+        float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
+        Matrix matrix = new Matrix();
+        matrix.postScale(width * scale / 2, height * scale / 2);
+
+        return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
+    }
+
+    private Bitmap grabImage() {
+        this.getContentResolver().notifyChange(imageUri, null);
+        ContentResolver contentResolver = this.getContentResolver();
+        Bitmap bitmap;
+        try {
+            bitmap = android.provider.MediaStore.Images.Media.getBitmap(contentResolver, imageUri);
+        } catch (IOException e) {
+            Log.e(LOG_TAG, "IO error: " + e.getMessage());
+            Toast.makeText(
+                    getCurrentActivity(),
+                    "Something is broken. Cannot get image.",
+                    Toast.LENGTH_LONG
+            ).show();
+            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+        }
+
+        return bitmap;
+    }
+
+    private static String compressImage(Bitmap bitmap) {
+        ByteArrayOutputStream stream = new ByteArrayOutputStream();
+        try {
+            GZIPOutputStream gzipOutputStream = new GZIPOutputStream(stream);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, gzipOutputStream);
+            gzipOutputStream.flush();
+            gzipOutputStream.close();
+            stream.close();
+
+            return Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP);
+        } catch (IOException e) {
+            Log.e(LOG_TAG, "Error while compressing image: " + e.getMessage());
+            return "";
+        }
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if( resultCode == RESULT_OK ) {
+        if (resultCode == RESULT_OK) {
+            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+
             if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
-                // TODO: send picture
+                bitmap = grabImage();
+
+            } else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
+                try {
+                    bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), data.getData());
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    Log.e(LOG_TAG, "IO error: " + e.getMessage());
+                    Toast.makeText(
+                            getCurrentActivity(),
+                            "Something is broken. Cannot get selected image.",
+                            Toast.LENGTH_LONG
+                    ).show();
+                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                }
             }
-            else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
-                // TODO: send image
-            }
+
+            bitmap = resizePhoto(bitmap);
+            String sendablePhoto = compressImage(bitmap);
+
+            // TODO: Send this photo.
         }
     }
 }
