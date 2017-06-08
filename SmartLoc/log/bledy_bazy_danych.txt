@@ -1480,3 +1480,64 @@ funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiers
 2017-Mar-Wed 02:44:48Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Leszek Rudnicki"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1,$2,$3,$4,$5,$6,$7,$8);<br><br> - 0
 2017-Mar-Wed 02:51:05Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "Leszek Rudnicki"<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.wiadomosc (samochod_id, telefon, od_kierowcy, nadawca, n_poz, o_poz, tresc, zdjecie) VALUES ($1,$2,$3,$4,$5,$6,$7,$8);<br><br> - 0
 2017-Mar-Wed 03:22:18ERROR: HTTP status 401; msg:BŁĄD: NIE UDAŁO SIĘ wysłać sms aktywacyjnego do kierowcy.
+2017-Jun-Thu 04:26:00Postgres:<br>BŁĄD:  relacja "smartloc.uzytkownik" nie istnieje
+LINE 1: ...CT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.u...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jun-Thu 04:26:03Postgres:<br>BŁĄD:  relacja "smartloc.uzytkownik" nie istnieje
+LINE 1: ...CT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.u...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jun-Thu 04:26:05Postgres:<br>BŁĄD:  relacja "smartloc.uzytkownik" nie istnieje
+LINE 1: ...CT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.u...
+                                                             ^<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+2017-Jun-Thu 04:58:33Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 05:02:35Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 05:08:14Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 05:37:01 - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:
+2017-Jun-Thu 05:37:21ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+2017-Jun-Thu 05:41:43 - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:
+2017-Jun-Thu 05:42:16ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+2017-Jun-Thu 05:46:38ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+2017-Jun-Thu 05:48:04ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+2017-Jun-Thu 06:58:15Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 06:58:30Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 06:58:45Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 06:59:00Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Thu 06:59:15Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Thu 08:01:35ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+2017-Jun-Thu 08:01:50ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+2017-Jun-Thu 08:02:24Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Thu 08:02:26Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0

@@ -5,7 +5,8 @@ $transakcja = true;
 
 //------------------------------------------------------------------------------
 function logError($info) {
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));;
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    ;
     $log_bledow = $ROOT . '/log/bledy_bazy_danych.txt';
     BazaPg::Rollback();
     $czas = date('Y-M-D h:i:s', time());
@@ -19,18 +20,46 @@ class BazaPg {
 
     public static $db;
     private static $prep_stat = [];
+    private static $host = "";
+    private static $baza = "";
+
+    //......................................................
+    private function setDataBaseAddr() {
+
+//        $ip = gethostbyname('www.example.com');
+        $long = ip2long('192.168.2.220');
+
+        if ($long == -1 || $long === FALSE) {
+            self::$host = ($_SERVER['SERVER_ADDR']);
+            self::$baza = 'rm_robocza_develop';
+        }
+        else {
+            $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
+    
+            if ($adrStart === 'C:/IDE/XAMPP/htdocs/SmartLoc/') {
+                self::$host = ('192.168.2.220');
+                self::$baza = 'rm_robocza_develop';
+            }
+            else {
+                self::$host = ($_SERVER['SERVER_ADDR']);
+                self::$baza = 'rm_robocza';
+            }
+        }
+    }
 
     //......................................................
     private static function polaczBaze() {
 
         if (!isset(self::$db)) {
 
-            $host = ($_SERVER['SERVER_ADDR']);
-            $baza = 'rm_robocza';
+            self::setDataBaseAddr();
+
+            $host = self::$host;
+            $baza = self::$baza;
             $uzytk = 'pg';
             $haslo = 'alpp';
 
-            self::$db = @pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
+            self::$db = pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
                 throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:"));
@@ -92,7 +121,7 @@ class BazaPg {
     }
 
     //......................................................
-    public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null,  $redukujWymiary = true) {
+    public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null, $redukujWymiary = true) {
         global $transakcja;
         $maxCzasProbowania = 2;
         $czasStart = microtime(true);
@@ -117,8 +146,7 @@ class BazaPg {
                 echo $e;
                 exit(1);
             }
-        }
-        while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
+        } while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
 
         if (substr($sql, 0, 6) === 'SELECT') {
             return $wynik;
@@ -214,12 +242,12 @@ class BazaPg {
 
 class PostgresException extends Exception {
 
-    function __construct($rs, $error, $msg) {
-        parent::__construct(self::dajBlad($rs, $error, $msg));
+    function __construct($rs, $error, $sql) {
+        parent::__construct(self::dajBlad($rs, $error, $sql));
     }
 
     //......................................................
-    private static function dajBlad($rs, $error, $msg) {
+    private static function dajBlad($rs, $error, $sql) {
 
         $polaBledu = array(
             "PGSQL_DIAG_SEVERITY", "PGSQL_DIAG_SQLSTATE",
@@ -234,7 +262,7 @@ class PostgresException extends Exception {
             $tx += $pole . ": " . pg_result_error_field($rs, constant($pole)) . "\n\n";
         }
 
-        return "Postgres:<br>" . $error . "<br><br>Zapytanie SQL:<br>" . $msg . "<br><br>" . " - " . $tx;
+        return "Postgres:<br>" . $error . "<br><br>Zapytanie SQL:<br>" . $sql . "<br><br>" . " - " . $tx;
     }
 
     //......................................................

@@ -23,7 +23,7 @@ function phonePasswRequest($phoneData, $messages) {
     
     // the time window for sending new password was not open or it already passed
     if ($msg === false) {
-        sendHttpResponse(403, 'brak_zgody_na_nowe_haslo',false);
+        sendHttpResponse(408, 'brak_zgody_na_nowe_haslo',false);
     }
     
     // everything ok - send the password

@@ -3,10 +3,11 @@ var password;
 var lastMsgId;
 
 function testZadanieHaslaTel() {
-    var nr = Math.floor(Math.random() * 1000);
+//    var nr = Math.floor(Math.random() * 1000);
+    var nr = 'testowe_fireb_id';
     var data = new Date();
     var tx = data.getTime().toString().substr(0, 10) + '*18.613699*54.371708*firebaseId:' + nr;
-    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=607572007&w=' + tx);
+    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=694436738&w=' + tx);
     ukryjAkcjeSamochodu();
 }
 

@@ -129,8 +129,8 @@ function prepareTransportOrder($ordNo) {
 
     // basic data
     $order = $ordData['nr_zlec_naszego'] . '*'
-            . $ordData['ladunek'] . '*'
             . $ordData['typ_nacz'] . '*'
+            . $ordData['ladunek'] . '*'
             . $ordData['nr_referencyjny'] . '*'
             . $ordData['uwagi_spec'];
 

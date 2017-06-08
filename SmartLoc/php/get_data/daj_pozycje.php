@@ -4,13 +4,14 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_simple_requests.php';
 
 //------------------------------------------------------------------------------
+$pozycje = "";
+
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $zlecenie = sanitizeText($_GET['zlecenie']);
     $pozycje = dajPozycje($zlecenie);
 }
 
 $data = '{"pozycje":' . $pozycje . "}";
-
 sendHttp($data);
 
 //------------------------------------------------------------------------------
