@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_ready_functions.php';
@@ -13,7 +14,6 @@ if (isset($_POST['nr_zlec_naszego']) && !empty($_POST['nr_zlec_naszego'])) {
 
     $orderMsg = prepareTransportOrder($ordNo);
 
-    session_start();
     $author = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
 
     $samochod_id = selTruckId($ordNo);

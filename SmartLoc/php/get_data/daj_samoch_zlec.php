@@ -1,11 +1,11 @@
 <?php
+session_start();
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_simple_requests.php';
 
 
 //------------------------------------------------------------------------------
-session_start();
 $grupa_id = $_SESSION['grupa_id'];
 
 

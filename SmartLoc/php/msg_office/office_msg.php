@@ -1,4 +1,5 @@
 <?php
+session_start();
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_ready_functions.php';
@@ -19,7 +20,6 @@ function receiveMsgFromOffice($trucks, $msg) {
 
     $sendTime = time();
 
-    session_start();
     $author = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
     $truckArr = explode(",", $trucks);
 

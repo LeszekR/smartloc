@@ -1,25 +1,28 @@
 package smartloc.driver.communication;
 
+import smartloc.driver.communication.packetToServerHandlers.*;
+
 public enum PacketTypeToServer {
-    UNKNOWN('?', false, false),
-    TEXT_MESSAGE('w', true, false),
-    TEXT_AND_IMAGE_MESSAGE('z', false, false),
-    REPORT_POSITION('p', false, false),
-    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false),
-    CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false),
-    TEXT_MESSAGE_PART('s', true, false),
-    MISSING_SMS_PARTS_REQUEST('b', true, false),
-    ACTIVATE('a', true, true);
+    UNKNOWN('?', false, false, new PacketToServerHandler_Unknown()),
+    TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
+    REPORT_POSITION('p', false, false, new PacketToServerHandler_ReportPosition()),
+    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false, new PacketToServerHandler_ConfirmedTextMessageReception()),
+    CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false, new PacketToServerHandler_ConfirmedTextMessageView()),
+    TEXT_MESSAGE_PART('s', true, false, new PacketToServerHandler_TextMessagePart()),
+    MISSING_SMS_PARTS_REQUEST('b', true, false, new PacketToServerHandler_MissingSmsPartsRequest()),
+    ACTIVATE('a', true, true, new PacketToServerHandler_Activate());
 
     //Data
     private char symbol;
     private boolean canBeSentViaSms;
     private boolean hasToBeSentIndividually;
+    private PacketToServerHandler handler;
 
-    PacketTypeToServer(char symbol, boolean canBeSentViaSms, boolean hasToBeSentIndividually) {
+    PacketTypeToServer(char symbol, boolean canBeSentViaSms, boolean hasToBeSentIndividually, PacketToServerHandler handler) {
         this.symbol = symbol;
         this.canBeSentViaSms = canBeSentViaSms;
         this.hasToBeSentIndividually = hasToBeSentIndividually;
+        this.handler = handler;
     }
 
     static PacketTypeToServer ofSymbol(char symbol) {
@@ -42,5 +45,9 @@ public enum PacketTypeToServer {
 
     boolean getHasToBeSentIndividually() {
         return hasToBeSentIndividually;
+    }
+
+    PacketToServerHandler getHandler() {
+        return handler;
     }
 }

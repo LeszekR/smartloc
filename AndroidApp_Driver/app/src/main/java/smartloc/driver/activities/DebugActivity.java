@@ -44,22 +44,27 @@ public class DebugActivity extends BaseActivity {
     }
 
     public void buttonSendCurrentPositionOnClick(View view) {
+        if( !Main.getInstance().getPersistentData().trackingEnabled() ) {
+            Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
         LocationSender.sendCurrentLocationNow();
     }
 
     public void buttonSendFakeRouteOnClick(View view) {
         Sender sender = Main.getInstance().getSender();
 
-        sender.sendPosition(0.0, 0.0, sender.currentTimestamp());
+        sender.sendPosition(0.0, 0.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.sendPosition(30.0, 0.0, sender.currentTimestamp());
+        sender.sendPosition(30.0, 0.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.sendPosition(30.0, 30.0, sender.currentTimestamp());
+        sender.sendPosition(30.0, 30.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.sendPosition(15.0, 30.0, sender.currentTimestamp());
+        sender.sendPosition(15.0, 30.0, Util.getCurrentTimestamp());
     }
 
     public void buttonRemoveAllTextMessagesOnClick(View view) {
@@ -157,6 +162,23 @@ public class DebugActivity extends BaseActivity {
         Location location = Main.getInstance().getLocationTracker().getLocation();
 
         showLocation(location);
+    }
+
+    public void buttonShowQueuedPacketsToSendOnClick(View view) {
+        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+
+        StringBuilder sb = new StringBuilder();
+        int index = 0;
+        for(Packet packet : packetsToSend) {
+            if( sb.length() > 0 )
+                sb.append("\n\n");
+
+            sb.append(String.valueOf(index + 1) + ") " + packet.toSendableString());
+
+            index++;
+        }
+
+        Toast.makeText(this, sb.toString(), Toast.LENGTH_SHORT).show();
     }
 
     private void showLocation(Location location) {
