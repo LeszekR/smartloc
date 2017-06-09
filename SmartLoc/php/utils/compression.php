@@ -30,7 +30,7 @@ function unpackPosition(&$msgArr, $hasMsgId = false) {
 
     $k = 0;
 
-    // first index is different when there is the message id in $msgArr
+    // first index is different when there is message id in $msgArr
     if ($hasMsgId) {
         $k = 1;
     }

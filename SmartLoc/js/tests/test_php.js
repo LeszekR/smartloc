@@ -7,10 +7,11 @@ function testZadanieHaslaTel() {
     var nr = 'testowe_fireb_id';
     var data = new Date();
     var tx = data.getTime().toString().substr(0, 10) + '*18.613699*54.371708*firebaseId:' + nr;
-    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=694436738&w=' + tx);
+    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=607572007&w=' + tx);
     ukryjAkcjeSamochodu();
 }
 
+//------------------------------------------------------------------------------
 function setPassword(msg) {
     tx = msg.split('*');
     password = tx[0].substr(1);
@@ -26,13 +27,13 @@ function testWiadomMobil() {
     var typ = tx.substr(0, 1);
 
     var msgId = '';
-    if (typ !== 'p') {
+    if (typ !== 'o' && typ !== 'c' && typ !== 'p') {
         lastMsgId++;
         msgId = lastMsgId + '*';
     }
     var data = new Date();
     var czas = data.getTime().toString().substr(0, 10);
-    tx = typ + msgId + czas + '*18.61*54.37*' + tx.substr(2) ;
+    tx = typ + msgId + czas + '*18.611*54.371*' + tx.substr(2) ;
 
     // zgromadzenie plików wybranych do wysłania z wiadomością
     var pliki = $('#wybor_plikow');

@@ -98,8 +98,11 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "o":
                 $newPosition = false;
                 unpackPosition($m);
-                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
-                for ($i = 4; $i < count($m); $i++) {
+                $posId = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
+                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+//                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
+//                for ($i = 4; $i < count($m); $i++) {
+                for ($i = 3; $i < count($m); $i++) {
                     updMsgPositionO($posId, (int) $m[$i]);
                     array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
@@ -110,8 +113,11 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "c":
                 $newPosition = true;
                 unpackPosition($m);
-                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
-                for ($i = 4; $i < count($m); $i++) {
+                $posId = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
+                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+//                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
+//                for ($i = 4; $i < count($m); $i++) {
+                for ($i = 3; $i < count($m); $i++) {
                     updMsgPositionC($posId, (int) $m[$i]);
                     array_push($deliveredMsgsIds, (int) $m[$i]);
                 }
