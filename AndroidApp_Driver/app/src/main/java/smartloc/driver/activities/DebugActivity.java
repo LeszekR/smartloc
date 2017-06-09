@@ -181,6 +181,18 @@ public class DebugActivity extends BaseActivity {
         Toast.makeText(this, sb.toString(), Toast.LENGTH_SHORT).show();
     }
 
+    public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+
+        Set<TextMessage> messages = persistentData.getTextMessages();
+        for (TextMessage message : messages) {
+            if (message.isFromServer() )
+                message.setViewConfirmationSentToServer(false);
+        }
+
+        persistentData.setTextMessages(messages);
+    }
+
     private void showLocation(Location location) {
         String text;
         if( location != null )
