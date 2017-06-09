@@ -1,5 +1,7 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
+import android.util.Log;
+
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -9,17 +11,14 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.Util;
 import smartloc.driver.activities.AllOrdersActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUtility;
 import smartloc.driver.order.Status;
-import smartloc.driver.order.entries.BorderCustoms;
-import smartloc.driver.order.entries.Entry;
-import smartloc.driver.order.entries.FinalCustoms;
-import smartloc.driver.order.entries.Loading;
-import smartloc.driver.order.entries.Unloading;
+import smartloc.driver.order.entries.*;
 import smartloc.driver.persistentData.PersistentData;
 
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
@@ -49,7 +48,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                 startDate = dateFormat.parse(vars.get(curIndex));
             } catch (ParseException e) {
                 startDate = null;
-                e.printStackTrace();
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
             }
             curIndex++;
 
@@ -58,7 +57,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                 endDate = dateFormat.parse(vars.get(curIndex));
             } catch (ParseException e) {
                 endDate = null;
-                e.printStackTrace();
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
             }
             curIndex++;
 
@@ -105,7 +104,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                 startDate = dateFormat.parse(vars.get(curIndex));
             } catch (ParseException e) {
                 startDate = null;
-                e.printStackTrace();
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
             }
             curIndex++;
 
@@ -114,7 +113,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                 endDate = dateFormat.parse(vars.get(curIndex));
             } catch (ParseException e) {
                 endDate = null;
-                e.printStackTrace();
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
             }
             curIndex++;
 
@@ -137,19 +136,6 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             float latitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
 
-            // TODO: Not all fields are sent
-
-            /*int ferryCount = Integer.valueOf(vars.get(curIndex));
-            curIndex++;
-            String port = vars.get(curIndex);
-            curIndex++;
-            String targetPort = vars.get(curIndex);
-            curIndex++;
-            String shipowner = vars.get(curIndex);
-            curIndex++;
-            long departureDate = Long.valueOf(curIndex);
-            curIndex++;*/
-
             entries.add(new Unloading(startDate,
                     true,
                     endDate,
@@ -162,16 +148,37 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     houseNumber,
                     apartmentNumber,
                     latitude,
-                    longitude,
-                    0,//ferryCount,
-                    "",//port,
-                    "",//targetPort,
-                    "",//shipowner,
-                    null//new Date(departureDate)
+                    longitude
             ));
         }
 
-        int borderCustomsCount = 0;//Integer.valueOf(vars.get(curIndex)); TODO: not sent
+        int ferriesCount = Integer.valueOf(vars.get(curIndex));
+        curIndex++;
+
+        for (int i = 0; i < ferriesCount; i++) {
+            String port = vars.get(curIndex);
+            curIndex++;
+            String targetPort = vars.get(curIndex);
+            curIndex++;
+            String shipowner = vars.get(curIndex);
+            curIndex++;
+
+            Date departureDate = null;
+            try {
+                departureDate = dateFormat.parse(vars.get(curIndex));
+            } catch (ParseException e) {
+                departureDate = null;
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
+            }
+            curIndex++;
+
+            entries.add(new Ferry(port,
+                    targetPort,
+                    shipowner,
+                    null));
+        }
+
+        int borderCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < borderCustomsCount; i++) {
@@ -213,7 +220,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     longitude));
         }
 
-        int finalCustomsCount = 0;// Integer.valueOf(vars.get(curIndex)); Not sent
+        int finalCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < finalCustomsCount; i++) {

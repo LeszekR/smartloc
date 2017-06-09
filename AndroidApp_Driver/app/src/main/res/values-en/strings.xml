@@ -50,4 +50,5 @@
     <string name="turn_on_gps">Please enable GPS. Would you like to open the settings menu?</string>
     <string name="turn_on_gps_yes">Settings</string>
     <string name="turn_on_gps_no">Cancel</string>
+    <string name="order_ferry">FERRY</string>
 </resources>
