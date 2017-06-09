@@ -2,6 +2,9 @@ package smartloc.driver.activities;
 
 import android.app.AlertDialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
@@ -37,7 +40,7 @@ public class MainActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
 
         addDebugButton();
-        updateTrackingButtonText();
+        updateTrackingButton();
 
         Log.v(LOG_TAG, "MainActivity created.");
     }
@@ -84,13 +87,17 @@ public class MainActivity extends BaseActivity {
         Util.exit();
     }
 
-    private void updateTrackingButtonText() {
+    private void updateTrackingButton() {
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
 
-        if (Main.getInstance().getPersistentData().trackingEnabled())
+        if (Main.getInstance().getPersistentData().trackingEnabled()) {
             trackingButton.setText(R.string.button_tracking_disable);
-        else
+            trackingButton.getBackground().setColorFilter(Color.argb(255, 220, 255, 220), PorterDuff.Mode.MULTIPLY);
+        }
+        else {
             trackingButton.setText(R.string.button_tracking_enable);
+            trackingButton.getBackground().setColorFilter(Color.argb(255, 255, 220, 220), PorterDuff.Mode.MULTIPLY);
+        }
     }
 
     private void toggleTracking() {
@@ -103,7 +110,7 @@ public class MainActivity extends BaseActivity {
             Util.askToTurnOnGpsIfShould(this);
         }
 
-        updateTrackingButtonText();
+        updateTrackingButton();
     }
 
     private void addDebugButton() {
