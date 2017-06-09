@@ -98,8 +98,10 @@ public class MainActivity extends BaseActivity {
 
         if (data.trackingEnabled())
             TrackingUtility.stopTracking();
-        else
+        else {
             TrackingUtility.startTracking();
+            Util.askToTurnOnGpsIfShould(this);
+        }
 
         updateTrackingButtonText();
     }

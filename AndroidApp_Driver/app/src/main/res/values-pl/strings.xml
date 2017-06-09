@@ -49,4 +49,8 @@
     <string name="today">Dzisiaj</string>
     <string name="yesterday">Wczoraj</string>
     <string name="select_picture">Wybierz zdjęcie</string>
+    <string name="turn_on_gps_title">GPS jest wyłączony</string>
+    <string name="turn_on_gps">Proszę włączyć GPS. Czy przejść do ustawień?</string>
+    <string name="turn_on_gps_yes">Ustawienia</string>
+    <string name="turn_on_gps_no">Anuluj</string>
 </resources>

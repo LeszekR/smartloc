@@ -46,4 +46,8 @@
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="select_picture">Select picture</string>
+    <string name="turn_on_gps_title">GPS is off</string>
+    <string name="turn_on_gps">Please enable GPS. Would you like to open the settings menu?</string>
+    <string name="turn_on_gps_yes">Settings</string>
+    <string name="turn_on_gps_no">Cancel</string>
 </resources>

@@ -1,15 +1,20 @@
 package smartloc.driver;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.View;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -21,10 +26,14 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+import smartloc.driver.activities.MainActivity;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class Util {
+    //Constants
+    private static final String LOG_TAG = "Util";
+
     public static String translate(int id) {
         return Main.getInstance().getString(id);
     }
@@ -127,5 +136,38 @@ public class Util {
 
     public static long getCurrentTimestamp() {
         return System.currentTimeMillis() / 1000;
+    }
+
+    public static void askToTurnOnGpsIfShould(Activity activity) {
+        final Activity finalActivity = activity;
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+
+        if( persistentData.trackingEnabled() ) {
+            try {
+                int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
+                if (off == 0) {
+                    AlertDialog.Builder dialog = new AlertDialog.Builder(activity);
+                    dialog.setTitle(translate(R.string.turn_on_gps_title));
+                    dialog.setMessage(translate(R.string.turn_on_gps));
+
+                    dialog.setPositiveButton(translate(R.string.turn_on_gps_yes), new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int which) {
+                            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                            finalActivity.startActivity(intent);
+                        }
+                    });
+
+                    dialog.setNegativeButton(translate(R.string.turn_on_gps_no), new DialogInterface.OnClickListener() {
+                        public void onClick(DialogInterface dialog, int which) {
+                            dialog.cancel();
+                        }
+                    });
+
+                    dialog.show();
+                }
+            } catch (Settings.SettingNotFoundException e) {
+                Log.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+            }
+        }
     }
 }

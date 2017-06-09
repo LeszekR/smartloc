@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Handler;
+import android.provider.Settings;
 import android.util.Log;
 
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -108,11 +109,13 @@ public class Main extends Application {
         checkLateInit(activity);
 
         // make sure that the tracking status is correct
-        PersistentData data = Main.getInstance().getPersistentData();
-        if (data.trackingEnabled())
+        if (persistentData.trackingEnabled())
             TrackingUtility.startTracking();
         else
             TrackingUtility.stopTracking();
+
+        // ask user to turn on gps
+        Util.askToTurnOnGpsIfShould(activity);
     }
 
     public void onActivityResumed(Activity activity) {
@@ -126,7 +129,6 @@ public class Main extends Application {
         }
 
         // show network error dialog
-        final PersistentData persistentData = Main.getInstance().getPersistentData();
         int statusCode = persistentData.getLastNetworkSendStatusCode();
         if (statusCode != 200) {
             String response = persistentData.getLastNetworkSendResponse();
@@ -155,7 +157,6 @@ public class Main extends Application {
         startService(intent);
 
         // show first-run dialog
-        PersistentData persistentData = Main.getInstance().getPersistentData();
         if (persistentData.isFirstRun()) {
             //TODO: create dialog
             persistentData.setFirstRun(false);
