@@ -7,10 +7,16 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.NumberPicker;
 
+import smartloc.driver.Main;
 import smartloc.driver.R;
+import smartloc.driver.tracking.TrackingAutoActivator;
 
 public class TurnOnTrackingTimeDialog {
     public static Dialog newInstance(Activity activity) {
+        // first, disable tracking auto activator if it's active, so it doesn't enable tracking while the user is choosing time
+        final TrackingAutoActivator trackingAutoActivator = Main.getInstance().getTrackingAutoActivator();
+        trackingAutoActivator.disable();
+
         final Dialog dialog = new Dialog(activity);
 
         dialog.setContentView(R.layout.dialog_turn_on_tracking_time);
@@ -26,7 +32,6 @@ public class TurnOnTrackingTimeDialog {
         hoursPicker.setMaxValue(99);
         minutesPicker.setMinValue(0);
         minutesPicker.setMaxValue(59);
-        hoursPicker.setValue(1);
 
         cancel.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
@@ -39,7 +44,8 @@ public class TurnOnTrackingTimeDialog {
                 int hours = hoursPicker.getValue();
                 int minutes = minutesPicker.getValue();
 
-                //TODO
+                if( hours != 0 || minutes != 0 )
+                    trackingAutoActivator.activateAfter(hours, minutes);
 
                 dialog.cancel();
             }

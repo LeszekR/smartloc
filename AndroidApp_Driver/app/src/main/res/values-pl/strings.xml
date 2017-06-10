@@ -59,4 +59,5 @@
     <string name="OK">OK</string>
     <string name="minutes">Minuty</string>
     <string name="hours">Godziny</string>
+    <string name="tracking_auto_activated">Lokalizowanie włączone.</string>
 </resources>

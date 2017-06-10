@@ -22,6 +22,7 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
 import smartloc.driver.tracking.MonitorService;
+import smartloc.driver.tracking.TrackingAutoActivator;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class Main extends Application {
@@ -40,6 +41,7 @@ public class Main extends Application {
     private LocationTracker locationTracker;
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
+    private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
 
     //Getters
     public static Main getInstance() {
@@ -64,6 +66,10 @@ public class Main extends Application {
 
     public GlobalJavascriptInterface getJavascriptInterface() {
         return javascriptInterface;
+    }
+
+    public TrackingAutoActivator getTrackingAutoActivator() {
+        return trackingAutoActivator;
     }
 
     @Override
@@ -169,6 +175,7 @@ public class Main extends Application {
     private void update() {
         authenticationChecker.update();
         sender.update();
+        trackingAutoActivator.update();
     }
 
     private void ensureGooglePlayServicesAvailable(Activity activity) {

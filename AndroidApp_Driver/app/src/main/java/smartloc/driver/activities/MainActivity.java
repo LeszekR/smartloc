@@ -90,7 +90,7 @@ public class MainActivity extends BaseActivity {
         Util.exit();
     }
 
-    private void updateTrackingButton() {
+    public void updateTrackingButton() {
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
 
         if (Main.getInstance().getPersistentData().trackingEnabled()) {
@@ -115,10 +115,9 @@ public class MainActivity extends BaseActivity {
         }
         else {
             TrackingUtility.startTracking();
+            Main.getInstance().getTrackingAutoActivator().disable();
             Util.askToTurnOnGpsIfShould(this);
         }
-
-        updateTrackingButton();
     }
 
     private void addDebugButton() {

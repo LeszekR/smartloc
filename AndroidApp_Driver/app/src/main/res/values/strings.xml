@@ -62,5 +62,6 @@
     <string name="OK">OK</string>
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
+    <string name="tracking_auto_activated">Tracking activated.</string>
 
 </resources>

@@ -151,7 +151,7 @@ public class TextMessagesActivity extends WebViewActivity {
         } catch (IOException e) {
             Log.e(LOG_TAG, "Error while saving file: " + e.getMessage());
             Toast.makeText(
-                    getCurrentActivity(),
+                    this,
                     "Something is broken. Cannot take image shot.",
                     Toast.LENGTH_LONG
             ).show();
@@ -268,7 +268,7 @@ public class TextMessagesActivity extends WebViewActivity {
         } catch (IOException e) {
             Log.e(LOG_TAG, "IO error: " + e.getMessage());
             Toast.makeText(
-                    getCurrentActivity(),
+                    this,
                     "Something is broken. Cannot get image.",
                     Toast.LENGTH_LONG
             ).show();
@@ -311,7 +311,7 @@ public class TextMessagesActivity extends WebViewActivity {
                     e.printStackTrace();
                     Log.e(LOG_TAG, "IO error: " + e.getMessage());
                     Toast.makeText(
-                            getCurrentActivity(),
+                            this,
                             "Something is broken. Cannot get selected image.",
                             Toast.LENGTH_LONG
                     ).show();

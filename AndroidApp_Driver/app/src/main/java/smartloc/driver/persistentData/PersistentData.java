@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 
 import com.google.gson.reflect.TypeToken;
 
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -29,6 +30,7 @@ public class PersistentData {
     private static final String LAST_NETWORK_SEND_RESPONSE = "response";
     private static final String PHONE_NUMBER = "phoneNumber";
     private static final String EVER_HAD_PASSWORD = "everHadPassword";
+    private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
     //Data
     private SharedPreferences sharedPreferences;
     private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
@@ -149,5 +151,15 @@ public class PersistentData {
 
     public void setEverHadPassword(boolean value) {
         sharedPreferences.edit().putBoolean(EVER_HAD_PASSWORD, value).apply();
+    }
+
+    public void setTrackingAutoActivatorDate(Date date) {
+        long value = date != null ? date.getTime() : Long.MIN_VALUE;
+        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
+    }
+
+    public Date getTrackingAutoActivatorDate() {
+        long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE, Long.MIN_VALUE);
+        return value != Long.MIN_VALUE ? new Date(value) : null;
     }
 }
