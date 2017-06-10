@@ -1,6 +1,7 @@
 package smartloc.driver.activities;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -23,7 +24,9 @@ import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
+import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
 import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity extends BaseActivity {
@@ -103,8 +106,13 @@ public class MainActivity extends BaseActivity {
     private void toggleTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
 
-        if (data.trackingEnabled())
+        if (data.trackingEnabled()) {
+            LocationSender.sendCurrentLocationNow(); // send current position while we still can
             TrackingUtility.stopTracking();
+
+            Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
+            dialog.show();
+        }
         else {
             TrackingUtility.startTracking();
             Util.askToTurnOnGpsIfShould(this);

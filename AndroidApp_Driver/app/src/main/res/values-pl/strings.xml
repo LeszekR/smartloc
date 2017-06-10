@@ -54,4 +54,9 @@
     <string name="turn_on_gps_yes">Ustawienia</string>
     <string name="turn_on_gps_no">Anuluj</string>
     <string name="order_ferry">PROM</string>
+    <string name="turn_off_tracking_how_long">Na jak długo wyłączyć lokalizowanie?</string>
+    <string name="cancel">Anuluj</string>
+    <string name="OK">OK</string>
+    <string name="minutes">Minuty</string>
+    <string name="hours">Godziny</string>
 </resources>
