@@ -17,7 +17,7 @@ public class PacketToServerHandler_TextMessageWithImage extends PacketToServerHa
      public static Packet build(String text, Bitmap photo, int textMessageID) {
         Location location = LocationSender.getLocationToSend();
 
-        Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE,
+        Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE_WITH_IMAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
                 String.valueOf(Util.getCurrentTimestamp()),
