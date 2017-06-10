@@ -1,7 +1,9 @@
 package smartloc.driver.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 
 import java.util.Set;
 
@@ -54,5 +56,9 @@ public class AllOrdersActivity extends WebViewActivity {
         super.onCreate(savedInstanceState);
 
         Log.v(LOG_TAG, "AllOrdersActivity created.");
+    }
+
+    public void buttonMessagesOnClick(View view) {
+        startActivity(new Intent(this, TextMessagesActivity.class));
     }
 }
