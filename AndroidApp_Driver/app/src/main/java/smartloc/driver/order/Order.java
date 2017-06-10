@@ -16,6 +16,7 @@ public class Order {
     private String cargo;
     private String loadingRefNo;
     private String extraInfo;
+    private boolean read;
 
     public Order() {
     }
@@ -70,9 +71,17 @@ public class Order {
         return entries;
     }
 
+    public boolean wasRead() {
+        return read;
+    }
+
+    public void setRead(boolean read) {
+        this.read = read;
+    }
+
     public void addToInterface(StringBuilder sb, boolean compact) {
         //Order ID and status
-        sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
+        sb.append("<div style='background-color: " + status.colorHtml() + "; border-bottom: 1px solid gray; padding: 10px;'>");
         {
             sb.append(Util.translate(R.string.order) + ' ' + orderID);
 

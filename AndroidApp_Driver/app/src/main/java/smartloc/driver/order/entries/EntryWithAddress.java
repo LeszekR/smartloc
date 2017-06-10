@@ -106,26 +106,30 @@ public abstract class EntryWithAddress extends Entry {
     public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         super.addToInterface(sb, compact, order);
 
-        //Company
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(company);
-        }
-        sb.append("</div>");
-
-        if (!compact) {
-            //Place address
+        if( !compact ) {
+            //Company
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                //Code
-                sb.append(code1);
+                sb.append(company);
+            }
+            sb.append("</div>");
+        }
+
+        //Place address
+        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+        {
+            //Code
+            sb.append(code1);
+            if( code2 != null && code2.length() > 0 ) {
                 sb.append('-');
                 sb.append(code2);
+            }
 
-                //City
-                sb.append("<br/>");
-                sb.append(city);
+            //City
+            sb.append("<br/>");
+            sb.append(city);
 
+            if( !compact ) {
                 //Street
                 sb.append("<br/>");
                 sb.append(street);
@@ -140,15 +144,27 @@ public abstract class EntryWithAddress extends Entry {
                 sb.append("<br/>");
                 OrderUIUtility.addLatLongBox(sb, latitude, longitude);
             }
-            sb.append("</div>");
         }
+        sb.append("</div>");
     }
 
     @Override
     protected String getFirstSectionExtraInfo() {
-        return "<br/>"
-                + OrderUIUtility.formatDate(startDate, startHasExactTime)
-                + " - "
-                + OrderUIUtility.formatDate(endDate, endHasExactTime);
+        if( startDate == null && endDate == null )
+            return "";
+
+        String str = "<br/>";
+
+        if( startDate != null )
+            str += OrderUIUtility.formatDate(startDate, startHasExactTime);
+
+        if( endDate != null ) {
+            if( startDate != null )
+                str += " - ";
+
+            str += OrderUIUtility.formatDate(endDate, endHasExactTime);
+        }
+
+        return str;
     }
 }

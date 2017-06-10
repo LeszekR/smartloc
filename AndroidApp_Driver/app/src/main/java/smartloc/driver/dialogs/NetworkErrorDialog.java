@@ -29,16 +29,12 @@ public class NetworkErrorDialog {
                     .setTitle(Util.translate(R.string.default_network_error_title));
         }
 
-
         builder.setNeutralButton(R.string.dialog_ok, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
 
             }
         });
 
-
-        AlertDialog dialog = builder.create();
-
-        return dialog;
+        return builder.create();
     }
 }

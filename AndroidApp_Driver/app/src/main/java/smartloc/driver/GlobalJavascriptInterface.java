@@ -2,6 +2,15 @@ package smartloc.driver;
 
 import android.webkit.JavascriptInterface;
 
+import java.util.Set;
+
+import smartloc.driver.activities.BaseActivity;
+import smartloc.driver.activities.CurrentOrderActivity;
+import smartloc.driver.activities.WebViewActivity;
+import smartloc.driver.order.Order;
+import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.textMessages.TextMessageUtility;
+
 public class GlobalJavascriptInterface {
     //Constants
     public static final String NAME_IN_JAVASCRIPT = "Android";
@@ -9,5 +18,24 @@ public class GlobalJavascriptInterface {
     @JavascriptInterface
     public void copyLocation(float latitude, float longitude) {
         Util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
+    }
+
+    @JavascriptInterface
+    public void setOrderAsRead(String orderID) {
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Set<Order> orders = persistentData.getOrders();
+
+        for(Order order : orders) {
+            if( order.getOrderID().equals(orderID) ) {
+                order.setRead(true);
+                persistentData.setOrders(orders);
+
+                TextMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
+
+                WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
+
+                return;
+            }
+        }
     }
 }

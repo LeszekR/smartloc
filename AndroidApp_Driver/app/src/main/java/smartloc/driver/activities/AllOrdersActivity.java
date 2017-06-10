@@ -1,7 +1,9 @@
 package smartloc.driver.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.View;
 
 import java.util.Set;
 
@@ -9,6 +11,7 @@ import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.order.Order;
+import smartloc.driver.textMessages.TextMessageUIUtility;
 
 public class AllOrdersActivity extends WebViewActivity {
     //Constants
@@ -54,5 +57,9 @@ public class AllOrdersActivity extends WebViewActivity {
         super.onCreate(savedInstanceState);
 
         Log.v(LOG_TAG, "AllOrdersActivity created.");
+    }
+
+    public void buttonMessagesOnClick(View view) {
+        TextMessageUIUtility.tryStartTextMessagesActivity(this);
     }
 }

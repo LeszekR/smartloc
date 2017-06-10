@@ -1,7 +1,11 @@
 package smartloc.driver.activities;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
@@ -12,15 +16,20 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.Toast;
 
+import java.util.Locale;
+
 import smartloc.driver.DebugSettings;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
 import smartloc.driver.Permissions;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.dialogs.ConfirmExitDialog;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
+import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
 import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class MainActivity extends BaseActivity {
@@ -36,8 +45,7 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        addDebugButton();
-        updateTrackingButtonText();
+        initLayout();
 
         Log.v(LOG_TAG, "MainActivity created.");
     }
@@ -75,33 +83,53 @@ public class MainActivity extends BaseActivity {
     }
 
     private void setLocale(String lang) {
+        if( Util.getLocale().equals(lang) )
+            return;
+
         Util.setLocale(lang);
         Util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
+        initLayout();
     }
 
     public void buttonExitOnClick(View view) {
-        Log.i(LOG_TAG, "Pressed exit button. Stopping everything.");
-        Util.exit();
+        AlertDialog confirm = ConfirmExitDialog.newInstance(this);
+        confirm.show();
     }
 
-    private void updateTrackingButtonText() {
+    public void updateTrackingButton() {
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
 
-        if (Main.getInstance().getPersistentData().trackingEnabled())
+        if (Main.getInstance().getPersistentData().trackingEnabled()) {
             trackingButton.setText(R.string.button_tracking_disable);
-        else
+            trackingButton.getBackground().setColorFilter(Color.argb(255, 220, 255, 220), PorterDuff.Mode.MULTIPLY);
+        }
+        else {
             trackingButton.setText(R.string.button_tracking_enable);
+            trackingButton.getBackground().setColorFilter(Color.argb(255, 255, 220, 220), PorterDuff.Mode.MULTIPLY);
+        }
     }
 
     private void toggleTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
 
-        if (data.trackingEnabled())
+        if (data.trackingEnabled()) {
+            LocationSender.sendCurrentLocationNow(); // send current position while we still can, TODO: this should be a special message
             TrackingUtility.stopTracking();
-        else
-            TrackingUtility.startTracking();
 
-        updateTrackingButtonText();
+            Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
+            dialog.show();
+        }
+        else {
+            TrackingUtility.startTracking();
+            Main.getInstance().getTrackingAutoActivator().disable();
+            Util.askToTurnOnGpsIfShould(this);
+        }
+    }
+
+    private void initLayout()
+    {
+        addDebugButton();
+        updateTrackingButton();
     }
 
     private void addDebugButton() {

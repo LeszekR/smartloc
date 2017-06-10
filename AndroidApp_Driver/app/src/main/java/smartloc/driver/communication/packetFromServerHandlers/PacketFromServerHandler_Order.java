@@ -1,5 +1,7 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
+import android.util.Log;
+
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -9,17 +11,15 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.MutableBoolean;
+import smartloc.driver.Util;
 import smartloc.driver.activities.AllOrdersActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUtility;
 import smartloc.driver.order.Status;
-import smartloc.driver.order.entries.BorderCustoms;
-import smartloc.driver.order.entries.Entry;
-import smartloc.driver.order.entries.FinalCustoms;
-import smartloc.driver.order.entries.Loading;
-import smartloc.driver.order.entries.Unloading;
+import smartloc.driver.order.entries.*;
 import smartloc.driver.persistentData.PersistentData;
 
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
@@ -41,27 +41,14 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         int loadingsCount = Integer.valueOf(vars.get(6));
         int curIndex = 7;
 
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd HH:MM:SS");
-
         for (int i = 0; i < loadingsCount; i++) {
-            Date startDate = null;
-            try {
-                startDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                startDate = null;
-                e.printStackTrace();
-            }
-            curIndex++;
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
 
-            Date endDate = null;
-            try {
-                endDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                endDate = null;
-                e.printStackTrace();
-            }
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
+            curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
             String city = vars.get(curIndex);
@@ -82,9 +69,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
 
             entries.add(new Loading(startDate,
-                    true,
+                    startDateHasExactTime.value,
                     endDate,
-                    true,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -100,24 +87,13 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         curIndex++;
 
         for (int i = 0; i < unloadingsCount; i++) {
-            Date startDate = null;
-            try {
-                startDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                startDate = null;
-                e.printStackTrace();
-            }
-            curIndex++;
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
 
-            Date endDate = null;
-            try {
-                endDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                endDate = null;
-                e.printStackTrace();
-            }
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
+            curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
             String city = vars.get(curIndex);
@@ -137,23 +113,10 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             float latitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
 
-            // TODO: Not all fields are sent
-
-            /*int ferryCount = Integer.valueOf(vars.get(curIndex));
-            curIndex++;
-            String port = vars.get(curIndex);
-            curIndex++;
-            String targetPort = vars.get(curIndex);
-            curIndex++;
-            String shipowner = vars.get(curIndex);
-            curIndex++;
-            long departureDate = Long.valueOf(curIndex);
-            curIndex++;*/
-
             entries.add(new Unloading(startDate,
-                    true,
+                    startDateHasExactTime.value,
                     endDate,
-                    true,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -162,22 +125,39 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     houseNumber,
                     apartmentNumber,
                     latitude,
-                    longitude,
-                    0,//ferryCount,
-                    "",//port,
-                    "",//targetPort,
-                    "",//shipowner,
-                    null//new Date(departureDate)
+                    longitude
             ));
         }
 
-        int borderCustomsCount = 0;//Integer.valueOf(vars.get(curIndex)); TODO: not sent
+        int ferriesCount = Integer.valueOf(vars.get(curIndex));
+        curIndex++;
+
+        for (int i = 0; i < ferriesCount; i++) {
+            String port = vars.get(curIndex);
+            curIndex++;
+            String targetPort = vars.get(curIndex);
+            curIndex++;
+            String shipowner = vars.get(curIndex);
+            curIndex++;
+            Date departureDate = tryParseDate(vars.get(curIndex), null);
+            curIndex++;
+
+            entries.add(new Ferry(port,
+                    targetPort,
+                    shipowner,
+                    departureDate));
+        }
+
+        int borderCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < borderCustomsCount; i++) {
-            long startDate = Long.valueOf(vars.get(curIndex));
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -198,10 +178,10 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             float latitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
 
-            entries.add(new BorderCustoms(new Date(startDate),
-                    true,
-                    new Date(endDate),
-                    true,
+            entries.add(new BorderCustoms(startDate,
+                    startDateHasExactTime.value,
+                    endDate,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -213,13 +193,16 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     longitude));
         }
 
-        int finalCustomsCount = 0;// Integer.valueOf(vars.get(curIndex)); Not sent
+        int finalCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < finalCustomsCount; i++) {
-            long startDate = Long.valueOf(vars.get(curIndex));
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -240,10 +223,10 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             float latitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
 
-            entries.add(new FinalCustoms(new Date(startDate),
-                    true,
-                    new Date(endDate),
-                    true,
+            entries.add(new FinalCustoms(startDate,
+                    startDateHasExactTime.value,
+                    endDate,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -274,6 +257,31 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
             WebViewActivity.rebuildWebViewInCurrentActivity(AllOrdersActivity.class);
             WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
+        }
+    }
+
+    private Date tryParseDate(String str, MutableBoolean hasExactTime) {
+        if( str == null || str.length() == 0 )
+            return null;
+
+        DateFormat dateFormatFull = new SimpleDateFormat("yyyy-mm-dd HH:MM:SS");
+
+        try {
+            if( hasExactTime != null )
+                hasExactTime.value = true;
+
+            return dateFormatFull.parse(str);
+        } catch (ParseException e) {
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd");
+            try {
+                if( hasExactTime != null )
+                    hasExactTime.value = false;
+
+                return dateFormat.parse(str);
+            } catch (ParseException e2) {
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e2));
+                return null;
+            }
         }
     }
 }

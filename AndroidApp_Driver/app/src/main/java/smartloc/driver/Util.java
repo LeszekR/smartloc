@@ -1,15 +1,20 @@
 package smartloc.driver;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.DialogInterface;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.provider.Settings;
 import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.View;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -21,10 +26,15 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+import smartloc.driver.activities.MainActivity;
+import smartloc.driver.dialogs.TurnOnGpsDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
 public class Util {
+    //Constants
+    private static final String LOG_TAG = "Util";
+
     public static String translate(int id) {
         return Main.getInstance().getString(id);
     }
@@ -46,8 +56,13 @@ public class Util {
         res.updateConfiguration(conf, dm);
     }
 
+    public static String getLocale() {
+        Main main = Main.getInstance();
+        return main.getResources().getConfiguration().locale.getLanguage();
+    }
+
     public static void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
-        View vg = activity.findViewById (mainViewId);
+        View vg = activity.findViewById(mainViewId);
         vg.invalidate();
 
         activity.setContentView(activityLayoutId);
@@ -127,5 +142,21 @@ public class Util {
 
     public static long getCurrentTimestamp() {
         return System.currentTimeMillis() / 1000;
+    }
+
+    public static void askToTurnOnGpsIfShould(Activity activity) {
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+
+        if( persistentData.trackingEnabled() ) {
+            try {
+                int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
+                if (off == 0) {
+                    AlertDialog dialog = TurnOnGpsDialog.newInstance(activity);
+                    dialog.show();
+                }
+            } catch (Settings.SettingNotFoundException e) {
+                Log.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+            }
+        }
     }
 }

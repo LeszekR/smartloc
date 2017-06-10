@@ -18,7 +18,8 @@ public class Permissions {
             "android.permission.READ_PHONE_STATE",
             "android.permission.READ_SMS",
             "android.permission.SEND_SMS",
-            "android.permission.CAMERA"
+            "android.permission.CAMERA",
+            "android.permission.WRITE_EXTERNAL_STORAGE"
     };
 
     private static final int REQUEST_CODE = 0;

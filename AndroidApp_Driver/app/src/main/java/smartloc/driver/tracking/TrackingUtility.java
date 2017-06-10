@@ -13,6 +13,8 @@ import android.util.Log;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.activities.BaseActivity;
+import smartloc.driver.activities.MainActivity;
 
 public class TrackingUtility {
     //Constants
@@ -44,6 +46,9 @@ public class TrackingUtility {
         mNotifyMgr.notify(NOTIFICATION_ID, notification);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
+
+        if(BaseActivity.getCurrentActivity() instanceof MainActivity)
+            ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
     }
 
     public static void stopTracking() {
@@ -62,5 +67,8 @@ public class TrackingUtility {
         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(false);
+
+        if(BaseActivity.getCurrentActivity() instanceof MainActivity)
+            ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
     }
 }

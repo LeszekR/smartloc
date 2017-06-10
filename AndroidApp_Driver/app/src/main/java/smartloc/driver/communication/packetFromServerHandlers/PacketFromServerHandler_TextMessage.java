@@ -17,6 +17,9 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
     }
 
     private void received(int textMessageID, long timestamp, String sender, String text) {
+        // send confirmation (even if we already have this text message, in case the server still thinks we didn't get it for some reason)
+        Main.getInstance().getSender().sendConfirmedTextMessageReception(textMessageID);
+
         if (TextMessageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
@@ -31,9 +34,6 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
 
         messages.add(newMessage);
         data.setTextMessages(messages);
-
-        // send confirmation
-        Main.getInstance().getSender().sendConfirmedTextMessageReception(textMessageID);
 
         WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
     }

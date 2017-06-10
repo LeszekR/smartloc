@@ -24,12 +24,12 @@
     <string name="trailor_type">trailor type</string>
     <string name="cargo">cargo</string>
     <string name="loading_ref_no">loading ref no</string>
-    <string name="extra_info">extra info</string>
+    <string name="extra_info">important info</string>
     <string name="entry_number">no.</string>
     <string name="order_loading">LOADING</string>
     <string name="order_unloading">UNLOADING</string>
     <string name="order_final_customs">FINAL CUSTOMS CLEARANCE</string>
-    <string name="order_border_customs">CUSTOMS CLEARANCE ON BORDER</string>
+    <string name="order_border_customs">BORDER CUSTOMS CLEARANCE</string>
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
     <string name="button_quick_messages">Quick messages</string>
@@ -45,12 +45,31 @@
     <string name="button_unloading_not_completed">Unloading not completed</string>
     <string name="button_contact_me_now">Please contact me now</string>
     <string name="phone_number_dialog_title">Phone number required</string>
-    <string name="phone_number_dialog_message">Please enter Your phone number</string>
+    <string name="phone_number_dialog_message">Please enter your phone number</string>
     <string name="authentication_error_message">Server rejected request.</string>
     <string name="default_network_error_message">Server returned an error. Please contact the office.</string>
     <string name="contact_office">Please contact the office.</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="select_picture">Select picture</string>
+    <string name="turn_on_gps_title">GPS is off</string>
+    <string name="turn_on_gps">Please enable GPS. Would you like to open the settings menu?</string>
+    <string name="turn_on_gps_yes">Settings</string>
+    <string name="turn_on_gps_no">Cancel</string>
+    <string name="order_ferry">FERRY</string>
+    <string name="turn_off_tracking_how_long">How long should it be disabled?</string>
+    <string name="cancel">Cancel</string>
+    <string name="OK">OK</string>
+    <string name="hours">Hours</string>
+    <string name="minutes">Minutes</string>
+    <string name="tracking_auto_activated">Tracking activated.</string>
+    <string name="dialog_really_quit_title">Do you really want to quit?</string>
+    <string name="dialog_really_quit">Important: you are obliged to keep SmartLoc and gps on until the order has been completed!</string>
+    <string name="ferry_from">From</string>
+    <string name="ferry_to">To</string>
+    <string name="shipowner">Shipowner</string>
+    <string name="i_have_read_order">I have read the whole order</string>
+    <string name="cant_open_messages_because_order_not_read">You must read your current order first.</string>
+    <string name="i_have_read_order_text_message">I have read the whole order</string>
 
 </resources>

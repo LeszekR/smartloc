@@ -8,14 +8,13 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.support.v4.content.FileProvider;
 import android.text.Html;
-import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -24,7 +23,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
-import java.util.zip.GZIPOutputStream;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
@@ -74,7 +72,16 @@ public class TextMessagesActivity extends WebViewActivity {
                 // don't show sender if it's us
                 String sender = message.isFromServer() ? message.getSender() : null;
 
-                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent);
+                // show tick if the server has received our message
+                int tickCount = 0;
+                if( !message.isFromServer() ) {
+                    if( message.getReceivedTimestampSeconds() >= 0 )
+                        tickCount++;
+                    if( message.getViewedTimestampSeconds() >= 0 )
+                        tickCount++;
+                }
+
+                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent, tickCount);
 
                 previousMessageDate = sent;
             }
@@ -151,14 +158,14 @@ public class TextMessagesActivity extends WebViewActivity {
         } catch (IOException e) {
             Log.e(LOG_TAG, "Error while saving file: " + e.getMessage());
             Toast.makeText(
-                    getCurrentActivity(),
+                    this,
                     "Something is broken. Cannot take image shot.",
                     Toast.LENGTH_LONG
             ).show();
             return;
         }
 
-        imageUri = Uri.fromFile(photo);
+        imageUri = FileProvider.getUriForFile(this, this.getApplicationContext().getPackageName() + ".provider", photo);
         Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri);
         startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
@@ -171,14 +178,6 @@ public class TextMessagesActivity extends WebViewActivity {
 
         startActivityForResult(Intent.createChooser(intent, Util.translate(R.string.select_picture)),
                 PICK_IMAGE_REQUEST_CODE);
-    }
-
-    private void appendSender(StringBuilder sb, String sender) {
-        sb.append("<div style='color: gray; text-align: center; margin-bottom: 13px;'>");
-        {
-            sb.append(Html.fromHtml(sender).toString());
-        }
-        sb.append("</div>");
     }
 
     private void appendDate(StringBuilder sb, Date date) {
@@ -197,7 +196,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date) {
+    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -228,11 +227,16 @@ public class TextMessagesActivity extends WebViewActivity {
             // space
             sb.append("<div style='height: 5px;'></div>");
 
-            // sender
-            if (sender != null) {
+            // sender or tick
+            if (sender != null || tickCount > 0) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
-                    sb.append(sender);
+                    for( int i = 0; i < tickCount; i++ ) {
+                        sb.append('✓');
+                    }
+
+                    if( sender != null )
+                        sb.append(sender);
                 }
                 sb.append("</div>");
             }
@@ -249,16 +253,6 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("<div style='clear: both;'></div>");
     }
 
-    private static Bitmap resizePhoto(Bitmap photo) {
-        float width = photo.getWidth();
-        float height = photo.getHeight();
-        float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
-        Matrix matrix = new Matrix();
-        matrix.postScale(width * scale / 2, height * scale / 2);
-
-        return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
-    }
-
     private Bitmap grabImage() {
         this.getContentResolver().notifyChange(imageUri, null);
         ContentResolver contentResolver = this.getContentResolver();
@@ -268,7 +262,7 @@ public class TextMessagesActivity extends WebViewActivity {
         } catch (IOException e) {
             Log.e(LOG_TAG, "IO error: " + e.getMessage());
             Toast.makeText(
-                    getCurrentActivity(),
+                    this,
                     "Something is broken. Cannot get image.",
                     Toast.LENGTH_LONG
             ).show();
@@ -278,20 +272,14 @@ public class TextMessagesActivity extends WebViewActivity {
         return bitmap;
     }
 
-    private static String compressImage(Bitmap bitmap) {
-        ByteArrayOutputStream stream = new ByteArrayOutputStream();
-        try {
-            GZIPOutputStream gzipOutputStream = new GZIPOutputStream(stream);
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, gzipOutputStream);
-            gzipOutputStream.flush();
-            gzipOutputStream.close();
-            stream.close();
+    private static Bitmap resizePhoto(Bitmap photo) {
+        float width = photo.getWidth();
+        float height = photo.getHeight();
+        float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
+        Matrix matrix = new Matrix();
+        matrix.postScale(width * scale / 2, height * scale / 2);
 
-            return Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP);
-        } catch (IOException e) {
-            Log.e(LOG_TAG, "Error while compressing image: " + e.getMessage());
-            return "";
-        }
+        return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
     }
 
     @Override
@@ -311,7 +299,7 @@ public class TextMessagesActivity extends WebViewActivity {
                     e.printStackTrace();
                     Log.e(LOG_TAG, "IO error: " + e.getMessage());
                     Toast.makeText(
-                            getCurrentActivity(),
+                            this,
                             "Something is broken. Cannot get selected image.",
                             Toast.LENGTH_LONG
                     ).show();
@@ -320,9 +308,7 @@ public class TextMessagesActivity extends WebViewActivity {
             }
 
             bitmap = resizePhoto(bitmap);
-            String sendablePhoto = compressImage(bitmap);
-
-            // TODO: Send this photo.
+            TextMessageUtility.sendAndRegister("", bitmap);
         }
     }
 }

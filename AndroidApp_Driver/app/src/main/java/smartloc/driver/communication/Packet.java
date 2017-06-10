@@ -5,10 +5,13 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import smartloc.driver.communication.raw.BinaryDataWrapper;
+
 public class Packet {
     //Data
     private int internalPacketID = -1;
     private boolean fromServer;
+    private BinaryDataWrapper binaryData;
     private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
     private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
     private List<String> vars;
@@ -18,6 +21,7 @@ public class Packet {
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
         this.internalPacketID = internalPacketID;
         this.fromServer = fromServer;
+        binaryData = null;
         vars = new ArrayList<>();
 
         if (sendableString.length() > 0) {
@@ -39,6 +43,7 @@ public class Packet {
         this.internalPacketID = internalPacketID;
         this.vars = vars;
         fromServer = true;
+        binaryData = null;
     }
 
     public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, String... vars) {
@@ -49,6 +54,7 @@ public class Packet {
         this.internalPacketID = internalPacketID;
         this.vars = varsList;
         fromServer = true;
+        binaryData = null;
     }
 
     public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, List<String> vars) {
@@ -56,6 +62,7 @@ public class Packet {
         this.internalPacketID = internalPacketID;
         this.vars = vars;
         fromServer = false;
+        binaryData = null;
     }
 
     public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, String... vars) {
@@ -66,6 +73,7 @@ public class Packet {
         this.internalPacketID = internalPacketID;
         this.vars = varsList;
         fromServer = false;
+        binaryData = null;
     }
 
     private static String sanitize(String string) {
@@ -86,6 +94,8 @@ public class Packet {
     public boolean isFromServer() {
         return fromServer;
     }
+
+    public BinaryDataWrapper getBinaryData() { return binaryData; }
 
     public PacketTypeFromServer getPacketTypeFromServer() {
         return packetTypeFromServer;
@@ -115,6 +125,8 @@ public class Packet {
     public void setAbsorbedByAnotherPacket(boolean absorbedByAnotherPacket) {
         this.absorbedByAnotherPacket = absorbedByAnotherPacket;
     }
+
+    public void setBinaryData(BinaryDataWrapper data){ binaryData = data; }
 
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();

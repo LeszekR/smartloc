@@ -1,5 +1,6 @@
 package smartloc.driver.textMessages;
 
+import android.graphics.Bitmap;
 import android.util.Log;
 
 import java.util.Date;
@@ -9,6 +10,7 @@ public class TextMessage implements Comparable<TextMessage> {
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
     private String message;
     private String sender;
+    private Bitmap photo;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
     private long viewedTimestampSeconds = -1;
@@ -21,6 +23,12 @@ public class TextMessage implements Comparable<TextMessage> {
     public TextMessage(String message, boolean fromServer) {
         this.message = message;
         this.fromServer = fromServer;
+    }
+
+    public TextMessage(String message, boolean fromServer, Bitmap photo) {
+        this.message = message;
+        this.fromServer = fromServer;
+        this.photo = photo;
     }
 
     //Getters
@@ -44,6 +52,10 @@ public class TextMessage implements Comparable<TextMessage> {
 
     public String getSender() {
         return sender;
+    }
+
+    public Bitmap getPhoto() {
+        return photo;
     }
 
     public long getSentTimestampSeconds() {
@@ -128,11 +140,14 @@ public class TextMessage implements Comparable<TextMessage> {
     }
 
     private long getTimeForComparison() {
+        /*
         if (fromServer)
             return sentTimestampSeconds;
         else if (receivedTimestampSeconds >= 0)
             return receivedTimestampSeconds;
         else
-            return sentTimestampSeconds;
+            return sentTimestampSeconds;*/
+        // I think this is more intuitive
+        return sentTimestampSeconds;
     }
 }
