@@ -9,13 +9,11 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Html;
-import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -24,7 +22,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
-import java.util.zip.GZIPOutputStream;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
@@ -249,16 +246,6 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("<div style='clear: both;'></div>");
     }
 
-    private static Bitmap resizePhoto(Bitmap photo) {
-        float width = photo.getWidth();
-        float height = photo.getHeight();
-        float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
-        Matrix matrix = new Matrix();
-        matrix.postScale(width * scale / 2, height * scale / 2);
-
-        return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
-    }
-
     private Bitmap grabImage() {
         this.getContentResolver().notifyChange(imageUri, null);
         ContentResolver contentResolver = this.getContentResolver();
@@ -278,20 +265,14 @@ public class TextMessagesActivity extends WebViewActivity {
         return bitmap;
     }
 
-    private static String compressImage(Bitmap bitmap) {
-        ByteArrayOutputStream stream = new ByteArrayOutputStream();
-        try {
-            GZIPOutputStream gzipOutputStream = new GZIPOutputStream(stream);
-            bitmap.compress(Bitmap.CompressFormat.JPEG, 100, gzipOutputStream);
-            gzipOutputStream.flush();
-            gzipOutputStream.close();
-            stream.close();
+    private static Bitmap resizePhoto(Bitmap photo) {
+        float width = photo.getWidth();
+        float height = photo.getHeight();
+        float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
+        Matrix matrix = new Matrix();
+        matrix.postScale(width * scale / 2, height * scale / 2);
 
-            return Base64.encodeToString(stream.toByteArray(), Base64.NO_WRAP);
-        } catch (IOException e) {
-            Log.e(LOG_TAG, "Error while compressing image: " + e.getMessage());
-            return "";
-        }
+        return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
     }
 
     @Override
@@ -320,9 +301,7 @@ public class TextMessagesActivity extends WebViewActivity {
             }
 
             bitmap = resizePhoto(bitmap);
-            String sendablePhoto = compressImage(bitmap);
-
-            // TODO: Send this photo.
+            TextMessageUtility.sendAndRegister("", bitmap);
         }
     }
 }
