@@ -128,11 +128,14 @@ public class TextMessage implements Comparable<TextMessage> {
     }
 
     private long getTimeForComparison() {
+        /*
         if (fromServer)
             return sentTimestampSeconds;
         else if (receivedTimestampSeconds >= 0)
             return receivedTimestampSeconds;
         else
-            return sentTimestampSeconds;
+            return sentTimestampSeconds;*/
+        // I think this is more intuitive
+        return sentTimestampSeconds;
     }
 }
