@@ -23,7 +23,7 @@
     <string name="trailor_type">typ naczepy</string>
     <string name="cargo">ładunek</string>
     <string name="loading_ref_no">nr załadunku</string>
-    <string name="extra_info">dodatkowe informacje</string>
+    <string name="extra_info">uwagi specjalne</string>
     <string name="entry_number">nr</string>
     <string name="order_loading">ZAŁADUNEK</string>
     <string name="order_unloading">ROZŁADUNEK</string>

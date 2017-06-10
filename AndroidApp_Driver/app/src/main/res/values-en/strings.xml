@@ -23,7 +23,7 @@
     <string name="trailor_type">trailor type</string>
     <string name="cargo">cargo</string>
     <string name="loading_ref_no">loading ref no</string>
-    <string name="extra_info">extra info</string>
+    <string name="extra_info">important info</string>
     <string name="entry_number">no.</string>
     <string name="order_loading">LOADING</string>
     <string name="order_unloading">UNLOADING</string>
