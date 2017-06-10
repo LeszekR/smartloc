@@ -6,10 +6,12 @@ import android.util.Pair;
 
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
@@ -18,6 +20,7 @@ import java.util.Map;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.communication.raw.BinaryDataWrapper;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
 import smartloc.driver.communication.CompositePacket;
@@ -31,6 +34,8 @@ public class RawSender_Http {
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
     private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/msg_phone/phone_http.php";
+    private static final String BOUNDARY_PREFIX =  "--";
+    private static final String BOUNDARY_NAME =  "*****";
 
     void handleAsyncHttpRequestResponse(String response, int statusCode, CompositePacket sentCompositePacket) {
         Log.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
@@ -80,7 +85,70 @@ public class RawSender_Http {
         return packetsBeingSent.contains(packet);
     }
 
+    private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
+        Uri.Builder builder = new Uri.Builder();
+
+        if(params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                builder.appendQueryParameter(elem.getKey(), elem.getValue());
+            }
+        }
+
+        String query = builder.build().getEncodedQuery();
+
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+        writer.write(query);
+        writer.flush();
+    }
+
+    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
+        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
+    }
+
+    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
+    }
+
+    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" +
+                fieldName + "\";filename=\"" +
+                filename + "\"\r\n");
+    }
+
+    private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+
+        if(params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                printBoundary(false, writer);
+                printContentDisposition(elem.getKey(), writer);
+
+                writer.write("\r\n");
+                writer.write(elem.getValue());
+                writer.write("\r\n");
+            }
+        }
+
+        if (file != null){
+            printBoundary(false, writer);
+            printContentDisposition(file.getName(), file.getFilename(), writer);
+            writer.write("\r\n");
+            writer.flush();
+
+            os.write(file.getData());
+
+            writer.write("\r\n");
+        }
+
+        printBoundary(true, writer);
+        writer.flush();
+    }
+
     Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
+        return rawHttpRequest(params, null);
+    }
+
+    Pair<String, Integer> rawHttpRequest(Map<String, String> params, BinaryDataWrapper file) {
         try {
             URL url = new URL(SERVER_URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -91,23 +159,26 @@ public class RawSender_Http {
             conn.setDoInput(true);
             conn.setDoOutput(true);
 
-            Uri.Builder builder = new Uri.Builder();
-
-            if(params != null) {
-                for (Map.Entry<String, String> elem : params.entrySet()) {
-                    builder.appendQueryParameter(elem.getKey(), elem.getValue());
-                }
+            if (file == null) {
+                conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
             }
-
-            String query = builder.build().getEncodedQuery();
+            else {
+                conn.setRequestProperty("Connection", "Keep-Alive");
+                conn.setRequestProperty("Cache-Control", "no-cache");
+                conn.setRequestProperty("Content-Type", "multipart/form-data;boundary=" + BOUNDARY_NAME);
+            }
 
             OutputStream os = null;
             BufferedWriter writer = null;
             try {
                 os = conn.getOutputStream();
-                writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
-                writer.write(query);
-                writer.flush();
+
+                if (file == null){
+                    getUrlEncodedParameters(params, os);
+                }
+                else {
+                    getMultipartFormAndDataRequest(params, file, os);
+                }
             }
             finally {
                 try {

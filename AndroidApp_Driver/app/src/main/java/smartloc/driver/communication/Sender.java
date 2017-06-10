@@ -1,5 +1,6 @@
 package smartloc.driver.communication;
 
+import android.graphics.Bitmap;
 import android.location.Location;
 import android.util.Log;
 
@@ -49,6 +50,12 @@ public class Sender {
 
     public void sendTextMessage(String text, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessage.build(text, textMessageID);
+
+        scheduler.schedule(packet, true);
+    }
+
+    public void sendTextMessage(String text, Bitmap photo, int textMessageID) {
+        Packet packet = PacketToServerHandler_TextMessageWithImage.build(text, photo, textMessageID);
 
         scheduler.schedule(packet, true);
     }
