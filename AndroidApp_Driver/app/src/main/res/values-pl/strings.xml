@@ -62,4 +62,7 @@
     <string name="tracking_auto_activated">Lokalizowanie włączone.</string>
     <string name="dialog_really_quit_title">Czy na pewno chcesz wyjść?</string>
     <string name="dialog_really_quit">Uwaga, masz obowiązek utrzymywać SmartLoc włączony z aktywnym gps przez cały czas realizacji zlecenia!</string>
+    <string name="shipowner">Przewoźnik</string>
+    <string name="ferry_from">Z miejsca</string>
+    <string name="ferry_to">Do</string>
 </resources>

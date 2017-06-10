@@ -119,8 +119,10 @@ public abstract class EntryWithAddress extends Entry {
             {
                 //Code
                 sb.append(code1);
-                sb.append('-');
-                sb.append(code2);
+                if( code2 != null && code2.length() > 0 ) {
+                    sb.append('-');
+                    sb.append(code2);
+                }
 
                 //City
                 sb.append("<br/>");
