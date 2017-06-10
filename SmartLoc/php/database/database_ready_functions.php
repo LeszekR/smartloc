@@ -305,7 +305,7 @@ function insOfficeMsgTime($samochod_id, $sendTime) {
 }
 //------------------------------------------------------------------------------
 function insIdPic($picReceivedName) {
-    return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', '$1', array($picReceivedName));
+    return sqlIndeksInsert('insIdPic', 'smartloc.zdjecie', 'nazwa_oryg', array($picReceivedName));
 }
 //------------------------------------------------------------------------------
 function insIdPhoneMsg($samochod_id, $phone, $od_kierowcy, $nadawca, $n_poz, $o_poz, $msg, $pic) {

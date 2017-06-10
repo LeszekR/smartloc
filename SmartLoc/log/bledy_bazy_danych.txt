@@ -12701,3 +12701,7 @@ DETAIL:  A field with precision 9, scale 6 must round to an absolute value less 
 CONTEXT:  SQL statement "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
         VALUES (p_samochod_id, p_x, p_y, p_c)"
 PL/pgSQL function smartloc.zapisz_pozycje(integer,numeric,numeric,integer) line 11 at SQL statement<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+2017-Jun-Sat 09:36:23Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
+2017-Jun-Sat 05:57:13ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Jun-Sat 05:58:14ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+2017-Jun-Sat 05:58:38ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
