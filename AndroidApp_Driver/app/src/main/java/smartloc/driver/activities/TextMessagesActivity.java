@@ -74,7 +74,10 @@ public class TextMessagesActivity extends WebViewActivity {
                 // don't show sender if it's us
                 String sender = message.isFromServer() ? message.getSender() : null;
 
-                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent);
+                // show tick if the server has received our message
+                boolean drawTick = !message.isFromServer() && message.getReceivedTimestampSeconds() >= 0;
+
+                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent, drawTick);
 
                 previousMessageDate = sent;
             }
@@ -173,14 +176,6 @@ public class TextMessagesActivity extends WebViewActivity {
                 PICK_IMAGE_REQUEST_CODE);
     }
 
-    private void appendSender(StringBuilder sb, String sender) {
-        sb.append("<div style='color: gray; text-align: center; margin-bottom: 13px;'>");
-        {
-            sb.append(Html.fromHtml(sender).toString());
-        }
-        sb.append("</div>");
-    }
-
     private void appendDate(StringBuilder sb, Date date) {
         String text;
         if (Util.isToday(date))
@@ -197,7 +192,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date) {
+    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date, boolean drawTick) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -228,11 +223,15 @@ public class TextMessagesActivity extends WebViewActivity {
             // space
             sb.append("<div style='height: 5px;'></div>");
 
-            // sender
-            if (sender != null) {
+            // sender or tick
+            if (sender != null || drawTick) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
-                    sb.append(sender);
+                    if( drawTick )
+                        sb.append('✓');
+
+                    if( sender != null )
+                        sb.append(sender);
                 }
                 sb.append("</div>");
             }
