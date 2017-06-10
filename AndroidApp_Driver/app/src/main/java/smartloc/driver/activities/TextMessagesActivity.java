@@ -8,6 +8,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.support.v4.content.FileProvider;
 import android.text.Html;
 import android.util.Log;
 import android.view.View;
@@ -164,7 +165,7 @@ public class TextMessagesActivity extends WebViewActivity {
             return;
         }
 
-        imageUri = Uri.fromFile(photo);
+        imageUri = FileProvider.getUriForFile(this, this.getApplicationContext().getPackageName() + ".provider", photo);
         Intent cameraIntent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
         cameraIntent.putExtra(MediaStore.EXTRA_OUTPUT, imageUri);
         startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
