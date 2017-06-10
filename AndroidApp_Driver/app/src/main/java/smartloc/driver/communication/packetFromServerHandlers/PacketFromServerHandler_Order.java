@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
+import smartloc.driver.MutableBoolean;
 import smartloc.driver.Util;
 import smartloc.driver.activities.AllOrdersActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
@@ -41,9 +42,12 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         int curIndex = 7;
 
         for (int i = 0; i < loadingsCount; i++) {
-            Date startDate = tryParseDate(vars.get(curIndex));
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-            Date endDate = tryParseDate(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -65,9 +69,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
 
             entries.add(new Loading(startDate,
-                    true,
+                    startDateHasExactTime.value,
                     endDate,
-                    true,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -83,9 +87,12 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         curIndex++;
 
         for (int i = 0; i < unloadingsCount; i++) {
-            Date startDate = tryParseDate(vars.get(curIndex));
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-            Date endDate = tryParseDate(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -107,9 +114,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
 
             entries.add(new Unloading(startDate,
-                    true,
+                    startDateHasExactTime.value,
                     endDate,
-                    true,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -132,7 +139,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
             String shipowner = vars.get(curIndex);
             curIndex++;
-            Date departureDate = tryParseDate(vars.get(curIndex));
+            Date departureDate = tryParseDate(vars.get(curIndex), null);
             curIndex++;
 
             entries.add(new Ferry(port,
@@ -145,9 +152,12 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         curIndex++;
 
         for (int i = 0; i < borderCustomsCount; i++) {
-            Date startDate = tryParseDate(vars.get(curIndex));
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-            Date endDate = tryParseDate(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -169,9 +179,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
 
             entries.add(new BorderCustoms(startDate,
-                    true,
+                    startDateHasExactTime.value,
                     endDate,
-                    true,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -187,9 +197,12 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         curIndex++;
 
         for (int i = 0; i < finalCustomsCount; i++) {
-            Date startDate = tryParseDate(vars.get(curIndex));
+            MutableBoolean startDateHasExactTime = new MutableBoolean(false);
+            MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+
+            Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
-            Date endDate = tryParseDate(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex), endDateHasExactTime);
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -211,9 +224,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
 
             entries.add(new FinalCustoms(startDate,
-                    true,
+                    startDateHasExactTime.value,
                     endDate,
-                    true,
+                    endDateHasExactTime.value,
                     company,
                     city,
                     code1,
@@ -247,17 +260,28 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         }
     }
 
-    private Date tryParseDate(String str) {
+    private Date tryParseDate(String str, MutableBoolean hasExactTime) {
         if( str == null || str.length() == 0 )
             return null;
 
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd HH:MM:SS");
+        DateFormat dateFormatFull = new SimpleDateFormat("yyyy-mm-dd HH:MM:SS");
 
         try {
-            return dateFormat.parse(str);
+            if( hasExactTime != null )
+                hasExactTime.value = true;
+
+            return dateFormatFull.parse(str);
         } catch (ParseException e) {
-            Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
-            return null;
+            DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd");
+            try {
+                if( hasExactTime != null )
+                    hasExactTime.value = false;
+
+                return dateFormat.parse(str);
+            } catch (ParseException e2) {
+                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e2));
+                return null;
+            }
         }
     }
 }

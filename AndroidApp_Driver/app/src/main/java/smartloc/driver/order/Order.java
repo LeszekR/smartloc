@@ -16,6 +16,7 @@ public class Order {
     private String cargo;
     private String loadingRefNo;
     private String extraInfo;
+    private boolean read;
 
     public Order() {
     }
@@ -68,6 +69,14 @@ public class Order {
 
     public List<Entry> getEntries() {
         return entries;
+    }
+
+    public boolean wasRead() {
+        return read;
+    }
+
+    public void setRead(boolean read) {
+        this.read = read;
     }
 
     public void addToInterface(StringBuilder sb, boolean compact) {

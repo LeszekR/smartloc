@@ -11,7 +11,10 @@ import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.order.Order;
+import smartloc.driver.order.OrderUtility;
 import smartloc.driver.order.Status;
+import smartloc.driver.textMessages.TextMessageUIUtility;
+import smartloc.driver.textMessages.TextMessageUtility;
 
 public class CurrentOrderActivity extends WebViewActivity {
     //Constants
@@ -34,10 +37,21 @@ public class CurrentOrderActivity extends WebViewActivity {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Order currentOrder = findCurrentOrder();
+            Order currentOrder = OrderUtility.findCurrentOrder();
 
-            if (currentOrder != null)
+            if (currentOrder != null) {
                 currentOrder.addToInterface(sb, false);
+
+                if( !currentOrder.wasRead() ) {
+                    sb.append("<div style='text-align: center; color: gray; padding: 35px;'>");
+                    {
+                        sb.append("<button onClick=\"Android.setOrderAsRead('" + currentOrder.getOrderID() + "');\" style='width: 100%; height: 50px;'>");
+                        sb.append(Util.translate(R.string.i_have_read_order));
+                        sb.append("</button>");
+                    }
+                    sb.append("</div>");
+                }
+            }
             else {
                 sb.append("<div style='text-align: center; color: gray; padding-top: 30px;'>");
                 sb.append(Util.translate(R.string.no_current_order));
@@ -58,17 +72,6 @@ public class CurrentOrderActivity extends WebViewActivity {
     }
 
     public void buttonMessagesOnClick(View view) {
-        startActivity(new Intent(this, TextMessagesActivity.class));
-    }
-
-    private Order findCurrentOrder() {
-        Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
-
-        for (Order order : orders) {
-            if (order.getStatus() == Status.CURRENT)
-                return order;
-        }
-
-        return null;
+        TextMessageUIUtility.tryStartTextMessagesActivity(this);
     }
 }

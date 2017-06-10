@@ -1,9 +1,14 @@
 package smartloc.driver.textMessages;
 
+import android.graphics.Bitmap;
+import android.util.Base64;
 import android.util.Log;
 import android.webkit.WebView;
 
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.Set;
+import java.util.zip.GZIPOutputStream;
 
 import smartloc.driver.Main;
 import smartloc.driver.Util;
@@ -38,6 +43,10 @@ public class TextMessageUtility {
     }
 
     public static void sendAndRegister(String message) {
+        sendAndRegister(message, null);
+    }
+
+    public static void sendAndRegister(String message, Bitmap photo) {
         Main main = Main.getInstance();
         PersistentData persistentData = main.getPersistentData();
 
@@ -53,9 +62,9 @@ public class TextMessageUtility {
             return;
         }
 
-        main.getSender().sendTextMessage(message, textMessageID);
+        main.getSender().sendTextMessage(message, photo, textMessageID);
 
-        TextMessage newMessage = new TextMessage(message, false);
+        TextMessage newMessage = new TextMessage(message, false, photo);
         newMessage.setSender(Util.getPhoneNumber());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);

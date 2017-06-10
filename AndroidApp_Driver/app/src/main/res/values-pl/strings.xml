@@ -23,7 +23,7 @@
     <string name="trailor_type">typ naczepy</string>
     <string name="cargo">ładunek</string>
     <string name="loading_ref_no">nr załadunku</string>
-    <string name="extra_info">dodatkowe informacje</string>
+    <string name="extra_info">uwagi specjalne</string>
     <string name="entry_number">nr</string>
     <string name="order_loading">ZAŁADUNEK</string>
     <string name="order_unloading">ROZŁADUNEK</string>
@@ -62,4 +62,12 @@
     <string name="tracking_auto_activated">Lokalizowanie włączone.</string>
     <string name="dialog_really_quit_title">Czy na pewno chcesz wyjść?</string>
     <string name="dialog_really_quit">Uwaga, masz obowiązek utrzymywać SmartLoc włączony z aktywnym gps przez cały czas realizacji zlecenia!</string>
+    <string name="shipowner">Przewoźnik</string>
+    <string name="ferry_from">Z miejsca</string>
+    <string name="ferry_to">Do</string>
+    <string name="i_have_read_order">Przeczytałem całe zlecenie</string>
+    <string name="cant_open_messages_because_order_not_read">Najpierw musisz przeczytać aktualne zlecenie.</string>
+    <string name="phone_number_dialog_message">Wprowadź swój numer telefonu</string>
+    <string name="phone_number_dialog_title">Numer telefonu wymagany</string>
+    <string name="i_have_read_order_text_message">Zlecenie przeczytane</string>
 </resources>

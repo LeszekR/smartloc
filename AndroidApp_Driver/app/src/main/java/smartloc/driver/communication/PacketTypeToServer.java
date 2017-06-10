@@ -5,6 +5,7 @@ import smartloc.driver.communication.packetToServerHandlers.*;
 public enum PacketTypeToServer {
     UNKNOWN('?', false, false, new PacketToServerHandler_Unknown()),
     TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
+    TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_TextMessageWithImage()),
     REPORT_POSITION('p', false, false, new PacketToServerHandler_ReportPosition()),
     CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false, new PacketToServerHandler_ConfirmedTextMessageReception()),
     CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false, new PacketToServerHandler_ConfirmedTextMessageView()),
