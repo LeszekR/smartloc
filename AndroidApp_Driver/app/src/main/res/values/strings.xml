@@ -63,5 +63,7 @@
     <string name="hours">Hours</string>
     <string name="minutes">Minutes</string>
     <string name="tracking_auto_activated">Tracking activated.</string>
+    <string name="dialog_really_quit_title">Do you really want to quit?</string>
+    <string name="dialog_really_quit">Important: you are obliged to keep SmartLoc and gps on until the order has been completed!</string>
 
 </resources>

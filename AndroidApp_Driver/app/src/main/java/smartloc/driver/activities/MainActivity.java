@@ -22,6 +22,7 @@ import smartloc.driver.Main;
 import smartloc.driver.Permissions;
 import smartloc.driver.R;
 import smartloc.driver.Util;
+import smartloc.driver.dialogs.ConfirmExitDialog;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
@@ -86,8 +87,8 @@ public class MainActivity extends BaseActivity {
     }
 
     public void buttonExitOnClick(View view) {
-        Log.i(LOG_TAG, "Pressed exit button. Stopping everything.");
-        Util.exit();
+        AlertDialog confirm = ConfirmExitDialog.newInstance(this);
+        confirm.show();
     }
 
     public void updateTrackingButton() {
@@ -107,7 +108,7 @@ public class MainActivity extends BaseActivity {
         PersistentData data = Main.getInstance().getPersistentData();
 
         if (data.trackingEnabled()) {
-            LocationSender.sendCurrentLocationNow(); // send current position while we still can
+            LocationSender.sendCurrentLocationNow(); // send current position while we still can, TODO: this should be a special message
             TrackingUtility.stopTracking();
 
             Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);

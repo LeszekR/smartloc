@@ -2,8 +2,6 @@ package smartloc.driver.tracking;
 
 import android.widget.Toast;
 
-import com.google.android.gms.tagmanager.TagManagerApiImpl;
-
 import java.util.Date;
 
 import smartloc.driver.Main;
