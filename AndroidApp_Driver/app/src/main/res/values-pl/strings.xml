@@ -65,4 +65,5 @@
     <string name="shipowner">Przewoźnik</string>
     <string name="ferry_from">Z miejsca</string>
     <string name="ferry_to">Do</string>
+    <string name="i_have_read_order">Przeczytałem całe zlecenie</string>
 </resources>
