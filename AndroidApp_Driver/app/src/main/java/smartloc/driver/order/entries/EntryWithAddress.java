@@ -146,13 +146,20 @@ public abstract class EntryWithAddress extends Entry {
 
     @Override
     protected String getFirstSectionExtraInfo() {
-        if( startDate == null )
+        if( startDate == null && endDate == null )
             return "";
 
-        String str = "<br/>" + OrderUIUtility.formatDate(startDate, startHasExactTime);
+        String str = "<br/>";
 
-        if( endDate != null )
-            str += " - " + OrderUIUtility.formatDate(endDate, endHasExactTime);
+        if( startDate != null )
+            str += OrderUIUtility.formatDate(startDate, startHasExactTime);
+
+        if( endDate != null ) {
+            if( startDate != null )
+                str += " - ";
+
+            str += OrderUIUtility.formatDate(endDate, endHasExactTime);
+        }
 
         return str;
     }
