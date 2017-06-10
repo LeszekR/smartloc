@@ -66,4 +66,7 @@
     <string name="ferry_from">Z miejsca</string>
     <string name="ferry_to">Do</string>
     <string name="i_have_read_order">Przeczytałem całe zlecenie</string>
+    <string name="cant_open_messages_because_order_not_read">Najpierw musisz przeczytać aktualne zlecenie.</string>
+    <string name="phone_number_dialog_message">Wprowadź swój numer telefonu</string>
+    <string name="phone_number_dialog_title">Numer telefonu wymagany</string>
 </resources>
