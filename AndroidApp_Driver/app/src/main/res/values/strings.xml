@@ -29,7 +29,7 @@
     <string name="order_loading">LOADING</string>
     <string name="order_unloading">UNLOADING</string>
     <string name="order_final_customs">FINAL CUSTOMS CLEARANCE</string>
-    <string name="order_border_customs">CUSTOMS CLEARANCE ON BORDER</string>
+    <string name="order_border_customs">BORDER CUSTOMS CLEARANCE</string>
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
     <string name="button_quick_messages">Quick messages</string>
