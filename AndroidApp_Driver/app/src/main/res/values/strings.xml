@@ -70,5 +70,6 @@
     <string name="shipowner">Shipowner</string>
     <string name="i_have_read_order">I have read the whole order</string>
     <string name="cant_open_messages_because_order_not_read">You must read your current order first.</string>
+    <string name="i_have_read_order_text_message">I have read the whole order</string>
 
 </resources>

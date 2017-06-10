@@ -9,6 +9,7 @@ import smartloc.driver.activities.CurrentOrderActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.order.Order;
 import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.textMessages.TextMessageUtility;
 
 public class GlobalJavascriptInterface {
     //Constants
@@ -27,8 +28,10 @@ public class GlobalJavascriptInterface {
         for(Order order : orders) {
             if( order.getOrderID().equals(orderID) ) {
                 order.setRead(true);
-
                 persistentData.setOrders(orders);
+
+                TextMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
+
                 WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
 
                 return;
