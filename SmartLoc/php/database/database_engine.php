@@ -38,8 +38,8 @@ class BazaPg {
 
             if ($adrStart === 'C:/IDE/XAMPP/htdocs/SmartLoc/') {
                 self::$host = ('192.168.2.220');
-                self::$baza = 'rm_robocza';
-//                self::$baza = 'rm_robocza_develop';
+//                self::$baza = 'rm_robocza';
+                self::$baza = 'rm_robocza_develop';
             }
             else {
                 self::$host = ($_SERVER['SERVER_ADDR']);

@@ -25,6 +25,10 @@ function dajWiadomosci($zlecenie) {
     $start = strtotime($czas_zlecenia["start"]);
     $koniec = strtotime($czas_zlecenia["koniec"]);
 
+    if ($start === false || $koniec === false) {
+        return '';
+    }
+    
     // id samochodu
     $samochod_id = sqlSelect('',"public.sl_zlecenie", "samochod_id", "nr_zlec_naszego=$1", array($zlecenie));
 

@@ -113,7 +113,7 @@ function selTrpAddrData($ord) {
                 kolejn, 
                 przew_start, 
                 przew_end, 
-                nazwa_firmy, 
+                nazwa_firmy_pelna AS nazwa_firmy, 
                 miasto, 
                 kod, 
                 kod_2, 

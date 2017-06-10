@@ -173,9 +173,15 @@ function prepareTransportOrder($ordNo) {
     if ($nCustBord) {
         $addrCustBord = '*' . $nCustBord . $addrCustBord;
     }
+    else {
+        $addrCustBord = '*';
+    }
 
     if ($nCustFinal) {
         $addrCustFinal = '*' . $nCustFinal . $addrCustFinal;
+    }
+    else {
+        $addrCustFinal = '*0';
     }
 
 
@@ -192,6 +198,9 @@ function prepareTransportOrder($ordNo) {
                     $f['armator'] . '*' .
                     $f['data_godz_wypl'];
         }
+    }
+    else {
+        $ferry = '*';
     }
 
 
