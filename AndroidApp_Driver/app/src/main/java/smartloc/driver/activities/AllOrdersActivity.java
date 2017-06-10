@@ -11,6 +11,7 @@ import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.order.Order;
+import smartloc.driver.textMessages.TextMessageUIUtility;
 
 public class AllOrdersActivity extends WebViewActivity {
     //Constants
@@ -59,6 +60,6 @@ public class AllOrdersActivity extends WebViewActivity {
     }
 
     public void buttonMessagesOnClick(View view) {
-        startActivity(new Intent(this, TextMessagesActivity.class));
+        TextMessageUIUtility.tryStartTextMessagesActivity(this);
     }
 }
