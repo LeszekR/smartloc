@@ -72,7 +72,7 @@ public class Order {
 
     public void addToInterface(StringBuilder sb, boolean compact) {
         //Order ID and status
-        sb.append("<div style='background-color: lightgray; border-bottom: 1px solid gray; padding: 10px;'>");
+        sb.append("<div style='background-color: " + status.colorHtml() + "; border-bottom: 1px solid gray; padding: 10px;'>");
         {
             sb.append(Util.translate(R.string.order) + ' ' + orderID);
 
