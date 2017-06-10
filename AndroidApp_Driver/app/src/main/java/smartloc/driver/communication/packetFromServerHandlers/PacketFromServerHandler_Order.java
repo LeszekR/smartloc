@@ -40,27 +40,11 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         int loadingsCount = Integer.valueOf(vars.get(6));
         int curIndex = 7;
 
-        DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd HH:MM:SS");
-
         for (int i = 0; i < loadingsCount; i++) {
-            Date startDate = null;
-            try {
-                startDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                startDate = null;
-                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
-            }
+            Date startDate = tryParseDate(vars.get(curIndex));
             curIndex++;
-
-            Date endDate = null;
-            try {
-                endDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                endDate = null;
-                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
-            }
+            Date endDate = tryParseDate(vars.get(curIndex));
             curIndex++;
-
             String company = vars.get(curIndex);
             curIndex++;
             String city = vars.get(curIndex);
@@ -99,24 +83,10 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         curIndex++;
 
         for (int i = 0; i < unloadingsCount; i++) {
-            Date startDate = null;
-            try {
-                startDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                startDate = null;
-                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
-            }
+            Date startDate = tryParseDate(vars.get(curIndex));
             curIndex++;
-
-            Date endDate = null;
-            try {
-                endDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                endDate = null;
-                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
-            }
+            Date endDate = tryParseDate(vars.get(curIndex));
             curIndex++;
-
             String company = vars.get(curIndex);
             curIndex++;
             String city = vars.get(curIndex);
@@ -162,29 +132,22 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
             String shipowner = vars.get(curIndex);
             curIndex++;
-
-            Date departureDate = null;
-            try {
-                departureDate = dateFormat.parse(vars.get(curIndex));
-            } catch (ParseException e) {
-                departureDate = null;
-                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
-            }
+            Date departureDate = tryParseDate(vars.get(curIndex));
             curIndex++;
 
             entries.add(new Ferry(port,
                     targetPort,
                     shipowner,
-                    null));
+                    departureDate));
         }
 
         int borderCustomsCount = Integer.valueOf(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < borderCustomsCount; i++) {
-            long startDate = Long.valueOf(vars.get(curIndex));
+            Date startDate = tryParseDate(vars.get(curIndex));
             curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex));
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -205,9 +168,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             float latitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
 
-            entries.add(new BorderCustoms(new Date(startDate),
+            entries.add(new BorderCustoms(startDate,
                     true,
-                    new Date(endDate),
+                    endDate,
                     true,
                     company,
                     city,
@@ -224,9 +187,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         curIndex++;
 
         for (int i = 0; i < finalCustomsCount; i++) {
-            long startDate = Long.valueOf(vars.get(curIndex));
+            Date startDate = tryParseDate(vars.get(curIndex));
             curIndex++;
-            long endDate = Long.valueOf(vars.get(curIndex));
+            Date endDate = tryParseDate(vars.get(curIndex));
             curIndex++;
             String company = vars.get(curIndex);
             curIndex++;
@@ -247,9 +210,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             float latitude = Float.valueOf(vars.get(curIndex));
             curIndex++;
 
-            entries.add(new FinalCustoms(new Date(startDate),
+            entries.add(new FinalCustoms(startDate,
                     true,
-                    new Date(endDate),
+                    endDate,
                     true,
                     company,
                     city,
@@ -281,6 +244,20 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
             WebViewActivity.rebuildWebViewInCurrentActivity(AllOrdersActivity.class);
             WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
+        }
+    }
+
+    private Date tryParseDate(String str) {
+        if( str == null || str.length() == 0 )
+            return null;
+
+        DateFormat dateFormat = new SimpleDateFormat("yyyy-mm-dd HH:MM:SS");
+
+        try {
+            return dateFormat.parse(str);
+        } catch (ParseException e) {
+            Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e));
+            return null;
         }
     }
 }
