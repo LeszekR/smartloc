@@ -75,9 +75,15 @@ public class TextMessagesActivity extends WebViewActivity {
                 String sender = message.isFromServer() ? message.getSender() : null;
 
                 // show tick if the server has received our message
-                boolean drawTick = !message.isFromServer() && message.getReceivedTimestampSeconds() >= 0;
+                int tickCount = 0;
+                if( !message.isFromServer() ) {
+                    if( message.getReceivedTimestampSeconds() >= 0 )
+                        tickCount++;
+                    if( message.getViewedTimestampSeconds() >= 0 )
+                        tickCount++;
+                }
 
-                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent, drawTick);
+                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent, tickCount);
 
                 previousMessageDate = sent;
             }
@@ -192,7 +198,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date, boolean drawTick) {
+    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -224,11 +230,12 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append("<div style='height: 5px;'></div>");
 
             // sender or tick
-            if (sender != null || drawTick) {
+            if (sender != null || tickCount > 0) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
-                    if( drawTick )
+                    for( int i = 0; i < tickCount; i++ ) {
                         sb.append('✓');
+                    }
 
                     if( sender != null )
                         sb.append(sender);
