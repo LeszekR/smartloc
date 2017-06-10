@@ -106,28 +106,30 @@ public abstract class EntryWithAddress extends Entry {
     public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         super.addToInterface(sb, compact, order);
 
-        //Company
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(company);
-        }
-        sb.append("</div>");
-
-        if (!compact) {
-            //Place address
+        if( !compact ) {
+            //Company
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                //Code
-                sb.append(code1);
-                if( code2 != null && code2.length() > 0 ) {
-                    sb.append('-');
-                    sb.append(code2);
-                }
+                sb.append(company);
+            }
+            sb.append("</div>");
+        }
 
-                //City
-                sb.append("<br/>");
-                sb.append(city);
+        //Place address
+        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+        {
+            //Code
+            sb.append(code1);
+            if( code2 != null && code2.length() > 0 ) {
+                sb.append('-');
+                sb.append(code2);
+            }
 
+            //City
+            sb.append("<br/>");
+            sb.append(city);
+
+            if( !compact ) {
                 //Street
                 sb.append("<br/>");
                 sb.append(street);
@@ -142,8 +144,8 @@ public abstract class EntryWithAddress extends Entry {
                 sb.append("<br/>");
                 OrderUIUtility.addLatLongBox(sb, latitude, longitude);
             }
-            sb.append("</div>");
         }
+        sb.append("</div>");
     }
 
     @Override
