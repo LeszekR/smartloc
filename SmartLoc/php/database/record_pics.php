@@ -1,10 +1,13 @@
 <?php
 
-require $ROOT . '/php/daj_zdjecie.php';
+require $ROOT . '/php/get_data/daj_zdjecie.php';
 
 function recordPixHttp($transportId) {
 
     global $maxPicSize;
+
+    $maxPicSize = getGlobalVar('max_wielk_zdjecia');
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     
     $pixDir = getGlobalVar('folder_zdjec');
 
@@ -30,12 +33,12 @@ function recordPixHttp($transportId) {
 
             // if picture too big - downsize it
             $size = $_FILES[$key]['size'];
-            if ($size > $maxPicSize && preg_match('/[(jpg)(png)(tiff)]/', $mime) === 1) {
+            if ($size > $maxPicSize && preg_match('/[(jpg)(jpeg)(gif)(png)(bmp)]/', $mime) === 1) {
                 $_FILES[$key]['tmp_name'] = downsizePic($_FILES[$key]['tmp_name'], null, null, $size);
             }
 
             // save the file
-            move_uploaded_file($tmp_name, $pixDir . '/' . $picName);
+            move_uploaded_file($tmp_name, $ROOT . '/' . $pixDir . '/' . $picName);
         }
     }
 

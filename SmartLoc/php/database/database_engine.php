@@ -26,17 +26,18 @@ class BazaPg {
     //......................................................
     private static function setDataBaseAddr() {
 
-//        $ip = gethostbyname('www.example.com');
-        $long = ip2long('192.168.2.220');
+        $name = gethostbyaddr('192.168.2.220');
+//        $long = ip2long('192.168.2.220');
 
-        if ($long == -1 || $long === FALSE) {
+//        if ($long == -1 || $long === FALSE) {
+        if ($name === '192.168.2.220') {
             self::$host = ($_SERVER['SERVER_ADDR']);
             self::$baza = 'rm_robocza_develop';
         }
         else {
             $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
 
-            if ($adrStart === 'C:/IDE/XAMPP/htdocs/SmartLoc/') {
+            if ($adrStart === 'C:/IDE/XAMPP/htdocs/smartloc_src/SmartLoc/') {
                 self::$host = ('192.168.2.220');
 //                self::$baza = 'rm_robocza';
                 self::$baza = 'rm_robocza_develop';

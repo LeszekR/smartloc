@@ -174,7 +174,7 @@ function prepareTransportOrder($ordNo) {
         $addrCustBord = '*' . $nCustBord . $addrCustBord;
     }
     else {
-        $addrCustBord = '*';
+        $addrCustBord = '*0';
     }
 
     if ($nCustFinal) {
@@ -200,7 +200,7 @@ function prepareTransportOrder($ordNo) {
         }
     }
     else {
-        $ferry = '*';
+        $ferry = '*0';
     }
 
 
