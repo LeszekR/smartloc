@@ -71,7 +71,16 @@ public class TextMessagesActivity extends WebViewActivity {
                 // don't show sender if it's us
                 String sender = message.isFromServer() ? message.getSender() : null;
 
-                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent);
+                // show tick if the server has received our message
+                int tickCount = 0;
+                if( !message.isFromServer() ) {
+                    if( message.getReceivedTimestampSeconds() >= 0 )
+                        tickCount++;
+                    if( message.getViewedTimestampSeconds() >= 0 )
+                        tickCount++;
+                }
+
+                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent, tickCount);
 
                 previousMessageDate = sent;
             }
@@ -148,7 +157,7 @@ public class TextMessagesActivity extends WebViewActivity {
         } catch (IOException e) {
             Log.e(LOG_TAG, "Error while saving file: " + e.getMessage());
             Toast.makeText(
-                    getCurrentActivity(),
+                    this,
                     "Something is broken. Cannot take image shot.",
                     Toast.LENGTH_LONG
             ).show();
@@ -170,14 +179,6 @@ public class TextMessagesActivity extends WebViewActivity {
                 PICK_IMAGE_REQUEST_CODE);
     }
 
-    private void appendSender(StringBuilder sb, String sender) {
-        sb.append("<div style='color: gray; text-align: center; margin-bottom: 13px;'>");
-        {
-            sb.append(Html.fromHtml(sender).toString());
-        }
-        sb.append("</div>");
-    }
-
     private void appendDate(StringBuilder sb, Date date) {
         String text;
         if (Util.isToday(date))
@@ -194,7 +195,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date) {
+    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -225,11 +226,16 @@ public class TextMessagesActivity extends WebViewActivity {
             // space
             sb.append("<div style='height: 5px;'></div>");
 
-            // sender
-            if (sender != null) {
+            // sender or tick
+            if (sender != null || tickCount > 0) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
-                    sb.append(sender);
+                    for( int i = 0; i < tickCount; i++ ) {
+                        sb.append('✓');
+                    }
+
+                    if( sender != null )
+                        sb.append(sender);
                 }
                 sb.append("</div>");
             }
@@ -255,7 +261,7 @@ public class TextMessagesActivity extends WebViewActivity {
         } catch (IOException e) {
             Log.e(LOG_TAG, "IO error: " + e.getMessage());
             Toast.makeText(
-                    getCurrentActivity(),
+                    this,
                     "Something is broken. Cannot get image.",
                     Toast.LENGTH_LONG
             ).show();
@@ -292,7 +298,7 @@ public class TextMessagesActivity extends WebViewActivity {
                     e.printStackTrace();
                     Log.e(LOG_TAG, "IO error: " + e.getMessage());
                     Toast.makeText(
-                            getCurrentActivity(),
+                            this,
                             "Something is broken. Cannot get selected image.",
                             Toast.LENGTH_LONG
                     ).show();

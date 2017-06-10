@@ -16,14 +16,14 @@ public class TurnOnGpsDialog {
         dialog.setMessage(Util.translate(R.string.turn_on_gps));
 
         dialog.setPositiveButton(Util.translate(R.string.turn_on_gps_yes), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
+            public void onClick(DialogInterface dialog, int id) {
                 Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                 activity.startActivity(intent);
             }
         });
 
         dialog.setNegativeButton(Util.translate(R.string.turn_on_gps_no), new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int which) {
+            public void onClick(DialogInterface dialog, int id) {
                 dialog.cancel();
             }
         });

@@ -24,12 +24,12 @@
     <string name="trailor_type">trailor type</string>
     <string name="cargo">cargo</string>
     <string name="loading_ref_no">loading ref no</string>
-    <string name="extra_info">extra info</string>
+    <string name="extra_info">important info</string>
     <string name="entry_number">no.</string>
     <string name="order_loading">LOADING</string>
     <string name="order_unloading">UNLOADING</string>
     <string name="order_final_customs">FINAL CUSTOMS CLEARANCE</string>
-    <string name="order_border_customs">CUSTOMS CLEARANCE ON BORDER</string>
+    <string name="order_border_customs">BORDER CUSTOMS CLEARANCE</string>
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
     <string name="button_quick_messages">Quick messages</string>
@@ -57,5 +57,16 @@
     <string name="turn_on_gps_yes">Settings</string>
     <string name="turn_on_gps_no">Cancel</string>
     <string name="order_ferry">FERRY</string>
+    <string name="turn_off_tracking_how_long">How long should it be disabled?</string>
+    <string name="cancel">Cancel</string>
+    <string name="OK">OK</string>
+    <string name="hours">Hours</string>
+    <string name="minutes">Minutes</string>
+    <string name="tracking_auto_activated">Tracking activated.</string>
+    <string name="dialog_really_quit_title">Do you really want to quit?</string>
+    <string name="dialog_really_quit">Important: you are obliged to keep SmartLoc and gps on until the order has been completed!</string>
+    <string name="ferry_from">From</string>
+    <string name="ferry_to">To</string>
+    <string name="shipowner">Shipowner</string>
 
 </resources>

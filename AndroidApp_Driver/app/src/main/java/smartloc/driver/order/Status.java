@@ -10,17 +10,28 @@ public enum Status {
     FOR_LATER;
 
     public String translated() {
-        int ordinal = ordinal();
-
-        switch (ordinal) {
-            case 1:
+        switch (this) {
+            case CURRENT:
                 return Util.translate(R.string.Status_Current);
-            case 2:
+            case CLOSED:
                 return Util.translate(R.string.Status_Closed);
-            case 3:
+            case FOR_LATER:
                 return Util.translate(R.string.Status_ForLater);
             default:
                 return Util.translate(R.string.Status_Unknown);
+        }
+    }
+
+    public String colorHtml() {
+        switch(this) {
+            case CURRENT:
+                return "#e0ffe0";
+            case CLOSED:
+                return "lightgray";
+            case FOR_LATER:
+                return "#ffe8c9";
+            default:
+                return "lightgray";
         }
     }
 }

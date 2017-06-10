@@ -3,6 +3,7 @@ package smartloc.driver.order.entries;
 import java.util.Date;
 
 import smartloc.driver.R;
+import smartloc.driver.Util;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUIUtility;
 
@@ -44,31 +45,17 @@ public class Ferry extends Entry {
     public void addToInterface(StringBuilder sb, boolean compact, Order order) {
         super.addToInterface(sb, compact, order);
 
-        //Port
         sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
         {
-            sb.append(port);
-        }
-        sb.append("</div>");
+            sb.append(Util.translate(R.string.ferry_from) + ": " + port);
 
-        //Target port
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(targetPort);
-        }
-        sb.append("</div>");
+            sb.append("<br/>");
+            sb.append(Util.translate(R.string.ferry_to) + ": " + targetPort);
 
-        //Shipowner
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(shipowner);
-        }
-        sb.append("</div>");
-
-        //Departure date
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(OrderUIUtility.formatDate(departureDate, true));
+            if( shipowner != null && shipowner.length() > 0 ) {
+                sb.append("<br/>");
+                sb.append(Util.translate(R.string.shipowner) + ": " + shipowner);
+            }
         }
         sb.append("</div>");
     }
@@ -76,5 +63,13 @@ public class Ferry extends Entry {
     @Override
     protected int getLabelId() {
         return R.string.order_ferry;
+    }
+
+    @Override
+    protected String getFirstSectionExtraInfo() {
+        if( departureDate == null )
+            return "";
+
+        return "<br/>" + OrderUIUtility.formatDate(departureDate, true);
     }
 }

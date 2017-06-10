@@ -23,7 +23,7 @@
     <string name="trailor_type">typ naczepy</string>
     <string name="cargo">ładunek</string>
     <string name="loading_ref_no">nr załadunku</string>
-    <string name="extra_info">dodatkowe informacje</string>
+    <string name="extra_info">uwagi specjalne</string>
     <string name="entry_number">nr</string>
     <string name="order_loading">ZAŁADUNEK</string>
     <string name="order_unloading">ROZŁADUNEK</string>
@@ -54,4 +54,15 @@
     <string name="turn_on_gps_yes">Ustawienia</string>
     <string name="turn_on_gps_no">Anuluj</string>
     <string name="order_ferry">PROM</string>
+    <string name="turn_off_tracking_how_long">Na jak długo wyłączyć lokalizowanie?</string>
+    <string name="cancel">Anuluj</string>
+    <string name="OK">OK</string>
+    <string name="minutes">Minuty</string>
+    <string name="hours">Godziny</string>
+    <string name="tracking_auto_activated">Lokalizowanie włączone.</string>
+    <string name="dialog_really_quit_title">Czy na pewno chcesz wyjść?</string>
+    <string name="dialog_really_quit">Uwaga, masz obowiązek utrzymywać SmartLoc włączony z aktywnym gps przez cały czas realizacji zlecenia!</string>
+    <string name="shipowner">Przewoźnik</string>
+    <string name="ferry_from">Z miejsca</string>
+    <string name="ferry_to">Do</string>
 </resources>
