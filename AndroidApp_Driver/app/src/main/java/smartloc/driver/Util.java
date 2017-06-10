@@ -56,8 +56,13 @@ public class Util {
         res.updateConfiguration(conf, dm);
     }
 
+    public static String getLocale() {
+        Main main = Main.getInstance();
+        return main.getResources().getConfiguration().locale.getLanguage();
+    }
+
     public static void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
-        View vg = activity.findViewById (mainViewId);
+        View vg = activity.findViewById(mainViewId);
         vg.invalidate();
 
         activity.setContentView(activityLayoutId);

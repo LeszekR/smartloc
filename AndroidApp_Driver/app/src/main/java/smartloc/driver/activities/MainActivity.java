@@ -16,6 +16,8 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.Toast;
 
+import java.util.Locale;
+
 import smartloc.driver.DebugSettings;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
@@ -43,8 +45,7 @@ public class MainActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        addDebugButton();
-        updateTrackingButton();
+        initLayout();
 
         Log.v(LOG_TAG, "MainActivity created.");
     }
@@ -82,8 +83,12 @@ public class MainActivity extends BaseActivity {
     }
 
     private void setLocale(String lang) {
+        if( Util.getLocale().equals(lang) )
+            return;
+
         Util.setLocale(lang);
         Util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
+        initLayout();
     }
 
     public void buttonExitOnClick(View view) {
@@ -119,6 +124,12 @@ public class MainActivity extends BaseActivity {
             Main.getInstance().getTrackingAutoActivator().disable();
             Util.askToTurnOnGpsIfShould(this);
         }
+    }
+
+    private void initLayout()
+    {
+        addDebugButton();
+        updateTrackingButton();
     }
 
     private void addDebugButton() {
