@@ -146,9 +146,14 @@ public abstract class EntryWithAddress extends Entry {
 
     @Override
     protected String getFirstSectionExtraInfo() {
-        return "<br/>"
-                + OrderUIUtility.formatDate(startDate, startHasExactTime)
-                + " - "
-                + OrderUIUtility.formatDate(endDate, endHasExactTime);
+        if( startDate == null )
+            return "";
+
+        String str = "<br/>" + OrderUIUtility.formatDate(startDate, startHasExactTime);
+
+        if( endDate != null )
+            str += " - " + OrderUIUtility.formatDate(endDate, endHasExactTime);
+
+        return str;
     }
 }

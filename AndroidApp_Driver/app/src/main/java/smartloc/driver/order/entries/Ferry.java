@@ -66,11 +66,13 @@ public class Ferry extends Entry {
         sb.append("</div>");
 
         //Departure date
-        sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-        {
-            sb.append(OrderUIUtility.formatDate(departureDate, true));
+        if( departureDate != null ) {
+            sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
+            {
+                sb.append(OrderUIUtility.formatDate(departureDate, true));
+            }
+            sb.append("</div>");
         }
-        sb.append("</div>");
     }
 
     @Override
