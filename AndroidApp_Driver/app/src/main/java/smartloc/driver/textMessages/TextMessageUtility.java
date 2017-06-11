@@ -64,7 +64,14 @@ public class TextMessageUtility {
 
         main.getSender().sendTextMessage(message, photo, textMessageID);
 
-        TextMessage newMessage = new TextMessage(message, false, photo);
+        ByteArrayOutputStream byteOS = new ByteArrayOutputStream();
+        boolean success = photo.compress(Bitmap.CompressFormat.JPEG, 100, byteOS);
+        byte[] data = byteOS.toByteArray();
+
+        String base64Photo = Base64.encodeToString(data, Base64.DEFAULT);
+        String photoString = "data:image/jpeg;base64,"+base64Photo;
+
+        TextMessage newMessage = new TextMessage(message, false, photoString);
         newMessage.setSender(Util.getPhoneNumber());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);

@@ -4,17 +4,21 @@ import android.content.ContentResolver;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
+import android.graphics.drawable.BitmapDrawable;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.support.v4.content.FileProvider;
 import android.text.Html;
+import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -81,7 +85,7 @@ public class TextMessagesActivity extends WebViewActivity {
                         tickCount++;
                 }
 
-                appendMessage(sb, message.getMessage(), sender, message.isFromServer(), sent, tickCount);
+                appendMessage(sb, message.getMessage(), message.getPhoto(), sender, message.isFromServer(), sent, tickCount);
 
                 previousMessageDate = sent;
             }
@@ -196,7 +200,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
-    private void appendMessage(StringBuilder sb, String message, String sender, boolean alignLeft, Date date, int tickCount) {
+    private void appendMessage(StringBuilder sb, String message, String photo, String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -221,6 +225,10 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append("; border-radius: 18px; border: 1px solid lightgray; padding: 10px;'>");
 
             sb.append(Html.fromHtml(message).toString());
+
+            if (photo != null) {
+                sb.append("<img src='" + photo + "' style='width: 100px; height: 100px'/>");
+            }
 
             sb.append("<br/>");
 
@@ -266,7 +274,7 @@ public class TextMessagesActivity extends WebViewActivity {
                     "Something is broken. Cannot get image.",
                     Toast.LENGTH_LONG
             ).show();
-            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.RGB_565);
         }
 
         return bitmap;
@@ -287,7 +295,7 @@ public class TextMessagesActivity extends WebViewActivity {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (resultCode == RESULT_OK) {
-            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.RGB_565);
 
             if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
                 bitmap = grabImage();
@@ -303,7 +311,7 @@ public class TextMessagesActivity extends WebViewActivity {
                             "Something is broken. Cannot get selected image.",
                             Toast.LENGTH_LONG
                     ).show();
-                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.RGB_565);
                 }
             }
 

@@ -10,7 +10,7 @@ public class TextMessage implements Comparable<TextMessage> {
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
     private String message;
     private String sender;
-    private Bitmap photo;
+    private String photo;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
     private long viewedTimestampSeconds = -1;
@@ -25,7 +25,7 @@ public class TextMessage implements Comparable<TextMessage> {
         this.fromServer = fromServer;
     }
 
-    public TextMessage(String message, boolean fromServer, Bitmap photo) {
+    public TextMessage(String message, boolean fromServer, String photo) {
         this.message = message;
         this.fromServer = fromServer;
         this.photo = photo;
@@ -54,7 +54,7 @@ public class TextMessage implements Comparable<TextMessage> {
         return sender;
     }
 
-    public Bitmap getPhoto() {
+    public String getPhoto() {
         return photo;
     }
 

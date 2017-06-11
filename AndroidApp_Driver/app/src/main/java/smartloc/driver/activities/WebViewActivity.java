@@ -1,6 +1,7 @@
 package smartloc.driver.activities;
 
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
 import android.support.v7.app.AppCompatActivity;
 import android.view.View;
@@ -105,7 +106,7 @@ public abstract class WebViewActivity extends BaseActivity {
                     if (useAnimation)
                         webView.setVisibility(View.INVISIBLE);
 
-                    webView.loadDataWithBaseURL(null, newContents, "text/html", "utf-8", null);
+                    webView.loadDataWithBaseURL("file:///android_asset/", newContents, "text/html", "utf-8", null);
 
                     // we need to do this in many places, because WebView is weird
                     if (scrollToBottomInitially())
