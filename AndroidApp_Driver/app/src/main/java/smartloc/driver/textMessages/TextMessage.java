@@ -12,7 +12,6 @@ public class TextMessage implements Comparable<TextMessage> {
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
     private String message;
     private String sender;
-    private String photo;
     private long sentTimestampSeconds = -1;
     private long receivedTimestampSeconds = -1;
     private long viewedTimestampSeconds = -1;
