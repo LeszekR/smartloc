@@ -6,7 +6,9 @@ import android.content.SharedPreferences;
 import com.google.gson.reflect.TypeToken;
 
 import java.util.Date;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import smartloc.driver.Main;
@@ -24,6 +26,7 @@ public class PersistentData {
     private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
     private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
     private static final String TEXT_MESSAGES = "textMessages";
+    private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
     private static final String PASSWORD = "password";
     private static final String PACKETS_TO_SEND = "packetsToSend";
     private static final String ORDERS = "orders";
@@ -34,6 +37,7 @@ public class PersistentData {
     //Data
     private SharedPreferences sharedPreferences;
     private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
+    private PersistentDataJsonEntry<Map<Integer, String>> textMessagesPhotos;
     private PersistentDataJsonEntry<Set<Packet>> packetsToSendData;
     private PersistentDataJsonEntry<Set<Order>> ordersData;
     private PersistentDataJsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
@@ -42,6 +46,7 @@ public class PersistentData {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         textMessagesData = new PersistentDataJsonEntry<Set<TextMessage>>(TEXT_MESSAGES, sharedPreferences, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>() {}.getType());
+        textMessagesPhotos = new PersistentDataJsonEntry<Map<Integer, String>>(TEXT_MESSAGES_PHOTOS, sharedPreferences, new HashMap<Integer, String>(), new TypeToken<Map<Integer, String>>() {}.getType());
         packetsToSendData = new PersistentDataJsonEntry<Set<Packet>>(PACKETS_TO_SEND, sharedPreferences, new HashSet<Packet>(), new TypeToken<Set<Packet>>() {}.getType());
         ordersData = new PersistentDataJsonEntry<Set<Order>>(ORDERS, sharedPreferences, new HashSet<Order>(), new TypeToken<Set<Order>>() {}.getType());
         lastNetworkRequestStatusData = new PersistentDataJsonEntry<>(LAST_NETWORK_REQUEST_STATUS, sharedPreferences, null, new TypeToken<LastNetworkRequestStatus>() {}.getType());
@@ -103,8 +108,15 @@ public class PersistentData {
         return textMessagesData.get();
     }
 
+    public String getTextMessagePhoto(TextMessage message) { return textMessagesPhotos.get().get(message.getUniqueTextMessageId()); }
+
     public void setTextMessages(Set<TextMessage> messages) {
         textMessagesData.set(messages);
+    }
+
+    public void setTextMessagePhoto(TextMessage message, String photo){
+        textMessagesPhotos.get().put(message.getUniqueTextMessageId(), photo);
+        textMessagesPhotos.update();
     }
 
     public Set<Packet> getPacketsToSend() {

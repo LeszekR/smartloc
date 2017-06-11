@@ -84,11 +84,11 @@ public class TextMessageUtility {
             photoString = "data:image/jpeg;base64,"+base64Photo;
         }
 
-
-        TextMessage newMessage = new TextMessage(message, false, photoString);
+        TextMessage newMessage = new TextMessage(message, false);
         newMessage.setSender(Util.getPhoneNumber());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
+        newMessage.setPhoto(photoString);
 
         Set<TextMessage> messages = persistentData.getTextMessages();
         messages.add(newMessage);

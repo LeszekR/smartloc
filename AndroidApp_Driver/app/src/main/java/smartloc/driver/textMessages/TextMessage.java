@@ -5,6 +5,8 @@ import android.util.Log;
 
 import java.util.Date;
 
+import smartloc.driver.Main;
+
 public class TextMessage implements Comparable<TextMessage> {
     //Data
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
@@ -25,12 +27,6 @@ public class TextMessage implements Comparable<TextMessage> {
         this.fromServer = fromServer;
     }
 
-    public TextMessage(String message, boolean fromServer, String photo) {
-        this.message = message;
-        this.fromServer = fromServer;
-        this.photo = photo;
-    }
-
     //Getters
     public int getTextMessageIDAssignedByMe() {
         if (isFromServer())
@@ -46,6 +42,10 @@ public class TextMessage implements Comparable<TextMessage> {
         return textMessageID;
     }
 
+    public int getUniqueTextMessageId() {
+        return 10 * textMessageID + (fromServer ? 1 : 0);
+    }
+
     public String getMessage() {
         return message;
     }
@@ -55,7 +55,11 @@ public class TextMessage implements Comparable<TextMessage> {
     }
 
     public String getPhoto() {
-        return photo;
+        return Main.getInstance().getPersistentData().getTextMessagePhoto(this);
+    }
+
+    public void setPhoto(String photo) {
+        Main.getInstance().getPersistentData().setTextMessagePhoto(this, photo);
     }
 
     public long getSentTimestampSeconds() {
