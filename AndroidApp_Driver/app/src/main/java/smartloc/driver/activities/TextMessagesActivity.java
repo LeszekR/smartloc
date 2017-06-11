@@ -41,7 +41,7 @@ public class TextMessagesActivity extends WebViewActivity {
     private static final String LOG_TAG = "TextMessagesActivity";
     private static final int TAKE_PHOTO_REQUEST_CODE = 0;
     private static final int PICK_IMAGE_REQUEST_CODE = 1;
-    private static final int PHOTO_SIZE_LIMIT = 1073741824; // 1MB
+    private static final int PHOTO_SIZE_LIMIT = 1024 * 1024; // 1MB
     private Uri imageUri;
     private File photo;
 
@@ -281,19 +281,18 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     private static Bitmap resizePhoto(Bitmap photo) {
-        try {
-            float width = photo.getWidth();
-            float height = photo.getHeight();
-            float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
-            Matrix matrix = new Matrix();
-            matrix.postScale(width * scale / 2, height * scale / 2);
+        float width = photo.getWidth();
+        float height = photo.getHeight();
 
-            return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
-        }
-        catch(Exception e){
-            Log.e(LOG_TAG, "Could not resize photo");
+        float size = width * height * 4;
+
+        if (size <= PHOTO_SIZE_LIMIT) {
             return photo;
         }
+
+        float scale = (float)Math.sqrt(PHOTO_SIZE_LIMIT / size);
+
+        return Bitmap.createScaledBitmap(photo, (int)(scale * width), (int)(scale * height), false);
     }
 
     @Override
