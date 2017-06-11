@@ -74,4 +74,5 @@
     <string name="dialog_read_order_before_copying_coordinates">Kopiowanie współrzędnych działa po przeczytaniu całego zlecenia. Przeczytaj całe zlecenie i naciśnij przycisk \"przeczytałem\", który jest na końcu. Od tej chwili będziesz mieć dostęp do współrzędnych.</string>
     <string name="latitude">Szerokość</string>
     <string name="longitude">Długość</string>
+    <string name="cant_send_text_message_because_not_auth">Twoje konto jest nieaktywne.</string>
 </resources>

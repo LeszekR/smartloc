@@ -75,5 +75,6 @@
     <string name="dialog_read_order_before_copying_coordinates">Copying gps coordinates works after reading the whole order. Read it and push the button \"I have read the order\", which is at the end. Since that moment you will have access to gps coordinates.</string>
     <string name="longitude">Longitude</string>
     <string name="latitude">Latitude</string>
+    <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
 
 </resources>

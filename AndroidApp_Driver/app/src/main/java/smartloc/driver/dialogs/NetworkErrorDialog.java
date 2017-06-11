@@ -30,7 +30,7 @@ public class NetworkErrorDialog {
             String message = Util.translate(R.string.default_network_error_message);
             if( response != null )
                 message += "\n\n" + response;
-            
+
             builder.setMessage(message)
                     .setTitle(Util.translate(R.string.default_network_error_title));
         }
