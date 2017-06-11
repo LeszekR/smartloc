@@ -274,20 +274,26 @@ public class TextMessagesActivity extends WebViewActivity {
                     "Something is broken. Cannot get image.",
                     Toast.LENGTH_LONG
             ).show();
-            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.RGB_565);
+            bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
         }
 
         return bitmap;
     }
 
     private static Bitmap resizePhoto(Bitmap photo) {
-        float width = photo.getWidth();
-        float height = photo.getHeight();
-        float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
-        Matrix matrix = new Matrix();
-        matrix.postScale(width * scale / 2, height * scale / 2);
+        try {
+            float width = photo.getWidth();
+            float height = photo.getHeight();
+            float scale = width * height * 4 / PHOTO_SIZE_LIMIT; // 4 because Bitmap is RGBA
+            Matrix matrix = new Matrix();
+            matrix.postScale(width * scale / 2, height * scale / 2);
 
-        return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
+            return Bitmap.createBitmap(photo, 0, 0, (int) width, (int) height, matrix, false);
+        }
+        catch(Exception e){
+            Log.e(LOG_TAG, "Could not resize photo");
+            return photo;
+        }
     }
 
     @Override
@@ -295,7 +301,7 @@ public class TextMessagesActivity extends WebViewActivity {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (resultCode == RESULT_OK) {
-            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.RGB_565);
+            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
 
             if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
                 bitmap = grabImage();
@@ -311,7 +317,7 @@ public class TextMessagesActivity extends WebViewActivity {
                             "Something is broken. Cannot get selected image.",
                             Toast.LENGTH_LONG
                     ).show();
-                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.RGB_565);
+                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
                 }
             }
 
