@@ -34,7 +34,7 @@ public class Packet {
 
             Collections.addAll(vars, sendableString
                     .substring(1)
-                    .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR))));
+                    .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
         }
     }
 
