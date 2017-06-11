@@ -11,6 +11,7 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.communication.Packet;
+import smartloc.driver.communication.raw.network.LastNetworkRequestStatus;
 import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
@@ -26,8 +27,7 @@ public class PersistentData {
     private static final String PASSWORD = "password";
     private static final String PACKETS_TO_SEND = "packetsToSend";
     private static final String ORDERS = "orders";
-    private static final String LAST_NETWORK_SEND_STATUS_CODE = "statusCode";
-    private static final String LAST_NETWORK_SEND_RESPONSE = "response";
+    private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
     private static final String PHONE_NUMBER = "phoneNumber";
     private static final String EVER_HAD_PASSWORD = "everHadPassword";
     private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
@@ -36,6 +36,7 @@ public class PersistentData {
     private PersistentDataJsonEntry<Set<TextMessage>> textMessagesData;
     private PersistentDataJsonEntry<Set<Packet>> packetsToSendData;
     private PersistentDataJsonEntry<Set<Order>> ordersData;
+    private PersistentDataJsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
 
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
@@ -43,6 +44,7 @@ public class PersistentData {
         textMessagesData = new PersistentDataJsonEntry<Set<TextMessage>>(TEXT_MESSAGES, sharedPreferences, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>() {}.getType());
         packetsToSendData = new PersistentDataJsonEntry<Set<Packet>>(PACKETS_TO_SEND, sharedPreferences, new HashSet<Packet>(), new TypeToken<Set<Packet>>() {}.getType());
         ordersData = new PersistentDataJsonEntry<Set<Order>>(ORDERS, sharedPreferences, new HashSet<Order>(), new TypeToken<Set<Order>>() {}.getType());
+        lastNetworkRequestStatusData = new PersistentDataJsonEntry<>(LAST_NETWORK_REQUEST_STATUS, sharedPreferences, null, new TypeToken<LastNetworkRequestStatus>() {}.getType());
     }
 
     public boolean trackingEnabled() {
@@ -121,20 +123,12 @@ public class PersistentData {
         ordersData.set(orders);
     }
 
-    public Integer getLastNetworkSendStatusCode() {
-        return sharedPreferences.getInt(LAST_NETWORK_SEND_STATUS_CODE, 200);
+    public LastNetworkRequestStatus getLastNetworkRequestStatus() {
+        return lastNetworkRequestStatusData.get();
     }
 
-    public void setLastNetworkSendStatusCode(int statusCode) {
-        sharedPreferences.edit().putInt(LAST_NETWORK_SEND_STATUS_CODE, statusCode).apply();
-    }
-
-    public String getLastNetworkSendResponse() {
-        return sharedPreferences.getString(LAST_NETWORK_SEND_RESPONSE, null);
-    }
-
-    public void setLastNetworkSendResponse(String response) {
-        sharedPreferences.edit().putString(LAST_NETWORK_SEND_RESPONSE, response).apply();
+    public void setLastNetworkRequestStatus(LastNetworkRequestStatus lastNetworkRequestStatus) {
+        lastNetworkRequestStatusData.set(lastNetworkRequestStatus);
     }
 
     public String getPhoneNumber() {

@@ -159,4 +159,8 @@ public class Util {
             }
         }
     }
+
+    public static boolean stringsSame(String a, String b) {
+        return (a == null) ? (b == null) : a.equals(b);
+    }
 }

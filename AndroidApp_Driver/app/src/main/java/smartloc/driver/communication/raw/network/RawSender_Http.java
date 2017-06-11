@@ -37,7 +37,7 @@ public class RawSender_Http {
     private static final String BOUNDARY_PREFIX =  "--";
     private static final String BOUNDARY_NAME =  "*****";
 
-    void handleAsyncHttpRequestResponse(String response, int statusCode, CompositePacket sentCompositePacket) {
+    void handleAsyncHttpRequestResponse(String response, int statusCode, String usedPassword, CompositePacket sentCompositePacket) {
         Log.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
         List<Packet> sentPackets = sentCompositePacket.getPackets();
@@ -45,17 +45,22 @@ public class RawSender_Http {
         // remove from packets being sent
         packetsBeingSent.removeAll(sentPackets);
 
-        PersistentData data = Main.getInstance().getPersistentData();
+        PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        data.setLastNetworkSendStatusCode(statusCode);
-        data.setLastNetworkSendResponse(response);
+        //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could change in the meantime),
+        //if not, then just don't set it as the last network request
+        if( statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
+                || Util.stringsSame(persistentData.getPassword(), usedPassword) ) {
+            LastNetworkRequestStatus lastNetworkRequestStatus = new LastNetworkRequestStatus(statusCode, response, usedPassword);
+            persistentData.setLastNetworkRequestStatus(lastNetworkRequestStatus);
+        }
 
-        if( statusCode == 200 ) {
-            Set<Packet> packetsToSend = data.getPacketsToSend();
+        if( statusCode == HttpURLConnection.HTTP_OK) {
+            Set<Packet> packetsToSend = persistentData.getPacketsToSend();
 
             // remove from packets to send, because sent successfully
             packetsToSend.removeAll(sentPackets);
-            data.setPacketsToSend(packetsToSend);
+            persistentData.setPacketsToSend(packetsToSend);
 
             // handle message if any
             if (response != null) {
