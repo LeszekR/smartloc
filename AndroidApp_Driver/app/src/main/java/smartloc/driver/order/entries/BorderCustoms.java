@@ -16,9 +16,10 @@ public class BorderCustoms extends EntryWithAddress {
                          String street,
                          String houseNumber,
                          String apartmentNumber,
+                         boolean hasLocation,
                          float latitude,
                          float longitude) {
-        super(startDate, startHasExactTime, endDate, endHasExactTime, company, city, code1, code2, street, houseNumber, apartmentNumber, latitude, longitude);
+        super(startDate, startHasExactTime, endDate, endHasExactTime, company, city, code1, code2, street, houseNumber, apartmentNumber, hasLocation, latitude, longitude);
     }
 
     @Override

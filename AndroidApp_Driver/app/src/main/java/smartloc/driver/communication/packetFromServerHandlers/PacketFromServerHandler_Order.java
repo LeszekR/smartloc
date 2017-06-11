@@ -12,6 +12,7 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.MutableBoolean;
+import smartloc.driver.MutableFloat;
 import smartloc.driver.Util;
 import smartloc.driver.activities.AllOrdersActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
@@ -44,6 +45,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         for (int i = 0; i < loadingsCount; i++) {
             MutableBoolean startDateHasExactTime = new MutableBoolean(false);
             MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+            MutableFloat longitude = new MutableFloat(0f);
+            MutableFloat latitude = new MutableFloat(0f);
 
             Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
@@ -63,10 +66,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
             String apartmentNumber = vars.get(curIndex);
             curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
+            boolean hasLocation = tryReadLocation(vars.get(curIndex), vars.get(curIndex + 1), longitude, latitude);
+            curIndex += 2;
 
             entries.add(new Loading(startDate,
                     startDateHasExactTime.value,
@@ -79,8 +80,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     street,
                     houseNumber,
                     apartmentNumber,
-                    latitude,
-                    longitude));
+                    hasLocation,
+                    latitude.value,
+                    longitude.value));
         }
 
         int unloadingsCount = Integer.valueOf(vars.get(curIndex));
@@ -89,6 +91,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         for (int i = 0; i < unloadingsCount; i++) {
             MutableBoolean startDateHasExactTime = new MutableBoolean(false);
             MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+            MutableFloat longitude = new MutableFloat(0f);
+            MutableFloat latitude = new MutableFloat(0f);
 
             Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
@@ -108,10 +112,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
             String apartmentNumber = vars.get(curIndex);
             curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
+            boolean hasLocation = tryReadLocation(vars.get(curIndex), vars.get(curIndex + 1), longitude, latitude);
+            curIndex += 2;
 
             entries.add(new Unloading(startDate,
                     startDateHasExactTime.value,
@@ -124,8 +126,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     street,
                     houseNumber,
                     apartmentNumber,
-                    latitude,
-                    longitude
+                    hasLocation,
+                    latitude.value,
+                    longitude.value
             ));
         }
 
@@ -154,6 +157,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         for (int i = 0; i < borderCustomsCount; i++) {
             MutableBoolean startDateHasExactTime = new MutableBoolean(false);
             MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+            MutableFloat longitude = new MutableFloat(0f);
+            MutableFloat latitude = new MutableFloat(0f);
 
             Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
@@ -173,10 +178,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
             String apartmentNumber = vars.get(curIndex);
             curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
+            boolean hasLocation = tryReadLocation(vars.get(curIndex), vars.get(curIndex + 1), longitude, latitude);
+            curIndex += 2;
 
             entries.add(new BorderCustoms(startDate,
                     startDateHasExactTime.value,
@@ -189,8 +192,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     street,
                     houseNumber,
                     apartmentNumber,
-                    latitude,
-                    longitude));
+                    hasLocation,
+                    latitude.value,
+                    longitude.value));
         }
 
         int finalCustomsCount = Integer.valueOf(vars.get(curIndex));
@@ -199,6 +203,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         for (int i = 0; i < finalCustomsCount; i++) {
             MutableBoolean startDateHasExactTime = new MutableBoolean(false);
             MutableBoolean endDateHasExactTime = new MutableBoolean(false);
+            MutableFloat longitude = new MutableFloat(0f);
+            MutableFloat latitude = new MutableFloat(0f);
 
             Date startDate = tryParseDate(vars.get(curIndex), startDateHasExactTime);
             curIndex++;
@@ -218,10 +224,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             curIndex++;
             String apartmentNumber = vars.get(curIndex);
             curIndex++;
-            float longitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
-            float latitude = Float.valueOf(vars.get(curIndex));
-            curIndex++;
+            boolean hasLocation = tryReadLocation(vars.get(curIndex), vars.get(curIndex + 1), longitude, latitude);
+            curIndex += 2;
 
             entries.add(new FinalCustoms(startDate,
                     startDateHasExactTime.value,
@@ -234,8 +238,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     street,
                     houseNumber,
                     apartmentNumber,
-                    latitude,
-                    longitude));
+                    hasLocation,
+                    latitude.value,
+                    longitude.value));
         }
 
         //Add
@@ -283,5 +288,21 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                 return null;
             }
         }
+    }
+
+    private boolean tryReadLocation(String longitudeStr, String latitudeStr, MutableFloat longitude, MutableFloat latitude) {
+        if( longitudeStr == null
+                || longitudeStr.length() == 0
+                || latitudeStr == null
+                || latitudeStr.length() == 0 ) {
+            longitude.value = 0f;
+            latitude.value = 0f;
+            return false;
+        }
+
+        longitude.value = Float.valueOf(longitudeStr);
+        latitude.value = Float.valueOf(latitudeStr);
+
+        return true;
     }
 }

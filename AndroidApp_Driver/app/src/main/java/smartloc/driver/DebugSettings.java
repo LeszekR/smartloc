@@ -50,6 +50,7 @@ public class DebugSettings {
                     "Prosty Zakręt",
                     "8",
                     "40",
+                    true,
                     90.349f,
                     -39.12f);
 
@@ -57,7 +58,7 @@ public class DebugSettings {
 
             Loading loading2 = new Loading(new Date(),
                     true,
-                    new Date(),
+                    null,
                     true,
                     "Fabryka jakaśtam",
                     "Jakieś miasto",
@@ -66,6 +67,7 @@ public class DebugSettings {
                     "Ulica ABC",
                     "1",
                     "2",
+                    true,
                     -35.859f,
                     71.94f);
 
@@ -82,6 +84,7 @@ public class DebugSettings {
                     "Ulica ABC",
                     "1",
                     "2",
+                    true,
                     -35.859f,
                     71.94f);
 
@@ -112,6 +115,7 @@ public class DebugSettings {
                     "Prosty Zakręt",
                     "8",
                     "40",
+                    true,
                     90.349f,
                     -39.12f);
 
@@ -128,6 +132,7 @@ public class DebugSettings {
                     "Ulica ABC",
                     "1",
                     "2",
+                    true,
                     -35.859f,
                     71.94f);
 
