@@ -54,11 +54,11 @@ function htmlOrderListRow(dane) {
     wstawTekst(wiersz, newRow, "zlec_klient", dane["klient"]);
     wstawTekst(wiersz, newRow, "zlec_nr_klienta", dane["kli_zlec_nr"]);
 
-    wstawTekst(wiersz, newRow, "zlec_term_zalad", dane["zal_kli_start_data"] + '<br>' + formatTime(dane["zal_kli_start_godz"]));
+    wstawTekst(wiersz, newRow, "zlec_term_zalad", dane["zal_kli_end_data"] + '<br>' + formatTime(dane["zal_kli_end_godz"]));
     wstawTekst(wiersz, newRow, "zlec_zalad_kod", formatPostCode(dane["zal_kod_poczt"]));
     wstawTekst(wiersz, newRow, "zlec_miasto_zalad", dane["zal_miasto"] + '<br>(' + dane["zal_liczba_miejsc"] + ')');
 
-    wstawTekst(wiersz, newRow, "zlec_termin_rozlad", dane["rozl_kli_start_data"] + '<br>' + formatTime(dane["rozl_kli_start_godz"]));
+    wstawTekst(wiersz, newRow, "zlec_termin_rozlad", dane["rozl_kli_end_data"] + '<br>' + formatTime(dane["rozl_kli_end_godz"]));
     wstawTekst(wiersz, newRow, "zlec_rozlad_kod", formatPostCode(dane["rozl_kod_poczt"]));
     wstawTekst(wiersz, newRow, "zlec_miasto_rozlad", dane["rozl_miasto"] + '<br>(' + dane["rozl_liczba_miejsc"] + ')');
 

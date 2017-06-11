@@ -89,6 +89,8 @@ function selOrderSent($wiadomosc_id) {
 }
 //------------------------------------------------------------------------------
 function selOrderDeadlines($ordNr) {
+    // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
+    // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
     return sqlSelect('selOrderDeadlines',"public.sl_samochod_zlecenie", 
             "EXTRACT(epoch from zalad_termin) AS start, EXTRACT(epoch from rozlad_termin) AS koniec", 
             "nr_zlec_naszego=$1", 
@@ -153,14 +155,14 @@ function selOrdersAll() {
                 klient, 
                 kli_zlec_nr,
                 
-                zal_kli_start_data,
-                zal_kli_start_godz,
+                zal_kli_end_data,
+                zal_kli_end_godz,
                 zal_kod_poczt,
                 zal_miasto,
                 zal_liczba_miejsc,
                 
-                rozl_kli_start_data,
-                rozl_kli_start_godz,
+                rozl_kli_end_data,
+                rozl_kli_end_godz,
                 rozl_kod_poczt,
                 rozl_miasto,
                 rozl_liczba_miejsc,
@@ -308,7 +310,7 @@ function selMessages($samochod_id, $start, $koniec){
                 od_kierowcy AS od_kier, 
                 n_poz, o_poz, c_poz, 
                 tresc, 
-                plik, 
+                zdjecie, 
                 c, 
                 EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
                     WHERE wiadomosc_id = wiadomosc.id) AS zlec
