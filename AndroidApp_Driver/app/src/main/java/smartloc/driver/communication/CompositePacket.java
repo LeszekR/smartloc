@@ -14,7 +14,7 @@ public class CompositePacket {
     public CompositePacket(String sendableString, boolean fromServer) {
         packets = new ArrayList<>();
 
-        for (String packet : sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)))) {
+        for (String packet : sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1)) {
             if (packet.isEmpty())
                 continue;
 

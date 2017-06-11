@@ -20,6 +20,7 @@ public abstract class EntryWithAddress extends Entry {
     private String street;
     private String houseNumber;
     private String apartmentNumber;
+    private boolean hasLocation;
     private float latitude;
     private float longitude;
 
@@ -34,6 +35,7 @@ public abstract class EntryWithAddress extends Entry {
                             String street,
                             String houseNumber,
                             String apartmentNumber,
+                            boolean hasLocation,
                             float latitude,
                             float longitude) {
         this.startDate = startDate;
@@ -47,6 +49,7 @@ public abstract class EntryWithAddress extends Entry {
         this.street = street;
         this.houseNumber = houseNumber;
         this.apartmentNumber = apartmentNumber;
+        this.hasLocation = hasLocation;
         this.latitude = latitude;
         this.longitude = longitude;
     }
@@ -96,6 +99,10 @@ public abstract class EntryWithAddress extends Entry {
         return apartmentNumber;
     }
 
+    public boolean getHasLocation() {
+        return hasLocation;
+    }
+
     public float getLatitude() {
         return latitude;
     }
@@ -143,9 +150,11 @@ public abstract class EntryWithAddress extends Entry {
                 }
 
                 //Latitude/longitude
-                boolean hidden = order.getStatus() == Status.CURRENT && !order.wasRead();
-                sb.append("<br/>");
-                OrderUIUtility.addLatLongBox(sb, latitude, longitude, hidden);
+                if( hasLocation ) {
+                    boolean hidden = order.getStatus() == Status.CURRENT && !order.wasRead();
+                    sb.append("<br/>");
+                    OrderUIUtility.addLatLongBox(sb, latitude, longitude, hidden);
+                }
             }
         }
         sb.append("</div>");

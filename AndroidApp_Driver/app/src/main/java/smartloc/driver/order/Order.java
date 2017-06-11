@@ -12,7 +12,7 @@ public class Order {
     private int revision; // unique
     private String orderID;
     private Status status;
-    private String trailorType;
+    private String trailerType;
     private String cargo;
     private String loadingRefNo;
     private String extraInfo;
@@ -24,7 +24,7 @@ public class Order {
     public Order(int revision,
                  String orderID,
                  Status status,
-                 String trailorType,
+                 String trailerType,
                  String cargo,
                  String loadingRefNo,
                  String extraInfo,
@@ -32,7 +32,7 @@ public class Order {
         this.revision = revision;
         this.orderID = orderID;
         this.status = status;
-        this.trailorType = trailorType;
+        this.trailerType = trailerType;
         this.cargo = cargo;
         this.loadingRefNo = loadingRefNo;
         this.extraInfo = extraInfo;
@@ -51,8 +51,8 @@ public class Order {
         return status;
     }
 
-    public String getTrailorType() {
-        return trailorType;
+    public String getTrailerType() {
+        return trailerType;
     }
 
     public String getCargo() {
@@ -97,10 +97,10 @@ public class Order {
             //Trailor type
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                sb.append(Util.translate(R.string.trailor_type) + ':');
+                sb.append(Util.translate(R.string.trailer_type) + ':');
                 sb.append("<br/>");
 
-                sb.append(trailorType);
+                sb.append(trailerType);
             }
             sb.append("</div>");
 

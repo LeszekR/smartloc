@@ -15,8 +15,10 @@ public class NetworkErrorDialog {
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 
         if (statusCode == HttpURLConnection.HTTP_BAD_REQUEST) {
-            builder.setMessage(response)
-                    .setTitle(Util.translate(R.string.authentication_error_title));
+            if( response != null )
+                builder.setMessage(response);
+
+            builder.setTitle(Util.translate(R.string.authentication_error_title));
         } else if (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) {
             String message = Util.translate(R.string.authentication_error_message);
             if (Main.getInstance().getPersistentData().hasEverHadPassword())
@@ -25,7 +27,11 @@ public class NetworkErrorDialog {
             builder.setMessage(message)
                     .setTitle(Util.translate(R.string.authentication_error_title));
         } else {
-            builder.setMessage(Util.translate(R.string.default_network_error_message) + "\n\n" + response)
+            String message = Util.translate(R.string.default_network_error_message);
+            if( response != null )
+                message += "\n\n" + response;
+
+            builder.setMessage(message)
                     .setTitle(Util.translate(R.string.default_network_error_title));
         }
 

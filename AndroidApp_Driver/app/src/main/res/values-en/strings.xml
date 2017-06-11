@@ -20,7 +20,7 @@
     <string name="button_messages">Messages</string>
     <string name="edit_view_hint_new_message">New message...</string>
     <string name="text_view_messages_title">Messages</string>
-    <string name="trailor_type">trailor type</string>
+    <string name="trailor_type">REMOVEME</string>
     <string name="cargo">cargo</string>
     <string name="loading_ref_no">loading ref no</string>
     <string name="extra_info">important info</string>
@@ -74,4 +74,7 @@
     <string name="dialog_read_order_before_copying_coordinates">Copying gps coordinates works after reading the whole order. Read it and push the button \"I have read the order\", which is at the end. Since that moment you will have access to gps coordinates.</string>
     <string name="latitude">Latitude</string>
     <string name="longitude">Longitude</string>
+    <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
+    <string name="coordinates_copied">Coordinates copied to clipboard.</string>
+    <string name="trailer_type">trailer type</string>
 </resources>
