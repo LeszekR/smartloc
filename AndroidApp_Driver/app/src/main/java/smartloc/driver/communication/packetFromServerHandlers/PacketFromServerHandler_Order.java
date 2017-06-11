@@ -31,7 +31,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             return; // just don't do anything if we already have it
 
         String orderID = vars.get(1);
-        String trailorType = vars.get(2);
+        String trailerType = vars.get(2);
         String cargo = vars.get(3);
         String loadingRefNo = vars.get(4);
         String extraInfo = vars.get(5);
@@ -246,7 +246,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             Order newOrder = new Order(revision,
                     orderID,
                     Status.CURRENT,
-                    trailorType,
+                    trailerType,
                     cargo,
                     loadingRefNo,
                     extraInfo,
