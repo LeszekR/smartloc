@@ -4,6 +4,8 @@ import java.util.Date;
 
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUIUtility;
+import smartloc.driver.order.OrderUtility;
+import smartloc.driver.order.Status;
 
 public abstract class EntryWithAddress extends Entry {
     //Data
@@ -141,8 +143,9 @@ public abstract class EntryWithAddress extends Entry {
                 }
 
                 //Latitude/longitude
+                boolean hidden = order.getStatus() == Status.CURRENT && !order.wasRead();
                 sb.append("<br/>");
-                OrderUIUtility.addLatLongBox(sb, latitude, longitude);
+                OrderUIUtility.addLatLongBox(sb, latitude, longitude, hidden);
             }
         }
         sb.append("</div>");
