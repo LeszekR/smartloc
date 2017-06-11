@@ -119,6 +119,8 @@ function refreshTruckData(i, teraz) {
 
 //------------------------------------------------------------------------------
 function wstawTekst(wrsz, newRow, id, tekst) {
+    if (tekst.indexOf("(0)") > -1) tekst = '';
+    tekst = tekst.replace('undefined','');
     if (newRow) {
         var pole = "";
         pole += "<td class=\"" + id + "\">";
