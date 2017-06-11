@@ -71,5 +71,7 @@
     <string name="i_have_read_order">I have read the whole order</string>
     <string name="cant_open_messages_because_order_not_read">You must read your current order first.</string>
     <string name="i_have_read_order_text_message">I have read the whole order</string>
+    <string name="dialog_read_order_before_copying_coordinates_title">Read the order first</string>
+    <string name="dialog_read_order_before_copying_coordinates">Copying gps coordinates works after reading the whole order. Read it and push the button \"I have read the order\", which is at the end. Since that moment you will have access to gps coordinates.</string>
 
 </resources>

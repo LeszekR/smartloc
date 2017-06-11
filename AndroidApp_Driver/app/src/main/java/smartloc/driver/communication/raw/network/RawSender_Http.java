@@ -55,7 +55,7 @@ public class RawSender_Http {
             persistentData.setLastNetworkRequestStatus(lastNetworkRequestStatus);
         }
 
-        if( statusCode == HttpURLConnection.HTTP_OK) {
+        if( statusCode == HttpURLConnection.HTTP_OK ) {
             Set<Packet> packetsToSend = persistentData.getPacketsToSend();
 
             // remove from packets to send, because sent successfully

@@ -31,7 +31,7 @@ public class NetworkErrorDialog {
 
         builder.setNeutralButton(R.string.dialog_ok, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
-
+                dialog.cancel();
             }
         });
 

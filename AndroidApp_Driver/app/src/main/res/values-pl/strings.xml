@@ -70,4 +70,6 @@
     <string name="phone_number_dialog_message">Wprowadź swój numer telefonu</string>
     <string name="phone_number_dialog_title">Numer telefonu wymagany</string>
     <string name="i_have_read_order_text_message">Zlecenie przeczytane</string>
+    <string name="dialog_read_order_before_copying_coordinates_title">Najpierw przeczytaj zlecenie</string>
+    <string name="dialog_read_order_before_copying_coordinates">Kopiowanie współrzędnych działa po przeczytaniu całego zlecenia. Przeczytaj całe zlecenie i naciśnij przycisk \"przeczytałem\", który jest na końcu. Od tej chwili będziesz mieć dostęp do współrzędnych.</string>
 </resources>
