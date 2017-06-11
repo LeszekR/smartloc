@@ -19,6 +19,7 @@ import smartloc.driver.persistentData.PersistentData;
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Data
     private CompositePacket compositePacket;
+    private String usedPassword;
 
     //Result
     private String response;
@@ -37,8 +38,12 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
         Map<String, String> params = new HashMap<>();
         params.put(RawSender.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
-        if (compositePacket.toSendableString().charAt(0) != PacketTypeToServer.ACTIVATE.getSymbol())
-            params.put(RawSender.PASSWORD_KEY, persistentData.getPassword());
+
+        String password = persistentData.getPassword();
+        if (password != null)
+            params.put(RawSender.PASSWORD_KEY, password);
+        usedPassword = password;
+
         params.put(RawSender.PHONE_NUMBER_KEY, Util.getPhoneNumber());
 
         BinaryDataWrapper data = null;
@@ -77,6 +82,6 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
                 .getSender()
                 .getRawSender()
                 .getHttpRawSender()
-                .handleAsyncHttpRequestResponse(response, statusCode, compositePacket);
+                .handleAsyncHttpRequestResponse(response, statusCode, usedPassword, compositePacket);
     }
 }

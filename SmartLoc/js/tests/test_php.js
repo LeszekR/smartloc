@@ -33,7 +33,7 @@ function testWiadomMobil() {
     }
     var data = new Date();
     var czas = data.getTime().toString().substr(0, 10);
-    tx = typ + msgId + czas + '*18.611*54.371*' + tx.substr(2) ;
+    tx = typ + msgId + czas + '*18.611*54.371*' + tx.substr(2);
 
     // zgromadzenie plików wybranych do wysłania z wiadomością
     var pliki = $('#wybor_plikow');
@@ -186,4 +186,3 @@ function testUsunOstPozycje() {
                 success: wynikZapytBazy
             });
 }
-

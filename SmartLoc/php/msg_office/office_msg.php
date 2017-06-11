@@ -18,6 +18,8 @@ if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 //------------------------------------------------------------------------------
 function receiveMsgFromOffice($trucks, $msg) {
 
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    
     $sendTime = time();
 
     $author = $_SESSION['imie'] . ' ' . $_SESSION['nazwisko'];
@@ -73,7 +75,6 @@ function receiveMsgFromOffice($trucks, $msg) {
 
     // send all msgs to all drivers
     if ($i > 0) {
-        $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         require $ROOT . '/php/msg_phone/send_to_phone.php';
 
         foreach ($messages as $m) {

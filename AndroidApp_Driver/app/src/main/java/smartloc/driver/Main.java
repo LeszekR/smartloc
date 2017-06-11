@@ -13,9 +13,12 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import java.net.HttpURLConnection;
+
 import smartloc.driver.communication.AuthenticationChecker;
 import smartloc.driver.communication.Receiver;
 import smartloc.driver.communication.Sender;
+import smartloc.driver.communication.raw.network.LastNetworkRequestStatus;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
@@ -135,15 +138,24 @@ public class Main extends Application {
         }
 
         // show network error dialog
-        int statusCode = persistentData.getLastNetworkSendStatusCode();
-        if (statusCode != 200) {
-            String response = persistentData.getLastNetworkSendResponse();
+        LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+            int statusCode = lastNetworkRequestStatus.getStatusCode();
 
-            AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(activity, statusCode, response);
-            networkErrorDialog.show();
+            // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used is the same we have now (it could change in the meantime)
+            if( statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
+                    || Util.stringsSame(persistentData.getPassword(), lastNetworkRequestStatus.getUsedPassword())) {
+                // set password to null because it's invalid
+                persistentData.setPassword(null);
 
-            persistentData.setLastNetworkSendStatusCode(200); // Assume now everything will be OK
-            persistentData.setLastNetworkSendResponse(null);
+                AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(activity,
+                        statusCode,
+                        lastNetworkRequestStatus.getResponse());
+
+                networkErrorDialog.show();
+            }
+
+            persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
         }
     }
 

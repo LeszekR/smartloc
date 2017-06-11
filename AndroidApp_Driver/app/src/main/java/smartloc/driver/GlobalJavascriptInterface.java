@@ -1,5 +1,6 @@
 package smartloc.driver;
 
+import android.app.AlertDialog;
 import android.webkit.JavascriptInterface;
 
 import java.util.Set;
@@ -7,7 +8,9 @@ import java.util.Set;
 import smartloc.driver.activities.BaseActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
 import smartloc.driver.activities.WebViewActivity;
+import smartloc.driver.dialogs.ReadOrderBeforeCopyingCoordinatesDialog;
 import smartloc.driver.order.Order;
+import smartloc.driver.order.OrderUtility;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessageUtility;
 
@@ -17,6 +20,16 @@ public class GlobalJavascriptInterface {
 
     @JavascriptInterface
     public void copyLocation(float latitude, float longitude) {
+        if( !OrderUtility.currentOrderReadOrNoCurrentOrder() ) {
+            BaseActivity activity = BaseActivity.getCurrentActivity();
+            if( activity != null ) {
+                AlertDialog dialog = ReadOrderBeforeCopyingCoordinatesDialog.newInstance(activity);
+                dialog.show();
+            }
+
+            return;
+        }
+
         Util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
     }
 

@@ -3,6 +3,7 @@ package smartloc.driver.order;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import smartloc.driver.R;
 import smartloc.driver.Util;
 
 public class OrderUIUtility {
@@ -13,7 +14,7 @@ public class OrderUIUtility {
             return new SimpleDateFormat("d MMM").format(date);
     }
 
-    public static void addLatLongBox(StringBuilder sb, float latitude, float longitude) {
+    public static void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
         sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
         {
             sb.append("<table style='width: 100%; text-align: center;'>");
@@ -23,14 +24,20 @@ public class OrderUIUtility {
                     //Latitude
                     sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");
                     {
-                        sb.append(Util.latitudeToString(latitude));
+                        if( hidden )
+                            sb.append(Util.translate(R.string.latitude));
+                        else
+                            sb.append(Util.latitudeToString(latitude));
                     }
                     sb.append("</td>");
 
                     //Longitude
                     sb.append("<td>");
                     {
-                        sb.append(Util.longitudeToString(longitude));
+                        if( hidden )
+                            sb.append(Util.translate(R.string.longitude));
+                        else
+                            sb.append(Util.longitudeToString(longitude));
                     }
                     sb.append("</td>");
                 }
