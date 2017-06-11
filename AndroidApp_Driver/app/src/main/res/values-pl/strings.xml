@@ -75,4 +75,5 @@
     <string name="latitude">Szerokość</string>
     <string name="longitude">Długość</string>
     <string name="cant_send_text_message_because_not_auth">Twoje konto jest nieaktywne.</string>
+    <string name="coordinates_copied">Współrzędne skopiowane do schowka.</string>
 </resources>

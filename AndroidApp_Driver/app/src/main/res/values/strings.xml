@@ -76,5 +76,6 @@
     <string name="longitude">Longitude</string>
     <string name="latitude">Latitude</string>
     <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
+    <string name="coordinates_copied">Coordinates copied to clipboard.</string>
 
 </resources>

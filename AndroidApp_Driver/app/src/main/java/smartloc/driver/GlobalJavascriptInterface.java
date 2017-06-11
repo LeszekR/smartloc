@@ -2,6 +2,7 @@ package smartloc.driver;
 
 import android.app.AlertDialog;
 import android.webkit.JavascriptInterface;
+import android.widget.Toast;
 
 import java.util.Set;
 
@@ -20,8 +21,9 @@ public class GlobalJavascriptInterface {
 
     @JavascriptInterface
     public void copyLocation(float latitude, float longitude) {
+        BaseActivity activity = BaseActivity.getCurrentActivity();
+
         if( !OrderUtility.currentOrderReadOrNoCurrentOrder() ) {
-            BaseActivity activity = BaseActivity.getCurrentActivity();
             if( activity != null ) {
                 AlertDialog dialog = ReadOrderBeforeCopyingCoordinatesDialog.newInstance(activity);
                 dialog.show();
@@ -31,6 +33,9 @@ public class GlobalJavascriptInterface {
         }
 
         Util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
+
+        if( activity != null )
+            Toast.makeText(activity, Util.translate(R.string.coordinates_copied), Toast.LENGTH_SHORT).show();
     }
 
     @JavascriptInterface
