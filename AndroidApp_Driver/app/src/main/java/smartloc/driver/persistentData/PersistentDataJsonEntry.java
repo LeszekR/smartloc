@@ -48,16 +48,12 @@ public class PersistentDataJsonEntry<T> {
         return cachedData;
     }
 
-    public void update() {
-        String json = gson.toJson(cachedData, typeTokenType);
+    public void set(T data) {
+        String json = gson.toJson(data, typeTokenType);
 
         sharedPreferences.edit().putString(key, json).apply();
-    }
 
-    public void set(T data) {
         cachedData = data;
         hasCachedData = true;
-
-        update();
     }
 }

@@ -2,25 +2,27 @@ package smartloc.driver.activities;
 
 import android.content.ContentResolver;
 import android.content.Intent;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Matrix;
-import android.graphics.drawable.BitmapDrawable;
-import android.graphics.drawable.Drawable;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.support.v4.content.FileProvider;
 import android.text.Html;
-import android.util.Base64;
 import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
 
-import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.URI;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -280,6 +282,46 @@ public class TextMessagesActivity extends WebViewActivity {
         return bitmap;
     }
 
+    private int getOrientation(Uri imageSource){
+        String[] orientationColumn = {MediaStore.Images.Media.ORIENTATION};
+        Cursor cur = managedQuery(imageSource, orientationColumn, null, null, null);
+        int orientation = -1;
+        if (cur != null && cur.moveToFirst()) {
+            int columnIndex = cur.getColumnIndex(orientationColumn[0]);
+            if (columnIndex >= 0){
+                return cur.getInt(columnIndex);
+            }
+            cur.close();
+        }
+        return ExifInterface.ORIENTATION_UNDEFINED;
+    }
+
+    private Bitmap rotatePhoto(Bitmap bitmap, Uri imageSource){
+        int orientation = getOrientation(imageSource);
+
+        Matrix matrix = new Matrix();
+
+        switch(orientation){
+            case ExifInterface.ORIENTATION_UNDEFINED:
+            case ExifInterface.ORIENTATION_NORMAL:
+                return bitmap;
+
+            case ExifInterface.ORIENTATION_ROTATE_90:
+                matrix.postRotate(90);
+                break;
+
+            case ExifInterface.ORIENTATION_ROTATE_180:
+                matrix.postRotate(180);
+                break;
+
+            case ExifInterface.ORIENTATION_ROTATE_270:
+                matrix.postRotate(270);
+                break;
+        }
+
+        return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
+    }
+
     private static Bitmap resizePhoto(Bitmap photo) {
         float width = photo.getWidth();
         float height = photo.getHeight();
@@ -299,15 +341,19 @@ public class TextMessagesActivity extends WebViewActivity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
+        Uri source = null;
+
         if (resultCode == RESULT_OK) {
             Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
 
             if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
                 bitmap = grabImage();
+                source = imageUri;
 
             } else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
                 try {
                     bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), data.getData());
+                    source = data.getData();
                 } catch (IOException e) {
                     e.printStackTrace();
                     Log.e(LOG_TAG, "IO error: " + e.getMessage());
@@ -317,9 +363,13 @@ public class TextMessagesActivity extends WebViewActivity {
                             Toast.LENGTH_LONG
                     ).show();
                     bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                    source = null;
                 }
             }
 
+            if (source != null) {
+                bitmap = rotatePhoto(bitmap, source);
+            }
             bitmap = resizePhoto(bitmap);
             TextMessageUtility.sendAndRegister("", bitmap);
         }

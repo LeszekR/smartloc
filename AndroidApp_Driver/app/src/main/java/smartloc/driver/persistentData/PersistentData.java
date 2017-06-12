@@ -115,8 +115,11 @@ public class PersistentData {
     }
 
     public void setTextMessagePhoto(TextMessage message, String photo){
-        textMessagesPhotos.get().put(message.getUniqueTextMessageId(), photo);
-        textMessagesPhotos.update();
+        Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
+
+        textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);
+
+        textMessagesPhotos.set(textMessagesPhotosMap);
     }
 
     public Set<Packet> getPacketsToSend() {
