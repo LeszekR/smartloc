@@ -80,6 +80,8 @@ function formatPostCode(kod_poczt) {
 
 //------------------------------------------------------------------------------
 function formatTime(time) {
+    if (time === '') return '';
+    
     var t = time.split(":");
     return t[0] + ':' + t[1];
 }

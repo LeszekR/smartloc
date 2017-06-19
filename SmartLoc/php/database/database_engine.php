@@ -26,10 +26,8 @@ class BazaPg {
     //......................................................
     private static function setDataBaseAddr() {
 
-        $name = gethostbyaddr('192.168.2.220');
-
         // poza siecią biurową
-        if ($name === '192.168.2.220') {
+        if (gethostbyaddr('192.168.2.220') === '192.168.2.220') {
             self::$host = ($_SERVER['SERVER_ADDR']);
             self::$baza = 'rm_robocza_develop';
         }
