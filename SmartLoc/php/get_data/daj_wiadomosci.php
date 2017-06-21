@@ -11,6 +11,7 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $messages = dajWiadomosci($zlecenie);
 }
 
+if ($messages === '') $messages = '""';
 $data = '{"wiadomosci":' . $messages . "}";
 sendHttp($data);
 

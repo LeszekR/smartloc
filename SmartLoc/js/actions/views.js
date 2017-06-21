@@ -27,7 +27,6 @@ function showRoute() {
     clearBigPic();
     wiad_html.forEach(pokazElement);
 
-
     setActiveView("route");
 }
 

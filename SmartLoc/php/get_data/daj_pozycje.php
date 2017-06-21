@@ -11,6 +11,7 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $pozycje = dajPozycje($zlecenie);
 }
 
+if ($pozycje === '') $pozycje = '""';
 $data = '{"pozycje":' . $pozycje . "}";
 sendHttp($data);
 

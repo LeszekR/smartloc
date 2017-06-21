@@ -1,4 +1,4 @@
-<?php
+    <?php
 
 //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 $transakcja = true;
