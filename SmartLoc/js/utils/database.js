@@ -232,7 +232,7 @@ function ustawKontrah(json) {
 
 //------------------------------------------------------------------------------
 function sprawdzBlad(json) {
-    if (json.indexOf("{") != 0)
+    if (json.substring(0,20).replace(/\s+/g, '').indexOf("{") != 0)
         dialog(json);
     return json;
 }

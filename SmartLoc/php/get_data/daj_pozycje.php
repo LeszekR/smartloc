@@ -4,16 +4,14 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_ready_functions.php';
 
 //------------------------------------------------------------------------------
-$pozycje = "";
+$data = "";
 
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $zlecenie = sanitizeText($_GET['zlecenie']);
-    $pozycje = dajPozycje($zlecenie);
+    $data = dajPozycje($zlecenie);
 }
 
-if ($pozycje === '') $pozycje = '""';
-$data = '{"pozycje":' . $pozycje . "}";
-sendHttp($data);
+sendHttp(makeJson($data, 'pozycje'));
 
 //------------------------------------------------------------------------------
 function dajPozycje($zlecenie) {
@@ -33,10 +31,10 @@ function dajPozycje($zlecenie) {
         return '';
     }
 
-    $pozycje = json_encode($pozycje);
+//    $pozycje = json_encode($pozycje);
 //        $pozycje = preg_replace( "/\"(\d+\.*\d*)\"/", '$1', $pozycje );
 //        $pozycje = tworzJSON($pozycje);
-    $pozycje = str_replace('null', '""', $pozycje);
+//    $pozycje = str_replace('null', '""', $pozycje);
 //        $pozycje = str_replace('c:', 't:', $pozycje);
     return $pozycje;
 }

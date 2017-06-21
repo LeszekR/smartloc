@@ -4,16 +4,14 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_ready_functions.php';
 
 //------------------------------------------------------------------------------
-$messages = "";
+$data = '';
 
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     $zlecenie = sanitizeText($_GET['zlecenie']);
-    $messages = dajWiadomosci($zlecenie);
+    $data = dajWiadomosci($zlecenie);
 }
 
-if ($messages === '') $messages = '""';
-$data = '{"wiadomosci":' . $messages . "}";
-sendHttp($data);
+sendHttp(makeJson($data, 'wiadomosci'));
 
 //------------------------------------------------------------------------------
 function dajWiadomosci($zlecenie) {
@@ -34,7 +32,5 @@ function dajWiadomosci($zlecenie) {
         return '';
     }
     
-    $wiadomosci = json_encode($wiadomosci);
-    $wiadomosci = str_replace('null', '""', $wiadomosci);
     return $wiadomosci;
 }
