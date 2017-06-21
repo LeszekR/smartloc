@@ -10,6 +10,7 @@ $grupa_id = $_SESSION['grupa_id'];
 
 
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika
+$data = '';
 if ($grupa_id === 1 || $grupa_id === 2) {
     $data = sqlSelect('',"public.sl_samochod_zlecenie");
 }
@@ -20,11 +21,7 @@ else {
     exit(1);
 }
 
-$data = json_encode($data);
-$data = str_replace('null', '""', $data);
-$data = '{"samochody":' . $data . '}';
-
-sendHttp($data);
+sendHttp(makeJson($data, 'samochody'));
 
 //------------------------------------------------------------------------------
 function dajZleceniaWybrane($grupa_id) {

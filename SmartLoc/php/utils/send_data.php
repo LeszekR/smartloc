@@ -10,3 +10,10 @@ function sendHttp($data) {
         echo $data;
     }
 }
+
+//------------------------------------------------------------------------------
+function makeJson($data, $name) {
+    $data = json_encode($data);
+    $data = str_replace('null', '""', $data);
+    return '{"' . $name . '":' . $data . '}';
+}

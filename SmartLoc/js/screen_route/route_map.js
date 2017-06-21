@@ -139,6 +139,11 @@ function getAddressStatus(address){
 
 //------------------------------------------------------------------------------
 function drawRoutePolyline(addressesList, order){
+    
+        if (dane_poz.length === 0)
+            return;
+        
+    
 	if (routeViewPolyline != null){
 		routeViewPolyline.setMap(null);
 		if (remainingRouteViewPolyline != null){
@@ -171,6 +176,8 @@ function drawRoutePolyline(addressesList, order){
 
 	routeViewPolyline.setMap(routeMap);	
 	
+        
+        
 	var remainingAddresses = [];
 	for(i in addressesList){
 		if (getAddressStatus(addressesList[i]) != "visited"){
@@ -179,39 +186,49 @@ function drawRoutePolyline(addressesList, order){
 	}
 	remainingAddresses.sort(addressesSortFunction);
 	
-	var lastKnownPosition = getLatLngObject(correctPositions[correctPositions.length - 1]);
-	
-	var waypoints = remainingAddresses.slice(0, remainingAddresses.length - 1)
-	for(i in waypoints){
-		waypoints[i] = {
-			location: getLatLngObject(waypoints[i]),
-			stopover: true,
-		};
-	}
-	
-	var data = {
-		origin: lastKnownPosition,
-		waypoints: waypoints,
-		destination: getLatLngObject(remainingAddresses[remainingAddresses.length - 1]),
-		travelMode: 'DRIVING'
-	};
-	
-	directionsService.route(data, function(result, status) {
-		if (result.routes[0] !== undefined){
-			remainingRouteViewPolyline = new google.maps.Polyline({
-				path: result.routes[0].overview_path,
-				geodesic: true,
-				strokeColor: routeNiePrzejKolor,
-				strokeOpacity: routeNiePrzejPrzezrocz,
-				strokeWeight: routeNiePrzejGrubosc
-			});
+        
+        // TODO ==> obsłużyć brak ostatniej znanej pozycji - tu teraz jest PROWIZORKA
+        var lastKnownPosition ;
+        if (correctPositions.length > 0)
+            lastKnownPosition = getLatLngObject(correctPositions[correctPositions.length - 1]);
+        else
+            lastKnownPosition = getLatLngObject(dane_adr[0]);
+        //----------------------------------------------------
+        
+        
+        var waypoints = remainingAddresses.slice(0, remainingAddresses.length - 1)
+        for(i in waypoints){
+                waypoints[i] = {
+                        location: getLatLngObject(waypoints[i]),
+                        stopover: true,
+                };
+        }
 
-			remainingRouteViewPolyline.setMap(routeMap);	
-		}
-		else {
-			remainingRouteViewPolyline = null;
-		}
-	});
+        var data = {
+                origin: lastKnownPosition,
+                waypoints: waypoints,
+                destination: getLatLngObject(remainingAddresses[remainingAddresses.length - 1]),
+                travelMode: 'DRIVING'
+        };
+ 
+
+        directionsService.route(data, function(result, status) {
+                if (result.routes[0] !== undefined){
+                        remainingRouteViewPolyline = new google.maps.Polyline({
+                                path: result.routes[0].overview_path,
+                                geodesic: true,
+                                strokeColor: routeNiePrzejKolor,
+                                strokeOpacity: routeNiePrzejPrzezrocz,
+                                strokeWeight: routeNiePrzejGrubosc
+                        });
+
+                        remainingRouteViewPolyline.setMap(routeMap);	
+                }
+                else {
+                        remainingRouteViewPolyline = null;
+                }
+        });
+
 }
 
 

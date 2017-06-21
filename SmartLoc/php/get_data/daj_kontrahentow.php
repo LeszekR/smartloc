@@ -17,10 +17,7 @@ $sql = "SELECT DISTINCT id, nazwa
         ";
         
 $data = BazaPg::sqlZapytanie(null, $sql);
-$data = json_encode($data);
-$data = '{"kontrahenci":' . $data . '}';
-echo $data;
-
+echo makeJson($data, 'kontrahenci');
 
 
 

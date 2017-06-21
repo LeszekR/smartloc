@@ -4,7 +4,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/database/database_simple_requests.php';
 
 //------------------------------------------------------------------------------
-$adresy = "";
+$data = "";
 
 if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
 
@@ -14,11 +14,9 @@ if (isset($_GET["zlecenie"]) && !empty($_GET["zlecenie"])) {
     if (isset($_GET["pelne"]) && !empty($_GET["pelne"])) {
         $pelne = sanitizeText($_GET["pelne"]);
     }
-    $adresy = dajAdresy($zlecenie, $pelne);
+    $data = dajAdresy($zlecenie, $pelne);
 }
-
-$data = '{"adresy":' . $adresy . "}";
-sendHttp($data);
+sendHttp(makeJson($data, 'adresy'));
 
 //------------------------------------------------------------------------------
 function dajAdresy($zlecenie, $pelne) {
@@ -33,8 +31,8 @@ function dajAdresy($zlecenie, $pelne) {
 
     $adresy = sqlSelect('',"public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
     
-    $adresy = json_encode($adresy);
-    $adresy = str_replace('null', '""', $adresy);
+//    $adresy = json_encode($adresy);
+//    $adresy = str_replace('null', '""', $adresy);
     $adresy = str_replace('adunek', '', $adresy);
 
     return $adresy;

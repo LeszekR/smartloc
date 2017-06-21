@@ -571,15 +571,15 @@ DETAIL:  Niepoprawne ograniczenia wiersza (1519, 6, null, null, null).<br><br>Za
 2017-Jan-Sat 05:40:01Postgres:<br>BŁĄD:  pusta wartość w kolumnie "c" narusza ograniczenie wymaganej wartości
 DETAIL:  Niepoprawne ograniczenia wiersza (1521, 6, null, null, null).<br><br>Zapytanie SQL:<br>INSERT INTO smartloc.pozycja (samochod_id, c, x, y) VALUES ($1, $2, $3, $4);<br><br> - 0
 2017-Jan-Sat 09:05:09Postgres:<br>BŁĄD:  operator nie jest unikalny: date + unknown
-LINE 4:                 (zal_kli_start_data + ' ' + zal_kli_start_go...
+LINE 4:                 (zal_kli_end_data + ' ' + zal_kli_end_go...
                                             ^
 HINT:  Nie można wybrać najlepiej pasującego operatora. Być może należy dodać jawne rzutowanie typów.<br><br>Zapytanie SQL:<br>SELECT 
                 klient, 
                 kli_zlec_nr,
-                (zal_kli_start_data + ' ' + zal_kli_start_godz) AS zal_kli_termin,
+                (zal_kli_end_data + ' ' + zal_kli_end_godz) AS zal_kli_termin,
                 zal_kod_poczt,
                 (zal_miasto + ' (' + zal_liczba_miejsc + ')') AS zal_miasto_liczba,
-                (rozl_kli_start_data + ' ' + rozl_kli_start_godz) AS rozl_kli_termin,
+                (rozl_kli_end_data + ' ' + rozl_kli_end_godz) AS rozl_kli_termin,
                 rozl_kod_poczt,
                 (rozl_miasto + ' (' + rozl_liczba_miejsc + ')') AS rozl_miasto_liczba,
                 (kli_cena + ' ' + kli_wal) AS kli_cena_wal,
@@ -12701,7 +12701,2297 @@ DETAIL:  A field with precision 9, scale 6 must round to an absolute value less 
 CONTEXT:  SQL statement "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
         VALUES (p_samochod_id, p_x, p_y, p_c)"
 PL/pgSQL function smartloc.zapisz_pozycje(integer,numeric,numeric,integer) line 11 at SQL statement<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+<<<<<<< HEAD
+2017-Jun-Sat 09:28:51Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 09:28:54Postgres:<br>ERROR:  invalid input syntax for integer: "Array"<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 09:29:06Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 09:29:09Postgres:<br>ERROR:  invalid input syntax for integer: "Array"<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 09:29:21Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 09:29:24Postgres:<br>ERROR:  invalid input syntax for integer: "Array"<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 09:48:57Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 09:48:59Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 09:55:52Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 09:55:54Postgres:<br>ERROR:  invalid input syntax for integer: "Array"<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 10:40:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:40:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:41:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:41:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:41:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:41:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:42:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:42:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:42:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:42:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:43:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:43:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:43:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:43:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:44:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:44:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:44:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:44:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:45:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:45:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:45:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:45:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:46:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:46:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:46:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:46:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:47:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:47:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:47:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:56:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:56:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:56:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:56:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:57:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:57:29Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:57:44Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:57:59Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 10:58:14Postgres:<br>ERROR:  relation "public.sl_samochod_zlecenie" does not exist
+LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
+                      ^<br><br>Zapytanie SQL:<br>SELECT * FROM public.sl_samochod_zlecenie;<br><br> - 0
+2017-Jun-Sat 11:04:15Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:04:18Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:04:30Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:04:32Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:04:45Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:04:47Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:05:19Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:07:29Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:07:32Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:08:06Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:08:09Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:08:12Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:08:19Postgres:<br>ERROR:  prepared statement "selTrpAddrData" does not exist<br><br>Zapytanie SQL:<br>SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;<br><br> - 0
+2017-Jun-Sat 11:08:58Postgres:<br>ERROR:  prepared statement "selTrpAddrData" does not exist<br><br>Zapytanie SQL:<br>SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;<br><br> - 0
+2017-Jun-Sat 11:10:27Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:10:29Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:10:42Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:10:44Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:10:56Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:10:59Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:11:12Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:11:14Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:12:12Postgres:<br>ERROR:  prepared statement "selTrpAddrData" does not exist<br><br>Zapytanie SQL:<br>SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;<br><br> - 0
+2017-Jun-Sat 11:15:26Postgres:<br>ERROR:  prepared statement "selTrpAddrData" does not exist<br><br>Zapytanie SQL:<br>SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;<br><br> - 0
+2017-Jun-Sat 11:17:04Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:17:29Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:19:32Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:19:35Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:19:38Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:19:40Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:19:43Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:19:46Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:19:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:19:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:20:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:20:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:20:26Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:20:28Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:20:40Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:20:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:20:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:20:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:21:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:21:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:21:26Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:21:29Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:21:40Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:21:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:21:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:21:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:22:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:22:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:22:26Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:22:29Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:22:41Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:22:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:22:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:22:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:23:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:23:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:23:25Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:23:28Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:23:40Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:23:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:23:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:23:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:24:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:24:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:24:25Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:24:28Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:24:41Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:24:44Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:24:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:24:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:25:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:25:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:25:25Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:25:28Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:25:40Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:25:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:25:55Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:25:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:26:10Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:26:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:26:25Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:26:28Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:26:40Postgres:<br>ERROR:  column "id" does not exist
+LINE 1: SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,...
+               ^<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Sat 11:26:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:26:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:27:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:27:28Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:27:43Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:27:58Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:28:13Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:28:22Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:28:36Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:29:29Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:33:46Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:34:01Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:34:25Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:34:39Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:35:20Postgres:<br>ERROR:  invalid input syntax for integer: ""<br><br>Zapytanie SQL:<br>SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                plik, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c<br><br> - 0
+2017-Jun-Sat 11:38:54Postgres:<br>ERROR:  prepared statement "selTrpAddrData" does not exist<br><br>Zapytanie SQL:<br>SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;<br><br> - 0
+2017-Jun-Sat 11:39:56Postgres:<br>ERROR:  prepared statement "selTrpAddrData" does not exist<br><br>Zapytanie SQL:<br>SELECT 
+                zal_rozl, 
+                kolejn, 
+                przew_start, 
+                przew_end, 
+                nazwa_firmy, 
+                miasto, 
+                kod, 
+                kod_2, 
+                ulica, 
+                nr_domu,
+                nr_lokalu,
+                x, y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY przew_start, kolejn;<br><br> - 0
+=======
 2017-Jun-Sat 09:36:23Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br><br>Zapytanie SQL:<br><br><br> - 0
 2017-Jun-Sat 05:57:13ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
 2017-Jun-Sat 05:58:14ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
 2017-Jun-Sat 05:58:38ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+>>>>>>> 9a72bc3c9393ce2180490678df8d8bd2461e86bf
+2017-Jun-Sun 07:16:30Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:16:45Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:00Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:15Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:16Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:30Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:31Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:45Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:17:46Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:00Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:01Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:15Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:16Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:30Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:31Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:45Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:18:46Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:00Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:01Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:15Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:16Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:30Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:31Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:45Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:19:46Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:00Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:01Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:15Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:16Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:30Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:31Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:45Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:20:46Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:00Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:01Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:15Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:16Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:30Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:31Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:45Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:21:46Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:22:00Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Sun 07:22:01Postgres:<br>ERROR:  prepared statement "selOrderDeadlines" does not exist<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from prz_zalad_termin) AS start, EXTRACT(epoch from prz_rozlad_termin) AS koniec FROM smartloc.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Mon 02:29:30Postgres:<br>ERROR:  invalid input syntax for integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Mon 02:31:06Postgres:<br>ERROR:  invalid input syntax for integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT id,zal_rozl,kolejn,zrealizowane AS status,kod,miasto,x,y,klient_start AS t, klient_end AS t_koniec FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0

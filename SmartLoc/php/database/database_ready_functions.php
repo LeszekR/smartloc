@@ -72,12 +72,12 @@ function selOrderNo($regNo) {
     return sqlSelect('selOrderNo', 'public.sl_samochod_zlecenie', 'nr_zlec_naszego', 'sam_nr_rej = $1', array($regNo));
 }
 //------------------------------------------------------------------------------
-function selTruckId($ordNo) {
-    return sqlSelect('selTruckId', "public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $1", array($ordNo));
+function selTruckIdForOrder($ordNo) {
+    return sqlSelect('selTruckIdForOrder', "public.sl_zlecenie", "samochod_id", "nr_zlec_naszego = $1", array($ordNo));
 }
 //------------------------------------------------------------------------------
 function selTruckIdFromReg($regNo) {
-    return sqlSelect('selTruckId', "public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array(regNo));
+    return sqlSelect('selTruckIdFromReg', "public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array(regNo));
 }
 //------------------------------------------------------------------------------
 function selMsgDataId($msgId) {
@@ -86,6 +86,22 @@ function selMsgDataId($msgId) {
 //------------------------------------------------------------------------------
 function selOrderSent($wiadomosc_id) {
     return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
+}
+//------------------------------------------------------------------------------
+function selOrderDeadlines($ordNr) {
+    // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
+    // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
+    return sqlSelect('selOrderDeadlines',"public.sl_samochod_zlecenie", 
+            "EXTRACT(epoch from zalad_termin) AS start, EXTRACT(epoch from rozlad_termin) AS koniec", 
+            "nr_zlec_naszego=$1", 
+            array($ordNr));
+}
+//------------------------------------------------------------------------------
+function selOrderPositions($samochod_id, $start, $koniec) {
+    return sqlSelect('selOrderPositions','smartloc.pozycja', 'id, c AS t, x, y', 
+                    'samochod_id = $1 AND c >= $2 AND c <= $3 ORDER BY t',
+                    array($samochod_id, $start, $koniec)
+                    );
 }
 //------------------------------------------------------------------------------
 function selLastVersion($ordNo) {
@@ -113,7 +129,7 @@ function selTrpAddrData($ord) {
                 kolejn, 
                 przew_start, 
                 przew_end, 
-                nazwa_firmy, 
+                nazwa_firmy_pelna AS nazwa_firmy, 
                 miasto, 
                 kod, 
                 kod_2, 
@@ -139,14 +155,14 @@ function selOrdersAll() {
                 klient, 
                 kli_zlec_nr,
                 
-                zal_kli_start_data,
-                zal_kli_start_godz,
+                zal_kli_end_data,
+                zal_kli_end_godz,
                 zal_kod_poczt,
                 zal_miasto,
                 zal_liczba_miejsc,
                 
-                rozl_kli_start_data,
-                rozl_kli_start_godz,
+                rozl_kli_end_data,
+                rozl_kli_end_godz,
                 rozl_kod_poczt,
                 rozl_miasto,
                 rozl_liczba_miejsc,
@@ -285,6 +301,42 @@ function selNextStop($ord) {
 function selLastMsgId($phone) {
     $sql = 'SELECT MAX(od_kierowcy) FROM smartloc.wiadomosc WHERE telefon = $1 LIMIT 1';
     return BazaPg::sqlZapytanie('selLastMsgId', $sql, array($phone));
+}
+//------------------------------------------------------------------------------
+function selMessages($samochod_id, $start, $koniec){
+    $sql = "SELECT 
+                wiadomosc.id AS id_wiad, 
+                nadawca AS nadaw, 
+                od_kierowcy AS od_kier, 
+                n_poz, o_poz, c_poz, 
+                tresc, 
+                zdjecie, 
+                c, 
+                EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
+                    WHERE wiadomosc_id = wiadomosc.id) AS zlec
+
+            FROM 
+
+                (SELECT * FROM smartloc.wiadomosc 
+                WHERE 
+                    samochod_id = $1
+                    AND 
+                    n_poz IN 
+                        (SELECT id FROM smartloc.pozycja 
+                        WHERE c >= $2 AND c <= $3) 
+                ) wiadomosc
+
+            LEFT JOIN 
+                (SELECT id, c FROM smartloc.pozycja) poz 
+                ON poz.id = n_poz 
+
+            LEFT JOIN 
+                (SELECT * FROM smartloc.zdjecie) zdj 
+                ON wiadomosc.zdjecie = zdj.id 
+                
+            ORDER BY c";
+
+    return BazaPg::sqlZapytanie('selMessages', $sql, array($samochod_id, $start, $koniec));
 }
 
 //==============================================================================

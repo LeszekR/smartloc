@@ -173,14 +173,14 @@ function prepareTransportOrder($ordNo) {
     if ($nCustBord) {
         $addrCustBord = '*' . $nCustBord . $addrCustBord;
     }
-    if ($addrCustBord == '') {
+    else {
         $addrCustBord = '*0';
     }
 
     if ($nCustFinal) {
         $addrCustFinal = '*' . $nCustFinal . $addrCustFinal;
     }
-    if ($addrCustFinal == '') {
+    else {
         $addrCustFinal = '*0';
     }
 
@@ -199,8 +199,8 @@ function prepareTransportOrder($ordNo) {
                     $f['data_godz_wypl'];
         }
     }
-    if ($ferryData == '') {
-        $ferryData = '*0';
+    else {
+        $ferry = '*0';
     }
 
 
