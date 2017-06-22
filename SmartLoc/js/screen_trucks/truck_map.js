@@ -88,10 +88,12 @@ function deleteCarFromMap(truck){
 }
 
 //------------------------------------------------------------------------------
-function changeTruckMarkerVisibility(marker, visible){
-	if (marker.isVisible() != visible){
-		marker.setVisibility(visible);
-	}
+function changeTruckMarkerVisibility(marker, visible) {
+    if (marker === undefined)
+        return;
+
+    if (marker.isVisible() != visible)
+        marker.setVisibility(visible);
 }
 
 //------------------------------------------------------------------------------

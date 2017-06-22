@@ -5,6 +5,7 @@ var directionsService;
 var routeViewPolyline = null;
 var remainingRouteViewPolyline = null;
 
+//------------------------------------------------------------------------------
 function showRouteMap(order) {
 	if (routeMap == undefined){
 		routeMap = createMap($("#trasa_mapa"));
@@ -35,12 +36,16 @@ function showRouteMap(order) {
 	dodajAkcjeMapyTrasy();
 }
 
+//------------------------------------------------------------------------------
 function refreshRouteMap(order, locationsDataDelta) {
 	if (!isDeltaEmpty(locationsDataDelta)){
+            
+            if (dane_adr !== "") {
 		var addressesList = dane_adr;
 		addressesList.sort(addressesDateIdSortFunction);
 		
 		drawRoutePolyline(addressesList, order);
+            }
 	}
 }
 
@@ -88,12 +93,14 @@ function centerRouteMap(){
 //------------------------------------------------------------------------------
 function drawRoute(order){
 	var addressesList = dane_adr;
-	addressesList.sort(addressesDateIdSortFunction);
 	
 	routeMapMarkerManager.deleteAll();
 	
-	drawRoutePolyline(addressesList, order);
-	showRouteMarkers(addressesList, order);
+    if (addressesList !== "") {
+        addressesList.sort(addressesDateIdSortFunction);
+        drawRoutePolyline(addressesList, order);
+        showRouteMarkers(addressesList, order);
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -103,12 +110,14 @@ function showRouteMarkers(addressesList, order){
 		newMapMessage(message, w);
 	}*/
 	
+    if (addressesList !== "") {
 	for(var a in addressesList){
 		var address = addressesList[a];
 		newRouteAddress(address, a);
 	}
 	
 	routeMapMarkerManager.centerAllMarkers();
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -140,17 +149,17 @@ function getAddressStatus(address){
 //------------------------------------------------------------------------------
 function drawRoutePolyline(addressesList, order){
     
-        if (dane_poz.length === 0)
+        if (dane_poz.length === 0 && addressesList.length === 0)
             return;
         
     
+    // truck route covered up till now
 	if (routeViewPolyline != null){
 		routeViewPolyline.setMap(null);
 		if (remainingRouteViewPolyline != null){
 			remainingRouteViewPolyline.setMap(null);
 		}
 	}
-	
 	
 	var correctPositions = [];
 	for(i in dane_poz){
@@ -177,7 +186,7 @@ function drawRoutePolyline(addressesList, order){
 	routeViewPolyline.setMap(routeMap);	
 	
         
-        
+        // route to order addresses still unvisited by the truck
 	var remainingAddresses = [];
 	for(i in addressesList){
 		if (getAddressStatus(addressesList[i]) != "visited"){
@@ -230,7 +239,6 @@ function drawRoutePolyline(addressesList, order){
         });
 
 }
-
 
 //------------------------------------------------------------------------------
 function getMessageLocationId(message){
@@ -369,9 +377,9 @@ function messageMapUpdate(oldMessage, oldIndex, message, index, modifiedFields){
 //------------------------------------------------------------------------------
 function newRouteAddress(address, index){
 	var location = getLatLngObject(address);
-	if (location == null){			
+
+        if (location == null)
 		return;
-	}
 	
 	var typ = (address.zal_rozl == "zal" ? "loadingPoint" : "unloadingPoint");
 		

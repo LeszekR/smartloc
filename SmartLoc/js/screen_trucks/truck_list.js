@@ -14,9 +14,9 @@ function initMainList() {
 
 //------------------------------------------------------------------------------
 function refreshMainListGui() {
-	wczytaj(function(){
-		makeMainList(true);
-	});
+    wczytaj(function () {
+        makeMainList(true);
+    });
 }
 
 //------------------------------------------------------------------------------
@@ -26,19 +26,29 @@ function refreshMainList() {
 
 //------------------------------------------------------------------------------
 function makeMainList(refresh) {
-    var old_dane_sam = dane_sam;
+    var old_dane_sam = [];
+    var i = dane_sam.length;
+    while (i--)
+        old_dane_sam[i] = dane_sam[i]
 
     dajSamochody(refresh);
 
-    mergeArrays(old_dane_sam, dane_sam, 'sam_nr_rej', newCar, carDeleted, carModified, true, {refresh: refresh});
+    mergeArrays(old_dane_sam, dane_sam,
+            'nr_zlec_naszego,sam_nr_rej',
+            newCar, carDeleted, carModified,
+            true, {refresh: refresh});
 
     refreshTrucksList();
 
-    if (refresh) {
-        // Sortowanie
-        refreshSorting();
+//    // nadanie nowych identyfikatorów wierszom po usunięciu niektórych
+//    if (!isDeltaEmpty())
+//        for (var i = 0; i < dane_sam.length; i++) {
+//            dajElemPoId(dane_sam[i]["wiersz"]).id = 'wiersz_' + i;
+//            dane_sam[i]["wiersz"] = 'wiersz_' + i;
+//        }
 
-        // Filtrowanie
+    if (refresh) {
+        refreshSorting();
         refreshFiltering();
     }
 }
@@ -69,26 +79,24 @@ function carDeleted(carData, index, additionalEventArgs) {
 
 //------------------------------------------------------------------------------
 function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, additionalEventArgs) {
-    if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y) {
+    if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y)
         refreshCarOnMap(newData);
-    }
 }
 
 //------------------------------------------------------------------------------
 function refreshTrucksList() {
-    var listaBody = $("#samoch_lista_body").get(0);
     // czas bieżący w minutach
     //==> POPRAWIĆ po testach
-    //    var teraz = (new Date()).getTime();
-    var teraz = Date.parse("Sep 29, 2016, 8:00");
+    //    var teraz = Date.parse("Sep 29, 2016, 8:00");
     //==<
+    var teraz = (new Date()).getTime();
     teraz = Math.round(teraz / 1000 / 60);
 
-    for (i = 0; i < dane_sam.length; i++) {
+    for (i = 0; i < dane_sam.length; i++)
         refreshTruckData(i, teraz);
-    }
 
-    addActions("listaSamochodow"); // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
+    // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
+    addActions("listaSamochodow");
 
     ustawKolory(teraz);
     showTruckMap();
@@ -119,8 +127,9 @@ function refreshTruckData(i, teraz) {
 
 //------------------------------------------------------------------------------
 function wstawTekst(wrsz, newRow, id, tekst) {
-    if (tekst.indexOf("(0)") > -1) tekst = '';
-    tekst = tekst.replace('undefined','');
+    if (tekst.indexOf("(0)") > -1)
+        tekst = '';
+    tekst = tekst.replace('undefined', '');
     if (newRow) {
         var pole = "";
         pole += "<td class=\"" + id + "\">";
@@ -173,16 +182,13 @@ function ustawKolory(teraz) {
         if (czasOdpytania == '') {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        }
-        else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
+        } else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        }
-        else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
+        } else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        }
-        else {
+        } else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -203,12 +209,10 @@ function ustawKolory(teraz) {
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        }
-        else if (alarm == 1) {
+        } else if (alarm == 1) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        }
-        else {
+        } else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -220,8 +224,7 @@ function ustawKolory(teraz) {
         if (akt == 'aktywny') {
             pole.classList.add("jestOk");
             pole.classList.remove("alarm");
-        }
-        else {
+        } else {
             pole.classList.add("alarm");
             pole.classList.remove("jestOk");
         }
@@ -259,8 +262,7 @@ function czasDojazduNastMiejsce(wrsz, terminOrazCzas) {
     if (status == "p") {
         termin = wrsz["zalad_termin"];
         czasDojazdu = 1000;
-    }
-    else if (status == "z") {
+    } else if (status == "z") {
         wartosc = wrsz["rozlad_termin"];
 //        czasDojazdu = wrsz["czas_do_rozl"];
         czasDojazdu = 2000;
