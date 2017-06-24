@@ -310,7 +310,7 @@ function selMessages($samochod_id, $start, $koniec){
                 od_kierowcy AS od_kier, 
                 n_poz, o_poz, c_poz, 
                 tresc, 
-                zdjecie, 
+                zdjecie AS plik, 
                 c, 
                 EXISTS (SELECT * FROM smartloc.zlecenie_wyslane 
                     WHERE wiadomosc_id = wiadomosc.id) AS zlec

@@ -1,6 +1,7 @@
 <?php
 
-require $ROOT . '/php/utils/dictionary.php';
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//require $ROOT . '/php/utils/dictionary.php';
 
 //------------------------------------------------------------------------------
 //function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
@@ -10,7 +11,7 @@ function sendToPhone($phone, $msg, $method) {
     // $method = 'push';
     // ==> WYŁĄCZYĆ po testach
 //    /* ==> PROWIZORKA: */ $method = 'http';
-//    /* ==> PROWIZORKA: */ if ($method === 'sms') $method = 'push';
+    /* ==> PROWIZORKA: */ if ($method === 'sms') {$method = 'push';}
 
     $msgPacked = packMsg($msg);
 

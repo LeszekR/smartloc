@@ -21,30 +21,22 @@ function initRouteView(orderId) {
 
 //------------------------------------------------------------------------------
 function refreshRouteView(orderId) {
-    var old_dane_poz = dane_poz;
-    var old_dane_adr = dane_adr
-    var old_dane_wiad = dane_wiad;
 
-    //tworzListeWiadomosci(orderId, refresh);
+    var old_dane_poz = copyArray(dane_poz);
     dajPozycjeAll(orderId, true);
-    dajAdresy(orderId, true);
-    dajWiadomosci(orderId, true);
-
-    var updateMap = false;
-
     var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false, {});
+
+    // Były zmiany - trzeba wszystko odświeżyć
     if (!isDeltaEmpty(locationsDataDelta)) {
-        updateMap = true;
-    }
 
-//    var messagesDataDelta;
-//    var addressesDataDelta;
-    if (updateMap) { // Były zmiany - trzeba wszystko odświeżyć
+        var old_dane_adr = copyArray(dane_adr);
+        dajAdresy(orderId, true);
         mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
-        mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
-    }
 
-    if (updateMap) {
+        var old_dane_wiad = copyArray(dane_wiad);
+        dajWiadomosci(orderId, true);
+        mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
+
         refreshRouteMap(orderId, locationsDataDelta);
         pokazGeofencing(orderId, true);
     }
@@ -185,8 +177,8 @@ function newMessage(w, i) {
         var canvZdjecieWiad = newNode("canvas", ["class", "wiadom_zdjecie"]);
         wstawZdjecie(canvZdjecieWiad, zdjecie, false);
         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
-
-    } else {
+    }
+    else {
         var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_szeroka"]);
         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
     }
@@ -229,13 +221,15 @@ function messageUpdated(oldW, oldI, w, i, modifiedFields) {
 
     if (c_czas === "") {
         $(".czas_c", wiad).addClass(czerwona);
-    } else {
+    }
+    else {
         $(".czas_c", wiad).removeClass(czerwona);
     }
 
     if (o_czas === "") {
         $(".czas_o", wiad).addClass(czerwona);
-    } else {
+    }
+    else {
         $(".czas_o", wiad).removeClass(czerwona);
     }
 

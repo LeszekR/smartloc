@@ -14,12 +14,12 @@ var sortMem = {
     nag_nowa_wiadom: 0,
     nag_tel_aktywny: 1,
 
-    kolumna: "",
+    kolumna: "nr_zlec_naszego",
     kierunek: 1,
     teraz: 0
 }
 
-var currentSortFunc = null;
+var currentSortFunc = sortTekst;
 
 //------------------------------------------------------------------------------
 function sortuj(e) {
@@ -32,9 +32,8 @@ function sortuj(e) {
     currentSortFunc = sortTekst; 
     if (sortMem.kolumna == "czas_dojazdu") {
     //==> WYMIENIĆ po testach
-    //    var teraz = (new Date()).getTime();
-        var teraz = Date.parse("Sep 29, 2016, 10:00");
-    //==<
+//        var teraz = Date.parse("Sep 29, 2016, 10:00");
+        var teraz = (new Date()).getTime();
         sortMem.teraz = Math.round(teraz / 1000 / 60);
         currentSortFunc = sortCzasDojazdu;
     }
@@ -56,7 +55,9 @@ function sortTekst(wiersz_1, wiersz_2) {
     var tekst1 = wiersz_1[sortMem.kolumna];
     var tekst2 = wiersz_2[sortMem.kolumna];
     
-    if (tekst1 == "")
+    if (tekst1 === "" && tekst2 === "")
+        return 0;
+    else if (tekst1 == "")
         return 1;
     else if (tekst2 == "")
         return -1;
@@ -73,21 +74,23 @@ function sortTekst(wiersz_1, wiersz_2) {
 //------------------------------------------------------------------------------
 function sortCzasDojazdu(wiersz_1, wiersz_2) {
     
-    if (wiersz_1["status"] == "r")
+    if (wiersz_1["status"] === "r" && wiersz_2["status"] === "r")
+        return 0;
+    else if (wiersz_1["status"] === "r")
         return 1;
-    else if (wiersz_2["status"] == "r")
+    else if (wiersz_2["status"] === "r")
         return -1;
     
     else {
         var alarm1 = alarmSpoznienia(wiersz_1, sortMem.teraz);
         var alarm2 = alarmSpoznienia(wiersz_2, sortMem.teraz);
         
-        if (alarm1 != alarm2) {
+        if (alarm1 !== alarm2) {
             return alarm2 - alarm1;
         
         } else {
-            var kol1 = wiersz_1["status"] == "p" ? "czas_do_zal" : "czas_do_rozl";
-            var kol2 = wiersz_2["status"] == "p" ? "czas_do_zal" : "czas_do_rozl";
+            var kol1 = wiersz_1["status"] === "p" ? "czas_do_zal" : "czas_do_rozl";
+            var kol2 = wiersz_2["status"] === "p" ? "czas_do_zal" : "czas_do_rozl";
 
             if (sortMem.kierunek == 1)
                 return wiersz_1[kol1] - (wiersz_2[kol2]);

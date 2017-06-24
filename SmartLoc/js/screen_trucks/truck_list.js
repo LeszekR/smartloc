@@ -8,6 +8,7 @@ function initMainList() {
     lista.appendChild(listaBody);
 
     makeMainList(false);
+    refreshSorting();
     stopTimer();
     timer = setInterval(refreshMainList, refreshInterval);
 }

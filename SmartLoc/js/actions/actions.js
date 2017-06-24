@@ -12,18 +12,18 @@ var nZaznaczonychAut = 0;
 
 //==============================================================================
 function smartloc_init() {
-	wczytaj(function(){
-		dajSlownik();
-		initMainList();
+    wczytaj(function () {
+        dajSlownik();
+        initMainList();
 
-		addActionsCommon('init');
-		addButtonActionsCommon();
-		
-		addActions('init');
-		addButtonActions();
-		
-		addFormFieldActions();
-	});
+        addActionsCommon('init');
+        addButtonActionsCommon();
+
+        addActions('init');
+        addButtonActions();
+
+        addFormFieldActions();
+    });
 }
 
 //==============================================================================
@@ -204,7 +204,7 @@ function addActionsTruckListCommon(row) {
 //}
 
 //------------------------------------------------------------------------------
-function addActionsChkbTruckList (ch) {
+function addActionsChkbTruckList(ch) {
 //    $(ch).change(function () {
 //        var o = $(this).closest(tr)[0]; //.attr('dane_samochodu')['wybierz'] = $(this).checked();
 //    });
@@ -233,14 +233,14 @@ function dajElemPoId(id) {
 // które są podawane na końcu.
 
 function dajDzieckoPoId(parentElem, idLista) {
-	if (!Array.isArray(idLista)){
-		idLista = [idLista];
-	}
+    if (!Array.isArray(idLista)) {
+        idLista = [idLista];
+    }
 
     var chldr = parentElem.children;
 
-	var id = idLista[0];
-	var inneId = idLista.slice(1);
+    var id = idLista[0];
+    var inneId = idLista.slice(1);
 
     for (var i in chldr)
         if (chldr[i].id == id) {
@@ -253,14 +253,14 @@ function dajDzieckoPoId(parentElem, idLista) {
 }
 
 function dajDzieckoPoKlasie(parentElem, klLista) {
-	if (!Array.isArray(klLista)){
-		klLista = [klLista];
-	}
+    if (!Array.isArray(klLista)) {
+        klLista = [klLista];
+    }
 
     var chldr = parentElem.children;
 
-	var kl = klLista[0];
-	var inneKl = klLista.slice(1);
+    var kl = klLista[0];
+    var inneKl = klLista.slice(1);
 
     for (var i in chldr)
         if (chldr[i].classList.contains(kl)) {
@@ -461,10 +461,10 @@ function policzZaznaczone() {
 }
 
 //------------------------------------------------------------------------------
-function refreshMap(map){
-	if (map != null){
-		google.maps.event.trigger(map, "resize");
-	}
+function refreshMap(map) {
+    if (map != null) {
+        google.maps.event.trigger(map, "resize");
+    }
 }
 
 
@@ -472,65 +472,70 @@ var oldLeftWidth = null;
 var oldRightWidth = null;
 
 //------------------------------------------------------------------------------
-function showLeftPanel(){
-	$("#prawa").animate({
-		width: oldRightWidth
-	}, 400, function(){
-		refreshMap(mapaSamochodow);
-		refreshMap(routeMap);
-	});
-	$("#prawa_przyciski").animate({
-		width: '50%'
-	}, 400);
-	
-	
-	$("#lewa").animate({
-		width: oldLeftWidth
-	}, 400, function(){
-		$("#lewa>*").css("width", "100%");
-	});
-	
-	$("#lewa_przyciski").animate({
-		width: '50%'
-	}, 400, function(){	
-		$("#lewa_przyciski").css("overflow", "auto");
-	});
-	
-	ukryjElement("prz_showLeftPanel");
-	pokazElement("prz_hideLeftPanel");
+function showLeftPanel() {
+
+    $("#prawa").animate({
+        width: oldRightWidth
+    }, 400, function () {
+        refreshMap(truckMap);
+        if (routeMap != null) {
+            refreshMap(routeMap);
+        }
+    });
+
+    $("#prawa_przyciski").animate({
+        width: oldRightWidth
+    }, 400);
+
+
+
+    $(".lewa_glowna").animate({
+        width: oldLeftWidth
+    }, 400, function () {
+//        $("#lewa>*").css("width", "100%");
+    });
+
+    $("#lewa_przyciski").animate({
+        width: oldLeftWidth
+    }, 400, function () {
+//        $("#lewa_przyciski").css("overflow", "auto");
+    });
+
+
+    ukryjElement("prz_showLeftPanel");
+    pokazElement("prz_hideLeftPanel");
 }
 
 //------------------------------------------------------------------------------
-function hideLeftPanel(){
-        if (oldLeftWidth == null){
-            oldLeftWidth = $("#lewa").css("width");
-            oldRightWidth = $("#prawa").css("width");
-        }
+function hideLeftPanel() {
+    if (oldLeftWidth === null) {
+        oldLeftWidth = $("#lewa").css("width");
+        oldRightWidth = $("#prawa").css("width");
+    }
+
+//    $("#lewa>*").css("width", $("#lewa").width() + "px");
+    $("#lewa").animate({
+        width: '0%'
+    }, 400);
+
+    $("#lewa_przyciski").css("overflow", "hidden");
+    $("#lewa_przyciski").animate({
+        width: '0%'
+    }, 400);
+
+
+    $("#prawa").animate({
+        width: '100%'
+    }, 400, function () {
+        google.maps.event.trigger(truckMap, "resize");
+        if (routeMap != null)
+            google.maps.event.trigger(routeMap, "resize");
+    });
     
-	$("#lewa>*").css("width", $("#lewa").width() + "px");
-	$("#lewa").animate({
-		width: '0%'
-	}, 400);
-	
-	$("#lewa_przyciski").css("overflow", "hidden");
-	$("#lewa_przyciski").animate({
-		width: '0%'
-	}, 400);
-	
-	
-	$("#prawa").animate({
-		width: '100%'
-	}, 400, function(){
-		google.maps.event.trigger(mapaSamochodow, "resize");
-		if (routeMap != null){
-			google.maps.event.trigger(routeMap, "resize");
-		}
-	});
-	
-	$("#prawa_przyciski").animate({
-		width: '100%'
-	}, 400);
-	
-	ukryjElement("prz_hideLeftPanel");
-	pokazElement("prz_showLeftPanel");
+    $("#prawa_przyciski").animate({
+        width: '100%'
+    }, 400);
+
+    ukryjElement("prz_hideLeftPanel");
+    pokazElement("prz_showLeftPanel");
 }
