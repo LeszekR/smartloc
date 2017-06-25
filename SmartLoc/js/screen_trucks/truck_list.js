@@ -27,26 +27,19 @@ function refreshMainList() {
 
 //------------------------------------------------------------------------------
 function makeMainList(refresh) {
-    var old_dane_sam = [];
-    var i = dane_sam.length;
-    while (i--)
-        old_dane_sam[i] = dane_sam[i]
 
+    var old_dane_sam = dane_sam;
     dajSamochody(refresh);
-
+    
+    if (old_dane_sam === dane_sam)
+        return;
+    
     mergeArrays(old_dane_sam, dane_sam,
             'nr_zlec_naszego,sam_nr_rej',
             newCar, carDeleted, carModified,
             true, {refresh: refresh});
 
     refreshTrucksList();
-
-//    // nadanie nowych identyfikatorów wierszom po usunięciu niektórych
-//    if (!isDeltaEmpty())
-//        for (var i = 0; i < dane_sam.length; i++) {
-//            dajElemPoId(dane_sam[i]["wiersz"]).id = 'wiersz_' + i;
-//            dane_sam[i]["wiersz"] = 'wiersz_' + i;
-//        }
 
     if (refresh) {
         refreshSorting();

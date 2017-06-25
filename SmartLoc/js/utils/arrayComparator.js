@@ -133,10 +133,10 @@ function isDeltaEmpty(delta) {
 }
 
 
-//------------------------------------------------------------------------------
-function copyArray(source){
-    var copy = [];
-    for(var i in source)
-        copy[i] = source[i];
-    return copy;
-}
+////------------------------------------------------------------------------------
+//function copyArray(source){
+//    var copy = [];
+//    for(var i in source)
+//        copy[i] = source[i];
+//    return copy;
+//}

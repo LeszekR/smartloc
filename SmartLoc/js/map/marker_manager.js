@@ -418,10 +418,17 @@ MarkerManager.prototype.centerAllMarkers = function (selectedOnly) {
     }
 
     if (center) {
+//        this.map.setOptions({maxZoom: 15});
         this.map.fitBounds(mapBounds);
-//		if (this.map.getZoom() > 15){
-//			this.map.setZoom(15);
-//		}
+//        this.map.setOptions({maxZoom: null});
+
+        zoomChangeBoundsListener =
+                google.maps.event.addListenerOnce(this.map, 'bounds_changed', function (event) {
+                    if (this.getZoom() > 15) {
+                        this.setZoom(15);
+                    }
+                    google.maps.event.removeListener(zoomChangeBoundsListener);
+                });
     }
 }
 

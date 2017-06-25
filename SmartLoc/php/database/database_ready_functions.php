@@ -92,7 +92,9 @@ function selOrderDeadlines($ordNr) {
     // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
     // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
     return sqlSelect('selOrderDeadlines',"public.sl_samochod_zlecenie", 
-            "EXTRACT(epoch from zalad_termin) AS start, EXTRACT(epoch from rozlad_termin) AS koniec", 
+//            "EXTRACT(epoch from zalad_termin) AS start, EXTRACT(epoch from rozlad_termin) AS koniec", 
+            "EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec",
             "nr_zlec_naszego=$1", 
             array($ordNr));
 }

@@ -22,20 +22,26 @@ function initRouteView(orderId) {
 //------------------------------------------------------------------------------
 function refreshRouteView(orderId) {
 
-    var old_dane_poz = copyArray(dane_poz);
+    var old_dane_poz = dane_poz;
     dajPozycjeAll(orderId, true);
+
+    if (old_dane_poz === dane_poz)
+        return;
+
     var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false, {});
 
     // Były zmiany - trzeba wszystko odświeżyć
     if (!isDeltaEmpty(locationsDataDelta)) {
 
-        var old_dane_adr = copyArray(dane_adr);
+        var old_dane_adr = dane_adr;
         dajAdresy(orderId, true);
-        mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
+        if (old_dane_adr !== dane_adr)
+            mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
 
-        var old_dane_wiad = copyArray(dane_wiad);
+        var old_dane_wiad = dane_wiad;
         dajWiadomosci(orderId, true);
-        mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
+        if (old_dane_wiad !== dane_wiad)
+            mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
 
         refreshRouteMap(orderId, locationsDataDelta);
         pokazGeofencing(orderId, true);
@@ -86,8 +92,8 @@ function tworzListeWiadomosci(nr_zlecenia) {
     rozlad.slice(1, rozlad.length - 4);
 
 
-    var zalad_termin = dajTekstDaty(zlec["zalad_termin"]);
-    var rozlad_termin = dajTekstDaty(zlec["rozlad_termin"]);
+    var zalad_termin = zlec["zalad_termin"];
+    var rozlad_termin = zlec["rozlad_termin"];
 
 
     // wstawienie danych zlecenia do nagłówków wiadomości
