@@ -46,7 +46,6 @@ function receiveMsgFromOffice($trucks, $msg) {
     foreach ($truckArr as $regNo) {
 
         BazaPg::Begin();
-//        $samochod_id = sqlSelect('', "public.sl_samochod", "samochod_id", "sam_nr_rej = $1", array($regNo));
         $truckData = selTruckIdPhone($regNo);
 
 

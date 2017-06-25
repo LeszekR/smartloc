@@ -1,23 +1,23 @@
 //------------------------------------------------------------------------------
 function ustawAdresyWiadomosc() {
 
-    if (currentOrderId === undefined)
-        return;
-
-    dajAdresyPelne(currentOrderId);
-
     var zalad = "", rozlad = "";
 
-    dane_adr_pelne.forEach(function (miejsce) {
-        if (miejsce["zal_rozl"] == "zal")
-            zalad = zalad + pelnyAdres(miejsce) + "<br>";
-        else
-            rozlad = rozlad + pelnyAdres(miejsce) + "<br>";
-    });
+    if (currentOrderId !== '') {
 
-    zalad = zalad.substring(0, zalad.length - 4);
-    rozlad = rozlad.substring(0, zalad.length - 4);
+        dajAdresyPelne(currentOrderId);
 
+        dane_adr_pelne.forEach(function (miejsce) {
+            if (miejsce["zal_rozl"] == "zal")
+                zalad = zalad + pelnyAdres(miejsce) + "<br>";
+            else
+                rozlad = rozlad + pelnyAdres(miejsce) + "<br>";
+        });
+
+        zalad = zalad.substring(0, zalad.length - 4);
+        rozlad = rozlad.substring(0, zalad.length - 4);
+    }
+    
     $('#wiad_zaladunek h2').html(zalad);
     $('#wiad_rozladunek h2').html(rozlad);
 }
@@ -130,7 +130,7 @@ function showMessageText(e) {
         dajZlecenieWyslane(dane['id_wiad']);
         tx = dane_zlec_wysl;
     }
-    
+
     $('#wiad_tekst').val(tx);
     pokazWiadomosc();
 }

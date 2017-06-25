@@ -1,4 +1,3 @@
-
 //------------------------------------------------------------------------------
 function initMainList() {
     listaBody = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
@@ -30,20 +29,22 @@ function makeMainList(refresh) {
 
     var old_dane_sam = dane_sam;
     dajSamochody(refresh);
-    
+
     if (old_dane_sam === dane_sam)
-        return;
-    
-    mergeArrays(old_dane_sam, dane_sam,
-            'nr_zlec_naszego,sam_nr_rej',
-            newCar, carDeleted, carModified,
-            true, {refresh: refresh});
+        refreshTrucksList(false);
 
-    refreshTrucksList();
+    else {
+        mergeArrays(old_dane_sam, dane_sam,
+                'nr_zlec_naszego,sam_nr_rej',
+                newCar, carDeleted, carModified,
+                true, {refresh: refresh});
 
-    if (refresh) {
-        refreshSorting();
-        refreshFiltering();
+        refreshTrucksList(true);
+
+        if (refresh) {
+            refreshSorting();
+            refreshFiltering();
+        }
     }
 }
 
@@ -78,45 +79,29 @@ function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, addit
 }
 
 //------------------------------------------------------------------------------
-function refreshTrucksList() {
-    // czas bieżący w minutach
-    //==> POPRAWIĆ po testach
-    //    var teraz = Date.parse("Sep 29, 2016, 8:00");
-    //==<
-    var teraz = (new Date()).getTime();
-    teraz = Math.round(teraz / 1000 / 60);
+function refreshTrucksList(rebuild) {
 
-    for (i = 0; i < dane_sam.length; i++)
-        refreshTruckData(i, teraz);
+    var teraz = Math.round((new Date()).getTime() / 1000);
+    var czasOdpyt;
+
+    for (i = 0; i < dane_sam.length; i++) {
+
+        czasOdpyt = dane_sam[i]["ost_odpyt"];
+        if (czasOdpyt !== '')
+            czasOdpyt = dajCzasTxt((teraz - parseInt(czasOdpyt)), 's');
+
+        if (rebuild)
+            htmlWierszSamochod(dane_sam[i], czasOdpyt);
+        else
+            dajDzieckoPoKlasie(dane_sam[i]["wiersz"], ["td_ost_odpyt", "div_ost_odpyt"]).innerHTML = czasOdpyt;
+    }
 
     // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
-    addActions("listaSamochodow");
-
+    if (rebuild) {
+        addActions("listaSamochodow");
+        showTruckMap();
+    }
     ustawKolory(teraz);
-    showTruckMap();
-}
-
-//------------------------------------------------------------------------------
-function refreshTruckData(i, teraz) {
-
-//    var grupa_id = dajCookie('grupa_id');
-    var dane = dane_sam[i];
-
-    // czas odpytania ostatniej pozycji
-    // zakładam, ze czas pozycji będzie rejestrowany w bazie w sekundach
-    var czasOdpyt = dane["ost_odpyt"];
-    if (czasOdpyt != '')
-        czasOdpyt = dajCzasTxt((teraz * 60 - parseInt(czasOdpyt)), 'ms');
-
-//    // szacowany przez Google czas dojazdu do miejsca zał lub rozł (zależnie od statusu)
-//    // zakładam, że czas zostanie pobrany z Google Maps w minutach
-//    var czasDojazdu = czasDojazduNastMiejsce(dane, false); // TODO: do wywalenia (serwer ma to liczyć)
-//    czasDojazdu = dajCzasTxt(czasDojazdu, 'm');
-//
-    // zapisanie ustawionego czasu dojazdu dla potrzeb późniejszego filtrowania
-//    dane_sam[i]["czas_dojazdu"] = czasDojazdu;
-
-    htmlWierszSamochod(dane, czasOdpyt);
 }
 
 //------------------------------------------------------------------------------
@@ -176,13 +161,16 @@ function ustawKolory(teraz) {
         if (czasOdpytania == '') {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
+        }
+        else if (czasOdpytania < teraz - godz_od_odpyt_czerwony - min_od_odpyt_czerwony) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
+        }
+        else if (czasOdpytania < teraz - godz_od_odpyt_zolty - min_od_odpyt_zolty) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -203,10 +191,12 @@ function ustawKolory(teraz) {
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");
             pole.classList.add("alarm");
-        } else if (alarm == 1) {
+        }
+        else if (alarm == 1) {
             pole.classList.add("ostrzezenie");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.remove("ostrzezenie");
             pole.classList.remove("alarm");
         }
@@ -218,7 +208,8 @@ function ustawKolory(teraz) {
         if (akt == 'aktywny') {
             pole.classList.add("jestOk");
             pole.classList.remove("alarm");
-        } else {
+        }
+        else {
             pole.classList.add("alarm");
             pole.classList.remove("jestOk");
         }
@@ -251,12 +242,13 @@ function czasDojazduNastMiejsce(wrsz, terminOrazCzas) {
 
     var termin, czasDojazdu;
 
-    // ==> ZMIENIĆ: z danych próbnych w JSON na faktyczne przeliczanie z Google Maps
-    // ==> pobierać następne miejsce załadunku / rozładunku i liczyć czas do niego
+    // TODO ==> ZMIENIĆ: z danych próbnych w JSON na faktyczne przeliczanie czasu dojazdu z Google Maps
+    // TODO ==> pobierać następne miejsce załadunku / rozładunku i liczyć czas do niego
     if (status == "p") {
         termin = wrsz["zalad_termin"];
         czasDojazdu = 1000;
-    } else if (status == "z") {
+    }
+    else if (status == "z") {
         wartosc = wrsz["rozlad_termin"];
 //        czasDojazdu = wrsz["czas_do_rozl"];
         czasDojazdu = 2000;

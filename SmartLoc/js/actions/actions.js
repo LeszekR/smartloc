@@ -258,17 +258,17 @@ function dajDzieckoPoKlasie(parentElem, klLista) {
     }
 
     var chldr = parentElem.children;
-
     var kl = klLista[0];
     var inneKl = klLista.slice(1);
 
-    for (var i in chldr)
-        if (chldr[i].classList.contains(kl)) {
+    for (var i in chldr) {
+        if (chldr[i].classList !== undefined && chldr[i].classList.contains(kl)) {
             if (klLista.length > 1)
                 return dajDzieckoPoKlasie(chldr[i], inneKl);
             else
                 return chldr[i];
         }
+    }
     return null;
 }
 
@@ -416,7 +416,12 @@ function pozycjaMyszy(e) {
 //------------------------------------------------------------------------------
 function wybierzWiersz(e) {
     currentOrderId = dajNrZlecenia(e);
+
+    if (wierszWybrany !== undefined)
+        dajElemPoId(wierszWybrany.id).classList.remove('wybrany');
     wierszWybrany = e.target.parentNode;
+    wierszWybrany.classList.add('wybrany');
+
     if (!$("#okno_wiadomosc").hasClass("ukryj"))
         ustawAdresyWiadomosc();
 }
@@ -531,7 +536,7 @@ function hideLeftPanel() {
         if (routeMap != null)
             google.maps.event.trigger(routeMap, "resize");
     });
-    
+
     $("#prawa_przyciski").animate({
         width: '100%'
     }, 400);
