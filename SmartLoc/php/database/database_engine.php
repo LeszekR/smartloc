@@ -240,11 +240,9 @@ class BazaPg {
             }
         }
     }
-
 }
 
 //------------------------------------------------------------------------------
-
 class PostgresException extends Exception {
 
     function __construct($rs, $error, $sql) {

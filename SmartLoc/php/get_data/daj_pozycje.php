@@ -31,10 +31,5 @@ function dajPozycje($zlecenie) {
         return '';
     }
 
-//    $pozycje = json_encode($pozycje);
-//        $pozycje = preg_replace( "/\"(\d+\.*\d*)\"/", '$1', $pozycje );
-//        $pozycje = tworzJSON($pozycje);
-//    $pozycje = str_replace('null', '""', $pozycje);
-//        $pozycje = str_replace('c:', 't:', $pozycje);
     return $pozycje;
 }

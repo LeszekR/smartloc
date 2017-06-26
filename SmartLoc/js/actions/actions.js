@@ -417,10 +417,11 @@ function pozycjaMyszy(e) {
 function wybierzWiersz(e) {
     currentOrderId = dajNrZlecenia(e);
 
-    if (wierszWybrany !== undefined)
-        dajElemPoId(wierszWybrany.id).classList.remove('wybrany');
+    if (wierszWybrany !== undefined && wierszWybrany.classList !== null)
+        wierszWybrany.classList.remove('wybrany');
+
     wierszWybrany = e.target.parentNode;
-    wierszWybrany.classList.add('wybrany');
+    wierszWybrany.setAttribute("class", 'wybrany');
 
     if (!$("#okno_wiadomosc").hasClass("ukryj"))
         ustawAdresyWiadomosc();
