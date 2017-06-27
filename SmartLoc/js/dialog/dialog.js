@@ -1,6 +1,10 @@
 //------------------------------------------------------------------------------
 function dialog(tekst, x, y, centruj) {
-    
+
+    if (tekst === '')
+        return;
+
+
     if (x === undefined)
         x = 80;
     if (y === undefined)
@@ -9,29 +13,38 @@ function dialog(tekst, x, y, centruj) {
         centruj = false;
 
     var di = dajElemPoId("okno_dialog");
+    var tresc = $("#dialog_tresc");
+    var przyc = $("#dialog_przyc");
 
-    if (tekst != '') {
+    var szer = x / 100 * $(document).width();
+    var wys = y / 100 * $(document).height();
+    var jedn = parseFloat(getComputedStyle(di).fontSize);
 
-        var szer = x / 100 * $(document).width();
-        var wys = y / 100 * $(document).height();
-        var jedn = parseFloat(getComputedStyle(di).fontSize);
+    $(di).css({
+        width: szer + "px",
+        height: wys + "px",
+        left: (100 - x) / 2 + "%",
+        top: (100 - y) / 2 + "%",
+        padding: jedn + "px"
+    });
 
-        $(di).css({
-            width: szer + "px",
-            height: wys + "px",
-            left: (100 - x) / 2 + "%",
-            top: (100 - y) / 2 + "%"
-        });
+    $(tresc).css({
+        width: (szer ) + "px",
+        height: (wys - 2.5 * jedn) + "px"
+    });
 
-        $("#dialog_przyc").width(szer - jedn);
-        $("#dialog_tresc").height(wys - 2 * jedn - $("#dialog_przyc").height());
-
-        $("#dialog_tekst").html(tekst);
-
-        if (centruj)
-            $("#dialog_tresc").css({'text-align': 'center', 'vertical_align': 'center'});
+    $(przyc).css({
+        width: (szer ) + "px",
+        height: (1.5 * jedn) + "px",
+        "margin-top": jedn + "px"
+    });
 
 
-        pokazDialog();
-    }
+    if (centruj)
+        $(tresc).css({'text-align': 'center', 'vertical_align': 'center'});
+
+    $(tresc).html(tekst);
+    
+    
+    pokazDialog();
 }

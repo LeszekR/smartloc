@@ -215,23 +215,6 @@
 #okno_kolory_dol {
     height: 3.3rem;
 }
-/*============================================================================*/
-#okno_dialog {
-    top: 5%;
-    left: 15%;
-    width: 70%;
-    height: 80%;
-}
-#dialog_tresc {
-    width: 96%;
-    height: 84%;
-    margin: 0.5rem;
-}
-#dialog_przyc {
-    width: 90%;
-    height: 1.5rem;
-    margin: 0.5rem;
-}
 
 /*============================================================================*/
 #okno_dodaj_uzytk {

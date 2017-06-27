@@ -19,6 +19,7 @@
 
 /*============================================================================*/
 #dialog_tresc {
+    word-wrap: break-word;
     overflow: auto;
 }
 #dialog_przyc {

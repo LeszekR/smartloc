@@ -15130,3 +15130,6 @@ LINE 1: SELECT * FROM public.sl_samochod_zlecenie;
                     EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
                     EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec
             FROM sl_samochod_zlecenie FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+2017-Jun-Tue 07:06:57Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Tue 07:18:59Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0
+2017-Jun-Tue 07:19:04Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT zal_rozl,kolejn,kod,kod_2,miasto,ulica,nr_domu,nr_lokalu FROM public.sl_adres WHERE nr_zlec_naszego = $1 ORDER BY kolejn;<br><br> - 0

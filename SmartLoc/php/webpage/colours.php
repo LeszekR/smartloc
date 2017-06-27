@@ -11,11 +11,16 @@ $kolory = array(
     //
     "przyTlo"          => array("linear-gradient(white, #e8e8e8)", "rgb(255,226,101)", "white", "white"),
     "przyTekst"        => array("black", "black", "black", "black"),
-    "przyHoverTlo"     => array("linear-gradient(#ededed, #c8c8c8)", "rgb(51,153,102)", "rgb(173,173,173)", "rgb(173,173,173)"),
-    "przyHoverTekst"   => array("black", "rgb(255,226,101)", "white", "white"),
+    
+    "przyHoverTlo"     => array("linear-gradient(#ededed, #c8c8c8)", "rgb(246,199,0)", "rgb(173,173,173)", "rgb(173,173,173)"),
+    "przyHoverTekst"   => array("black", "black", "white", "white"),
+    
+    "przyActiveTlo"     => array("linear-gradient(#ededed, #c8c8c8)", "rgb(51,153,102)", "rgb(173,173,173)", "rgb(173,173,173)"),
+    "przyActiveTekst"   => array("black", "rgb(255,226,101)", "white", "white"),
     //
-    "szybaTlo"         => array("rgba(200,200,200,0.0)", "rgba(200,200,200,0.0)", "rgba(217,217,217,0.0)", "rgba(217,217,217,0.0)"),
+    "szybaTlo"         => array("rgba(200,200,200,0.0)", "rgba(225,225,225,0.0)", "rgba(217,217,217,0.0)", "rgba(217,217,217,0.0)"),
     "oknoTlo"          => array("linear-gradient(#dbdbdb, #c4c4c4)", "rgb(166,192,173)", "rgb(230,217,230)", "rgb(217,217,230)"),
+    "dialogTlo"        => array("rgba(250,250,250,0.0)", "rgba(250,250,250,0.0)", "rgba(250,250,250,0.0)", "rgba(250,250,250,0.0)"),
     //
     "samTlo"           => array("white", "white", "white", "white"),
     "samWybrTlo"       => array("rgb(222,255,225)", "rgb(225,255,225)", "rgb(224,224,224)", "rgb(224,224,224)"),

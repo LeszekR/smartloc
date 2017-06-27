@@ -33,9 +33,10 @@ function addActionsCommon(type) {
         {
             Array.from(document.getElementById("samoch_nag_body").children).forEach(addActionsHeaders);
             Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
-            $('#samoch_lista_body input:checkbox').each(addActionsChkbTruckList);
+            $("#samoch_lista_body :input:checkbox").each(addActionsChkbTruckList);
             addButtonActionsCommon();
-//             ==> DOKOŃCZYĆ: ustawianie akcji enter i esc dla okien dialogowych i wszystkich innych
+            
+//             ==> TODO; DOKOŃCZYĆ: ustawianie akcji enter i esc dla okien dialogowych i wszystkich innych
 //            document.getElementById("smartloc").addEventListener("keypress", function(){
 //               var a = document.activeElement;
 //               var b = a.tagName;
@@ -204,10 +205,19 @@ function addActionsTruckListCommon(row) {
 //}
 
 //------------------------------------------------------------------------------
-function addActionsChkbTruckList(ch) {
-//    $(ch).change(function () {
-//        var o = $(this).closest(tr)[0]; //.attr('dane_samochodu')['wybierz'] = $(this).checked();
-//    });
+function addActionsChkbTruckList(n, ch) {
+//    $(ch).change(zaznaczWrszDaneSam(ch));
+        
+    $(ch).change(function () {
+        $($(this).closest('tr')[0]).data('dane_samochodu')['wybierz'] = $(this).checked;
+    });
+}
+function zaznaczWrszDaneSam(ch) {
+//    var dd = $(ch).closest('tr');
+//    dd = $(ch).closest('tr')[0];
+//    dd = $(dd).data('dane_samochodu');
+//    dd = $($(ch).closest('tr')[0]).data('dane_samochodu')['wybierz'];
+    $($(ch).closest('tr')[0]).data('dane_samochodu')['wybierz'] = $(ch).checked;
 }
 
 //------------------------------------------------------------------------------
@@ -458,7 +468,6 @@ function zaznaczChkb() {
         $("#prz_sam_zaznacz").val(slownik["wszystkie"]);
 
     zaznaczSamochody = !zaznaczSamochody;
-
 }
 
 //------------------------------------------------------------------------------

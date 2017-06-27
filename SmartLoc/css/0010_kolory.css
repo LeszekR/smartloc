@@ -26,6 +26,10 @@ input, select {
     background-color: przyHoverTlo;
     color: przyHoverTekst;
 }
+.przycisk:active, .przyc_sredni:active , .przyc_maly:active, .przyc_menu:active {
+    background-color: przyActiveTlo;
+    color: przyActiveTekst;
+}
 
 /*============================================================================*/
 /* ramka przyciski na dole */
@@ -147,7 +151,6 @@ input, select {
 [id*="szyba"]{
     background-color: szybaTlo;
 }
-
 .okno {
     background-color: oknoTlo;
     border: borderGrubyPx borderOknoKolor;
@@ -172,13 +175,19 @@ input, select {
 #prz_blekitny {
     background-color: lightblue;
 }
+
 /*============================================================================*/
 #okno_dialog {
-    background-color: rgb(220,220,220);
+    background-color: oknoTlo;
+}
+#dialog_tresc {
+    background-color: oknoTlo; /*samHoverTlo; /*  white; /*  dialogTlo; */
+    opacity: 1;
 }
 #dialog_przyc {
     border-top: borderCienkiPx solid borderOknoKolor;
 }
+
 /*============================================================================*/
 #okno_wiadomosc {
     background-color: oknoTlo;

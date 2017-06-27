@@ -567,10 +567,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_dialog" class="okno">
-                    <div id="dialog_tresc">
-                        <h2 id="dialog_tekst"></h2>
-                    </div>
-                    
+                    <h2 id="dialog_tresc"></h2>
                     <div id="dialog_przyc">
                         <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>
@@ -579,9 +576,9 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
             <!--=============================================================-->
             <div id="szyba_wczytywanie" class="ukryj">
-				<div>
-					<span>Wczytywanie...</span>
-				</div>
+                <div>
+                    <h1>Wczytywanie...</h1>
+                </div>
             </div>
 
         </div>

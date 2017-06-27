@@ -9,6 +9,11 @@
     float: left;
     overflow: auto;
 }
+h1 {
+    font-family: "Arial Narrow", serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
 h2, h3 {
     font-family: "Arial Narrow", serif;
     text-align: left;

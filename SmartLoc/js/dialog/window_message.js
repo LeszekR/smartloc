@@ -3,7 +3,7 @@ function ustawAdresyWiadomosc() {
 
     var zalad = "", rozlad = "";
 
-    if (currentOrderId !== '') {
+    if (currentOrderId !== undefined && currentOrderId !== '') {
 
         dajAdresyPelne(currentOrderId);
 
@@ -17,7 +17,7 @@ function ustawAdresyWiadomosc() {
         zalad = zalad.substring(0, zalad.length - 4);
         rozlad = rozlad.substring(0, zalad.length - 4);
     }
-    
+
     $('#wiad_zaladunek h2').html(zalad);
     $('#wiad_rozladunek h2').html(rozlad);
 }
@@ -42,6 +42,7 @@ function dajSamNrRej(element) {
 
 //------------------------------------------------------------------------------
 function wyslijWiadomosc() {
+
     wczytaj(function () {
         // utworzenie tablicy adresatów
         // ... najpierw pobierani są adresaci, gdzie zaznaczono checkbox
@@ -64,7 +65,7 @@ function wyslijWiadomosc() {
 
         // jeżeli nie znaleziono adresatów - dialog i koniec
         if (samochody === '') {
-            dialog(slownik["nie_wybrano_aut"], 30, 20, true);
+            dialog(slownik["nie_wybrano_aut"], 25, 18, true);
             return;
         }
 
@@ -109,14 +110,10 @@ function wyslijWiadomosc() {
                     processData: false,
                     success: wynikZapytBazy
                 });
-        //    $.post("../php/msg_office/office_msg.php",
-        //    {
-        //        r: samochody,
-        //        w: tx,
-        //        data: plikiWyslij
-        //    },
-        //    wynikZapytBazy);
+
+        ukryjWiadomosc();
     });
+
 }
 
 //------------------------------------------------------------------------------
@@ -142,9 +139,6 @@ function przeslijDalej() {
 
 //------------------------------------------------------------------------------
 function wiadTekst() {
-
-}
-function wiadCzyZaladunek() {
 
 }
 function wiadCzyZaladunek() {
