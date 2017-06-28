@@ -2,6 +2,46 @@ var daneGrupy = [];
 var daneKontrah = [];
 var formOk;
 
+var pokaz = [
+    'prz_nowy_uzytk_zapisz',
+    'prz_nowy_uzytk_anuluj'
+];
+
+var ukryj = [
+    'form_zapomnialem',
+    'prz_login'
+];
+
+var nowyUzytk = [
+    'div_nowy_uzytk',
+    'tytul_nowy_uzytk'
+];
+
+var zmienHaslo = [
+    'tytul_zmien_haslo'
+];
+
+
+//------------------------------------------------------------------------------
+function initZmienHaslo() {
+    $("#form_nowy_uzytk .pole_tekst").each(function () {
+        this.Obsluga.wyczysc();
+    });
+    $("#form_nowy_uzytk .blad_logowania").each(function () {
+        $(this).html('');
+    });
+
+    pokazElementy(pokaz);
+    ukryjElementy(ukryj);
+    
+    pokazElementy(zmienHaslo);
+    ukryjElementy(nowyUzytk);
+
+    $("#okno_dodaj_uzytk").height('20.7rem');
+    $("#form_nowy_uzytk").height('16.5rem');
+    $('#okno_dodaj_uzytk').css('top', '6rem');
+}
+
 //------------------------------------------------------------------------------
 function initDodajUzytk() {
     $("#form_nowy_uzytk .pole_tekst").each(function () {
@@ -17,10 +57,15 @@ function initDodajUzytk() {
     dajKontrahentow();
     wypelnijCombo(dajElemPoId('firma'), daneKontrah, true);
 
-    $('#form_zapomnialem').hide();
-    $('#prz_login').hide();
-    $('#prz_nowy_uzytk_zapisz').show();
-    $('#prz_nowy_uzytk_anuluj').show();
+    pokazElementy(pokaz);
+    ukryjElementy(ukryj);
+    
+    ukryjElementy(zmienHaslo);
+    pokazElementy(nowyUzytk);
+
+    $("#okno_dodaj_uzytk").height('32rem');
+    $("#form_nowy_uzytk").height('27.8rem');
+    $('#okno_dodaj_uzytk').css('top', '1.5rem');
 }
 
 //------------------------------------------------------------------------------

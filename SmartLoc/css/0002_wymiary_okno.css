@@ -221,11 +221,8 @@
     position: absolute;
     left: 32%;
     width: 24rem;
-
-    top: 1.5rem;
-    height: 32rem;
-
     padding: 1rem;
+    /* height, top sa ustawianie w window_add_user.js*/
 }
 #form_nowy_uzytk {
     height: 27.8rem;

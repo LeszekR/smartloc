@@ -73,12 +73,17 @@ input {
 .log_dane > input,
 .log_dane > select {
     height: 1.3rem;
-    width: 16.9rem;
+    width: 66%; /*16.9rem;*/
+}
+#div_nowy_uzytk {
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 /*----------------------------------------------------------------------------*/
-.log_dane > h2 {
-    width: 5.8rem;
+.log_dane h2 {
+    width: 28%; /*5.8rem;*/
 }
 .okno_tytul {
     width: 100%;

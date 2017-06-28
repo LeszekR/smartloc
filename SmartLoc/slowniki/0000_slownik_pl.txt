@@ -119,9 +119,8 @@ przeslij_dalej::prześlij dalej
 wyslij::wyślij
 nie_wybrano_aut::Nie wybrano żadnych samochodów jako odbiorców wiadomości.
 brak_tekstu_wiadomosci::Wiadomość jest pusta nie ma czego wysłać.
-brak_telefonu_dla_samoch::Brak telefonu dla samochodu:
-nie_wyslano::Wiadomość nie została wysłana do kierowcy.
 brak_firebase::Brak firebase id dla telefonu:
+nie_wyslano::Wiadomość nie została wysłana do kierowcy.
 brak_telefonu::Brak takiego nr telefonu w bazie danych:
 zlecenie_wlk::ZLECENIE
 typ_naczepy::TYP NACZEPY
@@ -183,6 +182,7 @@ blad_logowania::Nieprawidłowy login lub hasło.
 potw_nowe_haslo::Czy na pewno chcesz zmienić hasło?
 wyslij_nowe_haslo::wyślij mi nowe hasło
 nie::nie
+tytul_zmien_haslo::Zmiana loginu, hasła
 dodaj_uzytk::Dodaj użytkownika
 firma::firma
 grupa::grupa

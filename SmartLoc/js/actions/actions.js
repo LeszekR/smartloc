@@ -35,7 +35,7 @@ function addActionsCommon(type) {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
             $("#samoch_lista_body :input:checkbox").each(addActionsChkbTruckList);
             addButtonActionsCommon();
-            
+
 //             ==> TODO; DOKOŃCZYĆ: ustawianie akcji enter i esc dla okien dialogowych i wszystkich innych
 //            document.getElementById("smartloc").addEventListener("keypress", function(){
 //               var a = document.activeElement;
@@ -71,7 +71,7 @@ function addButtonActionsCommon() {
         ["prz_ustawienia", pokazMenu],
 
         // menu
-        ["prz_zmien_haslo", ],
+        ["prz_zmien_haslo", pokazZmienHaslo],
         ["prz_kolory", pokazKolory],
 
         // ekran samochody
@@ -135,7 +135,9 @@ function addActionsTruckListCommon(row) {
 //------------------------------------------------------------------------------
 function addActionsChkbTruckList(n, ch) {
     var chkb = $(ch)
-    $(ch).change(function () {zaznaczWrszDaneSam(chkb);});
+    $(ch).change(function () {
+        zaznaczWrszDaneSam(chkb);
+    });
 }
 function zaznaczWrszDaneSam(ch) {
     $($(ch).closest('tr')[0]).data('dane_samochodu')['wybierz'] = $(ch).checked;
@@ -216,6 +218,15 @@ function ukryjElement(nazwa) {
     var elem = document.getElementById(nazwa);
     elem.classList.add("ukryj");
 }
+function pokazElementy(elementy) {
+    for (var i = 0; i < elementy.length; i++) 
+        $('#' + elementy[i]).show();
+}
+function ukryjElementy(elementy) {
+    for (var i = 0; i < elementy.length; i++)
+        $('#' + elementy[i]).hide();        
+}
+
 //==============================================================================
 function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
@@ -437,7 +448,7 @@ function showLeftPanel() {
         width: oldLeftWidth
     }, 400);
 
-    
+
 //    $(".lewa_glowna").animate({
 //        width: oldLeftWidth
 //    }, 400, function () {

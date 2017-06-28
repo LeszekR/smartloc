@@ -119,9 +119,8 @@ przeslij_dalej::forward
 wyslij::send
 nie_wybrano_aut::You have not chosen any trucks to receve the message.
 brak_tekstu_wiadomosci::The message is empty nothing to send.
-brak_telefonu_dla_samoch::No phone number found for the truck:
-nie_wyslano::Failed to send the message to the driver.
 brak_firebase::No firebase id for the phone:
+nie_wyslano::Failed to send the message to the driver.
 brak_telefonu::No such phone number in database:
 zlecenie_wlk::TRANSPORT ORDER
 typ_naczepy::TRAILOR TYPE
@@ -183,6 +182,7 @@ blad_logowania::Incorrect login or password.
 potw_nowe_haslo::Are you sure you want to get a new password?
 wyslij_nowe_haslo::send me new password
 nie::no
+tytul_zmien_haslo::Change of login, password
 dodaj_uzytk::Add new user
 firma::company
 grupa::group

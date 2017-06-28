@@ -185,6 +185,21 @@ function ukryjDodajUzytkownika() {
 }
 
 //==============================================================================
+function pokazZmienHaslo() {
+    ukryjMenu();
+    initZmienHaslo();
+    pokazElement("szyba_dodaj_uzytk");
+    $('#haslo').focus();
+}
+
+//------------------------------------------------------------------------------
+function ukryjZmienHaslo() {
+    ukryjElement("szyba_dodaj_uzytk");
+    if ($('#form_zapomnialem').css("display") != "none")
+        ukryjZapomnialem();
+}
+
+//==============================================================================
 function pokazWyborPlikow() {
     var wyborPlikow = $('#wybor_plikow');
     $(wyborPlikow).val('');

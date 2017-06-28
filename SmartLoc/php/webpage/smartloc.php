@@ -519,32 +519,37 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
             <div id="szyba_dodaj_uzytk" class="ukryj">
                 <div id="okno_dodaj_uzytk" class="okno">
 
-                    <div class="okno_tytul" data-tx="dodaj_uzytk"></div>
+                    <div id="tytul_nowy_uzytk" class="okno_tytul" data-tx="dodaj_uzytk"></div>
+                    <div id="tytul_zmien_haslo" class="okno_tytul" data-tx="tytul_zmien_haslo"></div>
 
                     <form id="form_nowy_uzytk" class="log_dane">
+                        
+                        <div id="div_nowy_uzytk" class="log_dane">
 
+                            <!-- ........................................... --> 
+                            <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
+                            <select id="grupa" class="pole_tekst wymagane"></select>
+
+                            <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
+                            <select id="firma" class="pole_tekst wymagane"></select>
+
+                            <h3 class="blad_logowania"></h3>
+
+                            <!-- ........................................... --> 
+                            <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
+                            <input id="imie" type="text" class="pole_tekst wymagane">
+
+                            <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
+                            <input id="nazwisko" type="text" class="pole_tekst wymagane">
+
+                            <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
+                            <input id="mail" type="text" class="pole_tekst wymagane">
+
+                            <h3 id="blad_email" class="blad_logowania"></h3>
+
+                        </div>
+                        
                         <!-- ............................................... --> 
-                        <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
-                        <select id="grupa" class="pole_tekst wymagane"></select>
-
-                        <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
-                        <select id="firma" class="pole_tekst wymagane"></select>
-
-                        <h3 class="blad_logowania"></h3>
-
-                        <!-- ........................................... --> 
-                        <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
-                        <input id="imie" type="text" class="pole_tekst wymagane">
-
-                        <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
-                        <input id="nazwisko" type="text" class="pole_tekst wymagane">
-
-                        <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
-                        <input id="mail" type="text" class="pole_tekst wymagane">
-
-                        <h3 id="blad_email" class="blad_logowania"></h3>
-
-                        <!-- ........................................... --> 
                         <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
                         <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
 
