@@ -4,14 +4,12 @@
 //require $ROOT . '/php/utils/dictionary.php';
 
 //------------------------------------------------------------------------------
-//function sendToPhone($phone, $msg, $method, $nAttempts, $interval = null) {
 function sendToPhone($phone, $msg, $method) {
 
     // ==> PRZEŁĄCZYĆ na push do testów Piotra
     // $method = 'push';
-    // ==> WYŁĄCZYĆ po testach
 //    /* ==> PROWIZORKA: */ $method = 'http';
-    /* ==> PROWIZORKA: */ if ($method === 'sms') {$method = 'push';}
+    /* TODO ==> PROWIZORKA: */ if ($method === 'sms') {$method = 'push';}
 
     $msgPacked = packMsg($msg);
 
@@ -35,7 +33,7 @@ function sendToPhone($phone, $msg, $method) {
 function smsToPhone($phone, $msg) {
     $smsArr = &prepareSms($msg);
 
-    // UZUPEŁNIĆ: wysłać części sms po kolei smsami
+    // TODO ==> UZUPEŁNIĆ: wysłać części sms po kolei smsami
 //    foreach ($smsArr as $sms)
 //        ......
 }
@@ -46,20 +44,13 @@ function pushToPhone($phone, $msg) {
     $key = getGlobalVar('firebase_key');
     $firebaseId = selFirebaseId($phone);
 
-    // msg for the forwarder - no firebase id id database for this phone
+    // msg for the forwarder - no firebase id in the database for this phone
     if (!$firebaseId) {
         $slownik = dajSlownik(false);
-        echo $slownik['brak_firebase'] . ' ' . $phone . '.';
-        exit(1);
+        echo $slownik['brak_firebase'] . ' ' . $phone . '.<br>';
+        return;
     }
 
-    // send the message
-//    $data = array(
-//        'to' => $firebaseId,
-//        'data' => array(
-//            'message' => $msg,
-//        )
-//    );
     $data = array(
         'to' => $firebaseId,
         'data' => array('w' => $msg)
@@ -86,27 +77,3 @@ function pushToPhone($phone, $msg) {
     return $response->multicast_id;
 }
 
-//------------------------------------------------------------------------------
-function sendMsgToTruck($samochod_id, $msgId, $sendTime = null, $author = null, $msg = null, $pic = null) {
-
-    $phone = selPhone($samochod_id);
-
-    if (!$phone) {
-        $slownik = dajSlownik(false);
-        echo $slownik['brak_telefonu'] . ' ' . $phone . '.';
-        exit(1);
-    }
-
-    sendMsgToPhone($phone, $msgId, $sendTime, $author, $msg, $pic);
-
-    // take care of cron to send the message via sms if receiv. conf. does not come soon enough
-    // *** set "cron_sms = true"
-    setCronSms($phone, true);
-}
-
-//------------------------------------------------------------------------------
-function sendMsgToPhone($phone, $msgId, $sendTime = null, $author = null, $msg = null, $pic = null) {
-    $msgStr = prepareMsg($msgId, $sendTime, $author, $msg, $pic);
-    sendToPhone($phone, $msgStr, 'push');
-//    /* ==> prowizorka */ sendToPhone($phone, $msgStr, 'http');
-}

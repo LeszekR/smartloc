@@ -20,12 +20,6 @@ function addFormFieldActions() {
 //==============================================================================
 function addActions(type) {
     switch (type) {
-//        case "init":
-//        {
-//            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-//            dodajAkcjePrzyciskow();
-//            break;
-//        }
         case "listaSamochodow":
         {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckList);
@@ -48,43 +42,28 @@ function addActions(type) {
 
 //------------------------------------------------------------------------------
 function addButtonActions() {
-    var button_acts = [
-//        // górny pasek - przyciski
-//        ["prz_pl", jezykPl],
-//        ["prz_en", jezykEn],
-//        ["prz_fr", jezykFr],
-//        ["prz_ustawienia", pokazMenu],
 
+    var button_acts = [
+        
         // menu
-//        ["prz_zmien_haslo", ],
         ["prz_ust_kontr_aut", ],
         ["prz_alarmy", ],
         ["prz_dodaj_uzytk", pokazDodajUzytkownika],
-//        ["prz_kolory", pokazKolory],
 
         // screen trucks
-//        ["prz_sam_zaznacz", zaznaczChkb],
-        ["prz_sam_pozycja", ],
+        ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
         ["prz_sam_zlecenia", showOrders],
         ["prz_sam_odswiez", refreshMainList],
-        
+
         // screen route
         ["prz_wiad_akcje", showTruckActionsButton],
         ["prz_wiad_samochody", pokazSamochody],
         ["prz_wiad_mapa", schowajZdjecie],
-        
+
         // screen orders
         ["prz_zlec_szukaj", showTrucksWithinRange], // TODO: tymczasowa zmiana
         ["prz_zlec_odswiez", refreshOrderList],
-        
-          // okno kolory
-//        ["prz_szary", kolorSzary],
-//        ["prz_zielony", kolorZielony],
-//        ["prz_rozowy", kolorRozowy],
-//        ["prz_blekitny", kolorBlekitny],
-//        ["prz_kolory_ok", zapiszKolory],
-//        ["prz_kolory_anuluj", anulujKolory],
 
         // okno akcje samochodu
         ["prz_wyslij_zlecenie", sendTrpOrder],
@@ -96,41 +75,27 @@ function addButtonActions() {
         ["prz_monitoruj_stop", testWiadomMobil], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_sms_aktywacja", sendActivationSms], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
-        
+
         // okno wyślij wiadomość
-        ["prz_czy_zal_skonczony", ],
-        ["prz_czy_rozl_skonczony", ],
-        ["prz_wlacz_apk", ],
-        ["prz_skontaktuj_sie", ],
+        ["prz_czy_zal_skonczony", wyslijWiadZal],
+        ["prz_czy_rozl_skonczony", wyslijWiadRozl],
+        ["prz_wlacz_apk", wyslijWiadWlaczApk],
+        ["prz_skontaktuj_sie", wyslijWiadKontakt],
 //        ["prz_wiad_ok", testWiadomMobil],
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
-        
+
         // okno nowy użytkownik
         // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
         ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
-        
-        // filtr samochodów
-//        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-//        ["prz_text_combo_1", zamienTekstCombo],
-//        ["prz_text_combo_2", zamienTekstCombo],
-//        ["prz_text_combo_3", zamienTekstCombo],
-//        ["prz_filtr_sam_ok", filtruj],
-//        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
-//        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
-//        ["prz_niepuste", ukryjPusteSamoch],
-//        ["prz_puste", ukryjPelneSamoch],
 
         // zdjęcie do wiadomości
         ["prz_poprzednie", zdjeciePoprzednie],
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
-        
-        // dialog
-//        ["prz_dialog_ok", ukryjDialog],
     ];
 
     button_acts.forEach(function (p) {
@@ -144,23 +109,6 @@ function addButtonActions() {
 
     // czyszczenie tekstu wiadomości z niedozwolonych znaków
     $("#wiad_tekst").change(usunZleZnaki);
-
-//    // zaznaczanie kolorem wierszy z wybranym checkboxem
-//    $("#samoch_lista_body").find("tr").each(function () {
-//        var wrsz = $(this);
-//        $(this).find("input[type=checkbox]").change(function () {
-//            if ($(this).prop("checked") === true) {
-//                wrsz.addClass("zaznaczChkb");
-//            }
-//            else {
-//                wrsz.removeClass("zaznaczChkb");
-//            }
-//            pokazWiadAdresyN();
-//        });
-//    });
-
-//    // wybór zdjęć do wysłania
-//    $('#wybor_plikow').change(dodajZdjecia);
 }
 
 //------------------------------------------------------------------------------
@@ -173,15 +121,8 @@ function dodajAkcjeZdjeciaDuzego() {
     canvasElem.addEventListener('mouseout', zdjecieMouseOut);
 }
 
-////------------------------------------------------------------------------------
-//function dodajAkcjeNagSamochodow(nag) {
-//    nag.addEventListener('click', sortuj);
-//    nag.addEventListener('contextmenu', pokazFiltrSamochodow);
-//}
-
 //------------------------------------------------------------------------------
 function addActionsTruckList(row) {
-//    wrsz.addEventListener('click', wybierzWiersz);
     row.addEventListener('dblclick', pokazPrzebiegZlecenia);
     row.addEventListener('contextmenu', pokazAkcjeSamochodu);
 }
@@ -210,13 +151,6 @@ function dodajZdjecia() {
     var pliki = this.files;
 }
 
-////------------------------------------------------------------------------------
-//function wybierzZlecenie(e) {
-//    currentOrderId = dajNrZlecenia(e);
-//    if (!$("#okno_wiadomosc").hasClass("ukryj"))
-//        ustawAdresyWiadomosc();
-//}
-
 //------------------------------------------------------------------------------
 function addActionsOrderList(row) {
     row.addEventListener('click', wybierzZlecZListy);
@@ -224,7 +158,6 @@ function addActionsOrderList(row) {
 
 //------------------------------------------------------------------------------
 function sendTrpOrder() {
-//    ajaxPost(wynikZapytBazy, '../php/msg_office\send_trp_order.php', false, 'nr_zlec_naszego=' + currentOrderId);
 
     var daneWyslij = new FormData();
     daneWyslij.append('nr_zlec_naszego', currentOrderId);

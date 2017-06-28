@@ -15,6 +15,7 @@ function setCronSms($phone, $activateSms) {
     BazaPg::sqlZapytanie('setCronSms', $sql, array($activateSms, $phone));
 }
 
+
 //==============================================================================
 //------------------------------------------------------------------------------
 function selFirebaseId($phone) {
@@ -30,7 +31,12 @@ function selPhonePassword($phone) {
 }
 //------------------------------------------------------------------------------
 function selPhoneLanguage($phone) {
-    return sqlSelect('selLanguage', 'smartloc.kierowca_monitorowany', 'jezyk', 'telefon = $1', array($phone));
+    $sql = 'SELECT skrot FROM public.enm_jezyk
+            WHERE id = 
+                (SELECT jezyk
+                FROM smartloc.kierowca_monitorowany
+                WHERE telefon=$1)';
+    return BazaPg::sqlZapytanie('selPhoneLanguage', $sql, array($phone));
 }
 //------------------------------------------------------------------------------
 function selTruckDriver($phone) {
@@ -49,12 +55,6 @@ function selTruckIdPhone($truckRegNo) {
             WHERE sl_samochod.sam_nr_rej=$1';
     return BazaPg::sqlZapytanie('selTruckIdPhone', $sql, array($truckRegNo));
 }
-
-
-////------------------------------------------------------------------------------
-//function selSendNewPass($phone) {
-//    return sqlSelect('selNewPassAllowed', 'smartloc.kierowca_monitorowany', 'mozna_nowe_haslo', 'telefon = $1', array($phone));
-//}
 //------------------------------------------------------------------------------
 function selActivSmsTime($phone) {
     return sqlSelect('selActivSmsTime', 'smartloc.kierowca_monitorowany', 'czas_ost_sms_aktyw', 'telefon = $1', array($phone));
@@ -340,11 +340,13 @@ function selMessages($samochod_id, $start, $koniec){
     return BazaPg::sqlZapytanie('selMessages', $sql, array($samochod_id, $start, $koniec));
 }
 
+
 //==============================================================================
 //------------------------------------------------------------------------------
 function existsPosition($samochod_id, $c) {
     return sqlExists('existsPosition', 'smartloc.pozycja', 'samochod_id=$1 AND c=$2', array($samochod_id, $c));
 }
+
 
 //==============================================================================
 //------------------------------------------------------------------------------
@@ -378,6 +380,7 @@ function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
     $wartosci = array($wiadomosc_id, $ordNo, $orderMsg);
     return sqlIndeksInsert('insIdOrderSent', "smartloc.zlecenie_wyslane", $kolumny, $wartosci);
 }
+
 
 //==============================================================================
 //------------------------------------------------------------------------------
@@ -418,10 +421,12 @@ function updPhonePassword($hash, $phone) {
                 'haslo_http=$1, czas_ost_sms_aktyw=null', 
                 'telefon=$2', array($hash, $phone));
 }
+
+
 //==============================================================================
 //------------------------------------------------------------------------------
 function delSmsOld() {
-// ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
+// TODO ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
 // czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone
 // tylko nie dotarło potwierdzenie, albo nie zostały doręczone i już takie pozostaną
 // obsłużyć też przypadek wielu firm korzystających z wielu baz SmartLoc

@@ -42,6 +42,26 @@ function dajSamNrRej(element) {
 
 //------------------------------------------------------------------------------
 function wyslijWiadomosc() {
+    wyslijWiadomoscBiura();
+}
+function wyslijWiadZal() {
+    wyslijWiadomoscBiura('czy_zal_skonczony');
+}
+function wyslijWiadRozl() {
+    wyslijWiadomoscBiura('czy_rozl_skonczony');
+}
+function wyslijWiadWlaczApk() {
+    wyslijWiadomoscBiura('wlacz_apk');
+}
+function wyslijWiadKontakt() {
+    wyslijWiadomoscBiura('skontaktuj_sie');
+}
+function wyslijPodajPoz() {
+    wyslijWiadomoscBiura('kp');
+}
+
+//------------------------------------------------------------------------------
+function wyslijWiadomoscBiura(txSkrot) {
 
     wczytaj(function () {
         // utworzenie tablicy adresatów
@@ -71,7 +91,9 @@ function wyslijWiadomosc() {
 
 
         // tekst wiadomości
-        var tx = $("#wiad_tekst").val();
+        var tx = '';
+        if (txSkrot === undefined)
+            tx = $("#wiad_tekst").val();
 
 
         // zgromadzenie plików wybranych do wysłania z wiadomością
@@ -79,25 +101,26 @@ function wyslijWiadomosc() {
         var pliki = $('#wybor_plikow')[0].files;
 
 
-        var daneWyslij;
-
-
         // jeżeli nie ma nic do wysłania
-        if ((tx == undefined || tx == '') && pliki.length === 0) {
+        if (tx === '' && txSkrot === undefined && pliki.length === 0) {
             dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
             return;
         }
 
+
         // zapisanie danych w obiekcie FormData dla ajax
-        else {
-            daneWyslij = new FormData();
-            daneWyslij.append('samochody', samochody.substr(0, samochody.length - 1));
+        var daneWyslij = new FormData();
+
+        daneWyslij.append('samochody', samochody.substr(0, samochody.length - 1));
+
+        if (tx !== '')
             daneWyslij.append('tekst', tx);
-            if (pliki.length > 0) {
-                for (var i = 0; i < pliki.length; i++)
-                    daneWyslij.append('plik' + i, pliki[i]);
-            }
-        }
+        else if (txSkrot !== undefined)
+            daneWyslij.append('skrot', txSkrot);
+
+        if (pliki.length > 0)
+            for (var i = 0; i < pliki.length; i++)
+                daneWyslij.append('plik' + i, pliki[i]);
 
         // wysłanie do serwera
         $.ajax(

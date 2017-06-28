@@ -1,5 +1,5 @@
 //==============================================================================
-function addFormFieldsActions() {
+function addFormFieldActions() {
     // ta metoda musi być, jest wywoływana przez wspólną funkcję init
     // będzie pusta dopóki nie pojawi się formularz dla klienta zawierający pola z obsługą
 }
@@ -7,14 +7,6 @@ function addFormFieldsActions() {
 //==============================================================================//==============================================================================
 function addActions(type) {
     switch (type) {
-//        case "init":
-//        {
-//            Array.from(document.getElementById("samoch_nag_body").children).forEach(dodajAkcjeNagSamochodow);
-//            Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
-//            $('#samoch_lista_body input:checkbox').each(dodajAkcjeCheckboxListySam);
-//            dodajAkcjePrzyciskow();
-//            break;
-//        }
         case "listaSamochodow":
         {
             Array.from(document.getElementById("samoch_lista_body").children).forEach(dodajAkcjeListySamochodow);
@@ -33,26 +25,9 @@ function addActions(type) {
 function addButtonActions() {
     var button_acts = [
 
-//        // górny pasek - przyciski
-//        ["prz_showLeftPanel", showLeftPanel],
-//        ["prz_hideLeftPanel", hideLeftPanel],
-//        ["prz_pl", jezykPl],
-//        ["prz_en", jezykEn],
-//        ["prz_fr", jezykFr],
-//        ["prz_ustawienia", pokazMenu],
-
-        // menu
-//        ["prz_zmien_haslo", ],
-//        ["prz_ust_kontr_aut", ],
-//        ["prz_alarmy", ],
-//        ["prz_dodaj_uzytk", pokazDodajUzytkownika],
-//        ["prz_kolory", pokazKolory],
-
         // ekran samochody
-//        ["prz_sam_zaznacz", zaznaczChkb],
-        ["prz_sam_pozycja", ],
+        ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-//        ["prz_sam_przydz_zlec", showTrucksWithinRange], // TODO: tymczasowa zmiana
         ["prz_sam_odswiez", tworzListeSamoch],
 
         // ekran trasa
@@ -60,65 +35,35 @@ function addButtonActions() {
         ["prz_wiad_mapa", schowajZdjecie],
         ["prz_wiad_samochody", pokazSamochody],
 
-        // okno kolory
-        ["prz_szary", kolorSzary],
-        ["prz_zielony", kolorZielony],
-        ["prz_rozowy", kolorRozowy],
-        ["prz_blekitny", kolorBlekitny],
-        ["prz_kolory_ok", zapiszKolory],
-        ["prz_kolory_anuluj", anulujKolory],
-
-        // okno akcje samochodu
-//        ["prz_zadzwon_kierowca", ],
-//        ["prz_zadzwon_przewoznik", ],
-//        ["prz_monitoruj_start", ],
-//        ["prz_monitoruj_stop", ],
-//        ["prz_sms_aktywacja", testWiadomMobil],
-//        ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
+//        // okno kolory
+//        ["prz_szary", kolorSzary],
+//        ["prz_zielony", kolorZielony],
+//        ["prz_rozowy", kolorRozowy],
+//        ["prz_blekitny", kolorBlekitny],
+//        ["prz_kolory_ok", zapiszKolory],
+//        ["prz_kolory_anuluj", anulujKolory],
 
         // okno wiadomość
-        ["prz_czy_zal_skonczony", ],
-        ["prz_czy_rozl_skonczony", ],
-        ["prz_wlacz_apk", ],
-        ["prz_skontaktuj_sie", ],
-//        ["prz_wiad_ok", testWiadomMobil],
+        ["prz_czy_zal_skonczony", wyslijWiadZal],
+        ["prz_czy_rozl_skonczony", wyslijWiadRozl],
+        ["prz_wlacz_apk", wyslijWiadWlaczApk],
+        ["prz_skontaktuj_sie", wyslijWiadKontakt],
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
-
-        // okno nowy użytkownik
-        // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
-//        ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
-//        ["prz_nowy_uzytk_anuluj", ukryjDodajUzytkownika],
-
-//        // filtr samochodów
-//        ["prz_filtr_sam_anuluj", ukryjFiltrSamochodow],
-//        ["prz_text_combo_1", zamienTekstCombo],
-//        ["prz_text_combo_2", zamienTekstCombo],
-//        ["prz_text_combo_3", zamienTekstCombo],
-//        ["prz_filtr_sam_ok", filtruj],
-//        ["prz_filtr_wyczysc_wszystkie", odkryjFiltryAllSamoch],
-//        ["prz_wszystkie", odkryjFiltrKolumnySamoch],
-//        ["prz_niepuste", ukryjPusteSamoch],
-//        ["prz_puste", ukryjPelneSamoch],
 
         // zdjęcie do wiadomości
         ["prz_poprzednie", zdjeciePoprzednie],
         ["prz_nastepne", zdjecieNastepne],
         ["prz_powieksz", powiekszZdjecie],
         ["prz_zmniejsz", zmniejszZdjecie],
-//        ["prz_sam_pozycja", atrStat],
-//        ["prz_wiad_akcje", atrStat],
-
-//        // dialog
-//        ["prz_dialog_ok", ukryjDialog],
-
     ];
+
     button_acts.forEach(function (p) {
-		var element = document.getElementById(p[0]);
-		if (element !== undefined){
-			element.addEventListener('click', p[1]);
-		}
+        var element = document.getElementById(p[0]);
+        if (element !== undefined) {
+            element.addEventListener('click', p[1]);
+        }
     });
 
     dodajAkcjeZdjeciaDuzego();
@@ -126,20 +71,6 @@ function addButtonActions() {
     // czyszczenie tekstu wiadomości z niedozwolonych znaków
     $("#wiad_tekst").change(usunZleZnaki);
 
-//    // zaznaczanie kolorem wierszy z wybranym checkboxem
-//    $("#samoch_lista_body").find("tr").each(function () {
-//        var wrsz = $(this);
-//        $(this).find("input[type=checkbox]").change(function () {
-//            if ($(this).prop("checked") === true) {
-//                wrsz.addClass("zaznaczChkb");
-//            }
-//            else {
-//                wrsz.removeClass("zaznaczChkb");
-//            }
-//            pokazWiadAdresyN();
-//        });
-//    });
-    
     // wybór zdjęć do wysłania
     $('#wybor_plikow').change(dodajZdjecia);
 }
@@ -162,9 +93,7 @@ function dodajAkcjeNagSamochodow(nag) {
 
 //------------------------------------------------------------------------------
 function dodajAkcjeListySamochodow(wrsz) {
-//    wrsz.addEventListener('click', wybierzWiersz);
     wrsz.addEventListener('dblclick', pokazPrzebiegZlecenia);
-//    wrsz.addEventListener('contextmenu', pokazAkcjeSamochodu);
 }
 
 //------------------------------------------------------------------------------
@@ -185,8 +114,8 @@ function dodajAkcjeMapyTrasy() {
     divMapa.addEventListener('mouseup', routeMapMouseUp);
     divMapa.addEventListener('mouseout', routeMapOut);
 }
-
-//------------------------------------------------------------------------------
-function dodajZdjecia() {
-    var pliki = this.files;
-}
+//
+////------------------------------------------------------------------------------
+//function dodajZdjecia() {
+//    var pliki = this.files;
+//}

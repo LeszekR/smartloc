@@ -87,9 +87,10 @@ function prepareMsg($id, $sendTime = null, $author = null, $msg = null, $pic = '
         $pic = $msgData['zdjecie'];
     }
 
-    if ($pic !== null)
+    if ($pic !== null) {
         $pic = '*' . $pic;
-
+    }
+    
     return 'w' . $id . '*' . $sendTime . '*' . $author . '*' . $msg . $pic;
 }
 
@@ -112,9 +113,10 @@ function prepareSendToPhone($phone, $sendAll, $replyMethod) {
     if (count($sendAll)) {
 
         $sendAllString = '';
-        foreach ($sendAll as $str)
+        foreach ($sendAll as $str) {
             $sendAllString .= '^' . $str;
-
+        }
+        
         sendToPhone($phone, substr($sendAllString, 1), $replyMethod);
     }
 }

@@ -34,7 +34,6 @@ body > div {
 }
 /*----------------------------------------------------------------------------*/
 #szyba_wczytywanie {
-	background-color: rgba(50, 50, 50, 0.5);
 	display: table;
 }
 #szyba_wczytywanie.ukryj {
@@ -45,8 +44,8 @@ body > div {
 	vertical-align: middle;
 	text-align: center;
 }
-#szyba_wczytywanie span {
+/*#szyba_wczytywanie span {
 	font-weight: bold;
 	font-size: 30px;
 	color: white;
-}
+}*/

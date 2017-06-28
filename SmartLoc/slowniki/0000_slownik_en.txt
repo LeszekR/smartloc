@@ -112,15 +112,16 @@ samochodow.::trucks.
 czy_zal_skonczony::Is loading finished?
 czy_rozl_skonczony::Is unloading finished?
 wlacz_apk::Please turn SmartLoc on.
-skontaktuj_sie::Please call us
+skontaktuj_sie::Please call the office.
 zadzwon::Please call as soon as possible the number: 
 dodaj_zdjecie::add picture
 przeslij_dalej::forward
 wyslij::send
 nie_wybrano_aut::You have not chosen any trucks to receve the message.
 brak_tekstu_wiadomosci::The message is empty nothing to send.
-brak_firebase::No firebase id for the phone:
+brak_telefonu_dla_samoch::No phone number found for the truck:
 nie_wyslano::Failed to send the message to the driver.
+brak_firebase::No firebase id for the phone:
 brak_telefonu::No such phone number in database:
 zlecenie_wlk::TRANSPORT ORDER
 typ_naczepy::TRAILOR TYPE

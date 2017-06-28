@@ -6,11 +6,10 @@ $transakcja = true;
 //------------------------------------------------------------------------------
 function logError($info) {
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    ;
     $log_bledow = $ROOT . '/log/bledy_bazy_danych.txt';
     BazaPg::Rollback();
-    $czas = date('Y-M-D h:i:s', time());
-    $blad = $czas . $info . "\n";
+    $czas = date('y-m-d H:i:s', time());
+    $blad = $czas . ' ' . $info . "\n";
     error_log($blad, 3, $log_bledow);
     return $blad;
 }

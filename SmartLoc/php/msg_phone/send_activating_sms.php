@@ -25,7 +25,7 @@ else {
         sendHttpResponse(400, 'blad_sms_aktyw');
 
     $language = selPhoneLanguage($phone);
-    $dictionary = dajSlownik(false);
+    $dictionary = dajSlownik(false, $language);
     $msg = $dictionary['sms_aktywujacy'] . ' ' . getGlobalVar('url_instalacji_apk');
 
     updActivSms(time(), $phone);

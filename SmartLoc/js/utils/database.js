@@ -240,7 +240,6 @@ function sprawdzBlad(json) {
     return json;
 }
 function wynikZapytBazy(tekst) {
-    dajElemPoId("dialog_tresc").innerHTML = tekst;
     dialog(tekst);
 }
 

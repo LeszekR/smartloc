@@ -1,50 +1,85 @@
 //------------------------------------------------------------------------------
-function dialog(tekst, x, y, centruj) {
+function dialog(tx, x, y, centruj) {
 
-    if (tekst === '')
+    if (tx === '')
         return;
 
 
-    if (x === undefined)
-        x = 80;
-    if (y === undefined)
-        y = 80;
-    if (centruj === undefined)
-        centruj = false;
+    if (x === undefined || y === undefined) {
+
+        var txDlugosc = tx.length;
+        var dlugMax = 1500;
+
+        var nLinii = tx.split('<br>').length;
+        var nMaxLinii = 20;
+
+        var proporcja = Math.max(nLinii / nMaxLinii, txDlugosc / dlugMax);
+        var xMin = 30, yMin = 25, xMax = 90, yMax = 75;
+
+        x = 90 * proporcja;
+        y = 75 * proporcja;
+
+        if (x < xMin) {
+            x = xMin;
+            y = yMin;
+        }
+        else if (x > xMax) {
+            x = xMax;
+            y = yMax;
+        }
+    }
 
     var di = dajElemPoId("okno_dialog");
     var tresc = $("#dialog_tresc");
+    var tekst = $("#dialog_tekst");
     var przyc = $("#dialog_przyc");
 
-    var szer = x / 100 * $(document).width();
-    var wys = y / 100 * $(document).height();
+
+    var szer = x / 100 * document.body.clientWidth;
+    var wys = y / 100 * document.body.clientHeight;
     var jedn = parseFloat(getComputedStyle(di).fontSize);
 
     $(di).css({
         width: szer + "px",
         height: wys + "px",
+        position: 'fixed',
         left: (100 - x) / 2 + "%",
         top: (100 - y) / 2 + "%",
-        padding: jedn + "px"
+        padding: jedn + "px",
+        overflow: 'hidden'
     });
 
     $(tresc).css({
-        width: (szer ) + "px",
-        height: (wys - 2.5 * jedn) + "px"
+        width: (szer) + "px",
+        height: (wys - 2.5 * jedn) + "px",
+        'max-width': (szer) + "px",
+        'max-height': (wys - 2.5 * jedn) + "px",
+        'display': 'table-cell',
+        'text-align': 'center',
+        'vertical-align': 'middle',
+        overflow: 'auto'
     });
 
     $(przyc).css({
-        width: (szer ) + "px",
+        width: (szer) + "px",
         height: (1.5 * jedn) + "px",
         "margin-top": jedn + "px"
     });
 
 
-    if (centruj)
-        $(tresc).css({'text-align': 'center', 'vertical_align': 'center'});
+//    if (centruj !== undefined && centruj)
+    $(tekst).css({
+        'max-width': (szer) + "px",
+        'max-height': (wys - 2.5 * jedn) + "px",
+        'display': 'inline-block',
+        'text-align': 'center',
+        'vertical-align': 'middle',
+        'word-wrap': 'break-word'
+    });
 
-    $(tresc).html(tekst);
-    
-    
+
+    $(tekst).html(tx);
+
+
     pokazDialog();
 }

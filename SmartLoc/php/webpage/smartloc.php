@@ -268,11 +268,11 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                     <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
                     <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
                     
-                    <input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">
+                    <!--<input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">-->
                     <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value=" ">
 
-                    <input id="prz_A" type="button" class="przyc_maly" data-tx="A" value=" ">
-                    <input id="prz_a" type="button" class="przyc_maly" data-tx="a" value=" ">
+<!--                    <input id="prz_A" type="button" class="przyc_maly" data-tx="A" value=" ">
+                    <input id="prz_a" type="button" class="przyc_maly" data-tx="a" value=" ">-->
 
                     <input id="prz_fr" type="button" class="przyc_maly" data-tx="fr" value=" ">
                     <input id="prz_en" type="button" class="przyc_maly" data-tx="en" value=" ">
@@ -567,7 +567,9 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="okno_dialog" class="okno">
-                    <h2 id="dialog_tresc"></h2>
+                    <div id="dialog_tresc">
+                        <h2 id="dialog_tekst"></h2>
+                    </div>
                     <div id="dialog_przyc">
                         <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>
