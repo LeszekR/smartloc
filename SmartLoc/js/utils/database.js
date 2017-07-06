@@ -259,7 +259,7 @@ function zapiszUzytk() {
                 mail: $(form).find('#mail').val(),
                 grupa_id: $(form).find('#grupa').val()
             },
-            wynikZapytBazy);
+            wynikZapytBazy, false);
 }
 
 //------------------------------------------------------------------------------

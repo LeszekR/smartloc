@@ -18,6 +18,10 @@ function setCronSms($phone, $activateSms) {
 
 //==============================================================================
 //------------------------------------------------------------------------------
+function selLogIn($log_login) {
+    return sqlSelect('selLogIn', 'smartloc.uzytkownik', 'imie, nazwisko, haslo, firma_id, grupa_id', "login=$1", array($log_login));
+}
+//------------------------------------------------------------------------------
 function selFirebaseId($phone) {
     return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 }
@@ -349,14 +353,24 @@ function existsPosition($samochod_id, $c) {
 
 
 //==============================================================================
+// INSERT
+//------------------------------------------------------------------------------
+function insOfficeMsgTime($samochod_id, $sendTime) {
+    return insIdPosition($samochod_id, $sendTime, null, null);
+}
+//------------------------------------------------------------------------------
+function insUser($imie, $nazwisko, $firma_id, $login, $hash, $mail, $grupa_id) {
+    $kolumny = 'imie, nazwisko, firma_id, login, haslo, mail, grupa_id';
+    $wartosci = array($imie, $nazwisko, $firma_id, $login, $hash, $mail, $grupa_id);
+    return sqlInsert('', 'smartloc.uzytkownik', $kolumny, $wartosci);
+}
+
+//==============================================================================
+// INSERT, RETURN ID
 //------------------------------------------------------------------------------
 function insIdPosition($samochod_id, $c, $x, $y) {
     return BazaPg::sqlZapytanie(
             'insIdPosition', "SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)", array($samochod_id, $x, $y, $c));
-}
-//------------------------------------------------------------------------------
-function insOfficeMsgTime($samochod_id, $sendTime) {
-    return insIdPosition($samochod_id, $sendTime, null, null);
 }
 //------------------------------------------------------------------------------
 function insIdPic($picReceivedName) {
@@ -383,6 +397,7 @@ function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
 
 
 //==============================================================================
+// UPDATE
 //------------------------------------------------------------------------------
 function updViaSms($msgId) {
     sqlUpdate('updViaSms', 'smartloc.wiadomosc', 'sent_via_sms=$2', 'id=$1', array($msgId, true));
@@ -421,9 +436,14 @@ function updPhonePassword($hash, $phone) {
                 'haslo_http=$1, czas_ost_sms_aktyw=null', 
                 'telefon=$2', array($hash, $phone));
 }
+function updLoginPass($superUserLogin, $login, $hash) {
+    sqlUpdate('updLoginPass', 'smartloc.uzytkownik', 'login=$2, haslo=$3', 'login=$1', array($superUserLogin, $login, $hash));
+}
+
 
 
 //==============================================================================
+// DELETE
 //------------------------------------------------------------------------------
 function delSmsOld() {
 // TODO ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części

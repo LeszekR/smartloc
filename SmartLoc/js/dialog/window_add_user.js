@@ -30,6 +30,9 @@ function initZmienHaslo() {
     $("#form_nowy_uzytk .blad_logowania").each(function () {
         $(this).html('');
     });
+    $("#form_nowy_uzytk #div_nowy_uzytk .pole_tekst").each(function () {
+        $(this).removeClass('wymagane');
+    });
 
     pokazElementy(pokaz);
     ukryjElementy(ukryj);
@@ -49,6 +52,9 @@ function initDodajUzytk() {
     });
     $("#form_nowy_uzytk .blad_logowania").each(function () {
         $(this).html('');
+    });
+    $("#form_nowy_uzytk #div_nowy_uzytk .pole_tekst").each(function () {
+        $(this).addClass('wymagane');
     });
 
     dajGrupy();
@@ -75,7 +81,7 @@ function zapiszNowyUzytk() {
 
     // sprawdzenie czy pola są wypełnione
     polaWypeln = true;
-    $('#form_nowy_uzytk .pole_tekst').each(function () {
+    $('#form_nowy_uzytk .wymagane').each(function () {
         if ($(this).val() === undefined || $(this).val() === '')
             polaWypeln = false;
     });
@@ -83,7 +89,7 @@ function zapiszNowyUzytk() {
         komunikat = slownik['puste_pola'];
 
     // odczytanie komunikatu błędu każdego pola
-    $("#form_nowy_uzytk .pole_tekst").each(function () {
+    $("#form_nowy_uzytk .wymagane").each(function () {
         komunikat = tworzKomunikat(komunikat, this.Obsluga.komunikat);
     });
 

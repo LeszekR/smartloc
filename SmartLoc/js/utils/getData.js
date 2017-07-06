@@ -3,20 +3,19 @@ var activeView = "mainList";
 
 //==============================================================================
 function wczytaj(funkcja) {
-//	pokazElement("szyba,okno_wczytywanie");
-    dialog("Wczytuję...");
-    setTimeout(function () {
-        try {
-            funkcja();
-        }
-        catch (ex) {
-            throw ex;
-        }
-        finally {
-//			ukryjElement("szyba,okno_wczytywanie");    
-            ukryjDialog();
-        }
-    }, 1);
+
+    dialog("Wczytuję...", true, false);
+            setTimeout(function () {
+                try {
+                    funkcja();
+                }
+                catch (ex) {
+                    throw ex;
+                }
+                finally {
+                    ukryjDialog();
+                }
+            }, 1);
 }
 
 //------------------------------------------------------------------------------

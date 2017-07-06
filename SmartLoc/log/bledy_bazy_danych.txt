@@ -1,1 +1,8 @@
-﻿
+﻿17-07-06 13:15:35 ERROR: HTTP status 401; msg:
+17-07-06 13:22:53 ERROR: HTTP status 401; msg:Incorrect login or password.
+17-07-06 14:29:22 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-06 14:29:31 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-06 14:29:39 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-06 14:30:11 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-06 14:35:54 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-06 14:36:49 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.

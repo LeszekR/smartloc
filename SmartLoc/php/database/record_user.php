@@ -2,47 +2,54 @@
 
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
-    require $ROOT . '/php/log_in/log_in.php';
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    require $ROOT . '/php/database/database_ready_functions.php';
+    require $ROOT . '/php/log_in/log_in_verify.php';
+    require $ROOT . '/php/utils/get_post_arg.php';
+    require $ROOT . '/php/utils/dictionary.php';
 
-    $log_login = sanitizeText($_POST['log_login']);
-    $log_haslo = sanitizePassword($_POST['log_haslo']);
+    $user = sprawdzLogowanie();
 
+    $ok = false;
+    if ($user !== false) {
 
-    // weryfikacja użytkownika nie powiodła się
-    if (sprawdzLogowanie($log_login, $log_haslo) === false) {
-        require $ROOT . '/php/utils/dictionary.php';
-        echo dajSlownik(false)['blad_logowania'];
-    }
+        $imie = getPost('imie');
+        $nazwisko = getPost('nazwisko');
+        $firma_id = getPost('firma_id');
+        $mail = getPost('mail');
+        $grupa_id = getPost('grupa_id');
 
-    // weryfikacja ok
-    else {
-        $imie = sanitizeText($_POST['imie']);
-        $nazwisko = sanitizeText($_POST['nazwisko']);
-        $firma_id = sanitizeText($_POST['firma_id']);
-        $login = sanitizeText($_POST['login']);
-        $haslo = sanitizePassword($_POST['haslo']);
-        $mail = sanitizeText($_POST['mail']);
-        $grupa_id = sanitizeText($_POST['grupa_id']);
+        $login_nowy = getPost('login', false);
+        $haslo_nowe = getPost('haslo', false, 'password');
+
+        $log_login = getPost('log_login');
 
         $options = [
             'cost' => 11,
             'salt' => mcrypt_create_iv(22, MCRYPT_DEV_URANDOM),
         ];
-        $hash = password_hash($haslo, PASSWORD_BCRYPT, $options);
+        $hash = password_hash($haslo_nowe, PASSWORD_BCRYPT, $options);
 
-        $kolumny = 'imie, nazwisko, firma_id, login, haslo, mail, grupa_id';
-        $wartosci = array($imie, $nazwisko, $firma_id, $login, $hash, $mail, $grupa_id);
-        $ok = sqlInsert('', 'smartloc.uzytkownik', $kolumny, $wartosci);
-        
-        
+        $daneUzytk = '';
+        if ($imie === '') {
+            updLoginPass($log_login, $login_nowy, $hash);
+            $daneUzytk = '- ' . $login_nowy . '<br>- ' . $haslo_nowe;
+            $ok = true;
+        }
+        else {
+            $ok = insUser($imie, $nazwisko, $firma_id, $login_nowy, $hash, $mail, $grupa_id);
+            $daneUzytk = '<br>- ' . $imie . '<br>- ' . $nazwisko . '<br>- ' . $login_nowy . '<br>- ' . $haslo_nowe;
+        }
+
+
         // komunikat dla użytkownika o rezultacie zapisu
         $slownik = dajSlownik(false);
         ob_clean();
-        if($ok) {
-            echo $slownik['zapis_uzytk_ok'];
+        if ($ok) {
+            echo $slownik['zapis_uzytk_ok'] . '<br>' . $daneUzytk;
         }
         else {
-            echo $slownik['zapis_uzytk_blad'];
+            echo $slownik['zapis_uzytk_blad'] . '<br>' . $daneUzytk;
         }
     }
 }

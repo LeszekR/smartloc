@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-function dialog(tx, x, y, centruj, przycisk) {
+function dialog(tx, centruj = true, przycisk = true, x, y) {
 
     if (tx === '')
         return;
@@ -14,7 +14,7 @@ function dialog(tx, x, y, centruj, przycisk) {
         var nMaxLinii = 20;
 
         var proporcja = Math.max(nLinii / nMaxLinii, txDlugosc / dlugMax);
-        var xMin = 30, yMin = 25, xMax = 90, yMax = 75;
+        var xMin = 30, yMin = 25, xMax = 90, yMax = 85;
 
         x = 90 * proporcja;
         y = 75 * proporcja;
@@ -67,23 +67,31 @@ function dialog(tx, x, y, centruj, przycisk) {
     });
 
 
-//    if (centruj !== undefined && centruj)
-    $(tekst).css({
-        'max-width': (szer) + "px",
-        'max-height': (wys - 2.5 * jedn) + "px",
-        'display': 'inline-block',
-        'text-align': 'center',
-        'vertical-align': 'middle',
-        'word-wrap': 'break-word'
-    });
+    if (centruj)
+        $(tekst).css({
+            'max-width': (szer) + "px",
+            'max-height': (wys - 2.5 * jedn) + "px",
+            'display': 'inline-block',
+            'text-align': 'center',
+            'vertical-align': 'middle',
+            'word-wrap': 'break-word'
+        });
+    else
+        $(tekst).css({
+            'max-width': (szer) + "px",
+            'max-height': (wys - 2.5 * jedn) + "px",
+            'display': 'inline-block',
+            'word-wrap': 'break-word'
+        });
+
 
 
     $(tekst).html(tx);
 
     if (przycisk)
-        pokazElement("prz_dialog_ok");
+        pokazElement("dialog_przyc,prz_dialog_ok");
     else
-        ukryjElement("prz_dialog_ok");
+        ukryjElement("dialog_przyc");
 
     pokazDialog();
 }

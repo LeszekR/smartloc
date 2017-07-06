@@ -1,13 +1,19 @@
 <?php
 
 //------------------------------------------------------------------------------
-function sendHttpResponse($status, $dictionaryKey, $terminate = true) {
+function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
+    
+    global $ROOT;
 
-    $dictionary = dajSlownik(false);
-    $msg = $dictionary[$dictionaryKey];
+    if ($dictionaryKey === '') {
+        $msg = '';
+    }
+    else {
+        require $ROOT . '/php/utils/dictionary.php';
+        $msg = dajSlownik(false)[$dictionaryKey];
+    }
 
-
-//    // header
+    // header
     httpHeader($status);
 
     // log error message
