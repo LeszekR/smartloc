@@ -123,7 +123,7 @@ function unselectTruck(marker){
 //------------------------------------------------------------------------------
 function truckActions(marker){
 	tworzAkcjeSamochodu($(marker.getDomNode()).get(0));
-    pokazElement("szyba_akcje_samochodu");
+    pokazElement("szyba,okno_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------

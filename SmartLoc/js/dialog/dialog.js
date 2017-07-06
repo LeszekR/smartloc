@@ -1,5 +1,5 @@
 //------------------------------------------------------------------------------
-function dialog(tx, x, y, centruj) {
+function dialog(tx, x, y, centruj, przycisk) {
 
     if (tx === '')
         return;
@@ -80,6 +80,10 @@ function dialog(tx, x, y, centruj) {
 
     $(tekst).html(tx);
 
+    if (przycisk)
+        pokazElement("prz_dialog_ok");
+    else
+        ukryjElement("prz_dialog_ok");
 
     pokazDialog();
 }

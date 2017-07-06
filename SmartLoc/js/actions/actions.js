@@ -42,7 +42,7 @@ function addActionsCommon(type) {
 //               var b = a.tagName;
 //               var c = a + b;
 //            });
-//            document.getElementById("szyba_dialog").addEventListener("keypress", function(){
+//            document.getElementById("szyba").addEventListener("keypress", function(){
 //               var a = document.activeElement;
 //               var b = a.tagName;
 //               var c = a + b;
@@ -211,12 +211,18 @@ function dajDzieckoPoKlasie(parentElem, klLista) {
 
 //==============================================================================
 function pokazElement(nazwa) {
-    var elem = document.getElementById(nazwa);
-    elem.classList.remove("ukryj");
+    var elementy = nazwa.split(",");
+    for (var i = 0; i < elementy.length; i++)
+        document.getElementById(elementy[i]).classList.remove("ukryj");
+//    var elem = document.getElementById(nazwa);
+//    elem.classList.remove("ukryj");
 }
 function ukryjElement(nazwa) {
-    var elem = document.getElementById(nazwa);
-    elem.classList.add("ukryj");
+    var elementy = nazwa.split(",");
+    for (var i = 0; i < elementy.length; i++)
+        document.getElementById(elementy[i]).classList.add("ukryj");
+//    var elem = document.getElementById(nazwa);
+//    elem.classList.add("ukryj");
 }
 function pokazElementy(elementy) {
     for (var i = 0; i < elementy.length; i++) 

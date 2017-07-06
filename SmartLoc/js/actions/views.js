@@ -73,7 +73,7 @@ function pokazAkcjeSamochodu(e) {
     evn.preventDefault();
     wybierzWiersz(e);
     tworzAkcjeSamochodu();
-    pokazElement("szyba_akcje_samochodu");
+    pokazElement("szyba,okno_akcje_samochodu");
 }
 
 //------------------------------------------------------------------------------
@@ -82,24 +82,24 @@ function showTruckActionsButton() {
         dialog(slownik['wybierz_1_auto']);
     } else {
         tworzAkcjeSamochodu();
-        pokazElement("szyba_akcje_samochodu");
+        pokazElement("szyba,okno_akcje_samochodu");
     }
 }
 
 //------------------------------------------------------------------------------
 function ukryjAkcjeSamochodu() {
-    ukryjElement("szyba_akcje_samochodu");
+    ukryjElement("szyba,okno_akcje_samochodu");
 }
 
 //==============================================================================
 function pokazFiltrSamochodow() {
     tworzFiltrSamochodow();
-    pokazElement("szyba_filtr_samochodow");
+    pokazElement("szyba,okno_filtr_samochodow");
 }
 
 //------------------------------------------------------------------------------
 function ukryjFiltrSamochodow() {
-    ukryjElement("szyba_filtr_samochodow");
+    ukryjElement("szyba,okno_filtr_samochodow");
 }
 
 //==============================================================================
@@ -110,23 +110,23 @@ function pokazMenu() {
     var szerPrzy = przycRect.right - przycRect.left;
     menu.style.left = (przycisk.offsetLeft + szerPrzy - 190).toString() + "px";
     menu.style.top = "-0.2rem";
-    pokazElement("szyba_menu");
+    pokazElement("szyba,okno_menu");
 }
 
 //------------------------------------------------------------------------------
 function ukryjMenu() {
-    ukryjElement("szyba_menu");
+    ukryjElement("szyba,okno_menu");
 }
 
 //==============================================================================
 function pokazKolory() {
     ukryjMenu();
-    pokazElement("szyba_kolory");
+    pokazElement("szyba,okno_kolory");
 }
 
 //------------------------------------------------------------------------------
 function ukryjKolory() {
-    ukryjElement("szyba_kolory");
+    ukryjElement("szyba,okno_kolory");
 }
 
 //==============================================================================
@@ -161,25 +161,25 @@ function pokazWiadAdresyN() {
 
 //==============================================================================
 function pokazDialog() {
-    pokazElement("szyba_dialog");
+    pokazElement("szyba,okno_dialog");
 }
 
 //------------------------------------------------------------------------------
 function ukryjDialog() {
-    ukryjElement("szyba_dialog");
+    ukryjElement("szyba,okno_dialog");
 }
 
 //==============================================================================
 function pokazDodajUzytkownika() {
     ukryjMenu();
     initDodajUzytk();
-    pokazElement("szyba_dodaj_uzytk");
+    pokazElement("szyba,okno_dodaj_uzytk");
     $('#grupa').focus();
 }
 
 //------------------------------------------------------------------------------
 function ukryjDodajUzytkownika() {
-    ukryjElement("szyba_dodaj_uzytk");
+    ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();
 }
@@ -188,13 +188,13 @@ function ukryjDodajUzytkownika() {
 function pokazZmienHaslo() {
     ukryjMenu();
     initZmienHaslo();
-    pokazElement("szyba_dodaj_uzytk");
+    pokazElement("szyba,okno_dodaj_uzytk");
     $('#haslo').focus();
 }
 
 //------------------------------------------------------------------------------
 function ukryjZmienHaslo() {
-    ukryjElement("szyba_dodaj_uzytk");
+    ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();
 }

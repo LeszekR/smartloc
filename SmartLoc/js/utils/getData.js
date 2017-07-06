@@ -2,19 +2,21 @@ var timer = null;
 var activeView = "mainList";
 
 //==============================================================================
-function wczytaj(funkcja){
-	pokazElement("szyba_wczytywanie");
-	setTimeout(function(){
-		try {
-			funkcja();
-		}
-		catch(ex){
-			throw ex;
-		} 
-                finally {
-			ukryjElement("szyba_wczytywanie");    
-                }
-	}, 1);
+function wczytaj(funkcja) {
+//	pokazElement("szyba,okno_wczytywanie");
+    dialog("Wczytuję...");
+    setTimeout(function () {
+        try {
+            funkcja();
+        }
+        catch (ex) {
+            throw ex;
+        }
+        finally {
+//			ukryjElement("szyba,okno_wczytywanie");    
+            ukryjDialog();
+        }
+    }, 1);
 }
 
 //------------------------------------------------------------------------------

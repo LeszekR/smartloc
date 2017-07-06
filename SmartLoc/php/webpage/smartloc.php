@@ -383,10 +383,11 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
             </div>
 
             <!--=============================================================-->
-            <div id="szyba_filtr_samochodow" class="ukryj">
+            <div id="szyba" class="ukryj">
+            <!--<div id="szyba_filtr_samochodow" class="ukryj">-->
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                <div id="okno_filtr_samochodow" class="okno">
+                <div id="okno_filtr_samochodow" class="okno ukryj">
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_lewa">
@@ -447,14 +448,14 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                         <input id="prz_filtr_wyczysc_wszystkie" type="button" class="przycisk" data-tx="filtr_wyczysc_wszystkie" value=" ">
                     </div>
                 </div>
-            </div>
+            <!--</div>-->
 
             <?php if ($gr < 3) { ?>
             <!--=============================================================-->
-            <div id="szyba_akcje_samochodu" class="ukryj">
+            <!--<div id="szyba_akcje_samochodu" class="ukryj">-->
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                <div id="okno_akcje_samochodu" class="okno">
+                <div id="okno_akcje_samochodu" class="okno ukryj">
                     <div id="div_akc_sam_nagl">
                         <div class="okno_opis"><h3 data-tx="przewoznik"></h3></div>
                         <div class="okno_tekst" id="akc_sam_przewoznik"><h2></h2></div>
@@ -473,14 +474,14 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                         <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
                     </div>
                 </div>
-            </div>
+            <!--</div>-->
             <?php } ?>
 
             <!--=============================================================-->
-            <div id="szyba_menu" class="ukryj">
+            <!--<div id="szyba_menu" class="ukryj">-->
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                <div id="okno_menu" class="okno">
+                <div id="okno_menu" class="okno ukryj">
                     <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo" value=" ">
 
                     <?php if ($gr < 3) { ?>
@@ -491,13 +492,13 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
                     <input id="prz_kolory" type="button" class="przyc_menu" data-tx="kolory" value=" ">
                 </div>
-            </div>
+            <!--</div>-->
 
             <!--=============================================================-->
-            <div id="szyba_kolory" class="ukryj">
+            <!--<div id="szyba_kolory" class="ukryj">-->
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                <div id="okno_kolory" class="okno">
+                <div id="okno_kolory" class="okno ukryj">
                     <div id="okno_kolory_gora">                        
                         <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">
                         <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value=" ">
@@ -509,21 +510,26 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                         <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>
                 </div>
-            </div>
+            <!--</div>-->
 
-            <?php if ($gr < 3) { 
-				require $ROOT . '/php/utils/dictionary.php';
-            $slownik = dajSlownik(false);
+            <?php // if ($gr < 3) { 
+//		require $ROOT . '/php/utils/dictionary.php';
+//                $slownik = dajSlownik(false);
             ?>
             <!--=============================================================-->
-            <div id="szyba_dodaj_uzytk" class="ukryj">
-                <div id="okno_dodaj_uzytk" class="okno">
+            <!--<div id="szyba_dodaj_uzytk" class="ukryj">-->
+                
+                <div id="okno_dodaj_uzytk" class="okno ukryj">
 
                     <div id="tytul_nowy_uzytk" class="okno_tytul" data-tx="dodaj_uzytk"></div>
                     <div id="tytul_zmien_haslo" class="okno_tytul" data-tx="tytul_zmien_haslo"></div>
 
                     <form id="form_nowy_uzytk" class="log_dane">
                         
+                        <?php if ($gr < 3) { 
+                            require $ROOT . '/php/utils/dictionary.php';
+                            $slownik = dajSlownik(false);
+                        ?>
                         <div id="div_nowy_uzytk" class="log_dane">
 
                             <!-- ........................................... --> 
@@ -548,6 +554,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                             <h3 id="blad_email" class="blad_logowania"></h3>
 
                         </div>
+                        <?php } ?>
                         
                         <!-- ............................................... --> 
                         <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
@@ -564,14 +571,14 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
                         <?php require $ROOT . '/php/log_in/log_in_html.php'; ?>
                 </div>
-            </div>
-            <?php } ?>
+            <!--</div>-->
+            <?php // } ?>
 
             <!--=============================================================-->
-            <div id="szyba_dialog" class="ukryj">
+            <!--<div id="szyba_dialog" class="ukryj">-->
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-                <div id="okno_dialog" class="okno">
+                <div id="okno_dialog" class="okno ukryj">
                     <div id="dialog_tresc">
                         <h2 id="dialog_tekst"></h2>
                     </div>
@@ -579,13 +586,13 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                         <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>
                 </div>
-            </div>
+            <!--</div>-->
 
             <!--=============================================================-->
-            <div id="szyba_wczytywanie" class="ukryj">
-                <div>
+            <!--<div id="szyba_wczytywanie" class="ukryj">-->
+<!--                <div id="okno_wczytywanie" class="okno ukryj">
                     <h1>Wczytywanie...</h1>
-                </div>
+                </div>-->
             </div>
 
         </div>
