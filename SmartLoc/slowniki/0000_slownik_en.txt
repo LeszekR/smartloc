@@ -195,6 +195,7 @@ uzytkownik_istnieje::Such user has already been added.
 nowe_haslo::new password
 haslo_slabe::Password too short. Min.: 6 characters.
 hasla_niezgodne::Repeated password is different.
+tytul_autentyk::Authenticate with your login and password.
 puste_pola::Fill all obligatory fields.
 zapis_uzytk_ok::New user has been added: 
 zapis_uzytk_blad::Failed adding of new user: 

@@ -536,19 +536,31 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                         </div>
                         <?php } ?>
 
-                        <!-- ............................................... --> 
-                        <h2 data-tx="login"><?php echo $slownik["login"]; ?></h2>
-                        <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
+                        <div id="div_nowy_login" class="log_dane">
+                            <!-- ........................................... --> 
+<!--                            <h2 data-tx="nowy_login"><?php echo $slownik["nowy_login"]; ?></h2>
+                            <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
 
-                        <h2 data-tx="haslo"><?php echo $slownik["haslo"]; ?></h2>
-                        <input id="haslo" type="password" class="pole_tekst wymagane">
+                            <h2 data-tx="nowe_haslo"><?php echo $slownik["nowe_haslo"]; ?></h2>
+                            <input id="haslo" type="password" class="pole_tekst wymagane">
 
-                        <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
-                        <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">
+                            <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
+                            <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">-->
 
-                        <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
+                            <h2 data-tx="nowy_login"></h2>
+                            <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
 
+                            <h2 data-tx="nowe_haslo"></h2>
+                            <input id="haslo" type="password" class="pole_tekst wymagane">
 
+                            <h2 data-tx="powtorz_haslo"></h2>
+                            <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">
+
+                            <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
+                        </div>
+
+                        <h2 id="tytul_autentyk" data-tx="tytul_autentyk"></h2>
+                        
                         <?php require $ROOT . '/php/log_in/log_in_html.php'; ?>
                 </div>
 
@@ -566,3 +578,4 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         </div>
     </body>
 </html>
+    

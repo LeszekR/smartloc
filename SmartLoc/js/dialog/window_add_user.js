@@ -14,13 +14,42 @@ var ukryj = [
 
 var nowyUzytk = [
     'div_nowy_uzytk',
-    'tytul_nowy_uzytk'
+    'tytul_nowy_uzytk',
+    'tytul_autentyk'
 ];
 
 var zmienHaslo = [
     'tytul_zmien_haslo'
 ];
 
+
+//------------------------------------------------------------------------------
+function zamienLoginyMiejscami(dodajUzytkownika) {
+
+    var formNowyUzytk = dajElemPoId("form_nowy_uzytk");
+    var div_nowy_login = dajElemPoId("div_nowy_login");
+    var tytul_autentyk = dajElemPoId("tytul_autentyk");
+    var div_login = dajElemPoId("div_login");
+    var div_log_przyc = dajElemPoId("div_log_przyc");
+
+    div_nowy_login = formNowyUzytk.removeChild(div_nowy_login);
+    tytul_autentyk = formNowyUzytk.removeChild(tytul_autentyk);
+    div_login = formNowyUzytk.removeChild(div_login);
+    div_log_przyc = formNowyUzytk.removeChild(div_log_przyc);
+
+    if (dodajUzytkownika) {
+        formNowyUzytk.appendChild(div_nowy_login);
+        formNowyUzytk.appendChild(tytul_autentyk);
+        formNowyUzytk.appendChild(div_login);
+        formNowyUzytk.appendChild(div_log_przyc);
+    }
+    else {
+        formNowyUzytk.appendChild(tytul_autentyk);
+        formNowyUzytk.appendChild(div_login);
+        formNowyUzytk.appendChild(div_nowy_login);
+        formNowyUzytk.appendChild(div_log_przyc);
+    }
+}
 
 //------------------------------------------------------------------------------
 function initZmienHaslo() {
@@ -33,10 +62,12 @@ function initZmienHaslo() {
     $("#form_nowy_uzytk #div_nowy_uzytk .pole_tekst").each(function () {
         $(this).removeClass('wymagane');
     });
+    
+    zamienLoginyMiejscami(false);
 
     pokazElementy(pokaz);
     ukryjElementy(ukryj);
-    
+
     pokazElementy(zmienHaslo);
     ukryjElementy(nowyUzytk);
 
@@ -57,6 +88,8 @@ function initDodajUzytk() {
         $(this).addClass('wymagane');
     });
 
+    zamienLoginyMiejscami(true);
+
     dajGrupy();
     wypelnijCombo(dajElemPoId('grupa'), daneGrupy, true);
 
@@ -65,13 +98,13 @@ function initDodajUzytk() {
 
     pokazElementy(pokaz);
     ukryjElementy(ukryj);
-    
+
     ukryjElementy(zmienHaslo);
     pokazElementy(nowyUzytk);
 
-    $("#okno_dodaj_uzytk").height('32rem');
-    $("#form_nowy_uzytk").height('27.8rem');
-    $('#okno_dodaj_uzytk').css('top', '1.5rem');
+    $("#okno_dodaj_uzytk").height('34.5rem');
+    $("#form_nowy_uzytk").height('29.8rem');
+    $('#okno_dodaj_uzytk').css('top', '1.0rem');
 }
 
 //------------------------------------------------------------------------------

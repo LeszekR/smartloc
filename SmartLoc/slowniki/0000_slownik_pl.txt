@@ -195,6 +195,7 @@ uzytkownik_istnieje::Taki użytkownik już jest.
 nowe_haslo::nowe hasło
 haslo_slabe::Hasło jest za krótkie. Minimum: 6 znaków.
 hasla_niezgodne::Powtórzone hasło jest inne
+tytul_autentyk::Potwierdź swoim loginem i hasłem.
 puste_pola::Wypełnij wymagane pola.
 zapis_uzytk_ok::Zapisano nowego użytkownika: 
 zapis_uzytk_blad::Nie udało się zapisać nowego użytkownika: 

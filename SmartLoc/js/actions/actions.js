@@ -23,6 +23,8 @@ function smartloc_init() {
         addButtonActions();
 
         addFormFieldActions();
+
+        addEscapeAction();
     });
 }
 
@@ -225,12 +227,12 @@ function ukryjElement(nazwa) {
 //    elem.classList.add("ukryj");
 }
 function pokazElementy(elementy) {
-    for (var i = 0; i < elementy.length; i++) 
+    for (var i = 0; i < elementy.length; i++)
         $('#' + elementy[i]).show();
 }
 function ukryjElementy(elementy) {
     for (var i = 0; i < elementy.length; i++)
-        $('#' + elementy[i]).hide();        
+        $('#' + elementy[i]).hide();
 }
 
 //==============================================================================
@@ -504,4 +506,29 @@ function hideLeftPanel() {
 
     ukryjElement("prz_hideLeftPanel");
     pokazElement("prz_showLeftPanel");
+}
+
+//------------------------------------------------------------------------------
+function addEscapeAction() {
+    document.onkeypress = escZamknijDialog;
+    document.onkeydown = escZamknijDialog;
+}
+
+//------------------------------------------------------------------------------
+function escZamknijDialog(evt) {
+    evt = evt || window.event;
+    var isEscape = false;
+    if ("key" in evt) {
+        isEscape = (evt.key == "Escape" || evt.key == "Esc");
+    }
+    else {
+        isEscape = (evt.keyCode == 27);
+    }
+
+    if (isEscape) {
+        ukryjElement('szyba');
+        $('#szyba .okno').each(function() {
+            ukryjElement($(this).attr('id'));
+        });
+    }
 }
