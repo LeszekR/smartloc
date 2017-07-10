@@ -1,3 +1,6 @@
+var wys_zlec_zamkn = 35;
+
+
 //==============================================================================
 function addFormFieldActions() {
 
@@ -53,8 +56,9 @@ function addButtonActions() {
         // screen trucks
         ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-        ["prz_sam_zlecenia", showOrders],
         ["prz_sam_odswiez", refreshMainList],
+
+        ["prz_zlec_otwarte", showOrders],
 
         // screen route
         ["prz_wiad_akcje", showTruckActionsButton],

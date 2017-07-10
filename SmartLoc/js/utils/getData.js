@@ -4,18 +4,18 @@ var activeView = "mainList";
 //==============================================================================
 function wczytaj(funkcja) {
 
-    dialog("Wczytuję...", true, false);
-            setTimeout(function () {
-                try {
-                    funkcja();
-                }
-                catch (ex) {
-                    throw ex;
-                }
-                finally {
-                    ukryjDialog();
-                }
-            }, 1);
+    pokazProgres();
+    setTimeout(function () {
+        try {
+            funkcja();
+        }
+        catch (ex) {
+            throw ex;
+        }
+        finally {
+            ukryjDialog();
+        }
+    }, 1);
 }
 
 //------------------------------------------------------------------------------

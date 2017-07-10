@@ -1,3 +1,6 @@
+var wys_zlec_zamkn = 26;
+
+
 //==============================================================================
 function addFormFieldActions() {
     // ta metoda musi być, jest wywoływana przez wspólną funkcję init
@@ -13,4 +16,3 @@ function addActions(typ) {
 function addButtonActions() {
     // ta metoda musi być, czy jest wywoływana przez wspólną funkcję init
 }
-

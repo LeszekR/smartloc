@@ -32,12 +32,20 @@ function showRoute() {
 
 //------------------------------------------------------------------------------
 function showOrders() {
-    initOrderList();
-    samoch_html.forEach(ukryjElement);
-    zlec_html.forEach(pokazElement);
-    pokazElement("samoch_mapa");
+    ukryjMenuZlecZamkn();
+    pokazProgres();
 
-    setActiveView("orders");
+    setTimeout(function () {
+
+        initOrderList();
+        samoch_html.forEach(ukryjElement);
+        zlec_html.forEach(pokazElement);
+        pokazElement("samoch_mapa");
+
+        setActiveView("orders");
+        ukryjDialog();
+
+    }, 2);
 }
 
 //==============================================================================
@@ -80,7 +88,8 @@ function pokazAkcjeSamochodu(e) {
 function showTruckActionsButton() {
     if (nZaznaczonychAut !== 0) {
         dialog(slownik['wybierz_1_auto']);
-    } else {
+    }
+    else {
         tworzAkcjeSamochodu();
         pokazElement("szyba,okno_akcje_samochodu");
     }
@@ -103,6 +112,11 @@ function ukryjFiltrSamochodow() {
 }
 
 //==============================================================================
+function pokazProgres() {
+    dialog("Wczytuję...", true, false);
+}
+
+//==============================================================================
 function pokazMenu() {
     var przycisk = dajElemPoId("prz_ustawienia");
     var menu = dajElemPoId("okno_menu");
@@ -117,6 +131,27 @@ function pokazMenu() {
 function ukryjMenu() {
     ukryjElement("szyba,okno_menu");
 }
+
+//==============================================================================
+function pokazMenuZlecZamkn() {
+    var przycisk = dajElemPoId("prz_sam_zlecenia");
+    var menu = dajElemPoId("okno_menu_zlec_zamkn");
+
+    pokazElement("szyba,okno_menu_zlec_zamkn");
+
+    var przycRect = przycisk.getBoundingClientRect();
+    var menuRect = menu.getBoundingClientRect();
+    var wysMenu = menuRect.bottom - menuRect.top;
+
+    menu.style.left = (przycRect.left).toString() + "px";
+    menu.style.top = (przycRect.top - wysMenu - 32).toString() + "px";
+}
+
+//------------------------------------------------------------------------------
+function ukryjMenuZlecZamkn() {
+    ukryjElement("szyba,okno_menu_zlec_zamkn");
+}
+
 
 //==============================================================================
 function pokazKolory() {
@@ -152,7 +187,8 @@ function pokazWiadAdresyN() {
     if (nZaznaczonychAut < 2) {
         pokazElement("wiad_adresy");
         ukryjElement("wiad_liczba_odb")
-    } else {
+    }
+    else {
         $("#n_samoch_wybranych").html(nZaznaczonychAut);
         pokazElement("wiad_liczba_odb")
         ukryjElement("wiad_adresy");
@@ -197,6 +233,19 @@ function ukryjZmienHaslo() {
     ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();
+}
+
+//==============================================================================
+function pokazZlecZamkn() {
+    ukryjMenuZlecZamkn();
+    initOrdersClosed();
+    pokazElement("szyba,okno_zlec_zamkn");
+    $('#okres_zlec_zamkn_od').focus();
+}
+
+//------------------------------------------------------------------------------
+function ukryjZlecZamkn() {
+    ukryjElement("szyba,okno_zlec_zamkn");
 }
 
 //==============================================================================

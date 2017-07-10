@@ -1,3 +1,6 @@
+var wys_zlec_zamkn = 26;
+
+
 //==============================================================================
 function addFormFieldActions() {
     // ta metoda musi być, jest wywoływana przez wspólną funkcję init
@@ -28,20 +31,12 @@ function addButtonActions() {
         // ekran samochody
         ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-        ["prz_sam_odswiez", tworzListeSamoch],
+        ["prz_sam_odswiez", refreshMainList],
 
         // ekran trasa
         ["prz_wiad_akcje", ],
         ["prz_wiad_mapa", schowajZdjecie],
         ["prz_wiad_samochody", pokazSamochody],
-
-//        // okno kolory
-//        ["prz_szary", kolorSzary],
-//        ["prz_zielony", kolorZielony],
-//        ["prz_rozowy", kolorRozowy],
-//        ["prz_blekitny", kolorBlekitny],
-//        ["prz_kolory_ok", zapiszKolory],
-//        ["prz_kolory_anuluj", anulujKolory],
 
         // okno wiadomość
         ["prz_czy_zal_skonczony", wyslijWiadZal],

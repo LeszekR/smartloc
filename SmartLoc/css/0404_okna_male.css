@@ -4,7 +4,8 @@
 }
 
 /*============================================================================*/
-#okno_menu {
+#okno_menu,
+#okno_menu_zlec_zamkn {
     position: absolute;
     overflow: hidden;
 }
@@ -18,10 +19,6 @@
 }
 
 /*============================================================================*/
-/*#dialog_tresc {
-    word-wrap: break-word;
-    overflow: auto;
-}*/
 #dialog_przyc {
     float: right;
 }

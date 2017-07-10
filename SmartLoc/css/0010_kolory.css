@@ -8,7 +8,9 @@
 input, select {
     border: borderCienkiPx borderOknoKolor;
 }
-
+.krawedz_dolna {
+    border-bottom: borderCienkiPx borderOknoKolor;
+}
 /*============================================================================*/
 /* przyciski */
 
@@ -203,7 +205,7 @@ input, select {
     border-top: borderCienkiPx borderOknoKolor;
 }
 /*============================================================================*/
-.blad_logowania{
+.blad_form{
     color: red;
 }
 #blad_haslo_nowe {

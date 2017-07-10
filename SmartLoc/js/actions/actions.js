@@ -78,7 +78,11 @@ function addButtonActionsCommon() {
 
         // ekran samochody
         ["prz_sam_zaznacz", zaznaczChkb],
+        ["prz_sam_zlecenia", pokazMenuZlecZamkn],
         ["prz_sam_odswiez", refreshMainListGui],
+        
+        // menu closed orders
+        ["prz_zlec_zamkniete", pokazZlecZamkn],
 
         // okno kolory
         ["prz_szary", kolorSzary],

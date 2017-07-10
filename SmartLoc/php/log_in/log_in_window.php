@@ -23,7 +23,7 @@
         <div id="szyba_logowanie">
             <div id="okno_logowanie" class="okno">
                 <div class="okno_tytul">SmartLoc</div>
-                <form id="form_logowanie" class="log_dane">
+                <form id="form_logowanie" class="form_dane">
                     <?php
                     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                     require $ROOT . '/php/utils/dictionary.php';

@@ -59,41 +59,37 @@ input {
 }
 
 /*----------------------------------------------------------------------------*/
-.blad_logowania {
+.blad_form {
     width: 17.6rem;
     height: 1.8rem;
     padding-top: 0.2rem;
     padding-left: 6rem;
     margin-right: 0;
 }
-.log_dane > * {
+.form_dane > * {
     margin-bottom: 0.1rem;
     display: inline-block;
 }
-.log_dane > input {
+.form_dane > input {
     height: 1.3rem;
     width: 66%; /*16.9rem;*/
 }
-.log_dane > select {
+.form_dane > select {
     height: 1.3rem;
     width: 69%; /*16.9rem;*/
 }
-#div_nowy_uzytk,
+.form_dane > div {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
 #div_nowy_login {
     width: 100%;
     margin: 0;
     padding: 0;
 }
-#tytul_autentyk {
-    width: 100%;
-    height: 2rem;
-    text-align: center;
-}
 
 /*----------------------------------------------------------------------------*/
-.log_dane h2 {
-    width: 28%; /*5.8rem;*/
-}
 .okno_tytul {
     width: 100%;
     padding-bottom: 2rem;
@@ -101,6 +97,16 @@ input {
     font-family: "Arial", serif;
     font-size: 1.1rem;
     font-weight: bold;
+}
+.sub_tytul {
+    width: 100%;
+    height: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+.form_opis_pola {
+    width: 28%; /*5.8rem;*/
 }
 #okno_logowanie h2 {
     font-family: "Arial Narrow", serif;

@@ -23,6 +23,7 @@ szary::szary
 zielony::zielony
 rozowy::różowy
 blekitny::błękitny
+tyt_samochody_aktualne::Samochody monitorowane
 czas_od_odpyt::odp.
 nr_zlec_naszego::nr zlecenia~naszego
 klient::klient
@@ -42,8 +43,8 @@ sprawdz_pozycje::pozycja
 wyslij_wiadom::wiadomość
 zlecenia::zlecenia
 odswiez_dane::odśwież
-zlecenia_otwarte::zlecenia otwarte
-zlecenia_zamkniete::zlecenia zamknięte
+zlec_otwarte::zlecenia bez samochodów
+zlec_zamkniete::zlecenia zamknięte
 przydziel_zlecenie_do_samochodu::przydziel zlecenie do samochodu
 wyslij_zlecenie::wyślij zlecenie
 mozliwe_samochody::możliwe samochody
@@ -82,6 +83,7 @@ regex::wyrażenie regularne
 ok::ok
 filtr_wyczysc_wszystkie::wyczyść wszystkie filtry
 ostatnia_pozycja::ostatnia pozycja
+tyt_przebieg_zlecenia::Przebieg zlecenia
 zlecenie::zlecenie
 zaladunek::załadunek
 rozladunek::rozładunek
@@ -133,6 +135,7 @@ rozladunek_wlk::ROZŁADUNEK
 promy_wlk::PROMY
 uwagi_spec::UWAGI SPECJALNE
 wspolrz_gps::GPS
+tyt_zlecenia_otwarte::Zlecenia bez samochodów
 nr_zlec._klienta::nr zlec. klienta
 zalad_termin::załad. termin
 zalad_kod::załad. kod
@@ -148,10 +151,18 @@ szukaj::szukaj
 wybrane::wybrane
 odswiez_zlecenia::odśwież
 wybierz_zlec_zamkn::Wybierz zlecenia zamknięte
-samochód::samochód
-naczepa::naczepa
+tyt_okres_zlecen_zamkn::okres zleceń
 od::od
 do::do
+brak_daty_okresu_zlecen::Musisz podać początek i koniec okresu zleceń zamkniętych.
+za_dlugi_okres_zlecen::Skróć okres - gdy nie podano dodatkowych kryteriów musisz podać okres nie dluższy niż 3 miesiące od pierwszego zlecenia do ostatniego.
+odwrotne_daty::Data końca nie może być wcześniejsza niż data początku okresu.
+tyt_zlec_zamkn_kryteria::dodatkowe kryteria
+samochód::samochód
+naczepa::naczepa
+tyt_nr_zlec_naszego::numer naszego zlecenia
+nr_zlecenia::numer zlecenia
+nr_zlec::numer zlecenia
 akcje_samochodu::Akcje samochodu
 zestaw::zestaw
 wybierz_1_auto::Wybierz tylko 1 samochód.

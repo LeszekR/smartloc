@@ -23,6 +23,7 @@ szary::gray
 zielony::green
 rozowy::pink
 blekitny::blue
+tyt_samochody_aktualne::Trucks presently trucked
 czas_od_odpyt::loc.
 nr_zlec_naszego::our~order No
 klient::customer
@@ -42,8 +43,8 @@ sprawdz_pozycje::locate
 wyslij_wiadom::message
 zlecenia::orders
 odswiez_dane::refresh
-zlecenia_otwarte::open orders
-zlecenia_zamkniete::closed orders
+zlec_otwarte::customer orders unassigned to trucks
+zlec_zamkniete::closed orders
 przydziel_zlecenie_do_samochodu::assign order to truck
 wyslij_zlecenie::send order to truck
 mozliwe_samochody::possible trucks
@@ -82,6 +83,7 @@ regex::regex
 ok::ok
 filtr_wyczysc_wszystkie::remove all filters
 ostatnia_pozycja::last location
+tyt_przebieg_zlecenia::Order history
 zlecenie::order
 zaladunek::loading
 rozladunek::unloading
@@ -133,6 +135,7 @@ rozladunek_wlk::UNLOADING PLACE
 promy_wlk::FERRIES
 uwagi_spec::SPECIAL INSTRUCTIONS
 wspolrz_gps::GPS
+tyt_zlecenia_otwarte::Orders unassigned to trucks
 nr_zlec._klienta::customer ord. No
 zalad_termin::loading date
 zalad_kod::load. code
@@ -148,10 +151,18 @@ szukaj::search
 wybrane::chosen
 odswiez_zlecenia::refresh
 wybierz_zlec_zamkn::Select closed orders
-samochód::
-naczepa::trailor
+tyt_okres_zlecen_zamkn::period of the orders
 od::from
 do::to
+brak_daty_okresu_zlecen::You must enter the beginning and the end of the closed orders period.
+za_dlugi_okres_zlecen::Shorten the period - in the absence of other criteria you can only choose period up to 3 months. long between the first and the last order.
+odwrotne_daty::The end date must not be earlier than the start date of the period.
+tyt_zlec_zamkn_kryteria::additional criteria
+samochód::
+naczepa::trailor
+tyt_nr_zlec_naszego::our order No
+nr_zlecenia::order No
+nr_zlec::order No
 akcje_samochodu::Truck actions
 zestaw::truck and trailor
 wybierz_1_auto::Choose only one truck.

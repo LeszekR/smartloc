@@ -5,6 +5,8 @@
 
 <?php $gr = $_SESSION['grupa_id']; 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+require $ROOT . '/php/utils/dictionary.php';
+$slownik = dajSlownik(false);
 ?>
 
 <!DOCTYPE html>
@@ -71,6 +73,7 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         <script src="../js/screen_route/geofencing.js"></script>
 
         <script src="../js/dialog/dialog.js"></script>
+        <script src="../js/dialog/window_orders_closed.js"></script>
         <script src="../js/dialog/window_truck_actions.js"></script>
         <script src="../js/screen_trucks/truck_filter.js"></script>
         <script src="../js/screen_trucks/truck_data.js"></script>
@@ -351,8 +354,9 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                     <input id="prz_sam_wiadomosc" type="button" class="przycisk" data-tx="wyslij_wiadom" value=" ">
                     <?php } ?>
 
-                    <?php if($gr<3){ ?> 
                     <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="zlecenia" value=" ">
+
+                    <?php if($gr<3){ ?> 
                     <input id="prz_zlec_szukaj" type="button" class="przycisk ukryj" data-tx="szukaj" value=" ">
                     <input id="prz_zlec_odswiez" type="button" class="przycisk ukryj" data-tx="odswiez_zlecenia">
                     <?php } ?>
@@ -485,6 +489,12 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                 </div>
 
                 <!--=========================================================-->
+                <div id="okno_menu_zlec_zamkn" class="okno ukryj">
+                    <input id="prz_zlec_otwarte" type="button" class="przyc_menu" data-tx="zlec_otwarte">
+                    <input id="prz_zlec_zamkniete" type="button" class="przyc_menu" data-tx="zlec_zamkniete">
+                </div>
+
+                <!--=========================================================-->
                 <div id="okno_kolory" class="okno ukryj">
                     <div id="okno_kolory_gora">                        
                         <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">
@@ -504,64 +514,132 @@ $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                     <div id="tytul_nowy_uzytk" class="okno_tytul" data-tx="dodaj_uzytk"></div>
                     <div id="tytul_zmien_haslo" class="okno_tytul" data-tx="tytul_zmien_haslo"></div>
 
-                    <form id="form_nowy_uzytk" class="log_dane">
+                    <form id="form_nowy_uzytk" class="form_dane">
 
-                        <?php if ($gr < 3) { 
-                            require $ROOT . '/php/utils/dictionary.php';
-                            $slownik = dajSlownik(false);
-                        ?>
-                        <div id="div_nowy_uzytk" class="log_dane">
+                        <?php if ($gr < 3) { ?>
+                        <div id="div_nowy_uzytk" class="form_dane">
 
                             <!-- ........................................... --> 
-                            <h2 data-tx="grupa"><?php echo $slownik["grupa"]; ?></h2>
+                            <h2 data-tx="grupa" class="form_opis_pola"></h2>
                             <select id="grupa" class="pole_tekst wymagane"></select>
 
-                            <h2 data-tx="firma"><?php echo $slownik["firma"]; ?></h2>
+                            <h2 data-tx="firma" class="form_opis_pola"></h2>
                             <select id="firma" class="pole_tekst wymagane"></select>
 
-                            <h3 class="blad_logowania"></h3>
+                            <h3 class="blad_form"></h3>
 
                             <!-- ........................................... --> 
-                            <h2 data-tx="imie"><?php echo $slownik["imie"]; ?></h2>
+                            <h2 data-tx="imie" class="form_opis_pola"></h2>
                             <input id="imie" type="text" class="pole_tekst wymagane">
 
-                            <h2 data-tx="nazwisko"><?php echo $slownik["nazwisko"]; ?></h2>
+                            <h2 data-tx="nazwisko" class="form_opis_pola"></h2>
                             <input id="nazwisko" type="text" class="pole_tekst wymagane">
 
-                            <h2 data-tx="mail"><?php echo $slownik["mail"]; ?></h2>
+                            <h2 data-tx="mail" class="form_opis_pola"></h2>
                             <input id="mail" type="text" class="pole_tekst wymagane">
 
-                            <h3 id="blad_email" class="blad_logowania"></h3>
+                            <h3 id="blad_email" class="blad_form"></h3>
+
 
                         </div>
                         <?php } ?>
 
-                        <div id="div_nowy_login" class="log_dane">
+                        <div id="div_nowy_login" class="form_dane">
                             <!-- ........................................... --> 
-<!--                            <h2 data-tx="nowy_login"><?php echo $slownik["nowy_login"]; ?></h2>
+                            <h2 data-tx="nowy_login" class="form_opis_pola"></h2>
                             <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
 
-                            <h2 data-tx="nowe_haslo"><?php echo $slownik["nowe_haslo"]; ?></h2>
+                            <h2 data-tx="nowe_haslo" class="form_opis_pola"></h2>
                             <input id="haslo" type="password" class="pole_tekst wymagane">
 
-                            <h2 data-tx="powtorz_haslo"><?php echo $slownik["powtorz_haslo"]; ?></h2>
-                            <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">-->
-
-                            <h2 data-tx="nowy_login"></h2>
-                            <input id="login" type="text" class="pole_tekst wymagane" form="form_logowanie form_zapomnialem">
-
-                            <h2 data-tx="nowe_haslo"></h2>
-                            <input id="haslo" type="password" class="pole_tekst wymagane">
-
-                            <h2 data-tx="powtorz_haslo"></h2>
+                            <h2 data-tx="powtorz_haslo" class="form_opis_pola"></h2>
                             <input id="powtorz_haslo" type="password" class="pole_tekst wymagane">
 
-                            <h3 id="blad_haslo_nowe" class="blad_logowania"></h3>
+                            <h3 id="blad_haslo_nowe" class="blad_form"></h3>
                         </div>
 
-                        <h2 id="tytul_autentyk" data-tx="tytul_autentyk"></h2>
+                        <h2 id="tytul_autentyk" class="sub_tytul" data-tx="tytul_autentyk"></h2>
                         
                         <?php require $ROOT . '/php/log_in/log_in_html.php'; ?>
+                </div>
+
+                <!--=========================================================-->
+                <div id="okno_zlec_zamkn" class="okno ukryj">
+
+                    <div id="tytul_zlec_zamkn" class="okno_tytul" data-tx="wybierz_zlec_zamkn"></div>
+
+                    <form id="form_zlec_zamkn" class="form_dane">
+
+                        <!-- ............................................... --> 
+                        <?php  if ($gr < 3) { ?>
+                        <div id="div_nr_zlecenia" class="form_dane krawedz_dolna">
+
+                            <h2 id="lab_zlec_zamkn_nr" data-tx="tyt_nr_zlec_naszego" class="sub_tytul"></h2>
+
+                            <h2 data-tx="nr_zlec" class="form_opis_pola"></h2>
+                            <input id="nr_zlec" type="text" pattern="[1-2]{1}[0-9]{6}" class="pole_tekst"></select>
+                            
+                            <h3 id="blad_zlec_zamkn_nr" class="blad_form"></h3>
+                        </div>
+                        <?php } ?>
+
+                        <!-- ............................................... --> 
+                        <div id="div_zlec_zamkn_okres" class="form_dane krawedz_dolna">
+
+                            <h2 id="lab_zlecen_zamkn_okres" data-tx="tyt_okres_zlecen_zamkn" class="sub_tytul"></h2>
+
+                            <h2 data-tx="od" class="form_opis_pola"></h2>
+                            <input id="okres_zlec_zamkn_od" type="date" class="pole_tekst wymagane">
+
+                            <h2 data-tx="do" class="form_opis_pola"></h2>
+                            <input id="okres_zlec_zamkn_do" type="date" class="pole_tekst wymagane">
+                            
+                            <h3 id="blad_zlec_zamkn_okres" class="blad_form"></h3>
+
+                        </div>
+
+                        <!-- ............................................... --> 
+                        <div id="div_zlec_zamkn_kryteria" class="form_dane krawedz_dolna">
+
+                            <h2 id="lab_zlec_zamkn_kryteria" data-tx="tyt_zlec_zamkn_kryteria" class="sub_tytul"></h2>
+
+                            <?php  if ($gr !== 4) { ?>
+                            <h2 data-tx="klient" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_klient" class="pole_tekst"></select>
+                            <?php } ?>
+
+                            <?php  if ($gr < 3) { ?>
+                            <h2 data-tx="przewoznik" class="form_opis_pola"></h2>
+                            <select id="zlec-zamkn_przewoznik" class="pole_tekst"></select>
+                            <?php } ?>
+
+                            <h2 data-tx="samochod" class="form_opis_pola"></h2>
+                            <select id="zlec-zamkn_samochod" class="pole_tekst"></select>
+
+                            <h2 data-tx="naczepa" class="form_opis_pola"></h2>
+                            <select id="zlec-zamkn_naczepa" class="pole_tekst"></select>
+
+                            <?php  if ($gr !== 3) { ?>
+                            <h2 data-tx="kierowca" class="form_opis_pola"></h2>
+                            <select id="zlec-zamkn_kierowca" class="pole_tekst"></select>
+                            <?php } ?>
+
+                            <?php  if ($gr < 3) { ?>
+                            <h2 data-tx="spedytor" class="form_opis_pola"></h2>
+                            <select id="zlec-zamkn_spedytor" class="pole_tekst"></select>
+                            <?php } ?>
+
+                            <h3 id="blad_zlec_zamkn_kryteria" class="blad_form"></h3>
+
+                        </div>
+
+                        <!-- ............................................... --> 
+                        <div id="div_zlec_zamkn_przyc">
+                            <input id="prz_zlec_zamkn_moje" type="button" class="przycisk" data-tx="moje" value=" ">
+                            <input id="prz_zlec_zamkn_ok" type="button" class="przycisk" data-tx="ok" value=" ">
+                            <input id="prz_zlec_zamkn_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
+                        </div>
+                    </form>
                 </div>
 
                 <!--=========================================================-->
