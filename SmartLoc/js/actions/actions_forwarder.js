@@ -1,4 +1,4 @@
-var wys_zlec_zamkn = 35;
+var wys_zlec_zamkn = 36;
 
 
 //==============================================================================
@@ -18,6 +18,8 @@ function addFormFieldActions() {
 
     new PoleLogowania('log_login', 'blad_hasla');
     new PoleLogowania('log_haslo', 'blad_hasla');
+    
+    new PoleTekstZnaki('zlec_zamkn_nr_nasz', '0-9');
 }
 
 //==============================================================================

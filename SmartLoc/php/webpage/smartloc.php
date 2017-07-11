@@ -571,13 +571,18 @@ $slownik = dajSlownik(false);
                     <form id="form_zlec_zamkn" class="form_dane">
 
                         <!-- ............................................... --> 
-                        <?php  if ($gr < 3) { ?>
+                        <?php  if ($gr != 4) { ?>
                         <div id="div_nr_zlecenia" class="form_dane krawedz_dolna">
 
-                            <h2 id="lab_zlec_zamkn_nr" data-tx="tyt_nr_zlec_naszego" class="sub_tytul"></h2>
+                            <h2 id="lab_zlec_zamkn_nr" data-tx="tyt_zlec_zamkn_nr" class="sub_tytul"></h2>
 
-                            <h2 data-tx="nr_zlec" class="form_opis_pola"></h2>
-                            <input id="nr_zlec" type="text" pattern="[1-2]{1}[0-9]{6}" class="pole_tekst"></select>
+                            <?php  if ($gr < 3) { ?>
+                            <h2 id="zlec_zamkn_nr_nasz_lab" data-tx="nr_zlec_zamkn_naszego" class="form_opis_pola"></h2>
+                            <input id="zlec_zamkn_nr_nasz" type="text" pattern="[1-2]{1}[0-9]{6}" class="pole_tekst"></select>
+                            <?php } ?>
+                            
+                            <h2 id="zlec_zamkn_nr_klienta_lab" data-tx="nr_zlec_zamkn_klienta" class="form_opis_pola"></h2>
+                            <input id="zlec_zamkn_nr_klienta" type="text" class="pole_tekst"></select>
                             
                             <h3 id="blad_zlec_zamkn_nr" class="blad_form"></h3>
                         </div>
@@ -586,13 +591,13 @@ $slownik = dajSlownik(false);
                         <!-- ............................................... --> 
                         <div id="div_zlec_zamkn_okres" class="form_dane krawedz_dolna">
 
-                            <h2 id="lab_zlecen_zamkn_okres" data-tx="tyt_okres_zlecen_zamkn" class="sub_tytul"></h2>
+                            <h2 id="lab_zlecen_zamkn_okres" data-tx="tyt_zlec_zamkn_okres" class="sub_tytul"></h2>
 
-                            <h2 data-tx="od" class="form_opis_pola"></h2>
-                            <input id="okres_zlec_zamkn_od" type="date" class="pole_tekst wymagane">
+                            <h2 id="zlec_zamkn_od_lab" data-tx="od" class="form_opis_pola"></h2>
+                            <input id="zlec_zamkn_od" type="date" class="pole_tekst wymagane">
 
-                            <h2 data-tx="do" class="form_opis_pola"></h2>
-                            <input id="okres_zlec_zamkn_do" type="date" class="pole_tekst wymagane">
+                            <h2 id="zlec_zamkn_do_lab" data-tx="do" class="form_opis_pola"></h2>
+                            <input id="zlec_zamkn_do" type="date" class="pole_tekst wymagane">
                             
                             <h3 id="blad_zlec_zamkn_okres" class="blad_form"></h3>
 
@@ -603,30 +608,28 @@ $slownik = dajSlownik(false);
 
                             <h2 id="lab_zlec_zamkn_kryteria" data-tx="tyt_zlec_zamkn_kryteria" class="sub_tytul"></h2>
 
-                            <?php  if ($gr !== 4) { ?>
-                            <h2 data-tx="klient" class="form_opis_pola"></h2>
-                            <select id="zlec_zamkn_klient" class="pole_tekst"></select>
-                            <?php } ?>
-
                             <?php  if ($gr < 3) { ?>
-                            <h2 data-tx="przewoznik" class="form_opis_pola"></h2>
-                            <select id="zlec-zamkn_przewoznik" class="pole_tekst"></select>
+                            <h2 id="zlec_zamkn_klient_lab" data-tx="klient" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_klient" class="pole_tekst"></select>
+
+                            <h2 id="zlec_zamkn_przewoznik_lab" data-tx="przewoznik" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_przewoznik" class="pole_tekst"></select>
                             <?php } ?>
 
-                            <h2 data-tx="samochod" class="form_opis_pola"></h2>
-                            <select id="zlec-zamkn_samochod" class="pole_tekst"></select>
+                            <h2 id="zlec_zamkn_samochod_lab" data-tx="samochod" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_samochod" class="pole_tekst"></select>
 
-                            <h2 data-tx="naczepa" class="form_opis_pola"></h2>
-                            <select id="zlec-zamkn_naczepa" class="pole_tekst"></select>
+                            <h2 id="zlec_zamkn_naczepa_lab" data-tx="naczepa" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_naczepa" class="pole_tekst"></select>
 
                             <?php  if ($gr !== 3) { ?>
-                            <h2 data-tx="kierowca" class="form_opis_pola"></h2>
-                            <select id="zlec-zamkn_kierowca" class="pole_tekst"></select>
+                            <h2 id="zlec_zamkn_kierowca_lab" data-tx="kierowca" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_kierowca" class="pole_tekst"></select>
                             <?php } ?>
 
                             <?php  if ($gr < 3) { ?>
-                            <h2 data-tx="spedytor" class="form_opis_pola"></h2>
-                            <select id="zlec-zamkn_spedytor" class="pole_tekst"></select>
+                            <h2 id="zlec_zamkn_spedytor_lab" data-tx="zlec_zamkn_sped" class="form_opis_pola"></h2>
+                            <select id="zlec_zamkn_spedytor" class="pole_tekst"></select>
                             <?php } ?>
 
                             <h3 id="blad_zlec_zamkn_kryteria" class="blad_form"></h3>

@@ -1,4 +1,10 @@
 //------------------------------------------------------------------------------
+function PoleTekstZnaki(pole, znakiDozwolone, niepuste, poleMsg, sprawdzRowniez) {
+    this.constructor(pole, niepuste, usunZleZnaki, poleMsg, sprawdzRowniez, this, znakiDozwolone);
+}
+PoleTekstZnaki.prototype = Object.create(ObslugaPola.prototype);
+
+//------------------------------------------------------------------------------
 function PoleLogowania(pole, poleMsg) {
     this.constructor(pole, true, this.ukryjBladLogowania, poleMsg);
 }
@@ -48,19 +54,25 @@ function ObslugaPola(pole, niepuste, funkcZmiana, poleMsg, sprawdzRowniez) {
 
     this.value = '';
     this.komunikat = '';
+    this.enableEvents = true;
 
     var tt = this;
+    var argsFunkcZmiana = arguments;
+    var enEv = this.enableEvents;
 
     this.sprawdz = function () {
+
+        if (!enEv)
+            return;
 
         var wart = $(tt.pole).val();
         var alarm = false;
 
         // jeżeli nastąpiła zmiana treści pola
         if (wart !== tt.value && tt.funkcZmiana !== undefined) {
-            tt.komunikat = tt.funkcZmiana(wart);
+            tt.komunikat = tt.funkcZmiana(wart, argsFunkcZmiana);
             tt.value = wart;
-            alarm = tt.komunikat !== '';
+            alarm = tt.komunikat !== undefined && tt.komunikat !== '';
         }
 
         // sprawdzenie czy pole nie powinno być wypełnione, a jest puste
@@ -132,6 +144,20 @@ ObslugaPola.prototype.ukryjBladLogowania = function () {
 }
 
 //------------------------------------------------------------------------------
+function usunZleZnaki(wart, argsFunkcZmiana) {
+    var pole = argsFunkcZmiana[5].pole[0];
+    var znaki = argsFunkcZmiana[6];
+
+    var regEx = new RegExp('[^' + znaki + ']', 'g');
+
+    if (wart.search(regEx) > -1) {
+        pole.enableEvents = false;
+        pole.value = wart.replace(regEx, '');
+        pole.enableEvents = true;
+    }
+}
+
+//------------------------------------------------------------------------------
 function bladEmail(email) {
     if (email !== '') {
         var at = email.indexOf("@");
@@ -146,7 +172,7 @@ function bladEmail(email) {
 function silaHasla(haslo) {
 
     var slabeHaslo = '';
-    var znakiSpec = '~!@#$%&=+|?,'; 
+    var znakiSpec = '~!@#$%&=+|?,';
 
     if (haslo != '') {
         if (haslo.search(/[~!@#$%&=+|?,.]/) === -1)
@@ -182,7 +208,8 @@ function pustePola(idFormularza, poleKomunikatu) {
 
     // odczytanie komunikatu błędu każdego pola
     $('#' + idFormularza + " .pole_tekst").each(function () {
-        komunikat = tworzKomunikat(komunikat, this.Obsluga.komunikat);
+        if (this.Obsluga.komunikat !== undefined)
+            komunikat = tworzKomunikat(komunikat, this.Obsluga.komunikat);
     });
 
     // okno błędu lub zapisanie użytkownika

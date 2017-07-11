@@ -40,7 +40,8 @@ function tworzFiltrSamochodow() {
 
     var styl = document.getElementById("okno_filtr_samochodow").style;
     styl.left = parseInt(x) + "px";
-    styl.top = parseInt(y) + 10 + "px";
+    styl.top = "0.3rem";
+//    styl.top = parseInt(y) + "px";
 
 
     // wypełnienie comboboxów 

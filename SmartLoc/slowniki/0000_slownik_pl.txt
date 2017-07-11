@@ -151,18 +151,22 @@ szukaj::szukaj
 wybrane::wybrane
 odswiez_zlecenia::odśwież
 wybierz_zlec_zamkn::Wybierz zlecenia zamknięte
-tyt_okres_zlecen_zamkn::okres zleceń
+tyt_zlec_zamkn_okres::okres zleceń
 od::od
 do::do
 brak_daty_okresu_zlecen::Musisz podać początek i koniec okresu zleceń zamkniętych.
 za_dlugi_okres_zlecen::Skróć okres - gdy nie podano dodatkowych kryteriów musisz podać okres nie dluższy niż 3 miesiące od pierwszego zlecenia do ostatniego.
 odwrotne_daty::Data końca nie może być wcześniejsza niż data początku okresu.
-tyt_zlec_zamkn_kryteria::dodatkowe kryteria
+tyt_zlec_zamkn_kryteria::inne kryteria
 samochód::samochód
 naczepa::naczepa
-tyt_nr_zlec_naszego::numer naszego zlecenia
-nr_zlecenia::numer zlecenia
-nr_zlec::numer zlecenia
+zlec_zamkn_sped::spedytor
+tyt_zlec_zamkn_nr::numer zlecenia
+nr_zlec_zamkn_naszego::nr zlec. naszego
+nr_zlec_zamkn_klienta::nr zlec. klienta
+zlec_zamkn_blad_nr_nasz::Musisz podać min. 2 ostatnie cyfry numeru zlecenia.
+zlec_zamkn_brak_daty::Brak jednej z dat.
+zlec_zamkn_blad_chronol::Data początku musi być wcześniejsza niż data końca.
 akcje_samochodu::Akcje samochodu
 zestaw::zestaw
 wybierz_1_auto::Wybierz tylko 1 samochód.

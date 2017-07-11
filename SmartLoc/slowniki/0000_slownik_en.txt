@@ -151,18 +151,22 @@ szukaj::search
 wybrane::chosen
 odswiez_zlecenia::refresh
 wybierz_zlec_zamkn::Select closed orders
-tyt_okres_zlecen_zamkn::period of the orders
+tyt_zlec_zamkn_okres::period of the orders
 od::from
-do::to
+do::till
 brak_daty_okresu_zlecen::You must enter the beginning and the end of the closed orders period.
 za_dlugi_okres_zlecen::Shorten the period - in the absence of other criteria you can only choose period up to 3 months. long between the first and the last order.
 odwrotne_daty::The end date must not be earlier than the start date of the period.
-tyt_zlec_zamkn_kryteria::additional criteria
+tyt_zlec_zamkn_kryteria::other criteria
 samochód::
 naczepa::trailor
-tyt_nr_zlec_naszego::our order No
-nr_zlecenia::order No
-nr_zlec::order No
+zlec_zamkn_sped::forwarder
+tyt_zlec_zamkn_nr::order No
+nr_zlec_zamkn_naszego::our order No
+nr_zlec_zamkn_klienta::customer order No
+zlec_zamkn_blad_nr_nasz::You must enter at least 2 last digits of our transport order No.
+zlec_zamkn_brak_daty::One of the dates is missing.
+zlec_zamkn_blad_chronol::The beginning date must be earlier than the final date.
 akcje_samochodu::Truck actions
 zestaw::truck and trailor
 wybierz_1_auto::Choose only one truck.

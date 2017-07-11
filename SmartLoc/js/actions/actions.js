@@ -23,6 +23,7 @@ function smartloc_init() {
         addButtonActions();
 
         addFormFieldActions();
+        addValidOrdClosed();
 
         addEscapeAction();
     });

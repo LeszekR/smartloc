@@ -58,7 +58,8 @@ function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
         if (oldHash !== undefined) {
             if (typeof (argumenty) == 'undefined' || argumenty === null) {
                 argumenty = '';
-            } else if (argumenty != '') {
+            }
+            else if (argumenty != '') {
                 argumenty += "&";
             }
             argumenty += "previousDataHash=" + oldHash;
@@ -121,7 +122,8 @@ function dodajNaglowki(xhttp, naglowki) {
                 naglowek = naglowki[i].split('=');
                 xhttp.setRequestHeader(naglowek[0], naglowek[1]);
                 i++;
-            } while (i < naglowki.length)
+            }
+            while (i < naglowki.length)
         }
 }
 
@@ -191,6 +193,7 @@ function ustawAdresy(json) {
 }
 
 
+
 // DANE POBIERANE JEDNORAZOWO
 //==============================================================================
 function dajZlecenieWyslane(wiadomosc_id) {
@@ -215,6 +218,10 @@ function dajKolory(kolor) {
     ajaxGet(ustawMotyw, '/php/webpage/colours.php', true, 'kolor=' + kolor);
 }
 
+
+
+// FORM NOWY UŻYTKOWNIK
+//==============================================================================
 //------------------------------------------------------------------------------
 function dajGrupy() {
     ajaxGet(ustawGrupy, '/php/get_data/daj_grupy.php', false, '');
@@ -231,16 +238,6 @@ function dajKontrahentow() {
 function ustawKontrah(json) {
     json = sprawdzBlad(json);
     daneKontrah = JSON.parse(json).kontrahenci;
-}
-
-//------------------------------------------------------------------------------
-function sprawdzBlad(json) {
-    if (json.substring(0,20).replace(/\s+/g, '').indexOf("{") != 0)
-        dialog(json);
-    return json;
-}
-function wynikZapytBazy(tekst) {
-    dialog(tekst);
 }
 
 //------------------------------------------------------------------------------
@@ -262,25 +259,110 @@ function zapiszUzytk() {
             wynikZapytBazy, false);
 }
 
+
+
+// FORM ZLECENIA ZAMKNIĘTE
+//==============================================================================
 //------------------------------------------------------------------------------
-function markMessageAsRead(message) {
-    $.post('../php/msg_office/office_read_confirm.php',
-            {
-                id: message.id_wiad
-            },
-            wynikZapytBazy);
+function dajComboZlecZamkn() {
+    ajaxGet(ustawComboZlecZamkn, '/php/get_data/daj_combo_zlec_zamkn.php', false, '');
+}
+function ustawComboZlecZamkn(json) {
+    json = sprawdzBlad(json);
+    daneKlienci = JSON.parse(json).klienci;
+    danePrzewozn = JSON.parse(json).przewozn;
+    daneKierowcy = JSON.parse(json).kierowcy;
+    daneSamoch = JSON.parse(json).samochody;
+    daneNaczepy = JSON.parse(json).naczepy;
+    daneSpedyt = JSON.parse(json).spedytorzy;
 }
 
+////------------------------------------------------------------------------------
+//function dajKlientow() {
+//    ajaxGet(ustawKlientow, '/php/get_data/daj_klientow.php', false, '');
+//}
+//function ustawKlientow(json) {
+//    json = sprawdzBlad(json);
+//    daneKlienci = JSON.parse(json).klienci;
+//}
+//
+////------------------------------------------------------------------------------
+//function dajPrzewoznikow() {
+//    ajaxGet(ustawPrzewoznikow, '/php/get_data/daj_przewoznikow.php', false, '');
+//}
+//function ustawPrzewoznikow(json) {
+//    json = sprawdzBlad(json);
+//    danePrzewozn = JSON.parse(json).przewozn;
+//}
+////------------------------------------------------------------------------------
+//function dajKierowcow() {
+//    ajaxGet(ustawKierowcow, '/php/get_data/daj_kierowcow.php', false, '');
+//}
+//function ustawKierowcow(json) {
+//    json = sprawdzBlad(json);
+//    daneKierowcy = JSON.parse(json).kierowcy;
+//}
+//
+////------------------------------------------------------------------------------
+//function dajSamoch() {
+//    ajaxGet(ustawSamoch, '/php/get_data/daj_samoch.php', false, '');
+//}
+//function ustawSamoch(json) {
+//    json = sprawdzBlad(json);
+//    daneSamoch = JSON.parse(json).samochody;
+//}
+//
+////------------------------------------------------------------------------------
+//function dajNaczepy() {
+//    ajaxGet(ustawNaczepy, '/php/get_data/daj_naczepy.php', false, '');
+//}
+//function ustawNaczepy(json) {
+//    json = sprawdzBlad(json);
+//    daneNaczepy = JSON.parse(json).naczepy;
+//}
+//
 //------------------------------------------------------------------------------
-function postSendTrpOrder(data) {
-    $.ajax(
-            {
-                type: 'POST',
-                url: '../php/msg_office/send_trp_order.php',
-                data: data,
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: wynikZapytBazy
-            });
+//function dajSpedyt() {
+//    ajaxGet(ustawSpedyt, '/php/get_data/daj_spedyt.php', false, '');
+//}
+//function ustawSpedyt(json) {
+//    json = sprawdzBlad(json);
+//    daneSpedyt = JSON.parse(json).spedytorzy;
+//}
+
+
+
+// INNE
+//==============================================================================
+//------------------------------------------------------------------------------
+    function sprawdzBlad(json) {
+        if (json.substring(0, 20).replace(/\s+/g, '').indexOf("{") != 0)
+            dialog(json);
+        return json;
+    }
+    function wynikZapytBazy(tekst) {
+        dialog(tekst);
+    }
+
+//------------------------------------------------------------------------------
+    function markMessageAsRead(message) {
+        $.post('../php/msg_office/office_read_confirm.php',
+                {
+                    id: message.id_wiad
+                },
+                wynikZapytBazy);
+    }
+
+//------------------------------------------------------------------------------
+    function postSendTrpOrder(data) {
+        $.ajax(
+                {
+                    type: 'POST',
+                    url: '../php/msg_office/send_trp_order.php',
+                    data: data,
+                    cache: false,
+                    contentType: false,
+                    processData: false,
+                    success: wynikZapytBazy
+                });
 }

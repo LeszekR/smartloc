@@ -33,7 +33,7 @@ body > div {
     -ms-user-select: none; /* IE10+ */
 }
 /*----------------------------------------------------------------------------*/
-#szyba_wczytywanie {
+/*#szyba_wczytywanie {
 	display: table;
 }
 #szyba_wczytywanie.ukryj {
@@ -43,9 +43,4 @@ body > div {
 	display: table-cell;
 	vertical-align: middle;
 	text-align: center;
-}
-/*#szyba_wczytywanie span {
-	font-weight: bold;
-	font-size: 30px;
-	color: white;
 }*/
