@@ -11,3 +11,102 @@
 17-07-10 17:12:53 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
 17-07-10 17:13:01 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
 17-07-11 09:41:40 ERROR: HTTP status 401; msg:Incorrect login or password.
+17-07-13 16:53:48 Postgres:<br>ERROR:  syntax error at or near "."
+LINE 31:                 .  . ;
+                         ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie
+            
+            WHERE 
+                NOT status = 'r' 
+                AND NOT zrealizowane = true
+                .  . ;<br><br> - 0
+17-07-13 16:54:03 Postgres:<br>ERROR:  syntax error at or near "."
+LINE 31:                 .  . ;
+                         ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie
+            
+            WHERE 
+                NOT status = 'r' 
+                AND NOT zrealizowane = true
+                .  . ;<br><br> - 0
+17-07-13 16:54:18 Postgres:<br>ERROR:  syntax error at or near "."
+LINE 31:                 .  . ;
+                         ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie
+            
+            WHERE 
+                NOT status = 'r' 
+                AND NOT zrealizowane = true
+                .  . ;<br><br> - 0

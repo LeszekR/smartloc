@@ -1,10 +1,16 @@
 //------------------------------------------------------------------------------
-function dialog(tx, centruj = true, przycisk = true, x, y) {
+//function dialog(tx, centruj = true, przycisk = true, x, y) {
+function dialog(tx, centruj, przycisk, x, y) {
 
     if (tx === '')
         return;
 
-
+    if (centruj === undefined)
+        centruj = true;
+    
+    if (przycisk === undefined)
+        przycisk = true;
+    
     if (x === undefined || y === undefined) {
 
         var txDlugosc = tx.length;
