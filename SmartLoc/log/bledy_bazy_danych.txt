@@ -110,3 +110,432 @@ LINE 31:                 .  . ;
                 NOT status = 'r' 
                 AND NOT zrealizowane = true
                 .  . ;<br><br> - 0
+17-07-14 14:59:03 Postgres:<br>ERROR:  bind message supplies 1 parameters, but prepared statement "selOrdClosedComboklient" requires 0<br><br>Zapytanie SQL:<br>SELECT DISTINCT klient FROM public.sl_samochod_zlecenie WHERE (NOT status IS NULL AND status = 'r') OR zrealizowane = true ORDER BY klient<br><br> - 0
+17-07-14 14:59:40 Postgres:<br>ERROR:  bind message supplies 1 parameters, but prepared statement "selOrdClosedComboklient" requires 0<br><br>Zapytanie SQL:<br>SELECT DISTINCT klient FROM public.sl_samochod_zlecenie WHERE (NOT status IS NULL AND status = 'r') OR zrealizowane = true ORDER BY klient<br><br> - 0
+17-07-14 15:52:24 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 15:52:32 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 15:52:34 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 15:52:40 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 15:52:44 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 15:52:47 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 15:52:53 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-14 18:25:17 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:25:23 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:25:23 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:25:28 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:25:29 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:25:34 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:25:59 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:26:27 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:26:37 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:26:39 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:26:52 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:27:13 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:27:27 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0
+17-07-14 18:28:16 Postgres:<br>ERROR:  syntax error at or near ";"
+LINE 28:             WHERE     ;
+                               ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE     ;<br><br> - 0

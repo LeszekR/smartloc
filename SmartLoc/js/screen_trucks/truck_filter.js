@@ -220,6 +220,9 @@ function dodajElementCombo(combo, wartosc, tekst) {
 //------------------------------------------------------------------------------
 function wypelnijCombo(combo, elementy, pierwszyPusty) {
 
+    if (elementy === undefined)
+        return;
+
     // usunięcie poprzednich elementów
     while (combo.firstChild)
         combo.removeChild(combo.firstChild)
@@ -256,7 +259,7 @@ function wypelnijComboElementy(kolumna) {
 
     var lista = listaElementowKolumny(kolumna);
 
-    var combo, comboLista, elem;
+    var combo;
 
     for (var i = 1; i < 4; i++) {
         combo = document.getElementById("combo_filtr_sam_elementy_" + i);

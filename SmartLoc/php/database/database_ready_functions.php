@@ -88,6 +88,16 @@ function selMsgDataId($msgId) {
     return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
 //------------------------------------------------------------------------------
+function selOrdClosedCombo($combo, $selectByGuestId = '', $guestCompanyId = []) {
+    $sql = 'SELECT DISTINCT ' . $combo
+            . ' FROM public.sl_samochod_zlecenie'
+            . " WHERE (NOT status IS NULL AND status = 'r') OR zrealizowane = true"
+            . $selectByGuestId
+            . ' AND ' . $combo . ' IS NOT NULL'
+            . ' ORDER BY ' . $combo;
+    return BazaPg::sqlZapytanie('selOrdClosedCombo' . $combo, $sql, $guestCompanyId);
+}
+//------------------------------------------------------------------------------
 function selOrderSent($wiadomosc_id) {
     return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
 }

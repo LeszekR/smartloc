@@ -16,6 +16,7 @@ var dane_poz = [];
 var dane_adr = [];
 var dane_adr_pelne = [];
 var dane_zlec_wysl = '';
+var dane_zlec_zamkn = [];
 
 // słownik
 var slownik;

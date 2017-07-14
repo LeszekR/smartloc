@@ -84,6 +84,11 @@ function addButtonActionsCommon() {
         
         // menu closed orders
         ["prz_zlec_zamkniete", pokazZlecZamkn],
+        
+        // okno zlecenia zamknięte
+        ["prz_zlec_zamkn_moje", ],
+        ["prz_zlec_zamkn_ok", dajZlecZamkn],
+        ["prz_zlec_zamkn_anuluj", ukryjZlecZamkn],
 
         // okno kolory
         ["prz_szary", kolorSzary],
