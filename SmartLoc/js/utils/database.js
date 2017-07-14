@@ -256,7 +256,7 @@ function zapiszUzytk() {
                 mail: $(form).find('#mail').val(),
                 grupa_id: $(form).find('#grupa').val()
             },
-    wynikZapytBazy, false);
+            wynikZapytBazy, false);
 }
 
 
@@ -274,11 +274,11 @@ function ustawComboZlecZamkn(json) {
     daneKierowcy = JSON.parse(json).comboZlecZamkn.kierowca;
     daneSamoch = JSON.parse(json).comboZlecZamkn.sam_nr_rej;
     daneNaczepy = JSON.parse(json).comboZlecZamkn.nacz_nr_rej;
-    daneSpedyt = JSON.parse(json).comboZlecZamkn.spedytor;
+    daneSpedyt = JSON.parse(json).comboZlecZamkn.spedytorzy;
 }
 //------------------------------------------------------------------------------
 function dajZlecZamkn() {
-    var nic = $('#zlec_zamkn_nr_nasz').val();
+    setActiveView("ordersClosed");
     var args =
             ($('#zlec_zamkn_nr_nasz').val() === '' ? '' : 'nr_nasz=' + $('#zlec_zamkn_nr_nasz').val() + '&') +
             ($('#zlec_zamkn_nr_klienta').val() === '' ? '' : 'nr_klienta=' + $('#zlec_zamkn_nr_klienta').val() + '&') +
@@ -291,7 +291,7 @@ function dajZlecZamkn() {
             ($('#zlec_zamkn_kierowca').val() === '' ? '' : 'kierowca=' + $('#zlec_zamkn_kierowca').val() + '&') +
             ($('#zlec_zamkn_spedytor').val() === '' ? '' : 'spedytor=' + $('#zlec_zamkn_spedytor').val())
             ;
-    
+
     ajaxGet(ustawZlecZamkn, '../php/database/daj_samoch_zlec.php', false, args);
 }
 function ustawZlecZamkn(json) {
@@ -320,7 +320,7 @@ function markMessageAsRead(message) {
             {
                 id: message.id_wiad
             },
-    wynikZapytBazy);
+            wynikZapytBazy);
 }
 
 //------------------------------------------------------------------------------

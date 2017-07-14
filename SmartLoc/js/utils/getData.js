@@ -41,6 +41,7 @@ function setActiveView(viewName) {
             break;
 
         case "orders":
+        case "ordersClosed":
         case "picture":
         case "newMessage":
             break;

@@ -88,6 +88,10 @@ function selMsgDataId($msgId) {
     return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
 //------------------------------------------------------------------------------
+function selSpedytorzy() {
+    
+}
+//------------------------------------------------------------------------------
 function selOrdClosedCombo($combo, $selectByGuestId = '', $guestCompanyId = []) {
     $sql = 'SELECT DISTINCT ' . $combo
             . ' FROM public.sl_samochod_zlecenie'

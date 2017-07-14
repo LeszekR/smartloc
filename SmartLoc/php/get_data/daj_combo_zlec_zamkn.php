@@ -20,7 +20,6 @@ else {
 
 sendHttp(makeJson($data, 'comboZlecZamkn'));
 
-
 //------------------------------------------------------------------------------
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika
 function dajComboZlecZamkn($grupa_id) {
@@ -43,18 +42,18 @@ function dajComboZlecZamkn($grupa_id) {
             $guestIdArr = [];
     }
 
-    
+
     // pobranie elementów dla comboboxów dla wybranego gościa lub wszytkich jeśli pobiera spedytor
-    $comboTypy = explode(',', 'klient,przewoznik,sam_nr_rej,nacz_nr_rej,kierowca');
+    $comboTypy = explode(',', 'klient,przewoznik,sam_nr_rej,nacz_nr_rej,kierowca,spedytorzy');
     $daneCombo = [];
     $daneAssoc;
     $i;
 
-    
+
     foreach ($comboTypy as $combo) {
         $daneAssoc = selOrdClosedCombo($combo, $selectByGuestId, $guestIdArr);
         $i = 0;
-        
+
         if (count($daneAssoc) === 1) {
             $daneCombo[$combo] = [$daneAssoc];
         }
@@ -66,6 +65,19 @@ function dajComboZlecZamkn($grupa_id) {
         }
     }
 
+
+    // wydobycie pojedynczych inicjałów z par spedytorów pobranych z sl_samochod_zlecenie
+    $spedytString = '';
+    foreach ($daneCombo['spedytorzy'] as $spedPara) {
+        if ($spedPara !== '') {
+            $spedytString .= ' ' . $spedPara;
+        }
+    }
+    $spedytArr = array_unique(explode(' ', substr($spedytString, 1)));
+    sort($spedytArr);
+
+    $daneCombo['spedytorzy'] = $spedytArr;
+//    unset($daneCombo['spedytorzy']);
 
     return $daneCombo;
 }
