@@ -178,8 +178,8 @@ $slownik = dajSlownik(false);
                         </table>
                     </div>
                     <div id="samoch_lista" class="lista">
-                        <table id="samoch_lista_tab" class="lista_tab">
-                        </table>
+<!--                        <table id="samoch_lista_tab" class="lista_tab">
+                        </table>-->
                     </div>
                 </div>
 

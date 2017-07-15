@@ -289,24 +289,3 @@ function onMessagesScroll() {
         }
     }
 }
-
-//------------------------------------------------------------------------------
-// pobranie miejsc i terminów załadunku i rozładunku
-//function dajZaladRozlad(nr_zlecenia) {
-//    
-//    dajAdresy(nr_zlecenia, false);
-//
-//    var zalad = "";
-//    var rozlad = "";
-//
-//    dane_adr.forEach(function (miejsce) {
-//        if (miejsce["zal_rozl"] == "zal")
-//            zalad = zalad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
-//        else
-//            rozlad = rozlad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
-//    });
-//    zalad.slice(1, zalad.length - 4);
-//    rozlad.slice(1, rozlad.length - 4);
-//    
-//    return {zalad:zalad, rozlad:rozlad};
-//}

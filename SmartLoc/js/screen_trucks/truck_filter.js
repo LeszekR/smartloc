@@ -15,7 +15,16 @@ var kolumnyListySamochodow = {
 }
 
 var filtryAktualne = [];
+var filters = {
+    currentOrders: [],
+    closedOrders: []
+}
+
 var kolumna;
+var filtColumn = {
+    currentOrders: 0,
+    closedOrders: 0
+}
 
 //------------------------------------------------------------------------------
 function dajPustyFiltr() {
@@ -34,6 +43,7 @@ function tworzFiltrSamochodow() {
     // ustawienie okna filtra względem nagłówka, który je wywołuje
     var naglowek = dajNaglowek(dajEventPrawejMyszy());
     kolumna = naglowek.id.replace(/^nag_/, '');
+    filtColumn[activeView] = kolumna;
 
     var x = naglowek.getBoundingClientRect().left;
     var y = naglowek.getBoundingClientRect().bottom;

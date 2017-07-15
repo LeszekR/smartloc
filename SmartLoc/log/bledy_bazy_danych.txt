@@ -659,3 +659,5 @@ LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
             FROM public.sl_samochod_zlecenie 
             
             WHERE   AND spedytorzy = '%MP%'   ;<br><br> - 0
+17-07-15 17:07:41 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0

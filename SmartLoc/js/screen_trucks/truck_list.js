@@ -1,38 +1,27 @@
+var listaBody;
+var bodyTrucks;
+var bodyOrdClosed;
+
 //------------------------------------------------------------------------------
-function initMainList() {
-    listaBody = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
+function initTruckList() {
+
+    bodyTrucks = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
+    bodyOrdClosed = newNode("tbody", ["id", "ord_closed_body"], ["class", "lista_body ukryj"]);
+    listaBody = bodyTrucks;
 
     var lista = document.getElementById("samoch_lista");
     lista.innerHTML = "";
-    lista.appendChild(listaBody);
+    lista.appendChild(bodyTrucks);
+    lista.appendChild(bodyOrdClosed);
 
-//    makeMainList(false);
-    makeMainList();
-    refreshSorting();
-    activateView("mainList");
-//    stopTimer();
-//    timer = setInterval(refreshMainList, refreshInterval);
+    activateView("currentOrders");
 }
 
-////------------------------------------------------------------------------------
-//function refreshMainListGui() {
-//    wczytaj(function () {
-//        makeMainList(true);
-//    });
-//}
-//
-////------------------------------------------------------------------------------
-//function refreshMainList() {
-//    makeMainList(true);
-//}
-
 //------------------------------------------------------------------------------
-//function makeMainList(refresh) {
-function makeMainList() {
+function makeTruckList() {
 
     var old_dane_sam = dane_sam;
     dajSamochody();
-//    dajSamochody(refresh);
 
     if (old_dane_sam === dane_sam)
         refreshTrucksList(false);
@@ -40,19 +29,12 @@ function makeMainList() {
     else {
         mergeArrays(old_dane_sam, dane_sam,
                 'nr_zlec_naszego,sam_nr_rej',
-                newCar, carDeleted, carModified,
+                newTruck, truckDeleted, truckModified,
                 true);
-//        mergeArrays(old_dane_sam, dane_sam,
-//                'nr_zlec_naszego,sam_nr_rej',
-//                newCar, carDeleted, carModified,
-//                true, {refresh: refresh});
 
         refreshTrucksList(true);
-
-//        if (refresh) {
-            refreshSorting();
-            refreshFiltering();
-//        }
+        refreshSorting();
+        refreshFiltering();
     }
 }
 
@@ -81,39 +63,32 @@ function refreshTrucksList(rebuild) {
     if (rebuild) {
         addActionsCommon("listaSamochodow");
         addActions("listaSamochodow");
-//        showTruckMap();
     }
 }
 
 //------------------------------------------------------------------------------
-//function newCar(carData, index, additionalEventArgs) {
-function newCar(carData, index) {
-    var wiersz = carData["wiersz"];
+function newTruck(truckData, index) {
+    var wiersz = truckData["wiersz"];
     if (wiersz == undefined) {
         wiersz = newNode("tr", ["id", "wiersz_" + index]);
-        $(wiersz).data("dane_samochodu", carData);
+        $(wiersz).data("dane_samochodu", truckData);
         $(wiersz).data("newRow", true);
-        carData["wiersz"] = wiersz;
-        carData["wybierz"] = false;
+        truckData["wiersz"] = wiersz;
+        truckData["wybierz"] = false;
 
         $("#samoch_lista_body").append(wiersz);
     }
-
-//    if (additionalEventArgs.refresh) {
-        addCarOntoMap(carData);
-//    }
+    addCarOntoMap(truckData);
 }
 
 //------------------------------------------------------------------------------
-//function carDeleted(carData, index, additionalEventArgs) {
-function carDeleted(carData) {
-    $(carData.wiersz).remove();
-    deleteCarFromMap(carData);
+function truckDeleted(truckData) {
+    $(truckData.wiersz).remove();
+    deleteCarFromMap(truckData);
 }
 
 //------------------------------------------------------------------------------
-//function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, additionalEventArgs) {
-function carModified(oldData, newData) {
+function truckModified(oldData, newData) {
     if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y)
         refreshCarOnMap(newData);
 }

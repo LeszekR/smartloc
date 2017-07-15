@@ -6,16 +6,17 @@
 // tej funkcji w postaci "naglowek=tresc" i oddzielić kolejnymi przecinkami
 //
 // Na podstawie hash'a danych stwierdzi, czy zaszly zmiany i nie wywola funkcji jezeli hash bedzie rowny staremu hashowi
+
 var dataHashes = {};
 
 
-//------------------------------------------------------------------------------
-function ajaxGetFlex(refresh, funkcja, url, asynch, argumenty) {
-    var dataSource = ajaxGetNewOnly;
-//    if (!refresh)
-//        dataSource = ajaxGet;
-    dataSource(funkcja, url, asynch, argumenty);
-}
+////------------------------------------------------------------------------------
+//function ajaxGetFlex(refresh, funkcja, url, asynch, argumenty) {
+//    var dataSource = ajaxGetNewOnly;
+////    if (!refresh)
+////        dataSource = ajaxGet;
+//    dataSource(funkcja, url, asynch, argumenty);
+//}
 
 //------------------------------------------------------------------------------
 function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
@@ -150,8 +151,8 @@ function dajSamochody() {
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
-    dane_sam = [];
-    dane_sam = JSON.parse(json).samochody;
+    dane_zlecen['currentOrders'] = [];
+    dane_zlecen['currentOrders'] = JSON.parse(json).samochody;
 }
 
 //------------------------------------------------------------------------------
@@ -284,7 +285,7 @@ function ustawComboZlecZamkn(json) {
 }
 //------------------------------------------------------------------------------
 function dajZlecZamkn() {
-    activateView("ordersClosed");
+    activateView("closedOrders");
     var args =
             ($('#zlec_zamkn_nr_nasz').val() === '' ? '' : 'nr_nasz=' + $('#zlec_zamkn_nr_nasz').val() + '&') +
             ($('#zlec_zamkn_nr_klienta').val() === '' ? '' : 'nr_klienta=' + $('#zlec_zamkn_nr_klienta').val() + '&') +
@@ -302,8 +303,8 @@ function dajZlecZamkn() {
 }
 function ustawZlecZamkn(json) {
     json = sprawdzBlad(json);
-    dane_zlec_zamkn = [];
-    dane_zlec_zamkn = JSON.parse(json).zlec_zamkn;
+    dane_zlecen['closedOrders'] = [];
+    dane_zlecen['closedOrders'] = JSON.parse(json).zlec_zamkn;
 }
 
 

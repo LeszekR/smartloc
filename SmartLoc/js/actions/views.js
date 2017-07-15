@@ -18,22 +18,32 @@ function ukryjProgres() {
 
 //==============================================================================
 function pokazSamochody() {
-    if (activeView == "orders") {
-        zlec_html.forEach(ukryjElement);
-    }
-
     clearCarsWithinRangeView();
 
     samoch_html.forEach(pokazElement);
+    ukryjElement('ord_closed_body');
+    pokazElement('samoch_lista_body');
     pokazElement("samoch_mapa");
-    showTruckMap();
-
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
-
     zlec_html.forEach(ukryjElement);
 
-    activateView("mainList");
+    activateView("currentOrders");
+}
+
+//------------------------------------------------------------------------------
+function showOrdClosed() {
+    clearCarsWithinRangeView();
+
+    samoch_html.forEach(pokazElement);
+    ukryjElement('samoch_lista_body');
+    pokazElement('ord_closed_body');
+    pokazElement("samoch_mapa");
+    wiad_html.forEach(ukryjElement);
+    zdjecie_html.forEach(ukryjElement);
+    zlec_html.forEach(ukryjElement);
+
+    activateView("closedOrders");
 }
 
 //------------------------------------------------------------------------------
@@ -60,7 +70,7 @@ function showOrders() {
         zlec_html.forEach(pokazElement);
         pokazElement("samoch_mapa");
 
-        activateView("orders");
+        activateView("unassignedOrders");
         ukryjDialog();
 
     }, 2);
@@ -185,7 +195,7 @@ function pokazWiadomosc() {
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     wyslij_wiad.forEach(ukryjElement);
-    activateView("mainList");
+    activateView("currentOrders");
 }
 
 //==============================================================================
@@ -236,7 +246,7 @@ function ukryjZmienHaslo() {
 }
 
 //==============================================================================
-function pokazZlecZamkn() {
+function pokazOknoZlecZamkn() {
     ukryjMenuZlecZamkn();
     pokazProgres();
     setTimeout(function () {
@@ -247,7 +257,7 @@ function pokazZlecZamkn() {
     }, 1);
 }
 //------------------------------------------------------------------------------
-function ukryjZlecZamkn() {
+function ukryjOknoZlecZamkn() {
     ukryjElement("szyba,okno_zlec_zamkn");
 }
 

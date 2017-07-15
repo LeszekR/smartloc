@@ -31,7 +31,6 @@ function addButtonActions() {
         // ekran samochody
         ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-//        ["prz_sam_odswiez", refreshMainList],
 
         // ekran trasa
         ["prz_wiad_akcje", ],

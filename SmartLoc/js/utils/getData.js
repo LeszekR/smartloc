@@ -1,5 +1,5 @@
 var timer = null;
-var activeView = "mainList";
+var activeView = "currentOrders";
 
 //==============================================================================
 function wczytaj(funkcja) {
@@ -13,40 +13,50 @@ function wczytaj(funkcja) {
             throw ex;
         }
         finally {
-            ukryjDialog();
+            ukryjProgres();
         }
     }, 1);
 }
 
 //------------------------------------------------------------------------------
-function stopTimer() {
+function activateView(viewName) {
     if (timer != null)
         clearInterval(timer);
-}
-
-//------------------------------------------------------------------------------
-function activateView(viewName) {
-    stopTimer();
 
     switch (viewName) {
-        case "mainList":
-//            timer = setInterval(refreshMainList, refreshInterval);
-            timer = setInterval(makeMainList, refreshInterval);
+        case "currentOrders":
+            dane_sam = dane_zlecen[viewName];
+            sortFunc = sortFunctions[viewName];
+            filtryAktualne = filters[viewName];
+            kolumna = filtColumn[viewName];
+
+            makeTruckList();
+            refreshMap(truckMap);
+            timer = setInterval(makeTruckList, refreshInterval);
+            break;
+
+        case "closedOrders":
+            dane_sam = dane_zlecen[viewName];
+            sortFunc = sortFunctions[viewName];
+            filtryAktualne = filters[viewName];
+            kolumna = filtColumn[viewName];
+
+            makeTruckList();
             refreshMap(truckMap);
             break;
 
-        case "route":
-            timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
-            refreshMap(routeMap);
+        case "unassignedOrders":
             break;
 
-        case "ordersClosed":
-            stopTimer();
+        case "route":
+            refreshRouteView();
+            refreshMap(routeMap);
+            timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
             break;
-            
-        case "orders":
-        
+
         case "picture":
+            break;
+
         case "newMessage":
             break;
 

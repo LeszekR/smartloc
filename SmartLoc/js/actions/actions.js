@@ -14,7 +14,7 @@ var nZaznaczonychAut = 0;
 function smartloc_init() {
     wczytaj(function () {
         dajSlownik();
-        initMainList();
+        initTruckList();
 
         addActionsCommon('init');
         addActionsCommon('listaSamochodow');
@@ -24,7 +24,6 @@ function smartloc_init() {
         addButtonActions();
 
         addFormFieldActions();
-//        addValidOrdClosed();
 
         addEscapeAction();
     });
@@ -35,9 +34,6 @@ function addActionsCommon(type) {
     switch (type) {
         case "init":
             Array.from(document.getElementById("samoch_nag_body").children).forEach(addActionsHeaders);
-//            Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
-//            addButtonActionsCommon();
-//            $("#samoch_lista_body :input:checkbox").each(addActionsChkbTruckList);
             break;
 
         case "listaSamochodow":
@@ -67,16 +63,15 @@ function addButtonActionsCommon() {
         // ekran samochody
         ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_zlecenia", pokazMenuZlecZamkn],
-        ["prz_sam_odswiez", makeMainList],
-//        ["prz_sam_odswiez", refreshMainListGui],
+        ["prz_sam_odswiez", makeTruckList],
 
         // menu closed orders
-        ["prz_zlec_zamkniete", pokazZlecZamkn],
+        ["prz_zlec_zamkniete", pokazOknoZlecZamkn],
 
         // okno zlecenia zamknięte
         ["prz_zlec_zamkn_moje", ],
         ["prz_zlec_zamkn_ok", dajZlecZamkn],
-        ["prz_zlec_zamkn_anuluj", ukryjZlecZamkn],
+        ["prz_zlec_zamkn_anuluj", ukryjOknoZlecZamkn],
 
         // okno kolory
         ["prz_szary", kolorSzary],

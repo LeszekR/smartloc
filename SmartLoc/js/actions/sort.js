@@ -19,7 +19,11 @@ var sortMem = {
     teraz: 0
 }
 
-var currentSortFunc = sortTekst;
+var sortFunc = sortTekst;
+var sortFunctions = {
+    currentOrders: [],
+    closedOrders: []
+}
 
 //------------------------------------------------------------------------------
 function sortuj(e) {
@@ -30,28 +34,29 @@ function sortuj(e) {
     sortMem[naglowek] = -sortMem[naglowek];
 
     switch (sortMem.kolumna) {
-        
+
         case "czas_dojazdu":
             var teraz = (new Date()).getTime();
             sortMem.teraz = Math.round(teraz / 1000 / 60);
-            currentSortFunc = sortCzasDojazdu;
+            sortFunc = sortCzasDojazdu;
             break;
 
         case "wybierz":
-            currentSortFunc = sortBool;
+            sortFunc = sortBool;
             break;
-            
+
         default:
-            currentSortFunc = sortTekst;
+            sortFunc = sortTekst;
     }
 
+    sortFunctions[activeView] = sortFunc;
     refreshSorting();
 }
 
 
 //------------------------------------------------------------------------------
 function refreshSorting() {
-    dane_sam.sort(currentSortFunc);
+    dane_sam.sort(sortFunc);
     sortujListeSamoch();
 }
 
@@ -61,7 +66,7 @@ function sortBool(wiersz_1, wiersz_2) {
     var tekst1 = wiersz_1[sortMem.kolumna];
     var tekst2 = wiersz_2[sortMem.kolumna];
     var wynik;
-    
+
     if (tekst1 === undefined && tekst2 === undefined)
         wynik = 0;
     else if (tekst1 === undefined)
@@ -74,7 +79,7 @@ function sortBool(wiersz_1, wiersz_2) {
         wynik = 1;
     else
         wynik = -1;
-    
+
     return wynik * sortMem.kierunek;
 }
 
@@ -132,13 +137,13 @@ function sortCzasDojazdu(wiersz_1, wiersz_2) {
                 wynik = wiersz_2[kol2] - (wiersz_1[kol1]);
         }
     }
-    
+
     return wynik * sortMem.kierunek;
 }
 
 //------------------------------------------------------------------------------
 function sortujListeSamoch() {
-    var listaBody = dajElemPoId("samoch_lista_body");
+//    var listaBody = dajElemPoId("samoch_lista_body");
     listaBody.innerHTML = "";
     for (var i in dane_sam)
         listaBody.appendChild(dane_sam[i]["wiersz"]);
