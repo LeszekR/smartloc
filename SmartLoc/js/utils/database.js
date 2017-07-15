@@ -201,6 +201,45 @@ function ustawAdresy(json) {
 
 
 
+// FORM ZLECENIA ZAMKNIĘTE
+//==============================================================================
+//------------------------------------------------------------------------------
+function dajComboZlecZamkn() {
+    ajaxGet(ustawComboZlecZamkn, '/php/get_data/daj_combo_zlec_zamkn.php', false, '');
+}
+function ustawComboZlecZamkn(json) {
+    json = sprawdzBlad(json);
+    daneKlienci = JSON.parse(json).comboZlecZamkn.klient;
+    danePrzewozn = JSON.parse(json).comboZlecZamkn.przewoznik;
+    daneKierowcy = JSON.parse(json).comboZlecZamkn.kierowca;
+    daneSamoch = JSON.parse(json).comboZlecZamkn.sam_nr_rej;
+    daneNaczepy = JSON.parse(json).comboZlecZamkn.nacz_nr_rej;
+    daneSpedyt = JSON.parse(json).comboZlecZamkn.spedytorzy;
+}
+//------------------------------------------------------------------------------
+function dajZlecZamkn() {
+    var args =
+            ($('#zlec_zamkn_nr_nasz').val() === '' ? '' : 'nr_nasz=' + $('#zlec_zamkn_nr_nasz').val() + '&') +
+            ($('#zlec_zamkn_nr_klienta').val() === '' ? '' : 'nr_klienta=' + $('#zlec_zamkn_nr_klienta').val() + '&') +
+            ($('#zlec_zamkn_od').val() === '' ? '' : 'od=' + $('#zlec_zamkn_od').val() + '&') +
+            ($('#zlec_zamkn_do').val() === '' ? '' : 'do=' + $('#zlec_zamkn_do').val() + '&') +
+            ($('#zlec_zamkn_klient').val() === '' ? '' : 'klient=' + $('#zlec_zamkn_klient').val() + '&') +
+            ($('#zlec_zamkn_przewoznik').val() === '' ? '' : 'przewoznik=' + $('#zlec_zamkn_przewoznik').val() + '&') +
+            ($('#zlec_zamkn_samochod').val() === '' ? '' : 'samochod=' + $('#zlec_zamkn_samochod').val() + '&') +
+            ($('#zlec_zamkn_naczepa').val() === '' ? '' : 'naczepa=' + $('#zlec_zamkn_naczepa').val() + '&') +
+            ($('#zlec_zamkn_kierowca').val() === '' ? '' : 'kierowca=' + $('#zlec_zamkn_kierowca').val() + '&') +
+            ($('#zlec_zamkn_spedytor').val() === '' ? '' : 'spedytor=' + $('#zlec_zamkn_spedytor').val())
+            ;
+    ajaxGet(ustawZlecZamkn, '../php/get_data/daj_samoch_zlec.php', false, args);
+}
+function ustawZlecZamkn(json) {
+    json = sprawdzBlad(json);
+    dane_zlecen['closedOrders'] = [];
+    dane_zlecen['closedOrders'] = JSON.parse(json).samochody;
+}
+
+
+
 // DANE POBIERANE JEDNORAZOWO
 //==============================================================================
 function dajZlecenieWyslane(wiadomosc_id) {
@@ -264,47 +303,6 @@ function zapiszUzytk() {
                 grupa_id: $(form).find('#grupa').val()
             },
             wynikZapytBazy, false);
-}
-
-
-
-// FORM ZLECENIA ZAMKNIĘTE
-//==============================================================================
-//------------------------------------------------------------------------------
-function dajComboZlecZamkn() {
-    ajaxGet(ustawComboZlecZamkn, '/php/get_data/daj_combo_zlec_zamkn.php', false, '');
-}
-function ustawComboZlecZamkn(json) {
-    json = sprawdzBlad(json);
-    daneKlienci = JSON.parse(json).comboZlecZamkn.klient;
-    danePrzewozn = JSON.parse(json).comboZlecZamkn.przewoznik;
-    daneKierowcy = JSON.parse(json).comboZlecZamkn.kierowca;
-    daneSamoch = JSON.parse(json).comboZlecZamkn.sam_nr_rej;
-    daneNaczepy = JSON.parse(json).comboZlecZamkn.nacz_nr_rej;
-    daneSpedyt = JSON.parse(json).comboZlecZamkn.spedytorzy;
-}
-//------------------------------------------------------------------------------
-function dajZlecZamkn() {
-    activateView("closedOrders");
-    var args =
-            ($('#zlec_zamkn_nr_nasz').val() === '' ? '' : 'nr_nasz=' + $('#zlec_zamkn_nr_nasz').val() + '&') +
-            ($('#zlec_zamkn_nr_klienta').val() === '' ? '' : 'nr_klienta=' + $('#zlec_zamkn_nr_klienta').val() + '&') +
-            ($('#zlec_zamkn_od').val() === '' ? '' : 'od=' + $('#zlec_zamkn_od').val() + '&') +
-            ($('#zlec_zamkn_do').val() === '' ? '' : 'do=' + $('#zlec_zamkn_do').val() + '&') +
-            ($('#zlec_zamkn_klient').val() === '' ? '' : 'klient=' + $('#zlec_zamkn_klient').val() + '&') +
-            ($('#zlec_zamkn_przewoznik').val() === '' ? '' : 'przewoznik=' + $('#zlec_zamkn_przewoznik').val() + '&') +
-            ($('#zlec_zamkn_samochod').val() === '' ? '' : 'samochod=' + $('#zlec_zamkn_samochod').val() + '&') +
-            ($('#zlec_zamkn_naczepa').val() === '' ? '' : 'naczepa=' + $('#zlec_zamkn_naczepa').val() + '&') +
-            ($('#zlec_zamkn_kierowca').val() === '' ? '' : 'kierowca=' + $('#zlec_zamkn_kierowca').val() + '&') +
-            ($('#zlec_zamkn_spedytor').val() === '' ? '' : 'spedytor=' + $('#zlec_zamkn_spedytor').val())
-            ;
-
-    ajaxGet(ustawZlecZamkn, '../php/get_data/daj_samoch_zlec.php', false, args);
-}
-function ustawZlecZamkn(json) {
-    json = sprawdzBlad(json);
-    dane_zlecen['closedOrders'] = [];
-    dane_zlecen['closedOrders'] = JSON.parse(json).zlec_zamkn;
 }
 
 

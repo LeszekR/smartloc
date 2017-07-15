@@ -1,18 +1,19 @@
 var listaBody;
-var bodyTrucks;
-var bodyOrdClosed;
+var bodyOrders = {
+    currentOrders: null,
+    closedOrders: null
+}
 
 //------------------------------------------------------------------------------
 function initTruckList() {
 
-    bodyTrucks = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
-    bodyOrdClosed = newNode("tbody", ["id", "ord_closed_body"], ["class", "lista_body ukryj"]);
-    listaBody = bodyTrucks;
+    bodyOrders['currentOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
+    bodyOrders['closedOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
+    listaBody = bodyOrders['currentOrders'];
 
     var lista = document.getElementById("samoch_lista");
     lista.innerHTML = "";
-    lista.appendChild(bodyTrucks);
-    lista.appendChild(bodyOrdClosed);
+    lista.appendChild(listaBody);
 
     activateView("currentOrders");
 }
@@ -20,13 +21,31 @@ function initTruckList() {
 //------------------------------------------------------------------------------
 function makeTruckList() {
 
-    var old_dane_sam = dane_sam;
-    dajSamochody();
+    var lista = document.getElementById("samoch_lista");
+    lista.removeChild(listaBody)
+    listaBody = bodyOrders[activeView];
+    lista.appendChild(listaBody);
 
-    if (old_dane_sam === dane_sam)
+    sortFunc = sortFunctions[activeView];
+    filtryAktualne = filters[activeView];
+    kolumna = filtColumn[activeView];
+
+    var old_dane_sam = dane_zlecen[activeView];
+
+    switch (activeView) {
+        case "currentOrders":
+            dajSamochody();
+            break;
+        case "closedOrders":
+            dajZlecZamkn();
+            break;
+    }
+
+    if (old_dane_sam === dane_zlecen[activeView])
         refreshTrucksList(false);
 
     else {
+        dane_sam = dane_zlecen[activeView];
         mergeArrays(old_dane_sam, dane_sam,
                 'nr_zlec_naszego,sam_nr_rej',
                 newTruck, truckDeleted, truckModified,
@@ -68,8 +87,10 @@ function refreshTrucksList(rebuild) {
 
 //------------------------------------------------------------------------------
 function newTruck(truckData, index) {
+
     var wiersz = truckData["wiersz"];
-    if (wiersz == undefined) {
+
+    if (wiersz === undefined) {
         wiersz = newNode("tr", ["id", "wiersz_" + index]);
         $(wiersz).data("dane_samochodu", truckData);
         $(wiersz).data("newRow", true);

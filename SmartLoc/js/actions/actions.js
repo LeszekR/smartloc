@@ -70,7 +70,7 @@ function addButtonActionsCommon() {
 
         // okno zlecenia zamknięte
         ["prz_zlec_zamkn_moje", ],
-        ["prz_zlec_zamkn_ok", dajZlecZamkn],
+        ["prz_zlec_zamkn_ok", showOrdClosed],
         ["prz_zlec_zamkn_anuluj", ukryjOknoZlecZamkn],
 
         // okno kolory

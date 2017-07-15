@@ -21,8 +21,6 @@ function pokazSamochody() {
     clearCarsWithinRangeView();
 
     samoch_html.forEach(pokazElement);
-    ukryjElement('ord_closed_body');
-    pokazElement('samoch_lista_body');
     pokazElement("samoch_mapa");
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
@@ -35,9 +33,9 @@ function pokazSamochody() {
 function showOrdClosed() {
     clearCarsWithinRangeView();
 
+    ukryjOknoZlecZamkn();
+    
     samoch_html.forEach(pokazElement);
-    ukryjElement('samoch_lista_body');
-    pokazElement('ord_closed_body');
     pokazElement("samoch_mapa");
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);

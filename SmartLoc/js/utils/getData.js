@@ -23,24 +23,16 @@ function activateView(viewName) {
     if (timer != null)
         clearInterval(timer);
 
+    activeView = viewName;
+
     switch (viewName) {
         case "currentOrders":
-            dane_sam = dane_zlecen[viewName];
-            sortFunc = sortFunctions[viewName];
-            filtryAktualne = filters[viewName];
-            kolumna = filtColumn[viewName];
-
             makeTruckList();
             refreshMap(truckMap);
             timer = setInterval(makeTruckList, refreshInterval);
             break;
 
         case "closedOrders":
-            dane_sam = dane_zlecen[viewName];
-            sortFunc = sortFunctions[viewName];
-            filtryAktualne = filters[viewName];
-            kolumna = filtColumn[viewName];
-
             makeTruckList();
             refreshMap(truckMap);
             break;
@@ -64,5 +56,4 @@ function activateView(viewName) {
             debugLog("Invalid view name: " + viewName);
             return;
     }
-    activeView = viewName;
 }
