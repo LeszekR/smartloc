@@ -1,15 +1,13 @@
-
 var truckMap;
 var truckMapMarkerManager;
-
 var truckDataWindow;
 
 function showTruckMap() {
-	var isInitialization = false;
+//	var isInitialization = false;
 	pokazElement("samoch_mapa");
 	
-	if (truckMap == undefined){
-		isInitialization = true;
+	if (truckMap === undefined){
+//		isInitialization = true;
 		
 		truckMap = createMap($("#samoch_mapa"));
 		truckMapMarkerManager = new MarkerManager(truckMap, {
@@ -35,12 +33,14 @@ function showTruckMap() {
 			var truck = dane_sam[i];
 			addCarOntoMap(truck);
 		}
-	}
-	
-	
-	if (isInitialization){
+                
 		truckMapMarkerManager.centerAllMarkers();
 	}
+	
+//	
+//	if (isInitialization){
+//		truckMapMarkerManager.centerAllMarkers();
+//	}
 }
 
 //------------------------------------------------------------------------------

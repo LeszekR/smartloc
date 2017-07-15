@@ -539,3 +539,123 @@ LINE 28:             WHERE     ;
             FROM public.sl_samochod_zlecenie 
             
             WHERE     ;<br><br> - 0
+17-07-15 09:46:46 Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
+                             ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE   AND spedytorzy = '%MP%'   ;<br><br> - 0
+17-07-15 09:51:33 Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
+                             ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE   AND spedytorzy = '%MP%'   ;<br><br> - 0
+17-07-15 09:53:15 Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
+                             ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE   AND spedytorzy = '%MP%'   ;<br><br> - 0
+17-07-15 09:53:44 Postgres:<br>BŁĄD:  błąd składni w lub blisko "AND"
+LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
+                             ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE   AND spedytorzy = '%MP%'   ;<br><br> - 0

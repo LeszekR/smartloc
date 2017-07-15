@@ -375,7 +375,8 @@ function messageMapUpdate(oldMessage, oldIndex, message, index, modifiedFields){
 }
 
 //------------------------------------------------------------------------------
-function newRouteAddress(address, index){
+//function newRouteAddress(address, index){
+function newRouteAddress(address){
 	var location = getLatLngObject(address);
 
         if (location == null)

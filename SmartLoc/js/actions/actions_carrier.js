@@ -31,11 +31,11 @@ function addButtonActions() {
         // ekran samochody
         ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-        ["prz_sam_odswiez", refreshMainList],
+//        ["prz_sam_odswiez", refreshMainList],
 
         // ekran trasa
         ["prz_wiad_akcje", ],
-        ["prz_wiad_mapa", schowajZdjecie],
+        ["prz_wiad_mapa", ukryjZdjecie],
         ["prz_wiad_samochody", pokazSamochody],
 
         // okno wiadomość

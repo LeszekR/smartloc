@@ -7,13 +7,12 @@ $grupa_id = $_SESSION['grupa_id'];
 
 
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika
-$data = '';
+$data = false;
 
 if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require $ROOT . '/php/database/database_simple_requests.php';
-//    require $ROOT . '/php/database/daj_zlecenia_zamkn.php';
 
     $warunki = kryteriaZlecZamkn($grupa_id);
     $data = dajZleceniaWybrane($grupa_id, $warunki);
@@ -23,7 +22,10 @@ else {
 }
 
 
-if ($data !== '') {
+if (!$data) {
+    $data = '';
+}
+else if (array_key_exists("klient_zal_data", $data)) {
     for ($i = 0; $i < count($data); $i++) {
         zlaczDateGodz($data, $i, 'zalad_termin', 'klient_zal_data', 'klient_zal_godz');
         zlaczDateGodz($data, $i, 'rozlad_termin', 'klient_rozl_data', 'klient_rozl_godz');
@@ -33,6 +35,7 @@ if ($data !== '') {
 }
 
 sendHttp(makeJson($data, 'samochody'));
+
 
 //------------------------------------------------------------------------------
 function dajZleceniaWybrane($grupa_id, $warunki = '') {
@@ -46,19 +49,11 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
     // gdy nie ma dodatkowych warunków - pobierane są zlecenia aktualnie otwarte
     if ($warunki === '') {
         $warunki = "(status IS NULL OR NOT status = 'r') AND NOT zrealizowane = true";
-    }        
+    }
 
 
     // dostosowanie zapytania do uprawnień użytkownika (spedytor, klient, przewoźnik)
     switch ($grupa_id) {
-
-//        case 1:
-//            $kli_przew = 'klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom';
-//            break;
-//
-//        case 2:
-//            $kli_przew = 'klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom';
-//            break;
 
         case 3:
             $kli_przew = 'nr_zlec_klienta';
@@ -69,11 +64,6 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
             $kli_przew = 'nowa_wiadom';
             $gosc = 'AND przewoznik_id = ' . $firma_id;
             break;
-
-//        case 5:
-//            $kli_przew = 'nr_zlec_klienta, nowa_wiadom';
-//            $gosc = ' AND klient_id = ' . $firma_id . ' OR przewoznik_id = ' . $firma_id;
-//            break;
 
         default:
             $kli_przew = 'klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom';
@@ -123,7 +113,6 @@ function zlaczDateGodz(&$data, $i, $poleWynik, $poleData, $poleGodz) {
     unset($data[$i][$poleGodz]);
 }
 
-
 //------------------------------------------------------------------------------
 // Tworzy warunki wyboru zleceń zamkniętych na podstawie pól wypełnionych w oknie 'okno_zlec_zamkn',
 //  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
@@ -134,19 +123,19 @@ function kryteriaZlecZamkn($grupa_id) {
 
     // numer konkretnego zlecenia
     if (isset($_GET['nr_nasz']) && !empty($_GET['nr_nasz'])) {
-        $kryteria = ' AND nr_zlec_naszego = ' . sanitizeText($_GET['nr_nasz']);
+        $kryteria = ' nr_zlec_naszego = ' . sanitizeText($_GET['nr_nasz']);
     }
     else if (isset($_GET['nr_klienta']) && !empty($_GET['nr_klienta'])) {
-        $kryteria = ' AND nr_zlec_klienta = ' . sanitizeText($_GET['nr_klienta']);
+        $kryteria = ' nr_zlec_klienta = ' . sanitizeText($_GET['nr_klienta']);
     }
-    
+
     // wiele zleceń
     else {
 
         // Uwaga: kryterium wyboru zleceń zamkniętych wg okresu przyjmuję jako
         // okres od załadunku do rozładunku.
         if (isset($_GET['od']) && !empty($_GET['od'])) {
-            
+
             $czyjTermin;
             if ($grupa_id !== 4) {
                 $czyjTermin = 'przewoznik';
@@ -177,12 +166,12 @@ function kryteriaZlecZamkn($grupa_id) {
             $kryteria .= " AND kierowca = '" . sanitizeText($_GET['kierowca']) . "'";
         }
         if (isset($_GET['spedytor']) && !empty($_GET['spedytor'])) {
-            $kryteria .= " AND spedytorzy = '%" . sanitizeText($_GET['spedytor']) . "%'";
+            $kryteria .= " AND spedytorzy LIKE '%" . sanitizeText($_GET['spedytor']) . "%'";
         }
     }
 
     if (substr($kryteria, 1, 3) === 'AND') {
-        $$kryteria = substr($$kryteria, 5);
+        $kryteria = substr($kryteria, 5);
     }
 
     return $kryteria;
@@ -191,46 +180,49 @@ function kryteriaZlecZamkn($grupa_id) {
 ////------------------------------------------------------------------------------
 //// Tworzy warunki wyboru zleceń zamkniętych na podstawie pól wypełnionych w oknie 'okno_zlec_zamkn',
 ////  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
-//function tworzWarunkiZlecZamkn(        
-//        $zlec_zamkn_nr_nasz = null, 
-//        $zlec_zamkn_nr_klienta = null, 
-//        $zlec_zamkn_od = null, 
-//        $zlec_zamkn_do = null, 
-//        $zlec_zamkn_klient = null, 
-//        $zlec_zamkn_przewoznik = null, 
-//        $zlec_zamkn_samochod = null, 
-//        $zlec_zamkn_naczepa = null, 
-//        $zlec_zamkn_kierowca = null, 
-//        $zlec_zamkn_spedytor = null
-//        ) {
-//    
-//    
-//    if ($zlec_zamkn_nr_nasz != null) {
-//        $warunki = " AND nr_zlec_naszego =  $zlec_zamkn_nr_nasz";
+//function tworzWarunkiZlecZamkn() {
+//
+//    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//    require $ROOT . '/php/utils/get_http_arg.php';
+//
+//    $nr_nasz = getGet($_GET, 'nr_nasz');
+//    $nr_klienta = getGet($_GET, 'nr_klienta');
+//
+//    if ($nr_nasz !== '') {
+//        $warunki = " AND nr_zlec_naszego =  $nr_nasz";
 //    }
-//    else if ($zlec_zamkn_nr_klienta != null) {
-//        $warunki = " AND nr_zlec_klienta =  $zlec_zamkn_nr_klienta";
+//    else if ($nr_klienta !== '') {
+//        $warunki = " AND nr_zlec_klienta =  $nr_klienta";
 //    }
 //    else {
-//        if ($zlec_zamkn_od != null) {
+//        $od = getGet($_GET, 'od');
+//        $do = getGet($_GET, 'do');
+//        $klient = getGet($_GET, 'klient');
+//        $przewoznik = getGet($_GET, 'przewoznik');
+//        $samochod = getGet($_GET, 'samochod');
+//        $naczepa = getGet($_GET, 'naczepa');
+//        $kierowca = getGet($_GET, 'kierowca');
+//        $spedytor = getGet($_GET, 'spedytor');
+//
+//        if ($od != '') {
 //
 //            // Uwaga: kryterium wyboru zleceń zamkniętych wg okresu przyjmuję jako
 //            // okres od załadunku do rozładunku.
 //            // TODO => jeśli praktywa wykaże, że lepszym kryterium jest od otwarcia do zamknięcia monitorowania - przestawić
 //            //
 //            if ($grupa === 4) {
-//                $warunki = " AND przew_zal_data >= $zlec_zamkn_od AND przew_rozl_data <= $zlec_zamkn_do";
+//                $warunki = " AND przew_zal_data >= $od AND przew_rozl_data <= $do";
 //            }
 //            else {
-//                $warunki = " AND klient_zal_data >= $zlec_zamkn_od AND klient_rozl_data <= $zlec_zamkn_do";
+//                $warunki = " AND klient_zal_data >= $od AND klient_rozl_data <= $do";
 //            }
 //        }
-//        $warunki .= $zlec_zamkn_klient === null ? '' : " AND klient = '$zlec_zamkn_klient'";
-//        $warunki .= $zlec_zamkn_przewoznik === null ? '' : " AND przewoznik = '$zlec_zamkn_przewoznik'";
-//        $warunki .= $zlec_zamkn_samochod === null ? '' : " AND sam_nr_rej = '$zlec_zamkn_samochod'";
-//        $warunki .= $zlec_zamkn_naczepa === null ? '' : " AND nacz_nr_rej = '$zlec_zamkn_naczepa'";
-//        $warunki .= $zlec_zamkn_kierowca === null ? '' : " AND kierowca = '$zlec_zamkn_kierowca'";
-//        $warunki .= $zlec_zamkn_spedytor === null ? '' : " AND spedytorzy = '%$zlec_zamkn_spedytor%'";
+//        $warunki .= $klient === '' ? '' : " AND klient = '$klient'";
+//        $warunki .= $przewoznik === '' ? '' : " AND przewoznik = '$przewoznik'";
+//        $warunki .= $samochod === '' ? '' : " AND sam_nr_rej = '$samochod'";
+//        $warunki .= $naczepa === '' ? '' : " AND nacz_nr_rej = '$naczepa'";
+//        $warunki .= $kierowca === '' ? '' : " AND kierowca = '$kierowca'";
+//        $warunki .= $spedytor === '' ? '' : " AND spedytorzy = '%$spedytor%'";
 //    }
 //
 //    return $warunki;

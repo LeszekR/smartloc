@@ -1,4 +1,22 @@
+//==============================================================================
+function pokazDialog() {
+    pokazElement("szyba,okno_dialog");
+}
 //------------------------------------------------------------------------------
+function ukryjDialog() {
+    ukryjElement("szyba,okno_dialog");
+}
+
+//==============================================================================
+function pokazProgres() {
+    dialog("Wczytuję...", true, false);
+}
+//------------------------------------------------------------------------------
+function ukryjProgres() {
+    ukryjDialog();
+}
+
+//==============================================================================
 function pokazSamochody() {
     if (activeView == "orders") {
         zlec_html.forEach(ukryjElement);
@@ -15,7 +33,7 @@ function pokazSamochody() {
 
     zlec_html.forEach(ukryjElement);
 
-    setActiveView("mainList");
+    activateView("mainList");
 }
 
 //------------------------------------------------------------------------------
@@ -27,7 +45,7 @@ function showRoute() {
     clearBigPic();
     wiad_html.forEach(pokazElement);
 
-    setActiveView("route");
+    activateView("route");
 }
 
 //------------------------------------------------------------------------------
@@ -42,7 +60,7 @@ function showOrders() {
         zlec_html.forEach(pokazElement);
         pokazElement("samoch_mapa");
 
-        setActiveView("orders");
+        activateView("orders");
         ukryjDialog();
 
     }, 2);
@@ -62,17 +80,17 @@ function pokazZdjecie(powiazanaWiadomosc) {
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
 
-    setActiveView("picture");
+    activateView("picture");
 }
 
 //------------------------------------------------------------------------------
-function schowajZdjecie() {
+function ukryjZdjecie() {
     clearBigPic();
     zdjecie_html.forEach(ukryjElement);
     wyslij_wiad.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 
-    setActiveView("route");
+    activateView("route");
 }
 
 //==============================================================================
@@ -105,15 +123,8 @@ function pokazFiltrSamochodow() {
     tworzFiltrSamochodow();
     pokazElement("szyba,okno_filtr_samochodow");
 }
-
-//------------------------------------------------------------------------------
 function ukryjFiltrSamochodow() {
     ukryjElement("szyba,okno_filtr_samochodow");
-}
-
-//==============================================================================
-function pokazProgres() {
-    dialog("Wczytuję...", true, false);
 }
 
 //==============================================================================
@@ -126,7 +137,6 @@ function pokazMenu() {
     menu.style.top = "-0.2rem";
     pokazElement("szyba,okno_menu");
 }
-
 //------------------------------------------------------------------------------
 function ukryjMenu() {
     ukryjElement("szyba,okno_menu");
@@ -146,7 +156,6 @@ function pokazMenuZlecZamkn() {
     menu.style.left = (przycRect.left).toString() + "px";
     menu.style.top = (przycRect.top - wysMenu - 32).toString() + "px";
 }
-
 //------------------------------------------------------------------------------
 function ukryjMenuZlecZamkn() {
     ukryjElement("szyba,okno_menu_zlec_zamkn");
@@ -158,7 +167,6 @@ function pokazKolory() {
     ukryjMenu();
     pokazElement("szyba,okno_kolory");
 }
-
 //------------------------------------------------------------------------------
 function ukryjKolory() {
     ukryjElement("szyba,okno_kolory");
@@ -171,14 +179,13 @@ function pokazWiadomosc() {
     zdjecie_html.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
-    setActiveView("newMessage");
+    activateView("newMessage");
 }
-
 //------------------------------------------------------------------------------
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     wyslij_wiad.forEach(ukryjElement);
-    setActiveView("mainList");
+    activateView("mainList");
 }
 
 //==============================================================================
@@ -196,21 +203,15 @@ function pokazWiadAdresyN() {
 }
 
 //==============================================================================
-function pokazDialog() {
-    pokazElement("szyba,okno_dialog");
-}
-
-//------------------------------------------------------------------------------
-function ukryjDialog() {
-    ukryjElement("szyba,okno_dialog");
-}
-
-//==============================================================================
 function pokazDodajUzytkownika() {
     ukryjMenu();
-    initDodajUzytk();
-    pokazElement("szyba,okno_dodaj_uzytk");
-    $('#grupa').focus();
+    pokazProgres();
+    setTimeout(function () {
+        initDodajUzytk();
+        ukryjProgres();
+        pokazElement("szyba,okno_dodaj_uzytk");
+        $('#grupa').focus();
+    }, 1);
 }
 
 //------------------------------------------------------------------------------
@@ -227,7 +228,6 @@ function pokazZmienHaslo() {
     pokazElement("szyba,okno_dodaj_uzytk");
     $('#haslo').focus();
 }
-
 //------------------------------------------------------------------------------
 function ukryjZmienHaslo() {
     ukryjElement("szyba,okno_dodaj_uzytk");
@@ -238,11 +238,14 @@ function ukryjZmienHaslo() {
 //==============================================================================
 function pokazZlecZamkn() {
     ukryjMenuZlecZamkn();
-    initOrdersClosed();
-    pokazElement("szyba,okno_zlec_zamkn");
-    $('#okres_zlec_zamkn_od').focus();
+    pokazProgres();
+    setTimeout(function () {
+        initOrdersClosed();
+        ukryjProgres();
+        pokazElement("szyba,okno_zlec_zamkn");
+        $('#okres_zlec_zamkn_od').focus();
+    }, 1);
 }
-
 //------------------------------------------------------------------------------
 function ukryjZlecZamkn() {
     ukryjElement("szyba,okno_zlec_zamkn");

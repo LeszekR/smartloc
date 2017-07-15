@@ -8,7 +8,6 @@ var yZdjeciePrzesun = 0;
 
 
 // dane
-//var dane_sam = JSON.parse(dane_sam_JSON).samochody_z_bazy;
 var dane_sam = [];
 var dane_zlec = [];
 var dane_wiad = [];
@@ -16,16 +15,17 @@ var dane_poz = [];
 var dane_adr = [];
 var dane_adr_pelne = [];
 var dane_zlec_wysl = '';
+var dane_zlec_otwar = [];
 var dane_zlec_zamkn = [];
 
 // słownik
 var slownik;
 
-// wielkość liter
-var wielkosc_liter_skok = 0;
-var wielkosc_liter = 0;
-var wielkosc_liter_max = 0;
-var wielkosc_liter_min = 0;
+//// wielkość liter
+//var wielkosc_liter_skok = 0;
+//var wielkosc_liter = 0;
+//var wielkosc_liter_max = 0;
+//var wielkosc_liter_min = 0;
 
 // inne
 var min_odleglosc_znacznikow = 0;
@@ -35,8 +35,8 @@ var max_n_zlecen_zamknietych = 0;
 var godz_kontroli_aut = 0;
 var info_które_pola_wymagane = 0;
 
-// interwały akcji powtarzanych cyklicznie
-var interwal_kontroli_wlaczenia_apk = 0;
+//// interwały akcji powtarzanych cyklicznie
+//var interwal_kontroli_wlaczenia_apk = 0;
 
 //godz wyprzedzenia spodziewanego dojazdu przed terminem
 var czas_dojazdu_zolty = 3;    

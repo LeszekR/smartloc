@@ -17,13 +17,14 @@ function smartloc_init() {
         initMainList();
 
         addActionsCommon('init');
+        addActionsCommon('listaSamochodow');
         addButtonActionsCommon();
 
         addActions('init');
         addButtonActions();
 
         addFormFieldActions();
-        addValidOrdClosed();
+//        addValidOrdClosed();
 
         addEscapeAction();
     });
@@ -33,30 +34,16 @@ function smartloc_init() {
 function addActionsCommon(type) {
     switch (type) {
         case "init":
-        {
             Array.from(document.getElementById("samoch_nag_body").children).forEach(addActionsHeaders);
+//            Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
+//            addButtonActionsCommon();
+//            $("#samoch_lista_body :input:checkbox").each(addActionsChkbTruckList);
+            break;
+
+        case "listaSamochodow":
             Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
             $("#samoch_lista_body :input:checkbox").each(addActionsChkbTruckList);
-            addButtonActionsCommon();
-
-//             ==> TODO; DOKOŃCZYĆ: ustawianie akcji enter i esc dla okien dialogowych i wszystkich innych
-//            document.getElementById("smartloc").addEventListener("keypress", function(){
-//               var a = document.activeElement;
-//               var b = a.tagName;
-//               var c = a + b;
-//            });
-//            document.getElementById("szyba").addEventListener("keypress", function(){
-//               var a = document.activeElement;
-//               var b = a.tagName;
-//               var c = a + b;
-//            });            setKeydownAction('okno_dialog', 'enter', ukryjDialog);
             break;
-        }
-        case "listaSamochodow":
-        {
-            Array.from(document.getElementById("samoch_lista_body").children).forEach(addActionsTruckListCommon);
-            break;
-        }
     }
 }
 
@@ -80,11 +67,12 @@ function addButtonActionsCommon() {
         // ekran samochody
         ["prz_sam_zaznacz", zaznaczChkb],
         ["prz_sam_zlecenia", pokazMenuZlecZamkn],
-        ["prz_sam_odswiez", refreshMainListGui],
-        
+        ["prz_sam_odswiez", makeMainList],
+//        ["prz_sam_odswiez", refreshMainListGui],
+
         // menu closed orders
         ["prz_zlec_zamkniete", pokazZlecZamkn],
-        
+
         // okno zlecenia zamknięte
         ["prz_zlec_zamkn_moje", ],
         ["prz_zlec_zamkn_ok", dajZlecZamkn],
@@ -537,7 +525,7 @@ function escZamknijDialog(evt) {
 
     if (isEscape) {
         ukryjElement('szyba');
-        $('#szyba .okno').each(function() {
+        $('#szyba .okno').each(function () {
             ukryjElement($(this).attr('id'));
         });
     }

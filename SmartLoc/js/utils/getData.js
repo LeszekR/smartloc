@@ -25,23 +25,27 @@ function stopTimer() {
 }
 
 //------------------------------------------------------------------------------
-function setActiveView(viewName) {
+function activateView(viewName) {
     stopTimer();
 
     switch (viewName) {
         case "mainList":
-            timer = setInterval(refreshMainList, refreshInterval);
+//            timer = setInterval(refreshMainList, refreshInterval);
+            timer = setInterval(makeMainList, refreshInterval);
             refreshMap(truckMap);
             break;
 
         case "route":
             timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
-//            refreshRouteView(currentOrderId);
             refreshMap(routeMap);
             break;
 
-        case "orders":
         case "ordersClosed":
+            stopTimer();
+            break;
+            
+        case "orders":
+        
         case "picture":
         case "newMessage":
             break;

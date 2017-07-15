@@ -28,7 +28,8 @@ function refreshRouteView(orderId) {
     if (old_dane_poz === dane_poz)
         return;
 
-    var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false, {});
+//    var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false, {});
+    var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false);
 
     // Były zmiany - trzeba wszystko odświeżyć
     if (!isDeltaEmpty(locationsDataDelta)) {
@@ -36,12 +37,14 @@ function refreshRouteView(orderId) {
         var old_dane_adr = dane_adr;
         dajAdresy(orderId, true);
         if (old_dane_adr !== dane_adr)
-            mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
+            mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true);
+//            mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
 
         var old_dane_wiad = dane_wiad;
         dajWiadomosci(orderId, true);
         if (old_dane_wiad !== dane_wiad)
-            mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
+            mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false);
+//            mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
 
         refreshRouteMap(orderId, locationsDataDelta);
         pokazGeofencing(orderId, true);

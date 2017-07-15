@@ -6,29 +6,33 @@ function initMainList() {
     lista.innerHTML = "";
     lista.appendChild(listaBody);
 
-    makeMainList(false);
+//    makeMainList(false);
+    makeMainList();
     refreshSorting();
-    stopTimer();
-    timer = setInterval(refreshMainList, refreshInterval);
+    activateView("mainList");
+//    stopTimer();
+//    timer = setInterval(refreshMainList, refreshInterval);
 }
 
-//------------------------------------------------------------------------------
-function refreshMainListGui() {
-    wczytaj(function () {
-        makeMainList(true);
-    });
-}
+////------------------------------------------------------------------------------
+//function refreshMainListGui() {
+//    wczytaj(function () {
+//        makeMainList(true);
+//    });
+//}
+//
+////------------------------------------------------------------------------------
+//function refreshMainList() {
+//    makeMainList(true);
+//}
 
 //------------------------------------------------------------------------------
-function refreshMainList() {
-    makeMainList(true);
-}
-
-//------------------------------------------------------------------------------
-function makeMainList(refresh) {
+//function makeMainList(refresh) {
+function makeMainList() {
 
     var old_dane_sam = dane_sam;
-    dajSamochody(refresh);
+    dajSamochody();
+//    dajSamochody(refresh);
 
     if (old_dane_sam === dane_sam)
         refreshTrucksList(false);
@@ -37,45 +41,19 @@ function makeMainList(refresh) {
         mergeArrays(old_dane_sam, dane_sam,
                 'nr_zlec_naszego,sam_nr_rej',
                 newCar, carDeleted, carModified,
-                true, {refresh: refresh});
+                true);
+//        mergeArrays(old_dane_sam, dane_sam,
+//                'nr_zlec_naszego,sam_nr_rej',
+//                newCar, carDeleted, carModified,
+//                true, {refresh: refresh});
 
         refreshTrucksList(true);
 
-        if (refresh) {
+//        if (refresh) {
             refreshSorting();
             refreshFiltering();
-        }
+//        }
     }
-}
-
-//------------------------------------------------------------------------------
-function newCar(carData, index, additionalEventArgs) {
-    var wiersz = carData["wiersz"];
-    if (wiersz == undefined) {
-        wiersz = newNode("tr", ["id", "wiersz_" + index]);
-        $(wiersz).data("dane_samochodu", carData);
-        $(wiersz).data("newRow", true);
-        carData["wiersz"] = wiersz;
-        carData["wybierz"] = false;
-
-        $("#samoch_lista_body").append(wiersz);
-    }
-
-    if (additionalEventArgs.refresh) {
-        addCarOntoMap(carData);
-    }
-}
-
-//------------------------------------------------------------------------------
-function carDeleted(carData, index, additionalEventArgs) {
-    $(carData.wiersz).remove();
-    deleteCarFromMap(carData);
-}
-
-//------------------------------------------------------------------------------
-function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, additionalEventArgs) {
-    if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y)
-        refreshCarOnMap(newData);
 }
 
 //------------------------------------------------------------------------------
@@ -95,13 +73,49 @@ function refreshTrucksList(rebuild) {
         else
             dajDzieckoPoKlasie(dane_sam[i]["wiersz"], ["td_ost_odpyt", "div_ost_odpyt"]).innerHTML = czasOdpyt;
     }
+    ustawKolory(teraz);
+
+    showTruckMap();
 
     // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
     if (rebuild) {
+        addActionsCommon("listaSamochodow");
         addActions("listaSamochodow");
-        showTruckMap();
+//        showTruckMap();
     }
-    ustawKolory(teraz);
+}
+
+//------------------------------------------------------------------------------
+//function newCar(carData, index, additionalEventArgs) {
+function newCar(carData, index) {
+    var wiersz = carData["wiersz"];
+    if (wiersz == undefined) {
+        wiersz = newNode("tr", ["id", "wiersz_" + index]);
+        $(wiersz).data("dane_samochodu", carData);
+        $(wiersz).data("newRow", true);
+        carData["wiersz"] = wiersz;
+        carData["wybierz"] = false;
+
+        $("#samoch_lista_body").append(wiersz);
+    }
+
+//    if (additionalEventArgs.refresh) {
+        addCarOntoMap(carData);
+//    }
+}
+
+//------------------------------------------------------------------------------
+//function carDeleted(carData, index, additionalEventArgs) {
+function carDeleted(carData) {
+    $(carData.wiersz).remove();
+    deleteCarFromMap(carData);
+}
+
+//------------------------------------------------------------------------------
+//function carModified(oldData, oldIndex, newData, newIndex, modifiedFields, additionalEventArgs) {
+function carModified(oldData, newData) {
+    if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y)
+        refreshCarOnMap(newData);
 }
 
 //------------------------------------------------------------------------------

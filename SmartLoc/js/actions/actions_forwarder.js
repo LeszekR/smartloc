@@ -18,8 +18,11 @@ function addFormFieldActions() {
 
     new PoleLogowania('log_login', 'blad_hasla');
     new PoleLogowania('log_haslo', 'blad_hasla');
-    
+
+
+    // okno "Zlecenia zamknięte"
     new PoleTekstZnaki('zlec_zamkn_nr_nasz', '0-9');
+    $('#form_zlec_zamkn .pole_tekst').on('change keyup mouseup paste', validOrdClosed);
 }
 
 //==============================================================================
@@ -49,7 +52,7 @@ function addActions(type) {
 function addButtonActions() {
 
     var button_acts = [
-        
+
         // menu
         ["prz_ust_kontr_aut", ],
         ["prz_alarmy", ],
@@ -58,14 +61,14 @@ function addButtonActions() {
         // screen trucks
         ["prz_sam_pozycja", wyslijPodajPoz],
         ["prz_sam_wiadomosc", pokazWiadomosc],
-        ["prz_sam_odswiez", refreshMainList],
+//        ["prz_sam_odswiez", refreshMainList],
 
         ["prz_zlec_otwarte", showOrders],
 
         // screen route
         ["prz_wiad_akcje", showTruckActionsButton],
         ["prz_wiad_samochody", pokazSamochody],
-        ["prz_wiad_mapa", schowajZdjecie],
+        ["prz_wiad_mapa", ukryjZdjecie],
 
         // screen orders
         ["prz_zlec_szukaj", showTrucksWithinRange], // TODO: tymczasowa zmiana

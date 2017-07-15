@@ -1,9 +1,14 @@
 
 //------------------------------------------------------------------------------
+//function mergeArrays(left, right,
+//        rowIdFieldNames,
+//        onNewElement, onDeleteElement, onModifyElement,
+//        fillLackingFields, additionalEventArgs) {
+
 function mergeArrays(left, right,
         rowIdFieldNames,
         onNewElement, onDeleteElement, onModifyElement,
-        fillLackingFields, additionalEventArgs) {
+        fillLackingFields) {
 
     // Uzupełnianie pól, dodawanie HTMLa
 
@@ -63,7 +68,8 @@ function mergeArrays(left, right,
 
             if (modifiedFields.length > 0) {
                 if (onModifyElement != null)
-                    onModifyElement(oldData, j, newData, i, modifiedFields, additionalEventArgs);
+                    onModifyElement(oldData, j, newData, i, modifiedFields);
+//                    onModifyElement(oldData, j, newData, i, modifiedFields, additionalEventArgs);
 
                 deltaSummary.modified[deltaSummary.modified.length] = {
                     oldData: oldData,
@@ -80,7 +86,8 @@ function mergeArrays(left, right,
         else {
 
             if (onNewElement != null)
-                onNewElement(newData, i, additionalEventArgs);
+                onNewElement(newData, i);
+//                onNewElement(newData, i, additionalEventArgs);
 
             deltaSummary.created[deltaSummary.created.length] = {
                 data: newData,
@@ -93,7 +100,8 @@ function mergeArrays(left, right,
     for (var i in left) {
 
         if (onDeleteElement !== null)
-            onDeleteElement(oldData, i, additionalEventArgs);
+            onDeleteElement(oldData, i);
+//            onDeleteElement(oldData, i, additionalEventArgs);
 
         deltaSummary.deleted[deltaSummary.deleted.length] = {
             data: oldData,
