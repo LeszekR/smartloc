@@ -7,7 +7,7 @@ function dajWiadomosc(e) {
 
 //------------------------------------------------------------------------------
 function dajWrszDaneWiad(e) {
-    return dajWiadomosc(e).wiersz_routeData['dane_wiad'];
+    return dajWiadomosc(e).wiersz_routeData['wiadomosci'];
 }
 
 //------------------------------------------------------------------------------

@@ -141,8 +141,10 @@ function dajSamochody() {
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
-    dane_zlecen['currentOrders'] = [];
-    dane_zlecen['currentOrders'] = JSON.parse(json).samochody;
+    dane_sam = [];
+    dane_sam = JSON.parse(json).samochody;
+//    dane_zlecen['currentOrders'] = [];
+//    dane_zlecen['currentOrders'] = JSON.parse(json).samochody;
 }
 
 //------------------------------------------------------------------------------
@@ -156,35 +158,14 @@ function readOrders(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajWiadomosci() {
-    ajaxGetNewOnly(ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + currentOrderId);
+function dajTrase() {
+    ajaxGetNewOnly(ustawTrase, '/php/get_data/daj_trase.php', false, 'zlecenie=' + currentOrderId);
 }
-function ustawWiadomosci(json) {
+function ustawTrase(json) {
     json = sprawdzBlad(json);
-    routeData['dane_wiad'] = [];
-    routeData['dane_wiad'] = JSON.parse(json).wiadomosci;
+    routeData = [];
+    routeData = JSON.parse(json).trasa;
 }
-
-//------------------------------------------------------------------------------
-function dajPozycjeAll() {
-    ajaxGetNewOnly(ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + currentOrderId);
-}
-function ustawPozycjeAll(json) {
-    json = sprawdzBlad(json);
-    routeData['dane_poz'] = [];
-    routeData['dane_poz'] = JSON.parse(json).pozycje;
-}
-
-//------------------------------------------------------------------------------
-function dajAdresy() {
-    ajaxGetNewOnly(ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + currentOrderId);
-}
-function ustawAdresy(json) {
-    json = sprawdzBlad(json);
-    routeData['dane_adr'] = [];
-    routeData['dane_adr'] = JSON.parse(json).adresy;
-}
-
 
 
 // FORM ZLECENIA ZAMKNIĘTE
@@ -220,8 +201,10 @@ function dajZlecZamkn() {
 }
 function ustawZlecZamkn(json) {
     json = sprawdzBlad(json);
-    dane_zlecen['closedOrders'] = [];
-    dane_zlecen['closedOrders'] = JSON.parse(json).samochody;
+    dane_sam = [];
+    dane_sam = JSON.parse(json).samochody;
+//    dane_zlecen['closedOrders'] = [];
+//    dane_zlecen['closedOrders'] = JSON.parse(json).samochody;
 }
 
 

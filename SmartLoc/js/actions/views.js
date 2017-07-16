@@ -31,7 +31,6 @@ function showTrucks() {
     pokazSamochody();
     activateTimer("currentOrders");
     ukryjMenuZlecZamkn();
-//    ukryjDialog();
 }
 
 //------------------------------------------------------------------------------
@@ -103,7 +102,7 @@ function ukryjOknoZlecZamkn(cancel) {
 function pokazZdjecie(powiazanaWiadomosc) {
     stopTimer();
     wiadZrodlowa = powiazanaWiadomosc;
-    zdj = routeData['dane_wiad'][powiazanaWiadomosc.wiersz_routeData['dane_wiad']]["plik"];
+    zdj = routeData['wiadomosci'][powiazanaWiadomosc.wiersz_routeData['wiadomosci']]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
     wstawZdjecie(canvasElem, zdj, true);

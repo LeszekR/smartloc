@@ -35,8 +35,8 @@ function showRouteMap() {
 function centerRouteMap() {
     var bounds = new google.maps.LatLngBounds();
 
-    for (var w in routeData['dane_wiad']) {
-        var message = routeData['dane_wiad'][w];
+    for (var w in routeData['wiadomosci']) {
+        var message = routeData['wiadomosci'][w];
 
         var locationId = getMessageLocationId(message);
         if (locationId == null) {
@@ -51,8 +51,8 @@ function centerRouteMap() {
         bounds.extend(location);
     }
 
-    for (var a in routeData['dane_adr']) {
-        var address = routeData['dane_adr'][a];
+    for (var a in routeData['adresy']) {
+        var address = routeData['adresy'][a];
 
         var location = getLatLngObject(address);
         if (location == null) {
@@ -61,8 +61,8 @@ function centerRouteMap() {
         bounds.extend(location);
     }
 
-    for (var i in routeData['dane_poz']) {
-        var location = getLatLngObject(routeData['dane_poz'][i]);
+    for (var i in routeData['pozycje']) {
+        var location = getLatLngObject(routeData['pozycje'][i]);
         if (location === null) {
             continue;
         }
@@ -76,8 +76,8 @@ function centerRouteMap() {
 function drawRoute() {
     routeMapMarkerManager.deleteAll();
 
-    if (routeData['dane_adr'] !== "") {
-        routeData['dane_adr'].sort(sortById);
+    if (routeData['adresy'] !== "") {
+        routeData['adresy'].sort(sortById);
         drawRoutePolyline();
         showRouteMarkers();
     }
@@ -85,9 +85,9 @@ function drawRoute() {
 
 //------------------------------------------------------------------------------
 function showRouteMarkers() {
-    if (routeData['dane_adr'] !== "") {
-        for (var a in routeData['dane_adr'])
-            newRouteAddress(routeData['dane_adr'][a], a);
+    if (routeData['adresy'] !== "") {
+        for (var a in routeData['adresy'])
+            newRouteAddress(routeData['adresy'][a], a);
 
         routeMapMarkerManager.centerAllMarkers();
     }
@@ -122,7 +122,7 @@ function getAddressStatus(address) {
 //------------------------------------------------------------------------------
 function drawRoutePolyline() {
 
-    if (routeData['dane_poz'].length === 0 && routeData['dane_adr'].length === 0)
+    if (routeData['pozycje'].length === 0 && routeData['adresy'].length === 0)
         return;
 
     // truck route covered up till now
@@ -133,9 +133,9 @@ function drawRoutePolyline() {
     }
 
     var correctPositions = [];
-    for (i in routeData['dane_poz'])
-        if (getLatLngObject(routeData['dane_poz'][i]) !== null)
-            correctPositions[correctPositions.length] = routeData['dane_poz'][i];
+    for (i in routeData['pozycje'])
+        if (getLatLngObject(routeData['pozycje'][i]) !== null)
+            correctPositions[correctPositions.length] = routeData['pozycje'][i];
 
     var route = [];
 
@@ -157,9 +157,9 @@ function drawRoutePolyline() {
 
     // route to order addresses still unvisited by the truck
     var remainingAddresses = [];
-    for (i in routeData['dane_adr'])
-        if (getAddressStatus(routeData['dane_adr'][i]) != "visited")
-            remainingAddresses[remainingAddresses.length] = routeData['dane_adr'][i];
+    for (i in routeData['adresy'])
+        if (getAddressStatus(routeData['adresy'][i]) != "visited")
+            remainingAddresses[remainingAddresses.length] = routeData['adresy'][i];
 
     remainingAddresses.sort(addressesSortFunction);
 
@@ -169,7 +169,7 @@ function drawRoutePolyline() {
     if (correctPositions.length > 0)
         lastKnownPosition = getLatLngObject(correctPositions[correctPositions.length - 1]);
     else
-        lastKnownPosition = getLatLngObject(routeData['dane_adr'][0]);
+        lastKnownPosition = getLatLngObject(routeData['adresy'][0]);
     //----------------------------------------------------
 
 

@@ -88,10 +88,6 @@ function selMsgDataId($msgId) {
     return sqlSelect('selMsgDataId', "smartloc.wiadomosc", "samochod_id, od_kierowcy", "id = $1", array($msgId));
 }
 //------------------------------------------------------------------------------
-function selSpedytorzy() {
-    
-}
-//------------------------------------------------------------------------------
 function selOrdClosedCombo($combo, $selectByGuestId = '', $guestCompanyId = []) {
     $sql = 'SELECT DISTINCT ' . $combo
             . ' FROM public.sl_samochod_zlecenie'
@@ -101,28 +97,11 @@ function selOrdClosedCombo($combo, $selectByGuestId = '', $guestCompanyId = []) 
             .       $selectByGuestId
             . '     AND NOT ' . $combo . ' IS NULL'
             . ' ORDER BY ' . $combo;
-    return BazaPg::sqlZapytanie('selOrdClosedCombo' . $combo, $sql, $guestCompanyId);
+    return BazaPg::sqlZapytanie('selOrdClosedCombo' . $combo, $sql, $guestCompanyId, false);
 }
 //------------------------------------------------------------------------------
 function selOrderSent($wiadomosc_id) {
     return sqlSelect('selOrderSent', 'smartloc.zlecenie_wyslane', 'tresc', 'wiadomosc_id=$1', array($wiadomosc_id));
-}
-//------------------------------------------------------------------------------
-function selOrderDeadlines($ordNr) {
-    // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
-    // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
-    return sqlSelect('selOrderDeadlines','public.sl_samochod_zlecenie', 
-            'EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,\'00:00\'))) AS start, 
-            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,\'00:00\'))) AS koniec',
-            'nr_zlec_naszego=$1', 
-            array($ordNr));
-}
-//------------------------------------------------------------------------------
-function selOrderPositions($samochod_id, $start, $koniec) {
-    return sqlSelect('selOrderPositions','smartloc.pozycja', 'id, c AS t, x, y', 
-                    'samochod_id = $1 AND c >= $2 AND c <= $3 ORDER BY t',
-                    array($samochod_id, $start, $koniec)
-                    );
 }
 //------------------------------------------------------------------------------
 function selLastVersion($ordNo) {
@@ -324,6 +303,46 @@ function selLastMsgId($phone) {
     return BazaPg::sqlZapytanie('selLastMsgId', $sql, array($phone));
 }
 //------------------------------------------------------------------------------
+function selOrderDeadlines($ordNr) {
+    // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
+    // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
+    return sqlSelect('selOrderDeadlines','public.sl_samochod_zlecenie', 
+            'EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,\'00:00\'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,\'00:00\'))) AS koniec',
+            'nr_zlec_naszego=$1', 
+            array($ordNr));
+}
+//------------------------------------------------------------------------------
+function selOrderPositions($samochod_id, $start, $koniec) {
+//    return sqlSelect('selOrderPositions','smartloc.pozycja', 'id, c AS t, x, y', 
+//                    'samochod_id = $1 AND c >= $2 AND c <= $3 ORDER BY t',
+//                    array($samochod_id, $start, $koniec)
+//                    );
+    $sql = 'SELECT id, c AS t, x, y
+            FROM smartloc.pozycja
+            WHERE samochod_id = $1 AND c >= $2 AND c <= $3 
+            ORDER BY t;';
+    return BazaPg::sqlZapytanie('selOrderPositions', $sql, array($samochod_id, $start, $koniec), false);
+}
+//------------------------------------------------------------------------------
+function selOrderAddrs($zlecenie) {
+    $sql = 'SELECT 
+                id,
+                zal_rozl,
+                kolejn,
+                zrealizowane AS status,
+                kod,
+                miasto,
+                x,y,
+                klient_start AS t, 
+                klient_end AS t_koniec
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY kolejn;';
+    return BazaPg::sqlZapytanie('selOrderAddrs', $sql, array($zlecenie), false);
+//    return sqlSelect('selOrderAddrs', "public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
+}
+//------------------------------------------------------------------------------
 function selMessages($samochod_id, $start, $koniec){
     $sql = 'SELECT 
                 wiadomosc.id AS id_wiad, 
@@ -357,7 +376,7 @@ function selMessages($samochod_id, $start, $koniec){
                 
             ORDER BY c';
 
-    return BazaPg::sqlZapytanie('selMessages', $sql, array($samochod_id, $start, $koniec));
+    return BazaPg::sqlZapytanie('selMessages', $sql, array($samochod_id, $start, $koniec), false);
 }
 
 

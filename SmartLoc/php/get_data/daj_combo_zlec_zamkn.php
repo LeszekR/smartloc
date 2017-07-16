@@ -54,10 +54,11 @@ function dajComboZlecZamkn($grupa_id) {
         $daneAssoc = selOrdClosedCombo($combo, $selectByGuestId, $guestIdArr);
         $i = 0;
 
-        if (count($daneAssoc) === 1) {
-            $daneCombo[$combo] = [$daneAssoc];
-        }
-        else if ($daneAssoc) {
+//        if (count($daneAssoc) === 1) {
+//            $daneCombo[$combo] = [$daneAssoc];
+//        }
+//        else if ($daneAssoc) {
+        if ($daneAssoc) {
             foreach ($daneAssoc as $da) {
                 $daneCombo[$combo][$i] = $da[$combo];
                 $i++;

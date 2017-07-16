@@ -141,7 +141,7 @@ function wyslijWiadomoscBiura(txSkrot) {
 
 //------------------------------------------------------------------------------
 function showMessageText(e) {
-    var dane = routeData['dane_wiad'][dajWrszDaneWiad(e)];
+    var dane = routeData['wiadomosci'][dajWrszDaneWiad(e)];
 
     var tx;
     if (dane['zlec'] === 'f')

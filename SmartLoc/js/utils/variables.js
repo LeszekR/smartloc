@@ -8,18 +8,11 @@ var yZdjeciePrzesun = 0;
 
 
 // dane
-var dane_sam = [];
-
-var dane_zlec = [];
-var dane_zlecen = {
-    currentOrders: [],
-    closedOrders: []
-}
 
 var routeData = {
-    dane_wiad: [],
-    dane_poz: [],
-    dane_adr: []
+    pozycje: [],
+    wiadomosci: [],
+    adresy: []
 }
 
 var dan_adr_pelne = [];

@@ -4,6 +4,14 @@ var bodyOrders = {
     closedOrders: null
 }
 
+var dane_sam = [];
+
+var dane_zlec = [];
+var dane_zlecen = {
+    currentOrders: [],
+    closedOrders: []
+}
+
 //------------------------------------------------------------------------------
 function initTruckList() {
 
@@ -23,6 +31,7 @@ function initTruckList() {
 function switchOrdersView() {
 
     // przestawienie zmiennych na aktualny widok
+    dane_sam = dane_zlecen[activeView];
     sortFunc = sortFunctions[activeView];
     filtryAktualne = filters[activeView];
     kolumna = filtColumn[activeView];
@@ -39,7 +48,8 @@ function switchOrdersView() {
 function makeTruckList() {
 
     // zapamiętanie starych danych dla porównania z nowymi po ich otrzymaniu
-    var old_dane_sam = dane_zlecen[activeView];
+//    var old_dane_sam = dane_zlecen[activeView];
+    var old_dane_sam = dane_sam;
 
     // pobranie danych
     switch (activeView) {
@@ -52,11 +62,12 @@ function makeTruckList() {
     }
 
     // odświeżenie oraz / lub odbudowanie listy zleceń i samochodów
-    if (old_dane_sam === dane_zlecen[activeView])
+//    if (old_dane_sam === dane_zlecen[activeView])
+    if (old_dane_sam === dane_sam)
         refreshTrucksList(false);
 
     else {
-        dane_sam = dane_zlecen[activeView];
+//        dane_sam = dane_zlecen[activeView];
         mergeArrays(old_dane_sam, dane_sam,
                 'nr_zlec_naszego,sam_nr_rej',
                 newTruck, truckDeleted, truckModified,

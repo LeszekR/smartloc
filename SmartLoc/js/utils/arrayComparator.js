@@ -1,21 +1,21 @@
-//------------------------------------------------------------------------------
-function refreshData(dataTab, key, getData, compareKeys,
-        onNewElement, onDeleteElement, onModifyElement,
-        fillLackingFields) {
-
-    var oldData = dataTab[key];
-    getData();
-
-    if (oldData === dataTab[key])
-        return false;
-
-    else {
-        mergeArrays(oldData, dataTab[key], compareKeys,
-                onNewElement, onDeleteElement, onModifyElement,
-                fillLackingFields);
-        return true;
-    }
-}
+////------------------------------------------------------------------------------
+//function refreshData(dataTab, key, getData, compareKeys,
+//        onNewElement, onDeleteElement, onModifyElement,
+//        fillLackingFields) {
+//
+//    var oldData = dataTab[key];
+//    getData();
+//
+//    if (oldData === dataTab[key])
+//        return false;
+//
+//    else {
+//        mergeArrays(oldData, dataTab[key], compareKeys,
+//                onNewElement, onDeleteElement, onModifyElement,
+//                fillLackingFields);
+//        return true;
+//    }
+//}
 
 
 //------------------------------------------------------------------------------
@@ -102,4 +102,21 @@ function compareFields(a, b) {
     if (a === undefined || b === undefined)
         return false;
     return a == b
+}
+
+//------------------------------------------------------------------------------
+function compareArrays(a, b) {
+    if (a.length !== b.length)
+        return false;
+
+    else
+        for (var i = 0; i < a.length; i++) {
+            for (var j = 0; j < a[i].length; j++) {
+                if (a[i][j] !== b[i][j]) {
+                    return false;
+                }
+            }
+        }
+    
+    return true;
 }

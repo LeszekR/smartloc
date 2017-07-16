@@ -10,14 +10,25 @@ function pokazPrzebiegZlecenia(e) {
 //------------------------------------------------------------------------------
 function refreshRouteView() {
 
-    var posChanged = refreshData(routeData, 'dane_poz', dajPozycjeAll, 'id', null, null, null, false)
-    var adrChanged = refreshData(routeData, 'dane_adr', dajWiadomosci, 'id', newRouteAddress, null, routeAddressUpdate, false);
-    var msgChanged = refreshData(routeData, 'dane_wiad', dajAdresy, 'id_wiad', newMessage, null, messageUpdated, true);
+    var posChange, adrChange, msgChange;
+    var oldRouteData = routeData;
 
-    if (msgChanged)
-        tworzListeWiadomosci();
+    dajTrase();
 
-    if (posChanged || adrChanged || msgChanged) {
+    if (oldRouteData === routeData)
+        return;
+
+    if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
+        posChange = true;
+
+        msgChange = mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
+        if (msgChange)
+            tworzListeWiadomosci();
+    }
+
+    adrChange = !compareArrays(routeData['adresy'], oldRouteData['adresy'])
+
+    if (posChange || adrChange || msgChange) {
         showRouteMap();
         pokazGeofencing(true);
     }
@@ -26,8 +37,8 @@ function refreshRouteView() {
 //------------------------------------------------------------------------------
 function dajPozycje(nr_pozycji) {
     var pozycja;
-    for (var i in routeData['dane_poz']) {
-        pozycja = routeData['dane_poz'][i];
+    for (var i in routeData['pozycje']) {
+        pozycja = routeData['pozycje'][i];
         if (pozycja.id == nr_pozycji)
             return pozycja;
     }
@@ -36,9 +47,9 @@ function dajPozycje(nr_pozycji) {
 
 //------------------------------------------------------------------------------
 function tworzListeWiadomosci() {
-    
-    var dane_wiad = routeData['dane_wiad'];
-    var dane_adr  = routeData['dane_adr'];
+
+    var dane_wiad = routeData['wiadomosci'];
+    var dane_adr = routeData['adresy'];
 
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
@@ -159,7 +170,7 @@ function newMessage(w, i) {
     // wstawienie gotowej wiadomości do ramki elementu listy wiadomości
     var wiadomosc = newNode("div", ["class", "wiadomosc"]);
     wiadomosc.appendChild(wiad);
-    routeData['dane_wiad'][i]["wiadomosc"] = wiad;
+    routeData['wiadomosci'][i]["wiadomosc"] = wiad;
     wiad["wiersz_dane_wiad"] = i;
     document.getElementById("wiadom_lista").appendChild(wiadomosc);
 
@@ -212,17 +223,17 @@ function dajTekstDatyPozycji(locationId) {
 
 //------------------------------------------------------------------------------
 function onMessagesScroll() {
-    for (var i = 0; i < routeData['dane_wiad'].length; i++) {
-        
-        var message = routeData['dane_wiad'][i];
-        
+    for (var i = 0; i < routeData['wiadomosci'].length; i++) {
+
+        var message = routeData['wiadomosci'][i];
+
         if (message.od_kier === 0)
             continue;
         var element = $("#wiad_" + message.id_wiad);
-        
+
         if (!$(".czas_c", element).hasClass("alarm"))
             continue;
-        
+
         if (czyWidocznyNaEkranie(element, $("#wiadom_lista"))) {
             markMessageAsRead(message);
             $(".czas_c", element).removeClass("alarm");

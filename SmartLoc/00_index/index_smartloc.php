@@ -36,12 +36,12 @@
 
         <!--==> odkomentować dla RELEASE-->
         <!--<script src="../js/0000_slownik.js"></script>-->
-<!--        <script src="../dane/json/0002_routeData['dane_wiad'].js"></script>
-        <script src="../dane/json/0003_routeData['dane_poz']ycje.js"></script>-->
+<!--        <script src="../dane/json/0002_routeData['wiadomosci'].js"></script>
+        <script src="../dane/json/0003_routeData['pozycje']ycje.js"></script>-->
 
         <script type="text/javascript" src="php/webpage/google_api.php"></script>
 
-        <script src="../dane/json/0004_routeData['dane_adr']esy.js"></script>
+        <script src="../dane/json/0004_routeData['adresy']esy.js"></script>
 
         <script src="../js/0000_aaa_test_php.js"></script>
 

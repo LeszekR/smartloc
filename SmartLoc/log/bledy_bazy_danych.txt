@@ -737,3 +737,5 @@ LINE 28: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
             FROM public.sl_samochod_zlecenie 
             
             WHERE   NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) AND przewoznik_zal_data >= '2017-05-12'::date AND przewoznik_rozl_data <= '2017-07-31'::date   ;<br><br> - 0
+17-07-17 00:13:25 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+17-07-17 00:13:43 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
