@@ -490,8 +490,9 @@ $slownik = dajSlownik(false);
 
                 <!--=========================================================-->
                 <div id="okno_menu_zlec_zamkn" class="okno ukryj">
-                    <input id="prz_zlec_otwarte" type="button" class="przyc_menu" data-tx="zlec_otwarte">
+                    <input id="prz_zlec_w_toku" type="button" class="przyc_menu" data-tx="zlec_w_toku">
                     <input id="prz_zlec_zamkniete" type="button" class="przyc_menu" data-tx="zlec_zamkniete">
+                    <input id="prz_zlec_otwarte" type="button" class="przyc_menu" data-tx="zlec_otwarte">
                 </div>
 
                 <!--=========================================================-->

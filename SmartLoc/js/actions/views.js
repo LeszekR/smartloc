@@ -18,15 +18,20 @@ function ukryjProgres() {
 
 //==============================================================================
 function pokazSamochody() {
-    clearCarsWithinRangeView();
-
-    samoch_html.forEach(pokazElement);
-    pokazElement("samoch_mapa");
+    samoch_html.forEach(pokazElement);    
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
     zlec_html.forEach(ukryjElement);
+    pokazElement("samoch_mapa");
+}
 
-    activateView("currentOrders");
+//------------------------------------------------------------------------------
+function showTrucks() {    
+    clearCarsWithinRangeView();
+    pokazSamochody();
+    activateTimer("currentOrders");
+    ukryjMenuZlecZamkn();
+//    ukryjDialog();
 }
 
 //------------------------------------------------------------------------------
@@ -36,12 +41,13 @@ function showOrdClosed() {
 
     setTimeout(function () {
         samoch_html.forEach(pokazElement);
+
         ukryjElement("samoch_mapa");
         wiad_html.forEach(ukryjElement);
         zdjecie_html.forEach(ukryjElement);
         zlec_html.forEach(ukryjElement);
 
-        activateView("closedOrders");
+        activateTimer("closedOrders");
         ukryjDialog();
     }, 1);
 }
@@ -54,7 +60,7 @@ function showRoute() {
     clearBigPic();
 
     wiad_html.forEach(pokazElement);
-    activateView("route");
+    activateTimer("route");
 }
 
 //------------------------------------------------------------------------------
@@ -68,13 +74,14 @@ function showOrders() {
         zlec_html.forEach(pokazElement);
         pokazElement("samoch_mapa");
 
-        activateView("unassignedOrders");
+        activateTimer("unassignedOrders");
         ukryjDialog();
     }, 1);
 }
 
 //==============================================================================
 function pokazOknoZlecZamkn() {
+    stopTimer();
     frozenView = activeView;
     ukryjMenuZlecZamkn();
     pokazProgres();
@@ -86,14 +93,15 @@ function pokazOknoZlecZamkn() {
     }, 1);
 }
 //------------------------------------------------------------------------------
-function ukryjOknoZlecZamkn(unfreezeView) {
-    if (unfreezeView === true)
-        activateView(frozenView);
+function ukryjOknoZlecZamkn(cancel) {
+    if (cancel === true)
+        activateTimer(frozenView);
     ukryjElement("szyba,okno_zlec_zamkn");
 }
 
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
+    stopTimer();
     wiadZrodlowa = powiazanaWiadomosc;
     zdj = routeData['dane_wiad'][powiazanaWiadomosc.wiersz_routeData['dane_wiad']]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
@@ -106,7 +114,6 @@ function pokazZdjecie(powiazanaWiadomosc) {
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
 
-    activateView("picture");
 }
 
 //------------------------------------------------------------------------------
@@ -116,7 +123,7 @@ function ukryjZdjecie() {
     wyslij_wiad.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 
-    activateView("route");
+    activateTimer("route");
 }
 
 //==============================================================================
@@ -199,18 +206,18 @@ function ukryjKolory() {
 
 //==============================================================================
 function pokazWiadomosc() {
+    stopTimer();
     ustawAdresyWiadomosc()
     wyslij_wiad.forEach(pokazElement);
     zdjecie_html.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
     ukryjElement("trasa_mapa");
-    activateView("newMessage");
 }
 //------------------------------------------------------------------------------
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     wyslij_wiad.forEach(ukryjElement);
-    activateView("currentOrders");
+    activateTimer("currentOrders");
 }
 
 //==============================================================================
@@ -229,8 +236,8 @@ function pokazWiadAdresyN() {
 
 //==============================================================================
 function pokazDodajUzytkownika() {
+    stopTimer();
     frozenView = activeView;
-    activateView('dialogWindow');
     ukryjMenu();
     pokazProgres();
     setTimeout(function () {
@@ -243,7 +250,7 @@ function pokazDodajUzytkownika() {
 
 //------------------------------------------------------------------------------
 function ukryjDodajUzytkownika() {
-    activateView(frozenView);
+    activateTimer(frozenView);
     ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();

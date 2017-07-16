@@ -677,3 +677,63 @@ LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
             EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
 17-07-16 12:44:44 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
             EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 17:01:51 Postgres:<br>BŁĄD:  błąd składni w lub blisko "<="
+LINE 28: ...al_data >= '2017-05-12'::dateprzewoznik_rozl_data <= '2017-0...
+                                                              ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE   NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) AND przewoznik_zal_data >= '2017-05-12'::dateprzewoznik_rozl_data <= '2017-07-31'::date   ;<br><br> - 0
+17-07-16 17:05:47 Postgres:<br>BŁĄD:  kolumna "przewoznik_zal_data" nie istnieje
+LINE 28: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
+                                                              ^<br><br>Zapytanie SQL:<br>SELECT 
+                klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE   NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) AND przewoznik_zal_data >= '2017-05-12'::date AND przewoznik_rozl_data <= '2017-07-31'::date   ;<br><br> - 0

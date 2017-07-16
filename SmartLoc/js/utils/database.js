@@ -137,9 +137,7 @@ function ustawSlownik(json) {
 // TABLICE ODŚWIEŻANE CYKLICZNIE
 //==============================================================================
 function dajSamochody() {
-//function dajSamochody(refresh) {
     ajaxGetNewOnly(ustawSamochody, '/php/get_data/daj_samoch_zlec.php', false);
-//    ajaxGetFlex(refresh, ustawSamochody, '/php/get_data/daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
@@ -148,10 +146,8 @@ function ustawSamochody(json) {
 }
 
 //------------------------------------------------------------------------------
-//function getOrders(refresh) {
 function getOrders() {
     ajaxGetNewOnly(readOrders, '/php/get_data/daj_zlecenia.php', false);
-//    ajaxGetFlex(refresh, readOrders, '/php/get_data/daj_zlecenia.php', false);
 }
 function readOrders(json) {
     json = sprawdzBlad(json);
@@ -160,10 +156,8 @@ function readOrders(json) {
 }
 
 //------------------------------------------------------------------------------
-//function dajWiadomosci(nrZlecenia, refresh) {
 function dajWiadomosci() {
     ajaxGetNewOnly(ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + currentOrderId);
-//    ajaxGetFlex(refresh, ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
@@ -172,10 +166,8 @@ function ustawWiadomosci(json) {
 }
 
 //------------------------------------------------------------------------------
-//function dajPozycjeAll(nrZlecenia, refresh) {
 function dajPozycjeAll() {
     ajaxGetNewOnly(ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + currentOrderId);
-//    ajaxGetFlex(refresh, ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawPozycjeAll(json) {
     json = sprawdzBlad(json);
@@ -184,10 +176,8 @@ function ustawPozycjeAll(json) {
 }
 
 //------------------------------------------------------------------------------
-//function dajAdresy(nrZlecenia, refresh) {
 function dajAdresy() {
     ajaxGetNewOnly(ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + currentOrderId);
-//    ajaxGetFlex(refresh, ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {
     json = sprawdzBlad(json);

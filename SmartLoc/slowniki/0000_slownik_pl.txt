@@ -43,12 +43,13 @@ sprawdz_pozycje::pozycja
 wyslij_wiadom::wiadomość
 zlecenia::zlecenia
 odswiez_dane::odśwież
-zlec_otwarte::zlecenia bez samochodów
-zlec_zamkniete::zlecenia zamknięte
 przydziel_zlecenie_do_samochodu::przydziel zlecenie do samochodu
 wyslij_zlecenie::wyślij zlecenie
 mozliwe_samochody::możliwe samochody
 wroc_do_mapy::wróć do mapy
+zlec_w_toku::zlecenia bieżące
+zlec_zamkniete::zlecenia zamknięte
+zlec_otwarte::zlecenia bez samochodów
 podaj_kryt_filtra::Podaj kryteria filtrowania.
 zaznaczone::zaznaczone
 nie_zaznaczone::nie zaznaczone

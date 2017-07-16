@@ -26,12 +26,6 @@ function mergeArrays(left, right,
 
     var dataChanged = false;
 
-//    var deltaSummary = {
-//        created: [],
-//        deleted: [],
-//        modified: []
-//    };
-
     // a row may be identified by more than one field
     var idFields = rowIdFieldNames.split(",");
     var rowFound;
@@ -66,12 +60,13 @@ function mergeArrays(left, right,
             }
         }
 
+
+        // update of data row
         if (rowFound) {
 
             oldData = left[j];
-//            modifiedFields = [];
 
-            // Przeniesienie pól wiersz, wybierz, znacznik itp
+            // transfer of fields: wiersz, wybierz, znacznik, etc.
             for (var key in oldData) {
                 if (!(key in newData) && fillLackingFields)
                     right[i][key] = oldData[key];
@@ -80,52 +75,23 @@ function mergeArrays(left, right,
                     dataChanged = true;
                     if (onModifyElement != null)
                         onModifyElement(oldData, j, newData, i);
-//                    modifiedFields[modifiedFields.length] = key;
                 }
             }
-
-//            if (modifiedFields.length > 0) {
-//            if (dataChanged) {
-//                if (onModifyElement != null)
-//                    onModifyElement(oldData, j, newData, i);
-////                    onModifyElement(oldData, j, newData, i, modifiedFields, additionalEventArgs);
-//
-////                deltaSummary.modified[deltaSummary.modified.length] = {
-////                    oldData: oldData,
-////                    oldIndex: j,
-////                    newData: newData,
-////                    newIndex: i,
-////                    modifiedFields: modifiedFields,
-////                };
-//            }
-
             left.splice(j, 1);
         }
 
+
+        // creating new row
         else if (onNewElement != null)
             onNewElement(newData, i);
-//                onNewElement(newData, i, additionalEventArgs);
-
-//            deltaSummary.created[deltaSummary.created.length] = {
-//                data: newData,
-//                index: i
-//            };
-
     }
 
-    // Usuwanie
+
+    // deleting of the remaining rows
     if (onDeleteElement !== null)
         for (var i in left)
             onDeleteElement(oldData, i);
-//            onDeleteElement(oldData, i, additionalEventArgs);
 
-//        deltaSummary.deleted[deltaSummary.deleted.length] = {
-//            data: oldData,
-//            index: i
-//        };
-
-
-//    return deltaSummary;
     return dataChanged;
 }
 
@@ -137,31 +103,3 @@ function compareFields(a, b) {
         return false;
     return a == b
 }
-
-
-////------------------------------------------------------------------------------
-//function isDeltaEmpty(delta) {
-//
-//    if (delta === undefined)
-//        return true;
-//
-//    if (delta.created.length > 0) {
-//        return false;
-//    }
-//    if (delta.deleted.length > 0) {
-//        return false;
-//    }
-//    if (delta.modified.length > 0) {
-//        return false;
-//    }
-//    return true;
-//}
-//
-//
-////------------------------------------------------------------------------------
-//function copyArray(source){
-//    var copy = [];
-//    for(var i in source)
-//        copy[i] = source[i];
-//    return copy;
-//}

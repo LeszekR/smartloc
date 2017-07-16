@@ -20,24 +20,30 @@ function wczytaj(funkcja) {
 }
 
 //------------------------------------------------------------------------------
-function activateView(viewName) {
+function stopTimer() {
     if (timer !== null)
         clearInterval(timer);
+    timer = null;
+}
 
+//------------------------------------------------------------------------------
+function activateTimer(viewName) {
+    
+    stopTimer();
+    
     activeView = viewName;
 
     switch (viewName) {
         case "currentOrders":
+            switchOrdersView();
             refreshMap(truckMap);
             timer = setInterval(makeTruckList, refreshInterval);
             break;
 
         case "closedOrders":
+            switchOrdersView();
             makeTruckList();
             refreshMap(truckMap);
-            break;
-
-        case "unassignedOrders":
             break;
 
         case "route":
@@ -48,18 +54,5 @@ function activateView(viewName) {
             refreshMap(routeMap);
             timer = setInterval(refreshRouteView, refreshInterval * 4);
             break;
-
-        case "picture":
-            break;
-
-        case "newMessage":
-            break;
-
-        case "dialogWindow":
-            break;
-
-        default:
-            debugLog("Invalid view name: " + viewName);
-            return;
     }
 }

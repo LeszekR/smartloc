@@ -16,11 +16,16 @@ function initTruckList() {
     lista.appendChild(listaBody);
 
     makeTruckList();
-    activateView("currentOrders");
+    activateTimer("currentOrders");
 }
 
 //------------------------------------------------------------------------------
-function makeTruckList() {
+function switchOrdersView() {
+
+    // przestawienie zmiennych na aktualny widok
+    sortFunc = sortFunctions[activeView];
+    filtryAktualne = filters[activeView];
+    kolumna = filtColumn[activeView];
 
     // wymiana węzła DOM listy samochodów na wezeł z żądanym widokiem 
     // węzeł niewidoczny będzie tymczasem czekał w pamięci
@@ -28,17 +33,13 @@ function makeTruckList() {
     lista.removeChild(listaBody)
     listaBody = bodyOrders[activeView];
     lista.appendChild(listaBody);
+}
 
-
-    // przestawienie zmiennych na aktualny widok
-    sortFunc = sortFunctions[activeView];
-    filtryAktualne = filters[activeView];
-    kolumna = filtColumn[activeView];
-
+//------------------------------------------------------------------------------
+function makeTruckList() {
 
     // zapamiętanie starych danych dla porównania z nowymi po ich otrzymaniu
     var old_dane_sam = dane_zlecen[activeView];
-
 
     // pobranie danych
     switch (activeView) {

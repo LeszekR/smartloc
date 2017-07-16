@@ -6,7 +6,6 @@ var routeViewPolyline = null;
 var remainingRouteViewPolyline = null;
 
 //------------------------------------------------------------------------------
-//function showRouteMap(order) {
 function showRouteMap() {
     if (routeMap == undefined) {
         routeMap = createMap($("#trasa_mapa"));
@@ -28,21 +27,9 @@ function showRouteMap() {
         directionsService = new google.maps.DirectionsService();
     }
     drawRoute();
-//    drawRoute(order);
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
-//    dodajAkcjeMapyTrasy();
 }
-
-////------------------------------------------------------------------------------
-//function refreshRouteMap(locationsDataDelta) {
-//    if (!isDeltaEmpty(locationsDataDelta))
-//        drawRoute();
-////        if (routeData['dane_adr'] !== "") {
-////            routeData['dane_adr'].sort(sortById);
-////            drawRoutePolyline();
-////        }
-//}
 
 //------------------------------------------------------------------------------
 function centerRouteMap() {
@@ -86,7 +73,6 @@ function centerRouteMap() {
 }
 
 //------------------------------------------------------------------------------
-//function drawRoute(order) {
 function drawRoute() {
     routeMapMarkerManager.deleteAll();
 
@@ -95,18 +81,9 @@ function drawRoute() {
         drawRoutePolyline();
         showRouteMarkers();
     }
-
-//    if (addressesList !== "") {
-//        addressesList.sort(sortById);
-//        drawRoutePolyline(addressesList);
-//        showRouteMarkers(addressesList);
-////        drawRoutePolyline(addressesList, order);
-////        showRouteMarkers(addressesList, order);
-//    }
 }
 
 //------------------------------------------------------------------------------
-//function showRouteMarkers(addressesList, order) {
 function showRouteMarkers() {
     if (routeData['dane_adr'] !== "") {
         for (var a in routeData['dane_adr'])
@@ -115,16 +92,6 @@ function showRouteMarkers() {
         routeMapMarkerManager.centerAllMarkers();
     }
 }
-////function showRouteMarkers(addressesList, order) {
-//function showRouteMarkers(addressesList) {
-//    if (addressesList !== "") {
-//        for (var a in addressesList) {
-//            var address = addressesList[a];
-//            newRouteAddress(address, a);
-//        }
-//        routeMapMarkerManager.centerAllMarkers();
-//    }
-//}
 
 //------------------------------------------------------------------------------
 function messageSender(message) {
@@ -153,19 +120,16 @@ function getAddressStatus(address) {
 }
 
 //------------------------------------------------------------------------------
-//function drawRoutePolyline(routeData['dane_adr'], order) {
 function drawRoutePolyline() {
 
     if (routeData['dane_poz'].length === 0 && routeData['dane_adr'].length === 0)
         return;
 
-
     // truck route covered up till now
     if (routeViewPolyline !== null) {
         routeViewPolyline.setMap(null);
-        if (remainingRouteViewPolyline !== null) {
+        if (remainingRouteViewPolyline !== null) 
             remainingRouteViewPolyline.setMap(null);
-        }
     }
 
     var correctPositions = [];
@@ -380,7 +344,6 @@ function messageMapUpdate(message, index) {
 }
 
 //------------------------------------------------------------------------------
-//function newRouteAddress(address, index){
 function newRouteAddress(address) {
     var location = getLatLngObject(address);
 
@@ -408,7 +371,7 @@ function newRouteAddress(address) {
 }
 
 //------------------------------------------------------------------------------
-function routeAddressUpdate(oldAddress, oldIndex, address, index, modifiedFields) {
+function routeAddressUpdate(address, index) {
     routeMapMarkerManager.deleteMarker("A" + address.id);
     newRouteAddress(address, index);
 }

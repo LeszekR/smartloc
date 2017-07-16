@@ -53,7 +53,7 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
 
     // gdy nie ma dodatkowych warunków - pobierane są zlecenia aktualnie otwarte
     if ($warunki === '') {
-        $warunki = "(status IS NULL OR NOT status = 'r') AND NOT zrealizowane = true";
+        $warunki = '(status IS NULL OR NOT status = \'r\') AND NOT zrealizowane = true';
     }
 
 
@@ -74,8 +74,8 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
             $kli_przew = 'klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom';
     }
 
-    $sql = "SELECT 
-                $kli_przew,
+    $sql = 'SELECT ' .
+                $kli_przew . ',
                 nr_zlec_naszego, 
                 ost_odpyt,
                 kierowca,
@@ -101,7 +101,7 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
             
             FROM public.sl_samochod_zlecenie 
             
-            WHERE  $warunki  $gosc ;";
+            WHERE ' . $warunki . ' ' . $gosc . ';';
 
     return BazaPg::sqlZapytanie(null, $sql, null, false);
 }
@@ -150,7 +150,8 @@ function kryteriaZlecZamkn($grupa_id) {
             }
 
             $kryteria = ' AND ' .
-                    $czyjTermin . "_zal_data >= '" . sanitizeText($_GET['od']) . "'::date" .
+                    $czyjTermin . "_zal_data >= '" . sanitizeText($_GET['od']) . "'::date"
+                    . " AND " .
                     $czyjTermin . "_rozl_data <= '" . sanitizeText($_GET['do']) . "'::date";
         }
 

@@ -70,6 +70,7 @@ function addButtonActionsCommon() {
         ["prz_sam_odswiez", makeTruckList],
 
         // menu closed orders
+        ["prz_zlec_w_toku", showTrucks],
         ["prz_zlec_zamkniete", pokazOknoZlecZamkn],
 
         // okno zlecenia zamknięte
@@ -154,12 +155,6 @@ function jezykFr() {
 }
 
 //==============================================================================
-//function setCurrentOrder(ordNo) {
-//    oldOrderId = currentOrderId;
-//    currentOrderId = ordNo;
-//}
-//
-////------------------------------------------------------------------------------
 function dajElemPoId(id) {
     return document.getElementById(id);
 }
@@ -218,15 +213,11 @@ function pokazElement(nazwa) {
     var elementy = nazwa.split(",");
     for (var i = 0; i < elementy.length; i++)
         document.getElementById(elementy[i]).classList.remove("ukryj");
-//    var elem = document.getElementById(nazwa);
-//    elem.classList.remove("ukryj");
 }
 function ukryjElement(nazwa) {
     var elementy = nazwa.split(",");
     for (var i = 0; i < elementy.length; i++)
         document.getElementById(elementy[i]).classList.add("ukryj");
-//    var elem = document.getElementById(nazwa);
-//    elem.classList.add("ukryj");
 }
 function pokazElementy(elementy) {
     for (var i = 0; i < elementy.length; i++)
@@ -241,7 +232,8 @@ function ukryjElementy(elementy) {
 function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
-function wstawOpisyElementu(element) {
+function wstawOpisyElementu(nazwa) {
+    var element = dajElementById(nazwa);
     Array.from(element.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
 function wstawOpis(element) {
@@ -251,7 +243,7 @@ function wstawOpis(element) {
 
     var tekst = slownik[indexTekstu].replace("~", "<br>");
 
-    if (element.tagName == "INPUT")
+    if (element.tagName === "INPUT")
         element.setAttribute("value", tekst);
     else
         element.innerHTML = tekst;

@@ -43,12 +43,13 @@ sprawdz_pozycje::locate
 wyslij_wiadom::message
 zlecenia::orders
 odswiez_dane::refresh
-zlec_otwarte::customer orders unassigned to trucks
-zlec_zamkniete::closed orders
 przydziel_zlecenie_do_samochodu::assign order to truck
 wyslij_zlecenie::send order to truck
 mozliwe_samochody::possible trucks
 wroc_do_mapy::back to map
+zlec_w_toku::current orders
+zlec_zamkniete::closed orders
+zlec_otwarte::customer orders unassigned to trucks
 podaj_kryt_filtra::Enter filtering criteria.
 zaznaczone::ticked
 nie_zaznaczone::not ticked

@@ -95,9 +95,9 @@ function selSpedytorzy() {
 function selOrdClosedCombo($combo, $selectByGuestId = '', $guestCompanyId = []) {
     $sql = 'SELECT DISTINCT ' . $combo
             . ' FROM public.sl_samochod_zlecenie'
-            . " WHERE "
-            . "     NOT nr_zlec_naszego IS NULL "
-            . "     AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true)"
+            . ' WHERE '
+            . '     NOT nr_zlec_naszego IS NULL '
+            . '     AND ((NOT status IS NULL AND status = \'r\') OR zrealizowane = true)'
             .       $selectByGuestId
             . '     AND NOT ' . $combo . ' IS NULL'
             . ' ORDER BY ' . $combo;
@@ -111,10 +111,10 @@ function selOrderSent($wiadomosc_id) {
 function selOrderDeadlines($ordNr) {
     // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
     // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
-    return sqlSelect('selOrderDeadlines',"public.sl_samochod_zlecenie", 
-            "EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
-            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec",
-            "nr_zlec_naszego=$1", 
+    return sqlSelect('selOrderDeadlines','public.sl_samochod_zlecenie', 
+            'EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,\'00:00\'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,\'00:00\'))) AS koniec',
+            'nr_zlec_naszego=$1', 
             array($ordNr));
 }
 //------------------------------------------------------------------------------
@@ -172,7 +172,7 @@ function selTrpFerryData($ord) {
 }
 //------------------------------------------------------------------------------
 function selOrdersAll() {
-    $sql = "SELECT 
+    $sql = 'SELECT 
                 klient, 
                 kli_zlec_nr,
                 
@@ -198,7 +198,7 @@ function selOrdersAll() {
                 sped_kli,
                 sped_auto
                 
-            FROM public.sl_zlecenie;";
+            FROM public.sl_zlecenie;';
 
     return BazaPg::sqlZapytanie(null, $sql);
 }
@@ -269,14 +269,14 @@ function selMsgRecivTime($msgId, $samochod_id) {
 //------------------------------------------------------------------------------
 function selMsgData($id) {
 
-    $sql = "SELECT c AS czas_nad, nadawca, tresc, zdjecie 
+    $sql = 'SELECT c AS czas_nad, nadawca, tresc, zdjecie 
             FROM 
                 (SELECT nadawca, n_poz, tresc, zdjecie
                 FROM smartloc.wiadomosc
                 WHERE id = $1) w
 
             LEFT JOIN smartloc.pozycja
-            ON pozycja.id = w.n_poz";
+            ON pozycja.id = w.n_poz';
 
     return BazaPg::sqlZapytanie('selMsgData', $sql, array($id));
 }
@@ -325,7 +325,7 @@ function selLastMsgId($phone) {
 }
 //------------------------------------------------------------------------------
 function selMessages($samochod_id, $start, $koniec){
-    $sql = "SELECT 
+    $sql = 'SELECT 
                 wiadomosc.id AS id_wiad, 
                 nadawca AS nadaw, 
                 od_kierowcy AS od_kier, 
@@ -355,7 +355,7 @@ function selMessages($samochod_id, $start, $koniec){
                 (SELECT * FROM smartloc.zdjecie) zdj 
                 ON wiadomosc.zdjecie = zdj.id 
                 
-            ORDER BY c";
+            ORDER BY c';
 
     return BazaPg::sqlZapytanie('selMessages', $sql, array($samochod_id, $start, $koniec));
 }
