@@ -15,23 +15,32 @@ function initTruckList() {
     lista.innerHTML = "";
     lista.appendChild(listaBody);
 
+    makeTruckList();
     activateView("currentOrders");
 }
 
 //------------------------------------------------------------------------------
 function makeTruckList() {
 
+    // wymiana węzła DOM listy samochodów na wezeł z żądanym widokiem 
+    // węzeł niewidoczny będzie tymczasem czekał w pamięci
     var lista = document.getElementById("samoch_lista");
     lista.removeChild(listaBody)
     listaBody = bodyOrders[activeView];
     lista.appendChild(listaBody);
 
+
+    // przestawienie zmiennych na aktualny widok
     sortFunc = sortFunctions[activeView];
     filtryAktualne = filters[activeView];
     kolumna = filtColumn[activeView];
 
+
+    // zapamiętanie starych danych dla porównania z nowymi po ich otrzymaniu
     var old_dane_sam = dane_zlecen[activeView];
 
+
+    // pobranie danych
     switch (activeView) {
         case "currentOrders":
             dajSamochody();
@@ -41,6 +50,7 @@ function makeTruckList() {
             break;
     }
 
+    // odświeżenie oraz / lub odbudowanie listy zleceń i samochodów
     if (old_dane_sam === dane_zlecen[activeView])
         refreshTrucksList(false);
 

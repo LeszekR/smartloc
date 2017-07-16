@@ -6,7 +6,8 @@ var routeViewPolyline = null;
 var remainingRouteViewPolyline = null;
 
 //------------------------------------------------------------------------------
-function showRouteMap(order) {
+//function showRouteMap(order) {
+function showRouteMap() {
     if (routeMap == undefined) {
         routeMap = createMap($("#trasa_mapa"));
         routeMapMarkerManager = new MarkerManager(routeMap);
@@ -26,31 +27,29 @@ function showRouteMap(order) {
 
         directionsService = new google.maps.DirectionsService();
     }
-    drawRoute(order);
+    drawRoute();
+//    drawRoute(order);
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
-    dodajAkcjeMapyTrasy();
+//    dodajAkcjeMapyTrasy();
 }
 
-//------------------------------------------------------------------------------
-function refreshRouteMap(order, locationsDataDelta) {
-    if (!isDeltaEmpty(locationsDataDelta)) {
-
-        if (dane_adr !== "") {
-            var addressesList = dane_adr;
-            addressesList.sort(addressesDateIdSortFunction);
-
-            drawRoutePolyline(addressesList, order);
-        }
-    }
-}
+////------------------------------------------------------------------------------
+//function refreshRouteMap(locationsDataDelta) {
+//    if (!isDeltaEmpty(locationsDataDelta))
+//        drawRoute();
+////        if (routeData['dane_adr'] !== "") {
+////            routeData['dane_adr'].sort(sortById);
+////            drawRoutePolyline();
+////        }
+//}
 
 //------------------------------------------------------------------------------
 function centerRouteMap() {
     var bounds = new google.maps.LatLngBounds();
 
-    for (var w in dane_wiad) {
-        var message = dane_wiad[w];
+    for (var w in routeData['dane_wiad']) {
+        var message = routeData['dane_wiad'][w];
 
         var locationId = getMessageLocationId(message);
         if (locationId == null) {
@@ -65,8 +64,8 @@ function centerRouteMap() {
         bounds.extend(location);
     }
 
-    for (var a in dane_adr) {
-        var address = dane_adr[a];
+    for (var a in routeData['dane_adr']) {
+        var address = routeData['dane_adr'][a];
 
         var location = getLatLngObject(address);
         if (location == null) {
@@ -75,9 +74,9 @@ function centerRouteMap() {
         bounds.extend(location);
     }
 
-    for (var i in dane_poz) {
-        var location = getLatLngObject(dane_poz[i]);
-        if (location == null) {
+    for (var i in routeData['dane_poz']) {
+        var location = getLatLngObject(routeData['dane_poz'][i]);
+        if (location === null) {
             continue;
         }
         bounds.extend(location);
@@ -87,28 +86,45 @@ function centerRouteMap() {
 }
 
 //------------------------------------------------------------------------------
-function drawRoute(order) {
-    var addressesList = dane_adr;
-
+//function drawRoute(order) {
+function drawRoute() {
     routeMapMarkerManager.deleteAll();
 
-    if (addressesList !== "") {
-        addressesList.sort(addressesDateIdSortFunction);
-        drawRoutePolyline(addressesList, order);
-        showRouteMarkers(addressesList, order);
+    if (routeData['dane_adr'] !== "") {
+        routeData['dane_adr'].sort(sortById);
+        drawRoutePolyline();
+        showRouteMarkers();
     }
+
+//    if (addressesList !== "") {
+//        addressesList.sort(sortById);
+//        drawRoutePolyline(addressesList);
+//        showRouteMarkers(addressesList);
+////        drawRoutePolyline(addressesList, order);
+////        showRouteMarkers(addressesList, order);
+//    }
 }
 
 //------------------------------------------------------------------------------
-function showRouteMarkers(addressesList, order) {
-    if (addressesList !== "") {
-        for (var a in addressesList) {
-            var address = addressesList[a];
-            newRouteAddress(address, a);
-        }
+//function showRouteMarkers(addressesList, order) {
+function showRouteMarkers() {
+    if (routeData['dane_adr'] !== "") {
+        for (var a in routeData['dane_adr'])
+            newRouteAddress(routeData['dane_adr'][a], a);
+
         routeMapMarkerManager.centerAllMarkers();
     }
 }
+////function showRouteMarkers(addressesList, order) {
+//function showRouteMarkers(addressesList) {
+//    if (addressesList !== "") {
+//        for (var a in addressesList) {
+//            var address = addressesList[a];
+//            newRouteAddress(address, a);
+//        }
+//        routeMapMarkerManager.centerAllMarkers();
+//    }
+//}
 
 //------------------------------------------------------------------------------
 function messageSender(message) {
@@ -137,26 +153,25 @@ function getAddressStatus(address) {
 }
 
 //------------------------------------------------------------------------------
-function drawRoutePolyline(addressesList, order) {
+//function drawRoutePolyline(routeData['dane_adr'], order) {
+function drawRoutePolyline() {
 
-    if (dane_poz.length === 0 && addressesList.length === 0)
+    if (routeData['dane_poz'].length === 0 && routeData['dane_adr'].length === 0)
         return;
 
 
     // truck route covered up till now
-    if (routeViewPolyline != null) {
+    if (routeViewPolyline !== null) {
         routeViewPolyline.setMap(null);
-        if (remainingRouteViewPolyline != null) {
+        if (remainingRouteViewPolyline !== null) {
             remainingRouteViewPolyline.setMap(null);
         }
     }
 
     var correctPositions = [];
-    for (i in dane_poz) {
-        if (getLatLngObject(dane_poz[i]) != null) {
-            correctPositions[correctPositions.length] = dane_poz[i];
-        }
-    }
+    for (i in routeData['dane_poz'])
+        if (getLatLngObject(routeData['dane_poz'][i]) !== null)
+            correctPositions[correctPositions.length] = routeData['dane_poz'][i];
 
     var route = [];
 
@@ -178,11 +193,10 @@ function drawRoutePolyline(addressesList, order) {
 
     // route to order addresses still unvisited by the truck
     var remainingAddresses = [];
-    for (i in addressesList) {
-        if (getAddressStatus(addressesList[i]) != "visited") {
-            remainingAddresses[remainingAddresses.length] = addressesList[i];
-        }
-    }
+    for (i in routeData['dane_adr'])
+        if (getAddressStatus(routeData['dane_adr'][i]) != "visited")
+            remainingAddresses[remainingAddresses.length] = routeData['dane_adr'][i];
+
     remainingAddresses.sort(addressesSortFunction);
 
 
@@ -191,7 +205,7 @@ function drawRoutePolyline(addressesList, order) {
     if (correctPositions.length > 0)
         lastKnownPosition = getLatLngObject(correctPositions[correctPositions.length - 1]);
     else
-        lastKnownPosition = getLatLngObject(dane_adr[0]);
+        lastKnownPosition = getLatLngObject(routeData['dane_adr'][0]);
     //----------------------------------------------------
 
 
@@ -211,7 +225,8 @@ function drawRoutePolyline(addressesList, order) {
     };
 
 
-    directionsService.route(data, function (result, status) {
+//    directionsService.route(data, function (result, status) {
+    directionsService.route(data, function (result) {
         if (result.routes[0] !== undefined) {
             remainingRouteViewPolyline = new google.maps.Polyline({
                 path: result.routes[0].overview_path,
@@ -315,10 +330,10 @@ function prepareRouteData(markers) {
 }
 
 //------------------------------------------------------------------------------
-function addressesDateIdSortFunction(a, b) {
-    if (a.t != b.t) {
+function sortById(a, b) {
+    if (a.t != b.t) 
         return parseInt(a.t) - parseInt(b.t);
-    }
+
     return parseInt(a.id) - parseInt(b.id);
 }
 
@@ -359,8 +374,8 @@ function newMapMessage(message, index) {
 }
 
 //------------------------------------------------------------------------------
-function messageMapUpdate(oldMessage, oldIndex, message, index, modifiedFields) {
-    routeMapMarkerManager.deleteMarker("W" + message.id_wiad);
+function messageMapUpdate(message, index) {
+    routeMapMarkerManager.deleteMarker("W" + message.id);
     newMapMessage(message, index);
 }
 

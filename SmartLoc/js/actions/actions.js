@@ -2,12 +2,14 @@ var kolorGUI = 0;
 var nowyKolorGUI;
 
 var currentOrderId;
+var oldOrderId = -1;
 var samochodWybrany;
 var wierszWybrany;
 
 var wlaczEventy = true;
 var zaznaczSamochody = true;
 var nZaznaczonychAut = 0;
+
 
 
 //==============================================================================
@@ -26,6 +28,8 @@ function smartloc_init() {
         addFormFieldActions();
 
         addEscapeAction();
+
+        dodajAkcjeMapyTrasy();
     });
 }
 
@@ -150,6 +154,12 @@ function jezykFr() {
 }
 
 //==============================================================================
+//function setCurrentOrder(ordNo) {
+//    oldOrderId = currentOrderId;
+//    currentOrderId = ordNo;
+//}
+//
+////------------------------------------------------------------------------------
 function dajElemPoId(id) {
     return document.getElementById(id);
 }
@@ -161,9 +171,8 @@ function dajElemPoId(id) {
 // które są podawane na końcu.
 //
 function dajDzieckoPoId(parentElem, idLista) {
-    if (!Array.isArray(idLista)) {
+    if (!Array.isArray(idLista))
         idLista = [idLista];
-    }
 
     var chldr = parentElem.children;
 

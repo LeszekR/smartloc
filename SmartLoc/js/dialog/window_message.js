@@ -7,7 +7,7 @@ function ustawAdresyWiadomosc() {
 
         dajAdresyPelne(currentOrderId);
 
-        dane_adr_pelne.forEach(function (miejsce) {
+        dan_adr_pelne.forEach(function (miejsce) {
             if (miejsce["zal_rozl"] == "zal")
                 zalad = zalad + pelnyAdres(miejsce) + "<br>";
             else
@@ -141,7 +141,7 @@ function wyslijWiadomoscBiura(txSkrot) {
 
 //------------------------------------------------------------------------------
 function showMessageText(e) {
-    var dane = dane_wiad[dajWrszDaneWiad(e)];
+    var dane = routeData['dane_wiad'][dajWrszDaneWiad(e)];
 
     var tx;
     if (dane['zlec'] === 'f')

@@ -1,5 +1,6 @@
 var timer = null;
 var activeView = "currentOrders";
+var frozenView;
 
 //==============================================================================
 function wczytaj(funkcja) {
@@ -20,14 +21,13 @@ function wczytaj(funkcja) {
 
 //------------------------------------------------------------------------------
 function activateView(viewName) {
-    if (timer != null)
+    if (timer !== null)
         clearInterval(timer);
 
     activeView = viewName;
 
     switch (viewName) {
         case "currentOrders":
-            makeTruckList();
             refreshMap(truckMap);
             timer = setInterval(makeTruckList, refreshInterval);
             break;
@@ -41,15 +41,21 @@ function activateView(viewName) {
             break;
 
         case "route":
-            refreshRouteView();
+            if (currentOrderId !== oldOrderId) {
+                oldOrderId = currentOrderId;
+                refreshRouteView();
+            }
             refreshMap(routeMap);
-            timer = setInterval(refreshRouteView, refreshInterval, currentOrderId, true);
+            timer = setInterval(refreshRouteView, refreshInterval * 4);
             break;
 
         case "picture":
             break;
 
         case "newMessage":
+            break;
+
+        case "dialogWindow":
             break;
 
         default:

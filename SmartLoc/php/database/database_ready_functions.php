@@ -95,9 +95,11 @@ function selSpedytorzy() {
 function selOrdClosedCombo($combo, $selectByGuestId = '', $guestCompanyId = []) {
     $sql = 'SELECT DISTINCT ' . $combo
             . ' FROM public.sl_samochod_zlecenie'
-            . " WHERE (NOT status IS NULL AND status = 'r') OR zrealizowane = true"
-            . $selectByGuestId
-            . ' AND ' . $combo . ' IS NOT NULL'
+            . " WHERE "
+            . "     NOT nr_zlec_naszego IS NULL "
+            . "     AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true)"
+            .       $selectByGuestId
+            . '     AND NOT ' . $combo . ' IS NULL'
             . ' ORDER BY ' . $combo;
     return BazaPg::sqlZapytanie('selOrdClosedCombo' . $combo, $sql, $guestCompanyId);
 }

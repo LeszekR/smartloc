@@ -4,58 +4,77 @@ function pokazPrzebiegZlecenia(e) {
         wierszWybrany = e.target.parentNode;
         currentOrderId = dajNrZlecenia(e);
         showRoute();
-        initRouteView(currentOrderId);
+//        initRouteView(currentOrderId);
     });
 }
 
+////------------------------------------------------------------------------------
+//function initRouteView(orderId) {
+//    dajPozycjeAll(orderId, false);
+//    dajAdresy(orderId, false);
+//    dajWiadomosci(orderId, false);
+//
+//    showRouteMap(orderId);
+//    tworzListeWiadomosci(orderId);
+//    pokazGeofencing(orderId, false);
+//}
+
 //------------------------------------------------------------------------------
-function initRouteView(orderId) {
-    dajPozycjeAll(orderId, false);
-    dajAdresy(orderId, false);
-    dajWiadomosci(orderId, false);
+//function refreshRouteView(orderId) {
+function refreshRouteView() {
 
-    showRouteMap(orderId);
-    tworzListeWiadomosci(orderId);
-    pokazGeofencing(orderId, false);
-}
+    var posChanged = refreshData(routeData, 'dane_poz', dajPozycjeAll, 'id', null, null, null, false)
+    var adrChanged = refreshData(routeData, 'dane_adr', dajWiadomosci, 'id', newRouteAddress, null, routeAddressUpdate, false);
+    var msgChanged = refreshData(routeData, 'dane_wiad', dajAdresy, 'id_wiad', newMessage, null, messageUpdated, true);
 
-//------------------------------------------------------------------------------
-function refreshRouteView(orderId) {
+    if (msgChanged)
+        tworzListeWiadomosci();
 
-    var old_dane_poz = dane_poz;
-    dajPozycjeAll(orderId, true);
-
-    if (old_dane_poz === dane_poz)
-        return;
-
-//    var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false, {});
-    var locationsDataDelta = mergeArrays(old_dane_poz, dane_poz, 'id', null, null, null, false);
-
-    // Były zmiany - trzeba wszystko odświeżyć
-    if (!isDeltaEmpty(locationsDataDelta)) {
-
-        var old_dane_adr = dane_adr;
-        dajAdresy(orderId, true);
-        if (old_dane_adr !== dane_adr)
-            mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true);
-//            mergeArrays(old_dane_wiad, dane_wiad, 'id_wiad', newMessage, null, messageUpdated, true, {});
-
-        var old_dane_wiad = dane_wiad;
-        dajWiadomosci(orderId, true);
-        if (old_dane_wiad !== dane_wiad)
-            mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false);
-//            mergeArrays(old_dane_adr, dane_adr, 'id', newRouteAddress, null, routeAddressUpdate, false, {});
-
-        refreshRouteMap(orderId, locationsDataDelta);
-        pokazGeofencing(orderId, true);
+    if (posChanged || adrChanged || msgChanged) {
+        showRouteMap();
+        pokazGeofencing(true);
     }
+
+
+
+//    var old_routeData['dane_poz'] = routeData['dane_poz'];
+//    dajPozycjeAll(currentOrderId);
+////    dajPozycjeAll(orderId, true);
+//
+//    if (old_routeData['dane_poz'] === routeData['dane_poz'])
+//        return;
+//
+////    var locationsDataDelta = mergeArrays(old_routeData['dane_poz'], routeData['dane_poz'], 'id', null, null, null, false, {});
+//    var locationsDataDelta = mergeArrays(old_routeData['dane_poz'], routeData['dane_poz'], 'id', null, null, null, false);
+//
+//    // Były zmiany - trzeba wszystko odświeżyć
+//    if (!isDeltaEmpty(locationsDataDelta)) {
+//
+//        var old_routeData['dane_adr'] = routeData['dane_adr'];
+//        dajAdresy(currentOrderId);
+//        if (old_routeData['dane_adr'] !== routeData['dane_adr'])
+//            mergeArrays(old_routeData['dane_wiad'], routeData['dane_wiad'], 'id_wiad', newMessage, null, messageUpdated, true);
+////            mergeArrays(old_routeData['dane_wiad'], routeData['dane_wiad'], 'id_wiad', newMessage, null, messageUpdated, true, {});
+//
+//        var old_routeData['dane_wiad'] = routeData['dane_wiad'];
+//        dajWiadomosci(currentOrderId);
+//        if (old_routeData['dane_wiad'] !== routeData['dane_wiad']) {
+//            mergeArrays(old_routeData['dane_adr'], routeData['dane_adr'], 'id', newRouteAddress, null, routeAddressUpdate, false);
+//            tworzListeWiadomosci();
+////            mergeArrays(old_routeData['dane_adr'], routeData['dane_adr'], 'id', newRouteAddress, null, routeAddressUpdate, false, {});
+//        }
+////        refreshRouteMap(currentOrderId, locationsDataDelta);
+////        drawRoute();
+//        showRouteMap();
+//        pokazGeofencing(true);
+//    }
 }
 
 //------------------------------------------------------------------------------
 function dajPozycje(nr_pozycji) {
     var pozycja;
-    for (var i in dane_poz) {
-        pozycja = dane_poz[i];
+    for (var i in routeData['dane_poz']) {
+        pozycja = routeData['dane_poz'][i];
         if (pozycja.id == nr_pozycji)
             return pozycja;
     }
@@ -63,9 +82,9 @@ function dajPozycje(nr_pozycji) {
 }
 
 //------------------------------------------------------------------------------
-function tworzListeWiadomosci(nr_zlecenia) {
-    // zapamiętanie nr zlecenia dla geofencingu
-    nrZlecTrasy = nr_zlecenia;
+function tworzListeWiadomosci() {
+    
+    var dane_wiad = routeData['dane_wiad'];
 
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
@@ -74,17 +93,15 @@ function tworzListeWiadomosci(nr_zlecenia) {
     var zlec;
     for (var i = 0; i < dane_sam.length; i++) {
         zlec = dane_sam[i];
-        if (zlec["nr_zlec_naszego"] == nr_zlecenia) {
+        if (zlec["nr_zlec_naszego"] == currentOrderId)
             break;
-        }
     }
 
     // pobranie miejsc i terminów załadunku i rozładunku
     var zalad = "";
     var rozlad = "";
-
-    if (dane_adr !== "") {
-        dane_adr.forEach(function (miejsce) {
+    if (routeData['dane_adr'] !== "") {
+        routeData['dane_adr'].forEach(function (miejsce) {
             if (miejsce["zal_rozl"] == "zal")
                 zalad = zalad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
             else
@@ -93,32 +110,22 @@ function tworzListeWiadomosci(nr_zlecenia) {
     }
     zalad.slice(1, zalad.length - 4);
     rozlad.slice(1, rozlad.length - 4);
-
-
     var zalad_termin = zlec["zalad_termin"];
     var rozlad_termin = zlec["rozlad_termin"];
 
-
     // wstawienie danych zlecenia do nagłówków wiadomości
-    htmlWiadomosci(zlec, nr_zlecenia, zalad_termin, rozlad_termin, zalad, rozlad);
-
+    htmlWiadomosci(zlec, currentOrderId, zalad_termin, rozlad_termin, zalad, rozlad);
 
     // utworzenie elementów DOM dla wszystkich wiadomości
-    var w;
-
-    for (var i = 0; i < dane_wiad.length; i++) {
-        w = dane_wiad[i];
-        newMessage(w, i);
-    }
+    for (var i = 0; i < dane_wiad.length; i++)
+        newMessage(dane_wiad[i], i);
 
     // wstawienie opisów
     wstawOpisyElementu(wiadom_lista);
 
     // actions
     addActions("listaWiadomosci");
-
     $("#wiadom_lista").on("scroll", onMessagesScroll);
-
     onMessagesScroll();
 }
 
@@ -140,9 +147,9 @@ function newMessage(w, i) {
     n_czas = dajTekstDatyPozycji(w.n_poz);
     o_czas = dajTekstDatyPozycji(w.o_poz);
     c_czas = dajTekstDatyPozycji(w.c_poz);
-
     o_tlo = (o_czas === "" ? czerwona : "");
     c_tlo = (c_czas === "" ? czerwona : "");
+
 
     // utworzenie pojedynczej wiadomości
 
@@ -177,10 +184,8 @@ function newMessage(w, i) {
             divNadana,
             divAutor);
 
-
     // tekst i zdjęcie wiadomości
     var divWiadomTrescZdjecie = newNode("div", ["class", "wiadom_tresc_zdjecie"]);
-
     if (zdjecie != "") {
         var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_waska"]);
         var canvZdjecieWiad = newNode("canvas", ["class", "wiadom_zdjecie"]);
@@ -193,61 +198,51 @@ function newMessage(w, i) {
     }
     divWiadomTresc.innerHTML = w.tresc;
 
-
     // wstawienie treści ze zdjęciem  +  czasów z autorem
     var wiad = newNode("div", ["id", "wiad_" + w.id_wiad], ["class", kierunek]);
     dodajWezly(wiad, divWiadomTrescZdjecie, divWiadomInfo);
 
-
     // wstawienie gotowej wiadomości do ramki elementu listy wiadomości
     var wiadomosc = newNode("div", ["class", "wiadomosc"]);
     wiadomosc.appendChild(wiad);
-
-    dane_wiad[i]["wiadomosc"] = wiad;
+    routeData['dane_wiad'][i]["wiadomosc"] = wiad;
     wiad["wiersz_dane_wiad"] = i;
     document.getElementById("wiadom_lista").appendChild(wiadomosc);
 
     // wstawienie opisów
     wstawOpisyElementu(wiad);
-
     onMessagesScroll();
     newMapMessage(w, i);
 }
 
 //------------------------------------------------------------------------------
-function messageUpdated(oldW, oldI, w, i, modifiedFields) {
+//function messageUpdated(oldW, oldI, w, i, modifiedFields) {
+function messageUpdated(oldW, oldI, w, i) {
     var wiad = $("#wiad_" + w.id_wiad);
-
-//    var n_poz, o_poz, c_poz;
     var n_czas, o_czas, c_czas;
-//    var o_tlo, c_tlo;
     var czerwona = " alarm";
 
     // pobranie czasów nadania, odbioru, przeczytania wiadomości
     n_czas = dajTekstDatyPozycji(w.n_poz);
     o_czas = dajTekstDatyPozycji(w.o_poz);
     c_czas = dajTekstDatyPozycji(w.c_poz);
-
-    if (c_czas === "") {
+    if (c_czas === "")
         $(".czas_c", wiad).addClass(czerwona);
-    }
-    else {
+    else
         $(".czas_c", wiad).removeClass(czerwona);
-    }
 
-    if (o_czas === "") {
+    if (o_czas === "")
         $(".czas_o", wiad).addClass(czerwona);
-    }
-    else {
+    else
         $(".czas_o", wiad).removeClass(czerwona);
-    }
 
     $(".czas_c h4", wiad).html(c_czas);
     $(".czas_o h4", wiad).html(o_czas);
     $(".czas_n h4", wiad).html(n_czas);
 
     // tekst, autor, zdjęcie wiadomości nie zmieniają się
-    messageMapUpdate(oldW, oldI, w, i, modifiedFields);
+    messageMapUpdate(oldW, oldI, w, i);
+//    messageMapUpdate(oldW, oldI, w, i, modifiedFields);
 }
 
 //------------------------------------------------------------------------------
@@ -265,26 +260,15 @@ function dajTekstDatyPozycji(locationId) {
 
 //------------------------------------------------------------------------------
 function onMessagesScroll() {
-    var list = $("#wiadom_lista");
-
-//    var refresh = false;
-
-    for (var i = 0; i < dane_wiad.length; i++) {
-        var message = dane_wiad[i];
-
-        if (message.od_kier == 0) {
+    for (var i = 0; i < routeData['dane_wiad'].length; i++) {
+        var message = routeData['dane_wiad'][i];
+        if (message.od_kier == 0)
             continue;
-        }
-
         var element = $("#wiad_" + message.id_wiad);
-
-        if (!$(".czas_c", element).hasClass("alarm")) {
+        if (!$(".czas_c", element).hasClass("alarm"))
             continue;
-        }
-
-        if (czyWidocznyNaEkranie(element, list)) {
+        if (czyWidocznyNaEkranie(element, $("#wiadom_lista"))) {
             markMessageAsRead(message);
-
             $(".czas_c", element).removeClass("alarm");
         }
     }

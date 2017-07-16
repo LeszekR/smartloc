@@ -1,5 +1,4 @@
 var pktGeof = {};
-var nrZlecTrasy;
 
 var mapa = dajElemPoId("trasa_mapa");
 var przycisk;
@@ -96,13 +95,13 @@ function zapiszGeofencing(e) {
 
         var i;
 
-        if (pktGeof[nrZlecTrasy] === undefined) {
-            pktGeof[nrZlecTrasy] = [];
+        if (pktGeof[currentOrderId] === undefined) {
+            pktGeof[currentOrderId] = [];
             i = 0;
         } else
-            i = pktGeof[nrZlecTrasy].length;
+            i = pktGeof[currentOrderId].length;
 
-        pktGeof[nrZlecTrasy][i] = geoFenc;
+        pktGeof[currentOrderId][i] = geoFenc;
     }
 
     geoFenc = null;
@@ -118,17 +117,12 @@ function anulujGeofencing() {
 }
 
 //------------------------------------------------------------------------------
-function pokazGeofencing(nrZlecenia, pokaz) {
-    if (pktGeof[nrZlecenia] != null) {
+function pokazGeofencing(pokaz) {
+    if (pktGeof[currentOrderId] != null) {
 
-        var mp;
-        if (pokaz) {
-            mp = routeMap;
-        } else {
-            mp = null;
-        }
-
-        var punkty = pktGeof[nrZlecenia];
+        var mp = pokaz ? routeMap : null;
+        var punkty = pktGeof[currentOrderId];
+        
         for (var i = 0; i < punkty.length; i++)
             punkty[i].setMap(mp);
     }

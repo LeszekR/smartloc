@@ -10,14 +10,6 @@
 var dataHashes = {};
 
 
-////------------------------------------------------------------------------------
-//function ajaxGetFlex(refresh, funkcja, url, asynch, argumenty) {
-//    var dataSource = ajaxGetNewOnly;
-////    if (!refresh)
-////        dataSource = ajaxGet;
-//    dataSource(funkcja, url, asynch, argumenty);
-//}
-
 //------------------------------------------------------------------------------
 function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
     if (typeof (argumenty) == 'undefined' || argumenty === null) {
@@ -156,7 +148,8 @@ function ustawSamochody(json) {
 }
 
 //------------------------------------------------------------------------------
-function getOrders(refresh) {
+//function getOrders(refresh) {
+function getOrders() {
     ajaxGetNewOnly(readOrders, '/php/get_data/daj_zlecenia.php', false);
 //    ajaxGetFlex(refresh, readOrders, '/php/get_data/daj_zlecenia.php', false);
 }
@@ -167,36 +160,39 @@ function readOrders(json) {
 }
 
 //------------------------------------------------------------------------------
-function dajWiadomosci(nrZlecenia, refresh) {
-    ajaxGetNewOnly(ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
+//function dajWiadomosci(nrZlecenia, refresh) {
+function dajWiadomosci() {
+    ajaxGetNewOnly(ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + currentOrderId);
 //    ajaxGetFlex(refresh, ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawWiadomosci(json) {
     json = sprawdzBlad(json);
-    dane_wiad = [];
-    dane_wiad = JSON.parse(json).wiadomosci;
+    routeData['dane_wiad'] = [];
+    routeData['dane_wiad'] = JSON.parse(json).wiadomosci;
 }
 
 //------------------------------------------------------------------------------
-function dajPozycjeAll(nrZlecenia, refresh) {
-    ajaxGetNewOnly(ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
+//function dajPozycjeAll(nrZlecenia, refresh) {
+function dajPozycjeAll() {
+    ajaxGetNewOnly(ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + currentOrderId);
 //    ajaxGetFlex(refresh, ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawPozycjeAll(json) {
     json = sprawdzBlad(json);
-    dane_poz = [];
-    dane_poz = JSON.parse(json).pozycje;
+    routeData['dane_poz'] = [];
+    routeData['dane_poz'] = JSON.parse(json).pozycje;
 }
 
 //------------------------------------------------------------------------------
-function dajAdresy(nrZlecenia, refresh) {
-    ajaxGetNewOnly(ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+//function dajAdresy(nrZlecenia, refresh) {
+function dajAdresy() {
+    ajaxGetNewOnly(ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + currentOrderId);
 //    ajaxGetFlex(refresh, ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
 }
 function ustawAdresy(json) {
     json = sprawdzBlad(json);
-    dane_adr = [];
-    dane_adr = JSON.parse(json).adresy;
+    routeData['dane_adr'] = [];
+    routeData['dane_adr'] = JSON.parse(json).adresy;
 }
 
 
@@ -256,7 +252,7 @@ function dajAdresyPelne(nrZlecenia) {
 }
 function ustawAdresyPelne(json) {
     json = sprawdzBlad(json);
-    dane_adr_pelne = JSON.parse(json).adresy;
+    dan_adr_pelne = JSON.parse(json).adresy;
 }
 
 //------------------------------------------------------------------------------

@@ -663,3 +663,17 @@ LINE 28:             WHERE   AND spedytorzy = '%MP%'   ;
             EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
 17-07-15 22:57:22 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
             EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 10:44:39 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 10:47:28 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 11:01:21 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 11:32:36 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 11:47:14 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 12:43:59 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-07-16 12:44:44 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00')))  AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0

@@ -22,15 +22,16 @@ else {
 }
 
 
+// połączenie dat i godzin w pojedyncze pola JSON
 if (!$data) {
     $data = '';
 }
-else if (array_key_exists("klient_zal_data", $data)) {
+else if (array_key_exists(0, $data)) {
     for ($i = 0; $i < count($data); $i++) {
-        zlaczDateGodz($data, $i, 'zalad_termin', 'klient_zal_data', 'klient_zal_godz');
-        zlaczDateGodz($data, $i, 'rozlad_termin', 'klient_rozl_data', 'klient_rozl_godz');
-        zlaczDateGodz($data, $i, 'prz_zalad_termin', 'przew_zal_data', 'przew_zal_godz');
-        zlaczDateGodz($data, $i, 'prz_rozlad_termin', 'przew_rozl_data', 'przew_rozl_godz');
+        zlaczDateGodz($data[$i], 'zalad_termin', 'klient_zal_data', 'klient_zal_godz');
+        zlaczDateGodz($data[$i], 'rozlad_termin', 'klient_rozl_data', 'klient_rozl_godz');
+        zlaczDateGodz($data[$i], 'prz_zalad_termin', 'przew_zal_data', 'przew_zal_godz');
+        zlaczDateGodz($data[$i], 'prz_rozlad_termin', 'przew_rozl_data', 'przew_rozl_godz');
     }
 }
 
@@ -38,6 +39,10 @@ sendHttp(makeJson($data, 'samochody'));
 
 
 //------------------------------------------------------------------------------
+// Pobiera z bazy danych zlecenia i samochody w różnych wersjach
+// - wszystkie aktualnie monitorowane samochody
+// - tylko monitorowane wcześniej zlecenia zamknięte
+// zależnie od warunków zapytania
 function dajZleceniaWybrane($grupa_id, $warunki = '') {
 
 
@@ -98,19 +103,19 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
             
             WHERE  $warunki  $gosc ;";
 
-    return BazaPg::sqlZapytanie(null, $sql);
+    return BazaPg::sqlZapytanie(null, $sql, null, false);
 }
 
 //------------------------------------------------------------------------------
-function zlaczDateGodz(&$data, $i, $poleWynik, $poleData, $poleGodz) {
+function zlaczDateGodz(&$dataRow, $poleWynik, $poleData, $poleGodz) {
 
-    $data[$i][$poleWynik] = $data[$i][$poleData];
+    $dataRow[$poleWynik] = $dataRow[$poleData];
 
-    if ($data[$i][$poleGodz] !== 'null')
-        $data[$i][$poleWynik] .= ' ' . substr($data[$i][$poleGodz], 0, 5);
+    if ($dataRow[$poleGodz] !== null)
+        $dataRow[$poleWynik] .= ' ' . substr($dataRow[$poleGodz], 0, 5);
 
-    unset($data[$i][$poleData]);
-    unset($data[$i][$poleGodz]);
+    unset($dataRow[$poleData]);
+    unset($dataRow[$poleGodz]);
 }
 
 //------------------------------------------------------------------------------
@@ -170,8 +175,10 @@ function kryteriaZlecZamkn($grupa_id) {
         }
     }
 
-    if (substr($kryteria, 1, 3) === 'AND') {
-        $kryteria = substr($kryteria, 5);
+    if ($kryteria !== '') {
+        $kryteria = ' NOT nr_zlec_naszego IS NULL '
+                . " AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true)"
+                . $kryteria;
     }
 
     return $kryteria;

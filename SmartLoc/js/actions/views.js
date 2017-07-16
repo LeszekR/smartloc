@@ -31,17 +31,19 @@ function pokazSamochody() {
 
 //------------------------------------------------------------------------------
 function showOrdClosed() {
-    clearCarsWithinRangeView();
+    ukryjOknoZlecZamkn(false);
+    pokazProgres();
 
-    ukryjOknoZlecZamkn();
-    
-    samoch_html.forEach(pokazElement);
-    pokazElement("samoch_mapa");
-    wiad_html.forEach(ukryjElement);
-    zdjecie_html.forEach(ukryjElement);
-    zlec_html.forEach(ukryjElement);
+    setTimeout(function () {
+        samoch_html.forEach(pokazElement);
+        ukryjElement("samoch_mapa");
+        wiad_html.forEach(ukryjElement);
+        zdjecie_html.forEach(ukryjElement);
+        zlec_html.forEach(ukryjElement);
 
-    activateView("closedOrders");
+        activateView("closedOrders");
+        ukryjDialog();
+    }, 1);
 }
 
 //------------------------------------------------------------------------------
@@ -49,10 +51,9 @@ function showRoute() {
     wyslij_wiad.forEach(ukryjElement);
     samoch_html.forEach(ukryjElement);
     ukryjElement("samoch_mapa");
-
     clearBigPic();
-    wiad_html.forEach(pokazElement);
 
+    wiad_html.forEach(pokazElement);
     activateView("route");
 }
 
@@ -62,7 +63,6 @@ function showOrders() {
     pokazProgres();
 
     setTimeout(function () {
-
         initOrderList();
         samoch_html.forEach(ukryjElement);
         zlec_html.forEach(pokazElement);
@@ -70,14 +70,32 @@ function showOrders() {
 
         activateView("unassignedOrders");
         ukryjDialog();
+    }, 1);
+}
 
-    }, 2);
+//==============================================================================
+function pokazOknoZlecZamkn() {
+    frozenView = activeView;
+    ukryjMenuZlecZamkn();
+    pokazProgres();
+    setTimeout(function () {
+        initOrdersClosed();
+        ukryjProgres();
+        pokazElement("szyba,okno_zlec_zamkn");
+        $('#okres_zlec_zamkn_od').focus();
+    }, 1);
+}
+//------------------------------------------------------------------------------
+function ukryjOknoZlecZamkn(unfreezeView) {
+    if (unfreezeView === true)
+        activateView(frozenView);
+    ukryjElement("szyba,okno_zlec_zamkn");
 }
 
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
     wiadZrodlowa = powiazanaWiadomosc;
-    zdj = dane_wiad[powiazanaWiadomosc.wiersz_dane_wiad]["plik"];
+    zdj = routeData['dane_wiad'][powiazanaWiadomosc.wiersz_routeData['dane_wiad']]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
     wstawZdjecie(canvasElem, zdj, true);
@@ -112,9 +130,8 @@ function pokazAkcjeSamochodu(e) {
 
 //------------------------------------------------------------------------------
 function showTruckActionsButton() {
-    if (nZaznaczonychAut !== 0) {
+    if (nZaznaczonychAut !== 0)
         dialog(slownik['wybierz_1_auto']);
-    }
     else {
         tworzAkcjeSamochodu();
         pokazElement("szyba,okno_akcje_samochodu");
@@ -212,6 +229,8 @@ function pokazWiadAdresyN() {
 
 //==============================================================================
 function pokazDodajUzytkownika() {
+    frozenView = activeView;
+    activateView('dialogWindow');
     ukryjMenu();
     pokazProgres();
     setTimeout(function () {
@@ -224,6 +243,7 @@ function pokazDodajUzytkownika() {
 
 //------------------------------------------------------------------------------
 function ukryjDodajUzytkownika() {
+    activateView(frozenView);
     ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();
@@ -241,22 +261,6 @@ function ukryjZmienHaslo() {
     ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();
-}
-
-//==============================================================================
-function pokazOknoZlecZamkn() {
-    ukryjMenuZlecZamkn();
-    pokazProgres();
-    setTimeout(function () {
-        initOrdersClosed();
-        ukryjProgres();
-        pokazElement("szyba,okno_zlec_zamkn");
-        $('#okres_zlec_zamkn_od').focus();
-    }, 1);
-}
-//------------------------------------------------------------------------------
-function ukryjOknoZlecZamkn() {
-    ukryjElement("szyba,okno_zlec_zamkn");
 }
 
 //==============================================================================
