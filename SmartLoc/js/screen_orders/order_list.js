@@ -4,7 +4,7 @@ function initOrderList() {
 
     // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
     // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
-//    orderListRefreshTimer = setInterval(refreshOrderList, refreshInterval);
+//    orderListviewSwitch = setInterval(refreshOrderList, refreshInterval);
 }
 
 //------------------------------------------------------------------------------
