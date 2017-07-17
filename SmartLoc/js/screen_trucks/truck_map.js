@@ -29,8 +29,8 @@ function showTruckMap() {
         truckMapMarkerManager.utworzGrupe("trucks", groupsIconsData.trucks);
 
 
-        for (var i in dane_sam) {
-            var truck = dane_sam[i];
+        for (var i in truckData) {
+            var truck = truckData[i];
             addCarOntoMap(truck);
         }
         truckMapMarkerManager.centerAllMarkers();

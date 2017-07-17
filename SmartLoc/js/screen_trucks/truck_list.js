@@ -1,29 +1,13 @@
-var listaBody;
-var bodyOrders = {
-    currentOrders: null,
-    closedOrders: null
-}
-
-var dane_sam = [];
-var dane_sam_wszystkie = {
-    currentOrders: [],
-    closedOrders: []
-}
-
-var dane_zlec = [];
-
-
-
 //==============================================================================
 function initTruckList() {
 
-    bodyOrders['currentOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
-    bodyOrders['closedOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
-    listaBody = bodyOrders['currentOrders'];
+    listBodyAll['currentOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
+    listBodyAll['closedOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
+    listBody = listBodyAll['currentOrders'];
 
     var lista = document.getElementById("samoch_lista");
     lista.innerHTML = "";
-    lista.appendChild(listaBody);
+    lista.appendChild(listBody);
 
     makeTruckList();
     activateTimer("currentOrders");
@@ -33,25 +17,25 @@ function initTruckList() {
 function switchOrdersView() {
 
     // przestawienie zmiennych na aktualny widok
-//    dane_sam = dane_sam_wszystkie[activeView];
-    sortFunc = sortFunctions[activeView];
-    filtryAktualne = filters[activeView];
-    kolumna = filtColumn[activeView];
+//    truckData = truckDataAll[activeView];
+    sortFunc = sortFuncAll[activeView];
+    filt = filtAll[activeView];
+    filtColumn = filtColumnAll[activeView];
 
     // wymiana węzła DOM listy samochodów na wezeł z żądanym widokiem 
     // węzeł niewidoczny będzie tymczasem czekał w pamięci
     var lista = document.getElementById("samoch_lista");
-    lista.removeChild(listaBody)
-    listaBody = bodyOrders[activeView];
-    lista.appendChild(listaBody);
+    lista.removeChild(listBody)
+    listBody = listBodyAll[activeView];
+    lista.appendChild(listBody);
 }
 
 //------------------------------------------------------------------------------
 function makeTruckList() {
 
     // zapamiętanie starych danych dla porównania z nowymi po ich otrzymaniu
-//    var old_dane_sam = dane_sam_wszystkie[activeView];
-    var old_dane_sam = dane_sam;
+//    var old_dane_sam = truckDataAll[activeView];
+    var old_dane_sam = truckData;
 
     // pobranie danych
     switch (activeView) {
@@ -64,13 +48,13 @@ function makeTruckList() {
     }
 
     // odświeżenie oraz / lub odbudowanie listy zleceń i samochodów
-//    if (old_dane_sam === dane_sam_wszystkie[activeView])
-    if (old_dane_sam === dane_sam)
+//    if (old_dane_sam === truckDataAll[activeView])
+    if (old_dane_sam === truckData)
         refreshTrucksList(false);
 
     else {
-//        dane_sam = dane_sam_wszystkie[activeView];
-        mergeArrays(old_dane_sam, dane_sam,
+//        truckData = truckDataAll[activeView];
+        mergeArrays(old_dane_sam, truckData,
                 'nr_zlec_naszego,sam_nr_rej',
                 newTruck, truckDeleted, truckModified,
                 true);
@@ -87,16 +71,16 @@ function refreshTrucksList(rebuild) {
     var teraz = Math.round((new Date()).getTime() / 1000);
     var czasOdpyt;
 
-    for (i = 0; i < dane_sam.length; i++) {
+    for (i = 0; i < truckData.length; i++) {
 
-        czasOdpyt = dane_sam[i]["ost_odpyt"];
+        czasOdpyt = truckData[i]["ost_odpyt"];
         if (czasOdpyt !== '')
             czasOdpyt = dajCzasTxt((teraz - parseInt(czasOdpyt)), 's');
 
         if (rebuild)
-            htmlWierszSamochod(dane_sam[i], czasOdpyt);
+            htmlWierszSamochod(truckData[i], czasOdpyt);
         else
-            dajDzieckoPoKlasie(dane_sam[i]["wiersz"], ["td_ost_odpyt", "div_ost_odpyt"]).innerHTML = czasOdpyt;
+            dajDzieckoPoKlasie(truckData[i]["wiersz"], ["td_ost_odpyt", "div_ost_odpyt"]).innerHTML = czasOdpyt;
     }
     ustawKolory(teraz);
 
@@ -184,13 +168,13 @@ function ustawKolory(teraz) {
 
     var wiersz, pole, czasOdpytania;
 
-    for (var i = 0; i < dane_sam.length; i++) {
+    for (var i = 0; i < truckData.length; i++) {
 
         wiersz = dajElemPoId("wiersz_" + i);
 
         // sygnalizacja, że dawno nie odpytano pozycji
         pole = dajDzieckoPoKlasie(wiersz, ["td_ost_odpyt", "div_ost_odpyt"]);
-        czasOdpytania = dane_sam[i]["ost_odpyt"];
+        czasOdpytania = truckData[i]["ost_odpyt"];
 
         if (czasOdpytania == '') {
             pole.classList.remove("ostrzezenie");
@@ -212,7 +196,7 @@ function ustawKolory(teraz) {
         // informacja o nie odczytanej wiadomości
         pole = dajDzieckoPoKlasie(wiersz, ["td_nowa_wiadom", "div_nowa_wiadom"]);
 
-        if (dane_sam[i]["nowa_wiadom"] == "1")
+        if (truckData[i]["nowa_wiadom"] == "1")
             pole.classList.add("jestOk");
         else
             pole.classList.remove("jestOk");
@@ -220,7 +204,7 @@ function ustawKolory(teraz) {
 
         // ostrzeżenie przed możliwym spóźnieniem
         pole = dajDzieckoPoKlasie(wiersz, ["td_czas_dojazdu", "div_czas_dojazdu"]);
-        alarm = alarmSpoznienia(dane_sam[i], teraz);
+        alarm = alarmSpoznienia(truckData[i], teraz);
 
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");
@@ -237,7 +221,7 @@ function ustawKolory(teraz) {
 
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
         pole = dajDzieckoPoKlasie(wiersz, ["td_tel_aktywny", "div_tel_aktywny"]);
-        var akt = dane_sam[i]["tel_aktywny"];
+        var akt = truckData[i]["tel_aktywny"];
 
         if (akt == 'aktywny') {
             pole.classList.add("jestOk");

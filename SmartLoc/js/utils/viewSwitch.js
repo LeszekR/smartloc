@@ -1,3 +1,4 @@
+// timer params
 var timer = null;
 var activeView = "currentOrders";
 var frozenView;

@@ -32,8 +32,8 @@ function searchForTrucksWithinRange(lat, lng, czas) {
     pendingTruckChecksCount = 0;
     checkedTrucksCount = 0;
 
-    for (var i in dane_sam) {
-        var truck = dane_sam[i];
+    for (var i in truckData) {
+        var truck = truckData[i];
 
         var locationSamochodu = getTruckLatLngObject(truck);
         if (locationSamochodu == null) {
@@ -141,8 +141,8 @@ function selectTrucksWithinRange(data) {
         trucksInRangeIdentifiers[trucksInRangeIdentifiers.length] = data.trucks[i].data.sam_nr_rej;
     }
 
-    for (i in dane_sam) {
-        var truck = dane_sam[i];
+    for (i in truckData) {
+        var truck = truckData[i];
 
         if (trucksInRangeIdentifiers.indexOf(truck.sam_nr_rej) === -1) {
             $(truck.wiersz).addClass("ukryj");
@@ -162,8 +162,8 @@ function selectTrucksWithinRange(data) {
 //------------------------------------------------------------------------------
 function clearCarsWithinRangeView() {
 	if (lastNewOrderData != null){
-		for (var i in dane_sam) {
-			var truck = dane_sam[i];
+		for (var i in truckData) {
+			var truck = truckData[i];
 
 			$(truck.wiersz).removeClass("ukryj");
 		}

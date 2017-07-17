@@ -3,8 +3,8 @@ function wybierzZlecZListy(e) {
    $("#zlec_lista_body").find('.wybrany').removeClass('wybrany');
     
     var wrsz = dajWiersz(e);
-//    currentOrderId = $(wrsz).data('dane_sam_wszystkieia')['nr_zlec_naszego'];
-//    currentOrderId = $(wrsz).data('dane_sam_wszystkieia');
+//    currentOrderId = $(wrsz).data('truckDataAllia')['nr_zlec_naszego'];
+//    currentOrderId = $(wrsz).data('truckDataAllia');
     $(wrsz).addClass('wybrany');
     
 //    dajAdresy(currentOrderId['nr_zlec_naszego'], false);

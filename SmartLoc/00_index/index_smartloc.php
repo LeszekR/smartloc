@@ -41,7 +41,7 @@
 
         <script type="text/javascript" src="php/webpage/google_api.php"></script>
 
-        <script src="../dane/json/0004_routeData['adresy']esy.js"></script>
+        <!--<script src="../dane/json/0004_routeData['adresy']esy.js"></script>-->
 
         <script src="../js/0000_aaa_test_php.js"></script>
 
@@ -68,14 +68,14 @@
         <script src="../js/map/map_actions_route_mouse.js"></script>
         <script src="../js/map/map_geofencing.js"></script>
 
-        <script src="../js/windows/wind_window_truck_actions.js"></script>
+<!--        <script src="../js/windows/wind_window_truck_actions.js"></script>
         <script src="../js/windows/wind_truck_filter.js"></script>
         <script src="../js/windows/wind_truck_data.js"></script>
         <script src="../js/windows/wind_route_data.js"></script>
-        <script src="../js/windows/wind_new_order.js"></script>
+        <script src="../js/windows/wind_new_order.js"></script>-->
 
-        <script src="../js/screen_trucks/html_main.js"></script>
-        <script src="../js/screen_trucks/html_window_message.js"></script>
+        <!--<script src="../js/screen_trucks/html_main.js"></script>-->
+        <!--<script src="../js/screen_trucks/html_window_message.js"></script>-->
 
     </head>
 

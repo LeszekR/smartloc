@@ -18,7 +18,7 @@ function makeOrderList(refresh) {
 
     var listBody = newNode("tbody", ["id", "zlec_lista_body"], ["class", "lista_body"]);
 
-    for (i = 0; i < dane_zlec.length; i++)
+    for (i = 0; i < ordUnassignData.length; i++)
         listBody.appendChild(makeOrderListRow(i));
 
     var lista = document.getElementById("zlec_lista");
@@ -32,13 +32,13 @@ function makeOrderList(refresh) {
 function makeOrderListRow(i) {
 
 //    var grupa_id = dajCookie('grupa_id');
-    var dane = dane_zlec[i];
+    var dane = ordUnassignData[i];
 
     var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);
-    $(nowyWiersz).data("dane_sam_wszystkieia", dane_zlec[i]);
+    $(nowyWiersz).data("truckDataAllia", ordUnassignData[i]);
     $(nowyWiersz).data("newRow", true);
-    dane_zlec[i]["wiersz"] = nowyWiersz;
-    dane_zlec[i]["wybierz"] = false;
+    ordUnassignData[i]["wiersz"] = nowyWiersz;
+    ordUnassignData[i]["wybierz"] = false;
 
     htmlOrderListRow(dane);
     

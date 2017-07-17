@@ -45,14 +45,16 @@ $slownik = dajSlownik(false);
         <script src="../js/utils/arrayComparator.js"></script>
         <script src="../js/utils/database.js"></script>
         <script src="../js/utils/debugLog.js"></script>
+        <script src="../js/utils/sort.js"></script>
+        <script src="../js/utils/viewParams.js"></script>
         <script src="../js/utils/viewSwitch.js"></script>
         <script src="../js/utils/ie.js"></script>
         <script src="../js/utils/setKeyAction.js"></script>
         <script src="../js/utils/variables.js"></script>
+        <script src="../js/utils/views.js"></script>
+        <script src="../js/utils/filterList.js"></script>
 
         <script src="../js/actions/actions.js"></script>
-        <script src="../js/actions/views.js"></script>
-        <script src="../js/actions/sort.js"></script>
         <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
         <script src="../js/map/map_info.js"></script>
@@ -75,7 +77,6 @@ $slownik = dajSlownik(false);
         <script src="../js/dialog/dialog.js"></script>
         <script src="../js/dialog/window_orders_closed.js"></script>
         <script src="../js/dialog/window_truck_actions.js"></script>
-        <script src="../js/screen_trucks/truck_filter.js"></script>
         <script src="../js/screen_trucks/truck_data.js"></script>
         <script src="../js/screen_route/route_data.js"></script>
         <script src="../js/screen_orders/new_order.js"></script>

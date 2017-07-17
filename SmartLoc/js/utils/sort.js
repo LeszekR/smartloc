@@ -1,39 +1,12 @@
-// parametry sortowania
-var sortMem = {
-    nag_wybierz: 1,
-    nag_ost_odpyt: 1,
-    nag_nr_zlec_naszego: 1,
-    nag_klient: 1,
-    nag_nr_zlec_klienta: 1,
-    nag_przewoznik: 1,
-    nag_kierowca: 1,
-    nag_sam_nr_rej: 1,
-    nag_status: 1,
-    nag_czas_dojazdu: 1,
-    nag_spedytorzy: 1,
-    nag_nowa_wiadom: 0,
-    nag_tel_aktywny: 1,
-
-    kolumna: "nr_zlec_naszego",
-    kierunek: 1,
-    teraz: 0
-}
-
-var sortFunc = sortTekst;
-var sortFunctions = {
-    currentOrders: [],
-    closedOrders: []
-}
-
 //------------------------------------------------------------------------------
 function sortuj(e) {
     var naglowek = e.target.id;
 
-    sortMem.kolumna = naglowek.replace("nag_", "").replace("td_", "");
+    sortMem.sortColumn = naglowek.replace("nag_", "").replace("td_", "");
     sortMem.kierunek = sortMem[naglowek];
     sortMem[naglowek] = -sortMem[naglowek];
 
-    switch (sortMem.kolumna) {
+    switch (sortMem.sortColumn) {
 
         case "czas_dojazdu":
             var teraz = (new Date()).getTime();
@@ -49,22 +22,22 @@ function sortuj(e) {
             sortFunc = sortTekst;
     }
 
-    sortFunctions[activeView] = sortFunc;
+    sortFuncAll[activeView] = sortFunc;
     refreshSorting();
 }
 
 
 //------------------------------------------------------------------------------
 function refreshSorting() {
-    dane_sam.sort(sortFunc);
+    truckData.sort(sortFunc);
     sortujListeSamoch();
 }
 
 
 //------------------------------------------------------------------------------
 function sortBool(wiersz_1, wiersz_2) {
-    var tekst1 = wiersz_1[sortMem.kolumna];
-    var tekst2 = wiersz_2[sortMem.kolumna];
+    var tekst1 = wiersz_1[sortMem.sortColumn];
+    var tekst2 = wiersz_2[sortMem.sortColumn];
     var wynik;
 
     if (tekst1 === undefined && tekst2 === undefined)
@@ -87,8 +60,8 @@ function sortBool(wiersz_1, wiersz_2) {
 //------------------------------------------------------------------------------
 function sortTekst(wiersz_1, wiersz_2) {
 
-    var tekst1 = wiersz_1[sortMem.kolumna];
-    var tekst2 = wiersz_2[sortMem.kolumna];
+    var tekst1 = wiersz_1[sortMem.sortColumn];
+    var tekst2 = wiersz_2[sortMem.sortColumn];
 
     if (tekst1 === "" && tekst2 === "")
         return 0;
@@ -143,10 +116,10 @@ function sortCzasDojazdu(wiersz_1, wiersz_2) {
 
 //------------------------------------------------------------------------------
 function sortujListeSamoch() {
-//    var listaBody = dajElemPoId("samoch_lista_body");
-    listaBody.innerHTML = "";
-    for (var i in dane_sam)
-        listaBody.appendChild(dane_sam[i]["wiersz"]);
+//    var listBody = dajElemPoId("samoch_lista_body");
+    listBody.innerHTML = "";
+    for (var i in truckData)
+        listBody.appendChild(truckData[i]["wiersz"]);
 }
 
 

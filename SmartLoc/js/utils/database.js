@@ -123,9 +123,9 @@ function dajSamochody() {
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
-    dane_sam_wszystkie['currentOrders'] = [];
-    dane_sam_wszystkie['currentOrders'] = JSON.parse(json).samochody;
-    dane_sam = dane_sam_wszystkie['currentOrders'];
+    truckDataAll['currentOrders'] = [];
+    truckDataAll['currentOrders'] = JSON.parse(json).samochody;
+    truckData = truckDataAll['currentOrders'];
 }
 
 //------------------------------------------------------------------------------
@@ -134,8 +134,8 @@ function getOrders() {
 }
 function readOrders(json) {
     json = sprawdzBlad(json);
-    dane_zlec = [];
-    dane_zlec = JSON.parse(json).zlecenia;
+    ordUnassignData = [];
+    ordUnassignData = JSON.parse(json).zlecenia;
 }
 
 //------------------------------------------------------------------------------
@@ -182,9 +182,9 @@ function dajZlecZamkn() {
 }
 function ustawZlecZamkn(json) {
     json = sprawdzBlad(json);
-    dane_sam_wszystkie['closedOrders'] = [];
-    dane_sam_wszystkie['closedOrders'] = JSON.parse(json).samochody;
-    dane_sam = dane_sam_wszystkie['closedOrders'];
+    truckDataAll['closedOrders'] = [];
+    truckDataAll['closedOrders'] = JSON.parse(json).samochody;
+    truckData = truckDataAll['closedOrders'];
 }
 
 

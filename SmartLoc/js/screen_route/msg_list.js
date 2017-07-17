@@ -77,8 +77,8 @@ function tworzListeWiadomosci() {
 
     // pobranie zlecenia wybranego z listy przez użytkownika
     var zlec;
-    for (var i = 0; i < dane_sam.length; i++) {
-        zlec = dane_sam[i];
+    for (var i = 0; i < truckData.length; i++) {
+        zlec = truckData[i];
         if (zlec["nr_zlec_naszego"] === currentOrderId)
             break;
     }
