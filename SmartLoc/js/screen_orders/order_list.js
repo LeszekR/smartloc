@@ -35,7 +35,7 @@ function makeOrderListRow(i) {
     var dane = dane_zlec[i];
 
     var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);
-    $(nowyWiersz).data("dane_zlecenia", dane_zlec[i]);
+    $(nowyWiersz).data("dane_sam_wszystkieia", dane_zlec[i]);
     $(nowyWiersz).data("newRow", true);
     dane_zlec[i]["wiersz"] = nowyWiersz;
     dane_zlec[i]["wybierz"] = false;

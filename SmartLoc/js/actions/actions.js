@@ -233,7 +233,7 @@ function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
 function wstawOpisyElementu(nazwa) {
-    var element = dajElementById(nazwa);
+    var element = document.getElementById(nazwa);
     Array.from(element.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
 function wstawOpis(element) {

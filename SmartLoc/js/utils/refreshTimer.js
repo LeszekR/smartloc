@@ -48,8 +48,8 @@ function activateTimer(viewName) {
 
         case "route":
             if (currentOrderId !== oldOrderId) {
-                oldOrderId = currentOrderId;
                 refreshRouteView();
+                oldOrderId = currentOrderId;
             }
             refreshMap(routeMap);
             timer = setInterval(refreshRouteView, refreshInterval * 4);

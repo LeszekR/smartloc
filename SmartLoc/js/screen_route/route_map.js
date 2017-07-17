@@ -6,7 +6,7 @@ var routeViewPolyline = null;
 var remainingRouteViewPolyline = null;
 
 //------------------------------------------------------------------------------
-function showRouteMap() {
+function drawRouteMap() {
     if (routeMap == undefined) {
         routeMap = createMap($("#trasa_mapa"));
         routeMapMarkerManager = new MarkerManager(routeMap);

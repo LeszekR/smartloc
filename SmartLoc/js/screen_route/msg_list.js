@@ -1,4 +1,13 @@
-//------------------------------------------------------------------------------
+var routeData = {
+    pozycje: [],
+    wiadomosci: [],
+    adresy: []
+}
+var dan_adr_pelne = [];
+var dane_zlec_wysl = '';
+
+
+//==============================================================================
 function pokazPrzebiegZlecenia(e) {
     wczytaj(function () {
         wierszWybrany = e.target.parentNode;
@@ -10,26 +19,37 @@ function pokazPrzebiegZlecenia(e) {
 //------------------------------------------------------------------------------
 function refreshRouteView() {
 
-    var posChange, adrChange, msgChange;
-    var oldRouteData = routeData;
 
+    var oldRouteData = routeData;
     dajTrase();
 
-    if (oldRouteData === routeData)
+    // replace route with another one
+    if (currentOrderId !== oldOrderId) {
+        tworzListeWiadomosci();
+        drawRouteMap();
+        pokazGeofencing(true);
+    }
+
+    // nothing's changed
+    else if (oldRouteData === routeData)
         return;
+
+
+    // introduce changes to current route
+    var posChange, adrChange;
 
     if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
         posChange = true;
 
-        msgChange = mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
-        if (msgChange)
-            tworzListeWiadomosci();
+        mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
+//        if (msgChange)
+//            tworzListeWiadomosci();
     }
 
-    adrChange = !compareArrays(routeData['adresy'], oldRouteData['adresy'])
+    adrChange = mergeArrays(oldRouteData['adresy'], routeData['adresy'], 'id', newRouteAddress, null, routeAddressUpdate, false);
 
-    if (posChange || adrChange || msgChange) {
-        showRouteMap();
+    if (posChange || adrChange) {
+        drawRouteMap();
         pokazGeofencing(true);
     }
 }
@@ -50,6 +70,7 @@ function tworzListeWiadomosci() {
 
     var dane_wiad = routeData['wiadomosci'];
     var dane_adr = routeData['adresy'];
+
 
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";

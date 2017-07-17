@@ -7,8 +7,8 @@
 //
 // Na podstawie hash'a danych stwierdzi, czy zaszly zmiany i nie wywola funkcji jezeli hash bedzie rowny staremu hashowi
 
-var dataHashes = {};
 
+var dataHashes = {};
 
 //------------------------------------------------------------------------------
 function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
@@ -35,26 +35,26 @@ function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
 function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
     (function (callback, url) {
         var newOnlyCallback = function (data) {
-            if (data == null || data == '') {
+            if (data == null || data == '')
                 return;
-            }
+            
             var newHash = md5(data);
-            if (oldHash == newHash) {
+            if (oldHash == newHash)
                 return;
-            }
+
             dataHashes[url] = newHash;
             callback(data);
-//			funkcja(data);
         }
 
         var oldHash = dataHashes[url];
+        
         if (oldHash !== undefined) {
-            if (typeof (argumenty) == 'undefined' || argumenty === null) {
+            
+            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
                 argumenty = '';
-            }
-            else if (argumenty != '') {
+            else 
                 argumenty += "&";
-            }
+        
             argumenty += "previousDataHash=" + oldHash;
         }
 
@@ -64,24 +64,6 @@ function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
 
 //------------------------------------------------------------------------------
 function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
-
-//    if (typeof (argumenty) == 'undefined' || argumenty === null) {
-//        argumenty = '';
-//    }
-//    var xhttp = new XMLHttpRequest();
-//    xhttp.onreadystatechange = function () {
-//        if (this.readyState == 4 && this.status == 200)
-//            funkcja(this.responseText);
-//    };
-//    xhttp.open("POST", url, asynch);
-//    dodajNaglowki(xhttp, naglowki);
-//    arg = argumenty.split('&');
-//    var dane = {};
-//    for (var i = 0; i < arg.length; i++) {
-//        a = arg[i].split('=');
-//        dane[a[0]] = a[1];
-//    }
-//    xhttp.send(argumenty);
 
     arg = argumenty.split('&');
     var daneWyslij = new FormData();
@@ -141,10 +123,9 @@ function dajSamochody() {
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
-    dane_sam = [];
-    dane_sam = JSON.parse(json).samochody;
-//    dane_zlecen['currentOrders'] = [];
-//    dane_zlecen['currentOrders'] = JSON.parse(json).samochody;
+    dane_sam_wszystkie['currentOrders'] = [];
+    dane_sam_wszystkie['currentOrders'] = JSON.parse(json).samochody;
+    dane_sam = dane_sam_wszystkie['currentOrders'];
 }
 
 //------------------------------------------------------------------------------
@@ -201,10 +182,9 @@ function dajZlecZamkn() {
 }
 function ustawZlecZamkn(json) {
     json = sprawdzBlad(json);
-    dane_sam = [];
-    dane_sam = JSON.parse(json).samochody;
-//    dane_zlecen['closedOrders'] = [];
-//    dane_zlecen['closedOrders'] = JSON.parse(json).samochody;
+    dane_sam_wszystkie['closedOrders'] = [];
+    dane_sam_wszystkie['closedOrders'] = JSON.parse(json).samochody;
+    dane_sam = dane_sam_wszystkie['closedOrders'];
 }
 
 
@@ -310,3 +290,25 @@ function postSendTrpOrder(data) {
                 success: wynikZapytBazy
             });
 }
+
+
+
+//function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
+//        if (typeof (argumenty) == 'undefined' || argumenty === null) {
+//        argumenty = '';
+//    }
+//    var xhttp = new XMLHttpRequest();
+//    xhttp.onreadystatechange = function () {
+//        if (this.readyState == 4 && this.status == 200)
+//            funkcja(this.responseText);
+//    };
+//    xhttp.open("POST", url, asynch);
+//    dodajNaglowki(xhttp, naglowki);
+//    arg = argumenty.split('&');
+//    var dane = {};
+//    for (var i = 0; i < arg.length; i++) {
+//        a = arg[i].split('=');
+//        dane[a[0]] = a[1];
+//    }
+//    xhttp.send(argumenty);
+//}

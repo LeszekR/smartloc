@@ -6,26 +6,8 @@ var krokZoomZdjecia = 0.05;
 var xZdjeciePrzesun = 0;
 var yZdjeciePrzesun = 0;
 
-
-// dane
-
-var routeData = {
-    pozycje: [],
-    wiadomosci: [],
-    adresy: []
-}
-
-var dan_adr_pelne = [];
-var dane_zlec_wysl = '';
-
 // słownik
 var slownik;
-
-//// wielkość liter
-//var wielkosc_liter_skok = 0;
-//var wielkosc_liter = 0;
-//var wielkosc_liter_max = 0;
-//var wielkosc_liter_min = 0;
 
 // inne
 var min_odleglosc_znacznikow = 0;
