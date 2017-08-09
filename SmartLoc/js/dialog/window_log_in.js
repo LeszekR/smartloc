@@ -2,7 +2,8 @@ function logowanieInit() {
     var akcje_przyc_log = [
         ["prz_login", zaloguj],
         ["prz_zapomnialem", pokazZapomnialem],
-        ["prz_nowe_haslo_anuluj", ukryjZapomnialem]
+        ["prz_nowe_haslo_anuluj", ukryjZapomnialem],
+        ["prz_nowe_haslo_ok", noweHaslo]
     ];
     akcje_przyc_log.forEach(function (p) {
         $("#" + p[0]).click(p[1]);
@@ -15,7 +16,7 @@ function logowanieInit() {
     $('#prz_nowy_uzytk_zapisz').hide();
     $('#prz_nowy_uzytk_anuluj').hide();
 
-    var sl = $('#blad_log_tekst').html();
+//    var sl = $('#blad_log_tekst').html();
     slownik = JSON.parse($('#blad_log_tekst').html());
 
     dodajEnter('form_logowanie', 'prz_login');
@@ -61,14 +62,13 @@ function pobierzStrone(strona) {
 }
 
 //------------------------------------------------------------------------------
-//function bladLogowania(jqXHR) {
-//    if (jqXHR.status === 401)
-//        tx = jqXHR.statusText;
-//    else
-//        tx = jqXHR.statusText;
-
 function bladLogowania() {
     $('#blad_hasla').html(slownik["blad_logowania"]);
+}
+
+//------------------------------------------------------------------------------
+function bladBrakLogin() {
+    $('#blad_hasla').html(slownik["pusty_login"]);
 }
 
 //------------------------------------------------------------------------------
@@ -99,4 +99,23 @@ function dodajEnter(formularz, przycisk) {
             return false;
         }
     });
+}
+
+//------------------------------------------------------------------------------
+function noweHaslo() {
+
+    var login = $('#log_login').val();
+
+    if (login == '')
+        bladBrakLogin();
+
+    else {
+        $.ajax({
+            method: 'POST',
+            url: '../php/log_in/new_password.php',
+            data: {log_login: login}
+        });
+
+        ukryjZapomnialem();
+    }
 }

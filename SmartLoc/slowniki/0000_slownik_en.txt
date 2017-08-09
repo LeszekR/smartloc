@@ -193,6 +193,7 @@ brak_liter::Add min. 1 letter.
 malo_znakow::The password must be min. 6 characters long.
 blad_hasla::Incorrect password.
 zapomnialem_haslo::I forgot my password
+pusty_login::Enter your login.
 zaloguj::log in
 blad_logowania::Incorrect login or password.
 potw_nowe_haslo::Are you sure you want to get a new password?

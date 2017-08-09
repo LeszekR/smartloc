@@ -123,7 +123,7 @@ function addButtonActionsCommon() {
 
 //------------------------------------------------------------------------------
 function addActionsHeaders(head) {
-    head.addEventListener('click', sortuj);
+    head.addEventListener('click', sortTrucks);
     head.addEventListener('contextmenu', pokazFiltrSamochodow);
 }
 

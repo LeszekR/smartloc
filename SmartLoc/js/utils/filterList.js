@@ -15,7 +15,7 @@ function tworzFiltrSamochodow() {
     // ustawienie okna filtra względem nagłówka, który je wywołuje
     var naglowek = dajNaglowek(dajEventPrawejMyszy());
     filtColumn = naglowek.id.replace(/^nag_/, '');
-    filtColumnAll[activeView] = filtColumn;
+    filtColumnAll[actiView] = filtColumn;
 
     var x = naglowek.getBoundingClientRect().left;
     var y = naglowek.getBoundingClientRect().bottom;
@@ -23,7 +23,6 @@ function tworzFiltrSamochodow() {
     var styl = document.getElementById("okno_filtr_samochodow").style;
     styl.left = parseInt(x) + "px";
     styl.top = "0.3rem";
-//    styl.top = parseInt(y) + "px";
 
 
     // wypełnienie comboboxów 
@@ -158,7 +157,7 @@ function zamienTekstComboFunc(tryb, przycisk) {
     var nazwa = przycisk.id;
     var nr = nazwa.substring(nazwa.length - 2);
 
-    if (tryb == "pole_tekst") {
+    if (tryb === "pole_tekst") {
         przycisk.dataset.tx = "combobox";
         polePokaz = "txt_filtr_sam_elementy" + nr;
         poleUkryj = "combo_filtr_sam_elementy" + nr;
@@ -469,10 +468,11 @@ function zmienStanFiltra(stanFiltrow, pokaz, poz) {
 
 //------------------------------------------------------------------------------
 function dajIndeksKolumny(tablica, filtColumn) {
+    var poz;
     switch (tablica) {
         case truckData:
         {
-            var poz = filtListColumns;
+            poz = filtListColumns;
             break;
         }
     }

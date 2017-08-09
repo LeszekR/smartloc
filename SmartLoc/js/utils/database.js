@@ -37,7 +37,7 @@ function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
         var newOnlyCallback = function (data) {
             if (data == null || data == '')
                 return;
-            
+
             var newHash = md5(data);
             if (oldHash == newHash)
                 return;
@@ -47,14 +47,14 @@ function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
         }
 
         var oldHash = dataHashes[url];
-        
+
         if (oldHash !== undefined) {
-            
+
             if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
                 argumenty = '';
-            else 
+            else
                 argumenty += "&";
-        
+
             argumenty += "previousDataHash=" + oldHash;
         }
 
@@ -123,9 +123,12 @@ function dajSamochody() {
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
-    truckDataAll['currentOrders'] = [];
-    truckDataAll['currentOrders'] = JSON.parse(json).samochody;
-    truckData = truckDataAll['currentOrders'];
+    var newTruckData = JSON.parse(json).samochody;
+    truckData = newTruckData;
+    truckDataAll['currentOrders'] = newTruckData;
+//    truckDataAll['currentOrders'] = [];
+//    truckDataAll['currentOrders'] = JSON.parse(json).samochody;
+//    truckData = truckDataAll['currentOrders'];
 }
 
 //------------------------------------------------------------------------------

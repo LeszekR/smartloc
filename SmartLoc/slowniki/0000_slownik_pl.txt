@@ -193,6 +193,7 @@ brak_liter::Dodaj min. 1 literę.
 malo_znakow::Haslo musi mieć min. 6 znaków.
 blad_hasla::Nieprawidłowe hasło.
 zapomnialem_haslo::zapomniałem hasło
+pusty_login::Wpisz swój login.
 zaloguj::zaloguj
 blad_logowania::Nieprawidłowy login lub hasło.
 potw_nowe_haslo::Czy na pewno chcesz zmienić hasło?

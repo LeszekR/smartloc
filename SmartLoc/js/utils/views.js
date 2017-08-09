@@ -29,7 +29,7 @@ function pokazSamochody() {
 function showTrucks() {    
     clearCarsWithinRangeView();
     pokazSamochody();
-    activateTimer("currentOrders");
+    activateView("currentOrders");
     ukryjMenuZlecZamkn();
 }
 
@@ -46,7 +46,7 @@ function showOrdClosed() {
         zdjecie_html.forEach(ukryjElement);
         zlec_html.forEach(ukryjElement);
 
-        activateTimer("closedOrders");
+        activateView("closedOrders");
         ukryjDialog();
     }, 1);
 }
@@ -59,7 +59,7 @@ function showRoute() {
     clearBigPic();
 
     wiad_html.forEach(pokazElement);
-    activateTimer("route");
+    activateView("route");
 }
 
 //------------------------------------------------------------------------------
@@ -73,7 +73,7 @@ function showOrders() {
         zlec_html.forEach(pokazElement);
         pokazElement("samoch_mapa");
 
-        activateTimer("unassignedOrders");
+        activateView("unassignedOrders");
         ukryjDialog();
     }, 1);
 }
@@ -81,7 +81,7 @@ function showOrders() {
 //==============================================================================
 function pokazOknoZlecZamkn() {
     stopTimer();
-    frozenView = activeView;
+    frozenView = actiView;
     ukryjMenuZlecZamkn();
     pokazProgres();
     setTimeout(function () {
@@ -94,7 +94,7 @@ function pokazOknoZlecZamkn() {
 //------------------------------------------------------------------------------
 function ukryjOknoZlecZamkn(cancel) {
     if (cancel === true)
-        activateTimer(frozenView);
+        activateView(frozenView);
     ukryjElement("szyba,okno_zlec_zamkn");
 }
 
@@ -122,7 +122,7 @@ function ukryjZdjecie() {
     wyslij_wiad.forEach(ukryjElement);
     pokazElement("trasa_mapa");
 
-    activateTimer("route");
+    activateView("route");
 }
 
 //==============================================================================
@@ -216,7 +216,7 @@ function pokazWiadomosc() {
 function ukryjWiadomosc() {
     pokazElement("samoch_mapa")
     wyslij_wiad.forEach(ukryjElement);
-    activateTimer("currentOrders");
+    activateView("currentOrders");
 }
 
 //==============================================================================
@@ -236,7 +236,7 @@ function pokazWiadAdresyN() {
 //==============================================================================
 function pokazDodajUzytkownika() {
     stopTimer();
-    frozenView = activeView;
+    frozenView = actiView;
     ukryjMenu();
     pokazProgres();
     setTimeout(function () {
@@ -249,7 +249,7 @@ function pokazDodajUzytkownika() {
 
 //------------------------------------------------------------------------------
 function ukryjDodajUzytkownika() {
-    activateTimer(frozenView);
+    activateView(frozenView);
     ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();

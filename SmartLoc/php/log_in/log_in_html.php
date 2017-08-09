@@ -10,7 +10,8 @@
 
         <div id="blad_log_tekst" style="display:none;">
             <?php echo '{"blad_logowania":"' . $slownik["blad_logowania"] . '",'  .
-                         '"puste_pola":"' . $slownik["puste_pola"] . '"' .
+                         '"puste_pola":"' . $slownik["puste_pola"] . '",'  .
+                         '"pusty_login":"' . $slownik["pusty_login"] . '"' .
                          '}'; ?>
         </div>
     </div>
@@ -32,14 +33,14 @@
 </form>
 
 <!-- ======================================================================= --> 
-<form id="form_zapomnialem" action="0010_nowe_haslo.php" method="post">
+<form id="form_zapomnialem" method="post">
     <h2 id="potw_nowe_haslo" data-tx="potw_nowe_haslo"><?php echo $slownik["potw_nowe_haslo"]; ?></h2>
 
     <!--.................................................................... -->
     <div class="log_przyc">
         <input id="prz_nowe_haslo_anuluj" type="button" class="przyc_sredni" 
                data-tx="nie" value='<?php echo $slownik["nie"]; ?>'>
-        <input id="prz_nowe_haslo_ok" type="submit" class="przyc_sredni" 
+        <input id="prz_nowe_haslo_ok" type="button" class="przyc_sredni" 
                data-tx="wyslij_nowe_haslo" value='<?php echo $slownik["wyslij_nowe_haslo"]; ?>'>
     </div>
 </form>

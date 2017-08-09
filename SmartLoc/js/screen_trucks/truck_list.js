@@ -10,35 +10,17 @@ function initTruckList() {
     lista.appendChild(listBody);
 
     makeTruckList();
-    activateTimer("currentOrders");
-}
-
-//------------------------------------------------------------------------------
-function switchOrdersView() {
-
-    // przestawienie zmiennych na aktualny widok
-//    truckData = truckDataAll[activeView];
-    sortFunc = sortFuncAll[activeView];
-    filt = filtAll[activeView];
-    filtColumn = filtColumnAll[activeView];
-
-    // wymiana węzła DOM listy samochodów na wezeł z żądanym widokiem 
-    // węzeł niewidoczny będzie tymczasem czekał w pamięci
-    var lista = document.getElementById("samoch_lista");
-    lista.removeChild(listBody)
-    listBody = listBodyAll[activeView];
-    lista.appendChild(listBody);
+    activateView("currentOrders");
 }
 
 //------------------------------------------------------------------------------
 function makeTruckList() {
 
     // zapamiętanie starych danych dla porównania z nowymi po ich otrzymaniu
-//    var old_dane_sam = truckDataAll[activeView];
-    var old_dane_sam = truckData;
+    var oldTruckData = truckData;
 
     // pobranie danych
-    switch (activeView) {
+    switch (actiView) {
         case "currentOrders":
             dajSamochody();
             break;
@@ -48,19 +30,17 @@ function makeTruckList() {
     }
 
     // odświeżenie oraz / lub odbudowanie listy zleceń i samochodów
-//    if (old_dane_sam === truckDataAll[activeView])
-    if (old_dane_sam === truckData)
+    if (oldTruckData === truckData)
         refreshTrucksList(false);
 
     else {
-//        truckData = truckDataAll[activeView];
-        mergeArrays(old_dane_sam, truckData,
+        mergeArrays(oldTruckData, truckData,
                 'nr_zlec_naszego,sam_nr_rej',
                 newTruck, truckDeleted, truckModified,
                 true);
 
         refreshTrucksList(true);
-        refreshSorting();
+        sortTruckTable();
         refreshFiltering();
     }
 }
@@ -267,8 +247,7 @@ function czasDojazduNastMiejsce(wrsz, terminOrazCzas) {
         czasDojazdu = 1000;
     }
     else if (status == "z") {
-        wartosc = wrsz["rozlad_termin"];
-//        czasDojazdu = wrsz["czas_do_rozl"];
+ //        czasDojazdu = wrsz["czas_do_rozl"];
         czasDojazdu = 2000;
     }
 

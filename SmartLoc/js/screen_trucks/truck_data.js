@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
 function createTruckInformationWindow(samochody){
-	if (lastNewOrderData == null || activeView != "unassignedOrders"){
+	if (lastNewOrderData == null || actiView != "unassignedOrders"){
 		return createCarDataWindow(samochody);
 	}
 	return createCarDataWindowForOrder(samochody);

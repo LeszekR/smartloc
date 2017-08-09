@@ -81,7 +81,7 @@ function dodajAkcjeZdjeciaDuzego() {
 
 //------------------------------------------------------------------------------
 function dodajAkcjeNagSamochodow(nag) {
-    nag.addEventListener('click', sortuj);
+    nag.addEventListener('click', sortTrucks);
     nag.addEventListener('contextmenu', pokazFiltrSamochodow);
 }
 

@@ -1,6 +1,5 @@
-// timer params
 var timer = null;
-var activeView = "currentOrders";
+var actiView = "currentOrders";
 var frozenView;
 
 //==============================================================================
@@ -28,21 +27,21 @@ function stopTimer() {
 }
 
 //------------------------------------------------------------------------------
-function activateTimer(viewName) {
+function activateView(viewName) {
     
     stopTimer();
     
-    activeView = viewName;
+    actiView = viewName;
 
     switch (viewName) {
         case "currentOrders":
-            switchOrdersView();
+            switchView();
             refreshMap(truckMap);
             timer = setInterval(makeTruckList, refreshInterval);
             break;
 
         case "closedOrders":
-            switchOrdersView();
+            switchView();
             makeTruckList();
             refreshMap(truckMap);
             break;
@@ -55,5 +54,26 @@ function activateTimer(viewName) {
             refreshMap(routeMap);
             timer = setInterval(refreshRouteView, refreshInterval * 4);
             break;
+ 
+        case "unassignedOrders":
+            switchView();
+            break;
     }
 }
+
+//------------------------------------------------------------------------------
+function switchView() {
+    
+    // wymiana węzła DOM listy samochodów na wezeł z żądanym widokiem 
+    // węzeł niewidoczny będzie tymczasem czekał w pamięci
+    var lista = document.getElementById("samoch_lista");
+    lista.removeChild(listBody)
+    listBody = listBodyAll[actiView];
+    lista.appendChild(listBody);
+
+    truckData = truckDataAll[actiView];
+
+    filt = filtAll[actiView];
+    filtColumn = filtColumnAll[actiView];
+}
+

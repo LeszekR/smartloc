@@ -91,17 +91,20 @@ $slownik = dajSlownik(false);
 
         <?php } if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
+            <script src="../js/utils/viewParamsForw.js"></script>
             <script src="../js/actions/actions_forwarder.js"></script>
             <script src="../js/screen_trucks/truck_list_forwarder.js"></script>
             <script src="../js/screen_route/msg_list_forwarder.js"></script>
         
         <?php } else if ($gr == 3) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
+            <script src="../js/utils/viewParamsCust.js"></script>
             <script src="../js/actions/actions_customer.js"></script>
             <script src="../js/screen_trucks/truck_list_customer.js"></script>
             
         <?php } else if ($gr == 4) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
+            <script src="../js/utils/viewParamsCarr.js"></script>
             <script src="../js/actions/actions_carrier.js"></script>
             <script src="../js/screen_trucks/truck_list_carrier.js"></script>
             <script src="../js/screen_route/msg_list_carrier.js"></script>

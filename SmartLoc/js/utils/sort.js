@@ -1,16 +1,21 @@
+var sortTime;
+var sortColumn;
+var sortAscDesc;
+var sortFunc;
+
 //------------------------------------------------------------------------------
-function sortuj(e) {
+function sortTrucks(e) {
     var naglowek = e.target.id;
 
-    sortMem.sortColumn = naglowek.replace("nag_", "").replace("td_", "");
-    sortMem.kierunek = sortMem[naglowek];
-    sortMem[naglowek] = -sortMem[naglowek];
+    sortColumn = naglowek.replace("nag_", "").replace("td_", "");
+    
+    sortAscDesc = sortMem[actiView][naglowek];
 
-    switch (sortMem.sortColumn) {
+    switch (sortColumn) {
 
         case "czas_dojazdu":
             var teraz = (new Date()).getTime();
-            sortMem.teraz = Math.round(teraz / 1000 / 60);
+            sortTime = Math.round(teraz / 1000 / 60);
             sortFunc = sortCzasDojazdu;
             break;
 
@@ -22,22 +27,31 @@ function sortuj(e) {
             sortFunc = sortTekst;
     }
 
-    sortFuncAll[activeView] = sortFunc;
-    refreshSorting();
+    sortMem[actiView][naglowek] = -sortMem[actiView][naglowek];
+    sortAscDescAll[actiView] = sortAscDesc;
+    sortColumnAll[actiView] = sortColumn;
+    sortFuncAll[actiView] = sortFunc;
+
+    sortTruckTable();
 }
 
 
 //------------------------------------------------------------------------------
-function refreshSorting() {
+function sortTruckTable() {
     truckData.sort(sortFunc);
-    sortujListeSamoch();
+
+    listBody.innerHTML = "";
+    for (var i in truckData)
+        listBody.appendChild(truckData[i]["wiersz"]);
+
+    //    sortTrucksListeSamoch();
 }
 
 
 //------------------------------------------------------------------------------
 function sortBool(wiersz_1, wiersz_2) {
-    var tekst1 = wiersz_1[sortMem.sortColumn];
-    var tekst2 = wiersz_2[sortMem.sortColumn];
+    var tekst1 = wiersz_1[sortColumn];
+    var tekst2 = wiersz_2[sortColumn];
     var wynik;
 
     if (tekst1 === undefined && tekst2 === undefined)
@@ -53,15 +67,15 @@ function sortBool(wiersz_1, wiersz_2) {
     else
         wynik = -1;
 
-    return wynik * sortMem.kierunek;
+    return wynik * sortAscDesc;
 }
 
 
 //------------------------------------------------------------------------------
 function sortTekst(wiersz_1, wiersz_2) {
 
-    var tekst1 = wiersz_1[sortMem.sortColumn];
-    var tekst2 = wiersz_2[sortMem.sortColumn];
+    var tekst1 = wiersz_1[sortColumn];
+    var tekst2 = wiersz_2[sortColumn];
 
     if (tekst1 === "" && tekst2 === "")
         return 0;
@@ -71,7 +85,7 @@ function sortTekst(wiersz_1, wiersz_2) {
         return -1;
 
     else {
-        if (sortMem.kierunek == 1) {
+        if (sortAscDesc == 1) {
             return tekst1.toLowerCase().localeCompare(tekst2.toLowerCase());
         }
         else {
@@ -83,8 +97,6 @@ function sortTekst(wiersz_1, wiersz_2) {
 //------------------------------------------------------------------------------
 function sortCzasDojazdu(wiersz_1, wiersz_2) {
 
-    var wynnik;
-
     if (wiersz_1["status"] === "r" && wiersz_2["status"] === "r")
         wynik = 0;
     else if (wiersz_1["status"] === "r")
@@ -93,8 +105,8 @@ function sortCzasDojazdu(wiersz_1, wiersz_2) {
         wynik = -1;
 
     else {
-        var alarm1 = alarmSpoznienia(wiersz_1, sortMem.teraz);
-        var alarm2 = alarmSpoznienia(wiersz_2, sortMem.teraz);
+        var alarm1 = alarmSpoznienia(wiersz_1, sortTime);
+        var alarm2 = alarmSpoznienia(wiersz_2, sortTime);
 
         if (alarm1 !== alarm2) {
             wynik = alarm2 - alarm1;
@@ -104,22 +116,22 @@ function sortCzasDojazdu(wiersz_1, wiersz_2) {
             var kol1 = wiersz_1["status"] === "p" ? "czas_do_zal" : "czas_do_rozl";
             var kol2 = wiersz_2["status"] === "p" ? "czas_do_zal" : "czas_do_rozl";
 
-            if (sortMem.kierunek == 1)
+            if (sortAscDesc == 1)
                 wynik = wiersz_1[kol1] - (wiersz_2[kol2]);
             else
                 wynik = wiersz_2[kol2] - (wiersz_1[kol1]);
         }
     }
 
-    return wynik * sortMem.kierunek;
+    return wynik * sortAscDesc;
 }
 
-//------------------------------------------------------------------------------
-function sortujListeSamoch() {
-//    var listBody = dajElemPoId("samoch_lista_body");
-    listBody.innerHTML = "";
-    for (var i in truckData)
-        listBody.appendChild(truckData[i]["wiersz"]);
-}
+////------------------------------------------------------------------------------
+//function sortTrucksListeSamoch() {
+////    var listBody = dajElemPoId("samoch_lista_body");
+//    listBody.innerHTML = "";
+//    for (var i in truckData)
+//        listBody.appendChild(truckData[i]["wiersz"]);
+//}
 
 
