@@ -228,8 +228,8 @@
 
 /*============================================================================*/
 #okno_dodaj_uzytk {
-    position: absolute;
-    left: 32%;
+    position: fixed;
+    /*left: 32%;*/
     width: 24rem;
     padding: 1rem;
     /* height, top sa ustawianie w window_add_user.js*/

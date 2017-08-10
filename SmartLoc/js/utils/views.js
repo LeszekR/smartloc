@@ -1,14 +1,15 @@
 var openedDialogs = 0;
 
 //==============================================================================
-function pokazElement(nazwa) {
+function pokazElement(nazwa, centrujOkno = true) {
     var elementy = nazwa.split(",");
-    pokazElementy(elementy, false);
+    pokazElementy(elementy, centrujOkno, false);
 }
-function pokazElementy(elementy, jquer = true) {
+function pokazElementy(elementy, centrujOkno, jquer = true) {
     for (var i = 0; i < elementy.length; i++)
-        pokazJedenElem(elementy[i], jquer);
+        pokazJedenElem(elementy[i], centrujOkno, jquer);
 }
+
 //------------------------------------------------------------------------------
 function ukryjElement(nazwa) {
     var elementy = nazwa.split(",");
@@ -18,15 +19,22 @@ function ukryjElementy(elementy, jquer = true) {
     for (var i = 0; i < elementy.length; i++)
         ukryjJedenElem(elementy[i], jquer);
 }
+
 //------------------------------------------------------------------------------
-function pokazJedenElem(nazwa, jquer) {
+function pokazJedenElem(nazwa, centrujOkno, jquer) {
     if (nazwa === 'szyba')
         openedDialogs++;
+
     if (jquer)
         $('#' + nazwa).show();
     else
         document.getElementById(nazwa).classList.remove("ukryj");
+
+    if (nazwa.indexOf('okno') > -1 && centrujOkno)
+        setTimeout(centrujElement(nazwa), 1);
 }
+
+//------------------------------------------------------------------------------
 function ukryjJedenElem(nazwa, jquer) {
     if (nazwa === 'szyba') {
         openedDialogs--;
@@ -37,6 +45,20 @@ function ukryjJedenElem(nazwa, jquer) {
         $('#' + nazwa).hide();
     else
         document.getElementById(nazwa).classList.add("ukryj");
+}
+
+//==============================================================================
+function centrujElement(nazwa) {
+    var elem = document.getElementById(nazwa);
+
+    var szer = elem.offsetWidth;
+    var szerEkr = document.body.clientWidth;
+
+    var wys = elem.offsetHeight;
+    var wysEkr = document.body.clientHeight;
+
+    elem.style.left = (szerEkr - szer) / 2 + 'px';
+    elem.style.top = (wysEkr - wys) / 2 + 'px';
 }
 
 //==============================================================================
@@ -128,7 +150,7 @@ function pokazOknoZlecZamkn() {
     setTimeout(function () {
         initOrdersClosed();
         ukryjProgres();
-        pokazElement("szyba,okno_zlec_zamkn");
+        pokazElement("szyba,okno_zlec_zamkn", false);
         $('#okres_zlec_zamkn_od').focus();
     }, 1);
 }
@@ -193,7 +215,7 @@ function ukryjAkcjeSamochodu() {
 //==============================================================================
 function pokazFiltrSamochodow() {
     tworzFiltrSamochodow();
-    pokazElement("szyba,okno_filtr_samochodow");
+    pokazElement("szyba,okno_filtr_samochodow", false);
 }
 function ukryjFiltrSamochodow() {
     ukryjElement("szyba,okno_filtr_samochodow");
@@ -207,7 +229,7 @@ function pokazMenu() {
     var szerPrzy = przycRect.right - przycRect.left;
     menu.style.left = (przycisk.offsetLeft + szerPrzy - 190).toString() + "px";
     menu.style.top = "-0.2rem";
-    pokazElement("szyba,okno_menu");
+    pokazElement("szyba,okno_menu", false);
 }
 //------------------------------------------------------------------------------
 function ukryjMenu() {
@@ -219,7 +241,7 @@ function pokazMenuZlecZamkn() {
     var przycisk = dajElemPoId("prz_sam_zlecenia");
     var menu = dajElemPoId("okno_menu_zlec_zamkn");
 
-    pokazElement("szyba,okno_menu_zlec_zamkn");
+    pokazElement("szyba,okno_menu_zlec_zamkn", false);
 
     var przycRect = przycisk.getBoundingClientRect();
     var menuRect = menu.getBoundingClientRect();
@@ -289,11 +311,12 @@ function pokazDodajUzytkownika() {
 }
 
 //------------------------------------------------------------------------------
-function ukryjDodajUzytkownika() {
+function ukryjDodajUzytkownika(tx) {
     activateView(frozenView);
     ukryjElement("szyba,okno_dodaj_uzytk");
     if ($('#form_zapomnialem').css("display") != "none")
         ukryjZapomnialem();
+    dialog(tx);
 }
 
 //==============================================================================
@@ -316,3 +339,18 @@ function pokazWyborPlikow() {
     $(wyborPlikow).val('');
     $(wyborPlikow).trigger('click');
 }
+
+////==============================================================================
+//function dajSzer(nazwa) {
+//    var di = dajElemPoId(nazwa);
+//    var szer = di.style.width;
+//    
+//    if (szer.substr(szer.length - 1, 1) === '%')
+//        return document.body.clientWidth * parseInt(szer.substr(0, szer.length - 1));
+//    else if (szer.substr(szer.length - 2, 2) === 'px')
+//        return parseInt(szer.substr(0, szer.length - 2));
+//    else if (szer.substr(szer.length - 2, 2) === 'rem') {
+//        return parseInt(szer.substr(0, szer.length - 3)) * parseFloat(getComputedStyle(di).fontSize);
+//    }
+//    return null;
+//}

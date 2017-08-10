@@ -6,12 +6,6 @@ function dialog(tx, centruj, przycisk, x, y) {
     if (tx === '')
         return;
 
-    if (centruj === undefined)
-        centruj = true;
-    
-    if (przycisk === undefined)
-        przycisk = true;
-    
     if (x === undefined || y === undefined) {
 
         var txDlugosc = tx.length;
@@ -41,17 +35,21 @@ function dialog(tx, centruj, przycisk, x, y) {
     var tekst = $("#dialog_tekst");
     var przyc = $("#dialog_przyc");
 
+    var docSzer = document.body.clientWidth;
+    var docWys = document.body.clientHeight;
 
-    var szer = x / 100 * document.body.clientWidth;
-    var wys = y / 100 * document.body.clientHeight;
+    var szer = x / 100 * docSzer;
+    var wys = y / 100 * docWys;
     var jedn = parseFloat(getComputedStyle(di).fontSize);
 
     $(di).css({
         width: szer + "px",
         height: wys + "px",
         position: 'fixed',
-        left: (100 - x) / 2 + "%",
-        top: (100 - y) / 2 + "%",
+//        left: (100 - x) / 2 + "%",
+//        top: (100 - y) / 2 + "%",
+//        left: (docSzer - szer) / 2 + "px",
+//        top: (docWys - wys) / 2 + "px",
         padding: jedn + "px",
         overflow: 'hidden'
     });
@@ -74,7 +72,7 @@ function dialog(tx, centruj, przycisk, x, y) {
     });
 
 
-    if (centruj)
+    if (centruj === undefined || centruj === true)
         $(tekst).css({
             'max-width': (szer) + "px",
             'max-height': (wys - 2.5 * jedn) + "px",
@@ -95,7 +93,7 @@ function dialog(tx, centruj, przycisk, x, y) {
 
     $(tekst).html(tx);
 
-    if (przycisk)
+    if (przycisk === undefined || przycisk === true)
         pokazElement("dialog_przyc,prz_dialog_ok");
     else
         ukryjElement("dialog_przyc");

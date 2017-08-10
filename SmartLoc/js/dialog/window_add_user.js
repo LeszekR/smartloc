@@ -73,7 +73,7 @@ function initZmienHaslo() {
 
     $("#okno_dodaj_uzytk").height('20.7rem');
     $("#form_nowy_uzytk").height('16.5rem');
-    $('#okno_dodaj_uzytk').css('top', '6rem');
+//    $('#okno_dodaj_uzytk').css('top', '6rem');
 }
 
 //------------------------------------------------------------------------------
@@ -104,7 +104,7 @@ function initDodajUzytk() {
 
     $("#okno_dodaj_uzytk").height('34.5rem');
     $("#form_nowy_uzytk").height('29.8rem');
-    $('#okno_dodaj_uzytk').css('top', '1.0rem');
+//    $('#okno_dodaj_uzytk').css('top', '1.0rem');
 }
 
 //------------------------------------------------------------------------------
