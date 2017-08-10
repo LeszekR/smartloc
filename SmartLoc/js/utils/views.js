@@ -1,3 +1,44 @@
+var openedDialogs = 0;
+
+//==============================================================================
+function pokazElement(nazwa) {
+    var elementy = nazwa.split(",");
+    pokazElementy(elementy, false);
+}
+function pokazElementy(elementy, jquer = true) {
+    for (var i = 0; i < elementy.length; i++)
+        pokazJedenElem(elementy[i], jquer);
+}
+//------------------------------------------------------------------------------
+function ukryjElement(nazwa) {
+    var elementy = nazwa.split(",");
+    ukryjElementy(elementy, false);
+}
+function ukryjElementy(elementy, jquer = true) {
+    for (var i = 0; i < elementy.length; i++)
+        ukryjJedenElem(elementy[i], jquer);
+}
+//------------------------------------------------------------------------------
+function pokazJedenElem(nazwa, jquer) {
+    if (nazwa === 'szyba')
+        openedDialogs++;
+    if (jquer)
+        $('#' + nazwa).show();
+    else
+        document.getElementById(nazwa).classList.remove("ukryj");
+}
+function ukryjJedenElem(nazwa, jquer) {
+    if (nazwa === 'szyba') {
+        openedDialogs--;
+        if (openedDialogs > 0)
+            return;
+    }
+    if (jquer)
+        $('#' + nazwa).hide();
+    else
+        document.getElementById(nazwa).classList.add("ukryj");
+}
+
 //==============================================================================
 function pokazDialog() {
     pokazElement("szyba,okno_dialog");
@@ -18,7 +59,7 @@ function ukryjProgres() {
 
 //==============================================================================
 function pokazSamochody() {
-    samoch_html.forEach(pokazElement);    
+    samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
     zlec_html.forEach(ukryjElement);
@@ -26,7 +67,7 @@ function pokazSamochody() {
 }
 
 //------------------------------------------------------------------------------
-function showTrucks() {    
+function showTrucks() {
     clearCarsWithinRangeView();
     pokazSamochody();
     activateView("currentOrders");

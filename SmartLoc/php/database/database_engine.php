@@ -36,7 +36,7 @@ class BazaPg {
             $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
 
             // lokalnie
-            if (strpos($adrStart, 'C:/IDE/XAMPP/htdocs/') !== false) {
+            if (strpos($adrStart, '/XAMPP/htdocs/') !== false || strpos($adrStart, '/Xampp/htdocs/') !== false) {
                 self::$host = ('192.168.2.220');
 //                self::$baza = 'rm_robocza';
                 self::$baza = 'rm_robocza_develop';

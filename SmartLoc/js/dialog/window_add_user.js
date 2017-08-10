@@ -62,7 +62,7 @@ function initZmienHaslo() {
     $("#form_nowy_uzytk #div_nowy_uzytk .pole_tekst").each(function () {
         $(this).removeClass('wymagane');
     });
-    
+
     zamienLoginyMiejscami(false);
 
     pokazElementy(pokaz);
@@ -129,9 +129,7 @@ function zapiszNowyUzytk() {
     // okno błędu lub zapisanie użytkownika
     if (komunikat !== '')
         dialog(komunikat, 30, 50);
-    else {
-        ukryjDodajUzytkownika();
+    else
         zapiszUzytk();
-    }
 }
 

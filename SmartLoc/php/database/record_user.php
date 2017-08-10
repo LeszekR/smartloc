@@ -10,9 +10,15 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     $user = sprawdzLogowanie();
 
-    $ok = false;
-    if ($user !== false) {
 
+    // błąd autoryzacji (logowania)
+    if ($user === false) {
+        require $ROOT . '/php/utils/send_http_response.php';
+        sendHttpResponse(401, 'blad_logowania');
+    }
+
+    // autoryzacja prawidłowa
+    else {
         $imie = getPost('imie');
         $nazwisko = getPost('nazwisko');
         $firma_id = getPost('firma_id');
@@ -30,7 +36,9 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
         ];
         $hash = password_hash($haslo_nowe, PASSWORD_BCRYPT, $options);
 
+        $ok = false;
         $daneUzytk = '';
+
         if ($imie === '') {
             updLoginPass($log_login, $login_nowy, $hash);
             $daneUzytk = '- ' . $login_nowy . '<br>- ' . $haslo_nowe;
@@ -43,7 +51,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
 
         // komunikat dla użytkownika o rezultacie zapisu
-        require_once $ROOT . '/php/utils/dictionary.php';
+        require $ROOT . '/php/utils/dictionary.php';
         $slownik = dajSlownik(false);
         ob_clean();
         if ($ok) {

@@ -2,6 +2,7 @@
 //function dialog(tx, centruj = true, przycisk = true, x, y) {
 function dialog(tx, centruj, przycisk, x, y) {
 
+
     if (tx === '')
         return;
 

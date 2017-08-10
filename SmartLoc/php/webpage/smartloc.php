@@ -53,6 +53,7 @@ $slownik = dajSlownik(false);
         <script src="../js/utils/variables.js"></script>
         <script src="../js/utils/views.js"></script>
         <script src="../js/utils/filterList.js"></script>
+        <script src="../js/utils/httpError.js"></script>
 
         <script src="../js/actions/actions.js"></script>
         <script src="../js/screen_trucks/actions_truck_list.js"></script>

@@ -209,26 +209,6 @@ function dajDzieckoPoKlasie(parentElem, klLista) {
 }
 
 //==============================================================================
-function pokazElement(nazwa) {
-    var elementy = nazwa.split(",");
-    for (var i = 0; i < elementy.length; i++)
-        document.getElementById(elementy[i]).classList.remove("ukryj");
-}
-function ukryjElement(nazwa) {
-    var elementy = nazwa.split(",");
-    for (var i = 0; i < elementy.length; i++)
-        document.getElementById(elementy[i]).classList.add("ukryj");
-}
-function pokazElementy(elementy) {
-    for (var i = 0; i < elementy.length; i++)
-        $('#' + elementy[i]).show();
-}
-function ukryjElementy(elementy) {
-    for (var i = 0; i < elementy.length; i++)
-        $('#' + elementy[i]).hide();
-}
-
-//==============================================================================
 function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }

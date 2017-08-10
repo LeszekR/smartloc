@@ -242,21 +242,37 @@ function ustawKontrah(json) {
 function zapiszUzytk() {
     var form = $('#form_nowy_uzytk');
 
-    $.post('../php/database/record_user.php',
-            {
-                log_login: $(form).find('#log_login').val(),
-                log_haslo: $(form).find('#log_haslo').val(),
-                imie: $(form).find('#imie').val(),
-                nazwisko: $(form).find('#nazwisko').val(),
-                firma_id: $(form).find('#firma').val(),
-                login: $(form).find('#login').val(),
-                haslo: $(form).find('#haslo').val(),
-                mail: $(form).find('#mail').val(),
-                grupa_id: $(form).find('#grupa').val()
-            },
-            wynikZapytBazy, false);
+    $.ajax({
+        method: 'POST',
+        url: '../php/database/record_user.php',
+        async: false,
+        data: {
+            log_login: $(form).find('#log_login').val(),
+            log_haslo: $(form).find('#log_haslo').val(),
+            imie: $(form).find('#imie').val(),
+            nazwisko: $(form).find('#nazwisko').val(),
+            firma_id: $(form).find('#firma').val(),
+            login: $(form).find('#login').val(),
+            haslo: $(form).find('#haslo').val(),
+            mail: $(form).find('#mail').val(),
+            grupa_id: $(form).find('#grupa').val()
+        },
+        success: ukryjDodajUzytkownika,
+        error: httpErrorShow
+    });
 }
 
+//------------------------------------------------------------------------------
+function newPassword(login) {
+    $.ajax({
+        method: 'POST',
+        url: '../php/log_in/new_password.php',
+        async: false,
+        data: {log_login: login},
+        success: ukryjZapomnialem
+    })
+            .fail(httpErrorShow);
+}
 
 
 // INNE
