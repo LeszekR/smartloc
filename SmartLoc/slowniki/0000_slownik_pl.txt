@@ -198,6 +198,9 @@ zaloguj::zaloguj
 blad_logowania::Nieprawidłowy login lub hasło.
 potw_nowe_haslo::Czy na pewno chcesz zmienić hasło?
 wyslij_nowe_haslo::wyślij mi nowe hasło
+nowe_haslo_brak_login::Takiego loginu nie ma w bazie danych.
+nowe_haslo_blad::Nie udało się wysłać nowego hasła.~Błąd serwera.
+noew_haslo_ok::Wysłano nowe hasło na twój adres email.
 nie::nie
 tytul_zmien_haslo::Zmiana loginu, hasła
 dodaj_uzytk::Dodaj użytkownika

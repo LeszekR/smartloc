@@ -101,8 +101,24 @@ function noweHaslo() {
 
     var login = $('#log_login').val();
 
-    if (login == '')
+    if (login === '')
         $('#blad_hasla').html(slownik["pusty_login"]);
-    else 
+    else
         newPassword(login);
+}
+
+//------------------------------------------------------------------------------
+function newPassword(login) {
+    $.ajax({
+        method: 'POST',
+        url: '../php/log_in/new_password.php',
+        async: false,
+        data: {log_login: login},
+        success: ukryjZapomnialem
+    }).fail(httpResult);
+}
+
+//------------------------------------------------------------------------------
+function httpResult(jqXHR, textStatus, errorThrown) {
+    $('#blad_hasla').html(jqXHR.responseText);
 }

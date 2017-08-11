@@ -40,16 +40,16 @@ if (isset($_POST['log_login']) && !empty($_POST['log_login'])) {
     $subject = 'Nowe hasło';
     $body = "<b>Tymczasowe hasło:</b> $newPassword";
 
-    if (send_email('dominik.krenski@gmail.com', 'dominik.krenski@gmail.com', $subject, $body) === false) {
-        sendHttpResponse(500);
+    if (send_email('smtloc@gmail.com', $email, $subject, $body) === false) {
+        sendHttpResponse(500, 'now_haslo_blad');
     }
 
-    sendHttpResponse(200);
+    sendHttpResponse(200, 'nowe_haslo_ok');
 
     ob_flush();
-    
-} else {
+}
+else {
     // TODO - obsłużyć żądanie nowego hasła gdy nie ma loginu w POST
-    sendHttpResponse(400);
+    sendHttpResponse(400, 'nowe_haslo_brak_login');
     ob_flush();
 }

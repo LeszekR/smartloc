@@ -262,18 +262,6 @@ function zapiszUzytk() {
     });
 }
 
-//------------------------------------------------------------------------------
-function newPassword(login) {
-    $.ajax({
-        method: 'POST',
-        url: '../php/log_in/new_password.php',
-        async: false,
-        data: {log_login: login},
-        success: ukryjZapomnialem
-    })
-            .fail(httpErrorShow);
-}
-
 
 // INNE
 //==============================================================================

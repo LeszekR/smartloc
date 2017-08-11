@@ -29,11 +29,11 @@ function send_email($sender, $receiver, $subject, $body) {
     
     // Nazwa użytkownika
     // TODO - przenieść ustawianie danych konfituracyjnych konta mail do pliku konfiguracyjnego
-    $mail->Username = "dominik.tmp@gmail.com";
+    $mail->Username = "smtloc@gmail.com";
     
     // Hasło użytkownika
     // TODO - przenieść ustawianie danych konfituracyjnych konta mail do pliku konfiguracyjnego
-    $mail->Password = "Dominik1984";
+    $mail->Password = "mozaRtopUs200!";
     
     $mail->CharSet = 'UTF-8';
     
