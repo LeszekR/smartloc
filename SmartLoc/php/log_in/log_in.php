@@ -12,7 +12,7 @@ $uzytkownik = sprawdzLogowanie();
 // błąd logowania
 if ($uzytkownik === false) {
     require $ROOT . '/php/utils/send_http_response.php';
-    sendHttpResponse(401, 'blad_logowania');
+    sendHttpResponse(401);
 }
 
 // logowanie prawidłowe

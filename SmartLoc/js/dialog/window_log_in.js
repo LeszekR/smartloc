@@ -106,7 +106,7 @@ function noweHaslo() {
 
     var login = $('#log_login').val();
 
-    if (login == '')
+    if (login === '')
         bladBrakLogin();
 
     else {

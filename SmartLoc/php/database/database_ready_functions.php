@@ -21,6 +21,13 @@ function setCronSms($phone, $activateSms) {
 function selLogIn($log_login) {
     return sqlSelect('selLogIn', 'smartloc.uzytkownik', 'imie, nazwisko, haslo, firma_id, grupa_id', "login=$1", array($log_login));
 }
+
+//------------------------------------------------------------------------------
+function selEmail($log_login) {
+    $sql = 'SELECT mail FROM smartloc.uzytkownik WHERE login=$1';
+    return BazaPg::sqlZapytanie('selEmail', $sql, [$log_login]);
+}
+
 //------------------------------------------------------------------------------
 function selFirebaseId($phone) {
     return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
@@ -473,6 +480,10 @@ function updPhonePassword($hash, $phone) {
 }
 function updLoginPass($superUserLogin, $login, $hash) {
     sqlUpdate('updLoginPass', 'smartloc.uzytkownik', 'login=$2, haslo=$3', 'login=$1', array($superUserLogin, $login, $hash));
+}
+
+function updUserPass($login, $hash) {
+    sqlUpdate('updUserPass', 'smartloc.uzytkownik', 'haslo=$2', 'login=$1', [$login, $hash]);
 }
 
 
