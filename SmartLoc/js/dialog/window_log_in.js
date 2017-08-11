@@ -67,11 +67,6 @@ function bladLogowania() {
 }
 
 //------------------------------------------------------------------------------
-function bladBrakLogin() {
-    $('#blad_hasla').html(slownik["pusty_login"]);
-}
-
-//------------------------------------------------------------------------------
 function zaloguj() {
 
     if (pustePola('form_logowanie', 'blad_hasla')) {
@@ -106,16 +101,8 @@ function noweHaslo() {
 
     var login = $('#log_login').val();
 
-    if (login === '')
-        bladBrakLogin();
-
-    else {
-        $.ajax({
-            method: 'POST',
-            url: '../php/log_in/new_password.php',
-            data: {log_login: login}
-        });
-
-        ukryjZapomnialem();
-    }
+    if (login == '')
+        $('#blad_hasla').html(slownik["pusty_login"]);
+    else 
+        newPassword(login);
 }

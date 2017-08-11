@@ -9,7 +9,7 @@ function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
         $msg = '';
     }
     else {
-        require_once $ROOT . '/php/utils/dictionary.php';
+        require $ROOT . '/php/utils/dictionary.php';
         $msg = dajSlownik(false)[$dictionaryKey];
     }
 
