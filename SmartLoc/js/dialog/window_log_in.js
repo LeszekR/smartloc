@@ -114,11 +114,17 @@ function newPassword(login) {
         url: '../php/log_in/new_password.php',
         async: false,
         data: {log_login: login},
-        success: ukryjZapomnialem
-    }).fail(httpResult);
+        success: newPasswOk
+    }).fail(newPasswError);
 }
 
 //------------------------------------------------------------------------------
-function httpResult(jqXHR, textStatus, errorThrown) {
+function newPasswError(jqXHR, textStatus, errorThrown) {
     $('#blad_hasla').html(jqXHR.responseText);
+}
+
+//------------------------------------------------------------------------------
+function newPasswOk(jqXHR, textStatus, errorThrown) {
+    $('#blad_hasla').html(jqXHR.responseText);
+    ukryjZapomnialem();
 }

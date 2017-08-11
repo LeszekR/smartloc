@@ -33,7 +33,7 @@ function send_email($sender, $receiver, $subject, $body) {
     
     // Hasło użytkownika
     // TODO - przenieść ustawianie danych konfituracyjnych konta mail do pliku konfiguracyjnego
-    $mail->Password = "mozaRtopUs200!";
+    $mail->Password = "mozaRtopUs500!";
     
     $mail->CharSet = 'UTF-8';
     
