@@ -30,18 +30,24 @@ class BazaPg {
             self::$host = ($_SERVER['SERVER_ADDR']);
             self::$baza = 'rm_robocza_develop';
         }
-        
+
         // w biurze
         else {
             $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
 
             // lokalnie
-            if (strpos($adrStart, '/XAMPP/htdocs/') !== false || strpos($adrStart, '/Xampp/htdocs/') !== false) {
+            if (strpos($adrStart, '/XAMPP/htdocs/') !== false) {
                 self::$host = ('192.168.2.220');
 //                self::$baza = 'rm_robocza';
                 self::$baza = 'rm_robocza_develop';
             }
-            
+
+            // lokalnie - Dominik
+            else if (strpos ($adrStart, '/Xampp/htdocs/') !== false) {
+                self::$host = ('localhost');
+                self::$baza = 'rm_robocza_develop';
+            }
+
             // z serwera
             else {
                 self::$host = ($_SERVER['SERVER_ADDR']);
@@ -150,7 +156,8 @@ class BazaPg {
                 echo $e;
                 exit(1);
             }
-        } while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
+        }
+        while ($wynik === false && microtime(true) < $czasStart + $maxCzasProbowania);
 
         if (substr($sql, 0, 6) === 'SELECT') {
             return $wynik;
@@ -239,6 +246,7 @@ class BazaPg {
             }
         }
     }
+
 }
 
 //------------------------------------------------------------------------------
