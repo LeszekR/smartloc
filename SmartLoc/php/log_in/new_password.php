@@ -45,11 +45,8 @@ if (isset($_POST['log_login']) && !empty($_POST['log_login'])) {
     }
 
     sendHttpResponse(200, 'nowe_haslo_ok');
-
-    ob_flush();
 }
 else {
     // TODO - obsłużyć żądanie nowego hasła gdy nie ma loginu w POST
     sendHttpResponse(400, 'nowe_haslo_brak_login');
-    ob_flush();
 }

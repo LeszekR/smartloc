@@ -1,6 +1,5 @@
 <?php
 
-//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 $transakcja = true;
 
 //------------------------------------------------------------------------------
@@ -26,7 +25,8 @@ class BazaPg {
     private static function setDataBaseAddr() {
 
         // poza siecią biurową
-        if (gethostbyaddr('192.168.2.220') === '192.168.2.220') {
+//        $ad = gethostbyaddr('192.168.2.254');
+        if (gethostbyaddr('192.168.2.252') === '192.168.2.252') {
             self::$host = ($_SERVER['SERVER_ADDR']);
             self::$baza = 'rm_robocza_develop';
         }
@@ -37,8 +37,7 @@ class BazaPg {
 
             // lokalnie
             if (strpos($adrStart, '/XAMPP/htdocs/') !== false) {
-                self::$host = ('192.168.2.220');
-//                self::$baza = 'rm_robocza';
+                self::$host = ('192.168.2.252');
                 self::$baza = 'rm_robocza_develop';
             }
 
@@ -50,8 +49,9 @@ class BazaPg {
 
             // z serwera
             else {
-                self::$host = ($_SERVER['SERVER_ADDR']);
-                self::$baza = 'rm_robocza';
+                self::$host = ('192.168.2.252');
+//                self::$host = ($_SERVER['SERVER_ADDR']);
+                self::$baza = 'rm_robocza_develop';
             }
         }
     }
@@ -72,7 +72,8 @@ class BazaPg {
             self::$db = pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
-                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:"));
+                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 
+                        "<br> ". "host=$host dbname=$baza user=$uzytk password=$haslo"));
             }
         }
     }
@@ -252,7 +253,7 @@ class BazaPg {
 //------------------------------------------------------------------------------
 class PostgresException extends Exception {
 
-    function __construct($rs, $error, $sql) {
+    function __construct($rs, $error, $sql = '') {
         parent::__construct(self::dajBlad($rs, $error, $sql));
     }
 
