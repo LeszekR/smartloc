@@ -32,13 +32,7 @@ function send_email($sender, $receiver, $subject, $body) {
     $mail->Username = "smtloc@gmail.com";
     
     // Hasło użytkownika
-    // TODO - przenieść ustawianie danych konfituracyjnych konta mail do pliku konfiguracyjnego
-//    $mail->Password = "mozaRtopUs500!";
     $mail->Password = getenv('GMAIL_PASS');
-//    $mail->Password = getenv('TEMP');
-    
-    $test = $mail->Password;
-
     
     $mail->CharSet = 'UTF-8';
     

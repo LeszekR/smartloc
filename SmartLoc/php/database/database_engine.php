@@ -26,13 +26,14 @@ class BazaPg {
 
         // poza siecią biurową
 //        $ad = gethostbyaddr('192.168.2.254');
-        if (gethostbyaddr('192.168.2.252') === '192.168.2.252') {
-            self::$host = ($_SERVER['SERVER_ADDR']);
-            self::$baza = 'rm_robocza_develop';
-        }
-
-        // w biurze
-        else {
+//        if (gethostbyaddr('192.168.2.254') === '192.168.2.254') {
+//        if (gethostbyname('qnap-ubuntu') === 'qnap-ubuntu') {
+//            self::$host = ($_SERVER['SERVER_ADDR']);
+//            self::$baza = 'rm_robocza_develop';
+//        }
+//
+//        // w biurze
+//        else {
             $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
 
             // lokalnie
@@ -53,7 +54,7 @@ class BazaPg {
 //                self::$host = ($_SERVER['SERVER_ADDR']);
                 self::$baza = 'rm_robocza_develop';
             }
-        }
+//        }
     }
 
     //......................................................

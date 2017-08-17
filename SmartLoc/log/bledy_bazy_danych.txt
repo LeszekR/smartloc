@@ -1144,3 +1144,8 @@ LINE 27: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
 17-08-17 13:45:52 ERROR: HTTP status 401; msg:
 17-08-17 13:45:53 ERROR: HTTP status 401; msg:
 17-08-17 13:46:41 ERROR: HTTP status 401; msg:
+17-08-17 17:13:38 ERROR: HTTP status 401; msg:
+17-08-17 17:18:08 ERROR: HTTP status 401; msg:
+17-08-17 17:24:14 Postgres:<br>ERROR:  prepared statement "selLogIn" does not exist<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-08-17 17:27:34 Postgres:<br>ERROR:  prepared statement "selLogIn" does not exist<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-08-17 17:34:05 ERROR: HTTP status 401; msg:
