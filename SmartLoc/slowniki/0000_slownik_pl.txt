@@ -200,7 +200,10 @@ potw_nowe_haslo::Czy na pewno chcesz zmienić hasło?
 wyslij_nowe_haslo::wyślij mi nowe hasło
 nowe_haslo_brak_login::Takiego loginu nie ma w bazie danych.
 nowe_haslo_blad::Nie udało się wysłać nowego hasła.~Błąd serwera.
-noew_haslo_ok::Wysłano nowe hasło na twój adres email.
+nowe_haslo_ok::Wysłano nowe hasło na twój adres email.
+nowe_haslo_mail_temat::Smartloc.pl - nowe hasło
+nowe_haslo_mail_1::Wiadomość z systemu smartloc.pl.<br>Twoje nowe hasło
+nowe_haslo_mail_2::Po zalogowaniu możesz zmienić to hasło na własne klikając: "ustawienia" / "zmień hasło".
 nie::nie
 tytul_zmien_haslo::Zmiana loginu, hasła
 dodaj_uzytk::Dodaj użytkownika

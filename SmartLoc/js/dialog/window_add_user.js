@@ -74,6 +74,9 @@ function initZmienHaslo() {
     $("#okno_dodaj_uzytk").height('20.7rem');
     $("#form_nowy_uzytk").height('16.5rem');
 //    $('#okno_dodaj_uzytk').css('top', '6rem');
+
+    // red colour of error msg field
+    colorPasswInfo(true);
 }
 
 //------------------------------------------------------------------------------
@@ -105,6 +108,9 @@ function initDodajUzytk() {
     $("#okno_dodaj_uzytk").height('34.5rem');
     $("#form_nowy_uzytk").height('29.8rem');
 //    $('#okno_dodaj_uzytk').css('top', '1.0rem');
+
+    // red colour of error msg field
+    colorPasswInfo(true);
 }
 
 //------------------------------------------------------------------------------

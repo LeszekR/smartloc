@@ -6,7 +6,7 @@
         <h2 data-tx="haslo" class="form_opis_pola"><?php echo $slownik["haslo"]; ?></h2>
         <input id="log_haslo" type="password" name="log_haslo" class="pole_tekst wymagane">
 
-        <h3 class="blad_form" id="blad_hasla"></h3>
+        <h3 class="blad_form fontAlarm" id="blad_hasla"></h3>
 
         <div id="blad_log_tekst" style="display:none;">
             <?php echo '{"blad_logowania":"' . $slownik["blad_logowania"] . '",'  .

@@ -4,6 +4,9 @@
 .alarm {background-color: alarmTlo; font-weight: bold;}
 .off {color: nieaktFront; font-style: italic; font-weight: normal;}
 
+.fontAlarm{color: red; }
+.fontOk{color: black;}
+
 input:disabled, select:disabled {background-color: nieaktTlo; color: nieaktFront;}
 
 /*============================================================================*/
@@ -214,9 +217,7 @@ select:focus {
     border-top: borderCienkiPx borderOknoKolor;
 }
 /*============================================================================*/
-.blad_form{
-    color: red;
-}
 #blad_haslo_nowe {
     border-bottom: borderCienkiPx borderOknoKolor;
+    color: red;
 }

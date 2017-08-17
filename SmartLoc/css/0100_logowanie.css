@@ -60,10 +60,10 @@ input {
 
 /*----------------------------------------------------------------------------*/
 .blad_form {
-    width: 17.6rem;
+    width: 16.6rem;
     height: 1.8rem;
     padding-top: 0.2rem;
-    padding-left: 6rem;
+    padding-left: 7rem;
     margin-right: 0;
 }
 .form_dane > * {
@@ -116,9 +116,8 @@ input {
 }
 #okno_logowanie h3 {
     font-family: "Arial", serif;
-    font-size: 0.8rem;
+    font-size: 0.9rem;
     font-weight: normal;
-    color: red;
 }
 .ukryj {
     display: none;

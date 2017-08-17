@@ -36,12 +36,14 @@ if (isset($_POST['log_login']) && !empty($_POST['log_login'])) {
     updUserPass($login, $hash);
 
     // Wysłanie maila
-    //TODO pobrać ze słownika
-    $subject = 'Nowe hasło';
-    $body = "<b>Tymczasowe hasło:</b> $newPassword";
+    $dictionary = dajSlownik(false);
+    $subject = $dictionary['nowe_haslo_mail_temat'];
+    $body = $dictionary['nowe_haslo_mail_1'] . ': ';
+    $body .= '&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp<b>' . $newPassword . ':</b>';
+    $body .= '<br><br>' . $dictionary['nowe_haslo_mail_2'];
 
     if (send_email('smtloc@gmail.com', $email, $subject, $body) === false) {
-        sendHttpResponse(500, 'now_haslo_blad');
+        sendHttpResponse(500, 'nowe_haslo_blad');
     }
 
     sendHttpResponse(200, 'nowe_haslo_ok');

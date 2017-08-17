@@ -1,5 +1,7 @@
 <?php
 
+require $ROOT . '/php/utils/dictionary.php';
+
 //------------------------------------------------------------------------------
 function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
     
@@ -9,7 +11,6 @@ function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
         $msg = '';
     }
     else {
-        require $ROOT . '/php/utils/dictionary.php';
         $msg = dajSlownik(false)[$dictionaryKey];
     }
 

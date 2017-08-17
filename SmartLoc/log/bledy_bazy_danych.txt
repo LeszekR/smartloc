@@ -1002,3 +1002,4 @@ LINE 28: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
 17-08-16 13:01:40 ERROR: HTTP status 401; msg:
 17-08-16 14:51:32 ERROR: HTTP status 401; msg:
 17-08-16 14:52:09 ERROR: HTTP status 401; msg:
+17-08-17 10:50:28 ERROR: HTTP status 401; msg:

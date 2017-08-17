@@ -120,11 +120,28 @@ function newPassword(login) {
 
 //------------------------------------------------------------------------------
 function newPasswError(jqXHR, textStatus, errorThrown) {
-    $('#blad_hasla').html(jqXHR.responseText);
+    $('#blad_hasla').html(jqXHR);
+    colorPasswInfo(true);
 }
 
 //------------------------------------------------------------------------------
 function newPasswOk(jqXHR, textStatus, errorThrown) {
-    $('#blad_hasla').html(jqXHR.responseText);
+    $('#blad_hasla').html(jqXHR);
+    colorPasswInfo(false);
     ukryjZapomnialem();
+}
+
+//------------------------------------------------------------------------------
+function colorPasswInfo(alarm) {
+    var infoField = $('#blad_hasla');
+    if (alarm === true) {
+        $(infoField).addClass('fontAlarm');
+        $(infoField).removeClass('fontOk');
+    }
+    else {
+        $(infoField).removeClass('fontAlarm');
+        $(infoField).addClass('fontOk');
+
+    }
+
 }
