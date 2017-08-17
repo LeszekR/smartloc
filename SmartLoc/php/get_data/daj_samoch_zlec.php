@@ -143,7 +143,7 @@ function kryteriaZlecZamkn($grupa_id) {
 
             $czyjTermin;
             if ($grupa_id !== 4) {
-                $czyjTermin = 'przewoznik';
+                $czyjTermin = 'przew';
             }
             else {
                 $czyjTermin = 'klient';

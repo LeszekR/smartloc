@@ -38,6 +38,10 @@ function sortTrucks(e) {
 
 //------------------------------------------------------------------------------
 function sortTruckTable() {
+    if (truckData.prop && truckData.prop.constructor !== Array)
+//    if (truckData.constructor !== Array)
+        return;
+    
     truckData.sort(sortFunc);
 
     listBody.innerHTML = "";
