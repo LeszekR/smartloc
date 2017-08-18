@@ -62,7 +62,7 @@ class BazaPg {
 
         if (!isset(self::$db)) {
             $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-            $ini = parse_ini_file($ROOT . './php/conf/smartloc.ini');
+            $ini = parse_ini_file($ROOT . '/php/conf/smartloc.ini');
             
             $host = $ini['db_host'];
             $baza = $ini['db_name'];
@@ -72,8 +72,9 @@ class BazaPg {
             self::$db = pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
-                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 
-                        "<br> ". "host=$host dbname=$baza user=$uzytk password=$haslo"));
+//                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 
+//                        "<br> ". "host=$host dbname=$baza user=$uzytk password=$haslo"));
+                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
             }
         }
     }

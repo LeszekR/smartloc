@@ -3,23 +3,23 @@ var pendingTruckChecksCount;
 var lastNewOrderData = null;
 
 //------------------------------------------------------------------------------
-function showTrucksWithinRange(){
-	wczytaj(function(){
-		var lat = data_adr[0]['y'];
-		var lng = data_adr[0]['x'];
-		var t_koniec = data_adr[0]['t_koniec'];
-		searchForTrucksWithinRange(lat, lng, t_koniec);
-	});
+function showTrucksWithinRange() {
+    wczytaj(function () {
+        var lat = data_adr[0]['y'];
+        var lng = data_adr[0]['x'];
+        var t_koniec = data_adr[0]['t_koniec'];
+        searchForTrucksWithinRange(lat, lng, t_koniec);
+    });
 }
 
 //------------------------------------------------------------------------------
 // Funkcja asynchroniczna! Po zakończeniu woła showTrucksWithinRange
 function searchForTrucksWithinRange(lat, lng, czas) {
-	clearCarsWithinRangeView();
+    clearCarsWithinRangeView();
 
     // wszystkie czasy w minutach
     var czas = Date.parse(czas) / 60000;
-    
+
     var data = {
         location: {
             lat: parseFloat(lat),
@@ -44,17 +44,17 @@ function searchForTrucksWithinRange(lat, lng, czas) {
         if (odleglosc > maksOdlegloscKm) {
             continue;
         }
-		
-		if (truck.rozlad_termin != undefined && truck.rozlad_termin != ""){
-			var samTerminRozl = Date.parse(truck.rozlad_termin) / 60000;
-			
-			var minCzasDojazdu = (odleglosc / maksPredkoscSrednia) * 60;
-			minCzasDojazdu = czasJazdyKierowcy(minCzasDojazdu, odleglosc);
-			
-			if (samTerminRozl + czasRozladunku + minCzasDojazdu >= czas){
-				continue;
-			}
-		}
+
+        if (truck.rozlad_termin != undefined && truck.rozlad_termin != "") {
+            var samTerminRozl = Date.parse(truck.rozlad_termin) / 60000;
+
+            var minCzasDojazdu = (odleglosc / maksPredkoscSrednia) * 60;
+            minCzasDojazdu = czasJazdyKierowcy(minCzasDojazdu, odleglosc);
+
+            if (samTerminRozl + czasRozladunku + minCzasDojazdu >= czas) {
+                continue;
+            }
+        }
 
         var dataTrasy = {
             origin: locationSamochodu,
@@ -74,8 +74,8 @@ function searchForTrucksWithinRange(lat, lng, czas) {
                     if (result.routes[0] !== undefined) {
                         var czas = result.routes[0].legs[0].duration.value / 60;
                         var odleglosc = result.routes[0].legs[0].distance.value / 1000;
-                        
-						var samTerminRozl = Date.parse(truck.rozlad_termin) / 60000;
+
+                        var samTerminRozl = Date.parse(truck.rozlad_termin) / 60000;
 
                         czas = czasJazdyKierowcy(czas, odleglosc);
 
@@ -109,7 +109,7 @@ function searchForTrucksWithinRange(lat, lng, czas) {
     }
 
     if (checkedTrucksCount == 0) {
-		lastNewOrderData = data;
+        lastNewOrderData = data;
         showTrucksWithinRange(data);
     }
 }
@@ -154,25 +154,23 @@ function selectTrucksWithinRange(data) {
 
     truckMapMarkerManager.selectMarkers(markers);
     truckMapMarkerManager.showSelectedOnly();
-    
+
     data.marker = new Marker("newOrder", data.location, truckMap, mainIcon, selectedIcon, null);
-	truckMapMarkerManager.addMarker(data.marker);
+    truckMapMarkerManager.addMarker(data.marker);
 }
 
 //------------------------------------------------------------------------------
 function clearCarsWithinRangeView() {
-	if (lastNewOrderData != null){
-		for (var i in truckData) {
-			var truck = truckData[i];
+    if (lastNewOrderData == null)
+        return;
 
-			$(truck.wiersz).removeClass("ukryj");
-		}
+    for (var i in truckData)
+        $(truckData[i].wiersz).removeClass("ukryj");
 
-		truckMapMarkerManager.selectMarkers([]);
-		truckMapMarkerManager.showAllMarkers();
+    truckMapMarkerManager.selectMarkers([]);
+    truckMapMarkerManager.showAllMarkers();
 
-		truckMapMarkerManager.deleteMarker(lastNewOrderData.marker);
-		lastNewOrderData = null;
-	}
+    truckMapMarkerManager.deleteMarker(lastNewOrderData.marker);
+    lastNewOrderData = null;
 }
 

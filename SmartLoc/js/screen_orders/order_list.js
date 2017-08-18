@@ -1,29 +1,13 @@
 //------------------------------------------------------------------------------
-function initOrderList() {
-    makeOrderList(false);
-
-    // ==> ODKOMENTOWAĆ gdy zostanie obsłużone odświeżanie listy z zachowaniem aktualnego widoku
-    // fitlrów, sortowania, przewinięcia, zaznaczonych wierszy itd
-//    orderListviewSwitch = setInterval(refreshOrderList, refreshInterval);
-}
-
-//------------------------------------------------------------------------------
-function refreshOrderList() {
-    makeOrderList(true);
-}
-
-//------------------------------------------------------------------------------
-function makeOrderList(refresh) {
-    getOrders(refresh);
-
-    var listBody = newNode("tbody", ["id", "zlec_lista_body"], ["class", "lista_body"]);
+function makeOrderList() {
+    
+    getOrders();
+    
+    var lista = document.getElementById("zlec_lista_body");
+    lista.innerHtml = '';
 
     for (i = 0; i < ordUnassignData.length; i++)
-        listBody.appendChild(makeOrderListRow(i));
-
-    var lista = document.getElementById("zlec_lista");
-    lista.innerHTML = "";
-    lista.appendChild(listBody);
+        lista.appendChild(makeOrderListRow(i));
 
     addActions("listaZlecen");
 }
@@ -31,7 +15,6 @@ function makeOrderList(refresh) {
 //------------------------------------------------------------------------------
 function makeOrderListRow(i) {
 
-//    var grupa_id = dajCookie('grupa_id');
     var dane = ordUnassignData[i];
 
     var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);

@@ -67,12 +67,13 @@ function addButtonActions() {
 
         // screen route
         ["prz_wiad_akcje", showTruckActionsButton],
-        ["prz_wiad_samochody", pokazSamochody],
+//        ["prz_wiad_samochody", pokazSamochody],
+        ["prz_wiad_samochody", showTrucks],
         ["prz_wiad_mapa", ukryjZdjecie],
 
         // screen orders
         ["prz_zlec_szukaj", showTrucksWithinRange], // TODO: tymczasowa zmiana
-        ["prz_zlec_odswiez", refreshOrderList],
+        ["prz_zlec_odswiez", makeOrderList],
 
         // okno akcje samochodu
         ["prz_wyslij_zlecenie", sendTrpOrder],

@@ -3,7 +3,6 @@ function initTruckList() {
 
     listBodyAll['currentOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
     listBodyAll['closedOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
-    listBodyAll['unassignedOrders'] = newNode("tbody", ["id", "samoch_lista_body"], ["class", "lista_body"]);
     listBody = listBodyAll['currentOrders'];
 
     var lista = document.getElementById("samoch_lista");

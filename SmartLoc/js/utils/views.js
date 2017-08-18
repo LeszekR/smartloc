@@ -80,20 +80,28 @@ function ukryjProgres() {
 }
 
 //==============================================================================
-function pokazSamochody() {
+function showTrucks() {
+    clearCarsWithinRangeView();
+
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
     zdjecie_html.forEach(ukryjElement);
     zlec_html.forEach(ukryjElement);
     pokazElement("samoch_mapa");
+
+    activateView("currentOrders");
+    ukryjMenuZlecZamkn();
 }
 
 //------------------------------------------------------------------------------
-function showTrucks() {
-    clearCarsWithinRangeView();
-    pokazSamochody();
-    activateView("currentOrders");
-    ukryjMenuZlecZamkn();
+function showRoute() {
+    wyslij_wiad.forEach(ukryjElement);
+    samoch_html.forEach(ukryjElement);
+    ukryjElement("samoch_mapa");
+    clearBigPic();
+
+    wiad_html.forEach(pokazElement);
+    activateView("route");
 }
 
 //------------------------------------------------------------------------------
@@ -115,23 +123,13 @@ function showOrdClosed() {
 }
 
 //------------------------------------------------------------------------------
-function showRoute() {
-    wyslij_wiad.forEach(ukryjElement);
-    samoch_html.forEach(ukryjElement);
-    ukryjElement("samoch_mapa");
-    clearBigPic();
-
-    wiad_html.forEach(pokazElement);
-    activateView("route");
-}
-
-//------------------------------------------------------------------------------
 function showOrders() {
     ukryjMenuZlecZamkn();
     pokazProgres();
 
     setTimeout(function () {
-        initOrderList();
+        makeOrderList();
+        
         samoch_html.forEach(ukryjElement);
         zlec_html.forEach(pokazElement);
         pokazElement("samoch_mapa");

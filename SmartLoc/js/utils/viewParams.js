@@ -4,7 +4,6 @@ var listBody;
 var listBodyAll = {
     currentOrders: null,
     closedOrders: null,
-    unassignedOrders: null
 };
 
 //------------------------------------------------------------------------------

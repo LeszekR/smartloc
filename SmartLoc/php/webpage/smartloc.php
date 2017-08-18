@@ -218,6 +218,7 @@ $slownik = dajSlownik(false);
                     </div>
                     <div id="zlec_lista" class="lista">
                         <table id="zlec_lista_tab" class="lista_tab">
+                            <tbody id="zlec_lista_body" class="lista_body"></tbody>
                         </table>
                     </div>
                 </div>

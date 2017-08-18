@@ -35,7 +35,8 @@ function addButtonActions() {
         // ekran trasa
         ["prz_wiad_akcje", ],
         ["prz_wiad_mapa", ukryjZdjecie],
-        ["prz_wiad_samochody", pokazSamochody],
+        ["prz_wiad_samochody", showTrucks],
+//        ["prz_wiad_samochody", pokazSamochody],
 
         // okno wiadomość
         ["prz_czy_zal_skonczony", wyslijWiadZal],

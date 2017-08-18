@@ -28,20 +28,20 @@ function stopTimer() {
 
 //------------------------------------------------------------------------------
 function activateView(viewName) {
-    
+
     stopTimer();
-    
+
     actiView = viewName;
 
     switch (viewName) {
         case "currentOrders":
-            switchView();
+            switchView(true);
             refreshMap(truckMap);
             timer = setInterval(makeTruckList, refreshInterval);
             break;
 
         case "closedOrders":
-            switchView();
+            switchView(true);
             makeTruckList();
             refreshMap(truckMap);
             break;
@@ -54,25 +54,29 @@ function activateView(viewName) {
             refreshMap(routeMap);
             timer = setInterval(refreshRouteView, refreshInterval * 4);
             break;
- 
+
         case "unassignedOrders":
-            switchView();
+            switchView(false);
             break;
     }
 }
 
 //------------------------------------------------------------------------------
-function switchView() {
-    
+function switchView(replaceTrucks) {
+
     // wymiana węzła DOM listy samochodów na wezeł z żądanym widokiem 
     // węzeł niewidoczny będzie tymczasem czekał w pamięci
-    var lista = document.getElementById("samoch_lista");
-    lista.removeChild(listBody)
-    listBody = listBodyAll[actiView];
-    lista.appendChild(listBody);
+    if (replaceTrucks) {
+        var lista = document.getElementById("samoch_lista");
+        lista.removeChild(listBody)
+        listBody = listBodyAll[actiView];
+        lista.appendChild(listBody);
+    }
 
+    // przestawienie aktualnej tablicy ze zleceniami dla filtrów, sortowania, odświeżania
     truckData = truckDataAll[actiView];
 
+    // przywórcenie ostatnich ustawień filtrów dla aktualnego ekranu zleceń i samomchodów
     filt = filtAll[actiView];
     filtColumn = filtColumnAll[actiView];
 }
