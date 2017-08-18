@@ -28,22 +28,22 @@ function send_email($sender, $receiver, $subject, $body) {
     $mail->Port = 587;
     
     // Nazwa użytkownika
-    // TODO - przenieść ustawianie danych konfituracyjnych konta mail do pliku konfiguracyjnego
-    $mail->Username = "smtloc@gmail.com";
+    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    $ini = parse_ini_file($ROOT . './php/conf/smartloc.ini');
+    
+    $mail->Username = $ini['mail_addr'];
+    $mail->setFrom($sender, $ini['mail_author']);    
     
     // Hasło użytkownika
-    $mail->Password = getenv('GMAIL_PASS');
+    $mail->Password = getenv('PASS_GMAIL');
     
     $mail->CharSet = 'UTF-8';
     
     $mail->isHTML(true);
     
     $mail->SMTPAutoTLS = true;
-//    $mail->From = $sender;
     $mail->addAddress($receiver);
 
-    // TODO - przenieść ustawianie danych konfituracyjnych konta mail do pliku konfiguracyjnego
-    $mail->setFrom($sender, "SmartLoc");    
     $mail->Subject = $subject;
     $mail->Body = $body;
     

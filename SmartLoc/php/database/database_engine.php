@@ -62,13 +62,22 @@ class BazaPg {
 
         if (!isset(self::$db)) {
 
-            self::setDataBaseAddr();
+//            self::setDataBaseAddr();
 
-            $host = self::$host;
-            $baza = self::$baza;
+//            $host = self::$host;
+//            $baza = self::$baza;
+//
+//            $uzytk = 'pg';
+//            $haslo = 'alpp';
 
-            $uzytk = 'pg';
-            $haslo = 'alpp';
+            $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+            $ini = parse_ini_file($ROOT . './php/conf/smartloc.ini');
+            
+            $host = $ini['db_host'];
+            $baza = $ini['db_name'];
+
+            $uzytk = $ini['db_user'];
+            $haslo = getenv('PASS_DB');
 
             self::$db = pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
 
