@@ -22,60 +22,50 @@ class BazaPg {
     private static $baza = "";
 
     //......................................................
-    private static function setDataBaseAddr() {
-
-        // poza siecią biurową
-//        $ad = gethostbyaddr('192.168.2.254');
-//        if (gethostbyaddr('192.168.2.254') === '192.168.2.254') {
-//        if (gethostbyname('qnap-ubuntu') === 'qnap-ubuntu') {
-//            self::$host = ($_SERVER['SERVER_ADDR']);
-//            self::$baza = 'rm_robocza_develop';
-//        }
+//    private static function setDataBaseAddr() {
 //
-//        // w biurze
-//        else {
-            $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
-
-            // lokalnie
-            if (strpos($adrStart, '/XAMPP/htdocs/') !== false) {
-                self::$host = ('192.168.2.252');
-                self::$baza = 'rm_robocza_develop';
-            }
-
-            // lokalnie - Dominik
-            else if (strpos ($adrStart, '/Xampp/htdocs/') !== false) {
-                self::$host = ('localhost');
-                self::$baza = 'rm_robocza_develop';
-            }
-
-            // z serwera
-            else {
-                self::$host = ('192.168.2.252');
-//                self::$host = ($_SERVER['SERVER_ADDR']);
-                self::$baza = 'rm_robocza_develop';
-            }
-//        }
-    }
+//        // poza siecią biurową
+////        $ad = gethostbyaddr('192.168.2.254');
+////        if (gethostbyaddr('192.168.2.254') === '192.168.2.254') {
+////        if (gethostbyname('qnap-ubuntu') === 'qnap-ubuntu') {
+////            self::$host = ($_SERVER['SERVER_ADDR']);
+////            self::$baza = 'rm_robocza_develop';
+////        }
+////
+////        // w biurze
+////        else {
+//            $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
+//
+//            // lokalnie
+//            if (strpos($adrStart, '/XAMPP/htdocs/') !== false) {
+//                self::$host = ('192.168.2.252');
+//                self::$baza = 'rm_robocza_develop';
+//            }
+//
+//            // lokalnie - Dominik
+//            else if (strpos ($adrStart, '/Xampp/htdocs/') !== false) {
+//                self::$host = ('localhost');
+//                self::$baza = 'rm_robocza_develop';
+//            }
+//
+//            // z serwera
+//            else {
+//                self::$host = ('192.168.2.252');
+////                self::$host = ($_SERVER['SERVER_ADDR']);
+//                self::$baza = 'rm_robocza_develop';
+//            }
+////        }
+//    }
 
     //......................................................
     private static function polaczBaze() {
 
         if (!isset(self::$db)) {
-
-//            self::setDataBaseAddr();
-
-//            $host = self::$host;
-//            $baza = self::$baza;
-//
-//            $uzytk = 'pg';
-//            $haslo = 'alpp';
-
             $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
             $ini = parse_ini_file($ROOT . './php/conf/smartloc.ini');
             
             $host = $ini['db_host'];
             $baza = $ini['db_name'];
-
             $uzytk = $ini['db_user'];
             $haslo = getenv('PASS_DB');
 
