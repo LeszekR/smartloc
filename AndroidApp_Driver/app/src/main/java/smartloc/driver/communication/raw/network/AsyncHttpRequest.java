@@ -16,6 +16,8 @@ import smartloc.driver.communication.raw.BinaryDataWrapper;
 import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.persistentData.PersistentData;
 
+
+//==================================================================================================
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Data
     private CompositePacket compositePacket;
@@ -28,10 +30,13 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //Constants
     private static final String LOG_TAG = "AsyncHttpRequest";
 
+
+    //----------------------------------------------------------------------------------------------
     AsyncHttpRequest(CompositePacket compositePacket) {
         this.compositePacket = compositePacket;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected String doInBackground(Void... methodParams) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
@@ -76,6 +81,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         return null;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onPostExecute(String unused) {
         Main.getInstance()

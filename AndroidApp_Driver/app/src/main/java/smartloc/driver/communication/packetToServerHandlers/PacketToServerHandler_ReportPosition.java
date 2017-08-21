@@ -11,7 +11,10 @@ import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
 import smartloc.driver.tracking.Position;
 
+//==================================================================================================
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {
+
+    //----------------------------------------------------------------------------------------------
     public static Packet build(long timestamp, double longitude, double latitude) {
         return new Packet(PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
@@ -20,11 +23,12 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
                 String.valueOf(latitude));
     }
 
+    //----------------------------------------------------------------------------------------------
     public static Packet build(Set<Position> positions) {
         List<String> vars = new ArrayList<>();
 
         for (Position position : positions) {
-            if( position == null ) {
+            if (position == null) {
                 Log.e(LOG_TAG, "One of the positions we tried to send was null.");
                 continue;
             }
@@ -34,11 +38,13 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
             vars.add(String.valueOf(position.getLatitude()));
         }
 
-        return new Packet(PacketTypeToServer.REPORT_POSITION,
+        return new Packet(
+                PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 vars);
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
         packet.getVars().addAll(otherPacketVars); // just append all timestamp/longitude/latitude entries

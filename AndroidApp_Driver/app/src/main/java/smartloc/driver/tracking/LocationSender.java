@@ -12,10 +12,13 @@ import smartloc.driver.Main;
 import smartloc.driver.Util;
 import smartloc.driver.persistentData.PersistentData;
 
+//==================================================================================================
 public class LocationSender extends BroadcastReceiver {
+
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "MyLocationSender";
 
+    //----------------------------------------------------------------------------------------------
     public static Location getLocationToSend() {
         Main main = Main.getInstance();
 
@@ -26,13 +29,14 @@ public class LocationSender extends BroadcastReceiver {
         return main.getLocationTracker().getLocation();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void sendCurrentLocationNow() {
         Location location = getLocationToSend();
-
         if( location != null )
             Main.getInstance().getSender().sendPosition(location);
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onReceive(Context context, Intent intent) {
         Log.d(LOG_TAG, "onReceive: Received alarm.");

@@ -30,6 +30,7 @@ import smartloc.driver.tracking.TrackingUtility;
 
 public class Main extends Application {
     //Constants
+    // TODO przenieść ustawianie UPDADE_DELTA_MS do pliku konfiguracyjnego
     public static final int UPDATE_DELTA_MS = 100;
     private static final String LOG_TAG = "Main";
 

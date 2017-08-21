@@ -27,17 +27,27 @@ import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.raw.RawSender;
 
+
+//==================================================================================================
 public class RawSender_Http {
+
     //Working vars
     public List<Packet> packetsBeingSent = new ArrayList<>();
 
     //Constants
     private static final String LOG_TAG = "RawSender_Http";
     private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/msg_phone/phone_http.php";
-    private static final String BOUNDARY_PREFIX =  "--";
-    private static final String BOUNDARY_NAME =  "*****";
+    private static final String BOUNDARY_PREFIX = "--";
+    private static final String BOUNDARY_NAME = "*****";
 
-    void handleAsyncHttpRequestResponse(String response, int statusCode, String usedPassword, CompositePacket sentCompositePacket) {
+
+    //----------------------------------------------------------------------------------------------
+    void handleAsyncHttpRequestResponse(
+            String response,
+            int statusCode,
+            String usedPassword,
+            CompositePacket sentCompositePacket) {
+
         Log.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
         List<Packet> sentPackets = sentCompositePacket.getPackets();
@@ -49,13 +59,13 @@ public class RawSender_Http {
 
         //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could change in the meantime),
         //if not, then just don't set it as the last network request
-        if( statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
-                || Util.stringsSame(persistentData.getPassword(), usedPassword) ) {
+        if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
+                || Util.stringsSame(persistentData.getPassword(), usedPassword)) {
             LastNetworkRequestStatus lastNetworkRequestStatus = new LastNetworkRequestStatus(statusCode, response, usedPassword);
             persistentData.setLastNetworkRequestStatus(lastNetworkRequestStatus);
         }
 
-        if( statusCode == HttpURLConnection.HTTP_OK ) {
+        if (statusCode == HttpURLConnection.HTTP_OK) {
             Set<Packet> packetsToSend = persistentData.getPacketsToSend();
 
             // remove from packets to send, because sent successfully
@@ -72,6 +82,7 @@ public class RawSender_Http {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
@@ -80,20 +91,17 @@ public class RawSender_Http {
         try {
             new AsyncHttpRequest(compositePacket).execute();
         }
-        catch(Exception e) {
+        catch (Exception e) {
             Log.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
             packetsBeingSent.removeAll(compositePacket.getPackets());
         }
     }
 
-    public boolean isBeingSent(Packet packet) {
-        return packetsBeingSent.contains(packet);
-    }
-
+    //----------------------------------------------------------------------------------------------
     private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
         Uri.Builder builder = new Uri.Builder();
 
-        if(params != null) {
+        if (params != null) {
             for (Map.Entry<String, String> elem : params.entrySet()) {
                 builder.appendQueryParameter(elem.getKey(), elem.getValue());
             }
@@ -106,24 +114,28 @@ public class RawSender_Http {
         writer.flush();
     }
 
+    //----------------------------------------------------------------------------------------------
     private void printBoundary(boolean isFinal, Writer writer) throws IOException {
         writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
     }
 
+    //----------------------------------------------------------------------------------------------
     private void printContentDisposition(String fieldName, Writer writer) throws IOException {
         writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
     }
 
+    //----------------------------------------------------------------------------------------------
     private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
         writer.write("Content-Disposition: form-data; name=\"" +
                 fieldName + "\";filename=\"" +
                 filename + "\"\r\n");
     }
 
+    //----------------------------------------------------------------------------------------------
     private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
 
-        if(params != null) {
+        if (params != null) {
             for (Map.Entry<String, String> elem : params.entrySet()) {
                 printBoundary(false, writer);
                 printContentDisposition(elem.getKey(), writer);
@@ -134,7 +146,7 @@ public class RawSender_Http {
             }
         }
 
-        if (file != null){
+        if (file != null) {
             printBoundary(false, writer);
             printContentDisposition(file.getName(), file.getFilename(), writer);
             writer.write("\r\n");
@@ -149,10 +161,12 @@ public class RawSender_Http {
         writer.flush();
     }
 
+    //----------------------------------------------------------------------------------------------
     Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
         return rawHttpRequest(params, null);
     }
 
+    //----------------------------------------------------------------------------------------------
     Pair<String, Integer> rawHttpRequest(Map<String, String> params, BinaryDataWrapper file) {
         try {
             URL url = new URL(SERVER_URL);
@@ -178,7 +192,7 @@ public class RawSender_Http {
             try {
                 os = conn.getOutputStream();
 
-                if (file == null){
+                if (file == null) {
                     getUrlEncodedParameters(params, os);
                 }
                 else {
@@ -187,13 +201,13 @@ public class RawSender_Http {
             }
             finally {
                 try {
-                    if(os != null)
+                    if (os != null)
                         os.close();
 
-                    if(writer != null)
+                    if (writer != null)
                         writer.close();
                 }
-                catch(Exception e) {
+                catch (Exception e) {
                     Log.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
                     return null;
                 }
@@ -208,23 +222,23 @@ public class RawSender_Http {
                 try {
                     inputStream = conn.getInputStream();
                 }
-                catch(Exception e) {
+                catch (Exception e) {
                     try {
                         inputStream = conn.getErrorStream();
                     }
-                    catch(Exception e2) {
+                    catch (Exception e2) {
                         inputStream = null;
                     }
                 }
 
-                if(inputStream == null)
+                if (inputStream == null)
                     return new Pair<>(null, conn.getResponseCode());
 
                 StringBuffer buffer = new StringBuffer();
                 reader = new BufferedReader(new InputStreamReader(inputStream));
 
                 String line;
-                while((line = reader.readLine()) != null) {
+                while ((line = reader.readLine()) != null) {
                     buffer.append(line + '\n');
                 }
 
@@ -237,15 +251,20 @@ public class RawSender_Http {
                     if (reader != null)
                         reader.close();
                 }
-                catch(Exception e) {
+                catch (Exception e) {
                     Log.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
                     return null;
                 }
             }
         }
-        catch(Exception e) {
+        catch (Exception e) {
             Log.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
             return null;
         }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public boolean isBeingSent(Packet packet) {
+        return packetsBeingSent.contains(packet);
     }
 }

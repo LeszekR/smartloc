@@ -31,14 +31,16 @@ import smartloc.driver.dialogs.TurnOnGpsDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.TrackingUtility;
 
+//==================================================================================================
 public class Util {
+
     //Constants
     private static final String LOG_TAG = "Util";
-
     public static String translate(int id) {
         return Main.getInstance().getString(id);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static String getPhoneNumber() {
         if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
@@ -47,6 +49,7 @@ public class Util {
         return data.getPhoneNumber();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void setLocale(String lang) {
         Locale newLocale = new Locale(lang);
         Resources res = Main.getInstance().getResources();
@@ -56,11 +59,13 @@ public class Util {
         res.updateConfiguration(conf, dm);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static String getLocale() {
         Main main = Main.getInstance();
         return main.getResources().getConfiguration().locale.getLanguage();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
         View vg = activity.findViewById(mainViewId);
         vg.invalidate();
@@ -68,12 +73,14 @@ public class Util {
         activity.setContentView(activityLayoutId);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static String exceptionToString(Exception e) {
         if (e == null)
             return "null";
@@ -84,6 +91,7 @@ public class Util {
         return e.getMessage() + "\n" + sw.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static String latitudeToString(float latitude) {
         if (latitude >= 0f)
             return latitude + " °N";
@@ -91,6 +99,7 @@ public class Util {
             return (-latitude) + " °S";
     }
 
+    //----------------------------------------------------------------------------------------------
     public static String longitudeToString(float longitude) {
         if (longitude >= 0f)
             return longitude + " °E";
@@ -98,12 +107,14 @@ public class Util {
             return (-longitude) + " °W";
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void copyToClipboard(String text) {
         ClipboardManager clipboard = (ClipboardManager) Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static boolean isSameDay(Date date1, Date date2) {
         Calendar cal1 = Calendar.getInstance();
         cal1.setTime(date1);
@@ -115,10 +126,12 @@ public class Util {
                 && cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static boolean isToday(Date date) {
         return isSameDay(date, new Date());
     }
 
+    //----------------------------------------------------------------------------------------------
     public static boolean isYesterday(Date date) {
         Date yesterday = new Date();
         yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
@@ -126,6 +139,7 @@ public class Util {
         return isSameDay(date, yesterday);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static boolean isGooglePlayServicesAvailable() {
         if( DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK )
             return true;
@@ -134,16 +148,19 @@ public class Util {
         return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void exit() {
         TrackingUtility.stopTracking();
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }
 
+    //----------------------------------------------------------------------------------------------
     public static long getCurrentTimestamp() {
         return System.currentTimeMillis() / 1000;
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void askToTurnOnGpsIfShould(Activity activity) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
@@ -160,6 +177,7 @@ public class Util {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public static boolean stringsSame(String a, String b) {
         return (a == null) ? (b == null) : a.equals(b);
     }

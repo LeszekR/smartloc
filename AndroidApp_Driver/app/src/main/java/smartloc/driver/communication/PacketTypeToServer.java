@@ -2,7 +2,9 @@ package smartloc.driver.communication;
 
 import smartloc.driver.communication.packetToServerHandlers.*;
 
+//==================================================================================================
 public enum PacketTypeToServer {
+    
     UNKNOWN('?', false, false, new PacketToServerHandler_Unknown()),
     TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
     TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_TextMessageWithImage()),
@@ -19,35 +21,40 @@ public enum PacketTypeToServer {
     private boolean hasToBeSentIndividually;
     private PacketToServerHandler handler;
 
-    PacketTypeToServer(char symbol, boolean canBeSentViaSms, boolean hasToBeSentIndividually, PacketToServerHandler handler) {
+
+    //==============================================================================================
+    PacketTypeToServer(
+            char symbol,
+            boolean canBeSentViaSms,
+            boolean hasToBeSentIndividually,
+            PacketToServerHandler handler) {
+        
         this.symbol = symbol;
         this.canBeSentViaSms = canBeSentViaSms;
         this.hasToBeSentIndividually = hasToBeSentIndividually;
         this.handler = handler;
     }
 
+    //----------------------------------------------------------------------------------------------
     static PacketTypeToServer ofSymbol(char symbol) {
         for (PacketTypeToServer packetType : PacketTypeToServer.values()) {
             if (packetType.getSymbol() == symbol)
                 return packetType;
         }
-
         return PacketTypeToServer.UNKNOWN;
     }
 
     //Getters
+    //----------------------------------------------------------------------------------------------
     public char getSymbol() {
         return symbol;
     }
-
     boolean getCanBeSentViaSms() {
         return canBeSentViaSms;
     }
-
     boolean getHasToBeSentIndividually() {
         return hasToBeSentIndividually;
     }
-
     PacketToServerHandler getHandler() {
         return handler;
     }

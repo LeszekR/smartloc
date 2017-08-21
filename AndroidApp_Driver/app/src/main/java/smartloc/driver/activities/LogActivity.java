@@ -11,32 +11,38 @@ import java.io.InputStreamReader;
 
 import smartloc.driver.R;
 
+//==================================================================================================
 public class LogActivity extends WebViewActivity {
+
     //Constants
     private static final String LOG_TAG = "LogActivity";
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_log;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.web_view_log;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected boolean scrollToBottomInitially() {
         return true;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
         Log.v(LOG_TAG, "LogActivity created.");
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
@@ -52,7 +58,9 @@ public class LogActivity extends WebViewActivity {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     private String getLogHtml() {
+
         StringBuilder sb = new StringBuilder();
 
         String processId = Integer.toString(android.os.Process.myPid());

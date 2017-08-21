@@ -12,11 +12,15 @@ import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
 import smartloc.driver.tracking.LocationSender;
 
+//==================================================================================================
 public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
-     public static Packet build(String text, int textMessageID) {
+
+    //----------------------------------------------------------------------------------------------
+    public static Packet build(String text, int textMessageID) {
         Location location = LocationSender.getLocationToSend();
 
-        Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE,
+        Packet packet = new Packet(
+                PacketTypeToServer.TEXT_MESSAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
                 String.valueOf(Util.getCurrentTimestamp()),
@@ -24,9 +28,10 @@ public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
                 location != null ? String.valueOf(location.getLatitude()) : "",
                 text);
 
-         return packet;
+        return packet;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
         return false;

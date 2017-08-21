@@ -7,7 +7,9 @@ import java.util.regex.Pattern;
 
 import smartloc.driver.communication.raw.BinaryDataWrapper;
 
+//==================================================================================================
 public class Packet {
+
     //Data
     private int internalPacketID = -1;
     private boolean fromServer;
@@ -18,6 +20,8 @@ public class Packet {
     private long timestampWhenFirstScheduledToSend;
     private boolean absorbedByAnotherPacket;
 
+
+    //==============================================================================================
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
         this.internalPacketID = internalPacketID;
         this.fromServer = fromServer;
@@ -38,6 +42,7 @@ public class Packet {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, List<String> vars) {
         this.packetTypeFromServer = packetTypeFromServer;
         this.internalPacketID = internalPacketID;
@@ -46,6 +51,7 @@ public class Packet {
         binaryData = null;
     }
 
+    //----------------------------------------------------------------------------------------------
     public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, String... vars) {
         List<String> varsList = new ArrayList<>();
         Collections.addAll(varsList, vars);
@@ -57,6 +63,7 @@ public class Packet {
         binaryData = null;
     }
 
+    //----------------------------------------------------------------------------------------------
     public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, List<String> vars) {
         this.packetTypeToServer = packetTypeToServer;
         this.internalPacketID = internalPacketID;
@@ -65,6 +72,7 @@ public class Packet {
         binaryData = null;
     }
 
+    //----------------------------------------------------------------------------------------------
     public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, String... vars) {
         List<String> varsList = new ArrayList<>();
         Collections.addAll(varsList, vars);
@@ -76,8 +84,10 @@ public class Packet {
         binaryData = null;
     }
 
+
+    //==============================================================================================
     private static String sanitize(String string) {
-        if( string == null )
+        if (string == null)
             return "";
 
         string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
@@ -86,48 +96,7 @@ public class Packet {
         return string;
     }
 
-    //Getters
-    public int getInternalPacketID() {
-        return internalPacketID;
-    }
-
-    public boolean isFromServer() {
-        return fromServer;
-    }
-
-    public BinaryDataWrapper getBinaryData() { return binaryData; }
-
-    public PacketTypeFromServer getPacketTypeFromServer() {
-        return packetTypeFromServer;
-    }
-
-    public PacketTypeToServer getPacketTypeToServer() {
-        return packetTypeToServer;
-    }
-
-    public List<String> getVars() {
-        return vars;
-    }
-
-    public long getTimestampWhenFirstScheduledToSend() {
-        return timestampWhenFirstScheduledToSend;
-    }
-
-    public boolean getAbsorbedByAnotherPacket() {
-        return absorbedByAnotherPacket;
-    }
-
-    //Setters
-    public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
-        this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
-    }
-
-    public void setAbsorbedByAnotherPacket(boolean absorbedByAnotherPacket) {
-        this.absorbedByAnotherPacket = absorbedByAnotherPacket;
-    }
-
-    public void setBinaryData(BinaryDataWrapper data){ binaryData = data; }
-
+    //----------------------------------------------------------------------------------------------
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
@@ -149,6 +118,7 @@ public class Packet {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public boolean equals(Object other) {
         if (!(other instanceof Packet))
@@ -157,8 +127,51 @@ public class Packet {
         return internalPacketID == ((Packet) other).internalPacketID;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public int hashCode() {
         return internalPacketID;
+    }
+
+
+    //Getters
+    //==============================================================================================
+    public boolean isFromServer() {
+        return fromServer;
+    }
+
+    public int getInternalPacketID() {
+        return internalPacketID;
+    }
+    public BinaryDataWrapper getBinaryData() {
+        return binaryData;
+    }
+    public PacketTypeFromServer getPacketTypeFromServer() {
+        return packetTypeFromServer;
+    }
+    public PacketTypeToServer getPacketTypeToServer() {
+        return packetTypeToServer;
+    }
+    public List<String> getVars() {
+        return vars;
+    }
+    public long getTimestampWhenFirstScheduledToSend() {
+        return timestampWhenFirstScheduledToSend;
+    }
+    public boolean getAbsorbedByAnotherPacket() {
+        return absorbedByAnotherPacket;
+    }
+
+
+    //Setters
+    //==============================================================================================
+    public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
+        this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
+    }
+    public void setAbsorbedByAnotherPacket(boolean absorbedByAnotherPacket) {
+        this.absorbedByAnotherPacket = absorbedByAnotherPacket;
+    }
+    public void setBinaryData(BinaryDataWrapper data) {
+        binaryData = data;
     }
 }

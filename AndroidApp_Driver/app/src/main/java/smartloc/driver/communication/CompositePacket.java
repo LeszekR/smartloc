@@ -7,10 +7,15 @@ import java.util.regex.Pattern;
 
 import smartloc.driver.Main;
 
+
+//==================================================================================================
 public class CompositePacket {
+
     //Data
     private List<Packet> packets;
 
+    
+    //==============================================================================================
     public CompositePacket(String sendableString, boolean fromServer) {
         packets = new ArrayList<>();
 
@@ -23,20 +28,19 @@ public class CompositePacket {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public CompositePacket(List<Packet> packets) {
         this.packets = packets;
     }
 
+    //----------------------------------------------------------------------------------------------
     public CompositePacket(Packet... packetsArgs) {
         packets = new ArrayList<>();
         Collections.addAll(packets, packetsArgs);
     }
 
-    //Getters
-    public List<Packet> getPackets() {
-        return packets;
-    }
 
+    //==============================================================================================
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
@@ -46,10 +50,21 @@ public class CompositePacket {
             if (any)
                 sb.append(PacketFormat.PACKET_SEPARATOR);
 
+
+            // TODO - compress redundant chars instead of stright use of 'packet.toSendableString()'
             sb.append(packet.toSendableString());
+            //.................................
+
             any = true;
         }
 
         return sb.toString();
+    }
+
+
+    //Getters
+    //==============================================================================================
+    public List<Packet> getPackets() {
+        return packets;
     }
 }

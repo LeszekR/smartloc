@@ -6,7 +6,10 @@ import smartloc.driver.communication.CompositePacket;
 import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.communication.raw.sms.RawSender_Sms;
 
+
+//==================================================================================================
 public class RawSender {
+
     //Data
     private RawSender_Http http = new RawSender_Http();
     private RawSender_Sms sms = new RawSender_Sms();
@@ -19,15 +22,7 @@ public class RawSender {
     public static final String PASSWORD_KEY = "p";
     public static final String PHONE_NUMBER_KEY = "t";
 
-    //Getters
-    public RawSender_Http getHttpRawSender() {
-        return http;
-    }
-
-    public RawSender_Sms getSmsRawSender() {
-        return sms;
-    }
-
+    //----------------------------------------------------------------------------------------------
     public void trySend(CompositePacket compositePacket, RawSendMethod method) {
         Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
 
@@ -43,5 +38,14 @@ public class RawSender {
             default:
                 throw new RuntimeException("Unhandled RawSendMethod: " + method);
         }
+    }
+
+    //Getters
+    //----------------------------------------------------------------------------------------------
+    public RawSender_Http getHttpRawSender() {
+        return http;
+    }
+    public RawSender_Sms getSmsRawSender() {
+        return sms;
     }
 }

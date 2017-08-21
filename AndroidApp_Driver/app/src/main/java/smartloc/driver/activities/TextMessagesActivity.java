@@ -38,7 +38,9 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
 
+//==================================================================================================
 public class TextMessagesActivity extends WebViewActivity {
+
     //Constants
     private static final String LOG_TAG = "TextMessagesActivity";
     private static final int TAKE_PHOTO_REQUEST_CODE = 0;
@@ -47,16 +49,19 @@ public class TextMessagesActivity extends WebViewActivity {
     private Uri imageUri;
     private File photo;
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_messages;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.web_view_messages;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
@@ -80,10 +85,10 @@ public class TextMessagesActivity extends WebViewActivity {
 
                 // show tick if the server has received our message
                 int tickCount = 0;
-                if( !message.isFromServer() ) {
-                    if( message.getReceivedTimestampSeconds() >= 0 )
+                if (!message.isFromServer()) {
+                    if (message.getReceivedTimestampSeconds() >= 0)
                         tickCount++;
-                    if( message.getViewedTimestampSeconds() >= 0 )
+                    if (message.getViewedTimestampSeconds() >= 0)
                         tickCount++;
                 }
 
@@ -98,6 +103,7 @@ public class TextMessagesActivity extends WebViewActivity {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void rebuildWebView(final boolean useAnimation) {
         super.rebuildWebView(useAnimation);
@@ -120,11 +126,13 @@ public class TextMessagesActivity extends WebViewActivity {
             persistentData.setTextMessages(messages);
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected boolean scrollToBottomInitially() {
         return true;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -132,6 +140,7 @@ public class TextMessagesActivity extends WebViewActivity {
         Log.v(LOG_TAG, "TextMessagesActivity created.");
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonSendMessageOnClick(View view) {
         EditText editText = (EditText) findViewById(R.id.edit_text_new_message);
 
@@ -143,10 +152,12 @@ public class TextMessagesActivity extends WebViewActivity {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonQuickMessagesOnClick(View view) {
         startActivity(new Intent(this, QuickMessagesActivity.class));
     }
 
+    //----------------------------------------------------------------------------------------------
     private File createTemporaryFile(String part, String ext) throws IOException {
         File tempDir = new File(
                 Environment.getExternalStorageDirectory().getAbsolutePath()
@@ -158,6 +169,7 @@ public class TextMessagesActivity extends WebViewActivity {
         return File.createTempFile(part, ext, tempDir);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonNewPhotoOnClick(View view) {
         try {
             photo = this.createTemporaryFile("picture", ".jpg");
@@ -177,6 +189,7 @@ public class TextMessagesActivity extends WebViewActivity {
         startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonPhotoFromGalleryOnClick(View view) {
         Intent intent = new Intent();
         intent.setType("image/*");
@@ -186,6 +199,7 @@ public class TextMessagesActivity extends WebViewActivity {
                 PICK_IMAGE_REQUEST_CODE);
     }
 
+    //----------------------------------------------------------------------------------------------
     private void appendDate(StringBuilder sb, Date date) {
         String text;
         if (Util.isToday(date))
@@ -202,6 +216,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("</div>");
     }
 
+    //----------------------------------------------------------------------------------------------
     private void appendMessage(StringBuilder sb, String message, String photo, String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
@@ -241,11 +256,11 @@ public class TextMessagesActivity extends WebViewActivity {
             if (sender != null || tickCount > 0) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
-                    for( int i = 0; i < tickCount; i++ ) {
+                    for (int i = 0; i < tickCount; i++) {
                         sb.append('✓');
                     }
 
-                    if( sender != null )
+                    if (sender != null)
                         sb.append(sender);
                 }
                 sb.append("</div>");
@@ -263,6 +278,7 @@ public class TextMessagesActivity extends WebViewActivity {
         sb.append("<div style='clear: both;'></div>");
     }
 
+    //----------------------------------------------------------------------------------------------
     private Bitmap grabImage() {
         this.getContentResolver().notifyChange(imageUri, null);
         ContentResolver contentResolver = this.getContentResolver();
@@ -282,13 +298,14 @@ public class TextMessagesActivity extends WebViewActivity {
         return bitmap;
     }
 
-    private int getOrientation(Uri imageSource){
+    //----------------------------------------------------------------------------------------------
+    private int getOrientation(Uri imageSource) {
         String[] orientationColumn = {MediaStore.Images.Media.ORIENTATION};
         Cursor cur = managedQuery(imageSource, orientationColumn, null, null, null);
         int orientation = -1;
         if (cur != null && cur.moveToFirst()) {
             int columnIndex = cur.getColumnIndex(orientationColumn[0]);
-            if (columnIndex >= 0){
+            if (columnIndex >= 0) {
                 return cur.getInt(columnIndex);
             }
             cur.close();
@@ -296,12 +313,13 @@ public class TextMessagesActivity extends WebViewActivity {
         return ExifInterface.ORIENTATION_UNDEFINED;
     }
 
-    private Bitmap rotatePhoto(Bitmap bitmap, Uri imageSource){
+    //----------------------------------------------------------------------------------------------
+    private Bitmap rotatePhoto(Bitmap bitmap, Uri imageSource) {
         int orientation = getOrientation(imageSource);
 
         Matrix matrix = new Matrix();
 
-        switch(orientation){
+        switch (orientation) {
             case ExifInterface.ORIENTATION_UNDEFINED:
             case ExifInterface.ORIENTATION_NORMAL:
                 return bitmap;
@@ -322,6 +340,7 @@ public class TextMessagesActivity extends WebViewActivity {
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
     }
 
+    //----------------------------------------------------------------------------------------------
     private static Bitmap resizePhoto(Bitmap photo) {
         float width = photo.getWidth();
         float height = photo.getHeight();
@@ -332,11 +351,12 @@ public class TextMessagesActivity extends WebViewActivity {
             return photo;
         }
 
-        float scale = (float)Math.sqrt(PHOTO_SIZE_LIMIT / size);
+        float scale = (float) Math.sqrt(PHOTO_SIZE_LIMIT / size);
 
-        return Bitmap.createScaledBitmap(photo, (int)(scale * width), (int)(scale * height), false);
+        return Bitmap.createScaledBitmap(photo, (int) (scale * width), (int) (scale * height), false);
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

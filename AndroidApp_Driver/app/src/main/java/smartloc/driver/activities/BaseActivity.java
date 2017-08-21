@@ -10,6 +10,7 @@ import smartloc.driver.Main;
 import smartloc.driver.Permissions;
 import smartloc.driver.Util;
 
+//==================================================================================================
 public abstract class BaseActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
@@ -20,36 +21,30 @@ public abstract class BaseActivity
     //Constants
     private static final String LOG_TAG = "BaseActivity";
 
-    //Getters
-    public static BaseActivity getCurrentActivity() {
-        return currentActivity;
-    }
-
-    protected abstract int getLayoutID();
-
+    //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(getLayoutID());
-
         Main.getInstance().onActivityCreated(this);
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onResume() {
         super.onResume();
-
         currentActivity = this;
         Main.getInstance().onActivityResumed(this);
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onPause() {
         super.onPause();
-
         currentActivity = null;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
         if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
@@ -57,4 +52,11 @@ public abstract class BaseActivity
             Util.exit();
         }
     }
+
+    //Getters
+    //==============================================================================================
+    public static BaseActivity getCurrentActivity() {
+        return currentActivity;
+    }
+    protected abstract int getLayoutID();
 }
