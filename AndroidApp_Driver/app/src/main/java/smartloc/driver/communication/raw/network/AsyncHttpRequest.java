@@ -19,6 +19,7 @@ import smartloc.driver.persistentData.PersistentData;
 
 //==================================================================================================
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
+
     //Data
     private CompositePacket compositePacket;
     private String usedPassword;

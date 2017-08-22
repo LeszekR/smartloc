@@ -10,12 +10,12 @@ function phonePasswMsg($phone) {
     $activSmsTime = selActivSmsTime($phone);
     $maxTime = getGlobalVar('czas_na_nowe_haslo');
 
-    
+
     // the time window for sending new password was not open or it already passed
     if ($activSmsTime === null || $activSmsTime + $maxTime < time()) {
         $msg = false;
     }
-    
+
     // time window OK
     else {
 
@@ -33,10 +33,10 @@ function phonePasswMsg($phone) {
 
         // get the id of the last msg received from this phone
         $lastMsgId = selLastMsgId($phone);
-        
-        if ($lastMsgId == null){
-			$lastMsgId = 0;
-		}
+
+        if ($lastMsgId == null) {
+            $lastMsgId = 0;
+        }
 
 
         // send the driver the password and the last msg id

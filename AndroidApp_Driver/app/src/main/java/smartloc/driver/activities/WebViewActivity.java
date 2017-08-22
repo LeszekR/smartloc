@@ -16,26 +16,36 @@ import smartloc.driver.GlobalJavascriptInterface;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 
+
+//==================================================================================================
 public abstract class WebViewActivity extends BaseActivity {
+
     //Data
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
 
-    public static void rebuildWebViewInCurrentActivity(Class type) {
-        BaseActivity currentActivity = getCurrentActivity();
 
-        if (currentActivity != null && currentActivity.getClass() == type)
-            ((WebViewActivity)currentActivity).rebuildWebView(false);
-    }
-
+    // ABSTRACT
+    //==============================================================================================
     protected abstract int getWebViewId();
-
     protected abstract String getWebViewContents();
-
     protected boolean scrollToBottomInitially() {
         return false;
     }
 
+
+    // PUBLIC
+    //==============================================================================================
+    public static void rebuildWebViewInCurrentActivity(Class type) {
+        BaseActivity currentActivity = getCurrentActivity();
+
+        if (currentActivity != null && currentActivity.getClass() == type)
+            ((WebViewActivity) currentActivity).rebuildWebView(false);
+    }
+
+
+    // PROTECTED
+    //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -46,6 +56,8 @@ public abstract class WebViewActivity extends BaseActivity {
         doWebViewInit();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onResume() {
         super.onResume();
@@ -53,6 +65,37 @@ public abstract class WebViewActivity extends BaseActivity {
         rebuildWebView(true);
     }
 
+
+    //----------------------------------------------------------------------------------------------
+    protected void rebuildWebView(final boolean useAnimation) {
+        //TODO: HACK
+        this.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+
+                String newContents = getWebViewContents();
+
+                if (!newContents.equals(previousWebViewContents)) {
+                    WebView webView = (WebView) findViewById(getWebViewId());
+
+                    if (useAnimation)
+                        webView.setVisibility(View.INVISIBLE);
+
+                    webView.loadDataWithBaseURL("file:///android_asset/", newContents, "text/html", "utf-8", null);
+
+                    // we need to do this in many places, because WebView is weird
+                    if (scrollToBottomInitially())
+                        webView.scrollTo(0, Integer.MAX_VALUE);
+
+                    previousWebViewContents = newContents;
+                }
+            }
+        });
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
     private void doWebViewInit() {
         WebView webView = (WebView) findViewById(getWebViewId());
 
@@ -90,31 +133,5 @@ public abstract class WebViewActivity extends BaseActivity {
                 GlobalJavascriptInterface.NAME_IN_JAVASCRIPT);
 
         rebuildWebView(true);
-    }
-
-    protected void rebuildWebView(final boolean useAnimation) {
-        //TODO: HACK
-        this.runOnUiThread(new Runnable() {
-            @Override
-            public void run() {
-
-                String newContents = getWebViewContents();
-
-                if (!newContents.equals(previousWebViewContents)) {
-                    WebView webView = (WebView) findViewById(getWebViewId());
-
-                    if (useAnimation)
-                        webView.setVisibility(View.INVISIBLE);
-
-                    webView.loadDataWithBaseURL("file:///android_asset/", newContents, "text/html", "utf-8", null);
-
-                    // we need to do this in many places, because WebView is weird
-                    if (scrollToBottomInitially())
-                        webView.scrollTo(0, Integer.MAX_VALUE);
-
-                    previousWebViewContents = newContents;
-                }
-            }
-        });
     }
 }

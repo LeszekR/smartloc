@@ -29,10 +29,10 @@ function showTruckMap() {
         truckMapMarkerManager.utworzGrupe("trucks", groupsIconsData.trucks);
 
 
-        for (var i in truckData) {
-            var truck = truckData[i];
-            addCarOntoMap(truck);
-        }
+//        for (var i in truckData) {
+//            var truck = truckData[i];
+//            addCarOntoMap(truck);
+//        }
         truckMapMarkerManager.centerAllMarkers();
     }
 }

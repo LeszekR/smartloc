@@ -1,16 +1,17 @@
 <?php
 
-require $ROOT . '/php/utils/dictionary.php';
-
 //------------------------------------------------------------------------------
 function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
-    
+
     global $ROOT;
 
     if ($dictionaryKey === '') {
         $msg = '';
     }
     else {
+        // TODO zamienić require_once na require
+        $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+        require_once $ROOT . '/php/utils/dictionary.php';
         $msg = dajSlownik(false)[$dictionaryKey];
     }
 

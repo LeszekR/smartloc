@@ -28,7 +28,10 @@ import smartloc.driver.tracking.MonitorService;
 import smartloc.driver.tracking.TrackingAutoActivator;
 import smartloc.driver.tracking.TrackingUtility;
 
+
+//==================================================================================================
 public class Main extends Application {
+
     //Constants
     // TODO przenieść ustawianie UPDADE_DELTA_MS do pliku konfiguracyjnego
     public static final int UPDATE_DELTA_MS = 100;
@@ -47,37 +50,12 @@ public class Main extends Application {
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
 
-    //Getters
-    public static Main getInstance() {
-        return instance;
-    }
 
-    public PersistentData getPersistentData() {
-        return persistentData;
-    }
-
-    public Sender getSender() {
-        return sender;
-    }
-
-    public Receiver getReceiver() {
-        return receiver;
-    }
-
-    public LocationTracker getLocationTracker() {
-        return locationTracker;
-    }
-
-    public GlobalJavascriptInterface getJavascriptInterface() {
-        return javascriptInterface;
-    }
-
-    public TrackingAutoActivator getTrackingAutoActivator() {
-        return trackingAutoActivator;
-    }
-
+    // APP START
+    //==============================================================================================
     @Override
     public void onCreate() {
+
         super.onCreate();
 
         instance = this;
@@ -86,7 +64,10 @@ public class Main extends Application {
         Log.i(LOG_TAG, "Application instance created.");
     }
 
+
+    //----------------------------------------------------------------------------------------------
     private void init() {
+
         Log.v(LOG_TAG, "Initializing.");
 
         // instantiate late-created components
@@ -104,18 +85,25 @@ public class Main extends Application {
         final Handler updateHandler = new Handler();
         updateHandler.postDelayed(new Runnable() {
             public void run() {
+
                 try {
                     update();
-                } catch (Exception e) {
+                }
+                catch (Exception e) {
                     Log.e(LOG_TAG, "Unhandled exception in update(): " + Util.exceptionToString(e));
-                } finally {
+                }
+                finally {
                     updateHandler.postDelayed(this, UPDATE_DELTA_MS);
                 }
             }
         }, UPDATE_DELTA_MS);
     }
 
+
+    // PUBLIC
+    //==============================================================================================
     public void onActivityCreated(Activity activity) {
+
         checkLateInit(activity);
 
         // make sure that the tracking status is correct
@@ -128,6 +116,8 @@ public class Main extends Application {
         Util.askToTurnOnGpsIfShould(activity);
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
         // ensure google play services available
         ensureGooglePlayServicesAvailable(activity);
@@ -144,7 +134,7 @@ public class Main extends Application {
             int statusCode = lastNetworkRequestStatus.getStatusCode();
 
             // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used is the same we have now (it could change in the meantime)
-            if( statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
+            if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
                     || Util.stringsSame(persistentData.getPassword(), lastNetworkRequestStatus.getUsedPassword())) {
                 // set password to null because it's invalid
                 persistentData.setPassword(null);
@@ -160,7 +150,11 @@ public class Main extends Application {
         }
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     private void checkLateInit(Activity activity) {
+
         if (lateInitDone)
             return;
 
@@ -185,35 +179,70 @@ public class Main extends Application {
         DebugSettings.doDebugLateInit();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     private void update() {
+
         authenticationChecker.update();
         sender.update();
         trackingAutoActivator.update();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     private void ensureGooglePlayServicesAvailable(Activity activity) {
-        if( Util.isGooglePlayServicesAvailable() )
+
+        if (Util.isGooglePlayServicesAvailable())
             return;
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
 
         googleApiAvailability.makeGooglePlayServicesAvailable(activity)
-                .addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(Task<Void> task) {
-                        if (task.isSuccessful())
-                            tryInitEverythingWhichDependsOnGooglePlayServices();
-                        else
-                            Util.exit();
-                    }
-                });
+                             .addOnCompleteListener(new OnCompleteListener<Void>() {
+                                 @Override
+                                 public void onComplete(Task<Void> task) {
+
+                                     if (task.isSuccessful())
+                                         tryInitEverythingWhichDependsOnGooglePlayServices();
+                                     else
+                                         Util.exit();
+                                 }
+                             });
     }
 
+
+    //----------------------------------------------------------------------------------------------
     private void tryInitEverythingWhichDependsOnGooglePlayServices() {
-        if( !Util.isGooglePlayServicesAvailable() )
+
+        if (!Util.isGooglePlayServicesAvailable())
             return;
 
         // init firebase
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+    }
+
+
+    //Getters
+    //==============================================================================================
+    public static Main getInstance() {
+        return instance;
+    }
+    public PersistentData getPersistentData() {
+        return persistentData;
+    }
+    public Sender getSender() {
+        return sender;
+    }
+    public Receiver getReceiver() {
+        return receiver;
+    }
+    public LocationTracker getLocationTracker() {
+        return locationTracker;
+    }
+    public GlobalJavascriptInterface getJavascriptInterface() {
+        return javascriptInterface;
+    }
+    public TrackingAutoActivator getTrackingAutoActivator() {
+        return trackingAutoActivator;
     }
 }

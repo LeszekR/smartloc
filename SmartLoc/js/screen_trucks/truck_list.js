@@ -9,6 +9,7 @@ function initTruckList() {
     lista.innerHTML = "";
     lista.appendChild(listBody);
 
+    showTruckMap();
     makeTruckList();
     activateView("currentOrders");
 }
@@ -64,7 +65,12 @@ function refreshTrucksList(rebuild) {
     }
     ustawKolory(teraz);
 
-    showTruckMap();
+    // Wyświetlenie znaczników samochodów na mapie
+//    showTruckMap();
+    for (var i in truckData) {
+        var truck = truckData[i];
+        addCarOntoMap(truck);
+    }
 
     // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
     if (rebuild) {
@@ -249,7 +255,7 @@ function czasDojazduNastMiejsce(wrsz, terminOrazCzas) {
         czasDojazdu = 1000;
     }
     else if (status == "z") {
- //        czasDojazdu = wrsz["czas_do_rozl"];
+        //        czasDojazdu = wrsz["czas_do_rozl"];
         czasDojazdu = 2000;
     }
 

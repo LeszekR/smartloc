@@ -10,6 +10,7 @@ import smartloc.driver.Main;
 import smartloc.driver.Permissions;
 import smartloc.driver.Util;
 
+
 //==================================================================================================
 public abstract class BaseActivity
         extends AppCompatActivity
@@ -21,6 +22,7 @@ public abstract class BaseActivity
     //Constants
     private static final String LOG_TAG = "BaseActivity";
 
+
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,6 +30,7 @@ public abstract class BaseActivity
         setContentView(getLayoutID());
         Main.getInstance().onActivityCreated(this);
     }
+
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -37,12 +40,14 @@ public abstract class BaseActivity
         Main.getInstance().onActivityResumed(this);
     }
 
+
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onPause() {
         super.onPause();
         currentActivity = null;
     }
+
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -52,6 +57,7 @@ public abstract class BaseActivity
             Util.exit();
         }
     }
+
 
     //Getters
     //==============================================================================================

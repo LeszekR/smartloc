@@ -16,20 +16,28 @@ import smartloc.driver.order.Status;
 import smartloc.driver.textMessages.TextMessageUIUtility;
 import smartloc.driver.textMessages.TextMessageUtility;
 
+
+//==================================================================================================
 public class CurrentOrderActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "CurrentOrderActivity";
 
+
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_current_order;
     }
 
+
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.web_view_current_order;
     }
 
+
+    //----------------------------------------------------------------------------------------------
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
@@ -64,6 +72,8 @@ public class CurrentOrderActivity extends WebViewActivity {
         return sb.toString();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -71,6 +81,8 @@ public class CurrentOrderActivity extends WebViewActivity {
         Log.v(LOG_TAG, "CurrentOrderActivity created.");
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         TextMessageUIUtility.tryStartTextMessagesActivity(this);
     }
