@@ -1,17 +1,21 @@
 
 function MarkerManager(map, options) {
-    if (typeof (options) == 'undefined' || options === null) {
+
+    if (typeof (options) == 'undefined' || options === null)
         options = {};
-    }
+
+
     // Przepisanie danych
     this.map = map;
 
+
     // Inicjalizacja danych
-    this.markers = []; // Wszystkie markers mapy
+    this.markers = []; // Wszystkie markery mapy
     this.groups = {}; // Lista osobnych grup markerów (warstw)
     this.markersGroupsMap = {}; // map marker->group
 
-    this.markerInformationTimer = null; // rączka od setTimeout używana przy showywaniu dymków
+    this.markerInformationTimer = null; // rączka od setTimeout używana przy chowaniu dymków
+
 
     // {eventType: "", eventScope: "marker|node|oba", callback: "", callbackPriv: "", eventSenderType="marker|group"}
     // callbackPriv ma za zadanie wywołać funkcję
@@ -22,92 +26,94 @@ function MarkerManager(map, options) {
     this.ctrl = false; // Google mapy nie przekazują tych danych w eventach
     this.shift = false;
 
+
+    // Zaznaczanie z ctrl i shift
+    // Shift działa dzięki sprawdzaniu kolejności powiązanych nodeów
+
+    var thisManager = this;
+
+    var shiftCtrl = function (e, active) {
+        if (e.which == 16)
+            thisManager.shift = active;
+        if (e.which == 17)
+            thisManager.ctrl = active;
+    };
+
     if (options.advancedSelectionEnabled === true) {
-        // Zaznaczanie z ctrl i shift
-        // Shift działa dzięki sprawdzaniu kolejności powiązanych nodeów
-        (function (markerManager) {
-            $(window).keydown(function (e) {
-                if (e.which == 16) {
-                    markerManager.shift = true;
-                }
-                if (e.which == 17) {
-                    markerManager.ctrl = true;
-                }
-            });
-            $(window).keyup(function (e) {
-                if (e.which == 16) {
-                    markerManager.shift = false;
-                }
-                if (e.which == 17) {
-                    markerManager.ctrl = false;
-                }
-            });
-        })(this);
+        $(window).keydown(function (e) {
+            shiftCtrl(e, true)
+        });
+        $(window).keyup(function (e) {
+            shiftCtrl(e, false)
+        });
     }
 
-    (function (markerManager) {
-        markerManager.addEventListener("click", function (marker, markerManager) {
-            markerManager.selectionEvent(marker);
-        });
-        markerManager.addEventListenerGrup("click", function (group) {
-            markerManager.selectionEvent(group);
-        });
-    })(this);
+
+    thisManager.addEventListener("click", function (marker) {
+        thisManager.selectionEvent(marker);
+    });
+
+    thisManager.addEventListenerGrup("click", function (group) {
+        thisManager.selectionEvent(group);
+    });
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.addMarker = function (marker) {
-    var existingMarker = this.getMarker(marker);
-    if (existingMarker != null) {
+MarkerManager.prototype.addMarker = function (newMarker) {
+
+    var existingMarker = this.getMarker(newMarker);
+    if (existingMarker !== null) {
         debugLog("Marker " + existingMarker.getId() + " is already in the marker manager! It will be automatically removed now");
-        this.deleteMarker(marker);
+        this.deleteMarker(newMarker);
     }
 
-    this.markers[this.markers.length] = marker;
+    this.markers[this.markers.length] = newMarker;
+
+    var listener;
+    var eventType;
+    var callbackPriv;
+    var eventScope;
 
     for (var i in this.eventListeners) {
-        var listener = this.eventListeners[i];
+        listener = this.eventListeners[i];
 
-        if (listener.eventSenderType != "marker") {
+        if (listener.eventSenderType !== "marker")
             continue;
-        }
-        if (listener.eventType == "selected" || listener.eventType == "deselected") { // Customowe eventType
+
+        if (listener.eventType === "selected" || listener.eventType === "deselected")  // Customowe eventType
             continue;
-        }
 
-        var eventType = listener.eventType;
-        var callbackPriv = listener.callbackPriv;
-        var eventScope = listener.eventScope;
+        eventType = listener.eventType;
+        callbackPriv = listener.callbackPriv;
+        eventScope = listener.eventScope;
 
-        marker.addEventListener(eventType, callbackPriv, eventScope);
+        newMarker.addEventListener(eventType, callbackPriv, eventScope);
     }
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.addMarkerToGroup = function (marker, group, podgroup) {
-    if (typeof (podgroup) == 'undefined' || podgroup === null) {
-        podgroup = "1";
-    }
-    var marker = this.getMarker(marker);
+MarkerManager.prototype.addMarkerToGroup = function (newMarker, group, subgroup) {
 
-    if (marker == null || this.groups[group] == undefined) {
+    if (typeof (subgroup) === 'undefined' || subgroup === null)
+        subgroup = "1";
+
+    var marker = this.getMarker(newMarker);
+    if (marker === null || this.groups[group] === undefined)
         return false;
-    }
 
-    this.groups[group].addMarker(marker, podgroup);
+    this.groups[group].addMarker(marker, subgroup);
     this.markersGroupsMap[marker.getId()] = group;
 
     return true;
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.deleteMarkerFromGroup = function (marker) {
-    var marker = this.getMarker(marker);
+MarkerManager.prototype.deleteMarkerFromGroup = function (delMarker) {
+    var marker = this.getMarker(delMarker);
     var group = this.markersGroupsMap[marker.getId()];
 
-    if (marker == null || group === undefined) {
+    if (marker == null || group === undefined)
         return false;
-    }
 
     var wasPreviouslyVisible = marker.isVisible();
 
@@ -126,9 +132,8 @@ MarkerManager.prototype.utworzGrupe = function (id, markerIconsData) {
     for (var i in this.eventListeners) {
         var listener = this.eventListeners[i];
 
-        if (listener.eventSenderType != "group") {
+        if (listener.eventSenderType != "group")
             continue;
-        }
 
         var eventType = listener.eventType;
         var callback = listener.callback;
@@ -182,18 +187,19 @@ MarkerManager.prototype.getMarker = function (marker) {
 //------------------------------------------------------------------------------
 MarkerManager.prototype.getMarkerIndex = function (marker) {
     for (var i in this.markers) {
-        if (this.markers[i] == marker) {
+
+        if (this.markers[i] == marker)
             return i;
-        }
-        if (this.markers[i].getId() == marker) {
+
+        if (this.markers[i].getId() == marker)
             return i;
-        }
-        if (this.markers[i].getMarker() == marker) {
+
+        if (this.markers[i].getMarker() == marker)
             return i;
-        }
-        if ($(this.markers[i].getDomNode()).is(marker)) {
+
+        if ($(this.markers[i].getDomNode()).is(marker))
             return i;
-        }
+
     }
     return null;
 }
@@ -201,19 +207,21 @@ MarkerManager.prototype.getMarkerIndex = function (marker) {
 //------------------------------------------------------------------------------
 // Element - marker albo group
 MarkerManager.prototype.selectionEvent = function (node) {
+
     var markers;
-    if (node.__proto__.constructor == Marker) { // Marker
+    if (node.__proto__.constructor == Marker)  // Marker
         markers = [node]
-    }
-    else { // Grupa
+
+    else  // Grupa
         markers = node.getAllMarkers();
-    }
+
 
     var chosen = [];
 
-    if (this.ctrl) {
+    if (this.ctrl)
         chosen = this.getSelectedMarkers();
-    }
+
+
     if (this.shift) {
         document.getSelection().removeAllRanges();
 
@@ -229,50 +237,40 @@ MarkerManager.prototype.selectionEvent = function (node) {
                 to = tmp;
             }
 
-            if (!this.ctrl) {
+            if (!this.ctrl)
                 chosen = [selected[selected.length - 1]];
-            }
+
 
             for (i in this.markers) {
                 var marker = this.markers[i];
                 var location = $(marker.getDomNode()).index();
 
-                if (from < location && location <= to) {
-                    if (chosen.indexOf(marker) < 0) {
+                if (from < location && location <= to)
+                    if (chosen.indexOf(marker) < 0)
                         chosen[chosen.length] = marker;
-                    }
-                }
             }
         }
     }
+
     else {
         var select = false;
-        for (var i in markers) {
-            var marker = markers[i];
-
-            if (!marker.isSelected()) {
+        for (var i in markers)
+            if (!markers[i].isSelected())
                 select = true;
-            }
-        }
 
+        // zaznacz marker
         if (select) {
-            for (var i in markers) {
-                var marker = markers[i];
-
-                if (chosen.indexOf(marker) < 0) {
-                    chosen[chosen.length] = marker;
-                }
-            }
+            for (var i in markers)
+                if (chosen.indexOf(markers[i]) < 0)
+                    chosen[chosen.length] = markers[i];
         }
-        else { // usuń selectenie
+
+        // usuń zaznaczenie
+        else {
             for (var i in markers) {
-                var marker = markers[i];
-
-                var index = chosen.indexOf(marker)
-
-                if (index >= 0) {
+                var index = chosen.indexOf(markers[i])
+                if (index >= 0)
                     chosen.splice(index, 1);
-                }
             }
         }
     }
@@ -285,12 +283,14 @@ MarkerManager.prototype.selectionEvent = function (node) {
 MarkerManager.prototype.selectMarkers = function (chosen) {
     var indexy = [];
 
-    for (var i in chosen) {
+    for (var i in chosen) 
         indexy[indexy.length] = this.getMarkerIndex(chosen[i]);
-    }
 
+
+    var marker;
+    
     for (var i in this.markers) {
-        var marker = this.markers[i];
+        marker = this.markers[i];
 
         if (indexy.indexOf(i) >= 0) {
             marker.setSelection(true);
@@ -318,16 +318,12 @@ MarkerManager.prototype.deselectAll = function () {
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.notifySelection = function (marker) {
+    var listener;
+
     for (var i in this.eventListeners) {
-        var listener = this.eventListeners[i];
-
-        if (listener.eventSenderType != "marker") {
-            continue;
-        }
-        if (listener.eventType != "selected") {
-            continue;
-        }
-
+        listener = this.eventListeners[i];
+        if (listener.eventSenderType != "marker") continue;
+        if (listener.eventType != "selected") continue;
         listener.callback(marker);
     }
 }
@@ -353,10 +349,10 @@ MarkerManager.prototype.notifyDeselection = function (marker) {
  eventScope - oba, marker, node
  callback dostanie dwa parametry - marker i wysyłajacy menedzer markerow
  */
-MarkerManager.prototype.addEventListener = function (eventType, callback) {
-    if (typeof (eventScope) == 'undefined' || eventScope === null) {
+MarkerManager.prototype.addEventListener = function (eventType, callback, eventScope) {
+
+    if (typeof (eventScope) == 'undefined' || eventScope === null) 
         eventScope = "oba";
-    }
 
     (function (markerManager, callback) {
         callbackPriv = function (e) {
@@ -364,7 +360,6 @@ MarkerManager.prototype.addEventListener = function (eventType, callback) {
             var marker = markerManager.getMarker(node);
             callback(marker, markerManager);
         };
-
         markerManager.addEventListenerPriv(eventType, callback, eventScope, callbackPriv, "marker");
     })(this, callback);
 }
@@ -387,16 +382,13 @@ MarkerManager.prototype.addEventListenerPriv = function (eventType, callback, ev
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.centerAllMarkers = function (selectedOnly) {
-    if (typeof (selectedOnly) == 'undefined' || selectedOnly === null) {
+
+    if (typeof (selectedOnly) == 'undefined' || selectedOnly === null)
         selectedOnly = false;
-    }
 
     var mapBounds = new google.maps.LatLngBounds();
     var previousBounds = this.map.getBounds();
-    var center = false;
-    if (previousBounds === undefined) {
-        center = true;
-    }
+    var center = (previousBounds === undefined) ? true : false;
 
     if (this.markers.length === 0) {
         mapBounds.extend({"lat": 59.76, "lng": 8.60});

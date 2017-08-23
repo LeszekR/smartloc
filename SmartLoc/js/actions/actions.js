@@ -129,7 +129,7 @@ function addActionsHeaders(head) {
 
 //------------------------------------------------------------------------------
 function addActionsTruckListCommon(row) {
-    row.addEventListener('click', wybierzWiersz);
+    row.addEventListener('click', wybierzWierszE);
 }
 
 //------------------------------------------------------------------------------
@@ -212,10 +212,19 @@ function dajDzieckoPoKlasie(parentElem, klLista) {
 function wstawOpisy() {
     Array.from(document.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
+
+//------------------------------------------------------------------------------
 function wstawOpisyElementu(nazwa) {
-    var element = document.getElementById(nazwa);
+    var element;
+    if (typeof nazwa === 'string')
+        element = document.getElementById(nazwa);
+    else
+        element = nazwa;
+
     Array.from(element.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
+
+//------------------------------------------------------------------------------
 function wstawOpis(element) {
     var indexTekstu = element.dataset.tx;
 
@@ -291,6 +300,7 @@ function zapiszKolory() {
 
 //------------------------------------------------------------------------------
 function ustawMotyw() {
+
     // znalezienie indeksu linku do wymiany
     var head = document.getElementsByTagName("head");
     var i = 0;
@@ -342,17 +352,58 @@ function pozycjaMyszy(e) {
 }
 
 //------------------------------------------------------------------------------
-function wybierzWiersz(e) {
-    currentOrderId = dajNrZlecenia(e);
+function wybierzWiersz(wiersz) {
 
-    if (wierszWybrany !== undefined && wierszWybrany.classList !== null)
-        wierszWybrany.classList.remove('wybrany');
+    // if the row has marker - fire its 'selected' event
+    marker = $(wiersz).data('dane_samochodu')['marker'];
+    if (marker !== undefined)
+        marker.setSelection(true);
 
-    wierszWybrany = e.target.parentNode;
-    wierszWybrany.setAttribute("class", 'wybrany');
+    // the row has no marker
+    else
+        zaznaczWiersz(wiersz);
+}
 
+//------------------------------------------------------------------------------
+function zaznaczWiersz(wiersz) {
+
+    // clicked row has already been marked
+    if (wiersz === wierszWybrany)
+        return;
+
+    var marker;
+
+    // clear marking of the previously clicked row
+    if (wierszWybrany !== undefined) {
+
+        if (wierszWybrany.classList !== null)
+            wierszWybrany.classList.remove('wybrany');
+
+        marker = $(wierszWybrany).data('dane_samochodu')['marker'];
+        if (marker !== undefined)
+            marker.setSelection(false);
+    }
+
+    // set currentOrder and currentRow
+    if (wiersz !== undefined) {
+        currentOrderId = dajNrZleceniaWr(wiersz);
+        wierszWybrany = wiersz;
+        wierszWybrany.setAttribute("class", 'wybrany');
+    }
+    else {
+        currentOrderId = undefined;
+        wierszWybrany = undefined;
+    }
+    
+
+    // set message window order address
     if (!$("#okno_wiadomosc").hasClass("ukryj"))
         ustawAdresyWiadomosc();
+}
+
+//------------------------------------------------------------------------------
+function wybierzWierszE(e) {
+    wybierzWiersz(dajWiersz(e));
 }
 
 //------------------------------------------------------------------------------
@@ -395,9 +446,8 @@ function policzZaznaczone() {
 
 //------------------------------------------------------------------------------
 function refreshMap(map) {
-    if (map != null) {
+    if (map != null)
         google.maps.event.trigger(map, "resize");
-    }
 }
 
 

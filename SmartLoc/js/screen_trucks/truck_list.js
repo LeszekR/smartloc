@@ -66,16 +66,12 @@ function refreshTrucksList(rebuild) {
     ustawKolory(teraz);
 
     // Wyświetlenie znaczników samochodów na mapie
-//    showTruckMap();
-    for (var i in truckData) {
-        var truck = truckData[i];
-        addCarOntoMap(truck);
-    }
 
     // JS nie zarejestruje tego samego listenera drugi raz - nie trzeba się tym martwić
     if (rebuild) {
         addActionsCommon("listaSamochodow");
         addActions("listaSamochodow");
+        truckMapMarkerManager.centerAllMarkers();
     }
 }
 

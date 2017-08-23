@@ -5,27 +5,34 @@ var directionsService;
 var routeViewPolyline = null;
 var remainingRouteViewPolyline = null;
 
+
+//------------------------------------------------------------------------------
+function makeRouteMap() {
+    if (routeMap !== undefined)
+        return;
+
+    routeMap = createMap($("#trasa_mapa"));
+    routeMapMarkerManager = new MarkerManager(routeMap);
+
+    routeMapMarkerManager.addEventListener("selected", setRouteMarkerSelection);
+    routeMapMarkerManager.addEventListener("deselected", unsetRouteMarkerSelection);
+
+    routeMapMarkerManager.addEventListener("mouseenter", showRoutePointDataWindow, "marker");
+    routeMapMarkerManager.addEventListener("click", showRoutePointDataWindow, "marker");
+    routeMapMarkerManager.addEventListener("mouseout", hideRoutePointDataWindow, "marker");
+
+    routeMapMarkerManager.addEventListenerGrup("mouseenter", showRoutePointsGroupDataWindow);
+    routeMapMarkerManager.addEventListenerGrup("click", showRoutePointsGroupDataWindow);
+    routeMapMarkerManager.addEventListenerGrup("mouseout", hideRoutePointDataWindow);
+
+    routeMapMarkerManager.utworzGrupe("route", groupsIconsData.route);
+
+    directionsService = new google.maps.DirectionsService();
+}
+
 //------------------------------------------------------------------------------
 function drawRouteMap() {
-    if (routeMap == undefined) {
-        routeMap = createMap($("#trasa_mapa"));
-        routeMapMarkerManager = new MarkerManager(routeMap);
-
-        routeMapMarkerManager.addEventListener("selected", setRouteMarkerSelection);
-        routeMapMarkerManager.addEventListener("deselected", unsetRouteMarkerSelection);
-
-        routeMapMarkerManager.addEventListener("mouseenter", showRoutePointDataWindow, "marker");
-        routeMapMarkerManager.addEventListener("click", showRoutePointDataWindow, "marker");
-        routeMapMarkerManager.addEventListener("mouseout", hideRoutePointDataWindow, "marker");
-
-        routeMapMarkerManager.addEventListenerGrup("mouseenter", showRoutePointsGroupDataWindow);
-        routeMapMarkerManager.addEventListenerGrup("click", showRoutePointsGroupDataWindow);
-        routeMapMarkerManager.addEventListenerGrup("mouseout", hideRoutePointDataWindow);
-
-        routeMapMarkerManager.utworzGrupe("route", groupsIconsData.route);
-
-        directionsService = new google.maps.DirectionsService();
-    }
+    makeRouteMap();
     drawRoute();
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
@@ -128,7 +135,7 @@ function drawRoutePolyline() {
     // truck route covered up till now
     if (routeViewPolyline !== null) {
         routeViewPolyline.setMap(null);
-        if (remainingRouteViewPolyline !== null) 
+        if (remainingRouteViewPolyline !== null)
             remainingRouteViewPolyline.setMap(null);
     }
 
@@ -295,7 +302,7 @@ function prepareRouteData(markers) {
 
 //------------------------------------------------------------------------------
 function sortById(a, b) {
-    if (a.t != b.t) 
+    if (a.t != b.t)
         return parseInt(a.t) - parseInt(b.t);
 
     return parseInt(a.id) - parseInt(b.id);
@@ -308,16 +315,15 @@ function addressesSortFunction(a, b) {
 
 //------------------------------------------------------------------------------
 function newMapMessage(message, index) {
+
     var locationId = getMessageLocationId(message);
-    if (locationId == null) {
+    if (locationId == null)
         return;
-    }
 
     var location = getLocationObject(locationId);
 
-    if (location == null) {
+    if (location == null)
         return;
-    }
 
     var id = "W" + message.id_wiad;
 
@@ -332,6 +338,7 @@ function newMapMessage(message, index) {
         typ: "message",
         message: message,
     });
+
 
     routeMapMarkerManager.addMarker(marker);
     routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");

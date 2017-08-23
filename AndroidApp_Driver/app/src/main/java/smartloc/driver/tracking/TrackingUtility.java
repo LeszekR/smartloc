@@ -16,18 +16,26 @@ import smartloc.driver.Util;
 import smartloc.driver.activities.BaseActivity;
 import smartloc.driver.activities.MainActivity;
 
+
+//==================================================================================================
 public class TrackingUtility {
+
     //Constants
     private static final String LOG_TAG = "TrackingUtility";
     private static final int NOTIFICATION_ID = 1;
 
+
+    // PUBLIC
+    //==============================================================================================
     public static void startTracking() {
+
         Log.i(LOG_TAG, "Starting tracking.");
 
         Context context = Main.getInstance();
 
         Intent intentService = new Intent(context, MonitorService.class);
         context.startService(intentService);
+
 
         // add status bar icon
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
@@ -47,10 +55,13 @@ public class TrackingUtility {
 
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
 
+
         if(BaseActivity.getCurrentActivity() instanceof MainActivity)
             ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public static void stopTracking() {
         Log.i(LOG_TAG, "Stopping tracking.");
 

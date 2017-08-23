@@ -5,55 +5,47 @@ var truckDataWindow;
 //------------------------------------------------------------------------------
 function showTruckMap() {
 
-    pokazElement("samoch_mapa");
+    if (truckMap !== undefined)
+        return;
 
-    if (truckMap === undefined) {
+    truckMap = createMap($("#samoch_mapa"));
+    truckMapMarkerManager = new MarkerManager(truckMap, {
+        advancedSelectionEnabled: true
+    });
 
-        truckMap = createMap($("#samoch_mapa"));
-        truckMapMarkerManager = new MarkerManager(truckMap, {
-            advancedSelectionEnabled: true
-        });
+    truckMapMarkerManager.addEventListener("selected", selectTruck);
+    truckMapMarkerManager.addEventListener("deselected", unselectTruck);
 
-        truckMapMarkerManager.addEventListener("selected", selectTruck);
-        truckMapMarkerManager.addEventListener("deselected", unselectTruck);
+    truckMapMarkerManager.addEventListener("rightclick", truckActions, "marker");
+    truckMapMarkerManager.addEventListener("mouseenter", showTruckInformation, "marker");
+    truckMapMarkerManager.addEventListener("click", showTruckInformation, "marker");
+    truckMapMarkerManager.addEventListener("mouseout", hideDymekSamochodow, "marker");
 
-        truckMapMarkerManager.addEventListener("rightclick", truckActions, "marker");
-        truckMapMarkerManager.addEventListener("mouseenter", showTruckInformation, "marker");
-        truckMapMarkerManager.addEventListener("click", showTruckInformation, "marker");
-        truckMapMarkerManager.addEventListener("mouseout", hideDymekSamochodow, "marker");
+    truckMapMarkerManager.addEventListenerGrup("mouseenter", showTruckGroupInformation);
+    truckMapMarkerManager.addEventListenerGrup("click", showTruckGroupInformation);
+    truckMapMarkerManager.addEventListenerGrup("mouseout", hideDymekSamochodow);
 
-        truckMapMarkerManager.addEventListenerGrup("mouseenter", showTruckGroupInformation);
-        truckMapMarkerManager.addEventListenerGrup("click", showTruckGroupInformation);
-        truckMapMarkerManager.addEventListenerGrup("mouseout", hideDymekSamochodow);
-
-        truckMapMarkerManager.utworzGrupe("trucks", groupsIconsData.trucks);
-
-
-//        for (var i in truckData) {
-//            var truck = truckData[i];
-//            addCarOntoMap(truck);
-//        }
-        truckMapMarkerManager.centerAllMarkers();
-    }
+    truckMapMarkerManager.utworzGrupe("trucks", groupsIconsData.trucks);
 }
 
 //------------------------------------------------------------------------------
 function addCarOntoMap(truck) {
+
     var location = getTruckLatLngObject(truck);
-    if (location == null) {
+    if (location === null)
         return;
-    }
+
 
     var id = truck.sam_nr_rej;
 
     var iconData = markerIconsData.trucks.truck;
 
-    if (truck.nowa_wiadom == "1") {
+    if (truck.nowa_wiadom == "1")
         iconData = iconData.newMessage;
-    }
-    else {
+
+    else
         iconData = iconData._default;
-    }
+
 
     var mainIcon = iconData._default;
     var selectedIcon = iconData.selected;
@@ -105,19 +97,19 @@ function refreshTruckMapAfterFiltering(background) {
 
 //------------------------------------------------------------------------------
 function selectTruck(marker) {
-    $(marker.getDomNode()).addClass("wybrany");
-    przewinDoElementu(marker.getDomNode(), $("#samoch_lista"));
+    var wrsz = marker.getDomNode();
+    zaznaczWiersz(wrsz);
+    przewinDoElementu(wrsz, $("#samoch_lista"));
 }
 
 //------------------------------------------------------------------------------
-function unselectTruck(marker) {
-    $(marker.getDomNode()).removeClass("wybrany");
+function unselectTruck() {
+    zaznaczWiersz();
 }
 
 //------------------------------------------------------------------------------
 function truckActions(marker) {
-    tworzAkcjeSamochodu($(marker.getDomNode()).get(0));
-    pokazElement("szyba,okno_akcje_samochodu");
+    pokazAkcjeSamochoduWr($(marker.getDomNode()).get(0));
 }
 
 //------------------------------------------------------------------------------

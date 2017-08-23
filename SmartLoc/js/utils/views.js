@@ -129,7 +129,7 @@ function showOrders() {
 
     setTimeout(function () {
         makeOrderList();
-        
+
         samoch_html.forEach(ukryjElement);
         zlec_html.forEach(pokazElement);
         pokazElement("samoch_mapa");
@@ -190,7 +190,13 @@ function ukryjZdjecie() {
 function pokazAkcjeSamochodu(e) {
     var evn = e || window.event;
     evn.preventDefault();
-    wybierzWiersz(e);
+    var wrsz = dajWiersz(e);
+    pokazAkcjeSamochoduWr(wrsz);
+}
+
+//------------------------------------------------------------------------------
+function pokazAkcjeSamochoduWr(wrsz) {
+    wybierzWiersz(wrsz);
     tworzAkcjeSamochodu();
     pokazElement("szyba,okno_akcje_samochodu");
 }
@@ -338,17 +344,3 @@ function pokazWyborPlikow() {
     $(wyborPlikow).trigger('click');
 }
 
-////==============================================================================
-//function dajSzer(nazwa) {
-//    var di = dajElemPoId(nazwa);
-//    var szer = di.style.width;
-//    
-//    if (szer.substr(szer.length - 1, 1) === '%')
-//        return document.body.clientWidth * parseInt(szer.substr(0, szer.length - 1));
-//    else if (szer.substr(szer.length - 2, 2) === 'px')
-//        return parseInt(szer.substr(0, szer.length - 2));
-//    else if (szer.substr(szer.length - 2, 2) === 'rem') {
-//        return parseInt(szer.substr(0, szer.length - 3)) * parseFloat(getComputedStyle(di).fontSize);
-//    }
-//    return null;
-//}

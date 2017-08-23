@@ -85,7 +85,6 @@ public class Main extends Application {
         final Handler updateHandler = new Handler();
         updateHandler.postDelayed(new Runnable() {
             public void run() {
-
                 try {
                     update();
                 }

@@ -19,15 +19,18 @@ function pokazPrzebiegZlecenia(e) {
 //------------------------------------------------------------------------------
 function refreshRouteView() {
 
-
     var oldRouteData = routeData;
     dajTrase();
+
+    // make sure the map has ben initialised
+    makeRouteMap();
 
     // replace route with another one
     if (currentOrderId !== oldOrderId) {
         tworzListeWiadomosci();
         drawRouteMap();
         pokazGeofencing(true);
+        oldOrderId = currentOrderId;
     }
 
     // nothing's changed
@@ -39,11 +42,9 @@ function refreshRouteView() {
     var posChange, adrChange;
 
     if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
-        posChange = true;
 
+        posChange = true;
         mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
-//        if (msgChange)
-//            tworzListeWiadomosci();
     }
 
     adrChange = mergeArrays(oldRouteData['adresy'], routeData['adresy'], 'id', newRouteAddress, null, routeAddressUpdate, false);

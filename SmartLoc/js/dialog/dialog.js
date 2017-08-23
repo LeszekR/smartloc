@@ -3,7 +3,7 @@
 function dialog(tx, centruj, przycisk, x, y) {
 
 
-    if (tx === '')
+    if (tx === '' || tx === undefined)
         return;
 
     if (x === undefined || y === undefined) {

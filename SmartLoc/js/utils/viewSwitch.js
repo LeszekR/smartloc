@@ -47,10 +47,7 @@ function activateView(viewName) {
             break;
 
         case "route":
-            if (currentOrderId !== oldOrderId) {
-                refreshRouteView();
-                oldOrderId = currentOrderId;
-            }
+            refreshRouteView();
             refreshMap(routeMap);
             timer = setInterval(refreshRouteView, refreshInterval * 4);
             break;
