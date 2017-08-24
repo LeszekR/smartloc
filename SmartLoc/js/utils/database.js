@@ -126,9 +126,6 @@ function ustawSamochody(json) {
     var newTruckData = JSON.parse(json).samochody;
     truckData = newTruckData;
     truckDataAll['currentOrders'] = newTruckData;
-//    truckDataAll['currentOrders'] = [];
-//    truckDataAll['currentOrders'] = JSON.parse(json).samochody;
-//    truckData = truckDataAll['currentOrders'];
 }
 
 //------------------------------------------------------------------------------

@@ -1,8 +1,20 @@
 //------------------------------------------------------------------------------
 function makeOrderList() {
-    
+
+    var oldOrdUnassignData = ordUnassignData;
+
     getOrders();
-    
+
+    if (oldOrdUnassignData === ordUnassignData)
+        return;
+
+    mergeArrays(
+            oldOrdUnassignData,
+            ordUnassignData,
+            'kli_zlec_nr',
+            null, null, null,
+            false)
+
     var lista = document.getElementById("zlec_lista_body");
     lista.innerHtml = '';
 
@@ -10,7 +22,23 @@ function makeOrderList() {
         lista.appendChild(makeOrderListRow(i));
 
     addActions("listaZlecen");
+
+    // TODO : sortowanie i filtrowanie zleceń bez samochodów
 }
+
+//function onNewOrdUnassign(newRow, i) {
+//    var lista = document.getElementById("zlec_lista_body");
+//        lista.appendChild(makeOrderListRow(i));
+//}
+//
+//function onDeleteOrdUnassign(newRow, i) {
+//    
+//}
+//
+//function onModifyOrdUnassign(oldRow, j, newRow, i) {
+//    onDeleteOrdUnassign(oldRow, j);
+//    onNewOrdUnassign(newRow, i);
+//}
 
 //------------------------------------------------------------------------------
 function makeOrderListRow(i) {
@@ -24,7 +52,7 @@ function makeOrderListRow(i) {
     ordUnassignData[i]["wybierz"] = false;
 
     htmlOrderListRow(dane);
-    
+
     return nowyWiersz;
 }
 
@@ -63,8 +91,9 @@ function formatPostCode(kod_poczt) {
 
 //------------------------------------------------------------------------------
 function formatTime(time) {
-    if (time === '') return '';
-    
+    if (time === '')
+        return '';
+
     var t = time.split(":");
     return t[0] + ':' + t[1];
 }

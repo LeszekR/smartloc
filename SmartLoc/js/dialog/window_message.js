@@ -24,15 +24,12 @@ function ustawAdresyWiadomosc() {
 
 //------------------------------------------------------------------------------
 function pelnyAdres(miejsce) {
-    var adres =
-            miejsce["kod"] + "-" +
+    return  miejsce["kod"] + "-" +
             miejsce["kod_2"] + " " +
             miejsce["miasto"] + ", " +
             miejsce["ulica"] + " " +
             miejsce["nr_domu"] + "/" +
             miejsce["nr_lokalu"];
-
-    return adres;
 }
 
 //------------------------------------------------------------------------------

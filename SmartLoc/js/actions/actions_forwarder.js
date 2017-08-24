@@ -63,7 +63,7 @@ function addButtonActions() {
         ["prz_sam_wiadomosc", pokazWiadomosc],
 //        ["prz_sam_odswiez", refreshMainList],
 
-        ["prz_zlec_otwarte", showOrders],
+        ["prz_zlec_otwarte", showOrdUnassig],
 
         // screen route
         ["prz_wiad_akcje", showTruckActionsButton],

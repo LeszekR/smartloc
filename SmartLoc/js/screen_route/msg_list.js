@@ -8,19 +8,16 @@ var dane_zlec_wysl = '';
 
 
 //==============================================================================
-function pokazPrzebiegZlecenia(e) {
-    wczytaj(function () {
-        wierszWybrany = e.target.parentNode;
-        currentOrderId = dajNrZlecenia(e);
-        showRoute();
-    });
-}
-
-//------------------------------------------------------------------------------
 function refreshRouteView() {
 
     var oldRouteData = routeData;
     dajTrase();
+
+    if (routeData === '') {
+        dialog('W bazie danych nie ma żadnych wiadomości ani pozycji do zlecenia ' + currentOrderId + '.');
+        document.getElementById("wiadom_lista").innerHTML = "";
+        return;
+    }
 
     // make sure the map has ben initialised
     makeRouteMap();
@@ -42,7 +39,6 @@ function refreshRouteView() {
     var posChange, adrChange;
 
     if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
-
         posChange = true;
         mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
     }
@@ -72,9 +68,9 @@ function tworzListeWiadomosci() {
     var dane_wiad = routeData['wiadomosci'];
     var dane_adr = routeData['adresy'];
 
-
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
+
 
     // pobranie zlecenia wybranego z listy przez użytkownika
     var zlec;
@@ -241,7 +237,6 @@ function dajTekstDatyPozycji(locationId) {
     }
     return dajTekstDaty(location.t);
 }
-
 
 //------------------------------------------------------------------------------
 function onMessagesScroll() {

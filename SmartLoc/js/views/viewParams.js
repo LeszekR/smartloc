@@ -4,6 +4,7 @@ var listBody;
 var listBodyAll = {
     currentOrders: null,
     closedOrders: null,
+    unassignedOrders: null
 };
 
 //------------------------------------------------------------------------------
@@ -21,7 +22,7 @@ var ordUnassignData = [];
 var sortColumnAll = {
     currentOrders: "nr_zlec_naszego",
     closedOrders: "nr_zlec_naszego",
-    unassignedOrders: "nr_zle_klienta"
+    unassignedOrders: "zlec_nr_klienta"
 };
 var sortAscDescAll = {
     currentOrders: 1,
@@ -29,8 +30,8 @@ var sortAscDescAll = {
     unassignedOrders: 1
 }
 var sortFuncAll = {
-    currentOrders: sortTekst, 
-    closedOrders: sortTekst, 
+    currentOrders: sortTekst,
+    closedOrders: sortTekst,
     unassignedOrders: sortTekst
 };
 

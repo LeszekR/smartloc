@@ -345,8 +345,7 @@ MarkerManager.prototype.notifyDeselection = function (marker) {
 }
 
 //------------------------------------------------------------------------------
-/*
- eventScope - oba, marker, node
+/* eventScope - oba | marker | node
  callback dostanie dwa parametry - marker i wysyłajacy menedzer markerow
  */
 MarkerManager.prototype.addEventListener = function (eventType, callback, eventScope) {

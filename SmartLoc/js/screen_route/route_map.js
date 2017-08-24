@@ -33,6 +33,7 @@ function makeRouteMap() {
 //------------------------------------------------------------------------------
 function drawRouteMap() {
     makeRouteMap();
+    clearRoutePolyline();
     drawRoute();
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
@@ -127,17 +128,19 @@ function getAddressStatus(address) {
 }
 
 //------------------------------------------------------------------------------
+function clearRoutePolyline() {
+    if (routeViewPolyline !== null)
+        routeViewPolyline.setMap(null);
+
+    if (remainingRouteViewPolyline !== null)
+        remainingRouteViewPolyline.setMap(null);
+}
+
+//------------------------------------------------------------------------------
 function drawRoutePolyline() {
 
     if (routeData['pozycje'].length === 0 && routeData['adresy'].length === 0)
         return;
-
-    // truck route covered up till now
-    if (routeViewPolyline !== null) {
-        routeViewPolyline.setMap(null);
-        if (remainingRouteViewPolyline !== null)
-            remainingRouteViewPolyline.setMap(null);
-    }
 
     var correctPositions = [];
     for (i in routeData['pozycje'])

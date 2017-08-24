@@ -70,7 +70,7 @@ function addButtonActionsCommon() {
         ["prz_sam_odswiez", makeTruckList],
 
         // menu closed orders
-        ["prz_zlec_w_toku", showTrucks],
+        ["prz_zlec_w_toku", showOrdCurrent],
         ["prz_zlec_zamkniete", pokazOknoZlecZamkn],
 
         // okno zlecenia zamknięte
@@ -351,62 +351,33 @@ function pozycjaMyszy(e) {
     }
 }
 
-//------------------------------------------------------------------------------
-function wybierzWiersz(wiersz) {
-
-    // if the row has marker - fire its 'selected' event
-    marker = $(wiersz).data('dane_samochodu')['marker'];
-    if (marker !== undefined)
-        marker.setSelection(true);
-
-    // the row has no marker
-    else
-        zaznaczWiersz(wiersz);
+//==============================================================================
+function addEscapeAction() {
+    document.onkeypress = escZamknijDialog;
+    document.onkeydown = escZamknijDialog;
 }
 
 //------------------------------------------------------------------------------
-function zaznaczWiersz(wiersz) {
-
-    // clicked row has already been marked
-    if (wiersz === wierszWybrany)
-        return;
-
-    var marker;
-
-    // clear marking of the previously clicked row
-    if (wierszWybrany !== undefined) {
-
-        if (wierszWybrany.classList !== null)
-            wierszWybrany.classList.remove('wybrany');
-
-        marker = $(wierszWybrany).data('dane_samochodu')['marker'];
-        if (marker !== undefined)
-            marker.setSelection(false);
-    }
-
-    // set currentOrder and currentRow
-    if (wiersz !== undefined) {
-        currentOrderId = dajNrZleceniaWr(wiersz);
-        wierszWybrany = wiersz;
-        wierszWybrany.setAttribute("class", 'wybrany');
+function escZamknijDialog(evt) {
+    evt = evt || window.event;
+    var isEscape = false;
+    if ("key" in evt) {
+        isEscape = (evt.key == "Escape" || evt.key == "Esc");
     }
     else {
-        currentOrderId = undefined;
-        wierszWybrany = undefined;
+        isEscape = (evt.keyCode == 27);
     }
-    
 
-    // set message window order address
-    if (!$("#okno_wiadomosc").hasClass("ukryj"))
-        ustawAdresyWiadomosc();
+    if (isEscape) {
+        ukryjElement('szyba');
+        $('#szyba .okno').each(function () {
+            ukryjElement($(this).attr('id'));
+        });
+    }
 }
 
-//------------------------------------------------------------------------------
-function wybierzWierszE(e) {
-    wybierzWiersz(dajWiersz(e));
-}
 
-//------------------------------------------------------------------------------
+//==============================================================================
 function usunZleZnaki() {
     if (wlaczEventy) {
         var tx = $("#wiad_tekst").val();
@@ -417,7 +388,7 @@ function usunZleZnaki() {
     }
 }
 
-//------------------------------------------------------------------------------
+//==============================================================================
 function zaznaczChkb() {
 
     // wszystkie widoczne wiersze
@@ -442,117 +413,4 @@ function zaznaczChkb() {
 //------------------------------------------------------------------------------
 function policzZaznaczone() {
     nZaznaczonychAut = $("#samoch_lista_body").find("input[type=checkbox]:checked").length;
-}
-
-//------------------------------------------------------------------------------
-function refreshMap(map) {
-    if (map != null)
-        google.maps.event.trigger(map, "resize");
-}
-
-
-var oldLeftWidth = null;
-var oldRightWidth = null;
-
-//------------------------------------------------------------------------------
-function showLeftPanel() {
-
-    $("#prawa").animate({
-        width: oldRightWidth
-    }, 400, function () {
-        refreshMap(truckMap);
-        if (routeMap != null) {
-            refreshMap(routeMap);
-        }
-    });
-
-    $("#prawa_przyciski").animate({
-        width: oldRightWidth
-    }, 400);
-
-
-
-    $(".lewa_glowna").animate({
-        width: oldLeftWidth
-    }, 400);
-
-    $("#lewa_przyciski").animate({
-        width: oldLeftWidth
-    }, 400);
-
-
-//    $(".lewa_glowna").animate({
-//        width: oldLeftWidth
-//    }, 400, function () {
-////        $("#lewa>*").css("width", "100%");
-//    });
-//
-//    $("#lewa_przyciski").animate({
-//        width: oldLeftWidth
-//    }, 400, function () {
-////        $("#lewa_przyciski").css("overflow", "auto");
-//    });
-
-
-    ukryjElement("prz_showLeftPanel");
-    pokazElement("prz_hideLeftPanel");
-}
-
-//------------------------------------------------------------------------------
-function hideLeftPanel() {
-    if (oldLeftWidth === null) {
-        oldLeftWidth = $("#lewa").css("width");
-        oldRightWidth = $("#prawa").css("width");
-    }
-
-//    $("#lewa>*").css("width", $("#lewa").width() + "px");
-    $("#lewa").animate({
-        width: '0%'
-    }, 400);
-
-    $("#lewa_przyciski").css("overflow", "hidden");
-    $("#lewa_przyciski").animate({
-        width: '0%'
-    }, 400);
-
-
-    $("#prawa").animate({
-        width: '100%'
-    }, 400, function () {
-        google.maps.event.trigger(truckMap, "resize");
-        if (routeMap != null)
-            google.maps.event.trigger(routeMap, "resize");
-    });
-
-    $("#prawa_przyciski").animate({
-        width: '100%'
-    }, 400);
-
-    ukryjElement("prz_hideLeftPanel");
-    pokazElement("prz_showLeftPanel");
-}
-
-//------------------------------------------------------------------------------
-function addEscapeAction() {
-    document.onkeypress = escZamknijDialog;
-    document.onkeydown = escZamknijDialog;
-}
-
-//------------------------------------------------------------------------------
-function escZamknijDialog(evt) {
-    evt = evt || window.event;
-    var isEscape = false;
-    if ("key" in evt) {
-        isEscape = (evt.key == "Escape" || evt.key == "Esc");
-    }
-    else {
-        isEscape = (evt.keyCode == 27);
-    }
-
-    if (isEscape) {
-        ukryjElement('szyba');
-        $('#szyba .okno').each(function () {
-            ukryjElement($(this).attr('id'));
-        });
-    }
 }

@@ -52,43 +52,6 @@ function getLatLngObject(object) {
     return {"lat": lat, "lng": lng};
 }
 
-//------------------------------------------------------------------------------
-function moznaPrzewinac(elem) {
-    return $(elem).get(0).scrollHeight > $(elem).height();
-}
-
-//------------------------------------------------------------------------------
-function czyWidocznyNaEkranie(node, rodzic) {
-    var goraWidoku = 0;
-    var dolWidoku = $(rodzic).height();
-
-    if ($(node).offset() == null)
-        return true;
-
-    var goraElementu = $(node).offset().top;
-    var dolElementu = goraElementu + $(node).height();
-
-    return ((dolElementu <= dolWidoku) && (goraElementu >= goraWidoku));
-}
-
-//------------------------------------------------------------------------------
-function przewinDoElementu(node, rodzic) {
-    if (czyWidocznyNaEkranie(node, rodzic))
-        return;
-
-    var goraWidoku = $(rodzic).offset().top;
-    var dolWidoku = goraWidoku + $(rodzic).height();
-
-    var goraElementu = $(node).offset().top;
-    var dolElementu = goraElementu + $(node).height();
-
-    var srodekWidoku = (dolWidoku + goraWidoku) / 2;
-    var srodekElementu = (dolElementu + goraElementu) / 2
-    var przewiniecie = srodekElementu - srodekWidoku;
-
-    $(rodzic).get(0).scrollTop += przewiniecie;
-}
-
 //==============================================================================
 //------------------------------------------------------------------------------
 function getMetersPerPixel(lat, zoom) {
@@ -126,8 +89,14 @@ function getDistanceInMeters(latlng1, latlng2) {
 // Czas w minutach, odleglosc w kilometrach - ile kierowca będzie jechał wliczając w to przerwy itp?
 function czasJazdyKierowcy(czas, odleglosc) {
     var przerwy = Math.floor(czas / (4 * 60));
-
-    czas += przerwy * 1 * 60; // Co 4 godzin jazdy przerwa 1 godzina. Trzeba zmienić
-
+    czas += przerwy * 1 * 60; // TODO : Co 4 godziny jazdy przerwa 1 godzina. Trzeba zmienić
     return czas;
+}
+
+
+// MAP REFRESHING
+//==============================================================================
+function refreshMap(map) {
+    if (map != null)
+        google.maps.event.trigger(map, "resize");
 }

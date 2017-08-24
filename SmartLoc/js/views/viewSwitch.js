@@ -46,14 +46,14 @@ function activateView(viewName) {
             refreshMap(truckMap);
             break;
 
+        case "unassignedOrders":
+            switchView(false);
+            break;
+
         case "route":
             refreshRouteView();
             refreshMap(routeMap);
             timer = setInterval(refreshRouteView, refreshInterval * 4);
-            break;
-
-        case "unassignedOrders":
-            switchView(false);
             break;
     }
 }
@@ -65,10 +65,12 @@ function switchView(replaceTrucks) {
     // węzeł niewidoczny będzie tymczasem czekał w pamięci
     if (replaceTrucks) {
         var lista = document.getElementById("samoch_lista");
-        lista.removeChild(listBody)
-        listBody = listBodyAll[actiView];
-        lista.appendChild(listBody);
+        lista.removeChild(lista.children[0]);
+        lista.appendChild(listBodyAll[actiView]);
     }
+
+    // przypisanie węzła, który będzie sortowany i filtrowany
+    listBody = listBodyAll[actiView];
 
     // przestawienie aktualnej tablicy ze zleceniami dla filtrów, sortowania, odświeżania
     truckData = truckDataAll[actiView];

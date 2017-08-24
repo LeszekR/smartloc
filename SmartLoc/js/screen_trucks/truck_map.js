@@ -99,7 +99,6 @@ function refreshTruckMapAfterFiltering(background) {
 function selectTruck(marker) {
     var wrsz = marker.getDomNode();
     zaznaczWiersz(wrsz);
-    przewinDoElementu(wrsz, $("#samoch_lista"));
 }
 
 //------------------------------------------------------------------------------

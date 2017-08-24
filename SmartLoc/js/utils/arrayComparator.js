@@ -19,7 +19,8 @@
 
 
 //------------------------------------------------------------------------------
-function mergeArrays(left, right,
+function mergeArrays(
+        left, right,
         rowIdFieldNames,
         onNewElement, onDeleteElement, onModifyElement,
         fillLackingFields) {

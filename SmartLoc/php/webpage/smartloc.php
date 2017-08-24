@@ -45,15 +45,17 @@ $slownik = dajSlownik(false);
         <script src="../js/utils/arrayComparator.js"></script>
         <script src="../js/utils/database.js"></script>
         <script src="../js/utils/debugLog.js"></script>
-        <script src="../js/utils/sort.js"></script>
-        <script src="../js/utils/viewParams.js"></script>
-        <script src="../js/utils/viewSwitch.js"></script>
-        <script src="../js/utils/ie.js"></script>
-        <script src="../js/utils/setKeyAction.js"></script>
-        <script src="../js/utils/variables.js"></script>
-        <script src="../js/utils/views.js"></script>
         <script src="../js/utils/filterList.js"></script>
         <script src="../js/utils/httpError.js"></script>
+        <script src="../js/utils/ie.js"></script>
+        <script src="../js/utils/setKeyAction.js"></script>
+        <script src="../js/utils/sort.js"></script>
+        <script src="../js/utils/variables.js"></script>
+
+        <script src="../js/views/viewParams.js"></script>
+        <script src="../js/views/viewSwitch.js"></script>
+        <script src="../js/views/viewUtils.js"></script>
+        <script src="../js/views/views.js"></script>
 
         <script src="../js/actions/actions.js"></script>
         <script src="../js/screen_trucks/actions_truck_list.js"></script>
@@ -92,7 +94,7 @@ $slownik = dajSlownik(false);
 
         <?php } if ($gr < 3 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
-            <script src="../js/utils/viewParamsForw.js"></script>
+            <script src="../js/views/viewParamsForw.js"></script>
             <script src="../js/actions/actions_forwarder.js"></script>
             <script src="../js/screen_trucks/truck_list_forwarder.js"></script>
             <script src="../js/screen_route/msg_list_forwarder.js"></script>
@@ -105,7 +107,7 @@ $slownik = dajSlownik(false);
             
         <?php } else if ($gr == 4) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
-            <script src="../js/utils/viewParamsCarr.js"></script>
+            <!--<script src="../js/views/viewParamsCarr.js"></script>-->
             <script src="../js/actions/actions_carrier.js"></script>
             <script src="../js/screen_trucks/truck_list_carrier.js"></script>
             <script src="../js/screen_route/msg_list_carrier.js"></script>

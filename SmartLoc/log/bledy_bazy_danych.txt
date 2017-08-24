@@ -1177,3 +1177,50 @@ LINE 27: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
 17-08-23 15:29:28 ERROR: HTTP status 401; msg:
 17-08-23 16:02:46 ERROR: HTTP status 401; msg:
 17-08-23 16:23:52 ERROR: HTTP status 401; msg:
+17-08-24 13:11:16 ERROR: HTTP status 401; msg:
+17-08-24 14:01:06 ERROR: HTTP status 401; msg:
+17-08-24 14:07:53 ERROR: HTTP status 401; msg:
+17-08-24 14:34:02 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:34:21 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:35:04 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:35:34 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:36:45 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:38:06 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:39:23 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:39:45 ERROR: HTTP status 401; msg:
+17-08-24 14:40:24 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:40:59 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 14:43:00 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:00:23 ERROR: HTTP status 401; msg:
+17-08-24 15:05:15 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:31:37 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:31:43 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:32:27 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:35:56 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:37:45 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:38:01 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:38:23 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:38:55 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "undefined"<br><br>Zapytanie SQL:<br>SELECT EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,'00:00'))) AS start, 
+            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,'00:00'))) AS koniec FROM public.sl_samochod_zlecenie WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-08-24 15:52:16 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-08-24 15:52:31 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-08-24 15:52:46 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-08-24 15:53:01 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0

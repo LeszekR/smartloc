@@ -1,67 +1,6 @@
 var openedDialogs = 0;
 
 //==============================================================================
-function pokazElement(nazwa, centrujOkno = true) {
-    var elementy = nazwa.split(",");
-    pokazElementy(elementy, centrujOkno, false);
-}
-function pokazElementy(elementy, centrujOkno, jquer = true) {
-    for (var i = 0; i < elementy.length; i++)
-        pokazJedenElem(elementy[i], centrujOkno, jquer);
-}
-
-//------------------------------------------------------------------------------
-function ukryjElement(nazwa) {
-    var elementy = nazwa.split(",");
-    ukryjElementy(elementy, false);
-}
-function ukryjElementy(elementy, jquer = true) {
-    for (var i = 0; i < elementy.length; i++)
-        ukryjJedenElem(elementy[i], jquer);
-}
-
-//------------------------------------------------------------------------------
-function pokazJedenElem(nazwa, centrujOkno, jquer) {
-    if (nazwa === 'szyba')
-        openedDialogs++;
-
-    if (jquer)
-        $('#' + nazwa).show();
-    else
-        document.getElementById(nazwa).classList.remove("ukryj");
-
-    if (nazwa.indexOf('okno') > -1 && centrujOkno)
-        setTimeout(centrujElement(nazwa), 1);
-}
-
-//------------------------------------------------------------------------------
-function ukryjJedenElem(nazwa, jquer) {
-    if (nazwa === 'szyba') {
-        openedDialogs--;
-        if (openedDialogs > 0)
-            return;
-    }
-    if (jquer)
-        $('#' + nazwa).hide();
-    else
-        document.getElementById(nazwa).classList.add("ukryj");
-}
-
-//==============================================================================
-function centrujElement(nazwa) {
-    var elem = document.getElementById(nazwa);
-
-    var szer = elem.offsetWidth;
-    var szerEkr = document.body.clientWidth;
-
-    var wys = elem.offsetHeight;
-    var wysEkr = document.body.clientHeight;
-
-    elem.style.left = (szerEkr - szer) / 2 + 'px';
-    elem.style.top = (wysEkr - wys) / 2 + 'px';
-}
-
-//==============================================================================
 function pokazDialog() {
     pokazElement("szyba,okno_dialog");
 }
@@ -81,7 +20,21 @@ function ukryjProgres() {
 
 //==============================================================================
 function showTrucks() {
-    clearCarsWithinRangeView();
+    switch (frozenView) {
+        case 'currentOrders':
+            showOrdCurrent();
+            break;
+        case 'closedOrders':
+            showOrdClosed();
+            break;
+        default:
+            showOrdCurrent();
+    }
+}
+
+//------------------------------------------------------------------------------
+function showOrdCurrent() {
+//    clearCarsWithinRangeView();
 
     samoch_html.forEach(pokazElement);
     wiad_html.forEach(ukryjElement);
@@ -95,13 +48,18 @@ function showTrucks() {
 
 //------------------------------------------------------------------------------
 function showRoute() {
-    wyslij_wiad.forEach(ukryjElement);
-    samoch_html.forEach(ukryjElement);
-    ukryjElement("samoch_mapa");
-    clearBigPic();
+    frozenView = actiView;
 
-    wiad_html.forEach(pokazElement);
-    activateView("route");
+    setTimeout(function () {
+
+        wyslij_wiad.forEach(ukryjElement);
+        samoch_html.forEach(ukryjElement);
+        ukryjElement("samoch_mapa");
+        clearBigPic();
+
+        wiad_html.forEach(pokazElement);
+        activateView("route");
+    }, 1);
 }
 
 //------------------------------------------------------------------------------
@@ -123,7 +81,9 @@ function showOrdClosed() {
 }
 
 //------------------------------------------------------------------------------
-function showOrders() {
+function showOrdUnassig() {
+    frozenView = actiView;
+
     ukryjMenuZlecZamkn();
     pokazProgres();
 
@@ -191,6 +151,7 @@ function pokazAkcjeSamochodu(e) {
     var evn = e || window.event;
     evn.preventDefault();
     var wrsz = dajWiersz(e);
+    wybierzWiersz(wrsz);
     pokazAkcjeSamochoduWr(wrsz);
 }
 

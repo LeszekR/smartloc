@@ -39,7 +39,6 @@ function sortTrucks(e) {
 //------------------------------------------------------------------------------
 function sortTruckTable() {
     if (truckData.prop && truckData.prop.constructor !== Array)
-//    if (truckData.constructor !== Array)
         return;
     
     truckData.sort(sortFunc);
@@ -47,8 +46,6 @@ function sortTruckTable() {
     listBody.innerHTML = "";
     for (var i in truckData)
         listBody.appendChild(truckData[i]["wiersz"]);
-
-    //    sortTrucksListeSamoch();
 }
 
 
