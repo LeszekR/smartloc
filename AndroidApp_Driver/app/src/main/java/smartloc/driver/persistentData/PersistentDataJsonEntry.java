@@ -10,7 +10,9 @@ import java.lang.reflect.Type;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.entries.Entry;
 
+//==================================================================================================
 public class PersistentDataJsonEntry<T> {
+
     //Data
     private Gson gson;
     private String key;
@@ -20,7 +22,13 @@ public class PersistentDataJsonEntry<T> {
     private T cachedData;
     private boolean hasCachedData;
 
-    public PersistentDataJsonEntry(String key, SharedPreferences sharedPreferences, T defaultValue, Type typeTokenType) {
+    //----------------------------------------------------------------------------------------------
+    public PersistentDataJsonEntry(
+            String key,
+            SharedPreferences sharedPreferences,
+            T defaultValue,
+            Type typeTokenType) {
+
         this.key = key;
         this.sharedPreferences = sharedPreferences;
         this.defaultValue = defaultValue;
@@ -33,6 +41,7 @@ public class PersistentDataJsonEntry<T> {
         gson = gsonBilder.create();
     }
 
+    //----------------------------------------------------------------------------------------------
     public T get() {
         if (!hasCachedData) {
             String json = sharedPreferences.getString(key, "");
@@ -48,6 +57,7 @@ public class PersistentDataJsonEntry<T> {
         return cachedData;
     }
 
+    //----------------------------------------------------------------------------------------------
     public void set(T data) {
         String json = gson.toJson(data, typeTokenType);
 
