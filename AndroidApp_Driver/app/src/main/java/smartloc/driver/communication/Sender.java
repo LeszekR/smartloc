@@ -44,11 +44,11 @@ public class Sender {
         scheduler.schedule(packet, true);
     }
 
-    //----------------------------------------------------------------------------------------------
-    public void sendPositions(Set<Position> positions) {
-        Packet packet = PacketToServerHandler_ReportPosition.build(positions);
-        scheduler.schedule(packet, true);
-    }
+//    //----------------------------------------------------------------------------------------------
+//    public void sendPositions(Set<Position> positions) {
+//        Packet packet = PacketToServerHandler_ReportPosition.build(positions);
+//        scheduler.schedule(packet, true);
+//    }
 
     //----------------------------------------------------------------------------------------------
     public void sendTextMessage(String text, int textMessageID) {

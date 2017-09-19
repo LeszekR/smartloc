@@ -16,9 +16,13 @@ import smartloc.driver.communication.Packet;
 
 import static smartloc.driver.communication.raw.RawSender.SERVER_PHONE;
 
+
+//==================================================================================================
 public class RawSender_Sms {
+
     private static final String LOG_TAG = "RawSender_Sms";
 
+    //----------------------------------------------------------------------------------------------
     public void trySend(CompositePacket compositePacket) {
         Log.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
 
@@ -43,6 +47,7 @@ public class RawSender_Sms {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public boolean canSendSmsNow() {
         if( !DebugSettings.USE_SMS )
             return false;
