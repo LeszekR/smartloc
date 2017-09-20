@@ -1225,3 +1225,19 @@ LINE 27: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
 17-08-24 15:52:46 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
 17-08-24 15:53:01 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
 17-09-20 12:17:50 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:49:01 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:49:06 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:49:21 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:49:36 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:49:51 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:50:06 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:50:21 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:50:36 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+17-09-20 15:51:44 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:52:33 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:54:47 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:55:27 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:56:20 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:56:57 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-09-20 15:58:39 ERROR: HTTP status 401; msg:
+17-09-20 15:58:46 ERROR: HTTP status 401; msg:
