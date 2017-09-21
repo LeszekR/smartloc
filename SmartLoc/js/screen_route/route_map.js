@@ -18,8 +18,9 @@ function makeRouteMap() {
     routeMapMarkerManager.addEventListener("deselected", unsetRouteMarkerSelection);
 
     routeMapMarkerManager.addEventListener("mouseenter", showRoutePointDataWindow, "marker");
-    routeMapMarkerManager.addEventListener("click", showRoutePointDataWindow, "marker");
+//    routeMapMarkerManager.addEventListener("click", showRoutePointDataWindow, "marker");
     routeMapMarkerManager.addEventListener("mouseout", hideRoutePointDataWindow, "marker");
+    routeMapMarkerManager.addEventListener("rightclick", showAddrStatusWindow, "marker");
 
     routeMapMarkerManager.addEventListenerGrup("mouseenter", showRoutePointsGroupDataWindow);
     routeMapMarkerManager.addEventListenerGrup("click", showRoutePointsGroupDataWindow);
@@ -35,6 +36,8 @@ function drawRouteMap() {
     makeRouteMap();
     clearRoutePolyline();
     drawRoute();
+
+    ;
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
 }
@@ -95,7 +98,8 @@ function drawRoute() {
 function showRouteMarkers() {
     if (routeData['adresy'] !== "") {
         for (var a in routeData['adresy'])
-            newRouteAddress(routeData['adresy'][a], a);
+//            newRouteAddress(routeData['adresy'][a], a);
+            newRouteAddress(routeData['adresy'][a]);
 
         routeMapMarkerManager.centerAllMarkers();
     }
@@ -260,23 +264,24 @@ function unselectAllMessages(e) {
 //------------------------------------------------------------------------------
 function showRoutePointDataWindow(marker) {
     var data = prepareRouteData([marker]);
+
     var delay;
-
-    if (marker.getData().typ == "message") {
+    if (marker.getData().typ == "message") 
         delay = czas_opozn_dymkow_mapy_wiad;
-    }
-    else {
+    else 
         delay = czas_opozn_dymkow_mapy_adres;
-    }
+    
+//    routeMapMarkerManager.showMarkerInformation(marker, data, delay);
 
-    routeMapMarkerManager.showMarkerInformation(marker, data, delay);
+    var tooltipWindow = tworzOknoDaneTrasy(data);
+    routeMapMarkerManager.showMarkerInformation(marker, tooltipWindow, delay);
 }
 
 //------------------------------------------------------------------------------
 function showRoutePointsGroupDataWindow(grupa) {
     var data = prepareRouteData(grupa.getAllMarkers());
-
-    routeMapMarkerManager.showMarkerInformation(grupa, data, czas_opozn_dymkow_mapy_wiad);
+    var tooltipWindow = tworzOknoDaneTrasy(data);
+    routeMapMarkerManager.showMarkerInformation(grupa, tooltipWindow, czas_opozn_dymkow_mapy_wiad);
 }
 
 //------------------------------------------------------------------------------
@@ -287,20 +292,21 @@ function hideRoutePointDataWindow() {
 //------------------------------------------------------------------------------
 function prepareRouteData(markers) {
     var data = [];
+    var marker;
 
     for (var i in markers) {
-        var marker = markers[i];
+        marker = markers[i];
 
-        if (marker.getData().typ == "message") {
+        if (marker.getData().typ == "message")
             data[i] = marker.getData().message;
-        }
-        else {
+        else
             data[i] = marker.getData().adres;
-        }
+
         data[i].typ = marker.getData().typ;
     }
 
-    return tworzOknoDaneTrasy(data);
+    return data;
+//    return tworzOknoDaneTrasy(data);
 }
 
 //------------------------------------------------------------------------------
@@ -373,7 +379,7 @@ function newRouteAddress(address) {
 
     marker.setData({
         typ: typ,
-        adres: address,
+        adres: address
     });
 
     routeMapMarkerManager.addMarker(marker);
@@ -381,7 +387,9 @@ function newRouteAddress(address) {
 }
 
 //------------------------------------------------------------------------------
-function routeAddressUpdate(address, index) {
+//function routeAddressUpdate(address, index) {
+function routeAddressUpdate(address) {
     routeMapMarkerManager.deleteMarker("A" + address.id);
-    newRouteAddress(address, index);
+//    newRouteAddress(address, index);
+    newRouteAddress(address);
 }

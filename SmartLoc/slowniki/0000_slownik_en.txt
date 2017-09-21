@@ -98,6 +98,10 @@ nadana::sent
 odebrana::recvd
 przeczytana::read
 zdjecie::picture
+zaladunek_nr::loading place
+rozladunek_nr::unloading place
+adr_zrealizow::visited
+adr_niezrealizow::not visited
 geofencing_wstaw::Geofencing point here. The system will notify you when the truck passes it.
 geofencing_promien::Set the distance from the point at which the system will react
 geofencing_kontakt_1::When this point is passed text

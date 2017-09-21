@@ -98,6 +98,10 @@ nadana::nad.
 odebrana::odebr.
 przeczytana::czyt.
 zdjecie::zdjęcie
+zaladunek_nr::załadunek
+rozladunek_nr::rozładunek
+adr_zrealizow::zrealizowane
+adr_niezrealizow::nie zrealizowane
 geofencing_wstaw::Punkt kontrolny na trasie. System poinformuje cię o jego przekroczeniu przez samochód.
 geofencing_promien::Podaj odległość od tego punktu, w której system zareaguje
 geofencing_kontakt_1::Po przejechaniu tego punktu wyślij sms do

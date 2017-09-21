@@ -91,7 +91,7 @@ function receiveMsgFromPhone() {
                         . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
             }
             else {
-                require $ROOT . '/php/database/record_pics.php';
+                require $ROOT . '/php/data_record/record_pics.php';
 
                 $orderNo = selOrderNo($regNo);
                 if ($orderNo) {

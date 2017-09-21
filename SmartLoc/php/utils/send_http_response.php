@@ -3,12 +3,10 @@
 //------------------------------------------------------------------------------
 function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
 
-    global $ROOT;
+//    global $ROOT;
+    $msg = '';
 
-    if ($dictionaryKey === '') {
-        $msg = '';
-    }
-    else {
+    if ($dictionaryKey !== '') {
         // TODO zamienić require_once na require
         $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         require_once $ROOT . '/php/utils/dictionary.php';

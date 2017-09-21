@@ -178,6 +178,17 @@ function ukryjAkcjeSamochodu() {
 }
 
 //==============================================================================
+function showAddrStatusWindow(marker) {
+    tworzAdresStatus(marker);
+    pokazElement("szyba,okno_adres_zlec", false);
+}
+
+//------------------------------------------------------------------------------
+function hideAddrStatusWindow(e) {
+    ukryjElement("szyba,okno_adres_zlec");
+}
+
+//==============================================================================
 function pokazFiltrSamochodow() {
     tworzFiltrSamochodow();
     pokazElement("szyba,okno_filtr_samochodow", false);

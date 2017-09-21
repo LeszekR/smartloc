@@ -338,11 +338,16 @@ function selOrderAddrs($zlecenie) {
                 zal_rozl,
                 kolejn,
                 zrealizowane AS status,
-                kod,
-                miasto,
-                x,y,
                 klient_start AS t, 
-                klient_end AS t_koniec
+                klient_end AS t_koniec,
+                nazwa_firmy_pelna,
+                miasto,
+                kod,
+                kod_2,
+                ulica,
+                nr_domu,
+                nr_lokalu,
+                x,y
             FROM public.sl_adres
             WHERE nr_zlec_naszego = $1
             ORDER BY kolejn;';
@@ -481,10 +486,19 @@ function updPhonePassword($hash, $phone) {
 function updLoginPass($superUserLogin, $login, $hash) {
     sqlUpdate('updLoginPass', 'smartloc.uzytkownik', 'login=$2, haslo=$3', 'login=$1', array($superUserLogin, $login, $hash));
 }
-
+//------------------------------------------------------------------------------
 function updUserPass($login, $hash) {
     sqlUpdate('updUserPass', 'smartloc.uzytkownik', 'haslo=$2', 'login=$1', [$login, $hash]);
 }
+//------------------------------------------------------------------------------
+function updAddrStatus($addrId, $status) {
+    sqlUpdate('updAddrStatus', 'public.sl_adres', 'zrealizowane=$2', 'id=$1', [$addrId, $status]);
+}
+//------------------------------------------------------------------------------
+function updOrdStatus($ordNo, $status) {
+    sqlUpdate('updOrdStatus', 'public.sl_adres', 'zrealizowane=$2', 'nr_zlec_naszego=$1', [$ordNo, $status]);
+}
+
 
 
 

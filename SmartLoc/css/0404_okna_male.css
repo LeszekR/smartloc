@@ -55,3 +55,12 @@
     font-family: "Arial", serif;
     font-size: 0.9rem;
 }
+
+/* OKNO ZMIEŃ STATUS ADRESU ZLECENIA */
+/*============================================================================*/
+.dialog_lab {
+    padding-bottom: 0.5rem;
+}
+#lab_adr_zlec_adres {
+    height: 3rem;
+}

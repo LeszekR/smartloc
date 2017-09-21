@@ -105,9 +105,9 @@ function dodajNaglowki(xhttp, naglowki) {
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk == undefined)
-        ajaxGet(ustawSlownik, './php/get_data/daj_slownik.php', false);
+        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', false);
     else
-        ajaxGet(ustawSlownik, './php/get_data/daj_slownik.php', true, 'jezyk=' + jezyk);
+        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
     json = sprawdzBlad(json);
@@ -119,7 +119,7 @@ function ustawSlownik(json) {
 // TABLICE ODŚWIEŻANE CYKLICZNIE
 //==============================================================================
 function dajSamochody() {
-    ajaxGetNewOnly(ustawSamochody, '/php/get_data/daj_samoch_zlec.php', false);
+    ajaxGetNewOnly(ustawSamochody, '/php/data_get/daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
     json = sprawdzBlad(json);
@@ -130,7 +130,7 @@ function ustawSamochody(json) {
 
 //------------------------------------------------------------------------------
 function getOrders() {
-    ajaxGetNewOnly(readOrders, '/php/get_data/daj_zlecenia.php', false);
+    ajaxGetNewOnly(readOrders, '/php/data_get/daj_zlecenia.php', false);
 }
 function readOrders(json) {
     json = sprawdzBlad(json);
@@ -140,7 +140,7 @@ function readOrders(json) {
 
 //------------------------------------------------------------------------------
 function dajTrase() {
-    ajaxGetNewOnly(ustawTrase, '/php/get_data/daj_trase.php', false, 'zlecenie=' + currentOrderId);
+    ajaxGetNewOnly(ustawTrase, '/php/data_get/daj_trase.php', false, 'zlecenie=' + currentOrderId);
 }
 function ustawTrase(json) {
     json = sprawdzBlad(json);
@@ -153,7 +153,7 @@ function ustawTrase(json) {
 //==============================================================================
 //------------------------------------------------------------------------------
 function dajComboZlecZamkn() {
-    ajaxGet(ustawComboZlecZamkn, '/php/get_data/daj_combo_zlec_zamkn.php', false, '');
+    ajaxGet(ustawComboZlecZamkn, '/php/data_get/daj_combo_zlec_zamkn.php', false, '');
 }
 function ustawComboZlecZamkn(json) {
     json = sprawdzBlad(json);
@@ -178,7 +178,7 @@ function dajZlecZamkn() {
             ($('#zlec_zamkn_kierowca').val() === '' ? '' : 'kierowca=' + $('#zlec_zamkn_kierowca').val() + '&') +
             ($('#zlec_zamkn_spedytor').val() === '' ? '' : 'spedytor=' + $('#zlec_zamkn_spedytor').val())
             ;
-    ajaxGet(ustawZlecZamkn, '../php/get_data/daj_samoch_zlec.php', false, args);
+    ajaxGet(ustawZlecZamkn, '../php/data_get/daj_samoch_zlec.php', false, args);
 }
 function ustawZlecZamkn(json) {
     json = sprawdzBlad(json);
@@ -192,7 +192,7 @@ function ustawZlecZamkn(json) {
 // DANE POBIERANE JEDNORAZOWO
 //==============================================================================
 function dajZlecenieWyslane(wiadomosc_id) {
-    ajaxGet(ustawZlecWyslane, '/php/get_data/daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
+    ajaxGet(ustawZlecWyslane, '/php/data_get/daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
 }
 function ustawZlecWyslane(json) {
     json = sprawdzBlad(json);
@@ -201,7 +201,7 @@ function ustawZlecWyslane(json) {
 
 //------------------------------------------------------------------------------
 function dajAdresyPelne(nrZlecenia) {
-    ajaxGet(ustawAdresyPelne, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
+    ajaxGet(ustawAdresyPelne, '/php/data_get/daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
 }
 function ustawAdresyPelne(json) {
     json = sprawdzBlad(json);
@@ -219,7 +219,7 @@ function dajKolory(kolor) {
 //==============================================================================
 //------------------------------------------------------------------------------
 function dajGrupy() {
-    ajaxGet(ustawGrupy, '/php/get_data/daj_grupy.php', false, '');
+    ajaxGet(ustawGrupy, '/php/data_get/daj_grupy.php', false, '');
 }
 function ustawGrupy(json) {
     json = sprawdzBlad(json);
@@ -228,7 +228,7 @@ function ustawGrupy(json) {
 
 //------------------------------------------------------------------------------
 function dajKontrahentow() {
-    ajaxGet(ustawKontrah, '/php/get_data/daj_kontrahentow.php', false, '');
+    ajaxGet(ustawKontrah, '/php/data_get/daj_kontrahentow.php', false, '');
 }
 function ustawKontrah(json) {
     json = sprawdzBlad(json);
@@ -241,7 +241,7 @@ function zapiszUzytk() {
 
     $.ajax({
         method: 'POST',
-        url: '../php/database/record_user.php',
+        url: '../php/data_record/record_user.php',
         async: false,
         data: {
             log_login: $(form).find('#log_login').val(),

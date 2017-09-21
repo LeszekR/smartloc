@@ -2,7 +2,6 @@
     Created on : 2016-10-26, 19:32:48
     Author     : LR
 -->
-
 <?php $gr = $_SESSION['grupa_id']; 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require $ROOT . '/php/utils/dictionary.php';
@@ -128,6 +127,7 @@ $slownik = dajSlownik(false);
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr<3){ ?>
         <script src="../js/dialog/window_add_user.js"></script>
+        <script src="../js/dialog/window_addr_status.js"></script>
         <?php } ?>
 
     </head>
@@ -652,6 +652,16 @@ $slownik = dajSlownik(false);
                             <input id="prz_zlec_zamkn_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
                         </div>
                     </form>
+                </div>
+
+                <!--=========================================================-->
+                <div id="okno_adres_zlec" class="okno">
+                    <h2 id="lab_adr_zlec_kolejn" class="dialog_lab">załadunek 2</h2>
+                    <h2 id="lab_adr_zlec_kontrah" class="dialog_lab">Roquette Freres SA</h2>
+                    <h2 id="lab_adr_zlec_adres" class="dialog_lab">SAS DIXI-CO / 311 RUE DE LA REVOLUTION FRANCAISE / 60740 SAINT MAXIMIN</h2>
+                    <input id="prz_adr_status" type="button" class="przycisk">
+                    <!--<input id="prz_adr_niezrealizowany" class="ukryj" type="button" class="przycisk" data-tx="adr_niezrealizow">-->
+                    <input id="prz_adr_anuluj" type="button" class="przycisk" data-tx="zamknij">
                 </div>
 
                 <!--=========================================================-->

@@ -85,3 +85,26 @@ function enlargeMarker(width, height, extendedData){
 	return extendMarkerData(null, null, null, width, height, extendedData);
 }
 
+//------------------------------------------------------------------------------
+// source: https://stackoverflow.com/questions/2674392/how-to-access-google-maps-api-v3-markers-div-and-its-pixel-position
+function markerScreenXY(marker, map) {
+    var markerGoogle = marker.getMarker();
+    
+    var scale = Math.pow(2, map.getZoom());
+    var nw = new google.maps.LatLng(
+            map.getBounds().getNorthEast().lat(),
+            map.getBounds().getSouthWest().lng()
+            );
+    var worldCoordinateNW = map.getProjection().fromLatLngToPoint(nw);
+    var worldCoordinate = map.getProjection().fromLatLngToPoint(markerGoogle.getPosition());
+    var pixelOffset = new google.maps.Point(
+            Math.floor((worldCoordinate.x - worldCoordinateNW.x) * scale),
+            Math.floor((worldCoordinate.y - worldCoordinateNW.y) * scale)
+            );
+            
+    var mapDiv = map.getDiv();
+    return { 
+        x: mapDiv.offsetLeft + pixelOffset.x, 
+        y: mapDiv.offsetTop + pixelOffset.y 
+    };
+}

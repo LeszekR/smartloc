@@ -37,7 +37,7 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
     // get files received with the message
     $pix = [];
     if (isset($_FILES) && !empty($_FILES)) {
-        require $ROOT . '/php/database/record_pics.php';
+        require $ROOT . '/php/data_record/record_pics.php';
         $pix = recordPixHttp($truckArr[0]);
     }
 
