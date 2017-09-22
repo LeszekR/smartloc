@@ -10,110 +10,7 @@
 
 var dataHashes = {};
 
-//------------------------------------------------------------------------------
-function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
-    if (typeof (argumenty) == 'undefined' || argumenty === null) {
-        argumenty = '';
-    }
 
-    if (argumenty != '')
-        url += "?" + argumenty;
-
-    var xhttp = new XMLHttpRequest();
-    xhttp.open("GET", url, asynch);
-
-    dodajNaglowki(xhttp, naglowki);
-
-    xhttp.onreadystatechange = function () {
-        if (this.readyState == 4 && this.status == 200)
-            funkcja(this.responseText);
-    };
-    xhttp.send();
-}
-
-//------------------------------------------------------------------------------
-function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
-    (function (callback, url) {
-        var newOnlyCallback = function (data) {
-            if (data == null || data == '')
-                return;
-
-            var newHash = md5(data);
-            if (oldHash == newHash)
-                return;
-
-            dataHashes[url] = newHash;
-            callback(data);
-        }
-
-        var oldHash = dataHashes[url];
-
-        if (oldHash !== undefined) {
-
-            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
-                argumenty = '';
-            else
-                argumenty += "&";
-
-            argumenty += "previousDataHash=" + oldHash;
-        }
-
-        ajaxGet(newOnlyCallback, url, asynch, argumenty);
-    })(funkcja, url);
-}
-
-//------------------------------------------------------------------------------
-function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
-
-    arg = argumenty.split('&');
-    var daneWyslij = new FormData();
-    for (var i = 0; i < arg.length; i++) {
-        a = arg[i].split('=');
-        daneWyslij.append(a[0], a[1]);
-    }
-
-    // wysłanie do serwera
-    $.ajax(
-            {
-                type: 'POST',
-                url: url,
-                data: daneWyslij,
-                cache: false,
-                contentType: false,
-                processData: false,
-                async: asynch,
-                success: funkcja,
-                error: wynikZapytBazy
-            });
-}
-
-
-//------------------------------------------------------------------------------
-function dodajNaglowki(xhttp, naglowki) {
-    if (naglowki !== undefined && naglowki !== null)
-        if (naglowki.length > 5) {
-            var i = 5, naglowek;
-            do {
-                naglowek = naglowki[i].split('=');
-                xhttp.setRequestHeader(naglowek[0], naglowek[1]);
-                i++;
-            }
-            while (i < naglowki.length)
-        }
-}
-
-//------------------------------------------------------------------------------
-function dajSlownik(jezyk) {
-    if (jezyk == undefined)
-        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', false);
-    else
-        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
-}
-function ustawSlownik(json) {
-    json = sprawdzBlad(json);
-    slownik = JSON.parse(json);
-    wstawOpisy();
-}
 
 
 // TABLICE ODŚWIEŻANE CYKLICZNIE
@@ -260,8 +157,53 @@ function zapiszUzytk() {
 }
 
 
+// OKNO ZMIANA STATUSU ADRESU ZLECENIA
+//==============================================================================
+function updStatusAddr() {
+    $.ajax({
+        method: 'POST',
+        url: '../php/data_record/upd_addr_status.php',
+        async: false,
+        data: {
+            addrId: addrId,
+            status: !addrDone
+        },
+        success: onAddrStatusChanged,
+        error: httpErrorShow
+    });
+}
+
+//------------------------------------------------------------------------------
+function updStatusOrd() {
+    $.ajax({
+        method: 'POST',
+        url: '../php/data_record/upd_addr_status.php',
+        async: false,
+        data: {
+//            ordNo: ...,
+//            status: true
+        },
+        success: onAddrStatusChanged,
+        error: httpErrorShow
+    });
+}
+
+
 // INNE
 //==============================================================================
+//------------------------------------------------------------------------------
+function dajSlownik(jezyk) {
+    if (jezyk == undefined)
+        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', false);
+    else
+        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
+}
+function ustawSlownik(json) {
+    json = sprawdzBlad(json);
+    slownik = JSON.parse(json);
+    wstawOpisy();
+}
+
 //------------------------------------------------------------------------------
 function sprawdzBlad(json) {
     if (json.substring(0, 20).replace(/\s+/g, '').indexOf("{") != 0)
@@ -316,3 +258,97 @@ function postSendTrpOrder(data) {
 //    }
 //    xhttp.send(argumenty);
 //}
+
+
+// NARZĘDZIA
+//==============================================================================
+function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
+    if (typeof (argumenty) == 'undefined' || argumenty === null) {
+        argumenty = '';
+    }
+
+    if (argumenty != '')
+        url += "?" + argumenty;
+
+    var xhttp = new XMLHttpRequest();
+    xhttp.open("GET", url, asynch);
+
+    dodajNaglowki(xhttp, naglowki);
+
+    xhttp.onreadystatechange = function () {
+        if (this.readyState == 4 && this.status == 200)
+            funkcja(this.responseText);
+    };
+    xhttp.send();
+}
+
+//------------------------------------------------------------------------------
+function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
+    (function (callback, url) {
+        var newOnlyCallback = function (data) {
+            if (data == null || data == '')
+                return;
+
+            var newHash = md5(data);
+            if (oldHash == newHash)
+                return;
+
+            dataHashes[url] = newHash;
+            callback(data);
+        }
+
+        var oldHash = dataHashes[url];
+
+        if (oldHash !== undefined) {
+
+            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
+                argumenty = '';
+            else
+                argumenty += "&";
+
+            argumenty += "previousDataHash=" + oldHash;
+        }
+
+        ajaxGet(newOnlyCallback, url, asynch, argumenty);
+    })(funkcja, url);
+}
+
+//------------------------------------------------------------------------------
+function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
+
+    arg = argumenty.split('&');
+    var daneWyslij = new FormData();
+    for (var i = 0; i < arg.length; i++) {
+        a = arg[i].split('=');
+        daneWyslij.append(a[0], a[1]);
+    }
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: url,
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                async: asynch,
+                success: funkcja,
+                error: wynikZapytBazy
+            });
+}
+
+
+//------------------------------------------------------------------------------
+function dodajNaglowki(xhttp, naglowki) {
+    if (naglowki !== undefined && naglowki !== null)
+        if (naglowki.length > 5) {
+            var i = 5, naglowek;
+            do {
+                naglowek = naglowki[i].split('=');
+                xhttp.setRequestHeader(naglowek[0], naglowek[1]);
+                i++;
+            }
+            while (i < naglowki.length)
+        }
+}

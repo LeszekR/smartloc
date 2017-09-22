@@ -37,7 +37,6 @@ function drawRouteMap() {
     clearRoutePolyline();
     drawRoute();
 
-    ;
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
 }
@@ -98,8 +97,7 @@ function drawRoute() {
 function showRouteMarkers() {
     if (routeData['adresy'] !== "") {
         for (var a in routeData['adresy'])
-//            newRouteAddress(routeData['adresy'][a], a);
-            newRouteAddress(routeData['adresy'][a]);
+            newRouteAddrMarker(routeData['adresy'][a]);
 
         routeMapMarkerManager.centerAllMarkers();
     }
@@ -266,11 +264,11 @@ function showRoutePointDataWindow(marker) {
     var data = prepareRouteData([marker]);
 
     var delay;
-    if (marker.getData().typ == "message") 
+    if (marker.getData().typ == "message")
         delay = czas_opozn_dymkow_mapy_wiad;
-    else 
+    else
         delay = czas_opozn_dymkow_mapy_adres;
-    
+
 //    routeMapMarkerManager.showMarkerInformation(marker, data, delay);
 
     var tooltipWindow = tworzOknoDaneTrasy(data);
@@ -360,22 +358,21 @@ function messageMapUpdate(message, index) {
 }
 
 //------------------------------------------------------------------------------
-function newRouteAddress(address) {
+function newRouteAddrMarker(address) {
+
     var location = getLatLngObject(address);
-
-    if (location == null)
+    if (location === null)
         return;
-
-    var typ = (address.zal_rozl == "zal" ? "loadingPoint" : "unloadingPoint");
 
     var id = "A" + address.id;
 
-    var markerOptions = markerIconsData.route[getAddressType(address)][getAddressStatus(address)];
+    var typ = getAddressType(address);
 
-    var mainIcon = markerOptions._default;
-    var iconSelected = markerOptions.selected;
+    var iconParams = markerIconsData.route[typ][getAddressStatus(address)];
+    var mainIconData = iconParams._default;
+    var selectedIconData = iconParams.selected;
 
-    var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, null);
+    var marker = new Marker(id, location, routeMap, mainIconData, selectedIconData, null);
 
     marker.setData({
         typ: typ,
@@ -390,6 +387,6 @@ function newRouteAddress(address) {
 //function routeAddressUpdate(address, index) {
 function routeAddressUpdate(address) {
     routeMapMarkerManager.deleteMarker("A" + address.id);
-//    newRouteAddress(address, index);
-    newRouteAddress(address);
+//    newRouteAddrMarker(address, index);
+    newRouteAddrMarker(address);
 }

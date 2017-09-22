@@ -24,6 +24,7 @@ function tworzAdresStatus(marker) {
     dajElemPoId('lab_adr_zlec_adres').innerHTML = address;
 
     // toggle button ACTION (addrDone will be used in POST request in database.js)
+    addrId = adr.id;
     addrDone = adr.status === 't';
 
     // toggle button CAPTION 
@@ -56,4 +57,12 @@ function ustawAdrStatus() {
     }
 
     window.style.left = (markerAnchor.x - window.offsetWidth - moveLeft) + 'px';
+}
+
+//------------------------------------------------------------------------------
+function onAddrStatusChanged() {
+    hideAddrStatusWindow();
+    markerToggled.getData().adres.status = addrDone ? 'f' : 't';
+    markerToggled = undefined;
+    addrDone = undefined;
 }

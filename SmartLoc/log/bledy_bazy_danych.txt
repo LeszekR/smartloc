@@ -1242,3 +1242,61 @@ LINE 27: ...ULL AND status = 'r') OR zrealizowane = true) AND przewoznik...
 17-09-20 15:58:39 ERROR: HTTP status 401; msg:
 17-09-20 15:58:46 ERROR: HTTP status 401; msg:
 17-09-21 17:37:39 ERROR: HTTP status 401; msg:
+17-09-22 15:52:15 Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 27:             WHERE  ;
+                            ^<br><br>Zapytanie SQL:<br>SELECT klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE  ;<br><br> - 0
+17-09-22 15:52:23 Postgres:<br>BŁĄD:  błąd składni w lub blisko ";"
+LINE 27:             WHERE  ;
+                            ^<br><br>Zapytanie SQL:<br>SELECT klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE  ;<br><br> - 0

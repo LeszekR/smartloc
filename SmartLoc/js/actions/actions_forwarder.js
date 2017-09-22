@@ -95,7 +95,11 @@ function addButtonActions() {
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
-
+        
+        // okno status adresu zlecenia
+        ["prz_adr_status", updStatusAddr],
+        ["prz_adr_anuluj", hideAddrStatusWindow],
+        
         // okno nowy użytkownik
         // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],

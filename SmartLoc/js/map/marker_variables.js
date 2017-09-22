@@ -32,89 +32,86 @@ var groupingDistancePx = 25;
 //------------------------------------------------------------------------------
 // Zamiast danych markera (marker(...)) może być ścieżka do obrazka, np {_default: {link: "../graphics/trucks/truck.png"}, selected: {link: "../graphics/trucks/truck_selected.png"}, height: 20, width: 20}
 var markerIconsData = {
-	trucks: {
-		truck: {
-			_default: {
-				_default: mrk("#FF0000"),
-				selected: mrk("#FFFF00"),
-			},
-			newMessage: {
-				_default: starMarker("#FF0000", "#FF0000"),
-				selected: starMarker("#FFFF00", "#FF0000"),
-			}
-		},
-		newOrder: {
-			_default: mrk("#0000FF"),
-			selected: mrk("#0000CC"),
-		}
-	},
-	route: {
-		message: {
-			_default: mrk("#0000FF"),
-			selected: mrk("#FF00FF"),
-		},
-		loadingPoint: {
-			_default: {
-				_default: mrk("#FF0000", "!"),
-				selected: mrk("#FFFF00", "!"),
-			},
-			visited: {
-				_default: mrk("#FF0000"),
-				selected: mrk("#FFFF00"),
-			}
-		},
-		unloadingPoint: {
-			_default: {
-				_default: mrk("#00FF00", "!"),
-				selected: mrk("#00FFFF", "!"),
-			},
-			visited: {
-				_default: mrk("#00FF00"),
-				selected: mrk("#00FFFF"),
-			}
-		}
-	}
+    trucks: {
+        truck: {
+            _default: mrk("#FF0000"),
+            selected: mrk("#FFFF00")
+        },
+        newMessage: {
+            _default: mrk("#FF0000", "", "#FF0000"),
+            selected: mrk("#FFFF00", "", "#FF0000")
+        },
+        newOrder: {
+            _default: mrk("#0000FF"),
+            selected: mrk("#0000CC")
+        }
+    },
+
+    route: {
+        message: {
+            _default: mrk("#0000FF"),
+            selected: mrk("#FF00FF")
+        },
+
+        loadingOpen: {
+            _default: mrk("#FF0000", "!"),
+            selected: mrk("#FFFF00", "!")
+        },
+        loadingDone: {
+            _default: mrk("#FF0000"),
+            selected: mrk("#FFFF00")
+        },
+
+        unloadingOpen: {
+            _default: mrk("#00FF00", "!"),
+            selected: mrk("#00FFFF", "!")
+        },
+        unloadingDone: {
+            _default: mrk("#00FF00"),
+            selected: mrk("#00FFFF")
+        }
+    }
 }
 
 //------------------------------------------------------------------------------
 // Sprawdzane od góry do dołu - jeśli grupa contains markers wszystkich podgrup, to wybierany jest odpowiedni rodzaj markera
 // Struktura danych markera taka jak powyżej - data są osobne dla typu "_default" i "selected". Ustawienia ikony też takie jak powyżej
 var groupsIconsData = {
-	trucks: [
-		{
-			subgroups: [], // default
-			marker: {
-				//_default: enlargeMarker(defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default._default),
-				_default: extendMarkerData("#cccc00", null, null, defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default._default),
-				selected: enlargeMarker(defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default.selected),
-			}
-		},
-	],	
-	route: [
-		{
-			subgroups: ["message", "loadingPoint", "unloadingPoint"],
-			marker: markerIconsData.route.loadingPoint.visited
-		},
-		{
-			subgroups: ["message", "loadingPoint"],
-			marker: markerIconsData.route.loadingPoint.visited
-		},
-		{
-			subgroups: ["message", "unloadingPoint"],
-			marker: markerIconsData.route.unloadingPoint.visited
-		},
-		{
-			subgroups: ["message"],
-			marker: markerIconsData.route.message
-		},
-		{
-			subgroups: ["loadingPoint"],
-			marker: markerIconsData.route.loadingPoint.visited
-		},
-		{
-			subgroups: ["unloadingPoint"],
-			marker: markerIconsData.route.unloadingPoint.visited
-		},
-	],
+    trucks: [
+        {
+            subgroups: [], // default
+            marker: {
+                //_default: enlargeMarker(defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default._default),
+                _default: extendMarkerData("#cccc00", null, null, defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck._default),
+                selected: enlargeMarker(defaultGroupMarkerWidth, defaultGroupMarkerHeight, markerIconsData.trucks.truck.selected),
+            }
+        },
+    ],
+    route: [
+        {
+            subgroups: ["message", "loadingOpen", "loadingOpen", "unloadingDone", "unloadingDone"],
+            marker: markerIconsData.route.loadingDone
+        },
+        {
+            subgroups: ["message", "loadingOpen", "loadingDone"],
+            marker: markerIconsData.route.loadingDone
+        },
+        {
+            subgroups: ["message", "unloadingOpen", "unloadingDone"],
+            marker: markerIconsData.route.unloadingDone
+        },
+        {
+            subgroups: ["message"],
+            marker: markerIconsData.route.message
+        },
+        {
+            subgroups: ["loadingOpen", "loadingDone"],
+            marker: markerIconsData.route.loadingDone
+        },
+        {
+            subgroups: ["unloadingOpen", "unloadingDone"],
+            marker: markerIconsData.route.unloadingDone
+        },
+    ],
 };
 

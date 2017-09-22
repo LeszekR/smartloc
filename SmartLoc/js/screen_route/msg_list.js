@@ -43,7 +43,7 @@ function refreshRouteView() {
         mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
     }
 
-    adrChange = mergeArrays(oldRouteData['adresy'], routeData['adresy'], 'id', newRouteAddress, null, routeAddressUpdate, false);
+    adrChange = mergeArrays(oldRouteData['adresy'], routeData['adresy'], 'id', newRouteAddrMarker, null, routeAddressUpdate, false);
 
     if (posChange || adrChange) {
         drawRouteMap();

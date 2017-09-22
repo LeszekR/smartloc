@@ -122,6 +122,7 @@ function ukryjOknoZlecZamkn(cancel) {
     ukryjElement("szyba,okno_zlec_zamkn");
 }
 
+
 // ZDJĘCIE
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {

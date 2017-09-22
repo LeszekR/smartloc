@@ -175,7 +175,7 @@ function dajDzieckoPoId(parentElem, idLista) {
     var inneId = idLista.slice(1);
 
     for (var i in chldr)
-        if (chldr[i].id == id) {
+        if (chldr[i].id === id) {
             if (idLista.length > 1)
                 return dajDzieckoPoId(chldr[i], inneId);
             else

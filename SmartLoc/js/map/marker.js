@@ -1,18 +1,15 @@
 
-function Marker(id, location, map, mainIcon, selectedIcon, domNode) {
+function Marker(id, location, map, domNode, iconParams) {
 
     // Przepisanie danych
     this.id = id;
     this.map = map;
-
-    this.mainIconDane = mainIcon;
-    this.mainIcon = createMarkerIcon(mainIcon);
-
-    this.selectedIconDane = selectedIcon;
-    this.selectedIcon = createMarkerIcon(selectedIcon);
-
     this.domNode = domNode;
     this.data = {};
+
+    // Inicjalizacja danych
+    this.visible = true;
+    this.selected = false;
 
     // Inicjalizacja markera
     this.marker = new google.maps.Marker({
@@ -20,14 +17,22 @@ function Marker(id, location, map, mainIcon, selectedIcon, domNode) {
         map: map,
         clickable: false,
     });
-    this.marker.setIcon(this.mainIcon);
+
+    this.iconParams = iconParams;
+    setMyIcon();
 
     // Zdarzenia
     this.eventListeners = [];
+}
 
-    // Inicjalizacja danych
-    this.visible = true;
-    this.selected = false;
+//------------------------------------------------------------------------------
+Marker.prototype.setMyIcon = function() {
+    var iconLink = makeIcon(
+            this.iconParams.screen,
+            this.iconParams.type,
+            this.iconParams.select);
+
+    this.marker.setIcon(iconLink);
 }
 
 //------------------------------------------------------------------------------

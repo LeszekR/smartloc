@@ -122,7 +122,7 @@ MarkerGroup.prototype.draw = function () {
     var width = iconData.width;
     var height = iconData.height;
 
-    node.attr("src", createMarkerIcon(iconData));
+    node.attr("src", makeIcon(iconData));
     node.css("position", "absolute");
     node.css("width", width + "px");
     node.css("height", height + "px");
