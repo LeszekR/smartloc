@@ -1,5 +1,6 @@
 var openedDialogs = 0;
 
+// DIALOG - KOMUNIKAT DLA UŻYTKOWNIKA
 //==============================================================================
 function pokazDialog() {
     pokazElement("szyba,okno_dialog");
@@ -18,6 +19,7 @@ function ukryjProgres() {
     ukryjDialog();
 }
 
+// EKRAN: TRUCKS
 //==============================================================================
 function showTrucks() {
     switch (frozenView) {
@@ -99,6 +101,7 @@ function showOrdUnassig() {
     }, 1);
 }
 
+// OKNO WYBORU ZLECEŃ ZAMKNIĘTYCH
 //==============================================================================
 function pokazOknoZlecZamkn() {
     stopTimer();
@@ -119,6 +122,7 @@ function ukryjOknoZlecZamkn(cancel) {
     ukryjElement("szyba,okno_zlec_zamkn");
 }
 
+// ZDJĘCIE
 //==============================================================================
 function pokazZdjecie(powiazanaWiadomosc) {
     stopTimer();
@@ -146,6 +150,7 @@ function ukryjZdjecie() {
     activateView("route");
 }
 
+// OKNO AKCJE SAMOCHODU
 //==============================================================================
 function pokazAkcjeSamochodu(e) {
     var evn = e || window.event;
@@ -177,10 +182,21 @@ function ukryjAkcjeSamochodu() {
     ukryjElement("szyba,okno_akcje_samochodu");
 }
 
+// OKNO ZMIANY STATUSU ADRESU ZLECENIA
 //==============================================================================
 function showAddrStatusWindow(marker) {
-    tworzAdresStatus(marker);
+    
+    // To make reading width and height of 'okno_adres_zlec' possible
+    // its parent element must be displayed - it must not have 'display: none'.
+    // But it may have 'visibility: hidden'.
+    // Since functions pokazElement / ukryjElement set class with 'display: none'
+    // it was necessary to add addint and removing notVisible class here.
+    //
+    var szyba = dajElemPoId('szyba');
+    szyba.classList.add('notVisible');
     pokazElement("szyba,okno_adres_zlec", false);
+    tworzAdresStatus(marker);
+    szyba.classList.remove('notVisible');
 }
 
 //------------------------------------------------------------------------------
@@ -188,6 +204,8 @@ function hideAddrStatusWindow(e) {
     ukryjElement("szyba,okno_adres_zlec");
 }
 
+
+// FILTR
 //==============================================================================
 function pokazFiltrSamochodow() {
     tworzFiltrSamochodow();
@@ -197,6 +215,8 @@ function ukryjFiltrSamochodow() {
     ukryjElement("szyba,okno_filtr_samochodow");
 }
 
+
+// MENU
 //==============================================================================
 function pokazMenu() {
     var przycisk = dajElemPoId("prz_ustawienia");
@@ -212,6 +232,8 @@ function ukryjMenu() {
     ukryjElement("szyba,okno_menu");
 }
 
+
+// MENU RODZAJU ZLECEŃ KTÓRE MAJĄ BYĆ POKAZANE W PRAWEJ CZĘŚCI EKRANU
 //==============================================================================
 function pokazMenuZlecZamkn() {
     var przycisk = dajElemPoId("prz_sam_zlecenia");
@@ -232,6 +254,7 @@ function ukryjMenuZlecZamkn() {
 }
 
 
+// OKNO KOLORY
 //==============================================================================
 function pokazKolory() {
     ukryjMenu();
@@ -242,6 +265,8 @@ function ukryjKolory() {
     ukryjElement("szyba,okno_kolory");
 }
 
+
+// EKRAN TWORZENIA WIADOMOŚCI
 //==============================================================================
 function pokazWiadomosc() {
     stopTimer();
@@ -258,6 +283,7 @@ function ukryjWiadomosc() {
     activateView("currentOrders");
 }
 
+
 //==============================================================================
 function pokazWiadAdresyN() {
     policzZaznaczone();
@@ -272,6 +298,8 @@ function pokazWiadAdresyN() {
     }
 }
 
+
+// OKNO DODAWANIA UŻYTKOWNIKA
 //==============================================================================
 function pokazDodajUzytkownika() {
     stopTimer();
@@ -295,6 +323,8 @@ function ukryjDodajUzytkownika(tx) {
     dialog(tx);
 }
 
+
+// OKNO ZMIANY HASŁA
 //==============================================================================
 function pokazZmienHaslo() {
     ukryjMenu();
@@ -309,6 +339,8 @@ function ukryjZmienHaslo() {
         ukryjZapomnialem();
 }
 
+
+// FILE CHOOSER - WYBÓR ZDJĘCIA DO WYSŁANIA
 //==============================================================================
 function pokazWyborPlikow() {
     var wyborPlikow = $('#wybor_plikow');

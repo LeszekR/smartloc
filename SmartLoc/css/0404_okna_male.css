@@ -58,6 +58,9 @@
 
 /* OKNO ZMIEŃ STATUS ADRESU ZLECENIA */
 /*============================================================================*/
+#okno_adres_zlec {
+    position: fixed;
+}
 .dialog_lab {
     padding-bottom: 0.5rem;
 }

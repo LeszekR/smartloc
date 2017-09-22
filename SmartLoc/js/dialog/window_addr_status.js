@@ -1,4 +1,6 @@
 var addrDone;
+var addrId;
+var markerToggled;
 
 //------------------------------------------------------------------------------
 function tworzAdresStatus(marker) {
@@ -29,10 +31,29 @@ function tworzAdresStatus(marker) {
 
 
     // window position by the marker
-    var window = dajElemPoId('okno_adres_zlec');
-    var markerAnchor = markerScreenXY(marker, routeMap);
-    window.left = markerAnchor.x + 'px';
-    window.top = markerAnchor.y + 'px';
+    markerToggled = marker;
+    ustawAdrStatus();
 
     return true;
+}
+
+//------------------------------------------------------------------------------
+function ustawAdrStatus() {
+
+    if (markerToggled === undefined)
+        return;
+
+    var markerAnchor = markerScreenXY(markerToggled, routeMap);
+
+    var window = dajElemPoId('okno_adres_zlec');
+
+    var moveLeft = 0;
+    if (markerAnchor.y + window.offsetHeight <= document.body.clientHeight)
+        window.style.top = markerAnchor.y + 'px';
+    else {
+        window.style.top = (markerAnchor.y - window.offsetHeight) + 'px';
+        moveLeft = parseFloat(getComputedStyle(dajElemPoId('okno_zlec_zamkn')).fontSize) * 0.5;
+    }
+
+    window.style.left = (markerAnchor.x - window.offsetWidth - moveLeft) + 'px';
 }

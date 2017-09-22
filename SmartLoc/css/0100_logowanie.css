@@ -1,3 +1,12 @@
+.ukryj {
+    display: none;
+}
+
+/* Class necesssary for keeping 'szyba' hidden while reading its inhabitant size */
+.notVisible {
+    visibility: hidden;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -118,9 +127,6 @@ input {
     font-family: "Arial", serif;
     font-size: 0.9rem;
     font-weight: normal;
-}
-.ukryj {
-    display: none;
 }
 #prz_zapomnialem,
 #prz_nowe_haslo_ok {

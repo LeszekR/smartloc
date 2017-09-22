@@ -39,12 +39,12 @@ function addActions(type) {
             Array.from(document.getElementsByClassName("wiadom_tresc")).forEach(dodajAkcjeTekstuWiadomosci);
             break;
         }
-        case "listaZlecen":
-        {
-            Array.from(document.getElementById("zlec_nag_body").children).forEach(addActionsHeaders);
-            Array.from(document.getElementById("zlec_lista_body").children).forEach(addActionsOrderList);
-            break;
-        }
+//        case "listaZlecen":
+//        {
+//            Array.from(document.getElementById("zlec_nag_body").children).forEach(addActionsHeaders);
+//            Array.from(document.getElementById("zlec_lista_body").children).forEach(addActionsOrderList);
+//            break;
+//        }
     }
 }
 
@@ -119,6 +119,9 @@ function addButtonActions() {
 
     // czyszczenie tekstu wiadomości z niedozwolonych znaków
     $("#wiad_tekst").change(usunZleZnaki);
+    
+    // akcja przesuwania okna statusu adresu zlecenia przy zmianie powiększenia GUI
+    window.addEventListener('resize', ustawAdrStatus);    
 }
 
 //------------------------------------------------------------------------------

@@ -655,7 +655,8 @@ $slownik = dajSlownik(false);
                 </div>
 
                 <!--=========================================================-->
-                <div id="okno_adres_zlec" class="okno">
+                <?php if($gr<3){ ?>
+                <div id="okno_adres_zlec" class="okno ukryj">
                     <h2 id="lab_adr_zlec_kolejn" class="dialog_lab">załadunek 2</h2>
                     <h2 id="lab_adr_zlec_kontrah" class="dialog_lab">Roquette Freres SA</h2>
                     <h2 id="lab_adr_zlec_adres" class="dialog_lab">SAS DIXI-CO / 311 RUE DE LA REVOLUTION FRANCAISE / 60740 SAINT MAXIMIN</h2>
@@ -663,6 +664,7 @@ $slownik = dajSlownik(false);
                     <!--<input id="prz_adr_niezrealizowany" class="ukryj" type="button" class="przycisk" data-tx="adr_niezrealizow">-->
                     <input id="prz_adr_anuluj" type="button" class="przycisk" data-tx="zamknij">
                 </div>
+                <?php } ?>
 
                 <!--=========================================================-->
                 <div id="okno_dialog" class="okno ukryj">
