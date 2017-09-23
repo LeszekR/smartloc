@@ -1,18 +1,14 @@
 
 function MarkerManager(map, options) {
 
-    if (typeof (options) == 'undefined' || options === null)
+    if (typeof (options) === 'undefined' || options === null)
         options = {};
 
-
-    // Przepisanie danych
     this.map = map;
 
-
-    // Inicjalizacja danych
     this.markers = []; // Wszystkie markery mapy
-    this.groups = {}; // Lista osobnych grup markerów (warstw)
-    this.markersGroupsMap = {}; // map marker->group
+    this.groupLayers = {}; // Lista osobnych warstw markerów ("trucks", "route", itd) - zawierających grupy pod wspólną ikoną
+    this.markersGroupsMap = {}; // mapa (key->value):  marker->jego grupa
 
     this.markerInformationTimer = null; // rączka od setTimeout używana przy chowaniu dymków
 
@@ -59,6 +55,27 @@ function MarkerManager(map, options) {
 }
 
 //------------------------------------------------------------------------------
+MarkerManager.prototype.makeGroupLayer = function (id, markerIconsData) {
+
+    var groupLayer = new MarkerLayer(this.map, this, markerIconsData);
+
+    var listener, eventType, callback;
+
+    for (var i in this.eventListeners) {
+        listener = this.eventListeners[i];
+
+        if (listener.eventSenderType !== "group")
+            continue;
+
+        eventType = listener.eventType;
+        callback = listener.callback;
+
+        groupLayer.addEventListener(eventType, callback);
+    }
+    this.groupLayers[id] = groupLayer;
+}
+
+//------------------------------------------------------------------------------
 MarkerManager.prototype.addMarker = function (newMarker) {
 
     var existingMarker = this.getMarker(newMarker);
@@ -92,16 +109,18 @@ MarkerManager.prototype.addMarker = function (newMarker) {
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.addMarkerToGroup = function (newMarker, group, subgroup) {
+//MarkerManager.prototype.addMarkerToGroup = function (newMarker, group, subgroup) {
+MarkerManager.prototype.addMarkerToGroup = function (newMarker, group) {
 
-    if (typeof (subgroup) === 'undefined' || subgroup === null)
-        subgroup = "1";
+//    var subgroup = newMarker.data.typId;
+//    if (typeof (subgroup) === 'undefined' || subgroup === null)
+//        subgroup = "1";
 
     var marker = this.getMarker(newMarker);
-    if (marker === null || this.groups[group] === undefined)
-        return false;
+//    if (marker === null || this.groupLayers[group] === undefined)
+//        return false;
 
-    this.groups[group].addMarker(marker, subgroup);
+    this.groupLayers[group].addMarker(marker);
     this.markersGroupsMap[marker.getId()] = group;
 
     return true;
@@ -117,7 +136,7 @@ MarkerManager.prototype.deleteMarkerFromGroup = function (delMarker) {
 
     var wasPreviouslyVisible = marker.isVisible();
 
-    this.groups[group].deleteMarker(marker);
+    this.groupLayers[group].deleteMarker(marker);
     delete this.markersGroupsMap[marker.getId()];
 
     marker.setVisibility(wasPreviouslyVisible);
@@ -125,35 +144,17 @@ MarkerManager.prototype.deleteMarkerFromGroup = function (delMarker) {
     return true;
 }
 
-//------------------------------------------------------------------------------
-MarkerManager.prototype.utworzGrupe = function (id, markerIconsData) {
-    var group = new MarkerGroupsLayer(this.map, this, markerIconsData);
-
-    for (var i in this.eventListeners) {
-        var listener = this.eventListeners[i];
-
-        if (listener.eventSenderType != "group")
-            continue;
-
-        var eventType = listener.eventType;
-        var callback = listener.callback;
-
-        group.addEventListener(eventType, callback);
-    }
-
-    this.groups[id] = group;
-}
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.deleteMarker = function (marker) {
+
     var index = this.getMarkerIndex(marker);
-    if (index == null) {
+    if (index === null) 
         return false;
-    }
 
     var id = this.markers[index].getId();
 
-    if (this.markersGroupsMap[id] != null) {
+    if (this.markersGroupsMap[id] !== null) {
         this.deleteMarkerFromGroup(this.markers[index]);
         this.refreshGroups();
     }
@@ -164,9 +165,10 @@ MarkerManager.prototype.deleteMarker = function (marker) {
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.deleteAll = function () {
-    for (var i in this.markers) {
-        var marker = this.markers[i];
 
+    var marker;
+    for (var i in this.markers) {
+        marker = this.markers[i];
         this.deleteMarkerFromGroup(marker);
         marker.setVisibility(false);
     }
@@ -178,7 +180,7 @@ MarkerManager.prototype.deleteAll = function () {
 //------------------------------------------------------------------------------
 MarkerManager.prototype.getMarker = function (marker) {
     var index = this.getMarkerIndex(marker);
-    if (index == null) {
+    if (index === null) {
         return null;
     }
     return this.markers[index];
@@ -199,7 +201,6 @@ MarkerManager.prototype.getMarkerIndex = function (marker) {
 
         if ($(this.markers[i].getDomNode()).is(marker))
             return i;
-
     }
     return null;
 }
@@ -382,7 +383,7 @@ MarkerManager.prototype.addEventListenerPriv = function (eventType, callback, ev
 //------------------------------------------------------------------------------
 MarkerManager.prototype.centerAllMarkers = function (selectedOnly) {
 
-    if (typeof (selectedOnly) == 'undefined' || selectedOnly === null)
+    if (typeof (selectedOnly) === 'undefined' || selectedOnly === null)
         selectedOnly = false;
 
     var mapBounds = new google.maps.LatLngBounds();
@@ -489,8 +490,8 @@ MarkerManager.prototype.hideMarkerInformation = function () {
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.refreshGroups = function () {
-    for (var i in this.groups) {
-        this.groups[i].refresh();
+    for (var i in this.groupLayers) {
+        this.groupLayers[i].refresh();
     }
 }
 

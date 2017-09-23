@@ -48,21 +48,32 @@ function ustawAdrStatus() {
 
     var window = dajElemPoId('okno_adres_zlec');
 
-    var moveLeft = 0;
+    var moveLeft = window.offsetWidth;
+    var moveSgn = 1;
+    
+    if (markerAnchor.x - window.offsetLeft < 0) {
+        moveLeft = 0;
+        moveSgn = -1;
+    }
+
     if (markerAnchor.y + window.offsetHeight <= document.body.clientHeight)
         window.style.top = markerAnchor.y + 'px';
     else {
         window.style.top = (markerAnchor.y - window.offsetHeight) + 'px';
-        moveLeft = parseFloat(getComputedStyle(dajElemPoId('okno_zlec_zamkn')).fontSize) * 0.5;
+        moveLeft += parseFloat(getComputedStyle(dajElemPoId('okno_zlec_zamkn')).fontSize) * 0.5 * moveSgn;
     }
-
-    window.style.left = (markerAnchor.x - window.offsetWidth - moveLeft) + 'px';
+    
+    window.style.left = (markerAnchor.x - moveLeft) + 'px';
 }
 
 //------------------------------------------------------------------------------
 function onAddrStatusChanged() {
     hideAddrStatusWindow();
-    markerToggled.getData().adres.status = addrDone ? 'f' : 't';
+    
+    var newStatus = addrDone ? 'f' : 't';
+    markerToggled.getData().adres.status = newStatus;
+    markerToggled.setVisited(newStatus);
+    
     markerToggled = undefined;
     addrDone = undefined;
 }

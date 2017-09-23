@@ -26,7 +26,7 @@ function makeRouteMap() {
     routeMapMarkerManager.addEventListenerGrup("click", showRoutePointsGroupDataWindow);
     routeMapMarkerManager.addEventListenerGrup("mouseout", hideRoutePointDataWindow);
 
-    routeMapMarkerManager.utworzGrupe("route", groupsIconsData.route);
+    routeMapMarkerManager.makeGroupLayer("route", groupsIconsData.route);
 
     directionsService = new google.maps.DirectionsService();
 }
@@ -34,99 +34,26 @@ function makeRouteMap() {
 //------------------------------------------------------------------------------
 function drawRouteMap() {
     makeRouteMap();
-    clearRoutePolyline();
     drawRoute();
-
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
-}
-
-//------------------------------------------------------------------------------
-function centerRouteMap() {
-    var bounds = new google.maps.LatLngBounds();
-
-    for (var w in routeData['wiadomosci']) {
-        var message = routeData['wiadomosci'][w];
-
-        var locationId = getMessageLocationId(message);
-        if (locationId == null) {
-            continue;
-        }
-
-        var location = getLocationObject(locationId);
-
-        if (location == null) {
-            continue;
-        }
-        bounds.extend(location);
-    }
-
-    for (var a in routeData['adresy']) {
-        var address = routeData['adresy'][a];
-
-        var location = getLatLngObject(address);
-        if (location == null) {
-            continue;
-        }
-        bounds.extend(location);
-    }
-
-    for (var i in routeData['pozycje']) {
-        var location = getLatLngObject(routeData['pozycje'][i]);
-        if (location === null) {
-            continue;
-        }
-        bounds.extend(location);
-    }
-
-    routeMap.fitBounds(bounds);
 }
 
 //------------------------------------------------------------------------------
 function drawRoute() {
     routeMapMarkerManager.deleteAll();
 
+    clearRoutePolyline();
+
     if (routeData['adresy'] !== "") {
         routeData['adresy'].sort(sortById);
         drawRoutePolyline();
-        showRouteMarkers();
-    }
-}
 
-//------------------------------------------------------------------------------
-function showRouteMarkers() {
-    if (routeData['adresy'] !== "") {
         for (var a in routeData['adresy'])
             newRouteAddrMarker(routeData['adresy'][a]);
 
         routeMapMarkerManager.centerAllMarkers();
     }
-}
-
-//------------------------------------------------------------------------------
-function messageSender(message) {
-    return (message.do_kier == "1" ? "spedytor" : "kierowca");
-}
-
-//------------------------------------------------------------------------------
-function getMessageStatus(message) {
-    if (message.c_poz != "") {
-        return "przeczytana";
-    }
-    if (message.o_poz != "") {
-        return "odebrana";
-    }
-    return "nadana";
-}
-
-//------------------------------------------------------------------------------
-function getAddressType(adres) {
-    return (adres.zal_rozl == "zal" ? "loading" : "unloading");
-}
-
-//------------------------------------------------------------------------------
-function getAddressStatus(address) {
-    return (address.status == "t" ? "visited" : "before");
 }
 
 //------------------------------------------------------------------------------
@@ -219,6 +146,75 @@ function drawRoutePolyline() {
         }
     });
 
+}
+
+//------------------------------------------------------------------------------
+function centerRouteMap() {
+    var bounds = new google.maps.LatLngBounds();
+
+    var message, locationId, location, address;
+
+    for (var w in routeData['wiadomosci']) {
+        message = routeData['wiadomosci'][w];
+
+        locationId = getMessageLocationId(message);
+        if (locationId === null) 
+            continue;
+
+        location = getLocationObject(locationId);
+        if (location === null) 
+            continue;
+
+        bounds.extend(location);
+    }
+
+
+    for (var a in routeData['adresy']) {
+        address = routeData['adresy'][a];
+
+        location = getLatLngObject(address);
+        if (location === null) 
+            continue;
+
+        bounds.extend(location);
+    }
+
+
+    for (var i in routeData['pozycje']) {
+        var location = getLatLngObject(routeData['pozycje'][i]);
+        if (location === null) 
+            continue;
+
+        bounds.extend(location);
+    }
+
+    routeMap.fitBounds(bounds);
+}
+
+//------------------------------------------------------------------------------
+function messageSender(message) {
+    return (message.do_kier == "1" ? "spedytor" : "kierowca");
+}
+
+//------------------------------------------------------------------------------
+function getMessageStatus(message) {
+    if (message.c_poz !== "") 
+        return "przeczytana";
+
+    if (message.o_poz !== "") 
+        return "odebrana";
+
+    return "nadana";
+}
+
+//------------------------------------------------------------------------------
+function getAddressType(adres) {
+    return (adres.zal_rozl === "zal" ? "loading" : "unloading");
+}
+
+//------------------------------------------------------------------------------
+function getAddressStatus(address) {
+    return (address.status === "t" ? "visited" : "before");
 }
 
 //------------------------------------------------------------------------------
@@ -333,13 +329,6 @@ function newMapMessage(message, index) {
 
     var id = "W" + message.id_wiad;
 
-//    var markerOptions = markerIconsData.route.message;
-//
-//    var mainIcon = markerOptions._default;
-//    var iconSelected = markerOptions.selected;
-//
-//    var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".wiadomosc>*")[index]));
-
     var marker = new MarkerRouteMsg(id, location, $($(".wiadomosc>*")[index]));
 
     marker.setData({
@@ -348,7 +337,8 @@ function newMapMessage(message, index) {
     });
 
     routeMapMarkerManager.addMarker(marker);
-    routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");
+//    routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");
+    routeMapMarkerManager.addMarkerToGroup(marker, "route");
 }
 
 //------------------------------------------------------------------------------
@@ -365,14 +355,7 @@ function newRouteAddrMarker(address) {
         return;
 
     var id = "A" + address.id;
-
     var typ = getAddressType(address);
-
-//    var iconParams = markerIconsData.route[typ][getAddressStatus(address)];
-//    var mainIconData = iconParams._default;
-//    var selectedIconData = iconParams.selected;
-//
-//    var marker = new Marker(id, location, routeMap, mainIconData, selectedIconData, null);
 
     var marker = new MarkerRouteAddr(id, location, typ, address.status);
 
@@ -382,13 +365,12 @@ function newRouteAddrMarker(address) {
     });
 
     routeMapMarkerManager.addMarker(marker);
-    routeMapMarkerManager.addMarkerToGroup(marker, "route", typ);
+//    routeMapMarkerManager.addMarkerToGroup(marker, "route", typeId);
+    routeMapMarkerManager.addMarkerToGroup(marker, "route");
 }
 
 //------------------------------------------------------------------------------
-//function routeAddressUpdate(address, index) {
 function routeAddressUpdate(address) {
     routeMapMarkerManager.deleteMarker("A" + address.id);
-//    newRouteAddrMarker(address, index);
     newRouteAddrMarker(address);
 }

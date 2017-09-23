@@ -30,9 +30,10 @@ var plainGroupMarkerHeight = 1.2 * plainMarkerHeight;
 var groupingDistancePx = 25;
 
 //------------------------------------------------------------------------------
-// Zamiast danych markera (marker(...)) może być ścieżka do obrazka, np {plain: {link: "../graphics/trucks/truck.png"}, selected: {link: "../graphics/trucks/truck_selected.png"}, height: 20, width: 20}
+// Zamiast danych markera (marker(...)) może być ścieżka do obrazka, 
+// np {plain: {link: "../graphics/trucks/truck.png"}, selected: {link: "../graphics/trucks/truck_selected.png"}, height: 20, width: 20}
 var markerIconsData = {
-    
+
     // trucks map
     truck_default: {
         plain: mrk("FF0000"),
@@ -47,7 +48,7 @@ var markerIconsData = {
         selected: mrk("0000CC")
 
     },
-    
+
     // route map
     message: {
         plain: mrk("0000FF"),
@@ -81,35 +82,38 @@ var groupsIconsData = {
             subgroups: [], // plain
             marker: {
                 //plain: enlargeMarker(plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.trucks.truck.plain.plain),
-                plain: extendMarkerData("#cccc00", null, null, plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.trucks.truck.plain),
-                selected: enlargeMarker(plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.trucks.truck.selected),
+                plain: extendMarkerData("#cccc00", null, null,
+                        plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.truck_default),
+
+                selected: enlargeMarker(
+                        plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.truck_selected),
             }
         },
     ],
     route: [
         {
-            subgroups: ["message", "loading_before", "unloading_before"],
-            marker: markerIconsData.route.loading_before
+            subgroups: ["message", "loading", "unloading"],
+            marker: markerIconsData.loading_before
         },
         {
-            subgroups: ["message", "loading_before"],
-            marker: markerIconsData.route.loading_before
+            subgroups: ["message", "loading"],
+            marker: markerIconsData.loading_before
         },
         {
-            subgroups: ["message", "unloading_before"],
-            marker: markerIconsData.route.unloading_before
+            subgroups: ["message", "unloading"],
+            marker: markerIconsData.unloading_before
         },
         {
             subgroups: ["message"],
-            marker: markerIconsData.route.message
+            marker: markerIconsData.message
         },
         {
-            subgroups: ["loading_before"],
-            marker: markerIconsData.route.loading_before
+            subgroups: ["loading"],
+            marker: markerIconsData.loading_before
         },
         {
-            subgroups: ["unloading_before"],
-            marker: markerIconsData.route.unloading_before
+            subgroups: ["unloading"],
+            marker: markerIconsData.unloading_before
         },
     ],
 };

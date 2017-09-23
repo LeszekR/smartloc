@@ -2,7 +2,6 @@
 // TRUCK MARKER
 //==============================================================================
 MarkerTruck.prototype = Object.create(Marker.prototype);
-
 //------------------------------------------------------------------------------
 function MarkerTruck(id, location, domNode, newMsg) {
     var iconNewMsg = newMsg === 't' ? 'newMessage' : 'default';   
@@ -18,6 +17,8 @@ MarkerTruck.prototype.setNewMsg = function (newMsg) {
 
 // NEW ORDER MARKER
 //==============================================================================
+MarkerNewOrder.prototype = Object.create(Marker.prototype);
+//------------------------------------------------------------------------------
 function MarkerNewOrder(id, location, domNode) {
     this.constructor(id, location, routeMap, domNode, {iconId: 'newOrder'});
 }

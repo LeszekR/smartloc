@@ -1,8 +1,7 @@
 
 // ROUTE POINT MARKER
 //==============================================================================
-MarkerRoute.prototype = Object.create(Marker.prototype);
-
+MarkerRouteAddr.prototype = Object.create(Marker.prototype);
 //------------------------------------------------------------------------------
 function MarkerRouteAddr(id, location, routeAddrType, status) {
     var isVisited = status === 't' ? 'visited' : 'before';
@@ -10,7 +9,7 @@ function MarkerRouteAddr(id, location, routeAddrType, status) {
 }
 
 //------------------------------------------------------------------------------
-MarkerRoute.prototype.setVisited = function (visited) {
+MarkerRouteAddr.prototype.setVisited = function (visited) {
     
     if (visited === 't') {
         this.iconParams.status = 'visited';
@@ -27,6 +26,8 @@ MarkerRoute.prototype.setVisited = function (visited) {
 
 // ROUTE MESSAGE MARKER
 //==============================================================================
+MarkerRouteMsg.prototype = Object.create(Marker.prototype);
+//------------------------------------------------------------------------------
 function MarkerRouteMsg(id, location, domNode) {
     this.constructor(id, location, routeMap, domNode, {iconId: 'message'});
 }

@@ -126,6 +126,9 @@ function addButtonActions() {
     
     // akcja przesuwania okna statusu adresu zlecenia przy zmianie powiększenia GUI
     window.addEventListener('resize', ustawAdrStatus);    
+    var prawa = dajElemPoId('prawa');
+    dajElemPoId('prawa').onresize = ustawAdrStatus;
+//    dajElemPoId('prawa').addEventListener('resize', ustawAdrStatus);
 }
 
 //------------------------------------------------------------------------------

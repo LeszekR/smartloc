@@ -24,31 +24,11 @@ function mrk(color, letter, starColor = undefined) {
         color: color,
         letter: letter,
         starColor: starColor,
-        width: defaultMarkerWidth,
-        height: defaultMarkerHeight,
+        width: plainMarkerWidth,
+        height: plainMarkerHeight,
         link: undefined
     };
 }
-
-////------------------------------------------------------------------------------
-//function starMarker(color, starColor, width, height) {
-//
-//    if (width === undefined)
-//        width = defaultMarkerWidth;
-//
-//    if (height === undefined)
-//        height = defaultMarkerHeight;
-//
-//
-//    return {
-//        color: color,
-//        letter: "",
-//        starColor: starColor,
-//        width: width,
-//        height: height,
-//        link: undefined
-//    };
-//}
 
 //------------------------------------------------------------------------------
 function extendMarkerData(color, letter, starColor, width, height, extendedData) {

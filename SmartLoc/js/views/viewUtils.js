@@ -115,9 +115,9 @@ function showLeftPanel() {
         width: oldRightWidth
     }, 400, function () {
         refreshMap(truckMap);
-        if (routeMap != null) {
+        if (routeMap != null) 
             refreshMap(routeMap);
-        }
+        ustawAdrStatus();
     });
 
     $("#prawa_przyciski").animate({
@@ -176,6 +176,7 @@ function hideLeftPanel() {
         google.maps.event.trigger(truckMap, "resize");
         if (routeMap != null)
             google.maps.event.trigger(routeMap, "resize");
+        ustawAdrStatus();
     });
 
     $("#prawa_przyciski").animate({

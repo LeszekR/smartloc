@@ -63,10 +63,10 @@ $slownik = dajSlownik(false);
         <script src="../js/map/map_utils.js"></script>
 
         <script src="../js/map/marker.js"></script>
-<!--        <script src="../js/map/markerRoute.js"></script>
-        <script src="../js/map/markerTrucks.js"></script>-->
+        <script src="../js/map/markerRoute.js"></script>
+        <script src="../js/map/markerTrucks.js"></script>
         <script src="../js/map/marker_group.js"></script>
-        <script src="../js/map/marker_group_layer.js"></script>
+        <script src="../js/map/marker_layer.js"></script>
         <script src="../js/map/marker_manager.js"></script>
         <script src="../js/map/marker_utils.js"></script>
         <script src="../js/map/marker_variables.js"></script>

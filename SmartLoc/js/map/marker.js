@@ -31,6 +31,13 @@ function Marker(id, location, map, domNode, iconParams) {
 
 //------------------------------------------------------------------------------
 Marker.prototype.setMyIcon = function () {
+    var iconParams = this.getMyIconParams();
+    var iconLink = makeIconLink(iconParams);
+    this.marker.setIcon(iconLink);
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.getMyIconParams = function() {
 
     var iconId = '';
     for (var key in this.iconParams)
@@ -39,10 +46,7 @@ Marker.prototype.setMyIcon = function () {
     
     var select = this.selected ? 'selected' : 'plain';
     
-    var iconParams = markerIconsData[iconId][select];
-    var iconLink = makeIconLink(iconParams);
-
-    this.marker.setIcon(iconLink);
+    return markerIconsData[iconId][select];
 }
 
 //------------------------------------------------------------------------------
@@ -89,8 +93,8 @@ Marker.prototype.getMarker = function () {
 }
 
 //------------------------------------------------------------------------------
-Marker.prototype.markerHeight = function () {
-    return this.mainIconDane.height;
+Marker.prototype.iconHeight = function () {
+    return this.getMyIconParams().height;
 }
 
 //------------------------------------------------------------------------------
