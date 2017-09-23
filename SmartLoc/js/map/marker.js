@@ -1,36 +1,46 @@
 
+// BASE CLASS OF ALL MAP MARKERS
+//==============================================================================
 function Marker(id, location, map, domNode, iconParams) {
 
-    // Przepisanie danych
     this.id = id;
     this.map = map;
     this.domNode = domNode;
+    
+    // dane pobrane z bazy danych dotyczące tego markera
     this.data = {};
+    
+    // obiekt zawierający parametry, które definiują wygląd ikony
+    this.iconParams = iconParams;
 
-    // Inicjalizacja danych
+    // Inicjalizacja 
     this.visible = true;
     this.selected = false;
-
-    // Inicjalizacja markera
     this.marker = new google.maps.Marker({
         position: location,
         map: map,
         clickable: false,
     });
 
-    this.iconParams = iconParams;
-    setMyIcon();
+    // ikona
+    this.setMyIcon();
 
     // Zdarzenia
     this.eventListeners = [];
 }
 
 //------------------------------------------------------------------------------
-Marker.prototype.setMyIcon = function() {
-    var iconLink = makeIcon(
-            this.iconParams.screen,
-            this.iconParams.type,
-            this.iconParams.select);
+Marker.prototype.setMyIcon = function () {
+
+    var iconId = '';
+    for (var key in this.iconParams)
+        iconId += '_' + this.iconParams[key];
+    iconId = iconId.substr(1);
+    
+    var select = this.selected ? 'selected' : 'plain';
+    
+    var iconParams = markerIconsData[iconId][select];
+    var iconLink = makeIconLink(iconParams);
 
     this.marker.setIcon(iconLink);
 }
@@ -86,7 +96,8 @@ Marker.prototype.markerHeight = function () {
 //------------------------------------------------------------------------------
 Marker.prototype.setSelection = function (selected) {
     this.selected = selected;
-    this.marker.setIcon(selected ? this.selectedIcon : this.mainIcon);
+//    this.marker.setIcon(selected ? this.selectedIcon : this.mainIcon);
+    this.setMyIcon();
 }
 
 //------------------------------------------------------------------------------
@@ -137,23 +148,22 @@ Marker.prototype.addEventListenerPriv = function (eventType, callback, eventScop
     var eventTypeMarker = eventType;
     var eventTypeElement = eventType;
 
-    if (eventTypeElement == "rightclick")
-        eventTypeElement = "contextmenu"
+    if (eventTypeElement === "rightclick")
+        eventTypeElement = "contextmenu";
 
-    if (eventTypeElement == "mouseenter")
-        eventTypeMarker = "mouseover"
+    if (eventTypeElement === "mouseenter")
+        eventTypeMarker = "mouseover";
 
-    if (eventTypeElement == "togglevisibility")  // Customowe eventType
+    if (eventTypeElement === "togglevisibility")  // Customowe eventType
         return;
 
 
-    if (eventScope == "oba" || eventScope == "marker") {
+    if (eventScope === "oba" || eventScope === "marker") {
         this.marker.setClickable(true);
         this.marker.addListener(eventTypeMarker, callback);
     }
 
-    if (eventScope == "oba" || eventScope == "node") {
-        if (this.domNode != null && eventTypeElement != null)
+    if (eventScope === "oba" || eventScope === "node") 
+        if (this.domNode !== null && eventTypeElement !== null)
             $(this.domNode).on(eventTypeElement, callback);
-    }
 }

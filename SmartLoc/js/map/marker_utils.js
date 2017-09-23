@@ -1,23 +1,17 @@
 //------------------------------------------------------------------------------
-function makeIcon(screen, type, select) {
+function makeIconLink(iconParams) {
 
-    var data = markerIconsData[screen][type][select];
+    if (iconParams.link === undefined) {
 
-    if (data.link === undefined) {
-
-//        var color = data.color.replace("#", "");
-//        var starColor = data.starColor;
-
-        if (data.starColor !== undefined) 
-//            starColor = starColor.replace("#", "");
-            data.link = "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + 
-                        data.letter + "|" + data.color + "|000000|" + data.starColor;
+        if (iconParams.starColor !== undefined) 
+            iconParams.link = "https://chart.googleapis.com/chart?chst=d_map_xpin_letter&chld=pin_star|" + 
+                        iconParams.letter + "|" + iconParams.color + "|000000|" + iconParams.starColor;
         else 
-            data.link = "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + 
-                        data.letter + "|" + data.color;
+            iconParams.link = "https://chart.googleapis.com/chart?chst=d_map_pin_letter&chld=" + 
+                        iconParams.letter + "|" + iconParams.color;
 
     }
-    return data.link;
+    return iconParams.link;
 }
 
 //------------------------------------------------------------------------------

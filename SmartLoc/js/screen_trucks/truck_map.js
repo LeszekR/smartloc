@@ -29,33 +29,37 @@ function showTruckMap() {
 }
 
 //------------------------------------------------------------------------------
-function addCarOntoMap(truck) {
+function addCarOntoMap(truckData) {
 
-    var location = getTruckLatLngObject(truck);
+    var location = getTruckLatLngObject(truckData);
     if (location === null)
         return;
 
 
-    var id = truck.sam_nr_rej;
+//    var id = truckData.sam_nr_rej;
+//
+//    var iconData = markerIconsData.trucks.truck;
+//
+//    if (truckData.nowa_wiadom == "t")
+//        iconData = iconData.newMessage;
+//
+//    else
+//        iconData = iconData.plain;
+//
+//
+//    var mainIcon = iconData._default;
+//    var selectedIcon = iconData.selected;
 
-    var iconData = markerIconsData.trucks.truck;
+    var marker = new MarkerTruck(
+            truckData.sam_nr_rej,
+            location,
+            truckData.wiersz,
+            truckData.nowa_wiadom);
 
-    if (truck.nowa_wiadom == "1")
-        iconData = iconData.newMessage;
-
-    else
-        iconData = iconData._default;
-
-
-    var mainIcon = iconData._default;
-    var selectedIcon = iconData.selected;
-
-    var marker = new Marker(id, location, truckMap, mainIcon, selectedIcon, truck.wiersz);
-
-    truck.marker = marker;
+    truckData.marker = marker;
 
     marker.setData({
-        truck: truck,
+        truck: truckData,
     });
 
     truckMapMarkerManager.addMarker(marker);

@@ -122,7 +122,7 @@ MarkerGroup.prototype.draw = function () {
     var width = iconData.width;
     var height = iconData.height;
 
-    node.attr("src", makeIcon(iconData));
+    node.attr("src", makeIconLink(iconData));
     node.css("position", "absolute");
     node.css("width", width + "px");
     node.css("height", height + "px");
@@ -150,7 +150,7 @@ MarkerGroup.prototype.getMarkerOptions = function () {
             if (this.hasSelecterMarker(this.markers)) {
                 return options.marker.selected;
             }
-            return options.marker._default;
+            return options.marker.plain;
         }
     }
     return null;

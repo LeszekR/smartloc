@@ -121,12 +121,12 @@ function getMessageStatus(message) {
 
 //------------------------------------------------------------------------------
 function getAddressType(adres) {
-    return (adres.zal_rozl == "zal" ? "loadingPoint" : "unloadingPoint");
+    return (adres.zal_rozl == "zal" ? "loading" : "unloading");
 }
 
 //------------------------------------------------------------------------------
 function getAddressStatus(address) {
-    return (address.status == "t" ? "visited" : "_default");
+    return (address.status == "t" ? "visited" : "before");
 }
 
 //------------------------------------------------------------------------------
@@ -328,24 +328,24 @@ function newMapMessage(message, index) {
         return;
 
     var location = getLocationObject(locationId);
-
     if (location == null)
         return;
 
     var id = "W" + message.id_wiad;
 
-    var markerOptions = markerIconsData.route.message;
+//    var markerOptions = markerIconsData.route.message;
+//
+//    var mainIcon = markerOptions._default;
+//    var iconSelected = markerOptions.selected;
+//
+//    var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".wiadomosc>*")[index]));
 
-    var mainIcon = markerOptions._default;
-    var iconSelected = markerOptions.selected;
-
-    var marker = new Marker(id, location, routeMap, mainIcon, iconSelected, $($(".wiadomosc>*")[index]));
+    var marker = new MarkerRouteMsg(id, location, $($(".wiadomosc>*")[index]));
 
     marker.setData({
         typ: "message",
         message: message,
     });
-
 
     routeMapMarkerManager.addMarker(marker);
     routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");
@@ -368,11 +368,13 @@ function newRouteAddrMarker(address) {
 
     var typ = getAddressType(address);
 
-    var iconParams = markerIconsData.route[typ][getAddressStatus(address)];
-    var mainIconData = iconParams._default;
-    var selectedIconData = iconParams.selected;
+//    var iconParams = markerIconsData.route[typ][getAddressStatus(address)];
+//    var mainIconData = iconParams._default;
+//    var selectedIconData = iconParams.selected;
+//
+//    var marker = new Marker(id, location, routeMap, mainIconData, selectedIconData, null);
 
-    var marker = new Marker(id, location, routeMap, mainIconData, selectedIconData, null);
+    var marker = new MarkerRouteAddr(id, location, typ, address.status);
 
     marker.setData({
         typ: typ,

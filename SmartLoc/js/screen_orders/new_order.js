@@ -132,30 +132,31 @@ function showTrucksWithinRange(data) {
 function selectTrucksWithinRange(data) {
     var markers = [];
     var trucksInRangeIdentifiers = [];
+    
     for (var i in data.trucks) {
+        
         var marker = data.trucks[i].data.marker;
-        if (marker === undefined) {
+        if (marker === undefined)
             continue;
-        }
+
         markers[markers.length] = marker;
         trucksInRangeIdentifiers[trucksInRangeIdentifiers.length] = data.trucks[i].data.sam_nr_rej;
     }
 
     for (i in truckData) {
         var truck = truckData[i];
-
-        if (trucksInRangeIdentifiers.indexOf(truck.sam_nr_rej) === -1) {
+        if (trucksInRangeIdentifiers.indexOf(truck.sam_nr_rej) === -1) 
             $(truck.wiersz).addClass("ukryj");
-        }
     }
 
-    var mainIcon = markerIconsData.trucks.newOrder._default;
-    var selectedIcon = markerIconsData.trucks.newOrder.selected;
+//    var mainIcon = markerIconsData.trucks.newOrder._default;
+//    var selectedIcon = markerIconsData.trucks.newOrder.selected;
 
     truckMapMarkerManager.selectMarkers(markers);
     truckMapMarkerManager.showSelectedOnly();
 
-    data.marker = new Marker("newOrder", data.location, truckMap, mainIcon, selectedIcon, null);
+//    data.marker = new Marker("newOrder", data.location, truckMap, mainIcon, selectedIcon, null);
+    data.marker = new MarkerNewOrder("newOrder", data.location, null);
     truckMapMarkerManager.addMarker(data.marker);
 }
 
