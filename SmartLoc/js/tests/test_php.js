@@ -45,7 +45,7 @@ function testWiadomMobil() {
 
     // jeżeli nie ma nic do wysłania
     if ((tx === undefined || tx === '') && pliki.length === 0) {
-        dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
+        dialog(slownik["brak_tekstu_wiadomosci"], true, {type:'ok'}, 30, 20);
         return;
     }
     // jeżeli nie ma hasła

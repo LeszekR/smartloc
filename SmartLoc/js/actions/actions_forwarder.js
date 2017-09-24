@@ -77,13 +77,14 @@ function addButtonActions() {
 
         // okno akcje samochodu
         ["prz_wyslij_zlecenie", sendTrpOrder],
-//        ["prz_zadzwon_kierowca", testUsunOstPozycje], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_zadzwon_kierowca", testZadanieHaslaTel], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_zadzwon_przewoznik", testUsunPozOdbioru], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_monitoruj_start", testPotwPrzeczyt], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
-//        ["prz_monitoruj_stop", testCron], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_monitoruj_stop", testWiadomMobil], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_sms_aktywacja", sendActivationSms], //==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
+        ["prz_zamknij_zlecenie", askChangeOrdStatus],
+//        ["prz_zadzwon_kierowca", testUsunOstPozycje],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_zadzwon_kierowca", testZadanieHaslaTel],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_zadzwon_przewoznik", testUsunPozOdbioru],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+//        ["prz_monitoruj_start", testPotwPrzeczyt],        //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
+//        ["prz_monitoruj_stop", testCron],                 //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+//        ["prz_monitoruj_stop", testWiadomMobil],          //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_sms_aktywacja", sendActivationSms],           //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
 
         // okno wyślij wiadomość
@@ -125,10 +126,10 @@ function addButtonActions() {
     $("#wiad_tekst").change(usunZleZnaki);
     
     // akcja przesuwania okna statusu adresu zlecenia przy zmianie powiększenia GUI
-    window.addEventListener('resize', ustawAdrStatus);    
+    window.addEventListener('resize', positionWindAddrStatus);    
     var prawa = dajElemPoId('prawa');
-    dajElemPoId('prawa').onresize = ustawAdrStatus;
-//    dajElemPoId('prawa').addEventListener('resize', ustawAdrStatus);
+    dajElemPoId('prawa').onresize = positionWindAddrStatus;
+//    dajElemPoId('prawa').addEventListener('resize', positionWindAddrStatus);
 }
 
 //------------------------------------------------------------------------------

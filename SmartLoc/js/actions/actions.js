@@ -99,6 +99,8 @@ function addButtonActionsCommon() {
 
         // dialog
         ["prz_dialog_ok", ukryjDialog],
+        ["prz_dialog_no", ukryjDialog],
+        // other dialogue buttons' actions are set while calling 'dialog(...)'
     ];
 
     button_acts.forEach(function (p) {

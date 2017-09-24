@@ -13,7 +13,7 @@ function pokazPrzebiegZlecenia(e) {
 //==============================================================================
 function wybierzWiersz(wiersz) {
 
-    // if the row has marker - fire its 'selected' event
+    // if the row has marker - fire its 'selected' event - it will then fire 'zaznaczWiersz'
     marker = $(wiersz).data('dane_samochodu')['marker'];
     if (marker !== undefined)
         marker.setSelection(true);

@@ -1,5 +1,5 @@
 
-// ROUTE POINT MARKER
+// ROUTE ADDRESS MARKER
 //==============================================================================
 MarkerRouteAddr.prototype = Object.create(Marker.prototype);
 //------------------------------------------------------------------------------

@@ -25,9 +25,13 @@
     padding-right: 2rem;
 }
 #div_akc_sam_nagl,
-#okno_akcje_samochodu .prz_akcje_samoch,
+.prz_akcje_samoch,
+.akcje_sam_odstep,
 #div_akc_sam_anuluj {
     width: 100%;
+}
+.akcje_sam_odstep {
+    height: 2rem;
 }
 .okno_opis {
     width: 30%;

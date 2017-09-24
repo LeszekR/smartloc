@@ -134,7 +134,7 @@ function zapiszNowyUzytk() {
 
     // okno błędu lub zapisanie użytkownika
     if (komunikat !== '')
-        dialog(komunikat, 30, 50);
+        dialog(komunikat, centruj, {type: 'ok'}, 30, 50);
     else
         zapiszUzytk();
 }

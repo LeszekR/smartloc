@@ -33,13 +33,13 @@ function tworzAdresStatus(marker) {
 
     // window position by the marker
     markerToggled = marker;
-    ustawAdrStatus();
+    positionWindAddrStatus();
 
     return true;
 }
 
 //------------------------------------------------------------------------------
-function ustawAdrStatus() {
+function positionWindAddrStatus() {
 
     if (markerToggled === undefined)
         return;
@@ -50,7 +50,7 @@ function ustawAdrStatus() {
 
     var moveLeft = window.offsetWidth;
     var moveSgn = 1;
-    
+
     if (markerAnchor.x - window.offsetLeft < 0) {
         moveLeft = 0;
         moveSgn = -1;
@@ -62,18 +62,34 @@ function ustawAdrStatus() {
         window.style.top = (markerAnchor.y - window.offsetHeight) + 'px';
         moveLeft += parseFloat(getComputedStyle(dajElemPoId('okno_zlec_zamkn')).fontSize) * 0.5 * moveSgn;
     }
-    
+
     window.style.left = (markerAnchor.x - moveLeft) + 'px';
 }
 
 //------------------------------------------------------------------------------
 function onAddrStatusChanged() {
     hideAddrStatusWindow();
-    
+
     var newStatus = addrDone ? 'f' : 't';
     markerToggled.getData().adres.status = newStatus;
     markerToggled.setVisited(newStatus);
-    
+
     markerToggled = undefined;
     addrDone = undefined;
+}
+
+//------------------------------------------------------------------------------
+function askChangeOrdStatus() {
+    var dialogButtonParams = {
+        type: 'yes-no',
+        actYes: changeOrdStatus,
+    }
+    dialog(slownik['potwierdz_zamkn_zlec'], true, dialogButtonParams);
+}
+
+//------------------------------------------------------------------------------
+function changeOrdStatus() {
+    ukryjDialog();
+    updStatusOrd();
+    makeTruckList();
 }

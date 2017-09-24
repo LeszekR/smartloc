@@ -1,6 +1,9 @@
+//var actionYes;
+//var actionNo;
+
 //------------------------------------------------------------------------------
 //function dialog(tx, centruj = true, przycisk = true, x, y) {
-function dialog(tx, centruj, przycisk, x, y) {
+function dialog(tx, centruj, buttonParams, x, y) {
 
 
     if (tx === '' || tx === undefined)
@@ -46,10 +49,6 @@ function dialog(tx, centruj, przycisk, x, y) {
         width: szer + "px",
         height: wys + "px",
         position: 'fixed',
-//        left: (100 - x) / 2 + "%",
-//        top: (100 - y) / 2 + "%",
-//        left: (docSzer - szer) / 2 + "px",
-//        top: (docWys - wys) / 2 + "px",
         padding: jedn + "px",
         overflow: 'hidden'
     });
@@ -93,10 +92,27 @@ function dialog(tx, centruj, przycisk, x, y) {
 
     $(tekst).html(tx);
 
-    if (przycisk === undefined || przycisk === true)
-        pokazElement("dialog_przyc,prz_dialog_ok");
-    else
+
+    // dialog buttons and their actions
+    if (buttonParams === undefined)
         ukryjElement("dialog_przyc");
 
+    else if (buttonParams.type === 'ok')
+        pokazElement("dialog_przyc,prz_dialog_ok");
+
+    else if (buttonParams.type === 'yes-no') {
+        ukryjElement("prz_dialog_ok");
+        pokazElement("dialog_przyc,prz_dialog_yes,prz_dialog_no");
+        setButAction('prz_dialog_yes', buttonParams.actYes);
+    }
+
     pokazDialog();
+}
+
+//------------------------------------------------------------------------------
+function setButAction(button, action) {
+    var but = dajElemPoId(button);
+    var butClone = but.cloneNode(true);
+    but.parentNode.replaceChild(butClone, but);
+    butClone.addEventListener('click', action);
 }

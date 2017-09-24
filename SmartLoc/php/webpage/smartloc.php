@@ -474,10 +474,13 @@ $slownik = dajSlownik(false);
                         <div class="okno_tekst" id="akc_sam_zestaw"><h2></h2></div>
                     </div>
                     <input id="prz_wyslij_zlecenie" type="button" class="przycisk prz_akcje_samoch" data-tx="wyslij_zlecenie" value=" ">
+                    <input id="prz_zamknij_zlecenie" type="button" class="przycisk prz_akcje_samoch" data-tx="zamknij_zlecenie" value=" ">
+                    <div class="akcje_sam_odstep"></div>
                     <input id="prz_zadzwon_kierowca" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_kierowca" value=" ">
                     <input id="prz_zadzwon_przewoznik" type="button" class="przycisk prz_akcje_samoch" data-tx="zadzwon_przewoznik" value=" ">
-                    <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start" value=" ">
-                    <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop" value=" ">
+                    <div class="akcje_sam_odstep"></div>
+<!--                    <input id="prz_monitoruj_start" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_start" value=" ">
+                    <input id="prz_monitoruj_stop" type="button" class="przycisk prz_akcje_samoch" data-tx="monitoruj_stop" value=" ">-->
                     <input id="prz_sms_aktywacja" type="button" class="przycisk prz_akcje_samoch" data-tx="sms_aktywacja" value=" ">
                     <div id="div_akc_sam_anuluj">
                         <input id="prz_akc_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
@@ -675,6 +678,8 @@ $slownik = dajSlownik(false);
                     </div>
                     <div id="dialog_przyc">
                         <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
+                        <input id="prz_dialog_yes" type="button" class="przycisk ukryj" data-tx="tak" value=" ">
+                        <input id="prz_dialog_no" type="button" class="przycisk ukryj" data-tx="nie" value=" ">
                     </div>
                 </div>
 

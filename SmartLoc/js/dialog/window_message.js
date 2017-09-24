@@ -82,7 +82,7 @@ function wyslijWiadomoscBiura(txSkrot) {
 
         // jeżeli nie znaleziono adresatów - dialog i koniec
         if (samochody === '') {
-            dialog(slownik["nie_wybrano_aut"], 25, 18, true);
+            dialog(slownik["nie_wybrano_aut"], true, {type: 'ok'}, 25, 18);
             return;
         }
 
@@ -100,7 +100,7 @@ function wyslijWiadomoscBiura(txSkrot) {
 
         // jeżeli nie ma nic do wysłania
         if (tx === '' && txSkrot === undefined && pliki.length === 0) {
-            dialog(slownik["brak_tekstu_wiadomosci"], 30, 20, true);
+            dialog(slownik["brak_tekstu_wiadomosci"], true, {type: 'ok'}, 30, 20);
             return;
         }
 

@@ -217,7 +217,7 @@ function pustePola(idFormularza, poleKomunikatu) {
         if (poleKomunikatu !== undefined)
             $('#' + poleKomunikatu).html(komunikat);
         else
-            dialog(komunikat, 30, 50);
+            dialog(komunikat, true, undefined, 30, 50);
         return false;
     }
     return true;

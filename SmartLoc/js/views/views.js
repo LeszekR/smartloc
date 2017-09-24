@@ -12,7 +12,7 @@ function ukryjDialog() {
 
 //==============================================================================
 function pokazProgres() {
-    dialog("Wczytuję...", true, false);
+    dialog(slownik['wczytuje']);
 }
 //------------------------------------------------------------------------------
 function ukryjProgres() {

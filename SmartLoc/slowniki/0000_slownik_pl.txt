@@ -175,6 +175,8 @@ zlec_zamkn_blad_chronol::Data początku musi być wcześniejsza niż data końca
 akcje_samochodu::Akcje samochodu
 zestaw::zestaw
 wybierz_1_auto::Wybierz tylko 1 samochód.
+zamknij_zlecenie::zamknij zlecenie
+potwierdz_zamkn_zlec::Jeśli kliklinesz "tak" to wszystkie adresy tego zlecenia zostaną zapisane jako zrealizowane.<br><br>Czy na pewno chesz to zrobić?
 zadzwon_kierowca::zadzwoń do kierowcy
 zadzwon_przewoznik::zadzwoń do przewoźnika
 monitoruj_start::rozpocznij monitorowanie samochodu
@@ -233,3 +235,5 @@ min::min
 ost_odp_min_zolty::po jakim czasie od ostatniego odpytania pozycji, zmienić kolor tego pola na żółty
 godz::godz
 ost_odp_min_czerwony::po jakim czasie od ostatniego odpytania pozycji, zmienić kolor tego pola na czerwony
+tak::tak
+wczytuje::Wczytuję

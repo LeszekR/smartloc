@@ -180,8 +180,8 @@ function updStatusOrd() {
         url: '../php/data_record/upd_addr_status.php',
         async: false,
         data: {
-//            ordNo: ...,
-//            status: true
+            ordNo: currentOrderId,
+            status: true
         },
         success: onAddrStatusChanged,
         error: httpErrorShow
@@ -193,7 +193,7 @@ function updStatusOrd() {
 //==============================================================================
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
-    if (jezyk == undefined)
+    if (jezyk === undefined)
         ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', false);
     else
         ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
