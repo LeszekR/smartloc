@@ -12,11 +12,11 @@ function ukryjDialog() {
 
 //==============================================================================
 function pokazProgres() {
-    dialog(slownik['wczytuje']);
+    pokazElement("szyba,okno_progres");
 }
 //------------------------------------------------------------------------------
 function ukryjProgres() {
-    ukryjDialog();
+    ukryjElement("szyba,okno_progres");
 }
 
 // EKRAN: TRUCKS
@@ -78,7 +78,7 @@ function showOrdClosed() {
         zlec_html.forEach(ukryjElement);
 
         activateView("closedOrders");
-        ukryjDialog();
+        ukryjProgres();
     }, 1);
 }
 
@@ -97,9 +97,10 @@ function showOrdUnassig() {
         pokazElement("samoch_mapa");
 
         activateView("unassignedOrders");
-        ukryjDialog();
+        ukryjProgres();
     }, 1);
 }
+
 
 // OKNO WYBORU ZLECEŃ ZAMKNIĘTYCH
 //==============================================================================
@@ -151,6 +152,7 @@ function ukryjZdjecie() {
     activateView("route");
 }
 
+
 // OKNO AKCJE SAMOCHODU
 //==============================================================================
 function pokazAkcjeSamochodu(e) {
@@ -182,6 +184,7 @@ function showTruckActionsButton() {
 function ukryjAkcjeSamochodu() {
     ukryjElement("szyba,okno_akcje_samochodu");
 }
+
 
 // OKNO ZMIANY STATUSU ADRESU ZLECENIA
 //==============================================================================
@@ -312,6 +315,7 @@ function pokazDodajUzytkownika() {
         ukryjProgres();
         pokazElement("szyba,okno_dodaj_uzytk");
         $('#grupa').focus();
+        ukryjProgres();
     }, 1);
 }
 

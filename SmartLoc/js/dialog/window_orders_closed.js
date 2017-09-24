@@ -29,11 +29,6 @@ function initOrdersClosed() {
     fillOrdClosedCombos();
 }
 
-////------------------------------------------------------------------------------
-//function addValidOrdClosed() {
-//    $('#form_zlec_zamkn .pole_tekst').on('change keyup mouseup paste', validOrdClosed);
-//}
-
 //------------------------------------------------------------------------------
 function validOrdClosed() {
     var puste = true;

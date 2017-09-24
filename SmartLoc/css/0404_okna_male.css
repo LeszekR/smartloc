@@ -1,8 +1,11 @@
+/* GENERAL SMALL WINDOW SETTINGS */
 /*============================================================================*/
 .okno_opis, .okno_tekst {
     display: inline-block;
 }
 
+
+/* MENU */
 /*============================================================================*/
 #okno_menu,
 #okno_menu_zlec_zamkn {
@@ -10,6 +13,8 @@
     overflow: hidden;
 }
 
+
+/* COLOURS */
 /*============================================================================*/
 #prz_kolory_anuluj {
     float: right;
@@ -18,11 +23,18 @@
     float: left;
 }
 
+
+/* DIALOGUE */
 /*============================================================================*/
-#dialog_przyc {
+/*#dialog_przyc {
+    float: right;
+}*/
+#dialog_przyc .przycisk {
     float: right;
 }
 
+
+/* MESSAGE */
 /*============================================================================*/
 #wiad_adr_zal *, 
 #wiad_adr_rozl *
@@ -45,16 +57,11 @@
     overflow-y: auto;
 }
 
-/*============================================================================*/
-#dialog_przyc .przycisk {
-    float: right;
-}
-
-/*============================================================================*/
 #wiad_tekst {
     font-family: "Arial", serif;
     font-size: 0.9rem;
 }
+
 
 /* OKNO ZMIEŃ STATUS ADRESU ZLECENIA */
 /*============================================================================*/
@@ -66,4 +73,12 @@
 }
 #lab_adr_zlec_adres {
     height: 3rem;
+}
+
+
+/* PROGRESS BAR */
+/*============================================================================*/
+#okno_progres * {
+    margin-top: 3rem;
+    text-align: center;
 }

@@ -683,6 +683,13 @@ $slownik = dajSlownik(false);
                     </div>
                 </div>
 
+                <!--=========================================================-->
+                <div id="okno_progres" class="okno ukryj">
+                    <div id="progres_tresc">
+                        <h2 id="progres_tekst" data-tx="wczytuje"></h2>
+                    </div>
+                </div>
+
             </div>
         </div>
     </body>

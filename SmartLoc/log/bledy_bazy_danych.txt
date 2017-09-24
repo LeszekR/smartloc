@@ -1330,3 +1330,32 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
             FROM public.sl_samochod_zlecenie 
             
             WHERE  NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_naszego = 1703551 ;<br><br> - 0
+17-09-24 15:14:25 Postgres:<br>BŁĄD:  błąd składni w lub blisko "nr_zlec_naszego"
+LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
+                                                              ^<br><br>Zapytanie SQL:<br>SELECT klient,przewoznik,nowa_wiadom,nr_zlec_klienta, nowa_wiadom,
+                nr_zlec_naszego, 
+                ost_odpyt,
+                kierowca,
+                sam_nr_rej,
+                nacz_nr_rej,
+                spedytorzy,
+                tel_aktywny,
+                status,
+                
+                klient_zal_data,
+                klient_zal_godz,
+                klient_rozl_data,
+                klient_rozl_godz,
+
+                przew_zal_data,
+                przew_zal_godz,
+                przew_rozl_data,
+                przew_rozl_godz,
+                
+                ost_poz_x,
+                ost_poz_y,
+                czas_dojazdu
+            
+            FROM public.sl_samochod_zlecenie 
+            
+            WHERE  NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_naszego = 1703840 ;<br><br> - 0

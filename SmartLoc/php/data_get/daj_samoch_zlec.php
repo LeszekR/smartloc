@@ -4,6 +4,7 @@ session_start();
 
 //------------------------------------------------------------------------------
 $grupa_id = $_SESSION['grupa_id'];
+$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
 
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika
@@ -11,7 +12,7 @@ $data = false;
 
 if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
 
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    global $ROOT;
     require $ROOT . '/php/database/database_simple_requests.php';
 
     $warunki = kryteriaZlecZamkn($grupa_id);
@@ -37,13 +38,12 @@ else if (array_key_exists(0, $data)) {
 
 sendHttp(makeJson($data, 'samochody'));
 
-
 //------------------------------------------------------------------------------
 // Pobiera z bazy danych zlecenia i samochody w różnych wersjach
 // - wszystkie aktualnie monitorowane samochody
 // - tylko monitorowane wcześniej zlecenia zamknięte
 // zależnie od warunków zapytania
-function dajZleceniaWybrane($grupa_id, $warunki = '') {
+function dajZleceniaWybrane($grupa_id, $warunki) {
 
 
     $firma_id = $_SESSION['firma_id'];
@@ -51,12 +51,10 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
     $kli_przew;
     $gosc = '';
 
-    // gdy nie ma dodatkowych warunków - pobierane są zlecenia aktualnie otwarte
-    if ($warunki === '') {
-        $warunki = '(status IS NULL OR NOT status = \'r\') AND NOT zrealizowane = true';
-    }
-
-
+//    // gdy nie ma dodatkowych warunków - pobierane są zlecenia aktualnie otwarte
+//    if ($warunki === '') {
+//        $warunki = '(status IS NULL OR NOT status = \'r\') AND NOT zrealizowane = true';
+//    }
     // dostosowanie zapytania do uprawnień użytkownika (spedytor, klient, przewoźnik)
     switch ($grupa_id) {
 
@@ -75,7 +73,7 @@ function dajZleceniaWybrane($grupa_id, $warunki = '') {
     }
 
     $sql = 'SELECT ' .
-                $kli_przew . ',
+            $kli_przew . ',
                 nr_zlec_naszego, 
                 ost_odpyt,
                 kierowca,
@@ -123,6 +121,8 @@ function zlaczDateGodz(&$dataRow, $poleWynik, $poleData, $poleGodz) {
 //  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
 function kryteriaZlecZamkn($grupa_id) {
 
+    global $ROOT;
+
     $kryteria = '';
 
 
@@ -140,21 +140,8 @@ function kryteriaZlecZamkn($grupa_id) {
         // Uwaga: kryterium wyboru zleceń zamkniętych wg okresu przyjmuję jako
         // okres od załadunku do rozładunku.
         if (isset($_GET['od']) && !empty($_GET['od'])) {
-
-            $czyjTermin;
-            if ($grupa_id !== 4) {
-                $czyjTermin = 'przew';
-            }
-            else {
-                $czyjTermin = 'klient';
-            }
-
-            $kryteria = ' AND ' .
-                    $czyjTermin . "_zal_data >= '" . sanitizeText($_GET['od']) . "'::date"
-                    . " AND " .
-                    $czyjTermin . "_rozl_data <= '" . sanitizeText($_GET['do']) . "'::date";
+            $kryteria = ordersTimePeriod($grupa_id);
         }
-
         // inne kryteria
         if (isset($_GET['klient']) && !empty($_GET['klient'])) {
             $kryteria .= " AND klient = '" . sanitizeText($_GET['klient']) . "'";
@@ -182,56 +169,45 @@ function kryteriaZlecZamkn($grupa_id) {
                 . $kryteria;
     }
 
+    // gdy nie ma dodatkowych warunków - pobierane są zlecenia aktualnie otwarte
+    // oraz zlecenia zakończone nie dawniej niż $daysAfter od dzisiaj
+    else {
+        $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
+        $kryteria = "(status IS NULL OR NOT status = 'r') AND zrealizowane = false"
+                . ordersTimePeriod($grupa_id, $ini['daysAfterUnload']);
+    }
+
+
     return $kryteria;
 }
 
-////------------------------------------------------------------------------------
-//// Tworzy warunki wyboru zleceń zamkniętych na podstawie pól wypełnionych w oknie 'okno_zlec_zamkn',
-////  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
-//function tworzWarunkiZlecZamkn() {
+//------------------------------------------------------------------------------
+// Ustawia daty w których muszą się zmieścić załadunek i rozładunek wyszukiwanych z bazy zleceń
+// $grupa: grupa,do której należy użytkownik
+// $default: true - zlecenia aktualne dzisiaj | false: okres zleceń wybrany przez użytkownika dla zlec zamkniętych
+// $daysAfter: dni odejmowane od daty końc. wydłużające okres pobieranych zlec.
 //
-//    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//    require $ROOT . '/php/utils/get_http_arg.php';
-//
-//    $nr_nasz = getGet($_GET, 'nr_nasz');
-//    $nr_klienta = getGet($_GET, 'nr_klienta');
-//
-//    if ($nr_nasz !== '') {
-//        $warunki = " AND nr_zlec_naszego =  $nr_nasz";
-//    }
-//    else if ($nr_klienta !== '') {
-//        $warunki = " AND nr_zlec_klienta =  $nr_klienta";
-//    }
-//    else {
-//        $od = getGet($_GET, 'od');
-//        $do = getGet($_GET, 'do');
-//        $klient = getGet($_GET, 'klient');
-//        $przewoznik = getGet($_GET, 'przewoznik');
-//        $samochod = getGet($_GET, 'samochod');
-//        $naczepa = getGet($_GET, 'naczepa');
-//        $kierowca = getGet($_GET, 'kierowca');
-//        $spedytor = getGet($_GET, 'spedytor');
-//
-//        if ($od != '') {
-//
-//            // Uwaga: kryterium wyboru zleceń zamkniętych wg okresu przyjmuję jako
-//            // okres od załadunku do rozładunku.
-//            // TODO => jeśli praktywa wykaże, że lepszym kryterium jest od otwarcia do zamknięcia monitorowania - przestawić
-//            //
-//            if ($grupa === 4) {
-//                $warunki = " AND przew_zal_data >= $od AND przew_rozl_data <= $do";
-//            }
-//            else {
-//                $warunki = " AND klient_zal_data >= $od AND klient_rozl_data <= $do";
-//            }
-//        }
-//        $warunki .= $klient === '' ? '' : " AND klient = '$klient'";
-//        $warunki .= $przewoznik === '' ? '' : " AND przewoznik = '$przewoznik'";
-//        $warunki .= $samochod === '' ? '' : " AND sam_nr_rej = '$samochod'";
-//        $warunki .= $naczepa === '' ? '' : " AND nacz_nr_rej = '$naczepa'";
-//        $warunki .= $kierowca === '' ? '' : " AND kierowca = '$kierowca'";
-//        $warunki .= $spedytor === '' ? '' : " AND spedytorzy = '%$spedytor%'";
-//    }
-//
-//    return $warunki;
-//}
+function ordersTimePeriod($grupa_id, $daysAfterUnload = null) {
+
+    if ($grupa_id !== 4) {
+        $czyjTermin = 'przew';
+    }
+    else {
+        $czyjTermin = 'klient';
+    }
+
+
+    // default period : orders with unloading date not older than today less $daysAfter
+    if ($daysAfterUnload !== null) {
+        $end = date('Y-m-d', time() - 86400 * $daysAfterUnload);
+        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+    }
+
+    // period chosen by the user in 'closed orders' window
+    else {
+        return ' AND ' .
+                $czyjTermin . "_zal_data >= '" . sanitizeText($_GET['od']) . "'::date"
+                . " AND " .
+                $czyjTermin . "_rozl_data <= '" . sanitizeText($_GET['do']) . "'::date";
+    }
+}

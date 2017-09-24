@@ -19,7 +19,7 @@ function dajSamochody() {
     ajaxGetNewOnly(ustawSamochody, '/php/data_get/daj_samoch_zlec.php', false);
 }
 function ustawSamochody(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     var newTruckData = JSON.parse(json).samochody;
     truckData = newTruckData;
     truckDataAll['currentOrders'] = newTruckData;
@@ -30,7 +30,7 @@ function getOrders() {
     ajaxGetNewOnly(readOrders, '/php/data_get/daj_zlecenia.php', false);
 }
 function readOrders(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     ordUnassignData = [];
     ordUnassignData = JSON.parse(json).zlecenia;
 }
@@ -40,7 +40,7 @@ function dajTrase() {
     ajaxGetNewOnly(ustawTrase, '/php/data_get/daj_trase.php', false, 'zlecenie=' + currentOrderId);
 }
 function ustawTrase(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     routeData = [];
     routeData = JSON.parse(json).trasa;
 }
@@ -53,7 +53,7 @@ function dajComboZlecZamkn() {
     ajaxGet(ustawComboZlecZamkn, '/php/data_get/daj_combo_zlec_zamkn.php', false, '');
 }
 function ustawComboZlecZamkn(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     daneKlienci = JSON.parse(json).comboZlecZamkn.klient;
     danePrzewozn = JSON.parse(json).comboZlecZamkn.przewoznik;
     daneKierowcy = JSON.parse(json).comboZlecZamkn.kierowca;
@@ -78,7 +78,7 @@ function dajZlecZamkn() {
     ajaxGet(ustawZlecZamkn, '../php/data_get/daj_samoch_zlec.php', false, args);
 }
 function ustawZlecZamkn(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     truckDataAll['closedOrders'] = [];
     truckDataAll['closedOrders'] = JSON.parse(json).samochody;
     truckData = truckDataAll['closedOrders'];
@@ -92,7 +92,7 @@ function dajZlecenieWyslane(wiadomosc_id) {
     ajaxGet(ustawZlecWyslane, '/php/data_get/daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
 }
 function ustawZlecWyslane(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     dane_zlec_wysl = JSON.parse(json).zlecenie;
 }
 
@@ -101,7 +101,7 @@ function dajAdresyPelne(nrZlecenia) {
     ajaxGet(ustawAdresyPelne, '/php/data_get/daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
 }
 function ustawAdresyPelne(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     dan_adr_pelne = JSON.parse(json).adresy;
 }
 
@@ -119,7 +119,7 @@ function dajGrupy() {
     ajaxGet(ustawGrupy, '/php/data_get/daj_grupy.php', false, '');
 }
 function ustawGrupy(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     daneGrupy = JSON.parse(json).grupy;
 }
 
@@ -128,7 +128,7 @@ function dajKontrahentow() {
     ajaxGet(ustawKontrah, '/php/data_get/daj_kontrahentow.php', false, '');
 }
 function ustawKontrah(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     daneKontrah = JSON.parse(json).kontrahenci;
 }
 
@@ -199,17 +199,21 @@ function dajSlownik(jezyk) {
         ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
-    json = sprawdzBlad(json);
+    if (!sprawdzBlad(json)) return;
     slownik = JSON.parse(json);
     wstawOpisy();
 }
 
 //------------------------------------------------------------------------------
 function sprawdzBlad(json) {
-    if (json.substring(0, 20).replace(/\s+/g, '').indexOf("{") != 0)
+    if (json.substring(0, 20).replace(/\s+/g, '').indexOf("{") != 0) {
         dialog(json);
-    return json;
+        return false;
+    }
+    return true;
 }
+
+//------------------------------------------------------------------------------
 function wynikZapytBazy(tekst) {
     dialog(tekst);
 }
