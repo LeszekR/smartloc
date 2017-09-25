@@ -20,12 +20,12 @@
 
 //------------------------------------------------------------------------------
 function mergeArrays(
-        left, right,
+        oldArray, newArray,
         rowIdFieldNames,
         onNewElement, onDeleteElement, onModifyElement,
         fillLackingFields) {
 
-    var dataChanged = false;
+    var dataChanged;
 
     // a row may be identified by more than one field
     var idFields = rowIdFieldNames.split(",");
@@ -33,24 +33,26 @@ function mergeArrays(
     var fieldName;
 
     // searching for corresponding rows in two sets of data - old and new
-    for (var i in right) {
+    var newData, oldData;
+
+    for (var i in newArray) {
+        newData = newArray[i];
 
         rowFound = false;
-        var newData = right[i];
-        var oldData = null;
 
         // searching rows of new data
-        for (var j in left) {
+        for (var j in oldArray) {
+            oldData = oldArray[j];
 
             // checking the first row-identity field
             fieldName = idFields[0];
-            if (compareFields(left[j][fieldName], newData[fieldName])) {
+            if (compareFields(oldData[fieldName], newData[fieldName])) {
                 rowFound = true;
 
-                // checking other row-identity fields
+                // checking other row-identity fields - if there are any
                 for (var k = 1; k < idFields.length; k++) {
                     fieldName = idFields[k];
-                    if (!compareFields(left[j][fieldName], newData[fieldName])) {
+                    if (!compareFields(oldData[fieldName], newData[fieldName])) {
                         rowFound = false;
                         break;
                     }
@@ -65,20 +67,26 @@ function mergeArrays(
         // update of data row
         if (rowFound) {
 
-            oldData = left[j];
-
             // transfer of fields: wiersz, wybierz, znacznik, etc.
             for (var key in oldData) {
-                if (!(key in newData) && fillLackingFields)
-                    right[i][key] = oldData[key];
+                
+                dataChanged = false;
 
-                if (!(key in newData) || newData[key] != oldData[key]) {
+                if (!(key in newData)) {
                     dataChanged = true;
-                    if (onModifyElement != null)
-                        onModifyElement(oldData, j, newData, i);
+                    if (fillLackingFields) 
+                        newData[key] = oldData[key];
                 }
+
+//                if (!(key in newData) || newData[key] != oldData[key]) {
+                else if (newData[key] != oldData[key])
+                    dataChanged = true;
+
+                if (dataChanged && onModifyElement !== null)
+//                    onModifyElement(oldData, j, newData, i);
+                    onModifyElement(oldData, newData);
             }
-            left.splice(j, 1);
+            oldArray.splice(j, 1);
         }
 
 
@@ -90,7 +98,7 @@ function mergeArrays(
 
     // deleting of the remaining rows
     if (onDeleteElement !== null)
-        for (var i in left)
+        for (var i in oldArray)
             onDeleteElement(oldData, i);
 
     return dataChanged;
@@ -118,6 +126,6 @@ function compareArrays(a, b) {
                 }
             }
         }
-    
+
     return true;
 }

@@ -75,7 +75,7 @@ function dajZlecZamkn() {
             ($('#zlec_zamkn_kierowca').val() === '' ? '' : 'kierowca=' + $('#zlec_zamkn_kierowca').val() + '&') +
             ($('#zlec_zamkn_spedytor').val() === '' ? '' : 'spedytor=' + $('#zlec_zamkn_spedytor').val())
             ;
-    ajaxGet(ustawZlecZamkn, '../php/data_get/daj_samoch_zlec.php', false, args);
+    ajaxGetNewOnly(ustawZlecZamkn, '../php/data_get/daj_samoch_zlec.php', false, args);
 }
 function ustawZlecZamkn(json) {
     if (!sprawdzBlad(json)) return;

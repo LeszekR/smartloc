@@ -1,4 +1,3 @@
-var openedDialogs = 0;
 
 // DIALOG - KOMUNIKAT DLA UŻYTKOWNIKA
 //==============================================================================
@@ -18,6 +17,7 @@ function pokazProgres() {
 function ukryjProgres() {
     ukryjElement("szyba,okno_progres");
 }
+
 
 // EKRAN: TRUCKS
 //==============================================================================
@@ -312,7 +312,6 @@ function pokazDodajUzytkownika() {
     pokazProgres();
     setTimeout(function () {
         initDodajUzytk();
-        ukryjProgres();
         pokazElement("szyba,okno_dodaj_uzytk");
         $('#grupa').focus();
         ukryjProgres();

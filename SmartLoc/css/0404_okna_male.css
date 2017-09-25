@@ -26,10 +26,11 @@
 
 /* DIALOGUE */
 /*============================================================================*/
-/*#dialog_przyc {
-    float: right;
-}*/
-#dialog_przyc .przycisk {
+#prz_dialog_yes {
+    float: left;
+}
+#prz_dialog_no, 
+#prz_dialog_ok {
     float: right;
 }
 
@@ -67,12 +68,10 @@
 /*============================================================================*/
 #okno_adres_zlec {
     position: fixed;
-}
-.dialog_lab {
-    padding-bottom: 0.5rem;
+    overflow: hidden;
 }
 #lab_adr_zlec_adres {
-    height: 3rem;
+    overflow: -webkit-paged-y;
 }
 
 

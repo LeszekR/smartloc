@@ -94,11 +94,11 @@ function newTruck(truckData, index) {
 }
 
 //------------------------------------------------------------------------------
-function truckDeleted(truckData) {
-    if (truckData === null)
+function truckDeleted(truck) {
+    if (truck === null)
         return;
-    $(truckData.wiersz).remove();
-    deleteCarFromMap(truckData);
+    $(truck.wiersz).remove();
+    deleteCarFromMap(truck);
 }
 
 //------------------------------------------------------------------------------
@@ -155,7 +155,8 @@ function ustawKolory(teraz) {
 
     for (var i = 0; i < truckData.length; i++) {
 
-        wiersz = dajElemPoId("wiersz_" + i);
+//        wiersz = dajElemPoId("wiersz_" + i);
+        wiersz = dajElemPoId(truckData[i].wiersz.id);
 
         // sygnalizacja, że dawno nie odpytano pozycji
         pole = dajDzieckoPoKlasie(wiersz, ["td_ost_odpyt", "div_ost_odpyt"]);

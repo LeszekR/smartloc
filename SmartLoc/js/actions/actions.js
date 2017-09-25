@@ -359,25 +359,6 @@ function addEscapeAction() {
     document.onkeydown = escZamknijDialog;
 }
 
-//------------------------------------------------------------------------------
-function escZamknijDialog(evt) {
-    evt = evt || window.event;
-    var isEscape = false;
-    if ("key" in evt) {
-        isEscape = (evt.key == "Escape" || evt.key == "Esc");
-    }
-    else {
-        isEscape = (evt.keyCode == 27);
-    }
-
-    if (isEscape) {
-        ukryjElement('szyba');
-        $('#szyba .okno').each(function () {
-            ukryjElement($(this).attr('id'));
-        });
-    }
-}
-
 
 //==============================================================================
 function usunZleZnaki() {

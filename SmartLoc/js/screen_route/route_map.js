@@ -362,9 +362,10 @@ function sortAddress(a, b) {
 }
 
 //------------------------------------------------------------------------------
-function newMapMessage(message, index) {
+//function newMapMessage(message, index) {
+function newMapMessage(msgData, msgNode) {
 
-    var locationId = getMessageLocationId(message);
+    var locationId = getMessageLocationId(msgData);
     if (locationId == null)
         return;
 
@@ -372,24 +373,26 @@ function newMapMessage(message, index) {
     if (location == null)
         return;
 
-    var id = "W" + message.id_wiad;
+    var id = "W" + msgData.id_wiad;
 
-    var marker = new MarkerRouteMsg(id, location, $($(".wiadomosc>*")[index]));
+//    var marker = new MarkerRouteMsg(id, location, $($(".wiadomosc>*")[index]));
+    var marker = new MarkerRouteMsg(id, location, msgNode);
 
     marker.setData({
         typ: "message",
-        message: message,
+        message: msgData,
     });
 
     routeMapMarkerManager.addMarker(marker);
-//    routeMapMarkerManager.addMarkerToGroup(marker, "route", "message");
     routeMapMarkerManager.addMarkerToGroup(marker, "route");
 }
 
 //------------------------------------------------------------------------------
-function messageMapUpdate(message, index) {
-    routeMapMarkerManager.deleteMarker("W" + message.id);
-    newMapMessage(message, index);
+//function messageMapUpdate(message, index) {
+function messageMapUpdate(msgData, msgNode) {
+    routeMapMarkerManager.deleteMarker("W" + msgData.id);
+//    newMapMessage(msgData, index);
+    newMapMessage(msgData, msgNode);
 }
 
 //------------------------------------------------------------------------------

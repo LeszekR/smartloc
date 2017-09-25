@@ -677,9 +677,9 @@ $slownik = dajSlownik(false);
                         <h2 id="dialog_tekst"></h2>
                     </div>
                     <div id="dialog_przyc">
-                        <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
-                        <input id="prz_dialog_yes" type="button" class="przycisk ukryj" data-tx="tak" value=" ">
                         <input id="prz_dialog_no" type="button" class="przycisk ukryj" data-tx="nie" value=" ">
+                        <input id="prz_dialog_yes" type="button" class="przycisk ukryj" data-tx="tak" value=" ">
+                        <input id="prz_dialog_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>
                 </div>
 

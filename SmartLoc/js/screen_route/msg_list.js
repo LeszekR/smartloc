@@ -199,31 +199,34 @@ function newMessage(w, i) {
 }
 
 //------------------------------------------------------------------------------
-function messageUpdated(oldW, oldI, w, i) {
-    var wiad = $("#wiad_" + w.id_wiad);
+// parameter 'oldData' has to be present as 1 param. - required by signature of onElementModify()
+//function messageUpdated(oldW, oldI, w) {
+function messageUpdated(oldData, newData) {
+    var msgNode = $("#wiad_" + newData.id_wiad);
     var n_czas, o_czas, c_czas;
     var czerwona = " alarm";
 
     // pobranie czasów nadania, odbioru, przeczytania wiadomości
-    n_czas = dajTekstDatyPozycji(w.n_poz);
-    o_czas = dajTekstDatyPozycji(w.o_poz);
-    c_czas = dajTekstDatyPozycji(w.c_poz);
+    n_czas = dajTekstDatyPozycji(newData.n_poz);
+    o_czas = dajTekstDatyPozycji(newData.o_poz);
+    c_czas = dajTekstDatyPozycji(newData.c_poz);
     if (c_czas === "")
-        $(".czas_c", wiad).addClass(czerwona);
+        $(".czas_c", msgNode).addClass(czerwona);
     else
-        $(".czas_c", wiad).removeClass(czerwona);
+        $(".czas_c", msgNode).removeClass(czerwona);
 
     if (o_czas === "")
-        $(".czas_o", wiad).addClass(czerwona);
+        $(".czas_o", msgNode).addClass(czerwona);
     else
-        $(".czas_o", wiad).removeClass(czerwona);
+        $(".czas_o", msgNode).removeClass(czerwona);
 
-    $(".czas_c h4", wiad).html(c_czas);
-    $(".czas_o h4", wiad).html(o_czas);
-    $(".czas_n h4", wiad).html(n_czas);
+    $(".czas_c h4", msgNode).html(c_czas);
+    $(".czas_o h4", msgNode).html(o_czas);
+    $(".czas_n h4", msgNode).html(n_czas);
 
     // tekst, autor, zdjęcie wiadomości nie zmieniają się
-    messageMapUpdate(oldW, oldI, w, i);
+    var msgParentNode = msgNode.parent(".wiadomosc");
+    messageMapUpdate(newData, msgParentNode);
 }
 
 //------------------------------------------------------------------------------
