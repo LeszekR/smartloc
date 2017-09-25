@@ -46,7 +46,7 @@ function drawRoute() {
     clearRoutePolyline();
 
     if (routeData['adresy'] !== "") {
-        routeData['adresy'].sort(sortById);
+        routeData['adresy'].sort(sortAddress);
         drawRoutePolyline();
 
         for (var a in routeData['adresy'])
@@ -74,11 +74,16 @@ function drawRoutePolyline() {
 }
 
 //------------------------------------------------------------------------------
-// Draws polyline of the route part ALREADY COVERED yet by the truck
+// Draws polyline of the route part ALREADY COVERED by the truck
 function drawCoveredRoute() {
     var route = [];
     var latLng;
 
+// TODO: odkomentować jeśli z jakichś przyczyn dane nie będą prawidłowo posortowane
+// Obecnie sortowanie wykonuje SQL do bazy i w takiej kolejności pozycje i adresy powinny
+// wylądować tu w tablicach.
+// 
+//    routeData['pozycje'].sort(sortPositByTime);
     for (i in routeData['pozycje']) {
         latLng = getLatLngObject(routeData['pozycje'][i]);
         if (latLng !== null)
@@ -103,7 +108,12 @@ function drawCoveredRoute() {
 function drawRemainingRoute(coveredRoute) {
 
     var adrs = routeData['adresy'];
-    adrs.sort(addressSortFunction);
+
+// TODO: odkomentować jeśli z jakichś przyczyn dane nie będą prawidłowo posortowane
+// Obecnie sortowanie wykonuje SQL do bazy i w takiej kolejności pozycje i adresy powinny
+// wylądować tu w tablicach.
+// 
+    //    adrs.sort(addressSortFunction);
 
     // gathering of:
     // - the remaining part of the route
@@ -113,7 +123,7 @@ function drawRemainingRoute(coveredRoute) {
 
     for (i in adrs)
         if (getAddressStatus(adrs[i]) === "visited")
-            lastVisited = adrs[i];
+            lastVisited = i;
         else
             remainingAdrs[remainingAdrs.length] = getLatLngObject(adrs[i]);
 
@@ -121,25 +131,40 @@ function drawRemainingRoute(coveredRoute) {
     // there is no address left to visit - the route has been completed
     if (remainingAdrs.length === 0)
         return;
+    
 
 
     // settting the beginning of the remaining route polyline
     var lastKnownPosition;
+
     if (coveredRoute.length > 0)
         lastKnownPosition = coveredRoute[coveredRoute.length - 1];
-    else if (lastVisited !== undefined)
-        lastKnownPosition = getLatLngObject(lastVisited);
-    else
+
+    else if (remainingAdrs.length === 1)
+        return;
+
+    else if (lastVisited === remainingAdrs.length - 1)
+        return;
+
+    else if (lastVisited !== undefined) {
+        lastKnownPosition = getLatLngObject(remainingAdrs[lastVisited]);
+        remainingAdrs.splice(0, lastVisited + 1);
+    }
+    else {
         lastKnownPosition = remainingAdrs[0];
+        remainingAdrs.splice(0, 1);
+    }
+
 
 
     // drawing the polyline on the map
     var waypoints = [];
-    for (var i = 0; i < remainingAdrs.length - 1; i++)
-        waypoints[i] = {
-            location: remainingAdrs[i],
-            stopover: true,
-        };
+    if (remainingAdrs.length > 1)
+        for (var i = 0; i < remainingAdrs.length - 1; i++)
+            waypoints[i] = {
+                location: remainingAdrs[i],
+                stopover: true,
+            };
 
     var data = {
         origin: lastKnownPosition,
@@ -322,7 +347,7 @@ function prepareRouteData(markers) {
 }
 
 //------------------------------------------------------------------------------
-function sortById(a, b) {
+function sortPositByTime(a, b) {
     if (a.t != b.t)
         return parseInt(a.t) - parseInt(b.t);
 
@@ -330,7 +355,7 @@ function sortById(a, b) {
 }
 
 //------------------------------------------------------------------------------
-function addressSortFunction(a, b) {
+function sortAddress(a, b) {
     if (a.zal_rozl !== b.zal_rozl)
         return a.zal_rozl === 'zal' ? -1 : 1;
     return parseInt(a.kolejn) - parseInt(b.kolejn);

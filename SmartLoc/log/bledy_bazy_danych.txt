@@ -1361,3 +1361,39 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
             WHERE  NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_naszego = 1703840 ;<br><br> - 0
 17-09-25 12:03:53 ERROR: HTTP status 401; msg:
 17-09-25 12:34:36 ERROR: HTTP status 401; msg:
+17-09-25 13:57:21 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selOrderAddrs" nie istnieje<br><br>Zapytanie SQL:<br>SELECT 
+                id,
+                zal_rozl,
+                kolejn,
+                zrealizowane AS status,
+                klient_start AS t, 
+                klient_end AS t_koniec,
+                nazwa_firmy_pelna,
+                miasto,
+                kod,
+                kod_2,
+                ulica,
+                nr_domu,
+                nr_lokalu,
+                x,y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY zal_rozl DESCENDING, kolejn ASCENDING;<br><br> - 0
+17-09-25 13:58:22 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selOrderAddrs" nie istnieje<br><br>Zapytanie SQL:<br>SELECT 
+                id,
+                zal_rozl,
+                kolejn,
+                zrealizowane AS status,
+                klient_start AS t, 
+                klient_end AS t_koniec,
+                nazwa_firmy_pelna,
+                miasto,
+                kod,
+                kod_2,
+                ulica,
+                nr_domu,
+                nr_lokalu,
+                x,y
+            FROM public.sl_adres
+            WHERE nr_zlec_naszego = $1
+            ORDER BY zal_rozl DESCENDING, kolejn ASCENDING;<br><br> - 0
