@@ -76,12 +76,9 @@ function drawRoutePolyline() {
         if (getLatLngObject(routeData['pozycje'][i]) !== null)
             correctPositions[correctPositions.length] = routeData['pozycje'][i];
 
-    var route = [];
-
-    for (i in correctPositions) {
-        var position = correctPositions[i];
-        route[route.length] = getLatLngObject(position);
-    }
+    var route = [correctPositions.length];
+    for (i in correctPositions) 
+        route[i] = getLatLngObject(correctPositions[i]);
 
     routeViewPolyline = new google.maps.Polyline({
         path: route,
@@ -99,6 +96,10 @@ function drawRoutePolyline() {
     for (i in routeData['adresy'])
         if (getAddressStatus(routeData['adresy'][i]) != "visited")
             remainingAddresses[remainingAddresses.length] = routeData['adresy'][i];
+    
+    if (remainingAddresses.length === 0)
+        return;
+
 
     remainingAddresses.sort(addressesSortFunction);
 
@@ -141,9 +142,8 @@ function drawRoutePolyline() {
 
             remainingRouteViewPolyline.setMap(routeMap);
         }
-        else {
+        else 
             remainingRouteViewPolyline = null;
-        }
     });
 
 }

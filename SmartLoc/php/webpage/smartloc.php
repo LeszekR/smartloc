@@ -69,7 +69,7 @@ $slownik = dajSlownik(false);
         <script src="../js/map/marker_layer.js"></script>
         <script src="../js/map/marker_manager.js"></script>
         <script src="../js/map/marker_utils.js"></script>
-        <script src="../js/map/marker_variables.js"></script>
+        <script src="../js/map/marker_icons_params.js"></script>
       
         <script src="../js/screen_trucks/truck_map.js"></script>
         <script src="../js/screen_trucks/truck_list.js"></script>

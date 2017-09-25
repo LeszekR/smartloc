@@ -55,20 +55,20 @@ var markerIconsData = {
         selected: mrk("FF00FF")
     },
     loading_before: {
-        plain: mrk("FF0000", "!"),
-        selected: mrk("FFFF00", "!")
+        plain: mrk("FF0000", "x"),
+        selected: mrk("FFFF00", "x")
     },
     loading_visited: {
-        plain: mrk("FF0000"),
-        selected: mrk("FFFF00")
+        plain: mrk("C0C0C0", "+"),
+        selected: mrk("FFFF00", "+")
     },
     unloading_before: {
-        plain: mrk("00FF00", "!"),
-        selected: mrk("00FFFF", "!")
+        plain: mrk("00FF00", "x"),
+        selected: mrk("00FFFF", "x")
     },
     unloading_visited: {
-        plain: mrk("00FF00"),
-        selected: mrk("00FFFF")
+        plain: mrk("696969", "-"),
+        selected: mrk("00FFFF", "-")
 
     }
 }
