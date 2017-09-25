@@ -45,6 +45,7 @@ function showOrdCurrent() {
     pokazElement("samoch_mapa");
 
     activateView("currentOrders");
+    makeTruckList();
     ukryjMenuZlecZamkn();
 }
 

@@ -140,16 +140,12 @@ function drawRemainingRoute(coveredRoute) {
     if (coveredRoute.length > 0)
         lastKnownPosition = coveredRoute[coveredRoute.length - 1];
 
-    else if (remainingAdrs.length === 1)
+    else if (lastVisited === adrs.length - 1)
         return;
 
-    else if (lastVisited === remainingAdrs.length - 1)
-        return;
+    else if (lastVisited !== undefined) 
+        lastKnownPosition = getLatLngObject(adrs[lastVisited]);
 
-    else if (lastVisited !== undefined) {
-        lastKnownPosition = getLatLngObject(remainingAdrs[lastVisited]);
-        remainingAdrs.splice(0, lastVisited + 1);
-    }
     else {
         lastKnownPosition = remainingAdrs[0];
         remainingAdrs.splice(0, 1);
