@@ -63,7 +63,6 @@ function addCarOntoMap(truckData) {
     });
 
     truckMapMarkerManager.addMarker(marker);
-//    truckMapMarkerManager.addMarkerToGroup(marker, "trucks", "truck");
     truckMapMarkerManager.addMarkerToGroup(marker, "trucks");
 }
 

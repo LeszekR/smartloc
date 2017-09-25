@@ -67,69 +67,87 @@ function clearRoutePolyline() {
 
 //------------------------------------------------------------------------------
 function drawRoutePolyline() {
-
     if (routeData['pozycje'].length === 0 && routeData['adresy'].length === 0)
         return;
+    var coveredRoute = drawCoveredRoute();
+    drawRemainingRoute(coveredRoute);
+}
 
-    var correctPositions = [];
-    for (i in routeData['pozycje'])
-        if (getLatLngObject(routeData['pozycje'][i]) !== null)
-            correctPositions[correctPositions.length] = routeData['pozycje'][i];
+//------------------------------------------------------------------------------
+// Draws polyline of the route part ALREADY COVERED yet by the truck
+function drawCoveredRoute() {
+    var route = [];
+    var latLng;
 
-    var route = [correctPositions.length];
-    for (i in correctPositions) 
-        route[i] = getLatLngObject(correctPositions[i]);
+    for (i in routeData['pozycje']) {
+        latLng = getLatLngObject(routeData['pozycje'][i]);
+        if (latLng !== null)
+            route[route.length] = latLng;
+    }
 
-    routeViewPolyline = new google.maps.Polyline({
-        path: route,
-        geodesic: true,
-        strokeColor: routePrzejKolor,
-        strokeOpacity: routePrzejPrzezrocz,
-        strokeWeight: routePrzejGrubosc
-    });
+    if (route.length > 0) {
+        routeViewPolyline = new google.maps.Polyline({
+            path: route,
+            geodesic: true,
+            strokeColor: routePrzejKolor,
+            strokeOpacity: routePrzejPrzezrocz,
+            strokeWeight: routePrzejGrubosc
+        });
+        routeViewPolyline.setMap(routeMap);
+    }
+    return route;
+}
 
-    routeViewPolyline.setMap(routeMap);
+//------------------------------------------------------------------------------
+// Draws polyline of the route part NOT COVERED yet by the truck
+function drawRemainingRoute(coveredRoute) {
+
+    var adrs = routeData['adresy'];
+    adrs.sort(addressSortFunction);
+
+    // gathering of:
+    // - the remaining part of the route
+    // - the last known truck location (or if unknown - the beginning of the route)
+    var lastVisited;
+    var remainingAdrs = [];
+
+    for (i in adrs)
+        if (getAddressStatus(adrs[i]) === "visited")
+            lastVisited = adrs[i];
+        else
+            remainingAdrs[remainingAdrs.length] = getLatLngObject(adrs[i]);
 
 
-    // route to order addresses still unvisited by the truck
-    var remainingAddresses = [];
-    for (i in routeData['adresy'])
-        if (getAddressStatus(routeData['adresy'][i]) != "visited")
-            remainingAddresses[remainingAddresses.length] = routeData['adresy'][i];
-    
-    if (remainingAddresses.length === 0)
+    // there is no address left to visit - the route has been completed
+    if (remainingAdrs.length === 0)
         return;
 
 
-    remainingAddresses.sort(addressesSortFunction);
-
-
-    // TODO ==> obsłużyć brak ostatniej znanej pozycji - tu teraz jest PROWIZORKA
+    // settting the beginning of the remaining route polyline
     var lastKnownPosition;
-    if (correctPositions.length > 0)
-        lastKnownPosition = getLatLngObject(correctPositions[correctPositions.length - 1]);
+    if (coveredRoute.length > 0)
+        lastKnownPosition = coveredRoute[coveredRoute.length - 1];
+    else if (lastVisited !== undefined)
+        lastKnownPosition = getLatLngObject(lastVisited);
     else
-        lastKnownPosition = getLatLngObject(routeData['adresy'][0]);
-    //----------------------------------------------------
+        lastKnownPosition = remainingAdrs[0];
 
 
-    var waypoints = remainingAddresses.slice(0, remainingAddresses.length - 1)
-    for (i in waypoints) {
+    // drawing the polyline on the map
+    var waypoints = [];
+    for (var i = 0; i < remainingAdrs.length - 1; i++)
         waypoints[i] = {
-            location: getLatLngObject(waypoints[i]),
+            location: remainingAdrs[i],
             stopover: true,
         };
-    }
 
     var data = {
         origin: lastKnownPosition,
         waypoints: waypoints,
-        destination: getLatLngObject(remainingAddresses[remainingAddresses.length - 1]),
+        destination: remainingAdrs[remainingAdrs.length - 1],
         travelMode: 'DRIVING'
     };
 
-
-//    directionsService.route(data, function (result, status) {
     directionsService.route(data, function (result) {
         if (result.routes[0] !== undefined) {
             remainingRouteViewPolyline = new google.maps.Polyline({
@@ -142,10 +160,9 @@ function drawRoutePolyline() {
 
             remainingRouteViewPolyline.setMap(routeMap);
         }
-        else 
+        else
             remainingRouteViewPolyline = null;
     });
-
 }
 
 //------------------------------------------------------------------------------
@@ -153,16 +170,17 @@ function centerRouteMap() {
     var bounds = new google.maps.LatLngBounds();
 
     var message, locationId, location, address;
+//    var minLat, minLng, maxLat, maxLng;
 
     for (var w in routeData['wiadomosci']) {
         message = routeData['wiadomosci'][w];
 
         locationId = getMessageLocationId(message);
-        if (locationId === null) 
+        if (locationId === null)
             continue;
 
         location = getLocationObject(locationId);
-        if (location === null) 
+        if (location === null)
             continue;
 
         bounds.extend(location);
@@ -173,7 +191,7 @@ function centerRouteMap() {
         address = routeData['adresy'][a];
 
         location = getLatLngObject(address);
-        if (location === null) 
+        if (location === null)
             continue;
 
         bounds.extend(location);
@@ -182,13 +200,14 @@ function centerRouteMap() {
 
     for (var i in routeData['pozycje']) {
         var location = getLatLngObject(routeData['pozycje'][i]);
-        if (location === null) 
+        if (location === null)
             continue;
 
         bounds.extend(location);
     }
 
-    routeMap.fitBounds(bounds);
+//    routeMap.fitBounds(bounds);
+    setMapBounds(routeMap, bounds);
 }
 
 //------------------------------------------------------------------------------
@@ -198,10 +217,10 @@ function messageSender(message) {
 
 //------------------------------------------------------------------------------
 function getMessageStatus(message) {
-    if (message.c_poz !== "") 
+    if (message.c_poz !== "")
         return "przeczytana";
 
-    if (message.o_poz !== "") 
+    if (message.o_poz !== "")
         return "odebrana";
 
     return "nadana";
@@ -220,12 +239,11 @@ function getAddressStatus(address) {
 //------------------------------------------------------------------------------
 function getMessageLocationId(message) {
     if (message.do_kier == "1") {
-        if (message.c_poz != "") {
+        if (message.c_poz != "")
             return message.c_poz;
-        }
-        if (message.o_poz != "") {
+
+        if (message.o_poz != "")
             return message.o_poz;
-        }
     }
     return message.n_poz;
 }
@@ -312,7 +330,9 @@ function sortById(a, b) {
 }
 
 //------------------------------------------------------------------------------
-function addressesSortFunction(a, b) {
+function addressSortFunction(a, b) {
+    if (a.zal_rozl !== b.zal_rozl)
+        return a.zal_rozl === 'zal' ? -1 : 1;
     return parseInt(a.kolejn) - parseInt(b.kolejn);
 }
 

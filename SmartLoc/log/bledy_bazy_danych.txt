@@ -1359,3 +1359,5 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
             FROM public.sl_samochod_zlecenie 
             
             WHERE  NOT nr_zlec_naszego IS NULL  AND ((NOT status IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_naszego = 1703840 ;<br><br> - 0
+17-09-25 12:03:53 ERROR: HTTP status 401; msg:
+17-09-25 12:34:36 ERROR: HTTP status 401; msg:

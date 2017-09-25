@@ -56,7 +56,7 @@ function dajPozycje(nr_pozycji) {
     var pozycja;
     for (var i in routeData['pozycje']) {
         pozycja = routeData['pozycje'][i];
-        if (pozycja.id == nr_pozycji)
+        if (pozycja.id === nr_pozycji)
             return pozycja;
     }
     return null;

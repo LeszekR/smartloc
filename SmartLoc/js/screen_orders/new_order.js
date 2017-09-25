@@ -132,9 +132,9 @@ function showTrucksWithinRange(data) {
 function selectTrucksWithinRange(data) {
     var markers = [];
     var trucksInRangeIdentifiers = [];
-    
+
     for (var i in data.trucks) {
-        
+
         var marker = data.trucks[i].data.marker;
         if (marker === undefined)
             continue;
@@ -145,7 +145,7 @@ function selectTrucksWithinRange(data) {
 
     for (i in truckData) {
         var truck = truckData[i];
-        if (trucksInRangeIdentifiers.indexOf(truck.sam_nr_rej) === -1) 
+        if (trucksInRangeIdentifiers.indexOf(truck.sam_nr_rej) === -1)
             $(truck.wiersz).addClass("ukryj");
     }
 
