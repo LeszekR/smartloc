@@ -87,7 +87,7 @@ function mergeArrays(
     // deleting of the remaining rows
     if (onDeleteElement !== null)
         for (var i in oldArray)
-            onDeleteElement(oldArray, i);
+            onDeleteElement(oldArray[i], i);
 
     return dataChanged;
 }

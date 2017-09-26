@@ -90,18 +90,24 @@ var groupsIconsData = {
             }
         },
     ],
+    // IMPOORTANT: subgroups elements must be declared in alphabetical order 
+    // for MarkerGroup to properly find its icon
     route: [
         {
-            subgroups: ["message", "loading", "unloading"],
+            subgroups: ["loading", "message", "unloading"],
             marker: markerIconsData.loading_before
         },
         {
-            subgroups: ["message", "loading"],
+            subgroups: ["loading", "unloading"],
+            marker: markerIconsData.loading_visited
+        },
+        {
+            subgroups: ["loading", "message"],
             marker: markerIconsData.loading_before
         },
         {
             subgroups: ["message", "unloading"],
-            marker: markerIconsData.unloading_before
+            marker: markerIconsData.unloading_visited
         },
         {
             subgroups: ["message"],

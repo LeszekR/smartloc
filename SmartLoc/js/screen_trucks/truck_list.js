@@ -95,8 +95,8 @@ function newTruck(truckData, index) {
 
 //------------------------------------------------------------------------------
 function truckDeleted(truck) {
-    if (truck === null)
-        return;
+//    if (truck === null)
+//        return;
     $(truck.wiersz).remove();
     deleteCarFromMap(truck);
 }

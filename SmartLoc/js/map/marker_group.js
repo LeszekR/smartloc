@@ -3,9 +3,8 @@ function MarkerGroup(map, markerLayer) {
 
     this.map = map;
     this.markerLayer = markerLayer; // Nadrzędna warstwa grup
-
     this.markers = [];      // Markery w grupie
-    this.subgroups = {};    // Powiązania: Id markera -> subgroup
+    this.subgroups = {};    // Rodzaje markerów w tej grupie
     this.location = {};     // Pozycja ikony tej groupy na mapie
 
     // ikona
@@ -18,29 +17,39 @@ function MarkerGroup(map, markerLayer) {
 //------------------------------------------------------------------------------
 MarkerGroup.prototype.addMarker = function (marker) {
 
-    var subgroup = marker.getData().typ;
+    var markerType = marker.getData().typ;
 
-    if (this.subgroups[marker.getId()] !== undefined)
-        return;
+    if (this.subgroups[markerType] === undefined)
+        this.subgroups[markerType] = 1;
+    else
+        this.subgroups[markerType]++;
+
+//    if (this.subgroups[marker.getId()] !== undefined)
+//        return;
 
     this.markers[this.markers.length] = marker
-    this.subgroups[marker.getId()] = subgroup;
+//    this.subgroups[marker.getId()] = subgroup;
 
     marker.getMarker().setMap(null);
 }
 
 //------------------------------------------------------------------------------
 MarkerGroup.prototype.deleteMarker = function (marker) {
-    var index = this.markers.indexOf(marker);
 
-    if (index === -1)
-        return false;
-
-    this.markers.splice(index, 1);
-    delete this.subgroups[marker.getId()];
+//    delete this.subgroups[marker.getId()];
+    var markerType = marker.getData().typ;
+    if (this.subgroups[markerType] === 1)
+        delete this.subgroups[markerType];
+    else
+        this.subgroups[markerType]--;
 
     if (marker.isVisible())
         marker.getMarker().setMap(this.map);
+
+    var index = this.markers.indexOf(marker);
+//    if (index === -1)
+//        return false;
+    this.markers.splice(index, 1);
 
     if (this.markers.length === 0)
         this.hide(); // Usunięty zostanie przy odświeżaniu mapy
@@ -84,7 +93,7 @@ MarkerGroup.prototype.getDomNode = function () {
 
 //------------------------------------------------------------------------------
 MarkerGroup.prototype.contains = function (marker) {
-    return (this.subgroups[marker.getId()] !== null);
+    return (this.subgroups[marker.getData().typ] !== null);
 }
 
 //------------------------------------------------------------------------------
@@ -156,20 +165,34 @@ MarkerGroup.prototype.getIconParams = function () {
 
 //------------------------------------------------------------------------------
 MarkerGroup.prototype.isMyIconGroup = function (groupIconParams) {
-    var subgroups = groupIconParams.subgroups;
-    for (i in subgroups)
-        if (this.hasSubGroupMarker(subgroups[i]))
-            return true;
-    return false;
-}
 
-//------------------------------------------------------------------------------
-MarkerGroup.prototype.hasSubGroupMarker = function (subgroup) {
-    for (i in this.markers)
-        if (!this.subgroups[this.markers[i].id] === subgroup)
+//    var subgroups = groupIconParams.subgroups;
+//    for (i in subgroups)
+//        if (this.hasSubGroupMarker(subgroups[i]))
+//            return true;
+//    return false;
+
+    var subgroups = groupIconParams.subgroups;
+    var mySubgroups = Object.keys(this.subgroups);
+    
+    if (subgroups.length !== mySubgroups.length)
+        return false;
+    
+    mySubgroups.sort();
+    for (var i in subgroups)
+        if (subgroups[i] !== mySubgroups[i])
             return false;
+    
     return true;
 }
+
+////------------------------------------------------------------------------------
+//MarkerGroup.prototype.hasSubGroupMarker = function (subgroup) {
+//    for (i in this.markers)
+//        if (!this.subgroups[this.markers[i].id] === subgroup)
+//            return false;
+//    return true;
+//}
 
 //------------------------------------------------------------------------------
 MarkerGroup.prototype.hasSelectedMarker = function () {

@@ -1,11 +1,12 @@
 
 // BASE CLASS OF ALL MAP MARKERS
 //==============================================================================
-function Marker(id, location, map, domNode, iconParams) {
+function Marker(id, location, map, domNode, iconParams, markerLayer) {
 
     this.id = id;
     this.map = map;
     this.domNode = domNode;
+    this.markerLayer = markerLayer;
     
     // dane pobrane z bazy danych dotyczące tego markera
     this.data = {};
@@ -50,86 +51,6 @@ Marker.prototype.getMyIconParams = function() {
 }
 
 //------------------------------------------------------------------------------
-Marker.prototype.setData = function (data) {
-    this.data = data;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.getData = function () {
-    return this.data;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.getId = function () {
-    return this.id;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.getLocation = function () {
-    return getLatLngObject(this.marker.getPosition());
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.setDomNode = function (node) {
-    this.domNode = node;
-
-    var listener;
-
-    for (i in this.eventListeners) {
-        listener = this.eventListeners[i];
-        google.maps.event.clearListeners(this.marker, listener.eventScope);
-        this.addEventListenerPriv(listener.eventType, listener.callback, listener.eventScope);
-    }
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.getDomNode = function () {
-    return this.domNode;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.getMarker = function () {
-    return this.marker;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.iconHeight = function () {
-    return this.getMyIconParams().height;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.setSelection = function (selected) {
-    this.selected = selected;
-//    this.marker.setIcon(selected ? this.selectedIcon : this.mainIcon);
-    this.setMyIcon();
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.isSelected = function () {
-    return this.selected;
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.setVisibility = function (visible) {
-
-    this.marker.setMap(visible ? this.map : null);
-
-    this.visible = visible;
-
-    var listener;
-    for (i in this.eventListeners) {
-        listener = this.eventListeners[i];
-        if (listener.eventType == "togglevisibility")
-            listener.callback(this);
-    }
-}
-
-//------------------------------------------------------------------------------
-Marker.prototype.isVisible = function () {
-    return this.visible;
-}
-
-//------------------------------------------------------------------------------
 /* eventScope - oba | marker | node  */
 Marker.prototype.addEventListener = function (eventType, callback, eventScope) {
     if (eventScope === undefined)
@@ -171,3 +92,88 @@ Marker.prototype.addEventListenerPriv = function (eventType, callback, eventScop
         if (this.domNode !== null && eventTypeElement !== null)
             $(this.domNode).on(eventTypeElement, callback);
 }
+
+//------------------------------------------------------------------------------
+Marker.prototype.setDomNode = function (node) {
+    this.domNode = node;
+
+    var listener;
+
+    for (i in this.eventListeners) {
+        listener = this.eventListeners[i];
+        google.maps.event.clearListeners(this.marker, listener.eventScope);
+        this.addEventListenerPriv(listener.eventType, listener.callback, listener.eventScope);
+    }
+}
+//------------------------------------------------------------------------------
+Marker.prototype.getDomNode = function () {
+    return this.domNode;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.setVisibility = function (visible) {
+
+    this.marker.setMap(visible ? this.map : null);
+
+    this.visible = visible;
+
+    var listener;
+    for (i in this.eventListeners) {
+        listener = this.eventListeners[i];
+        if (listener.eventType == "togglevisibility")
+            listener.callback(this);
+    }
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.isVisible = function () {
+    return this.visible;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.setData = function (data) {
+    this.data = data;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.getData = function () {
+    return this.data;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.getId = function () {
+    return this.id;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.getLocation = function () {
+    return getLatLngObject(this.marker.getPosition());
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.getMarker = function () {
+    return this.marker;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.iconHeight = function () {
+    return this.getMyIconParams().height;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.setSelection = function (selected) {
+    this.selected = selected;
+//    this.marker.setIcon(selected ? this.selectedIcon : this.mainIcon);
+    this.setMyIcon();
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.isSelected = function () {
+    return this.selected;
+}
+
+//------------------------------------------------------------------------------
+Marker.prototype.getLayerName = function () {
+    return this.markerLayer;
+}
+

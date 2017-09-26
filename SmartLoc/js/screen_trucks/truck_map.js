@@ -9,9 +9,7 @@ function showTruckMap() {
         return;
 
     truckMap = createMap($("#samoch_mapa"));
-    truckMapMarkerManager = new MarkerManager(truckMap, {
-        advancedSelectionEnabled: true
-    });
+    truckMapMarkerManager = new MarkerManager(truckMap, {advancedSelectionEnabled: true});
 
     truckMapMarkerManager.addEventListener("selected", selectTruck);
     truckMapMarkerManager.addEventListener("deselected", unselectTruck);
@@ -51,7 +49,7 @@ function addCarOntoMap(truckData) {
 //    var selectedIcon = iconData.selected;
 
     var marker = new MarkerTruck(
-            truckData.sam_nr_rej,
+            truckData.nr_zlec_naszego + ':' + truckData.sam_nr_rej,
             location,
             truckData.wiersz,
             truckData.nowa_wiadom);
@@ -64,7 +62,7 @@ function addCarOntoMap(truckData) {
 
 //    truckMapMarkerManager.addMarker(marker);
 //    truckMapMarkerManager.addMarkerToGroup(marker, "trucks");
-    truckMapMarkerManager.addMarker(marker, "trucks");
+    truckMapMarkerManager.addMarker(marker);
 }
 
 //------------------------------------------------------------------------------
@@ -75,7 +73,8 @@ function refreshCarOnMap(truck) {
 
 //------------------------------------------------------------------------------
 function deleteCarFromMap(truck) {
-    truckMapMarkerManager.deleteMarker(truck.sam_nr_rej);
+    var markerId = truck.nr_zlec_naszego + ':' + truck.sam_nr_rej;
+    truckMapMarkerManager.deleteMarker(markerId);
 }
 
 //------------------------------------------------------------------------------
