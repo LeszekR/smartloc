@@ -21,7 +21,6 @@ MarkerGroup.prototype.addMarker = function (marker) {
     var subgroup = marker.getData().typ;
 
     if (this.subgroups[marker.getId()] !== undefined)
-//        debugLog("Marker " + marker.getId() + " is already in this group!");
         return;
 
     this.markers[this.markers.length] = marker

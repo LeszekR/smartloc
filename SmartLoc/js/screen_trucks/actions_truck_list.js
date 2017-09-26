@@ -46,6 +46,7 @@ function zaznaczWiersz(wiersz) {
     // set currentOrder and currentRow
     if (wiersz !== undefined) {
         currentOrderId = dajNrZleceniaWr(wiersz);
+        currentTruckNo = dajNrRejWr(wiersz);
         wierszWybrany = wiersz;
         wierszWybrany.setAttribute("class", 'wybrany');
         przewinDoElementu(wiersz, $("#samoch_lista"));
@@ -90,6 +91,11 @@ function dajNrZleceniaWr(wrsz) {
 //------------------------------------------------------------------------------
 function dajNrRejWiersza(e) {
     var wrsz = dajWiersz(e);
+    return dajNrRejWr(wrsz);
+}
+
+//------------------------------------------------------------------------------
+function dajNrRejWr(wrsz) {
     return $(wrsz).data('dane_samochodu')['sam_nr_rej'];
 }
 

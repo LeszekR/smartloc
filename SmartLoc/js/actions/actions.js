@@ -2,6 +2,7 @@ var kolorGUI = 0;
 var nowyKolorGUI;
 
 var currentOrderId;
+var currentTruckNo;
 var oldOrderId = -1;
 var samochodWybrany;
 var wierszWybrany;

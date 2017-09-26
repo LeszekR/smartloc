@@ -56,6 +56,11 @@ MarkerLayer.prototype.tryAddMarkerToGroup = function (marker) {
     if (chosenGroup === undefined) {
         for (var i in this.markers) {
             marker2 = this.markers[i];
+            
+            // if this is route map - only look for markers of the same truck and trp. order
+            if (marker.data.ordTruck != undefined)
+                if (marker.data.ordTruck != marker2.data.ordTruck)
+                    continue;
 
             if (marker === marker2)
                 continue;

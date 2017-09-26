@@ -26,7 +26,7 @@ function makeRouteMap() {
     routeMapMarkerManager.addEventListenerGrup("click", showRoutePointsGroupDataWindow);
     routeMapMarkerManager.addEventListenerGrup("mouseout", hideRoutePointDataWindow);
 
-    routeMapMarkerManager.makeGroupLayer("route", groupsIconsData.route);
+    routeMapMarkerManager.makeMarkerLayer("route", groupsIconsData.route);
 
     directionsService = new google.maps.DirectionsService();
 }
@@ -260,6 +260,7 @@ function getAddressStatus(address) {
 //------------------------------------------------------------------------------
 function getMessageLocationId(message) {
     if (message.do_kier == "1") {
+
         if (message.c_poz != "")
             return message.c_poz;
 
@@ -271,9 +272,8 @@ function getMessageLocationId(message) {
 
 //------------------------------------------------------------------------------
 function setRouteMarkerSelection(marker) {
-    if (marker.getData().typ != "message") {
+    if (marker.getData().typ != "message")
         return;
-    }
     marker.getDomNode().addClass("wybrany");
     przewinDoElementu(marker.getDomNode(), $("#wiadom_lista"));
     routeMapMarkerManager.centerOnMarker(marker);
@@ -281,17 +281,15 @@ function setRouteMarkerSelection(marker) {
 
 //------------------------------------------------------------------------------
 function unsetRouteMarkerSelection(marker) {
-    if (marker.getData().typ != "message") {
+    if (marker.getData().typ != "message") 
         return;
-    }
     marker.getDomNode().removeClass("wybrany");
 }
 
 //------------------------------------------------------------------------------
 function unselectAllMessages(e) {
-    if ($(e.target).is("#wiadom_lista")) {
+    if ($(e.target).is("#wiadom_lista")) 
         routeMapMarkerManager.deselectAll();
-    }
 }
 
 //------------------------------------------------------------------------------
@@ -379,8 +377,9 @@ function newMapMessage(msgData, msgNode) {
         message: msgData,
     });
 
-    routeMapMarkerManager.addMarker(marker);
-    routeMapMarkerManager.addMarkerToGroup(marker, "route");
+//    routeMapMarkerManager.addMarker(marker);
+//    routeMapMarkerManager.addMarkerToGroup(marker, "route");
+    routeMapMarkerManager.addMarker(marker, "route");
 }
 
 //------------------------------------------------------------------------------
@@ -405,12 +404,13 @@ function newRouteAddrMarker(address) {
 
     marker.setData({
         typ: typ,
-        adres: address
+        adres: address,
+        ordTruck: currentOrderId + ':' + currentTruckNo
     });
 
-    routeMapMarkerManager.addMarker(marker);
-//    routeMapMarkerManager.addMarkerToGroup(marker, "route", typeId);
-    routeMapMarkerManager.addMarkerToGroup(marker, "route");
+//    routeMapMarkerManager.addMarker(marker);
+//    routeMapMarkerManager.addMarkerToGroup(marker, "route");
+    routeMapMarkerManager.addMarker(marker, "route");
 }
 
 //------------------------------------------------------------------------------
