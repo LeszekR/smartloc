@@ -6,8 +6,8 @@ Option Explicit
 '
 Function Syst240(kom As Range, nZnakowDefault As Integer) As String
     
-    ' parametry - wartoœci int znaków ASCII, które bêd¹ mia³y specjalne znaczenie w naszej kompresji
-    ' pary: -! oraz +! równie¿ przekazujemy tylko jednym znakiem ASCII
+    ' wartoœci int znaków ASCII, które bêd¹ mia³y specjalne znaczenie w naszej kompresji
+    ' UWAGA: pary: -! oraz +! równie¿ przekazujemy tylko jednym znakiem ASCII
     '
     Dim wykrzynik As Integer
     Dim minusWykrz As Integer
@@ -17,7 +17,7 @@ Function Syst240(kom As Range, nZnakowDefault As Integer) As String
     
     wykrzynik = 255
     minusWykrz = 254
-    plusWykrz = 254
+    plusWykrz = 253
     minus = 252
     plus = 251
     
