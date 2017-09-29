@@ -3,16 +3,13 @@ package smartloc.driver.activities;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
 import com.google.firebase.iid.FirebaseInstanceId;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.text.DecimalFormat;
 import java.util.HashSet;
 import java.util.Set;
@@ -49,7 +46,7 @@ public class DebugActivity extends BaseActivity {
             return;
         }
 
-        LocationSender.sendCurrentLocationNow();
+        LocationSender.scheduleCurrentLocationSending();
     }
 
     public void buttonSendFakeRouteOnClick(View view) {

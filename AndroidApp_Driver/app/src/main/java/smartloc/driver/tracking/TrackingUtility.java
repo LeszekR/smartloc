@@ -1,6 +1,5 @@
 package smartloc.driver.tracking;
 
-import android.app.Activity;
 import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -33,7 +32,7 @@ public class TrackingUtility {
 
         Context context = Main.getInstance();
 
-        Intent intentService = new Intent(context, MonitorService.class);
+        Intent intentService = new Intent(context, MonitorLocationsService.class);
         context.startService(intentService);
 
 
@@ -71,7 +70,7 @@ public class TrackingUtility {
         Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
         PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
         alarmManager.cancel(alarmIntent);
-        Intent intentService = new Intent(context, MonitorService.class);
+        Intent intentService = new Intent(context, MonitorLocationsService.class);
         context.stopService(intentService);
 
         // remove status bar icon

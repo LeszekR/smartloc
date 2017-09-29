@@ -5,7 +5,6 @@ import android.app.AlertDialog;
 import android.app.Application;
 import android.content.Intent;
 import android.os.Handler;
-import android.provider.Settings;
 import android.util.Log;
 
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -24,7 +23,7 @@ import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationTracker;
 import smartloc.driver.tracking.LocationTrackerImpl;
-import smartloc.driver.tracking.MonitorService;
+import smartloc.driver.tracking.MonitorLocationsService;
 import smartloc.driver.tracking.TrackingAutoActivator;
 import smartloc.driver.tracking.TrackingUtility;
 
@@ -164,8 +163,8 @@ public class Main extends Application {
         // check permissions
         Permissions.checkPermissions(activity);
 
-        // init MonitorService (position tracking)
-        Intent intent = new Intent(activity, MonitorService.class);
+        // init MonitorLocationsService (position tracking)
+        Intent intent = new Intent(activity, MonitorLocationsService.class);
         startService(intent);
 
         // show first-run dialog

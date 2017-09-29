@@ -3,30 +3,19 @@ package smartloc.driver.activities;
 import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Intent;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.v4.app.ActivityCompat;
-import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.Toast;
-
-import java.util.Locale;
 
 import smartloc.driver.DebugSettings;
 import smartloc.driver.LanguageCodes;
 import smartloc.driver.Main;
-import smartloc.driver.Permissions;
 import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.dialogs.ConfirmExitDialog;
-import smartloc.driver.dialogs.NetworkErrorDialog;
-import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.LocationSender;
@@ -59,9 +48,7 @@ public class MainActivity extends BaseActivity {
 
     // BUTTONS ONCLICK
     //==============================================================================================
-    public void buttonPLOnClick(View view) {
-        setLocale(LanguageCodes.POLISH);
-    }
+    public void buttonPLOnClick(View view) { setLocale(LanguageCodes.POLISH); }
 
     //----------------------------------------------------------------------------------------------
     public void buttonEnOnClick(View view) {
@@ -136,7 +123,7 @@ public class MainActivity extends BaseActivity {
         PersistentData data = Main.getInstance().getPersistentData();
 
         if (data.trackingEnabled()) {
-            LocationSender.sendCurrentLocationNow(); // send current position while we still can, TODO: this should be a special message
+            LocationSender.scheduleCurrentLocationSending(); // send current position while we still can, TODO: this should be a special message
             TrackingUtility.stopTracking();
 
             Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);

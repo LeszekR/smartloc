@@ -7,6 +7,9 @@ import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.communication.raw.sms.RawSender_Sms;
 
 
+/**
+ * Sends messages to SmartLoc server.
+ */
 //==================================================================================================
 public class RawSender {
 
@@ -22,7 +25,12 @@ public class RawSender {
     public static final String PASSWORD_KEY = "p";
     public static final String PHONE_NUMBER_KEY = "t";
 
-    //----------------------------------------------------------------------------------------------
+
+    // PUBLIC
+    //==============================================================================================
+    /**
+     * Sends messages to SmartLoc server.
+     */
     public void trySend(CompositePacket compositePacket, RawSendMethod method) {
         Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
 
@@ -40,8 +48,9 @@ public class RawSender {
         }
     }
 
+
     //Getters
-    //----------------------------------------------------------------------------------------------
+    //==============================================================================================
     public RawSender_Http getHttpRawSender() {
         return http;
     }

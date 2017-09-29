@@ -23,7 +23,7 @@ public class ConfirmExitDialog {
 
         builder.setPositiveButton(R.string.button_exit, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
-                LocationSender.sendCurrentLocationNow(); // TODO: this should be a special message, and it really shouldn't happen right before Util.exit()
+                LocationSender.scheduleCurrentLocationSending(); // TODO: this should be a special message, and it really shouldn't happen right before Util.exit()
                 Util.exit();
             }
         });
