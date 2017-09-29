@@ -4,7 +4,8 @@ import smartloc.driver.communication.packetToServerHandlers.*;
 
 //==================================================================================================
 public enum PacketTypeToServer {
-    
+
+    // Enum values
     UNKNOWN('?', false, false, new PacketToServerHandler_Unknown()),
     TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
     TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_TextMessageWithImage()),
@@ -15,6 +16,7 @@ public enum PacketTypeToServer {
     MISSING_SMS_PARTS_REQUEST('b', true, false, new PacketToServerHandler_MissingSmsPartsRequest()),
     ACTIVATE('a', true, true, new PacketToServerHandler_Activate());
 
+
     //Data
     private char symbol;
     private boolean canBeSentViaSms;
@@ -22,6 +24,7 @@ public enum PacketTypeToServer {
     private PacketToServerHandler handler;
 
 
+    // Constructor
     //==============================================================================================
     PacketTypeToServer(
             char symbol,
@@ -35,7 +38,9 @@ public enum PacketTypeToServer {
         this.handler = handler;
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // Methods
+    //==============================================================================================
     static PacketTypeToServer ofSymbol(char symbol) {
         for (PacketTypeToServer packetType : PacketTypeToServer.values()) {
             if (packetType.getSymbol() == symbol)
@@ -44,8 +49,9 @@ public enum PacketTypeToServer {
         return PacketTypeToServer.UNKNOWN;
     }
 
+
     //Getters
-    //----------------------------------------------------------------------------------------------
+    //==============================================================================================
     public char getSymbol() {
         return symbol;
     }

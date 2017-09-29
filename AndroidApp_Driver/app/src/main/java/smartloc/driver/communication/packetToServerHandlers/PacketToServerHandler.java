@@ -5,6 +5,7 @@ import java.util.List;
 import smartloc.driver.communication.Packet;
 
 public abstract class PacketToServerHandler {
+
     //Constants
     protected static final String LOG_TAG = "PacketHandler";
 

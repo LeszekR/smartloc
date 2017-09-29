@@ -14,7 +14,8 @@ public class CompositePacket {
     //Data
     private List<Packet> packets;
 
-    
+
+    // Constructor
     //==============================================================================================
     public CompositePacket(String sendableString, boolean fromServer) {
         packets = new ArrayList<>();
@@ -40,6 +41,7 @@ public class CompositePacket {
     }
 
 
+    // Public
     //==============================================================================================
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
@@ -47,11 +49,11 @@ public class CompositePacket {
         boolean any = false;
 
         for (Packet packet : packets) {
-            if (any)
-                sb.append(PacketFormat.PACKET_SEPARATOR);
-
 
             // TODO - compress redundant chars instead of stright use of 'packet.toSendableString()'
+
+            if (any)
+                sb.append(PacketFormat.PACKET_SEPARATOR);
             sb.append(packet.toSendableString());
             //.................................
 

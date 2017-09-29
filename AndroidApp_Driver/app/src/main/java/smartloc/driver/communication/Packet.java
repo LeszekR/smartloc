@@ -21,6 +21,7 @@ public class Packet {
     private boolean absorbedByAnotherPacket;
 
 
+    // Constructors
     //==============================================================================================
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
         this.internalPacketID = internalPacketID;
@@ -85,18 +86,8 @@ public class Packet {
     }
 
 
+    // Public
     //==============================================================================================
-    private static String sanitize(String string) {
-        if (string == null)
-            return "";
-
-        string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
-        string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
-
-        return string;
-    }
-
-    //----------------------------------------------------------------------------------------------
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
@@ -118,7 +109,9 @@ public class Packet {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // Object methods override
+    //==============================================================================================
     @Override
     public boolean equals(Object other) {
         if (!(other instanceof Packet))
@@ -131,6 +124,19 @@ public class Packet {
     @Override
     public int hashCode() {
         return internalPacketID;
+    }
+
+
+    // Private
+    //==============================================================================================
+    private static String sanitize(String string) {
+        if (string == null)
+            return "";
+
+        string = string.replace(PacketFormat.VARIABLE_SEPARATOR, '.');
+        string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
+
+        return string;
     }
 
 

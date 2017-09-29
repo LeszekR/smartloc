@@ -12,6 +12,7 @@ import smartloc.driver.Main;
 import smartloc.driver.Util;
 import smartloc.driver.persistentData.PersistentData;
 
+
 //==================================================================================================
 public class LocationSender extends BroadcastReceiver {
 
@@ -28,6 +29,10 @@ public class LocationSender extends BroadcastReceiver {
 
         return main.getLocationTracker().getLocation();
     }
+
+    //----------------------------------------------------------------------------------------------
+    //TODO utworzyć tu metodę, która zamiast wysyłania zapisze pozycję do SharedPreferences
+
 
     //----------------------------------------------------------------------------------------------
     public static void sendCurrentLocationNow() {
