@@ -45,11 +45,6 @@ public class SendLocationsService {
 
     // PRIVATE
     //==============================================================================================
-    // TODO: tu wstawić kompresję wiadomości pobranych z PersistentData
-    // TODO: wywołać tę metodę przygotowując serię lokalizacji do wysłania
-    private String locationsCompression(....) {
-
-    }
 
 
     // GETTERS & SETTERS
