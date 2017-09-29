@@ -1,5 +1,105 @@
 <?php
 
+/**
+ * Funkcja dodająca do pierwszego znacznika czasu w tablicy dwie cyfry 5, w celu
+ * uzupełnienia go do 10 cyfr.
+ *
+ * @param string &$timestamp Pierwszy znacznik czasu w tablicy
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function decompressFirstTimeStamp(&$timestamp) {
+    $timestampComplement = '55';
+
+    $timestamp .= $timestampComplement;
+}
+
+/**
+ * Funkcja dekompresująca kolejny znacznik czasu w tablicy.
+ *
+ * @param string $previousTimestamp Poprzedni znacznik czasu w tablicy
+ * @param string &$currentTimestamp Aktualnie dekompresowany znacznik
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function decompressTimestamp($previousTimestamp, &$currentTimestamp) {
+    $length = strlen($currentTimestamp);
+    $currentTimestamp = substr_replace($previousTimestamp, $currentTimestamp, -2 - $length, $length);
+}
+
+/**
+ * Funkcja dekompresująca kolejną współrzędną geograficzną w tablicy.
+ *
+ * @param $previousCoordinate Poprzednia współrzędna geograficzna w tablicy
+ * @param &$currentCoordinate Aktualnie dekompresowana współrzędna geograficzna
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
+    $firstChar = substr($currentCoordinate, 0, 1);
+    $secondChar = substr($currentCoordinate, 1, 1);
+
+    if ($firstChar === '+') {
+        $currentCoordinate = substr($currentCoordinate, 1);  //usunięcie znaku '+'
+
+        if ($secondChar === '!') {
+            $currentCoordinate = substr($currentCoordinate, 1);  //usunięcie znaku '!'
+        }
+        else {
+            $length = strlen($currentCoordinate);
+            $currentCoordinate = substr_replace($previousCoordinate, $currentCoordinate, -$length);
+        }
+    }
+    elseif ($firstChar === '-') {
+        if ($secondChar === '!') {
+            $index = strpos($currentCoordinate, $secondChar);
+            $currentCoordinate = substr_replace($currentCoordinate, '', $index, 1);
+        }
+        else {
+            $length = strlen($currentCoordinate);
+            $currentCoordinate = substr_replace($previousCoordinate, $currentCoordinate, -$length);
+        }
+    }
+    elseif ($firstChar === '!') {
+        $currentCoordinate = substr($currentCoordinate, 1);
+
+        //sprawdzenie, czy poprzednio zdekompresowana wartość jest ujemna
+        $sign = substr($previousCoordinate, 0, 1);
+
+        if ($sign === '-') {
+            $currentCoordinate = '-' . $currentCoordinate;
+        }
+    }
+    else {
+        $length = strlen($currentCoordinate);
+        $currentCoordinate = substr_replace($previousCoordinate, $currentCoordinate, -$length);
+    }
+}
+
+/**
+ * Funkcja dodająca kropkę dziesiętną do współrzędnej geograficznej.
+ *
+ * @param string &$coordinate Aktualnie przetwarzana współrzędna geograficzna
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function addDecimalPoint(&$coordinate) {
+    $dot = '.';
+    $coordinate = substr_replace($coordinate, $dot, -6, 0);
+}
+
 //------------------------------------------------------------------------------
 function packMsg($tablica) {
     // reduce all subsequent number-strings to differences-only in relation to the preceding one
@@ -23,8 +123,56 @@ function unpackMsg($zip) {
     return $text;
 }
 
-//------------------------------------------------------------------------------
-function unpackPosition(&$msgArr, $hasMsgId = false) {
+/**
+ * Funkcja dekompresująca pozycje znajdujące się w przesłanej tablicy.
+ *
+ * @param array &$msgArray Tablica zawierająca kolejne pozycje
+ * @param bool $hasMsgId Flaga wskazująca, czy przesłany łańcuch znaków posiada identyfikator
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function unpackPosition(&$msgArray, $hasMsgId = false) {
+    $n = count($msgArray);  //liczba elementów tablicy
+    $startIndex = 0;
+    $k = 0;  //bieżący indeks
+
+    if ($hasMsgId) {
+        $k = 1;
+        $startIndex = 1;
+    }
+
+    //==============Rozpakowanie pierwszego znacznika czasu====================
+    decompressFirstTimeStamp($msgArray[$k]);
+    //=========================================================================
+
+    $k += 3;
+
+    if ($n > 3) {
+        do {
+            //dekompresja czasu
+            decompressTimestamp($msgArray[$k - 3], $msgArray[$k]);
+
+            //dekompresja długości geograficznej
+            decompressCoordinate($msgArray[$k - 2], $msgArray[$k + 1]);
+
+            //dekompresja szerokości geograficznej
+            decompressCoordinate($msgArray[$k - 1], $msgArray[$k + 2]);
+
+            $k += 3;
+        } while ($k + 2 < $n && !$hasMsgId);
+    }
+
+    // Dodanie kropek dziesiętnych
+    for ($i = $startIndex + 1; $i < $n; $i += 3) {
+        addDecimalPoint($msgArray[$i]);
+        addDecimalPoint($msgArray[$i + 1]);
+    }
+}
+
+/*function unpackPosition(&$msgArr, $hasMsgId = false) {
 
     $n = count($msgArr);  // ilość pozycji w tablicy
 
@@ -53,4 +201,4 @@ function unpackPosition(&$msgArr, $hasMsgId = false) {
         $k += 3;
     }
     while ($k + 2 < $n && !$hasMsgId);
-}
+}*/
