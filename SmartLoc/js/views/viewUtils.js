@@ -1,3 +1,5 @@
+var openDialogs = [];
+
 
 //  SHOWING AND HIDING OF NODES
 //==============================================================================
@@ -16,36 +18,60 @@ function ukryjElement(nazwa) {
     ukryjElementy(elementy, false);
 }
 function ukryjElementy(elementy, jquer = true) {
-    for (var i = 0; i < elementy.length; i++)
+    for (var i in elementy)
         ukryjJedenElem(elementy[i], jquer);
 }
 
 //------------------------------------------------------------------------------
 function pokazJedenElem(nazwa, centrujOkno, jquer) {
-    if (nazwa === 'szyba')
-        openedDialogs++;
+    var isDialog = nazwa.indexOf('okno') === 0;
 
-    if (jquer)
-        $('#' + nazwa).show();
-    else
-        document.getElementById(nazwa).classList.remove("ukryj");
+    if (nazwa !== 'szyba' && isDialog)
+        openDialogs[openDialogs.length] = nazwa;
 
-    if (nazwa.indexOf('okno') > -1 && centrujOkno)
+    if (jquer) $('#' + nazwa).show();
+    else document.getElementById(nazwa).classList.remove("ukryj");
+
+    if (isDialog && centrujOkno)
         setTimeout(centrujElement(nazwa), 1);
 }
 
 //------------------------------------------------------------------------------
 function ukryjJedenElem(nazwa, jquer) {
+
+    var isDialog = nazwa.indexOf('okno') === 0;
+
     if (nazwa === 'szyba') {
-        openedDialogs--;
-        if (openedDialogs > 0)
+        if (openDialogs.length > 1)
             return;
     }
-    if (jquer)
-        $('#' + nazwa).hide();
-    else
-        document.getElementById(nazwa).classList.add("ukryj");
+    else if (isDialog) {
+        var i;
+        for (i = 0; i < openDialogs.length; i++)
+            if (openDialogs[i] === nazwa)
+                break;
+        openDialogs.splice(i, 1);
+    }
+
+    if (jquer) $('#' + nazwa).hide();
+    else document.getElementById(nazwa).classList.add("ukryj");
 }
+
+//------------------------------------------------------------------------------
+function escZamknijDialog(evt) {
+
+    evt = evt || window.event;
+    var isEscape = false;
+
+    if ("key" in evt)
+        isEscape = (evt.key == "Escape" || evt.key == "Esc");
+    else
+        isEscape = (evt.keyCode == 27);
+
+    if (isEscape)
+        ukryjElement('szyba,' + openDialogs[openDialogs.length - 1]);
+}
+
 
 //==============================================================================
 function centrujElement(nazwa) {
@@ -115,7 +141,7 @@ function showLeftPanel() {
         width: oldRightWidth
     }, 400, function () {
         refreshMap(truckMap);
-        if (routeMap != null) 
+        if (routeMap != null)
             refreshMap(routeMap);
         positionWindAddrStatus();
     });

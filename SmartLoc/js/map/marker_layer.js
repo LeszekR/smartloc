@@ -56,6 +56,11 @@ MarkerLayer.prototype.tryAddMarkerToGroup = function (marker) {
     if (chosenGroup === undefined) {
         for (var i in this.markers) {
             marker2 = this.markers[i];
+            
+            // if this is route map - only look for markers of the same truck and trp. order
+            if (marker.data.ordTruck != undefined)
+                if (marker.data.ordTruck != marker2.data.ordTruck)
+                    continue;
 
             if (marker === marker2)
                 continue;
@@ -265,12 +270,9 @@ MarkerLayer.prototype.onRemove = function () {
 
 //------------------------------------------------------------------------------
 MarkerLayer.prototype.getMarkerGroup = function (marker) {
-    var group;
-    for (var i in this.groups) {
-        group = this.groups[i];
-        if (group.contains(marker))
-            return group;
-    }
+    for (var i in this.groups) 
+        if (this.groups[i].contains(marker))
+            return this.groups[i];
     return null;
 }
 
@@ -290,12 +292,13 @@ MarkerLayer.prototype.distanceInPixels = function (latlng1, latlng2) {
 };
 
 //------------------------------------------------------------------------------
-MarkerLayer.prototype.deleteMarker = function (marker, refreshGroup) {
-    var index = this.markers.indexOf(marker);
-    if (index === -1)
-        return false;
+MarkerLayer.prototype.deleteMarker = function (marker) {
+//    var index = this.markers.indexOf(marker);
+//    if (index === -1)
+//        return false;
 
-    this.markers.splice(index, 1);
+//    this.markers.splice(index, 1);
+    this.markers.splice(this.markers.indexOf(marker), 1);
 
     var group = this.getMarkerGroup(marker);
     if (group === null)

@@ -5,7 +5,7 @@ MarkerRouteAddr.prototype = Object.create(Marker.prototype);
 //------------------------------------------------------------------------------
 function MarkerRouteAddr(id, location, routeAddrType, status) {
     var isVisited = status === 't' ? 'visited' : 'before';
-    this.constructor(id, location, routeMap, null, {iconId: routeAddrType, status: isVisited});
+    this.constructor(id, location, routeMap, null, {iconId: routeAddrType, status: isVisited}, 'route');
 }
 
 //------------------------------------------------------------------------------
@@ -29,5 +29,5 @@ MarkerRouteAddr.prototype.setVisited = function (visited) {
 MarkerRouteMsg.prototype = Object.create(Marker.prototype);
 //------------------------------------------------------------------------------
 function MarkerRouteMsg(id, location, domNode) {
-    this.constructor(id, location, routeMap, domNode, {iconId: 'message'});
+    this.constructor(id, location, routeMap, domNode, {iconId: 'message'}, 'route');
 }

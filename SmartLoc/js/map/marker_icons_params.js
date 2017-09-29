@@ -55,20 +55,20 @@ var markerIconsData = {
         selected: mrk("FF00FF")
     },
     loading_before: {
-        plain: mrk("FF0000", "!"),
-        selected: mrk("FFFF00", "!")
+        plain: mrk("00FF00", String.fromCharCode(8593)),
+        selected: mrk("00FFFF", String.fromCharCode(8593))
     },
     loading_visited: {
-        plain: mrk("FF0000"),
-        selected: mrk("FFFF00")
+        plain: mrk("C0C0C0", String.fromCharCode(8593)),
+        selected: mrk("00FFFF", String.fromCharCode(8593))
     },
     unloading_before: {
-        plain: mrk("00FF00", "!"),
-        selected: mrk("00FFFF", "!")
+        plain: mrk("FF0000", String.fromCharCode(8595)),
+        selected: mrk("FFFF00", String.fromCharCode(8595))
     },
     unloading_visited: {
-        plain: mrk("00FF00"),
-        selected: mrk("00FFFF")
+        plain: mrk("696969", String.fromCharCode(8595)),
+        selected: mrk("FFFF00", String.fromCharCode(8595))
 
     }
 }
@@ -90,18 +90,24 @@ var groupsIconsData = {
             }
         },
     ],
+    // IMPOORTANT: subgroups elements must be declared in alphabetical order 
+    // for MarkerGroup to properly find its icon
     route: [
         {
-            subgroups: ["message", "loading", "unloading"],
+            subgroups: ["loading", "message", "unloading"],
             marker: markerIconsData.loading_before
         },
         {
-            subgroups: ["message", "loading"],
+            subgroups: ["loading", "unloading"],
+            marker: markerIconsData.loading_visited
+        },
+        {
+            subgroups: ["loading", "message"],
             marker: markerIconsData.loading_before
         },
         {
             subgroups: ["message", "unloading"],
-            marker: markerIconsData.unloading_before
+            marker: markerIconsData.unloading_visited
         },
         {
             subgroups: ["message"],

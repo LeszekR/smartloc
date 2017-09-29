@@ -1,3 +1,6 @@
+// mapa
+var maxZoom = 12;
+
 // zdjęcia
 var zdjecieDuze;
 var margines = 0;

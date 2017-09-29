@@ -19,21 +19,22 @@ function createMap(kontener) {
 //------------------------------------------------------------------------------
 function getLocationObject(locationId) {
     var location = dajPozycje(locationId);
-    if (location == null) {
+    if (location == null)
         return null;
-    }
+
     return getLatLngObject(location);
 }
 
 //------------------------------------------------------------------------------
 function getLatLngObject(object) {
+
     if (object.x !== undefined) {
+
         var lat = object.y;
         var lng = object.x;
 
-        if (lat === undefined || lng === undefined || lat === "" || lng === "") {
+        if (lat === undefined || lng === undefined || lat === "" || lng === "")
             return null;
-        }
 
         lat = parseFloat(lat.replace(",", "."));
         lng = parseFloat(lng.replace(",", "."));
@@ -83,7 +84,6 @@ function getDistanceInMeters(latlng1, latlng2) {
 
     return d * 1000;
 }
-;
 
 //------------------------------------------------------------------------------
 // Czas w minutach, odleglosc w kilometrach - ile kierowca będzie jechał wliczając w to przerwy itp?
@@ -99,4 +99,17 @@ function czasJazdyKierowcy(czas, odleglosc) {
 function refreshMap(map) {
     if (map != null)
         google.maps.event.trigger(map, "resize");
+}
+
+//------------------------------------------------------------------------------
+function setMapBounds(map, mapBounds) {
+
+    map.fitBounds(mapBounds);
+
+    zoomChangeBoundsListener =
+            google.maps.event.addListenerOnce(map, 'bounds_changed', function (event) {
+                if (this.getZoom() > maxZoom) 
+                    this.setZoom(maxZoom);
+                google.maps.event.removeListener(zoomChangeBoundsListener);
+            });
 }

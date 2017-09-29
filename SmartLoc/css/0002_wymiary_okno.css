@@ -275,8 +275,14 @@
 /*============================================================================*/
 #okno_adres_zlec{
     width: 16.5rem;
-    height: 8rem;
+    height: 10rem;
     padding: 1rem;
+}
+#lab_adr_zlec_kontrah {
+    height: 2rem;
+}
+#lab_adr_zlec_adres {
+    height: 4rem;
 }
 
 
@@ -288,3 +294,9 @@
     height: 7rem;
 }
 
+
+/* DIALOGUE */
+/*============================================================================*/
+.dialog_lab {
+    padding-bottom: 0.5rem;
+}

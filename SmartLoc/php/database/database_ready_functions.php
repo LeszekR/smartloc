@@ -350,9 +350,8 @@ function selOrderAddrs($zlecenie) {
                 x,y
             FROM public.sl_adres
             WHERE nr_zlec_naszego = $1
-            ORDER BY kolejn;';
+            ORDER BY zal_rozl DESC, kolejn ASC;';
     return BazaPg::sqlZapytanie('selOrderAddrs', $sql, array($zlecenie), false);
-//    return sqlSelect('selOrderAddrs', "public.sl_adres", $kol, "nr_zlec_naszego = $1 ORDER BY kolejn", array($zlecenie));
 }
 //------------------------------------------------------------------------------
 function selMessages($samochod_id, $start, $koniec){

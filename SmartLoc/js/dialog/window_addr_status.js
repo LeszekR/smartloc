@@ -14,18 +14,23 @@ function tworzAdresStatus(marker) {
 
     // address
     var adr = data.adres;
+
+    var addrType = slownik[adr.zal_rozl === 'zal' ? 'zaladunek' : 'rozladunek'];
+    var roomNo = adr.nr_lokalu;
     var address =
             adr.kod_2 + '-' + adr.kod + ', ' +
             adr.miasto + ', ' +
-            adr.ulica + ' ' + adr.nr_domu + '/' + adr.nr_lokalu;
+            adr.ulica + ' ' + adr.nr_domu + (roomNo === '' ? '' : ' / ' + roomNo);
 
-    dajElemPoId('lab_adr_zlec_kolejn').innerHTML = adr.kolejn;
+    dajElemPoId('lab_adr_zlec_kolejn').innerHTML = addrType + ': ' + adr.kolejn;
     dajElemPoId('lab_adr_zlec_kontrah').innerHTML = adr.nazwa_firmy_pelna;
     dajElemPoId('lab_adr_zlec_adres').innerHTML = address;
 
-    // toggle button ACTION (addrDone will be used in POST request in database.js)
+
+    // toggle button ACTION params (addrDone will be used in POST request in database.js)
     addrId = adr.id;
     addrDone = adr.status === 't';
+
 
     // toggle button CAPTION 
     dajElemPoId('prz_adr_status').value = slownik[addrDone ? 'adr_niezrealizow' : 'adr_zrealizow'];
@@ -89,6 +94,7 @@ function askChangeOrdStatus() {
 
 //------------------------------------------------------------------------------
 function changeOrdStatus() {
+    ukryjAkcjeSamochodu();
     ukryjDialog();
     updStatusOrd();
     makeTruckList();

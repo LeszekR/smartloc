@@ -1,0 +1,107 @@
+Option Explicit
+
+' Parametry funkcji:
+' @param kom: adres komórki w Excelu z której pobieramy string do skompresowania
+' @param nZnakowDefault : domyslna liczba znaków ASCII dla tego rodzaju liczby (timestamp - 1 znak, wspó³rzêdna geogr: 2 znaki)
+'
+Function Syst240(kom As Range, nZnakowDefault As Integer) As String
+    
+    ' wartoœci int znaków ASCII, które bêd¹ mia³y specjalne znaczenie w naszej kompresji
+    ' UWAGA: pary: -! oraz +! równie¿ przekazujemy tylko jednym znakiem ASCII
+    '
+    Dim wykrzynik As Integer
+    Dim minusWykrz As Integer
+    Dim plusWykrz As Integer
+    Dim minus As Integer
+    Dim plus As Integer
+    
+    wykrzynik = 255
+    minusWykrz = 254
+    plusWykrz = 253
+    minus = 252
+    plus = 251
+    
+    
+    ' liczba znaków do przeczytania przez dekompresor gdy jest inna ni¿ domyslna
+    ' domyslne liczby:
+    ' - timestamp : 1 znak ASCII (zazw zmieniaj¹ siê 2 cyfry)
+    ' - d³ugoœæ lub szerokoœc : 2 znaki ASCII (zazw. zmieniaj¹ siê 4 cofry co w syst. 240-kowym daje 2 znaki ASCII)
+    '
+    ' do zmiennej zeroZnakow dodana zostanie d³ugoœæ wyniku, gdy d³ugoœæ ta jest inna ni¿ domyslna
+    Dim zeroZnakow As Integer
+    zeroZnakow = 247
+    
+    
+    ' deklaracja zmiennych algorytmu
+    Dim tx As String
+    Dim liczba As Long
+    Dim plusMinus As String
+    Dim znak As String
+    Dim nZnakowCzytaj As String
+    Dim wynik As String
+    Dim dlugWyniku As String
+    
+    
+    ' pobranie stringu z kolejna liczb¹ do skompresowania (tu: pobranie z komórki Excel)
+    tx = kom.Value
+    
+    
+    ' je¿eli na pocz¹tku s¹ znaki inne ni¿ cyfry - ustawienie ich symbolu w naszym kodzie ASCII
+    znak = Left(tx, 1)
+
+    If Not IsNumeric(znak) Then
+        tx = Right(tx, Len(tx) - 1)
+        
+        
+        ' tylko wykrzyknik
+        If znak = "!" Then
+            plusMinus = Chr(wykrzynik)
+        
+        
+        ' minus lub plus oraz wykrzynik
+        ElseIf Left(tx, 1) = "!" Then
+        
+            tx = Right(tx, Len(tx) - 1)
+            
+            If znak = "-" Then
+                plusMinus = Chr(minusWykrz)
+            Else
+                plusMinus = Chr(plusWykrz)
+            End If
+        
+        
+        ' tylko minus lub plus
+        ElseIf znak = "-" Then
+            plusMinus = Chr(minus)
+        Else
+            plusMinus = Chr(plus)
+        
+        End If
+    End If
+    
+        
+    ' parsujê liczbê ze stringu
+    liczba = CLng(tx)
+    
+    
+    ' zamiana liczby w syst. dziesiêtnym na znaki ASCII w systemie 240-kowym
+    Do
+        wynik = Chr(liczba Mod 240) & wynik
+        liczba = liczba / 240
+    Loop While liczba <> 0
+    
+    
+    ' dodanie liczby znaków do odczytania przez dekompresor, je¿eli ta liczba jest inna ni¿ domyslna
+    dlugWyniku = Len(wynik)
+    If dlugWyniku <> nZnakowDefault Then
+        nZnakowCzytaj = Chr(zeroZnakow + dlugWyniku)
+    End If
+        
+    
+    wynik = plusMinus & nZnakowCzytaj & wynik
+    
+    
+    ' (w tej linii VBA zwraca wynik funkcji - przypisuje go do jej nazwy)
+    Syst240 = wynik
+
+End Function
