@@ -26,9 +26,12 @@ function unpackMsg($zip) {
 //------------------------------------------------------------------------------
 function unpackPosition(&$msgArr, $hasMsgId = false) {
 
-    $n = count($msgArr);
+    $n = count($msgArr);  // ilość pozycji w tablicy
 
-    $k = 0;
+    $k = 0;  // indeks bieżącego elementu
+
+    $dot = '.';  // kropka dziesiętna do wstawienia we współrzędnych geograficznych pierwszej przesłanej pozycji
+    $timestampComplement = '55';  // ciąg, który należy dopisać do czasu, aby odtworzyć oryginalną wartość
 
     // first index is different when there is message id in $msgArr
     if ($hasMsgId) {
