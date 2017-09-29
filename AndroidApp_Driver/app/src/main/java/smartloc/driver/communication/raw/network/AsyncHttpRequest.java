@@ -45,6 +45,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         Map<String, String> params = new HashMap<>();
         params.put(RawSender.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
 
+        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         String password = persistentData.getPassword();
         if (password != null)
             params.put(RawSender.PASSWORD_KEY, password);

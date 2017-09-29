@@ -16,17 +16,15 @@ import smartloc.driver.tracking.Position;
 
 //==================================================================================================
 public class Sender {
+
     //Constants
     private static final String LOG_TAG = "Sender";
+
     //Data
     private RawSender rawSender = new RawSender();
     private SenderScheduler scheduler = new SenderScheduler();
 
-    //Getters
-    public RawSender getRawSender() {
-        return rawSender;
-    }
-
+    //----------------------------------------------------------------------------------------------
     public void update() {
         scheduler.update();
     }
@@ -44,11 +42,11 @@ public class Sender {
         scheduler.schedule(packet, true);
     }
 
-//    //----------------------------------------------------------------------------------------------
-//    public void sendPositions(Set<Position> positions) {
-//        Packet packet = PacketToServerHandler_ReportPosition.build(positions);
-//        scheduler.schedule(packet, true);
-//    }
+    //----------------------------------------------------------------------------------------------
+    public void sendPositions(Set<Position> positions) {
+        Packet packet = PacketToServerHandler_ReportPosition.build(positions);
+        scheduler.schedule(packet, true);
+    }
 
     //----------------------------------------------------------------------------------------------
     public void sendTextMessage(String text, int textMessageID) {
@@ -78,5 +76,11 @@ public class Sender {
     public void sendConfirmedTextMessageView(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageView.build(textMessageID);
         scheduler.schedule(packet, true);
+    }
+
+    //Getters
+    //==============================================================================================
+    public RawSender getRawSender() {
+        return rawSender;
     }
 }
