@@ -95,8 +95,11 @@ function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
  * @version 1.0
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
-function addDecimalPoint(&$coordinate) {
+function addDecimalPointAndComplementToSixDigits(&$coordinate) {
     $dot = '.';
+    $complement = '55';
+
+    $coordinate .= $complement;
     $coordinate = substr_replace($coordinate, $dot, -6, 0);
 }
 
@@ -167,8 +170,8 @@ function unpackPosition(&$msgArray, $hasMsgId = false) {
 
     // Dodanie kropek dziesiętnych
     for ($i = $startIndex + 1; $i < $n; $i += 3) {
-        addDecimalPoint($msgArray[$i]);
-        addDecimalPoint($msgArray[$i + 1]);
+        addDecimalPointAndComplementToSixDigits($msgArray[$i]);
+        addDecimalPointAndComplementToSixDigits($msgArray[$i + 1]);
     }
 }
 
