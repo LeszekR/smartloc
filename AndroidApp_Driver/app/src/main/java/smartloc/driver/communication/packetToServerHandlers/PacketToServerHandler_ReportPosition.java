@@ -14,6 +14,7 @@ import smartloc.driver.tracking.Position;
 //==================================================================================================
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {
 
+
     //----------------------------------------------------------------------------------------------
     public static Packet build(long timestamp, double longitude, double latitude) {
         return new Packet(PacketTypeToServer.REPORT_POSITION,
@@ -44,7 +45,9 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
                 vars);
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // PACKET TO SERVER HANDLER
+    //==============================================================================================
     @Override
     public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
         packet.getVars().addAll(otherPacketVars); // just append all timestamp/longitude/latitude entries

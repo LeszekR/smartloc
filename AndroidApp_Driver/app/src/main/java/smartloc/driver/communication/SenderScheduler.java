@@ -13,6 +13,13 @@ import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.persistentData.PersistentData;
 
+
+/**
+ * Records every new location and message in PersistentData, to be retrieved later and
+ * sent to the SmartLoc server.
+ * <p>
+ * Sends recorded messages and locations to the SmartLoc server.
+ */
 //==================================================================================================
 class SenderScheduler {
 
@@ -24,7 +31,9 @@ class SenderScheduler {
     //Data
     private int msUntilTrySend;
 
-    //----------------------------------------------------------------------------------------------
+
+    // PUBLIC
+    //==============================================================================================
     void update() {
         msUntilTrySend -= Main.UPDATE_DELTA_MS;
 
@@ -33,7 +42,17 @@ class SenderScheduler {
     }
 
     //----------------------------------------------------------------------------------------------
+    /**
+     * Records every new location and message in PersistentData, to be retrieved later and
+     * sent to the SmartLoc server.
+     * <p>
+     * Sends recorded messages and locations to the SmartLoc server.
+     *
+     * @param compositePacket      - {@link CompositePacket} to be sent
+     * @param tryToSendImmediately if true - SenderScheduler will try to send immediately
+     */
     void schedule(CompositePacket compositePacket, boolean tryToSendImmediately) {
+
         // we need to split them anyway, because we may want to send all other scheduled
         // packets in one composite packet
         for (Packet packet : compositePacket.getPackets()) {
@@ -45,6 +64,15 @@ class SenderScheduler {
     }
 
     //----------------------------------------------------------------------------------------------
+    /**
+     * Records every new location and message in PersistentData, to be retrieved later and
+     * sent to the SmartLoc server.
+     * <p>
+     * Sends recorded messages and locations to the SmartLoc server.
+     *
+     * @param packet               - {@link Packet} to be sent
+     * @param tryToSendImmediately if true - SenderScheduler will try to send immediately
+     */
     void schedule(Packet packet, boolean tryToSendImmediately) {
         Main main = Main.getInstance();
 
@@ -73,7 +101,9 @@ class SenderScheduler {
             trySendScheduledPackets();
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // PRIVATE
+    //==============================================================================================
     private void trySendScheduledPackets() {
         msUntilTrySend = MS_BETWEEN_TRY_SEND;
 
@@ -157,7 +187,9 @@ class SenderScheduler {
     //----------------------------------------------------------------------------------------------
     // note that normally we could just merge them into a single CompositePacket which would be trivial,
     // however some packets have to be sent individually like the authorization packet
+    //
     private List<CompositePacket> mergeIntoCompositePackets(List<Packet> packets) {
+
         List<CompositePacket> compositePackets = new ArrayList<>();
 
         // first, get all the packets which have to be sent individually
@@ -168,10 +200,20 @@ class SenderScheduler {
 
         // then, merge the rest into a single composite packet
         List<Packet> remainingPackets = new ArrayList<>();
+        List<Packet> locations = new ArrayList<>();
+
         for (Packet packet : packets) {
-            if (!packet.getPacketTypeToServer().getHasToBeSentIndividually())
+//            if (!packet.getPacketTypeToServer().getHasToBeSentIndividually())
+
+            if (//TODO jeżeli ten pakiet to pozycja to:)
+                locations.add(packet);
+            else
                 remainingPackets.add(packet);
         }
+
+        if (!locations.isEmpty()) {
+            remainingPackets.add(new CompositePacket(locations));
+
         if (!remainingPackets.isEmpty())
             compositePackets.add(new CompositePacket(remainingPackets));
 

@@ -82,8 +82,11 @@ public class RawSender_Http {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // PUBLIC
+    //==============================================================================================
     public void trySend(CompositePacket compositePacket) {
+
         Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
 
         packetsBeingSent.addAll(compositePacket.getPackets());
@@ -98,6 +101,13 @@ public class RawSender_Http {
     }
 
     //----------------------------------------------------------------------------------------------
+    public boolean isBeingSent(Packet packet) {
+        return packetsBeingSent.contains(packet);
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
     private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
         Uri.Builder builder = new Uri.Builder();
 
@@ -261,10 +271,5 @@ public class RawSender_Http {
             Log.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
             return null;
         }
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean isBeingSent(Packet packet) {
-        return packetsBeingSent.contains(packet);
     }
 }

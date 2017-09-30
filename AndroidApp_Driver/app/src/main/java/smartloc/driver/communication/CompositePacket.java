@@ -46,18 +46,13 @@ public class CompositePacket {
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
-        boolean any = false;
-
         for (Packet packet : packets) {
 
-            // TODO - compress redundant chars instead of stright use of 'packet.toSendableString()'
+            if (// TODO: jeżeli pierwszy pakiet w tym CompositePacket jest pozycją to:)
+                // TODO: tu wywołać kompresję pozycji zawartych w ArrayList : packets
 
-            if (any)
-                sb.append(PacketFormat.PACKET_SEPARATOR);
+            sb.append(PacketFormat.PACKET_SEPARATOR);
             sb.append(packet.toSendableString());
-            //.................................
-
-            any = true;
         }
 
         return sb.toString();

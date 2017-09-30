@@ -14,6 +14,11 @@ import smartloc.driver.communication.raw.RawSender;
 import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.Position;
 
+
+/**
+ * Schedules locations and messages for sending by {@link SenderScheduler}.
+ * {@link SenderScheduler} will try to send them immediately or later, depending on requirement.
+ */
 //==================================================================================================
 public class Sender {
 
@@ -24,7 +29,9 @@ public class Sender {
     private RawSender rawSender = new RawSender();
     private SenderScheduler scheduler = new SenderScheduler();
 
-    //----------------------------------------------------------------------------------------------
+
+    // PUBLIC
+    //==============================================================================================
     public void update() {
         scheduler.update();
     }
@@ -77,6 +84,7 @@ public class Sender {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageView.build(textMessageID);
         scheduler.schedule(packet, true);
     }
+
 
     //Getters
     //==============================================================================================

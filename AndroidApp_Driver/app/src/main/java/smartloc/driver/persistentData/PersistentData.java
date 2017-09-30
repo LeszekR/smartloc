@@ -18,6 +18,7 @@ import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.Position;
 
+
 //==================================================================================================
 public class PersistentData {
 

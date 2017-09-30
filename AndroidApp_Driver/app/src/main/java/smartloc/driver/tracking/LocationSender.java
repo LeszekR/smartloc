@@ -6,45 +6,49 @@ import android.content.Intent;
 import android.location.Location;
 import android.util.Log;
 
-import java.util.Set;
-
 import smartloc.driver.Main;
-import smartloc.driver.Util;
-import smartloc.driver.persistentData.PersistentData;
 
 
+/**
+ * Reads the last known location from {@link LocationTrackerImpl} and records it in SharedPreferences.
+ */
 //==================================================================================================
 public class LocationSender extends BroadcastReceiver {
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "MyLocationSender";
 
+
+    // BROADCAST RECEIVER
+    //==============================================================================================
+    @Override
+    public void onReceive(Context context, Intent intent) {
+        Log.d(LOG_TAG, "onReceive: Received alarm.");
+        scheduleCurrentLocationSending();
+    }
+
+
+    // PUBLIC
+    //==============================================================================================
+    /**
+     * Records freshly received location in {@link SenderScheduler} for it to be later:
+     * 1. appended to locations previously recorded there
+     * 2. and later still - sent in one packet to SmartLoc server by {@link smartloc.driver.communication.SendLocationsService}.
+     */
+    public static void scheduleCurrentLocationSending() {
+        Location location = getLocationToSend();
+        if (location != null)
+            Main.getInstance().getSender().sendPosition(location);
+    }
+
     //----------------------------------------------------------------------------------------------
     public static Location getLocationToSend() {
         Main main = Main.getInstance();
 
         // null if disabled, even if we could get the position
-        if( !main.getPersistentData().trackingEnabled() )
+        if (!main.getPersistentData().trackingEnabled())
             return null;
 
         return main.getLocationTracker().getLocation();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    //TODO utworzyć tu metodę, która zamiast wysyłania zapisze pozycję do SharedPreferences
-
-
-    //----------------------------------------------------------------------------------------------
-    public static void sendCurrentLocationNow() {
-        Location location = getLocationToSend();
-        if( location != null )
-            Main.getInstance().getSender().sendPosition(location);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    @Override
-    public void onReceive(Context context, Intent intent) {
-        Log.d(LOG_TAG, "onReceive: Received alarm.");
-        sendCurrentLocationNow();
     }
 }

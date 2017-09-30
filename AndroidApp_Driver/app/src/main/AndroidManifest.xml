@@ -58,7 +58,7 @@
             </intent-filter>
         </receiver>
 
-        <service android:name=".tracking.MonitorService" />
+        <service android:name=".tracking.MonitorLocationsService" />
 
         <activity android:name=".activities.TextMessagesActivity" />
         <activity android:name=".activities.QuickMessagesActivity" />
