@@ -1,0 +1,7 @@
+#Tue Sep 19 08:07:24 CEST 2017
+base.0=/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/build/intermediates/transforms/dex/debug/folders/1000/10000/instant-run-bootstrap_87ba97aaf15f8d2e1b64459c305a1b9402dc6348
+renamed.1=classes2.dex
+renamed.0=classes.dex
+file.1=/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/build/intermediates/transforms/dex/debug/folders/1000/10000/instant-run_d7bada9b1e6e66b7e9fb0111b60959dd456a155a/classes.dex
+base.1=/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/build/intermediates/transforms/dex/debug/folders/1000/10000/instant-run_d7bada9b1e6e66b7e9fb0111b60959dd456a155a
+file.0=/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/build/intermediates/transforms/dex/debug/folders/1000/10000/instant-run-bootstrap_87ba97aaf15f8d2e1b64459c305a1b9402dc6348/classes.dex
