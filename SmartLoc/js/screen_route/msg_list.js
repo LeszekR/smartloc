@@ -19,8 +19,8 @@ function refreshRouteView() {
         return;
     }
 
-    // make sure the map has ben initialised
-    makeRouteMap();
+//    // make sure the map has ben initialised
+//    makeRouteMap();
 
     // replace route with another one
     if (currentOrderId !== oldOrderId) {
@@ -40,10 +40,18 @@ function refreshRouteView() {
 
     if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
         posChange = true;
-        mergeArrays(oldRouteData['wiadomosci'], routeData['wiadomosci'], 'id', newMessage, null, messageUpdated, true)
+        mergeArrays(
+                oldRouteData['wiadomosci'], routeData['wiadomosci'],
+                'id',
+                newMessage, null, messageUpdated,
+                true)
     }
 
-    adrChange = mergeArrays(oldRouteData['adresy'], routeData['adresy'], 'id', newRouteAddrMarker, null, routeAddressUpdate, false);
+    adrChange = mergeArrays(
+            oldRouteData['adresy'], routeData['adresy'],
+            'id',
+            newRouteAddrMarker, null, routeAddressUpdate, 
+            false);
 
     if (posChange || adrChange) {
         drawRouteMap();
@@ -202,6 +210,9 @@ function newMessage(w, i) {
 // parameter 'oldData' has to be present as 1 param. - required by signature of onElementModify()
 //function messageUpdated(oldW, oldI, w) {
 function messageUpdated(oldData, newData) {
+
+    $(newData.wiersz).data = $(oldData.wiersz).data;
+
     var msgNode = $("#wiad_" + newData.id_wiad);
     var n_czas, o_czas, c_czas;
     var czerwona = " alarm";

@@ -97,5 +97,6 @@ function changeOrdStatus() {
     ukryjAkcjeSamochodu();
     ukryjDialog();
     updStatusOrd();
+    wierszWybrany = undefined;
     makeTruckList();
 }

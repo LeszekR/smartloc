@@ -68,10 +68,18 @@ function mergeArrays(
         if (rowFound) {
 
             // transfer of fields: wiersz, wybierz, znacznik, etc.
+            var keyAdded;
             for (var key in oldData) {
-                if (!(key in newData) && fillLackingFields)
+
+                keyAdded = false;
+                if (!(key in newData) && fillLackingFields) {
                     newData[key] = oldData[key];
+                    keyAdded = true;
+                }
                 else if (newData[key] != oldData[key] && onModifyElement !== null)
+                    dataChanged = true;
+
+                if (dataChanged || keyAdded)
                     onModifyElement(oldData, newData);
             }
             oldArray.splice(j, 1);

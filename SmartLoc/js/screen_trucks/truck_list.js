@@ -103,6 +103,7 @@ function truckDeleted(truck) {
 
 //------------------------------------------------------------------------------
 function truckModified(oldData, newData) {
+    $(newData.wiersz).data = newData;
     if (newData.ost_poz_y != oldData.ost_poz_y || newData.ost_poz_y != oldData.ost_poz_y)
         refreshCarOnMap(newData);
 }

@@ -195,7 +195,7 @@ function showAddrStatusWindow(marker) {
     // its parent element must be displayed - it must not have 'display: none'.
     // But it may have 'visibility: hidden'.
     // Since functions pokazElement / ukryjElement set class with 'display: none'
-    // it was necessary to add addint and removing notVisible class here.
+    // it was necessary to add notVisible class, call pokazElement(..) and remove notVisible class here.
     //
     var szyba = dajElemPoId('szyba');
     szyba.classList.add('notVisible');

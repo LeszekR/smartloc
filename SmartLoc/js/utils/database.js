@@ -183,7 +183,7 @@ function updStatusOrd() {
             ordNo: currentOrderId,
             status: true
         },
-        success: makeTruckList,
+//        success: makeTruckList,
         error: httpErrorShow
     });
 }
