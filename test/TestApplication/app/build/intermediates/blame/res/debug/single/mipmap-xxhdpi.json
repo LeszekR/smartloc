@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/build/intermediates/res/merged/debug/mipmap-xxhdpi/ic_launcher_round.png",
+        "source": "/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/build/intermediates/res/merged/debug/mipmap-xxhdpi/ic_launcher.png",
+        "source": "/home/dominik/Dokumenty/PROJEKTY/ANDROID/TestApplication/app/src/main/res/mipmap-xxhdpi/ic_launcher.png"
+    }
+]
