@@ -198,21 +198,25 @@ class SenderScheduler {
                 compositePackets.add(new CompositePacket(packet));
         }
 
-        // then, merge the rest into a single composite packet
+        // then, merge the rest into
+        // - one single composite packet,
+        // - separating locations into second composite packet
         List<Packet> remainingPackets = new ArrayList<>();
         List<Packet> locations = new ArrayList<>();
 
         for (Packet packet : packets) {
 //            if (!packet.getPacketTypeToServer().getHasToBeSentIndividually())
 
-            if (//TODO jeżeli ten pakiet to pozycja to:)
+            if (packet.getPacketTypeToServer().getSymbol() == 'p')
                 locations.add(packet);
             else
                 remainingPackets.add(packet);
         }
 
+
+        // TODO: przetestować czy to rozdzielenie prawidłowo separuje pakiety z pozycjami
         if (!locations.isEmpty()) {
-            remainingPackets.add(new CompositePacket(locations));
+            compositePackets.add(new CompositePacket(locations));
 
         if (!remainingPackets.isEmpty())
             compositePackets.add(new CompositePacket(remainingPackets));

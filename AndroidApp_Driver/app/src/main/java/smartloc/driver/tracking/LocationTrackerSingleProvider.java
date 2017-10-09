@@ -20,7 +20,8 @@ import android.support.v4.app.ActivityCompat;
 class LocationTrackerSingleProvider implements LocationTracker, LocationListener {
 
     private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
-    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
+//    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
+    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 5; // TODO: Change to after testing
 
     private LocationManager locationManager;
     private String provider;
@@ -49,7 +50,12 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     @Override
     public void start() {
         if (!isRunning && !checkPermission()) {
-            locationManager.requestLocationUpdates(provider, MIN_TIME_BETWEEN_UPDATES, MIN_DISTANCE_CHANGE, this);
+            locationManager.requestLocationUpdates(
+                    provider,
+                    MIN_TIME_BETWEEN_UPDATES,
+                    MIN_DISTANCE_CHANGE,
+                    this);
+
             lastLocation = null;
             lastTime = 0;
             isRunning = true;

@@ -24,8 +24,9 @@ public class SendLocationsService {
     // times in minutes
     // TODO: make them all global
     private static final int LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
-    private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
     private static final int LOCS_HISTORY_SENDING_INTERVAL = 120;
+    // TODO: oczekiwanie na http przez zadany poniżej czas - a potem sms
+    private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
 
 
     // CONSTRUCTOR

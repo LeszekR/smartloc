@@ -48,8 +48,13 @@ public class CompositePacket {
 
         for (Packet packet : packets) {
 
-            if (// TODO: jeżeli pierwszy pakiet w tym CompositePacket jest pozycją to:)
+            if (packet.getPacketTypeToServer().getSymbol() == 'p') {
+                long timestamp = Long.getLong(packet.getVars().get(0));
+                double lng = Double.parseDouble(packet.getVars().get(1));
+                double lat = Double.parseDouble(packet.getVars().get(2));
+
                 // TODO: tu wywołać kompresję pozycji zawartych w ArrayList : packets
+            }
 
             sb.append(PacketFormat.PACKET_SEPARATOR);
             sb.append(packet.toSendableString());
