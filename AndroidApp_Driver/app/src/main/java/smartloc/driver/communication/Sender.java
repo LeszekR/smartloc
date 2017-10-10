@@ -7,7 +7,6 @@ import java.util.Set;
 
 import smartloc.driver.communication.packetToServerHandlers.*;
 import smartloc.driver.communication.raw.RawSender;
-import smartloc.driver.tracking.Position;
 
 
 /**
@@ -26,6 +25,7 @@ public class Sender {
 
     // TODO usunąć po testach
     static private int fakeTimeIncr = 1;
+
 
     // PUBLIC
     //==============================================================================================

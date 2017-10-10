@@ -2,18 +2,25 @@ package smartloc.driver.dialogs;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.view.View;
 import android.widget.Button;
 import android.widget.NumberPicker;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
-import smartloc.driver.tracking.TrackingAutoActivator;
+import smartloc.driver.tracking.trackingTools.TrackingAutoActivator;
 
+
+//==================================================================================================
 public class TurnOnTrackingTimeDialog {
+
+
+    // PUBLIC
+    //==============================================================================================
     public static Dialog newInstance(Activity activity) {
-        // first, disable tracking auto activator if it's active, so it doesn't enable tracking while the user is choosing time
+
+        // first, disable tracking auto activator if it's active, so it doesn't
+        // enable tracking while the user is choosing time
         final TrackingAutoActivator trackingAutoActivator = Main.getInstance().getTrackingAutoActivator();
         trackingAutoActivator.disable();
 

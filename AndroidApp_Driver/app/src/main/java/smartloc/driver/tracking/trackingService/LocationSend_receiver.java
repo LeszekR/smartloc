@@ -1,28 +1,24 @@
-package smartloc.driver.tracking.LocationMonitorService;
+package smartloc.driver.tracking.trackingService;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.database.sqlite.SQLiteDatabase;
 import android.util.Log;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import smartloc.driver.communication.SenderScheduler;
 
 
 //==================================================================================================
 /** Klasa rozszerzająca <b>BroadcastReceiver</b> mająca za zadanie odbieranie komunikatów
- * wysyłanych przez serwis <b>LocationSendService</b>
+ * wysyłanych przez serwis <b>LocationSend_service</b>
  * @author Dominik Kreński
  * @version 1.0
  * @since 19-09-2017
  */
-public class LocationSendReceiver extends BroadcastReceiver {
+public class LocationSend_receiver extends BroadcastReceiver {
 
     /** komunikat odbierany przez klasę */
-    public final static String SECOND_RECEIVER_MESSAGE = "SECOND_BROADCAST_RECEIVER";
+    public final static String SECOND_RECEIVER_MESSAGE = "LOCATION_SEND_RECEIVER";
 
     /** tag dla logów */
     private final static String LOG_TAG = "SECOND_RECEIVER";
@@ -31,12 +27,13 @@ public class LocationSendReceiver extends BroadcastReceiver {
     // BROADCAST RECEIVER
     //==============================================================================================
     /**
-     * Metoda wywoływana podczas otrzymywania komunikatów od LocationSendService
+     * Metoda wywoływana podczas otrzymywania komunikatów od LocationSend_service
      * @param context przekazany kontekst wywołania
      * @param intent przekazana intencja
      */
     @Override
     public void onReceive(Context context, Intent intent) {
+        Log.d(LOG_TAG, "location_sender_receiver");
         new SenderScheduler().trySendScheduledPackets();
     }
 }

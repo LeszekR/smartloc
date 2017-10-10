@@ -20,13 +20,13 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
+
         <activity
             android:name=".activities.MainActivity"
             android:label="@string/app_name"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
@@ -39,17 +39,12 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-        <service android:name=".tracking.InstanceIDService">
+        <service android:name=".communication.firebase.InstanceIDService">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
             </intent-filter>
         </service>
 
-        <receiver android:name=".tracking.LocationSender">
-            <intent-filter>
-                <action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM" />
-            </intent-filter>
-        </receiver>
         <receiver
             android:name=".communication.raw.sms.RawReceiver_Sms"
             android:enabled="true">
@@ -59,15 +54,22 @@
         </receiver>
 
 
-        <service android:name=".tracking.LocationMonitorService.LocationReadSaveService"/>
-        <service android:name=".tracking.LocationMonitorService.LocationSendService"/>
-        <receiver android:name=".tracking.LocationMonitorService.LocationSendReceiver">
+        <service android:name=".tracking.trackingService.LocationReadSave_service"/>
+        <receiver android:name=".tracking.trackingService.LocationReadSave_receiver">
             <intent-filter>
-                <action android:name="SECOND_BROADCAST_RECEIVER"/>
+                <action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM" />
             </intent-filter>
         </receiver>
 
-        <service android:name=".tracking.MonitorLocationsService" />
+
+        <service android:name=".tracking.trackingService.LocationSend_service"/>
+        <receiver android:name=".tracking.trackingService.LocationSend_receiver">
+            <intent-filter>
+                <action android:name="LOCATION_SEND_RECEIVER"/>
+            </intent-filter>
+        </receiver>
+
+        <!--<service android:name=".tracking.MonitorLocations_service" />-->
 
         <activity android:name=".activities.TextMessagesActivity" />
         <activity android:name=".activities.QuickMessagesActivity" />

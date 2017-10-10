@@ -2,7 +2,10 @@ package smartloc.driver.communication;
 
 import smartloc.driver.communication.packetFromServerHandlers.*;
 
+
+//==================================================================================================
 enum PacketTypeFromServer {
+
     UNKNOWN('?', new PacketFromServerHandler_Unknown()),
     ACTIVATION('a', new PacketFromServerHandler_Activation()),
     TEXT_MESSAGE('w', new PacketFromServerHandler_TextMessage()),
@@ -17,11 +20,14 @@ enum PacketTypeFromServer {
     private char symbol;
     private PacketFromServerHandler handler;
 
+    // PUBLIC
+    //==============================================================================================
     PacketTypeFromServer(char symbol, PacketFromServerHandler handler) {
         this.symbol = symbol;
         this.handler = handler;
     }
 
+    //----------------------------------------------------------------------------------------------
     static PacketTypeFromServer ofSymbol(char symbol) {
         for (PacketTypeFromServer packetType : PacketTypeFromServer.values()) {
             if (packetType.getSymbol() == symbol)
@@ -31,11 +37,11 @@ enum PacketTypeFromServer {
         return PacketTypeFromServer.UNKNOWN;
     }
 
-    //Getters
+    // GETTERS
+    //==============================================================================================
     char getSymbol() {
         return symbol;
     }
-
     PacketFromServerHandler getHandler() {
         return handler;
     }

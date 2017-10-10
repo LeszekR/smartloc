@@ -1,4 +1,4 @@
-package smartloc.driver.tracking.LocationMonitorService;
+package smartloc.driver.tracking.trackingService;
 
 import android.app.Service;
 import android.content.Intent;
@@ -9,16 +9,42 @@ import android.util.Log;
 import java.util.Timer;
 import java.util.TimerTask;
 
+/**
+ * Created by Leszek on 2017-09-29.
+ * Service sending locations:
+ * <p>
+ * Locations to be sent are taken from PersistentData, where they are gathered by {@link LocationSender}
+ * <p>
+ * Sending procedure:
+ * 1. creates compressed message from recorded locations,
+ * 2. tries to send the compressed message to server via http
+ * 3. if http is not accessible then tries every LOCS_SENDING_TRY_HTTP_INTERVAL
+ * 4. if after LOCS_SENDING_WAIT_FOR_HTTP minutes http is still inaccessible then sends the locations via sms
+ * (5. removes the sent locations from the scheduler if it does not do it - to be checked)
+ * <p>
+ * When it sends the locations:
+ * - default : once LOCS_HISTORY_SENDING_INTERVAL
+ * - additional : immediately when the server requests current location
+ */
 //==================================================================================================
 /**
  * Created by dominik on 19.09.17.
  */
-public class LocationSendService extends Service {
+public class LocationSend_service extends Service {
 
     private final static String LOG_TAG = "SECOND_SERVICE";
 
-    private final static int DELAY = 1000; // Opóźnienie wywołania metody (w milisekundach)
-    private final static int REPEAT_TIME = 10000; // Powtarzanie wywołania metody (w milisekundach)
+    // Constants
+    // times in minutes
+    // TODO: make them all global
+    private static final int LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
+//    private static final int LOCS_HISTORY_SENDING_INTERVAL = 120;
+    // TODO: oczekiwanie na http przez zadany poniżej czas - a potem sms
+    private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
+
+
+    private final static int INITIAL_DELAY = 1;                     // Opóźnienie wywołania metody (w milisekundach)
+    private final static int LOCS_HISTORY_SENDING_INTERVAL = 10;    // Powtarzanie wywołania metody (w milisekundach)
 
     private Timer timer;
     private Intent serviceIntent;
@@ -26,9 +52,9 @@ public class LocationSendService extends Service {
 
     // CONSTRUCTOR
     //==============================================================================================
-    public LocationSendService() {
+    public LocationSend_service() {
         timer = new Timer();
-        serviceIntent = new Intent(LocationSendReceiver.SECOND_RECEIVER_MESSAGE);
+        serviceIntent = new Intent(LocationSend_receiver.SECOND_RECEIVER_MESSAGE);
     }
 
 
@@ -77,7 +103,7 @@ public class LocationSendService extends Service {
             public void run() {
                 sendBroadcast(serviceIntent);
             }
-        }, DELAY, REPEAT_TIME);
+        }, INITIAL_DELAY * 1000, LOCS_HISTORY_SENDING_INTERVAL * 1000);
     }
 
     //----------------------------------------------------------------------------------------------

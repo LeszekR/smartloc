@@ -3,7 +3,6 @@ package smartloc.driver;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
-import android.content.Intent;
 import android.os.Handler;
 import android.util.Log;
 
@@ -21,11 +20,9 @@ import smartloc.driver.communication.raw.network.LastNetworkRequestStatus;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.LocationTracker;
-import smartloc.driver.tracking.LocationTrackerImpl;
-import smartloc.driver.tracking.MonitorLocationsService;
-import smartloc.driver.tracking.TrackingAutoActivator;
-import smartloc.driver.tracking.TrackingUtility;
+import smartloc.driver.tracking.trackingTools.LocationTracker;
+import smartloc.driver.tracking.trackingTools.TrackingAutoActivator;
+import smartloc.driver.tracking.trackingTools.TrackingOnOff;
 
 
 //==================================================================================================
@@ -40,14 +37,16 @@ public class Main extends Application {
     private static Main instance;
 
     //Data
-    private boolean lateInitDone;
-    private PersistentData persistentData;
     private Sender sender = new Sender();
     private Receiver receiver = new Receiver();
-    private LocationTracker locationTracker;
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
+
+    // late-created
+    private boolean lateInitDone;
+    private PersistentData persistentData;
+    private LocationTracker locationTracker;
 
 
     // APP START
@@ -71,8 +70,12 @@ public class Main extends Application {
 
         // instantiate late-created components
         persistentData = new PersistentData();
-        locationTracker = new LocationTrackerImpl(this);
+
+        locationTracker = new LocationTracker(this);
         locationTracker.start();
+
+
+
 
         // init everything which depends on google play services
         tryInitEverythingWhichDependsOnGooglePlayServices();
@@ -106,9 +109,9 @@ public class Main extends Application {
 
         // make sure that the tracking status is correct
         if (persistentData.trackingEnabled())
-            TrackingUtility.startTracking();
+            TrackingOnOff.startTracking();
         else
-            TrackingUtility.stopTracking();
+            TrackingOnOff.stopTracking();
 
         // ask user to turn on gps
         Util.askToTurnOnGpsIfShould(activity);
@@ -163,9 +166,9 @@ public class Main extends Application {
         // check permissions
         Permissions.checkPermissions(activity);
 
-        // init MonitorLocationsService (position tracking)
-        Intent intent = new Intent(activity, MonitorLocationsService.class);
-        startService(intent);
+        // init MonitorLocations_service (position tracking)
+//        Intent intent = new Intent(activity, MonitorLocations_service.class);
+//        startService(intent);
 
         // show first-run dialog
         if (persistentData.isFirstRun()) {

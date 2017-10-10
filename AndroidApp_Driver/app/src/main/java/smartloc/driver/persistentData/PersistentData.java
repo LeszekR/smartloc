@@ -16,7 +16,6 @@ import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.raw.network.LastNetworkRequestStatus;
 import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessage;
-import smartloc.driver.tracking.Position;
 
 
 //==================================================================================================

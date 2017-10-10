@@ -1,4 +1,4 @@
-package smartloc.driver.tracking.LocationMonitorService;
+package smartloc.driver.tracking.trackingService;
 
 import android.app.Service;
 import android.content.Intent;
@@ -9,14 +9,20 @@ import android.util.Log;
 import java.util.Timer;
 import java.util.TimerTask;
 
-import smartloc.driver.tracking.LocationSender;
-
 
 //==================================================================================================
 /**
+ * Service recording positions of the phone at intervals set in ALARM_PERIOD_IN_MINUTES.
+ * The positions are later retrieved and sent to the SmartLoc server by ... service.
+ * TODO utworzyć i dopisać do tego komentarza nazwę - serwis wysyłający pakiety pozycji.
+ *
  * Created by dominik on 16.09.17.
  */
-public class LocationReadSaveService extends Service {
+//==================================================================================================
+public class LocationReadSave_service extends Service {
+
+    private boolean isRunning;
+
 
     // TODO - make them global
     private final static String LOG_TAG = "FIRST_SERVICE";
@@ -29,9 +35,9 @@ public class LocationReadSaveService extends Service {
 
     // CONSTRUCTOR
     //==============================================================================================
-    public LocationReadSaveService() {
+    public LocationReadSave_service() {
         timer = new Timer();
-        serviceIntent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
+        serviceIntent = new Intent(LocationReadSave_receiver.ACTION_PULSE_SERVER_ALARM);
     }
 
 
@@ -46,11 +52,15 @@ public class LocationReadSaveService extends Service {
 
     // SERVICE
     //==============================================================================================
+    /** Registers action (Intent in PendingIntent) to be periodically performed by this service -
+     * action:
+     * 1. retrieving current location from Android ...
+     * 2. ... and recording it in {@link smartloc.driver.persistentData.PersistentData}.
+     * The action will be performed by {@link LocationReadSave_receiver};
+     */
     @Override
     public void onCreate() {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_CREATE() KLASY FIRST_SERVICE");
-//        Log.d(LOG_TAG, "START TIME: " + STARTING_TIMESTAMP + " START LONGITUDE: " + STARTING_LONGITUDE +
-//                " START LATITUDE: " + STARTING_LATITUDE);
+        Log.d(LOG_TAG, "WYWOŁANO ocationReadSave_service.onCreate()");
         super.onCreate();
     }
 

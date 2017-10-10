@@ -11,11 +11,12 @@ import smartloc.driver.Util;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
 import smartloc.driver.communication.raw.BinaryDataWrapper;
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+
 
 public class PacketToServerHandler_TextMessageWithImage extends PacketToServerHandler {
      public static Packet build(String text, Bitmap photo, int textMessageID) {
-        Location location = LocationSender.getLocationToSend();
+        Location location = LocationReadSave_receiver.getLocationToSend();
 
         Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE_WITH_IMAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),

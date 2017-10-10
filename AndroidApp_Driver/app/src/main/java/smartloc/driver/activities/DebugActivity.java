@@ -22,7 +22,8 @@ import smartloc.driver.communication.Sender;
 import smartloc.driver.order.Order;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+
 
 public class DebugActivity extends BaseActivity {
     //Constants
@@ -46,7 +47,7 @@ public class DebugActivity extends BaseActivity {
             return;
         }
 
-        LocationSender.scheduleCurrentLocationSending();
+        LocationReadSave_receiver.scheduleCurrentLocationSending();
     }
 
     public void buttonSendFakeRouteOnClick(View view) {
@@ -150,7 +151,7 @@ public class DebugActivity extends BaseActivity {
     }
 
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Location location = LocationSender.getLocationToSend();
+        Location location = LocationReadSave_receiver.getLocationToSend();
 
         showLocation(location);
     }

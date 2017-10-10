@@ -73,9 +73,9 @@ public class CompositePacket {
             for (int i = 0; i < packets.size(); i++) {
 
                 if (i == 0) {
-                    Log.d(LOG_TAG, "timestamp: " + packets.get(i).getVars().get(0));
-                    Log.d(LOG_TAG, "longitude: " + packets.get(i).getVars().get(1));
-                    Log.d(LOG_TAG, "latitude: " + packets.get(i).getVars().get(2));
+                    Log.d(LOG_TAG, "time: " + packets.get(i).getVars().get(0) +
+                            ", lon: " + packets.get(i).getVars().get(1) +
+                            ", lat: " + packets.get(i).getVars().get(2));
 
                     sb.append(CompressionUtils.prepareTimestamp(Long.getLong(packets.get(i).getVars().get(0))));
                     sb.append('*');
@@ -86,9 +86,9 @@ public class CompositePacket {
                     sb.append(CompressionUtils.compressFirstPosition(longitude, latitude));
                 }
                 else {
-                    Log.d(LOG_TAG, "timestamp: " + packets.get(i).getVars().get(0));
-                    Log.d(LOG_TAG, "longitude: " + packets.get(i).getVars().get(1));
-                    Log.d(LOG_TAG, "latitude: " + packets.get(i).getVars().get(2));
+                    Log.d(LOG_TAG, "time: " + packets.get(i).getVars().get(0) +
+                            ", lon: " + packets.get(i).getVars().get(1) +
+                            ", lat: " + packets.get(i).getVars().get(2));
 
                     timestamp1 = CompressionUtils.prepareTimestamp(Long.getLong(packets.get(i - 1).getVars().get(0)));
                     longitude1 = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i - 1).getVars().get(1)));
@@ -106,6 +106,7 @@ public class CompositePacket {
                     sb.append('*');
                 }
             }
+            Log.d(LOG_TAG, "skompresowany: " + sb.toString());
         }
 
 
@@ -115,8 +116,8 @@ public class CompositePacket {
                 sb.append(PacketFormat.PACKET_SEPARATOR);
                 sb.append(packet.toSendableString());
             }
+            Log.d(LOG_TAG, "NIE skompresowany: " + sb.toString());
         }
-        Log.d(LOG_TAG, "skompresowany: " + sb.toString());
         return sb.toString();
     }
 

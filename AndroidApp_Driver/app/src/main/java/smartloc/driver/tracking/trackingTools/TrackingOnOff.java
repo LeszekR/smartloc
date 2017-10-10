@@ -1,6 +1,5 @@
-package smartloc.driver.tracking;
+package smartloc.driver.tracking.trackingTools;
 
-import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -14,13 +13,18 @@ import smartloc.driver.R;
 import smartloc.driver.Util;
 import smartloc.driver.activities.BaseActivity;
 import smartloc.driver.activities.MainActivity;
+import smartloc.driver.tracking.trackingService.LocationReadSave_service;
+import smartloc.driver.tracking.trackingService.LocationSend_service;
 
 
+/**
+ * Starts and stops tracking locations and updates TrackingButton accordingly.
+ */
 //==================================================================================================
-public class TrackingUtility {
+public class TrackingOnOff {
 
     //Constants
-    private static final String LOG_TAG = "TrackingUtility";
+    private static final String LOG_TAG = "TrackingOnOff";
     private static final int NOTIFICATION_ID = 1;
 
 
@@ -32,8 +36,14 @@ public class TrackingUtility {
 
         Context context = Main.getInstance();
 
-        Intent intentService = new Intent(context, MonitorLocationsService.class);
-        context.startService(intentService);
+//        Intent intentService = new Intent(context, MonitorLocations_service.class);
+//        context.startService(intentService);
+
+        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
+        context.startService(locReadSaveIntent);
+
+        Intent locSendIntent = new Intent(context, LocationSend_service.class);
+        context.startService(locSendIntent);
 
 
         // add status bar icon
@@ -55,10 +65,10 @@ public class TrackingUtility {
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
 
 
+        // updating of TrackingButton in GUI
         if(BaseActivity.getCurrentActivity() instanceof MainActivity)
             ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
     }
-
 
     //----------------------------------------------------------------------------------------------
     public static void stopTracking() {
@@ -66,12 +76,19 @@ public class TrackingUtility {
 
         Context context = Main.getInstance();
 
-        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        Intent intent = new Intent(LocationSender.ACTION_PULSE_SERVER_ALARM);
-        PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
-        alarmManager.cancel(alarmIntent);
-        Intent intentService = new Intent(context, MonitorLocationsService.class);
-        context.stopService(intentService);
+//        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+//        Intent intent = new Intent(LocationReadSave_receiver.ACTION_PULSE_SERVER_ALARM);
+//        PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
+//        alarmManager.cancel(alarmIntent);
+
+//        Intent intentService = new Intent(context, MonitorLocations_service.class);
+//        context.stopService(intentService);
+
+        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
+        context.stopService(locReadSaveIntent);
+
+        Intent locSendIntent = new Intent(context, LocationSend_service.class);
+        context.stopService(locSendIntent);
 
         // remove status bar icon
         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);

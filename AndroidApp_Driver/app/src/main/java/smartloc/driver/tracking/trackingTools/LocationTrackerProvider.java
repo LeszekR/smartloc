@@ -1,4 +1,4 @@
-package smartloc.driver.tracking;
+package smartloc.driver.tracking.trackingTools;
 
 import android.Manifest;
 import android.content.Context;
@@ -11,13 +11,13 @@ import android.support.v4.app.ActivityCompat;
 
 
 /**
- * Retrieves location from Android and stores it for later use by {@link LocationTrackerImpl}.
+ * Retrieves location from Android and stores it for later use by {@link LocationTracker}.
  *
  * If getting current location is not permitted - has method for getting the last known
- * location: (@link {@link LocationTrackerSingleProvider#getPossiblyStaleLocation()}
+ * location: (@link {@link LocationTrackerProvider#getPossiblyStaleLocation()}
  */
 //==================================================================================================
-class LocationTrackerSingleProvider implements LocationTracker, LocationListener {
+class LocationTrackerProvider implements LocationListener {
 
     private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
 //    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
@@ -37,17 +37,14 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
 
     // CONSTRUCTOR
     //==============================================================================================
-    LocationTrackerSingleProvider(Context context, ProviderType type) {
+    LocationTrackerProvider(Context context, ProviderType type) {
         this.context = context;
         locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        provider = (type == ProviderType.Network) ?
-                LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
+        provider = (type == ProviderType.Network) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
     }
 
 
-    // LOCATION TRACKER
-    //==============================================================================================
-    @Override
+    //----------------------------------------------------------------------------------------------
     public void start() {
         if (!isRunning && !checkPermission()) {
             locationManager.requestLocationUpdates(
@@ -63,7 +60,6 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public void stop() {
         if (isRunning && !checkPermission()) {
             locationManager.removeUpdates(this);
@@ -72,21 +68,18 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public boolean hasLocation() {
         return lastLocation != null &&
                 System.currentTimeMillis() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public boolean hasPossiblyStaleLocation() {
         return !checkPermission() &&
                 (lastLocation != null || locationManager.getLastKnownLocation(provider) != null);
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public Location getLocation() {
         if (hasLocation())
             return lastLocation;
@@ -95,7 +88,6 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public Location getPossiblyStaleLocation() {
         if (lastLocation != null)
             return lastLocation;
@@ -111,7 +103,7 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     //==============================================================================================
     /** Android interface intended to implement app reaction to the phone location change.
      *
-     * It keeps {@link LocationTrackerSingleProvider#lastLocation} constantly updated to the newest
+     * It keeps {@link LocationTrackerProvider#lastLocation} constantly updated to the newest
      * location calculated by Android.
      */
     @Override
@@ -133,7 +125,13 @@ class LocationTrackerSingleProvider implements LocationTracker, LocationListener
     // PRIVATE
     //==============================================================================================
     private boolean checkPermission() {
-        return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED;
+
+        int accessFineLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
+        boolean accessFineGranted = accessFineLoc != PackageManager.PERMISSION_GRANTED;
+
+        int accessCoarseLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
+        boolean accessCoarseGranted = accessCoarseLoc != PackageManager.PERMISSION_GRANTED;
+
+        return  accessFineGranted && accessCoarseGranted;
     }
 }

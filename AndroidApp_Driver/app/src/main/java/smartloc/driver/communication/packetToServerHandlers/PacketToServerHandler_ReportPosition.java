@@ -9,7 +9,7 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
-import smartloc.driver.tracking.Position;
+import smartloc.driver.communication.Position;
 
 //==================================================================================================
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {

@@ -7,11 +7,12 @@ import java.util.List;
 import smartloc.driver.Main;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+
 
 public class PacketToServerHandler_Activate extends PacketToServerHandler {
     public static Packet build(String firebaseId) {
-        Location location = LocationSender.getLocationToSend();
+        Location location = LocationReadSave_receiver.getLocationToSend();
 
         return new Packet(PacketTypeToServer.ACTIVATE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),

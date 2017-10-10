@@ -1,23 +1,22 @@
 package smartloc.driver.communication.packetToServerHandlers;
 
-import android.graphics.Bitmap;
 import android.location.Location;
 
-import java.io.ByteArrayOutputStream;
 import java.util.List;
 
 import smartloc.driver.Main;
 import smartloc.driver.Util;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+
 
 //==================================================================================================
 public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
 
     //----------------------------------------------------------------------------------------------
     public static Packet build(String text, int textMessageID) {
-        Location location = LocationSender.getLocationToSend();
+        Location location = LocationReadSave_receiver.getLocationToSend();
 
         Packet packet = new Packet(
                 PacketTypeToServer.TEXT_MESSAGE,

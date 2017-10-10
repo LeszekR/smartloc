@@ -5,14 +5,11 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.DialogInterface;
-import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.provider.Settings;
-import android.telephony.TelephonyManager;
 import android.util.DisplayMetrics;
 import android.util.Log;
 import android.view.View;
@@ -26,10 +23,10 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import smartloc.driver.activities.MainActivity;
 import smartloc.driver.dialogs.TurnOnGpsDialog;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.TrackingUtility;
+import smartloc.driver.tracking.trackingTools.TrackingOnOff;
+
 
 //==================================================================================================
 public class Util {
@@ -150,7 +147,7 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     public static void exit() {
-        TrackingUtility.stopTracking();
+        TrackingOnOff.stopTracking();
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }

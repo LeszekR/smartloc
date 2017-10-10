@@ -8,11 +8,12 @@ import smartloc.driver.Main;
 import smartloc.driver.Util;
 import smartloc.driver.communication.Packet;
 import smartloc.driver.communication.PacketTypeToServer;
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+
 
 public class PacketToServerHandler_ConfirmedTextMessageView extends PacketToServerHandler {
     public static Packet build(int textMessageID) {
-        Location location = LocationSender.getLocationToSend();
+        Location location = LocationReadSave_receiver.getLocationToSend();
 
         return new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),

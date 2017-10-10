@@ -1,4 +1,4 @@
-package smartloc.driver.tracking;
+package smartloc.driver.tracking.trackingService;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -7,13 +7,14 @@ import android.location.Location;
 import android.util.Log;
 
 import smartloc.driver.Main;
+import smartloc.driver.tracking.trackingTools.LocationTracker;
 
 
 /**
- * Reads the last known location from {@link LocationTrackerImpl} and records it in SharedPreferences.
+ * Reads the last known location from {@link LocationTracker} and records it in SharedPreferences.
  */
 //==================================================================================================
-public class LocationSender extends BroadcastReceiver {
+public class LocationReadSave_receiver extends BroadcastReceiver {
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "MyLocationSender";
@@ -33,7 +34,7 @@ public class LocationSender extends BroadcastReceiver {
     /**
      * Records freshly received location in {@link 'SenderScheduler} for it to be later:
      * 1. appended to locations previously recorded there
-     * 2. and later still - sent in one packet to SmartLoc server by {@link smartloc.driver.communication.SendLocationsService}.
+     * 2. and later still - sent in one packet to SmartLoc server by {@link .tracking.LocationMonitorService.LocationSendService}.
      */
     public static void scheduleCurrentLocationSending() {
         Location location = getLocationToSend();

@@ -18,8 +18,8 @@ import smartloc.driver.Util;
 import smartloc.driver.dialogs.ConfirmExitDialog;
 import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.LocationSender;
-import smartloc.driver.tracking.TrackingUtility;
+import smartloc.driver.tracking.trackingTools.TrackingOnOff;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 
 
 //==================================================================================================
@@ -48,7 +48,9 @@ public class MainActivity extends BaseActivity {
 
     // BUTTONS ONCLICK
     //==============================================================================================
-    public void buttonPLOnClick(View view) { setLocale(LanguageCodes.POLISH); }
+    public void buttonPLOnClick(View view) {
+        setLocale(LanguageCodes.POLISH);
+    }
 
     //----------------------------------------------------------------------------------------------
     public void buttonEnOnClick(View view) {
@@ -117,32 +119,29 @@ public class MainActivity extends BaseActivity {
         initLayout();
     }
 
-
-    //----------------------------------------------------------------------------------------------
-    private void toggleTracking() {
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        if (data.trackingEnabled()) {
-            LocationSender.scheduleCurrentLocationSending(); // send current position while we still can, TODO: this should be a special message
-            TrackingUtility.stopTracking();
-
-            Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
-            dialog.show();
-        }
-        else {
-            TrackingUtility.startTracking();
-            Main.getInstance().getTrackingAutoActivator().disable();
-            Util.askToTurnOnGpsIfShould(this);
-        }
-    }
-
-
     //----------------------------------------------------------------------------------------------
     private void initLayout() {
         addDebugButton();
         updateTrackingButton();
     }
 
+    //----------------------------------------------------------------------------------------------
+    private void toggleTracking() {
+        PersistentData data = Main.getInstance().getPersistentData();
+
+        if (data.trackingEnabled()) {
+            LocationReadSave_receiver.scheduleCurrentLocationSending(); // send current position while we still can, TODO: this should be a special message
+            TrackingOnOff.stopTracking();
+
+            Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
+            dialog.show();
+        }
+        else {
+            TrackingOnOff.startTracking();
+            Main.getInstance().getTrackingAutoActivator().disable();
+            Util.askToTurnOnGpsIfShould(this);
+        }
+    }
 
     //----------------------------------------------------------------------------------------------
     private void addDebugButton() {

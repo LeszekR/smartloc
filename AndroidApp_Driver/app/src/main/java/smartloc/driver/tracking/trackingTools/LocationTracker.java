@@ -1,11 +1,11 @@
-package smartloc.driver.tracking;
+package smartloc.driver.tracking.trackingTools;
 
 import android.content.Context;
 import android.location.Location;
 
 
 /**
- * Keeps the last locations received by its objects gps and network of class {@link LocationTrackerSingleProvider}.
+ * Keeps the last locations received by its objects gps and network of class {@link LocationTrackerProvider}.
  *
  * Returns the best location it has access to at given moment by trying to get it
  * 1. from gps,
@@ -14,24 +14,24 @@ import android.location.Location;
  * known location from those sources.
  */
 //==================================================================================================
-public class LocationTrackerImpl implements LocationTracker {
+public class LocationTracker {
+
     private boolean isRunning;
 
-    private LocationTrackerSingleProvider gps;
-    private LocationTrackerSingleProvider network;
+    private LocationTrackerProvider gps;
+    private LocationTrackerProvider network;
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    public LocationTrackerImpl(Context context) {
-        gps = new LocationTrackerSingleProvider(context, LocationTrackerSingleProvider.ProviderType.GPS);
-        network = new LocationTrackerSingleProvider(context, LocationTrackerSingleProvider.ProviderType.Network);
+    public LocationTracker(Context context) {
+        gps = new LocationTrackerProvider(context, LocationTrackerProvider.ProviderType.GPS);
+        network = new LocationTrackerProvider(context, LocationTrackerProvider.ProviderType.Network);
     }
 
 
     // PUBLIC (LOCATION TRACKER implementation)
     //==============================================================================================
-    @Override
     public void start() {
         if (!isRunning) {
             gps.start();
@@ -41,7 +41,6 @@ public class LocationTrackerImpl implements LocationTracker {
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public void stop() {
         if (isRunning) {
             gps.stop();
@@ -51,7 +50,6 @@ public class LocationTrackerImpl implements LocationTracker {
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public Location getLocation() {
         Location location = gps.getLocation();
         if (location != null)
@@ -60,7 +58,6 @@ public class LocationTrackerImpl implements LocationTracker {
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public Location getPossiblyStaleLocation() {
         Location location = gps.getPossiblyStaleLocation();
         if (location != null)
@@ -69,13 +66,11 @@ public class LocationTrackerImpl implements LocationTracker {
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public boolean hasLocation() {
         return gps.hasLocation() || network.hasLocation();
     }
 
     //----------------------------------------------------------------------------------------------
-    @Override
     public boolean hasPossiblyStaleLocation() {
         return gps.hasPossiblyStaleLocation() || network.hasPossiblyStaleLocation();
     }

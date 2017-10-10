@@ -6,7 +6,8 @@ import android.content.DialogInterface;
 
 import smartloc.driver.R;
 import smartloc.driver.Util;
-import smartloc.driver.tracking.LocationSender;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+
 
 public class ConfirmExitDialog {
     public static AlertDialog newInstance(Activity activity) {
@@ -23,7 +24,7 @@ public class ConfirmExitDialog {
 
         builder.setPositiveButton(R.string.button_exit, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
-                LocationSender.scheduleCurrentLocationSending(); // TODO: this should be a special message, and it really shouldn't happen right before Util.exit()
+                LocationReadSave_receiver.scheduleCurrentLocationSending(); // TODO: this should be a special message, and it really shouldn't happen right before Util.exit()
                 Util.exit();
             }
         });
