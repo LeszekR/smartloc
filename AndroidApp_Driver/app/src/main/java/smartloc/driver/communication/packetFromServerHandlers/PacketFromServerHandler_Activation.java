@@ -3,7 +3,7 @@ package smartloc.driver.communication.packetFromServerHandlers;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 

@@ -1,11 +1,15 @@
-package smartloc.driver;
+package smartloc.driver.utils;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Dictionary;
+import java.util.Enumeration;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.main.Main;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.Status;
 import smartloc.driver.order.entries.Entry;
@@ -13,20 +17,62 @@ import smartloc.driver.order.entries.FinalCustoms;
 import smartloc.driver.order.entries.Loading;
 import smartloc.driver.persistentData.PersistentData;
 
+
+//==================================================================================================
 public class DebugSettings {
+
     public static final boolean USE_SMS = false;
     public static final boolean USE_FAKE_PHONE_NUMBER = false;
     public static final String FAKE_PHONE_NUMBER = "123456789";
     public static final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
     public static final boolean ADD_DEBUG_BUTTON = true;
 
+    public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
+
+
+    // PUBLIC
+    //==============================================================================================
     public static void doDebugInit() {
+        setDebugConf();
         //addExampleOrder();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static void doDebugLateInit() {
     }
 
+
+    // PRIVATE
+    //==============================================================================================
+    private static void setDebugConf() {
+        setConf("AllErrors", true);
+        setConf("Everything", false);
+
+        setConf("Main", false);
+
+        setConf("COMPOSITE", true);
+        setConf("PacketHandler_TO", false);
+        setConf("PacketHandler_FROM", false);
+
+        setConf("RawReceiver_PUSH", false);
+        setConf("RawSender_HTTP", false);
+        setConf("RawReceiver_SMS", false);
+        setConf("RawSender_SMS", false);
+
+        setConf("Util", false);
+
+        setConf("LocationReadSave_REC", true);
+        setConf("LocationReadSave_SERV", true);
+        setConf("LocationSend_REC", true);
+        setConf("LocationSend_SERV", true);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private static void setConf(String key, boolean value) {
+        debugConf.put(key, new Boolean(value));
+    }
+
+    //----------------------------------------------------------------------------------------------
     private static void addExampleOrder() {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 

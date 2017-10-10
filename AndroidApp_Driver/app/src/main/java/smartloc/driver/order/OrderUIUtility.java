@@ -4,7 +4,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 
 public class OrderUIUtility {
     public static String formatDate(Date date, boolean hasExactTime) {

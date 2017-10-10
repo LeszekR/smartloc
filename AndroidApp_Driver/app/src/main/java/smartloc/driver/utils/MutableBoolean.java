@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.utils;
 
 public class MutableBoolean {
     public boolean value;

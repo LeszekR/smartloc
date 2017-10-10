@@ -2,15 +2,15 @@ package smartloc.driver.textMessages;
 
 import android.graphics.Bitmap;
 import android.util.Base64;
-import android.util.Log;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.activities.BaseActivity;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
@@ -57,7 +57,7 @@ public class TextMessageUtility {
             if( currentActivity != null )
                 Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
 
-            Log.i(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
+            MyLog.i(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
             return;
         }
 
@@ -65,7 +65,7 @@ public class TextMessageUtility {
             if( currentActivity != null )
                 Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
 
-            Log.i(LOG_TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
+            MyLog.i(LOG_TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
             return;
         }
 

@@ -1,15 +1,15 @@
 package smartloc.driver.communication.packetToServerHandlers;
 
-import android.util.Log;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.communication.packet.Position;
+import smartloc.driver.utils.MyLog;
+
 
 //==================================================================================================
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {
@@ -30,7 +30,7 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
 
         for (Position position : positions) {
             if (position == null) {
-                Log.e(LOG_TAG, "One of the positions we tried to send was null.");
+                MyLog.e(LOG_TAG, "One of the positions we tried to send was null.");
                 continue;
             }
 

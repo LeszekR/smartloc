@@ -1,15 +1,14 @@
 package smartloc.driver.activities;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessageUIUtility;
 

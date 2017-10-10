@@ -6,7 +6,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.NumberPicker;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
 import smartloc.driver.tracking.trackingTools.TrackingAutoActivator;
 

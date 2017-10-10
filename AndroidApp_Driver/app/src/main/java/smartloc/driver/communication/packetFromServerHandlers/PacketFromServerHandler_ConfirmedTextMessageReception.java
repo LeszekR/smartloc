@@ -1,12 +1,10 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
-import android.util.Log;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.activities.WebViewActivity;
 import smartloc.driver.persistentData.PersistentData;

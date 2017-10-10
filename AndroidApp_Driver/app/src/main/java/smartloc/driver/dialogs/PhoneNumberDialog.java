@@ -6,9 +6,9 @@ import android.content.DialogInterface;
 import android.text.InputType;
 import android.widget.EditText;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.persistentData.PersistentData;
 
 public class PhoneNumberDialog {

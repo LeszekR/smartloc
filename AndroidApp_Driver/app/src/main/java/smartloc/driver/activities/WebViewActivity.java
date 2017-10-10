@@ -1,19 +1,16 @@
 package smartloc.driver.activities;
 
 import android.graphics.Color;
-import android.os.Build;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
-import android.webkit.ClientCertRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import smartloc.driver.GlobalJavascriptInterface;
-import smartloc.driver.Main;
+import smartloc.driver.utils.GlobalJavascriptInterface;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
 
 

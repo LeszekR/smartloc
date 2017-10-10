@@ -26,9 +26,10 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.baseTools.Scheduler;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
@@ -170,7 +171,7 @@ public class TextMessagesActivity extends WebViewActivity {
         try {
             photo = this.createTemporaryFile("picture", ".jpg");
         } catch (IOException e) {
-            Log.e(LOG_TAG, "Error while saving file: " + e.getMessage());
+            MyLog.e(LOG_TAG, "Error while saving file: " + e.getMessage());
             Toast.makeText(
                     this,
                     "Something is broken. Cannot take image shot.",
@@ -282,7 +283,7 @@ public class TextMessagesActivity extends WebViewActivity {
         try {
             bitmap = android.provider.MediaStore.Images.Media.getBitmap(contentResolver, imageUri);
         } catch (IOException e) {
-            Log.e(LOG_TAG, "IO error: " + e.getMessage());
+            MyLog.e(LOG_TAG, "IO error: " + e.getMessage());
             Toast.makeText(
                     this,
                     "Something is broken. Cannot get image.",
@@ -372,7 +373,7 @@ public class TextMessagesActivity extends WebViewActivity {
                     source = data.getData();
                 } catch (IOException e) {
                     e.printStackTrace();
-                    Log.e(LOG_TAG, "IO error: " + e.getMessage());
+                    MyLog.e(LOG_TAG, "IO error: " + e.getMessage());
                     Toast.makeText(
                             this,
                             "Something is broken. Cannot get selected image.",

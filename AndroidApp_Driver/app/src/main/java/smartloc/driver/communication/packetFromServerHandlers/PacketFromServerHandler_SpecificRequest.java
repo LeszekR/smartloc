@@ -1,9 +1,8 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
-import android.util.Log;
-
 import java.util.List;
 
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 
 
@@ -15,6 +14,6 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
         if( request == "p" )
             LocationReadSave_receiver.saveCurrentLocation();
         else
-            Log.e(LOG_TAG, "Unknown request (SPECIFIC_REQUEST packet type): " + request);
+            MyLog.e(LOG_TAG, "Unknown request (SPECIFIC_REQUEST packet type): " + request);
     }
 }

@@ -3,9 +3,9 @@ package smartloc.driver.tracking.trackingService;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.util.Log;
 
 import smartloc.driver.communication.baseTools.Sender;
+import smartloc.driver.utils.MyLog;
 
 
 //==================================================================================================
@@ -21,7 +21,7 @@ public class LocationSend_receiver extends BroadcastReceiver {
     public final static String SECOND_RECEIVER_MESSAGE = "LOCATION_SEND_RECEIVER";
 
     /** tag dla logów */
-    private final static String LOG_TAG = "SECOND_RECEIVER";
+    private final static String LOG_TAG = "LocationSend_REC";
 
 
     // BROADCAST RECEIVER
@@ -33,7 +33,7 @@ public class LocationSend_receiver extends BroadcastReceiver {
      */
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.d(LOG_TAG, "location_sender_receiver");
+        MyLog.d(LOG_TAG, "location_sender_receiver");
         new Sender().trySendScheduledPackets();
     }
 }

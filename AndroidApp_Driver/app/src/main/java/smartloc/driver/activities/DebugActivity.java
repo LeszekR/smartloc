@@ -14,9 +14,10 @@ import java.text.DecimalFormat;
 import java.util.HashSet;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.baseTools.Scheduler;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.order.Order;
@@ -25,15 +26,21 @@ import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 
 
+//==================================================================================================
 public class DebugActivity extends BaseActivity {
+
     //Constants
     private static final String LOG_TAG = "DebugActivity";
 
+
+    // BASE ACTIVITY
+    //==============================================================================================
     @Override
     protected int getLayoutID() {
         return R.layout.activity_debug;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -41,6 +48,9 @@ public class DebugActivity extends BaseActivity {
         Log.v(LOG_TAG, "DebugActivity created.");
     }
 
+
+    // PUBLIC
+    //==============================================================================================
     public void buttonSendCurrentPositionOnClick(View view) {
         if( !Main.getInstance().getPersistentData().trackingEnabled() ) {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
@@ -50,6 +60,7 @@ public class DebugActivity extends BaseActivity {
         LocationReadSave_receiver.saveCurrentLocation();
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonSendFakeRouteOnClick(View view) {
         Scheduler sender = Main.getInstance().getScheduler();
 
@@ -65,6 +76,7 @@ public class DebugActivity extends BaseActivity {
         sender.savePosition(15.0, 30.0, Util.getCurrentTimestamp());
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonRemoveAllTextMessagesOnClick(View view) {
         PersistentData data = Main.getInstance().getPersistentData();
 
@@ -73,6 +85,7 @@ public class DebugActivity extends BaseActivity {
         data.setTextMessages(messages);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonClearPasswordOnClick(View view) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
@@ -80,26 +93,32 @@ public class DebugActivity extends BaseActivity {
         persistentData.setNextTextMessageID(-1);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonClearOrdersOnClick(View view) {
         Main.getInstance().getPersistentData().setOrders(new HashSet<Order>());
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonClearTextMessagesOnClick(View view) {
         Main.getInstance().getPersistentData().setTextMessages(new HashSet<TextMessage>());
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonClearQueuedPacketsToSendOnClick(View view) {
         Main.getInstance().getPersistentData().setPacketsToSend(new HashSet<Packet>());
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonClearPhoneNumberOnClick(View view) {
         Main.getInstance().getPersistentData().setPhoneNumber(null);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
         Main.getInstance().getPersistentData().setNextTextMessageID(0);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowPasswordOnClick(View view) {
         String password = Main.getInstance().getPersistentData().getPassword();
 
@@ -109,6 +128,7 @@ public class DebugActivity extends BaseActivity {
         Toast.makeText(this, password, Toast.LENGTH_SHORT).show();
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowFirebaseIDOnClick(View view) {
         String firebaseID = FirebaseInstanceId.getInstance().getToken();
 
@@ -118,26 +138,31 @@ public class DebugActivity extends BaseActivity {
         Toast.makeText(this, firebaseID, Toast.LENGTH_SHORT).show();
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowNextMessageIDOnClick(View view) {
         int nextMessageID = Main.getInstance().getPersistentData().peekAtNextTextMessageID();
 
         Toast.makeText(this, String.valueOf(nextMessageID), Toast.LENGTH_SHORT).show();
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowPhoneNumberOnClick(View view) {
         String phoneNumber = Util.getPhoneNumber();
 
         Toast.makeText(this, phoneNumber, Toast.LENGTH_SHORT).show();
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonSetPasswordToAbcOnClick(View view) {
         Main.getInstance().getPersistentData().setPassword("abc");
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowLogOnClick(View view) {
         startActivity(new Intent(this, LogActivity.class));
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonClearLogOnClick(View view) {
         try {
             new ProcessBuilder()
@@ -146,22 +171,25 @@ public class DebugActivity extends BaseActivity {
                     .start();
         }
         catch( IOException e ) {
-            Log.e(LOG_TAG, "Could not clear log.", e);
+            MyLog.e(LOG_TAG, "Could not clear log.", e);
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
         Location location = LocationReadSave_receiver.getLocationToSend();
 
         showLocation(location);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
         Location location = Main.getInstance().getLocationTracker().getLocation();
 
         showLocation(location);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonShowQueuedPacketsToSendOnClick(View view) {
         Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
 
@@ -179,6 +207,7 @@ public class DebugActivity extends BaseActivity {
         Toast.makeText(this, sb.toString(), Toast.LENGTH_SHORT).show();
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
@@ -191,6 +220,9 @@ public class DebugActivity extends BaseActivity {
         persistentData.setTextMessages(messages);
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     private void showLocation(Location location) {
         String text;
         if( location != null )

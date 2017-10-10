@@ -7,7 +7,7 @@ import smartloc.driver.communication.packet.Packet;
 public abstract class PacketToServerHandler {
 
     //Constants
-    protected static final String LOG_TAG = "PacketHandler";
+    protected static final String LOG_TAG = "PacketHandler_TO";
 
     public abstract boolean tryAbsorb(Packet packet, List<String> otherPacketVars);
 }

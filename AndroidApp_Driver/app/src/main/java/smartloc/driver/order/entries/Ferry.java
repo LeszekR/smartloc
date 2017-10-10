@@ -3,7 +3,7 @@ package smartloc.driver.order.entries;
 import java.util.Date;
 
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.OrderUIUtility;
 

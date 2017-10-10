@@ -5,7 +5,7 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 
 

@@ -1,13 +1,12 @@
 package smartloc.driver.communication.baseTools;
 
-import android.util.Log;
-
 import com.google.firebase.iid.FirebaseInstanceId;
 
 import java.util.Set;
 
-import smartloc.driver.Main;
-import smartloc.driver.Util;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.persistentData.PersistentData;
@@ -46,7 +45,7 @@ public class AuthenticationChecker {
                 return;
 
             if( !Util.isGooglePlayServicesAvailable() ) {
-                Log.e(LOG_TAG, "Can't send Firebase ID because google play services are not available.");
+                MyLog.e(LOG_TAG, "Can't send Firebase ID because google play services are not available.");
                 return;
             }
 
@@ -54,10 +53,10 @@ public class AuthenticationChecker {
 
             if( firebaseId != null ) {
                 Main.getInstance().getScheduler().schedPasswordRequest(firebaseId);
-                Log.d(LOG_TAG, "Sent password request.");
+                MyLog.d(LOG_TAG, "Sent password request.");
             }
             else
-                Log.e(LOG_TAG, "Can't send Firebase ID because it's null.");
+                MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
         }
     }
 

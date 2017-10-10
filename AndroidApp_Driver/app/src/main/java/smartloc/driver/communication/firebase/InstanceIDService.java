@@ -1,9 +1,10 @@
 package smartloc.driver.communication.firebase;
 
-import android.util.Log;
-
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.FirebaseInstanceIdService;
+
+import smartloc.driver.utils.MyLog;
+
 
 public class InstanceIDService extends FirebaseInstanceIdService {
     private static final String LOG_TAG = "MyInstanceIDService";
@@ -11,7 +12,7 @@ public class InstanceIDService extends FirebaseInstanceIdService {
     @Override
     public void onTokenRefresh() {
         String refreshedToken = FirebaseInstanceId.getInstance().getToken();
-        Log.d(LOG_TAG, "Refreshed token: " + refreshedToken);
+        MyLog.d(LOG_TAG, "Refreshed token: " + refreshedToken);
         //TODO: Register to server providing phone number and token.
     }
 }

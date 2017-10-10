@@ -4,9 +4,9 @@ import android.widget.Toast;
 
 import java.util.Date;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.activities.BaseActivity;
 
 

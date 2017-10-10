@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.widget.Toast;
 
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.activities.TextMessagesActivity;
 import smartloc.driver.order.OrderUtility;
 

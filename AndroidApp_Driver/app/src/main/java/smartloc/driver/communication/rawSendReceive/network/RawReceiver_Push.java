@@ -7,15 +7,16 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.communication.baseTools.RawSender;
+import smartloc.driver.utils.MyLog;
 
 
 //==================================================================================================
 public class RawReceiver_Push extends FirebaseMessagingService {
 
     //Constants
-    private static final String LOG_TAG = "RawReceiver_Push";
+    private static final String LOG_TAG = "RawReceiver_PUSH";
 
 
     // FIREBASE MESSAGING SERVICE
@@ -23,11 +24,11 @@ public class RawReceiver_Push extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage) {
 
-        Log.d(LOG_TAG, "Received push message from: " + remoteMessage.getFrom());
+        MyLog.d(LOG_TAG, "Received push message from: " + remoteMessage.getFrom());
 
         if (remoteMessage.getData().size() > 0) {
             Map<String, String> messageData = remoteMessage.getData();
-            Log.d(LOG_TAG, "Push message data payload: " + messageData);
+            MyLog.d(LOG_TAG, "Push message data payload: " + messageData);
 
             if (messageData.containsKey(RawSender.COMPOSITE_PACKET_KEY)) {
                 String messageString = messageData.get(RawSender.COMPOSITE_PACKET_KEY);
@@ -35,12 +36,12 @@ public class RawReceiver_Push extends FirebaseMessagingService {
                 Main.getInstance().getReceiver().getRawReceiver().received(messageString);
             }
             else
-                Log.d(LOG_TAG, "Push message doesn't contain key " + RawSender.COMPOSITE_PACKET_KEY);
+                MyLog.d(LOG_TAG, "Push message doesn't contain key " + RawSender.COMPOSITE_PACKET_KEY);
         }
         else
-            Log.d(LOG_TAG, "Push message is empty.");
+            MyLog.d(LOG_TAG, "Push message is empty.");
 
         if (remoteMessage.getNotification() != null)
-            Log.d(LOG_TAG, "Push message notification body: " + remoteMessage.getNotification().getBody());
+            MyLog.d(LOG_TAG, "Push message notification body: " + remoteMessage.getNotification().getBody());
     }
 }

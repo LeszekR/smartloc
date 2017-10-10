@@ -7,10 +7,11 @@ import android.util.Log;
 
 import java.util.Set;
 
-import smartloc.driver.DebugSettings;
-import smartloc.driver.Main;
+import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
 
@@ -20,7 +21,7 @@ import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
 //==================================================================================================
 public class RawSender_Sms {
 
-    private static final String LOG_TAG = "RawSender";
+    private static final String LOG_TAG = "RawSender_SMS";
 
     //----------------------------------------------------------------------------------------------
     public void trySend(CompositePacket compositePacket) {
@@ -43,7 +44,7 @@ public class RawSender_Sms {
             data.setPacketsToSend(packetsToSend);
         }
         catch(Exception e) {
-            Log.e(LOG_TAG, "Could not send sms: " + Util.exceptionToString(e));
+            MyLog.e(LOG_TAG, "Could not send sms: " + Util.exceptionToString(e));
         }
     }
 

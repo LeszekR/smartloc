@@ -11,7 +11,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.rawSendReceive.network.LastNetworkRequestStatus;
 import smartloc.driver.order.Order;

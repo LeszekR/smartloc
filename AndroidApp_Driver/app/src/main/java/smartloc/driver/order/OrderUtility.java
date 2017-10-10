@@ -2,7 +2,7 @@ package smartloc.driver.order;
 
 import java.util.Set;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 
 public class OrderUtility {
     public static boolean orderExists(int revision) {

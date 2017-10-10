@@ -4,11 +4,11 @@ import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
-import android.util.Log;
 
-import smartloc.driver.Main;
-import smartloc.driver.Permissions;
-import smartloc.driver.Util;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Permissions;
+import smartloc.driver.utils.Util;
 
 
 //==================================================================================================
@@ -53,7 +53,7 @@ public abstract class BaseActivity
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
         if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
-            Log.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
+            MyLog.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
             Util.exit();
         }
     }

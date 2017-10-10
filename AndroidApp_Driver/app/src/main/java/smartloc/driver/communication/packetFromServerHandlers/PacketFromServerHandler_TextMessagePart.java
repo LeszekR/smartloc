@@ -1,12 +1,13 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
-import android.util.Log;
-
 import java.util.List;
+
+import smartloc.driver.utils.MyLog;
+
 
 public class PacketFromServerHandler_TextMessagePart extends PacketFromServerHandler {
     @Override
     public void received(List<String> vars) {
-        Log.i(LOG_TAG, "STUB");
+        MyLog.i(LOG_TAG, "STUB");
     }
 }

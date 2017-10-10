@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.utils;
 
 import android.app.Activity;
 import android.content.pm.PackageManager;
@@ -7,8 +7,11 @@ import android.support.v4.content.ContextCompat;
 
 import java.util.Arrays;
 
+
+//==================================================================================================
 public class Permissions {
-    //Constants
+
+    // Constants
     // permissions must match those in AndroidManifest.xml
     private static final String[] REQUIRED_PERMISSIONS = {
             "android.permission.INTERNET",
@@ -24,11 +27,16 @@ public class Permissions {
 
     private static final int REQUEST_CODE = 0;
 
+
+    // PUBLIC
+    //==============================================================================================
     public static void checkPermissions(Activity activity) {
         if (!allPermissionsGranted(activity))
             ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, REQUEST_CODE);
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
         switch (requestCode) {
             case REQUEST_CODE:
@@ -42,6 +50,9 @@ public class Permissions {
         return true;
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     private static boolean allPermissionsGranted(Activity activity) {
         for (String permission : REQUIRED_PERMISSIONS) {
             int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);

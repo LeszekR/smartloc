@@ -1,11 +1,9 @@
 package smartloc.driver.communication.baseTools;
 
-import android.util.Log;
-
-import smartloc.driver.Util;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.baseTools.RawReceiver;
 
 
 //==================================================================================================
@@ -32,7 +30,7 @@ public class Receiver {
         try {
             packet.getPacketTypeFromServer().getHandler().received(packet.getVars());
         } catch (Exception e) {
-            Log.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));
+            MyLog.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));
         }
     }
 

@@ -1,14 +1,14 @@
 package smartloc.driver.communication.rawSendReceive.network;
 
 import android.os.AsyncTask;
-import android.util.Log;
 import android.util.Pair;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import smartloc.driver.Main;
-import smartloc.driver.Util;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.baseTools.BinaryDataWrapper;
@@ -62,7 +62,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
                     data = packet.getBinaryData();
                 }
                 else {
-                    Log.e(LOG_TAG, "Cannot send many files at once");
+                    MyLog.e(LOG_TAG, "Cannot send many files at once");
                 }
             }
         }

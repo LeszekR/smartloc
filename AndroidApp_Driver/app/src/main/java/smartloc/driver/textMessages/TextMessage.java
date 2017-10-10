@@ -1,11 +1,10 @@
 package smartloc.driver.textMessages;
 
-import android.graphics.Bitmap;
-import android.util.Log;
-
 import java.util.Date;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
+
 
 public class TextMessage implements Comparable<TextMessage> {
     //Data
@@ -116,7 +115,7 @@ public class TextMessage implements Comparable<TextMessage> {
 
     public void setViewConfirmationSentToServer(boolean viewConfirmationSentToServer) {
         if( viewConfirmationSentToServer && !fromServer )
-            Log.e(LOG_TAG, "View confirmation sent to server but it's not a text message from server.");
+            MyLog.e(LOG_TAG, "View confirmation sent to server but it's not a text message from server.");
 
         this.viewConfirmationSentToServer = viewConfirmationSentToServer;
     }

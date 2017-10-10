@@ -4,10 +4,11 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 import android.support.annotation.Nullable;
-import android.util.Log;
 
 import java.util.Timer;
 import java.util.TimerTask;
+
+import smartloc.driver.utils.MyLog;
 
 
 //==================================================================================================
@@ -25,7 +26,7 @@ public class LocationReadSave_service extends Service {
 
 
     // TODO - make them global
-    private final static String LOG_TAG = "FIRST_SERVICE";
+    private final static String LOG_TAG = "LocationReadSave_SERV";
     private final static int DELAY = 1;  //Opóźnienie wywołania metody (w sekundach)
     private final static int REPEAT_TIME = 5; // Powtarzanie wywołania metody (w sekundach)
 
@@ -60,14 +61,14 @@ public class LocationReadSave_service extends Service {
      */
     @Override
     public void onCreate() {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_CREATE() KLASY FIRST_SERVICE");
+        MyLog.d(LOG_TAG, "WYWOŁANO METODĘ ON_CREATE() KLASY FIRST_SERVICE");
         super.onCreate();
     }
 
     //----------------------------------------------------------------------------------------------
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_START_COMMAND() KLASY FIRST_SERVICE");
+        MyLog.d(LOG_TAG, "WYWOŁANO METODĘ ON_START_COMMAND() KLASY FIRST_SERVICE");
         super.onStartCommand(intent, flags, startId);
         setTimer();
         return START_STICKY;
@@ -76,7 +77,7 @@ public class LocationReadSave_service extends Service {
     //----------------------------------------------------------------------------------------------
     @Override
     public void onDestroy() {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_DESTROY() KLASY FIRST_SERVICE");
+        MyLog.d(LOG_TAG, "WYWOŁANO METODĘ ON_DESTROY() KLASY FIRST_SERVICE");
         stopTimer();
         super.onDestroy();
     }

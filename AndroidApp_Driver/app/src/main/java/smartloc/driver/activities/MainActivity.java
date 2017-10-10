@@ -10,11 +10,11 @@ import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
-import smartloc.driver.DebugSettings;
-import smartloc.driver.LanguageCodes;
-import smartloc.driver.Main;
+import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.LanguageCodes;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 import smartloc.driver.dialogs.ConfirmExitDialog;
 import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
 import smartloc.driver.persistentData.PersistentData;

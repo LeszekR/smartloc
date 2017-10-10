@@ -1,7 +1,5 @@
 package smartloc.driver.communication.packetFromServerHandlers;
 
-import android.util.Log;
-
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -10,10 +8,11 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
-import smartloc.driver.MutableBoolean;
-import smartloc.driver.MutableFloat;
-import smartloc.driver.Util;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MutableBoolean;
+import smartloc.driver.utils.MutableFloat;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.activities.AllOrdersActivity;
 import smartloc.driver.activities.CurrentOrderActivity;
 import smartloc.driver.activities.WebViewActivity;
@@ -300,7 +299,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
                 return dateFormat.parse(str);
             } catch (ParseException e2) {
-                Log.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e2));
+                MyLog.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e2));
                 return null;
             }
         }

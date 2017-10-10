@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.utils;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -11,7 +11,6 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.provider.Settings;
 import android.util.DisplayMetrics;
-import android.util.Log;
 import android.view.View;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -24,6 +23,7 @@ import java.util.Date;
 import java.util.Locale;
 
 import smartloc.driver.dialogs.TurnOnGpsDialog;
+import smartloc.driver.main.Main;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.trackingTools.TrackingOnOff;
 
@@ -169,7 +169,7 @@ public class Util {
                     dialog.show();
                 }
             } catch (Settings.SettingNotFoundException e) {
-                Log.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+                MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
             }
         }
     }

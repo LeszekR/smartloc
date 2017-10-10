@@ -1,13 +1,12 @@
 package smartloc.driver.communication.baseTools;
 
-import android.util.Log;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
-import smartloc.driver.Util;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
@@ -77,7 +76,7 @@ public class Sender {
         Main main = Main.getInstance();
 
         if (main.getScheduler().getRawSender().getHttpRawSender().packetsBeingSent.contains(packet)) {
-            Log.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
+            MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
             return;
         }
 
@@ -85,7 +84,7 @@ public class Sender {
         Set<Packet> packetsToSend = data.getPacketsToSend();
 
         if (packetsToSend.contains(packet)) {
-            Log.e(LOG_TAG, "Tried to schedule the same packet twice.");
+            MyLog.e(LOG_TAG, "Tried to schedule the same packet twice.");
             return;
         }
 

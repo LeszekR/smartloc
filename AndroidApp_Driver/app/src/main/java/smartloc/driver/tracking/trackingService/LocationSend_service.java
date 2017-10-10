@@ -4,10 +4,11 @@ import android.app.Service;
 import android.content.Intent;
 import android.os.IBinder;
 import android.support.annotation.Nullable;
-import android.util.Log;
 
 import java.util.Timer;
 import java.util.TimerTask;
+
+import smartloc.driver.utils.MyLog;
 
 /**
  * Created by Leszek on 2017-09-29.
@@ -32,7 +33,7 @@ import java.util.TimerTask;
  */
 public class LocationSend_service extends Service {
 
-    private final static String LOG_TAG = "SECOND_SERVICE";
+    private final static String LOG_TAG = "LocationSend_SERV";
 
     // Constants
     // times in minutes
@@ -71,14 +72,14 @@ public class LocationSend_service extends Service {
     //==============================================================================================
     @Override
     public void onCreate() {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_CREATE() KLASY SECOND_SERVICE");
+        MyLog.d(LOG_TAG, "WYWOŁANO METODĘ ON_CREATE() KLASY SECOND_SERVICE");
         super.onCreate();
     }
 
     //----------------------------------------------------------------------------------------------
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_START_COMMAND() KLASY SECOND_SERVICE");
+        MyLog.d(LOG_TAG, "WYWOŁANO METODĘ ON_START_COMMAND() KLASY SECOND_SERVICE");
 
         super.onStartCommand(intent, flags, startId);
 
@@ -90,7 +91,7 @@ public class LocationSend_service extends Service {
     //----------------------------------------------------------------------------------------------
     @Override
     public void onDestroy() {
-        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_DESTROY() KLASY SECOND_SERVICE");
+        MyLog.d(LOG_TAG, "WYWOŁANO METODĘ ON_DESTROY() KLASY SECOND_SERVICE");
         super.onDestroy();
     }
 

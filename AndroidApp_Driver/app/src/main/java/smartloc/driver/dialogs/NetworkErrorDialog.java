@@ -6,9 +6,9 @@ import android.content.DialogInterface;
 
 import java.net.HttpURLConnection;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 
 public class NetworkErrorDialog {
     public static AlertDialog newInstance(Activity activity, int statusCode, String response) {

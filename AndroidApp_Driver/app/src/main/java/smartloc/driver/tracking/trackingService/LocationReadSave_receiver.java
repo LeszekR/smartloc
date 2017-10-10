@@ -4,9 +4,9 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.location.Location;
-import android.util.Log;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.tracking.trackingTools.LocationTracker;
 
 
@@ -17,14 +17,14 @@ import smartloc.driver.tracking.trackingTools.LocationTracker;
 public class LocationReadSave_receiver extends BroadcastReceiver {
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
-    private static final String LOG_TAG = "LocationReadSave_rec";
+    private static final String LOG_TAG = "LocationReadSave_REC";
 
 
     // BROADCAST RECEIVER
     //==============================================================================================
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.d(LOG_TAG, "onReceive()");
+        MyLog.d(LOG_TAG, "onReceive()");
         saveCurrentLocation();
     }
 

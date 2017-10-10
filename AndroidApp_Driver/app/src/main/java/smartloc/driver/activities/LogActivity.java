@@ -1,6 +1,5 @@
 package smartloc.driver.activities;
 
-import android.support.v7.app.AppCompatActivity;
 import android.os.Bundle;
 import android.text.Html;
 import android.util.Log;
@@ -10,6 +9,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 import smartloc.driver.R;
+import smartloc.driver.utils.MyLog;
+
 
 //==================================================================================================
 public class LogActivity extends WebViewActivity {
@@ -17,7 +18,9 @@ public class LogActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "LogActivity";
 
-    //----------------------------------------------------------------------------------------------
+
+    // WEB VIEW ACTIVITY
+    //==============================================================================================
     @Override
     protected int getLayoutID() {
         return R.layout.activity_log;
@@ -58,7 +61,9 @@ public class LogActivity extends WebViewActivity {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // PRIVATE
+    //==============================================================================================
     private String getLogHtml() {
 
         StringBuilder sb = new StringBuilder();
@@ -81,7 +86,7 @@ public class LogActivity extends WebViewActivity {
                 }
             }
         } catch (IOException e) {
-            Log.e(LOG_TAG, "Could not get log.", e);
+            MyLog.e(LOG_TAG, "Could not get log.", e);
         }
 
         return sb.toString();

@@ -1,7 +1,7 @@
 package smartloc.driver.order;
 
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.Util;
 
 public enum Status {
     UNKNOWN,

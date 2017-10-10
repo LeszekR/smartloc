@@ -6,11 +6,11 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.support.v4.app.NotificationCompat;
-import android.util.Log;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.R;
-import smartloc.driver.Util;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Util;
 import smartloc.driver.activities.BaseActivity;
 import smartloc.driver.activities.MainActivity;
 import smartloc.driver.tracking.trackingService.LocationReadSave_service;
@@ -32,12 +32,9 @@ public class TrackingOnOff {
     //==============================================================================================
     public static void startTracking() {
 
-        Log.i(LOG_TAG, "Starting tracking.");
+        MyLog.i(LOG_TAG, "Starting tracking.");
 
         Context context = Main.getInstance();
-
-//        Intent intentService = new Intent(context, MonitorLocations_service.class);
-//        context.startService(intentService);
 
         Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
         context.startService(locReadSaveIntent);
@@ -72,7 +69,7 @@ public class TrackingOnOff {
 
     //----------------------------------------------------------------------------------------------
     public static void stopTracking() {
-        Log.i(LOG_TAG, "Stopping tracking.");
+        MyLog.i(LOG_TAG, "Stopping tracking.");
 
         Context context = Main.getInstance();
 

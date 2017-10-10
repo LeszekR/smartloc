@@ -7,8 +7,8 @@ import android.os.Bundle;
 import android.telephony.SmsMessage;
 import android.util.Log;
 
-import smartloc.driver.DebugSettings;
-import smartloc.driver.Main;
+import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.main.Main;
 
 import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
 
@@ -16,7 +16,7 @@ import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
 //==================================================================================================
 public class RawReceiver_Sms extends BroadcastReceiver {
 
-    private static final String LOG_TAG = "RawReceiver";
+    private static final String LOG_TAG = "RawReceiver_SMS";
 
     private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
 

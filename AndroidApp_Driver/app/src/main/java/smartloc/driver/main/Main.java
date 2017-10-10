@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.main;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -23,6 +23,11 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.trackingTools.LocationTracker;
 import smartloc.driver.tracking.trackingTools.TrackingAutoActivator;
 import smartloc.driver.tracking.trackingTools.TrackingOnOff;
+import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.GlobalJavascriptInterface;
+import smartloc.driver.utils.MyLog;
+import smartloc.driver.utils.Permissions;
+import smartloc.driver.utils.Util;
 
 
 //==================================================================================================
@@ -59,7 +64,7 @@ public class Main extends Application {
         instance = this;
         init();
 
-        Log.i(LOG_TAG, "Application instance created.");
+        MyLog.i(LOG_TAG, "Application instance created.");
     }
 
 
@@ -91,7 +96,7 @@ public class Main extends Application {
                     update();
                 }
                 catch (Exception e) {
-                    Log.e(LOG_TAG, "Unhandled exception in update(): " + Util.exceptionToString(e));
+                    MyLog.e(LOG_TAG, "Unhandled exception in update(): " + Util.exceptionToString(e));
                 }
                 finally {
                     updateHandler.postDelayed(this, UPDATE_DELTA_MS);

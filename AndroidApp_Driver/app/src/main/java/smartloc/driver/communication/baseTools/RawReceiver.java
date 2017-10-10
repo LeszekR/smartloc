@@ -2,7 +2,7 @@ package smartloc.driver.communication.baseTools;
 
 import android.util.Log;
 
-import smartloc.driver.Main;
+import smartloc.driver.main.Main;
 import smartloc.driver.communication.packet.CompositePacket;
 
 

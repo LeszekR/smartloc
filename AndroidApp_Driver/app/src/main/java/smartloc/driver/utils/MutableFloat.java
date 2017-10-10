@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.driver.utils;
 
 public class MutableFloat {
     public float value;

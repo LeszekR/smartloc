@@ -10,7 +10,8 @@ import android.os.Bundle;
 import android.support.v4.app.ActivityCompat;
 
 // TODO: wyrzucić po testach ***********************
-import android.util.Log;
+
+import smartloc.driver.utils.MyLog;
 // TODO: wyrzucić po testach ***********************
 
 
@@ -106,7 +107,7 @@ class LocationTrackerProvider implements LocationListener {
         testLoc.setTime(newTime);
         testLoc.setLatitude(newLat);
         testLoc.setLongitude(newLng);
-        Log.d("testLoc ->", "time: " + testLoc.getTime() + ", lat: " + testLoc.getLatitude() + ", lng: " + testLoc.getLongitude());
+        MyLog.d("testLoc ->", "time: " + testLoc.getTime() + ", lat: " + testLoc.getLatitude() + ", lng: " + testLoc.getLongitude());
         return testLoc;
         // TODO: wyrzucić po testach **************************
 

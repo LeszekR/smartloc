@@ -6,8 +6,8 @@ import android.location.Location;
 import java.io.ByteArrayOutputStream;
 import java.util.List;
 
-import smartloc.driver.Main;
-import smartloc.driver.Util;
+import smartloc.driver.main.Main;
+import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.communication.baseTools.BinaryDataWrapper;
