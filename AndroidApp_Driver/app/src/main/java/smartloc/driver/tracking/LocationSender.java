@@ -31,14 +31,14 @@ public class LocationSender extends BroadcastReceiver {
     // PUBLIC
     //==============================================================================================
     /**
-     * Records freshly received location in {@link SenderScheduler} for it to be later:
+     * Records freshly received location in {@link 'SenderScheduler} for it to be later:
      * 1. appended to locations previously recorded there
      * 2. and later still - sent in one packet to SmartLoc server by {@link smartloc.driver.communication.SendLocationsService}.
      */
     public static void scheduleCurrentLocationSending() {
         Location location = getLocationToSend();
         if (location != null)
-            Main.getInstance().getSender().sendPosition(location);
+            Main.getInstance().getSender().schedulePosition(location);
     }
 
     //----------------------------------------------------------------------------------------------

@@ -18,11 +18,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.OutputStream;
-import java.net.URI;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -117,7 +113,7 @@ public class TextMessagesActivity extends WebViewActivity {
         Set<TextMessage> messages = persistentData.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                sender.sendConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                sender.schedConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }

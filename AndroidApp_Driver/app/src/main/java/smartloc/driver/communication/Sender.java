@@ -2,16 +2,11 @@ package smartloc.driver.communication;
 
 import android.graphics.Bitmap;
 import android.location.Location;
-import android.util.Log;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.Main;
 import smartloc.driver.communication.packetToServerHandlers.*;
 import smartloc.driver.communication.raw.RawSender;
-import smartloc.driver.tracking.LocationSender;
 import smartloc.driver.tracking.Position;
 
 
@@ -29,6 +24,8 @@ public class Sender {
     private RawSender rawSender = new RawSender();
     private SenderScheduler scheduler = new SenderScheduler();
 
+    // TODO usunąć po testach
+    static private int fakeTimeIncr = 1;
 
     // PUBLIC
     //==============================================================================================
@@ -37,50 +34,50 @@ public class Sender {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendPosition(Location location) {
-        sendPosition(location.getLongitude(),
+    public void schedulePosition(Location location) {
+        schedulePosition(location.getLongitude(),
                 location.getLatitude(),
-                location.getTime() / 1000);
+                location.getTime() / 1000 + fakeTimeIncr);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendPosition(double longitude, double latitude, long timestamp) {
+    public void schedulePosition(double longitude, double latitude, long timestamp) {
         Packet packet = PacketToServerHandler_ReportPosition.build(timestamp, longitude, latitude);
-        scheduler.schedule(packet, true);
+        scheduler.schedule(packet, false);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendPositions(Set<Position> positions) {
+    public void schedulePositions(Set<Position> positions) {
         Packet packet = PacketToServerHandler_ReportPosition.build(positions);
         scheduler.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendTextMessage(String text, int textMessageID) {
+    public void scheduleTextMessage(String text, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessage.build(text, textMessageID);
         scheduler.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendTextMessage(String text, Bitmap photo, int textMessageID) {
+    public void scheduleTextMessage(String text, Bitmap photo, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessageWithImage.build(text, photo, textMessageID);
         scheduler.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendPasswordRequest(String firebaseId) {
+    public void schedPasswordRequest(String firebaseId) {
         Packet packet = PacketToServerHandler_Activate.build(firebaseId);
         scheduler.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendConfirmedTextMessageReception(int textMessageID) {
+    public void schedConfirmedTextMessageReception(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageReception.build(textMessageID);
         scheduler.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void sendConfirmedTextMessageView(int textMessageID) {
+    public void schedConfirmedTextMessageView(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageView.build(textMessageID);
         scheduler.schedule(packet, true);
     }

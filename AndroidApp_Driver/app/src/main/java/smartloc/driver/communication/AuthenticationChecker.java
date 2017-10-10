@@ -42,7 +42,7 @@ public class AuthenticationChecker {
             String firebaseId = FirebaseInstanceId.getInstance().getToken();
 
             if( firebaseId != null ) {
-                Main.getInstance().getSender().sendPasswordRequest(firebaseId);
+                Main.getInstance().getSender().schedPasswordRequest(firebaseId);
                 Log.d(LOG_TAG, "Sent password request.");
             }
             else

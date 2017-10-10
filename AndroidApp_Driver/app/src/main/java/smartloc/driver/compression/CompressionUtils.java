@@ -12,13 +12,21 @@ import java.util.regex.Pattern;
  * @since 16-09-2017
  */
 
+//==================================================================================================
 public class CompressionUtils {
+
+
+    // CONSTRUCTOR
+    //==============================================================================================
     /**
      * Bezparametrowy konstruktor prywatny mający na celu uniemożliwienie
      * przypadkowego utworzenia instancji klasy CompressionUtils
      */
     private CompressionUtils() {}
 
+
+    // PUBLIC
+    //==============================================================================================
     /**
      * Przygotowanie czasu do dalszej obróbki (odcięcie dwóch ostatnich cyfr)
      *
@@ -39,6 +47,7 @@ public class CompressionUtils {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Przygotowanie współrzędnej geograficznej do dalszej obróbki
      * (współrzędna będzie posiadać 4 cyfry po przecinku)
@@ -78,6 +87,7 @@ public class CompressionUtils {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Funkcja pomocnicza wykorzystywana przy kompresji czasu
      *
@@ -105,6 +115,7 @@ public class CompressionUtils {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Kompresja współrzędnych geograficznych początkowej pozycji pojazdu (usunięcie kropki
      * dziesiętnej)
@@ -127,6 +138,7 @@ public class CompressionUtils {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Kompresja czasu systemowego
      *
@@ -138,6 +150,7 @@ public class CompressionUtils {
         return compress(timestamp1, timestamp2);
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Kompresja współrzędnych geograficznych kolejnych pozycji
      * <ul>
@@ -193,6 +206,7 @@ public class CompressionUtils {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Drugi stopień kompresji. Zamiana wartości na ich odpowiednick w systemie o podstawie 240
      *
@@ -264,6 +278,9 @@ public class CompressionUtils {
         return result;
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     /**
      * Funkcja sprawdzająca, czy pobrany znak jest liczbą
      *

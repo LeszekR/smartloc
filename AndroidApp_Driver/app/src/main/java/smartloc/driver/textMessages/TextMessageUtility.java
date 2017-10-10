@@ -3,13 +3,10 @@ package smartloc.driver.textMessages;
 import android.graphics.Bitmap;
 import android.util.Base64;
 import android.util.Log;
-import android.webkit.WebView;
 import android.widget.Toast;
 
 import java.io.ByteArrayOutputStream;
-import java.io.IOException;
 import java.util.Set;
-import java.util.zip.GZIPOutputStream;
 
 import smartloc.driver.Main;
 import smartloc.driver.R;
@@ -72,7 +69,7 @@ public class TextMessageUtility {
             return;
         }
 
-        main.getSender().sendTextMessage(message, photo, textMessageID);
+        main.getSender().scheduleTextMessage(message, photo, textMessageID);
 
         String photoString = null;
         if (photo != null){

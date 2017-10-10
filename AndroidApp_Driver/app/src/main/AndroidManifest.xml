@@ -58,6 +58,15 @@
             </intent-filter>
         </receiver>
 
+
+        <service android:name=".tracking.LocationMonitorService.LocationReadSaveService"/>
+        <service android:name=".tracking.LocationMonitorService.LocationSendService"/>
+        <receiver android:name=".tracking.LocationMonitorService.LocationSendReceiver">
+            <intent-filter>
+                <action android:name="SECOND_BROADCAST_RECEIVER"/>
+            </intent-filter>
+        </receiver>
+
         <service android:name=".tracking.MonitorLocationsService" />
 
         <activity android:name=".activities.TextMessagesActivity" />

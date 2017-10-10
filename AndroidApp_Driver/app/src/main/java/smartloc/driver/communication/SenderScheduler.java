@@ -21,7 +21,7 @@ import smartloc.driver.persistentData.PersistentData;
  * Sends recorded messages and locations to the SmartLoc server.
  */
 //==================================================================================================
-class SenderScheduler {
+public class SenderScheduler {
 
     //Constants
     private static final String LOG_TAG = "SenderScheduler";
@@ -55,9 +55,8 @@ class SenderScheduler {
 
         // we need to split them anyway, because we may want to send all other scheduled
         // packets in one composite packet
-        for (Packet packet : compositePacket.getPackets()) {
+        for (Packet packet : compositePacket.getPackets())
             schedule(packet, false);
-        }
 
         if (tryToSendImmediately)
             trySendScheduledPackets();
@@ -74,6 +73,7 @@ class SenderScheduler {
      * @param tryToSendImmediately if true - SenderScheduler will try to send immediately
      */
     void schedule(Packet packet, boolean tryToSendImmediately) {
+
         Main main = Main.getInstance();
 
         if (main.getSender().getRawSender().getHttpRawSender().packetsBeingSent.contains(packet)) {
@@ -91,8 +91,8 @@ class SenderScheduler {
 
         packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
 
+        // if couldn't merge with any existing packet, add as a new one
         if (!tryMergeWithExistingPacket(packet)) {
-            // if couldn't merge with any existing packet, add as a new one
             packetsToSend.add(packet);
             data.setPacketsToSend(packetsToSend);
         }
@@ -101,17 +101,19 @@ class SenderScheduler {
             trySendScheduledPackets();
     }
 
-
-    // PRIVATE
-    //==============================================================================================
-    private void trySendScheduledPackets() {
+    //----------------------------------------------------------------------------------------------
+    /** Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
+     * First will try to send them via network, if that fails - via sms.
+     */
+    public void trySendScheduledPackets() {
         msUntilTrySend = MS_BETWEEN_TRY_SEND;
 
         trySendScheduledPackets_network();
         trySendScheduledPackets_sms();
     }
 
-    //----------------------------------------------------------------------------------------------
+    // PRIVATE
+    //==============================================================================================
     private void trySendScheduledPackets_network() {
         if (!Util.isNetworkConnected())
             return;
@@ -124,15 +126,15 @@ class SenderScheduler {
             RawSender_Http httpRawSender = rawSender.getHttpRawSender();
 
             // leave only those which are not being sent by the http sender right now
-            List<Packet> filteredPacketsToSend = new ArrayList<>();
+            List<Packet> packetsWaitingForSending = new ArrayList<>();
             for (Packet packet : packetsToSend) {
                 if (!httpRawSender.isBeingSent(packet))
-                    filteredPacketsToSend.add(packet);
+                    packetsWaitingForSending.add(packet);
             }
 
             // try send if there are any
-            if (!filteredPacketsToSend.isEmpty()) {
-                List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
+            if (!packetsWaitingForSending.isEmpty()) {
+                List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsWaitingForSending);
 
                 for (CompositePacket compositePacket : compositePackets) {
                     rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
@@ -215,7 +217,7 @@ class SenderScheduler {
 
 
         // TODO: przetestować czy to rozdzielenie prawidłowo separuje pakiety z pozycjami
-        if (!locations.isEmpty()) {
+        if (!locations.isEmpty())
             compositePackets.add(new CompositePacket(locations));
 
         if (!remainingPackets.isEmpty())
