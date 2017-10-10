@@ -13,7 +13,7 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
         String request = vars.get(0);
 
         if( request == "p" )
-            LocationReadSave_receiver.scheduleCurrentLocationSending();
+            LocationReadSave_receiver.saveCurrentLocation();
         else
             Log.e(LOG_TAG, "Unknown request (SPECIFIC_REQUEST packet type): " + request);
     }

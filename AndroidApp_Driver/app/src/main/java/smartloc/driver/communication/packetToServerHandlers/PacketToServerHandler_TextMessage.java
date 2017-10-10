@@ -6,8 +6,8 @@ import java.util.List;
 
 import smartloc.driver.Main;
 import smartloc.driver.Util;
-import smartloc.driver.communication.Packet;
-import smartloc.driver.communication.PacketTypeToServer;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 
 

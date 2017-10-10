@@ -23,9 +23,22 @@ import smartloc.driver.order.Status;
 import smartloc.driver.order.entries.*;
 import smartloc.driver.persistentData.PersistentData;
 
+
+/**
+ * Records new transport order in SharedPreferences. Triggers presenting it on screen.
+ */
+//==================================================================================================
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
+
+
+    // PACKET FROM SERVER HANDLER
+    //==============================================================================================
+    /**
+     * Records new transport order in SharedPreferences. Triggers presenting it on screen.
+     */
     @Override
     public void received(List<String> vars) {
+
         int revision = Integer.valueOf(vars.get(0));
 
         if (OrderUtility.orderExists(revision))
@@ -265,6 +278,9 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         }
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     private Date tryParseDate(String str, MutableBoolean hasExactTime) {
         if( str == null || str.length() == 0 )
             return null;
@@ -290,6 +306,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         }
     }
 
+
+    //----------------------------------------------------------------------------------------------
     private boolean tryReadLocation(String longitudeStr, String latitudeStr, MutableFloat longitude, MutableFloat latitude) {
         if( longitudeStr == null
                 || longitudeStr.length() == 0

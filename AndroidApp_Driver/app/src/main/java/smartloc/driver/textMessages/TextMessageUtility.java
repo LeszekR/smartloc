@@ -69,7 +69,7 @@ public class TextMessageUtility {
             return;
         }
 
-        main.getSender().scheduleTextMessage(message, photo, textMessageID);
+        main.getScheduler().scheduleTextMessage(message, photo, textMessageID);
 
         String photoString = null;
         if (photo != null){

@@ -13,10 +13,10 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
-import smartloc.driver.communication.AuthenticationChecker;
-import smartloc.driver.communication.Receiver;
-import smartloc.driver.communication.Sender;
-import smartloc.driver.communication.raw.network.LastNetworkRequestStatus;
+import smartloc.driver.communication.baseTools.AuthenticationChecker;
+import smartloc.driver.communication.baseTools.Receiver;
+import smartloc.driver.communication.baseTools.Scheduler;
+import smartloc.driver.communication.rawSendReceive.network.LastNetworkRequestStatus;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
@@ -37,7 +37,7 @@ public class Main extends Application {
     private static Main instance;
 
     //Data
-    private Sender sender = new Sender();
+    private Scheduler scheduler = new Scheduler();
     private Receiver receiver = new Receiver();
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
@@ -185,7 +185,7 @@ public class Main extends Application {
     private void update() {
 
         authenticationChecker.update();
-        sender.update();
+        scheduler.update();
         trackingAutoActivator.update();
     }
 
@@ -231,8 +231,8 @@ public class Main extends Application {
     public PersistentData getPersistentData() {
         return persistentData;
     }
-    public Sender getSender() {
-        return sender;
+    public Scheduler getScheduler() {
+        return scheduler;
     }
     public Receiver getReceiver() {
         return receiver;

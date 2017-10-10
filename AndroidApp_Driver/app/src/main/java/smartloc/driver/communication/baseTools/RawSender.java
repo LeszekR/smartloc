@@ -1,10 +1,9 @@
-package smartloc.driver.communication.raw;
+package smartloc.driver.communication.baseTools;
 
 import android.util.Log;
 
-import smartloc.driver.communication.CompositePacket;
-import smartloc.driver.communication.raw.network.RawSender_Http;
-import smartloc.driver.communication.raw.sms.RawSender_Sms;
+import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.communication.rawSendReceive.network.RawSender_Http;
 
 
 /**
@@ -15,7 +14,7 @@ public class RawSender {
 
     //Data
     private RawSender_Http http = new RawSender_Http();
-    private RawSender_Sms sms = new RawSender_Sms();
+    private smartloc.driver.communication.rawSendReceive.sms.RawSender_Sms sms = new smartloc.driver.communication.rawSendReceive.sms.RawSender_Sms();
 
     //Constants
     private static final String LOG_TAG = "RawSender";
@@ -55,7 +54,7 @@ public class RawSender {
     public RawSender_Http getHttpRawSender() {
         return http;
     }
-    public RawSender_Sms getSmsRawSender() {
+    public smartloc.driver.communication.rawSendReceive.sms.RawSender_Sms getSmsRawSender() {
         return sms;
     }
 }

@@ -1,4 +1,4 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.packet;
 
 import smartloc.driver.communication.packetToServerHandlers.*;
 
@@ -55,13 +55,13 @@ public enum PacketTypeToServer {
     public char getSymbol() {
         return symbol;
     }
-    boolean getCanBeSentViaSms() {
+    public boolean getCanBeSentViaSms() {
         return canBeSentViaSms;
     }
-    boolean getHasToBeSentIndividually() {
+    public boolean getHasToBeSentIndividually() {
         return hasToBeSentIndividually;
     }
-    PacketToServerHandler getHandler() {
+    public PacketToServerHandler getHandler() {
         return handler;
     }
 }

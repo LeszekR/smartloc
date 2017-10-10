@@ -43,8 +43,8 @@ public class LocationSend_service extends Service {
     private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
 
 
-    private final static int INITIAL_DELAY = 1;                     // Opóźnienie wywołania metody (w milisekundach)
-    private final static int LOCS_HISTORY_SENDING_INTERVAL = 10;    // Powtarzanie wywołania metody (w milisekundach)
+    private final static int INITIAL_DELAY = 1;                     // Opóźnienie wywołania metody (w sekundach)
+    private final static int LOCS_HISTORY_SENDING_INTERVAL = 10;    // Powtarzanie wywołania metody (w sekundach)
 
     private Timer timer;
     private Intent serviceIntent;

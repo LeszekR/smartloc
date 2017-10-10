@@ -52,7 +52,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "p":
                 $newPosition = true;
                 unpackPosition($m);
-                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+                // TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 //                if ($msgId !== false) {
 
@@ -65,7 +65,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                     $n_poz = recordPosition($samochod_id, $m[0 + $k], $m[1 + $k], $m[2 + $k]);
                     $k += 3;
                 }
-                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+                // TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                // record reception time of this series of positions
 //                if ($n > 4) {
 //                    if ($o_pos === null)
@@ -114,7 +114,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                 $newPosition = true;
                 unpackPosition($m);
                 $posId = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
-                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+                // TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
 //                for ($i = 4; $i < count($m); $i++) {
                 for ($i = 3; $i < count($m); $i++) {
@@ -126,14 +126,14 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
             // part of divided sms message
             case "s":
-                // $newPosition = ...; ==> UZUPEŁNIć: nowa pozycja lub nie, zależnie od treści tej cz. sms
-                // ==> UZUPEŁNIĆ: zapisywanie części sms
+                // $newPosition = ...; TODO ==> UZUPEŁNIć: nowa pozycja lub nie, zależnie od treści tej cz. sms
+                // TODO ==> UZUPEŁNIĆ: zapisywanie części sms
                 break;
 
 
             // request for missing parts of divided sms message
             case "b":
-                // ==> UZUPEŁNIĆ: odpowiedź na żądanie dosłania części sms
+                // TODO ==> UZUPEŁNIĆ: odpowiedź na żądanie dosłania części sms
                 break;
         }
     }
@@ -218,7 +218,7 @@ function addRecivConfirm(&$msg, $samochod_id, &$recivConfirm, $type) {
 
 //------------------------------------------------------------------------------
 function clearReceivedSms($receivedMsgsIds) {
-    // ==> UZUPEŁNIĆ: sprawdzić czy wypełniły się luki w odbiorze jakichś sms
+    // TODO ==> UZUPEŁNIĆ: sprawdzić czy wypełniły się luki w odbiorze jakichś sms
     // i usunąć z bazy danych wszystkie sms, które zostały w całości potwierdzone
 }
 

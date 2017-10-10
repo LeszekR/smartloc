@@ -1,11 +1,11 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.baseTools;
 
 import android.util.Log;
 
-import java.util.List;
-
 import smartloc.driver.Util;
-import smartloc.driver.communication.raw.RawReceiver;
+import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.baseTools.RawReceiver;
 
 
 //==================================================================================================

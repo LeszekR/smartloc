@@ -5,7 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
-import smartloc.driver.communication.SenderScheduler;
+import smartloc.driver.communication.baseTools.Sender;
 
 
 //==================================================================================================
@@ -34,6 +34,6 @@ public class LocationSend_receiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         Log.d(LOG_TAG, "location_sender_receiver");
-        new SenderScheduler().trySendScheduledPackets();
+        new Sender().trySendScheduledPackets();
     }
 }

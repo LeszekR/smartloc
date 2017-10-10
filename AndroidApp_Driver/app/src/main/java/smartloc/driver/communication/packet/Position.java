@@ -1,4 +1,4 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.packet;
 
 import android.location.Location;
 import android.support.annotation.NonNull;

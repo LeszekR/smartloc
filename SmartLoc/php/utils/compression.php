@@ -1,5 +1,6 @@
 <?php
 
+//------------------------------------------------------------------------------
 /**
  * Funkcja dodająca do pierwszego znacznika czasu w tablicy dwie cyfry 5, w celu
  * uzupełnienia go do 10 cyfr.
@@ -13,10 +14,10 @@
  */
 function decompressFirstTimeStamp(&$timestamp) {
     $timestampComplement = '55';
-
     $timestamp .= $timestampComplement;
 }
 
+//------------------------------------------------------------------------------
 /**
  * Funkcja dekompresująca kolejny znacznik czasu w tablicy.
  *
@@ -33,6 +34,7 @@ function decompressTimestamp($previousTimestamp, &$currentTimestamp) {
     $currentTimestamp = substr_replace($previousTimestamp, $currentTimestamp, -2 - $length, $length);
 }
 
+//------------------------------------------------------------------------------
 /**
  * Funkcja dekompresująca kolejną współrzędną geograficzną w tablicy.
  *
@@ -85,6 +87,7 @@ function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
     }
 }
 
+//------------------------------------------------------------------------------
 /**
  * Funkcja dodająca kropkę dziesiętną do współrzędnej geograficznej.
  *
@@ -101,6 +104,58 @@ function addDecimalPointAndComplementToSixDigits(&$coordinate) {
 
     $coordinate .= $complement;
     $coordinate = substr_replace($coordinate, $dot, -6, 0);
+}
+
+//------------------------------------------------------------------------------
+/**
+ * Funkcja dekompresująca pozycje znajdujące się w przesłanej tablicy.
+ *
+ * @param array &$msgArray Tablica zawierająca kolejne pozycje
+ * @param bool $hasMsgId Flaga wskazująca, czy przesłany łańcuch znaków posiada identyfikator
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function unpackPosition(&$msgArray, $hasMsgId = false) {
+
+    $n = count($msgArray);  //liczba elementów tablicy
+    $k = 0;                 //bieżący indeks
+    $startIndex = 0;
+
+    if ($hasMsgId) {
+        $k = 1;
+        $startIndex = 1;
+    }
+
+    //==============Rozpakowanie pierwszego znacznika czasu====================
+    decompressFirstTimeStamp($msgArray[$k]);
+    //=========================================================================
+
+    $k += 3;
+
+    if ($n > 3) {
+        
+        do {
+            //dekompresja czasu
+            decompressTimestamp($msgArray[$k - 3], $msgArray[$k]);
+
+            //dekompresja długości geograficznej
+            decompressCoordinate($msgArray[$k - 2], $msgArray[$k + 1]);
+
+            //dekompresja szerokości geograficznej
+            decompressCoordinate($msgArray[$k - 1], $msgArray[$k + 2]);
+
+            $k += 3;
+        } while ($k + 2 < $n && !$hasMsgId);
+    }
+
+    // Dodanie kropek dziesiętnych
+    for ($i = $startIndex + 1; $i < $n; $i += 3) {
+        addDecimalPointAndComplementToSixDigits($msgArray[$i]);
+        addDecimalPointAndComplementToSixDigits($msgArray[$i + 1]);
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -126,55 +181,7 @@ function unpackMsg($zip) {
     return $text;
 }
 
-/**
- * Funkcja dekompresująca pozycje znajdujące się w przesłanej tablicy.
- *
- * @param array &$msgArray Tablica zawierająca kolejne pozycje
- * @param bool $hasMsgId Flaga wskazująca, czy przesłany łańcuch znaków posiada identyfikator
- * @return void
- *
- * @since 28.09.2017
- * @version 1.0
- * @author Dominik Kreński <dominik.krenski@gmail.com>
- */
-function unpackPosition(&$msgArray, $hasMsgId = false) {
-    $n = count($msgArray);  //liczba elementów tablicy
-    $startIndex = 0;
-    $k = 0;  //bieżący indeks
-
-    if ($hasMsgId) {
-        $k = 1;
-        $startIndex = 1;
-    }
-
-    //==============Rozpakowanie pierwszego znacznika czasu====================
-    decompressFirstTimeStamp($msgArray[$k]);
-    //=========================================================================
-
-    $k += 3;
-
-    if ($n > 3) {
-        do {
-            //dekompresja czasu
-            decompressTimestamp($msgArray[$k - 3], $msgArray[$k]);
-
-            //dekompresja długości geograficznej
-            decompressCoordinate($msgArray[$k - 2], $msgArray[$k + 1]);
-
-            //dekompresja szerokości geograficznej
-            decompressCoordinate($msgArray[$k - 1], $msgArray[$k + 2]);
-
-            $k += 3;
-        } while ($k + 2 < $n && !$hasMsgId);
-    }
-
-    // Dodanie kropek dziesiętnych
-    for ($i = $startIndex + 1; $i < $n; $i += 3) {
-        addDecimalPointAndComplementToSixDigits($msgArray[$i]);
-        addDecimalPointAndComplementToSixDigits($msgArray[$i + 1]);
-    }
-}
-
+//------------------------------------------------------------------------------
 /*function unpackPosition(&$msgArr, $hasMsgId = false) {
 
     $n = count($msgArr);  // ilość pozycji w tablicy

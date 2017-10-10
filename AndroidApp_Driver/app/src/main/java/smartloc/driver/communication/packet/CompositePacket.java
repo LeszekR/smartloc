@@ -1,4 +1,4 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.packet;
 
 import android.util.Log;
 
@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 import smartloc.driver.Main;
-import smartloc.driver.compression.CompressionUtils;
+import smartloc.driver.communication.compression.PositionsCompress;
 
 
 //==================================================================================================
@@ -70,39 +70,44 @@ public class CompositePacket {
         if (packets.get(0).getPacketTypeToServer().getSymbol() == 'p') {
 
             //Wykonanie pierwszej części kompresji
+            List<String> prev, next;
+
             for (int i = 0; i < packets.size(); i++) {
 
+                next = packets.get(i).getVars();
+
+                // first position
                 if (i == 0) {
-                    Log.d(LOG_TAG, "time: " + packets.get(i).getVars().get(0) +
-                            ", lon: " + packets.get(i).getVars().get(1) +
-                            ", lat: " + packets.get(i).getVars().get(2));
 
-                    sb.append(CompressionUtils.prepareTimestamp(Long.getLong(packets.get(i).getVars().get(0))));
+                    Log.d(LOG_TAG, "FIRST time: " + next.get(0) + ", lon: " + next.get(1) + ", lat: " + next.get(2));
+
+                    sb.append(PositionsCompress.prepareTimestamp(next.get(0)));
                     sb.append('*');
 
-                    String longitude = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i).getVars().get(1)));
-                    String latitude = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i).getVars().get(2)));
-
-                    sb.append(CompressionUtils.compressFirstPosition(longitude, latitude));
+                    String longitude = PositionsCompress.prepareCoordinate(next.get(1));
+                    String latitude = PositionsCompress.prepareCoordinate(next.get(2));
+                    sb.append(PositionsCompress.compressFirstPosition(longitude, latitude));
                 }
+
+                // following positions
                 else {
-                    Log.d(LOG_TAG, "time: " + packets.get(i).getVars().get(0) +
-                            ", lon: " + packets.get(i).getVars().get(1) +
-                            ", lat: " + packets.get(i).getVars().get(2));
+                    prev = packets.get(i - 1).getVars();
 
-                    timestamp1 = CompressionUtils.prepareTimestamp(Long.getLong(packets.get(i - 1).getVars().get(0)));
-                    longitude1 = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i - 1).getVars().get(1)));
-                    latitude1 = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i - 1).getVars().get(2)));
+                    Log.d(LOG_TAG, "NEXT time: " + next.get(0) + ", lon: " + next.get(1) + ", lat: " + next.get(2));
 
-                    timestamp2 = CompressionUtils.prepareTimestamp(Long.getLong(packets.get(i).getVars().get(0)));
-                    longitude2 = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i).getVars().get(1)));
-                    latitude2 = CompressionUtils.prepareCoordinate(Double.parseDouble(packets.get(i).getVars().get(2)));
+                    timestamp1 = PositionsCompress.prepareTimestamp(prev.get(0));
+                    longitude1 = PositionsCompress.prepareCoordinate(prev.get(1));
+                    latitude1 = PositionsCompress.prepareCoordinate(prev.get(2));
 
-                    sb.append(CompressionUtils.compressTimestamp(timestamp1, timestamp2));
+                    timestamp2 = PositionsCompress.prepareTimestamp(next.get(0));
+                    longitude2 = PositionsCompress.prepareCoordinate(next.get(1));
+                    latitude2 = PositionsCompress.prepareCoordinate(next.get(2));
+
+                    sb.append(PositionsCompress.compressTimestamp(timestamp1, timestamp2));
                     sb.append('*');
-                    sb.append(CompressionUtils.compressCoordinate(longitude1, longitude2));
+                    sb.append(PositionsCompress.compressCoordinate(longitude1, longitude2));
                     sb.append('*');
-                    sb.append(CompressionUtils.compressCoordinate(latitude1, latitude2));
+                    sb.append(PositionsCompress.compressCoordinate(latitude1, latitude2));
                     sb.append('*');
                 }
             }

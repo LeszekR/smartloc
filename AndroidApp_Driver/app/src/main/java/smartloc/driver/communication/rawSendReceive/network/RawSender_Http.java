@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw.network;
+package smartloc.driver.communication.rawSendReceive.network;
 
 import android.net.Uri;
 import android.util.Log;
@@ -20,12 +20,12 @@ import java.util.Map;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.communication.raw.BinaryDataWrapper;
+import smartloc.driver.communication.baseTools.BinaryDataWrapper;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
-import smartloc.driver.communication.CompositePacket;
-import smartloc.driver.communication.Packet;
-import smartloc.driver.communication.raw.RawSender;
+import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.baseTools.RawSender;
 
 
 //==================================================================================================
@@ -41,7 +41,31 @@ public class RawSender_Http {
     private static final String BOUNDARY_NAME = "*****";
 
 
+    // PUBLIC
+    //==============================================================================================
+    public void trySend(CompositePacket compositePacket) {
+
+        Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
+
+        packetsBeingSent.addAll(compositePacket.getPackets());
+
+        try {
+            new AsyncHttpRequest(compositePacket).execute();
+        }
+        catch (Exception e) {
+            Log.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
+            packetsBeingSent.removeAll(compositePacket.getPackets());
+        }
+    }
+
     //----------------------------------------------------------------------------------------------
+    public boolean isBeingSent(Packet packet) {
+        return packetsBeingSent.contains(packet);
+    }
+
+
+    // PACKAGE
+    //==============================================================================================
     void handleAsyncHttpRequestResponse(
             String response,
             int statusCode,
@@ -80,95 +104,6 @@ public class RawSender_Http {
                     Main.getInstance().getReceiver().getRawReceiver().received(response);
             }
         }
-    }
-
-
-    // PUBLIC
-    //==============================================================================================
-    public void trySend(CompositePacket compositePacket) {
-
-        Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
-
-        packetsBeingSent.addAll(compositePacket.getPackets());
-
-        try {
-            new AsyncHttpRequest(compositePacket).execute();
-        }
-        catch (Exception e) {
-            Log.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
-            packetsBeingSent.removeAll(compositePacket.getPackets());
-        }
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean isBeingSent(Packet packet) {
-        return packetsBeingSent.contains(packet);
-    }
-
-
-    // PRIVATE
-    //==============================================================================================
-    private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
-        Uri.Builder builder = new Uri.Builder();
-
-        if (params != null) {
-            for (Map.Entry<String, String> elem : params.entrySet()) {
-                builder.appendQueryParameter(elem.getKey(), elem.getValue());
-            }
-        }
-
-        String query = builder.build().getEncodedQuery();
-
-        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
-        writer.write(query);
-        writer.flush();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
-        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
-        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
-        writer.write("Content-Disposition: form-data; name=\"" +
-                fieldName + "\";filename=\"" +
-                filename + "\"\r\n");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
-        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
-
-        if (params != null) {
-            for (Map.Entry<String, String> elem : params.entrySet()) {
-                printBoundary(false, writer);
-                printContentDisposition(elem.getKey(), writer);
-
-                writer.write("\r\n");
-                writer.write(elem.getValue());
-                writer.write("\r\n");
-            }
-        }
-
-        if (file != null) {
-            printBoundary(false, writer);
-            printContentDisposition(file.getName(), file.getFilename(), writer);
-            writer.write("\r\n");
-            writer.flush();
-
-            os.write(file.getData());
-
-            writer.write("\r\n");
-        }
-
-        printBoundary(true, writer);
-        writer.flush();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -271,5 +206,71 @@ public class RawSender_Http {
             Log.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
             return null;
         }
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
+        Uri.Builder builder = new Uri.Builder();
+
+        if (params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                builder.appendQueryParameter(elem.getKey(), elem.getValue());
+            }
+        }
+
+        String query = builder.build().getEncodedQuery();
+
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+        writer.write(query);
+        writer.flush();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
+        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" +
+                fieldName + "\";filename=\"" +
+                filename + "\"\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+
+        if (params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                printBoundary(false, writer);
+                printContentDisposition(elem.getKey(), writer);
+
+                writer.write("\r\n");
+                writer.write(elem.getValue());
+                writer.write("\r\n");
+            }
+        }
+
+        if (file != null) {
+            printBoundary(false, writer);
+            printContentDisposition(file.getName(), file.getFilename(), writer);
+            writer.write("\r\n");
+            writer.flush();
+
+            os.write(file.getData());
+
+            writer.write("\r\n");
+        }
+
+        printBoundary(true, writer);
+        writer.flush();
     }
 }

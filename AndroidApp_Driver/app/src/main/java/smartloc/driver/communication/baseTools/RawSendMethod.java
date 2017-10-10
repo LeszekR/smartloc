@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw;
+package smartloc.driver.communication.baseTools;
 
 public enum RawSendMethod {
     NETWORK,

@@ -17,29 +17,29 @@ import smartloc.driver.tracking.trackingTools.LocationTracker;
 public class LocationReadSave_receiver extends BroadcastReceiver {
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
-    private static final String LOG_TAG = "MyLocationSender";
+    private static final String LOG_TAG = "LocationReadSave_rec";
 
 
     // BROADCAST RECEIVER
     //==============================================================================================
     @Override
     public void onReceive(Context context, Intent intent) {
-        Log.d(LOG_TAG, "onReceive: Received alarm.");
-        scheduleCurrentLocationSending();
+        Log.d(LOG_TAG, "onReceive()");
+        saveCurrentLocation();
     }
 
 
     // PUBLIC
     //==============================================================================================
     /**
-     * Records freshly received location in {@link 'SenderScheduler} for it to be later:
+     * Records freshly received location in {@link 'Sender} for it to be later:
      * 1. appended to locations previously recorded there
      * 2. and later still - sent in one packet to SmartLoc server by {@link .tracking.LocationMonitorService.LocationSendService}.
      */
-    public static void scheduleCurrentLocationSending() {
+    public static void saveCurrentLocation() {
         Location location = getLocationToSend();
         if (location != null)
-            Main.getInstance().getSender().schedulePosition(location);
+            Main.getInstance().getScheduler().savePosition(location);
     }
 
     //----------------------------------------------------------------------------------------------

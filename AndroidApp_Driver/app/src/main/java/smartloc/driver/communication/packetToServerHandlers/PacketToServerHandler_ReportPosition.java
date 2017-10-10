@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.driver.Main;
-import smartloc.driver.communication.Packet;
-import smartloc.driver.communication.PacketTypeToServer;
-import smartloc.driver.communication.Position;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.packet.PacketTypeToServer;
+import smartloc.driver.communication.packet.Position;
 
 //==================================================================================================
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {

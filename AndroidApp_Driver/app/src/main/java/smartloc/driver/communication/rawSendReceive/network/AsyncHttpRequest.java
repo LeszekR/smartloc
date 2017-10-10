@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw.network;
+package smartloc.driver.communication.rawSendReceive.network;
 
 import android.os.AsyncTask;
 import android.util.Log;
@@ -9,11 +9,10 @@ import java.util.Map;
 
 import smartloc.driver.Main;
 import smartloc.driver.Util;
-import smartloc.driver.communication.CompositePacket;
-import smartloc.driver.communication.Packet;
-import smartloc.driver.communication.PacketTypeToServer;
-import smartloc.driver.communication.raw.BinaryDataWrapper;
-import smartloc.driver.communication.raw.RawSender;
+import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.baseTools.BinaryDataWrapper;
+import smartloc.driver.communication.baseTools.RawSender;
 import smartloc.driver.persistentData.PersistentData;
 
 
@@ -37,9 +36,12 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         this.compositePacket = compositePacket;
     }
 
+
+    // ASYNC TASK
     //----------------------------------------------------------------------------------------------
     @Override
     protected String doInBackground(Void... methodParams) {
+
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
         Map<String, String> params = new HashMap<>();
@@ -66,7 +68,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         }
 
         Pair<String, Integer> result = Main.getInstance()
-                .getSender()
+                .getScheduler()
                 .getRawSender()
                 .getHttpRawSender()
                 .rawHttpRequest(params, data);
@@ -87,7 +89,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Override
     protected void onPostExecute(String unused) {
         Main.getInstance()
-                .getSender()
+                .getScheduler()
                 .getRawSender()
                 .getHttpRawSender()
                 .handleAsyncHttpRequestResponse(response, statusCode, usedPassword, compositePacket);

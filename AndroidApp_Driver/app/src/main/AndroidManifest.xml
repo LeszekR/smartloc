@@ -34,7 +34,7 @@
         <activity android:name=".activities.AllOrdersActivity" />
         <activity android:name=".activities.DrivingStyleActivity" />
 
-        <service android:name=".communication.raw.network.RawReceiver_Push">
+        <service android:name=".communication.rawSendReceive.network.RawReceiver_Push">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
@@ -46,7 +46,7 @@
         </service>
 
         <receiver
-            android:name=".communication.raw.sms.RawReceiver_Sms"
+            android:name=".communication.rawSendReceive.sms.RawReceiver_Sms"
             android:enabled="true">
             <intent-filter android:priority="2147483647">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />

@@ -1,4 +1,4 @@
-package smartloc.driver.communication.raw.sms;
+package smartloc.driver.communication.rawSendReceive.sms;
 
 import android.content.Context;
 import android.telephony.SmsManager;
@@ -11,16 +11,16 @@ import smartloc.driver.DebugSettings;
 import smartloc.driver.Main;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.Util;
-import smartloc.driver.communication.CompositePacket;
-import smartloc.driver.communication.Packet;
+import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.communication.packet.Packet;
 
-import static smartloc.driver.communication.raw.RawSender.SERVER_PHONE;
+import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
 public class RawSender_Sms {
 
-    private static final String LOG_TAG = "RawSender_Sms";
+    private static final String LOG_TAG = "RawSender";
 
     //----------------------------------------------------------------------------------------------
     public void trySend(CompositePacket compositePacket) {

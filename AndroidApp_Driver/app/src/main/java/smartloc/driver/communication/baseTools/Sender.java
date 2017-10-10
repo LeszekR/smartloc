@@ -1,4 +1,4 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.baseTools;
 
 import android.util.Log;
 
@@ -8,10 +8,10 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.Util;
-import smartloc.driver.communication.raw.RawSendMethod;
-import smartloc.driver.communication.raw.RawSender;
-import smartloc.driver.communication.raw.network.RawSender_Http;
 import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.rawSendReceive.network.RawSender_Http;
 
 
 /**
@@ -21,10 +21,10 @@ import smartloc.driver.persistentData.PersistentData;
  * Sends recorded messages and locations to the SmartLoc server.
  */
 //==================================================================================================
-public class SenderScheduler {
+public class Sender {
 
     //Constants
-    private static final String LOG_TAG = "SenderScheduler";
+    private static final String LOG_TAG = "Sender";
     private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
     private static final long MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000L * 60L * 60L * 24L * 3L; // 3 days
 
@@ -49,7 +49,7 @@ public class SenderScheduler {
      * Sends recorded messages and locations to the SmartLoc server.
      *
      * @param compositePacket      - {@link CompositePacket} to be sent
-     * @param tryToSendImmediately if true - SenderScheduler will try to send immediately
+     * @param tryToSendImmediately if true - Sender will try to send immediately
      */
     void schedule(CompositePacket compositePacket, boolean tryToSendImmediately) {
 
@@ -70,13 +70,13 @@ public class SenderScheduler {
      * Sends recorded messages and locations to the SmartLoc server.
      *
      * @param packet               - {@link Packet} to be sent
-     * @param tryToSendImmediately if true - SenderScheduler will try to send immediately
+     * @param tryToSendImmediately if true - Sender will try to send immediately
      */
     void schedule(Packet packet, boolean tryToSendImmediately) {
 
         Main main = Main.getInstance();
 
-        if (main.getSender().getRawSender().getHttpRawSender().packetsBeingSent.contains(packet)) {
+        if (main.getScheduler().getRawSender().getHttpRawSender().packetsBeingSent.contains(packet)) {
             Log.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
             return;
         }
@@ -122,7 +122,7 @@ public class SenderScheduler {
 
         // if there are any packets...
         if (!packetsToSend.isEmpty()) {
-            RawSender rawSender = Main.getInstance().getSender().getRawSender();
+            RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
             RawSender_Http httpRawSender = rawSender.getHttpRawSender();
 
             // leave only those which are not being sent by the http sender right now
@@ -145,7 +145,7 @@ public class SenderScheduler {
 
     //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_sms() {
-        RawSender rawSender = Main.getInstance().getSender().getRawSender();
+        RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
 
         if (!rawSender.getSmsRawSender().canSendSmsNow())
             return;
@@ -230,7 +230,7 @@ public class SenderScheduler {
     private boolean tryMergeWithExistingPacket(Packet packet) {
         Main main = Main.getInstance();
         PersistentData data = main.getPersistentData();
-        RawSender_Http httpRawSender = main.getSender().getRawSender().getHttpRawSender();
+        RawSender_Http httpRawSender = main.getScheduler().getRawSender().getHttpRawSender();
         List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
         Set<Packet> packetsToSend = data.getPacketsToSend();
 

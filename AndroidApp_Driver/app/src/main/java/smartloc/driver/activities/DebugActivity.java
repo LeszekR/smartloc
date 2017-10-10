@@ -17,8 +17,8 @@ import java.util.Set;
 import smartloc.driver.Main;
 import smartloc.driver.R;
 import smartloc.driver.Util;
-import smartloc.driver.communication.Packet;
-import smartloc.driver.communication.Sender;
+import smartloc.driver.communication.baseTools.Scheduler;
+import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.order.Order;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
@@ -47,22 +47,22 @@ public class DebugActivity extends BaseActivity {
             return;
         }
 
-        LocationReadSave_receiver.scheduleCurrentLocationSending();
+        LocationReadSave_receiver.saveCurrentLocation();
     }
 
     public void buttonSendFakeRouteOnClick(View view) {
-        Sender sender = Main.getInstance().getSender();
+        Scheduler sender = Main.getInstance().getScheduler();
 
-        sender.schedulePosition(0.0, 0.0, Util.getCurrentTimestamp());
+        sender.savePosition(0.0, 0.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.schedulePosition(30.0, 0.0, Util.getCurrentTimestamp());
+        sender.savePosition(30.0, 0.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.schedulePosition(30.0, 30.0, Util.getCurrentTimestamp());
+        sender.savePosition(30.0, 30.0, Util.getCurrentTimestamp());
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.schedulePosition(15.0, 30.0, Util.getCurrentTimestamp());
+        sender.savePosition(15.0, 30.0, Util.getCurrentTimestamp());
     }
 
     public void buttonRemoveAllTextMessagesOnClick(View view) {

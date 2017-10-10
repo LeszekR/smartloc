@@ -1,4 +1,4 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.baseTools;
 
 import android.util.Log;
 
@@ -8,9 +8,14 @@ import java.util.Set;
 
 import smartloc.driver.Main;
 import smartloc.driver.Util;
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.persistentData.PersistentData;
 
+
+//==================================================================================================
 public class AuthenticationChecker {
+
     //Data
     private int msUntilCheckPassword;
 
@@ -18,6 +23,9 @@ public class AuthenticationChecker {
     private static final String LOG_TAG = "AuthenticationChecker";
     private static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
 
+
+    // PUBLIC
+    //==============================================================================================
     public void update() {
         msUntilCheckPassword -= Main.UPDATE_DELTA_MS;
 
@@ -25,6 +33,9 @@ public class AuthenticationChecker {
             checkPassword();
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     private void checkPassword() {
         msUntilCheckPassword = MS_BETWEEN_CHECK_PASSWORD;
 
@@ -42,7 +53,7 @@ public class AuthenticationChecker {
             String firebaseId = FirebaseInstanceId.getInstance().getToken();
 
             if( firebaseId != null ) {
-                Main.getInstance().getSender().schedPasswordRequest(firebaseId);
+                Main.getInstance().getScheduler().schedPasswordRequest(firebaseId);
                 Log.d(LOG_TAG, "Sent password request.");
             }
             else
@@ -50,6 +61,7 @@ public class AuthenticationChecker {
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     private boolean anyPasswordRequestPacketQueued() {
         PersistentData persistentData = Main.getInstance().getPersistentData();
         Set<Packet> packetsToSend = persistentData.getPacketsToSend();

@@ -1,25 +1,31 @@
-package smartloc.driver.communication.raw.sms;
+package smartloc.driver.communication.rawSendReceive.sms;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.provider.Telephony;
-import android.telephony.PhoneNumberUtils;
 import android.telephony.SmsMessage;
 import android.util.Log;
 
 import smartloc.driver.DebugSettings;
 import smartloc.driver.Main;
 
-import static smartloc.driver.communication.raw.RawSender.SERVER_PHONE;
+import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
 
+
+//==================================================================================================
 public class RawReceiver_Sms extends BroadcastReceiver {
-    private static final String LOG_TAG = "RawReceiver_Sms";
+
+    private static final String LOG_TAG = "RawReceiver";
+
     private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
 
+
+    // BROADCAST RECEIVER
+    //==============================================================================================
     @Override
     public void onReceive(Context context, Intent intent) {
+
         if( !DebugSettings.USE_SMS )
             return;
 
@@ -27,6 +33,7 @@ public class RawReceiver_Sms extends BroadcastReceiver {
             Bundle bundle = intent.getExtras();
 
             if (bundle != null) {
+
                 // Get message objects.
                 Object[] pdus = (Object[]) bundle.get("pdus");
 

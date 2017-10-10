@@ -1,11 +1,11 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.packet;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import smartloc.driver.communication.raw.BinaryDataWrapper;
+import smartloc.driver.communication.baseTools.BinaryDataWrapper;
 
 //==================================================================================================
 public class Packet {
@@ -145,7 +145,6 @@ public class Packet {
     public boolean isFromServer() {
         return fromServer;
     }
-
     public int getInternalPacketID() {
         return internalPacketID;
     }
@@ -158,9 +157,7 @@ public class Packet {
     public PacketTypeToServer getPacketTypeToServer() {
         return packetTypeToServer;
     }
-    public List<String> getVars() {
-        return vars;
-    }
+    public List<String> getVars() { return vars; }
     public long getTimestampWhenFirstScheduledToSend() {
         return timestampWhenFirstScheduledToSend;
     }

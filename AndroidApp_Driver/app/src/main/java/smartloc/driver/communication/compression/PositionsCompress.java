@@ -1,4 +1,4 @@
-package smartloc.driver.compression;
+package smartloc.driver.communication.compression;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -13,16 +13,16 @@ import java.util.regex.Pattern;
  */
 
 //==================================================================================================
-public class CompressionUtils {
+public class PositionsCompress {
 
 
     // CONSTRUCTOR
     //==============================================================================================
     /**
      * Bezparametrowy konstruktor prywatny mający na celu uniemożliwienie
-     * przypadkowego utworzenia instancji klasy CompressionUtils
+     * przypadkowego utworzenia instancji klasy PositionsCompress
      */
-    private CompressionUtils() {}
+    private PositionsCompress() {}
 
 
     // PUBLIC
@@ -33,16 +33,30 @@ public class CompressionUtils {
      * @param timestamp czas sytemowy
      * @return String przetworzony czas
      */
-    public static String prepareTimestamp(long timestamp) {
+//    public static String prepareTimestamp(long timestamp) {
+//
+//        StringBuilder sb = new StringBuilder();
+//        String originalTimestamp = String.valueOf(timestamp);
+//
+//        int index = 8;  //Ilość znaków, które należy dodać do nowego łańcucha znaków
+//
+//        for (int i = 0; i < originalTimestamp.length(); i++) {
+//            if (i < index)
+//                sb.append(originalTimestamp.charAt(i));
+//        }
+//
+//        return sb.toString();
+//    }
+    public static String prepareTimestamp(String timestamp) {
+
         StringBuilder sb = new StringBuilder();
-        String originalTimestamp = String.valueOf(timestamp);
 
-        int index = 8;  //Ilość znaków, które należy dodać do nowego łańcucha znaków
+        // Liczba znaków, które należy dodać do nowego łańcucha znaków
+        int index = 8;
 
-        for (int i = 0; i < originalTimestamp.length(); i++) {
+        for (int i = 0; i < timestamp.length(); i++)
             if (i < index)
-                sb.append(originalTimestamp.charAt(i));
-        }
+                sb.append(timestamp.charAt(i));
 
         return sb.toString();
     }
@@ -55,9 +69,11 @@ public class CompressionUtils {
      * @param coordinate współrzędna geograficzna
      * @return String przetworzona współrzędna geograficzna
      */
-    public static String prepareCoordinate(double coordinate) {
+//    public static String prepareCoordinate(double coordinate) {
+    public static String prepareCoordinate(String originalCoordinate) {
+
         StringBuilder sb = new StringBuilder();
-        String originalCoordinate = String.valueOf(coordinate);
+//        String originalCoordinate = String.valueOf(coordinate);
         String[] stringArray = originalCoordinate.split("\\.");
 
         int index = 4;  //Liczba znaków po przecinku, które mają zostać dodane do nowego łańcucha znaków
@@ -96,6 +112,7 @@ public class CompressionUtils {
      * @return String skompresowany czas
      */
     private static String compress(String number1, String number2) {
+
         char character1 = '\0';
         char character2 = '\0';
         int length = number2.length();
@@ -125,9 +142,11 @@ public class CompressionUtils {
      * @return String skompresowane współrzędne geograficzne
      */
     public static String compressFirstPosition(String longitude, String latitude) {
+
         String[] firstCoordinateArray = longitude.split("\\.");
         String[] secondCoordinateArray = latitude.split("\\.");
         StringBuilder sb = new StringBuilder();
+
         sb.append(firstCoordinateArray[0]);
         sb.append(firstCoordinateArray[1]);
         sb.append("*");

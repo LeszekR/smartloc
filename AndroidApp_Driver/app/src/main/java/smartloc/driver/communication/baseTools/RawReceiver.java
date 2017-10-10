@@ -1,14 +1,20 @@
-package smartloc.driver.communication.raw;
+package smartloc.driver.communication.baseTools;
 
 import android.util.Log;
 
 import smartloc.driver.Main;
-import smartloc.driver.communication.CompositePacket;
+import smartloc.driver.communication.packet.CompositePacket;
 
+
+//==================================================================================================
 public class RawReceiver {
+
     //Constants
     private static final String LOG_TAG = "RawReceiver";
 
+
+    // PUBLIC
+    //==============================================================================================
     public void received(String message) {
         Log.v(LOG_TAG, "Received message from server: " + message);
 

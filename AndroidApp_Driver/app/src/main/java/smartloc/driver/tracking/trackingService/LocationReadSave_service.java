@@ -26,8 +26,8 @@ public class LocationReadSave_service extends Service {
 
     // TODO - make them global
     private final static String LOG_TAG = "FIRST_SERVICE";
-    private final static int DELAY = 1000;  //Opóźnienie wywołania metody (w milisekundach)
-    private final static int REPEAT_TIME = 1000; // Powtarzanie wywołania metody (w milisekundach)
+    private final static int DELAY = 1;  //Opóźnienie wywołania metody (w sekundach)
+    private final static int REPEAT_TIME = 5; // Powtarzanie wywołania metody (w sekundach)
 
     private Timer timer;
     private Intent serviceIntent;
@@ -60,7 +60,7 @@ public class LocationReadSave_service extends Service {
      */
     @Override
     public void onCreate() {
-        Log.d(LOG_TAG, "WYWOŁANO ocationReadSave_service.onCreate()");
+        Log.d(LOG_TAG, "WYWOŁANO METODĘ ON_CREATE() KLASY FIRST_SERVICE");
         super.onCreate();
     }
 
@@ -90,7 +90,7 @@ public class LocationReadSave_service extends Service {
             public void run() {
                 sendBroadcast(serviceIntent);
             }
-        }, DELAY, REPEAT_TIME);
+        }, DELAY * 1000, REPEAT_TIME * 1000);
     }
 
     //----------------------------------------------------------------------------------------------

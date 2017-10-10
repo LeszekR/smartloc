@@ -1,85 +1,83 @@
-package smartloc.driver.communication;
+package smartloc.driver.communication.baseTools;
 
 import android.graphics.Bitmap;
 import android.location.Location;
 
 import java.util.Set;
 
+import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.packet.Position;
 import smartloc.driver.communication.packetToServerHandlers.*;
-import smartloc.driver.communication.raw.RawSender;
 
 
 /**
- * Schedules locations and messages for sending by {@link SenderScheduler}.
- * {@link SenderScheduler} will try to send them immediately or later, depending on requirement.
+ * Schedules locations and messages for sending by {@link Sender}.
+ * {@link Sender} will try to send them immediately or later, depending on requirement.
  */
 //==================================================================================================
-public class Sender {
+public class Scheduler {
 
     //Constants
-    private static final String LOG_TAG = "Sender";
+    private static final String LOG_TAG = "Scheduler";
 
     //Data
     private RawSender rawSender = new RawSender();
-    private SenderScheduler scheduler = new SenderScheduler();
-
-    // TODO usunąć po testach
-    static private int fakeTimeIncr = 1;
+    private Sender sender = new Sender();
 
 
     // PUBLIC
     //==============================================================================================
     public void update() {
-        scheduler.update();
+        sender.update();
     }
 
     //----------------------------------------------------------------------------------------------
-    public void schedulePosition(Location location) {
-        schedulePosition(location.getLongitude(),
+    public void savePosition(Location location) {
+        savePosition(location.getLongitude(),
                 location.getLatitude(),
-                location.getTime() / 1000 + fakeTimeIncr);
+                location.getTime());
     }
 
     //----------------------------------------------------------------------------------------------
-    public void schedulePosition(double longitude, double latitude, long timestamp) {
+    public void savePosition(double longitude, double latitude, long timestamp) {
         Packet packet = PacketToServerHandler_ReportPosition.build(timestamp, longitude, latitude);
-        scheduler.schedule(packet, false);
+        sender.schedule(packet, false);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedulePositions(Set<Position> positions) {
         Packet packet = PacketToServerHandler_ReportPosition.build(positions);
-        scheduler.schedule(packet, true);
+        sender.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void scheduleTextMessage(String text, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessage.build(text, textMessageID);
-        scheduler.schedule(packet, true);
+        sender.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void scheduleTextMessage(String text, Bitmap photo, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessageWithImage.build(text, photo, textMessageID);
-        scheduler.schedule(packet, true);
+        sender.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedPasswordRequest(String firebaseId) {
         Packet packet = PacketToServerHandler_Activate.build(firebaseId);
-        scheduler.schedule(packet, true);
+        sender.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedConfirmedTextMessageReception(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageReception.build(textMessageID);
-        scheduler.schedule(packet, true);
+        sender.schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedConfirmedTextMessageView(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageView.build(textMessageID);
-        scheduler.schedule(packet, true);
+        sender.schedule(packet, true);
     }
 
 
