@@ -12,7 +12,6 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.support.v4.content.FileProvider;
 import android.text.Html;
-import android.util.Log;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -30,7 +29,7 @@ import smartloc.driver.main.Main;
 import smartloc.driver.R;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
-import smartloc.driver.communication.baseTools.Scheduler;
+import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
 import smartloc.driver.textMessages.TextMessageUtility;
@@ -134,7 +133,7 @@ public class TextMessagesActivity extends WebViewActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.v(LOG_TAG, "TextMessagesActivity created.");
+        MyLog.v(LOG_TAG, "TextMessagesActivity created.");
     }
 
     //----------------------------------------------------------------------------------------------

@@ -28,7 +28,7 @@ public class LocationReadSave_service extends Service {
     // TODO - make them global
     private final static String LOG_TAG = "LocationReadSave_SERV";
     private final static int DELAY = 1;  //Opóźnienie wywołania metody (w sekundach)
-    private final static int REPEAT_TIME = 5; // Powtarzanie wywołania metody (w sekundach)
+    private final static int REPEAT_TIME = 2; // Powtarzanie wywołania metody (w sekundach)
 
     private Timer timer;
     private Intent serviceIntent;

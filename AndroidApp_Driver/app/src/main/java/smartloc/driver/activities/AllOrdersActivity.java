@@ -8,6 +8,7 @@ import java.util.Set;
 
 import smartloc.driver.main.Main;
 import smartloc.driver.R;
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.order.Order;
 import smartloc.driver.textMessages.TextMessageUIUtility;
@@ -55,7 +56,7 @@ public class AllOrdersActivity extends WebViewActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.v(LOG_TAG, "AllOrdersActivity created.");
+        MyLog.v(LOG_TAG, "AllOrdersActivity created.");
     }
 
     public void buttonMessagesOnClick(View view) {

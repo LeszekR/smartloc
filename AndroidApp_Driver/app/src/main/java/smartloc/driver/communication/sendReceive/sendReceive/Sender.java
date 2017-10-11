@@ -1,16 +1,18 @@
-package smartloc.driver.communication.baseTools;
+package smartloc.driver.communication.sendReceive.sendReceive;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
+import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.rawSendReceive.network.RawSender_Http;
+import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
 
 
 /**
@@ -101,7 +103,8 @@ public class Sender {
     }
 
     //----------------------------------------------------------------------------------------------
-    /** Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
+    /**
+     * Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
      * First will try to send them via network, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
@@ -153,6 +156,7 @@ public class Sender {
 
         // if there are any packets...
         if (!packetsToSend.isEmpty()) {
+
             // let's see if there's at least 1 packet which can be sent via sms
             // and which we first tried to send a long time ago
             boolean anyLongTimeAgo = false;
@@ -169,18 +173,16 @@ public class Sender {
                 return;
 
             List<Packet> filteredPacketsToSend = new ArrayList<>();
-            for (Packet packet : packetsToSend) {
+            for (Packet packet : packetsToSend)
                 if (packet.getPacketTypeToServer().getCanBeSentViaSms())
                     filteredPacketsToSend.add(packet);
-            }
 
             // try send if there are any
             if (!filteredPacketsToSend.isEmpty()) {
                 List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
 
-                for (CompositePacket compositePacket : compositePackets) {
+                for (CompositePacket compositePacket : compositePackets)
                     rawSender.trySend(compositePacket, RawSendMethod.SMS);
-                }
             }
         }
     }
@@ -192,30 +194,25 @@ public class Sender {
     private List<CompositePacket> mergeIntoCompositePackets(List<Packet> packets) {
 
         List<CompositePacket> compositePackets = new ArrayList<>();
+        List<Packet> locations = new ArrayList<>();
+        List<Packet> remainingPackets = new ArrayList<>();
 
-        // first, get all the packets which have to be sent individually
         for (Packet packet : packets) {
+
+            // ... first, get all the packets which have to be sent individually
             if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
-        }
 
-        // then, merge the rest into
-        // - one single composite packet,
-        // - separating locations into second composite packet
-        List<Packet> remainingPackets = new ArrayList<>();
-        List<Packet> locations = new ArrayList<>();
-
-        for (Packet packet : packets) {
-//            if (!packet.getPacketTypeToServer().getHasToBeSentIndividually())
-
-            if (packet.getPacketTypeToServer().getSymbol() == 'p')
+            // ... separate locations into their own composite packet
+            else if (packet.getPacketTypeToServer().getSymbol() == 'p')
                 locations.add(packet);
+
+            // ... then, merge the rest into one single composite packet,
             else
                 remainingPackets.add(packet);
         }
 
 
-        // TODO: przetestować czy to rozdzielenie prawidłowo separuje pakiety z pozycjami
         if (!locations.isEmpty())
             compositePackets.add(new CompositePacket(locations));
 
@@ -227,6 +224,7 @@ public class Sender {
 
     //----------------------------------------------------------------------------------------------
     private boolean tryMergeWithExistingPacket(Packet packet) {
+
         Main main = Main.getInstance();
         PersistentData data = main.getPersistentData();
         RawSender_Http httpRawSender = main.getScheduler().getRawSender().getHttpRawSender();
@@ -234,6 +232,7 @@ public class Sender {
         Set<Packet> packetsToSend = data.getPacketsToSend();
 
         for (Packet packetToSend : packetsToSend) {
+
             // we can't merge it with packets of different type
             if (packetToSend.getPacketTypeToServer() != packet.getPacketTypeToServer())
                 continue;
@@ -242,8 +241,8 @@ public class Sender {
             if (packetsBeingSent.contains(packetToSend))
                 continue;
 
+            // successfully merged!
             if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet.getVars())) {
-                // successfully merged!
                 packet.setAbsorbedByAnotherPacket(true);
                 data.setPacketsToSend(packetsToSend); // set again, because packetToSend has changed
                 return true;

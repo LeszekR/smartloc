@@ -1,16 +1,16 @@
-package smartloc.driver.communication.rawSendReceive.sms;
+package smartloc.driver.communication.sendReceive.rawSms;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.SmsMessage;
-import android.util.Log;
 
 import smartloc.driver.utils.DebugSettings;
 import smartloc.driver.main.Main;
+import smartloc.driver.utils.MyLog;
 
-import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
+import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
@@ -52,7 +52,7 @@ public class RawReceiver_Sms extends BroadcastReceiver {
                     message.append(SmsMessage.createFromPdu((byte[]) pdu).getMessageBody());
                 }
 
-                Log.v(LOG_TAG, "Received packet via sms: " + message.toString());
+                MyLog.v(LOG_TAG, "Received packet via sms: " + message.toString());
 
                 Main.getInstance().getReceiver().getRawReceiver()
                         .received(message.toString());

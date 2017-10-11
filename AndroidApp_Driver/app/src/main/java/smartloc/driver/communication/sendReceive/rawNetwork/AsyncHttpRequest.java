@@ -1,4 +1,4 @@
-package smartloc.driver.communication.rawSendReceive.network;
+package smartloc.driver.communication.sendReceive.rawNetwork;
 
 import android.os.AsyncTask;
 import android.util.Pair;
@@ -11,8 +11,8 @@ import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.baseTools.BinaryDataWrapper;
-import smartloc.driver.communication.baseTools.RawSender;
+import smartloc.driver.utils.BinaryDataWrapper;
+import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.persistentData.PersistentData;
 
 

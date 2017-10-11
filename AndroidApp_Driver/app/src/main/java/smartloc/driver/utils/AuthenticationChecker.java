@@ -1,4 +1,4 @@
-package smartloc.driver.communication.baseTools;
+package smartloc.driver.utils;
 
 import com.google.firebase.iid.FirebaseInstanceId;
 

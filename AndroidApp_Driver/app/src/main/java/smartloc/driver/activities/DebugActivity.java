@@ -3,7 +3,6 @@ package smartloc.driver.activities;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Toast;
 
@@ -18,7 +17,7 @@ import smartloc.driver.main.Main;
 import smartloc.driver.R;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
-import smartloc.driver.communication.baseTools.Scheduler;
+import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.order.Order;
 import smartloc.driver.persistentData.PersistentData;
@@ -45,7 +44,7 @@ public class DebugActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.v(LOG_TAG, "DebugActivity created.");
+        MyLog.v(LOG_TAG, "DebugActivity created.");
     }
 
 

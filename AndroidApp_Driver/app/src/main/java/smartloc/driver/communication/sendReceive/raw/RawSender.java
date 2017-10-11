@@ -1,9 +1,8 @@
-package smartloc.driver.communication.baseTools;
-
-import android.util.Log;
+package smartloc.driver.communication.sendReceive.raw;
 
 import smartloc.driver.communication.packet.CompositePacket;
-import smartloc.driver.communication.rawSendReceive.network.RawSender_Http;
+import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
+import smartloc.driver.utils.MyLog;
 
 
 /**
@@ -12,12 +11,13 @@ import smartloc.driver.communication.rawSendReceive.network.RawSender_Http;
 //==================================================================================================
 public class RawSender {
 
+    private static final String LOG_TAG = "RawSender";
+
     //Data
     private RawSender_Http http = new RawSender_Http();
-    private smartloc.driver.communication.rawSendReceive.sms.RawSender_Sms sms = new smartloc.driver.communication.rawSendReceive.sms.RawSender_Sms();
+    private smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms sms = new smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms();
 
     //Constants
-    private static final String LOG_TAG = "RawSender";
 //    public static final String SERVER_IP = "31.179.162.230";
     public static final String SERVER_IP = "192.168.2.254";
     public static final String SERVER_PHONE = "123456789";
@@ -32,7 +32,8 @@ public class RawSender {
      * Sends messages to SmartLoc server.
      */
     public void trySend(CompositePacket compositePacket, RawSendMethod method) {
-        Log.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
+//        MyLog.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
+        MyLog.v(LOG_TAG, "Sending composite packet to server");
 
         switch (method) {
             case NETWORK:
@@ -54,7 +55,7 @@ public class RawSender {
     public RawSender_Http getHttpRawSender() {
         return http;
     }
-    public smartloc.driver.communication.rawSendReceive.sms.RawSender_Sms getSmsRawSender() {
+    public smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms getSmsRawSender() {
         return sms;
     }
 }

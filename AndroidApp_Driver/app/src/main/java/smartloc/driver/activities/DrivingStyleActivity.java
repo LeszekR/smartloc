@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.util.Log;
 
 import smartloc.driver.R;
+import smartloc.driver.utils.MyLog;
 
 
 public class DrivingStyleActivity extends BaseActivity {
@@ -19,6 +20,6 @@ public class DrivingStyleActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.v(LOG_TAG, "DrivingStyleActivity created.");
+        MyLog.v(LOG_TAG, "DrivingStyleActivity created.");
     }
 }

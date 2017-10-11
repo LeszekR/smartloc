@@ -5,6 +5,7 @@ import android.util.Log;
 import android.view.View;
 
 import smartloc.driver.R;
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.textMessages.TextMessageUtility;
 
@@ -21,7 +22,7 @@ public class QuickMessagesActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        Log.v(LOG_TAG, "QuickMessagesActivity created.");
+        MyLog.v(LOG_TAG, "QuickMessagesActivity created.");
     }
 
     public void buttonLoadingInProgressOnClick(View view) {

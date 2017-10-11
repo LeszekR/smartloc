@@ -1,7 +1,10 @@
 package smartloc.driver.communication.compression;
 
+import android.location.Location;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 
 /**
  * Klasa narzędziowa zawierająca funkcje wykorzystywane przy kompresji donych
@@ -11,18 +14,18 @@ import java.util.regex.Pattern;
  * @version 1.0
  * @since 16-09-2017
  */
-
 //==================================================================================================
-public class PositionsCompress {
+public class CompressorTools {
 
 
     // CONSTRUCTOR
     //==============================================================================================
     /**
      * Bezparametrowy konstruktor prywatny mający na celu uniemożliwienie
-     * przypadkowego utworzenia instancji klasy PositionsCompress
+     * przypadkowego utworzenia instancji klasy CompressorTools
      */
-    private PositionsCompress() {}
+    private CompressorTools() {
+    }
 
 
     // PUBLIC
@@ -33,20 +36,6 @@ public class PositionsCompress {
      * @param timestamp czas sytemowy
      * @return String przetworzony czas
      */
-//    public static String prepareTimestamp(long timestamp) {
-//
-//        StringBuilder sb = new StringBuilder();
-//        String originalTimestamp = String.valueOf(timestamp);
-//
-//        int index = 8;  //Ilość znaków, które należy dodać do nowego łańcucha znaków
-//
-//        for (int i = 0; i < originalTimestamp.length(); i++) {
-//            if (i < index)
-//                sb.append(originalTimestamp.charAt(i));
-//        }
-//
-//        return sb.toString();
-//    }
     public static String prepareTimestamp(String timestamp) {
 
         StringBuilder sb = new StringBuilder();
@@ -69,37 +58,31 @@ public class PositionsCompress {
      * @param coordinate współrzędna geograficzna
      * @return String przetworzona współrzędna geograficzna
      */
-//    public static String prepareCoordinate(double coordinate) {
-    public static String prepareCoordinate(String originalCoordinate) {
+    public static String prepareCoordinate(String coordinate) {
 
         StringBuilder sb = new StringBuilder();
-//        String originalCoordinate = String.valueOf(coordinate);
-        String[] stringArray = originalCoordinate.split("\\.");
+        String[] stringArray = coordinate.split("\\.");
 
-        int index = 4;  //Liczba znaków po przecinku, które mają zostać dodane do nowego łańcucha znaków
+        //Liczba znaków po przecinku, które mają zostać dodane do nowego łańcucha znaków
+        int index = 4;
 
         //Dopisanie do StringBuild liczb przed przecinkiem
-        for (int i = 0; i < stringArray[0].length(); i++)
-            sb.append(stringArray[0].charAt(i));
+        sb.append(stringArray[0]);
 
         sb.append('.');
 
         // Dopisanie do StringBuilder liczb po przecinku
-        if (stringArray[1].length() < index) {
-            int i = 0;
+        int i = 0;
 
-            //Przepisanie liczb z tablicy stringArray
-            for (; i < stringArray[1].length(); i++)
-                sb.append(stringArray[1].charAt(i));
+        //Przepisanie liczb z tablicy stringArray
+        for (; i < stringArray[1].length() && i < index; i++)
+            sb.append(stringArray[1].charAt(i));
 
-            //Uzupełnienie pozostałych miejsc 0
+        //Uzupełnienie pozostałych miejsc 0
+        if (stringArray[1].length() < index)
             for (; i < index; i++)
                 sb.append('0');
-        } else {
-            for (int i = 0; i < stringArray[1].length(); i++)
-                if (i < index)
-                    sb.append(stringArray[1].charAt(i));
-        }
+
         return sb.toString();
     }
 
@@ -134,31 +117,6 @@ public class PositionsCompress {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * Kompresja współrzędnych geograficznych początkowej pozycji pojazdu (usunięcie kropki
-     * dziesiętnej)
-     *
-     * @param longitude długość geograficzna
-     * @param latitude szerokość geograficzna
-     * @return String skompresowane współrzędne geograficzne
-     */
-    public static String compressFirstPosition(String longitude, String latitude) {
-
-        String[] firstCoordinateArray = longitude.split("\\.");
-        String[] secondCoordinateArray = latitude.split("\\.");
-        StringBuilder sb = new StringBuilder();
-
-        sb.append(firstCoordinateArray[0]);
-        sb.append(firstCoordinateArray[1]);
-        sb.append("*");
-        sb.append(secondCoordinateArray[0]);
-        sb.append(secondCoordinateArray[1]);
-        sb.append("*");
-
-        return sb.toString();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    /**
      * Kompresja czasu systemowego
      *
      * @param timestamp1 czas wzorcowy
@@ -171,18 +129,38 @@ public class PositionsCompress {
 
     //----------------------------------------------------------------------------------------------
     /**
+     * Kompresja współrzędnych geograficznych początkowej pozycji pojazdu (usunięcie kropki
+     * dziesiętnej)
+     *
+     * @param coord długość lub szerokość geograficzna
+     * @return String skompresowane współrzędne geograficzne
+     */
+    public static String compressFirstCoord(String coord) {
+
+        StringBuilder sb = new StringBuilder();
+        String[] coordArray = coord.split("\\.");
+
+        sb.append(coordArray[0]);
+        sb.append(coordArray[1]);
+
+        return sb.toString();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    /**
      * Kompresja współrzędnych geograficznych kolejnych pozycji
      * <ul>
-     *     <li>Pozycje mają tyle samo cyfr, przepisywanie pozycji od pierwszej znalezionej różnicy</li>
-     *     <li>Pozycja do skompresowania ma mnie cyfr, dodanie znaku ! i przepisanie wszystkich cyfr</li>
-     *     <li>Pozycja do skompresowania ma więcej cyfr, przepisanie wszystkich cyfr</li>
+     * <li>Pozycje mają tyle samo cyfr, przepisywanie pozycji od pierwszej znalezionej różnicy</li>
+     * <li>Pozycja do skompresowania ma mnie cyfr, dodanie znaku ! i przepisanie wszystkich cyfr</li>
+     * <li>Pozycja do skompresowania ma więcej cyfr, przepisanie wszystkich cyfr</li>
      * </ul>
      *
      * @param coordinate1 pozycja wzorcowa
      * @param coordinate2 pozycja do skompresowania
      * @return String skompresowana pozycja
      */
-    public static String compressCoordinate(String coordinate1, String coordinate2) {
+    public static String compressNextCoord(String coordinate1, String coordinate2) {
+
         StringBuilder sb = new StringBuilder();
         char character1 = coordinate1.charAt(0);
         char character2 = coordinate2.charAt(0);
@@ -212,10 +190,12 @@ public class PositionsCompress {
         //Kompresja części przed przecinkiem
         if (length1 == length2) {
             sb.append(compress(firstCoordinate[0], secondCoordinate[0]));
-        } else if (length2 < length1) {
+        }
+        else if (length2 < length1) {
             sb.append('!');
             sb.append(secondCoordinate[0]);
-        } else {
+        }
+        else {
             sb.append(secondCoordinate[0]);
         }
 
@@ -256,16 +236,19 @@ public class PositionsCompress {
 
                 if (sign == '!') {
                     plusMinusSign = (char) exclamationMark;
-                } else if (value.charAt(0) == '!') {
+                }
+                else if (value.charAt(0) == '!') {
                     value = value.substring(1);
 
                     if (sign == '-')
                         plusMinusSign = (char) minusAndExclamationMark;
                     else
                         plusMinusSign = (char) plusAndExclamationMark;
-                } else if (sign == '-') {
+                }
+                else if (sign == '-') {
                     plusMinusSign = (char) minusSign;
-                } else {
+                }
+                else {
                     plusMinusSign = (char) plusSign;
                 }
             }
@@ -276,7 +259,8 @@ public class PositionsCompress {
             do {
                 result = String.valueOf(number % 240) + result;
                 number /= 240;
-            } while (number != 0);
+            }
+            while (number != 0);
 
             //Dodanie liczby znaków do odczytania przez dekompresor, jeśli liczba ta jest inna niż domyślna
             resultLength = result.length();
@@ -298,6 +282,7 @@ public class PositionsCompress {
     }
 
 
+
     // PRIVATE
     //==============================================================================================
     /**
@@ -305,10 +290,10 @@ public class PositionsCompress {
      *
      * @param value znak do sprawdzenia
      * @return boolean flaga wskazująca, czy dany znak jest liczbą
-     *                  <ul>
-     *                      <li>true - znak jest liczbą</li>
-     *                      <li>false - znak nie jest liczbą</li>
-     *                  </ul>
+     * <ul>
+     * <li>true - znak jest liczbą</li>
+     * <li>false - znak nie jest liczbą</li>
+     * </ul>
      */
     private static boolean isNumeric(String value) {
         Pattern pattern = Pattern.compile("\\d");

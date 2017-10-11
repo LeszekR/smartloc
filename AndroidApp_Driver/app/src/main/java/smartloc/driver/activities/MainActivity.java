@@ -14,6 +14,7 @@ import smartloc.driver.utils.DebugSettings;
 import smartloc.driver.utils.LanguageCodes;
 import smartloc.driver.main.Main;
 import smartloc.driver.R;
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.dialogs.ConfirmExitDialog;
 import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
@@ -42,7 +43,7 @@ public class MainActivity extends BaseActivity {
 
         initLayout();
 
-        Log.v(LOG_TAG, "MainActivity created.");
+        MyLog.v(LOG_TAG, "MainActivity created.");
     }
 
 

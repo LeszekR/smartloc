@@ -42,7 +42,7 @@ public class LogActivity extends WebViewActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        Log.v(LOG_TAG, "LogActivity created.");
+        MyLog.v(LOG_TAG, "LogActivity created.");
     }
 
     //----------------------------------------------------------------------------------------------

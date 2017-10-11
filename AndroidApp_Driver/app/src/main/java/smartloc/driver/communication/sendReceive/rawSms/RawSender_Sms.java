@@ -1,9 +1,8 @@
-package smartloc.driver.communication.rawSendReceive.sms;
+package smartloc.driver.communication.sendReceive.rawSms;
 
 import android.content.Context;
 import android.telephony.SmsManager;
 import android.telephony.TelephonyManager;
-import android.util.Log;
 
 import java.util.Set;
 
@@ -15,7 +14,7 @@ import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
 
-import static smartloc.driver.communication.baseTools.RawSender.SERVER_PHONE;
+import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
@@ -25,10 +24,11 @@ public class RawSender_Sms {
 
     //----------------------------------------------------------------------------------------------
     public void trySend(CompositePacket compositePacket) {
-        Log.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
+//        MyLog.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
+        MyLog.v(LOG_TAG, "Sending composite packet via sms: ");
 
         if( !DebugSettings.USE_SMS ) {
-            Log.v(LOG_TAG, "Not sending because sms functionality disabled via debug settings.");
+            MyLog.v(LOG_TAG, "Not sending because sms functionality disabled via debug settings.");
             return;
         }
 

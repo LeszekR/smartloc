@@ -57,7 +57,7 @@ class LocationTrackerProvider implements LocationListener {
         testLoc = new Location("nikt");
         testLoc.setTime(1507655030);
         testLoc.setLatitude(18.571706);
-        testLoc.setLongitude(54.340397);
+        testLoc.setLongitude(0.340397);
         // TODO: wyrzucić po testach **************************
     }
 
@@ -101,9 +101,9 @@ class LocationTrackerProvider implements LocationListener {
     public Location getLocation() {
 
         // TODO: wyrzucić po testach **************************
-        long newTime = testLoc.getTime() + (long)(Math.random() * 30);
-        double newLat = testLoc.getLatitude() + -0.4 + Math.random();
-        double newLng = testLoc.getLongitude() + -0.8 + Math.random();
+        long newTime = testLoc.getTime() + (long) (Math.random() * 12000);
+        double newLat = testLoc.getLatitude() + (0.6 - Math.random()) / 10;
+        double newLng = testLoc.getLongitude() + (0.8 - Math.random()) / 10;
         testLoc.setTime(newTime);
         testLoc.setLatitude(newLat);
         testLoc.setLongitude(newLng);

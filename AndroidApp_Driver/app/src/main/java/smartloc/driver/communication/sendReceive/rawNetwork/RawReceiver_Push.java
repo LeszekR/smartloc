@@ -1,6 +1,4 @@
-package smartloc.driver.communication.rawSendReceive.network;
-
-import android.util.Log;
+package smartloc.driver.communication.sendReceive.rawNetwork;
 
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
@@ -8,7 +6,7 @@ import com.google.firebase.messaging.RemoteMessage;
 import java.util.Map;
 
 import smartloc.driver.main.Main;
-import smartloc.driver.communication.baseTools.RawSender;
+import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.utils.MyLog;
 
 
@@ -32,7 +30,7 @@ public class RawReceiver_Push extends FirebaseMessagingService {
 
             if (messageData.containsKey(RawSender.COMPOSITE_PACKET_KEY)) {
                 String messageString = messageData.get(RawSender.COMPOSITE_PACKET_KEY);
-                Log.v(LOG_TAG, "Received push message: " + messageString);
+                MyLog.v(LOG_TAG, "Received push message: " + messageString);
                 Main.getInstance().getReceiver().getRawReceiver().received(messageString);
             }
             else

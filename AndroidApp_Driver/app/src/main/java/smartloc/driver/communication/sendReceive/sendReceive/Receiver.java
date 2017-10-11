@@ -1,5 +1,6 @@
-package smartloc.driver.communication.baseTools;
+package smartloc.driver.communication.sendReceive.sendReceive;
 
+import smartloc.driver.communication.sendReceive.raw.RawReceiver;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;

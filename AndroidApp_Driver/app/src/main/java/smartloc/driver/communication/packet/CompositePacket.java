@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import smartloc.driver.communication.compression.Compressor;
 import smartloc.driver.main.Main;
-import smartloc.driver.communication.compression.PositionsCompress;
 import smartloc.driver.utils.MyLog;
 
 
@@ -50,72 +50,32 @@ public class CompositePacket {
 
         StringBuilder sb = new StringBuilder();
 
-
         // Locations
         if (packets.get(0).getPacketTypeToServer().getSymbol() == 'p') {
-
-            //Wykonanie pierwszej części kompresji
-            String timestamp1 = "";
-            String timestamp2 = "";
-            String longitude1 = "";
-            String longitude2 = "";
-            String latitude1 = "";
-            String latitude2 = "";
-            String lat, lng;
-
-            List<String> prev, next;
-
-            for (int i = 0; i < packets.size(); i++) {
-
-                next = packets.get(i).getVars();
-
-                // first position
-                if (i == 0) {
-                    MyLog.d(LOG_TAG, "FIRST time: " + next.get(0) + ", lon: " + next.get(1) + ", lat: " + next.get(2));
-
-                    sb.append(PositionsCompress.prepareTimestamp(next.get(0)));
-                    sb.append('*');
-
-                    lng = PositionsCompress.prepareCoordinate(next.get(1));
-                    lat = PositionsCompress.prepareCoordinate(next.get(2));
-                    sb.append(PositionsCompress.compressFirstPosition(lng, lat));
-                }
-
-                // following positions
-                else {
-                    MyLog.d(LOG_TAG, "NEXT time: " + next.get(0) + ", lon: " + next.get(1) + ", lat: " + next.get(2));
-
-                    prev = packets.get(i - 1).getVars();
-
-                    timestamp1 = PositionsCompress.prepareTimestamp(prev.get(0));
-                    longitude1 = PositionsCompress.prepareCoordinate(prev.get(1));
-                    latitude1 = PositionsCompress.prepareCoordinate(prev.get(2));
-
-                    timestamp2 = PositionsCompress.prepareTimestamp(next.get(0));
-                    longitude2 = PositionsCompress.prepareCoordinate(next.get(1));
-                    latitude2 = PositionsCompress.prepareCoordinate(next.get(2));
-
-                    sb.append(PositionsCompress.compressTimestamp(timestamp1, timestamp2));
-                    sb.append('*');
-                    sb.append(PositionsCompress.compressCoordinate(longitude1, longitude2));
-                    sb.append('*');
-                    sb.append(PositionsCompress.compressCoordinate(latitude1, latitude2));
-                    sb.append('*');
-                }
-            }
-            MyLog.d(LOG_TAG, "skompresowany: " + sb.toString());
+            Compressor.compressPositionPackets(sb, packets);
+            MyLog.d(LOG_TAG, "seria pozycji: " + sb.toString());
         }
 
-
-        // Other msgs
+        // Other messages
         else {
-            for (Packet packet : packets) {
-                sb.append(PacketFormat.PACKET_SEPARATOR);
-                sb.append(packet.toSendableString());
-            }
-            MyLog.d(LOG_TAG, "NIE skompresowany: " + sb.toString());
+            stringifyNonPositionPackets(sb);
+            MyLog.d(LOG_TAG, "inne wiadomosci: " + sb.toString());
         }
         return sb.toString();
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    /**
+     * Turns all packets into one string separating them with PACKET_SEPARATOR from {@link PacketFormat}.
+     * @param sb - string builder to which all the packets will be added.
+     */
+    private void stringifyNonPositionPackets(StringBuilder sb) {
+        for (Packet packet : packets) {
+            sb.append(PacketFormat.PACKET_SEPARATOR);
+            sb.append(packet.toSendableString());
+        }
     }
 
 

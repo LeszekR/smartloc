@@ -5,7 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import smartloc.driver.communication.baseTools.BinaryDataWrapper;
+import smartloc.driver.utils.BinaryDataWrapper;
+
 
 //==================================================================================================
 public class Packet {
@@ -24,6 +25,7 @@ public class Packet {
     // Constructors
     //==============================================================================================
     public Packet(String sendableString, int internalPacketID, boolean fromServer) {
+
         this.internalPacketID = internalPacketID;
         this.fromServer = fromServer;
         binaryData = null;

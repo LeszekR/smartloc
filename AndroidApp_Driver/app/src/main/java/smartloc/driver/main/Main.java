@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
 import android.os.Handler;
-import android.util.Log;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -13,10 +12,10 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
-import smartloc.driver.communication.baseTools.AuthenticationChecker;
-import smartloc.driver.communication.baseTools.Receiver;
-import smartloc.driver.communication.baseTools.Scheduler;
-import smartloc.driver.communication.rawSendReceive.network.LastNetworkRequestStatus;
+import smartloc.driver.utils.AuthenticationChecker;
+import smartloc.driver.communication.sendReceive.sendReceive.Receiver;
+import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
+import smartloc.driver.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
@@ -71,22 +70,20 @@ public class Main extends Application {
     //----------------------------------------------------------------------------------------------
     private void init() {
 
-        Log.v(LOG_TAG, "Initializing.");
-
         // instantiate late-created components
         persistentData = new PersistentData();
+
+        // debug init
+        DebugSettings.doDebugInit();
+
+        MyLog.v(LOG_TAG, "Initializing.");
 
         locationTracker = new LocationTracker(this);
         locationTracker.start();
 
 
-
-
         // init everything which depends on google play services
         tryInitEverythingWhichDependsOnGooglePlayServices();
-
-        // debug init
-        DebugSettings.doDebugInit();
 
         // set update timer
         final Handler updateHandler = new Handler();
@@ -166,7 +163,7 @@ public class Main extends Application {
 
         lateInitDone = true;
 
-        Log.v(LOG_TAG, "Late init.");
+        MyLog.v(LOG_TAG, "Late init.");
 
         // check permissions
         Permissions.checkPermissions(activity);

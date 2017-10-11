@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.communication.compression.Compressor;
+import smartloc.driver.communication.compression.CompressorTools;
 import smartloc.driver.main.Main;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
@@ -17,11 +19,16 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
 
     //----------------------------------------------------------------------------------------------
     public static Packet build(long timestamp, double longitude, double latitude) {
+//        return new Packet(PacketTypeToServer.REPORT_POSITION,
+//                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+//                CompressorTools.prepareTimestamp(String.valueOf(timestamp)),
+//                CompressorTools.prepareCoordinate(String.valueOf(longitude)),
+//                CompressorTools.prepareCoordinate(String.valueOf(latitude)));
         return new Packet(PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(timestamp),
-                String.valueOf(longitude),
-                String.valueOf(latitude));
+                CompressorTools.prepareCoordinate(String.valueOf(longitude)),
+                CompressorTools.prepareCoordinate(String.valueOf(latitude)));
     }
 
     //----------------------------------------------------------------------------------------------

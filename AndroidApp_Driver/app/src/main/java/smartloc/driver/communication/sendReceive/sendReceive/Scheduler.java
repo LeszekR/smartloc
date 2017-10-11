@@ -1,4 +1,4 @@
-package smartloc.driver.communication.baseTools;
+package smartloc.driver.communication.sendReceive.sendReceive;
 
 import android.graphics.Bitmap;
 import android.location.Location;
@@ -8,6 +8,7 @@ import java.util.Set;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.Position;
 import smartloc.driver.communication.packetToServerHandlers.*;
+import smartloc.driver.communication.sendReceive.raw.RawSender;
 
 
 /**

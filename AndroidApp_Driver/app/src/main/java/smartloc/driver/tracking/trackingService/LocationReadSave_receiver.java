@@ -24,7 +24,7 @@ public class LocationReadSave_receiver extends BroadcastReceiver {
     //==============================================================================================
     @Override
     public void onReceive(Context context, Intent intent) {
-        MyLog.d(LOG_TAG, "onReceive()");
+        MyLog.d(LOG_TAG, "LocationReadSave_REC");
         saveCurrentLocation();
     }
 
@@ -38,6 +38,7 @@ public class LocationReadSave_receiver extends BroadcastReceiver {
      */
     public static void saveCurrentLocation() {
         Location location = getLocationToSend();
+        MyLog.d(LOG_TAG, "NEW LOCATION: time: " + location.getTime() + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
         if (location != null)
             Main.getInstance().getScheduler().savePosition(location);
     }

@@ -1,9 +1,8 @@
-package smartloc.driver.communication.baseTools;
-
-import android.util.Log;
+package smartloc.driver.communication.sendReceive.raw;
 
 import smartloc.driver.main.Main;
 import smartloc.driver.communication.packet.CompositePacket;
+import smartloc.driver.utils.MyLog;
 
 
 //==================================================================================================
@@ -16,7 +15,7 @@ public class RawReceiver {
     // PUBLIC
     //==============================================================================================
     public void received(String message) {
-        Log.v(LOG_TAG, "Received message from server: " + message);
+        MyLog.v(LOG_TAG, "Received message from server: " + message);
 
         CompositePacket compositePacket = new CompositePacket(message, true);
         Main.getInstance().getReceiver().received(compositePacket);

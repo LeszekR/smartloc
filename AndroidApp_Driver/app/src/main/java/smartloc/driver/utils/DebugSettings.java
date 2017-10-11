@@ -9,6 +9,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.main.Main;
 import smartloc.driver.order.Order;
 import smartloc.driver.order.Status;
@@ -34,6 +35,7 @@ public class DebugSettings {
     //==============================================================================================
     public static void doDebugInit() {
         setDebugConf();
+        clearPacketsToSend();
         //addExampleOrder();
     }
 
@@ -45,21 +47,45 @@ public class DebugSettings {
     // PRIVATE
     //==============================================================================================
     private static void setDebugConf() {
+
         setConf("AllErrors", true);
         setConf("Everything", false);
+        setConf("DebugActivity", true);
 
         setConf("Main", false);
 
+        setConf("AllOrdersActivity", false);
+        setConf("BaseActivity", false);
+        setConf("CurrentOrderActivity", false);
+        setConf("DrivingStyleActivity", false);
+        setConf("LogActivity", false);
+        setConf("MainActivity", false);
+        setConf("QuickMessagesActivity", false);
+        setConf("TextMessagesActivity", false);
+
+        setConf("AsyncHttpRequest", false);
+        setConf("AuthenticationChecker", false);
+        setConf("MyInstanceIDService", false);
+        setConf("TextMessage", false);
+        setConf("TextMessageUtility", false);
+        setConf("TrackingOnOff", false);
+        setConf("Util", false);
+
+        setConf("COMPRESSOR", true);
         setConf("COMPOSITE", true);
         setConf("PacketHandler_TO", false);
         setConf("PacketHandler_FROM", false);
 
+        setConf("Sender", false);
+        setConf("Receiver", false);
+        setConf("Scheduler", false);
+        setConf("RawSender", false);
+        setConf("RawReceiver", false);
         setConf("RawReceiver_PUSH", false);
+        setConf("RawReceiver_SMS", false);
         setConf("RawSender_HTTP", false);
         setConf("RawReceiver_SMS", false);
         setConf("RawSender_SMS", false);
-
-        setConf("Util", false);
 
         setConf("LocationReadSave_REC", true);
         setConf("LocationReadSave_SERV", true);
@@ -70,6 +96,11 @@ public class DebugSettings {
     //----------------------------------------------------------------------------------------------
     private static void setConf(String key, boolean value) {
         debugConf.put(key, new Boolean(value));
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private static void clearPacketsToSend() {
+        Main.getInstance().getPersistentData().setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------

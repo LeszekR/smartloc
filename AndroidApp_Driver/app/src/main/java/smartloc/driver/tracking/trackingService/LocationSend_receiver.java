@@ -4,7 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-import smartloc.driver.communication.baseTools.Sender;
+import smartloc.driver.communication.sendReceive.sendReceive.Sender;
 import smartloc.driver.utils.MyLog;
 
 

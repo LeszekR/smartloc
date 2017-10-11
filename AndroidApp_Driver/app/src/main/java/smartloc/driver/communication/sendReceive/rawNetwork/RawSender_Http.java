@@ -1,7 +1,6 @@
-package smartloc.driver.communication.rawSendReceive.network;
+package smartloc.driver.communication.sendReceive.rawNetwork;
 
 import android.net.Uri;
-import android.util.Log;
 import android.util.Pair;
 
 import java.io.BufferedReader;
@@ -20,13 +19,13 @@ import java.util.Map;
 import java.util.Set;
 
 import smartloc.driver.main.Main;
-import smartloc.driver.communication.baseTools.BinaryDataWrapper;
+import smartloc.driver.utils.BinaryDataWrapper;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.baseTools.RawSender;
+import smartloc.driver.communication.sendReceive.raw.RawSender;
 
 
 //==================================================================================================
@@ -46,7 +45,8 @@ public class RawSender_Http {
     //==============================================================================================
     public void trySend(CompositePacket compositePacket) {
 
-        Log.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
+//        MyLog.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
+        MyLog.v(LOG_TAG, "Sending composite packet via http asynchronously: ");
 
         packetsBeingSent.addAll(compositePacket.getPackets());
 
@@ -73,7 +73,7 @@ public class RawSender_Http {
             String usedPassword,
             CompositePacket sentCompositePacket) {
 
-        Log.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
+        MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
         List<Packet> sentPackets = sentCompositePacket.getPackets();
 

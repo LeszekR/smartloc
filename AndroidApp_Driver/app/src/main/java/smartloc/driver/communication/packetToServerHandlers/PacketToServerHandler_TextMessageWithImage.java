@@ -10,7 +10,7 @@ import smartloc.driver.main.Main;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
-import smartloc.driver.communication.baseTools.BinaryDataWrapper;
+import smartloc.driver.utils.BinaryDataWrapper;
 import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 
 
