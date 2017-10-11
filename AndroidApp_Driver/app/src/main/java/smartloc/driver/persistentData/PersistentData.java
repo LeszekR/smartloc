@@ -45,7 +45,9 @@ public class PersistentData {
     private PersistentDataJsonEntry<Set<Order>> ordersData;
     private PersistentDataJsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
 
-    //----------------------------------------------------------------------------------------------
+
+    // CONSTRUCTOR
+    //==============================================================================================
     public PersistentData() {
         sharedPreferences = Main.getInstance().getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
@@ -56,35 +58,37 @@ public class PersistentData {
         lastNetworkRequestStatusData = new PersistentDataJsonEntry<>(LAST_NETWORK_REQUEST_STATUS, sharedPreferences, null, new TypeToken<LastNetworkRequestStatus>() {}.getType());
     }
 
-    //----------------------------------------------------------------------------------------------
-    public boolean trackingEnabled() {
+
+    // GETTERS & SETTERS ETC.
+    //==============================================================================================
+    public boolean isTrackingEnabled() {
         return sharedPreferences.getBoolean(TRACKING, false);
     }
-
     //----------------------------------------------------------------------------------------------
     public void setTrackingEnabled(boolean value) {
         sharedPreferences.edit().putBoolean(TRACKING, value).apply();
     }
 
+
     //----------------------------------------------------------------------------------------------
     public boolean isFirstRun() {
         return sharedPreferences.getBoolean(FIRST_RUN, true);
     }
-
     //----------------------------------------------------------------------------------------------
     public void setFirstRun(boolean value) {
         sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
     }
 
+
     //----------------------------------------------------------------------------------------------
     public String getPassword() {
         return sharedPreferences.getString(PASSWORD, null);
     }
-
     //----------------------------------------------------------------------------------------------
     public void setPassword(String password) {
         sharedPreferences.edit().putString(PASSWORD, password).apply();
     }
+
 
     //----------------------------------------------------------------------------------------------
     public int takeNextTextMessageID() {
@@ -96,16 +100,15 @@ public class PersistentData {
 
         return ID;
     }
-
     //----------------------------------------------------------------------------------------------
     public int peekAtNextTextMessageID() {
         return sharedPreferences.getInt(NEXT_TEXT_MESSAGE_ID, -1);
     }
-
     //----------------------------------------------------------------------------------------------
     public void setNextTextMessageID(int ID) {
         sharedPreferences.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
     }
+
 
     //----------------------------------------------------------------------------------------------
     public int takeNextInternalPacketID() {
@@ -113,27 +116,26 @@ public class PersistentData {
         sharedPreferences.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1).apply();
         return ID;
     }
-
     //----------------------------------------------------------------------------------------------
     public int peekAtNextInternalPacketID() {
         return sharedPreferences.getInt(NEXT_INTERNAL_PACKET_ID, 0);
     }
 
+
     //----------------------------------------------------------------------------------------------
     public Set<TextMessage> getTextMessages() {
         return textMessagesData.get();
     }
-
-    //----------------------------------------------------------------------------------------------
-    public String getTextMessagePhoto(TextMessage message) {
-        return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
-    }
-
     //----------------------------------------------------------------------------------------------
     public void setTextMessages(Set<TextMessage> messages) {
         textMessagesData.set(messages);
     }
 
+
+    //----------------------------------------------------------------------------------------------
+    public String getTextMessagePhoto(TextMessage message) {
+        return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
+    }
     //----------------------------------------------------------------------------------------------
     public void setTextMessagePhoto(TextMessage message, String photo){
         Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
@@ -143,65 +145,65 @@ public class PersistentData {
         textMessagesPhotos.set(textMessagesPhotosMap);
     }
 
+
     //----------------------------------------------------------------------------------------------
     public Set<Packet> getPacketsToSend() {
         return packetsToSendData.get();
     }
-
     //----------------------------------------------------------------------------------------------
     public void setPacketsToSend(Set<Packet> packets) {
         packetsToSendData.set(packets);
     }
 
+
     //----------------------------------------------------------------------------------------------
     public Set<Order> getOrders() {
         return ordersData.get();
     }
-
     //----------------------------------------------------------------------------------------------
     public void setOrders(Set<Order> orders) {
         ordersData.set(orders);
     }
 
+
     //----------------------------------------------------------------------------------------------
     public LastNetworkRequestStatus getLastNetworkRequestStatus() {
         return lastNetworkRequestStatusData.get();
     }
-
     //----------------------------------------------------------------------------------------------
     public void setLastNetworkRequestStatus(LastNetworkRequestStatus lastNetworkRequestStatus) {
         lastNetworkRequestStatusData.set(lastNetworkRequestStatus);
     }
 
+
     //----------------------------------------------------------------------------------------------
     public String getPhoneNumber() {
         return sharedPreferences.getString(PHONE_NUMBER, null);
     }
-
     //----------------------------------------------------------------------------------------------
     public void setPhoneNumber(String phoneNumber) {
         sharedPreferences.edit().putString(PHONE_NUMBER, phoneNumber).apply();
     }
 
+
     //----------------------------------------------------------------------------------------------
     public boolean hasEverHadPassword() {
         return sharedPreferences.getBoolean(EVER_HAD_PASSWORD, false);
     }
-
     //----------------------------------------------------------------------------------------------
     public void setEverHadPassword(boolean value) {
         sharedPreferences.edit().putBoolean(EVER_HAD_PASSWORD, value).apply();
     }
 
-    //----------------------------------------------------------------------------------------------
-    public void setTrackingAutoActivatorDate(Date date) {
-        long value = date != null ? date.getTime() : Long.MIN_VALUE;
-        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
-    }
 
     //----------------------------------------------------------------------------------------------
     public Date getTrackingAutoActivatorDate() {
         long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE, Long.MIN_VALUE);
         return value != Long.MIN_VALUE ? new Date(value) : null;
+    }
+    //----------------------------------------------------------------------------------------------
+    public void setTrackingAutoActivatorDate(Date date) {
+        long value = date != null ? date.getTime() : Long.MIN_VALUE;
+        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
     }
 }

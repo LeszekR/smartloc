@@ -21,9 +21,9 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
 
         return new Packet(PacketTypeToServer.ACTIVATE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                position != null ? position.getTime() : "",
-                position != null ? position.getLongitude() : "",
-                position != null ? position.getLatitude() : "",
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude(),
                 firebaseId);
     }
 

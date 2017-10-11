@@ -2,14 +2,24 @@ package smartloc.driver.communication.sendReceive.sendReceive;
 
 import android.graphics.Bitmap;
 
+import java.util.List;
+import java.util.Set;
+
 import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
+import smartloc.driver.main.Main;
+import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.trackingTools.Position;
 import smartloc.driver.communication.packetToServerHandlers.*;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
+import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.MyLog;
 
 
 /**
- * Schedules locations and messages for sending by {@link Sender}.
+ * Schedules (records) every new location and message in {@link PersistentData}, to be retrieved
+ * later and sent to the server by {@link Sender}.
+ * <p>
  * {@link Sender} will try to send them immediately or later, depending on requirement.
  */
 //==================================================================================================
@@ -20,16 +30,15 @@ public class Scheduler {
 
     //Data
     private RawSender rawSender = new RawSender();
-    private Sender sender = new Sender();
 
 
     // PUBLIC
     //==============================================================================================
-    public void update() {
-        sender.update();
-    }
-
-    //----------------------------------------------------------------------------------------------
+//    public void update() {
+//        Main.getInstance().getSender().update();
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
     public void savePosition(Position position) {
 
         Packet packet = PacketToServerHandler_ReportPosition.build(
@@ -37,45 +46,124 @@ public class Scheduler {
                 position.getLongitude(),
                 position.getLatitude());
 
-        sender.schedule(packet, false);
+        MyLog.d(LOG_TAG, "SAVING-> time: " + position.getTime()
+                + ", lng: " + position.getLongitude()
+                + ", lat: " + position.getLatitude());
+
+        schedule(packet, false);
     }
 
 //    //----------------------------------------------------------------------------------------------
 //    public void schedulePositions(Set<Position> positions) {
 //        Packet packet = PacketToServerHandler_ReportPosition.build(positions);
-//        sender.schedule(packet, true);
+//        schedule(packet, true);
 //    }
 
     //----------------------------------------------------------------------------------------------
     public void scheduleTextMessage(String text, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessage.build(text, textMessageID);
-        sender.schedule(packet, true);
+        schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void scheduleTextMessage(String text, Bitmap photo, int textMessageID) {
         Packet packet = PacketToServerHandler_TextMessageWithImage.build(text, photo, textMessageID);
-        sender.schedule(packet, true);
+        schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedPasswordRequest(String firebaseId) {
         Packet packet = PacketToServerHandler_Activate.build(firebaseId);
-        sender.schedule(packet, true);
+        schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedConfirmedTextMessageReception(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageReception.build(textMessageID);
-        sender.schedule(packet, true);
+        schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedConfirmedTextMessageView(int textMessageID) {
         Packet packet = PacketToServerHandler_ConfirmedTextMessageView.build(textMessageID);
-        sender.schedule(packet, true);
+        schedule(packet, true);
     }
 
+    //----------------------------------------------------------------------------------------------
+    public boolean tryMergeWithExistingPacket(Packet packet) {
+
+        Main main = Main.getInstance();
+        PersistentData data = main.getPersistentData();
+        RawSender_Http httpRawSender = main.getScheduler().getRawSender().getHttpRawSender();
+        List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
+        Set<Packet> packetsToSend = data.getPacketsToSend();
+
+        for (Packet packetToSend : packetsToSend) {
+
+            // we can't merge it with packets of different type
+            if (packetToSend.getPacketTypeToServer() != packet.getPacketTypeToServer())
+                continue;
+
+            // if this packet is already being sent, then we can't modify it
+            if (packetsBeingSent.contains(packetToSend))
+                continue;
+
+            // successfully merged!
+            if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet.getVars())) {
+                packet.setAbsorbedByAnotherPacket(true);
+                data.setPacketsToSend(packetsToSend); // set again, because packetToSend has changed
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    /**
+     * Schedules (records) every new location and message in {@link PersistentData}, to be retrieved
+     * later and sent to the server by {@link Sender}.
+     * <p>
+     * {@link Sender} will try to send them immediately or later, depending on requirement.
+     *
+     * @param packet {@link Packet} to be scheduled (and maybe sent right away)
+     * @param tryToSendImmediately if true - Sheduler will call {@link Sender} will try to send immediately
+     */
+    private void schedule(Packet packet, boolean tryToSendImmediately) {
+
+        Main main = Main.getInstance();
+
+        if (rawSender.getHttpRawSender().packetsBeingSent.contains(packet)) {
+            MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
+            return;
+        }
+
+        PersistentData data = main.getPersistentData();
+        Set<Packet> packetsToSend = data.getPacketsToSend();
+
+        if (packetsToSend.contains(packet)) {
+            MyLog.e(LOG_TAG, "Tried to schedule the same packet twice.");
+            return;
+        }
+
+        packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
+
+        // if couldn't merge with any existing packet, add as a new one
+//        String logPosition = packet.getVars().get(0) + ", lng: " + packet.getVars().get(1) + ", lat: " + packet.getVars().get(2);
+//        MyLog.d(LOG_TAG, "MERGING?-> " + logPosition);
+
+        if (!tryMergeWithExistingPacket(packet)) {
+            packetsToSend.add(packet);
+            data.setPacketsToSend(packetsToSend);
+
+            DebugSettings.logAllPacketsInList(Main.getInstance().getPersistentData().getPacketsToSend());
+        }
+
+        if (tryToSendImmediately)
+            main.getSender().trySendScheduledPackets();
+    }
 
     //Getters
     //==============================================================================================

@@ -22,14 +22,21 @@ public class Position {
         longitude = CompressorTools.prepareCoordinate(String.valueOf(location.getLongitude()));
         latitude = CompressorTools.prepareCoordinate(String.valueOf(location.getLatitude()));
 
-        // Time in its full length has to be preserved for positions compressor to sort the packets
-        // For packets other than series of positions the time-string should be shortened right away
+        // Time-string in its full length has to be preserved for positions compressor to sort the packets.
+        // For packets other than series of positions the time-string should be shortened right away.
         //
         String timeStr = String.valueOf(location.getTime());
         if (fullTimestamp)
-            time = CompressorTools.prepareTimestamp(timeStr);
+            time = String.valueOf(timeStr);   // full-length string with timestamp of the location
         else
-            time = String.valueOf(timeStr);   // full length string with time
+            time = CompressorTools.prepareTimestamp(timeStr);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public Position(String time, String lattitude, String longitude) {
+        this.time = time;
+        this.longitude = longitude;
+        this.latitude = lattitude;
     }
 
 

@@ -22,9 +22,9 @@ public class PacketToServerHandler_ConfirmedTextMessageReception extends PacketT
 
         return new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                String.valueOf(Util.getCurrentTimestamp()),
-                position != null ? position.getLongitude() : "",
-                position != null ? position.getLatitude() : "",
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude(),
                 String.valueOf(textMessageID));
     }
 

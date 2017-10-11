@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 
 import smartloc.driver.communication.sendReceive.sendReceive.Sender;
+import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 
 

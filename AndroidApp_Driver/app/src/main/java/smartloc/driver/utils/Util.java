@@ -161,7 +161,7 @@ public class Util {
     public static void askToTurnOnGpsIfShould(Activity activity) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        if( persistentData.trackingEnabled() ) {
+        if( persistentData.isTrackingEnabled() ) {
             try {
                 int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
                 if (off == 0) {

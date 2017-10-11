@@ -275,4 +275,8 @@ public class RawSender_Http {
         printBoundary(true, writer);
         writer.flush();
     }
+
+
+    // TODO: usunąć po testach
+    public List<Packet> getPacketsBeingSent() {return packetsBeingSent;};
 }

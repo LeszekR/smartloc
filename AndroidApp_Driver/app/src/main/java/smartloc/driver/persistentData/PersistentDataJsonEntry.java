@@ -17,12 +17,14 @@ public class PersistentDataJsonEntry<T> {
     private Gson gson;
     private String key;
     private SharedPreferences sharedPreferences;
-    private T defaultValue;
     private Type typeTokenType;
+    private T defaultValue;
     private T cachedData;
     private boolean hasCachedData;
 
-    //----------------------------------------------------------------------------------------------
+
+    // CONSTRUCTOR
+    //==============================================================================================
     public PersistentDataJsonEntry(
             String key,
             SharedPreferences sharedPreferences,
@@ -35,13 +37,16 @@ public class PersistentDataJsonEntry<T> {
         this.typeTokenType = typeTokenType;
 
         GsonBuilder gsonBilder = new GsonBuilder();
-        //Unfortunately you have to register type adapter for all abstract classes manually
-        //because gson doesn't handle them by default for some reason
+
+        // Unfortunately you have to register type adapter for all abstract classes manually
+        // because gson doesn't handle them by default for some reason
         gsonBilder.registerTypeAdapter(Entry.class, new InterfaceAdapter<Entry>());
         gson = gsonBilder.create();
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // PUBLIC
+    //==============================================================================================
     public T get() {
         if (!hasCachedData) {
             String json = sharedPreferences.getString(key, "");

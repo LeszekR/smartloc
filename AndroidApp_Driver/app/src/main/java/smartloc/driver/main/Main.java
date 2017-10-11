@@ -12,6 +12,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
+import smartloc.driver.communication.sendReceive.sendReceive.Sender;
 import smartloc.driver.utils.AuthenticationChecker;
 import smartloc.driver.communication.sendReceive.sendReceive.Receiver;
 import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
@@ -32,15 +33,17 @@ import smartloc.driver.utils.Util;
 //==================================================================================================
 public class Main extends Application {
 
+    private static final String LOG_TAG = "Main";
+
     //Constants
     // TODO przenieść ustawianie UPDADE_DELTA_MS do pliku konfiguracyjnego
     public static final int UPDATE_DELTA_MS = 100;
-    private static final String LOG_TAG = "Main";
 
     //Instance
     private static Main instance;
 
     //Data
+    private Sender sender = new Sender();
     private Scheduler scheduler = new Scheduler();
     private Receiver receiver = new Receiver();
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
@@ -110,7 +113,7 @@ public class Main extends Application {
         checkLateInit(activity);
 
         // make sure that the tracking status is correct
-        if (persistentData.trackingEnabled())
+        if (persistentData.isTrackingEnabled())
             TrackingOnOff.startTracking();
         else
             TrackingOnOff.stopTracking();
@@ -118,7 +121,6 @@ public class Main extends Application {
         // ask user to turn on gps
         Util.askToTurnOnGpsIfShould(activity);
     }
-
 
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
@@ -182,15 +184,14 @@ public class Main extends Application {
         DebugSettings.doDebugLateInit();
     }
 
-
     //----------------------------------------------------------------------------------------------
     private void update() {
 
         authenticationChecker.update();
-        scheduler.update();
+//        scheduler.update();
+        sender.update();
         trackingAutoActivator.update();
     }
-
 
     //----------------------------------------------------------------------------------------------
     private void ensureGooglePlayServicesAvailable(Activity activity) {
@@ -213,7 +214,6 @@ public class Main extends Application {
                              });
     }
 
-
     //----------------------------------------------------------------------------------------------
     private void tryInitEverythingWhichDependsOnGooglePlayServices() {
 
@@ -233,8 +233,9 @@ public class Main extends Application {
     public PersistentData getPersistentData() {
         return persistentData;
     }
-    public Scheduler getScheduler() {
-        return scheduler;
+    public Scheduler getScheduler() {return scheduler;}
+    public Sender getSender() {
+        return sender;
     }
     public Receiver getReceiver() {
         return receiver;

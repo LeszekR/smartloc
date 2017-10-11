@@ -6,7 +6,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
@@ -98,7 +97,7 @@ public class MainActivity extends BaseActivity {
     public void updateTrackingButton() {
         final Button trackingButton = (Button) findViewById(R.id.button_tracking);
 
-        if (Main.getInstance().getPersistentData().trackingEnabled()) {
+        if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
             trackingButton.setText(R.string.button_tracking_disable);
             trackingButton.getBackground().setColorFilter(Color.argb(255, 220, 255, 220), PorterDuff.Mode.MULTIPLY);
         }
@@ -130,7 +129,7 @@ public class MainActivity extends BaseActivity {
     private void toggleTracking() {
         PersistentData data = Main.getInstance().getPersistentData();
 
-        if (data.trackingEnabled()) {
+        if (data.isTrackingEnabled()) {
             LocationReadSave_receiver.saveCurrentLocation(); // send current position while we still can, TODO: this should be a special message
             TrackingOnOff.stopTracking();
 

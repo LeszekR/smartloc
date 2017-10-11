@@ -1,33 +1,33 @@
 package smartloc.driver.communication.sendReceive.sendReceive;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.communication.compression.PacketCompareByTime;
 import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.main.Main;
+import smartloc.driver.utils.DebugSettings;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
-import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
 
 
 /**
- * Records every new location and message in PersistentData, to be retrieved later and
- * sent to the SmartLoc server.
- * <p>
- * Sends recorded messages and locations to the SmartLoc server.
+ * Sends recorded messages and locations to the server.
  */
 //==================================================================================================
 public class Sender {
 
-    //Constants
     private static final String LOG_TAG = "Sender";
+
+    //Constants
     private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
-    private static final long MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000L * 60L * 60L * 24L * 3L; // 3 days
+    private static final long MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     //Data
     private int msUntilTrySend;
@@ -35,72 +35,13 @@ public class Sender {
 
     // PUBLIC
     //==============================================================================================
-    void update() {
+    public void update() {
         msUntilTrySend -= Main.UPDATE_DELTA_MS;
 
         if (msUntilTrySend <= 0)
             trySendScheduledPackets();
     }
 
-    //----------------------------------------------------------------------------------------------
-    /**
-     * Records every new location and message in PersistentData, to be retrieved later and
-     * sent to the SmartLoc server.
-     * <p>
-     * Sends recorded messages and locations to the SmartLoc server.
-     *
-     * @param compositePacket      - {@link CompositePacket} to be sent
-     * @param tryToSendImmediately if true - Sender will try to send immediately
-     */
-    void schedule(CompositePacket compositePacket, boolean tryToSendImmediately) {
-
-        // we need to split them anyway, because we may want to send all other scheduled
-        // packets in one composite packet
-        for (Packet packet : compositePacket.getPackets())
-            schedule(packet, false);
-
-        if (tryToSendImmediately)
-            trySendScheduledPackets();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    /**
-     * Records every new location and message in PersistentData, to be retrieved later and
-     * sent to the SmartLoc server.
-     * <p>
-     * Sends recorded messages and locations to the SmartLoc server.
-     *
-     * @param packet               - {@link Packet} to be sent
-     * @param tryToSendImmediately if true - Sender will try to send immediately
-     */
-    void schedule(Packet packet, boolean tryToSendImmediately) {
-
-        Main main = Main.getInstance();
-
-        if (main.getScheduler().getRawSender().getHttpRawSender().packetsBeingSent.contains(packet)) {
-            MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
-            return;
-        }
-
-        PersistentData data = main.getPersistentData();
-        Set<Packet> packetsToSend = data.getPacketsToSend();
-
-        if (packetsToSend.contains(packet)) {
-            MyLog.e(LOG_TAG, "Tried to schedule the same packet twice.");
-            return;
-        }
-
-        packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
-
-        // if couldn't merge with any existing packet, add as a new one
-        if (!tryMergeWithExistingPacket(packet)) {
-            packetsToSend.add(packet);
-            data.setPacketsToSend(packetsToSend);
-        }
-
-        if (tryToSendImmediately)
-            trySendScheduledPackets();
-    }
 
     //----------------------------------------------------------------------------------------------
     /**
@@ -114,9 +55,11 @@ public class Sender {
         trySendScheduledPackets_sms();
     }
 
+
     // PRIVATE
     //==============================================================================================
     private void trySendScheduledPackets_network() {
+
         if (!Util.isNetworkConnected())
             return;
 
@@ -124,23 +67,37 @@ public class Sender {
 
         // if there are any packets...
         if (!packetsToSend.isEmpty()) {
+
             RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
             RawSender_Http httpRawSender = rawSender.getHttpRawSender();
 
-            // leave only those which are not being sent by the http sender right now
             List<Packet> packetsWaitingForSending = new ArrayList<>();
-            for (Packet packet : packetsToSend) {
+
+            // leave only those which are not being sent by the http sender right now
+            for (Packet packet : packetsToSend)
                 if (!httpRawSender.isBeingSent(packet))
                     packetsWaitingForSending.add(packet);
+
+            // TODO usunąć logi po testach
+            MyLog.d(LOG_TAG, "******************************");
+            MyLog.d(LOG_TAG, " preparing to send some packets.");
+            DebugSettings.logAllPacketsInList(httpRawSender.getPacketsBeingSent());
+            List<Packet> packsToSend = new ArrayList<Packet>(packetsToSend);
+            Collections.sort(packsToSend, new PacketCompareByTime());
+            for (Packet packet : packsToSend) {
+                if (httpRawSender.isBeingSent(packet)) {
+                    List<String> vars = packet.getVars();
+                    MyLog.d(LOG_TAG, "********* BEING SENT: time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2));
+                }
             }
+            MyLog.d(LOG_TAG, "******************************");
 
             // try send if there are any
             if (!packetsWaitingForSending.isEmpty()) {
                 List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsWaitingForSending);
 
-                for (CompositePacket compositePacket : compositePackets) {
+                for (CompositePacket compositePacket : compositePackets)
                     rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
-                }
             }
         }
     }
@@ -203,11 +160,11 @@ public class Sender {
             if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
 
-            // ... separate locations into their own composite packet
+                // ... separate locations into their own composite packet
             else if (packet.getPacketTypeToServer().getSymbol() == 'p')
                 locations.add(packet);
 
-            // ... then, merge the rest into one single composite packet,
+                // ... then, merge the rest into one single composite packet,
             else
                 remainingPackets.add(packet);
         }
@@ -220,35 +177,5 @@ public class Sender {
             compositePackets.add(new CompositePacket(remainingPackets));
 
         return compositePackets;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private boolean tryMergeWithExistingPacket(Packet packet) {
-
-        Main main = Main.getInstance();
-        PersistentData data = main.getPersistentData();
-        RawSender_Http httpRawSender = main.getScheduler().getRawSender().getHttpRawSender();
-        List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
-        Set<Packet> packetsToSend = data.getPacketsToSend();
-
-        for (Packet packetToSend : packetsToSend) {
-
-            // we can't merge it with packets of different type
-            if (packetToSend.getPacketTypeToServer() != packet.getPacketTypeToServer())
-                continue;
-
-            // if this packet is already being sent, then we can't modify it
-            if (packetsBeingSent.contains(packetToSend))
-                continue;
-
-            // successfully merged!
-            if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet.getVars())) {
-                packet.setAbsorbedByAnotherPacket(true);
-                data.setPacketsToSend(packetsToSend); // set again, because packetToSend has changed
-                return true;
-            }
-        }
-
-        return false;
     }
 }

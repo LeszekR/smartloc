@@ -21,9 +21,9 @@ public class PacketToServerHandler_ConfirmedTextMessageView extends PacketToServ
 
         return new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                String.valueOf(Util.getCurrentTimestamp()),
-                position != null ? position.getLongitude() : "",
-                position != null ? position.getLatitude() : "",
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude(),
                 String.valueOf(textMessageID));
     }
 

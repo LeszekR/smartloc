@@ -26,9 +26,9 @@ public class PacketToServerHandler_TextMessageWithImage extends PacketToServerHa
         Packet packet = new Packet(PacketTypeToServer.TEXT_MESSAGE_WITH_IMAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
-                String.valueOf(Util.getCurrentTimestamp()),
-                position != null ? position.getLongitude() : "",
-                position != null ? position.getLatitude() : "",
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude(),
                 text);
 
         if (photo != null) {

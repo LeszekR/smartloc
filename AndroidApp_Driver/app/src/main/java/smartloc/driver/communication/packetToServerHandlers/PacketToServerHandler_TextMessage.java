@@ -2,6 +2,7 @@ package smartloc.driver.communication.packetToServerHandlers;
 
 import java.util.List;
 
+import smartloc.driver.communication.compression.CompressorTools;
 import smartloc.driver.tracking.trackingTools.Position;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.Util;
@@ -17,15 +18,15 @@ public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
     // PUBLIC
     //==============================================================================================
     public static Packet build(String text, int textMessageID) {
-        Position location = LocationReadSave_receiver.getLocationForMessage();
+        Position position = LocationReadSave_receiver.getLocationForMessage();
 
         Packet packet = new Packet(
                 PacketTypeToServer.TEXT_MESSAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
-                String.valueOf(Util.getCurrentTimestamp()),
-                location != null ? location.getLongitude() : "",
-                location != null ? location.getLatitude() : "",
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude(),
                 text);
 
         return packet;

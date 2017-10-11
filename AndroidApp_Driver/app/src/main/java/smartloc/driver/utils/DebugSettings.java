@@ -1,6 +1,8 @@
 package smartloc.driver.utils;
 
 import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 import java.util.Date;
 import java.util.Dictionary;
 import java.util.Enumeration;
@@ -9,6 +11,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.communication.compression.PacketCompareByTime;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.main.Main;
 import smartloc.driver.order.Order;
@@ -48,6 +51,8 @@ public class DebugSettings {
     //==============================================================================================
     private static void setDebugConf() {
 
+        setConf("CHECK", true);
+
         setConf("AllErrors", true);
         setConf("Everything", false);
         setConf("DebugActivity", true);
@@ -76,9 +81,9 @@ public class DebugSettings {
         setConf("PacketHandler_TO", false);
         setConf("PacketHandler_FROM", false);
 
-        setConf("Sender", false);
+        setConf("Sender", true);
+        setConf("Scheduler", true);
         setConf("Receiver", false);
-        setConf("Scheduler", false);
         setConf("RawSender", false);
         setConf("RawReceiver", false);
         setConf("RawReceiver_PUSH", false);
@@ -101,6 +106,26 @@ public class DebugSettings {
     //----------------------------------------------------------------------------------------------
     private static void clearPacketsToSend() {
         Main.getInstance().getPersistentData().setPacketsToSend(new HashSet<Packet>());
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public static void logAllPacketsInList(Set<Packet> packets) {
+        logAllPacketsInList(new ArrayList<Packet>(packets));
+    }
+    public static void logAllPacketsInList(List<Packet> packets) {
+        Collections.sort(packets, new PacketCompareByTime());
+        List<String> vars;
+
+        MyLog.d("CHECK", "PACKETS TO SEND contain now:--------------------------------");
+
+        for (Packet packet : packets) {
+            if (packet.getPacketTypeToServer().getSymbol() == 'p') {
+                vars = packet.getVars();
+                String logPosition = vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
+                MyLog.d("CHECK", "------------" + logPosition);
+            }
+        }
+        MyLog.d("CHECK", "------------------------------------------------------------");
     }
 
     //----------------------------------------------------------------------------------------------
