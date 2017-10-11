@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.location.Location;
 
 import smartloc.driver.main.Main;
+import smartloc.driver.tracking.trackingTools.Position;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.tracking.trackingTools.LocationTracker;
 
@@ -37,20 +38,35 @@ public class LocationReadSave_receiver extends BroadcastReceiver {
      * 2. and later still - sent in one packet to SmartLoc server by {@link .tracking.LocationMonitorService.LocationSendService}.
      */
     public static void saveCurrentLocation() {
-        Location location = getLocationToSend();
-        MyLog.d(LOG_TAG, "NEW LOCATION: time: " + location.getTime() + ", lat: " + location.getLatitude() + ", lng: " + location.getLongitude());
-        if (location != null)
-            Main.getInstance().getScheduler().savePosition(location);
+        Position position = getLocationForTracking();
+        MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
+        if (position != null)
+            Main.getInstance().getScheduler().savePosition(position);
     }
 
     //----------------------------------------------------------------------------------------------
-    public static Location getLocationToSend() {
+    public static Position getLocationForTracking() {
+        return getLocation(true);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public static Position getLocationForMessage() {
+        return getLocation(false);
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private static Position getLocation(boolean fullTimestamp) {
+
         Main main = Main.getInstance();
 
         // null if disabled, even if we could get the position
         if (!main.getPersistentData().trackingEnabled())
             return null;
 
-        return main.getLocationTracker().getLocation();
+        Location location = main.getLocationTracker().getLocation();
+        return new Position(location, fullTimestamp);
     }
 }
+

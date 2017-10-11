@@ -30,7 +30,8 @@ public class Receiver {
     private void received(Packet packet) {
         try {
             packet.getPacketTypeFromServer().getHandler().received(packet.getVars());
-        } catch (Exception e) {
+        }
+        catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));
         }
     }

@@ -82,8 +82,9 @@ public class RawSender_Http {
 
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could change in the meantime),
+        //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could've changed in the meantime),
         //if not, then just don't set it as the last network request
+        //
         if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
                 || Util.stringsSame(persistentData.getPassword(), usedPassword)) {
             LastNetworkRequestStatus lastNetworkRequestStatus = new LastNetworkRequestStatus(statusCode, response, usedPassword);

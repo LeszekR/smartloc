@@ -9,10 +9,10 @@ import android.widget.Toast;
 import com.google.firebase.iid.FirebaseInstanceId;
 
 import java.io.IOException;
-import java.text.DecimalFormat;
 import java.util.HashSet;
 import java.util.Set;
 
+import smartloc.driver.tracking.trackingTools.Position;
 import smartloc.driver.main.Main;
 import smartloc.driver.R;
 import smartloc.driver.utils.MyLog;
@@ -63,16 +63,30 @@ public class DebugActivity extends BaseActivity {
     public void buttonSendFakeRouteOnClick(View view) {
         Scheduler sender = Main.getInstance().getScheduler();
 
-        sender.savePosition(0.0, 0.0, Util.getCurrentTimestamp());
+        Location location = new Location("debug_loc");
+
+        location.setTime(Util.getCurrentTimestamp());
+        location.setLongitude(18);
+        location.setLatitude(54);
+        sender.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.savePosition(30.0, 0.0, Util.getCurrentTimestamp());
+        location.setTime(Util.getCurrentTimestamp());
+        location.setLongitude(19);
+        location.setLatitude(53);
+        sender.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.savePosition(30.0, 30.0, Util.getCurrentTimestamp());
+        location.setTime(Util.getCurrentTimestamp());
+        location.setLongitude(21);
+        location.setLatitude(50);
+        sender.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        sender.savePosition(15.0, 30.0, Util.getCurrentTimestamp());
+        location.setTime(Util.getCurrentTimestamp());
+        location.setLongitude(12);
+        location.setLatitude(59);
+        sender.savePosition(new Position(location, false));
     }
 
     //----------------------------------------------------------------------------------------------
@@ -176,16 +190,14 @@ public class DebugActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Location location = LocationReadSave_receiver.getLocationToSend();
-
-        showLocation(location);
+        Position position = LocationReadSave_receiver.getLocationForMessage();
+        showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
-        Location location = Main.getInstance().getLocationTracker().getLocation();
-
-        showLocation(location);
+        Position position = LocationReadSave_receiver.getLocationForMessage();
+        showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -222,10 +234,10 @@ public class DebugActivity extends BaseActivity {
 
     // PRIVATE
     //==============================================================================================
-    private void showLocation(Location location) {
+    private void showLocation(Position position) {
         String text;
-        if( location != null )
-            text = new DecimalFormat("0.##").format(location.getLongitude()) + ' ' + new DecimalFormat("0.##").format(location.getLatitude());
+        if( position != null )
+            text = position.getLongitude() + ' ' + position.getLatitude();
         else
             text = "null";
 

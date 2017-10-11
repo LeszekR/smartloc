@@ -62,7 +62,8 @@ class LocationTrackerProvider implements LocationListener {
     }
 
 
-    //----------------------------------------------------------------------------------------------
+    // PUBLIC
+    //==============================================================================================
     public void start() {
         if (!isRunning && !checkPermission()) {
             locationManager.requestLocationUpdates(
@@ -83,18 +84,6 @@ class LocationTrackerProvider implements LocationListener {
             locationManager.removeUpdates(this);
             isRunning = false;
         }
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean hasLocation() {
-        return lastLocation != null &&
-                System.currentTimeMillis() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean hasPossiblyStaleLocation() {
-        return !checkPermission() &&
-                (lastLocation != null || locationManager.getLastKnownLocation(provider) != null);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -130,6 +119,18 @@ class LocationTrackerProvider implements LocationListener {
         return locationManager.getLastKnownLocation(provider);
     }
 
+    //----------------------------------------------------------------------------------------------
+    public boolean hasLocation() {
+        return lastLocation != null &&
+                System.currentTimeMillis() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public boolean hasPossiblyStaleLocation() {
+        return !checkPermission() &&
+                (lastLocation != null || locationManager.getLastKnownLocation(provider) != null);
+    }
+
 
     // LOCATION LISTENER
     //==============================================================================================
@@ -148,14 +149,11 @@ class LocationTrackerProvider implements LocationListener {
 
     //----------------------------------------------------------------------------------------------
     @Override
-    public void onStatusChanged(String s, int i, Bundle bundle) {
-    }
+    public void onStatusChanged(String s, int i, Bundle bundle) {}
     @Override
-    public void onProviderEnabled(String s) {
-    }
+    public void onProviderEnabled(String s) {}
     @Override
-    public void onProviderDisabled(String s) {
-    }
+    public void onProviderDisabled(String s) {}
 
 
     // PRIVATE

@@ -1,0 +1,75 @@
+package smartloc.driver.tracking.trackingTools;
+
+import android.location.Location;
+import android.support.annotation.NonNull;
+
+import smartloc.driver.communication.compression.CompressorTools;
+
+
+//==================================================================================================
+//public class Position implements Comparable {
+public class Position {
+
+    private final String time;
+    private final String longitude;
+    private final String latitude;
+
+
+    // Constructor
+    //==============================================================================================
+    public Position(Location location, boolean fullTimestamp) {
+
+        longitude = CompressorTools.prepareCoordinate(String.valueOf(location.getLongitude()));
+        latitude = CompressorTools.prepareCoordinate(String.valueOf(location.getLatitude()));
+
+        // Time in its full length has to be preserved for positions compressor to sort the packets
+        // For packets other than series of positions the time-string should be shortened right away
+        //
+        String timeStr = String.valueOf(location.getTime());
+        if (fullTimestamp)
+            time = CompressorTools.prepareTimestamp(timeStr);
+        else
+            time = String.valueOf(timeStr);   // full length string with time
+    }
+
+
+//    // Object methods override
+//    //==============================================================================================
+//    @Override
+//    public boolean equals(Object o) {
+//        if (this == o)
+//            return true;
+//        if (o == null || getClass() != o.getClass())
+//            return false;
+//
+//        Position that = (Position) o;
+//
+//        return time == that.time;
+//
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    @Override
+//    public int hashCode() {
+//        return (int) (time ^ (time >>> 32));
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    @Override
+//    public int compareTo(@NonNull Object o) {
+//        return ((Long) time).compareTo(((Position) o).time);
+//    }
+//
+
+    // Getters
+    //==============================================================================================
+    public String getLongitude() {
+        return longitude;
+    }
+    public String getLatitude() {
+        return latitude;
+    }
+    public String getTime() {
+        return time;
+    }
+}

@@ -56,7 +56,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         params.put(RawSender.PHONE_NUMBER_KEY, Util.getPhoneNumber());
 
         BinaryDataWrapper data = null;
-        for(Packet packet: compositePacket.getPackets()){
+        for (Packet packet : compositePacket.getPackets()) {
             if (packet.getBinaryData() != null) {
                 if (data == null) {
                     data = packet.getBinaryData();
@@ -68,12 +68,12 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         }
 
         Pair<String, Integer> result = Main.getInstance()
-                .getScheduler()
-                .getRawSender()
-                .getHttpRawSender()
-                .rawHttpRequest(params, data);
+                                           .getScheduler()
+                                           .getRawSender()
+                                           .getHttpRawSender()
+                                           .rawHttpRequest(params, data);
 
-        if( result != null ) {
+        if (result != null) {
             response = result.first;
             statusCode = result.second;
         }
@@ -89,9 +89,9 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Override
     protected void onPostExecute(String unused) {
         Main.getInstance()
-                .getScheduler()
-                .getRawSender()
-                .getHttpRawSender()
-                .handleAsyncHttpRequestResponse(response, statusCode, usedPassword, compositePacket);
+            .getScheduler()
+            .getRawSender()
+            .getHttpRawSender()
+            .handleAsyncHttpRequestResponse(response, statusCode, usedPassword, compositePacket);
     }
 }

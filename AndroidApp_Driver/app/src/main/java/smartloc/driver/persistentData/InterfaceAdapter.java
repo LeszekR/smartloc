@@ -11,7 +11,9 @@ import com.google.gson.JsonSerializer;
 
 import java.lang.reflect.Type;
 
+
 final class InterfaceAdapter<T> implements JsonSerializer<T>, JsonDeserializer<T> {
+
     public JsonElement serialize(T object, Type interfaceType, JsonSerializationContext context) {
         final JsonObject wrapper = new JsonObject();
         wrapper.addProperty("type", object.getClass().getName());
@@ -30,7 +32,8 @@ final class InterfaceAdapter<T> implements JsonSerializer<T>, JsonDeserializer<T
     private Type typeForName(final JsonElement typeElem) {
         try {
             return Class.forName(typeElem.getAsString());
-        } catch (ClassNotFoundException e) {
+        }
+        catch (ClassNotFoundException e) {
             throw new JsonParseException(e);
         }
     }
