@@ -11,15 +11,17 @@ import smartloc.driver.utils.BinaryDataWrapper;
 //==================================================================================================
 public class Packet {
 
-    //Data
+    //Data: type, ids, packet management info
     private int internalPacketID = -1;
     private boolean fromServer;
-    private BinaryDataWrapper binaryData;
     private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
     private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
-    private List<String> vars;
     private long timestampWhenFirstScheduledToSend;
     private boolean absorbedByAnotherPacket;
+
+    // Data: payload
+    private List<String> vars;
+    private BinaryDataWrapper binaryData;
 
 
     // Constructors
@@ -160,7 +162,7 @@ public class Packet {
         return packetTypeToServer;
     }
     public List<String> getVars() { return vars; }
-    public long getTimestampWhenFirstScheduledToSend() {
+    public long getTimeWhenFirstScheduledToSend() {
         return timestampWhenFirstScheduledToSend;
     }
     public boolean getAbsorbedByAnotherPacket() {

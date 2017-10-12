@@ -19,7 +19,8 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
 
         Position position = LocationReadSave_receiver.getLocationForMessage();
 
-        return new Packet(PacketTypeToServer.ACTIVATE,
+        return new Packet(
+                PacketTypeToServer.ACTIVATE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),

@@ -23,12 +23,12 @@ public class CompositePacket {
     public CompositePacket(String sendableString, boolean fromServer) {
         packets = new ArrayList<>();
 
-        for (String packet : sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1)) {
-            if (packet.isEmpty())
+        for (String packetString : sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1)) {
+            if (packetString.isEmpty())
                 continue;
 
             int internalPacketID = Main.getInstance().getPersistentData().takeNextInternalPacketID();
-            packets.add(new Packet(packet, internalPacketID, fromServer));
+            packets.add(new Packet(packetString, internalPacketID, fromServer));
         }
     }
 

@@ -20,7 +20,8 @@ public class PacketToServerHandler_ConfirmedTextMessageReception extends PacketT
 
         Position position = LocationReadSave_receiver.getLocationForMessage();
 
-        return new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
+        return new Packet(
+                PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),

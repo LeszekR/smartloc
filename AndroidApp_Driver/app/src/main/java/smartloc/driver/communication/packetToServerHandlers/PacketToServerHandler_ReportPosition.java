@@ -17,29 +17,10 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
         return new Packet(
                 PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                timestamp, longitude, latitude);
+                timestamp,
+                longitude,
+                latitude);
     }
-
-//    //----------------------------------------------------------------------------------------------
-//    public static Packet build(Set<Position> positions) {
-//        List<String> vars = new ArrayList<>();
-//
-//        for (Position position : positions) {
-//            if (position == null) {
-//                MyLog.e(LOG_TAG, "One of the positions we tried to send was null.");
-//                continue;
-//            }
-//
-//            vars.add(position.getTime() / 1000);
-//            vars.add(position.getLongitude());
-//            vars.add(position.getLatitude());
-//        }
-//
-//        return new Packet(
-//                PacketTypeToServer.REPORT_POSITION,
-//                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-//                vars);
-//    }
 
 
     // PACKET TO SERVER HANDLER

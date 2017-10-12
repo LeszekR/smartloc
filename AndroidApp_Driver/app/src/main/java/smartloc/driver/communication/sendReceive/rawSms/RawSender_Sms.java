@@ -50,12 +50,13 @@ public class RawSender_Sms {
 
     //----------------------------------------------------------------------------------------------
     public boolean canSendSmsNow() {
+
         if( !DebugSettings.USE_SMS )
             return false;
 
         TelephonyManager manager = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
 
-        // can't send sms ever
+        // can't send sms at all
         if ( manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE )
             return false;
 

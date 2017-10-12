@@ -27,7 +27,7 @@ public class Sender {
 
     //Constants
     private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
-    private static final long MS_UNTIL_TRY_TO_SEND_VIA_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
+    private static final long MS_UNTIL_TRY_SEND_BY_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     //Data
     private int msUntilTrySend;
@@ -51,97 +51,93 @@ public class Sender {
     public void trySendScheduledPackets() {
         msUntilTrySend = MS_BETWEEN_TRY_SEND;
 
-        trySendScheduledPackets_network();
-        trySendScheduledPackets_sms();
+        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+
+        if (packetsToSend.isEmpty())
+            return;
+
+        trySendScheduledPackets_network(packetsToSend);
+
+        if (!isTimeForSms(packetsToSend))
+            return;
+
+        trySendScheduledPackets_sms(packetsToSend);
     }
 
 
     // PRIVATE
     //==============================================================================================
-    private void trySendScheduledPackets_network() {
+    private void trySendScheduledPackets_network(Set<Packet> packetsToSend) {
 
         if (!Util.isNetworkConnected())
             return;
 
-        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
+        RawSender_Http httpRawSender = rawSender.getHttpRawSender();
 
-        // if there are any packets...
-        if (!packetsToSend.isEmpty()) {
 
-            RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
-            RawSender_Http httpRawSender = rawSender.getHttpRawSender();
+        // leave only those which are not being sent by the http sender right now
+        List<Packet> packetsWaitingForSending = new ArrayList<>();
+        for (Packet packet : packetsToSend)
+            if (!httpRawSender.isBeingSent(packet))
+                packetsWaitingForSending.add(packet);
 
-            List<Packet> packetsWaitingForSending = new ArrayList<>();
-
-            // leave only those which are not being sent by the http sender right now
-            for (Packet packet : packetsToSend)
-                if (!httpRawSender.isBeingSent(packet))
-                    packetsWaitingForSending.add(packet);
-
-            // TODO usunąć logi po testach
-            MyLog.d(LOG_TAG, "******************************");
-            MyLog.d(LOG_TAG, " preparing to send some packets.");
-            DebugSettings.logAllPacketsInList(httpRawSender.getPacketsBeingSent());
-            List<Packet> packsToSend = new ArrayList<Packet>(packetsToSend);
-            Collections.sort(packsToSend, new PacketCompareByTime());
-            for (Packet packet : packsToSend) {
-                if (httpRawSender.isBeingSent(packet)) {
-                    List<String> vars = packet.getVars();
-                    MyLog.d(LOG_TAG, "********* BEING SENT: time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2));
-                }
-            }
-            MyLog.d(LOG_TAG, "******************************");
-
-            // try send if there are any
-            if (!packetsWaitingForSending.isEmpty()) {
-                List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsWaitingForSending);
-
-                for (CompositePacket compositePacket : compositePackets)
-                    rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
+        // TODO usunąć logi po testach
+        MyLog.d(LOG_TAG, "******************************");
+        MyLog.d(LOG_TAG, " preparing to send some packets.");
+        DebugSettings.logAllPacketsInList(httpRawSender.getPacketsBeingSent());
+        List<Packet> packsToSend = new ArrayList<Packet>(packetsToSend);
+        Collections.sort(packsToSend, new PacketCompareByTime());
+        for (Packet packet : packsToSend) {
+            if (httpRawSender.isBeingSent(packet)) {
+                List<String> vars = packet.getVars();
+                MyLog.d(LOG_TAG, "********* BEING SENT: time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2));
             }
         }
+        MyLog.d(LOG_TAG, "******************************");
+
+        if (packetsWaitingForSending.isEmpty())
+            return;
+
+        // try send if there are any
+        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsWaitingForSending);
+        for (CompositePacket compositePacket : compositePackets)
+            rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
     }
 
     //----------------------------------------------------------------------------------------------
-    private void trySendScheduledPackets_sms() {
-        RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
+    private void trySendScheduledPackets_sms(Set<Packet> packetsToSend) {
 
+        RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
         if (!rawSender.getSmsRawSender().canSendSmsNow())
             return;
 
-        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        List<Packet> filteredPacketsToSend = new ArrayList<>();
+        for (Packet packet : packetsToSend)
+            if (packet.getPacketTypeToServer().getCanBeSentViaSms())
+                filteredPacketsToSend.add(packet);
 
-        // if there are any packets...
-        if (!packetsToSend.isEmpty()) {
+        if (filteredPacketsToSend.isEmpty())
+            return;
 
-            // let's see if there's at least 1 packet which can be sent via sms
-            // and which we first tried to send a long time ago
-            boolean anyLongTimeAgo = false;
-            for (Packet packet : packetsToSend) {
-                if (packet.getPacketTypeToServer().getCanBeSentViaSms()
-                        && System.currentTimeMillis() - packet.getTimestampWhenFirstScheduledToSend() >= MS_UNTIL_TRY_TO_SEND_VIA_SMS) {
-                    anyLongTimeAgo = true;
-                    break;
-                }
-            }
+        List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
+        for (CompositePacket compositePacket : compositePackets)
+            rawSender.trySend(compositePacket, RawSendMethod.SMS);
+    }
 
-            // no need to send sms
-            if (!anyLongTimeAgo)
-                return;
+    //----------------------------------------------------------------------------------------------
+    private boolean isTimeForSms(Set<Packet> packetsToSend) {
 
-            List<Packet> filteredPacketsToSend = new ArrayList<>();
-            for (Packet packet : packetsToSend)
-                if (packet.getPacketTypeToServer().getCanBeSentViaSms())
-                    filteredPacketsToSend.add(packet);
+        // let's see if there's at least 1 packet which can be sent via sms
+        // and which we first tried to send a long time ago
+        long timeNow = System.currentTimeMillis();
 
-            // try send if there are any
-            if (!filteredPacketsToSend.isEmpty()) {
-                List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
-
-                for (CompositePacket compositePacket : compositePackets)
-                    rawSender.trySend(compositePacket, RawSendMethod.SMS);
-            }
+        for (Packet packet : packetsToSend) {
+            if (packet.getPacketTypeToServer().getCanBeSentViaSms())
+                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= MS_UNTIL_TRY_SEND_BY_SMS)
+                    return true;
         }
+        return false;
     }
 
     //----------------------------------------------------------------------------------------------

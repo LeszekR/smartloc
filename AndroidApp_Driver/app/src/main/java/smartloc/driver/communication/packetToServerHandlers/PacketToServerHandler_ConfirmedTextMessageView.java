@@ -19,7 +19,8 @@ public class PacketToServerHandler_ConfirmedTextMessageView extends PacketToServ
     public static Packet build(int textMessageID) {
         Position position = LocationReadSave_receiver.getLocationForMessage();
 
-        return new Packet(PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
+        return new Packet(
+                PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),
