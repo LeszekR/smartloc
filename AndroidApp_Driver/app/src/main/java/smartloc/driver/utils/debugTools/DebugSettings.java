@@ -1,17 +1,13 @@
-package smartloc.driver.utils;
+package smartloc.driver.utils.debugTools;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
 import java.util.Date;
-import java.util.Dictionary;
-import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.communication.compression.PacketCompareByTime;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.main.Main;
 import smartloc.driver.order.Order;
@@ -20,6 +16,7 @@ import smartloc.driver.order.entries.Entry;
 import smartloc.driver.order.entries.FinalCustoms;
 import smartloc.driver.order.entries.Loading;
 import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.utils.MyLog;
 
 
 //==================================================================================================
@@ -68,7 +65,7 @@ public class DebugSettings {
         setConf("QuickMessagesActivity", false);
         setConf("TextMessagesActivity", false);
 
-        setConf("AsyncHttpRequest", false);
+        setConf("AsyncHttpRequest", true);
         setConf("AuthenticationChecker", false);
         setConf("MyInstanceIDService", false);
         setConf("TextMessage", false);
@@ -81,16 +78,18 @@ public class DebugSettings {
         setConf("PacketHandler_TO", false);
         setConf("PacketHandler_FROM", false);
 
-        setConf("Sender", true);
         setConf("Scheduler", true);
+
+        setConf("Sender", true);
+        setConf("RawSender", true);
+        setConf("RawSender_HTTP", true);
+        setConf("RawSender_SMS", true);
+
         setConf("Receiver", false);
-        setConf("RawSender", false);
         setConf("RawReceiver", false);
         setConf("RawReceiver_PUSH", false);
         setConf("RawReceiver_SMS", false);
-        setConf("RawSender_HTTP", false);
         setConf("RawReceiver_SMS", false);
-        setConf("RawSender_SMS", false);
 
         setConf("LocationReadSave_REC", true);
         setConf("LocationReadSave_SERV", true);
@@ -118,13 +117,20 @@ public class DebugSettings {
 
         MyLog.d("CHECK", "PACKETS TO SEND contain now:--------------------------------");
 
+        String logText, beingSent;
+        char symbol;
         for (Packet packet : packets) {
-            if (packet.getPacketTypeToServer().getSymbol() == 'p') {
-                String logPosition;
+            symbol = packet.getPacketTypeToServer().getSymbol();
+            if (symbol == 'p') {
                 vars = packet.getVars();
-                logPosition = "n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
-                MyLog.d("CHECK", "------------" + logPosition);
+                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
             }
+            else
+                logText = " other - type: " + new Character(symbol).toString();
+
+            beingSent = Main.getInstance().getScheduler().getRawSender().getHttpRawSender().getPacketsBeingSent().contains(packet) ?
+                        " (busy) " : " (FREE) ";
+            MyLog.d("CHECK", "------------ ID: " + packet.hashCode() + beingSent + logText);
         }
         MyLog.d("CHECK", "------------------------------------------------------------");
     }

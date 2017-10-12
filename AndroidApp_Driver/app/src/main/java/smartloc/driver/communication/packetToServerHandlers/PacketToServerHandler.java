@@ -13,5 +13,5 @@ public abstract class PacketToServerHandler {
 
     // PUBLIC
     //==============================================================================================
-    public abstract boolean tryAbsorb(Packet packet, List<String> otherPacketVars);
+    public abstract boolean tryAbsorb(Packet packet, Packet otherPacketVars);
 }

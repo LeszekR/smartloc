@@ -12,7 +12,7 @@ public class PacketToServerHandler_MissingSmsPartsRequest extends PacketToServer
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
+    public boolean tryAbsorb(Packet packet, Packet otherPacketVars) {
         return false;
     }
 }

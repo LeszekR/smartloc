@@ -6,7 +6,7 @@ import android.telephony.TelephonyManager;
 
 import java.util.Set;
 
-import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.persistentData.PersistentData;

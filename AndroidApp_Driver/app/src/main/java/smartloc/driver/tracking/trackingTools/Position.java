@@ -3,7 +3,10 @@ package smartloc.driver.tracking.trackingTools;
 import android.location.Location;
 import android.support.annotation.NonNull;
 
+import java.util.List;
+
 import smartloc.driver.communication.compression.CompressorTools;
+import smartloc.driver.communication.packet.Packet;
 
 
 //==================================================================================================
@@ -33,11 +36,19 @@ public class Position {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Position(String time, String longitude, String lattitude) {
+    public Position(String time, String longitude, String latitude) {
         this.time = time;
         this.longitude = longitude;
-        this.latitude = lattitude;
+        this.latitude = latitude;
     }
+//
+//    //----------------------------------------------------------------------------------------------
+//    public Position(Packet packet) {
+//        List<String> vars = packet.getVars();
+//        this.time = vars.get(0);
+//        this.longitude = vars.get(1);
+//        this.latitude = vars.get(2);
+//    }
 
 
 //    // Object methods override

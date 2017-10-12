@@ -20,13 +20,13 @@ import java.util.Set;
 
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.BinaryDataWrapper;
-import smartloc.driver.utils.DebugSettings;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
+import smartloc.driver.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -47,17 +47,9 @@ public class RawSender_Http {
     //==============================================================================================
     public void trySend(CompositePacket compositePacket) {
 
-//        MyLog.v(LOG_TAG, "Sending composite packet via http asynchronously: " + compositePacket.toSendableString());
-        MyLog.v(LOG_TAG, "Sending composite packet via http asynchronously: ");
+        MyLog.d(LOG_TAG, "SENDING: " + compositePacket.toSendableString());
 
         packetsBeingSent.addAll(compositePacket.getPackets());
-
-        // TODO: usunąć po testach
-        MyLog.d(LOG_TAG, "******************************");
-        MyLog.d(LOG_TAG, " WHAT IS BEING SENT NOW:");
-        DebugSettings.logAllPacketsInList(getPacketsBeingSent(), false);
-        MyLog.d(LOG_TAG, "******************************");
-
 
         try {
             new AsyncHttpRequest(compositePacket).execute();
@@ -93,10 +85,14 @@ public class RawSender_Http {
 
         //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could've changed in the meantime),
         //if not, then just don't set it as the last network request
-        //
         if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED || Util.stringsSame(persistentData.getPassword(), usedPassword)) {
             LastNetworkRequestStatus lastNetworkRequestStatus = new LastNetworkRequestStatus(statusCode, response, usedPassword);
             persistentData.setLastNetworkRequestStatus(lastNetworkRequestStatus);
+
+            // merge packets which failed to be sent with new ones that were added to PersistentData
+            // while they waited for their http response
+            for (Packet packet : sentPackets)
+                Main.getInstance().getScheduler().tryMergeWithExistingPacket(packet);
         }
 
         if (statusCode == HttpURLConnection.HTTP_OK) {
@@ -284,7 +280,8 @@ public class RawSender_Http {
         writer.flush();
     }
 
-
-    // TODO: usunąć po testach
-    public List<Packet> getPacketsBeingSent() {return packetsBeingSent;};
+    //TODO - usunąć po testach
+    public List<Packet> getPacketsBeingSent() {
+        return packetsBeingSent;
+    }
 }

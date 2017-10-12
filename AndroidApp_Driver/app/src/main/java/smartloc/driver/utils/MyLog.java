@@ -2,7 +2,9 @@ package smartloc.driver.utils;
 
 import android.util.Log;
 
-import static smartloc.driver.utils.DebugSettings.debugConf;
+import smartloc.driver.utils.debugTools.DebugSettings;
+
+import static smartloc.driver.utils.debugTools.DebugSettings.debugConf;
 
 
 //==================================================================================================
@@ -30,7 +32,7 @@ public final class MyLog {
     //----------------------------------------------------------------------------------------------
     public static void v(String logTag, String text) {
         if (check(logTag))
-            MyLog.v(logTag, text);
+            Log.v(logTag, text);
     }
 
     //----------------------------------------------------------------------------------------------

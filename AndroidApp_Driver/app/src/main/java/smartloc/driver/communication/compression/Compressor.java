@@ -1,10 +1,12 @@
 package smartloc.driver.communication.compression;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketFormat;
+import smartloc.driver.tracking.trackingTools.Position;
 import smartloc.driver.utils.MyLog;
 
 
@@ -13,7 +15,7 @@ import smartloc.driver.utils.MyLog;
 /**
  * Compressor of series of positions.
  * <br><br>
- * Turns array of positions saved in {@link smartloc.driver.persistentData.PersistentData}
+ * Turns array of positions saved as List<String> in {@link Packet}
  * into single string cleaned of redundant chars.<br>
  * Initially each position is array of 3 strings.
  * Each of the strings is here being shortened by:<br>
@@ -33,60 +35,66 @@ public class Compressor {
 
     // PUBLIC
     //==============================================================================================
-    public static String compressPositionPackets(List<Packet> packets) {
+    public static String compressPositionPackets(Packet packet, StringBuilder sb) {
 
-        StringBuilder sb = new StringBuilder();
         String time1, lng1, lat1;
         String time2, lng2, lat2;
-        List<String> position;
+        Position position;
+
+
+        // extracting list of positions from the packet's vars
+        List<Position> positions = new ArrayList<>();
+        List<String> vars = packet.getVars();
+        for (int i = 0; i < vars.size() - 2; i += 3)
+            positions.add(new Position(vars.get(i), vars.get(i + 1), vars.get(i + 2)));
 
 
         // sorting the list by time
-        Collections.sort(packets, new PacketCompareByTime());
+        Collections.sort(positions, new PositionCompareByTime());
 
 
-        // first position ..................................................
-        position = packets.get(0).getVars();
+        // ... first position ..................................................
+        position = positions.get(0);
 
-        MyLog.d(LOG_TAG, "FIRST time: " + position.get(0) + ", lon: " + position.get(1) + ", lat: " + position.get(2));
+        MyLog.d(LOG_TAG, "FIRST time: " + position.getTime() + ", lon: " + position.getLongitude() + ", lat: " + position.getLatitude());
 
-        // the timestamp of tracking positions has been left in its full length in PersistentData (for sorting).
-        time1 = CompressorTools.prepareTimestamp(position.get(0));
-        lng1 = position.get(1);
-        lat1 = position.get(2);
+        // the timestamp of tracking position has been left in its full length in PersistentData (for sorting).
+        time1 = CompressorTools.prepareTimestamp(position.getTime());
+        lng1 = position.getLongitude();
+        lat1 = position.getLatitude();
 
         sb.append(time1);
         sb.append(PacketFormat.VARIABLE_SEPARATOR);
         sb.append(CompressorTools.compressFirstCoord(lng1));
         sb.append(PacketFormat.VARIABLE_SEPARATOR);
         sb.append(CompressorTools.compressFirstCoord(lat1));
-        sb.append(PacketFormat.VARIABLE_SEPARATOR);
 
 
+        // ... all the rest of the positions ...................................
+        for (int i = 1; i < positions.size(); i++) {
 
-        // positions following the first one ................................
-        for (int i = 1; i < packets.size(); i++) {
+            position = positions.get(i);
 
-            position = packets.get(i).getVars();
+            MyLog.d(LOG_TAG, "NEXT  time: " + position.getTime() + ", lon: " + position.getLongitude() + ", lat: " + position.getLatitude());
 
-            MyLog.d(LOG_TAG, "NEXT time: " + position.get(0) + ", lon: " + position.get(1) + ", lat: " + position.get(2));
+            time2 = CompressorTools.prepareTimestamp(position.getTime());
+            lng2 = position.getLongitude();
+            lat2 = position.getLatitude();
 
-            time2 = CompressorTools.prepareTimestamp(position.get(0));
-            lng2 = position.get(1);
-            lat2 = position.get(2);
-
+            sb.append(PacketFormat.VARIABLE_SEPARATOR);
             sb.append(CompressorTools.compressTimestamp(time1, time2));
             sb.append(PacketFormat.VARIABLE_SEPARATOR);
             sb.append(CompressorTools.compressNextCoord(lng1, lng2));
             sb.append(PacketFormat.VARIABLE_SEPARATOR);
             sb.append(CompressorTools.compressNextCoord(lat1, lat2));
-            sb.append(PacketFormat.VARIABLE_SEPARATOR);
 
             time1 = time2;
             lng1 = lng2;
             lat1 = lat2;
         }
-        
+
+        MyLog.d(LOG_TAG, "skompresowany: " + sb.toString());
+
         return sb.toString();
     }
 }

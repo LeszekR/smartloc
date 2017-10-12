@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import smartloc.driver.communication.compression.Compressor;
 import smartloc.driver.utils.BinaryDataWrapper;
 
 
@@ -41,9 +42,10 @@ public class Packet {
             else
                 packetTypeToServer = PacketTypeToServer.ofSymbol(firstChar);
 
-            Collections.addAll(vars, sendableString
-                    .substring(1)
-                    .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
+            Collections.addAll(vars,
+                    sendableString
+                            .substring(1)
+                            .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
         }
     }
 
@@ -95,21 +97,25 @@ public class Packet {
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
-        if (fromServer)
-            sb.append(packetTypeFromServer.getSymbol());
-        else
-            sb.append(packetTypeToServer.getSymbol());
+        char symbol = fromServer ? packetTypeFromServer.getSymbol() : packetTypeToServer.getSymbol();
 
-        boolean any = false;
+        sb.append(symbol);
 
-        for (String var : vars) {
-            if (any)
-                sb.append(PacketFormat.VARIABLE_SEPARATOR);
+        // packet with positions - COMPRESSION of positions
+        if (symbol == 'p')
+            Compressor.compressPositionPackets(this, sb);
 
-            sb.append(sanitize(var));
-            any = true;
+        // all non-positions packets
+        else {
+            if (vars.size() > 0) {
+                sb.append(vars.get(0));
+
+                for (int i = 1; i < vars.size(); i++) {
+                    sb.append(PacketFormat.VARIABLE_SEPARATOR);
+                    sb.append(sanitize(vars.get(i)));
+                }
+            }
         }
-
         return sb.toString();
     }
 
@@ -161,7 +167,9 @@ public class Packet {
     public PacketTypeToServer getPacketTypeToServer() {
         return packetTypeToServer;
     }
-    public List<String> getVars() { return vars; }
+    public List<String> getVars() {
+        return vars;
+    }
     public long getTimeWhenFirstScheduledToSend() {
         return timestampWhenFirstScheduledToSend;
     }

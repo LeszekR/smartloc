@@ -26,6 +26,7 @@ import smartloc.driver.dialogs.TurnOnGpsDialog;
 import smartloc.driver.main.Main;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.trackingTools.TrackingOnOff;
+import smartloc.driver.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================

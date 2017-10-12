@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.SmsMessage;
 
-import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 

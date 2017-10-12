@@ -1,4 +1,4 @@
-package smartloc.driver.communication.compression;
+package smartloc.driver.utils.debugTools;
 
 import java.util.Comparator;
 

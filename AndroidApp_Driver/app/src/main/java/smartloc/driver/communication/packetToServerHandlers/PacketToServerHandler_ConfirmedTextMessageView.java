@@ -32,8 +32,9 @@ public class PacketToServerHandler_ConfirmedTextMessageView extends PacketToServ
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
+    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
         List<String> vars = packet.getVars();
+        List<String> otherPacketVars = otherPacket.getVars();
 
         if (!vars.get(0).equals(otherPacketVars.get(0)) // timestamp
                 || !vars.get(1).equals(otherPacketVars.get(1)) // longitude

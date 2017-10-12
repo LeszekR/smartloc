@@ -1,18 +1,12 @@
 package smartloc.driver.communication.sendReceive.sendReceive;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.communication.compression.Compressor;
-import smartloc.driver.communication.compression.PacketCompareByTime;
-import smartloc.driver.communication.packetToServerHandlers.PacketToServerHandler_ReportPosition;
 import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.main.Main;
-import smartloc.driver.utils.DebugSettings;
-import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
@@ -94,22 +88,14 @@ public class Sender {
             if (!httpRawSender.isBeingSent(packet))
                 allPacketsNotBeingSent.add(packet);
 
-        // TODO usunąć logi po testach
-        MyLog.d(LOG_TAG, "******************************");
-        MyLog.d(LOG_TAG, " preparing to send some packets.");
-        DebugSettings.logAllPacketsInList(httpRawSender.getPacketsBeingSent(), false);
-        List<Packet> packsToSend = new ArrayList<Packet>(packetsToSend);
-        Collections.sort(packsToSend, new PacketCompareByTime());
-        for (Packet packet : packsToSend) {
-            if (httpRawSender.isBeingSent(packet)) {
-                List<String> vars = packet.getVars();
-                MyLog.d(LOG_TAG, "********* BEING SENT: time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2));
-            }
-        }
-        MyLog.d(LOG_TAG, "******************************");
-
         if (allPacketsNotBeingSent.isEmpty())
             return;
+
+//        // TODO usunąć logi po testach
+//        MyLog.d(LOG_TAG, "******************************");
+//        DebugSettings.logAllPacketsInList(packetsToSend, true);
+//        DebugSettings.logAllPacketsInList(allPacketsNotBeingSent, true);
+//        MyLog.d(LOG_TAG, "******************************");
 
         List<CompositePacket> compositePackets = mergeIntoCompositePackets(allPacketsNotBeingSent);
 
@@ -138,13 +124,6 @@ public class Sender {
         for (CompositePacket compositePacket : compositePackets)
             rawSender.trySend(compositePacket, RawSendMethod.SMS);
     }
-
-//    //----------------------------------------------------------------------------------------------
-//    private void mergeIntoComposites_ThenSend(RawSender rawSender, List<Packet> packets, RawSendMethod method) {
-//        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packets);
-//        for (CompositePacket compositePacket : compositePackets)
-//            rawSender.trySend(compositePacket, method);
-//    }
 
     //----------------------------------------------------------------------------------------------
     /**
@@ -182,18 +161,11 @@ public class Sender {
             if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
 
-//            // ... second, separate locations into their own composite packet
-//            else if (packet.getPacketTypeToServer().getSymbol() == 'p')
-//                locations.add(packet);
-
             // ... then, merge the rest into one single composite packet
             else
                 remainingPackets.add(packet);
         }
 
-
-//        if (!locations.isEmpty())
-//            remainingPackets.add(PacketToServerHandler_ReportPosition.build(locations));
 
         if (!remainingPackets.isEmpty())
             compositePackets.add(new CompositePacket(remainingPackets));

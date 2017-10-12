@@ -23,7 +23,7 @@ import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.tracking.trackingTools.LocationTracker;
 import smartloc.driver.tracking.trackingTools.TrackingAutoActivator;
 import smartloc.driver.tracking.trackingTools.TrackingOnOff;
-import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.utils.GlobalJavascriptInterface;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Permissions;

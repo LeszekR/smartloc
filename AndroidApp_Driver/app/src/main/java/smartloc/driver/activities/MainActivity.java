@@ -9,7 +9,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
-import smartloc.driver.utils.DebugSettings;
+import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.utils.LanguageCodes;
 import smartloc.driver.main.Main;
 import smartloc.driver.R;

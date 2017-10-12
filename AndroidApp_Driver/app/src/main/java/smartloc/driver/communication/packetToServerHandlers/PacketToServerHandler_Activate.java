@@ -32,7 +32,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, List<String> otherPacketVars) {
+    public boolean tryAbsorb(Packet packet, Packet otherPacketVars) {
         return false;
     }
 }
