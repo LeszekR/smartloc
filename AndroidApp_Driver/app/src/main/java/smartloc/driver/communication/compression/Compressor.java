@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 
 import smartloc.driver.communication.packet.Packet;
+import smartloc.driver.communication.packet.PacketFormat;
 import smartloc.driver.utils.MyLog;
 
 
@@ -32,12 +33,15 @@ public class Compressor {
 
     // PUBLIC
     //==============================================================================================
-    public static void compressPositionPackets(StringBuilder sb, List<Packet> packets) {
+    public static String compressPositionPackets(List<Packet> packets) {
 
+        StringBuilder sb = new StringBuilder();
         String time1, lng1, lat1;
         String time2, lng2, lat2;
         List<String> position;
 
+        sb.append(PacketFormat.)
+        
         // sorting the list by time
         Collections.sort(packets, new PacketCompareByTime());
 
@@ -54,11 +58,11 @@ public class Compressor {
         lat1 = position.get(2);
 
         sb.append(time1);
-        sb.append('*');
+        sb.append(PacketFormat.VARIABLE_SEPARATOR);
         sb.append(CompressorTools.compressFirstCoord(lng1));
-        sb.append('*');
+        sb.append(PacketFormat.VARIABLE_SEPARATOR);
         sb.append(CompressorTools.compressFirstCoord(lat1));
-        sb.append('*');
+        sb.append(PacketFormat.VARIABLE_SEPARATOR);
 
 
 
@@ -74,15 +78,17 @@ public class Compressor {
             lat2 = position.get(2);
 
             sb.append(CompressorTools.compressTimestamp(time1, time2));
-            sb.append('*');
+            sb.append(PacketFormat.VARIABLE_SEPARATOR);
             sb.append(CompressorTools.compressNextCoord(lng1, lng2));
-            sb.append('*');
+            sb.append(PacketFormat.VARIABLE_SEPARATOR);
             sb.append(CompressorTools.compressNextCoord(lat1, lat2));
-            sb.append('*');
+            sb.append(PacketFormat.VARIABLE_SEPARATOR);
 
             time1 = time2;
             lng1 = lng2;
             lat1 = lat2;
         }
+        
+        return sb.toString();
     }
 }

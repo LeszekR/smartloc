@@ -69,7 +69,6 @@ public class Main extends Application {
         MyLog.i(LOG_TAG, "Application instance created.");
     }
 
-
     //----------------------------------------------------------------------------------------------
     private void init() {
 
@@ -81,28 +80,18 @@ public class Main extends Application {
 
         MyLog.v(LOG_TAG, "Initializing.");
 
+        // start tracker of the geographic position of the telephone - it will  record positions
+        // if the user clicks "start tracking", until the user clicks "stop tracking"
         locationTracker = new LocationTracker(this);
         locationTracker.start();
 
-
-        // init everything which depends on google play services
+        // init everything that depends on google play services
         tryInitEverythingWhichDependsOnGooglePlayServices();
 
-        // set update timer
-        final Handler updateHandler = new Handler();
-        updateHandler.postDelayed(new Runnable() {
-            public void run() {
-                try {
-                    update();
-                }
-                catch (Exception e) {
-                    MyLog.e(LOG_TAG, "Unhandled exception in update(): " + Util.exceptionToString(e));
-                }
-                finally {
-                    updateHandler.postDelayed(this, UPDATE_DELTA_MS);
-                }
-            }
-        }, UPDATE_DELTA_MS);
+        // Start the loop of regular sendiNg data, requests, turning on activities, etc.
+        // - everything that will be done in regular intervals, set in time-interval variables
+        // associated with each of corresponding activities.
+        startUpdateTimerLoop();
     }
 
 
@@ -170,26 +159,79 @@ public class Main extends Application {
         // check permissions
         Permissions.checkPermissions(activity);
 
-        // init MonitorLocations_service (position tracking)
-//        Intent intent = new Intent(activity, MonitorLocations_service.class);
-//        startService(intent);
 
+        //TODO: create dialog
         // show first-run dialog
-        if (persistentData.isFirstRun()) {
-            //TODO: create dialog
+        if (persistentData.isFirstRun())
             persistentData.setFirstRun(false);
-        }
+
 
         // debug late init
         DebugSettings.doDebugLateInit();
     }
 
     //----------------------------------------------------------------------------------------------
-    private void update() {
+    /**
+     * <p>
+     * Starts timer which will regularly try to send all pending requests and turn on all switched
+     * off activities  - by calling <code>triggerUpdateOfEverything()</code> on the controllers of those.
+     * Each controller checks first if the time for its job has come by comparing present system
+     * time with its internal counter (based on its variable which sets the job repetition interval).
+     * <p>
+     * The timer's interval is short and set in variable: <code>Main.UPDATE_DELTA_MS</code>.
+     * The controllers' intervals can be longer and then their jobs will be triggered only on those
+     * runs of this timer, on which their internal counters instruct to do so.
+     */
+    private void startUpdateTimerLoop() {
 
+        final Handler updateHandler = new Handler();
+
+        updateHandler.postDelayed(new Runnable() {
+
+
+            // MAIN LOOP OF THE APPLICATION
+            // *********************************************
+            public void run() {
+                try {
+                    triggerUpdateOfEverything();
+                }
+                catch (Exception e) {
+                    MyLog.e(LOG_TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
+                }
+                finally {
+                    updateHandler.postDelayed(this, UPDATE_DELTA_MS);
+                }
+            }
+            // *********************************************
+
+
+        }, UPDATE_DELTA_MS);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    /**
+     * <p>
+     * Tries to send all pending requests and turn on all switched off activities - by calling
+     * <code>triggerUpdateOfEverything()</code> on the controllers of those. Each controller checks first if the time for its job
+     * has come by comparing present system time with its internal counter (based on its
+     * variable which sets the job repetition interval).
+     * <p>
+     * It is triggered by timer activated in <code>Main.init()</code>. The timer loops itself into
+     * regular call to <code>Main.triggerUpdateOfEverything()</code> here. The timer's interval is set in variable:
+     * <code>Main.UPDATE_DELTA_MS</code>.
+     */
+    private void triggerUpdateOfEverything() {
+
+        // Checks if we have server-access password; if not - requests a new one from the server.
+        // First however checks if enough time passed from the last try.
         authenticationChecker.update();
-//        scheduler.update();
+
+        // If there are any packets waiting for sending in PresistentData - tries to send them all.
+        // First however checks if enough time passed from the last try.
         sender.update();
+
+        // Checks if the period of tracking  to remain inactive has passed (period chosen by the user),
+        // if yes - activates tracking.
         trackingAutoActivator.update();
     }
 
@@ -233,7 +275,9 @@ public class Main extends Application {
     public PersistentData getPersistentData() {
         return persistentData;
     }
-    public Scheduler getScheduler() {return scheduler;}
+    public Scheduler getScheduler() {
+        return scheduler;
+    }
     public Sender getSender() {
         return sender;
     }

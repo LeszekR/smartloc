@@ -151,9 +151,6 @@ public class Scheduler {
         packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
 
         // if couldn't merge with any existing packet, add as a new one
-//        String logPosition = packet.getVars().get(0) + ", lng: " + packet.getVars().get(1) + ", lat: " + packet.getVars().get(2);
-//        MyLog.d(LOG_TAG, "MERGING?-> " + logPosition);
-
         if (!tryMergeWithExistingPacket(packet)) {
             packetsToSend.add(packet);
             data.setPacketsToSend(packetsToSend);

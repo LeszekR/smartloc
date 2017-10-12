@@ -12,7 +12,8 @@ import smartloc.driver.communication.packet.PacketTypeToServer;
 public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {
 
 
-    //----------------------------------------------------------------------------------------------
+    // PACKET TO SERVER HANDLER
+    //==============================================================================================
     public static Packet build(String timestamp, String longitude, String latitude) {
         return new Packet(
                 PacketTypeToServer.REPORT_POSITION,
@@ -22,6 +23,11 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
                 latitude);
     }
 
+
+    //----------------------------------------------------------------------------------------------
+    public static Packet build(List<Packet> positions) {
+
+    }
 
     // PACKET TO SERVER HANDLER
     //==============================================================================================

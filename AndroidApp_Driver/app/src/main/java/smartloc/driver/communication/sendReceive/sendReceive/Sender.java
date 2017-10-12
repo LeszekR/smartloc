@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.driver.communication.compression.Compressor;
 import smartloc.driver.communication.compression.PacketCompareByTime;
 import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
@@ -51,13 +52,23 @@ public class Sender {
     public void trySendScheduledPackets() {
         msUntilTrySend = MS_BETWEEN_TRY_SEND;
 
-        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        Set<Packet> packetsToSend;
 
+        packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 
         trySendScheduledPackets_network(packetsToSend);
 
+
+        // Sending via network will have removed all successfully sent packets,
+        // hence we need to get new packetsToSend and check if there are any left.
+        // See : RawSender_Http.handleAsyncHttpRequestResponse()
+        packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        if (packetsToSend.isEmpty())
+            return;
+
+        // check if any of the unsent packets have waited long enough to be sent via sms
         if (!isTimeForSms(packetsToSend))
             return;
 
@@ -99,10 +110,7 @@ public class Sender {
         if (packetsWaitingForSending.isEmpty())
             return;
 
-        // try send if there are any
-        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsWaitingForSending);
-        for (CompositePacket compositePacket : compositePackets)
-            rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
+        mergeIntoComposites_ThenSend(rawSender, packetsWaitingForSending, RawSendMethod.NETWORK);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -112,24 +120,34 @@ public class Sender {
         if (!rawSender.getSmsRawSender().canSendSmsNow())
             return;
 
-        List<Packet> filteredPacketsToSend = new ArrayList<>();
+        List<Packet> packetsToSendAllowedForSms = new ArrayList<>();
         for (Packet packet : packetsToSend)
             if (packet.getPacketTypeToServer().getCanBeSentViaSms())
-                filteredPacketsToSend.add(packet);
+                packetsToSendAllowedForSms.add(packet);
 
-        if (filteredPacketsToSend.isEmpty())
+        if (packetsToSendAllowedForSms.isEmpty())
             return;
 
-        List<CompositePacket> compositePackets = mergeIntoCompositePackets(filteredPacketsToSend);
-        for (CompositePacket compositePacket : compositePackets)
-            rawSender.trySend(compositePacket, RawSendMethod.SMS);
+        mergeIntoComposites_ThenSend(rawSender, packetsToSendAllowedForSms, RawSendMethod.SMS);
     }
 
     //----------------------------------------------------------------------------------------------
+    private void mergeIntoComposites_ThenSend(RawSender rawSender, List<Packet> packets, RawSendMethod method) {
+        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packets);
+        for (CompositePacket compositePacket : compositePackets)
+            rawSender.trySend(compositePacket, method);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    /**
+     * Checks if there's at least 1 packet which can be sent via sms
+     * and which we first tried to send a long enough time ago.
+     *
+     * @param packetsToSend
+     * @return
+     */
     private boolean isTimeForSms(Set<Packet> packetsToSend) {
 
-        // let's see if there's at least 1 packet which can be sent via sms
-        // and which we first tried to send a long time ago
         long timeNow = System.currentTimeMillis();
 
         for (Packet packet : packetsToSend) {
@@ -156,17 +174,19 @@ public class Sender {
             if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
 
-                // ... separate locations into their own composite packet
+            // ... second, separate locations into their own composite packet
             else if (packet.getPacketTypeToServer().getSymbol() == 'p')
                 locations.add(packet);
 
-                // ... then, merge the rest into one single composite packet,
+            // ... then, merge the rest into one single composite packet
             else
                 remainingPackets.add(packet);
         }
 
 
-        if (!locations.isEmpty())
+        if (!locations.isEmpty()) {
+            Compressor.compressPositionPackets(locations);
+        }
             compositePackets.add(new CompositePacket(locations));
 
         if (!remainingPackets.isEmpty())

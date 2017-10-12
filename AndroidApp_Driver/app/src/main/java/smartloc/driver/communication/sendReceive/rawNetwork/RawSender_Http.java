@@ -31,11 +31,12 @@ import smartloc.driver.communication.sendReceive.raw.RawSender;
 //==================================================================================================
 public class RawSender_Http {
 
+    private static final String LOG_TAG = "RawSender_HTTP";
+
     //Working vars
     public List<Packet> packetsBeingSent = new ArrayList<>();
 
     //Constants
-    private static final String LOG_TAG = "RawSender_HTTP";
     private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/msg_phone/phone_http.php";
     private static final String BOUNDARY_PREFIX = "--";
     private static final String BOUNDARY_NAME = "*****";
@@ -85,8 +86,7 @@ public class RawSender_Http {
         //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could've changed in the meantime),
         //if not, then just don't set it as the last network request
         //
-        if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
-                || Util.stringsSame(persistentData.getPassword(), usedPassword)) {
+        if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED || Util.stringsSame(persistentData.getPassword(), usedPassword)) {
             LastNetworkRequestStatus lastNetworkRequestStatus = new LastNetworkRequestStatus(statusCode, response, usedPassword);
             persistentData.setLastNetworkRequestStatus(lastNetworkRequestStatus);
         }

@@ -19,6 +19,8 @@ import smartloc.driver.persistentData.PersistentData;
 //==================================================================================================
 class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
+    private static final String LOG_TAG = "AsyncHttpRequest";
+
     //Data
     private CompositePacket compositePacket;
     private String usedPassword;
@@ -27,18 +29,16 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     private String response;
     private int statusCode = -1;
 
-    //Constants
-    private static final String LOG_TAG = "AsyncHttpRequest";
 
-
-    //----------------------------------------------------------------------------------------------
+    // CONSTRUCTOR
+    //==============================================================================================
     AsyncHttpRequest(CompositePacket compositePacket) {
         this.compositePacket = compositePacket;
     }
 
 
     // ASYNC TASK
-    //----------------------------------------------------------------------------------------------
+    //==============================================================================================
     @Override
     protected String doInBackground(Void... methodParams) {
 
@@ -47,23 +47,22 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         Map<String, String> params = new HashMap<>();
         params.put(RawSender.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
 
-        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         String password = persistentData.getPassword();
+        usedPassword = password;
+
+        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         if (password != null)
             params.put(RawSender.PASSWORD_KEY, password);
-        usedPassword = password;
 
         params.put(RawSender.PHONE_NUMBER_KEY, Util.getPhoneNumber());
 
         BinaryDataWrapper data = null;
         for (Packet packet : compositePacket.getPackets()) {
             if (packet.getBinaryData() != null) {
-                if (data == null) {
+                if (data == null)
                     data = packet.getBinaryData();
-                }
-                else {
+                else
                     MyLog.e(LOG_TAG, "Cannot send many files at once");
-                }
             }
         }
 
