@@ -20,6 +20,7 @@ import java.util.Set;
 
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.BinaryDataWrapper;
+import smartloc.driver.utils.DebugSettings;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.utils.Util;
@@ -50,6 +51,13 @@ public class RawSender_Http {
         MyLog.v(LOG_TAG, "Sending composite packet via http asynchronously: ");
 
         packetsBeingSent.addAll(compositePacket.getPackets());
+
+        // TODO: usunąć po testach
+        MyLog.d(LOG_TAG, "******************************");
+        MyLog.d(LOG_TAG, " WHAT IS BEING SENT NOW:");
+        DebugSettings.logAllPacketsInList(getPacketsBeingSent(), false);
+        MyLog.d(LOG_TAG, "******************************");
+
 
         try {
             new AsyncHttpRequest(compositePacket).execute();

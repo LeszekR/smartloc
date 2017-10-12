@@ -105,12 +105,16 @@ public class Scheduler {
                 continue;
 
             // if this packet is already being sent, then we can't modify it
-            if (packetsBeingSent.contains(packetToSend))
+            if (packetsBeingSent.contains(packetToSend)) {
+                MyLog.d(LOG_TAG, "this packet is being sent NOW");
                 continue;
+            }
 
             // successfully merged!
             if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet.getVars())) {
-                packet.setAbsorbedByAnotherPacket(true);
+                if (packet != null)
+                    packet.setAbsorbedByAnotherPacket(true);
+
                 data.setPacketsToSend(packetsToSend); // set again, because packetToSend has changed
                 return true;
             }
@@ -128,7 +132,7 @@ public class Scheduler {
      * <p>
      * {@link Sender} will try to send them immediately or later, depending on requirement.
      *
-     * @param packet {@link Packet} to be scheduled (and maybe sent right away)
+     * @param packet               {@link Packet} to be scheduled (and maybe sent right away)
      * @param tryToSendImmediately if true - Sheduler will call {@link Sender} will try to send immediately
      */
     private void schedule(Packet packet, boolean tryToSendImmediately) {
@@ -150,12 +154,18 @@ public class Scheduler {
 
         packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
 
+
         // if couldn't merge with any existing packet, add as a new one
         if (!tryMergeWithExistingPacket(packet)) {
+
+            MyLog.d(LOG_TAG, "SAVING-> time: " + packet.getVars().get(0)
+                    + ", lng: " + packet.getVars().get(1)
+                    + ", lat: " + packet.getVars().get(2));
+
             packetsToSend.add(packet);
             data.setPacketsToSend(packetsToSend);
 
-            DebugSettings.logAllPacketsInList(Main.getInstance().getPersistentData().getPacketsToSend());
+            DebugSettings.logAllPacketsInList(Main.getInstance().getPersistentData().getPacketsToSend(), true);
         }
 
         if (tryToSendImmediately)

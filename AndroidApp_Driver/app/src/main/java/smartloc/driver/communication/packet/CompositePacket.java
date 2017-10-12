@@ -54,17 +54,6 @@ public class CompositePacket {
 
         StringBuilder sb = new StringBuilder();
 
-//        // Locations
-//        if (packets.get(0).getPacketTypeToServer().getSymbol() == 'p') {
-//            Compressor.compressPositionPackets(sb, packets);
-//            MyLog.d(LOG_TAG, "seria pozycji: " + sb.toString());
-//        }
-//
-//        // Other messages
-//        else {
-//            stringifyNonPositionPackets(sb);
-//            MyLog.d(LOG_TAG, "inne wiadomosci: " + sb.toString());
-//        }
         for (Packet packet : packets) {
             sb.append(PacketFormat.PACKET_SEPARATOR);
             sb.append(packet.toSendableString());
@@ -72,20 +61,6 @@ public class CompositePacket {
 
         return sb.toString();
     }
-
-
-//    // PRIVATE
-//    //==============================================================================================
-//    /**
-//     * Turns all packets into one string separating them with PACKET_SEPARATOR from {@link PacketFormat}.
-//     * @param sb - string builder to which all the packets will be added.
-//     */
-//    private void stringifyNonPositionPackets(StringBuilder sb) {
-//        for (Packet packet : packets) {
-//            sb.append(PacketFormat.PACKET_SEPARATOR);
-//            sb.append(packet.toSendableString());
-//        }
-//    }
 
 
     //Getters

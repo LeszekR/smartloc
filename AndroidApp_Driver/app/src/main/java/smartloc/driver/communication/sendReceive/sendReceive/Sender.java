@@ -7,6 +7,7 @@ import java.util.Set;
 
 import smartloc.driver.communication.compression.Compressor;
 import smartloc.driver.communication.compression.PacketCompareByTime;
+import smartloc.driver.communication.packetToServerHandlers.PacketToServerHandler_ReportPosition;
 import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.main.Main;
@@ -88,15 +89,15 @@ public class Sender {
 
 
         // leave only those which are not being sent by the http sender right now
-        List<Packet> packetsWaitingForSending = new ArrayList<>();
+        List<Packet> allPacketsNotBeingSent = new ArrayList<>();
         for (Packet packet : packetsToSend)
             if (!httpRawSender.isBeingSent(packet))
-                packetsWaitingForSending.add(packet);
+                allPacketsNotBeingSent.add(packet);
 
         // TODO usunąć logi po testach
         MyLog.d(LOG_TAG, "******************************");
         MyLog.d(LOG_TAG, " preparing to send some packets.");
-        DebugSettings.logAllPacketsInList(httpRawSender.getPacketsBeingSent());
+        DebugSettings.logAllPacketsInList(httpRawSender.getPacketsBeingSent(), false);
         List<Packet> packsToSend = new ArrayList<Packet>(packetsToSend);
         Collections.sort(packsToSend, new PacketCompareByTime());
         for (Packet packet : packsToSend) {
@@ -107,10 +108,13 @@ public class Sender {
         }
         MyLog.d(LOG_TAG, "******************************");
 
-        if (packetsWaitingForSending.isEmpty())
+        if (allPacketsNotBeingSent.isEmpty())
             return;
 
-        mergeIntoComposites_ThenSend(rawSender, packetsWaitingForSending, RawSendMethod.NETWORK);
+        List<CompositePacket> compositePackets = mergeIntoCompositePackets(allPacketsNotBeingSent);
+
+        for (CompositePacket compositePacket : compositePackets)
+            rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -128,15 +132,19 @@ public class Sender {
         if (packetsToSendAllowedForSms.isEmpty())
             return;
 
-        mergeIntoComposites_ThenSend(rawSender, packetsToSendAllowedForSms, RawSendMethod.SMS);
+
+        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsToSendAllowedForSms);
+
+        for (CompositePacket compositePacket : compositePackets)
+            rawSender.trySend(compositePacket, RawSendMethod.SMS);
     }
 
-    //----------------------------------------------------------------------------------------------
-    private void mergeIntoComposites_ThenSend(RawSender rawSender, List<Packet> packets, RawSendMethod method) {
-        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packets);
-        for (CompositePacket compositePacket : compositePackets)
-            rawSender.trySend(compositePacket, method);
-    }
+//    //----------------------------------------------------------------------------------------------
+//    private void mergeIntoComposites_ThenSend(RawSender rawSender, List<Packet> packets, RawSendMethod method) {
+//        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packets);
+//        for (CompositePacket compositePacket : compositePackets)
+//            rawSender.trySend(compositePacket, method);
+//    }
 
     //----------------------------------------------------------------------------------------------
     /**
@@ -174,9 +182,9 @@ public class Sender {
             if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
 
-            // ... second, separate locations into their own composite packet
-            else if (packet.getPacketTypeToServer().getSymbol() == 'p')
-                locations.add(packet);
+//            // ... second, separate locations into their own composite packet
+//            else if (packet.getPacketTypeToServer().getSymbol() == 'p')
+//                locations.add(packet);
 
             // ... then, merge the rest into one single composite packet
             else
@@ -184,10 +192,8 @@ public class Sender {
         }
 
 
-        if (!locations.isEmpty()) {
-            Compressor.compressPositionPackets(locations);
-        }
-            compositePackets.add(new CompositePacket(locations));
+//        if (!locations.isEmpty())
+//            remainingPackets.add(PacketToServerHandler_ReportPosition.build(locations));
 
         if (!remainingPackets.isEmpty())
             compositePackets.add(new CompositePacket(remainingPackets));

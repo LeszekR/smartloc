@@ -7,6 +7,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.support.v4.app.ActivityCompat;
 
 // TODO: wyrzucić po testach ***********************
@@ -90,7 +91,8 @@ class LocationTrackerProvider implements LocationListener {
     public Location getLocation() {
 
         // TODO: wyrzucić po testach **************************
-        long newTime = testLoc.getTime() + (long) (Math.random() * 12000);
+//        long newTime = testLoc.getTime() + (long) (Math.random() * 12000);
+        long newTime = System.currentTimeMillis() / 1000;
         double newLng = testLoc.getLongitude() + (0.5 - Math.random()) / 10 * (Math.random() > 0.3 ? 1 : -1);
         double newLat = testLoc.getLatitude() + (0.6 - Math.random()) / 10;
         testLoc.setTime(newTime);

@@ -62,12 +62,12 @@
         </receiver>
 
 
-        <service android:name=".tracking.trackingService.LocationSend_service"/>
-        <receiver android:name=".tracking.trackingService.LocationSend_receiver">
-            <intent-filter>
-                <action android:name="LOCATION_SEND_RECEIVER"/>
-            </intent-filter>
-        </receiver>
+        <!--<service android:name=".tracking.trackingService.LocationSend_service"/>-->
+        <!--<receiver android:name=".tracking.trackingService.LocationSend_receiver">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="LOCATION_SEND_RECEIVER"/>-->
+            <!--</intent-filter>-->
+        <!--</receiver>-->
 
         <!--<service android:name=".tracking.MonitorLocations_service" />-->
 

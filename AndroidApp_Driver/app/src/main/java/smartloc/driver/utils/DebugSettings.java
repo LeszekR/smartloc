@@ -109,19 +109,20 @@ public class DebugSettings {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void logAllPacketsInList(Set<Packet> packets) {
-        logAllPacketsInList(new ArrayList<Packet>(packets));
+    public static void logAllPacketsInList(Set<Packet> packets, boolean sort) {
+        logAllPacketsInList(new ArrayList<Packet>(packets), sort);
     }
-    public static void logAllPacketsInList(List<Packet> packets) {
-        Collections.sort(packets, new PacketCompareByTime());
+    public static void logAllPacketsInList(List<Packet> packets, boolean sort) {
+        if (sort) Collections.sort(packets, new PacketCompareByTime());
         List<String> vars;
 
         MyLog.d("CHECK", "PACKETS TO SEND contain now:--------------------------------");
 
         for (Packet packet : packets) {
             if (packet.getPacketTypeToServer().getSymbol() == 'p') {
+                String logPosition;
                 vars = packet.getVars();
-                String logPosition = vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
+                logPosition = "n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
                 MyLog.d("CHECK", "------------" + logPosition);
             }
         }

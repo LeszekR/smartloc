@@ -40,11 +40,9 @@ public class Compressor {
         String time2, lng2, lat2;
         List<String> position;
 
-        sb.append(PacketFormat.)
-        
+
         // sorting the list by time
         Collections.sort(packets, new PacketCompareByTime());
-
 
 
         // first position ..................................................

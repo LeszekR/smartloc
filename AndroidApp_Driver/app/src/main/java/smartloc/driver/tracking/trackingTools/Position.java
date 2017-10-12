@@ -33,7 +33,7 @@ public class Position {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Position(String time, String lattitude, String longitude) {
+    public Position(String time, String longitude, String lattitude) {
         this.time = time;
         this.longitude = longitude;
         this.latitude = lattitude;
