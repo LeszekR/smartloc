@@ -24,7 +24,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/text_view_messages_title"
-            android:textSize="24sp"
+            android:textSize="28sp"
             android:layout_weight="0.04" />
 
         <WebView

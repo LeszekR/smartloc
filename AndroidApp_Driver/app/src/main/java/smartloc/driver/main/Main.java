@@ -211,10 +211,10 @@ public class Main extends Application {
     //----------------------------------------------------------------------------------------------
     /**
      * <p>
-     * Tries to send all pending requests and turn on all switched off activities - by calling
-     * <code>triggerUpdateOfEverything()</code> on the controllers of those. Each controller checks first if the time for its job
-     * has come by comparing present system time with its internal counter (based on its
-     * variable which sets the job repetition interval).
+     * Tries to send all pending requests, do all periodically repeated jobs and turn on all
+     * switched off activities - by calling <code>udate()</code> on the controllers of those.
+     * Each controller checks first if the time for its job has come by comparing present system time
+     * with its internal counter (based on its variable which sets the job repetition interval).
      * <p>
      * It is triggered by timer activated in <code>Main.init()</code>. The timer loops itself into
      * regular call to <code>Main.triggerUpdateOfEverything()</code> here. The timer's interval is set in variable:
