@@ -13,6 +13,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.net.HttpURLConnection;
 
 import smartloc.driver.communication.sendReceive.sendReceive.Sender;
+import smartloc.driver.config.Config;
 import smartloc.driver.utils.AuthenticationChecker;
 import smartloc.driver.communication.sendReceive.sendReceive.Receiver;
 import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
@@ -37,7 +38,7 @@ public class Main extends Application {
 
     //Constants
     // TODO przenieść ustawianie UPDADE_DELTA_MS do pliku konfiguracyjnego
-    public static final int UPDATE_DELTA_MS = 100;
+    //public static final int UPDATE_DELTA_MS = 100;
 
     //Instance
     private static Main instance;
@@ -199,13 +200,13 @@ public class Main extends Application {
                     MyLog.e(LOG_TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
                 }
                 finally {
-                    updateHandler.postDelayed(this, UPDATE_DELTA_MS);
+                    updateHandler.postDelayed(this, Config.UPDATE_DELTA_MS);
                 }
             }
             // *********************************************
 
 
-        }, UPDATE_DELTA_MS);
+        }, Config.UPDATE_DELTA_MS);
     }
 
     //----------------------------------------------------------------------------------------------

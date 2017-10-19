@@ -12,6 +12,7 @@ import android.support.v4.app.ActivityCompat;
 
 // TODO: wyrzucić po testach ***********************
 
+import smartloc.driver.config.Config;
 import smartloc.driver.utils.MyLog;
 // TODO: wyrzucić po testach ***********************
 
@@ -25,9 +26,9 @@ import smartloc.driver.utils.MyLog;
 //==================================================================================================
 class LocationTrackerProvider implements LocationListener {
 
-    private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
+    //private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
     //    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
-    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 5; // TODO: Change to after testing
+    //private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 5; // TODO: Change to after testing
 
     private LocationManager locationManager;
     private String provider;
@@ -69,8 +70,8 @@ class LocationTrackerProvider implements LocationListener {
         if (!isRunning && !checkPermission()) {
             locationManager.requestLocationUpdates(
                     provider,
-                    MIN_TIME_BETWEEN_UPDATES,
-                    MIN_DISTANCE_CHANGE,
+                    Config.MIN_TIME_BETWEEN_UPDATES,
+                    Config.MIN_DISTANCE_CHANGE,
                     this);
 
             lastLocation = null;
@@ -123,7 +124,7 @@ class LocationTrackerProvider implements LocationListener {
     //----------------------------------------------------------------------------------------------
     public boolean hasLocation() {
         return lastLocation != null &&
-                System.currentTimeMillis() - lastTime <= 5 * MIN_TIME_BETWEEN_UPDATES;
+                System.currentTimeMillis() - lastTime <= 5 * Config.MIN_TIME_BETWEEN_UPDATES;
     }
 
     //----------------------------------------------------------------------------------------------

@@ -8,6 +8,7 @@ import android.support.annotation.Nullable;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.utils.MyLog;
 
 
@@ -27,8 +28,9 @@ public class LocationReadSave_service extends Service {
 
     // TODO - make them global
     private final static String LOG_TAG = "LocationReadSave_SERV";
-    private final static int DELAY = 1;  //Opóźnienie wywołania metody (w sekundach)
-    private final static int REPEAT_TIME = 1; // Powtarzanie wywołania metody (w sekundach)
+
+    //private final static int DELAY = 1;  //Opóźnienie wywołania metody (w sekundach)
+    //private final static int REPEAT_TIME = 1; // Powtarzanie wywołania metody (w sekundach)
 
     private Timer timer;
     private Intent serviceIntent;
@@ -91,7 +93,7 @@ public class LocationReadSave_service extends Service {
             public void run() {
                 sendBroadcast(serviceIntent);
             }
-        }, DELAY * 1000, REPEAT_TIME * 1000);
+        }, Config.DELAY * 1000, Config.REPEAT_TIME * 1000);
     }
 
     //----------------------------------------------------------------------------------------------
