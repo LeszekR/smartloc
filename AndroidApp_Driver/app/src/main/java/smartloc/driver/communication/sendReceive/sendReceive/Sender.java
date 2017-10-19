@@ -6,6 +6,7 @@ import java.util.Set;
 
 import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
+import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
@@ -22,8 +23,8 @@ public class Sender {
     private static final String LOG_TAG = "Sender";
 
     //Constants
-    private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
-    private static final long MS_UNTIL_TRY_SEND_BY_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
+    //private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
+    //private static final long MS_UNTIL_TRY_SEND_BY_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     //Data
     private int msUntilTrySend;
@@ -32,7 +33,8 @@ public class Sender {
     // PUBLIC
     //==============================================================================================
     public void update() {
-        msUntilTrySend -= Main.UPDATE_DELTA_MS;
+        //msUntilTrySend -= Main.UPDATE_DELTA_MS;
+        msUntilTrySend -= Config.UPDATE_DELTA_MS;
 
         if (msUntilTrySend <= 0)
             trySendScheduledPackets();
@@ -45,7 +47,8 @@ public class Sender {
      * First will try to send them via network, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
-        msUntilTrySend = MS_BETWEEN_TRY_SEND;
+        //msUntilTrySend = MS_BETWEEN_TRY_SEND;
+        msUntilTrySend = Config.MS_BETWEEN_TRY_SEND;
 
         Set<Packet> packetsToSend;
 
@@ -139,7 +142,7 @@ public class Sender {
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer().getCanBeSentViaSms())
-                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= MS_UNTIL_TRY_SEND_BY_SMS)
+                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= Config.MS_UNTIL_TRY_SEND_BY_SMS)
                     return true;
         }
         return false;
