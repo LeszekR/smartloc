@@ -8,6 +8,7 @@ import android.support.annotation.Nullable;
 import java.util.Timer;
 import java.util.TimerTask;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.utils.MyLog;
 
 
@@ -39,13 +40,13 @@ public class LocationSend_service extends Service {
     // Constants
     // times in minutes
     // TODO: make them all global
-    private static final int LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
+    //private static final int LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
     //    private static final int LOCS_SENDING_INTERVAL = 120;
     // TODO: oczekiwanie na http przez zadany poniżej czas - a potem sms
-    private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
+    //private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
 
-    private final static int INITIAL_DELAY = 1;             // Opóźnienie wywołania metody (w sekundach)
-    private final static int LOCS_SENDING_INTERVAL = 10;    // Powtarzanie wywołania metody (w sekundach)
+    //private final static int INITIAL_DELAY = 1;             // Opóźnienie wywołania metody (w sekundach)
+    //private final static int LOCS_SENDING_INTERVAL = 10;    // Powtarzanie wywołania metody (w sekundach)
 
     private Timer timer;
     private Intent serviceIntent;
@@ -103,8 +104,8 @@ public class LocationSend_service extends Service {
                         sendBroadcast(serviceIntent);
                     }
                 },
-                INITIAL_DELAY * 1000,
-                LOCS_SENDING_INTERVAL * 1000);
+                Config.INITIAL_DELAY * 1000,
+                Config.LOCS_SENDING_INTERVAL * 1000);
     }
 
     //----------------------------------------------------------------------------------------------

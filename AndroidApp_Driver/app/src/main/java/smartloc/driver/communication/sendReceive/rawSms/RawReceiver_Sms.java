@@ -6,11 +6,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.SmsMessage;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 
-import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
+//import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
@@ -41,7 +42,7 @@ public class RawReceiver_Sms extends BroadcastReceiver {
                     return;
 
                 SmsMessage sms = SmsMessage.createFromPdu((byte[]) pdus[0]);
-                if( !SERVER_PHONE.equals(sms.getOriginatingAddress()) )
+                if( !Config.SERVER_PHONE.equals(sms.getOriginatingAddress()) )
                     return;
 
                 abortBroadcast(); // Do not show message to user.

@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.BinaryDataWrapper;
 import smartloc.driver.utils.MyLog;
@@ -38,7 +39,7 @@ public class RawSender_Http {
     public List<Packet> packetsBeingSent = new ArrayList<>();
 
     //Constants
-    private static final String SERVER_URL = "http://" + RawSender.SERVER_IP + "/php/msg_phone/phone_http.php";
+    //private static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
     private static final String BOUNDARY_PREFIX = "--";
     private static final String BOUNDARY_NAME = "*****";
 
@@ -120,7 +121,7 @@ public class RawSender_Http {
     //----------------------------------------------------------------------------------------------
     Pair<String, Integer> rawHttpRequest(Map<String, String> params, BinaryDataWrapper file) {
         try {
-            URL url = new URL(SERVER_URL);
+            URL url = new URL(Config.SERVER_URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
 
             conn.setReadTimeout(10000);

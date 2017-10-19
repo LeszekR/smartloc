@@ -4,6 +4,7 @@ import com.google.firebase.iid.FirebaseInstanceId;
 
 import java.util.Set;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
@@ -26,7 +27,7 @@ public class AuthenticationChecker {
     // PUBLIC
     //==============================================================================================
     public void update() {
-        msUntilCheckPassword -= Main.UPDATE_DELTA_MS;
+        msUntilCheckPassword -= Config.UPDATE_DELTA_MS;
 
         if (msUntilCheckPassword <= 0)
             checkPassword();

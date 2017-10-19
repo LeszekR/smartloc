@@ -6,6 +6,7 @@ import android.util.Pair;
 import java.util.HashMap;
 import java.util.Map;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
@@ -45,16 +46,16 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
         Map<String, String> params = new HashMap<>();
-        params.put(RawSender.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
+        params.put(Config.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
 
         String password = persistentData.getPassword();
         usedPassword = password;
 
         // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         if (password != null)
-            params.put(RawSender.PASSWORD_KEY, password);
+            params.put(Config.PASSWORD_KEY, password);
 
-        params.put(RawSender.PHONE_NUMBER_KEY, Util.getPhoneNumber());
+        params.put(Config.PHONE_NUMBER_KEY, Util.getPhoneNumber());
 
         BinaryDataWrapper data = null;
         for (Packet packet : compositePacket.getPackets()) {

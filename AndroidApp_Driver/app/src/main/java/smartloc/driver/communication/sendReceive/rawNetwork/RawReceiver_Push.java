@@ -5,6 +5,7 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.utils.MyLog;
@@ -28,13 +29,13 @@ public class RawReceiver_Push extends FirebaseMessagingService {
             Map<String, String> messageData = remoteMessage.getData();
             MyLog.d(LOG_TAG, "Push message data payload: " + messageData);
 
-            if (messageData.containsKey(RawSender.COMPOSITE_PACKET_KEY)) {
-                String messageString = messageData.get(RawSender.COMPOSITE_PACKET_KEY);
+            if (messageData.containsKey(Config.COMPOSITE_PACKET_KEY)) {
+                String messageString = messageData.get(Config.COMPOSITE_PACKET_KEY);
                 MyLog.v(LOG_TAG, "Received push message: " + messageString);
                 Main.getInstance().getReceiver().getRawReceiver().received(messageString);
             }
             else
-                MyLog.d(LOG_TAG, "Push message doesn't contain key " + RawSender.COMPOSITE_PACKET_KEY);
+                MyLog.d(LOG_TAG, "Push message doesn't contain key " + Config.COMPOSITE_PACKET_KEY);
         }
         else
             MyLog.d(LOG_TAG, "Push message is empty.");
