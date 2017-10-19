@@ -6,6 +6,7 @@ import android.telephony.TelephonyManager;
 
 import java.util.Set;
 
+import smartloc.driver.config.Config;
 import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
@@ -14,7 +15,7 @@ import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
 
-import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
+//import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
@@ -34,7 +35,7 @@ public class RawSender_Sms {
 
         try {
             SmsManager smsManager = SmsManager.getDefault();
-            smsManager.sendTextMessage(SERVER_PHONE, null, compositePacket.toSendableString(), null, null);
+            smsManager.sendTextMessage(Config.SERVER_PHONE, null, compositePacket.toSendableString(), null, null);
 
             // we assume that it always succeeds if there was no exception,
             // so we can remove these packets from the packets to send
