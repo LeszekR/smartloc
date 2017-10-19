@@ -72,9 +72,9 @@ class BazaPg {
             self::$db = pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
-//                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 
-//                        "<br> ". "host=$host dbname=$baza user=$uzytk password=$haslo"));
-                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
+                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 
+                        "<br> ". "host=$host dbname=$baza user=$uzytk password=$haslo"));
+//                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
             }
         }
     }
