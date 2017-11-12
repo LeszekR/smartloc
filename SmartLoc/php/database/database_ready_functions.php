@@ -9,7 +9,7 @@ function getGlobalVar($variableName) {
 }
 //------------------------------------------------------------------------------
 function setCronSms($phone, $activateSms) {
-    $sql = 'UPDATE smartloc.kierowca_monitorowany 
+    $sql = 'UPDATE smartloc.telefon_monitorowany 
             SET cron_sms = $1 
             WHERE telefon = $2';
     BazaPg::sqlZapytanie('setCronSms', $sql, array($activateSms, $phone));
@@ -30,22 +30,22 @@ function selEmail($log_login) {
 
 //------------------------------------------------------------------------------
 function selFirebaseId($phone) {
-    return sqlSelect('selFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id', "telefon = $1", array($phone));
+    return sqlSelect('selFirebaseId', 'smartloc.telefon_monitorowany', 'firebase_id', "telefon = $1", array($phone));
 }
 //------------------------------------------------------------------------------
 function selPhoneStatus($phone) {
-    return sqlSelect('selPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna', "telefon = $1", array($phone));
+    return sqlSelect('selPhoneStatus', 'smartloc.telefon_monitorowany', 'apk_aktywna', "telefon = $1", array($phone));
 }
 //------------------------------------------------------------------------------
 function selPhonePassword($phone) {
-    return sqlSelect('selPhonePassword', 'smartloc.kierowca_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
+    return sqlSelect('selPhonePassword', 'smartloc.telefon_monitorowany', 'haslo_http', 'telefon = $1', array($phone));
 }
 //------------------------------------------------------------------------------
 function selPhoneLanguage($phone) {
     $sql = 'SELECT skrot FROM public.enm_jezyk
             WHERE id = 
                 (SELECT jezyk
-                FROM smartloc.kierowca_monitorowany
+                FROM smartloc.telefon_monitorowany
                 WHERE telefon=$1)';
     return BazaPg::sqlZapytanie('selPhoneLanguage', $sql, array($phone));
 }
@@ -68,7 +68,7 @@ function selTruckIdPhone($truckRegNo) {
 }
 //------------------------------------------------------------------------------
 function selActivSmsTime($phone) {
-    return sqlSelect('selActivSmsTime', 'smartloc.kierowca_monitorowany', 'czas_ost_sms_aktyw', 'telefon = $1', array($phone));
+    return sqlSelect('selActivSmsTime', 'smartloc.telefon_monitorowany', 'czas_ost_sms_aktyw', 'telefon = $1', array($phone));
 }
 //------------------------------------------------------------------------------
 function selRegNo($samochod_id) {
@@ -270,7 +270,7 @@ function selMsgData($id) {
 function selPhonesAll() {
 
     $sql = 'SELECT telefon, cron_sms 
-            FROM smartloc.kierowca_monitorowany 
+            FROM smartloc.telefon_monitorowany 
             ORDER BY telefon;';
 
     return BazaPg::sqlZapytanie(null, $sql);
@@ -450,11 +450,11 @@ function updViaSms($msgId) {
 }
 //------------------------------------------------------------------------------
 function updPhoneStatus($status, $phone) {
-    sqlUpdate('updPhoneStatus', 'smartloc.kierowca_monitorowany', 'apk_aktywna=$1', "telefon = $2", array($status, $phone));
+    sqlUpdate('updPhoneStatus', 'smartloc.telefon_monitorowany', 'apk_aktywna=$1', "telefon = $2", array($status, $phone));
 }
 //------------------------------------------------------------------------------
 function updFirebaseId($firebaseId, $phone) {
-    sqlUpdate('updFirebaseId', 'smartloc.kierowca_monitorowany', 'firebase_id=$1', 'telefon=$2', array($firebaseId, $phone));
+    sqlUpdate('updFirebaseId', 'smartloc.telefon_monitorowany', 'firebase_id=$1', 'telefon=$2', array($firebaseId, $phone));
 }
 //------------------------------------------------------------------------------
 function updMsgPositionO($position, $msgId) {
@@ -474,11 +474,11 @@ function updRouteDuration($time, $ord) {
 }
 //------------------------------------------------------------------------------
 function updActivSms($time, $phone) {
-    sqlUpdate('updActivSms', 'smartloc.kierowca_monitorowany', 'czas_ost_sms_aktyw=$1', 'telefon=$2', array($time, $phone));
+    sqlUpdate('updActivSms', 'smartloc.telefon_monitorowany', 'czas_ost_sms_aktyw=$1', 'telefon=$2', array($time, $phone));
 }
 //------------------------------------------------------------------------------
 function updPhonePassword($hash, $phone) {
-    sqlUpdate('updPhonePassword', 'smartloc.kierowca_monitorowany', 
+    sqlUpdate('updPhonePassword', 'smartloc.telefon_monitorowany', 
                 'haslo_http=$1, czas_ost_sms_aktyw=null', 
                 'telefon=$2', array($hash, $phone));
 }
