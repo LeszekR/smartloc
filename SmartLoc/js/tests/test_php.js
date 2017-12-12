@@ -2,6 +2,51 @@
 var password;
 var lastMsgId;
 
+//------------------------------------------------------------------------------
+function testSent() {
+
+
+    $.ajax(
+            {
+                type: 'GET',
+                url: "../php/testy/sent_receiver.php",
+                data: 'w=Test danych GET',
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+
+    var tx = 'Test danych POST';
+    var daneWyslij = new FormData();
+    daneWyslij.append('w', tx);
+    $.ajax(
+            {
+                type: 'POST',
+                url: "../php/testy/sent_receiver.php",
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+
+    $.ajax(
+            {
+                type: 'PUT',
+                url: "../php/testy/sent_receiver.php",
+                data: JSON.stringify({w: 'Test danych PUT'}),
+                headers: {
+                    "Content-Type": "application/json"
+                }, 
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+}
+
+//------------------------------------------------------------------------------
 function testZadanieHaslaTel() {
 //    var nr = Math.floor(Math.random() * 1000);
     var nr = 'testowe_fireb_id';
@@ -45,7 +90,7 @@ function testWiadomMobil() {
 
     // jeżeli nie ma nic do wysłania
     if ((tx === undefined || tx === '') && pliki.length === 0) {
-        dialog(slownik["brak_tekstu_wiadomosci"], true, {type:'ok'}, 30, 20);
+        dialog(slownik["brak_tekstu_wiadomosci"], true, {type: 'ok'}, 30, 20);
         return;
     }
     // jeżeli nie ma hasła

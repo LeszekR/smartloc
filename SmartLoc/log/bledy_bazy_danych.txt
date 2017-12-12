@@ -1403,3 +1403,11 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
 17-10-16 14:18:18 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
 17-10-16 14:28:14 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
 17-10-16 14:44:50 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-11-13 10:29:09 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:29:14 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:30:10 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:30:23 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:30:31 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-11-13 10:30:34 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-11-13 10:30:41 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-11-13 10:30:43 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0

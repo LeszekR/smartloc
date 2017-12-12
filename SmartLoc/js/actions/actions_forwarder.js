@@ -79,7 +79,8 @@ function addButtonActions() {
         ["prz_wyslij_zlecenie", sendTrpOrder],
         ["prz_zamknij_zlecenie", askChangeOrdStatus],
 //        ["prz_zadzwon_kierowca", testUsunOstPozycje],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_zadzwon_kierowca", testZadanieHaslaTel],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+//        ["prz_zadzwon_kierowca", testZadanieHaslaTel],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_zadzwon_kierowca", testSent],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
         ["prz_zadzwon_przewoznik", testUsunPozOdbioru],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
 //        ["prz_monitoruj_start", testPotwPrzeczyt],        //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
 //        ["prz_monitoruj_stop", testCron],                 //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
