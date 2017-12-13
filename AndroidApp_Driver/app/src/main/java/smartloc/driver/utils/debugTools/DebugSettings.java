@@ -23,8 +23,8 @@ import smartloc.driver.utils.MyLog;
 public class DebugSettings {
 
     public static final boolean USE_SMS = false;
-    public static final boolean USE_FAKE_PHONE_NUMBER = false;
-    public static final String FAKE_PHONE_NUMBER = "123456789";
+    public static final boolean USE_FAKE_PHONE_NUMBER = true;
+    public static final String FAKE_PHONE_NUMBER = "607572007";
     public static final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
     public static final boolean ADD_DEBUG_BUTTON = true;
 

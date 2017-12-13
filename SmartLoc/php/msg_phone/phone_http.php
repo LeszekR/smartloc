@@ -54,26 +54,22 @@ function receiveMsgFromPhone() {
     }
 
 
+
+    // *** get string + pix from http message
+    // get message 
+    $message = sanitizeText($_POST['w']);
+
     //--------------------------------------------------------------------------
     // request for new password
     if ($newPassword) {
-
-        // get message 
-        $messages = sanitizeText($_POST['w']);
-
         require $ROOT . '/php/msg_phone/passw_phone_request.php';
-        $newPosition = phonePasswRequest($phoneData, $messages);
+        $newPosition = phonePasswRequest($phoneData, $message);
     }
 
 
     //--------------------------------------------------------------------------
     // regular msg traffic
     else {
-
-        // *** get string + pix from http message
-        // get message 
-        $messages = sanitizeText($_POST['w']);
-
 
         // get the truck id and the driver's name from database
         $samochod_id = $phoneData['samochod_id'];
@@ -109,7 +105,7 @@ function receiveMsgFromPhone() {
 
 
         // *** record the message in db and prepare reception confs.
-        $newPosition = msgFromPhone($phoneData, $messages, 'http', $pic);
+        $newPosition = msgFromPhone($phoneData, $message, 'http', $pic);
     }
 
 

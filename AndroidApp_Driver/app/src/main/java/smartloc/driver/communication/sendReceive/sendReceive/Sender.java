@@ -47,6 +47,7 @@ public class Sender {
      * First will try to send them via network, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
+
         //msUntilTrySend = MS_BETWEEN_TRY_SEND;
         msUntilTrySend = Config.MS_BETWEEN_TRY_SEND;
 

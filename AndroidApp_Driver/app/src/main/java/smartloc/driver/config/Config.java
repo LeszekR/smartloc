@@ -85,7 +85,9 @@ public class Config {
      * Adres IP serwera
      * Plik: RawSender.java
      */
-    public static final String SERVER_IP = "192.168.2.254";
+//    public static final String SERVER_IP = "192.168.2.254";
+//    public static final String SERVER_IP = "smartloc.pl";
+    public static final String SERVER_IP = "10.0.2.2:80";
 
     /**
      * Numer telefonu serwera
@@ -115,5 +117,6 @@ public class Config {
      * Adres serwera
      * Plik: RawSender_Http.java
      */
+//    public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
     public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
 }

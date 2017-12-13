@@ -59,7 +59,7 @@ public class CompositePacket {
             sb.append(packet.toSendableString());
         }
 
-        return sb.toString();
+        return sb.toString().substring(1);
     }
 
 

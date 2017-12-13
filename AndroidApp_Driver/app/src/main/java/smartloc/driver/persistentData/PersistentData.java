@@ -180,6 +180,7 @@ public class PersistentData {
     public String getPhoneNumber() {
         return sharedPreferences.getString(PHONE_NUMBER, null);
     }
+
     //----------------------------------------------------------------------------------------------
     public void setPhoneNumber(String phoneNumber) {
         sharedPreferences.edit().putString(PHONE_NUMBER, phoneNumber).apply();

@@ -91,11 +91,13 @@ public class Scheduler {
             if (packet == packetToSend)
                 continue;
 
+            // this packet has to be sent separately from others
+            if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
+                continue;
 
             // we can't merge it with packets of different type
             if (packetToSend.getPacketTypeToServer() != packet.getPacketTypeToServer())
                 continue;
-
 
             // if this packet is already being sent, then we can't modify it
             if (packetsBeingSent.contains(packetToSend)) {
@@ -105,10 +107,10 @@ public class Scheduler {
 
             // successfully merged!
             if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet)) {
-//                if (packet != null)
-//                    packet.setAbsorbedByAnotherPacket(true);
+                if (packet != null)
+                    packet.setAbsorbedByAnotherPacket(true);
 
-                data.setPacketsToSend(packetsToSend); // set again, because packetToSend has changed
+                data.setPacketsToSend(packetsToSend); // set again, because packetsToSend have changed
                 return true;
             }
         }

@@ -89,7 +89,7 @@ public class Main extends Application {
         // init everything that depends on google play services
         tryInitEverythingWhichDependsOnGooglePlayServices();
 
-        // Start the loop of regular sendiNg data, requests, turning on activities, etc.
+        // Start the loop of regular sendig data, requests, turning on activities, etc.
         // - everything that will be done in regular intervals, set in time-interval variables
         // associated with each of corresponding activities.
         startUpdateTimerLoop();
@@ -114,6 +114,7 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
+
         // ensure google play services available
         ensureGooglePlayServicesAvailable(activity);
 
@@ -125,16 +126,27 @@ public class Main extends Application {
 
         // show network error dialog
         LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
-        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+
+        if (lastNetworkRequestStatus != null
+                && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+
             int statusCode = lastNetworkRequestStatus.getStatusCode();
 
-            // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used is the same we have now (it could change in the meantime)
-            if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED
-                    || Util.stringsSame(persistentData.getPassword(), lastNetworkRequestStatus.getUsedPassword())) {
+            // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
+            // is the same we have now (it could change in the meantime)
+            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+
+            String persistentPassword = persistentData.getPassword();
+            String lastUsedPassword =  lastNetworkRequestStatus.getUsedPassword();
+            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+
+            if (unauthorized || samePassword) {
+
                 // set password to null because it's invalid
                 persistentData.setPassword(null);
 
-                AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(activity,
+                AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
+                        activity,
                         statusCode,
                         lastNetworkRequestStatus.getResponse());
 

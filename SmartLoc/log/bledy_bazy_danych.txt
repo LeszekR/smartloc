@@ -1411,3 +1411,24 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
 17-11-13 10:30:34 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
 17-11-13 10:30:41 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
 17-11-13 10:30:43 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-12-12 18:28:15 ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+17-12-13 08:45:49 ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+17-12-13 08:46:22 ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+17-12-13 12:43:27 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "^a1513163755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 13:02:31 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "^a1513166555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 13:48:46 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "^a1513169155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:23:23 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:04 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:12 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:47 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:50 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:51 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:52 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:53 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:54 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:55 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:56 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:57 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:58 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:59 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:34:00 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0

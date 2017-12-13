@@ -11,8 +11,15 @@ import smartloc.driver.R;
 import smartloc.driver.utils.Util;
 import smartloc.driver.persistentData.PersistentData;
 
+
+//==================================================================================================
 public class PhoneNumberDialog {
+
+
+    // PUBLIC
+    //==============================================================================================
     public static AlertDialog newInstance(Activity activity) {
+
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 
         final EditText input = new EditText(activity);
