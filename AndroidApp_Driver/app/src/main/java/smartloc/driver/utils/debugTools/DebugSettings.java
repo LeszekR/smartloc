@@ -111,6 +111,8 @@ public class DebugSettings {
     public static void logAllPacketsInList(Set<Packet> packets, boolean sort) {
         logAllPacketsInList(new ArrayList<Packet>(packets), sort);
     }
+
+    //----------------------------------------------------------------------------------------------
     public static void logAllPacketsInList(List<Packet> packets, boolean sort) {
         if (sort) Collections.sort(packets, new PacketCompareByTime());
         List<String> vars;

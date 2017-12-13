@@ -14,6 +14,18 @@ public class Config {
      */
     private Config() {}
 
+//    /**
+//     * Interwał zapisywania kolejnej lokalizacji geograficznej
+//     * Plik: LocationReadSave_receiver.java
+//     */
+//    public static final int MS_BETWEEN_LOCATION_SAVE = 2000;
+
+    /**
+     * Interwał żądania nowego hasła od serwera, wywoływanego dopóki nie otrzymamy hasła
+     * Plik: AuthenticationChecker.java
+     */
+    public static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
+
     /**
      * Opóźnienie wywołania metody w sekundach
      * Plik: LocationReadSave_service.java
@@ -55,16 +67,22 @@ public class Config {
      * Uaktualnienie pozycji po przebyciu danego dystansu (w metrach)
      * Plik: LocationTrackerProvider.java
      */
-    public static final int MIN_DISTANCE_CHANGE = 10;
+     public static final int MIN_DISTANCE_CHANGE = 10;
 
     /**
      * Minimalny czas pomiędzy odczytami kolejnych pozycji (w milisekundach)
      * Plik: LocationTrackerProvider.java
      */
-    public static final int MIN_TIME_BETWEEN_UPDATES = 5000;
+    // TODO: odkomentować po testach
+//    public static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 60000;
+    // TODO: usunąc po testach
+    public static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 2000;
 
     /**
-     * ??????????????? (w milisekundach)
+     * Częstotliwość wywoływania Main.triggerUpdateOfEverything()
+     * Ta metoda wywołuje update() na wsyzstkich
+     * obiektach cyklicznie wykonujących jakieś procedury -
+     * żądanie hasła, odczyt pozycji, wysłanie pakietów, itd.
      * Plik: Main.java
      */
     public static final int UPDATE_DELTA_MS = 100;
@@ -117,6 +135,5 @@ public class Config {
      * Adres serwera
      * Plik: RawSender_Http.java
      */
-//    public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
     public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
 }

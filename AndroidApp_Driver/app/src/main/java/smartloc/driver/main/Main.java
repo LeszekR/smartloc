@@ -14,6 +14,7 @@ import java.net.HttpURLConnection;
 
 import smartloc.driver.communication.sendReceive.sendReceive.Sender;
 import smartloc.driver.config.Config;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 import smartloc.driver.utils.AuthenticationChecker;
 import smartloc.driver.communication.sendReceive.sendReceive.Receiver;
 import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
@@ -50,6 +51,7 @@ public class Main extends Application {
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
+    private LocationReadSave_receiver locationRecorder = new LocationReadSave_receiver();
 
     // late-created
     private boolean lateInitDone;
@@ -89,7 +91,7 @@ public class Main extends Application {
         // init everything that depends on google play services
         tryInitEverythingWhichDependsOnGooglePlayServices();
 
-        // Start the loop of regular sendig data, requests, turning on activities, etc.
+        // Start the loop of regular sending data, requests, turning on activities, etc.
         // - everything that will be done in regular intervals, set in time-interval variables
         // associated with each of corresponding activities.
         startUpdateTimerLoop();
@@ -234,6 +236,18 @@ public class Main extends Application {
      * <code>Main.UPDATE_DELTA_MS</code>.
      */
     private void triggerUpdateOfEverything() {
+
+        /*
+         * Mechanizm rejestrowania pozycji:
+         * 1. metoda Main.init()-> LocationTracker.start() uruchamia
+         * serwis Android, który wywołuje callback LocationTrackerProvicer.onLocationChanged()
+         * 2. ten callback wykonuje czynności gdy upłynie wymagany okres od ostatniego odczytu pozycji
+         * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java.
+         * 3. po pierwsze zapamiętuje najnowszą odczytana pozycję
+         * 4. po drugie wykona LocationReadSave_receiver.saveCurrentLocation() - zapisze odczytaną
+         * pozycję w schedulerze aby została później wysłana
+        */
+        locationRecorder.update();
 
         // Checks if we have server-access password; if not - requests a new one from the server.
         // First however checks if enough time passed from the last try.

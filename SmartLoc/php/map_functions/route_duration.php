@@ -1,10 +1,8 @@
 <?php
 
-//require $ROOT . '/php/database/database_ready_functions.php';
-
 //------------------------------------------------------------------------------
 function newRouteDuration($samochod_id) {
-    
+
     // one truck may be assigned to more orders than one
     $orders = selTruckOrders($samochod_id);
 
@@ -17,9 +15,10 @@ function newRouteDuration($samochod_id) {
 
             // substract time that passed since recording of the last position
 //            $time -= (time() - $lastPosition['ost_poz_c']);
-
             // update expected time to the next order point in database
-            updRouteDuration($time, $ord['nr_zlec_naszego']);
+            if ($time > 0) {
+                updRouteDuration($time, $ord['nr_zlec_naszego']);
+            }
         }
     }
 }
@@ -36,6 +35,10 @@ function getRealDriverTime($time, $distance) {
  */
 function getRouteDuration($from, $to, $realDriverTime = false) {
     $results = getRawRouteData($from, $to);
+
+    if (!$results) {
+        return 0;
+    }
 
     $time = $results->route->leg->duration->value;
 

@@ -21,7 +21,7 @@ public class AuthenticationChecker {
 
     //Constants
     private static final String LOG_TAG = "AuthenticationChecker";
-    private static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
+// private static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
 
 
     // PUBLIC
@@ -37,7 +37,7 @@ public class AuthenticationChecker {
     // PRIVATE
     //==============================================================================================
     private void checkPassword() {
-        msUntilCheckPassword = MS_BETWEEN_CHECK_PASSWORD;
+        msUntilCheckPassword = Config.MS_BETWEEN_CHECK_PASSWORD;
 
         PersistentData persistentData = Main.getInstance().getPersistentData();
 

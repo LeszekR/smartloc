@@ -1,14 +1,11 @@
 package smartloc.driver.tracking.trackingService;
 
-import android.content.BroadcastReceiver;
-import android.content.Context;
-import android.content.Intent;
 import android.location.Location;
 
 import smartloc.driver.communication.compression.CompressorTools;
+import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
 import smartloc.driver.tracking.trackingTools.Position;
-import smartloc.driver.utils.MyLog;
 import smartloc.driver.tracking.trackingTools.LocationTracker;
 import smartloc.driver.utils.Util;
 
@@ -17,23 +14,37 @@ import smartloc.driver.utils.Util;
  * Reads the last known location from {@link LocationTracker} and records it in SharedPreferences.
  */
 //==================================================================================================
-public class LocationReadSave_receiver extends BroadcastReceiver {
+//public class LocationReadSave_receiver extends BroadcastReceiver {
+public class LocationReadSave_receiver {
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "LocationReadSave_REC";
 
+    // TODO: usunąć po testach
+    //Data
+    private int msToLocationReadSave;
 
-    // BROADCAST RECEIVER
-    //==============================================================================================
-    @Override
-    public void onReceive(Context context, Intent intent) {
-//        MyLog.d(LOG_TAG, "LocationReadSave_REC");
-        saveCurrentLocation();
-    }
+
+//    // BROADCAST RECEIVER
+//    //==============================================================================================
+//    @Override
+//    public void onReceive(Context context, Intent intent) {
+////        MyLog.d(LOG_TAG, "LocationReadSave_REC");
+//        saveCurrentLocation();
+//    }
 
 
     // PUBLIC
     //==============================================================================================
+    public void update() {
+        msToLocationReadSave -= Config.UPDATE_DELTA_MS;
+        if (msToLocationReadSave <= 0) {
+            saveCurrentLocation();
+            msToLocationReadSave = Config.MIN_MS_BETWEEN_LOCATION_READSAVE;
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
     /**
      * Records freshly received location in {@link 'Sender} for it to be later:
      * 1. appended to locations previously recorded there

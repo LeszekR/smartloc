@@ -7,13 +7,12 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.support.v4.app.ActivityCompat;
 
 // TODO: wyrzucić po testach ***********************
 
 import smartloc.driver.config.Config;
-import smartloc.driver.utils.MyLog;
+import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 // TODO: wyrzucić po testach ***********************
 
 
@@ -27,8 +26,8 @@ import smartloc.driver.utils.MyLog;
 class LocationTrackerProvider implements LocationListener {
 
     //private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
-    //    private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 60; // 1 minute // TODO: Change to global
-    //private static final int MIN_TIME_BETWEEN_UPDATES = 1000 * 5; // TODO: Change to after testing
+    //    private static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 1000 * 60; // 1 minute // TODO: Change to global
+    //private static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 1000 * 5; // TODO: Change to after testing
 
     private LocationManager locationManager;
     private String provider;
@@ -67,10 +66,13 @@ class LocationTrackerProvider implements LocationListener {
     // PUBLIC
     //==============================================================================================
     public void start() {
-        if (!isRunning && !checkPermission()) {
+        // TODO: wyjaśnić z Piotrem dlaczego warunki checkPermission() są tu ustawione na zaprzeczeniach...
+        // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
+//        if (!isRunning && !checkPermission()) {
+        if (!isRunning && checkPermission()) {
             locationManager.requestLocationUpdates(
                     provider,
-                    Config.MIN_TIME_BETWEEN_UPDATES,
+                    Config.MIN_MS_BETWEEN_LOCATION_READSAVE,
                     Config.MIN_DISTANCE_CHANGE,
                     this);
 
@@ -82,7 +84,11 @@ class LocationTrackerProvider implements LocationListener {
 
     //----------------------------------------------------------------------------------------------
     public void stop() {
-        if (isRunning && !checkPermission()) {
+        // TODO: wyjaśnić z Piotrem dlaczego warunki checkPermission() są tu ustawione na zaprzeczeniach...
+        // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
+        // todo: wyjaśnieć z Piotrem po co sprawdzać permission przy zatrzymywaniu serwisu - jesli działa tzn. że permission jest
+//        if (isRunning && !checkPermission()) {
+        if (isRunning && checkPermission()) {
             locationManager.removeUpdates(this);
             isRunning = false;
         }
@@ -101,7 +107,6 @@ class LocationTrackerProvider implements LocationListener {
         testLoc.setLatitude(newLat);
         return testLoc;
         // TODO: wyrzucić po testach **************************
-
 
         // TODO: odkomentować po testach
 //        if (hasLocation())
@@ -124,7 +129,7 @@ class LocationTrackerProvider implements LocationListener {
     //----------------------------------------------------------------------------------------------
     public boolean hasLocation() {
         return lastLocation != null &&
-                System.currentTimeMillis() - lastTime <= 5 * Config.MIN_TIME_BETWEEN_UPDATES;
+                System.currentTimeMillis() - lastTime <= 5 * Config.MIN_MS_BETWEEN_LOCATION_READSAVE;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -144,9 +149,11 @@ class LocationTrackerProvider implements LocationListener {
      */
     @Override
     public void onLocationChanged(Location location) {
-        long now = System.currentTimeMillis();
+
         lastLocation = location;
-        lastTime = now;
+        lastTime = System.currentTimeMillis() / 1000;
+
+        LocationReadSave_receiver.saveCurrentLocation();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -161,12 +168,21 @@ class LocationTrackerProvider implements LocationListener {
     // PRIVATE
     //==============================================================================================
     private boolean checkPermission() {
+        // TODO: wyjaśnić z Piotrem dlaczego warunki są tu ustawione na zaprzeczeniach
+//        int accessFineLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
+//        boolean accessFineGranted = accessFineLoc != PackageManager.PERMISSION_GRANTED;
+//
+//        int accessCoarseLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
+//        boolean accessCoarseGranted = accessCoarseLoc != PackageManager.PERMISSION_GRANTED;
+//
+//        return accessFineGranted && accessCoarseGranted;
 
+        // TODO: jesli Piotr uzasadni rozwiązanie wykoemntowane powyżej - przywrócić je, a poniższe wyrzucić
         int accessFineLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
-        boolean accessFineGranted = accessFineLoc != PackageManager.PERMISSION_GRANTED;
+        boolean accessFineGranted = accessFineLoc == PackageManager.PERMISSION_GRANTED;
 
         int accessCoarseLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
-        boolean accessCoarseGranted = accessCoarseLoc != PackageManager.PERMISSION_GRANTED;
+        boolean accessCoarseGranted = accessCoarseLoc == PackageManager.PERMISSION_GRANTED;
 
         return accessFineGranted && accessCoarseGranted;
     }

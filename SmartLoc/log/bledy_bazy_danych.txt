@@ -1432,3 +1432,6 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
 17-12-13 14:33:58 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
 17-12-13 14:33:59 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
 17-12-13 14:34:00 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 18:07:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-13 18:08:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-13 18:09:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
