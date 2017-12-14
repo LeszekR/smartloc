@@ -23,21 +23,22 @@ public class Sender {
     private static final String LOG_TAG = "Sender";
 
     //Constants
-    //private static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
-    //private static final long MS_UNTIL_TRY_SEND_BY_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
+    //private static final int INTERVAL_BETWEEN_TRY_SEND_MS = 1000 * 5;
+    //private static final long WAIT_BEFORE_TRY_SEND_BY_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     //Data
+    private RawSender rawSender = new RawSender();
     private int msUntilTrySend;
 
 
     // PUBLIC
     //==============================================================================================
     public void update() {
-        //msUntilTrySend -= Main.UPDATE_DELTA_MS;
         msUntilTrySend -= Config.UPDATE_DELTA_MS;
-
-        if (msUntilTrySend <= 0)
+        if (msUntilTrySend <= 0) {
             trySendScheduledPackets();
+            msUntilTrySend = Config.INTERVAL_BETWEEN_TRY_SEND_MS;
+        }
     }
 
 
@@ -47,9 +48,6 @@ public class Sender {
      * First will try to send them via network, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
-
-        //msUntilTrySend = MS_BETWEEN_TRY_SEND;
-        msUntilTrySend = Config.MS_BETWEEN_TRY_SEND;
 
         Set<Packet> packetsToSend;
 
@@ -82,7 +80,6 @@ public class Sender {
         if (!Util.isNetworkConnected())
             return;
 
-        RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
         RawSender_Http httpRawSender = rawSender.getHttpRawSender();
 
 
@@ -110,7 +107,6 @@ public class Sender {
     //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_sms(Set<Packet> packetsToSend) {
 
-        RawSender rawSender = Main.getInstance().getScheduler().getRawSender();
         if (!rawSender.getSmsRawSender().canSendSmsNow())
             return;
 
@@ -143,7 +139,7 @@ public class Sender {
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer().getCanBeSentViaSms())
-                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= Config.MS_UNTIL_TRY_SEND_BY_SMS)
+                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= Config.WAIT_BEFORE_TRY_SEND_BY_SMS_MS)
                     return true;
         }
         return false;
@@ -175,5 +171,11 @@ public class Sender {
             compositePackets.add(new CompositePacket(remainingPackets));
 
         return compositePackets;
+    }
+
+    //Getters
+    //==============================================================================================
+    public RawSender getRawSender() {
+        return rawSender;
     }
 }

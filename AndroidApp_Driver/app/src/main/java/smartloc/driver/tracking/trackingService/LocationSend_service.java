@@ -23,11 +23,11 @@ import smartloc.driver.utils.MyLog;
  * Sending procedure:
  * <br>1. creates compressed message from recorded locations,
  * <br>2. tries to send the compressed message to server via http
- * <br>3. if http is not accessible then tries every LOCS_SENDING_TRY_HTTP_INTERVAL
- * <br>4. if after LOCS_SENDING_WAIT_FOR_HTTP minutes http is still inaccessible then sends the locations via sms
+ * <br>3. if http is not accessible then tries every MIN_LOCS_SENDING_TRY_HTTP_INTERVAL
+ * <br>4. if after MIN_LOCS_SENDING_WAIT_FOR_HTTP minutes http is still inaccessible then sends the locations via sms
  * <br>(5. removes the sent locations from the scheduler if it does not do it - to be checked)
  * <p>
- * Sending is repeated - every LOCS_SENDING_INTERVAL seconds
+ * Sending is repeated - every LOCS_SENDING_INTERVAL_S seconds
  * <br>Additional sending - immediately when the server requests current location
  * <p><p>
  * Created by dominik on 19.09.17.
@@ -40,13 +40,13 @@ public class LocationSend_service extends Service {
     // Constants
     // times in minutes
     // TODO: make them all global
-    //private static final int LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
-    //    private static final int LOCS_SENDING_INTERVAL = 120;
+    //private static final int MIN_LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
+    //    private static final int LOCS_SENDING_INTERVAL_S = 120;
     // TODO: oczekiwanie na http przez zadany poniżej czas - a potem sms
-    //private static final int LOCS_SENDING_WAIT_FOR_HTTP = 30;
+    //private static final int MIN_LOCS_SENDING_WAIT_FOR_HTTP = 30;
 
-    //private final static int INITIAL_DELAY = 1;             // Opóźnienie wywołania metody (w sekundach)
-    //private final static int LOCS_SENDING_INTERVAL = 10;    // Powtarzanie wywołania metody (w sekundach)
+    //private final static int INITIAL_DELAY_S = 1;             // Opóźnienie wywołania metody (w sekundach)
+    //private final static int LOCS_SENDING_INTERVAL_S = 10;    // Powtarzanie wywołania metody (w sekundach)
 
     private Timer timer;
     private Intent serviceIntent;
@@ -104,8 +104,8 @@ public class LocationSend_service extends Service {
                         sendBroadcast(serviceIntent);
                     }
                 },
-                Config.INITIAL_DELAY * 1000,
-                Config.LOCS_SENDING_INTERVAL * 1000);
+                Config.INITIAL_DELAY_S * 1000,
+                Config.LOCS_SENDING_INTERVAL_S * 1000);
     }
 
     //----------------------------------------------------------------------------------------------

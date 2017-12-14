@@ -240,12 +240,17 @@ public class Main extends Application {
         /*
          * Mechanizm rejestrowania pozycji:
          * 1. metoda Main.init()-> LocationTracker.start() uruchamia
-         * serwis Android, który wywołuje callback LocationTrackerProvicer.onLocationChanged()
+         * serwis Android, który wywołuje callback LocationTrackerProvider.onLocationChanged()
          * 2. ten callback wykonuje czynności gdy upłynie wymagany okres od ostatniego odczytu pozycji
-         * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java.
-         * 3. po pierwsze zapamiętuje najnowszą odczytana pozycję
-         * 4. po drugie wykona LocationReadSave_receiver.saveCurrentLocation() - zapisze odczytaną
+         * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java:
+         * - zapamiętuje najnowszą odczytana pozycję
+         * - wywołuje LocationReadSave_receiver.saveCurrentLocation() - zapisuje odczytaną
          * pozycję w schedulerze aby została później wysłana
+         * 3. pozycja zapamiętana w ten sposób
+         * - w LocationTrackerProviider'ze - jest odczytywana przez inne metody, które
+         * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję
+         * - w scheduler'ze - jest umieszczana w array z pozycjami i innymi wiadomościami do wysłania
+         * (Packet'ami) a następnie wysyłana do serwera przez sender.update()
         */
         locationRecorder.update();
 

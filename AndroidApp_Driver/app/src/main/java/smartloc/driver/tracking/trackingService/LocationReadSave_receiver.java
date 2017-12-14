@@ -36,11 +36,12 @@ public class LocationReadSave_receiver {
 
     // PUBLIC
     //==============================================================================================
+    // TODO: usunąć po testach
     public void update() {
         msToLocationReadSave -= Config.UPDATE_DELTA_MS;
         if (msToLocationReadSave <= 0) {
             saveCurrentLocation();
-            msToLocationReadSave = Config.MIN_MS_BETWEEN_LOCATION_READSAVE;
+            msToLocationReadSave = Config.MIN_BETWEEN_LOCATION_READSAVE_MS;
         }
     }
 
@@ -51,36 +52,45 @@ public class LocationReadSave_receiver {
      * 2. and later still - sent in one packet to SmartLoc server by {@link .tracking.LocationMonitorService.LocationSendService}.
      */
     public static void saveCurrentLocation() {
-        Position position = getLocationForTracking();
-//        MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
-        if (position != null)
+//        Position position = getLocationForTracking();
+////        MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
+//        if (position != null)
+//            Main.getInstance().getScheduler().savePosition(position);
+
+        Location location = getLocation();
+
+        if (location != null) {
+            Position position = new Position(location, true);
             Main.getInstance().getScheduler().savePosition(position);
+        }
     }
 
-    //----------------------------------------------------------------------------------------------
-    public static Position getLocationForTracking() {
-        return getLocation(true);
-    }
+//    //----------------------------------------------------------------------------------------------
+//    public static Position getLocationForTracking() {
+//        Location location = getLocation();
+//
+//        if (location != null)
+//            return new Position(location, true);
+//        else
+//            return null;
+//    }
 
     //----------------------------------------------------------------------------------------------
     public static Position getLocationForMessage() {
+        Location location = getLocation();
 
-        Position position = getLocation(false);
-
-        if (position != null)
-            return position;
-
+        if (location != null)
+            return new Position(location, false);
         else {
-            String time = CompressorTools.prepareTimestamp(String.valueOf(Util.getCurrentTimestamp()));
+            String time = CompressorTools.shortenTimestampStr(String.valueOf(Util.getCurrentTimestamp()));
             return new Position(time, "", "");
         }
     }
 
 
-
     // PRIVATE
     //==============================================================================================
-    private static Position getLocation(boolean fullTimestamp) {
+    private static Location getLocation() {
 
         Main main = Main.getInstance();
 
@@ -88,8 +98,7 @@ public class LocationReadSave_receiver {
         if (!main.getPersistentData().isTrackingEnabled())
             return null;
 
-        Location location = main.getLocationTracker().getLocation();
-        return new Position(location, fullTimestamp);
+        return main.getLocationTracker().getLocation();
     }
 }
 

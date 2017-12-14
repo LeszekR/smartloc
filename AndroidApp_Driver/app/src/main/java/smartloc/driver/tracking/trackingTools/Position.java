@@ -1,12 +1,8 @@
 package smartloc.driver.tracking.trackingTools;
 
 import android.location.Location;
-import android.support.annotation.NonNull;
-
-import java.util.List;
 
 import smartloc.driver.communication.compression.CompressorTools;
-import smartloc.driver.communication.packet.Packet;
 
 
 //==================================================================================================
@@ -32,7 +28,7 @@ public class Position {
         if (fullTimestamp)
             time = String.valueOf(timeStr);   // full-length string with timestamp of the location
         else
-            time = CompressorTools.prepareTimestamp(timeStr);
+            time = CompressorTools.shortenTimestampStr(timeStr);
     }
 
     //----------------------------------------------------------------------------------------------

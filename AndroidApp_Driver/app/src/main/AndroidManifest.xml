@@ -54,12 +54,12 @@
         </receiver>
 
 
-        <service android:name=".tracking.trackingService.LocationReadSave_service"/>
-        <receiver android:name=".tracking.trackingService.LocationReadSave_receiver">
-            <intent-filter>
-                <action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM" />
-            </intent-filter>
-        </receiver>
+        <!--<service android:name=".tracking.trackingService.LocationReadSave_service"/>-->
+        <!--<receiver android:name=".tracking.trackingService.LocationReadSave_receiver">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="smartloc.driver.ACTION_PULSE_SERVER_ALARM" />-->
+            <!--</intent-filter>-->
+        <!--</receiver>-->
 
 
         <!--<service android:name=".tracking.trackingService.LocationSend_service"/>-->

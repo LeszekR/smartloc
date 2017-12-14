@@ -36,7 +36,7 @@ public class CompressorTools {
      * @param timestamp czas sytemowy
      * @return String przetworzony czas
      */
-    public static String prepareTimestamp(String timestamp) {
+    public static String shortenTimestampStr(String timestamp) {
 
         StringBuilder sb = new StringBuilder();
 

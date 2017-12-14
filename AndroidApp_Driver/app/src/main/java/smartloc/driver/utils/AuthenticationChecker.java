@@ -6,8 +6,6 @@ import java.util.Set;
 
 import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.persistentData.PersistentData;
@@ -21,7 +19,7 @@ public class AuthenticationChecker {
 
     //Constants
     private static final String LOG_TAG = "AuthenticationChecker";
-// private static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
+// private static final int BETWEEN_CHECK_PASSWORD_MS = 1000;
 
 
     // PUBLIC
@@ -29,19 +27,27 @@ public class AuthenticationChecker {
     public void update() {
         msUntilCheckPassword -= Config.UPDATE_DELTA_MS;
 
-        if (msUntilCheckPassword <= 0)
+        if (msUntilCheckPassword <= 0) {
             checkPassword();
+            msUntilCheckPassword = Config.BETWEEN_CHECK_PASSWORD_MS;
+        }
     }
 
 
     // PRIVATE
     //==============================================================================================
     private void checkPassword() {
-        msUntilCheckPassword = Config.MS_BETWEEN_CHECK_PASSWORD;
 
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
+//        // Password request msg includes current position. If it is still not available
+//        // then wait until it is. (It may be unavailable when the user has not yet accepted
+//        // permissions necessary for the app).
+//        if (!Main.getInstance().getLocationTracker().hasLocation())
+//            return;
+
         if (persistentData.getPassword() == null) {
+
             if( anyPasswordRequestPacketQueued() )
                 return;
 

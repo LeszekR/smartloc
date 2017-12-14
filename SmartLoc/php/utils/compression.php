@@ -118,7 +118,7 @@ function addDecimalPointAndComplementToSixDigits(&$coordinate) {
  * @version 1.0
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
-function unpackPosition(&$msgArray, $hasMsgId = false) {
+function unpackPosition(&$msgArray, $hasMsgId = false, $fillTail = true) {
 
     $n = count($msgArray);  //liczba elementów tablicy
     $k = 0;                 //bieżący indeks
@@ -136,7 +136,7 @@ function unpackPosition(&$msgArray, $hasMsgId = false) {
     $k += 3;
 
     if ($n > 3) {
-        
+
         do {
             //dekompresja czasu
             decompressTimestamp($msgArray[$k - 3], $msgArray[$k]);
@@ -148,13 +148,19 @@ function unpackPosition(&$msgArray, $hasMsgId = false) {
             decompressCoordinate($msgArray[$k - 1], $msgArray[$k + 2]);
 
             $k += 3;
-        } while ($k + 2 < $n && !$hasMsgId);
+        }
+        while ($k + 2 < $n && !$hasMsgId);
     }
 
     // Dodanie kropek dziesiętnych
-    for ($i = $startIndex + 1; $i < $n; $i += 3) {
-        addDecimalPointAndComplementToSixDigits($msgArray[$i]);
-        addDecimalPointAndComplementToSixDigits($msgArray[$i + 1]);
+    // pozycja dla wiadomości może mieć puste koordynaty - wywołuje tę funkcję z fillTail = false
+    // - jesli koordynaty są pełne (wystarczy sprawdzić pierwszy) - zostaną uzupełnione o 0.000055
+    // - jesli są puste - zostaną zamienione na null przed zapisaniem do bazy w receive_from_phone.recordPosition(...)
+    if ($fillTail || $msgArray[$i] != '') {
+        for ($i = $startIndex + 1; $i < $n; $i += 3) {
+            addDecimalPointAndComplementToSixDigits($msgArray[$i]);
+            addDecimalPointAndComplementToSixDigits($msgArray[$i + 1]);
+        }
     }
 }
 

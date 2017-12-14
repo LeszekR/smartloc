@@ -68,7 +68,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         }
 
         Pair<String, Integer> result = Main.getInstance()
-                                           .getScheduler()
+                                           .getSender()
                                            .getRawSender()
                                            .getHttpRawSender()
                                            .rawHttpRequest(params, data);
@@ -89,7 +89,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Override
     protected void onPostExecute(String unused) {
         Main.getInstance()
-            .getScheduler()
+            .getSender()
             .getRawSender()
             .getHttpRawSender()
             .handleAsyncHttpRequestResponse(response, statusCode, usedPassword, compositePacket);

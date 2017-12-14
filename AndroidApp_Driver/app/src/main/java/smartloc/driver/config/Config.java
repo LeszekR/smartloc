@@ -19,64 +19,67 @@ public class Config {
 //     * Plik: LocationReadSave_receiver.java
 //     */
 //    public static final int MS_BETWEEN_LOCATION_SAVE = 2000;
-
-    /**
-     * Interwał żądania nowego hasła od serwera, wywoływanego dopóki nie otrzymamy hasła
-     * Plik: AuthenticationChecker.java
-     */
-    public static final int MS_BETWEEN_CHECK_PASSWORD = 1000;
+//
+//    /**
+//     * Interwał między próbami wysłania pozycji przez HTTP (w minutach)
+//     * Plik: LocationSend_service.java
+//     */
+//    public static final int MIN_LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
+//
+//    /**
+//     * Oczekiwanie na połączenie HTTP przez podany czas (w minutach),
+//     * w przeciwnym wypadku, wysłanie pozycji przez SMS
+//     * Plik: LocationSend_service.java
+//     */
+//    public static final int MIN_LOCS_SENDING_WAIT_FOR_HTTP =  30;
 
     /**
      * Opóźnienie wywołania metody w sekundach
      * Plik: LocationReadSave_service.java
      */
-    public static final int DELAY = 1;
+    public static final int DELAY_S = 1;
 
     /**
      * Powtarzanie wywołania metody w sekundach
      * Plik: LocationReadSave_service.java
      */
-    public static final int REPEAT_TIME = 1;
+    public static final int REPEAT_TIME_S = 1;
 
     /**
-     * Interwał między próbami wysłania pozycji przez HTTP (w minutach)
-     * Plik: LocationSend_service.java
+     * Interwał żądania nowego hasła od serwera, wywoływanego dopóki nie otrzymamy hasła
+     * Plik: AuthenticationChecker.java
      */
-    public static final int LOCS_SENDING_TRY_HTTP_INTERVAL = 5;
-
-    /**
-     * Oczekiwanie na połączenie HTTP przez podany czas (w minutach),
-     * w przeciwnym wypadku, wysłanie pozycji przez SMS
-     * Plik: LocationSend_service.java
-     */
-    public static final int LOCS_SENDING_WAIT_FOR_HTTP =  30;
+    public static final int BETWEEN_CHECK_PASSWORD_MS = 1000;
 
     /**
      * Opóźnienie wywołania metody (w sekundach)
      * Plik: LocationSend_service.java
      */
-    public static final int INITIAL_DELAY = 1;
+    public static final int INITIAL_DELAY_S = 1;
 
     /**
      * Powtarzanie wywołania metody (w sekundach)
      * Plik: LocationSend_service.java
      */
-    public static final int LOCS_SENDING_INTERVAL = 10;
+    public static final int LOCS_SENDING_INTERVAL_S = 10;
 
     /**
      * Uaktualnienie pozycji po przebyciu danego dystansu (w metrach)
      * Plik: LocationTrackerProvider.java
      */
-     public static final int MIN_DISTANCE_CHANGE = 10;
+    // TODO: odkomentować po testach
+//     public static final int MIN_DISTANCE_CHANGE_M = 10;
+    // TODO: usunąc po testach
+    public static final int MIN_DISTANCE_CHANGE_M = 0;
 
     /**
      * Minimalny czas pomiędzy odczytami kolejnych pozycji (w milisekundach)
      * Plik: LocationTrackerProvider.java
      */
     // TODO: odkomentować po testach
-//    public static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 60000;
+//    public static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 60000;
     // TODO: usunąc po testach
-    public static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 2000;
+    public static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 1000 * 4;
 
     /**
      * Częstotliwość wywoływania Main.triggerUpdateOfEverything()
@@ -91,13 +94,13 @@ public class Config {
      * Czas między kolejnymi próbami wysłania wiadomości (w milisekundach)
      * Plik: Sender.java
      */
-    public static final int MS_BETWEEN_TRY_SEND = 1000 * 5;
+    public static final int INTERVAL_BETWEEN_TRY_SEND_MS = 1000 * 5;
 
     /**
      * Czas między kolejnymi próbami wysłania wiadomości przez SML (w milisekundach)
      * Plik: Sender.java
      */
-    public static final long MS_UNTIL_TRY_SEND_BY_SMS = 1000L * 60L * 60L * 24L * 2L; // 2 days
+    public static final long WAIT_BEFORE_TRY_SEND_BY_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     /**
      * Adres IP serwera

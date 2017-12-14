@@ -59,7 +59,7 @@ public class Compressor {
         MyLog.d(LOG_TAG, "FIRST time: " + position.getTime() + ", lon: " + position.getLongitude() + ", lat: " + position.getLatitude());
 
         // the timestamp of tracking position has been left in its full length in PersistentData (for sorting).
-        time1 = CompressorTools.prepareTimestamp(position.getTime());
+        time1 = CompressorTools.shortenTimestampStr(position.getTime());
         lng1 = position.getLongitude();
         lat1 = position.getLatitude();
 
@@ -77,7 +77,7 @@ public class Compressor {
 
             MyLog.d(LOG_TAG, "NEXT  time: " + position.getTime() + ", lon: " + position.getLongitude() + ", lat: " + position.getLatitude());
 
-            time2 = CompressorTools.prepareTimestamp(position.getTime());
+            time2 = CompressorTools.shortenTimestampStr(position.getTime());
             lng2 = position.getLongitude();
             lat2 = position.getLatitude();
 

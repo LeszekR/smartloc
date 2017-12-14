@@ -8,17 +8,21 @@ function phonePasswRequest($phoneData, $message) {
     $phone = $phoneData['telefon'];
     $samochod_id = $phoneData['samochod_id'];
 
-    
+
     // clear msg-type indicator (character: 'a')
     $message = substr($message, 1);
 
 
     // unpack zip
     $m = unpackMsg(explode('*', $message));
-
-    // record truck position and firebase id
     unpackPosition($m);
+    
+    
+    // record truck position 
     recordPosition($samochod_id, $m[0], $m[1], $m[2]);
+
+    
+    // record firebase id
     updFirebaseId($m[3], $phone);
 
 

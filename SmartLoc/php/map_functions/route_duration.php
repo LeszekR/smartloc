@@ -16,7 +16,7 @@ function newRouteDuration($samochod_id) {
             // substract time that passed since recording of the last position
 //            $time -= (time() - $lastPosition['ost_poz_c']);
             // update expected time to the next order point in database
-            if ($time > 0) {
+            if ($time > -1) {
                 updRouteDuration($time, $ord['nr_zlec_naszego']);
             }
         }
@@ -36,14 +36,15 @@ function getRealDriverTime($time, $distance) {
 function getRouteDuration($from, $to, $realDriverTime = false) {
     $results = getRawRouteData($from, $to);
 
-    if (!$results) {
-        return 0;
-    }
+    $leg = $results->route->leg;
+    if ($leg == null) {
+        return -1;
+    }    
 
-    $time = $results->route->leg->duration->value;
+    $time = $leg->duration->value;
 
     if ($realDriverTime) {
-        $distance = $results->route->leg->distance->value;
+        $distance = $leg->distance->value;
         return getRealDriverTime($time, $distance);
     }
     return $time;

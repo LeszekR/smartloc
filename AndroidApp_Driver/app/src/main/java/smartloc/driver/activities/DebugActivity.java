@@ -61,32 +61,32 @@ public class DebugActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendFakeRouteOnClick(View view) {
-        Scheduler sender = Main.getInstance().getScheduler();
+        Scheduler scheduler = Main.getInstance().getScheduler();
 
         Location location = new Location("debug_loc");
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
-        sender.savePosition(new Position(location, false));
+        scheduler.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
-        sender.savePosition(new Position(location, false));
+        scheduler.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
-        sender.savePosition(new Position(location, false));
+        scheduler.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
-        sender.savePosition(new Position(location, false));
+        scheduler.savePosition(new Position(location, false));
     }
 
     //----------------------------------------------------------------------------------------------

@@ -29,9 +29,6 @@ public class Scheduler {
     //Constants
     private static final String LOG_TAG = "Scheduler";
 
-    //Data
-    private RawSender rawSender = new RawSender();
-
 
     // PUBLIC
     //==============================================================================================
@@ -80,7 +77,7 @@ public class Scheduler {
 
         Main main = Main.getInstance();
         PersistentData data = main.getPersistentData();
-        RawSender_Http httpRawSender = main.getScheduler().getRawSender().getHttpRawSender();
+        RawSender_Http httpRawSender = main.getSender().getRawSender().getHttpRawSender();
         List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
         Set<Packet> packetsToSend = data.getPacketsToSend();
 
@@ -142,6 +139,7 @@ public class Scheduler {
     private void schedule(Packet packet, boolean tryToSendImmediately) {
 
         Main main = Main.getInstance();
+        RawSender rawSender = main.getSender().getRawSender();
 
         if (rawSender.getHttpRawSender().packetsBeingSent.contains(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
@@ -172,11 +170,5 @@ public class Scheduler {
 
         if (tryToSendImmediately)
             main.getSender().trySendScheduledPackets();
-    }
-
-    //Getters
-    //==============================================================================================
-    public RawSender getRawSender() {
-        return rawSender;
     }
 }

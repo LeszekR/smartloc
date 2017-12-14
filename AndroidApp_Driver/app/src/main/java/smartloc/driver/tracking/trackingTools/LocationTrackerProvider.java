@@ -25,9 +25,9 @@ import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 //==================================================================================================
 class LocationTrackerProvider implements LocationListener {
 
-    //private static final int MIN_DISTANCE_CHANGE = 10; // meters // TODO: Change to global
-    //    private static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 1000 * 60; // 1 minute // TODO: Change to global
-    //private static final int MIN_MS_BETWEEN_LOCATION_READSAVE = 1000 * 5; // TODO: Change to after testing
+    //private static final int MIN_DISTANCE_CHANGE_M = 10; // meters // TODO: Change to global
+    //    private static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 1000 * 60; // 1 minute // TODO: Change to global
+    //private static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 1000 * 5; // TODO: Change to after testing
 
     private LocationManager locationManager;
     private String provider;
@@ -72,8 +72,8 @@ class LocationTrackerProvider implements LocationListener {
         if (!isRunning && checkPermission()) {
             locationManager.requestLocationUpdates(
                     provider,
-                    Config.MIN_MS_BETWEEN_LOCATION_READSAVE,
-                    Config.MIN_DISTANCE_CHANGE,
+                    Config.MIN_BETWEEN_LOCATION_READSAVE_MS,
+                    Config.MIN_DISTANCE_CHANGE_M,
                     this);
 
             lastLocation = null;
@@ -98,6 +98,7 @@ class LocationTrackerProvider implements LocationListener {
     public Location getLocation() {
 
         // TODO: wyrzucić po testach **************************
+        lastTime = System.currentTimeMillis();
 //        long newTime = testLoc.getTime() + (long) (Math.random() * 12000);
         long newTime = System.currentTimeMillis() / 1000;
         double newLng = testLoc.getLongitude() + (0.5 - Math.random()) / 10 * (Math.random() > 0.3 ? 1 : -1);
@@ -105,14 +106,14 @@ class LocationTrackerProvider implements LocationListener {
         testLoc.setTime(newTime);
         testLoc.setLongitude(newLng);
         testLoc.setLatitude(newLat);
-        return testLoc;
+        lastLocation = testLoc;
         // TODO: wyrzucić po testach **************************
 
         // TODO: odkomentować po testach
-//        if (hasLocation())
-//            return lastLocation;
-//
-//        return null;
+        if (hasLocation())
+            return lastLocation;
+
+        return null;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -129,12 +130,15 @@ class LocationTrackerProvider implements LocationListener {
     //----------------------------------------------------------------------------------------------
     public boolean hasLocation() {
         return lastLocation != null &&
-                System.currentTimeMillis() - lastTime <= 5 * Config.MIN_MS_BETWEEN_LOCATION_READSAVE;
+                System.currentTimeMillis() - lastTime <= 5 * Config.MIN_BETWEEN_LOCATION_READSAVE_MS;
     }
 
     //----------------------------------------------------------------------------------------------
     public boolean hasPossiblyStaleLocation() {
-        return !checkPermission() &&
+        // TODO: wyjaśnić z Piotrem dlaczego warunki checkPermission() są tu ustawione na zaprzeczeniach...
+        // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
+//        return !checkPermission() &&
+        return checkPermission() &&
                 (lastLocation != null || locationManager.getLastKnownLocation(provider) != null);
     }
 
@@ -158,11 +162,14 @@ class LocationTrackerProvider implements LocationListener {
 
     //----------------------------------------------------------------------------------------------
     @Override
-    public void onStatusChanged(String s, int i, Bundle bundle) {}
+    public void onStatusChanged(String s, int i, Bundle bundle) {
+    }
     @Override
-    public void onProviderEnabled(String s) {}
+    public void onProviderEnabled(String s) {
+    }
     @Override
-    public void onProviderDisabled(String s) {}
+    public void onProviderDisabled(String s) {
+    }
 
 
     // PRIVATE
