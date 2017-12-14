@@ -54,7 +54,9 @@ public class Permissions {
     // PRIVATE
     //==============================================================================================
     private static boolean allPermissionsGranted(Activity activity) {
+
         for (String permission : REQUIRED_PERMISSIONS) {
+
             int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);
 
             if (permissionCheck != PackageManager.PERMISSION_GRANTED)

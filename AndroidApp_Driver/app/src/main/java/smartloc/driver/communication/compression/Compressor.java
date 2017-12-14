@@ -6,7 +6,7 @@ import java.util.List;
 
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketFormat;
-import smartloc.driver.tracking.trackingTools.Position;
+import smartloc.driver.tracking.Position;
 import smartloc.driver.utils.MyLog;
 
 

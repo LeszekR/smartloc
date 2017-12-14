@@ -12,7 +12,7 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import smartloc.driver.tracking.trackingTools.Position;
+import smartloc.driver.tracking.Position;
 import smartloc.driver.main.Main;
 import smartloc.driver.R;
 import smartloc.driver.utils.MyLog;
@@ -22,7 +22,7 @@ import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.order.Order;
 import smartloc.driver.persistentData.PersistentData;
 import smartloc.driver.textMessages.TextMessage;
-import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+import smartloc.driver.tracking.LocationReadSave;
 
 
 //==================================================================================================
@@ -56,7 +56,7 @@ public class DebugActivity extends BaseActivity {
             return;
         }
 
-        LocationReadSave_receiver.saveCurrentLocation();
+        LocationReadSave.saveCurrentLocation();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -190,13 +190,13 @@ public class DebugActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Position position = LocationReadSave_receiver.getLocationForMessage();
+        Position position = LocationReadSave.getLocationForMessage();
         showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
-        Position position = LocationReadSave_receiver.getLocationForMessage();
+        Position position = LocationReadSave.getLocationForMessage();
         showLocation(position);
     }
 

@@ -1,12 +1,11 @@
-package smartloc.driver.tracking.trackingService;
+package smartloc.driver.tracking;
 
 import android.location.Location;
 
 import smartloc.driver.communication.compression.CompressorTools;
 import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
-import smartloc.driver.tracking.trackingTools.Position;
-import smartloc.driver.tracking.trackingTools.LocationTracker;
+import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 
 
@@ -15,7 +14,7 @@ import smartloc.driver.utils.Util;
  */
 //==================================================================================================
 //public class LocationReadSave_receiver extends BroadcastReceiver {
-public class LocationReadSave_receiver {
+public class LocationReadSave {
 
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "LocationReadSave_REC";
@@ -38,10 +37,10 @@ public class LocationReadSave_receiver {
     //==============================================================================================
     // TODO: usunąć po testach
     public void update() {
-        msToLocationReadSave -= Config.UPDATE_DELTA_MS;
+        msToLocationReadSave -= Config.UPDATE_INTERVAL_MS;
         if (msToLocationReadSave <= 0) {
             saveCurrentLocation();
-            msToLocationReadSave = Config.MIN_BETWEEN_LOCATION_READSAVE_MS;
+            msToLocationReadSave = Config.LOCATION_READSAVE_INTERVAL_MS;
         }
     }
 
@@ -53,7 +52,6 @@ public class LocationReadSave_receiver {
      */
     public static void saveCurrentLocation() {
 //        Position position = getLocationForTracking();
-////        MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
 //        if (position != null)
 //            Main.getInstance().getScheduler().savePosition(position);
 
@@ -62,6 +60,8 @@ public class LocationReadSave_receiver {
         if (location != null) {
             Position position = new Position(location, true);
             Main.getInstance().getScheduler().savePosition(position);
+
+            MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
         }
     }
 

@@ -1,4 +1,4 @@
-package smartloc.driver.tracking.trackingTools;
+package smartloc.driver.tracking;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -13,8 +13,8 @@ import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Util;
 import smartloc.driver.activities.BaseActivity;
 import smartloc.driver.activities.MainActivity;
-import smartloc.driver.tracking.trackingService.LocationReadSave_service;
-import smartloc.driver.tracking.trackingService.LocationSend_service;
+//import smartloc.driver.tracking.trackingService.LocationReadSave_service;
+//import smartloc.driver.tracking.trackingService.LocationSend_service;
 
 
 /**
@@ -36,11 +36,11 @@ public class TrackingOnOff {
 
         Context context = Main.getInstance();
 
-        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
-        context.startService(locReadSaveIntent);
-
-        Intent locSendIntent = new Intent(context, LocationSend_service.class);
-        context.startService(locSendIntent);
+//        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
+//        context.startService(locReadSaveIntent);
+//
+//        Intent locSendIntent = new Intent(context, LocationSend_service.class);
+//        context.startService(locSendIntent);
 
 
         // add status bar icon
@@ -81,11 +81,11 @@ public class TrackingOnOff {
 //        Intent intentService = new Intent(context, MonitorLocations_service.class);
 //        context.stopService(intentService);
 
-        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
-        context.stopService(locReadSaveIntent);
-
-        Intent locSendIntent = new Intent(context, LocationSend_service.class);
-        context.stopService(locSendIntent);
+//        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
+//        context.stopService(locReadSaveIntent);
+//
+//        Intent locSendIntent = new Intent(context, LocationSend_service.class);
+//        context.stopService(locSendIntent);
 
         // remove status bar icon
         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);

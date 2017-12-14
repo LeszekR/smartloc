@@ -1,6 +1,7 @@
 package smartloc.driver.communication.sendReceive.sendReceive;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -8,6 +9,8 @@ import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.config.Config;
 import smartloc.driver.main.Main;
+import smartloc.driver.persistentData.PersistentData;
+import smartloc.driver.utils.AuthenticationChecker;
 import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.CompositePacket;
 import smartloc.driver.communication.packet.Packet;
@@ -23,8 +26,8 @@ public class Sender {
     private static final String LOG_TAG = "Sender";
 
     //Constants
-    //private static final int INTERVAL_BETWEEN_TRY_SEND_MS = 1000 * 5;
-    //private static final long WAIT_BEFORE_TRY_SEND_BY_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
+    //private static final int TRY_SEND_INTERVAL_MS = 1000 * 5;
+    //private static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     //Data
     private RawSender rawSender = new RawSender();
@@ -34,10 +37,10 @@ public class Sender {
     // PUBLIC
     //==============================================================================================
     public void update() {
-        msUntilTrySend -= Config.UPDATE_DELTA_MS;
+        msUntilTrySend -= Config.UPDATE_INTERVAL_MS;
         if (msUntilTrySend <= 0) {
             trySendScheduledPackets();
-            msUntilTrySend = Config.INTERVAL_BETWEEN_TRY_SEND_MS;
+            msUntilTrySend = Config.TRY_SEND_INTERVAL_MS;
         }
     }
 
@@ -49,15 +52,36 @@ public class Sender {
      */
     public void trySendScheduledPackets() {
 
-        Set<Packet> packetsToSend;
-
-        packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 
+        // If password request is pending - there is no use trying to sent anything else -
+        // only send the request.
+        Packet passwordRequestPacket = AuthenticationChecker.passwordRequestPacketQueued();
+        if (passwordRequestPacket != null) {
+            Set<Packet> packets = new HashSet<Packet>();
+            packets.add(passwordRequestPacket);
+            SendPackets(packets, false);
+        }
+
+        // If password has been successfully received from server - try send everything else.
+        if (Main.getInstance().getPersistentData().getPassword() != null)
+            SendPackets(packetsToSend, true);
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private void SendPackets(Set<Packet> packetsToSend, boolean trySmsToo) {
+
+        // ---HTTP---
+        // Before sending via http check if the app has its authentication password - it is necessary
+        // for the server to accept any http package other than request for the password itself.
         trySendScheduledPackets_network(packetsToSend);
 
 
+        // ---SMS---
         // Sending via network will have removed all successfully sent packets,
         // hence we need to get new packetsToSend and check if there are any left.
         // See : RawSender_Http.handleAsyncHttpRequestResponse()
@@ -66,15 +90,13 @@ public class Sender {
             return;
 
         // check if any of the unsent packets have waited long enough to be sent via sms
-        if (!isTimeForSms(packetsToSend))
+        if (!isTimeForSms(packetsToSend) || !trySmsToo)
             return;
 
         trySendScheduledPackets_sms(packetsToSend);
     }
 
-
-    // PRIVATE
-    //==============================================================================================
+    //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_network(Set<Packet> packetsToSend) {
 
         if (!Util.isNetworkConnected())
@@ -139,7 +161,7 @@ public class Sender {
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer().getCanBeSentViaSms())
-                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= Config.WAIT_BEFORE_TRY_SEND_BY_SMS_MS)
+                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= Config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
                     return true;
         }
         return false;
@@ -161,7 +183,7 @@ public class Sender {
             if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
 
-            // ... then, merge the rest into one single composite packet
+                // ... then, merge the rest into one single composite packet
             else
                 remainingPackets.add(packet);
         }

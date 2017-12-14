@@ -18,8 +18,8 @@ import smartloc.driver.utils.Util;
 import smartloc.driver.dialogs.ConfirmExitDialog;
 import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
-import smartloc.driver.tracking.trackingTools.TrackingOnOff;
+import smartloc.driver.tracking.LocationReadSave;
+import smartloc.driver.tracking.TrackingOnOff;
 
 
 //==================================================================================================
@@ -130,7 +130,7 @@ public class MainActivity extends BaseActivity {
         PersistentData data = Main.getInstance().getPersistentData();
 
         if (data.isTrackingEnabled()) {
-            LocationReadSave_receiver.saveCurrentLocation(); // send current position while we still can, TODO: this should be a special message
+            LocationReadSave.saveCurrentLocation(); // send current position while we still can, TODO: this should be a special message
             TrackingOnOff.stopTracking();
 
             Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);

@@ -1,4 +1,4 @@
-package smartloc.driver.tracking.trackingTools;
+package smartloc.driver.tracking;
 
 import android.widget.Toast;
 

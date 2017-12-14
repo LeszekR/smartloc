@@ -48,7 +48,6 @@ public abstract class BaseActivity
         currentActivity = null;
     }
 
-
     //----------------------------------------------------------------------------------------------
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
@@ -59,10 +58,13 @@ public abstract class BaseActivity
     }
 
 
+    //----------------------------------------------------------------------------------------------
+    protected abstract int getLayoutID();
+
+
     //Getters
     //==============================================================================================
     public static BaseActivity getCurrentActivity() {
         return currentActivity;
     }
-    protected abstract int getLayoutID();
 }

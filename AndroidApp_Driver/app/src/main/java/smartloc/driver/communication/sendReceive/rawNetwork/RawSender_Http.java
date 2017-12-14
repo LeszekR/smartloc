@@ -77,29 +77,41 @@ public class RawSender_Http {
 
         MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
+        PersistentData persistentData = Main.getInstance().getPersistentData();
         List<Packet> sentPackets = sentCompositePacket.getPackets();
 
-        // remove from packets being sent
+
+        // remove packets sent just now from packets still remaining to be sent
+        // in this instance of RawSender_Http
         packetsBeingSent.removeAll(sentPackets);
 
-        PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        //If it's HTTP_UNAUTHORIZED then check if we used our current password (it could've changed in the meantime),
-        //if not, then just don't set it as the last network request
-        if (statusCode != HttpURLConnection.HTTP_UNAUTHORIZED || Util.stringsSame(persistentData.getPassword(), usedPassword)) {
-            LastNetworkRequestStatus lastNetworkRequestStatus = new LastNetworkRequestStatus(statusCode, response, usedPassword);
-            persistentData.setLastNetworkRequestStatus(lastNetworkRequestStatus);
+        // Change the password if:
+        // - it's been rejected by the server
+        // - or it has not changed (it could've changed in the meantime)
+        boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+        boolean passwordSame = Util.stringsSame(persistentData.getPassword(), usedPassword);
+        if (unauthorized || passwordSame) {
+            LastNetworkRequestStatus lastNetRequestStatus = new LastNetworkRequestStatus(
+                    statusCode, response, usedPassword);
+            persistentData.setLastNetworkRequestStatus(lastNetRequestStatus);
+        }
 
-            // merge packets which failed to be sent with new ones that were added to PersistentData
-            // while they waited for their http response
+
+        // Server rejected the message -
+        // merge packets which failed to be sent back with new ones that were added
+        // to PersistentData while they waited for their http response
+        if (statusCode != HttpURLConnection.HTTP_OK) {
             for (Packet packet : sentPackets)
                 Main.getInstance().getScheduler().tryMergeWithExistingPacket(packet);
         }
 
-        if (statusCode == HttpURLConnection.HTTP_OK) {
-            Set<Packet> packetsToSend = persistentData.getPacketsToSend();
 
-            // remove from packets to send, because sent successfully
+        // Succesful transmission to server
+        else {
+
+            // remove successfully sent packets from packets to send waiting in persistentData
+            Set<Packet> packetsToSend = persistentData.getPacketsToSend();
             packetsToSend.removeAll(sentPackets);
             persistentData.setPacketsToSend(packetsToSend);
 
@@ -113,13 +125,14 @@ public class RawSender_Http {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
-    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
-        return rawHttpRequest(params, null);
-    }
+//    //----------------------------------------------------------------------------------------------
+//    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
+//        return rawHttpRequest(params, null);
+//    }
 
     //----------------------------------------------------------------------------------------------
     Pair<String, Integer> rawHttpRequest(Map<String, String> params, BinaryDataWrapper file) {
+
         try {
             URL url = new URL(Config.SERVER_URL);
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
@@ -253,6 +266,7 @@ public class RawSender_Http {
 
     //----------------------------------------------------------------------------------------------
     private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
+
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
 
         if (params != null) {

@@ -1,11 +1,11 @@
-package smartloc.driver.tracking.trackingTools;
+package smartloc.driver.tracking;
 
 import android.content.Context;
 import android.location.Location;
 
 
 /**
- * Keeps the last locations received by its objects gps and network of class {@link LocationTrackerProvider}.
+ * Keeps the last locations received by its objects gps and network of class {@link LocationProvider}.
  *
  * Returns the best location it has access to at given moment by trying to get it
  * 1. from gps,
@@ -18,15 +18,16 @@ public class LocationTracker {
 
     private boolean isRunning;
 
-    private LocationTrackerProvider gps;
-    private LocationTrackerProvider network;
+    private LocationProvider gps;
+    private LocationProvider network;
 
 
     // CONSTRUCTOR
     //==============================================================================================
     public LocationTracker(Context context) {
-        gps = new LocationTrackerProvider(context, LocationTrackerProvider.ProviderType.GPS);
-        network = new LocationTrackerProvider(context, LocationTrackerProvider.ProviderType.Network);
+        gps = new LocationProvider(context, LocationProvider.ProviderType.GPS);
+        network = new LocationProvider(context, LocationProvider.ProviderType.Network);
+        isRunning = false;
     }
 
 
@@ -73,5 +74,12 @@ public class LocationTracker {
     //----------------------------------------------------------------------------------------------
     public boolean hasPossiblyStaleLocation() {
         return gps.hasPossiblyStaleLocation() || network.hasPossiblyStaleLocation();
+    }
+
+
+    // GETTERS
+    //==============================================================================================
+    public boolean isRunning() {
+        return isRunning;
     }
 }

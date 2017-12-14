@@ -2,8 +2,7 @@ package smartloc.driver.communication.compression;
 
 import java.util.Comparator;
 
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.tracking.trackingTools.Position;
+import smartloc.driver.tracking.Position;
 
 
 //==================================================================================================

@@ -19,18 +19,32 @@ public class AuthenticationChecker {
 
     //Constants
     private static final String LOG_TAG = "AuthenticationChecker";
-// private static final int BETWEEN_CHECK_PASSWORD_MS = 1000;
+// private static final int CHECK_PASSWORD_INTERVAL_MS = 1000;
 
 
     // PUBLIC
     //==============================================================================================
     public void update() {
-        msUntilCheckPassword -= Config.UPDATE_DELTA_MS;
+        msUntilCheckPassword -= Config.UPDATE_INTERVAL_MS;
 
         if (msUntilCheckPassword <= 0) {
             checkPassword();
-            msUntilCheckPassword = Config.BETWEEN_CHECK_PASSWORD_MS;
+            msUntilCheckPassword = Config.CHECK_PASSWORD_INTERVAL_MS;
         }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public static Packet passwordRequestPacketQueued() {
+
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Set<Packet> packetsToSend = persistentData.getPacketsToSend();
+
+        for(Packet packet : packetsToSend) {
+            if( packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE )
+                return packet;
+        }
+
+        return null;
     }
 
 
@@ -48,7 +62,7 @@ public class AuthenticationChecker {
 
         if (persistentData.getPassword() == null) {
 
-            if( anyPasswordRequestPacketQueued() )
+            if( passwordRequestPacketQueued() != null)
                 return;
 
             if( !Util.isGooglePlayServicesAvailable() ) {
@@ -65,18 +79,5 @@ public class AuthenticationChecker {
             else
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
         }
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private boolean anyPasswordRequestPacketQueued() {
-        PersistentData persistentData = Main.getInstance().getPersistentData();
-        Set<Packet> packetsToSend = persistentData.getPacketsToSend();
-
-        for(Packet packet : packetsToSend) {
-            if( packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE )
-                return true;
-        }
-
-        return false;
     }
 }

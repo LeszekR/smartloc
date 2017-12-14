@@ -1,4 +1,4 @@
-package smartloc.driver.tracking.trackingTools;
+package smartloc.driver.tracking;
 
 import android.Manifest;
 import android.content.Context;
@@ -12,7 +12,6 @@ import android.support.v4.app.ActivityCompat;
 // TODO: wyrzucić po testach ***********************
 
 import smartloc.driver.config.Config;
-import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
 // TODO: wyrzucić po testach ***********************
 
 
@@ -20,19 +19,19 @@ import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
  * Retrieves location from Android and stores it for later use by {@link LocationTracker}.
  * <p>
  * If getting current location is not permitted - has method for getting the last known
- * location: (@link {@link LocationTrackerProvider#getPossiblyStaleLocation()}
+ * location: (@link {@link LocationProvider#getPossiblyStaleLocation()}
  */
 //==================================================================================================
-class LocationTrackerProvider implements LocationListener {
+class LocationProvider implements LocationListener {
 
     //private static final int MIN_DISTANCE_CHANGE_M = 10; // meters // TODO: Change to global
-    //    private static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 1000 * 60; // 1 minute // TODO: Change to global
-    //private static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 1000 * 5; // TODO: Change to after testing
+    //    private static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60; // 1 minute // TODO: Change to global
+    //private static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 5; // TODO: Change to after testing
 
     private LocationManager locationManager;
     private String provider;
     private Location lastLocation;
-    private long lastTime;
+    private long lastTimeMs;
     private boolean isRunning;
     private Context context;
 
@@ -49,7 +48,7 @@ class LocationTrackerProvider implements LocationListener {
 
     // CONSTRUCTOR
     //==============================================================================================
-    LocationTrackerProvider(Context context, ProviderType type) {
+    LocationProvider(Context context, ProviderType type) {
         this.context = context;
         locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         provider = (type == ProviderType.Network) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
@@ -70,14 +69,16 @@ class LocationTrackerProvider implements LocationListener {
         // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
 //        if (!isRunning && !checkPermission()) {
         if (!isRunning && checkPermission()) {
+
             locationManager.requestLocationUpdates(
                     provider,
-                    Config.MIN_BETWEEN_LOCATION_READSAVE_MS,
+                    Config.LOCATION_READSAVE_INTERVAL_MS,
                     Config.MIN_DISTANCE_CHANGE_M,
                     this);
 
             lastLocation = null;
-            lastTime = 0;
+            lastTimeMs = 0;
+
             isRunning = true;
         }
     }
@@ -98,7 +99,7 @@ class LocationTrackerProvider implements LocationListener {
     public Location getLocation() {
 
         // TODO: wyrzucić po testach **************************
-        lastTime = System.currentTimeMillis();
+        lastTimeMs = System.currentTimeMillis();
 //        long newTime = testLoc.getTime() + (long) (Math.random() * 12000);
         long newTime = System.currentTimeMillis() / 1000;
         double newLng = testLoc.getLongitude() + (0.5 - Math.random()) / 10 * (Math.random() > 0.3 ? 1 : -1);
@@ -130,7 +131,7 @@ class LocationTrackerProvider implements LocationListener {
     //----------------------------------------------------------------------------------------------
     public boolean hasLocation() {
         return lastLocation != null &&
-                System.currentTimeMillis() - lastTime <= 5 * Config.MIN_BETWEEN_LOCATION_READSAVE_MS;
+                System.currentTimeMillis() - lastTimeMs <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -148,16 +149,16 @@ class LocationTrackerProvider implements LocationListener {
     /**
      * Android interface intended to implement app reaction to the phone location change.
      * <p>
-     * It keeps {@link LocationTrackerProvider#lastLocation} constantly updated to the newest
+     * It keeps {@link LocationProvider#lastLocation} constantly updated to the newest
      * location calculated by Android.
      */
     @Override
     public void onLocationChanged(Location location) {
 
         lastLocation = location;
-        lastTime = System.currentTimeMillis() / 1000;
+        lastTimeMs = System.currentTimeMillis();
 
-        LocationReadSave_receiver.saveCurrentLocation();
+        LocationReadSave.saveCurrentLocation();
     }
 
     //----------------------------------------------------------------------------------------------

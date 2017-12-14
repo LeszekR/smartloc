@@ -32,36 +32,65 @@ public class Config {
 //     * Plik: LocationSend_service.java
 //     */
 //    public static final int MIN_LOCS_SENDING_WAIT_FOR_HTTP =  30;
+//
+//    /**
+//     * Powtarzanie wywołania metody w sekundach
+//     * Plik: LocationReadSave_service.java
+//     */
+//    public static final int REPEAT_TIME_S = 1;
+//
+//    /**
+//     * Opóźnienie wywołania metody w sekundach
+//     * Plik: LocationReadSave_service.java
+//     */
+//    public static final int DELAY_S = 1;
+//
+//    /**
+//     * Opóźnienie wywołania metody (w sekundach)
+//     * Plik: LocationSend_service.java
+//     */
+//    public static final int INITIAL_DELAY_S = 1;
+//
+//    /**
+//     * Powtarzanie wywołania metody (w sekundach)
+//     * Plik: LocationSend_service.java
+//     */
+//    public static final int LOCS_SENDING_INTERVAL_S = 10;
 
     /**
-     * Opóźnienie wywołania metody w sekundach
-     * Plik: LocationReadSave_service.java
+     * Adres IP serwera
+     * Plik: RawSender.java
      */
-    public static final int DELAY_S = 1;
+//    public static final String SERVER_IP = "192.168.2.254";
+//    public static final String SERVER_IP = "smartloc.pl";
+    public static final String SERVER_IP = "10.0.2.2:80";
 
     /**
-     * Powtarzanie wywołania metody w sekundach
-     * Plik: LocationReadSave_service.java
+     * Adres serwera
+     * Plik: RawSender_Http.java
      */
-    public static final int REPEAT_TIME_S = 1;
+    public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
+
+    /**
+     * Numer telefonu serwera
+     * Plik: RawSender.java
+     */
+    public static final String SERVER_PHONE = "123456789";
+
+    /**
+     * Częstotliwość wywoływania Main.triggerUpdateOfEverything()
+     * Ta metoda wywołuje update() na wsyzstkich
+     * obiektach cyklicznie wykonujących jakieś procedury -
+     * żądanie hasła, odczyt pozycji, wysłanie pakietów, itd.
+     * Plik: Main.java
+     */
+    public static final int UPDATE_INTERVAL_MS = 100;
 
     /**
      * Interwał żądania nowego hasła od serwera, wywoływanego dopóki nie otrzymamy hasła
      * Plik: AuthenticationChecker.java
      */
-    public static final int BETWEEN_CHECK_PASSWORD_MS = 1000;
-
-    /**
-     * Opóźnienie wywołania metody (w sekundach)
-     * Plik: LocationSend_service.java
-     */
-    public static final int INITIAL_DELAY_S = 1;
-
-    /**
-     * Powtarzanie wywołania metody (w sekundach)
-     * Plik: LocationSend_service.java
-     */
-    public static final int LOCS_SENDING_INTERVAL_S = 10;
+    public static final int CHECK_PASSWORD_INTERVAL_MS = 1000;
 
     /**
      * Uaktualnienie pozycji po przebyciu danego dystansu (w metrach)
@@ -77,44 +106,21 @@ public class Config {
      * Plik: LocationTrackerProvider.java
      */
     // TODO: odkomentować po testach
-//    public static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 60000;
+//    public static final int LOCATION_READSAVE_INTERVAL_MS = 60000;
     // TODO: usunąc po testach
-    public static final int MIN_BETWEEN_LOCATION_READSAVE_MS = 1000 * 4;
-
-    /**
-     * Częstotliwość wywoływania Main.triggerUpdateOfEverything()
-     * Ta metoda wywołuje update() na wsyzstkich
-     * obiektach cyklicznie wykonujących jakieś procedury -
-     * żądanie hasła, odczyt pozycji, wysłanie pakietów, itd.
-     * Plik: Main.java
-     */
-    public static final int UPDATE_DELTA_MS = 100;
+    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 2;
 
     /**
      * Czas między kolejnymi próbami wysłania wiadomości (w milisekundach)
      * Plik: Sender.java
      */
-    public static final int INTERVAL_BETWEEN_TRY_SEND_MS = 1000 * 5;
+    public static final int TRY_SEND_INTERVAL_MS = 1000 * 10;
 
     /**
      * Czas między kolejnymi próbami wysłania wiadomości przez SML (w milisekundach)
      * Plik: Sender.java
      */
-    public static final long WAIT_BEFORE_TRY_SEND_BY_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
-
-    /**
-     * Adres IP serwera
-     * Plik: RawSender.java
-     */
-//    public static final String SERVER_IP = "192.168.2.254";
-//    public static final String SERVER_IP = "smartloc.pl";
-    public static final String SERVER_IP = "10.0.2.2:80";
-
-    /**
-     * Numer telefonu serwera
-     * Plik: RawSender.java
-     */
-    public static final String SERVER_PHONE = "123456789";
+    public static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     /**
      * Klucz stosowany do oznaczania COMPOSITE_PACKET
@@ -133,10 +139,4 @@ public class Config {
      * Plik: RawSender.java
      */
     public static final String PHONE_NUMBER_KEY = "t";
-
-    /**
-     * Adres serwera
-     * Plik: RawSender_Http.java
-     */
-    public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
 }

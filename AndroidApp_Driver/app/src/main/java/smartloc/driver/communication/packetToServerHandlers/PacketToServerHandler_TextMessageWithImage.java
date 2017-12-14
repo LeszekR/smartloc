@@ -3,15 +3,13 @@ package smartloc.driver.communication.packetToServerHandlers;
 import android.graphics.Bitmap;
 
 import java.io.ByteArrayOutputStream;
-import java.util.List;
 
-import smartloc.driver.tracking.trackingTools.Position;
+import smartloc.driver.tracking.Position;
 import smartloc.driver.main.Main;
-import smartloc.driver.utils.Util;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
 import smartloc.driver.utils.BinaryDataWrapper;
-import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+import smartloc.driver.tracking.LocationReadSave;
 
 
 //==================================================================================================
@@ -21,7 +19,7 @@ public class PacketToServerHandler_TextMessageWithImage extends PacketToServerHa
     // PUBLIC
     //==============================================================================================
     public static Packet build(String text, Bitmap photo, int textMessageID) {
-        Position position = LocationReadSave_receiver.getLocationForMessage();
+        Position position = LocationReadSave.getLocationForMessage();
 
         Packet packet = new Packet(
                 PacketTypeToServer.TEXT_MESSAGE_WITH_IMAGE,

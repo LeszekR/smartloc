@@ -10,11 +10,10 @@ import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
 import smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms;
 import smartloc.driver.main.Main;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.trackingTools.Position;
+import smartloc.driver.tracking.Position;
 import smartloc.driver.communication.packetToServerHandlers.*;
 import smartloc.driver.communication.sendReceive.raw.RawSender;
 import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.debugTools.DebugSettings;
 
 
 /**

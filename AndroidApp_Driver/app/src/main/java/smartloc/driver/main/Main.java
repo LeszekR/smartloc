@@ -14,7 +14,7 @@ import java.net.HttpURLConnection;
 
 import smartloc.driver.communication.sendReceive.sendReceive.Sender;
 import smartloc.driver.config.Config;
-import smartloc.driver.tracking.trackingService.LocationReadSave_receiver;
+import smartloc.driver.tracking.LocationReadSave;
 import smartloc.driver.utils.AuthenticationChecker;
 import smartloc.driver.communication.sendReceive.sendReceive.Receiver;
 import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
@@ -22,9 +22,9 @@ import smartloc.driver.communication.sendReceive.rawNetwork.LastNetworkRequestSt
 import smartloc.driver.dialogs.NetworkErrorDialog;
 import smartloc.driver.dialogs.PhoneNumberDialog;
 import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.trackingTools.LocationTracker;
-import smartloc.driver.tracking.trackingTools.TrackingAutoActivator;
-import smartloc.driver.tracking.trackingTools.TrackingOnOff;
+import smartloc.driver.tracking.LocationTracker;
+import smartloc.driver.tracking.TrackingAutoActivator;
+import smartloc.driver.tracking.TrackingOnOff;
 import smartloc.driver.utils.debugTools.DebugSettings;
 import smartloc.driver.utils.GlobalJavascriptInterface;
 import smartloc.driver.utils.MyLog;
@@ -39,7 +39,7 @@ public class Main extends Application {
 
     //Constants
     // TODO przenieść ustawianie UPDADE_DELTA_MS do pliku konfiguracyjnego
-    //public static final int UPDATE_DELTA_MS = 100;
+    //public static final int UPDATE_INTERVAL_MS = 100;
 
     //Instance
     private static Main instance;
@@ -51,12 +51,13 @@ public class Main extends Application {
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
-    private LocationReadSave_receiver locationRecorder = new LocationReadSave_receiver();
+    private LocationReadSave locationRecorder = new LocationReadSave();
 
     // late-created
     private boolean lateInitDone;
     private PersistentData persistentData;
     private LocationTracker locationTracker;
+    private boolean permissionsGranted;
 
 
     // APP START
@@ -67,34 +68,10 @@ public class Main extends Application {
         super.onCreate();
 
         instance = this;
+        permissionsGranted = false;
         init();
 
         MyLog.i(LOG_TAG, "Application instance created.");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void init() {
-
-        // instantiate late-created components
-        persistentData = new PersistentData();
-
-        // debug init
-        DebugSettings.doDebugInit();
-
-        MyLog.v(LOG_TAG, "Initializing.");
-
-        // start tracker of the geographic position of the telephone - it will  record positions
-        // if the user clicks "start tracking", until the user clicks "stop tracking"
-        locationTracker = new LocationTracker(this);
-        locationTracker.start();
-
-        // init everything that depends on google play services
-        tryInitEverythingWhichDependsOnGooglePlayServices();
-
-        // Start the loop of regular sending data, requests, turning on activities, etc.
-        // - everything that will be done in regular intervals, set in time-interval variables
-        // associated with each of corresponding activities.
-        startUpdateTimerLoop();
     }
 
 
@@ -139,7 +116,7 @@ public class Main extends Application {
             boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
 
             String persistentPassword = persistentData.getPassword();
-            String lastUsedPassword =  lastNetworkRequestStatus.getUsedPassword();
+            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
             boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
 
             if (unauthorized || samePassword) {
@@ -162,6 +139,26 @@ public class Main extends Application {
 
     // PRIVATE
     //==============================================================================================
+    private void init() {
+
+        // instantiate late-created components
+        persistentData = new PersistentData();
+
+        // debug init
+        DebugSettings.doDebugInit();
+
+        MyLog.v(LOG_TAG, "Initializing.");
+
+        // init everything that depends on google play services
+        tryInitEverythingWhichDependsOnGooglePlayServices();
+
+        // Start the loop of regular sending data, requests, turning on activities, etc.
+        // - everything that will be done in regular intervals, set in time-interval variables
+        // associated with each of corresponding activities.
+        startUpdateTimerLoop();
+    }
+
+    //----------------------------------------------------------------------------------------------
     private void checkLateInit(Activity activity) {
 
         if (lateInitDone)
@@ -193,7 +190,7 @@ public class Main extends Application {
      * Each controller checks first if the time for its job has come by comparing present system
      * time with its internal counter (based on its variable which sets the job repetition interval).
      * <p>
-     * The timer's interval is short and set in variable: <code>Main.UPDATE_DELTA_MS</code>.
+     * The timer's interval is short and set in variable: <code>Main.UPDATE_INTERVAL_MS</code>.
      * The controllers' intervals can be longer and then their jobs will be triggered only on those
      * runs of this timer, on which their internal counters instruct to do so.
      */
@@ -214,13 +211,13 @@ public class Main extends Application {
                     MyLog.e(LOG_TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
                 }
                 finally {
-                    updateHandler.postDelayed(this, Config.UPDATE_DELTA_MS);
+                    updateHandler.postDelayed(this, Config.UPDATE_INTERVAL_MS);
                 }
             }
             // *********************************************
 
 
-        }, Config.UPDATE_DELTA_MS);
+        }, Config.UPDATE_INTERVAL_MS);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -233,9 +230,21 @@ public class Main extends Application {
      * <p>
      * It is triggered by timer activated in <code>Main.init()</code>. The timer loops itself into
      * regular call to <code>Main.triggerUpdateOfEverything()</code> here. The timer's interval is set in variable:
-     * <code>Main.UPDATE_DELTA_MS</code>.
+     * <code>Main.UPDATE_INTERVAL_MS</code>.
      */
     private void triggerUpdateOfEverything() {
+
+
+        // The app must be granted all required permissions. Otherwise its operation is useless.
+        if (!permissionsGranted)
+            return;
+
+        // start tracker of the geographic position of the telephone - it will  record positions
+        // if the user clicks "start tracking", until the user clicks "stop tracking"
+        if (!locationTracker.isRunning()) {
+            locationTracker = new LocationTracker(this);
+            locationTracker.start();
+        }
 
         /*
          * Mechanizm rejestrowania pozycji:
@@ -252,7 +261,12 @@ public class Main extends Application {
          * - w scheduler'ze - jest umieszczana w array z pozycjami i innymi wiadomościami do wysłania
          * (Packet'ami) a następnie wysyłana do serwera przez sender.update()
         */
-        locationRecorder.update();
+        if (locationTracker.isRunning())
+            locationRecorder.update();
+
+        // Checks if the period of tracking  to remain inactive has passed (period chosen by the user),
+        // if yes - activates tracking.
+        trackingAutoActivator.update();
 
         // Checks if we have server-access password; if not - requests a new one from the server.
         // First however checks if enough time passed from the last try.
@@ -261,10 +275,6 @@ public class Main extends Application {
         // If there are any packets waiting for sending in PresistentData - tries to send them all.
         // First however checks if enough time passed from the last try.
         sender.update();
-
-        // Checks if the period of tracking  to remain inactive has passed (period chosen by the user),
-        // if yes - activates tracking.
-        trackingAutoActivator.update();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -299,7 +309,7 @@ public class Main extends Application {
     }
 
 
-    //Getters
+    //GETTERS
     //==============================================================================================
     public static Main getInstance() {
         return instance;
@@ -324,5 +334,12 @@ public class Main extends Application {
     }
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
+    }
+
+
+    // SETTERS
+    //==============================================================================================
+    public void setPermissionsGranted(boolean permissionsGranted) {
+        this.permissionsGranted = permissionsGranted;
     }
 }

@@ -2,14 +2,10 @@ package smartloc.driver.communication.packetToServerHandlers;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Set;
 
-import smartloc.driver.communication.compression.Compressor;
-import smartloc.driver.communication.compression.CompressorTools;
 import smartloc.driver.main.Main;
 import smartloc.driver.communication.packet.Packet;
 import smartloc.driver.communication.packet.PacketTypeToServer;
-import smartloc.driver.tracking.trackingTools.Position;
 import smartloc.driver.utils.MyLog;
 
 
