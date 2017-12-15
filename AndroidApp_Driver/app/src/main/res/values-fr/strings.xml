@@ -5,6 +5,7 @@
     <string name="button_en">EN</string>
     <string name="button_fr">FR</string>
     <string name="button_pl">PL</string>
+    <string name="button_ok">Ok</string>
     <string name="button_exit">Sortie</string>
     <string name="button_tracking_enable">Permettre localisation</string>
     <string name="order">Ordre</string>

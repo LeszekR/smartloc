@@ -12,6 +12,7 @@
     <string name="button_tracking_enable">Enable tracking</string>
     <string name="button_tracking_disable">Disable tracking</string>
     <string name="button_exit">Exit</string>
+    <string name="button_ok">Ok</string>
 
     <string name="order">Order</string>
     <string name="Status_Unknown">unknown</string>

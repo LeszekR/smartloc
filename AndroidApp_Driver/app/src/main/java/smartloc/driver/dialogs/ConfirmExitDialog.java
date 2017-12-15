@@ -5,12 +5,18 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 
 import smartloc.driver.R;
-import smartloc.driver.utils.Util;
 import smartloc.driver.tracking.LocationReadSave;
+import smartloc.driver.utils.Util;
 
 
+//==================================================================================================
 public class ConfirmExitDialog {
+
+
+    // NEW INSTANCE
+    //==============================================================================================
     public static AlertDialog newInstance(Activity activity) {
+
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 
         builder.setTitle(Util.translate(R.string.dialog_really_quit_title));
@@ -24,7 +30,8 @@ public class ConfirmExitDialog {
 
         builder.setPositiveButton(R.string.button_exit, new DialogInterface.OnClickListener() {
             public void onClick(DialogInterface dialog, int id) {
-                LocationReadSave.saveCurrentLocation(); // TODO: this should be a special message, and it really shouldn't happen right before Util.exit()
+                // TODO: this should be a special message, and it really shouldn't happen right before Util.exit()
+                LocationReadSave.saveCurrentLocation();
                 Util.exit();
             }
         });

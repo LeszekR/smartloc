@@ -52,12 +52,12 @@ public class Main extends Application {
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
     private LocationReadSave locationRecorder = new LocationReadSave();
+    private boolean permissionsGranted = false;
 
     // late-created
     private boolean lateInitDone;
     private PersistentData persistentData;
     private LocationTracker locationTracker;
-    private boolean permissionsGranted;
 
 
     // APP START
@@ -68,7 +68,6 @@ public class Main extends Application {
         super.onCreate();
 
         instance = this;
-        permissionsGranted = false;
         init();
 
         MyLog.i(LOG_TAG, "Application instance created.");
@@ -143,6 +142,7 @@ public class Main extends Application {
 
         // instantiate late-created components
         persistentData = new PersistentData();
+        locationTracker = new LocationTracker(this);
 
         // debug init
         DebugSettings.doDebugInit();
@@ -151,6 +151,7 @@ public class Main extends Application {
 
         // init everything that depends on google play services
         tryInitEverythingWhichDependsOnGooglePlayServices();
+
 
         // Start the loop of regular sending data, requests, turning on activities, etc.
         // - everything that will be done in regular intervals, set in time-interval variables
@@ -241,10 +242,8 @@ public class Main extends Application {
 
         // start tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
-        if (!locationTracker.isRunning()) {
-            locationTracker = new LocationTracker(this);
+        if (!locationTracker.isRunning())
             locationTracker.start();
-        }
 
         /*
          * Mechanizm rejestrowania pozycji:

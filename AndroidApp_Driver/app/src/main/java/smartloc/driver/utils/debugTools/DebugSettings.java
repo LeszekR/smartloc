@@ -56,6 +56,8 @@ public class DebugSettings {
 
         setConf("Main", false);
 
+        setConf("AskPermissions_DIALOG", true);
+
         setConf("AllOrdersActivity", false);
         setConf("BaseActivity", false);
         setConf("CurrentOrderActivity", false);

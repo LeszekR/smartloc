@@ -6,7 +6,10 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
 
 import java.util.Arrays;
+import java.util.List;
 
+// źrodło:
+// https://stackoverflow.com/questions/34342816/android-6-0-multiple-permissions
 
 //==================================================================================================
 public class Permissions {
@@ -31,36 +34,48 @@ public class Permissions {
     // PUBLIC
     //==============================================================================================
     public static void checkPermissions(Activity activity) {
-        if (!allPermissionsGranted(activity))
+        if (!hasPermissions(activity))
             ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, REQUEST_CODE);
     }
 
 
     //----------------------------------------------------------------------------------------------
-    public static boolean onRequestPermissionsResult(int requestCode, String permissions[], int[] grantResults) {
-        switch (requestCode) {
-            case REQUEST_CODE:
-                if (Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
-                    return false;
-
-            default:
-                break;
-        }
-
+    public static boolean checkGrantResults(int[] grantResults) {
+        for (int i = 0; i < grantResults.length; i++)
+            if (grantResults[i] == PackageManager.PERMISSION_DENIED)
+                return false;
         return true;
     }
+
+//    public static boolean checkGrantResults(
+//            int requestCode,
+//            String permissions[],
+//            int[] grantResults) {
+//
+//        switch (requestCode) {
+//            case REQUEST_CODE:
+//                if (Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
+//                    return false;
+//
+//            default:
+//                break;
+//        }
+//
+//        return true;
+//    }
 
 
     // PRIVATE
     //==============================================================================================
-    private static boolean allPermissionsGranted(Activity activity) {
+    private static boolean hasPermissions(Activity activity) {
 
         for (String permission : REQUIRED_PERMISSIONS) {
 
             int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);
 
-            if (permissionCheck != PackageManager.PERMISSION_GRANTED)
+            if (permissionCheck != PackageManager.PERMISSION_GRANTED) {
                 return false;
+            }
         }
 
         return true;

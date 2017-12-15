@@ -5,6 +5,7 @@ import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 
+import smartloc.driver.dialogs.AskPermissionsDialog;
 import smartloc.driver.main.Main;
 import smartloc.driver.utils.MyLog;
 import smartloc.driver.utils.Permissions;
@@ -23,6 +24,7 @@ public abstract class BaseActivity
     private static final String LOG_TAG = "BaseActivity";
 
 
+    // AppCompatActivity
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,21 +50,32 @@ public abstract class BaseActivity
         currentActivity = null;
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // ActivityCompat.OnRequestPermissionsResultCallback
+    //==============================================================================================
     @Override
-    public void onRequestPermissionsResult(int requestCode, @NonNull String permissions[], @NonNull int[] grantResults) {
-        if (!Permissions.onRequestPermissionsResult(requestCode, permissions, grantResults)) {
-            MyLog.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
-            Util.exit();
+    public void onRequestPermissionsResult(
+            int requestCode,
+            @NonNull String permissions[],
+            @NonNull int[] grantResults) {
+
+//        if (!Permissions.checkGrantResults(requestCode, permissions, grantResults)) {
+        if (!Permissions.checkGrantResults(grantResults)) {
+            AskPermissionsDialog.newInstance(this).show();
+//            MyLog.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
+//            Util.exit();
         }
+        else
+            Main.getInstance().setPermissionsGranted(true);
     }
 
 
-    //----------------------------------------------------------------------------------------------
+    // PROTECTED
+    //==============================================================================================
     protected abstract int getLayoutID();
 
 
-    //Getters
+    // GETTERS
     //==============================================================================================
     public static BaseActivity getCurrentActivity() {
         return currentActivity;

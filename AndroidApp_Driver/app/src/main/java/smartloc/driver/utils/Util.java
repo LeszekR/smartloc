@@ -34,6 +34,8 @@ public class Util {
 
     //Constants
     private static final String LOG_TAG = "Util";
+
+    //----------------------------------------------------------------------------------------------
     public static String translate(int id) {
         return Main.getInstance().getString(id);
     }
