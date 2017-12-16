@@ -47,45 +47,43 @@ function decompressTimestamp($previousTimestamp, &$currentTimestamp) {
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
 function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
+
     $firstChar = substr($currentCoordinate, 0, 1);
     $secondChar = substr($currentCoordinate, 1, 1);
 
-    if ($firstChar === '+') {
-        $currentCoordinate = substr($currentCoordinate, 1);  //usunięcie znaku '+'
 
-        if ($secondChar === '!') {
-            $currentCoordinate = substr($currentCoordinate, 1);  //usunięcie znaku '!'
-        }
-        else {
-            $length = strlen($currentCoordinate);
-            $currentCoordinate = substr_replace($previousCoordinate, $currentCoordinate, -$length);
-        }
+    // jest znak !  -> tzn., że współrzędna została przysłana w całości, 
+    // więc trzeba zachować ją bez zmian, usuwając jedynie ewentualny znak +
+    if ($secondChar === '!') {
+        $currentCoordinate = str_replace('+', '', $currentCoordinate);
+        $currentCoordinate = str_replace('!', '', $currentCoordinate);
     }
-    elseif ($firstChar === '-') {
-        if ($secondChar === '!') {
-            $index = strpos($currentCoordinate, $secondChar);
-            $currentCoordinate = substr_replace($currentCoordinate, '', $index, 1);
-        }
-        else {
-            $length = strlen($currentCoordinate);
-            $currentCoordinate = substr_replace($previousCoordinate, $currentCoordinate, -$length);
-        }
-    }
-    elseif ($firstChar === '!') {
-        $currentCoordinate = substr($currentCoordinate, 1);
 
-        //sprawdzenie, czy poprzednio zdekompresowana wartość jest ujemna
-        $sign = substr($previousCoordinate, 0, 1);
-
-        if ($sign === '-') {
-            $currentCoordinate = '-' . $currentCoordinate;
-        }
-    }
+    // współrzędna nadeszła w postaci skompresowanej
     else {
+
+        // usunięcie wszystkich znaków innych niż cyfry
+        // -> uzyskujemy czystą końcówkę nowej współrzędnej
+        $current = $currentCoordinate;
+        $current = str_replace('+', '', $current);
+        $current = str_replace('-', '', $current);
+
+        // wymiana końcówki poprzedniej współrzędnej na nową
         $length = strlen($currentCoordinate);
-        $currentCoordinate = substr_replace($previousCoordinate, $currentCoordinate, -$length);
+        $current = substr_replace($previousCoordinate, $current, -$length);
+        
+        // jeśli trzeba - zmiana znaku odziedziczonego po poprzedniej współrzędnej
+        if ($firstChar === '+') {
+            $current = str_replace('-', '', $current);
+        }
+        else if ($firstChar === '-') {
+            $current = '-' . $current;
+        }
+        
+        // przekazanie uzyskanej współrzędnej
+        $currentCoordinate = $current;
     }
-}
+ }
 
 //------------------------------------------------------------------------------
 /**
@@ -111,20 +109,22 @@ function addDecimalPointAndComplementToSixDigits(&$coordinate) {
  * Funkcja dekompresująca pozycje znajdujące się w przesłanej tablicy.
  *
  * @param array &$msgArray Tablica zawierająca kolejne pozycje
- * @param bool $hasMsgId Flaga wskazująca, czy przesłany łańcuch znaków posiada identyfikator
+ * @param bool $onlyUnpackFirstPosition Flaga wskazująca, czy przesłana tablica
+ *              zawiera serię pozycji czy to wiadomość zawierająca tylko 1 pozycję,
+ *              a oprócz niej inną treść 
  * @return void
  *
  * @since 28.09.2017
  * @version 1.0
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
-function unpackPosition(&$msgArray, $hasMsgId = false, $fillTail = true) {
+function unpackPosition(&$msgArray, $onlyUnpackFirstPosition = false, $fillTail = true) {
 
     $n = count($msgArray);  //liczba elementów tablicy
     $k = 0;                 //bieżący indeks
     $startIndex = 0;
 
-    if ($hasMsgId) {
+    if ($onlyUnpackFirstPosition) {
         $k = 1;
         $startIndex = 1;
     }
@@ -149,7 +149,7 @@ function unpackPosition(&$msgArray, $hasMsgId = false, $fillTail = true) {
 
             $k += 3;
         }
-        while ($k + 2 < $n && !$hasMsgId);
+        while ($k + 2 < $n && !$onlyUnpackFirstPosition);
     }
 
     // Dodanie kropek dziesiętnych

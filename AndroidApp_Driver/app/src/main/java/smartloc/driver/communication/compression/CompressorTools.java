@@ -41,11 +41,10 @@ public class CompressorTools {
         StringBuilder sb = new StringBuilder();
 
         // Liczba znaków, które należy dodać do nowego łańcucha znaków
-        int index = 8;
+        int maxLength = 8;
 
-        for (int i = 0; i < timestamp.length(); i++)
-            if (i < index)
-                sb.append(timestamp.charAt(i));
+        for (int i = 0; i < timestamp.length() && i < maxLength; i++)
+            sb.append(timestamp.charAt(i));
 
         return sb.toString();
     }
@@ -64,7 +63,7 @@ public class CompressorTools {
         String[] stringArray = coordinate.split("\\.");
 
         //Liczba znaków po przecinku, które mają zostać dodane do nowego łańcucha znaków
-        int index = 4;
+        int maxLength = 4;
 
         //Dopisanie do StringBuild liczb przed przecinkiem
         sb.append(stringArray[0]);
@@ -75,13 +74,12 @@ public class CompressorTools {
         int i = 0;
 
         //Przepisanie liczb z tablicy stringArray
-        for (; i < stringArray[1].length() && i < index; i++)
+        for (; i < stringArray[1].length() && i < maxLength; i++)
             sb.append(stringArray[1].charAt(i));
 
         //Uzupełnienie pozostałych miejsc 0
-        if (stringArray[1].length() < index)
-            for (; i < index; i++)
-                sb.append('0');
+        for (; i < maxLength; i++)
+            sb.append('0');
 
         return sb.toString();
     }
@@ -105,11 +103,9 @@ public class CompressorTools {
             character1 = number1.charAt(i);
             character2 = number2.charAt(i);
 
-            if (character2 != character1) {
-                sb.append(character2);
-                for (i++; i < length; i++)
+            if (character2 != character1)
+                for (; i < length; i++)
                     sb.append(number2.charAt(i));
-            }
         }
 
         return sb.toString();
@@ -189,18 +185,18 @@ public class CompressorTools {
 
         //Kompresja części przed przecinkiem
         if (length1 == length2) {
-            sb.append(compress(firstCoordinate[0], secondCoordinate[0]));
-        }
-        else if (length2 < length1) {
-            sb.append('!');
-            sb.append(secondCoordinate[0]);
+            String coord1 = coordinate1.replace(".", "");
+            String coord2 = coordinate2.replace(".", "");
+            sb.append(compress(coord1, coord2));
         }
         else {
-            sb.append(secondCoordinate[0]);
+            sb.append('!');
+            String coord2 = coordinate2.replace(".", "");
+            sb.append(coord2);
         }
 
-        //Kompresja części za przecinkiem
-        sb.append(compress(firstCoordinate[1], secondCoordinate[1]));
+//        //Kompresja części za przecinkiem
+//        sb.append(compress(firstCoordinate[1], secondCoordinate[1]));
 
         return sb.toString();
     }
@@ -280,7 +276,6 @@ public class CompressorTools {
 
         return result;
     }
-
 
 
     // PRIVATE
