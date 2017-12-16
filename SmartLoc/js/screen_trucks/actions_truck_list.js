@@ -18,8 +18,8 @@ function wybierzWiersz(wiersz) {
     if (marker !== undefined)
         marker.setSelection(true);
 
-    // the row has no marker
-    else
+//    // the row has no marker
+//    else
         zaznaczWiersz(wiersz);
 }
 

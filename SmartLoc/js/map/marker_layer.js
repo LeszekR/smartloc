@@ -21,6 +21,8 @@ function MarkerLayer(map, markerManager, groupIconsParams) {
     this.ready = false;
     this.setMap(map);
 
+    // calculate new location of all marker groups in this layer 
+    // on the map and draw them anew
     (function (MarkerLayer) {
         var selectionChangedListener = function () {
             for (i in MarkerLayer.groups)

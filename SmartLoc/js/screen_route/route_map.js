@@ -13,7 +13,7 @@ function makeRouteMap() {
 
     routeMap = createMap($("#trasa_mapa"));
     routeMapMarkerManager = new MarkerManager(routeMap);
-
+    
     routeMapMarkerManager.addEventListener("selected", setRouteMarkerSelection);
     routeMapMarkerManager.addEventListener("deselected", unsetRouteMarkerSelection);
 

@@ -97,6 +97,9 @@ MarkerGroup.prototype.contains = function (marker) {
 }
 
 //------------------------------------------------------------------------------
+/* Sets new location of this group's marker on the map.
+ * The new location is calculated as the average lat / lng of all markers
+ * currently contained in the group. */
 MarkerGroup.prototype.refresh = function () {
 
     var lat = 0, lng = 0, marker, latlng;
@@ -117,6 +120,7 @@ MarkerGroup.prototype.refresh = function () {
 }
 
 //------------------------------------------------------------------------------
+/* Draws this group's marker on the map. */
 MarkerGroup.prototype.draw = function () {
 
     var overlayProjection = this.markerLayer.getProjection();

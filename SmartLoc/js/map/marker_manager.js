@@ -9,6 +9,14 @@ function MarkerManager(map, options) {
     this.markerLayers = {}; // Lista osobnych warstw markerów ("trucks", "route", itd) - zawierających markery oraz grupy markerów pod wspólną ikoną
     this.markerInformationTimer = null; // rączka od setTimeout używana przy chowaniu dymków
     this.markerInformationLayer = new MarkerInformationLayer(this.map, this);
+    this.eventListeners = [];
+   
+//    MarkerManager eventListener object contains the following fields:
+//        eventType: eventType,
+//        callback: callback,
+//        callbackPriv: callbackPriv,
+//        eventScope: eventScope,
+//        eventSenderType: eventSenderType,
 
 
     // Zaznaczanie z ctrl i shift - shift działa dzięki sprawdzaniu kolejności powiązanych węzłów
@@ -35,7 +43,6 @@ function MarkerManager(map, options) {
 
 
     // {eventType: "", eventScope: "marker|node|oba", callback: "", callbackPriv: "", eventSenderType="marker|group"}
-    this.eventListeners = [];
 
     thisManager.addEventListener("click", function (marker) {
         thisManager.selectionEvent(marker);
@@ -78,6 +85,7 @@ MarkerManager.prototype.addMarker = function (marker) {
     var listener;
 
     for (var i in this.eventListeners) {
+
         listener = this.eventListeners[i];
 
         if (listener.eventSenderType !== "marker")
@@ -238,13 +246,17 @@ MarkerManager.prototype.selectionEvent = function (node) {
     }
 
     else {
-        var select = false;
+        
+        // sprawdź kierunek zmiany zaznaczenia - select czy deselect
+        var doSelect = false;
         for (var i in markers)
-            if (!markers[i].isSelected())
-                select = true;
+            if (!markers[i].isSelected()) {
+                doSelect = true;
+                break;
+            }
 
         // zaznacz marker
-        if (select) {
+        if (doSelect) {
             for (var i in markers)
                 if (selectedMarkers.indexOf(markers[i]) < 0)
                     selectedMarkers[selectedMarkers.length] = markers[i];
@@ -342,10 +354,13 @@ MarkerManager.prototype.addEventListener = function (eventType, callback, eventS
         eventScope = "oba";
 
     (function (markerManager, callback) {
+//        callbackPriv = function (e) {
+//            var node = this;
+//            var marker = markerManager.getMarker(node);
+//            callback(marker, markerManager);
+//        };
         callbackPriv = function (e) {
-            var node = this;
-            var marker = markerManager.getMarker(node);
-            callback(marker, markerManager);
+            callback(markerManager.getMarker(this));
         };
         markerManager.addEventListenerPriv(eventType, callback, eventScope, callbackPriv, "marker");
     })(this, callback);

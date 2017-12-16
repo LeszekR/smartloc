@@ -190,7 +190,7 @@ function ukryjAkcjeSamochodu() {
 // OKNO ZMIANY STATUSU ADRESU ZLECENIA
 //==============================================================================
 function showAddrStatusWindow(marker) {
-    
+
     // To make reading width and height of 'okno_adres_zlec' possible
     // its parent element must be displayed - it must not have 'display: none'.
     // But it may have 'visibility: hidden'.
