@@ -1,58 +1,14 @@
 //------------------------------------------------------------------------------
 var password;
 var lastMsgId;
-
-//------------------------------------------------------------------------------
-function testSent() {
-
-
-    $.ajax(
-            {
-                type: 'GET',
-                url: "../php/testy/sent_receiver.php",
-                data: 'w=Test danych GET',
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: wynikZapytBazy
-            });
-
-    var tx = 'Test danych POST';
-    var daneWyslij = new FormData();
-    daneWyslij.append('w', tx);
-    $.ajax(
-            {
-                type: 'POST',
-                url: "../php/testy/sent_receiver.php",
-                data: daneWyslij,
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: wynikZapytBazy
-            });
-
-    $.ajax(
-            {
-                type: 'PUT',
-                url: "../php/testy/sent_receiver.php",
-                data: JSON.stringify({w: 'Test danych PUT'}),
-                headers: {
-                    "Content-Type": "application/json"
-                }, 
-                cache: false,
-                contentType: false,
-                processData: false,
-                success: wynikZapytBazy
-            });
-}
+var nrTel = '607572007';
 
 //------------------------------------------------------------------------------
 function testZadanieHaslaTel() {
-//    var nr = Math.floor(Math.random() * 1000);
-    var nr = 'testowe_fireb_id';
+    var firebaseIdMock = 'testowe_fireb_id';
     var data = new Date();
-    var tx = data.getTime().toString().substr(0, 10) + '*18.613699*54.371708*firebaseId:' + nr;
-    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=536969171&w=' + tx);
+    var tx = data.getTime().toString().substr(0, 8) + '*18.6136*54.3717*' + firebaseIdMock;
+    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=' + nrTel + '&w=' + tx);
     ukryjAkcjeSamochodu();
 }
 
@@ -72,13 +28,19 @@ function testWiadomMobil() {
     var typ = tx.substr(0, 1);
 
     var msgId = '';
-    if (typ !== 'o' && typ !== 'c' && typ !== 'p') {
+    var czas = '';
+    var pozycja = '';
+
+    if (typ === 'w') {
         lastMsgId++;
         msgId = lastMsgId + '*';
     }
-    var data = new Date();
-    var czas = data.getTime().toString().substr(0, 10);
-    tx = typ + msgId + czas + '*18.611*54.371*' + tx.substr(2);
+    if (typ !== 'p') {
+        var data = new Date();
+        czas = data.getTime().toString().substr(0, 8);
+        pozycja = '*18.611*54.371*';
+    }
+    tx = typ + msgId + czas + pozycja + tx.substr(2);
 
     // zgromadzenie plików wybranych do wysłania z wiadomością
     var pliki = $('#wybor_plikow');
@@ -110,7 +72,7 @@ function testWiadomMobil() {
     }
 
     // nr telefonu i hasło
-    daneWyslij.append('t', '607572007');
+    daneWyslij.append('t', nrTel);
     daneWyslij.append('p', password);
 
     // wysłanie do serwera
@@ -122,10 +84,13 @@ function testWiadomMobil() {
                 cache: false,
                 contentType: false,
                 processData: false,
-                success: wynikZapytBazy
+                success: wynikZapytBazy,
+                error: httpErrorShow
             });
 
     ukryjAkcjeSamochodu();
+    ukryjWiadomosc();
+
 }
 
 //------------------------------------------------------------------------------
@@ -170,7 +135,8 @@ function testCron() {
                 cache: false,
                 contentType: false,
                 processData: false,
-                success: wynikZapytBazy
+                success: wynikZapytBazy,
+                error: httpErrorShow
             });
 }
 
@@ -192,7 +158,8 @@ function testPotwPrzeczyt() {
                 cache: false,
                 contentType: false,
                 processData: false,
-                success: wynikZapytBazy
+                success: wynikZapytBazy,
+                error: httpErrorShow
             });
 }
 
@@ -211,7 +178,8 @@ function testUsunPozOdbioru() {
                 cache: false,
                 contentType: false,
                 processData: false,
-                success: wynikZapytBazy
+                success: wynikZapytBazy,
+                error: httpErrorShow
             });
 }
 
@@ -228,6 +196,53 @@ function testUsunOstPozycje() {
                 cache: false,
                 contentType: false,
                 processData: false,
+                success: wynikZapytBazy,
+                error: httpErrorShow
+            });
+}
+
+//------------------------------------------------------------------------------
+function testSent() {
+
+
+    $.ajax(
+            {
+                type: 'GET',
+                url: "../php/testy/sent_receiver.php",
+                data: 'w=Test danych GET',
+                cache: false,
+                contentType: false,
+                processData: false,
                 success: wynikZapytBazy
+            });
+
+    var tx = 'Test danych POST';
+    var daneWyslij = new FormData();
+    daneWyslij.append('w', tx);
+    $.ajax(
+            {
+                type: 'POST',
+                url: "../php/testy/sent_receiver.php",
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy,
+                error: httpErrorShow
+            });
+
+    $.ajax(
+            {
+                type: 'PUT',
+                url: "../php/testy/sent_receiver.php",
+                data: JSON.stringify({w: 'Test danych PUT'}),
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy,
+                error: httpErrorShow
             });
 }

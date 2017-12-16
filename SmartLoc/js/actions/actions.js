@@ -11,6 +11,7 @@ var wlaczEventy = true;
 var zaznaczSamochody = true;
 var nZaznaczonychAut = 0;
 
+var niedozwoloneZnakiTx = '<\\?php|\\?>|<|>';
 
 
 //==============================================================================
@@ -362,15 +363,15 @@ function addEscapeAction() {
 
 
 //==============================================================================
-function usunZleZnaki() {
-    if (wlaczEventy) {
-        var tx = $("#wiad_tekst").val();
-        tx = tx.replace(/[<>\b(<?p)\b\b(p?)\b]/gi, '');
-        wlaczEventy = false;
-        $("#wiad_tekst").text(tx);
-        wlaczEventy = true;
-    }
-}
+//function usunZleZnaki() {
+//    if (wlaczEventy) {
+//        var tx = $("#wiad_tekst").val();
+//        tx = tx.replace(/[<>\b(<?p)\b\b(p?)\b]/gi, '');
+//        wlaczEventy = false;
+//        $("#wiad_tekst").text(tx);
+//        wlaczEventy = true;
+//    }
+//}
 
 //==============================================================================
 function zaznaczChkb() {

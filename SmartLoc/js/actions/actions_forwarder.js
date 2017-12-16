@@ -21,8 +21,12 @@ function addFormFieldActions() {
 
 
     // okno "Zlecenia zamknięte"
-    new PoleTekstZnaki('zlec_zamkn_nr_nasz', '0-9');
+    new PoleTekstZnaki('zlec_zamkn_nr_nasz', '[^0-9]');
     $('#form_zlec_zamkn .pole_tekst').on('change keyup mouseup paste', validOrdClosed);
+
+    // okno (ekran) "Wiadomość"
+    new PoleTekstZnaki('wiad_tekst', niedozwoloneZnakiTx);
+
 }
 
 //==============================================================================
@@ -78,14 +82,18 @@ function addButtonActions() {
         // okno akcje samochodu
         ["prz_wyslij_zlecenie", sendTrpOrder],
         ["prz_zamknij_zlecenie", askChangeOrdStatus],
+
 //        ["prz_zadzwon_kierowca", testUsunOstPozycje],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-//        ["prz_zadzwon_kierowca", testZadanieHaslaTel],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_zadzwon_kierowca", testSent],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_zadzwon_przewoznik", testUsunPozOdbioru],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+//        ["prz_zadzwon_kierowca", testSent],      //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_zadzwon_kierowca", testZadanieHaslaTel], //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+
+//        ["prz_zadzwon_przewoznik", testUsunPozOdbioru],     //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+        ["prz_zadzwon_przewoznik", testWiadomMobil], //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
+
 //        ["prz_monitoruj_start", testPotwPrzeczyt],        //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka 
 //        ["prz_monitoruj_stop", testCron],                 //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
 //        ["prz_monitoruj_stop", testWiadomMobil],          //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka
-        ["prz_sms_aktywacja", sendActivationSms],           //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
+        ["prz_sms_aktywacja", sendActivationSms], //TODO ==> ZMIENIĆ NA DOCELOWĄ: prowizorka    
         ["prz_akc_sam_anuluj", ukryjAkcjeSamochodu],
 
         // okno wyślij wiadomość
@@ -97,11 +105,11 @@ function addButtonActions() {
         ["prz_wiad_ok", wyslijWiadomosc],
         ["prz_wiad_anuluj", ukryjWiadomosc],
         ["prz_dodaj_zdjecia", pokazWyborPlikow],
-        
+
         // okno status adresu zlecenia
         ["prz_adr_status", updStatusAddr],
         ["prz_adr_anuluj", hideAddrStatusWindow],
-        
+
         // okno nowy użytkownik
         // pozostałe przyciski tego okna ustawia 0427_okno_logowanie.js i log_in_html.php
         ["prz_nowy_uzytk_zapisz", zapiszNowyUzytk],
@@ -123,11 +131,11 @@ function addButtonActions() {
 
     dodajAkcjeZdjeciaDuzego();
 
-    // czyszczenie tekstu wiadomości z niedozwolonych znaków
-    $("#wiad_tekst").change(usunZleZnaki);
-    
+//    // czyszczenie tekstu wiadomości z niedozwolonych znaków
+//    $("#wiad_tekst").change(usunZleZnaki);
+
     // akcja przesuwania okna statusu adresu zlecenia przy zmianie powiększenia GUI
-    window.addEventListener('resize', positionWindAddrStatus);    
+    window.addEventListener('resize', positionWindAddrStatus);
     var prawa = dajElemPoId('prawa');
     dajElemPoId('prawa').onresize = positionWindAddrStatus;
 //    dajElemPoId('prawa').addEventListener('resize', positionWindAddrStatus);

@@ -51,13 +51,13 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             // position - single or many
             case "p":
                 $newPosition = true;
-                unpackPosition($m);
-                // TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+                unpackPosition($m, true, false);
+//                 TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 //                if ($msgId !== false) {
 
                 $n = count($m);
-                // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
+//                 TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $k = 1;
                 $k = 0;
                 $n_poz;
@@ -79,7 +79,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             // text message / text and picture message
             case "w":
                 $newPosition = true;
-                unpackPosition($m, true);
+                unpackPosition($m, false, true);
                 $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 
                 if ($msgId) {
@@ -97,7 +97,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             // position where the telephone RECEIVED message from the server
             case "o":
                 $newPosition = false;
-                unpackPosition($m);
+                unpackPosition($m, false, false);
                 $posId = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
                 // ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);
@@ -112,7 +112,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             // position where the telephone SHOWED message from the server
             case "c":
                 $newPosition = true;
-                unpackPosition($m);
+                unpackPosition($m, false, false);
                 $posId = recordPosition($samochod_id, $m[0], $m[1], $m[2]);
                 // TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $posId = recordPosition($samochod_id, $m[1], $m[2], $m[3]);

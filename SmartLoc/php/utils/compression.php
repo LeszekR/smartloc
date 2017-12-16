@@ -2,36 +2,80 @@
 
 //------------------------------------------------------------------------------
 /**
- * Funkcja dodająca do pierwszego znacznika czasu w tablicy dwie cyfry 5, w celu
- * uzupełnienia go do 10 cyfr.
+ * Funkcja dekompresująca pozycje znajdujące się w przesłanej tablicy.
  *
- * @param string &$timestamp Pierwszy znacznik czasu w tablicy
+ * @param array &$msgArray Tablica zawierająca kolejne pozycje
+ * @param bool $positionSeries Flaga wskazująca, czy przesłana tablica
+ *              zawiera serię pozycji lub czy wiadomość, do której dołączonotylko 1 pozycję,
+ *              a oprócz niej inną treść. 
  * @return void
  *
  * @since 28.09.2017
  * @version 1.0
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
-function decompressFirstTimeStamp(&$timestamp) {
-    $timestampComplement = '55';
-    $timestamp .= $timestampComplement;
-}
+function unpackPosition(&$msgArray, $positionSeries, $hasMsgId) {
 
-//------------------------------------------------------------------------------
-/**
- * Funkcja dekompresująca kolejny znacznik czasu w tablicy.
- *
- * @param string $previousTimestamp Poprzedni znacznik czasu w tablicy
- * @param string &$currentTimestamp Aktualnie dekompresowany znacznik
- * @return void
- *
- * @since 28.09.2017
- * @version 1.0
- * @author Dominik Kreński <dominik.krenski@gmail.com>
- */
-function decompressTimestamp($previousTimestamp, &$currentTimestamp) {
-    $length = strlen($currentTimestamp);
-    $currentTimestamp = substr_replace($previousTimestamp, $currentTimestamp, -2 - $length, $length);
+    $n = count($msgArray);  //liczba elementów tablicy
+    $k = 0;                 //bieżący indeks
+    $startIndex = 0;
+
+
+    // Jeśli ta wiadomość ma msgId to trzeba przesunąć iterator o 1, żeby
+    // ustawić go na timestamp, który jest wówczas drugim elementem wiadomości.
+    if ($hasMsgId) {
+        $k = 1;
+        $startIndex = 1;
+    }
+
+    //==============Rozpakowanie pierwszego znacznika czasu====================
+    decompressFirstTimeStamp($msgArray[$k]);
+    //=========================================================================
+
+    $k += 3;
+
+    if ($n > 3) {
+
+        while ($k + 2 < $n && $positionSeries) {
+
+            //dekompresja czasu
+            decompressTimestamp($msgArray[$k - 3], $msgArray[$k]);
+
+            //dekompresja długości geograficznej
+            decompressCoordinate($msgArray[$k - 2], $msgArray[$k + 1]);
+
+            //dekompresja szerokości geograficznej
+            decompressCoordinate($msgArray[$k - 1], $msgArray[$k + 2]);
+
+            $k += 3;
+        }
+    }
+
+    // Dodanie: 
+    // - cyfr 55 na końcu uśredniających wartość znaków obciętych przy kompresji
+    // - kropek dziesiętnych 
+    if ($positionSeries) {
+        for ($i = $startIndex + 1; $i < $n; $i += 3) {
+            complementToSixDigits($msgArray[$i]);
+            addDecimalPoint($msgArray[$i]);
+
+            complementToSixDigits($msgArray[$i + 1]);
+            addDecimalPoint($msgArray[$i + 1]);
+        }
+    }
+    // Jeśli ta wiadomość to nie seria pozycji to:
+    // - koordynaty zawierają kropki dziesiętne
+    // - ale mogą również być puste.
+    // 
+    // Jeśli koordynaty są puste - zostaną zamienione na null przed zapisaniem 
+    // do bazy w funkcji: receive_from_phone.recordPosition().
+    // 
+    // Jesli koordynaty są pełne to pełne są oba - aby to ustalic wystarczy sprawdzić pierwszy.
+    // W takim przypadku zostaną uzupełnione o 0.000055 jw.
+    else if ($msgArray[$startIndex + 1] != '') {
+        complementToSixDigits($msgArray[$startIndex + 1]);
+        complementToSixDigits($msgArray[$startIndex + 2]);
+    }
 }
 
 //------------------------------------------------------------------------------
@@ -69,9 +113,9 @@ function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
         $current = str_replace('-', '', $current);
 
         // wymiana końcówki poprzedniej współrzędnej na nową
-        $length = strlen($currentCoordinate);
+        $length = strlen($current);
         $current = substr_replace($previousCoordinate, $current, -$length);
-        
+
         // jeśli trzeba - zmiana znaku odziedziczonego po poprzedniej współrzędnej
         if ($firstChar === '+') {
             $current = str_replace('-', '', $current);
@@ -79,11 +123,28 @@ function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
         else if ($firstChar === '-') {
             $current = '-' . $current;
         }
-        
+
         // przekazanie uzyskanej współrzędnej
         $currentCoordinate = $current;
     }
- }
+}
+
+//------------------------------------------------------------------------------
+/**
+ * Funkcja dodająca do współrzędnej dwie cyfry 5, w celu
+ * uzupełnienia jej do 6 miejsc po przecinku.
+ *
+ * @param string &$coordinate Aktualnie przetwarzana współrzędna geograficzna
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function complementToSixDigits(&$coordinate) {
+    $complement = '55';
+    $coordinate .= $complement;
+}
 
 //------------------------------------------------------------------------------
 /**
@@ -96,72 +157,43 @@ function decompressCoordinate($previousCoordinate, &$currentCoordinate) {
  * @version 1.0
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
-function addDecimalPointAndComplementToSixDigits(&$coordinate) {
+function addDecimalPoint(&$coordinate) {
     $dot = '.';
-    $complement = '55';
-
-    $coordinate .= $complement;
     $coordinate = substr_replace($coordinate, $dot, -6, 0);
 }
 
 //------------------------------------------------------------------------------
 /**
- * Funkcja dekompresująca pozycje znajdujące się w przesłanej tablicy.
+ * Funkcja dodająca do pierwszego znacznika czasu w tablicy dwie cyfry 5, w celu
+ * uzupełnienia go do 10 cyfr.
  *
- * @param array &$msgArray Tablica zawierająca kolejne pozycje
- * @param bool $onlyUnpackFirstPosition Flaga wskazująca, czy przesłana tablica
- *              zawiera serię pozycji czy to wiadomość zawierająca tylko 1 pozycję,
- *              a oprócz niej inną treść 
+ * @param string &$timestamp Pierwszy znacznik czasu w tablicy
  * @return void
  *
  * @since 28.09.2017
  * @version 1.0
  * @author Dominik Kreński <dominik.krenski@gmail.com>
  */
-function unpackPosition(&$msgArray, $onlyUnpackFirstPosition = false, $fillTail = true) {
+function decompressFirstTimeStamp(&$timestamp) {
+    $timestampComplement = '55';
+    $timestamp .= $timestampComplement;
+}
 
-    $n = count($msgArray);  //liczba elementów tablicy
-    $k = 0;                 //bieżący indeks
-    $startIndex = 0;
-
-    if ($onlyUnpackFirstPosition) {
-        $k = 1;
-        $startIndex = 1;
-    }
-
-    //==============Rozpakowanie pierwszego znacznika czasu====================
-    decompressFirstTimeStamp($msgArray[$k]);
-    //=========================================================================
-
-    $k += 3;
-
-    if ($n > 3) {
-
-        do {
-            //dekompresja czasu
-            decompressTimestamp($msgArray[$k - 3], $msgArray[$k]);
-
-            //dekompresja długości geograficznej
-            decompressCoordinate($msgArray[$k - 2], $msgArray[$k + 1]);
-
-            //dekompresja szerokości geograficznej
-            decompressCoordinate($msgArray[$k - 1], $msgArray[$k + 2]);
-
-            $k += 3;
-        }
-        while ($k + 2 < $n && !$onlyUnpackFirstPosition);
-    }
-
-    // Dodanie kropek dziesiętnych
-    // pozycja dla wiadomości może mieć puste koordynaty - wywołuje tę funkcję z fillTail = false
-    // - jesli koordynaty są pełne (wystarczy sprawdzić pierwszy) - zostaną uzupełnione o 0.000055
-    // - jesli są puste - zostaną zamienione na null przed zapisaniem do bazy w receive_from_phone.recordPosition(...)
-    if ($fillTail || $msgArray[$i] != '') {
-        for ($i = $startIndex + 1; $i < $n; $i += 3) {
-            addDecimalPointAndComplementToSixDigits($msgArray[$i]);
-            addDecimalPointAndComplementToSixDigits($msgArray[$i + 1]);
-        }
-    }
+//------------------------------------------------------------------------------
+/**
+ * Funkcja dekompresująca kolejny znacznik czasu w tablicy.
+ *
+ * @param string $previousTimestamp Poprzedni znacznik czasu w tablicy
+ * @param string &$currentTimestamp Aktualnie dekompresowany znacznik
+ * @return void
+ *
+ * @since 28.09.2017
+ * @version 1.0
+ * @author Dominik Kreński <dominik.krenski@gmail.com>
+ */
+function decompressTimestamp($previousTimestamp, &$currentTimestamp) {
+    $length = strlen($currentTimestamp);
+    $currentTimestamp = substr_replace($previousTimestamp, $currentTimestamp, -2 - $length, $length);
 }
 
 //------------------------------------------------------------------------------

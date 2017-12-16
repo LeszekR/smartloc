@@ -5,7 +5,6 @@
 //function dialog(tx, centruj = true, przycisk = true, x, y) {
 function dialog(tx, centruj, buttonParams, x, y) {
 
-
     if (tx === '' || tx === undefined)
         return;
 

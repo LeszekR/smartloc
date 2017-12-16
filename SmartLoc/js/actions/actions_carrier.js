@@ -5,6 +5,10 @@ var wys_zlec_zamkn = 24;
 function addFormFieldActions() {
     // ta metoda musi być, jest wywoływana przez wspólną funkcję init
     // będzie pusta dopóki nie pojawi się formularz dla klienta zawierający pola z obsługą
+
+
+    // okno (ekran) "Wiadomość"
+    new PoleTekstZnaki('wiad_tekst', niedozwoloneZnakiTx);
 }
 
 //==============================================================================//==============================================================================
@@ -64,7 +68,7 @@ function addButtonActions() {
     dodajAkcjeZdjeciaDuzego();
 
     // czyszczenie tekstu wiadomości z niedozwolonych znaków
-    $("#wiad_tekst").change(usunZleZnaki);
+//    $("#wiad_tekst").change(usunZleZnaki);
 
     // wybór zdjęć do wysłania
     $('#wybor_plikow').change(dodajZdjecia);

@@ -1,6 +1,6 @@
 //------------------------------------------------------------------------------
-function PoleTekstZnaki(pole, znakiDozwolone, niepuste, poleMsg, sprawdzRowniez) {
-    this.constructor(pole, niepuste, usunZleZnaki, poleMsg, sprawdzRowniez, this, znakiDozwolone);
+function PoleTekstZnaki(pole, znakiNiedozwolone, niepuste, poleMsg, sprawdzRowniez) {
+    this.constructor(pole, niepuste, usunZleZnaki, poleMsg, sprawdzRowniez, this, znakiNiedozwolone);
 }
 PoleTekstZnaki.prototype = Object.create(ObslugaPola.prototype);
 
@@ -146,9 +146,9 @@ ObslugaPola.prototype.ukryjBladLogowania = function () {
 //------------------------------------------------------------------------------
 function usunZleZnaki(wart, argsFunkcZmiana) {
     var pole = argsFunkcZmiana[5].pole[0];
-    var znaki = argsFunkcZmiana[6];
+    var znakiNiedozwolone = argsFunkcZmiana[6];
 
-    var regEx = new RegExp('[^' + znaki + ']', 'g');
+    var regEx = new RegExp(znakiNiedozwolone, 'g');
 
     if (wart.search(regEx) > -1) {
         pole.enableEvents = false;

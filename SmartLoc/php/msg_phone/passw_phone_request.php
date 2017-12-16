@@ -15,7 +15,7 @@ function phonePasswRequest($phoneData, $message) {
 
     // unpack zip
     $m = unpackMsg(explode('*', $message));
-    unpackPosition($m);
+    unpackPosition($m, false, false);
     
     
     // record truck position 

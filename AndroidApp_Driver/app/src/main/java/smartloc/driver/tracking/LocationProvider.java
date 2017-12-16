@@ -55,7 +55,7 @@ class LocationProvider implements LocationListener {
 
         // TODO: wyrzucić po testach **************************
         testLoc = new Location("nikt");
-        testLoc.setTime(1507655030);
+        testLoc.setTime(System.currentTimeMillis() / 1000);
         testLoc.setLongitude(0.0);
         testLoc.setLatitude(18.0);
         // TODO: wyrzucić po testach **************************
@@ -100,8 +100,8 @@ class LocationProvider implements LocationListener {
 
         // TODO: wyrzucić po testach **************************
         lastTimeMs = System.currentTimeMillis();
-//        long newTime = testLoc.getTime() + (long) (Math.random() * 12000);
-        long newTime = System.currentTimeMillis() / 1000;
+        long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
+//        long newTime = System.currentTimeMillis() / 1000;
         double newLng = testLoc.getLongitude() + (0.5 - Math.random()) / 10 * (Math.random() > 0.3 ? 1 : -1);
         double newLat = testLoc.getLatitude() + (0.6 - Math.random()) / 10;
         testLoc.setTime(newTime);

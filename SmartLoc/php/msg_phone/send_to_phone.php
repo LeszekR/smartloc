@@ -6,10 +6,12 @@
 //------------------------------------------------------------------------------
 function sendToPhone($phone, $msg, $method) {
 
-    // ==> PRZEŁĄCZYĆ na push do testów Piotra
-    // $method = 'push';
-//    /* ==> PROWIZORKA: */ $method = 'http';
-    /* TODO ==> PROWIZORKA: */ if ($method === 'sms') {$method = 'push';}
+    // TODO: usunąć po testach ********************************************
+    if ($method === 'sms') {
+        $method = 'http';
+//        $method = 'push';
+    }
+    // ********************************************************************
 
     $msgPacked = packMsg($msg);
 
