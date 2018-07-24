@@ -27,6 +27,8 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
         $login_nowy = getPost('login', false);
         $haslo_nowe = getPost('haslo', false, 'password');
+        
+        // TODO sprawdzić czy taki login nie jest juz zapisany - odrzucić żądanie i wysłac komunikat użytkownikowi jeśli jest
 
         $log_login = getPost('log_login');
 

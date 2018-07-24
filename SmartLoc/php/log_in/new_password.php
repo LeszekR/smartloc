@@ -14,12 +14,15 @@ if (isset($_POST['log_login']) && !empty($_POST['log_login'])) {
     require $ROOT . '/php/mail/send_email.php';
 
     // Login użytkownika, dla którego ma zostać przywrócone hasło
+    // TODO zamiast wywoływać tu w linii 9 isset - od razu zastosować getPost('log_login')
+    // TODO przerobić getPost() i getGet() tak, żeby zamiast zwracać false od razu albo wysyłała komunikat do użytkownika o błędzie, albo logowała błąd
     $login = getPost('log_login', false, 'text');
 
     // Email użytkownika pobrany z bazy danych
     $email = selEmail($login);
 
     if ($email === false) {
+        // TODO dodać do sendHttpRespnse() komunikat dla użytkownika, ze w bazie nie ma albo takiego loginu albo hasła
         sendHttpResponse(400);
     }
 

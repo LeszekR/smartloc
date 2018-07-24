@@ -2026,3 +2026,6 @@ CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
 funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
 17-12-16 20:25:23 Postgres:<br>BŁĄD:  wartość "15134522665555" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
 17-12-16 20:29:16 Postgres:<br>BŁĄD:  wartość "151345243655" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+18-07-24 09:05:42 ERROR: HTTP status 401; msg:
+18-07-24 09:54:45 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+18-07-24 09:55:14 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
