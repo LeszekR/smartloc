@@ -1,0 +1,37 @@
+.lewa_glowna {width: 50%}
+.prawa_glowna {width: 50%}
+
+
+/* trucks list */
+[class*="td_wybierz"] {width: 2.04%; min-width: 2.04%; max-width: 2.04%;}
+[class*="td_ost_odpyt"] {width: 4.9%; min-width: 4.9%; max-width: 4.9%;}
+[class*="nr_zlec_naszego"] {width: 9.9%; min-width: 9.9%; max-width: 9.9%;}
+[class*="klient"] {width: 11.22%; min-width: 11.22%; max-width: 11.22%;}
+[class*="nr_zlec_klienta"] {width: 17.35%; min-width: 17.35%; max-width: 17.35%;}
+[class*="przewoznik"] {width: 11.22%; min-width: 11.22%; max-width: 11.22%;}
+[class*="kierowca"] {width: 15.31%; min-width: 15.31%; max-width: 15.31%;}
+[class*="sam_nr_rej"] {width: 10.2%; min-width: 10.2%; max-width: 10.2%;}
+[class*="status"] {width: 2.04%; min-width: 2.04%; max-width: 2.04%;}
+[class*="td_czas_dojazdu"] {width: 6.12%; min-width: 6.12%; max-width: 6.12%;}
+[class*="spedytorzy"] {width: 3.57%; min-width: 3.57%; max-width: 3.57%;}
+[class*="td_nowa_wiadom"] {width: 3.06%; min-width: 3.06%; max-width: 3.06%;}
+[class*="td_tel_aktywny"] {width: 3.06%; min-width: 3.06%; max-width: 3.06%;}
+
+#nag_ostatni {width: 20px;}
+
+
+/* orders list */
+[class*="zlec_klient"] {width: 12,24%; min-width: 12,24%; max-width: 12,24%;}
+[class*="zlec_nr_klienta"] {width: 8,16%; min-width: 8,16%; max-width: 8,16%;}
+[class*="zlec_term_zalad"] {width: 8,16%; min-width: 8,16%; max-width: 8,16%;}
+[class*="zlec_zalad_kod"] {width: 4,08%; min-width: 4,08%; max-width: 4,08%;}
+[class*="zlec_miasto_zalad"] {width: 14,29%; min-width: 14,29%; max-width: 14,29%;}
+[class*="zlec_termin_rozlad"] {width: 8,16%; min-width: 8,16%; max-width: 8,16%;}
+[class*="zlec_rozlad_kod"] {width: 4,08%; min-width: 4,08%; max-width: 4,08%;}
+[class*="zlec_miasto_rozlad"] {width: 14,29%; min-width: 14,29%; max-width: 14,29%;}
+[class*="zlec_cena"] {width: 10,2%; min-width: 10,2%; max-width: 10,2%;}
+[class*="zlec_przewoz"] {width: 11,22%; min-width: 11,22%; max-width: 11,22%;}
+[class*="zlec_s"] {width: 2,04%; min-width: 2,04%; max-width: 2,04%;}
+[class*="zlec_spd"] {width: 3,06%; min-width: 3,06%; max-width: 3,06%;}
+
+

@@ -1,0 +1,284 @@
+//------------------------------------------------------------------------------
+// ewentualne ARGUMENTY do zapytania http trzeba podać jako gotowy STRING 
+// w postaci "zmienna=wartosc&zmienna=wartosc&..."
+// 
+// ewentualne NAGŁOWKI do zapytania http trzeba podać jako dodatkowe argumenty 
+// tej funkcji w postaci "naglowek=tresc" i oddzielić kolejnymi przecinkami
+//
+// Na podstawie hash'a danych stwierdzi, czy zaszly zmiany i nie wywola funkcji jezeli hash bedzie rowny staremu hashowi
+var dataHashes = {};
+
+
+//------------------------------------------------------------------------------
+function ajaxGetFlex(refresh, funkcja, url, asynch, argumenty) {
+    var dataSource = ajaxGet;
+    if (refresh)
+        dataSource = ajaxGetNewOnly;
+    dataSource(funkcja, url, asynch, argumenty);
+}
+
+//------------------------------------------------------------------------------
+function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
+    if (typeof (argumenty) == 'undefined' || argumenty === null) {
+        argumenty = '';
+    }
+
+    if (argumenty != '')
+        url += "?" + argumenty;
+
+    var xhttp = new XMLHttpRequest();
+    xhttp.open("GET", url, asynch);
+
+    dodajNaglowki(xhttp, naglowki);
+
+    xhttp.onreadystatechange = function () {
+        if (this.readyState == 4 && this.status == 200)
+            funkcja(this.responseText);
+    };
+    xhttp.send();
+}
+
+//------------------------------------------------------------------------------
+function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
+    (function (callback, url) {
+        var newOnlyCallback = function (data) {
+            if (data == null || data == '') {
+                return;
+            }
+            var newHash = md5(data);
+            if (oldHash == newHash) {
+                return;
+            }
+            dataHashes[url] = newHash;
+            callback(data);
+//			funkcja(data);
+        }
+
+        var oldHash = dataHashes[url];
+        if (oldHash !== undefined) {
+            if (typeof (argumenty) == 'undefined' || argumenty === null) {
+                argumenty = '';
+            } else if (argumenty != '') {
+                argumenty += "&";
+            }
+            argumenty += "previousDataHash=" + oldHash;
+        }
+
+        ajaxGet(newOnlyCallback, url, asynch, argumenty);
+    })(funkcja, url);
+}
+
+//------------------------------------------------------------------------------
+function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
+
+//    if (typeof (argumenty) == 'undefined' || argumenty === null) {
+//        argumenty = '';
+//    }
+//    var xhttp = new XMLHttpRequest();
+//    xhttp.onreadystatechange = function () {
+//        if (this.readyState == 4 && this.status == 200)
+//            funkcja(this.responseText);
+//    };
+//    xhttp.open("POST", url, asynch);
+//    dodajNaglowki(xhttp, naglowki);
+//    arg = argumenty.split('&');
+//    var dane = {};
+//    for (var i = 0; i < arg.length; i++) {
+//        a = arg[i].split('=');
+//        dane[a[0]] = a[1];
+//    }
+//    xhttp.send(argumenty);
+
+    arg = argumenty.split('&');
+    var daneWyslij = new FormData();
+    for (var i = 0; i < arg.length; i++) {
+        a = arg[i].split('=');
+        daneWyslij.append(a[0], a[1]);
+    }
+
+    // wysłanie do serwera
+    $.ajax(
+            {
+                type: 'POST',
+                url: url,
+                data: daneWyslij,
+                cache: false,
+                contentType: false,
+                processData: false,
+                async: asynch,
+                success: funkcja,
+                error: wynikZapytBazy
+            });
+}
+
+
+//------------------------------------------------------------------------------
+function dodajNaglowki(xhttp, naglowki) {
+    if (naglowki !== undefined && naglowki !== null)
+        if (naglowki.length > 5) {
+            var i = 5, naglowek;
+            do {
+                naglowek = naglowki[i].split('=');
+                xhttp.setRequestHeader(naglowek[0], naglowek[1]);
+                i++;
+            } while (i < naglowki.length)
+        }
+}
+
+////------------------------------------------------------------------------------
+//function ustawDane(json, zmienna, atrybut) {
+//    json = sprawdzBlad(json);
+//    zmienna = JSON.parse(json)[atrybut];
+//}
+
+//------------------------------------------------------------------------------
+function dajSlownik(jezyk) {
+    if (jezyk == undefined)
+        ajaxGet(ustawSlownik, './php/get_data/daj_slownik.php', false);
+    else
+        ajaxGet(ustawSlownik, './php/get_data/daj_slownik.php', true, 'jezyk=' + jezyk);
+}
+function ustawSlownik(json) {
+    json = sprawdzBlad(json);
+    slownik = JSON.parse(json);
+    wstawOpisy();
+}
+
+//------------------------------------------------------------------------------
+function dajSamochody(refresh) {
+    ajaxGetFlex(refresh, ustawSamochody, '/php/get_data/daj_samoch_zlec.php', false);
+}
+function ustawSamochody(json) {
+    json = sprawdzBlad(json);
+    dane_sam = JSON.parse(json).samochody;
+}
+
+//------------------------------------------------------------------------------
+function getOrders(refresh) {
+    ajaxGetFlex(refresh, readOrders, '/php/get_data/daj_zlecenia.php', false);
+}
+function readOrders(json) {
+    json = sprawdzBlad(json);
+    dane_zlec = JSON.parse(json).zlecenia;
+}
+
+//------------------------------------------------------------------------------
+function dajWiadomosci(nrZlecenia, refresh) {
+    ajaxGetFlex(refresh, ustawWiadomosci, '/php/get_data/daj_wiadomosci.php', false, 'zlecenie=' + nrZlecenia);
+}
+function ustawWiadomosci(json) {
+    json = sprawdzBlad(json);
+    dane_wiad = JSON.parse(json).wiadomosci;
+}
+
+//------------------------------------------------------------------------------
+function dajZlecenieWyslane(wiadomosc_id) {
+    ajaxGet(ustawZlecWyslane, '/php/get_data/daj_zlec_wyslane.php', false, 'wiadomosc_id=' + wiadomosc_id);
+}
+function ustawZlecWyslane(json) {
+    json = sprawdzBlad(json);
+    dane_zlec_wysl = JSON.parse(json).zlecenie;
+}
+
+//------------------------------------------------------------------------------
+function dajPozycjeAll(nrZlecenia, refresh) {
+    ajaxGetFlex(refresh, ustawPozycjeAll, '/php/get_data/daj_pozycje.php', false, 'zlecenie=' + nrZlecenia);
+}
+function ustawPozycjeAll(json) {
+    json = sprawdzBlad(json);
+    dane_poz = JSON.parse(json).pozycje;
+}
+
+//------------------------------------------------------------------------------
+function dajAdresy(nrZlecenia, refresh) {
+    ajaxGetFlex(refresh, ustawAdresy, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + nrZlecenia);
+}
+function ustawAdresy(json) {
+    json = sprawdzBlad(json);
+    dane_adr = JSON.parse(json).adresy;
+}
+
+//------------------------------------------------------------------------------
+function dajAdresyPelne(nrZlecenia) {
+    ajaxGet(ustawAdresyPelne, '/php/get_data/daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
+}
+function ustawAdresyPelne(json) {
+    json = sprawdzBlad(json);
+    dane_adr_pelne = JSON.parse(json).adresy;
+}
+
+//------------------------------------------------------------------------------
+function dajKolory(kolor) {
+    ajaxGet(ustawMotyw, '/php/webpage/colours.php', true, 'kolor=' + kolor);
+}
+
+//------------------------------------------------------------------------------
+function dajGrupy() {
+    ajaxGet(ustawGrupy, '/php/get_data/daj_grupy.php', false, '');
+}
+function ustawGrupy(json) {
+    json = sprawdzBlad(json);
+    daneGrupy = JSON.parse(json).grupy;
+}
+
+//------------------------------------------------------------------------------
+function dajKontrahentow() {
+    ajaxGet(ustawKontrah, '/php/get_data/daj_kontrahentow.php', false, '');
+}
+function ustawKontrah(json) {
+    json = sprawdzBlad(json);
+    daneKontrah = JSON.parse(json).kontrahenci;
+}
+
+//------------------------------------------------------------------------------
+function sprawdzBlad(json) {
+    if (json.indexOf("{") != 0)
+        dialog(json);
+    return json;
+}
+function wynikZapytBazy(tekst) {
+    dajElemPoId("dialog_tresc").innerHTML = tekst;
+    dialog(tekst);
+}
+
+//------------------------------------------------------------------------------
+function zapiszUzytk() {
+    var form = $('#form_nowy_uzytk');
+
+    $.post('../php/database/record_user.php',
+            {
+                log_login: $(form).find('#log_login').val(),
+                log_haslo: $(form).find('#log_haslo').val(),
+                imie: $(form).find('#imie').val(),
+                nazwisko: $(form).find('#nazwisko').val(),
+                firma_id: $(form).find('#firma').val(),
+                login: $(form).find('#login').val(),
+                haslo: $(form).find('#haslo').val(),
+                mail: $(form).find('#mail').val(),
+                grupa_id: $(form).find('#grupa').val()
+            },
+            wynikZapytBazy);
+}
+
+//------------------------------------------------------------------------------
+function markMessageAsRead(message) {
+    $.post('../php/msg_office/office_read_confirm.php',
+            {
+                id: message.id_wiad
+            },
+            wynikZapytBazy);
+}
+
+//------------------------------------------------------------------------------
+function postSendTrpOrder(data) {
+    $.ajax(
+            {
+                type: 'POST',
+                url: '../php/msg_office/send_trp_order.php',
+                data: data,
+                cache: false,
+                contentType: false,
+                processData: false,
+                success: wynikZapytBazy
+            });
+}

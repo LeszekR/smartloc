@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <script>
+    
+            function Ob1(tekst){
+                this.text = tekst;
+            }
+            
+            Ob1.prototype.fn1 = function(){
+                console.log(this.text);
+            }
+            
+            
+            function Ob2(tekst){
+                this.constructor();
+                this.text += tekst;
+            }
+            
+            Ob2.prototype = Object.create(Ob1.prototype);
+            Ob2.prototype.fn2 = function(){
+                this.fn1();
+            }
+            
+            var ob2 = new Ob2();
+            ob2.fn1();
+    
+        </script>
+    </head>
+    <body> 
+        
+    </body>
+</html>

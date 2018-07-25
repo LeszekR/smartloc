@@ -1,0 +1,67 @@
+/* 
+    Created on : 2016-10-21, 12:49:40
+    Author     : LR
+*/
+
+/*----------------------------------------------------------------------------*/
+#samochody, 
+.naglowki,
+.nag {
+    overflow: hidden;
+}
+.lista,
+.lista_tab,
+.lista_body {
+    overflow-y: scroll;
+}
+/*-------------------------------*/
+.nag_body td {
+    display: table-cell;
+    overflow: hidden;
+
+    font-family: "Arial Narrow", serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-align: center;
+}
+.nag_body td > div {
+    display: table-cell;
+    height: 100%;
+}
+/*-------------------------------*/
+.lista_body {
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+.lista_body td {
+    font-size: 0.7rem;
+    font-family: "Arial Narrow", serif;
+}
+.td_wybierz,
+.td_ost_odpyt,
+.td_czas_dojazdu,
+.td_nowa_wiadom,
+.td_tel_aktywny
+{
+    /*display: table-cell;*/
+    text-align: center;
+    vertical-align: middle;
+}
+
+[id*="nr_zlec_naszego"], 
+#ost_odpyt, 
+#wybierz, 
+.lista_body [id*="sam_"], 
+[id*="czas_dojazdu"], 
+[id*="spedytorzy"] {
+    text-align: center;
+}
+td div,
+td div * 
+{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    vertical-align: middle;
+    text-align: center;
+}

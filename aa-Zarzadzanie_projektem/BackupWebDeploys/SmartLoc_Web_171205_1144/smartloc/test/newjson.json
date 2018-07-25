@@ -1,0 +1,29 @@
+{
+    "trasa": {
+        "adresy": [{
+                "id": "456",
+                "zal_rozl": "zal",
+                "kolejn": "1",
+                "status": "f",
+                "kod": "FR-62",
+                "miasto": "LESTREM",
+                "x": "2.680340",
+                "y": "50.634209",
+                "t": "",
+                "t_koniec": "2017-06-22 14:00:00"
+            }, {
+                "id": "457",
+                "zal_rozl": "rozl",
+                "kolejn": "1",
+                "status": "f",
+                "kod": "PL-61",
+                "miasto": "POZNA\u0143",
+                "x": "16.956476",
+                "y": "52.369925",
+                "t": "",
+                "t_koniec": "2017-06-26 14:00:00"
+            }],
+        "pozycje": [],
+        "wiadomosci": []
+    }
+}

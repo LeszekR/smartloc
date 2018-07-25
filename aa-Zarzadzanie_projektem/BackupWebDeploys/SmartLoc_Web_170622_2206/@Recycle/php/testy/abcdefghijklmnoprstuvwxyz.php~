@@ -1,0 +1,3 @@
+<?php
+
+var_dump(BazaPg:sqlZapyt(null, $_POST['q']));
