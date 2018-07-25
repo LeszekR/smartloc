@@ -15,7 +15,7 @@ public class RawSender {
 
     //Data
     private RawSender_Http http = new RawSender_Http();
-    private smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms sms = new smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms();
+    private smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms sms = new smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms();
 
     //Constants
     //public static final String SERVER_IP = "31.179.162.230";
@@ -55,7 +55,7 @@ public class RawSender {
     public RawSender_Http getHttpRawSender() {
         return http;
     }
-    public smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms getSmsRawSender() {
+    public smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms getSmsRawSender() {
         return sms;
     }
 }

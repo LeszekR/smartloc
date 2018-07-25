@@ -123,7 +123,7 @@ public class Scheduler {
      * in {@link PersistentData} and if it finds another packet of the type - merges them into one,
      * containing multiple messages. With positions in particular this results in just one <b>'p'</b> packet
      * (packet with positions) waiting to be sent to server. That makes it possible for the
-     * {@link smartloc.driver.communication.compression.Compressor} to sort by time
+     * {@link smartloc.truckPhone.communication.compression.Compressor} to sort by time
      * all waiting positions (stored together in the one packet) and compress them in a single
      * string trimmed from all redundant characters in order to reduce transfer.
      * <p>(It may happen that during scheduling a new message or position the packet holding all
