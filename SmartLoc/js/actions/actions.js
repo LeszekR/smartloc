@@ -1,3 +1,12 @@
+/**
+ * @class Init
+ */
+
+
+/**
+ * @property kolorGUI 
+ * @type {Number}
+ */
 var kolorGUI = 0;
 var nowyKolorGUI;
 
@@ -15,6 +24,12 @@ var niedozwoloneZnakiTx = '<\\?php|\\?>|<|>';
 
 
 //==============================================================================
+/**
+ * Pobiera słownik do wybranego języka.<br>
+ * Pobiera listę samochodów i wyświetla na ekranie.<br>
+ * Dodaje akcje do wszystkich przycisków oraz do elementów mapy trasy.
+ * @method smartloc_init
+ */
 function smartloc_init() {
     wczytaj(function () {
         dajSlownik();
@@ -36,6 +51,15 @@ function smartloc_init() {
 }
 
 //==============================================================================
+/**
+ * @method addActionsCommon
+ * @param {string} type
+ * 
+ * - "init" adds actions to screen elements visible independently from the type of view
+ * active at the moment
+ * - "listaSamochodow" adds actions to the trucklist elements.
+ * @return {undefined}
+ */
 function addActionsCommon(type) {
     switch (type) {
         case "init":
@@ -50,6 +74,12 @@ function addActionsCommon(type) {
 }
 
 //------------------------------------------------------------------------------
+/**
+ * Adds actions to all elements shown independently from the view type shown at
+ * the moment.
+ * @method addButtonActionsCommon
+ * @return {undefined}
+ */
 function addButtonActionsCommon() {
 
     var button_acts = [
@@ -126,6 +156,12 @@ function addButtonActionsCommon() {
 }
 
 //------------------------------------------------------------------------------
+/**
+ * Adds actions to trucklist table headers.
+ * @method addActionsHeaders
+ * @param {div} head
+ * @return {undefined}
+ */
 function addActionsHeaders(head) {
     head.addEventListener('click', sortTrucks);
     head.addEventListener('contextmenu', pokazFiltrSamochodow);
@@ -164,11 +200,16 @@ function dajElemPoId(id) {
 }
 
 //------------------------------------------------------------------------------
-// aby szukać rekurencyjnie w głębych wartwach DOM tego elementu podaj jako argumenty
-// wszystkie pośrednie dzieci łączące z szukanym elementem
-// można podać tylko początek szukanego id - funkcja zignoruje numery elementów
-// które są podawane na końcu.
-//
+/**
+ * Aby szukać rekurencyjnie w głębszych wartwach DOM tego elementu podaj jako argumenty
+ * wszystkie pośrednie dzieci łączące z szukanym elementem.<br>
+ * Można podać tylko początek szukanego id - funkcja zignoruje numery elementów,
+ * które są podawane na końcu.
+ * @method dajDzieckoPoId
+ * @param {DOM} parentElem
+ * @param {string[]} idLista
+ * @return {DOM} sought-after child of the parent element
+ */
 function dajDzieckoPoId(parentElem, idLista) {
     if (!Array.isArray(idLista))
         idLista = [idLista];
@@ -189,9 +230,14 @@ function dajDzieckoPoId(parentElem, idLista) {
 }
 
 //------------------------------------------------------------------------------
-// aby szukać rekurencyjnie w głębych wartwach DOM tego elementu podaj jako argumenty
-// klasy wszystkich pośrednich dzieci łączących z szukanym elementem.
-//
+ /**
+  * Aby szukać rekurencyjnie w głębszych wartwach DOM tego elementu podaj jako argumenty
+  * klasy wszystkich pośrednich dzieci łączących z szukanym elementem.
+  * @method dajDzieckoPoKlasie 
+  * @param {DOM} parentElem
+  * @param {string[]} klLista
+  * @return {DOM} sought-after child of the parentElem
+  */
 function dajDzieckoPoKlasie(parentElem, klLista) {
     if (!Array.isArray(klLista)) {
         klLista = [klLista];
@@ -341,7 +387,10 @@ function przyciskMyszy(e) {
 }
 
 //------------------------------------------------------------------------------
-// korekta odczytu położenia myszy w IE
+/**
+ * Correction of mouse position in IE
+ * @param {event} e
+ */
 function pozycjaMyszy(e) {
     if (e.pageX == null && e.clientX != null) {
         var html = document.documentElement
@@ -356,6 +405,9 @@ function pozycjaMyszy(e) {
 }
 
 //==============================================================================
+/**
+ * Adds ESC action to the documennt: closing dialog window.
+ */
 function addEscapeAction() {
     document.onkeypress = escZamknijDialog;
     document.onkeydown = escZamknijDialog;

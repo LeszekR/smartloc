@@ -14,6 +14,9 @@ function logError($info) {
 }
 
 //------------------------------------------------------------------------------
+/**
+ * @class BazaPg
+ */
 class BazaPg {
 
     public static $db;
@@ -58,6 +61,10 @@ class BazaPg {
 //    }
 
     //......................................................
+    /**
+     * Connects to database.
+     * @method polaczBaze
+     */
     private static function polaczBaze() {
 
         if (!isset(self::$db)) {
