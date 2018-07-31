@@ -107,7 +107,7 @@
         {
             "file": "SmartLoc\\js\\actions\\actions.js",
             "line": 203,
-            "description": "Aby szukać rekurencyjnie w głębszych wartwach DOM tego elementu podaj jako argumenty\nwszystkie pośrednie dzieci łączące z szukanym elementem\nmożna podać tylko początek szukanego id - funkcja zignoruje numery elementów\nktóre są podawane na końcu.",
+            "description": "Aby szukać rekurencyjnie w głębszych wartwach DOM tego elementu podaj jako argumenty\nwszystkie pośrednie dzieci łączące z szukanym elementem.<br>\nMożna podać tylko początek szukanego id - funkcja zignoruje numery elementów,\nktóre są podawane na końcu.",
             "itemtype": "method",
             "name": "dajDzieckoPoId",
             "params": [

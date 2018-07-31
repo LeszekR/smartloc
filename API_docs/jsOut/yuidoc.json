@@ -4,7 +4,7 @@
     "version": "1.2.1",
     "url": "http://localhost/",
     "options": {
-        "outdir": "c:/Programy/004_00_SmartLoc/API_docs/jsOut/YuiDoc",
+        "outdir": "./API_docs/jsOut/YuiDoc",
         "linkNatives": "true",        
         "attributesEmit": "true",
         "selleck": "true",

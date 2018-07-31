@@ -17,7 +17,7 @@
     },
     "opts": {
         "encoding": "utf8",
-        "destination": "c:/Programy/004_00_SmartLoc/API_docs/jsOut/JsDoc",
+        "destination": "./API_docs/jsOut/JsDoc",
         "recurse": true,
         "private": true
     }
