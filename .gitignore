@@ -1,12 +1,16 @@
 .*
 !.gitignore
 !.htaccess
+
+SmartLoc/.bowerrc
 SmartLoc/nbproject
 SmartLoc/Remote Files
+vendor
+
 SmartLoc/dane/zdjecia/tmp
-SmartLoc/.bowerrc
 Pliki_pomocnicze/
 dane/
 SmartLoc_Web/
 PWI_GIS_PG_projekt/
 smartloc.ini
+/TMP
