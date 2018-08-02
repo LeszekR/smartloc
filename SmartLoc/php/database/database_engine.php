@@ -1,4 +1,9 @@
 <?php
+/**
+ * Tworzy połączenie z bazą danych PosgtreSQL i wykonuje zapytania do tej bazy.
+ * 
+ * Obsługuje *exception*, wykonuje preparedStatements.
+ */
 
 $transakcja = true;
 

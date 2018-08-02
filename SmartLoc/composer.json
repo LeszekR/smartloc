@@ -7,8 +7,11 @@
             "email": "zarzur@wp.pl"
         }
     ],
+    "config": {
+        "cache-files-ttl": 0
+    },
     "require": {},
     "require-dev": {
         "phpdocumentor/phpdocumentor": "2.*"
-    }    
+    }
 }
