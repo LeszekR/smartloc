@@ -1,3 +1,0 @@
-#php_flag opcache.enable Off
-Options -Indexes
-DirectoryIndex index.php
