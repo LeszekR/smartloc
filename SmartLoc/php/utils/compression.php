@@ -199,12 +199,12 @@ function decompressTimestamp($previousTimestamp, &$currentTimestamp) {
 //------------------------------------------------------------------------------
 function packMsg($tablica) {
     // reduce all subsequent number-strings to differences-only in relation to the preceding one
-    // ==> ZROBIĆ: usunięcie 2 zer z każdego stringu z czasem ...
-    // ==> ZROBIĆ: przetworzenie tablicy na string ...
-    /* ==> prowizorka */ $tekst = $tablica;
+    // ==> TODO: usunięcie 2 zer z każdego stringu z czasem ...
+    // ==> TODO: przetworzenie tablicy na string ...
+    /* ==> TODO - usunąć prowizorkę: */ $tekst = $tablica;
 
-    // ==> ZROBIĆ: zapakowanie w zip-a
-    /* ==> prowizorka */ $zip = $tekst;
+    // ==> TODO: zapakowanie w zip-a
+    /* ==> TODO - usunąć prowizorkę: */ $zip = $tekst;
 
     return $zip;
 }
@@ -213,8 +213,8 @@ function packMsg($tablica) {
 function unpackMsg($zip) {
 
     // unpacking the zip
-    // ==> ZROBIĆ: rozpakowanie zipa
-    /* ==> prowizorka */ $text = $zip;
+    // ==> TODO: rozpakowanie zipa
+    /* ==> TODO - usunąć prowizorkę: */ $text = $zip;
 
     return $text;
 }

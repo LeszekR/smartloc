@@ -10,7 +10,8 @@
     "config": {
         "cache-files-ttl": 0
     },
-    "require": {},
+    "require": {
+    },
     "require-dev": {
         "phpdocumentor/phpdocumentor": "2.*"
     }

@@ -2,16 +2,16 @@
 <phpdoc>
     <title>SmartLoc Documentations</title>
     <parser>
-        <target>../API_docs/phpOut/phpDoc/parser</target>
+        <target>../../API_docs/phpOut/phpDoc/parser</target>
     </parser>
     <transformer>
-        <target>../API_docs/phpOut/phpDoc/transformer</target>
+        <target>../../API_docs/phpOut/phpDoc/transformer</target>
     </transformer>
     <files>
          <!--Scan and parse all the php files here...--> 
-        <directory>./php</directory> 
+        <directory>../php</directory> 
         
-        <!--... except those found in the paths below--> 
+        <!--... except those found in the paths below-->
         <ignore>testy/*</ignore>
         <ignore>mail/PHPMailer/*</ignore>
     </files>

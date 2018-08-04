@@ -58,7 +58,7 @@ function dajSlownik($czyJson, $jezyk = null) {
     }
 
     if ($czyJson) {
-        ob_clean();
+        if (ob_get_contents()) ob_end_clean();
         setcookie('jezyk', $jezyk, -1, "/");
         echo json_encode($slownik);
     }

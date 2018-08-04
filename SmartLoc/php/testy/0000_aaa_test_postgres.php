@@ -12,7 +12,7 @@ $daj = sqlSelect('','smartloc.grupa', '*', 'id > 1 AND id < 16');
 //sqlDelete('grupa', "id > 32");
 BazaPg::Commit();
 
-ob_clean();
+if (ob_get_contents()) ob_end_clean();
 echo 'Wszystko ok.<br>';
 echo var_dump($daj);
 

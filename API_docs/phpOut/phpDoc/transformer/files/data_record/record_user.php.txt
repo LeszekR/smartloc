@@ -55,7 +55,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
         // komunikat dla użytkownika o rezultacie zapisu
         require $ROOT . '/php/utils/dictionary.php';
         $slownik = dajSlownik(false);
-        ob_clean();
+        if (ob_get_contents()) ob_end_clean();
         if ($ok) {
             echo $slownik['zapis_uzytk_ok'] . '<br>' . $daneUzytk;
         }

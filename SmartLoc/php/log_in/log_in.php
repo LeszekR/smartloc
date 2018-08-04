@@ -22,7 +22,7 @@ else {
     $_SESSION['imie'] = $uzytkownik['imie'];
     $_SESSION['nazwisko'] = $uzytkownik['nazwisko'];
 
-    ob_clean();
-
+    if (ob_get_contents()) ob_end_clean();
+    
     require $ROOT . '/php/webpage/smartloc.php';
 }
