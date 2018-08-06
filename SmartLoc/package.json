@@ -1,0 +1,19 @@
+{
+      "name": "smartloc",
+      "version": "1.0.0",
+      "description": "SmartLoc - front",
+      "main": "index.php",
+      "scripts": {
+            "cypress": "./node_modules/.bin/cypress open",
+            "jasmine": "jasmine --config ./testy/jasmine_npm/spec/support/jasmine.json"
+      },
+      "keywords": [
+            "smartloc",
+            "truck-track"
+      ],
+      "author": "Leszek Rudnicki",
+      "license": "UNLICENSED",
+      "devDependencies": {
+            "cypress": "^3.0.3"
+      }
+}

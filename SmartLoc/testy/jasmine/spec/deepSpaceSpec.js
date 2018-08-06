@@ -12,6 +12,6 @@ describe("Tworzenie obiektu rakiety", function() {
     })
     
     it('should have name', function(){
-        expect(rakieta).not.not.toEqual('');
+        expect(rakieta).not.toEqual('');
     })
 })
