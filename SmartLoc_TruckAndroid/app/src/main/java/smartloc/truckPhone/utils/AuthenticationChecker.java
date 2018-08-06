@@ -1,14 +1,14 @@
-package smartloc.driver.utils;
+package smartloc.truckPhone.utils;
 
 import com.google.firebase.iid.FirebaseInstanceId;
 
 import java.util.Set;
 
-import smartloc.driver.config.Config;
-import smartloc.driver.main.Main;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.packet.PacketTypeToServer;
-import smartloc.driver.persistentData.PersistentData;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.packet.PacketTypeToServer;
+import smartloc.truckPhone.persistentData.PersistentData;
 
 
 //==================================================================================================

@@ -1,11 +1,11 @@
-package smartloc.driver.order.entries;
+package smartloc.truckPhone.order.entries;
 
 import java.util.Date;
 
-import smartloc.driver.order.Order;
-import smartloc.driver.order.OrderUIUtility;
-import smartloc.driver.order.OrderUtility;
-import smartloc.driver.order.Status;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.order.OrderUIUtility;
+import smartloc.truckPhone.order.OrderUtility;
+import smartloc.truckPhone.order.Status;
 
 public abstract class EntryWithAddress extends Entry {
     //Data

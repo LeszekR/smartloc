@@ -1,4 +1,4 @@
-package smartloc.driver.communication.sendReceive.rawNetwork;
+package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
 import android.os.AsyncTask;
 import android.util.Pair;
@@ -6,15 +6,15 @@ import android.util.Pair;
 import java.util.HashMap;
 import java.util.Map;
 
-import smartloc.driver.config.Config;
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.communication.packet.CompositePacket;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.utils.BinaryDataWrapper;
-import smartloc.driver.communication.sendReceive.raw.RawSender;
-import smartloc.driver.persistentData.PersistentData;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.communication.packet.CompositePacket;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.utils.BinaryDataWrapper;
+import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
+import smartloc.truckPhone.persistentData.PersistentData;
 
 
 //==================================================================================================

@@ -1,4 +1,4 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.content.Intent;
 import android.location.Location;
@@ -12,17 +12,17 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import smartloc.driver.tracking.Position;
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.order.Order;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.textMessages.TextMessage;
-import smartloc.driver.tracking.LocationReadSave;
+import smartloc.truckPhone.tracking.Position;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.textMessages.TextMessage;
+import smartloc.truckPhone.tracking.LocationReadSave;
 
 
 //==================================================================================================

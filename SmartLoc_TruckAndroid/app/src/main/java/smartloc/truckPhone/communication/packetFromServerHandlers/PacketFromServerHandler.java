@@ -1,4 +1,4 @@
-package smartloc.driver.communication.packetFromServerHandlers;
+package smartloc.truckPhone.communication.packetFromServerHandlers;
 
 import java.util.List;
 

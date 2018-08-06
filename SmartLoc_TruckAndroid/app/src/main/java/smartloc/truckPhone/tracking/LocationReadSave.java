@@ -1,12 +1,12 @@
-package smartloc.driver.tracking;
+package smartloc.truckPhone.tracking;
 
 import android.location.Location;
 
-import smartloc.driver.communication.compression.CompressorTools;
-import smartloc.driver.config.Config;
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.communication.compression.CompressorTools;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
 
 
 /**
@@ -16,7 +16,7 @@ import smartloc.driver.utils.Util;
 //public class LocationReadSave_receiver extends BroadcastReceiver {
 public class LocationReadSave {
 
-    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.driver.ACTION_PULSE_SERVER_ALARM";
+    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "LocationReadSave_REC";
 
     // TODO: usunąć po testach

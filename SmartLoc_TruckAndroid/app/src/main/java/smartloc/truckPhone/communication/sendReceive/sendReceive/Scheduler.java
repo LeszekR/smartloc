@@ -1,19 +1,19 @@
-package smartloc.driver.communication.sendReceive.sendReceive;
+package smartloc.truckPhone.communication.sendReceive.sendReceive;
 
 import android.graphics.Bitmap;
 
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
-import smartloc.driver.communication.sendReceive.rawSms.RawSender_Sms;
-import smartloc.driver.main.Main;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.Position;
-import smartloc.driver.communication.packetToServerHandlers.*;
-import smartloc.driver.communication.sendReceive.raw.RawSender;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.sendReceive.rawNetwork.RawSender_Http;
+import smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.tracking.Position;
+import smartloc.truckPhone.communication.packetToServerHandlers.*;
+import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
+import smartloc.truckPhone.utils.MyLog;
 
 
 /**

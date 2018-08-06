@@ -1,4 +1,4 @@
-package smartloc.driver.communication.sendReceive.rawSms;
+package smartloc.truckPhone.communication.sendReceive.rawSms;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -6,12 +6,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.SmsMessage;
 
-import smartloc.driver.config.Config;
-import smartloc.driver.utils.debugTools.DebugSettings;
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MyLog;
 
-//import static smartloc.driver.communication.sendReceive.raw.RawSender.SERVER_PHONE;
+//import static smartloc.truckPhone.communication.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================

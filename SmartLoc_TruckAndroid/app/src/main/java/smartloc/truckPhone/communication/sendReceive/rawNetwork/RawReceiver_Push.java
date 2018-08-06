@@ -1,14 +1,14 @@
-package smartloc.driver.communication.sendReceive.rawNetwork;
+package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
-import smartloc.driver.config.Config;
-import smartloc.driver.main.Main;
-import smartloc.driver.communication.sendReceive.raw.RawSender;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
+import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================

@@ -1,4 +1,4 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.app.AlertDialog;
 

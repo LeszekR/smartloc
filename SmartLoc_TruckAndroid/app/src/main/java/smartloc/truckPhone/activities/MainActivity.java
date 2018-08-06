@@ -1,4 +1,4 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.app.AlertDialog;
 import android.app.Dialog;
@@ -9,17 +9,17 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
-import smartloc.driver.utils.debugTools.DebugSettings;
-import smartloc.driver.utils.LanguageCodes;
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.dialogs.ConfirmExitDialog;
-import smartloc.driver.dialogs.TurnOnTrackingTimeDialog;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.LocationReadSave;
-import smartloc.driver.tracking.TrackingOnOff;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.LanguageCodes;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.dialogs.ConfirmExitDialog;
+import smartloc.truckPhone.dialogs.TurnOnTrackingTimeDialog;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.tracking.LocationReadSave;
+import smartloc.truckPhone.tracking.TrackingOnOff;
 
 
 //==================================================================================================

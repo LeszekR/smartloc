@@ -1,10 +1,10 @@
-package smartloc.driver.order;
+package smartloc.truckPhone.order;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
 
 public class OrderUIUtility {
     public static String formatDate(Date date, boolean hasExactTime) {

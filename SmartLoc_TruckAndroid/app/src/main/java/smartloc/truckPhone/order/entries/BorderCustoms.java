@@ -1,8 +1,8 @@
-package smartloc.driver.order.entries;
+package smartloc.truckPhone.order.entries;
 
 import java.util.Date;
 
-import smartloc.driver.R;
+import smartloc.truckPhone.R;
 
 public class BorderCustoms extends EntryWithAddress {
     public BorderCustoms(Date startDate,

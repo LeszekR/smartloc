@@ -1,10 +1,10 @@
-package smartloc.driver.order.entries;
+package smartloc.truckPhone.order.entries;
 
 import java.util.List;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
-import smartloc.driver.order.Order;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.order.Order;
 
 public abstract class Entry {
     protected abstract int getLabelId();

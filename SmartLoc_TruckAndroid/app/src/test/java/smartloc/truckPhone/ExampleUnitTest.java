@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.truckPhone;
 
 import org.junit.Test;
 

@@ -1,8 +1,8 @@
-package smartloc.driver.communication.compression;
+package smartloc.truckPhone.communication.compression;
 
 import java.util.Comparator;
 
-import smartloc.driver.tracking.Position;
+import smartloc.truckPhone.tracking.Position;
 
 
 //==================================================================================================

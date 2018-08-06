@@ -1,4 +1,4 @@
-package smartloc.driver.dialogs;
+package smartloc.truckPhone.dialogs;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -6,8 +6,8 @@ import android.content.DialogInterface;
 import android.content.Intent;
 import android.provider.Settings;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
 
 public class TurnOnGpsDialog {
     public static AlertDialog newInstance(final Activity activity) {

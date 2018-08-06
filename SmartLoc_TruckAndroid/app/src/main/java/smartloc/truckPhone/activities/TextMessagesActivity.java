@@ -1,4 +1,4 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.content.ContentResolver;
 import android.content.Intent;
@@ -25,14 +25,14 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.textMessages.TextMessage;
-import smartloc.driver.textMessages.TextMessageUtility;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.textMessages.TextMessage;
+import smartloc.truckPhone.textMessages.TextMessageUtility;
 
 //==================================================================================================
 public class TextMessagesActivity extends WebViewActivity {
@@ -253,7 +253,7 @@ public class TextMessagesActivity extends WebViewActivity {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
                     for (int i = 0; i < tickCount; i++) {
-                        sb.append('✓');
+                        sb.append("✓");
                     }
 
                     if (sender != null)

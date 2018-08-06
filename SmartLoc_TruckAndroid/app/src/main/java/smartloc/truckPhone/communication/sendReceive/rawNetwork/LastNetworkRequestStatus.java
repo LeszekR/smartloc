@@ -1,4 +1,4 @@
-package smartloc.driver.communication.sendReceive.rawNetwork;
+package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
 //==================================================================================================
 public class LastNetworkRequestStatus {

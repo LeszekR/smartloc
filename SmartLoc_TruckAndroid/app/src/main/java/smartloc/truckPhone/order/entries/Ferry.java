@@ -1,11 +1,11 @@
-package smartloc.driver.order.entries;
+package smartloc.truckPhone.order.entries;
 
 import java.util.Date;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
-import smartloc.driver.order.Order;
-import smartloc.driver.order.OrderUIUtility;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.order.OrderUIUtility;
 
 public class Ferry extends Entry {
     //Data

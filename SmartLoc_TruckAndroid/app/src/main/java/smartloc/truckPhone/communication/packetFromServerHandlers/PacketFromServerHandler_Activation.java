@@ -1,11 +1,11 @@
-package smartloc.driver.communication.packetFromServerHandlers;
+package smartloc.truckPhone.communication.packetFromServerHandlers;
 
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.textMessages.TextMessage;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.textMessages.TextMessage;
 
 
 //==================================================================================================

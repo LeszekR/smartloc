@@ -1,10 +1,10 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
 import android.util.Log;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
 
 
 public class DrivingStyleActivity extends BaseActivity {

@@ -1,7 +1,7 @@
-package smartloc.driver.order;
+package smartloc.truckPhone.order;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
 
 public enum Status {
     UNKNOWN,

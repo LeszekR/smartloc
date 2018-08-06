@@ -1,4 +1,4 @@
-package smartloc.driver.utils.debugTools;
+package smartloc.truckPhone.utils.debugTools;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -8,15 +8,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.main.Main;
-import smartloc.driver.order.Order;
-import smartloc.driver.order.Status;
-import smartloc.driver.order.entries.Entry;
-import smartloc.driver.order.entries.FinalCustoms;
-import smartloc.driver.order.entries.Loading;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.order.Status;
+import smartloc.truckPhone.order.entries.Entry;
+import smartloc.truckPhone.order.entries.FinalCustoms;
+import smartloc.truckPhone.order.entries.Loading;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================

@@ -1,4 +1,4 @@
-package smartloc.driver;
+package smartloc.truckPhone;
 
 import android.content.Context;
 import android.support.test.InstrumentationRegistry;
@@ -21,6 +21,6 @@ public class ExampleInstrumentedTest {
         // Context of the app under test.
         Context appContext = InstrumentationRegistry.getTargetContext();
 
-        assertEquals("smartloc.driver", appContext.getPackageName());
+        assertEquals("smartloc.truckPhone", appContext.getPackageName());
     }
 }

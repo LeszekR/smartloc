@@ -1,20 +1,20 @@
-package smartloc.driver.communication.sendReceive.sendReceive;
+package smartloc.truckPhone.communication.sendReceive.sendReceive;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.communication.sendReceive.raw.RawSendMethod;
-import smartloc.driver.communication.sendReceive.raw.RawSender;
-import smartloc.driver.config.Config;
-import smartloc.driver.main.Main;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.utils.AuthenticationChecker;
-import smartloc.driver.utils.Util;
-import smartloc.driver.communication.packet.CompositePacket;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.sendReceive.rawNetwork.RawSender_Http;
+import smartloc.truckPhone.communication.sendReceive.raw.RawSendMethod;
+import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.utils.AuthenticationChecker;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.communication.packet.CompositePacket;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.sendReceive.rawNetwork.RawSender_Http;
 
 
 /**

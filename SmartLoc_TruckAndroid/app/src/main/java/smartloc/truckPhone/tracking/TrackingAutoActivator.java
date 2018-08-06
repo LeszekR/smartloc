@@ -1,17 +1,17 @@
-package smartloc.driver.tracking;
+package smartloc.truckPhone.tracking;
 
 import android.widget.Toast;
 
 import java.util.Date;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
-import smartloc.driver.activities.BaseActivity;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.activities.BaseActivity;
 
 
 /**
- * The user can disable tracking. It is done with the use of {@link smartloc.driver.dialogs.TurnOnTrackingTimeDialog}.
+ * The user can disable tracking. It is done with the use of {@link smartloc.truckPhone.dialogs.TurnOnTrackingTimeDialog}.
  * In that dialog the user must set period of time after which the tracking will start automatically
  * again.
  * This class does the auto-start of tracking.

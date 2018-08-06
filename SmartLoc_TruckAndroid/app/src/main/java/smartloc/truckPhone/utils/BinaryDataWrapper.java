@@ -1,4 +1,4 @@
-package smartloc.driver.utils;
+package smartloc.truckPhone.utils;
 
 public class BinaryDataWrapper {
     private String name;

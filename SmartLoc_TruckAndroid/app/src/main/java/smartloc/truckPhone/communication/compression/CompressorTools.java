@@ -1,4 +1,4 @@
-package smartloc.driver.communication.compression;
+package smartloc.truckPhone.communication.compression;
 
 import android.location.Location;
 

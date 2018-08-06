@@ -1,10 +1,10 @@
-package smartloc.driver.communication.sendReceive.sendReceive;
+package smartloc.truckPhone.communication.sendReceive.sendReceive;
 
-import smartloc.driver.communication.sendReceive.raw.RawReceiver;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.communication.packet.CompositePacket;
-import smartloc.driver.communication.packet.Packet;
+import smartloc.truckPhone.communication.sendReceive.raw.RawReceiver;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.communication.packet.CompositePacket;
+import smartloc.truckPhone.communication.packet.Packet;
 
 
 //==================================================================================================

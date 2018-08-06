@@ -1,8 +1,8 @@
-package smartloc.driver.order;
+package smartloc.truckPhone.order;
 
 import java.util.Set;
 
-import smartloc.driver.main.Main;
+import smartloc.truckPhone.main.Main;
 
 public class OrderUtility {
     public static boolean orderExists(int revision) {

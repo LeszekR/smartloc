@@ -1,4 +1,4 @@
-package smartloc.driver.communication.packetFromServerHandlers;
+package smartloc.truckPhone.communication.packetFromServerHandlers;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -8,19 +8,19 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MutableBoolean;
-import smartloc.driver.utils.MutableFloat;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.activities.AllOrdersActivity;
-import smartloc.driver.activities.CurrentOrderActivity;
-import smartloc.driver.activities.WebViewActivity;
-import smartloc.driver.order.Order;
-import smartloc.driver.order.OrderUtility;
-import smartloc.driver.order.Status;
-import smartloc.driver.order.entries.*;
-import smartloc.driver.persistentData.PersistentData;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MutableBoolean;
+import smartloc.truckPhone.utils.MutableFloat;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.activities.AllOrdersActivity;
+import smartloc.truckPhone.activities.CurrentOrderActivity;
+import smartloc.truckPhone.activities.WebViewActivity;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.order.OrderUtility;
+import smartloc.truckPhone.order.Status;
+import smartloc.truckPhone.order.entries.*;
+import smartloc.truckPhone.persistentData.PersistentData;
 
 
 /**

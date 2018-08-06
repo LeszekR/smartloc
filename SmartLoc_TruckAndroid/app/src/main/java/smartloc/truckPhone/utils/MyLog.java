@@ -1,10 +1,10 @@
-package smartloc.driver.utils;
+package smartloc.truckPhone.utils;
 
 import android.util.Log;
 
-import smartloc.driver.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
-import static smartloc.driver.utils.debugTools.DebugSettings.debugConf;
+import static smartloc.truckPhone.utils.debugTools.DebugSettings.debugConf;
 
 
 //==================================================================================================

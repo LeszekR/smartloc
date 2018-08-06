@@ -1,13 +1,13 @@
-package smartloc.driver.communication.packet;
+package smartloc.truckPhone.communication.packet;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import smartloc.driver.communication.compression.Compressor;
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.communication.compression.Compressor;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================
@@ -15,7 +15,7 @@ public class CompositePacket {
 
     //Data
     private final static String LOG_TAG = "COMPOSITE";
-    private List<Packet> packets;
+    private List<smartloc.truckPhone.communication.packet.Packet> packets;
 
 
     // Constructor

@@ -1,4 +1,4 @@
-package smartloc.driver.dialogs;
+package smartloc.truckPhone.dialogs;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -6,9 +6,9 @@ import android.content.DialogInterface;
 
 import java.net.HttpURLConnection;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================

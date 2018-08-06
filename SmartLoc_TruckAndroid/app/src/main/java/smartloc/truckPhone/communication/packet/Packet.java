@@ -1,12 +1,12 @@
-package smartloc.driver.communication.packet;
+package smartloc.truckPhone.communication.packet;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import smartloc.driver.communication.compression.Compressor;
-import smartloc.driver.utils.BinaryDataWrapper;
+import smartloc.truckPhone.communication.compression.Compressor;
+import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
 //==================================================================================================

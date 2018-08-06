@@ -1,15 +1,15 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.order.Order;
-import smartloc.driver.order.OrderUtility;
-import smartloc.driver.textMessages.TextMessageUIUtility;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.order.OrderUtility;
+import smartloc.truckPhone.textMessages.TextMessageUIUtility;
 
 
 //==================================================================================================

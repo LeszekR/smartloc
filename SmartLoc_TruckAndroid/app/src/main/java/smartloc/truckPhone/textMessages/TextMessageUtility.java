@@ -1,4 +1,4 @@
-package smartloc.driver.textMessages;
+package smartloc.truckPhone.textMessages;
 
 import android.graphics.Bitmap;
 import android.util.Base64;
@@ -7,14 +7,14 @@ import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.util.Set;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.activities.BaseActivity;
-import smartloc.driver.activities.TextMessagesActivity;
-import smartloc.driver.activities.WebViewActivity;
-import smartloc.driver.persistentData.PersistentData;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.activities.TextMessagesActivity;
+import smartloc.truckPhone.activities.WebViewActivity;
+import smartloc.truckPhone.persistentData.PersistentData;
 
 public class TextMessageUtility {
     //Constants
@@ -62,8 +62,9 @@ public class TextMessageUtility {
         }
 
         if( persistentData.getPassword() == null ) {
-            if( currentActivity != null )
+            if( currentActivity != null ) {
                 Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
+            }
 
             MyLog.i(LOG_TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
             return;
@@ -73,7 +74,7 @@ public class TextMessageUtility {
 
         String photoString = null;
         if (photo != null){
-            String base64Photo = null;
+            String base64Photo;
             ByteArrayOutputStream byteOS = new ByteArrayOutputStream();
             boolean success = photo.compress(Bitmap.CompressFormat.JPEG, 100, byteOS);
             byte[] data = byteOS.toByteArray();

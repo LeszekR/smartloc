@@ -1,4 +1,4 @@
-package smartloc.driver.config;
+package smartloc.truckPhone.config;
 
 /**
  * Klasa konfiguracyjna aplikacji Smartloc

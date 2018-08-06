@@ -1,13 +1,13 @@
-package smartloc.driver.textMessages;
+package smartloc.truckPhone.textMessages;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.widget.Toast;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
-import smartloc.driver.activities.TextMessagesActivity;
-import smartloc.driver.order.OrderUtility;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.activities.TextMessagesActivity;
+import smartloc.truckPhone.order.OrderUtility;
 
 public class TextMessageUIUtility {
     public static void tryStartTextMessagesActivity(Activity activity) {

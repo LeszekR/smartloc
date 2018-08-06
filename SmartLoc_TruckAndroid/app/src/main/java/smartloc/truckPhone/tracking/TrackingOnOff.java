@@ -1,4 +1,4 @@
-package smartloc.driver.tracking;
+package smartloc.truckPhone.tracking;
 
 import android.app.Notification;
 import android.app.NotificationManager;
@@ -7,14 +7,14 @@ import android.content.Context;
 import android.content.Intent;
 import android.support.v4.app.NotificationCompat;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Util;
-import smartloc.driver.activities.BaseActivity;
-import smartloc.driver.activities.MainActivity;
-//import smartloc.driver.tracking.trackingService.LocationReadSave_service;
-//import smartloc.driver.tracking.trackingService.LocationSend_service;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.activities.MainActivity;
+//import smartloc.truckPhone.tracking.trackingService.LocationReadSave_service;
+//import smartloc.truckPhone.tracking.trackingService.LocationSend_service;
 
 
 /**

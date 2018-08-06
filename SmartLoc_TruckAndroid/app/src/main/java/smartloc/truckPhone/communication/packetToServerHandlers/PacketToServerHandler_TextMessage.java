@@ -1,10 +1,10 @@
-package smartloc.driver.communication.packetToServerHandlers;
+package smartloc.truckPhone.communication.packetToServerHandlers;
 
-import smartloc.driver.tracking.Position;
-import smartloc.driver.main.Main;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.packet.PacketTypeToServer;
-import smartloc.driver.tracking.LocationReadSave;
+import smartloc.truckPhone.tracking.Position;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.packet.PacketTypeToServer;
+import smartloc.truckPhone.tracking.LocationReadSave;
 
 
 //==================================================================================================

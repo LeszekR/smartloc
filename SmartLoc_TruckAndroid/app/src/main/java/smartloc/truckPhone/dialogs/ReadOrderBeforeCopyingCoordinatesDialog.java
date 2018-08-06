@@ -1,11 +1,11 @@
-package smartloc.driver.dialogs;
+package smartloc.truckPhone.dialogs;
 
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
 
 public class ReadOrderBeforeCopyingCoordinatesDialog {
     public static AlertDialog newInstance(Activity activity) {

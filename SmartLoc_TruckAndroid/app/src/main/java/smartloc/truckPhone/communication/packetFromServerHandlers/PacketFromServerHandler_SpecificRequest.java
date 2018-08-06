@@ -1,9 +1,9 @@
-package smartloc.driver.communication.packetFromServerHandlers;
+package smartloc.truckPhone.communication.packetFromServerHandlers;
 
 import java.util.List;
 
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.tracking.LocationReadSave;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.tracking.LocationReadSave;
 
 
 public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHandler {

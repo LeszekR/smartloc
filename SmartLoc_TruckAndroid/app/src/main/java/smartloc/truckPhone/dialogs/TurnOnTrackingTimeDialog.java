@@ -1,4 +1,4 @@
-package smartloc.driver.dialogs;
+package smartloc.truckPhone.dialogs;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -6,9 +6,9 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.NumberPicker;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
-import smartloc.driver.tracking.TrackingAutoActivator;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.tracking.TrackingAutoActivator;
 
 
 //==================================================================================================

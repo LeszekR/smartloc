@@ -1,4 +1,4 @@
-package smartloc.driver.persistentData;
+package smartloc.truckPhone.persistentData;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -11,18 +11,18 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
-import smartloc.driver.order.Order;
-import smartloc.driver.textMessages.TextMessage;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.textMessages.TextMessage;
 
 
 //==================================================================================================
 public class PersistentData {
 
     //Constants
-    private static final String SHARED_PREFERENCES_NAME = "smartloc.driver";
+    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";

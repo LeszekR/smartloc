@@ -1,13 +1,13 @@
-package smartloc.driver.communication.compression;
+package smartloc.truckPhone.communication.compression;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.packet.PacketFormat;
-import smartloc.driver.tracking.Position;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.packet.PacketFormat;
+import smartloc.truckPhone.tracking.Position;
+import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================

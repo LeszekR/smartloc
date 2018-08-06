@@ -1,4 +1,4 @@
-package smartloc.driver.main;
+package smartloc.truckPhone.main;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -12,24 +12,24 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
-import smartloc.driver.communication.sendReceive.sendReceive.Sender;
-import smartloc.driver.config.Config;
-import smartloc.driver.tracking.LocationReadSave;
-import smartloc.driver.utils.AuthenticationChecker;
-import smartloc.driver.communication.sendReceive.sendReceive.Receiver;
-import smartloc.driver.communication.sendReceive.sendReceive.Scheduler;
-import smartloc.driver.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
-import smartloc.driver.dialogs.NetworkErrorDialog;
-import smartloc.driver.dialogs.PhoneNumberDialog;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.LocationTracker;
-import smartloc.driver.tracking.TrackingAutoActivator;
-import smartloc.driver.tracking.TrackingOnOff;
-import smartloc.driver.utils.debugTools.DebugSettings;
-import smartloc.driver.utils.GlobalJavascriptInterface;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Permissions;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.tracking.LocationReadSave;
+import smartloc.truckPhone.utils.AuthenticationChecker;
+import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
+import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
+import smartloc.truckPhone.dialogs.NetworkErrorDialog;
+import smartloc.truckPhone.dialogs.PhoneNumberDialog;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.tracking.LocationTracker;
+import smartloc.truckPhone.tracking.TrackingAutoActivator;
+import smartloc.truckPhone.tracking.TrackingOnOff;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.GlobalJavascriptInterface;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Permissions;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================

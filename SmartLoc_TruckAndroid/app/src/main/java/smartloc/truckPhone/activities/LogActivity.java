@@ -1,4 +1,4 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
 import android.text.Html;
@@ -8,8 +8,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================

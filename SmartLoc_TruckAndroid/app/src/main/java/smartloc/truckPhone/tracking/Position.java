@@ -1,8 +1,8 @@
-package smartloc.driver.tracking;
+package smartloc.truckPhone.tracking;
 
 import android.location.Location;
 
-import smartloc.driver.communication.compression.CompressorTools;
+import smartloc.truckPhone.communication.compression.CompressorTools;
 
 
 //==================================================================================================

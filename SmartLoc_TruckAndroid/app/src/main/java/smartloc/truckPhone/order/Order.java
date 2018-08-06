@@ -1,10 +1,10 @@
-package smartloc.driver.order;
+package smartloc.truckPhone.order;
 
 import java.util.List;
 
-import smartloc.driver.R;
-import smartloc.driver.utils.Util;
-import smartloc.driver.order.entries.Entry;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.order.entries.Entry;
 
 public class Order {
     //Data

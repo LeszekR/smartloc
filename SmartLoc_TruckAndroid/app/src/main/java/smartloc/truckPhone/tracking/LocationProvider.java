@@ -1,4 +1,4 @@
-package smartloc.driver.tracking;
+package smartloc.truckPhone.tracking;
 
 import android.Manifest;
 import android.content.Context;
@@ -11,7 +11,7 @@ import android.support.v4.app.ActivityCompat;
 
 // TODO: wyrzucić po testach ***********************
 
-import smartloc.driver.config.Config;
+import smartloc.truckPhone.config.Config;
 // TODO: wyrzucić po testach ***********************
 
 

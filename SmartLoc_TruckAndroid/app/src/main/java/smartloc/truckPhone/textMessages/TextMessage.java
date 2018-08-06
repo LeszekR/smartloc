@@ -1,9 +1,9 @@
-package smartloc.driver.textMessages;
+package smartloc.truckPhone.textMessages;
 
 import java.util.Date;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MyLog;
 
 
 public class TextMessage implements Comparable<TextMessage> {

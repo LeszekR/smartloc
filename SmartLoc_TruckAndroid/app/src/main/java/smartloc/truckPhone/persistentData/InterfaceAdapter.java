@@ -1,4 +1,4 @@
-package smartloc.driver.persistentData;
+package smartloc.truckPhone.persistentData;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonDeserializationContext;

@@ -1,4 +1,4 @@
-package smartloc.driver.utils;
+package smartloc.truckPhone.utils;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -22,11 +22,11 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import smartloc.driver.dialogs.TurnOnGpsDialog;
-import smartloc.driver.main.Main;
-import smartloc.driver.persistentData.PersistentData;
-import smartloc.driver.tracking.TrackingOnOff;
-import smartloc.driver.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.dialogs.TurnOnGpsDialog;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.tracking.TrackingOnOff;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================

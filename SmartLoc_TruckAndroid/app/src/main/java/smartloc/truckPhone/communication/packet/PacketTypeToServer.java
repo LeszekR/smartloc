@@ -1,6 +1,6 @@
-package smartloc.driver.communication.packet;
+package smartloc.truckPhone.communication.packet;
 
-import smartloc.driver.communication.packetToServerHandlers.*;
+import smartloc.truckPhone.communication.packetToServerHandlers.*;
 
 //==================================================================================================
 public enum PacketTypeToServer {

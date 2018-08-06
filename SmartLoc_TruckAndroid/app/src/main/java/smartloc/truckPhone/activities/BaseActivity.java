@@ -1,15 +1,15 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 
-import smartloc.driver.dialogs.AskPermissionsDialog;
-import smartloc.driver.main.Main;
-import smartloc.driver.utils.MyLog;
-import smartloc.driver.utils.Permissions;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.dialogs.AskPermissionsDialog;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Permissions;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================

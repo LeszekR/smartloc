@@ -1,4 +1,4 @@
-package smartloc.driver.tracking;
+package smartloc.truckPhone.tracking;
 
 import android.content.Context;
 import android.location.Location;

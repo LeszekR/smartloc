@@ -1,9 +1,9 @@
-package smartloc.driver.communication.firebase;
+package smartloc.truckPhone.communication.firebase;
 
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.FirebaseInstanceIdService;
 
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.utils.MyLog;
 
 
 public class InstanceIDService extends FirebaseInstanceIdService {

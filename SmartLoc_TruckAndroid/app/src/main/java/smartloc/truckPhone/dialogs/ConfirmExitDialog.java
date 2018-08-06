@@ -1,12 +1,12 @@
-package smartloc.driver.dialogs;
+package smartloc.truckPhone.dialogs;
 
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 
-import smartloc.driver.R;
-import smartloc.driver.tracking.LocationReadSave;
-import smartloc.driver.utils.Util;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.tracking.LocationReadSave;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================

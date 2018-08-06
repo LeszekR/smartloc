@@ -1,4 +1,4 @@
-package smartloc.driver.persistentData;
+package smartloc.truckPhone.persistentData;
 
 import android.content.SharedPreferences;
 
@@ -7,8 +7,8 @@ import com.google.gson.GsonBuilder;
 
 import java.lang.reflect.Type;
 
-import smartloc.driver.order.Order;
-import smartloc.driver.order.entries.Entry;
+import smartloc.truckPhone.order.Order;
+import smartloc.truckPhone.order.entries.Entry;
 
 //==================================================================================================
 public class PersistentDataJsonEntry<T> {

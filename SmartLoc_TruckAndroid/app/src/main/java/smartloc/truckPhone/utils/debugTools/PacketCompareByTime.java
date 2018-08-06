@@ -1,8 +1,8 @@
-package smartloc.driver.utils.debugTools;
+package smartloc.truckPhone.utils.debugTools;
 
 import java.util.Comparator;
 
-import smartloc.driver.communication.packet.Packet;
+import smartloc.truckPhone.communication.packet.Packet;
 
 
 //==================================================================================================

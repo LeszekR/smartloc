@@ -1,12 +1,12 @@
-package smartloc.driver.communication.packetToServerHandlers;
+package smartloc.truckPhone.communication.packetToServerHandlers;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import smartloc.driver.main.Main;
-import smartloc.driver.communication.packet.Packet;
-import smartloc.driver.communication.packet.PacketTypeToServer;
-import smartloc.driver.utils.MyLog;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.packet.PacketTypeToServer;
+import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================

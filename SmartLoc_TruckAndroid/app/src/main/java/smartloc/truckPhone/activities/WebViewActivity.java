@@ -1,4 +1,4 @@
-package smartloc.driver.activities;
+package smartloc.truckPhone.activities;
 
 import android.graphics.Color;
 import android.os.Bundle;
@@ -9,9 +9,9 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import smartloc.driver.utils.GlobalJavascriptInterface;
-import smartloc.driver.main.Main;
-import smartloc.driver.R;
+import smartloc.truckPhone.utils.GlobalJavascriptInterface;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.R;
 
 
 //==================================================================================================

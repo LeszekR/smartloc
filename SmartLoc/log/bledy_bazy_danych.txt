@@ -2030,3 +2030,14 @@ funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiers
 18-07-24 09:54:45 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
 18-07-24 09:55:14 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
 18-08-03 20:46:05 ERROR: HTTP status 401; msg:
+18-08-06 10:02:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
