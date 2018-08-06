@@ -6,6 +6,9 @@ SmartLoc/.bowerrc
 SmartLoc/nbproject
 SmartLoc/Remote Files
 vendor
+vendor_npm
+node_modules
+!vendor_npm/package.json
 
 SmartLoc/dane/zdjecia/tmp/
 Pliki_pomocnicze/
@@ -15,4 +18,3 @@ PWI_GIS_PG_projekt/
 smartloc.ini
 TMP
 BackupWebDeploys
-node_modules/
