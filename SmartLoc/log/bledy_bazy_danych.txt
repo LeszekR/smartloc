@@ -2041,3 +2041,4 @@ funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiers
 18-08-06 10:05:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
 18-08-06 10:05:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
 18-08-06 10:05:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-07 15:21:27 ERROR: HTTP status 401; msg:

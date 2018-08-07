@@ -2,19 +2,20 @@
 !.gitignore
 !.htaccess
 
-SmartLoc/.bowerrc
-SmartLoc/nbproject
-SmartLoc/Remote Files
-vendor
-vendor_npm
-node_modules
-!vendor_npm/package.json
+SmartLoc/.bowerrc/
+SmartLoc/nbproject/
+SmartLoc/Remote Files/
+
+**/vendor/
+**/cypress/examples/
+**/cypress/screenshots/
+**/cypress/videos/
+
 
 SmartLoc/dane/zdjecia/tmp/
 Pliki_pomocnicze/
 dane/
-SmartLoc_Web/
-PWI_GIS_PG_projekt/
 smartloc.ini
-TMP
-BackupWebDeploys
+TMP/
+BackupWebDeploys/
+node_modules/
