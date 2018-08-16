@@ -4,8 +4,9 @@
       "description": "SmartLoc - front",
       "main": "index.php",
       "scripts": {
-            "cypress:open": "cypress open",
+            "test": "cypress run",
             "cypress:run": "cypress run",
+            "cypress:open": "cypress open",
             "jasmine": "../testy/jasmine --config ./testy/jasmine_npm/spec/support/jasmine.json"
       },
       "keywords": [
