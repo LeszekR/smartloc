@@ -6,6 +6,7 @@ SmartLoc/.bowerrc/
 SmartLoc/nbproject/
 SmartLoc/Remote Files/
 
+**/node_modules
 **/vendor/
 **/cypress/examples/
 **/cypress/screenshots/

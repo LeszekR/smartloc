@@ -1,0 +1,11 @@
+{
+  "baseUrl":                "https://localhost",
+  "fileServerFolder":       "./src/",
+  "fixturesFolder":         "./tests/cypress/fixtures",
+  "integrationFolder":      "./tests/cypress/integration",
+  "pluginsFile":            "./tests/cypress/plugins/index.js",
+  "screenshotsFolder":      "./tests/cypress/screenshots",
+  "supportFile":            "./tests/cypress/support/index.js",
+  "video":                  false,
+  "trashAssetsBeforeRuns":  true
+}
