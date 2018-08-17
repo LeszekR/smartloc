@@ -15,7 +15,7 @@ SmartLoc/Remote Files/
 SmartLoc/dane/zdjecia/tmp/
 Pliki_pomocnicze/
 dane/
-smartloc.ini
+smartloc*.ini
 TMP/
 BackupWebDeploys/
 node_modules/
