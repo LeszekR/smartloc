@@ -2,17 +2,17 @@
       "name": "smartloc",
       "version": "1.0.0",
       "description": "SmartLoc - front",
+      "license": "UNLICENSED",
+      "author": "Leszek Rudnicki",
+      "keywords": [
+            "smartloc",
+            "truck-track"
+      ],
       "main": "index.php",
       "scripts": {
             "test": "cypress run",
             "cypress:run": "cypress run",
             "cypress:open": "cypress open",
             "jasmine": "../testy/jasmine --config ./testy/jasmine_npm/spec/support/jasmine.json"
-      },
-      "keywords": [
-            "smartloc",
-            "truck-track"
-      ],
-      "author": "Leszek Rudnicki",
-      "license": "UNLICENSED"
+      }
 }
