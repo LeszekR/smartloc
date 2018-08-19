@@ -1,7 +1,7 @@
 <?php
 
 //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//require $ROOT . './src/php/utils/dictionary.php';
+//require $ROOT . './php/utils/dictionary.php';
 
 //------------------------------------------------------------------------------
 function sendToPhone($phone, $msg, $method) {

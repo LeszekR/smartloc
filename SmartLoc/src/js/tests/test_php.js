@@ -8,7 +8,7 @@ function testZadanieHaslaTel() {
     var firebaseIdMock = 'testowe_fireb_id';
     var data = new Date();
     var tx = data.getTime().toString().substr(0, 8) + '*18.6136*54.3717*' + firebaseIdMock;
-    ajaxPost(setPassword, '../src/php/msg_phone/phone_http.php', false, 't=' + nrTel + '&w=' + tx);
+    ajaxPost(setPassword, '../php/msg_phone/phone_http.php', false, 't=' + nrTel + '&w=' + tx);
     ukryjAkcjeSamochodu();
 }
 
@@ -79,7 +79,7 @@ function testWiadomMobil() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../src/php/msg_phone/phone_http.php",
+                url: "../php/msg_phone/phone_http.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
@@ -130,7 +130,7 @@ function testCron() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../src/php/0000_cron_send_msgs.php",
+                url: "../php/0000_cron_send_msgs.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
@@ -153,7 +153,7 @@ function testPotwPrzeczyt() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../src/php/msg_office/office_read_confirm.php",
+                url: "../php/msg_office/office_read_confirm.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
@@ -208,7 +208,7 @@ function testSent() {
     $.ajax(
             {
                 type: 'GET',
-                url: "../src/php/testy/sent_receiver.php",
+                url: "../php/testy/sent_receiver.php",
                 data: 'w=Test danych GET',
                 cache: false,
                 contentType: false,
@@ -222,7 +222,7 @@ function testSent() {
     $.ajax(
             {
                 type: 'POST',
-                url: "../src/php/testy/sent_receiver.php",
+                url: "../php/testy/sent_receiver.php",
                 data: daneWyslij,
                 cache: false,
                 contentType: false,
@@ -234,7 +234,7 @@ function testSent() {
     $.ajax(
             {
                 type: 'PUT',
-                url: "../src/php/testy/sent_receiver.php",
+                url: "../php/testy/sent_receiver.php",
                 data: JSON.stringify({w: 'Test danych PUT'}),
                 headers: {
                     "Content-Type": "application/json"

@@ -79,7 +79,7 @@ function dajZlecZamkn() {
             ($('#zlec_zamkn_kierowca').val() === '' ? '' : 'kierowca=' + $('#zlec_zamkn_kierowca').val() + '&') +
             ($('#zlec_zamkn_spedytor').val() === '' ? '' : 'spedytor=' + $('#zlec_zamkn_spedytor').val())
             ;
-    ajaxGetNewOnly(ustawZlecZamkn, '../src/php/data_get/daj_samoch_zlec.php', false, args);
+    ajaxGetNewOnly(ustawZlecZamkn, '../php/data_get/daj_samoch_zlec.php', false, args);
 }
 function ustawZlecZamkn(json) {
     if (!sprawdzBlad(json))
@@ -147,7 +147,7 @@ function zapiszUzytk() {
 
     $.ajax({
         method: 'POST',
-        url: '../src/php/data_record/record_user.php',
+        url: '../php/data_record/record_user.php',
         async: false,
         data: {
             log_login: $(form).find('#log_login').val(),
@@ -171,7 +171,7 @@ function zapiszUzytk() {
 function updStatusAddr() {
     $.ajax({
         method: 'POST',
-        url: '../src/php/data_record/upd_addr_status.php',
+        url: '../php/data_record/upd_addr_status.php',
         async: false,
         data: {
             addrId: addrId,
@@ -186,7 +186,7 @@ function updStatusAddr() {
 function updStatusOrd() {
     $.ajax({
         method: 'POST',
-        url: '../src/php/data_record/upd_addr_status.php',
+        url: '../php/data_record/upd_addr_status.php',
         async: false,
         data: {
             ordNo: currentOrderId,
@@ -203,9 +203,9 @@ function updStatusOrd() {
 //------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk === undefined)
-        ajaxGet(ustawSlownik, './src/php/data_get/daj_slownik.php', false);
+        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', false);
     else
-        ajaxGet(ustawSlownik, './src/php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
+        ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', true, 'jezyk=' + jezyk);
 }
 function ustawSlownik(json) {
     if (!sprawdzBlad(json))
@@ -231,7 +231,7 @@ function wynikZapytBazy(tekst) {
 
 //------------------------------------------------------------------------------
 function markMessageAsRead(message) {
-    $.post('../src/php/msg_office/office_read_confirm.php',
+    $.post('../php/msg_office/office_read_confirm.php',
             {
                 id: message.id_wiad
             },
@@ -243,7 +243,7 @@ function postSendTrpOrder(data) {
     $.ajax(
             {
                 type: 'POST',
-                url: '../src/php/msg_office/send_trp_order.php',
+                url: '../php/msg_office/send_trp_order.php',
                 data: data,
                 cache: false,
                 contentType: false,

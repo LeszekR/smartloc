@@ -76,7 +76,7 @@ function zaloguj() {
 
         var ajax = $.ajax({
             method: 'POST',
-            url: '../src/php/log_in/log_in.php',
+            url: '../php/log_in/log_in.php',
             data: {log_login: login, log_haslo: haslo}
         });
 
@@ -111,7 +111,7 @@ function noweHaslo() {
 function newPassword(login) {
     $.ajax({
         method: 'POST',
-        url: '../src/php/log_in/new_password.php',
+        url: '../php/log_in/new_password.php',
         async: false,
         data: {log_login: login},
         success: newPasswOk

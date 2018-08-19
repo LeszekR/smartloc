@@ -5,13 +5,13 @@ session_start();
 //------------------------------------------------------------------------------
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
-require $ROOT . './src/php/database/database_ready_functions.php';
-require $ROOT . './src/php/log_in/log_in_verify.php';
+require $ROOT . './php/database/database_ready_functions.php';
+require $ROOT . './php/log_in/log_in_verify.php';
 $uzytkownik = sprawdzLogowanie();
 
 // błąd logowania
 if ($uzytkownik === false) {
-    require $ROOT . './src/php/utils/send_http_response.php';
+    require $ROOT . './php/utils/send_http_response.php';
     sendHttpResponse(401);
 }
 
@@ -24,5 +24,5 @@ else {
 
     if (ob_get_contents()) ob_end_clean();
     
-    require $ROOT . './src/php/webpage/smartloc.php';
+    require $ROOT . './php/webpage/smartloc.php';
 }

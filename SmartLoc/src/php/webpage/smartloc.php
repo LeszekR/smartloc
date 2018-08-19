@@ -4,7 +4,7 @@
 -->
 <?php $gr = $_SESSION['grupa_id']; 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . './src/php/utils/dictionary.php';
+require $ROOT . './php/utils/dictionary.php';
 $slownik = dajSlownik(false);
 ?>
 
@@ -21,115 +21,115 @@ $slownik = dajSlownik(false);
         <link rel="icon" href="data:,">
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <link rel="stylesheet" type="text/css" href="../src/css/0000_smartloc.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0001_wymiary.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0002_wymiary_okno.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../src/php/webpage/colours.php"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0100_logowanie.css">
-        <link rel="stylesheet" type="text/css" href="../src/css/0101_samochody.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0103_mapa.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0404_okna_male.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/colours.php"> 
+        <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
+        <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0404_okna_male.css"> 
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <script src="../src/js/lib/jquery-3.1.1.min.js"></script>
-        <script src="../src/js/lib/jquery-ui.min.js"></script>
-        <script src="../src/js/lib/md5.js"></script>
+        <script src="../js/lib/jquery-3.1.1.min.js"></script>
+        <script src="../js/lib/jquery-ui.min.js"></script>
+        <script src="../js/lib/md5.js"></script>
         
         <script type="text/javascript" src="/php/webpage/google_api.php"></script>
 
-        <!--<script src="../src/js/tests/event_source.js"></script>-->
-        <script src="../src/js/tests/test_php.js"></script>
+        <!--<script src="../js/tests/event_source.js"></script>-->
+        <script src="../js/tests/test_php.js"></script>
  
-        <script src="../src/js/utils/arrayComparator.js"></script>
-        <script src="../src/js/utils/database.js"></script>
-        <script src="../src/js/utils/debugLog.js"></script>
-        <script src="../src/js/utils/filterList.js"></script>
-        <script src="../src/js/utils/httpError.js"></script>
-        <script src="../src/js/utils/ie.js"></script>
-        <script src="../src/js/utils/setKeyAction.js"></script>
-        <script src="../src/js/utils/sort.js"></script>
-        <script src="../src/js/utils/variables.js"></script>
+        <script src="../js/utils/arrayComparator.js"></script>
+        <script src="../js/utils/database.js"></script>
+        <script src="../js/utils/debugLog.js"></script>
+        <script src="../js/utils/filterList.js"></script>
+        <script src="../js/utils/httpError.js"></script>
+        <script src="../js/utils/ie.js"></script>
+        <script src="../js/utils/setKeyAction.js"></script>
+        <script src="../js/utils/sort.js"></script>
+        <script src="../js/utils/variables.js"></script>
 
-        <script src="../src/js/views/viewParams.js"></script>
-        <script src="../src/js/views/viewSwitch.js"></script>
-        <script src="../src/js/views/viewUtils.js"></script>
-        <script src="../src/js/views/views.js"></script>
+        <script src="../js/views/viewParams.js"></script>
+        <script src="../js/views/viewSwitch.js"></script>
+        <script src="../js/views/viewUtils.js"></script>
+        <script src="../js/views/views.js"></script>
 
-        <script src="../src/js/actions/actions.js"></script>
-        <script src="../src/js/screen_trucks/actions_truck_list.js"></script>
+        <script src="../js/actions/actions.js"></script>
+        <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
-        <script src="../src/js/map/map_info.js"></script>
-        <script src="../src/js/map/map_utils.js"></script>
+        <script src="../js/map/map_info.js"></script>
+        <script src="../js/map/map_utils.js"></script>
 
-        <script src="../src/js/map/marker.js"></script>
-        <script src="../src/js/map/markerRoute.js"></script>
-        <script src="../src/js/map/markerTrucks.js"></script>
-        <script src="../src/js/map/marker_group.js"></script>
-        <script src="../src/js/map/marker_layer.js"></script>
-        <script src="../src/js/map/marker_manager.js"></script>
-        <script src="../src/js/map/marker_utils.js"></script>
-        <script src="../src/js/map/marker_icons_params.js"></script>
+        <script src="../js/map/marker.js"></script>
+        <script src="../js/map/markerRoute.js"></script>
+        <script src="../js/map/markerTrucks.js"></script>
+        <script src="../js/map/marker_group.js"></script>
+        <script src="../js/map/marker_layer.js"></script>
+        <script src="../js/map/marker_manager.js"></script>
+        <script src="../js/map/marker_utils.js"></script>
+        <script src="../js/map/marker_icons_params.js"></script>
       
-        <script src="../src/js/screen_trucks/truck_map.js"></script>
-        <script src="../src/js/screen_trucks/truck_list.js"></script>
+        <script src="../js/screen_trucks/truck_map.js"></script>
+        <script src="../js/screen_trucks/truck_list.js"></script>
         
-        <script src="../src/js/screen_route/route_map.js"></script>
-        <script src="../src/js/screen_route/actions_route_mouse.js"></script>
-        <script src="../src/js/screen_route/geofencing.js"></script>
+        <script src="../js/screen_route/route_map.js"></script>
+        <script src="../js/screen_route/actions_route_mouse.js"></script>
+        <script src="../js/screen_route/geofencing.js"></script>
 
-        <script src="../src/js/dialog/dialog.js"></script>
-        <script src="../src/js/dialog/window_orders_closed.js"></script>
-        <script src="../src/js/dialog/window_truck_actions.js"></script>
-        <script src="../src/js/screen_trucks/truck_data.js"></script>
-        <script src="../src/js/screen_route/route_data.js"></script>
-        <script src="../src/js/screen_orders/new_order.js"></script>
-        <script src="../src/js/dialog/window_log_in.js"></script>
-        <script src="../src/js/components/form_field.js"></script>
+        <script src="../js/dialog/dialog.js"></script>
+        <script src="../js/dialog/window_orders_closed.js"></script>
+        <script src="../js/dialog/window_truck_actions.js"></script>
+        <script src="../js/screen_trucks/truck_data.js"></script>
+        <script src="../js/screen_route/route_data.js"></script>
+        <script src="../js/screen_orders/new_order.js"></script>
+        <script src="../js/dialog/window_log_in.js"></script>
+        <script src="../js/components/form_field.js"></script>
 
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if ($gr < 3) { ?>
-            <script src="../src/js/screen_orders/order_list.js"></script>
-            <script src="../src/js/screen_orders/actions_order_list.js"></script>
+            <script src="../js/screen_orders/order_list.js"></script>
+            <script src="../js/screen_orders/actions_order_list.js"></script>
 
         <?php } if ($gr < 3 || $gr == 5) { ?>
-            <link rel="stylesheet" type="text/css" href="../src/css/0001_wymiary_sped.css"> 
-            <script src="../src/js/views/viewParamsForw.js"></script>
-            <script src="../src/js/actions/actions_forwarder.js"></script>
-            <script src="../src/js/screen_trucks/truck_list_forwarder.js"></script>
-            <script src="../src/js/screen_route/msg_list_forwarder.js"></script>
+            <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
+            <script src="../js/views/viewParamsForw.js"></script>
+            <script src="../js/actions/actions_forwarder.js"></script>
+            <script src="../js/screen_trucks/truck_list_forwarder.js"></script>
+            <script src="../js/screen_route/msg_list_forwarder.js"></script>
         
         <?php } else if ($gr == 3) { ?>
-            <link rel="stylesheet" type="text/css" href="../src/css/0001_wymiary_klient.css"> 
-            <script src="../src/js/utils/viewParamsCust.js"></script>
-            <script src="../src/js/actions/actions_customer.js"></script>
-            <script src="../src/js/screen_trucks/truck_list_customer.js"></script>
+            <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_klient.css"> 
+            <script src="../js/utils/viewParamsCust.js"></script>
+            <script src="../js/actions/actions_customer.js"></script>
+            <script src="../js/screen_trucks/truck_list_customer.js"></script>
             
         <?php } else if ($gr == 4) { ?>
-            <link rel="stylesheet" type="text/css" href="../src/css/0001_wymiary_przew.css"> 
-            <!--<script src="../src/js/views/viewParamsCarr.js"></script>-->
-            <script src="../src/js/actions/actions_carrier.js"></script>
-            <script src="../src/js/screen_trucks/truck_list_carrier.js"></script>
-            <script src="../src/js/screen_route/msg_list_carrier.js"></script>
+            <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_przew.css"> 
+            <!--<script src="../js/views/viewParamsCarr.js"></script>-->
+            <script src="../js/actions/actions_carrier.js"></script>
+            <script src="../js/screen_trucks/truck_list_carrier.js"></script>
+            <script src="../js/screen_route/msg_list_carrier.js"></script>
         <?php } ?>
 
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr!=3){ ?>
-        <link rel="stylesheet" type="text/css" href="../src/css/0102_wiadomosci.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0104_zdjecie.css"> 
-        <script src="../src/js/screen_route/actions_msg_list.js"></script>
-        <script src="../src/js/actions/pic_mouse_actions.js"></script>
-        <script src="../src/js/actions/pic_actions.js"></script>
-        <script src="../src/js/dialog/window_message.js"></script>
-        <script src="../src/js/screen_route/msg_list.js"></script>
+        <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
+        <script src="../js/screen_route/actions_msg_list.js"></script>
+        <script src="../js/actions/pic_mouse_actions.js"></script>
+        <script src="../js/actions/pic_actions.js"></script>
+        <script src="../js/dialog/window_message.js"></script>
+        <script src="../js/screen_route/msg_list.js"></script>
         <?php } ?>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr<3){ ?>
-        <script src="../src/js/dialog/window_add_user.js"></script>
-        <script src="../src/js/dialog/window_addr_status.js"></script>
+        <script src="../js/dialog/window_add_user.js"></script>
+        <script src="../js/dialog/window_addr_status.js"></script>
         <?php } ?>
 
     </head>
@@ -574,7 +574,7 @@ $slownik = dajSlownik(false);
 
                         <h2 id="tytul_autentyk" class="sub_tytul" data-tx="tytul_autentyk"></h2>
                         
-                        <?php require $ROOT . './src/php/log_in/log_in_html.php'; ?>
+                        <?php require $ROOT . './php/log_in/log_in_html.php'; ?>
                 </div>
 
                 <!--=========================================================-->

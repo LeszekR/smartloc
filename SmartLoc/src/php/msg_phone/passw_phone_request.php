@@ -1,6 +1,6 @@
 <?php
 
-require $ROOT . './src/php/msg_phone/passw_phone_make.php';
+require $ROOT . './php/msg_phone/passw_phone_make.php';
 
 //------------------------------------------------------------------------------
 function phonePasswRequest($phoneData, $message) {

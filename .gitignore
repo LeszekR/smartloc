@@ -6,17 +6,18 @@ SmartLoc/.bowerrc/
 SmartLoc/nbproject/
 SmartLoc/Remote Files/
 
-**/node_modules
-**/vendor/
+node_modules
+vendor/
+
 **/cypress/examples/
 **/cypress/screenshots/
 **/cypress/videos/
 
+**/smartloc_server.ini
+**/smartloc_prod.ini
 
 SmartLoc/dane/zdjecia/tmp/
 Pliki_pomocnicze/
 dane/
-smartloc*.ini
 TMP/
 BackupWebDeploys/
-node_modules/

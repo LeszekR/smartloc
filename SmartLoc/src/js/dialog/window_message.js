@@ -123,7 +123,7 @@ function wyslijWiadomoscBiura(txSkrot) {
         $.ajax(
                 {
                     type: 'POST',
-                    url: "../src/php/msg_office/office_msg.php",
+                    url: "../php/msg_office/office_msg.php",
                     data: daneWyslij,
                     cache: false,
                     contentType: false,

@@ -10,32 +10,32 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <link rel="stylesheet" type="text/css" href="../src/css/0000_smartloc.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
 
-        <link rel="stylesheet" type="text/css" href="../src/css/0001_wymiary.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0002_wymiary_okno.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0003_przyciski.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
-        <!--<link rel="stylesheet" type="text/css" href="../src/css/0010_kolory.css">--> 
+        <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
         <link id="css_kolory" rel="stylesheet" type="text/css" href="php/webpage/colours.php?kolor=1"> 
 
-        <link rel="stylesheet" type="text/css" href="../src/css/0101_samochody.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0102_wiadomosci.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0103_mapa.css"> 
-        <link rel="stylesheet" type="text/css" href="../src/css/0104_zdjecie.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0104_zdjecie.css"> 
 
-        <link rel="stylesheet" type="text/css" href="../src/css/0404_okna_male.css"> 
+        <link rel="stylesheet" type="text/css" href="../css/0404_okna_male.css"> 
 
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <script src="../src/js/lib/jquery-3.1.1.min.js"></script>
-        <script src="../src/js/lib/jquery-ui.min.js"></script>
+        <script src="../js/lib/jquery-3.1.1.min.js"></script>
+        <script src="../js/lib/jquery-ui.min.js"></script>
 
         <!--==> odkomentować dla DEMO-->
         <!--<script src="https://maps.googleapis.com/maps/api/js?sensor=false&v=3&libraries=geometry"></script>-->
 
         <!--==> odkomentować dla RELEASE-->
-        <!--<script src="../src/js/0000_slownik.js"></script>-->
+        <!--<script src="../js/0000_slownik.js"></script>-->
 <!--        <script src="../dane/json/0002_routeData['wiadomosci'].js"></script>
         <script src="../dane/json/0003_routeData['pozycje']ycje.js"></script>-->
 
@@ -43,39 +43,39 @@
 
         <!--<script src="../dane/json/0004_routeData['adresy']esy.js"></script>-->
 
-        <script src="../src/js/0000_aaa_test_php.js"></script>
+        <script src="../js/0000_aaa_test_php.js"></script>
 
-        <script src="../src/js/utils/variables.js"></script>
-        <script src="../src/js/map/map_variables.js"></script>
-        <script src="../src/js/actions/actions.js"></script>
-        <script src="../src/js/utils/data_base.js"></script>
-        <script src="../src/js/actions/views.js"></script>
+        <script src="../js/utils/variables.js"></script>
+        <script src="../js/map/map_variables.js"></script>
+        <script src="../js/actions/actions.js"></script>
+        <script src="../js/utils/data_base.js"></script>
+        <script src="../js/actions/views.js"></script>
 
-        <script src="../src/js/actions/sort.js"></script>
-        <script src="../src/js/screen_trucks/actions_truck_list.js"></script>
+        <script src="../js/actions/sort.js"></script>
+        <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
-        <script src="../src/js/screen_route/actions_msg_list.js"></script>
-        <script src="../src/js/actions/pic_mouse_actions_actions.js"></script>
-        <script src="../src/js/actions/pic_actions.js"></script>
+        <script src="../js/screen_route/actions_msg_list.js"></script>
+        <script src="../js/actions/pic_mouse_actions_actions.js"></script>
+        <script src="../js/actions/pic_actions.js"></script>
 
-        <script src="../src/js/map/map.js"></script>
-        <script src="../src/js/map/map_marker.js"></script>
-        <script src="../src/js/map/map_marker_manager.js"></script>
-        <script src="../src/js/map/map_grouping.js"></script>
-        <script src="../src/js/map/map_info.js"></script>
-        <script src="../src/js/map/map_main.js"></script>
-        <script src="../src/js/map/map_route.js"></script>
-        <script src="../src/js/map/map_actions_route_mouse.js"></script>
-        <script src="../src/js/map/map_geofencing.js"></script>
+        <script src="../js/map/map.js"></script>
+        <script src="../js/map/map_marker.js"></script>
+        <script src="../js/map/map_marker_manager.js"></script>
+        <script src="../js/map/map_grouping.js"></script>
+        <script src="../js/map/map_info.js"></script>
+        <script src="../js/map/map_main.js"></script>
+        <script src="../js/map/map_route.js"></script>
+        <script src="../js/map/map_actions_route_mouse.js"></script>
+        <script src="../js/map/map_geofencing.js"></script>
 
-<!--        <script src="../src/js/windows/wind_window_truck_actions.js"></script>
-        <script src="../src/js/windows/wind_truck_filter.js"></script>
-        <script src="../src/js/windows/wind_truck_data.js"></script>
-        <script src="../src/js/windows/wind_route_data.js"></script>
-        <script src="../src/js/windows/wind_new_order.js"></script>-->
+<!--        <script src="../js/windows/wind_window_truck_actions.js"></script>
+        <script src="../js/windows/wind_truck_filter.js"></script>
+        <script src="../js/windows/wind_truck_data.js"></script>
+        <script src="../js/windows/wind_route_data.js"></script>
+        <script src="../js/windows/wind_new_order.js"></script>-->
 
-        <!--<script src="../src/js/screen_trucks/html_main.js"></script>-->
-        <!--<script src="../src/js/screen_trucks/html_window_message.js"></script>-->
+        <!--<script src="../js/screen_trucks/html_main.js"></script>-->
+        <!--<script src="../js/screen_trucks/html_window_message.js"></script>-->
 
     </head>
 

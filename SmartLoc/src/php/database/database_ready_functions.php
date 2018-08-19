@@ -1,6 +1,6 @@
 <?php
 
-require $ROOT . './src/php/database/database_simple_requests.php';
+require $ROOT . './php/database/database_simple_requests.php';
 
 //==============================================================================
 //------------------------------------------------------------------------------

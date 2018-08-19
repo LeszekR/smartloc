@@ -368,7 +368,7 @@ function ustawMotyw() {
     nowy.setAttribute("id", "css_kolory");
     nowy.setAttribute("rel", "stylesheet");
     nowy.setAttribute("type", "text/css");
-    nowy.setAttribute("href", "../src/php/webpage/colours.php?kolor=" + nowyKolorGUI);
+    nowy.setAttribute("href", "../php/webpage/colours.php?kolor=" + nowyKolorGUI);
 
     head[i].replaceChild(nowy, stary);
 }

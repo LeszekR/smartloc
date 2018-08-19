@@ -3,11 +3,11 @@
 function send_email($sender, $receiver, $subject, $body) {
     
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));    
-    require $ROOT . './src/php/mail/PHPMailer/PHPMailerAutoload.php';
+    require $ROOT . './php/mail/PHPMailer/PHPMailerAutoload.php';
     
     $mail = new PHPMailer(true);
     
-    // Wykorzystanie protokołu SMTP
+    // Wykorzystanie protokołu SMTP 
     $mail->isSMTP();
     
     // Debugowanie (0 -> brak, 1 -> wiadomości ze strony klienta,
@@ -29,7 +29,7 @@ function send_email($sender, $receiver, $subject, $body) {
     
     // Nazwa użytkownika
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    $ini = parse_ini_file($ROOT . '/src/conf/smartloc.ini');
+    $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
     
     $mail->Username = $ini['mail_addr'];
     $mail->setFrom($sender, $ini['mail_author']);    

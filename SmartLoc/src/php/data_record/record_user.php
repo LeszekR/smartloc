@@ -3,17 +3,17 @@
 if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    require $ROOT . './src/php/database/database_ready_functions.php';
-    require $ROOT . './src/php/log_in/log_in_verify.php';
-    require $ROOT . './src/php/utils/get_http_arg.php';
-//    require $ROOT . './src/php/utils/dictionary.php';
+    require $ROOT . './php/database/database_ready_functions.php';
+    require $ROOT . './php/log_in/log_in_verify.php';
+    require $ROOT . './php/utils/get_http_arg.php';
+//    require $ROOT . './php/utils/dictionary.php';
 
     $user = sprawdzLogowanie();
 
 
     // błąd autoryzacji (logowania)
     if ($user === false) {
-        require $ROOT . './src/php/utils/send_http_response.php';
+        require $ROOT . './php/utils/send_http_response.php';
         sendHttpResponse(401, 'blad_logowania');
     }
 
@@ -53,7 +53,7 @@ if (isset($_POST['log_haslo']) && !empty($_POST['log_haslo'])) {
 
 
         // komunikat dla użytkownika o rezultacie zapisu
-        require $ROOT . './src/php/utils/dictionary.php';
+        require $ROOT . './php/utils/dictionary.php';
         $slownik = dajSlownik(false);
         if (ob_get_contents()) ob_end_clean();
         if ($ok) {

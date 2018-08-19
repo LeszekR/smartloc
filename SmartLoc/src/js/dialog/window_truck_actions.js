@@ -42,6 +42,6 @@ function tworzAkcjeSamochodu() {
 
 //------------------------------------------------------------------------------
 function sendActivationSms() {
-    ajaxPost(wynikZapytBazy, '../src/php/msg_phone/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybrany);
+    ajaxPost(wynikZapytBazy, '../php/msg_phone/send_activating_sms.php', true, 'sam_nr_rej=' + samochodWybrany);
     ukryjAkcjeSamochodu();
 }

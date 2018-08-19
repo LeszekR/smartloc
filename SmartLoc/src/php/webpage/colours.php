@@ -1,7 +1,7 @@
 <?php
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . './src/php/utils/sanitation.php';
+require $ROOT . './php/utils/sanitation.php';
 
 //------------------------------------------------------------------------------
 $kolory = array(
@@ -62,7 +62,7 @@ $kolor = intval($kolor);
 
 
 //------------------------------------------------------------------------------
-$plik = $ROOT . '/src/css/0010_kolory.css';
+$plik = $ROOT . '/css/0010_kolory.css';
 
 $klucze = array_keys($kolory);
 

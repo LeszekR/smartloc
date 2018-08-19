@@ -90,10 +90,10 @@
 
 //==============================================================================
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . './src/php/database/database_ready_functions.php';
-require $ROOT . './src/php/msg_office/get_pendig_msgs.php';
-require $ROOT . './src/php/utils/compression.php';
-require $ROOT . './src/php/msg_phone/send_to_phone.php';
+require $ROOT . './php/database/database_ready_functions.php';
+require $ROOT . './php/msg_office/get_pendig_msgs.php';
+require $ROOT . './php/utils/compression.php';
+require $ROOT . './php/msg_phone/send_to_phone.php';
 
 
 // ==> UZUPEŁNIĆ: obsłużyć cron na przypadek wielu firm korzystających z wielu baz SmartLoc

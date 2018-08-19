@@ -13,7 +13,7 @@ $data = false;
 if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
 
     global $ROOT;
-    require $ROOT . './src/php/database/database_simple_requests.php';
+    require $ROOT . './php/database/database_simple_requests.php';
 
     $warunki = kryteriaZlecZamkn($grupa_id);
     $data = dajZleceniaWybrane($grupa_id, $warunki);
@@ -172,7 +172,7 @@ function kryteriaZlecZamkn($grupa_id) {
     // gdy nie ma dodatkowych warunków - pobierane są zlecenia aktualnie otwarte
     // oraz zlecenia zakończone nie dawniej niż $daysAfter od dzisiaj
     else {
-        $ini = parse_ini_file($ROOT . '/src/conf/smartloc.ini');
+        $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
         $kryteria = "(status IS NULL OR NOT status = 'r') AND zrealizowane = false"
                 . ordersTimePeriod($grupa_id, $ini['daysAfterUnload']);
     }

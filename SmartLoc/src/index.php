@@ -6,5 +6,5 @@
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
 
-require $ROOT . 'src/php/utils/sanitation.php';
-require $ROOT . 'src/php/log_in/log_in_window.php';
+require $ROOT . './php/utils/sanitation.php';
+require $ROOT . './php/log_in/log_in_window.php';

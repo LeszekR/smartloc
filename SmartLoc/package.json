@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "SmartLoc web application",
   "main": "index.php",
-  "author":     "Leszek Rudnicki",
+  "author": "Leszek Rudnicki",
   "license": "UNLICENSED",
   "keywords": [
     "smartloc",
@@ -11,14 +11,14 @@
   ],
   "repository": {
     "type": "git",
-    "url":  "zarzur@bitbucket.org/zarzur/smartloc.git"
+    "url": "zarzur@bitbucket.org/zarzur/smartloc.git"
   },
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test":         "node_modules/.bin/cypress run",
-    "cypress:run":  "node_modules/.bin/cypress run",
+    "test": "node_modules/.bin/cypress run",
+    "cypress:run": "node_modules/.bin/cypress run",
     "cypress:open": "node_modules/.bin/cypress open"
   },
   "devDependencies": {
