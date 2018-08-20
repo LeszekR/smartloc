@@ -39,7 +39,7 @@ $slownik = dajSlownik(false);
         <script type="text/javascript" src="/php/webpage/google_api.php"></script>
 
         <!--<script src="../js/tests/event_source.js"></script>-->
-        <script src="../js/tests/test_php.js"></script>
+        <!--<script src="../js/tests/test_phpc.js"></script>-->
  
         <script src="../js/utils/arrayComparator.js"></script>
         <script src="../js/utils/database.js"></script>

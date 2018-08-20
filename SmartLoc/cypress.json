@@ -1,11 +1,11 @@
 {
-  "baseUrl":                "https://localhost",
+  "baseUrl":                "https://smartloc",
   "fileServerFolder":       "./",
-  "fixturesFolder":         "./tests/cypress/fixtures",
-  "integrationFolder":      "./tests/cypress/integration",
-  "pluginsFile":            "./tests/cypress/plugins/index.js",
-  "screenshotsFolder":      "./tests/cypress/screenshots",
-  "supportFile":            "./tests/cypress/support/index.js",
+  "fixturesFolder":         "./test/cypress/fixtures",
+  "integrationFolder":      "./test/cypress/integration",
+  "pluginsFile":            "./test/cypress/plugins/index.js",
+  "screenshotsFolder":      "./test/cypress/screenshots",
+  "supportFile":            "./test/cypress/support/index.js",
   "video":                  false,
   "trashAssetsBeforeRuns":  true
 }

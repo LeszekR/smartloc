@@ -1,4 +1,13 @@
 
+//window.google = {
+//  maps: {
+//    places: {
+//      Autocomplete: class {}
+//    }
+//  }
+//};
+
+//------------------------------------------------------------------------------
 function createMap(kontener) {
     var options = {
         center: new google.maps.LatLng(51.508742, -0.120850), // Londyn
