@@ -7,15 +7,15 @@ pipelines:
           caches:
             - node
           script:
-            - echo "proba ci master"
+            - echo "proba w master"
             - ls
-            - npm install --save-dev
+            - npm install SmartLoc/ --save-dev
             - npm --prefix SmartLoc/ test
     ci_uruchomienie:
       - step:
           caches:
             - node
           script:
-            - echo "proba ci ci_uruchomienie"
-            - npm --prefix SmartLoc/ install --save-dev
+            - echo "proba w ci_uruchomienie"
+            - npm install SmartLoc/ --save-dev
             - npm --prefix SmartLoc/ test
