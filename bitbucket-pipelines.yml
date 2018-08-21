@@ -9,7 +9,7 @@ pipelines:
           script:
             - echo "proba w master"
             - ls
-            - npm install SmartLoc/ --save-dev
+            - npm install SmartLoc/ -g
             - npm --prefix SmartLoc/ test
     ci_uruchomienie:
       - step:
@@ -17,5 +17,5 @@ pipelines:
             - node
           script:
             - echo "proba w ci_uruchomienie"
-            - npm install SmartLoc/ --save-dev
+            - npm install SmartLoc/ -g
             - npm --prefix SmartLoc/ test
