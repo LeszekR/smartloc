@@ -1,4 +1,6 @@
 //------------------------------------------------------------------------------
+var testPipelinesUsun = 0;
+
 var password;
 var lastMsgId;
 var nrTel = '607572007';
