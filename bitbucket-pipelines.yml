@@ -9,8 +9,9 @@ pipelines:
           script:
             - echo "proba w master"
             - ls
-            - npm install SmartLoc/ -g
-            - npm --prefix SmartLoc/ test
+            - cd ./SmartLoc
+            - npm install
+            - npm test
     ci_uruchomienie:
       - step:
           caches:
