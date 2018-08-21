@@ -19,10 +19,11 @@
   "scripts": {
     "cypress:run": "node_modules/.bin/cypress run",
     "cypress:open": "node_modules/.bin/cypress open",
-    "jasmine": "node_modules/.bin/jasmine JASMINE_CONFIG_PATH=jasmine.json",
+    "jasmine": "node_modules/.bin/jasmine JASMINE_CONFIG_PATH=jasmine.json || ECHO.",
     "karma:open": "node_modules/.bin/karma start --single-run=false",
-    "karma:run": "node_modules/.bin/karma start",
-    "karma:run:chrome": "node_modules/.bin/karma start karma.conf.chrome.js"
+    "karma": "node_modules/.bin/karma start || ECHO.",
+    "karma:chrome": "node_modules/.bin/karma start karma.conf.chrome.js || ECHO.",
+    "test": "node_modules/.bin/karma start"
   },
   "devDependencies": {
     "cypress": "^3.1.0",

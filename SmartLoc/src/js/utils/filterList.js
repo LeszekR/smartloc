@@ -10,10 +10,11 @@ function dajPustyFiltr() {
 }
 
 //------------------------------------------------------------------------------
-function tworzFiltrSamochodow() {
+function tworzFiltrSamochodow(e) {
 
     // ustawienie okna filtra względem nagłówka, który je wywołuje
-    var naglowek = dajNaglowek(dajEventPrawejMyszy());
+//    var naglowek = dajNaglowek(dajEventPrawejMyszy());
+    var naglowek = dajNaglowek(e);
     filtColumn = naglowek.id.replace(/^nag_/, '');
     filtColumnAll[actiView] = filtColumn;
 

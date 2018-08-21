@@ -13,30 +13,24 @@ module.exports = function (config) {
 
         // list of files / patterns to load in the browser
         files: [
-            './src/js/**/*.js',
+            './src/js/components/*.js',
             './test/jasmine/spec/**/*[sS]pec.js'
         ],
 
         // list of files / patterns to exclude
         exclude: [
-            './src/js/map/*',
-            './src/js/lib/*'
+            './src/lib/**',
+            './testingFuncs/**'
         ],
 
         // preprocess matching files before serving them to the browser
         // available preprocessors: https://npmjs.org/browse/keyword/karma-preprocessor
-//        preprocessors: {
-//            '*.js': ['coverage']
-//        },
         preprocessors: {},
 
         // test results reporter to use
         // possible values: 'dots', 'progress'
         // available reporters: https://npmjs.org/browse/keyword/karma-reporter
-//        reporters: ['progress', 'coverage-istanbul'],
-//      reporters: ['kjhtml', 'coverage-istanbul', 'spec'],
-      reporters: ['coverage-istanbul'],
-
+        reporters: ['coverage-istanbul'],
 
         // web server port
         port: 9876,
@@ -54,9 +48,7 @@ module.exports = function (config) {
 
         // start these browsers
         // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
-        browsers: ['ChromeHeadless', 'Firefox'],
-//        browsers: ['PhantomJS', 'Chrome'],
-//        browsers: ['PhantomJS'],
+        browsers: ['ChromeHeadless'],
 
         // Continuous Integration mode
         // if true, Karma captures browsers, runs the tests and exits

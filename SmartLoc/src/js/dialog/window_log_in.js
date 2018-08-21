@@ -5,9 +5,13 @@ function logowanieInit() {
         ["prz_nowe_haslo_anuluj", ukryjZapomnialem],
         ["prz_nowe_haslo_ok", noweHaslo]
     ];
-    akcje_przyc_log.forEach(function (p) {
+//    akcje_przyc_log.forEach(function (p) {
+//        $("#" + p[0]).click(p[1]);
+//    });
+    for (var i = 0; i < akcje_przyc_log.length; i++) {
+        var p = akcje_przyc_log[i];
         $("#" + p[0]).click(p[1]);
-    });
+    }
 
     new PoleLogowania('log_login', 'blad_hasla');
     new PoleLogowania('log_haslo', 'blad_hasla');
