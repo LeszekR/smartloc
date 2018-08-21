@@ -10,7 +10,7 @@ pipelines:
       - step:
           script:
             - echo "proba ci master"
-            - npm --save-dev
+            - npm install --save-dev
             - npm test
     ci_uruchomienie:
       - step:
