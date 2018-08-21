@@ -9,7 +9,7 @@ pipelines:
   default:
     - step:
         script:
-          - echo node -v
+          - node -v
   branches:
     ci_uruchomienie:
       - step:
