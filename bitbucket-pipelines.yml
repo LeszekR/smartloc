@@ -11,11 +11,15 @@ pipelines:
         script:
           - node -v
   branches:
+    master:
+      - step:
+          script:
+            - echo "proba ci master"
     ci_uruchomienie:
       - step:
           caches:
             - node
           script:
             - cd smartloc
-            - npm install
+            - npm install --save-dev
             - npm test
