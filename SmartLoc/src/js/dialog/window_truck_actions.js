@@ -1,8 +1,8 @@
 //------------------------------------------------------------------------------
-function dajEventPrawejMyszy(e) {
-    var evn = e || window.event;
 //function dajEventPrawejMyszy() {
 //    var evn = arguments[0];
+function dajEventPrawejMyszy(e) {
+    var evn = e || window.event;
     evn.preventDefault();
     return evn;
 }
