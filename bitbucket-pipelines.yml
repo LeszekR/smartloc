@@ -10,8 +10,8 @@ pipelines:
       - step:
           script:
             - echo "proba ci master"
-            - npm --prefix ./smartloc/ install --save-dev
-            - npm --prefix ./smartloc/ test
+            - npm --save-dev
+            - npm test
     ci_uruchomienie:
       - step:
           caches:
