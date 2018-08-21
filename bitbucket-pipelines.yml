@@ -8,16 +8,18 @@ pipelines:
   branches:
     master:
       - step:
+          caches:
+            - node
           script:
             - echo "proba ci master"
             - ls
             - npm install --save-dev
-            - npm test
+            - npm --prefix SmartLoc/ test
     ci_uruchomienie:
       - step:
           caches:
             - node
           script:
             - echo "proba ci ci_uruchomienie"
-            - npm --prefix ./smartloc/ install --save-dev
-            - npm --prefix ./smartloc/ test
+            - npm --prefix SmartLoc/ install --save-dev
+            - npm --prefix SmartLoc/ test
