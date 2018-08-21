@@ -1,12 +1,16 @@
 //------------------------------------------------------------------------------
 function dajEventPrawejMyszy(e) {
     var evn = e || window.event;
+//function dajEventPrawejMyszy() {
+//    var evn = arguments[0];
     evn.preventDefault();
     return evn;
 }
 
 //------------------------------------------------------------------------------
-function dajNaglowek(evn) {
+function dajNaglowek(e) {
+    var evn = dajEventPrawejMyszy(e);
+//function dajNaglowek(evn) {
     var naglowek = evn.target;
     if (naglowek.tagName == "DIV")
         naglowek = naglowek.parentNode;

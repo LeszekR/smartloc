@@ -212,8 +212,8 @@ function hideAddrStatusWindow(e) {
 
 // FILTR
 //==============================================================================
-function pokazFiltrSamochodow() {
-    tworzFiltrSamochodow();
+function pokazFiltrSamochodow(e) {
+    tworzFiltrSamochodow(e);
     pokazElement("szyba,okno_filtr_samochodow", false);
 }
 function ukryjFiltrSamochodow() {

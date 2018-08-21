@@ -158,15 +158,22 @@ function usunZleZnaki(wart, argsFunkcZmiana) {
 }
 
 //------------------------------------------------------------------------------
-function bladEmail(email) {
+function bladEmail (email, slownikRef) {
+    if (slownikRef === undefined)
+        slownikRef = slownik;
+
     if (email !== '') {
         var at = email.indexOf("@");
         var kropka = email.lastIndexOf(".");
-        if (at < 1 || kropka < at + 2 || kropka + 2 >= email.length)
-            return slownik['blad_email'];
+        if (at < 1 || kropka < at + 2 || kropka + 3 >= email.length)
+            return slownikRef['blad_email'];
     }
     return '';
 }
+//(function () {
+//    if (typeof module !== 'undefined' && module.exports)
+//        exports.bladEmail = bladEmail;
+//})()
 
 //------------------------------------------------------------------------------
 function silaHasla(haslo) {

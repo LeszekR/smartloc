@@ -1,7 +1,0 @@
-{
-    "baseUrl": "https://localhost",
-    "fileServerFolder": "../../",
-    "integrationFolder": "../testy/cypress/integration",
-    "video": false,    
-    "trashAssetsBeforeRuns": true
-}

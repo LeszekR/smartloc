@@ -32,14 +32,19 @@ $slownik = dajSlownik(false);
         <link rel="stylesheet" type="text/css" href="../css/0404_okna_male.css"> 
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <script src="../js/lib/jquery-3.1.1.min.js"></script>
-        <script src="../js/lib/jquery-ui.min.js"></script>
-        <script src="../js/lib/md5.js"></script>
+        <!--<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.3.1.min.js"></script>-->
+        <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
+        <script type="text/javascript" src="../js/lib/jquery-3.1.1.min.js"></script>
+
+        <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>-->
+        <script type="text/javascript" src="../js/lib/jquery-ui.min.js"></script>
+        <script type="text/javascript" src="../js/lib/md5.js"></script>
         
-        <script type="text/javascript" src="/php/webpage/google_api.php"></script>
+<!--        <script type="text/javascript" src="./php/webpage/google_api.php"></script>-->
+        <script src="./php/webpage/google_api.php"></script>
 
         <!--<script src="../js/tests/event_source.js"></script>-->
-        <script src="../js/tests/test_php.js"></script>
+        <script src="../js/testingFuncs/test_php.js"></script>
  
         <script src="../js/utils/arrayComparator.js"></script>
         <script src="../js/utils/database.js"></script>
