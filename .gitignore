@@ -8,6 +8,7 @@ SmartLoc/Remote Files/
 
 node_modules
 vendor/
+**/coverage/
 
 **/cypress/examples/
 **/cypress/screenshots/
