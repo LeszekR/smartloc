@@ -8,6 +8,7 @@ pipeline {
           echo 'Timestamp task?'
         }
 
+        sh 'npm --prefix SmartLoc/ test'
       }
     }
   }
