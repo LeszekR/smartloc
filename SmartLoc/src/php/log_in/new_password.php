@@ -4,14 +4,14 @@ session_start();
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
-require $ROOT . './php/utils/send_http_response.php';
+require $ROOT . '/php/utils/send_http_response.php';
 
 if (isset($_POST['log_login']) && !empty($_POST['log_login'])) {
 
-    require $ROOT . './php/database/database_ready_functions.php';
-    require $ROOT . './php/utils/get_http_arg.php';
-    require $ROOT . './php/utils/password_generator.php';
-    require $ROOT . './php/mail/send_email.php';
+    require $ROOT . '/php/database/database_ready_functions.php';
+    require $ROOT . '/php/utils/get_http_arg.php';
+    require $ROOT . '/php/utils/password_generator.php';
+    require $ROOT . '/php/mail/send_email.php';
 
     // Login użytkownika, dla którego ma zostać przywrócone hasło
     // TODO zamiast wywoływać tu w linii 9 isset - od razu zastosować getPost('log_login')

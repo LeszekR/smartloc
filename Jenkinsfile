@@ -4,10 +4,6 @@ pipeline {
     stage('Test') {
       steps {
         echo 'Test jenkins pipeline'
-        timestamps() {
-          echo 'Timestamp task?'
-        }
-
       }
     }
   }

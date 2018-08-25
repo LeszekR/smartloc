@@ -13,7 +13,7 @@ $data = false;
 if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
 
     global $ROOT;
-    require $ROOT . './php/database/database_simple_requests.php';
+    require $ROOT . '/php/database/database_simple_requests.php';
 
     $warunki = kryteriaZlecZamkn($grupa_id);
     $data = dajZleceniaWybrane($grupa_id, $warunki);

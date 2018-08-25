@@ -1,0 +1,61 @@
+FROM ubuntu
+
+# RUN apt-get install gnupg2
+
+# Add the PostgreSQL PGP key to verify their Debian packages.
+# It should be the same key as https://www.postgresql.org/media/keys/ACCC4CF8.asc
+RUN apt-key adv --keyserver hkp://p80.pool.sks-keyservers.net:80 --recv-keys B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8
+
+# Ustalenie wersji postgres
+ARG PG_VER=9.6
+
+# Set database connection string params
+# UWAGA: w katalogu {SMARTLOC}/src/conf musi byc plik smartloc_docker.ini, 
+# w ktorym nalezy umiescic db_name i db_user, 
+# jakie maja byc wykorzystane do dostepu do bazy w kontenerze postgres.
+# ARG DB_CONF_FILE=usr/src/db_conf.ini
+# COPY ../../src/conf/smartloc_docker.ini $DB_CONF_FILE
+# ARG DB_USER="$(grep db_user $DB_CONF_FILE | sed 's/.*=[ ]*//g')"
+# ARG DB_NAME="$(grep db_name $DB_CONF_FILE | sed 's/.*=[ ]*//g')"
+# RUN rm $DB_CONF_FILE
+
+# Database password must be declared as env PASS_DB in 'run' command by retrieving it from local machine env, where it should be stored
+# docker run ... -e "PASS_DB=$PASS_DB" ...
+
+# Add PostgreSQL's repository. It contains the most recent stable release of PostgreSQL, ``$PG_VER``.
+RUN echo "deb http://apt.postgresql.org/pub/repos/apt/ precise-pgdg main" > /etc/apt/sources.list.d/pgdg.list
+
+# Install ``python-software-properties``, ``software-properties-common`` and PostgreSQL $PG_VER
+#  There are some warnings (in red) that show up during the build. You can hide
+#  them by prefixing each apt-get statement with DEBIAN_FRONTEND=noninteractive
+RUN apt-get update && apt-get install -y python-software-properties software-properties-common postgresql-$PG_VER postgresql-client-$PG_VER postgresql-contrib-$PG_VER
+
+# Note: The official Debian and Ubuntu images automatically ``apt-get clean``
+# after each ``apt-get``
+
+# Run the rest of the commands as the ``postgres`` user created by the ``postgres-$PG_VER`` package when it was ``apt-get installed``
+USER postgres
+
+# Create a PostgreSQL role and password as set by variables above,
+# then create a database named as set above and owned by the role.
+ENV PASS_DB="xyz"
+RUN /etc/init.d/postgresql start &&\
+    psql --command "CREATE USER postgres WITH SUPERUSER PASSWORD $PASS_DB
+#     psql --command "CREATE USER $DB_USER WITH SUPERUSER PASSWORD $PASS_DB;" &&\
+#     createdb -O $DB_USER $DB_NAME
+
+# Adjust PostgreSQL configuration so that remote connections to the
+# database are possible.
+RUN echo "host all  all    0.0.0.0/0  md5" >> /etc/postgresql/$PG_VER/main/pg_hba.conf
+
+# And add ``listen_addresses`` to ``/etc/postgresql/$PG_VER/main/postgresql.conf``
+RUN echo "listen_addresses='*'" >> /etc/postgresql/$PG_VER/main/postgresql.conf
+
+# Expose the PostgreSQL port
+EXPOSE 5432
+
+# Add VOLUMEs to allow backup of config, logs and databases
+VOLUME ["/etc/postgresql", "/var/log/postgresql", "/var/lib/postgresql"]
+
+# Set the default command to run when starting the container
+CMD ["/usr/lib/postgresql/$PG_VER/bin/postgres", "-D", "/var/lib/postgresql/$PG_VER/main", "-c", "config_file=/etc/postgresql/$PG_VER/main/postgresql.conf"]

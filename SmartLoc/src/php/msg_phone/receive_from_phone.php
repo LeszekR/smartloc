@@ -16,7 +16,7 @@
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    require $ROOT . './php/msg_office/get_pendig_msgs.php';
+    require $ROOT . '/php/msg_office/get_pendig_msgs.php';
 
 
     // prepare confirmation of reception of the message(s)

@@ -1,0 +1,41 @@
+`# source
+https://github.com/bylexus/docker-apache-php7
+
+
+# simple use
+$ docker run -d -P bylexus/apache-php7
+
+
+# with all the options
+$ docker run -d -p 8080:80 /
+    -v /home/user/webroot:/var/www /
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' /
+    bylexus/apache-php7
+
+# moja (lamania linii w wersji dla powershell)
+docker run -d --rm `
+    --name apache `
+    -p 49001:80 -p 49002:443 `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www `
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
+    zarzur/apache-php7
+
+
+# moja (lamania linii w wersji dla powershell)
+docker run -d --rm `
+    --name smartloc `
+    -p 49080:80 -p 49443:443 `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc/src `
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
+    zarzur/smartloc-apache-php7
+
+# postgres
+docker run -d `
+--name postgres_smtl `
+-p 5434:5432 `
+-e POSTGRES_USERNAME=pg `
+-e POSTGRES_PASSWORD=$Env:PASS_DB `
+-e POSTGRES_DBNAME=rm_robocza_develop `
+-v c:/Programy/000_Backup/Back_000_00_Baza/BazaDanych/rm_robocza:/tmp/baza_dump `
+postgresqlaas/docker-postgresql-9.6

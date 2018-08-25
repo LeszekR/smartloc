@@ -8,8 +8,8 @@
 
 // get the truck id and the driver's name from database
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . './php/msg_phone/receive_from_phone.php';
-require $ROOT . './php/database/get_phone_data.php';
+require $ROOT . '/php/msg_phone/receive_from_phone.php';
+require $ROOT . '/php/database/get_phone_data.php';
 
 $phoneData = getPhoneData($phone);
 msgFromPhone($phoneData, $messages, 'sms');

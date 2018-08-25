@@ -6,8 +6,8 @@ receiveSent();
 function receiveSent() {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//    require $ROOT . './php/utils/compression.php';
-//    require $ROOT . './php/utils/send_http_response.php';
+//    require $ROOT . '/php/utils/compression.php';
+//    require $ROOT . '/php/utils/send_http_response.php';
 //    // phone missing - exit
 //    if (!isset($_POST['t'])) {
 //        sendHttpResponse(400, 'brak_tel_w_http');

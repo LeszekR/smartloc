@@ -6,12 +6,12 @@ receiveMsgFromPhone();
 function receiveMsgFromPhone() {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    require $ROOT . './php/database/database_ready_functions.php';
-    require $ROOT . './php/utils/dictionary.php';
-    require $ROOT . './php/utils/compression.php';
-    require $ROOT . './php/utils/send_http_response.php';
-    require $ROOT . './php/msg_phone/receive_from_phone.php';
-    require $ROOT . './php/msg_phone/send_to_phone.php';
+    require $ROOT . '/php/database/database_ready_functions.php';
+    require $ROOT . '/php/utils/dictionary.php';
+    require $ROOT . '/php/utils/compression.php';
+    require $ROOT . '/php/utils/send_http_response.php';
+    require $ROOT . '/php/msg_phone/receive_from_phone.php';
+    require $ROOT . '/php/msg_phone/send_to_phone.php';
 
     $newPassword = false;
 
@@ -21,7 +21,7 @@ function receiveMsgFromPhone() {
     }
 
     // get phone data from DB - exit if missing
-    require $ROOT . './php/database/get_phone_data.php';
+    require $ROOT . '/php/database/get_phone_data.php';
 
     $phone = sanitizeText($_POST['t']);
     $phoneData = getPhoneData($phone);
@@ -62,7 +62,7 @@ function receiveMsgFromPhone() {
     //--------------------------------------------------------------------------
     // request for new password
     if ($newPassword) {
-        require $ROOT . './php/msg_phone/passw_phone_request.php';
+        require $ROOT . '/php/msg_phone/passw_phone_request.php';
         $newPosition = phonePasswRequest($phoneData, $message);
     }
 
@@ -87,7 +87,7 @@ function receiveMsgFromPhone() {
                         . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
             }
             else {
-                require $ROOT . './php/data_record/record_pics.php';
+                require $ROOT . '/php/data_record/record_pics.php';
 
                 $orderNo = selOrderNo($regNo);
                 if ($orderNo) {
@@ -111,7 +111,7 @@ function receiveMsgFromPhone() {
 
     // update estimated time to the next route stop duration 
     if ($newPosition) {
-        require $ROOT . './php/map_functions/route_duration.php';
+        require $ROOT . '/php/map_functions/route_duration.php';
         newRouteDuration($phoneData['samochod_id']);
     }
 }
