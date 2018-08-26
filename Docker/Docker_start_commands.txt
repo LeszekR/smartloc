@@ -1,4 +1,49 @@
-`# source
+# POSTGRES
+docker run -d --rm `
+    --name postgres `
+    -p 5434:5432 `
+    -v c:/Programy/000_Backup/Back_000_00_Baza/Latest:/tmp/baza_dump:ro `
+    zarzur/postgres-pl
+
+
+# SMARTLOC
+# (lamania linii w wersji dla powershell)
+docker run -d --rm `
+    --name smartloc `
+    -p 9080:80 -p 9443:443 `
+    -e "PASS_DB=$Env:PASS_DB" `
+    --link postgres `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc:ro `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc/src:ro `
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
+    zarzur/smartloc-php7
+
+
+# TESTY JS
+docker run -d --rm `
+    --name nodetest `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc `
+    zarzur/node-testools `
+    tail -f /dev/null
+    
+
+
+# CYPRESS
+docker run -d --rm `
+    --name cypress `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc `
+    zarzur/cypress-brows `
+
+#docker run -d --rm `
+#    --name cypress `
+#    --volumes-from smartloc `
+#    zarzur/cypress-brows `
+#    tail -f /dev/null
+
+
+
+# -------------------------------------------------------------------------
+# source
 https://github.com/bylexus/docker-apache-php7
 
 
@@ -21,21 +66,3 @@ docker run -d --rm `
     zarzur/apache-php7
 
 
-# moja (lamania linii w wersji dla powershell)
-docker run -d --rm `
-    --name smartloc `
-    -p 49080:80 -p 49443:443 `
-    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc `
-    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc/src `
-    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
-    zarzur/smartloc-apache-php7
-
-# postgres
-docker run -d `
---name postgres_smtl `
--p 5434:5432 `
--e POSTGRES_USERNAME=pg `
--e POSTGRES_PASSWORD=$Env:PASS_DB `
--e POSTGRES_DBNAME=rm_robocza_develop `
--v c:/Programy/000_Backup/Back_000_00_Baza/BazaDanych/rm_robocza:/tmp/baza_dump `
-postgresqlaas/docker-postgresql-9.6

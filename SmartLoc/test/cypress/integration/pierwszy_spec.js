@@ -14,4 +14,8 @@ describe('WEJŚCIE NA STRONĘ', function () {
 
 //        cy.pause();
     })
+    
+    it ('Logs again', function() {
+        cy.get('#log_login');
+    })
 })

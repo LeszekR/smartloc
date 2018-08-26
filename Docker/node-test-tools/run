@@ -1,0 +1,9 @@
+#!/bin/bash
+
+# CI version
+#cd /var/www/smartloc;
+#cypress run;
+
+# Manual version
+tail -f /dev/null
+
