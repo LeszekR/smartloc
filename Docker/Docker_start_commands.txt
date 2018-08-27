@@ -1,10 +1,11 @@
 # POSTGRES
 docker run -d --rm `
     --name postgres `
+    -e "PASS_DB=$Env:PASS_DB_RM" `
+    -e "PASS_DB=$Env:PASS_DB" `
     -p 5434:5432 `
-    -v c:/Programy/000_Backup/Back_000_00_Baza/Latest:/tmp/baza_dump:ro `
+    -v c:/Programy/000_Backup/Back_000_00_Baza/Latest:/tmp:ro `
     zarzur/postgres-pl
-
 
 # SMARTLOC
 # (lamania linii w wersji dla powershell)
@@ -19,6 +20,24 @@ docker run -d --rm `
     zarzur/smartloc-php7
 
 
+# TESTY JS
+docker run -d --rm `
+    --name nodetest `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www `
+    -v c:/Programy/004_00_SmartLoc/Docker/node-test-tools:/usr/local/bin `
+    zarzur/node-testools `
+    /bin/bash /usr/local/bin/open
+
+# TU DODAÆ SKRYPT KTÓRY ZACZEKA A¯ POSTGRES WYSTARTUJE
+docker exec postgres /bin/bash tmp/smartloc_db_init 
+
+
+
+# --------------------------------
+docker stop nodetest smartloc postgres
+
+
+# --------------------------------
 # TESTY JS
 docker run -d --rm `
     --name nodetest `
