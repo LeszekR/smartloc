@@ -2,6 +2,8 @@
 !.gitignore
 !.htaccess
 
+@*
+
 SmartLoc/.bowerrc/
 SmartLoc/nbproject/
 SmartLoc/Remote Files/

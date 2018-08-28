@@ -4,6 +4,7 @@ pipelines:
   branches:
     master:
       - step:
+          trigger: manual
           caches:
             - node
           script:
@@ -14,6 +15,7 @@ pipelines:
             - npm test
     ci_uruchomienie:
       - step:
+          trigger: manual
           caches:
             - node
           script:
