@@ -1,3 +1,10 @@
+
+# UWAGA 
+# - znaki łamania linii - wersja dla WINDOWS,
+# - adresy montowanch folderów - wersja na laptopie LR
+# dla LINUXa i innego komputera trzeba je odpowiednio podmienić.
+
+
 # UTWORZENIE KONTENERÓW DLA SMARTLOC I TESTÓW NODE ORAZ WCZYTANIE BAZY DANYCH
 # POSTGRES
 docker run -d --rm `
