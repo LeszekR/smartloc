@@ -62,7 +62,7 @@ VOLUME $LOCAL_PACKAGE_DIR
 COPY package.json ${LOCAL_PACKAGE_DIR}/package.json
 COPY package-lock.json ${LOCAL_PACKAGE_DIR}/package-lock.json
 
-# add here entrypoint checking versions of installed deps - stopping run if versions differ from current
+# add here entrypoint checking versions of installed deps => and stopping run if versions differ from current
 #COPY docker-entrypoint.sh /usr/local/bin/
 #RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
 #ENTRYPOINT ["docker-entrypoint.sh"]

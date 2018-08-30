@@ -1,19 +1,19 @@
 #!/usr/bin/env groovy
 pipeline {
-  agent {
-    docker {
-      image '8.11.4-alpine'
+    agent any
+    stages {
+        stage('Test') {
+            agent {
+                docker {
+                    image 'zarzur/node-testools'
+                }
+            }
+            steps {
+                echo 'Wykonanie testow - pierwszy i drugi'
+                sh 'echo $(pwd)'
+                sh 'cd ./SmartLoc'
+                sh 'node_modules/.bin/cypress run '
+            }
+        }
     }
-
-  }
-  stages {
-    stage('Test') {
-      steps {
-        echo 'Przejscie do folderu WebApp: SmartLoc'
-        sh 'cd ./SmartLoc'
-        echo 'Wykonanie testow'
-        sh 'node ./rozne/jenkinsTest.js'
-      }
-    }
-  }
 }

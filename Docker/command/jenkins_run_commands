@@ -1,10 +1,39 @@
-docker run -u root --rm -d -p 49000:8080 -v c:/IDE/Jenkins/data:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock jenkinsci/blueocean
-
 # local repo, persistent data
-docker run -u root -d `
+docker run -d `
+-u root `
 -v /var/run/docker.sock:/var/run/docker.sock `
--p 49002:8080 `
+-p 49001:8080 `
+-v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
 -v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
 -v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
 --name jenkins-loc `
 zarzur/jenkins
+
+# local repo, persistent data
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
+-v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+-v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
+--name jenkins-loc `
+jenkinsci/blueocean
+
+
+# OTHER TAKES
+# ------------------------------------------------------------------------------
+# docker run -u root -s-rm -d `
+# -p 49000:8080 `
+# -v c:/IDE/Jenkins/data:/var/jenkins_home `
+# -v /var/run/docker.sock:/var/run/docker.sock `
+# jenkinsci/blueocean
+
+# local repo, persistent data
+# docker run -u root -d `
+# -v /var/run/docker.sock:/var/run/docker.sock `
+# -p 49002:8080 `
+# -v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+# -v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
+# --name jenkins-loc `
+# zarzur/jenkins
