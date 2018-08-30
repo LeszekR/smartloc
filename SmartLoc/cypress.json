@@ -1,5 +1,5 @@
 {
-  "baseUrl":                "https://smartloc",
+  "baseUrl":                "http://172.17.0.3",
   "fileServerFolder":       "./",
   "fixturesFolder":         "./test/cypress/fixtures",
   "integrationFolder":      "./test/cypress/integration",

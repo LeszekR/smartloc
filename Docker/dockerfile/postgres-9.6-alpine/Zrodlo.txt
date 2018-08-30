@@ -1,0 +1,5 @@
+https://hub.docker.com/_/postgres/
+
+a dok³adniej:
+
+https://github.com/docker-library/postgres/blob/5673b8988b3d411f0ba6b9e73e48cf6986cc959d/9.6/alpine/Dockerfile

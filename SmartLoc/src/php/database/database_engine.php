@@ -28,6 +28,7 @@ class BazaPg {
     private static $prep_stat = [];
     private static $host = "";
     private static $baza = "";
+    private static $port = "";
 
     //......................................................
 //    private static function setDataBaseAddr() {
@@ -77,11 +78,13 @@ class BazaPg {
             $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
             
             $host = $ini['db_host'];
+            $port = $ini['db_port'];
             $baza = $ini['db_name'];
             $uzytk = $ini['db_user'];
-            $haslo = getenv('PASS_DB');
+//            $haslo = getenv('PASS_DB');
+            $haslo = 'alpp';
 
-            self::$db = pg_pconnect("host=$host dbname=$baza user=$uzytk password=$haslo");
+            self::$db = pg_pconnect("host=$host dbname=$baza port=$port user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
                 throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 

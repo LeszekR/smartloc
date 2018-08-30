@@ -36,9 +36,9 @@
  */
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . './php/database/database_engine.php';
-require $ROOT . './php/utils/sanitation.php';
-require $ROOT . './php/utils/send_data.php';
+require $ROOT . '/php/database/database_engine.php';
+require $ROOT . '/php/utils/sanitation.php';
+require $ROOT . '/php/utils/send_data.php';
 
 //------------------------------------------------------------------------------
 // zwraca 2 możliwe wartości:

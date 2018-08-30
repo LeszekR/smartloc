@@ -1,0 +1,49 @@
+# --------------------------------
+# TESTY JS
+docker run -d --rm `
+    --name nodetest `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc `
+    zarzur/node-testools `
+    tail -f /dev/null
+    
+
+
+# CYPRESS
+docker run -d --rm `
+    --name cypress `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www/smartloc `
+    zarzur/cypress-brows `
+
+#docker run -d --rm `
+#    --name cypress `
+#    --volumes-from smartloc `
+#    zarzur/cypress-brows `
+#    tail -f /dev/null
+
+
+
+# -------------------------------------------------------------------------
+# source
+https://github.com/bylexus/docker-apache-php7
+
+
+# simple use
+$ docker run -d -P bylexus/apache-php7
+
+
+# with all the options
+$ docker run -d -p 8080:80 /
+    -v /home/user/webroot:/var/www /
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' /
+    bylexus/apache-php7
+
+# moja (lamania linii w wersji dla powershell)
+docker run -d --rm `
+    --name apache `
+    -p 49001:80 -p 49002:443 `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www `
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
+    zarzur/apache-php7
+
+
+
