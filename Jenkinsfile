@@ -1,10 +1,10 @@
 #!/usr/bin/env groovy
 pipeline {
-    agent {
-        docker {
-            image 'alpine:3.8'
-        }
-    }
+//    agent {
+//        docker {
+//            image 'alpine:3.8'
+//        }
+//    }
     stages {
         stage('Test') {
             agent {
