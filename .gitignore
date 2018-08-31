@@ -26,6 +26,16 @@ vendor/
 @ci
 @docker
 
+# jenkins
+# odkomentowac ponizsza linie aby dodac wybrane pliki Jenkinsa do git
+Jenkins
+Jenkins/*/*/
+!Jenkins/**/fingerprints
+!Jenkins/**/jobs
+!Jenkins/**/secrets
+!Jenkins/**/updates
+!Jenkins/**/users
+
 # misc
 SmartLoc/dane/zdjecia/tmp/
 Pliki_pomocnicze/

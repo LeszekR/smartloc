@@ -2,7 +2,7 @@
 pipeline {
     agent {
         docker {
-            image 'zarzur/alpine:3.8'
+            image 'alpine:3.8'
         }
     }
     stages {

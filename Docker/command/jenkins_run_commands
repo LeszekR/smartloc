@@ -2,6 +2,16 @@
 docker run -d `
 -u root `
 -v /var/run/docker.sock:/var/run/docker.sock `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc:/var/repo:ro `
+-v c:/IDE/Jenkins/local:/var/jenkins_home:rw `
+--name jenkins-loc `
+zarzur/jenkins
+
+# local repo, persistent data
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
 -p 49001:8080 `
 -v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
 -v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
