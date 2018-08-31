@@ -4,8 +4,8 @@ pipeline {
         stage('Test') {
             agent {
                 docker {
-                    image 'zarzur/node-testools:latest'
                     alwaysPull false
+                    image 'zarzur/node-testools:latest'
                 }
             }
             steps {
