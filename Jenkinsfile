@@ -5,6 +5,7 @@ pipeline {
             agent {
                 docker {
                     image 'zarzur/node-testools:latest'
+                    alwaysPull false
                 }
             }
             steps {
