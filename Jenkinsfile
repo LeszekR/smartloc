@@ -1,15 +1,10 @@
 #!/usr/bin/env groovy
 pipeline {
-//    agent {
-//        docker {
-//            image 'alpine:3.8'
-//        }
-//    }
     stages {
         stage('Test') {
             agent {
                 docker {
-                    image 'zarzur/node-testools'
+                    image 'zarzur/node-testools:latest'
                 }
             }
             steps {
