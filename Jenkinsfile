@@ -12,10 +12,9 @@ pipeline {
             steps {
                 echo 'Wykonanie testow - pierwszy i drugi'
                 sh 'pwd'
-                sh 'cd ./SmartLoc'
-                sh 'echo $(pwd)'
+                sh 'cd SmartLoc'
                 sh 'pwd'
-                sh 'echo $(ls)'
+                sh 'ls'
                 sh '/node_modules/.bin/cypress run '
             }
         }
