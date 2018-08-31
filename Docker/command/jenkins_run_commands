@@ -1,4 +1,25 @@
 # local repo, persistent data
+docker run -d --rm `
+-u root `
+-e "DOCKER_HOST=npipe:////./pipe/docker_engine" `
+-p 49001:8080 `
+-v c:/Programy/004_00_SmartLoc:/var/repo:ro `
+-v c:/IDE/Jenkins/local:/var/jenkins_home:rw `
+--name jenkins-npipe `
+zarzur/jenkins
+
+# local repo, persistent data
+docker run -d --rm `
+-u root `
+-v tcp://localhost:2375:/var/run/docker.sock `
+-p 49002:8080 `
+-v c:/Programy/004_00_SmartLoc:/var/repo:ro `
+-v c:/IDE/Jenkins/local:/var/jenkins_home:rw `
+--name jenkins-tcp `
+zarzur/jenkins
+
+
+# local repo, persistent data
 docker run -d `
 -u root `
 -v /var/run/docker.sock:/var/run/docker.sock `
