@@ -1,6 +1,10 @@
 #!/usr/bin/env groovy
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'zarzur/alpine:3.8'
+        }
+    }
     stages {
         stage('Test') {
             agent {
@@ -10,9 +14,12 @@ pipeline {
             }
             steps {
                 echo 'Wykonanie testow - pierwszy i drugi'
-                sh 'echo $(pwd)'
+                sh 'pwd'
                 sh 'cd ./SmartLoc'
-                sh 'node_modules/.bin/cypress run '
+                sh 'echo $(pwd)'
+                sh 'pwd'
+                sh 'echo $(ls)'
+                sh '/node_modules/.bin/cypress run '
             }
         }
     }
