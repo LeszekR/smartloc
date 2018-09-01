@@ -13,9 +13,9 @@ pipeline {
                 parallel firstBranch: {
                     echo 'Parallel one'
                     echo 'Wykonanie testow - ZACZYNAM'
-                    pwd()
+                    echo pwd()
                     dir ('SmartLoc') {
-                        pwd()
+                        echo pwd()
                         sh 'ls'
                         sh '/node_modules/.bin/cypress run '
                         sh 'make check || true' 
