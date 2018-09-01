@@ -17,14 +17,6 @@ pipeline {
                         echo "$TEXT_1"
                         echo "${MONIO}"
                         
-                        // maile
-                        mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
-                        mail bcc: '', 
-                            body: 'Test maila multi address', 
-                            cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
-                            from: 'Jenkins', 
-                            replyTo: '', 
-                            subject: 'Jenkins mail'
                     }
                 }, duzoRoznychRzeczy: {
                     echo 'TU SIE NIE UDA'
@@ -43,10 +35,26 @@ pipeline {
                         sh '/node_modules/.bin/cypress run '
                         sh 'make check || true' 
                     }
-                    junit '**/build/test-reports/*.xml'
                 },
                 failFast: false
             }
+        }
+    }
+    
+    post {
+        always {
+            junit '**/build/test-reports/*.xml'
+            
+            // maile
+            mail bcc: '', 
+                body: 'Test maila multi address', 
+                cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
+                from: 'Jenkins', 
+                replyTo: '', 
+                subject: 'Jenkins mail'            
+        }
+        failure {
+            mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
         }
     }
 }
