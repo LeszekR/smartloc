@@ -40,26 +40,25 @@ pipeline {
                 failFast: false
             }
         }
-    }
-    
-    post {
-        always {
-            echo 'post:always: KONIEC TESTU'
-            
-            junit '**/build/test-reports/*.xml'
-            
-            // maile
-            echo 'Wysyłam maile zawsze'
-            mail bcc: '', 
+        post {
+            always {
+                echo 'post:always: KONIEC TESTU'
+                
+                junit '**/build/test-reports/*.xml'
+                
+                // maile
+                echo 'Wysyłam maile zawsze'
+                mail bcc: '', 
                 body: 'Test maila multi address', 
                 cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
                 from: 'Jenkins', 
                 replyTo: '', 
                 subject: 'Jenkins mail'            
+            }
+            failure {
+                echo 'Wysyłam maile po porażce'
+                mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
+            }
         }
-        failure {
-            echo 'Wysyłam maile po porażce'
-            mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
-        }
-    }
+    }    
 }
