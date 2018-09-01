@@ -10,35 +10,40 @@ pipeline {
                 }
             }
             steps {
-                parallel firstBranch: {
-                    echo 'Parallel one'
+                parallel tekstyMaile: {
+                    // teksty
+                    echo 'TESKSTY I MAILE'
+                    withEnv(['TEXT_1=ziutek', 'MONIO=kiszka' ]) {
+                        echo "$TEXT_1"
+                        echo "${MONIO}"
+                        
+                        // maile
+                        mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
+                        mail bcc: '', 
+                            body: 'Test maila multi address', 
+                            cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
+                            from: 'Jenkins', 
+                            replyTo: '', 
+                            subject: 'Jenkins mail'
+                    }
+                }, duzoRoznychRzeczy: {
+                    echo 'TU SIE NIE UDA'
                     echo 'Wykonanie testow - ZACZYNAM'
-                    echo pwd()
+
+                    wrap([$class: 'TimestamperBuildWrapper']) {
+                        echo '"WRAP" timestamping'
+                        writeFile file: 'build/write-file-test.txt', text: 'Krótka historyjka krwawego starcia'
+                        echo 'koniec wrapa'
+                    }
+                    def katalog=pwd()
+                    echo "$katalog"
                     dir ('SmartLoc') {
                         echo pwd()
                         sh 'ls'
                         sh '/node_modules/.bin/cypress run '
                         sh 'make check || true' 
                     }
-                    wrap([$class: 'TimestamperBuildWrapper']) {
-                        echo '"WRAP" timestamping'
-                        writeFile file: 'build/write-file-test.txt', text: 'Krótka historyjka krwawego starcia'
-                        echo 'koniec wrapa'
-                    }
                     junit '**/build/test-reports/*.xml'
-                    mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
-                    mail bcc: '', 
-                        body: 'Test maila multi address', 
-                        cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
-                        from: 'Jenkins', 
-                        replyTo: '', 
-                        subject: 'Jenkins mail'
-                }, secondBranch: {
-                    echo 'Parallel two'
-                    withEnv(['TEXT_1=ziutek', 'MONIO=kiszka' ]) {
-                        echo "$TEXT_1"
-                        echo "${MONIO}"
-                    }
                 },
                 failFast: false
             }
