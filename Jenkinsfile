@@ -2,13 +2,6 @@
 pipeline {
     agent none
     stages {
-        stage ('Local SCM Checkout') {
-            agent any
-            steps {
-                checkout scm
-                echo 'Repo pobrane'
-            }
-        }
         stage('Test') {
             agent {
                 docker {
@@ -33,13 +26,13 @@ pipeline {
                         echo '"WRAP" timestamping'
                         writeFile file: 'build/write-file-test.txt', text: 'Krótka historyjka krwawego starcia'
                         echo 'koniec wrapa'
-                    }
     
-                    sh 'pwd'
-                    dir ('SmartLoc') {
                         sh 'pwd'
-                        sh '/node_modules/.bin/cypress run '
-                        sh 'make check || true' 
+                        dir ('SmartLoc') {
+                            sh 'pwd'
+                            sh '/node_modules/.bin/cypress run '
+                            sh 'make check || true' 
+                        }
                     }
                 },
                 failFast: false
@@ -55,11 +48,11 @@ pipeline {
             
             // maile
             mail bcc: '', 
-                body: 'Test maila multi address', 
-                cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
-                from: 'Jenkins', 
-                replyTo: '', 
-                subject: 'Jenkins mail'            
+            body: 'Test maila multi address', 
+            cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
+            from: 'Jenkins', 
+            replyTo: '', 
+            subject: 'Jenkins mail'            
         }
         failure {
             mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
