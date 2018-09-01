@@ -1,3 +1,4 @@
+#!/bin/bash
 until psql -U "postgres" -c '\q'; do
   echo "Postgres is unavailable - sleeping"
   sleep 1

@@ -1,0 +1,44 @@
+version: '3'
+services:
+    db:
+        image: zarzur/postgres
+        container_name: dc-postgres
+        ports: 
+            - "5434:5432"
+        volumes:
+            - "c:/Programy/000_Backup/Back_000_00_Baza/Latest:/tmp/db:ro"
+#            - "c:/Programy/004_00_SmartLoc/Docker/script:/tmp/script:ro"
+#            - "~/Docker/script:/tmp/script:ro"
+        environment: 
+            - PASS_DB
+        entrypoint: docker-entrypoint.sh postgres
+#        command: /tmp/script/wait-for-postgres.sh && /tmp/script/smartloc_db_init.sh
+        command: ["cat", "/tmp/script/wait-for-postgres.sh"]
+        
+    web:
+        image: zarzur/smartloc-php7
+        container_name: dc-web
+        ports:
+            - "9080:80"
+            - "9443:443"
+        environment: 
+            - PASS_DB
+            - "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"
+        volumes:
+            - "c:/Programy/004_00_Smartloc/SmartLoc:/var/www/smartloc:ro"
+            - "c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc/src:ro"
+        depends_on: 
+            - db
+        
+    nodetest:
+        image: zarzur/node-testools
+        container_name: dc_nodetest
+        volumes: 
+            - "c:/Programy/004_00_Smartloc/SmartLoc:/var/www/smartloc:ro"
+        depends_on: 
+            - web
+#        command: cd /var/www/smartloc && cypress run
+        
+            
+    
+        

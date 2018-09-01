@@ -14,15 +14,15 @@ pipeline {
                     wrap([$class: 'TimestamperBuildWrapper']) {
                         withEnv(['TEXT_1=Macierek Chwinia', 'MONIO=Stefania BUŁA-RAK' ]) {
                             echo "$TEXT_1"
-                            echo "${MONIO}"
-                        
+                            echo "${MONIO}"                        
                         }
                     }
                 }, 
                 duzoRoznychRzeczy: {
                     dir ('SmartLoc') {
                         script {
-                            sh '/node_modules/.bin/cypress run || true'
+//                            sh '/node_modules/.bin/cypress run || true'
+                            sh '/node_modules/.bin/cypress run'
                         }
                     }
                 },
@@ -30,12 +30,10 @@ pipeline {
             }
             post {
                 always {
-                    echo 'post:always: ZAWSZE NA KONIEC TESTU'
-                    
+                    echo 'JUnit always'
                     junit '**/build/test-reports/*.xml'
                     
-                    // maile
-                    echo 'Wysyłam maile zawsze'
+                    echo 'Wysyłam maile grupie zawsze'
                     mail bcc: '', 
                     body: 'Test maila multi address', 
                     cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
@@ -44,11 +42,9 @@ pipeline {
                     subject: 'Jenkins mail multi'            
                 }
                 failure {
-                    echo 'post:failure GDY PORAŻKA'
-                    
-                    echo 'JUnit w akcji'
+                    echo 'JUnit porażka'
                     junit '**/build/test-reports/*.xml'
-                    echo 'Wysyłam maile po porażce'
+                    echo 'Wysyłam mail autorowi po porażce'
                     mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
                 }
             }

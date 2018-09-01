@@ -9,7 +9,7 @@
 # POSTGRES
 docker run -d --rm `
     --name postgres `
-    -e "PASS_DB=$Env:PASS_DB_RM" `
+    -e "PASS_DB_RM=$Env:PASS_DB_RM" `
     -e "PASS_DB=$Env:PASS_DB" `
     -p 5434:5432 `
     -v c:/Programy/000_Backup/Back_000_00_Baza/Latest:/tmp/db:ro `
