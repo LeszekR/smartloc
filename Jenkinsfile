@@ -11,7 +11,7 @@ pipeline {
             }
             steps {
                 parallel teksty: {
-                    echo 'CRON => ZACZYNAM teksty'
+                    echo 'CRON => ZACZYNAM teksty ponownie'
 
                     withEnv(['TEXT_1=Macierek Chwinia', 'MONIO=Stefania BUŁA-RAK' ]) {
                         echo "$TEXT_1"
