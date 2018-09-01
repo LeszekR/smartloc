@@ -1,7 +1,14 @@
 #!/usr/bin/env groovy
 pipeline {
-    agent any
+    agent none
     stages {
+        stage ('Local SCM Checkout') {
+            agent any
+            steps {
+                checkout scm
+                echo 'Repo pobrane'
+            }
+        }
         stage('Test') {
             agent {
                 docker {
@@ -27,11 +34,10 @@ pipeline {
                         writeFile file: 'build/write-file-test.txt', text: 'Krótka historyjka krwawego starcia'
                         echo 'koniec wrapa'
                     }
-                    def katalog=pwd()
-                    echo "$katalog"
+    
+                    sh 'pwd'
                     dir ('SmartLoc') {
-                        echo pwd()
-                        sh 'ls'
+                        sh 'pwd'
                         sh '/node_modules/.bin/cypress run '
                         sh 'make check || true' 
                     }
@@ -43,6 +49,8 @@ pipeline {
     
     post {
         always {
+            echo 'post:always: KONIEC TESTU'
+            
             junit '**/build/test-reports/*.xml'
             
             // maile
