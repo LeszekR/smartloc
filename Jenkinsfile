@@ -47,16 +47,17 @@ pipeline {
                     
                     // maile
                     echo 'Wysyłam maile zawsze'
-                    mail bcc: '', 
-                    body: 'Test maila multi address', 
-                    cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
-                    from: 'Jenkins', 
-                    replyTo: '', 
-                    subject: 'Jenkins mail'            
+                        mail bcc: '', 
+                        body: 'Test maila multi address', 
+                        cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
+                        from: 'zarzur@wp.pl', 
+                        replyTo: 'zarzur@wp.pl', 
+                        subject: 'Jenkins mail multi'            
                 }
                 failure {
                     echo 'Wysyłam maile po porażce'
-                    mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
+                    mail bcc: '', body: 'Test maila single address - contains "from"', cc: '', from: 'zarzur@wp.pl', replyTo: '', subject: 'Jenkins mail single-from', to: 'zarzur@wp.pl'
+                    mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
                 }
             }
         }
