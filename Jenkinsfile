@@ -10,12 +10,37 @@ pipeline {
                 }
             }
             steps {
-                echo 'Wykonanie testow - pierwszy i drugi'
-                sh 'pwd'
-                sh 'cd SmartLoc'
-                sh 'pwd'
-                sh 'ls'
-                sh '/node_modules/.bin/cypress run '
+                echo 'Wykonanie testow - ZACZYNAM'
+                pwd()
+                dir ('SmartLoc') {
+                    pwd()
+                    sh 'ls'
+                    sh '/node_modules/.bin/cypress run '
+                    sh 'make check || true' 
+                }
+                wrap([$class: 'TimestamperBuildWrapper']) {
+                    echo '"WRAP" timestamping'
+                    writeFile file: 'build/write-file-test.txt', text: 'Krótka historyjka krwawego starcia'
+                    echo 'koniec wrapa'
+                }
+                junit '**/build/test-reports/*.xml'
+                mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
+                mail bcc: '', 
+                    body: 'Test maila multi address', 
+                    cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
+                    from: 'Jenkins', 
+                    replyTo: '', 
+                    subject: 'Jenkins mail'
+                parallel firstBranch: {
+                    echo 'Parallel one'
+                }, secondBranch: {
+                    echo 'Parallel two'
+                },
+                failFast: false
+                withEnv(['TEXT_1=ziutek', 'MONIO=kiszka' ]) {
+                    echo $TEXT_1
+                    echo ${MONIO}
+                }
             }
         }
     }
