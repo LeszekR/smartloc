@@ -11,7 +11,7 @@ pipeline {
             }
             steps {
                 parallel teksty: {
-                    echo 'CRON => ZACZYNAM teksty ponownie'
+                    echo 'ZACZYNAM teksty ponownie'
 
                     withEnv(['TEXT_1=Macierek Chwinia', 'MONIO=Stefania BUŁA-RAK' ]) {
                         echo "$TEXT_1"
@@ -20,17 +20,23 @@ pipeline {
                     }
                 }, 
                 duzoRoznychRzeczy: {
-                    echo 'CRON => DUŻO RZECZY'
+                    echo 'DUŻO RZECZY'
  
+                    echo 'Przed wrapem'
                     wrap([$class: 'TimestamperBuildWrapper']) {
-                        echo '"WRAP" timestamping'
-                        writeFile file: 'build/write-file-test.txt', text: 'Krótka historyjka krwawego starcia'
-                        echo 'koniec wrapa'
-    
-                        sh 'pwd'
+                        echo 'Wewnatrz wrapa'
+                        
+                        sh 'echo `pwd`'
                         dir ('SmartLoc') {
-                            sh 'pwd'
-                            sh '/node_modules/.bin/cypress run '
+                            sh 'echo `pwd`'
+                            
+                            script {
+                                echo 'SKRYPT początek'
+                                def zmienna = 153
+                                echo "zmienna w SKRYPCIE to: $zmienna"
+                                echo 'SKRYPT koniec'
+                            }
+//                            sh '/node_modules/.bin/cypress run '
                             sh 'make check || true' 
                         }
                     }
@@ -39,7 +45,7 @@ pipeline {
             }
             post {
                 always {
-                    echo 'post:always: KONIEC TESTU'
+                    echo 'post:always: ZAWSZE NA KONIEC TESTU'
                     
                     junit '**/build/test-reports/*.xml'
                     
@@ -53,9 +59,11 @@ pipeline {
                     subject: 'Jenkins mail multi'            
                 }
                 failure {
+                    echo 'post:failure GDY PORAŻKA'
+                    
+                    echo 'JUnit w akcji'
+                    junit '**/build/test-reports/*.xml'
                     echo 'Wysyłam maile po porażce'
-                    mail bcc: '', body: 'Test 2', cc: '', from: 'zarzur@wp.pl', replyTo: 'leszek.rudnicki@rudniccy-magetra.pl', subject: 'Jenkins trial mail', to: 'zarzur@wp.pl'
-                    mail bcc: '', body: 'Test maila single address - contains "from"', cc: '', from: 'zarzur@wp.pl', replyTo: '', subject: 'Jenkins mail single-from', to: 'zarzur@wp.pl'
                     mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
                 }
             }
