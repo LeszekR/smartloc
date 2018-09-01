@@ -36,8 +36,8 @@ pipeline {
                 }, secondBranch: {
                     echo 'Parallel two'
                     withEnv(['TEXT_1=ziutek', 'MONIO=kiszka' ]) {
-                        echo $TEXT_1
-                        echo ${MONIO}
+                        echo "$TEXT_1"
+                        echo "${MONIO}"
                     }
                 },
                 failFast: false
