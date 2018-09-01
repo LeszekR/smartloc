@@ -11,15 +11,17 @@ pipeline {
             }
             steps {
                 parallel tekstyMaile: {
-                    // teksty
                     echo 'TESKSTY I MAILE'
-                    withEnv(['TEXT_1=ziutek', 'MONIO=kiszka' ]) {
+                    echo 'ZACZYNAM teksty'
+
+                    withEnv(['TEXT_1=Macierek Gęsty', 'MONIO=Stefania BUŁA' ]) {
                         echo "$TEXT_1"
                         echo "${MONIO}"
                         
                     }
-                }, duzoRoznychRzeczy: {
-                    echo 'TU SIE NIE UDA'
+                }, 
+                duzoRoznychRzeczy: {
+                    echo 'DUŻO RZECZY'
                     echo 'Wykonanie testow - ZACZYNAM'
 
                     wrap([$class: 'TimestamperBuildWrapper']) {
@@ -47,14 +49,16 @@ pipeline {
             junit '**/build/test-reports/*.xml'
             
             // maile
+            echo 'Wysyłam maile zawsze'
             mail bcc: '', 
-            body: 'Test maila multi address', 
-            cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
-            from: 'Jenkins', 
-            replyTo: '', 
-            subject: 'Jenkins mail'            
+                body: 'Test maila multi address', 
+                cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
+                from: 'Jenkins', 
+                replyTo: '', 
+                subject: 'Jenkins mail'            
         }
         failure {
+            echo 'Wysyłam maile po porażce'
             mail bcc: '', body: 'Test maila single address', cc: '', from: 'Jenkins', replyTo: '', subject: 'Jenkins mail', to: 'zarzur@wp.pl'
         }
     }
