@@ -3,22 +3,23 @@ pipeline {
     agent none
     stages {
         stage('Test') {
-            agent {
-                docker {
-                    alwaysPull false
-                    image 'zarzur/node-testools:latest'
-                }
-            }
-            steps {
-                parallel teksty: {
-                    wrap([$class: 'TimestamperBuildWrapper']) {
-                        withEnv(['TEXT_1=Macierek Chwinia', 'MONIO=Stefania BUŁA-RAK' ]) {
-                            echo "$TEXT_1"
-                            echo "${MONIO}"                        
-                        }
-                    }
-                }, 
-                duzoRoznychRzeczy: {
+            agent any
+//            agent {
+//                docker {
+//                    alwaysPull false
+//                    image 'zarzur/node-testools:latest'
+//                }
+//            }
+//            steps {
+//                parallel teksty: {
+//                    wrap([$class: 'TimestamperBuildWrapper']) {
+//                        withEnv(['TEXT_1=Macierek Chwinia', 'MONIO=Stefania BUŁA-RAK' ]) {
+//                            echo "$TEXT_1"
+//                            echo "${MONIO}"                        
+//                        }
+//                    }
+//                }, 
+//                duzoRoznychRzeczy: {
                     dir ('SmartLoc') {
                         script {
                             step([$class: 'DockerComposeBuilder', 
@@ -33,8 +34,8 @@ pipeline {
                                     useCustomDockerComposeFile: false])                        
                         }
                     }
-                },
-                failFast: false
+                }
+//                failFast: false
             }
             post {
                 always {
