@@ -35,7 +35,7 @@ pipeline {
                                 useCustomDockerComposeFile: false])                        
                     }
                 }
-                v        }
+            }
             //                failFast: false
         }
         post {
