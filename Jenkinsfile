@@ -21,8 +21,16 @@ pipeline {
                 duzoRoznychRzeczy: {
                     dir ('SmartLoc') {
                         script {
-//                            sh '/node_modules/.bin/cypress run || true'
-                            sh '/node_modules/.bin/cypress run'
+                            step([$class: 'DockerComposeBuilder', 
+                                    dockerComposeFile: 'docker-compose.yml', 
+                                    option: [
+                                        $class: 'ExecuteCommandInsideContainer', 
+                                        command: 'up', 
+                                        index: 1, 
+                                        privilegedMode: false, 
+                                        service: 'dockomp', 
+                                        workDir: ''], 
+                                    useCustomDockerComposeFile: false])                        
                         }
                     }
                 },

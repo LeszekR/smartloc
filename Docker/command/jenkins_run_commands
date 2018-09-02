@@ -8,6 +8,11 @@ docker run -d `
 --name jenkins-loc `
 zarzur/jenkins
 
+
+
+
+# OTHER TAKES
+# ------------------------------------------------------------------------------
 # local repo, persistent data
 docker run -d `
 -u root `
@@ -31,8 +36,6 @@ docker run -d `
 jenkinsci/blueocean
 
 
-# OTHER TAKES
-# ------------------------------------------------------------------------------
 # docker run -u root -s-rm -d `
 # -p 49000:8080 `
 # -v c:/IDE/Jenkins/data:/var/jenkins_home `
