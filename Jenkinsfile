@@ -7,8 +7,7 @@ pipeline {
             
             environment{
                 MOJA_ZMIENNA_ENV = 'Ziutek'
-                PASS_DB_TU = $PASS_DB
-            }
+        }
             
             steps {
                 echo "====> ZMIENNE ŚRODOWISKOWE <===="
@@ -21,7 +20,6 @@ pipeline {
                 echo "JOB_URL: ${env.JOB_URL}"
                 echo '---- moje zmienne ----'
                 echo "MOJA_ZMIENNA_ENV: ${MOJA_ZMIENNA_ENV}"
-                echo "PASS_DB_TU: ${env.PASS_DB_TU}"
                 
                 dir ('SmartLoc') {
                     script {
