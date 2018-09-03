@@ -1,13 +1,12 @@
 #!/usr/bin/env groovy
 pipeline {
-    agent none
+    agent any
     stages {
         stage('Test') {
-            agent any
             
             environment{
                 MOJA_ZMIENNA_ENV = 'Ziutek'
-        }
+            }
             
             steps {
                 echo "====> ZMIENNE ŚRODOWISKOWE <===="
