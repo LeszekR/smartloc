@@ -1,8 +1,7 @@
 version: '3'
 services:
-    db:
+    postgres:
         image: zarzur/postgres
-        container_name: postgres
         environment: 
             - PASS_DB
         ports: 
@@ -11,9 +10,8 @@ services:
             - "c:/Programy/000_Backup/Back_000_00_Baza/Latest:/tmp/db:ro"
             - "c:/Programy/004_00_SmartLoc/Docker/script/db_init:/docker-entrypoint-initdb.d:ro"
         
-    web:
+    smartloc:
         image: zarzur/smartloc-php7
-        container_name: smartloc
         environment: 
             - PASS_DB
             - "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"
@@ -23,17 +21,16 @@ services:
         volumes:
             - "c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc/src:ro"
         depends_on: 
-            - db
+            - postgres
         
     nodetest:
         image: zarzur/node-testools
-        container_name: nodetest
         environment: 
             - PASS_DB
         volumes: 
             - "c:/Programy/004_00_Smartloc/SmartLoc:/var/www:rw"
             - "c:/Programy/004_00_SmartLoc/Docker/script:/usr/local/bin/script:ro"
         depends_on: 
-            - web
+            - smartloc
         command: /usr/local/bin/script/cypress-open-ci.sh
             

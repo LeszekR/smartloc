@@ -4,6 +4,6 @@ describe('TESTUJĘ JENKINSA', function () {
     })
     it('dodaje 5 i 3', function() {
         let wynik = 5+3;
-        assert(wynik).equals(8);
+        expect(wynik).to.equal(9);
     })
 })
