@@ -4,21 +4,21 @@ pipeline {
     stages {
         stage('Test') {
             
-            environment{
-                MOJA_ZMIENNA_ENV = 'Ziutek'
-            }
+//            environment{
+//                MOJA_ZMIENNA_ENV = 'Ziutek'
+//            }
             
             steps {
-                echo "====> ZMIENNE ŚRODOWISKOWE <===="
-                echo "ZMIENNE ENV: Running ${env.BUILD_ID} on ${env.JENKINS_URL}"
-                echo "PROJEKT: ${env.JOB_NAME}"
-                echo "CHANGE_AUTHOR: ${env.CHANGE_AUTHOR}"
-                echo "JOB_BASE_NAME: ${env.JOB_BASE_NAME}"
-                echo "NODE_NAME: ${env.NODE_NAME}"
-                echo "WORKSPACE: ${env.WORKSPACE}"
-                echo "JOB_URL: ${env.JOB_URL}"
-                echo '---- moje zmienne ----'
-                echo "MOJA_ZMIENNA_ENV: ${MOJA_ZMIENNA_ENV}"
+//                echo "====> ZMIENNE ŚRODOWISKOWE <===="
+//                echo "ZMIENNE ENV: Running ${env.BUILD_ID} on ${env.JENKINS_URL}"
+//                echo "PROJEKT: ${env.JOB_NAME}"
+//                echo "CHANGE_AUTHOR: ${env.CHANGE_AUTHOR}"
+//                echo "JOB_BASE_NAME: ${env.JOB_BASE_NAME}"
+//                echo "NODE_NAME: ${env.NODE_NAME}"
+//                echo "WORKSPACE: ${env.WORKSPACE}"
+//                echo "JOB_URL: ${env.JOB_URL}"
+//                echo '---- moje zmienne ----'
+//                echo "MOJA_ZMIENNA_ENV: ${MOJA_ZMIENNA_ENV}"
                 
                 dir ('SmartLoc') {
                     script {
