@@ -16,5 +16,7 @@ Jenkins/*/*/
 !Jenkins/**/users
 
 # misc
+**/~*
+**/*~
 BackupWebDeploys/
 Pliki_pomocnicze/

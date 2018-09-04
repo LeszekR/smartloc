@@ -7,11 +7,21 @@ pipeline {
                 dir ('SmartLoc') {                
                     script {
                         def doc_comp_file = "../Docker/compose/web-compose.yml"
-                        step([$class: 'DockerComposeBuilder', 
-                                dockerComposeFile: "$doc_comp_file", 
-                                option: [$class: 'StartAllServices'], 
-                                useCustomDockerComposeFile: true])     
+//                        step([$class: 'DockerComposeBuilder', 
+//                                dockerComposeFile: "$doc_comp_file", 
+//                                option: [$class: 'StartAllServices'], 
+//                                useCustomDockerComposeFile: true])     
                         
+                        step([$class: 'DockerComposeBuilder', 
+                                dockerComposeFile: 'docker/web-compose.yml', 
+                                option: [$class: 'ExecuteCommandInsideContainer', 
+                                    command: '/usr/local/bin/script/cypress-open-ci.sh', 
+                                    index: 1, 
+                                    privilegedMode: false, 
+                                    service: 'nodetest', 
+                                    workDir: ''], 
+                                useCustomDockerComposeFile: true])
+
                         step([$class: 'DockerComposeBuilder', 
                                 dockerComposeFile: "$doc_comp_file", 
                                 option: [$class: 'StopAllServices'], 
