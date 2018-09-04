@@ -4,7 +4,9 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                def job = "-f Docker/compose/web-compose.yml -p '${JOB_NAME}'-${BUILD_ID}"
+                environment {
+                    job = "-f Docker/compose/web-compose.yml -p '${JOB_NAME}'-${BUILD_ID}"
+                }
                 sh docker-compose $job up
                 sh docker-compose $job down
                 
