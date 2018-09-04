@@ -5,8 +5,7 @@ pipeline {
         stage('Test') {
             steps {
                 dir ('SmartLoc') {                
-                    echo pwd()
-                    sh 'echo; echo $(ls -aF --group-directories-first) && echo'
+                    sh 'ls -1aF --group-directories-first'
                     script {
                         def job = "-p '${JOB_NAME}'-${BUILD_ID}"
                         sh "docker-compose ${job} up"
