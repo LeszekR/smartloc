@@ -8,6 +8,18 @@ docker run -d `
 --name jenkins `
 zarzur/jenkins
 
+# ------------------------------------------------------------------------------
+# EXPERIMENTAL: docker-compose
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-v "c:/Program Files/Docker/Docker/resources/bin:/var/run/docker-bin" `
+#-e PATH=${PATH}:/var/run/docker-bin `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc:/var/repo:ro `
+-v c:/IDE/Jenkins/home:/var/jenkins_home:rw `
+--name jenkins-dc `
+zarzur/jenkins
 
 
 

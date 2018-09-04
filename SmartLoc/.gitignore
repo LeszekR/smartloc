@@ -11,6 +11,7 @@ SmartLoc/Remote Files/
 node_modules
 vendor/
 **/coverage/
+**/test_reports
 
 # cypress heavy folders
 **/cypress/examples/

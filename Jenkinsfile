@@ -5,11 +5,17 @@ pipeline {
         stage('Test') {
             steps {
                 dir ('SmartLoc') {                
-                    sh 'ls -1aF --group-directories-first'
                     script {
-                        def job = "-p '${JOB_NAME}'-${BUILD_ID}"
-                        sh "docker-compose ${job} up"
-                        sh "docker-compose ${job} down"
+                        def doc_comp_file = "../Docker/compose/web-compose.yml"
+                        step([$class: 'DockerComposeBuilder', 
+                                dockerComposeFile: "$doc_comp_file", 
+                                option: [$class: 'StartAllServices'], 
+                                useCustomDockerComposeFile: true])     
+                        
+                        step([$class: 'DockerComposeBuilder', 
+                                dockerComposeFile: "$doc_comp_file", 
+                                option: [$class: 'StopAllServices'], 
+                                useCustomDockerComposeFile: true])
                     }
                 }
             }
@@ -19,7 +25,7 @@ pipeline {
     post {
         always {
             echo 'JUnit always'
-            junit '**/build/test-reports/*.xml'
+            junit '**/test_reports/*.xml'
                     
             //            echo 'Wysyłam maile grupie zawsze'
             //            mail bcc: '', 
@@ -30,8 +36,7 @@ pipeline {
             //            subject: 'Jenkins mail multi'            
         }
         failure {
-            echo 'JUnit porażka'
-            junit '**/build/test-reports/*.xml'
+            echo 'Wysyłam mail po porażce'
             //            echo 'Wysyłam mail autorowi po porażce'
             //            mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
         }
