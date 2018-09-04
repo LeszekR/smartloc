@@ -6,26 +6,20 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-                    def doc_comp_file = "Docker/compose/web-compose-ci.yml"
+                    def doc_comp_file = "Docker/compose/test.yml"
                     step([$class: 'DockerComposeBuilder', 
                             dockerComposeFile: "$doc_comp_file", 
                             option: [$class: 'StartAllServices'], 
                             useCustomDockerComposeFile: true])     
-                    sh 'docker ps'
+                    sh 'docker container ls -a'
                     sh 'sleep 2'
-                    sh 'docker ps'
+                    sh 'docker container ls -a'
                     sh 'sleep 2'
-                    sh 'docker ps'
+                    sh 'docker container ls -a'
                     sh 'sleep 2'
-                    sh 'docker ps'
+                    sh 'docker container ls -a'
                     sh 'sleep 2'
-                    sh 'docker ps'
-                    sh 'sleep 2'
-                    sh 'docker ps'
-                    sh 'sleep 2'
-                    sh 'docker ps'
-
-                    sh "docker exec smtl_nodetest_1 /bin/bash -c 'ls /var/www/src'"
+                    sh 'docker container ls -a'
                 }
             }
         }
@@ -34,7 +28,7 @@ pipeline {
     post {
         always {
             script {
-                def doc_comp_file = "Docker/compose/web-compose-ci.yml"                        
+                    def doc_comp_file = "Docker/compose/test.yml"
                 step([$class: 'DockerComposeBuilder', 
                         dockerComposeFile: "$doc_comp_file", 
                         option: [$class: 'StopAllServices'], 
