@@ -3,8 +3,8 @@ pipeline {
     agent any
     stages {
         stage('Test') {
-            dir ('SmartLoc') {                
-                steps {
+            steps {
+                dir ('SmartLoc') {                
                     echo pwd()
                     sh 'echo $(pwd)'
                     script {
