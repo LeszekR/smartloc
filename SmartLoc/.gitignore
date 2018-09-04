@@ -1,4 +1,5 @@
 # hidden
+!.env
 !.htaccess
 
 # ide tools
