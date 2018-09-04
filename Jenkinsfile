@@ -4,11 +4,11 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                environment {
-                    job = "-f Docker/compose/web-compose.yml -p '${JOB_NAME}'-${BUILD_ID}"
+                script {
+                    def job = "-f Docker/compose/web-compose.yml -p '${JOB_NAME}'-${BUILD_ID}"
+                    sh "docker-compose ${job} up"
+                    sh "docker-compose ${job} down"
                 }
-                sh docker-compose $job up
-                sh docker-compose $job down
                 
                 //                dir ('SmartLoc') {
                 //                script {                   
