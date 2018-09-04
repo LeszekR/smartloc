@@ -7,4 +7,4 @@ echo "beginning in: `pwd`";
 
 echo '============ CYPRESS RUN ================================================='; 
 /node_modules/.bin/cypress run; 
-#tail -f /dev/null;
+tail -f /dev/null;

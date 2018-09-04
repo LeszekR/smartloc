@@ -4,24 +4,24 @@ services:
         image: zarzur/postgres
         environment: 
             - PASS_DB
-            - WORKSPACE
+            - SRC="c:/IDE/Jenkins/home/workspace/${JOB_NAME}"
         ports: 
             - "5434:5432"
         volumes:
-            - "${WORKSPACE}/Baza:/tmp/db:ro"
-            - "${WORKSPACE}/Docker/script/db_init:/docker-entrypoint-initdb.d:ro"
+            - "${SRC}/Baza:/tmp/db:ro"
+            - "${SRC}/Docker/script/db_init:/docker-entrypoint-initdb.d:ro"
         
     smartloc:
         image: zarzur/smartloc-php7
         environment: 
             - "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"
             - PASS_DB
-            - WORKSPACE
+            - SRC="c:/IDE/Jenkins/home/workspace/${JOB_NAME}"
         ports:
             - "9080:80"
             - "9443:443"
         volumes:
-            - "${WORKSPACE}/SmartLoc/src:/var/www/smartloc/src:ro"
+            - "${SRC}/SmartLoc/src:/var/www/smartloc/src:ro"
         depends_on: 
             - postgres
         
@@ -29,10 +29,10 @@ services:
         image: zarzur/node-testools
         environment: 
             - PASS_DB
-            - WORKSPACE
+            - SRC="c:/IDE/Jenkins/home/workspace/${JOB_NAME}"
         volumes: 
-            - "${WORKSPACE}/SmartLoc:/var/www:rw"
-            - "${WORKSPACE}/Docker/script:/usr/local/bin/script:ro"
+            - "${SRC}/SmartLoc:/var/www:rw"
+            - "${SRC}/Docker/script:/usr/local/bin/script:ro"
         depends_on: 
             - smartloc
         command: /usr/local/bin/script/cypress-open-ci.sh

@@ -12,6 +12,19 @@ pipeline {
                             option: [$class: 'StartAllServices'], 
                             useCustomDockerComposeFile: true])     
                     sh 'docker ps'
+                    sh 'sleep 2'
+                    sh 'docker ps'
+                    sh 'sleep 2'
+                    sh 'docker ps'
+                    sh 'sleep 2'
+                    sh 'docker ps'
+                    sh 'sleep 2'
+                    sh 'docker ps'
+                    sh 'sleep 2'
+                    sh 'docker ps'
+                    sh 'sleep 2'
+                    sh 'docker ps'
+
                     sh "docker exec smtl_nodetest_1 /bin/bash -c 'ls /var/www/src'"
                 }
             }
