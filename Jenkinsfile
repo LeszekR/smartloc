@@ -3,49 +3,16 @@ pipeline {
     agent any
     stages {
         stage('Test') {
-            steps {
-                script {
-                    def job = "-f Docker/compose/web-compose.yml -p '${JOB_NAME}'-${BUILD_ID}"
-                    sh "docker-compose ${job} up"
-                    sh "docker-compose ${job} down"
+            dir ('SmartLoc') {                
+                steps {
+                    echo pwd()
+                    sh 'echo $(pwd)'
+                    script {
+                        def job = "-p '${JOB_NAME}'-${BUILD_ID}"
+                        sh "docker-compose ${job} up"
+                        sh "docker-compose ${job} down"
+                    }
                 }
-                
-                //                dir ('SmartLoc') {
-                //                script {                   
-                //                    step([$class: 'DockerComposeBuilder', 
-                //                            dockerComposeFile: 'Docker/web-compose.yml', 
-                //                            option: [$class: 'StartAllServices'], 
-                //                            useCustomDockerComposeFile: true])
-                //
-                //                    step([$class: 'DockerComposeBuilder', 
-                //                            dockerComposeFile: 'Docker/web-compose.yml', 
-                //                            option: [$class: 'StopAllServices'], 
-                //                            useCustomDockerComposeFile: true])
-
-                    
-                //                            step([$class: 'DockerComposeBuilder', 
-                //                            dockerComposeFile: 'Docker/web-compose.yml', 
-                //                            option: [
-                //                                $class: 'ExecuteCommandInsideContainer', 
-                //                                command: 'up', 
-                //                                index: 1, 
-                //                                privilegedMode: false, 
-                //                                service: 'nodetest', 
-                //                                workDir: ''], 
-                //                            useCustomDockerComposeFile: false])                        
-                //
-                //                    step([$class: 'DockerComposeBuilder', 
-                //                            dockerComposeFile: 'Docker/web-compose.yml', 
-                //                            option: [
-                //                                $class: 'ExecuteCommandInsideContainer', 
-                //                                command: 'down', 
-                //                                index: 1, 
-                //                                privilegedMode: false, 
-                //                                service: 'nodetest', 
-                //                                workDir: ''], 
-                //                            useCustomDockerComposeFile: false])                        
-                //                    }
-                //            }
             }
         }
     }      
