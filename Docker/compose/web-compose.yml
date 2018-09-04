@@ -33,4 +33,3 @@ services:
         depends_on: 
             - smartloc
         command: /usr/local/bin/script/cypress-open-ci.sh
-            
