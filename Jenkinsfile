@@ -1,32 +1,18 @@
 #!/usr/bin/env groovy
 pipeline {
     agent any
+    
     stages {
         stage('Test') {
             steps {
-                dir ('SmartLoc') {                
-                    script {
-                        def doc_comp_file = "../Docker/compose/web-compose.yml"
-//                        step([$class: 'DockerComposeBuilder', 
-//                                dockerComposeFile: "$doc_comp_file", 
-//                                option: [$class: 'StartAllServices'], 
-//                                useCustomDockerComposeFile: true])     
-                        
-                        step([$class: 'DockerComposeBuilder', 
-                                dockerComposeFile: 'docker/web-compose.yml', 
-                                option: [$class: 'ExecuteCommandInsideContainer', 
-                                    command: '/usr/local/bin/script/cypress-open-ci.sh', 
-                                    index: 1, 
-                                    privilegedMode: false, 
-                                    service: 'nodetest', 
-                                    workDir: ''], 
-                                useCustomDockerComposeFile: true])
-
-                        step([$class: 'DockerComposeBuilder', 
-                                dockerComposeFile: "$doc_comp_file", 
-                                option: [$class: 'StopAllServices'], 
-                                useCustomDockerComposeFile: true])
-                    }
+                script {
+                    def doc_comp_file = "Docker/compose/web-compose-ci.yml"
+                    step([$class: 'DockerComposeBuilder', 
+                            dockerComposeFile: "$doc_comp_file", 
+                            option: [$class: 'StartAllServices'], 
+                            useCustomDockerComposeFile: true])     
+                    sh 'docker ps'
+                    sh "docker exec smtl_nodetest_1 /bin/bash -c 'ls /var/www/src'"
                 }
             }
         }
@@ -34,6 +20,14 @@ pipeline {
     
     post {
         always {
+            script {
+                def doc_comp_file = "Docker/compose/web-compose-ci.yml"                        
+                step([$class: 'DockerComposeBuilder', 
+                        dockerComposeFile: "$doc_comp_file", 
+                        option: [$class: 'StopAllServices'], 
+                        useCustomDockerComposeFile: true])
+            }
+            
             echo 'JUnit always'
             junit '**/test_reports/*.xml'
                     
