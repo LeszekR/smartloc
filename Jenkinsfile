@@ -23,9 +23,9 @@ pipeline {
 //                            useCustomDockerComposeFile: true])
                     
                     sh 'docker container ls -a'
-                    sh 'sleep 2'
+                    sh 'sleep 0.5'
                     sh 'docker container ls -a'
-                    sh 'sleep 2'
+                    sh 'sleep 1'
                     sh 'docker container ls -a'
                     sh 'sleep 2'
                     sh 'docker container ls -a'
@@ -46,8 +46,8 @@ pipeline {
                         useCustomDockerComposeFile: true])
             }
             
-            echo 'JUnit always'
-            junit '**/test_reports/*.xml'
+//            echo 'JUnit always'
+//            junit '**/test_reports/*.xml'
                     
             //            echo 'Wysyłam maile grupie zawsze'
             //            mail bcc: '', 
@@ -58,7 +58,7 @@ pipeline {
             //            subject: 'Jenkins mail multi'            
         }
         failure {
-            echo 'Wysyłam mail po porażce'
+//            echo 'Wysyłam mail po porażce'
             //            echo 'Wysyłam mail autorowi po porażce'
             //            mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
         }
