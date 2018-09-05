@@ -1,0 +1,38 @@
+version: '3'
+services:
+    postgres:
+        image: zarzur/postgres
+        environment: 
+            - PASS_DB
+            - SRC="/var/jenkins_home/workspace/${JOB_NAME}"
+        ports: 
+            - "5434:5432"
+        volumes:
+            - "${SRC}/Baza:/tmp/db:ro"
+            - "${SRC}/Docker/script/db_init:/docker-entrypoint-initdb.d:ro"
+        
+    smartloc:
+        image: zarzur/smartloc-php7
+        environment: 
+            - "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"
+            - PASS_DB
+            - SRC="var/jenkins_home/workspace/${JOB_NAME}"
+        ports:
+            - "9080:80"
+            - "9443:443"
+        volumes:
+            - "${SRC}/SmartLoc/src:/var/www/smartloc/src:ro"
+        depends_on: 
+            - postgres
+        
+    nodetest:
+        image: zarzur/node-testools
+        environment: 
+            - PASS_DB
+            - SRC="var/jenkins_home/workspace/${JOB_NAME}"
+        volumes: 
+            - "${SRC}/SmartLoc:/var/www:rw"
+            - "${SRC}/Docker/script:/usr/local/bin/script:ro"
+        depends_on: 
+            - smartloc
+        command: /usr/local/bin/script/cypress-open-ci.sh

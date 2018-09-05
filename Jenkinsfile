@@ -6,21 +6,21 @@ pipeline {
         stage('Test') {
             steps {
                 script {
-                    def doc_comp_file = "Docker/compose/test.yml"
-                    //                    step([$class: 'DockerComposeBuilder', 
-                    //                            dockerComposeFile: "$doc_comp_file", 
-                    //                            option: [$class: 'StartAllServices'], 
-                    //                            useCustomDockerComposeFile: true])     
-
+                    def doc_comp_file = "Docker/compose/web-compose-ci.yml"
                     step([$class: 'DockerComposeBuilder', 
                             dockerComposeFile: "$doc_comp_file", 
-                            option: [$class: 'ExecuteCommandInsideContainer', 
-                                command: "'/bin/bash -c \'echo Jestem; sleep 5; echo Koniec\'", 
-                                index: 1, 
-                                privilegedMode: false, 
-                                service: 'dc-test', 
-                                workDir: ''], 
-                            useCustomDockerComposeFile: true])
+                            option: [$class: 'StartAllServices'], 
+                            useCustomDockerComposeFile: true])     
+
+//                    step([$class: 'DockerComposeBuilder', 
+//                            dockerComposeFile: "$doc_comp_file", 
+//                            option: [$class: 'ExecuteCommandInsideContainer', 
+//                                command: "'/bin/bash -c \'echo Jestem; sleep 5; echo Koniec\'", 
+//                                index: 1, 
+//                                privilegedMode: false, 
+//                                service: 'dc-test', 
+//                                workDir: ''], 
+//                            useCustomDockerComposeFile: true])
                     
                     sh 'docker container ls -a'
                     sh 'sleep 2'
@@ -39,7 +39,7 @@ pipeline {
     post {
         always {
             script {
-                def doc_comp_file = "Docker/compose/test.yml"
+                def doc_comp_file = "Docker/compose/web-compose-ci.yml"
                 step([$class: 'DockerComposeBuilder', 
                         dockerComposeFile: "$doc_comp_file", 
                         option: [$class: 'StopAllServices'], 

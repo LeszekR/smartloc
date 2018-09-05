@@ -4,7 +4,7 @@ services:
         image: zarzur/postgres
         environment: 
             - PASS_DB
-            - SRC="c:/IDE/Jenkins/home/workspace/${JOB_NAME}"
+            - SRC="/var/jenkins_home/workspace/${JOB_NAME}"
         ports: 
             - "5434:5432"
         volumes:
@@ -16,7 +16,7 @@ services:
         environment: 
             - "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"
             - PASS_DB
-            - SRC="c:/IDE/Jenkins/home/workspace/${JOB_NAME}"
+            - SRC="var/jenkins_home/workspace/${JOB_NAME}"
         ports:
             - "9080:80"
             - "9443:443"
@@ -29,7 +29,7 @@ services:
         image: zarzur/node-testools
         environment: 
             - PASS_DB
-            - SRC="c:/IDE/Jenkins/home/workspace/${JOB_NAME}"
+            - SRC="var/jenkins_home/workspace/${JOB_NAME}"
         volumes: 
             - "${SRC}/SmartLoc:/var/www:rw"
             - "${SRC}/Docker/script:/usr/local/bin/script:ro"
