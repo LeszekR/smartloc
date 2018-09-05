@@ -11,7 +11,7 @@ pipeline {
                             dockerComposeFile: "$doc_comp_file", 
                             option: [$class: 'StartAllServices'], 
                             useCustomDockerComposeFile: true])     
-
+// 
 //                    step([$class: 'DockerComposeBuilder', 
 //                            dockerComposeFile: "$doc_comp_file", 
 //                            option: [$class: 'ExecuteCommandInsideContainer', 
@@ -21,6 +21,9 @@ pipeline {
 //                                service: 'dc-test', 
 //                                workDir: ''], 
 //                            useCustomDockerComposeFile: true])
+                    
+//                    sh "docker run --name jjtest --volumes-from jenkins zarzur/ubuntu-01 /bin/bash -c 'ls -1F --group-directories-first /var/jenkins_home/workspace/smartloc-local-jenkins_intro/SmartLoc;echo =================;echo Pysznota > /var/jenkins_home/workspace/smartloc-local-jenkins_intro/BULBEC/koniuszek;echo =================';"
+                    
                     
                     sh 'docker container ls -a'
                     sh 'sleep 0.5'
