@@ -7,10 +7,10 @@
 
 # UTWORZENIE KONTENERÓW DLA SMARTLOC I TESTÓW NODE ORAZ WCZYTANIE BAZY DANYCH
 # POSTGRES
-docker run -d --rm -it `
+docker run -d --rm `
     -e "PASS_DB=$Env:PASS_DB" `
-    -v c:/Programy/004_00_SmartLoc/Baza:/var/workspace/Baza `
-    -v c:/Programy/004_00_SmartLoc/Docker/script:/var/workspace/Docker/script `
+    -v c:/Programy/004_00_SmartLoc/Baza:/var/src/Baza `
+    -v c:/Programy/004_00_SmartLoc/Docker/script:/var/src/Docker/script `
     --name postgres `
      zarzur/postgres `
      postgres

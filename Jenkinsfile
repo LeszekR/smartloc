@@ -5,12 +5,29 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                sh 'docker run -d --rm -a STDOUT -a STDERR \
-                    -e "PASS_DB=$Env:PASS_DB" \
+                sh 'if [ -z "$(docker network ls -f name=${WORKSPACE} -q)" ]; then docker create network ${WORKSPACE}; fi;'
+
+                sh 'docker run --rm \
+                    -e "PASS_DB=${PASS_DB}" \
+                    -e "WORKSPACE=${WORKSPACE}" \
+                    --volumes-from jenkins \
+                    --network "${WORKSPACE}" \
+                    -p 5434:5432 \
+                    --network-alias postgres \
                     --name postgres \
                      zarzur/postgres \
                      postgres'
                 
+                sh 'docker run -d --rm \
+                    -e PHP_ERROR_REPORTING="E_ALL & ~E_STRICT" \
+                    -e "PASS_DB=${PASS_DB}" \
+                    -e "WORKSPACE=${WORKSPACE}" \
+                    --volumes-from jenkins \
+                    --network "${WORKSPACE}" \
+                    -p 9080:80 -p 9443:443 \
+                    --name smartloc \
+                    zarzur/smartloc-php7'
+    //                
 //                script {
 //                    def doc_comp_file = "Docker/compose/web-compose-ci.yml"
 //                    //                    step([$class: 'DockerComposeBuilder', 

@@ -1,51 +1,47 @@
 # PRZEKAZANIE ADRESU SRC - POMINĄC PRZY WYWOLANIU Z JENKINSA
->> New-Item -Path env:WORKSPACE -Value c:/Programy -Force; `
->> New-Item -Path env:JOB_NAME -Value 004_00_SmartLoc -Force; `
+New-Item -Path env:WORKSPACE -Value c:/Programy -Force; \
+New-Item -Path env:JOB_NAME -Value 004_00_SmartLoc -Force; \
 >>
->> # UTWORZENIE SIECI
->> docker network create --driver bridge smartloc-net
+# UTWORZENIE SIECI
+docker network create --driver bridge smartloc-net
 >>
->> # UTWORZENIE KONTENERÓW DLA SMARTLOC I TESTÓW NODE ORAZ WCZYTANIE BAZY DANYCH
->> # POSTGRES
->> docker run -d --rm `
->>     -e "PASS_DB=$Env:PASS_DB" `
->>     -e "WORKSPACE=$Env:WORKSPACE" `
->>     -e "JOB_NAME=$Env:JOB_NAME" `
->>     --network=smartloc-net `
->>     --network-alias=postgres `
->>     -v $Env:WORKSPACE/$Env:JOB_NAME/Baza:/tmp/db:ro `
->>     -v $Env:WORKSPACE/$Env:JOB_NAME/Docker/script/db_init:/docker-entrypoint-initdb.d:ro `
->>     --name postgres `
->>      zarzur/postgres `
->>      postgres
+# UTWORZENIE KONTENERÓW DLA SMARTLOC I TESTÓW NODE ORAZ WCZYTANIE BAZY DANYCH
+# POSTGRES
+docker run -d --rm \
+    -e "PASS_DB=$PASS_DB" \
+    -e "WORKSPACE=$WORKSPACE" \
+    --volumes-from jenkins \
+    --network=smartloc-net \
+    --network-alias=postgres \
+    --name postgres \
+     zarzur/postgres \
+     postgres
 
 # POSTGRES
-docker run -d --rm `
-    -e "PASS_DB=$Env:PASS_DB" `
-    --name postgres `
-     zarzur/postgres `
+docker run -d --rm \
+    -e "PASS_DB=$Env:PASS_DB" \
+    --name postgres \
+     zarzur/postgres \
      postgres
 
 >>
->> # SMARTLOC
->> # (lamania linii w wersji dla powershell)
->> docker run -d --rm `
->>     -e "PASS_DB=$Env:PASS_DB" `
->>     -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
->>     -e "WORKSPACE=$Env:WORKSPACE" `
->>     -e "JOB_NAME=$Env:JOB_NAME" `
->>     --network=smartloc-net `
->>     --network-alias=smartloc `
->>     -p 9080:80 -p 9443:443 `
->>     -v $Env:WORKSPACE/$Env:JOB_NAME/SmartLoc/src:/var/www/smartloc/src:ro `
->>     --name smartloc `
->>     zarzur/smartloc-php7
+# SMARTLOC
+# (lamania linii w wersji dla powershell)
+docker run -d --rm \
+    -e "PASS_DB=$Env:PASS_DB" \
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' \
+    -e "WORKSPACE=$Env:WORKSPACE" \
+    --network=smartloc-net \
+    --network-alias=smartloc \
+    -p 9080:80 -p 9443:443 \
+    -v $Env:WORKSPACE/$Env:JOB_NAME/SmartLoc/src:/var/www/smartloc/src:ro \
+    --name smartloc \
+    zarzur/smartloc-php7
 >>
->> # TESTY JS
->> docker run -d --rm `
->>     -e "WORKSPACE=$Env:WORKSPACE" `
->>     -e "JOB_NAME=$Env:JOB_NAME" `
->>     -v $Env:WORKSPACE/$Env:JOB_NAME/SmartLoc:/var/www `
->>     --name nodetest `
->>     zarzur/node-testools `
->>     /bin/bash /usr/local/bin/open
+# TESTY JS
+docker run -d --rm \
+    -e "WORKSPACE=$Env:WORKSPACE" \
+    -v $Env:WORKSPACE/$Env:JOB_NAME/SmartLoc:/var/www \
+    --name nodetest \
+    zarzur/node-testools \
+    /bin/bash /usr/local/bin/open

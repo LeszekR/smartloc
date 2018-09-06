@@ -6,30 +6,30 @@ set -Eeo pipefail
 # no envs running from cmd => src will be set as /var/workspace
 # runing from Jenkins => envs will set src as jenkins_home/woorkspace/<job_name>
 
-echo '====> TWORZE LINKI DO SRC <===='
+function link_src () {
+    echo '====> TWORZE LINKI DO SRC <===='
 
-: WORKSPACE="${WORKSPACE:=/var}"
-: JOB_NAME="${JOB_NAME:=workspace}"
+    : WORKSPACE="${WORKSPACE:=/var/src}"
 
-SRC="${WORKSPACE}"/"${JOB_NAME}"
-USR_INIT="${SRC}"/Docker/script/db_init/smartloc-db-init.sh
-DB_INIT=`find "${SRC}"/Baza -type f -name *sql | head -1`
+    USR_INIT="${WORKSPACE}"/Docker/script/db_init/smartloc-db-init.sh
+    DB_INIT=`find "${WORKSPACE}"/Baza -type f -name *sql | head -1`
 
-# db init scripts will be always available as symlinks in /docker-entrypoint-initdb.d/
-ENTRY_DIR=/docker-entrypoint-initdb.d
-ENTRY_USR="${ENTRY_DIR}"/user-init.sh
-ENTRY_DB="${ENTRY_DIR}"/db-dump
+    # db init scripts will be always available as symlinks in /docker-entrypoint-initdb.d/
+    ENTRY_DIR=/docker-entrypoint-initdb.d
+    ENTRY_USR="${ENTRY_DIR}"/user-init.sh
+    ENTRY_DB="${ENTRY_DIR}"/db-dump
 
-if [ ! -f "${ENTRY_DB}" ]; then
-    ln -s "${USR_INIT}" "${ENTRY_USR}"
-    ln -s "${DB_INIT}" "${ENTRY_DB}"
-else
-    ls -F /docker-entrypoint-initdb.d
-fi
+    if [ ! -f "${ENTRY_DB}" ]; then
+        ln -s "${USR_INIT}" "${ENTRY_USR}"
+        ln -s "${DB_INIT}" "${ENTRY_DB}"
+    else
+        ls -F /docker-entrypoint-initdb.d
+    fi
 
-chmod 777 "${USR_INIT}" "${DB_INIT}"
+    chmod 777 "${USR_INIT}" "${DB_INIT}"
 
-echo '====> LINKI UTWORZONE <===='
+    echo '====> LINKI UTWORZONE <===='
+}
 # ==============================================================================
 
 # usage: file_env VAR [DEFAULT]
@@ -73,6 +73,10 @@ if [ "$1" = 'postgres' ] && [ "$(id -u)" = '0' ]; then
 		chown -R postgres "$POSTGRES_INITDB_XLOGDIR"
 		chmod 700 "$POSTGRES_INITDB_XLOGDIR"
 	fi
+
+        # ======================================================================
+        link_src
+        # ======================================================================
 
 	exec su-exec postgres "$BASH_SOURCE" "$@"
 fi
@@ -197,5 +201,9 @@ if [ "$1" = 'postgres' ]; then
 		echo
 	fi
 fi
+
+# ==============================================================================
+link_src
+# ==============================================================================
 
 exec "$@"
