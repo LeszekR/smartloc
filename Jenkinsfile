@@ -5,13 +5,13 @@ pipeline {
     stages {
         stage('Test') {
             steps {
-                sh 'if [ -z "$(docker network ls -f name=${WORKSPACE} -q)" ]; then docker create network ${WORKSPACE}; fi;'
+                sh 'if [ -z "$(docker network ls -f name=${JOB_NAME} -q)" ]; then docker network create ${JOB_NAME}; fi;'
 
-                sh 'docker run --rm \
+                sh 'docker run -d --rm \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --volumes-from jenkins \
-                    --network "${WORKSPACE}" \
+                    --network "${JOB_NAME}" \
                     -p 5434:5432 \
                     --network-alias postgres \
                     --name postgres \
@@ -23,7 +23,7 @@ pipeline {
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --volumes-from jenkins \
-                    --network "${WORKSPACE}" \
+                    --network "${JOB_NAME}" \
                     -p 9080:80 -p 9443:443 \
                     --name smartloc \
                     zarzur/smartloc-php7'
