@@ -1,0 +1,9 @@
+version: '2'
+services:
+    nodetest:
+        image: zarzur/node-testools
+        environment:
+            - JOB_NAME
+        volumes_from: 
+            - container:jenkins
+        command: /var/jenkins_home/workspace/${JOB_NAME}/docker/script/cypress-open-ci.sh
