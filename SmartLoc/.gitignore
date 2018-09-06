@@ -1,0 +1,35 @@
+# hidden
+!.env
+!.htaccess
+
+# ide tools
+SmartLoc/.bowerrc/
+SmartLoc/nbproject/
+SmartLoc/Remote Files/
+
+# dev tools
+node_modules
+vendor/
+**/coverage/
+**/test_reports/*
+!**/test_reports/.gitkeep
+
+# cypress heavy folders
+**/cypress/examples/
+**/cypress/screenshots/
+**/cypress/videos/
+
+# secrets
+**/smartloc_server.ini
+**/smartloc_prod.ini
+
+# symlinks
+@ci
+@docker
+@docker-compose
+
+# misc
+nbproject
+dane/zdjecia/tmp/
+dane/
+TMP/

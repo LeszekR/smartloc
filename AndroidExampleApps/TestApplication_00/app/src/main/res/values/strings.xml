@@ -1,9 +1,0 @@
-<resources>
-    <string name="app_name">TestApplication</string>
-    <string name="services_status_label">Services status:</string>
-    <string name="services_status_active">Services are active</string>
-    <string name="services_status_inactive">Services are inactive</string>
-    <string name="start_services_button_text">Start services</string>
-    <string name="stop_services_button_text">Stop services</string>
-    <string name="shared_preferences_file_name">com.dominik.testapplication.shared_preferences</string>
-</resources>

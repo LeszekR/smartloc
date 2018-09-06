@@ -46,9 +46,11 @@ ENV npm_config_loglevel warn
 ENV npm_config_unsafe_perm true
 
 #--------------------------------------------------------------------------------------------------------
+# Section added by: Leszek Rudnicki
+
 # Buiding preconditions: 
 #   - copy package.json and package-lock.json form {ROOT}/SmartLoc to {ROOT}/Docker/node-test-tools
-#   - script to keep the container runnig (not closing) in file 'open' must be in {ROOT}/Docker/node-test-tools
+#   - the script that keeps the container runnig (not closing) in file 'open' must be in {ROOT}/Docker/node-test-tools
 
 # Lock tools suite with versions as in original package.json.
 # Then in 'docker-entrypoint.sh': 
@@ -60,7 +62,7 @@ VOLUME $LOCAL_PACKAGE_DIR
 COPY package.json ${LOCAL_PACKAGE_DIR}/package.json
 COPY package-lock.json ${LOCAL_PACKAGE_DIR}/package-lock.json
 
-# add here entrypoint checking versions of installed deps - stopping run if versions differ from current
+# add here entrypoint checking versions of installed deps => and stopping run if versions differ from current
 #COPY docker-entrypoint.sh /usr/local/bin/
 #RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
 #ENTRYPOINT ["docker-entrypoint.sh"]
@@ -76,6 +78,8 @@ ENV npm_config_loglevel=warn
 RUN npm install
 RUN node_modules/.bin/cypress verify
 RUN node_modules/.bin/cypress --version
+
+# End of added section
 #--------------------------------------------------------------------------------------------------------
 
 CMD ["node_modules/.bin/cypress", "run"]

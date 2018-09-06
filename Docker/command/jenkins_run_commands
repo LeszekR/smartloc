@@ -1,10 +1,76 @@
-docker run -u root --rm -d -p 49000:8080 -v c:/IDE/Jenkins/data:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock jenkinsci/blueocean
+# docker-compose v2 volumes_from container:jenkins 
+New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
+cd c:/Programy/004_00_SmartLoc; `
+docker-compose -p smtl -f docker/compose/nodetest-volumes-from.yml up
 
+
+# docker-compose v2 volumes_from container:jenkins 
+New-Item -Path env:WORKSPACE -Value c:/IDE/Jenkins/home/workspace -Force; `
+New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
+cd c:/Programy/004_00_SmartLoc; `
+docker-compose -p smtl -f docker/compose/web-compose-volumes-from.yml up
+
+# persistent data
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc:/var/repo:ro `
+-v c:/IDE/Jenkins/home:/var/jenkins_home:rw `
+--name jenkins `
+zarzur/jenkins
+
+# ------------------------------------------------------------------------------
+# EXPERIMENTAL: docker-compose
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-v "c:/Program Files/Docker/Docker/resources/bin:/var/run/docker-bin" `
+#-e PATH=${PATH}:/var/run/docker-bin `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc:/var/repo:ro `
+-v c:/IDE/Jenkins/home:/var/jenkins_home:rw `
+--name jenkins-dc `
+zarzur/jenkins
+
+
+
+# OTHER TAKES
+# ------------------------------------------------------------------------------
 # local repo, persistent data
-docker run -u root -d `
--p 49002:8080 `
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49001:8080 `
+-v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
 -v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
--v c:/IDE/Jenkins/local/docker.sock:/var/run/docker.sock:rw `
 -v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
 --name jenkins-loc `
 zarzur/jenkins
+
+# local repo, persistent data
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
+-v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+-v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
+--name jenkins-loc `
+jenkinsci/blueocean
+
+
+# docker run -u root -s-rm -d `
+# -p 49000:8080 `
+# -v c:/IDE/Jenkins/data:/var/jenkins_home `
+# -v /var/run/docker.sock:/var/run/docker.sock `
+# jenkinsci/blueocean
+
+# local repo, persistent data
+# docker run -u root -d `
+# -v /var/run/docker.sock:/var/run/docker.sock `
+# -p 49002:8080 `
+# -v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+# -v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
+# --name jenkins-loc `
+# zarzur/jenkins
