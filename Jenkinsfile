@@ -69,11 +69,11 @@ pipeline {
                 //            replyTo: 'zarzur@wp.pl', 
                 //            subject: 'Jenkins mail multi'            
             }
-            failure {
-                echo 'Wysyłam mail po porażce'
-                //            echo 'Wysyłam mail autorowi po porażce'
-                mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
-            }
+        }
+        failure {
+            echo 'Wysyłam mail po porażce'
+            //            echo 'Wysyłam mail autorowi po porażce'
+            mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
         }
     }
 }    
