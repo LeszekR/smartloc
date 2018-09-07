@@ -10,7 +10,7 @@ pipeline {
                 sh 'docker run -d --rm \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
                     -p 5434:5432 \
                     --network-alias postgres \
@@ -22,12 +22,20 @@ pipeline {
                     -e PHP_ERROR_REPORTING="E_ALL & ~E_STRICT" \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=bind,ro=false" \
                     --network "${JOB_NAME}" \
                     -p 9080:80 -p 9443:443 \
                     --name smartloc \
                     zarzur/apache-php7.0'
-                //                
+                
+                sh 'docker run -d --rm \
+                    -e "WORKSPACE=${WORKSPACE}" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=bind,ro=false" \
+                    --network "${JOB_NAME}" \
+                    --name nodetest \
+                    zarzur/node-testools'
+                
+//                
                 //                script {
                 //                    def doc_comp_file = "Docker/compose/web-compose-ci.yml"
                 //                    //                    step([$class: 'DockerComposeBuilder', 

@@ -10,8 +10,7 @@ docker network create smartloc-net
 # POSTGRES
 docker run -d --rm `
     -e "PASS_DB=$Env:PASS_DB" `
-    -v c:/Programy/004_00_SmartLoc/Docker/script/db_init:/src/db_init `
-    -v c:/Programy/004_00_SmartLoc/Baza:/src/db_dump `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --name postgres `
      zarzur/postgres `
@@ -22,7 +21,7 @@ docker run -d --rm `
 docker run -d --rm `
     -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
     -e "PASS_DB=$Env:PASS_DB" `
-    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc:rw `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --network-alias smartloc `
     -p 9080:80 -p 9443:443 `
@@ -30,12 +29,12 @@ docker run -d --rm `
     zarzur/apache-php7.0
 
 # TESTY JS
-docker run -d --rm `
-    -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www `
+docker run -it --rm `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --name nodetest `
     zarzur/node-testools `
-    /bin/bash /usr/local/bin/open
+    /usr/local/bin/open.sh
 
 # WAIT FOR POSTGRES => THEN POPULATE DATABASE WITH LATEST DUMP
 # teraz to jest wykonywane przy starcie postgres

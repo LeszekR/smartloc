@@ -68,8 +68,8 @@ COPY package-lock.json ${LOCAL_PACKAGE_DIR}/package-lock.json
 #ENTRYPOINT ["docker-entrypoint.sh"]
 
 # copy run file, which will keep the container running if called as run cmd: ./run
-COPY open /usr/local/bin/
-RUN chmod 555 usr/local/bin/open && ln -s usr/local/bin/open # backwards compat
+COPY open.sh /usr/local/bin/open.sh
+RUN chmod +rx /usr/local/bin/open.sh
 
 # install testing tools as in package.json
 COPY package.json /package.json
