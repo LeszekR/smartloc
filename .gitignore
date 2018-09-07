@@ -2,8 +2,12 @@
 .*
 !.gitignore
 
+# secrets
+Baza
+
 # symlinks
 Docker/docker-compose/docker-compose-web.yml
+jenkins-config.xml
 
 # jenkins
 # odkomentowac ponizsza linie aby dodac wybrane pliki Jenkinsa do git
