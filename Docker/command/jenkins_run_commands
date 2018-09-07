@@ -15,6 +15,7 @@ docker volume create jenkins-work; `
 
 docker run -d `
 -u root `
+-e "PASS_DB=$Env:PASS_DB" `
 -v /var/run/docker.sock:/var/run/docker.sock `
 -p 49000:8080 `
 --mount "source=c:/IDE/Jenkins/home,target=/var/jenkins_home,type=bind,ro=false" `
@@ -22,6 +23,14 @@ docker run -d `
 --mount "source=c:/Programy/004_00_SmartLoc,target=/var/repo,type=bind,ro" `
 --name jenkins `
 zarzur/jenkins
+
+
+
+
+
+
+
+
 
 # ------------------------------------------------------------------------------
 # OTHER TAKES
