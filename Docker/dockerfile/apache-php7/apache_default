@@ -9,9 +9,9 @@
 	ServerName localhost
 
 	ServerAdmin webmaster@localhost
-	DocumentRoot /var/www
+	DocumentRoot /var/www/html
 
-    <Directory /var/www>
+    <Directory /var/www/html>
         AllowOverride All
         Require all granted
     </Directory>
@@ -33,17 +33,28 @@
 	#Include conf-available/serve-cgi-bin.conf
 </VirtualHost>
 
-# vim: syntax=apache ts=4 sw=4 sts=4 sr noet
-
-
 <VirtualHost *:80>
 	ServerAdmin zarzur@wp.pl
-	ServerName smartloc
-	DocumentRoot /var/www/smartloc/src
-    <Directory /var/www/smartloc/src>
+	ServerName phpinfo
+	DocumentRoot /var/www/phpinfo
+    <Directory /var/www/phpinfo>
         AllowOverride All
         Require all granted
     </Directory>
 	ErrorLog ${APACHE_LOG_DIR}/error.log
 	CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
+
+<VirtualHost *:80>
+	ServerAdmin zarzur@wp.pl
+	ServerName smartloc
+	DocumentRoot /var/www/smartloc
+    <Directory /var/www/smartloc>
+        AllowOverride All
+        Require all granted
+    </Directory>
+	ErrorLog ${APACHE_LOG_DIR}/error.log
+	CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+# vim: syntax=apache ts=4 sw=4 sts=4 sr noet

@@ -1,16 +1,18 @@
-
 # UWAGA 
 # - znaki łamania linii - wersja dla WINDOWS,
 # - adresy montowanch folderów - wersja na laptopie LR
 # dla LINUXa i innego komputera trzeba je odpowiednio podmienić.
 
+# UTWORZENIE SIECI
+docker network create smartloc-net
 
 # UTWORZENIE KONTENERÓW DLA SMARTLOC I TESTÓW NODE ORAZ WCZYTANIE BAZY DANYCH
 # POSTGRES
 docker run -d --rm `
     -e "PASS_DB=$Env:PASS_DB" `
-    -v c:/Programy/004_00_SmartLoc/Baza:/var/src/Baza `
-    -v c:/Programy/004_00_SmartLoc/Docker/script:/var/src/Docker/script `
+    -v c:/Programy/004_00_SmartLoc/Docker/script/db_init:/src/db_init `
+    -v c:/Programy/004_00_SmartLoc/Baza:/src/db_dump `
+    --network smartloc-net `
     --name postgres `
      zarzur/postgres `
      postgres
@@ -18,26 +20,31 @@ docker run -d --rm `
 # SMARTLOC
 # (lamania linii w wersji dla powershell)
 docker run -d --rm `
-    -e "PASS_DB=$Env:PASS_DB" `
     -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
+    -e "PASS_DB=$Env:PASS_DB" `
+    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc:rw `
+    --network smartloc-net `
+    --network-alias smartloc `
     -p 9080:80 -p 9443:443 `
-    -v c:/Programy/004_00_SmartLoc/SmartLoc/src:/var/www/smartloc/src:ro `
     --name smartloc `
-    zarzur/smartloc-php7
+    zarzur/apache-php7.0
 
 # TESTY JS
 docker run -d --rm `
     -v c:/Programy/004_00_SmartLoc/SmartLoc:/var/www `
+    --network smartloc-net `
     --name nodetest `
     zarzur/node-testools `
     /bin/bash /usr/local/bin/open
 
 # WAIT FOR POSTGRES => THEN POPULATE DATABASE WITH LATEST DUMP
-docker exec postgres /bin/bash /tmp/script/wait-for-postgres.sh
-docker exec postgres /bin/bash /tmp/script/smartloc-db-init.sh
+# teraz to jest wykonywane przy starcie postgres
+#docker exec postgres /bin/bash /tmp/script/wait-for-postgres.sh
+#docker exec postgres /bin/bash /tmp/script/smartloc-db-init.sh
 
 
 # ZATRZYMANIE OD RAZU WSZYTKICH KONTENERÓW
 # --------------------------------
 docker stop nodetest smartloc postgres
+docker rm smartloc-net
 

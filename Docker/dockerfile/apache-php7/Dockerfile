@@ -34,7 +34,7 @@ RUN apt-get update && \
       php7.0-pdo-pgsql
 
 COPY apache_default /etc/apache2/sites-available/000-default.conf
-COPY phpinfo.php /var/www/phpinfo.php
+COPY phpinfo.php /var/www/phpinfo/phpinfo.php
 COPY run /usr/local/bin/run
 RUN chmod +x /usr/local/bin/run
 RUN a2enmod rewrite
