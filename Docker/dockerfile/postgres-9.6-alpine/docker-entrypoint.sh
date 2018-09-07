@@ -9,8 +9,10 @@ set -Eeo pipefail
 function link_src () {
     echo '====> TWORZE LINKI DO SRC <===='
 
-    USR_INIT=/src/db_init/smartloc-db-init.sh
-    DB_INIT="`find /src/db_dump -type f -name *sql | head -1`"
+    : WORKSPACE="${WORKSPACE:=/mnt/src}"
+
+    USR_INIT="${WORKSPACE}"/Docker/script/db_init/smartloc-db-init.sh
+    DB_INIT=`find "${WORKSPACE}"/Baza -type f -name *sql | head -1`
 
     # db init scripts will be always available as symlinks in /docker-entrypoint-initdb.d/
     ENTRY_DIR=/docker-entrypoint-initdb.d
@@ -24,7 +26,7 @@ function link_src () {
         ls -F /docker-entrypoint-initdb.d
     fi
 
-    chmod +rx "${USR_INIT}" "${DB_INIT}"    
+    chmod +rx "${ENTRY_USR}" "${ENTRY_DB}"    
 
     echo '====> LINKI UTWORZONE <========'
 }

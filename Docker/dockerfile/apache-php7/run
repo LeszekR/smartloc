@@ -1,6 +1,11 @@
 #!/bin/bash
 set -e
 
+# link sources to www
+: WORKSPACE="${WORKSPACE:=/mnt/src}"
+ln -s "${WORKSPACE}"/SmartLoc/src /var/www/smartloc
+chmod -R +rx /var/www/smartloc
+
 PHP_ERROR_REPORTING=${PHP_ERROR_REPORTING:-"E_ALL"}
 sed -ri 's/^display_errors\s*=\s*Off/display_errors = On/g' /etc/php/7.0/apache2/php.ini
 sed -ri 's/^display_errors\s*=\s*Off/display_errors = On/g' /etc/php/7.0/cli/php.ini
