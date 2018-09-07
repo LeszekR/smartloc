@@ -8,9 +8,9 @@ pipeline {
                 sh 'if [ -z "$(docker network ls -f name=${JOB_NAME} -q)" ]; then docker network create ${JOB_NAME}; fi;'
 
                 sh 'docker run -d --rm \
-                    -e "PASS_DB=${PASS_DB}" \\n\
-                    -e "JOB_NAME=${JOB_NAME}" \
-                    --mount "source=jenkins-work,target=/jenkins-workspace,type=volume,ro" \
+                    -e "PASS_DB=${PASS_DB}" \
+                    -e "WORKSPACE=${WORKSPACE}" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro" \
                     --network "${JOB_NAME}" \
                     -p 5434:5432 \
                     --network-alias postgres \
@@ -21,8 +21,8 @@ pipeline {
                 sh 'docker run -d --rm \
                     -e PHP_ERROR_REPORTING="E_ALL & ~E_STRICT" \
                     -e "PASS_DB=${PASS_DB}" \
-                    -e "JOB_NAME=${JOB_NAME}" \
-                    --mount "source=jenkins-work,target=/jenkins-workspace,type=volume,ro" \
+                    -e "WORKSPACE=${WORKSPACE}" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro" \
                     --network "${JOB_NAME}" \
                     -p 9080:80 -p 9443:443 \
                     --name smartloc \

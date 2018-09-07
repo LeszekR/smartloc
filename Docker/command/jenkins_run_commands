@@ -18,9 +18,9 @@ docker run -d `
 -e "PASS_DB=$Env:PASS_DB" `
 -v /var/run/docker.sock:/var/run/docker.sock `
 -p 49000:8080 `
---mount "source=c:/IDE/Jenkins/home,target=/var/jenkins_home,type=bind,ro=false" `
---mount "source=jenkins-work,target=/var/jenkins_workspace,type=volume,ro=false" `
---mount "source=c:/Programy/004_00_SmartLoc,target=/var/repo,type=bind,ro" `
+--mount "source=c:/IDE/Jenkins/home,target=/mnt/jenkins_home,type=bind,ro=false" `
+--mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" `
+--mount "source=c:/Programy/004_00_SmartLoc,target=/mnt/git_remote_src,type=bind,ro" `
 --name jenkins `
 zarzur/jenkins
 

@@ -27,6 +27,7 @@ vendor/
 @ci
 @docker
 @docker-compose
+@jenkins-config.xml
 
 # misc
 nbproject
