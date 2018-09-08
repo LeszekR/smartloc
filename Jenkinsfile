@@ -43,64 +43,30 @@ pipeline {
                     --network "${JOB_NAME}" \
                     --name nodetest \
                     zarzur/node-testools \
-                    /bin/bash c- \'echo \"===> All containers ready <===\"\''
-                
-//                
-                //                script {
-                //                    def doc_comp_file = "Docker/compose/web-compose-ci.yml"
-                //                    //                    step([$class: 'DockerComposeBuilder', 
-                //                    //                            dockerComposeFile: "$doc_comp_file", 
-                //                    //                            option: [$class: 'StartAllServices'], 
-                //                    //                            useCustomDockerComposeFile: true])     
-                //                    sh "docker-compose -p smtl -f $doc_comp_file up"
-                //                    
-                //                    //                    sh "docker run --name jjtest --volumes-from jenkins zarzur/ubuntu-01 /bin/bash -c 'ls -1F --group-directories-first /var/jenkins_home/workspace/smartloc-local-jenkins_intro/SmartLoc;echo =================;echo Pysznota > /var/jenkins_home/workspace/smartloc-local-jenkins_intro/BULBEC/koniuszek;echo =================';"
-                //                    
-                //                    
-                //                    sh 'docker container ls -a'
-                //                }
+                    /bin/bash -c "tail -f /dev/null"'
+            }
+        }
+        stage ('Test') {
+            steps {
+                sh 'docker exec nodetest /usr/local/bin/run.sh'
             }
         }
     }      
-
-    stage('Test') {
-        steps {
-            sh 'docker exec nodetest /usr/loca/bin/open.sh'
-        }
-    }
-
     post {
         always {
             script {
+                junit '/jenkins_workspace/SmartLoc/test_reports/*.xml'            
+
+                sh 'docker stop nodetest smartloc postgres'
+
                 // removing dangling volumes and network created for this pipeline
                 sh 'docker volume prune -f'
                 sh 'docker network prune -f'
-
-                //                echo 'Tu należy usunąć kontenery po compose'
-                //                sh 'docker stop nodetest smartloc postgres'
                 
-                
-                //                def doc_comp_file = "Docker/compose/web-compose-ci.yml"
-                //                step([$class: 'DockerComposeBuilder', 
-                //                        dockerComposeFile: "$doc_comp_file", 
-                //                        option: [$class: 'StopAllServices'], 
-                //                        useCustomDockerComposeFile: true])
-                //            }
-            
-                //            echo 'JUnit always'
-                //            junit '**/test_reports/*.xml'
-                    
-                //            echo 'Wysyłam maile grupie zawsze'
-                //            mail bcc: '', 
-                //            body: 'Test maila multi address', 
-                //            cc: 'zarzur@wp.pl,leszek.rudnicki@rudniccy-magetra.pl', 
-                //            from: 'zarzur@wp.pl', 
-                //            replyTo: 'zarzur@wp.pl', 
-                //            subject: 'Jenkins mail multi'            
-            mail bcc: '', 
-                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
-                subject: 'Jenkins report',
-                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
+                mail bcc: '', 
+                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+                    subject: 'Jenkins report',
+                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
             }
         }
         failure {

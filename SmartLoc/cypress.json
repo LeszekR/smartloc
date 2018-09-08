@@ -10,7 +10,7 @@
     "trashAssetsBeforeRuns": true,
     "reporter": "junit",
     "reporterOptions": {
-        "mochaFile": "test/test_reports/cypress-report.xml",
+        "mochaFile": "test/test_reports/[hash].xml",
         "toConsole": true
     }
 }

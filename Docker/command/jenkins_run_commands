@@ -1,18 +1,3 @@
-# docker-compose v2 volumes_from container:jenkins 
-New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
-cd c:/Programy/004_00_SmartLoc; `
-docker-compose -p smtl -f docker/compose/nodetest-volumes-from.yml up
-
-
-# docker-compose v2 volumes_from container:jenkins 
-New-Item -Path env:WORKSPACE -Value c:/IDE/Jenkins/home/workspace -Force; `
-New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
-cd c:/Programy/004_00_SmartLoc; `
-docker-compose -p smtl -f docker/compose/web-compose-volumes-from.yml up
-
-# WORKSPACE ON DOCKER VOLUME, HOME ON WINDOWS HOST
-docker volume create jenkins-work; `
-
 docker run -d `
 -u root `
 -e "PASS_DB=$Env:PASS_DB" `
@@ -24,6 +9,20 @@ docker run -d `
 --name jenkins `
 zarzur/jenkins
 
+
+# ------------------------------------------------------------------------------
+# DOCKER-COMPOSE
+# docker-compose v2 volumes_from container:jenkins 
+New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
+cd c:/Programy/004_00_SmartLoc; `
+docker-compose -p smtl -f docker/compose/nodetest-volumes-from.yml up
+
+
+# docker-compose v2 volumes_from container:jenkins 
+New-Item -Path env:WORKSPACE -Value c:/IDE/Jenkins/home/workspace -Force; `
+New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
+cd c:/Programy/004_00_SmartLoc; `
+docker-compose -p smtl -f docker/compose/web-compose-volumes-from.yml up
 
 
 
