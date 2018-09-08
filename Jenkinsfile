@@ -1,53 +1,49 @@
 #!/usr/bin/env groovy
 pipeline {
     agent any
-    
     stages {
-        stage('Test') {
+        stage('Build') {
             steps {
                 // Docker network allows for custom (not docker-created) network aliases. That makes it possible
                 // for php to use the same config (file with db creds) for dev machine and jenkins container,
                 // both connect to apache server: 'smartloc'
                 sh 'if [ -z "$(docker network ls -f name=${JOB_NAME} -q)" ]; then docker network create ${JOB_NAME}; fi;'
 
-                // TODO when it all works ok => remove port redirection and add --rm to all runs below
-              
                 // Envs are used inside the containers 
-                // PASS_DB     database pass for user who will access from php
+                // PASS_DB     database pass for php server
                 // WORKSPACE   name of current run's dir in jenkins workspace,
                 // it is:  mnt/jenkins_workspace/{subfolder for this job and build No}
                 
                 // network alias for php database connection defined in ../conf/smartloc.ini
-                sh 'docker run -d \
+                sh 'docker run -d --rm \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
                     --network-alias postgres \
                     --name postgres \
-                     zarzur/postgres \
-                     postgres'
+                    zarzur/postgres \
+                    postgres'
                 
                 // rw access to src required by apache (why?)
-                sh 'docker run -d \
+                sh 'docker run -d --rm \
                     -e PHP_ERROR_REPORTING="E_ALL & ~E_STRICT" \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
                     --network-alias smartloc \
-                    -p 9080:80 -p 9443:443 \
                     --name smartloc \
                     zarzur/apache-php7.0'
                 
                 // rw access necessary for recording test reports
-                sh 'docker run -d \
+                sh 'docker run -d --rm \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
                     --name nodetest \
                     zarzur/node-testools \
-                    /usr/local/bin/open.sh'
+                    /bin/bash c- \'echo \"===> All containers ready <===\"\''
                 
 //                
                 //                script {
@@ -67,15 +63,20 @@ pipeline {
         }
     }      
 
+    stage('Test') {
+        steps {
+            sh 'docker exec nodetest /usr/loca/bin/open.sh'
+        }
+    }
+
     post {
         always {
             script {
                 // removing dangling volumes and network created for this pipeline
                 sh 'docker volume prune -f'
                 sh 'docker network prune -f'
-                
-                
-//                echo 'Tu należy usunąć kontenery po compose'
+
+                //                echo 'Tu należy usunąć kontenery po compose'
                 //                sh 'docker stop nodetest smartloc postgres'
                 
                 
@@ -99,14 +100,14 @@ pipeline {
             mail bcc: '', 
                 to: 'zarzur@wp.pl', cc: '', replyTo: '', 
                 subject: 'Jenkins report',
-                body: 'This auto-mail, do not reply.\nRepo laptop-leszka - GREEN build ${JOB_NAME}-${BUILD_NO}<br>proba crlf'
+                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
             }
         }
         failure {
             mail bcc: '', 
                 to: 'zarzur@wp.pl', cc: '', replyTo: '', 
                 subject: 'Jenkins report',
-                body: 'This auto-mail, do not reply.\nRepo laptop-leszka - RED build ${JOB_NAME}-${BUILD_NO}'
+                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> RED"
         }
     }
 }    
