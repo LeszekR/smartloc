@@ -7,9 +7,6 @@
 Docker/docker-compose/docker-compose-web.yml
 =======
 
-# secrets
-Baza
-
 # symlinks
 Docker/docker-compose/docker-compose-web.yml
 jenkins-config.xml
