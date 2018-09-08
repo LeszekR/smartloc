@@ -5,35 +5,46 @@ pipeline {
     stages {
         stage('Test') {
             steps {
+                // Docker network allows for custom (not docker-created) network aliases. That makes it possible
+                // for php to use the same config (file with db creds) for dev machine and jenkins container,
+                // both connect to apache server: 'smartloc'
                 sh 'if [ -z "$(docker network ls -f name=${JOB_NAME} -q)" ]; then docker network create ${JOB_NAME}; fi;'
 
-                sh 'docker run -d --rm \
+                // TODO when it all works ok => remove port redirection and add --rm to all runs below
+              
+                // Envs are used inside the containers 
+                // PASS_DB     database pass for user who will access from php
+                // WORKSPACE   name of current run's dir in jenkins workspace,
+                // it is:  mnt/jenkins_workspace/{subfolder for this job and build No}
+                sh 'docker run -d \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
-                    -p 5434:5432 \
-                    --network-alias postgres \
                     --name postgres \
                      zarzur/postgres \
                      postgres'
                 
-                sh 'docker run -d --rm \
+                // rw access to src required by apache (why?)
+                sh 'docker run -d \
                     -e PHP_ERROR_REPORTING="E_ALL & ~E_STRICT" \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=bind,ro=false" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
+                    --network-alias smartloc \
                     -p 9080:80 -p 9443:443 \
                     --name smartloc \
                     zarzur/apache-php7.0'
                 
-                sh 'docker run -d --rm \
+                // rw access necessary for recording test reports
+                sh 'docker run -d \
                     -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=bind,ro=false" \
+                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
                     --name nodetest \
-                    zarzur/node-testools'
+                    zarzur/node-testools \
+                    /usr/local/bin/open.sh'
                 
 //                
                 //                script {
@@ -56,7 +67,12 @@ pipeline {
     post {
         always {
             script {
-                echo 'Tu należy usunąć kontenery po compose'
+                // removing dangling volumes and network created for this pipeline
+                sh 'docker volume prune -f'
+                sh 'docker network prune -f'
+                
+                
+//                echo 'Tu należy usunąć kontenery po compose'
                 //                sh 'docker stop nodetest smartloc postgres'
                 
                 
@@ -77,12 +93,17 @@ pipeline {
                 //            from: 'zarzur@wp.pl', 
                 //            replyTo: 'zarzur@wp.pl', 
                 //            subject: 'Jenkins mail multi'            
+            mail bcc: '', 
+                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+                subject: 'Jenkins report',
+                body: 'This auto-mail, do not reply.\nRepo LeszLap - GREEN build ${JOB_NAME}-${BUILD_NO}<br>proba crlf'
             }
         }
         failure {
-            echo 'Wysyłam mail po porażce'
-            //            echo 'Wysyłam mail autorowi po porażce'
-            mail bcc: '', body: 'Test maila single address - no "from"', cc: '', replyTo: '', subject: 'Jenkins mail single - no from', to: 'zarzur@wp.pl'
+            mail bcc: '', 
+                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+                subject: 'Jenkins report',
+                body: 'This auto-mail, do not reply.\nRepo LeszLap - RED build ${JOB_NAME}-${BUILD_NO}'
         }
     }
 }    
