@@ -16,11 +16,14 @@ pipeline {
                 // PASS_DB     database pass for user who will access from php
                 // WORKSPACE   name of current run's dir in jenkins workspace,
                 // it is:  mnt/jenkins_workspace/{subfolder for this job and build No}
+                
+                // network alias for php database connection defined in ../conf/smartloc.ini
                 sh 'docker run -d \
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
                     --network "${JOB_NAME}" \
+                    --network-alias postgres \
                     --name postgres \
                      zarzur/postgres \
                      postgres'
@@ -96,14 +99,14 @@ pipeline {
             mail bcc: '', 
                 to: 'zarzur@wp.pl', cc: '', replyTo: '', 
                 subject: 'Jenkins report',
-                body: 'This auto-mail, do not reply.\nRepo LeszLap - GREEN build ${JOB_NAME}-${BUILD_NO}<br>proba crlf'
+                body: 'This auto-mail, do not reply.\nRepo laptop-leszka - GREEN build ${JOB_NAME}-${BUILD_NO}<br>proba crlf'
             }
         }
         failure {
             mail bcc: '', 
                 to: 'zarzur@wp.pl', cc: '', replyTo: '', 
                 subject: 'Jenkins report',
-                body: 'This auto-mail, do not reply.\nRepo LeszLap - RED build ${JOB_NAME}-${BUILD_NO}'
+                body: 'This auto-mail, do not reply.\nRepo laptop-leszka - RED build ${JOB_NAME}-${BUILD_NO}'
         }
     }
 }    
