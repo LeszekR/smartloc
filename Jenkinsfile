@@ -55,11 +55,9 @@ pipeline {
     post {
         always {
             script {
-                junit '/jenkins_workspace/SmartLoc/test_reports/*.xml'            
+                junit '**/test_reports/**/*.xml'            
 
                 sh 'docker stop nodetest smartloc postgres'
-
-                // removing dangling volumes and network created for this pipeline
                 sh 'docker volume prune -f'
                 sh 'docker network prune -f'
                 
