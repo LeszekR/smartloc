@@ -9,41 +9,15 @@ pipeline {
                 // both connect to apache server: 'smartloc'
                 sh 'if [ -z "$(docker network ls -f name=${BUILD_TAG} -q)" ]; then docker network create ${BUILD_TAG}; fi;'
 
-                // Envs are used inside the containers 
-                // PASS_DB     database pass for php server
-                // WORKSPACE   name of current run's dir in jenkins workspace,
-                // it is:  mnt/jenkins_workspace/{subfolder for this job and build No}
+                sh 'cd SmartLoc'
                 
-                // network alias for php database connection defined in ../conf/smartloc.ini
-                sh 'docker run -d --rm \
-                    -e "PASS_DB=${PASS_DB}" \
-                    -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
-                    --network "${BUILD_TAG}" \
-                    --network-alias postgres \
-                    --name "postgres-${BUILD_NUMBER}" \
-                    zarzur/postgres \
-                    postgres'
-                
-                // rw access to src required by apache (why?)
-                sh 'docker run -d --rm \
-                    -e PHP_ERROR_REPORTING="E_ALL & ~E_STRICT" \
-                    -e "PASS_DB=${PASS_DB}" \
-                    -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
-                    --network "${BUILD_TAG}" \
-                    --network-alias smartloc \
-                    --name "smartloc-${BUILD_NUMBER}" \
-                    zarzur/apache-php7.0'
-                
-                // rw access necessary for recording test reports
-                sh 'docker run -d --rm \
-                    -e "WORKSPACE=${WORKSPACE}" \
-                    --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
-                    --network "${BUILD_TAG}" \
-                    --name "nodetest-${BUILD_NUMBER}" \
-                    zarzur/node-testools \
-                    /bin/bash -c "tail -f /dev/null"'
+                // Too keep concurrent builds separate docker-compose.yml must connect to network created for this build.
+                // This cannot be achieved from within docker-compose.yml (version 3.7) since network name is fixed there.
+                // Hence the placeholder inside is replaced here with actual name of the network:
+                sh 'sed -i "s/..smartloc-net../${BUILD_TAG}/g" docker-compose.yml'                
+
+                // Second compose file replaces workspace address for Jenkins run
+                sh 'docker-compose -f docker-compose.yml -f docker-compose-ci.yml up'  
             }
         }
         stage ('Test') {
@@ -55,11 +29,9 @@ pipeline {
     post {
         always {
             script {
-                junit '**/test_reports/**/*.xml'            
+                sh 'docker-compose down'
 
-                sh 'docker stop nodetest smartloc postgres'
-                sh 'docker volume prune -f'
-                sh 'docker network prune -f'
+                junit '**/test_reports/**/*.xml'            
                 
                 mail bcc: '', 
                     to: 'zarzur@wp.pl', cc: '', replyTo: '', 
