@@ -1,7 +1,7 @@
 FROM ubuntu:16.04
 MAINTAINER Alexander Schenkel <alex@alexi.ch>
 
-VOLUME ["/var/www"]
+VOLUME ["/var/www/html"]
 
 RUN apt-get update && \
     apt-get dist-upgrade -y && \

@@ -4,20 +4,20 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                // Docker network allows for custom (not docker-created) network aliases. That makes it possible
-                // for php to use the same config (file with db creds) for dev machine and jenkins container,
-                // both connect to apache server: 'smartloc'
-                sh 'if [ -z "$(docker network ls -f name=${BUILD_TAG} -q)" ]; then docker network create ${BUILD_TAG}; fi;'
-
-                sh 'cd SmartLoc'
-                
-                // Too keep concurrent builds separate docker-compose.yml must connect to network created for this build.
-                // This cannot be achieved from within docker-compose.yml (version 3.7) since network name is fixed there.
-                // Hence the placeholder inside is replaced here with actual name of the network:
-                sh 'sed -i "s/..smartloc-net../${BUILD_TAG}/g" docker-compose.yml'                
-
-                // Second compose file replaces workspace address for Jenkins run
-                sh 'docker-compose -f docker-compose.yml -f docker-compose-ci.yml up'  
+                dir ('SmartLoc') {
+                    // Docker network allows for custom (not docker-created) network aliases. That makes it possible
+                    // for php to use the same config (file with db creds) for dev machine and jenkins container,
+                    // both connect to apache server: 'smartloc'
+                    sh 'if [ -z "$(docker network ls -f name=${BUILD_TAG} -q)" ]; then docker network create ${BUILD_TAG}; fi;'
+                    
+                    // Too keep concurrent builds separate docker-compose.yml must connect to network created for this build.
+                    // This cannot be achieved from within docker-compose.yml (version 3.7) since network name is fixed there.
+                    // Hence the placeholder inside is replaced here with actual name of the network:
+                    sh 'sed -i "s/..placeholder../${BUILD_TAG}/g" docker-comps-override.yml'                
+                    
+                    // Second compose file replaces workspace address for Jenkins run
+                    sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up'  
+                }
             }
         }
         stage ('Test') {

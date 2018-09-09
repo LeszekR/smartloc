@@ -6,7 +6,7 @@ version: '3.7'
 #
 # ==> In CI -> before calling 'docker-compose up' do:
 #   1. create docker network named uniquely for this run (use env like 'BUILD_NUMBER')
-#   2. replace the placeholder ..smartloc-net.. in docker-compose.yml with the network name
+#   2. replace the placeholder smartloc-net-local in docker-compose.yml with the network name
 #   3. only then call 'docker-compose up'
 #
 # This is necessary to separate concurrent runs of the pipeline. Otherwise services
@@ -14,25 +14,20 @@ version: '3.7'
 # the same docker network.
 #
 networks:
-    ..smartloc-net..:
-        external: true
+    smartloc-net-local:
         
-volumes:
-    jenkins_work:
-        external: true                
-
 
 # ==============================================================================
 # Local workspace address here is replaced by jenkins workspace by calling 
 # additional docker-compose-ci.yml file in pipeline step
 x-volumes:
-    &project-root
+    &project-root-local
     type: bind
     source: c:/Programy/004_00_SmartLoc
     target: /mnt/jenkins_workspace
     volume: 
         nocopy: true
-        
+
 x-env-workspace:
     &workspace
     "WORKSPACE=${WORKSPACE:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej WORKSPACE <=='}"
@@ -55,16 +50,16 @@ services:
         image: zarzur/postgres
         container_name: "postgres-${BUILD_NUMBER}"
         environment: [*workspace, *build-no, *build-tag, *db-pass]
-        volumes: [*project-root]
-        networks: [..smartloc-net..]
+        volumes: [*project-root-local]
+        networks: [smartloc-net-local]
         
     # --------------------------------------------------------------------------
     smartloc:
         image: zarzur/apache-php7.0
         container_name: "smartloc-${BUILD_NUMBER}"
         environment: [*workspace, *build-no, *build-tag, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
-        volumes: [*project-root]
-        networks: [..smartloc-net..]
+        volumes: [*project-root-local]
+        networks: [smartloc-net-local]
         depends_on: ["postgres"]
         
     # --------------------------------------------------------------------------
@@ -72,7 +67,8 @@ services:
         image: zarzur/node-testools
         container_name: "nodetest-${BUILD_NUMBER}"
         environment: [*workspace, *build-no, *build-tag]
-        volumes: [*project-root]
-        networks: [..smartloc-net..]
+        volumes: [*project-root-local]
+        networks: [smartloc-net-local]
         depends_on: ["smartloc"]
-        command: "tail -f /dev/null"
+        command: "/usr/local/bin/run.sh"
+#        command: "tail -f /dev/null"
