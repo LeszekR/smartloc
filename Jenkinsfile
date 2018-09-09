@@ -29,21 +29,23 @@ pipeline {
     post {
         always {
             script {
-                sh 'docker-compose down'
-
+                dir ('SmartLoc') {
+                    sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml down'
+                }
+    
                 junit '**/test_reports/**/*.xml'            
                 
-                mail bcc: '', 
-                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
-                    subject: 'Jenkins report',
-                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
+//                mail bcc: '', 
+//                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+//                    subject: 'Jenkins report',
+//                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
             }
         }
-        failure {
-            mail bcc: '', 
-                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
-                subject: 'Jenkins report',
-                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> RED"
-        }
+//        failure {
+//            mail bcc: '', 
+//                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+//                subject: 'Jenkins report',
+//                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> RED"
+//        }
     }
 }    
