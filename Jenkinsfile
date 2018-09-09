@@ -7,7 +7,7 @@ pipeline {
                 // Docker network allows for custom (not docker-created) network aliases. That makes it possible
                 // for php to use the same config (file with db creds) for dev machine and jenkins container,
                 // both connect to apache server: 'smartloc'
-                sh 'if [ -z "$(docker network ls -f name=${JOB_NAME} -q)" ]; then docker network create ${JOB_NAME}; fi;'
+                sh 'if [ -z "$(docker network ls -f name=${BUILD_TAG} -q)" ]; then docker network create ${BUILD_TAG}; fi;'
 
                 // Envs are used inside the containers 
                 // PASS_DB     database pass for php server
@@ -19,9 +19,9 @@ pipeline {
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
-                    --network "${JOB_NAME}" \
+                    --network "${BUILD_TAG}" \
                     --network-alias postgres \
-                    --name postgres \
+                    --name "postgres-${BUILD_NUMBER}" \
                     zarzur/postgres \
                     postgres'
                 
@@ -31,17 +31,17 @@ pipeline {
                     -e "PASS_DB=${PASS_DB}" \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
-                    --network "${JOB_NAME}" \
+                    --network "${BUILD_TAG}" \
                     --network-alias smartloc \
-                    --name smartloc \
+                    --name "smartloc-${BUILD_NUMBER}" \
                     zarzur/apache-php7.0'
                 
                 // rw access necessary for recording test reports
                 sh 'docker run -d --rm \
                     -e "WORKSPACE=${WORKSPACE}" \
                     --mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" \
-                    --network "${JOB_NAME}" \
-                    --name nodetest \
+                    --network "${BUILD_TAG}" \
+                    --name "nodetest-${BUILD_NUMBER}" \
                     zarzur/node-testools \
                     /bin/bash -c "tail -f /dev/null"'
             }
