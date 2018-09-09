@@ -3,9 +3,8 @@ pipeline {
     agent any
     stages {
         stage('Test') {
-            parallel {
-                
-                stage ('JS unit tests') {
+//            parallel {                
+//                stage ('JS unit tests') {
                     steps {
                         dir ('SmartLoc') {
                             // Docker network allows for custom (not docker-created) network aliases. That makes it possible
@@ -19,53 +18,42 @@ pipeline {
                             sh 'sed -i "s/..placeholder../${BUILD_TAG}/g" docker-comps-override.yml'                
                     
                             // Second compose file replaces workspace address for Jenkins run
-                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up'  
+                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up -d'  
                         }
                     }
-                }                 
-                post {
-                    always {
-                        script {
-                            dir ('SmartLoc') {
-                                sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml down'
-                            }
-    
-                            junit '**/test_reports/**/*.xml'            
-                
-                            //                mail bcc: '', 
-                            //                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
-                            //                    subject: 'Jenkins report',
-                            //                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
-                        }
-                    }
-                    //        failure {
-                    //            mail bcc: '', 
-                    //                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
-                    //                subject: 'Jenkins report',
-                    //                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> RED"
-                    //        }
-                }
-            }
-                            
-            stage ('JS integration tests') {
-                steps {
-                    dir ('SmartLoc') {
-                        sh 'if [ -z "$(docker network ls -f name=${BUILD_TAG} -q)" ]; then docker network create ${BUILD_TAG}; fi;'
-                        sh 'sed -i "s/..placeholder../${BUILD_TAG}/g" docker-comps-override.yml'                
-                        sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up'  
-                    }
-                }
-            }                 
-            post {
-                always {
-                    script {
-                        dir ('SmartLoc') {
-                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml down'
-                        }    
-                        junit '**/test_reports/**/*.xml'            
-                    }
-                }
-            }
+//                }                                                         
+//                stage ('JS integration tests') {
+//                    steps {
+//                        dir ('SmartLoc') {
+//                            sh 'if [ -z "$(docker network ls -f name=${BUILD_TAG} -q)" ]; then docker network create ${BUILD_TAG}; fi;'
+//                            sh 'sed -i "s/..placeholder../${BUILD_TAG}/g" docker-comps-override.yml'                
+//                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up -d'  
+//                        }
+//                    }
+//                }
+//            }
         }    
     }    
+    post {
+        always {
+            script {
+                dir ('SmartLoc') {
+                    sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml down'
+                }
+    
+                junit '**/test_reports/**/*.xml'            
+                
+                //                mail bcc: '', 
+                //                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+                //                    subject: 'Jenkins report',
+                //                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
+            }
+        }
+        //        failure {
+        //            mail bcc: '', 
+        //                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
+        //                subject: 'Jenkins report',
+        //                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> RED"
+        //        }
+    }
 }
