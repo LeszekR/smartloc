@@ -46,3 +46,4 @@ services:
     nodetest:
         volumes: [*project-root-ci]
         networks: [..placeholder..]
+        command: "tail -f /dev/null"

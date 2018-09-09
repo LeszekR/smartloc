@@ -71,4 +71,3 @@ services:
         networks: [smartloc-net-local]
         depends_on: ["smartloc"]
         command: "/usr/local/bin/run.sh"
-#        command: "tail -f /dev/null"
