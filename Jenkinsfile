@@ -48,7 +48,7 @@ pipeline {
         }
         stage ('Test') {
             steps {
-                sh 'docker exec nodetest /usr/local/bin/run.sh'
+                sh 'docker exec "nodetest-${BUILD_NUMBER}" /usr/local/bin/run.sh'
             }
         }
     }      
