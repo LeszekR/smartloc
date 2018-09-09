@@ -1,3 +1,7 @@
+# usunięcie kontenerów
+$CONTS=$("$(docker container ls -a -f name="nodetest*|smartloc*|postgres" -q)").Split();docker stop $CONTS; docker rm $CONTS
+
+
 # UWAGA 
 # - znaki łamania linii - wersja dla WINDOWS,
 # - adresy montowanch folderów - wersja na laptopie LR
