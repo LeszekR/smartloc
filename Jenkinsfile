@@ -10,7 +10,7 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('JS integration tests') {
                     steps {
-                        dir ('SmartLoc/Docker/compose') {
+                        dir ('Docker/compose') {
                             script {
                                 // parallel step id for containers and network
                                 def parall = 'jsunit'
@@ -38,7 +38,7 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('JS unit tests') {
                     steps {
-                        dir ('SmartLoc/Docker/compose') {
+                        dir ('Docker/compose') {
                             script {                                
                                 def parall = 'jsint'
                                 def cmd = 'up'

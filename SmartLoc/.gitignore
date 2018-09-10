@@ -23,13 +23,9 @@ vendor/
 **/smartloc_server.ini
 **/smartloc_prod.ini
 
-# necessary for docker-compose to mount local volume while ci mounts jenkins_home
-**/docker-compose.override.yml
-
 # symlinks
 @ci
 @docker
-@docker-compose
 @jenkins-config.xml
 
 # misc

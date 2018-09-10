@@ -15,9 +15,6 @@ volumes:
     jenkins_work:
         external: true
 
-networks:
-    smartloc-net-build-stage:
-
 
 # ==============================================================================
 x-volumes:
@@ -32,18 +29,12 @@ x-volumes:
 # ==============================================================================
 services:
     postgres:
-        container_name: "postgres-build-stage"
-        networks: [smartloc-net-build-stage]
         volumes: [*project-root-ci]
           
     # --------------------------------------------------------------------------
     smartloc:
-        container_name: "smartloc-build-stage"
-        networks: [smartloc-net-build-stage]
         volumes: [*project-root-ci]
         
     # --------------------------------------------------------------------------
     nodetest:
-        container_name: "nodetest-build-stage"
-        networks: [smartloc-net-build-stage]
         volumes: [*project-root-ci]

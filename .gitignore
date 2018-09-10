@@ -3,7 +3,6 @@
 !.gitignore
 
 # symlinks
-Docker/docker-compose/docker-compose-web.yml
 jenkins-config.xml
 
 # jenkins
