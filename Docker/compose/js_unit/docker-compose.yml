@@ -26,7 +26,6 @@ x-volumes:
     type: volume
     source: jenkins_work
     target: /mnt/jenkins_workspace
-    external: true
     volume: 
           nocopy: true
 

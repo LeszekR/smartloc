@@ -1,12 +1,11 @@
-version: '3.7'
-
-
 # ==============================================================================        
-# ==> Locally -> just call 'docker-compose up'
+# This file is identical for all parallell stages of pipeline.
+# However docker-compose.override.yml is not - read on ...
 #
-# ==> In CI -> before calling 'docker-compose up' do:
-#   1. replace the placeholder 'local' in ci-names-....yml with BUILD_NUMBER
-#   2. then call 'docker-compose -f docker-compose.yml -f ci-names-....yml -f ci-volume.yml up'
+# ... in CI -> before starting docker-compose do:
+#   1. go to dir with docker-compose.yml file
+#   1. replace the placeholder 'BUILD' in docker-compose.override.yml with BUILD_NUMBER
+#   2. then call 'docker-compose up|run ... '
 #
 # This is necessary to separate:
 #   - concurrent runs of the pipeline,
@@ -14,6 +13,12 @@ version: '3.7'
 # Otherwise services with the same name (postgres, smartloc) from concurrent runs 
 # and parallell stages will conflict in the same docker network.
 #
+# ------------------------------------------------------------------------------        
+# WORKSPACE is the actual project src folder in every docker-compose container.
+#   - local call will put Smartloc/src directyly here
+#   - ci call will add to WORKSPACE additional layer - executor folder
+
+version: '3.7'
 
 # ==============================================================================
 x-volumes:
@@ -21,7 +26,6 @@ x-volumes:
     type: volume
     source: jenkins_work
     target: /mnt/jenkins_workspace
-    external: true
     volume: 
           nocopy: true
 
