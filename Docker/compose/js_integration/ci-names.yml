@@ -1,0 +1,21 @@
+version: '3.7'
+
+networks:
+    smartloc-BUILD-jsint:
+
+
+# ==============================================================================
+services:
+    postgres:
+        container_name: "postgres-BUILD-jsint"
+        networks: [smartloc-BUILD-jsint]
+          
+    # --------------------------------------------------------------------------
+    smartloc:
+        container_name: "smartloc-BUILD-jsint"
+        networks: [smartloc-BUILD-jsint]
+        
+    # --------------------------------------------------------------------------
+    nodetest:
+        container_name: "nodetest-BUILD-jsint"
+        networks: [smartloc-BUILD-jsint]
