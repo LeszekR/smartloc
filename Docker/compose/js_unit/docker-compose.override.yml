@@ -1,3 +1,10 @@
+# ==============================================================================        
+# This file is DIFFERENT for every parallell stage of pipeline.
+# - the placeholder 'BUILD' has to be replaced with ${BUILD_NUMBER} -
+#   to know how - read comment in docker-compose.yml,
+# - the last segment of names used here identifies pipeline stage.
+
+
 version: '3.7'
 
 networks:
@@ -19,3 +26,4 @@ services:
     nodetest:
         container_name: "nodetest-BUILD-jsunit"
         networks: [smartloc-BUILD-jsunit]
+
