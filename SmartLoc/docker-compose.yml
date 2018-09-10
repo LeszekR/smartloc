@@ -34,12 +34,6 @@ x-env-workspace:
 x-env-db-pass:
     &db-pass
     "PASS_DB=${PASS_DB:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej PASS_DB <=='}"
-x-env-build-no:
-    &build-no
-    "BUILD_TAG=${BUILD_TAG:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej BUILD_TAG <=='}"
-x-env-build-tag:
-    &build-tag
-    "BUILD_NUMBER=${BUILD_NUMBER:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej BUILD_NUMBER <=='}"
 
 
 # ==============================================================================
@@ -48,16 +42,16 @@ services:
     # --------------------------------------------------------------------------
     postgres:
         image: zarzur/postgres
-        container_name: "postgres-${BUILD_NUMBER}"
-        environment: [*workspace, *build-no, *build-tag, *db-pass]
+        container_name: "postgres-local"
+        environment: [*workspace, *db-pass]
         volumes: [*project-root-local]
         networks: [smartloc-net-local]
         
     # --------------------------------------------------------------------------
     smartloc:
         image: zarzur/apache-php7.0
-        container_name: "smartloc-${BUILD_NUMBER}"
-        environment: [*workspace, *build-no, *build-tag, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
+        container_name: "smartloc-local"
+        environment: [*workspace, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
         volumes: [*project-root-local]
         networks: [smartloc-net-local]
         depends_on: ["postgres"]
@@ -65,8 +59,8 @@ services:
     # --------------------------------------------------------------------------
     nodetest:
         image: zarzur/node-testools
-        container_name: "nodetest-${BUILD_NUMBER}"
-        environment: [*workspace, *build-no, *build-tag]
+        container_name: "nodetest-local"
+        environment: [*workspace]
         volumes: [*project-root-local]
         networks: [smartloc-net-local]
         depends_on: ["smartloc"]

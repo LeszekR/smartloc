@@ -4,17 +4,12 @@ version: '3.7'
 # ==============================================================================
 # This file:
 #  - replaces local '&project-root' in docker-compose.yml with Jenkins workspace
-#  - replaces automatically created network with run-dedicated network in Jenkins
 # 
 # USAGE: it must be called in ci with:
 #   'docker-compose -f docker-compose.yml -f docker-comps-override.yml up'
 #
 # Not using default behaviour of docker-compose.override.yml to make it possible
-# to commit the file and still keep call from local cli simple: 'docker-compose up'.
-
-networks:
-    ..placeholder..:
-        external: true
+# to commit the file but keep call from local cli simple: 'docker-compose up'.
 
 volumes:
     jenkins_work:
@@ -35,14 +30,11 @@ x-volumes:
 services:
     postgres:
         volumes: [*project-root-ci]
-        networks: [..placeholder..]
         
     # --------------------------------------------------------------------------
     smartloc:
         volumes: [*project-root-ci]
-        networks: [..placeholder..]
         
     # --------------------------------------------------------------------------
     nodetest:
         volumes: [*project-root-ci]
-        networks: [..placeholder..]
