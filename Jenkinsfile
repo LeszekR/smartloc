@@ -8,46 +8,50 @@ pipeline {
             parallel {
                 
                 // -------------------------------------------------------------
-                stage ('JS integration tests') {
+                stage ('JS integration') {
                     steps {
-                        dir ('Docker/compose') {
-                            script {
-                                // parallel step id for containers and network
-                                def parall = 'jsunit'
-                                def cmd = 'up'
-                                
-                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-" + parall + ".yml"
-                            
-                                // Too keep concurrent builds separate docker-compose.yml must 
-                                // connect to network created for this build.
-                                // This cannot be achieved from within docker-compose.yml (version 3.7) 
-                                // since the network name is fixed there.
-                                // Hence the placeholder is replaced here with actual name of the network:
-                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-' + parall + '.yml'                
-                    
-                                // Run tests
-                                sh "docker-compose " + dcfiles + " " + cmd + " -d"  
-                            
-                                // Clean up
-                                sh "docker-compose " + dcfiles + " down"  
-                            }
+                        dir ('Docker/compose/js_integration') {
+                            sh 'docker-compose up'
+                            sh 'docker-compose down'
+//                            script {
+//                                // parallel step id for containers and network
+//                                def parall_file = 'ci-names-jsunit.yml'
+//                                 def cmd = 'up --no-recreate --remove-orphans'
+//                               
+//                                def dc_files = "-f docker-compose.yml -f ci-volume.yml -f " + parall_file
+//                            
+//                                // Too keep concurrent builds separate docker-compose.yml must 
+//                                // connect to network created for this build.
+//                                // This cannot be achieved from within docker-compose.yml (version 3.7) 
+//                                // since the network name is fixed there.
+//                                // Hence the placeholder is replaced here with actual name of the network:
+//                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ' + parall_file
+//                    
+//                                // Run tests
+//                                sh "docker-compose " + dc_files + " " + cmd  
+//                            
+//                                // Clean up
+//                                // sh "docker-compose " + dc_files + " down"  
+//                            }
                         }
                     }
                 }                                                         
 
                 // -------------------------------------------------------------
-                stage ('JS unit tests') {
+                stage ('JS unit') {
                     steps {
-                        dir ('Docker/compose') {
-                            script {                                
-                                def parall = 'jsint'
-                                def cmd = 'up'
-                                
-                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-" + parall + ".yml"
-                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-' + parall + '.yml'                
-                                sh "docker-compose " + dcfiles + " " + cmd + " -d"  
-                                sh "docker-compose " + dcfiles + " down"  
-                            }
+                        dir ('Docker/compose/js_unit') {
+                            sh 'docker-compose up'
+                            sh 'docker-compose down'
+//                            script {
+//                                def parall_file = 'ci-names-jsint.yml'
+//                                 def cmd = 'up --no-recreate --remove-orphans'
+//                               
+//                                def dc_files = "-f docker-compose.yml -f ci-volume.yml -f " + parall_file 
+//                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ' + parall_file
+//                                sh "docker-compose " + dc_files + " " + cmd  
+//                                // sh "docker-compose " + dc_files + " down"  
+//                            }
                         }
                     }
                 }
@@ -59,8 +63,9 @@ pipeline {
     post {
         always {
             script {
-                junit '**/test_reports/**/*.xml'            
-                
+                junit '**/test_reports/**/*.xml'   
+                sh 'docker volume prune -f'
+
                 //                mail bcc: '', 
                 //                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
                 //                    subject: 'Jenkins report',

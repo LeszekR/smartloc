@@ -1,0 +1,40 @@
+version: '3.7'
+
+
+# ==============================================================================
+# This file:
+#  - replaces local '&project-root-ci' in docker-compose.yml with Jenkins workspace
+# 
+# USAGE: it must be called in ci with:
+#   'docker-compose -f docker-compose.yml -f docker-comps-override.yml up'
+#
+# Not using default behaviour of docker-compose.override.yml to make it possible
+# to commit the file but keep call from local cli simple: 'docker-compose up'.
+
+volumes:
+    jenkins_work:
+        external: true
+
+
+# ==============================================================================
+x-volumes:
+    &project-root-ci
+    type: volume
+    source: jenkins_work
+    target: /mnt/jenkins_workspace
+    volume: 
+          nocopy: true
+
+
+# ==============================================================================
+services:
+    postgres:
+        volumes: [*project-root-ci]
+          
+    # --------------------------------------------------------------------------
+    smartloc:
+        volumes: [*project-root-ci]
+        
+    # --------------------------------------------------------------------------
+    nodetest:
+        volumes: [*project-root-ci]
