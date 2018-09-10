@@ -21,6 +21,11 @@
 version: '3.7'
 
 # ==============================================================================
+volumes:
+    jenkins_work:
+        external: true
+
+# ==============================================================================
 x-volumes:
     &project-root-ci
     type: volume
@@ -38,6 +43,7 @@ services:
 
     # --------------------------------------------------------------------------
     postgres:
+        image: zarzur/postgres
         environment: [*db-pass, WORKSPACE, BUILD_NUMBER]
         volumes: [*project-root-ci]
         
