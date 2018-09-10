@@ -10,17 +10,27 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('JS integration tests') {
                     steps {
-                        dir ('SmartLoc') {
-                            // Too keep concurrent builds separate docker-compose.yml must 
-                            // connect to network created for this build.
-                            // This cannot be achieved from within docker-compose.yml (version 3.7) 
-                            // since the network name is fixed there.
-                            // Hence the placeholder is replaced here with actual name of the network:
-                            sh 'sed -i "s/local/${BUILD_NUMBER}-jsint/g" docker-comps-override.yml'                
+                        dir ('SmartLoc/Docker/compose') {
+                            script {
+                                // parallel step id for containers and network
+                                def parall = 'jsunit'
+                                def cmd = 'up'
+                                
+                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-${parall}.yml"
+                            
+                                // Too keep concurrent builds separate docker-compose.yml must 
+                                // connect to network created for this build.
+                                // This cannot be achieved from within docker-compose.yml (version 3.7) 
+                                // since the network name is fixed there.
+                                // Hence the placeholder is replaced here with actual name of the network:
+                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-"${parall}".yml'                
                     
-                            // Second compose file replaces workspace address for Jenkins run
-                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up -d'  
-                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml down'  
+                                // Run tests
+                                sh "docker-compose ${dcfiles} ${cmd} -d"  
+                            
+                                // Clean up
+                                sh "docker-compose ${dcfiles} down"  
+                            }
                         }
                     }
                 }                                                         
@@ -28,10 +38,16 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('JS unit tests') {
                     steps {
-                        dir ('SmartLoc') {
-                            sh 'sed -i "s/local/${BUILD_NUMBER}-jsunit/g" docker-comps-override.yml'                
-                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml up -d'  
-                            sh 'docker-compose -f docker-compose.yml -f docker-comps-override.yml down'  
+                        dir ('SmartLoc/Docker/compose') {
+                            script {                                
+                                def parall = 'jsint'
+                                def cmd = 'up'
+                                
+                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-${parall}.yml"
+                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-"${parall}".yml'                
+                                sh "docker-compose ${dcfiles} ${cmd} -d"  
+                                sh "docker-compose ${dcfiles} down"  
+                            }
                         }
                     }
                 }

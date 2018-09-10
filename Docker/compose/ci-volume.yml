@@ -3,7 +3,7 @@ version: '3.7'
 
 # ==============================================================================
 # This file:
-#  - replaces local '&project-root' in docker-compose.yml with Jenkins workspace
+#  - replaces local '&project-root-ci' in docker-compose.yml with Jenkins workspace
 # 
 # USAGE: it must be called in ci with:
 #   'docker-compose -f docker-compose.yml -f docker-comps-override.yml up'
@@ -13,7 +13,10 @@ version: '3.7'
 
 volumes:
     jenkins_work:
-        external: true                
+        external: true
+
+networks:
+    smartloc-net-build-stage:
 
 
 # ==============================================================================
@@ -23,18 +26,24 @@ x-volumes:
     source: jenkins_work
     target: /mnt/jenkins_workspace
     volume: 
-        nocopy: true        
+          nocopy: true
 
 
 # ==============================================================================
 services:
     postgres:
+        container_name: "postgres-build-stage"
+        networks: [smartloc-net-build-stage]
         volumes: [*project-root-ci]
-        
+          
     # --------------------------------------------------------------------------
     smartloc:
+        container_name: "smartloc-build-stage"
+        networks: [smartloc-net-build-stage]
         volumes: [*project-root-ci]
         
     # --------------------------------------------------------------------------
     nodetest:
+        container_name: "nodetest-build-stage"
+        networks: [smartloc-net-build-stage]
         volumes: [*project-root-ci]

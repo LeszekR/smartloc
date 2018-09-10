@@ -5,29 +5,18 @@ version: '3.7'
 # ==> Locally -> just call 'docker-compose up'
 #
 # ==> In CI -> before calling 'docker-compose up' do:
-#   1. create docker network named uniquely for this run (use env like 'BUILD_NUMBER')
-#   2. replace the placeholder smartloc-net-local in docker-compose.yml with the network name
-#   3. only then call 'docker-compose up'
+#   1. replace the placeholder 'local' in ci-names-....yml with BUILD_NUMBER
+#   2. then call 'docker-compose -f docker-compose.yml -f ci-names-....yml -f ci-volume.yml up'
 #
-# This is necessary to separate concurrent runs of the pipeline. Otherwise services
-# with the same name (postgres, smartloc) from concurrent runs will conflict in 
-# the same docker network.
+# This is necessary to separate:
+#   - concurrent runs of the pipeline,
+#   - and parallell stages in one run. 
+# Otherwise services with the same name (postgres, smartloc) from concurrent runs 
+# and parallell stages will conflict in the same docker network.
 #
-networks:
-    smartloc-net-local:
         
 
 # ==============================================================================
-# Local workspace address here is replaced by jenkins workspace by calling 
-# additional docker-compose-ci.yml file in pipeline step
-x-volumes:
-    &project-root-local
-    type: bind
-    source: c:/Programy/004_00_SmartLoc
-    target: /mnt/jenkins_workspace
-    volume: 
-        nocopy: true
-
 x-env-workspace:
     &workspace
     "WORKSPACE=${WORKSPACE:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej WORKSPACE <=='}"
@@ -42,27 +31,18 @@ services:
     # --------------------------------------------------------------------------
     postgres:
         image: zarzur/postgres
-        container_name: "postgres-local"
         environment: [*workspace, *db-pass]
-        volumes: [*project-root-local]
-        networks: [smartloc-net-local]
         
     # --------------------------------------------------------------------------
     smartloc:
         image: zarzur/apache-php7.0
-        container_name: "smartloc-local"
         environment: [*workspace, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
-        volumes: [*project-root-local]
-        networks: [smartloc-net-local]
         depends_on: ["postgres"]
         
     # --------------------------------------------------------------------------
     nodetest:
         image: zarzur/node-testools
-        container_name: "nodetest-local"
         environment: [*workspace]
-        volumes: [*project-root-local]
-        networks: [smartloc-net-local]
         depends_on: ["smartloc"]
         command: "/usr/local/bin/run.sh"
 
