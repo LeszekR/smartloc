@@ -16,20 +16,20 @@ pipeline {
                                 def parall = 'jsunit'
                                 def cmd = 'up'
                                 
-                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-${parall}.yml"
+                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-" + parall + ".yml"
                             
                                 // Too keep concurrent builds separate docker-compose.yml must 
                                 // connect to network created for this build.
                                 // This cannot be achieved from within docker-compose.yml (version 3.7) 
                                 // since the network name is fixed there.
                                 // Hence the placeholder is replaced here with actual name of the network:
-                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-"${parall}".yml'                
+                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-' + parall + '.yml'                
                     
                                 // Run tests
-                                sh "docker-compose ${dcfiles} ${cmd} -d"  
+                                sh "docker-compose " + dcfiles + " " + cmd + " -d"  
                             
                                 // Clean up
-                                sh "docker-compose ${dcfiles} down"  
+                                sh "docker-compose " + dcfiles + " down"  
                             }
                         }
                     }
@@ -43,10 +43,10 @@ pipeline {
                                 def parall = 'jsint'
                                 def cmd = 'up'
                                 
-                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-${parall}.yml"
-                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-"${parall}".yml'                
-                                sh "docker-compose ${dcfiles} ${cmd} -d"  
-                                sh "docker-compose ${dcfiles} down"  
+                                def dcfiles = "-f docker-compose.yml -f ci-volume.yml -f ci-names-" + parall + ".yml"
+                                sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" ci-names-' + parall + '.yml'                
+                                sh "docker-compose " + dcfiles + " " + cmd + " -d"  
+                                sh "docker-compose " + dcfiles + " down"  
                             }
                         }
                     }
