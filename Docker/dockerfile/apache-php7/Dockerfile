@@ -39,6 +39,9 @@ COPY run /usr/local/bin/run
 RUN chmod +x /usr/local/bin/run
 RUN a2enmod rewrite
 
+# Turn off the frienly warning from apache on start
+RUN printf "\n\n# ================================\nServerName localhost\n" >> /etc/apache2/apache2.conf
+
 EXPOSE 80
 EXPOSE 443
 

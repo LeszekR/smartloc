@@ -65,7 +65,7 @@ pipeline {
                 sh 'docker-compose down'
             }
             script {
-                junit '**/test_reports/**/*.xml'   
+                junit 'SmartLoc/test/test_reports/**/*.xml'   
                 sh 'docker volume prune -f'
 
                 //                mail bcc: '', 
