@@ -1,0 +1,2 @@
+This file keeps test_reports/ in the repo even when it is empty.
+Without it, when empty, test_reports/ would not be imported to ci.

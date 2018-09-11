@@ -12,7 +12,7 @@ version: '3.7'
 # to commit the file but keep call from local cli simple: 'docker-compose up'.
 
 networks:
-    smartloc-local:
+    smartloc-lc:
 
 # ==============================================================================
 x-volumes:
@@ -26,18 +26,18 @@ x-volumes:
 # ==============================================================================
 services:
     postgres:
-        container_name: "postgres-local"
+        container_name: "postgres-lc"
         volumes: [*project-root]
-        networks: [smartloc-local]
+        networks: [smartloc-lc]
         
     # --------------------------------------------------------------------------
     smartloc:
-        container_name: "smartloc-local"
+        container_name: "smartloc-lc"
         volumes: [*project-root]
-        networks: [smartloc-local]
+        networks: [smartloc-lc]
         
     # --------------------------------------------------------------------------
     nodetest:
-        container_name: "nodetest-local"
+        container_name: "nodetest-lc"
         volumes: [*project-root]
-        networks: [smartloc-local]
+        networks: [smartloc-lc]

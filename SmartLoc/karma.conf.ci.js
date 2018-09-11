@@ -51,7 +51,15 @@ module.exports = function (config) {
         // 
         // trifleJS - launcher of headless IE - requires installed Visual C++ 2008 SP1 Redistributable x86
 //        browsers: ['ChromeHeadless', 'FirefoxHeadless', 'PhantomJS', 'trifleJS'],        
-        browsers: ['ChromeHeadless', 'FirefoxHeadless', 'PhantomJS'],
+//        browsers: ['ChromeHeadless', 'FirefoxHeadless', 'PhantomJS'],
+        browsers: ['ChromeHeadlessCustom', 'FirefoxHeadless'],
+//        browsers: ['PhantomJS'],
+        customLaunchers: {
+            ChromeHeadlessCustom: {
+                base: 'ChromeHeadless',
+                flags: ['--no-sandbox']
+            }
+        },
 
         // Continuous Integration mode
         // if true, Karma captures browsers, runs the tests and exits
