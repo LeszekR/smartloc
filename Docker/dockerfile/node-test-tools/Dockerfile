@@ -68,18 +68,44 @@ COPY package-lock.json ${LOCAL_PACKAGE_DIR}/package-lock.json
 #ENTRYPOINT ["docker-entrypoint.sh"]
 
 # copy run file, which will keep the container running if called as run cmd: ./run
-COPY run.sh /usr/local/bin/run.sh
-RUN chmod +rx /usr/local/bin/run.sh
+COPY run_tests.sh /usr/local/bin/run_tests.sh
+RUN chmod +rx /usr/local/bin/run_tests.sh
 
 # install testing tools as in package.json
-COPY package.json /package.json
-COPY package-lock.json /package-lock.json
 ENV npm_config_loglevel=warn
-RUN npm install
-RUN node_modules/.bin/cypress verify
-RUN node_modules/.bin/cypress --version
+
+RUN npm init --yes \
+    && npm install \
+    cypress@^3.1.0 \
+    \
+    && node_modules/.bin/cypress verify \
+    && node_modules/.bin/cypress --version \
+    \
+    && npm install \
+    electron@^2.0.9 \
+    jasmine@^3.2.0 \
+    jasmine-jquery@^2.1.1 \
+    \
+    karma@^3.0.0 \
+    karma-chrome-launcher@^2.2.0 \
+    karma-coverage@^1.1.2 \
+    karma-coverage-istanbul-reporter@^2.0.1 \
+    karma-electron@^6.0.0 \
+    karma-electron-launcher@^0.2.0 \
+    karma-firefox-launcher@^1.1.0 \
+    karma-jasmine@^1.1.2 \
+    karma-jasmine-html-reporter@^1.3.0 \
+    karma-jenkins-reporter@0.0.2 \
+    karma-junit-reporter@^1.2.0 \
+    karma-requirejs@^1.1.0 \
+    karma-spec-reporter@0.0.32 \
+    requirejs@^2.3.5
+
+# this will keep it alive and open for you to explore
+CMD ["tail", "-f", "/dev/null"]
 
 # End of added section
 #--------------------------------------------------------------------------------------------------------
 
-CMD ["node_modules/.bin/cypress", "run"]
+# original command from docker-pulled cypress Dockerfile
+#CMD ["node_modules/.bin/cypress", "run"]

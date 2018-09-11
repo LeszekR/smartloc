@@ -1,4 +1,4 @@
-// Karma configuration
+// Karma configurationf
 // Generated on Mon Aug 20 2018 16:12:08 GMT+0200 (Środkowoeuropejski czas letni)
 
 module.exports = function (config) {
@@ -23,18 +23,105 @@ module.exports = function (config) {
             './testingFuncs/**'
         ],
 
+        // ISTANBUL
+        // =====================================================================
+//        plugins: ['karma-coverage-istanbul-reporter'],
+//
+//        // any of these options are valid: https://github.com/istanbuljs/istanbuljs/blob/aae256fb8b9a3d19414dcf069c592e88712c32c6/packages/istanbul-api/lib/config.js#L33-L39
+//        coverageIstanbulReporter: {
+//            // reports can be any that are listed here: https://github.com/istanbuljs/istanbuljs/tree/aae256fb8b9a3d19414dcf069c592e88712c32c6/packages/istanbul-reports/lib
+//            reports: ['html', 'lcovonly', 'text-summary', 'cobertura'],
+//
+//            // base output directory. If you include %browser% in the path it will be replaced with the karma browser name
+////            dir: path.join(__dirname, 'coverage'),
+//            type: 'cobertura',
+//            dir: 'test/test_coverage',
+//
+//            // Combines coverage information from multiple browsers into one report rather than outputting a report
+//            // for each browser.
+//            combineBrowserReports: true,
+//
+//            // if using webpack and pre-loaders, work around webpack breaking the source path
+//            fixWebpackSourcePaths: true,
+//
+//            // Omit files with no statements, no functions and no branches from the report
+//            skipFilesWithNoCoverage: true,
+//
+//            // Most reporters accept additional config options. You can pass these through the `report-config` option
+//            'report-config': {
+//                // all options available at: https://github.com/istanbuljs/istanbuljs/blob/aae256fb8b9a3d19414dcf069c592e88712c32c6/packages/istanbul-reports/lib/html/index.js#L135-L137
+//                html: {
+//                    // outputs the report in ./coverage/html
+//                    subdir: 'html'
+//                }
+//            },
+//
+//            // enforce percentage thresholds
+//            // anything under these percentages will cause karma to fail with an exit code of 1 if not running in watch mode
+//            thresholds: {
+//                // set to `true` to not fail the test command when thresholds are not met
+//                emitWarning: false,
+//                // thresholds for all files
+//                global: {
+//                    statements: 100,
+//                    lines: 100,
+//                    branches: 100,
+//                    functions: 100
+//                },
+//                // thresholds per file
+//                each: {
+//                    statements: 100,
+//                    lines: 100,
+//                    branches: 100,
+//                    functions: 100,
+//                    overrides: {
+//                        'baz/component/**/*.js': {
+//                            statements: 98
+//                        }
+//                    }
+//                }
+//            },
+//
+//            verbose: true // output config used by istanbul for debugging
+//        },
+        //======================================================================
+
         // preprocess matching files before serving them to the browser
         // available preprocessors: https://npmjs.org/browse/keyword/karma-preprocessor
-        preprocessors: {},
+        preprocessors: {
+//            './src/js/*.js': 'coverage-istanbul'
+//            './src/js/*.js': 'coverage'
+        },
 
         // test results reporter to use
         // possible values: 'dots', 'progress'
         // available reporters: https://npmjs.org/browse/keyword/karma-reporter
-        reporters: ['coverage-istanbul'],
-        reporters = ['dots', 'junit'],
-        junitReporter = {
-          outputFile: 'test-results.xml'
+//        reporters: ['junit', 'coverage-istanbul'],
+//        reporters: ['junit', 'coverage'],
+        reporters: ['junit'],
+
+        junitReporter: {
+            outputDir: 'test/test_reports',
+            outputFile: 'karma-test.xml',
+            useBrowserName: true
         },
+//        coverageReporter = {
+//            type: 'cobertura',
+//            dir: 'test/test_coverage',
+//            reporters: [
+//                // reporters not supporting the `file` property
+//                {type: 'html', subdir: 'report-html'},
+//                {type: 'lcov', subdir: 'report-lcov'},
+//                // reporters supporting the `file` property, use `subdir` to directly
+//                // output them in the `dir` directory
+//                {type: 'lcovonly', subdir: '.', file: 'report-lcovonly.txt'},
+//                {type: 'teamcity', subdir: '.', file: 'teamcity.txt'},
+//                {type: 'text', subdir: '.', file: 'text.txt'},
+//                {type: 'text-summary', subdir: '.', file: 'text-summary.txt'},
+//            ]
+//        },
+
+
         // web server port
         port: 9876,
 

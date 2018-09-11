@@ -38,7 +38,7 @@ pipeline {
                 stage ('Test JS integration') {
                     steps {
                         dir ('Docker/compose/js_integration') {
-                            sh 'docker-compose run nodetest test_cmd cypress run'
+                            sh 'docker-compose run nodetest run_tests.sh cypress run'
                         }
                     }
                 }                                                         
@@ -47,7 +47,7 @@ pipeline {
                 stage ('Test JS unit') {
                     steps {
                         dir ('Docker/compose/js_unit') {
-                            sh 'docker-compose run nodetest test_cmd karma start karma.conf.ci.js'
+                            sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
                         }
                     }
                 }

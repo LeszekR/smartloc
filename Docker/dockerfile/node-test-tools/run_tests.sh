@@ -4,5 +4,4 @@
 cd "${WORKSPACE}"/SmartLoc;
 
 CMD="/node_modules/.bin/$@"
-
 ${CMD[@]}
