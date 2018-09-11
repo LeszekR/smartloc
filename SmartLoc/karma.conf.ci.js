@@ -31,7 +31,10 @@ module.exports = function (config) {
         // possible values: 'dots', 'progress'
         // available reporters: https://npmjs.org/browse/keyword/karma-reporter
         reporters: ['coverage-istanbul'],
-
+        reporters = ['dots', 'junit'],
+        junitReporter = {
+          outputFile: 'test-results.xml'
+        },
         // web server port
         port: 9876,
 

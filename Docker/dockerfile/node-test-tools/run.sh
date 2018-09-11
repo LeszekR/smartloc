@@ -3,4 +3,6 @@
 : WORKSPACE="${WORKSPACE:=/mnt/jenkins_workspace}"
 cd "${WORKSPACE}"/SmartLoc;
 
-npm run $1;
+TESTING_CMD_AND_ARGS="$@"
+
+/node_modules/.bin/$@;
