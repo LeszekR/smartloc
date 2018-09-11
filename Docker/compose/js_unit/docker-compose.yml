@@ -60,5 +60,5 @@ services:
         environment: [WORKSPACE]
         volumes: [*project-root-ci]
         depends_on: ["smartloc"]
-        command: "/usr/local/bin/run.sh"
+        command: "cd ${WORKSPACE}/SmartLoc && npm run karma:ci"
 

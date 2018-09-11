@@ -32,10 +32,10 @@ module.exports = function (config) {
         // possible values: 'dots', 'progress'
         // available reporters: https://npmjs.org/browse/keyword/karma-reporter
 //        reporters: ['progress'],
-//    reporters: ['kjhtml', 'coverage-istanbul', 'spec'],
-//    reporters: ['kjhtml', 'coverage-istanbul'],
-        reporters: ['spec'],
-//    reporters: ['coverage-istanbul'],
+        reporters: ['kjhtml', 'coverage-istanbul', 'spec'],
+//        reporters: ['kjhtml', 'coverage-istanbul'],
+//        reporters: ['spec'],
+//        reporters: ['coverage-istanbul'],
 
         // web server port
         port: 9876,
@@ -52,8 +52,13 @@ module.exports = function (config) {
 
         // start these browsers
         // available browser launchers: https://npmjs.org/browse/keyword/karma-launcher
-//        browsers: ['ChromeHeadless', 'Chrome', 'Firefox', 'PhantomJS', 'IE'],
-        browsers: ['Chrome', 'Firefox', 'IE'],
+        browsers: ['Chrome', 'Firefox', 'OperaCustom', 'Edge', 'IE'],
+        customLaunchers: {
+            OperaCustom: {
+                base: 'Opera',
+                flags: ['--ran-launcher']
+            }
+        },
 
         // Continuous Integration mode
         // if true, Karma captures browsers, runs the tests and exits

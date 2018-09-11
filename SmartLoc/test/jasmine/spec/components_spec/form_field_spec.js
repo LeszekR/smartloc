@@ -10,17 +10,17 @@ describe("checking correct syntax of email address", function () {
     var slownik_stub = {'blad_email': 'Błąd email'};    
 
     it('should refuse email without front', function () {
-        let result = bladEmail('abc.abc.com', slownik_stub);
+        var result = bladEmail('abc.abc.com', slownik_stub);
         expect(result).not.toEqual('Błąd email');
     });
 
     it('should refuse email without middle', function () {
-        let result = bladEmail('abc@.com', slownik_stub);
+        var result = bladEmail('abc@.com', slownik_stub);
         expect(result).not.toEqual('');
     });
 
     it('should refuse email without end', function () {
-        let result = bladEmail('abc@abc.co', slownik_stub);
+        var result = bladEmail('abc@abc.co', slownik_stub);
         expect(result).not.toEqual('');
     });
 
