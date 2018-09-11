@@ -1,6 +1,6 @@
 #!/bin/bash
 
-: WORKSPACE="${WORKSPACE:=/mnt/src}"
-
+: WORKSPACE="${WORKSPACE:=/mnt/jenkins_workspace}"
 cd "${WORKSPACE}"/SmartLoc;
-/node_modules/.bin/cypress run;
+
+npm run $1;

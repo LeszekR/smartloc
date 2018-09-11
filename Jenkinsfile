@@ -19,7 +19,7 @@ pipeline {
                             // Hence the placeholder is replaced here with actual name of the network:
                             sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" docker-compose.override.yml'
                             
-                            sh 'docker-compose up'
+                            sh 'docker-compose run nodetest /usr/local/bin/run.sh cypress:run'
                             sh 'docker-compose down'
                         }
                     }
@@ -30,7 +30,7 @@ pipeline {
                     steps {
                         dir ('Docker/compose/js_unit') {
                             sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" docker-compose.override.yml'
-                            sh 'docker-compose up'
+                            sh 'docker-compose run nodetest /usr/local/bin/run.sh karma:ci'
                             sh 'docker-compose down'
                         }
                     }
