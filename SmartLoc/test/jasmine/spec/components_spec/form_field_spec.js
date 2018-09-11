@@ -11,7 +11,7 @@ describe("checking correct syntax of email address", function () {
 
     it('should refuse email without front', function () {
         var result = bladEmail('abc.abc.com', slownik_stub);
-        expect(result).not.toEqual('Błąd email');
+        expect(result).not.toEqual('');
     });
 
     it('should refuse email without middle', function () {
