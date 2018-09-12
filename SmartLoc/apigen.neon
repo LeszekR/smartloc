@@ -1,0 +1,10 @@
+source:
+    - ../php
+
+# if excluded dir is in a source dir - put only relative path here
+exclude:
+    - mail/PHPMailer
+
+extensions: [php]
+
+destination: ../../API_docs/phpOut/apiGen

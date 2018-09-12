@@ -1,9 +1,22 @@
-SmartLoc/nbproject
-SmartLoc/Remote Files
-SmartLoc/dane/zdjecia/tmp
-SmartLoc/.bowerrc
+# hidden
+.*
+!.gitignore
+
+# symlinks
+jenkins-config.xml
+
+# jenkins
+# odkomentowac ponizsza linie aby dodac wybrane pliki Jenkinsa do git
+Jenkins
+Jenkins/*/*/
+!Jenkins/**/fingerprints
+!Jenkins/**/jobs
+!Jenkins/**/secrets
+!Jenkins/**/updates
+!Jenkins/**/users
+
+# misc
+**/~*
+**/*~
+BackupWebDeploys/
 Pliki_pomocnicze/
-dane/
-SmartLoc_Web/
-PWI_GIS_PG_projekt/
-smartloc.ini

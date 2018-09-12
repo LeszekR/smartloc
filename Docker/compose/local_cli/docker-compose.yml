@@ -1,0 +1,48 @@
+version: '3.7'
+
+
+# ==============================================================================        
+# ==> Locally -> just call 'docker-compose up'
+#
+# ==> In CI -> before calling 'docker-compose up' do:
+#   1. replace the placeholder 'local' in ci-names-....yml with BUILD_NUMBER
+#   2. then call 'docker-compose -f docker-compose.yml -f ci-names-....yml -f ci-volume.yml up'
+#
+# This is necessary to separate:
+#   - concurrent runs of the pipeline,
+#   - and parallell stages in one run. 
+# Otherwise services with the same name (postgres, smartloc) from concurrent runs 
+# and parallell stages will conflict in the same docker network.
+#
+        
+
+# ==============================================================================
+x-env-workspace:
+    &workspace
+    "WORKSPACE=${WORKSPACE:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej WORKSPACE <=='}"
+x-env-db-pass:
+    &db-pass
+    "PASS_DB=${PASS_DB:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej PASS_DB <=='}"
+
+
+# ==============================================================================
+services:
+
+    # --------------------------------------------------------------------------
+    postgres:
+        image: zarzur/postgres
+        environment: [*workspace, *db-pass]
+        
+    # --------------------------------------------------------------------------
+    smartloc:
+        image: zarzur/apache-php7.0
+        environment: [*workspace, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
+        depends_on: ["postgres"]
+        
+    # --------------------------------------------------------------------------
+    nodetest:
+        image: zarzur/node-testools
+        environment: [*workspace]
+        depends_on: ["smartloc"]
+        entrypoint: "run_tests.sh cypress run"
+

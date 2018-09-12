@@ -1,0 +1,19 @@
+{
+    "name": "vendor/smart-loc",
+    "description": "Truck GPS-positioning system.",
+    "authors": [
+        {
+            "name": "Leszek Rudnicki",
+            "email": "zarzur@wp.pl"
+        }
+    ],
+    "config": {
+        "cache-files-ttl": 0,
+        "sort-packages": true
+    },
+    "require": {
+    },
+    "require-dev": {
+        "phpdocumentor/phpdocumentor": "2.*"
+    }
+}

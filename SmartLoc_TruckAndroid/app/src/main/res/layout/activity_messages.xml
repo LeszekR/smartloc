@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_messages"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="0dp"
+    android:paddingLeft="0dp"
+    android:paddingRight="0dp"
+    android:paddingTop="0dp"
+    tools:context="smartloc.truckPhone.activities.TextMessagesActivity">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" >
+
+        <TextView
+            android:text="@string/text_view_messages_title"
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/text_view_messages_title"
+            android:textSize="28sp"
+            android:layout_weight="0.04" />
+
+        <WebView
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:id="@+id/web_view_messages" />
+
+        <LinearLayout
+            android:layout_marginLeft="16dp"
+            android:layout_marginRight="16dp"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.04">
+
+            <EditText
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:inputType="text|textMultiLine|textNoSuggestions|textShortMessage"
+                android:hint="@string/edit_view_hint_new_message"
+                android:ems="10"
+                android:layout_weight="1"
+                android:id="@+id/edit_text_new_message" />
+
+            <ImageButton
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:background="@null"
+                app:srcCompat="@android:drawable/ic_menu_send"
+                android:id="@+id/imageButton"
+                android:layout_weight="0.2"
+                android:onClick="buttonSendMessageOnClick" />
+
+        </LinearLayout>
+
+        <Button
+            android:text="@string/button_quick_messages"
+            android:background="@drawable/button_misc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_quick_messages"
+            android:layout_weight="0.04"
+            android:onClick="buttonQuickMessagesOnClick" />
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.04">
+
+            <Button
+                android:text="@string/button_new_photo"
+                android:background="@drawable/button_misc"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/button_new_photo"
+                android:layout_weight="0.5"
+                android:onClick="buttonNewPhotoOnClick" />
+
+            <Button
+                android:text="@string/button_photo_from_gallery"
+                android:background="@drawable/button_misc"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:id="@+id/button_photo_from_gallery"
+                android:layout_weight="0.5"
+                android:onClick="buttonPhotoFromGalleryOnClick" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+</RelativeLayout>

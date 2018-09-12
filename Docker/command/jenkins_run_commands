@@ -1,0 +1,72 @@
+docker run -d `
+-u root `
+-e "PASS_DB=$Env:PASS_DB" `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49000:8080 `
+--mount "source=c:/IDE/Jenkins/home,target=/var/jenkins_home,type=bind,ro=false" `
+--mount "source=jenkins_work,target=/mnt/jenkins_workspace,type=volume,ro=false" `
+--mount "source=c:/Programy/004_00_SmartLoc,target=/mnt/git_remote_src,type=bind,ro" `
+--name jenkins `
+zarzur/jenkins
+
+
+# ------------------------------------------------------------------------------
+# DOCKER-COMPOSE
+# docker-compose v2 volumes_from container:jenkins 
+New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
+cd c:/Programy/004_00_SmartLoc; `
+docker-compose -p smtl -f docker/compose/nodetest-volumes-from.yml up
+
+
+# docker-compose v2 volumes_from container:jenkins 
+New-Item -Path env:WORKSPACE -Value c:/IDE/Jenkins/home/workspace -Force; `
+New-Item -Path env:JOB_NAME -Value smartloc-local-jenkins_intro -Force; `
+cd c:/Programy/004_00_SmartLoc; `
+docker-compose -p smtl -f docker/compose/web-compose-volumes-from.yml up
+
+
+
+
+
+
+
+
+# ------------------------------------------------------------------------------
+# OTHER TAKES
+# ------------------------------------------------------------------------------
+# local repo, persistent data
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49001:8080 `
+-v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
+-v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+-v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
+--name jenkins-loc `
+zarzur/jenkins
+
+# local repo, persistent data
+docker run -d `
+-u root `
+-v /var/run/docker.sock:/var/run/docker.sock `
+-p 49000:8080 `
+-v c:/Programy/004_00_SmartLoc/:/var/repo:ro `
+-v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+-v c:/IDE/Jenkins/local/log:/var/log/jenkins:rw `
+--name jenkins-loc `
+jenkinsci/blueocean
+
+
+# docker run -u root -s-rm -d `
+# -p 49000:8080 `
+# -v c:/IDE/Jenkins/data:/var/jenkins_home `
+# -v /var/run/docker.sock:/var/run/docker.sock `
+# jenkinsci/blueocean
+
+# local repo, persistent data
+# docker run -u root -d `
+# -v /var/run/docker.sock:/var/run/docker.sock `
+# -p 49002:8080 `
+# -v c:/IDE/Jenkins/local/home:/var/jenkins_home:rw `
+# --name jenkins-loc `
+# zarzur/jenkins

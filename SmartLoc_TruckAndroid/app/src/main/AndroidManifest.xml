@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="smartloc.truckPhone">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.SEND_SMS" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+
+    <application
+        android:name=".main.Main"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".activities.MainActivity"
+            android:label="@string/app_name"
+            android:theme="@style/AppTheme.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".activities.CurrentOrderActivity" />
+        <activity android:name=".activities.AllOrdersActivity" />
+        <activity android:name=".activities.DrivingStyleActivity" />
+
+        <service android:name=".communication.sendReceive.rawNetwork.RawReceiver_Push">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <service android:name=".communication.firebase.InstanceIDService">
+            <intent-filter>
+                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".communication.sendReceive.rawSms.RawReceiver_Sms"
+            android:enabled="true">
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+
+        <!--<service android:name=".tracking.trackingService.LocationReadSave_service"/>-->
+        <!--<receiver android:name=".tracking.trackingService.LocationReadSave_receiver">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" />-->
+            <!--</intent-filter>-->
+        <!--</receiver>-->
+
+
+        <!--<service android:name=".tracking.trackingService.LocationSend_service"/>-->
+        <!--<receiver android:name=".tracking.trackingService.LocationSend_receiver">-->
+            <!--<intent-filter>-->
+                <!--<action android:name="LOCATION_SEND_RECEIVER"/>-->
+            <!--</intent-filter>-->
+        <!--</receiver>-->
+
+        <!--<service android:name=".tracking.MonitorLocations_service" />-->
+
+        <activity android:name=".activities.TextMessagesActivity" />
+        <activity android:name=".activities.QuickMessagesActivity" />
+        <activity android:name=".activities.DebugActivity" />
+        <activity android:name=".activities.LogActivity"></activity>
+
+
+        <provider
+            android:name="android.support.v4.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths"/>
+        </provider>
+    </application>
+
+</manifest>

@@ -1,0 +1,16 @@
+{
+    "baseUrl":              "http://smartloc",
+    "fileServerFolder":     "./",
+    "fixturesFolder":       "./test/cypress/fixtures",
+    "integrationFolder":    "./test/cypress/integration",
+    "pluginsFile":          "./test/cypress/plugins/index.js",
+    "screenshotsFolder":    "./test/cypress/screenshots",
+    "supportFile":          "./test/cypress/support/index.js",
+    "video":                false,
+    "trashAssetsBeforeRuns": true,
+    "reporter": "junit",
+    "reporterOptions": {
+        "mochaFile": "test/test_reports/cypress-test-[hash].xml",
+        "toConsole": true
+    }
+}

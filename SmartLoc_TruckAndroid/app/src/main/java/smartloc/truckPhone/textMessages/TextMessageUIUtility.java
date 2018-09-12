@@ -1,0 +1,21 @@
+package smartloc.truckPhone.textMessages;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.widget.Toast;
+
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.activities.TextMessagesActivity;
+import smartloc.truckPhone.order.OrderUtility;
+
+public class TextMessageUIUtility {
+    public static void tryStartTextMessagesActivity(Activity activity) {
+        if( !OrderUtility.currentOrderReadOrNoCurrentOrder() ) {
+            Toast.makeText(activity, Util.translate(R.string.cant_open_messages_because_order_not_read), Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        activity.startActivity(new Intent(activity, TextMessagesActivity.class));
+    }
+}

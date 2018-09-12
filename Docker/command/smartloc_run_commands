@@ -1,0 +1,53 @@
+# usunięcie kontenerów
+$CONTS=$("$(docker container ls -a -f name="nodetest*|smartloc*|postgres" -q)").Split();docker stop $CONTS; docker rm $CONTS
+
+
+# UWAGA 
+# - znaki łamania linii - wersja dla WINDOWS,
+# - adresy montowanch folderów - wersja na laptopie LR
+# dla LINUXa i innego komputera trzeba je odpowiednio podmienić.
+
+# UTWORZENIE SIECI
+docker network create smartloc-net
+
+# UTWORZENIE KONTENERÓW DLA SMARTLOC I TESTÓW NODE ORAZ WCZYTANIE BAZY DANYCH
+# POSTGRES
+docker run -d --rm `
+    -e "PASS_DB=$Env:PASS_DB" `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
+    --network smartloc-net `
+    --name postgres `
+     zarzur/postgres `
+     postgres
+
+# SMARTLOC
+# (lamania linii w wersji dla powershell)
+docker run -d --rm `
+    -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
+    -e "PASS_DB=$Env:PASS_DB" `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
+    --network smartloc-net `
+    --network-alias smartloc `
+    -p 9080:80 -p 9443:443 `
+    --name smartloc `
+    zarzur/apache-php7.0
+
+# TESTY JS
+docker run -it --rm `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
+    --network smartloc-net `
+    --name nodetest `
+    zarzur/node-testools `
+    /usr/local/bin/open.sh
+
+# WAIT FOR POSTGRES => THEN POPULATE DATABASE WITH LATEST DUMP
+# teraz to jest wykonywane przy starcie postgres
+#docker exec postgres /bin/bash /tmp/script/wait-for-postgres.sh
+#docker exec postgres /bin/bash /tmp/script/smartloc-db-init.sh
+
+
+# ZATRZYMANIE OD RAZU WSZYTKICH KONTENERÓW
+# --------------------------------
+docker stop nodetest smartloc postgres
+docker rm smartloc-net
+

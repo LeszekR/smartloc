@@ -1403,3 +1403,648 @@ LINE 27: ...IS NULL AND status = 'r') OR zrealizowane = true) nr_zlec_na...
 17-10-16 14:18:18 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
 17-10-16 14:28:14 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
 17-10-16 14:44:50 Postgres:<br>BŁĄD:  przygotowane wyrażenie "selLogIn" nie istnieje<br><br>Zapytanie SQL:<br>SELECT imie, nazwisko, haslo, firma_id, grupa_id FROM smartloc.uzytkownik WHERE login=$1;<br><br> - 0
+17-11-13 10:29:09 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:29:14 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:30:10 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:30:23 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updOrdStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE nr_zlec_naszego=$1;<br><br> - 0
+17-11-13 10:30:31 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-11-13 10:30:34 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-11-13 10:30:41 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-11-13 10:30:43 Postgres:<br>BŁĄD:  przygotowane wyrażenie "updAddrStatus" nie istnieje<br><br>Zapytanie SQL:<br>UPDATE public.sl_adres SET zrealizowane=$2 WHERE id=$1;<br><br> - 0
+17-12-12 18:28:15 ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+17-12-13 08:45:49 ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+17-12-13 08:46:22 ERROR: HTTP status 400; msg:Brak numeru telefonu. Serwer odrzucił połączenie http.
+17-12-13 12:43:27 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "^a1513163755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 13:02:31 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "^a1513166555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 13:48:46 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "^a1513169155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:23:23 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:04 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:12 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:47 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513171955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:50 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:51 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:52 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:53 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:54 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:55 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:56 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:57 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:58 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:33:59 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 14:34:00 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla integer: "a1513172055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-13 18:07:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-13 18:08:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-13 18:09:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 09:42:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:31:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:32:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:33:24 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:33:48 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:33:54 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:07 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:34:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:35:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:04 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:11 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:24 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:30 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:49 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:36:56 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:22 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:37:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:38:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:50 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:39:57 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:24 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:30 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:49 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:40:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:29 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:35 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:48 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:41:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:42:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:43:57 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:22 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:29 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:35 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:44:54 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:07 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:45:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:11 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:46:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:47:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:44 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:48:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:04 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:17 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:23 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:30 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:48 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:49:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:50:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:51:57 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:23 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:29 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:35 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:48 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:52:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:53:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:44 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:50 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:54:56 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:55:54 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:07 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:56:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:57:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:11 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:24 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:49 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:58:56 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:09 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:23 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:29 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:35 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:48 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 10:59:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:00:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:01:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:09 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:02:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:03:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:03:07 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:03:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:03:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:03:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:09:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 11:13:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 12:03:19 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:44 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "5..902655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:44 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:47:51 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..048055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:47:55 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..006855"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:56 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:47:57 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..026255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:57 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:47:58 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..034755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:47:59 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..015155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:47:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:00 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..006855"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:01 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..004755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:02 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..053455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:03 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..056655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:04 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..009055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:04 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:05 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..053255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:06 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..092355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:06 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:07 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..072355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:07 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:08 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..059755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:09 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:10 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..066955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:11 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..012755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:11 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:12 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..002055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:13 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..052355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:14 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..038255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:15 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..004255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:16 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..016355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:17 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:17 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..025955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:19 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..059555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:20 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..113955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:21 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..146455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:22 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..104655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:22 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:23 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..104655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:23 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:24 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..108155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:24 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:25 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..155955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:25 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:26 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..138255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:27 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..152455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:28 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..217155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:29 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:29 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..241855"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:30 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:31 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..298455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:32 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..334555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:33 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..278555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:34 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..266655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:35 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..338855"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:35 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:36 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..292555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:37 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..279955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:38 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..256755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:40 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..266955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:41 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..300155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 13:48:42 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..261055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 13:48:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:53:09 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..006255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:53:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:53:17 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..031355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:07 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..046255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:07 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:30 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..006955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:32 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..011755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:33 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..055455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:35 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..075155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:35 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:37 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..052055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:38 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..054455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:39 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..033155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:40 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..036355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:41 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..027455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:42 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..083055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:42 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:43 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..076055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:44 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..038355"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:44 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:45 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..063255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:46 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..004055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:47 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..025255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:48 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..013455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:49 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:49 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..011155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:50 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:51 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..014455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:52 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..013655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:53 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..022755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:54 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..011455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:54 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:55 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..014055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:54:56 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..043255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:54:56 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:55:37 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..048855"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:55:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:59:37 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..038755"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:59:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:59:38 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..031555"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:59:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 14:59:41 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..069055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 14:59:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:00:04 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..096655"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:00:04 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:00:05 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..094955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:00:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:01:37 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..106455"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:01:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:01:38 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..106055"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:01:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:01:40 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..069855"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:01:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:01:41 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0..112155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:01:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:05:02 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..026955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:05:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-14 15:06:46 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "0..010155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-14 15:06:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:06:09 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:06:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:07:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:07:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:07:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:07:48 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:07:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:08:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:08:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:08:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:09:02 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:09:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:09:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:09:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:09:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:09:57 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:10:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:10:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:10:28 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:10:38 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:10:49 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:10:59 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:11:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:11:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:11:30 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:11:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:11:51 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:12:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:12:12 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:12:22 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:12:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:12:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:12:54 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:13:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:13:15 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:13:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:13:37 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:13:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:13:58 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:14:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:14:19 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:14:29 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:14:40 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:14:50 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:15:01 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:15:11 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:15:22 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:15:33 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:15:44 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:15:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:16:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:16:17 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:16:27 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:16:39 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:16:50 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:17:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:17:11 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:17:21 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:17:32 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:17:43 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:17:53 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:18:03 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:18:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:18:24 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:18:34 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:18:45 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:18:55 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:19:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:19:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:19:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:19:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:19:46 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:19:57 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:20:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-15 14:20:25 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "-0.-02255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 13:42:16 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "18.61.369955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 13:43:22 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "18.61.369955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 13:45:00 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "18.61.369955"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 13:48:00 Postgres:<br>BŁĄD:  wartość "51342847955" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 13:50:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 13:52:13 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 13:54:14 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 13:59:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 13:59:18 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 14:03:05 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 14:07:17 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+17-12-16 14:29:18 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "18..61155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:02:47 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:06:17 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:10:50 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:15:43 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:19:44 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "18..61155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:23:02 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: "18..61155"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:32:42 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: ".-02255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:38:44 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: ".-02255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:42:58 Postgres:<br>BŁĄD:  nieprawidłowa składnia wejścia dla typu numerycznego: ".-02255"<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 15:52:38 ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+17-12-16 19:56:24 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 19:59:18 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 20:04:00 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 20:14:15 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 20:16:03 Postgres:<br>BŁĄD:  przepełnienie pola liczbowego
+DETAIL:  Pole z precyzją 9, skalą 6 można zaokrąglić do wartości bezwzględnej mniej niż 10^3.
+CONTEXT:  wyrażenie SQL "INSERT INTO smartloc.pozycja (samochod_id, x, y, c)
+        VALUES (p_samochod_id, p_x, p_y, p_c)"
+funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiersz 11 w wyrażenie SQL<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 20:25:23 Postgres:<br>BŁĄD:  wartość "15134522665555" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+17-12-16 20:29:16 Postgres:<br>BŁĄD:  wartość "151345243655" jest poza zakresem dla typu integer<br><br>Zapytanie SQL:<br>SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)<br><br> - 0
+18-07-24 09:05:42 ERROR: HTTP status 401; msg:
+18-07-24 09:54:45 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+18-07-24 09:55:14 ERROR: HTTP status 401; msg:Nieprawidłowy login lub hasło.
+18-08-03 20:46:05 ERROR: HTTP status 401; msg:
+18-08-06 10:02:00 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:10 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:20 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:31 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:41 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:02:52 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:08 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:16 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:26 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:36 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-06 10:05:47 ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+18-08-07 15:21:27 ERROR: HTTP status 401; msg:
+18-08-17 07:15:04 Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br> host=localhost dbname=rm_robocza_develop user=pg password=alpp<br><br>Zapytanie SQL:<br><br><br> - 0
+18-08-17 09:56:31 Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br> host= dbname= user= password=alpp<br><br>Zapytanie SQL:<br><br><br> - 0
+18-08-17 09:58:12 Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br> host=localhost dbname=rm_robocza_develop user=pg password=alpp<br><br>Zapytanie SQL:<br><br><br> - 0
+18-08-17 20:56:39 Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br> host=localhost dbname=rm_robocza_develop user=pg password=alpp<br><br>Zapytanie SQL:<br><br><br> - 0
+18-08-17 21:06:03 Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br> host=localhost dbname=rm_robocza_develop user=pg password=alpp<br><br>Zapytanie SQL:<br><br><br> - 0
+18-08-17 21:08:18 Postgres:<br>Błąd: nie udało się połączyć z bazą danych:<br> host=localhost dbname=rm_robocza_develop user=pg password=alpp<br><br>Zapytanie SQL:<br><br><br> - 0

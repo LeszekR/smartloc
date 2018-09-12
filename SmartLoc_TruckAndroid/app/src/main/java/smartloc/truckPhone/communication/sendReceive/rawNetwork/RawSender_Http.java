@@ -1,0 +1,302 @@
+package smartloc.truckPhone.communication.sendReceive.rawNetwork;
+
+import android.net.Uri;
+import android.util.Pair;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.BinaryDataWrapper;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.communication.packet.CompositePacket;
+import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+
+
+//==================================================================================================
+public class RawSender_Http {
+
+    private static final String LOG_TAG = "RawSender_HTTP";
+
+    //Working vars
+    public List<Packet> packetsBeingSent = new ArrayList<>();
+
+    //Constants
+    //private static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
+    private static final String BOUNDARY_PREFIX = "--";
+    private static final String BOUNDARY_NAME = "*****";
+
+
+    // PUBLIC
+    //==============================================================================================
+    public void trySend(CompositePacket compositePacket) {
+
+        MyLog.d(LOG_TAG, "SENDING: " + compositePacket.toSendableString());
+
+        packetsBeingSent.addAll(compositePacket.getPackets());
+
+        try {
+            new AsyncHttpRequest(compositePacket).execute();
+        }
+        catch (Exception e) {
+            MyLog.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
+            packetsBeingSent.removeAll(compositePacket.getPackets());
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public boolean isBeingSent(Packet packet) {
+        return packetsBeingSent.contains(packet);
+    }
+
+
+    // PACKAGE
+    //==============================================================================================
+    void handleAsyncHttpRequestResponse(
+            String response,
+            int statusCode,
+            String usedPassword,
+            CompositePacket sentCompositePacket) {
+
+        MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
+
+        PersistentData persistentData = Main.getInstance().getPersistentData();
+        List<Packet> sentPackets = sentCompositePacket.getPackets();
+
+
+        // remove packets sent just now from packets still remaining to be sent
+        // in this instance of RawSender_Http
+        packetsBeingSent.removeAll(sentPackets);
+
+
+        // Change the password if:
+        // - it's been rejected by the server
+        // - or it has not changed (it could've changed in the meantime)
+        boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+        boolean passwordSame = Util.stringsSame(persistentData.getPassword(), usedPassword);
+        if (unauthorized || passwordSame) {
+            LastNetworkRequestStatus lastNetRequestStatus = new LastNetworkRequestStatus(
+                    statusCode, response, usedPassword);
+            persistentData.setLastNetworkRequestStatus(lastNetRequestStatus);
+        }
+
+
+        // Server rejected the message -
+        // merge packets which failed to be sent back with new ones that were added
+        // to PersistentData while they waited for their http response
+        if (statusCode != HttpURLConnection.HTTP_OK) {
+            for (Packet packet : sentPackets)
+                Main.getInstance().getScheduler().tryMergeWithExistingPacket(packet);
+        }
+
+
+        // Succesful transmission to server
+        else {
+
+            // remove successfully sent packets from packets to send waiting in persistentData
+            Set<Packet> packetsToSend = persistentData.getPacketsToSend();
+            packetsToSend.removeAll(sentPackets);
+            persistentData.setPacketsToSend(packetsToSend);
+
+            // handle message if any
+            if (response != null) {
+                response = response.trim(); // for some reason it ends with a newline
+
+                if (!response.isEmpty())
+                    Main.getInstance().getReceiver().getRawReceiver().received(response);
+            }
+        }
+    }
+
+//    //----------------------------------------------------------------------------------------------
+//    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
+//        return rawHttpRequest(params, null);
+//    }
+
+    //----------------------------------------------------------------------------------------------
+    Pair<String, Integer> rawHttpRequest(Map<String, String> params, BinaryDataWrapper file) {
+
+        try {
+            URL url = new URL(Config.SERVER_URL);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+
+            conn.setReadTimeout(10000);
+            conn.setConnectTimeout(15000);
+            conn.setRequestMethod("POST");
+            conn.setDoInput(true);
+            conn.setDoOutput(true);
+
+            if (file == null) {
+                conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+            }
+            else {
+                conn.setRequestProperty("Connection", "Keep-Alive");
+                conn.setRequestProperty("Cache-Control", "no-cache");
+                conn.setRequestProperty("Content-Type", "multipart/form-data;boundary=" + BOUNDARY_NAME);
+            }
+
+            OutputStream os = null;
+            BufferedWriter writer = null;
+            try {
+                os = conn.getOutputStream();
+
+                if (file == null) {
+                    getUrlEncodedParameters(params, os);
+                }
+                else {
+                    getMultipartFormAndDataRequest(params, file, os);
+                }
+            }
+            finally {
+                try {
+                    if (os != null)
+                        os.close();
+
+                    if (writer != null)
+                        writer.close();
+                }
+                catch (Exception e) {
+                    MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
+                    return null;
+                }
+            }
+
+            conn.connect();
+
+            BufferedReader reader = null;
+            try {
+                InputStream inputStream;
+
+                try {
+                    inputStream = conn.getInputStream();
+                }
+                catch (Exception e) {
+                    try {
+                        inputStream = conn.getErrorStream();
+                    }
+                    catch (Exception e2) {
+                        inputStream = null;
+                    }
+                }
+
+                if (inputStream == null)
+                    return new Pair<>(null, conn.getResponseCode());
+
+                StringBuffer buffer = new StringBuffer();
+                reader = new BufferedReader(new InputStreamReader(inputStream));
+
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    buffer.append(line + '\n');
+                }
+
+                return new Pair<>(buffer.toString(), conn.getResponseCode());
+            }
+            finally {
+                conn.disconnect();
+
+                try {
+                    if (reader != null)
+                        reader.close();
+                }
+                catch (Exception e) {
+                    MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
+                    return null;
+                }
+            }
+        }
+        catch (Exception e) {
+            MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
+            return null;
+        }
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
+        Uri.Builder builder = new Uri.Builder();
+
+        if (params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                builder.appendQueryParameter(elem.getKey(), elem.getValue());
+            }
+        }
+
+        String query = builder.build().getEncodedQuery();
+
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+        writer.write(query);
+        writer.flush();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
+        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" +
+                fieldName + "\";filename=\"" +
+                filename + "\"\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
+
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+
+        if (params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                printBoundary(false, writer);
+                printContentDisposition(elem.getKey(), writer);
+
+                writer.write("\r\n");
+                writer.write(elem.getValue());
+                writer.write("\r\n");
+            }
+        }
+
+        if (file != null) {
+            printBoundary(false, writer);
+            printContentDisposition(file.getName(), file.getFilename(), writer);
+            writer.write("\r\n");
+            writer.flush();
+
+            os.write(file.getData());
+
+            writer.write("\r\n");
+        }
+
+        printBoundary(true, writer);
+        writer.flush();
+    }
+
+    //TODO - usunąć po testach
+    public List<Packet> getPacketsBeingSent() {
+        return packetsBeingSent;
+    }
+}

@@ -1,0 +1,64 @@
+# ==============================================================================        
+# This file is identical for all parallell stages of pipeline.
+# However docker-compose.override.yml is not - read on ...
+#
+# ... in CI -> before starting docker-compose do:
+#   1. go to dir with docker-compose.yml file
+#   1. replace the placeholder 'BUILD' in docker-compose.override.yml with BUILD_NUMBER
+#   2. then call 'docker-compose up|run ... '
+#
+# This is necessary to separate:
+#   - concurrent runs of the pipeline,
+#   - and parallell stages in one run. 
+# Otherwise services with the same name (postgres, smartloc) from concurrent runs 
+# and parallell stages will conflict in the same docker network.
+#
+# ------------------------------------------------------------------------------        
+# WORKSPACE is the actual project src folder in every docker-compose container.
+#   - local call will put Smartloc/src directyly here
+#   - ci call will add to WORKSPACE additional layer - executor folder
+
+version: '3.7'
+
+# ==============================================================================
+volumes:
+    jenkins_work:
+        external: true
+
+# ==============================================================================
+x-volumes:
+    &project-root-ci
+    type: volume
+    source: jenkins_work
+    target: /mnt/jenkins_workspace
+    volume: 
+          nocopy: true
+
+x-env-db-pass:
+    &db-pass
+    "PASS_DB=${PASS_DB:-'==> docker-compose - nie znaleziono zmiennej srodowiskowej PASS_DB <=='}"
+        
+# ==============================================================================
+services:
+
+    # --------------------------------------------------------------------------
+    postgres:
+        image: zarzur/postgres
+        environment: [*db-pass, WORKSPACE, BUILD_NUMBER]
+        volumes: [*project-root-ci]
+        
+    # --------------------------------------------------------------------------
+    smartloc:
+        image: zarzur/apache-php7.0
+        environment: [*db-pass, WORKSPACE, BUILD_NUMBER, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
+        volumes: [*project-root-ci]
+        depends_on: ["postgres"]
+        
+    # --------------------------------------------------------------------------
+    nodetest:
+        image: zarzur/node-testools
+        environment: [WORKSPACE, BUILD_NUMBER]
+        volumes: [*project-root-ci]
+        depends_on: ["smartloc"]
+        command: "/usr/local/bin/run.sh"
+

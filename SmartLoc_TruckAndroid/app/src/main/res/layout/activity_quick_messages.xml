@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_quick_messages"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingBottom="@dimen/activity_vertical_margin"
+    android:paddingLeft="@dimen/activity_horizontal_margin"
+    android:paddingRight="@dimen/activity_horizontal_margin"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    tools:context="smartloc.truckPhone.activities.QuickMessagesActivity">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <TextView
+            android:text="@string/quick_messages"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/text_view_messages_title"
+            android:textSize="24sp"
+            android:layout_weight="0.04" />
+
+        <Button
+            android:text="@string/button_loading_in_progress"
+            android:background="@drawable/button_misc"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_loading_in_progress"
+            android:layout_weight="1"
+            android:onClick="buttonLoadingInProgressOnClick"
+            android:textStyle="normal"
+            android:textSize="18sp" />
+
+        <Button
+            android:text="@string/button_loading_completed"
+            android:background="@drawable/button_misc"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_loading_completed"
+            android:layout_weight="1"
+            android:onClick="buttonLoadingCompletedOnClick"
+            android:textStyle="normal"
+            android:textSize="18sp" />
+
+        <Button
+            android:text="@string/button_unloading_in_progress"
+            android:background="@drawable/button_misc"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_unloading_in_progress"
+            android:layout_weight="1"
+            android:onClick="buttonUnloadingInProgressOnClick"
+            android:textStyle="normal"
+            android:textSize="18sp" />
+
+        <Button
+            android:text="@string/button_unloading_not_completed"
+            android:background="@drawable/button_misc"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_unloading_not_completed"
+            android:layout_weight="1"
+            android:onClick="buttonUnloadingNotCompletedOnClick"
+            android:textStyle="normal"
+            android:textSize="18sp" />
+
+        <Button
+            android:text="@string/button_contact_me_now"
+            android:background="@drawable/button_misc"
+            android:layout_marginTop="6dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/button_contact_me_now"
+            android:layout_weight="1"
+            android:onClick="buttonContactMeNowOnClick"
+            android:textSize="18sp"
+            android:textStyle="normal" />
+
+    </LinearLayout>
+
+</RelativeLayout>
