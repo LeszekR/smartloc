@@ -20,9 +20,9 @@ do
     elif [ $(( $CURR - $START )) -lt $TIMEOUT ]; then
         sleep $PAUSE
     else
-        echo "Postgres nie wystartował w czasie $TIMEOUT s"
+        echo "======> Postgres nie wystartował w czasie $TIMEOUT ms <======================="
         exit 1        
     fi
 done
 
-exit 0
+return 0

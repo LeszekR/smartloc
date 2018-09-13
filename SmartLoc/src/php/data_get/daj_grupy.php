@@ -5,5 +5,5 @@ require $ROOT . '/php/database/database_simple_requests.php';
 
 //------------------------------------------------------------------------------
 $data = sqlSelect('',"smartloc.grupa");
- echo makeJson($data, 'grupy');
+echo makeJson($data, 'grupy');
 

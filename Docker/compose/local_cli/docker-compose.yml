@@ -37,6 +37,7 @@ services:
     smartloc:
         image: zarzur/apache-php7.0
         environment: [*workspace, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
+        ports: ["9080:80"]
         depends_on: ["postgres"]
         
     # --------------------------------------------------------------------------
@@ -44,5 +45,5 @@ services:
         image: zarzur/node-testools
         environment: [*workspace]
         depends_on: ["smartloc"]
-        entrypoint: "run_tests.sh cypress run"
+        command: "run_tests.sh cypress run"
 

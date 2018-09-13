@@ -1,10 +1,10 @@
 <?php
+
 /**
  * Tworzy połączenie z bazą danych PosgtreSQL i wykonuje zapytania do tej bazy.
  * 
  * Obsługuje *exception*, wykonuje preparedStatements.
  */
-
 $transakcja = true;
 
 //------------------------------------------------------------------------------
@@ -65,6 +65,25 @@ class BazaPg {
 //            }
 ////        }
 //    }
+//    
+    //......................................................
+    /**
+     * Checks connection with database.
+     * Usage
+     * - CI nodetest calls it via php/ci/is_db_ready.phg to wait with tests until 
+     *   the db has been restored in postgres
+     * 
+     * @return type {number} connected or not
+     */
+    public static function isDbReady() {
+        try {
+            @self::polaczBaze();
+        }
+        catch (Exception $ex) {
+            return PGSQL_CONNECTION_BAD;
+        }
+        return pg_connection_status(self::$db);
+    }
 
     //......................................................
     /**
@@ -76,19 +95,18 @@ class BazaPg {
         if (!isset(self::$db)) {
             $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
             $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
-            
+
             $host = $ini['db_host'];
             $port = $ini['db_port'];
             $baza = $ini['db_name'];
             $uzytk = $ini['db_user'];
-//            $haslo = getenv('PASS_DB');
-            $haslo = 'alpp';
+            $haslo = getenv('PASS_DB');
 
             self::$db = pg_pconnect("host=$host dbname=$baza port=$port user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
-                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" . 
-                        "<br> ". "host=$host dbname=$baza user=$uzytk password=$haslo"));
+                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" .
+                "<br> " . "host=$host dbname=$baza user=$uzytk password=$haslo"));
 //                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
             }
         }
