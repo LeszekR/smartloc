@@ -1,0 +1,52 @@
+## What is here ##
+
+Containerised tools for continuous integration of Smartloc.
+(Alternative name of SmartLoc: TruckTrack.)
+
+[[download button]]
+
+
+
+## Contents of repository ##
+- Jenkins 
+- Postgres
+- Apache + PHP
+- Node with all JS testing devDependencies
+- Ubuntu
+
+## Usage ##
+# Images' ```run``` commands 
+All the below code is kept in Smartloc src, in **../Docker** dir:
+- Jenkins run commands are in **../Docker/commands**
+- Postgres, Apache-PHP and  Node are run with ```docker-compose```. 
+- ```docker-compose``` files are grouped for separate builds in folders in **../Docker/compose**. They are separated this way to make it possible for Jenkins to build separated docker-compose clusters for pipeline stages run concurrently in one pipeline and in concurrent builds of the pipeline.
+- Additionally Postgres, Apache-PHP and Node may be launched with ``` docker run.. ``` commands which are in **../Docker/commands**.
+
+
+## Details of images ##
+
+# Jenkins #
+Includes **jenkins_home** with
+- all plugins needed for the work,
+- pre-configured pipelines.
+
+Does not include **workspace** dir. It has to be mounted separately in Docker **volume**.
+
+# Postgres #
+- Entrypoint loads database from project src: **../Baza/...sql.**
+- Database loading script is in **../Docker/dockerfile/postgres...**
+
+# Apache-PHP #
+- Has phpinfo server declared (call it from your browser as ```http://phpinfo:[published port]```).
+- Has PHP testing tools installed.
+- *TODO : needs to implement checking versions of testing tools against latest versions in project src.*
+
+# Node #
+- Has all tools for testing JavaScript installed (Cypress, Karma, Jasmine, etc).
+- *TODO : needs to implement checking versions of testing tools against latest versions in project src.*
+
+# Ubuntu #
+- Contains all utilities for inspecting Docker volumes, mounts etc.
+- Contains **/usr/local/bin/dos-to-unix.sh** which removes Windows '\r' chars to enable execution by bash of the file passed as argument to the script.
+
+
