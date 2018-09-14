@@ -45,7 +45,7 @@ ENV npm_config_loglevel warn
 # allow installing when the main user is root
 ENV npm_config_unsafe_perm true
 
-#--------------------------------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 # Section added by: Leszek Rudnicki
 
 # Buiding preconditions: 
@@ -89,7 +89,7 @@ RUN npm init --yes \
     karma@^3.0.0 \
     karma-chrome-launcher@^2.2.0 \
     karma-coverage@^1.1.2 \
-    karma-coverage-istanbul-reporter@^2.0.1 \
+    karma-coverage-istanbul-reporter@^2.0.4 \
     karma-electron@^6.0.0 \
     karma-electron-launcher@^0.2.0 \
     karma-firefox-launcher@^1.1.0 \
@@ -101,11 +101,15 @@ RUN npm init --yes \
     karma-spec-reporter@0.0.32 \
     requirejs@^2.3.5
 
+COPY docker-entrypoint.sh /usr/local/bin/
+RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
+ENTRYPOINT ["docker-entrypoint.sh"]
+
 # this will keep it alive and open for you to explore
 CMD ["tail", "-f", "/dev/null"]
 
 # End of added section
-#--------------------------------------------------------------------------------------------------------
+#-------------------------------------------------------------------------------
 
 # original command from docker-pulled cypress Dockerfile
 #CMD ["node_modules/.bin/cypress", "run"]

@@ -6,9 +6,7 @@ set -Eeo pipefail
 # no envs running from cmd => src will be set as /var/workspace
 # runing from Jenkins => envs will set src as jenkins_home/woorkspace/<job_name>
 
-echo '====> TWORZE LINKI DO SRC <===='
-
-: WORKSPACE="${WORKSPACE:=/mnt/src}"
+echo '====> PRZYGOTOWUJE SKRYPTY DO WCZYTANIA BAZY <===='
 
 SRC_INIT="${WORKSPACE}"/Docker/script/db_init/smartloc-db-init.sh
 SRC_DUMP=`find "${WORKSPACE}"/Baza -type f -name *.zip | head -1`
@@ -23,14 +21,14 @@ fi
 TARGET_INIT=/docker-entrypoint-initdb.d/db-init.sh
 
 if [ ! -f "${TARGET_INIT}" ]; then
-    chown -v $(whoami) "${SRC_INIT}" "${SRC_DUMP}"    
-    chmod +rx "${SRC_INIT}" "${SRC_DUMP}"    
+    chown $(whoami) "${SRC_INIT}" "${SRC_DUMP}"    
+    chmod +rx "${SRC_INIT}" "${SRC_DUMP}"
     ln -s "${SRC_INIT}" "${TARGET_INIT}"
 else
     ls -F /docker-entrypoint-initdb.d
 fi
 
-echo '====> LINKI UTWORZONE <========'
+echo '====> SKRYPTY GOTOWE <=============================='
 # ==============================================================================
 
 # usage: file_env VAR [DEFAULT]

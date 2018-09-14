@@ -30,7 +30,7 @@ psql -U postgres -c "CREATE USER rm"
 psql -U postgres -c "CREATE USER pg PASSWORD '$PASS_DB'"
 
 echo '... wczytuje dump bazy ...'
-DUMP=`find "${WORKSPACE:-/mnt/src}"/Baza -type f -name *.zip | head -1`
+DUMP=`find "${WORKSPACE}"/Baza -type f -name *.zip | head -1`
 unzip -cqa -P "${PASS_DB}" "${DUMP}" | psql -U postgres 1>/dev/null
 
 psql -U postgres -d rm_robocza_new -c "GRANT ALL ON SCHEMA smartloc TO pg"

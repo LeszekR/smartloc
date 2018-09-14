@@ -15,29 +15,17 @@ networks:
     smartloc-lc:
 
 # ==============================================================================
-x-volumes:
-    &project-root
-    type: bind
-    source: c:/Programy/004_00_SmartLoc
-    target: /mnt/jenkins_workspace
-    volume: 
-        nocopy: true
-
-# ==============================================================================
 services:
     postgres:
         container_name: "postgres-lc"
-        volumes: [*project-root]
         networks: [smartloc-lc]
         
     # --------------------------------------------------------------------------
     smartloc:
         container_name: "smartloc-lc"
-        volumes: [*project-root]
         networks: [smartloc-lc]
         
     # --------------------------------------------------------------------------
     nodetest:
         container_name: "nodetest-lc"
-        volumes: [*project-root]
         networks: [smartloc-lc]
