@@ -1,9 +1,7 @@
 <?php
 
 //------------------------------------------------------------------------------
-function dajJezyk() {
-
-    $jezyk = null;
+function dajJezyk($jezyk = null) {
 
     if (isset($_GET['jezyk']) && !empty($_GET['jezyk'])) {
         $jezyk = sanitizeText($_GET['jezyk']);
