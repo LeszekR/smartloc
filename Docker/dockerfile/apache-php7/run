@@ -1,18 +1,41 @@
 #!/bin/bash
 set -e
 
+# ------------------------------------------------------------------------------
+# make sure PHPUnit is accessible in /SmartLoc/vendor
+if [ ! -f "${WORKSPACE}/SmartLoc/vendor" ]; then
+    ln -s "/root/.composer/vendor" "${WORKSPACE}/SmartLoc/vendor"
+fi
+
+# ------------------------------------------------------------------------------
 # link sources to www
 ln -s "${WORKSPACE}"/SmartLoc/src /var/www/smartloc
 chmod -R +rx /var/www/smartloc
 
-PHP_ERROR_REPORTING=${PHP_ERROR_REPORTING:-"E_ALL"}
-sed -ri 's/^display_errors\s*=\s*Off/display_errors = On/g' /etc/php/7.0/apache2/php.ini
-sed -ri 's/^display_errors\s*=\s*Off/display_errors = On/g' /etc/php/7.0/cli/php.ini
-sed -ri "s/^error_reporting\s*=.*$//g" /etc/php/7.0/apache2/php.ini
-sed -ri "s/^error_reporting\s*=.*$//g" /etc/php/7.0/cli/php.ini
-echo "error_reporting = $PHP_ERROR_REPORTING" >> /etc/php/7.0/apache2/php.ini
-echo "error_reporting = $PHP_ERROR_REPORTING" >> /etc/php/7.0/cli/php.ini
+# ------------------------------------------------------------------------------
+# wait for postgres and database
+printf "\n======> CZEKAM NA START POSTGRES I WCZYTANIE BAZY <=================="
 
-# Apache gets grumpy about PID files pre-existing, so remove them:
-rm -f /var/run/apache2/apache2.pid
-source /etc/apache2/envvars && exec /usr/sbin/apache2 -DFOREGROUND 
+TIMEOUT=45
+START=$(date +%s)
+
+while :
+do
+    if [ "$(curl -s http://smartloc/php/ci/is_db_ready.php)" = "0" ]; then
+        printf "\n======> Baza zostala wczytana, ZACZYNAM TESTY <===========================\n\n"
+        break
+    elif [ $(( `date +%s` - $TIMEOUT )) -gt $START ]; then
+        printf "\n======> Baza nie została wczytana w czasie $TIMEOUT s <=====================\n\n"
+        exit 1
+    else
+        printf "\n... czekam na baze danych ..."
+        sleep 1
+    fi
+done
+
+# ------------------------------------------------------------------------------
+# run tests
+cd "${WORKSPACE}"/SmartLoc;
+
+CMD="/Smartloc/vendor/$@"
+${CMD[@]}

@@ -4,8 +4,6 @@ declare(strict_types = 1);
 
 use PHPUnit\Framework\TestCase;
 
-//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//require $ROOT . '/php/database/database_simple_requests.php';
 require __DIR__ . '/../../../src/php/utils/dictionary.php';
 
 /**
