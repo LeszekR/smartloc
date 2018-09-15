@@ -1,6 +1,7 @@
 #!/bin/bash
 
-EXCLUDE=( jsdoc yuidocjs )
+# get packages excluded from update for this container
+. ${WORKSPACE}/Docker/dockerfile/node-test-tools/package-exclude
 
 # ------------------------------------------------------------------------------
 # compare packages.json the image is based on with current package.json in workspace 
@@ -10,8 +11,12 @@ OLD_PACKG_JSON="/var/source_packages/package.json"
 NEW_PACKG_JSON="${WORKSPACE}/SmartLoc/package.json"
 NEW_PACKG_LOCK_JSON="${WORKSPACE}/SmartLoc/package-lock.json"
 
-OLD_DEV_DEPS="$(sed '/^{/,/devDep/d' $OLD_PACKG_JSON | sed '/}/,//d' | sed 's/\r//g' | sed '/[[:space:]]/d')"
-NEW_DEV_DEPS="$(sed '/^{/,/devDep/d' $NEW_PACKG_JSON | sed '/}/,//d' | sed 's/\r//g' | sed '/[[:space:]]/d')"
+OLD_DEV_DEPS="$(sed '/^{/,/devDep/d' $OLD_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
+NEW_DEV_DEPS="$(sed '/^{/,/devDep/d' $NEW_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
+## >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+#echo $OLD_DEV_DEPS > /mnt/src/smartloc/old.txt
+#echo $NEW_DEV_DEPS > /mnt/src/smartloc/new.txt
+## <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ]; then
     printf "\n\
@@ -27,6 +32,7 @@ if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ]; then
         5. zapisz nowy image zarzur/node-testools i usun stary. \n\
 \n\
 ======> Instaluje nowe zaleznosci... <=================================================================\n\n"
+
         
     cp "$NEW_PACKG_JSON" /package.copy
 

@@ -1,0 +1,6 @@
+# array of all deps not to be updated for nodeestools 
+
+EXCLUDE=(
+    jsdoc
+    yuidocjs
+)
