@@ -3,7 +3,7 @@ set -e
 
 # ------------------------------------------------------------------------------
 # set workspace location for this run
-sed -i "s/WORKSP/${WORKSPACE}/g" /phpunit.xml
+sed -i "s|WORKSP|${WORKSPACE}|g" /phpunit.xml
 
 # ------------------------------------------------------------------------------
 # wait for postgres and database

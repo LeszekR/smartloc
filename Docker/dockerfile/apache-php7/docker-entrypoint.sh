@@ -2,7 +2,7 @@
 
 # get packages excluded from update for this container
 # here EXCLUDE variable is set
-. ./composer-package-exclude
+. ${WORKSPACE}/Docker/dockerfile/apache-php7/composer-exclude
 
 # ------------------------------------------------------------------------------
 # compare composer.json the image is based on with current composer.json in workspace 
@@ -16,15 +16,22 @@ NEW_RUN_DEPS="$(sed '/^{/,/require/d' $NEW_COMPSR_JSON | sed '/}/,//d' | sed 's/
 
 OLD_DEV_DEPS="$(sed '/^{/,/require-dev/d' $OLD_COMPSR_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
 NEW_DEV_DEPS="$(sed '/^{/,/require-dev/d' $NEW_COMPSR_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
-# >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-echo require
-echo $OLD_RUN_DEPS > /mnt/src/smartloc/old.txt
-echo $NEW_RUN_DEPS > /mnt/src/smartloc/new.txt
-echo require-dev
-echo $OLD_DEV_DEPS > /mnt/src/smartloc/old.txt
-echo $NEW_DEV_DEPS > /mnt/src/smartloc/new.txt
-echo
-# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+## >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+#echo composer-exclude
+#echo "${EXCLUDE}"
+#echo require
+#echo $OLD_RUN_DEPS > /mnt/src/smartloc/old-run.txt
+#echo $NEW_RUN_DEPS > /mnt/src/smartloc/new-run.txt
+#echo $OLD_RUN_DEPS
+#echo $NEW_RUN_DEPS
+#echo require-dev
+#echo $OLD_DEV_DEPS > /mnt/src/smartloc/old-dev.txt
+#echo $NEW_DEV_DEPS > /mnt/src/smartloc/new-dev.txt
+#echo $OLD_DEV_DEPS
+#echo $NEW_DEV_DEPS
+#echo
+## <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 
 # update dependencies

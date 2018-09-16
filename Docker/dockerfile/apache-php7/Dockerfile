@@ -61,28 +61,29 @@ RUN composer global require \
 # add 'smartloc' to www servers
 COPY apache_default /etc/apache2/sites-available/000-default.conf
 COPY phpinfo.php /var/www/phpinfo/phpinfo.php
-RUN chmod +rx /var/www/phpinfo/phpinfo.php
 
 # copy running scripts
 ARG SCRIPT_DIR="/usr/local/bin"
 COPY docker-entrypoint.sh "${SCRIPT_DIR}"/
 COPY run_tests.sh "${SCRIPT_DIR}"/
-RUN chown $(whoami) "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
-    && chmod +x "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
-    && ln -s "${SCRIPT_DIR}"/docker-entrypoint.sh /docker-entrypoint.sh \
-    && ln -s "${SCRIPT_DIR}"/run_tests.sh /run_tests.sh
 
 # create configuration of global run for phpunit with sources in ${WORKSPACE}
 COPY docker-phpunit.xml /phpunit.xml
 COPY docker-bootstrap.php /bootstrap.php
-RUN chmod +r /phpunit.xml /bootstrap.php
 
 # Turn off the frienly warning from apache on start
-RUN printf "\n\n# ================================\nServerName localhost\n" >> /etc/apache2/apache2.conf
+RUN chmod +rx /var/www/phpinfo/phpinfo.php \
+    \
+    && chown $(whoami) "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
+    && chmod +x "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
+    && ln -s "${SCRIPT_DIR}"/docker-entrypoint.sh /docker-entrypoint.sh \
+    && ln -s "${SCRIPT_DIR}"/run_tests.sh /run_tests.sh \
+    \
+    && chmod +r /phpunit.xml /bootstrap.php \
+    \
+    && printf "\n\n# ================================\nServerName localhost\n" >> /etc/apache2/apache2.conf
 
 ENTRYPOINT ["docker-entrypoint.sh"]
-
-LABEL '2018-09-16 apache-php with PHPUnit ready to run from /'
 
 # End of added section
 #-------------------------------------------------------------------------------
