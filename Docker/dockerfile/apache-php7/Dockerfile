@@ -1,7 +1,7 @@
 FROM ubuntu:16.04
 MAINTAINER Alexander Schenkel <alex@alexi.ch>
 
-VOLUME ["/var/www/html", "/var/www/phpinfo"]
+VOLUME ["/var/www/html", "/var/www/phpinfo", "/var/www/smartloc"]
 
 RUN apt-get update && \
     apt-get dist-upgrade -y && \
@@ -25,6 +25,8 @@ RUN apt-get update && \
       php7.0-soap \
       php7.0-opcache \
       composer \
+#-------------------------------------------------------------------------------
+# Section added by: Leszek Rudnicki
 # dodatkowe dla smartloc
 #      openssl \
 #      libssh2-1 php-ssh2\
@@ -33,23 +35,6 @@ RUN apt-get update && \
       php7.0-mcrypt \
       php7.0-pdo-pgsql \
       curl
-
-RUN composer global install \
-    phpunit/phpunit
-
-COPY apache_default /etc/apache2/sites-available/000-default.conf
-COPY phpinfo.php /var/www/phpinfo/phpinfo.php
-
-COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
-RUN chmod +x /usr/local/bin/docker-entrypoint.sh
-
-COPY run /usr/local/bin/run
-RUN chmod +x /usr/local/bin/run
-
-RUN a2enmod rewrite
-
-#-------------------------------------------------------------------------------
-# Section added by: Leszek Rudnicki
 
 # Buiding preconditions: 
 #   - copy composer.json and composer.lock form {ROOT}/SmartLoc to {ROOT}/Docker/node-test-tools
@@ -65,17 +50,46 @@ VOLUME $LOCAL_PACKAGE_DIR
 COPY composer.json ${LOCAL_PACKAGE_DIR}/composer.json
 COPY composer.lock ${LOCAL_PACKAGE_DIR}/composer.lock
 
+# IMPORTANT! Remove '^' from versions.
+# This way rebuild of the image will never change versions.
+# Version update (through docker build) should be performed always when you
+# update dependencies in SmartLoc. Remember to remove '^' when putting new
+# versions here.
+RUN composer global require \
+    phpunit/phpunit:6
+
+# add 'smartloc' to www servers
+COPY apache_default /etc/apache2/sites-available/000-default.conf
+COPY phpinfo.php /var/www/phpinfo/phpinfo.php
+RUN chmod +rx /var/www/phpinfo/phpinfo.php
+
+# copy running scripts
+ARG SCRIPT_DIR="/usr/local/bin"
+COPY docker-entrypoint.sh "${SCRIPT_DIR}"/
+COPY run_tests.sh "${SCRIPT_DIR}"/
+RUN chown $(whoami) "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
+    && chmod +x "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
+    && ln -s "${SCRIPT_DIR}"/docker-entrypoint.sh /docker-entrypoint.sh \
+    && ln -s "${SCRIPT_DIR}"/run_tests.sh /run_tests.sh
+
+# create configuration of global run for phpunit with sources in ${WORKSPACE}
+COPY docker-phpunit.xml /phpunit.xml
+COPY docker-bootstrap.php /bootstrap.php
+RUN chmod +r /phpunit.xml /bootstrap.php
+
 # Turn off the frienly warning from apache on start
 RUN printf "\n\n# ================================\nServerName localhost\n" >> /etc/apache2/apache2.conf
 
 ENTRYPOINT ["docker-entrypoint.sh"]
 
+LABEL '2018-09-16 apache-php with PHPUnit ready to run from /'
+
 # End of added section
 #-------------------------------------------------------------------------------
+
+RUN a2enmod rewrite
 
 EXPOSE 80
 EXPOSE 443
 
 #CMD ["/usr/local/bin/run"]
-
-

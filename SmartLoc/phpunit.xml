@@ -3,10 +3,9 @@
          xsi:noNamespaceSchemaLocation="phpunit.xsd"
          bootstrap="test/phpunit/bootstrap.php"
          verbose="true">
+
     <testsuites>
-        
-        <!--SmartLoc tests-->
-        <testsuite name="unit">
+       <testsuite name="unit">
             <directory suffix="Test.php">test/phpunit</directory>
         </testsuite>
     </testsuites>

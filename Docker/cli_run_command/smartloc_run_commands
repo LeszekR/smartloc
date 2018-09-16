@@ -14,6 +14,7 @@ docker network create smartloc-net
 # POSTGRES
 docker run -d --rm `
     -e "PASS_DB=$Env:PASS_DB" `
+    -e "WORKSPACE=/mnt/src" `
     --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --name postgres `
@@ -25,6 +26,7 @@ docker run -d --rm `
 docker run -d --rm `
     -e PHP_ERROR_REPORTING='E_ALL & ~E_STRICT' `
     -e "PASS_DB=$Env:PASS_DB" `
+    -e "WORKSPACE=/mnt/src" `
     --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --network-alias smartloc `
@@ -34,6 +36,7 @@ docker run -d --rm `
 
 # TESTY JS
 docker run -it --rm `
+    -e "WORKSPACE=/mnt/src" `
     --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --name nodetest `

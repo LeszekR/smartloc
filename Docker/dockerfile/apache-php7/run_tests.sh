@@ -2,15 +2,8 @@
 set -e
 
 # ------------------------------------------------------------------------------
-# make sure PHPUnit is accessible in /SmartLoc/vendor
-if [ ! -f "${WORKSPACE}/SmartLoc/vendor" ]; then
-    ln -s "/root/.composer/vendor" "${WORKSPACE}/SmartLoc/vendor"
-fi
-
-# ------------------------------------------------------------------------------
-# link sources to www
-ln -s "${WORKSPACE}"/SmartLoc/src /var/www/smartloc
-chmod -R +rx /var/www/smartloc
+# set workspace location for this run
+sed -i "s/WORKSP/${WORKSPACE}/g" /phpunit.xml
 
 # ------------------------------------------------------------------------------
 # wait for postgres and database
@@ -35,7 +28,4 @@ done
 
 # ------------------------------------------------------------------------------
 # run tests
-cd "${WORKSPACE}"/SmartLoc;
-
-CMD="/Smartloc/vendor/$@"
 ${CMD[@]}

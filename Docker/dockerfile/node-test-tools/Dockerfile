@@ -74,32 +74,37 @@ RUN chmod +rx /usr/local/bin/run_tests.sh
 # install testing tools as in package.json
 ENV npm_config_loglevel=warn
 
+# IMPORTANT! Remove '^' from versions.
+# This way rebuild of the image will never change versions.
+# Version update (through docker build) should be performed always when you
+# update dependencies in SmartLoc. Remember to remove '^' when putting new
+# versions here.
 RUN npm init --yes \
     && npm install \
-    cypress@^3.1.0 \
+    cypress@3.1.0 \
     \
     && node_modules/.bin/cypress verify \
     && node_modules/.bin/cypress --version \
     \
     && npm install \
-    electron@^2.0.9 \
-    jasmine@^3.2.0 \
-    jasmine-jquery@^2.1.1 \
+    electron@2.0.9 \
+    jasmine@3.2.0 \
+    jasmine-jquery@2.1.1 \
     \
-    karma@^3.0.0 \
-    karma-chrome-launcher@^2.2.0 \
-    karma-coverage@^1.1.2 \
-    karma-coverage-istanbul-reporter@^2.0.4 \
-    karma-electron@^6.0.0 \
-    karma-electron-launcher@^0.2.0 \
-    karma-firefox-launcher@^1.1.0 \
-    karma-jasmine@^1.1.2 \
-    karma-jasmine-html-reporter@^1.3.0 \
+    karma@3.0.0 \
+    karma-chrome-launcher@2.2.0 \
+    karma-coverage@1.1.2 \
+    karma-coverage-istanbul-reporter@2.0.4 \
+    karma-electron@6.0.0 \
+    karma-electron-launcher@0.2.0 \
+    karma-firefox-launcher@1.1.0 \
+    karma-jasmine@1.1.2 \
+    karma-jasmine-html-reporter@1.3.0 \
     karma-jenkins-reporter@0.0.2 \
-    karma-junit-reporter@^1.2.0 \
-    karma-requirejs@^1.1.0 \
+    karma-junit-reporter@1.2.0 \
+    karma-requirejs@1.1.0 \
     karma-spec-reporter@0.0.32 \
-    requirejs@^2.3.5
+    requirejs@2.3.5
 
 COPY docker-entrypoint.sh /usr/local/bin/
 RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat

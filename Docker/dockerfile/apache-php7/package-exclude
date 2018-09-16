@@ -1,0 +1,5 @@
+# array of all deps not to be updated for apache-php
+
+EXCLUDE=(
+    apigen
+)
