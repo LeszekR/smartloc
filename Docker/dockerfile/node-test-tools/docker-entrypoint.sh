@@ -5,7 +5,7 @@
 
 # ------------------------------------------------------------------------------
 # compare packages.json the image is based on with current package.json in workspace 
-printf "\n======> SPRAWDZAM AKTUALNOSC ZALEZNOSCI W PACKAGE.JSON <==============\n"
+printf "\n======> Sprawdzam aktualnosc zaleznosci w PACKAGE.JSON <=============="
 
 OLD_PACKG_JSON="/var/source_packages/package.json"
 NEW_PACKG_JSON="${WORKSPACE}/SmartLoc/package.json"
@@ -61,7 +61,7 @@ if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ]; then
     printf "\n======> NOWE ZALEZNOSCI ZAINSTALOWANO <===============================\n"
 
 else
-    printf "\n======> ZALEZNOSCI W PACKAGE.JSON SA AKTUALNE <=======================\n"
+    printf "\n======> Zaleznosci w PACKAGE.JSON sa aktualne <=======================\n"
 fi
     
 

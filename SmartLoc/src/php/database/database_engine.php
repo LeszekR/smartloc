@@ -93,8 +93,9 @@ class BazaPg {
     private static function polaczBaze() {
 
         if (!isset(self::$db)) {
-            $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-            $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
+//            $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//            $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
+            $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
 
             $host = $ini['db_host'];
             $port = $ini['db_port'];
@@ -105,9 +106,10 @@ class BazaPg {
             self::$db = pg_pconnect("host=$host dbname=$baza port=$port user=$uzytk password=$haslo");
 
             if (self::$db === FALSE) {
-                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" .
-                "<br> " . "host=$host dbname=$baza user=$uzytk password=$haslo"));
-//                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
+//                // TODO: remove for production - db password revealed here - DEV ONLY!
+//                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" .
+//                "<br> " . "host=$host dbname=$baza user=$uzytk password=$haslo"));
+                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
             }
         }
     }
@@ -174,13 +176,7 @@ class BazaPg {
 
         do {
             try {
-//                if ($transakcja) {
-//                    self::sqlZapyt(null, 'BEGIN;');
-//                }
                 $wynik = self::sqlZapyt($nazwaZapyt, $sql, $wartosci, $redukujWymiary);
-//                if ($transakcja) {
-//                    self::sqlZapyt(null, 'COMMIT;');
-//                }
             }
             catch (DependencyException $e) {
                 self::sqlZapyt(null, 'ROLLBACK;');

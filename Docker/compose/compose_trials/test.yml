@@ -1,7 +1,0 @@
-version: '3'
-services:
-    dc-test:
-        image: zarzur/ubuntu-01
-#        command: "/bin/bash -c 'echo Jestem; sleep 5; echo Koniec'"
-
-            

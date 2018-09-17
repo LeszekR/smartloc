@@ -12,32 +12,20 @@ version: '3.7'
 # to commit the file but keep call from local cli simple: 'docker-compose up'.
 
 networks:
-    smartloc-local:
-
-# ==============================================================================
-x-volumes:
-    &project-root
-    type: bind
-    source: c:/Programy/004_00_SmartLoc
-    target: /mnt/jenkins_workspace
-    volume: 
-        nocopy: true
+    smtl-open:
 
 # ==============================================================================
 services:
     postgres:
-        container_name: "postgres-local"
-        volumes: [*project-root]
-        networks: [smartloc-local]
+        container_name: "postgres-open"
+        networks: [smtl-open]
         
     # --------------------------------------------------------------------------
     smartloc:
-        container_name: "smartloc-local"
-        volumes: [*project-root]
-        networks: [smartloc-local]
+        container_name: "smartloc-open"
+        networks: [smtl-open]
         
     # --------------------------------------------------------------------------
     nodetest:
-        container_name: "nodetest-local"
-        volumes: [*project-root]
-        networks: [smartloc-local]
+        container_name: "nodetest-open"
+        networks: [smtl-open]

@@ -15,10 +15,10 @@ START=$(date +%s)
 while :
 do
     if [ "$(curl -s http://smartloc/php/ci/is_db_ready.php)" = "0" ]; then
-        printf "\n======> Baza zostala wczytana, ZACZYNAM TESTY <===========================\n\n"
+        printf "\n======> Baza zostala wczytana, ZACZYNAM TESTY <======================\n\n"
         break
     elif [ $(( `date +%s` - $TIMEOUT )) -gt $START ]; then
-        printf "\n======> Baza nie została wczytana w czasie $TIMEOUT s <=====================\n\n"
+        printf "\n======> Baza nie została wczytana w czasie $TIMEOUT s <==============\n\n"
         exit 1
     else
         printf "\n... czekam na baze danych ..."
@@ -26,6 +26,8 @@ do
     fi
 done
 
+
 # ------------------------------------------------------------------------------
 # run tests
-${CMD[@]}
+CMD="/root/.composer/vendor/bin/$@"
+exec "${CMD[@]}"

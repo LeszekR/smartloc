@@ -1,6 +1,10 @@
 <?php
 
-$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . '/php/database/database_engine.php';
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//require $ROOT . '/php/database/database_engine.php';
 
-echo BazaPg::isDbReady();
+require __DIR__ . '/../database/database_engine.php';
+//echo BazaPg::isDbReady();
+
+$db_status = BazaPg::isDbReady();
+echo "$db_status";

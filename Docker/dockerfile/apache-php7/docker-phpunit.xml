@@ -6,15 +6,15 @@
         
     <testsuites>
         <testsuite name="unit">
-            <directory suffix="Test.php">WORKSP/test/phpunit</directory>
+            <directory suffix="Test.php">WORKSP/SmartLoc/test/phpunit</directory>
         </testsuite>
     </testsuites>
 
     <filter>
         <whitelist processUncoveredFilesFromWhitelist="true">
-            <directory suffix=".php">WORKSP/src/php</directory>            
+            <directory suffix=".php">WORKSP/SmartLoc/src/php</directory>            
             <exclude>
-                <file>WORKSP/src/php/PHPMailer</file>
+                <file>WORKSP/SmartLoc/src/php/PHPMailer</file>
             </exclude>
         </whitelist>
     </filter>

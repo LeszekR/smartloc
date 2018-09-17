@@ -6,7 +6,7 @@
 
 # ------------------------------------------------------------------------------
 # compare composer.json the image is based on with current composer.json in workspace 
-printf "\n======> SPRAWDZAM AKTUALNOSC ZALEZNOSCI W COMPOSER.JSON <==============\n"
+printf "\n======> Sprawdzam aktualnosc zaleznosci w COMPOSER.JSON <=============="
 
 OLD_COMPSR_JSON="/var/source_packages/composer.json"
 NEW_COMPSR_JSON="${WORKSPACE}/SmartLoc/composer.json"
@@ -79,7 +79,7 @@ if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ] || [ "$OLD_RUN_DEPS" != "$NEW_RUN_DEPS
     printf "\n======> NOWE ZALEZNOSCI ZAINSTALOWANO <===============================\n"
 
 else
-    printf "\n======> ZALEZNOSCI W COMPOSER.JSON SA AKTUALNE <=======================\n"
+    printf "\n======> Zaleznosci w COMPOSER.JSON sa aktualne <=======================\n"
 fi    
 
 # ------------------------------------------------------------------------------
@@ -99,4 +99,17 @@ echo "error_reporting = $PHP_ERROR_REPORTING" >> /etc/php/7.0/cli/php.ini
 
 # Apache gets grumpy about PID files pre-existing, so remove them:
 rm -f /var/run/apache2/apache2.pid
-source /etc/apache2/envvars && exec /usr/sbin/apache2 -DFOREGROUND 
+
+# >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+echo "arg no: $#"
+echo "args: $@"
+# <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+
+if [ "$#" -eq "0" ]; then
+    source /etc/apache2/envvars && exec /usr/sbin/apache2 -DFOREGROUND
+else
+    echo "running args ==>"
+    exec $@
+#    tail -f /dev/null
+fi

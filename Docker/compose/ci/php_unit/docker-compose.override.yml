@@ -1,0 +1,24 @@
+# ==============================================================================        
+# This file is DIFFERENT for every parallell stage of pipeline.
+# - the placeholder 'BUILD' has to be replaced with ${BUILD_NUMBER} -
+#   to know how - read comment in docker-compose.yml,
+# - the last segment of names used here identifies pipeline stage.
+
+
+version: '3.7'
+
+networks:
+    smtl-BUILD-phpunit:
+
+
+# ==============================================================================
+services:
+    postgres:
+        container_name: "postgres-BUILD-phpunit"
+        networks: [smtl-BUILD-phpunit]
+          
+    # --------------------------------------------------------------------------
+    smartloc:
+        container_name: "smartloc-BUILD-phpunit"
+        networks: [smtl-BUILD-phpunit]
+

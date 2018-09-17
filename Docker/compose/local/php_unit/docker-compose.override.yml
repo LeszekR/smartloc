@@ -12,20 +12,15 @@ version: '3.7'
 # to commit the file but keep call from local cli simple: 'docker-compose up'.
 
 networks:
-    smartloc-lc:
+    smtl-phpunit:
 
 # ==============================================================================
 services:
     postgres:
-        container_name: "postgres-lc"
-        networks: [smartloc-lc]
+        container_name: "postgres-phpunit"
+        networks: [smtl-phpunit]
         
     # --------------------------------------------------------------------------
     smartloc:
-        container_name: "smartloc-lc"
-        networks: [smartloc-lc]
-        
-    # --------------------------------------------------------------------------
-    nodetest:
-        container_name: "nodetest-lc"
-        networks: [smartloc-lc]
+        container_name: "smartloc-phpunit"
+        networks: [smtl-phpunit]

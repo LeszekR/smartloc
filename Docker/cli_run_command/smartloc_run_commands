@@ -17,6 +17,7 @@ docker run -d --rm `
     -e "WORKSPACE=/mnt/src" `
     --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
+    --network-alias postgres `
     --name postgres `
      zarzur/postgres `
      postgres
