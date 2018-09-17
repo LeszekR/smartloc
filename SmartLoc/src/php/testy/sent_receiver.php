@@ -25,7 +25,7 @@ function receiveSent() {
     $tx .= "GET:\n" . $getVars . "\n\nPOST:\n" . $postVars . "\n\nPUT:\n" . $putVars;
 
     $rand = rand(1001,9999);
-    $file = $ROOT . '/php/testy/sentLog/sentLog_' . date('ymd_His', time()). '_' . $rand . '.txt';
+    $file = __DIR__ . '/../testy/sentLog/sentLog_' . date('ymd_His', time()). '_' . $rand . '.txt';
     $logFile = fopen($file, 'w') or die("Nie udalo sie utworzyc pliku " . $file);
     fwrite($logFile, $tx);
     fclose($logFile);

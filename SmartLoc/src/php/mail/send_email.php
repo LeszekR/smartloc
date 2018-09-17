@@ -3,7 +3,7 @@
 function send_email($sender, $receiver, $subject, $body) {
     
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));    
-    require $ROOT . '/php/mail/PHPMailer/PHPMailerAutoload.php';
+    require __DIR__ . '/../mail/PHPMailer/PHPMailerAutoload.php';
     
     $mail = new PHPMailer(true);
     

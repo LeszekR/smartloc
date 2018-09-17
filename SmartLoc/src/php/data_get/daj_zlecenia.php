@@ -1,7 +1,7 @@
 <?php
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . '/php/database/database_ready_functions.php';
+require __DIR__ . '/../database/database_ready_functions.php';
 
 
 //------------------------------------------------------------------------------

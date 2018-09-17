@@ -4,7 +4,7 @@
 -->
 <?php $gr = $_SESSION['grupa_id']; 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . '/php/utils/dictionary.php';
+require __DIR__ . '/../utils/dictionary.php';
 $slownik = dajSlownik(false);
 ?>
 
@@ -579,7 +579,7 @@ $slownik = dajSlownik(false);
 
                         <h2 id="tytul_autentyk" class="sub_tytul" data-tx="tytul_autentyk"></h2>
                         
-                        <?php require $ROOT . '/php/log_in/log_in_html.php'; ?>
+                        <?php require __DIR__ . '/../log_in/log_in_html.php'; ?>
                 </div>
 
                 <!--=========================================================-->

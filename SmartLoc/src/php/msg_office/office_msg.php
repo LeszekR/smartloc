@@ -3,9 +3,9 @@
 session_start();
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . '/php/database/database_ready_functions.php';
-require $ROOT . '/php/msg_office/get_pendig_msgs.php';
-require $ROOT . '/php/utils/compression.php';
+require __DIR__ . '/../database/database_ready_functions.php';
+require __DIR__ . '/../msg_office/get_pendig_msgs.php';
+require __DIR__ . '/../utils/compression.php';
 
 //------------------------------------------------------------------------------
 if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
@@ -26,7 +26,7 @@ if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 function receiveMsgFromOffice($trucks, $msg, $short) {
 
     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    require $ROOT . '/php/utils/dictionary.php';
+    require __DIR__ . '/../utils/dictionary.php';
 
     $sendTime = time();
 
@@ -37,7 +37,7 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
     // get files received with the message
     $pix = [];
     if (isset($_FILES) && !empty($_FILES)) {
-        require $ROOT . '/php/data_record/record_pics.php';
+        require __DIR__ . '/../data_record/record_pics.php';
         $pix = recordPixHttp($truckArr[0]);
     }
 
@@ -107,7 +107,7 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
 
     // send all msgs to all drivers
     if ($i > 0) {
-        require $ROOT . '/php/msg_phone/send_to_phone.php';
+        require __DIR__ . '/../msg_phone/send_to_phone.php';
 
         if ($short === 'kp') {
             foreach ($messages as $m) {

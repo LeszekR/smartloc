@@ -1,6 +1,6 @@
 <?php
 
-require $ROOT . '/php/database/database_simple_requests.php';
+require __DIR__ . '/../database/database_simple_requests.php';
 
 //==============================================================================
 //------------------------------------------------------------------------------

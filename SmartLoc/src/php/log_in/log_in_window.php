@@ -30,9 +30,9 @@
                 <form id="form_logowanie" class="form_dane">
                     <?php
                     $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-                    require $ROOT . '/php/utils/dictionary.php';
+                    require __DIR__ . '/../utils/dictionary.php';
                     $slownik = dajSlownik(false);
-                    require $ROOT . '/php/log_in/log_in_html.php';
+                    require __DIR__ . '/../log_in/log_in_html.php';
                     ?>
             </div>
         </div>

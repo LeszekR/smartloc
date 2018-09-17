@@ -1,6 +1,6 @@
 <?php
 
 $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require $ROOT . '/php/utils/sanitation.php';
-require $ROOT . '/php/utils/dictionary.php';
+require __DIR__ . '/../utils/sanitation.php';
+require __DIR__ . '/../utils/dictionary.php';
 dajSlownik(true);
