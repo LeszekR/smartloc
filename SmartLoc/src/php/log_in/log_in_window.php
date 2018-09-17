@@ -29,7 +29,7 @@
                 <div class="okno_tytul">SmartLoc</div>
                 <form id="form_logowanie" class="form_dane">
                     <?php
-                    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
                     require __DIR__ . '/../utils/dictionary.php';
                     $slownik = dajSlownik(false);
                     require __DIR__ . '/../log_in/log_in_html.php';

@@ -7,7 +7,7 @@ function recordPixHttp($transportId) {
     global $maxPicSize;
 
     $maxPicSize = getGlobalVar('max_wielk_zdjecia');
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     
     $pixDir = getGlobalVar('folder_zdjec');
 

@@ -9,7 +9,7 @@ $transakcja = true;
 
 //------------------------------------------------------------------------------
 function logError($info) {
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
     BazaPg::Rollback();
     $czas = date('y-m-d H:i:s', time());
@@ -93,7 +93,7 @@ class BazaPg {
     private static function polaczBaze() {
 
         if (!isset(self::$db)) {
-//            $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 //            $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
             $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
 

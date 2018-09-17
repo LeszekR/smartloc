@@ -44,7 +44,7 @@ function dajSlownik($czyJson, $jezyk = null) {
     }
 
 //    $adres = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']) );
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']) );
 
     $plik = file_get_contents(__DIR__ . '/../../slowniki/0000_slownik_' . $jezyk . '.txt');
     $plik = preg_split("/\\r\\n|\\r|\\n/", $plik);

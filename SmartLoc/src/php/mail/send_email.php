@@ -2,7 +2,7 @@
 
 function send_email($sender, $receiver, $subject, $body) {
     
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));    
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));    
     require __DIR__ . '/../mail/PHPMailer/PHPMailerAutoload.php';
     
     $mail = new PHPMailer(true);
@@ -28,7 +28,7 @@ function send_email($sender, $receiver, $subject, $body) {
     $mail->Port = 587;
     
     // Nazwa użytkownika
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
     
     $mail->Username = $ini['mail_addr'];

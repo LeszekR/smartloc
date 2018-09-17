@@ -25,7 +25,7 @@ if (isset($_POST['samochody']) && !empty($_POST['samochody'])) {
 //------------------------------------------------------------------------------
 function receiveMsgFromOffice($trucks, $msg, $short) {
 
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../utils/dictionary.php';
 
     $sendTime = time();

@@ -15,7 +15,7 @@
 //------------------------------------------------------------------------------
 function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../msg_office/get_pendig_msgs.php';
 
 

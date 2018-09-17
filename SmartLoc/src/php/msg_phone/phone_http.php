@@ -5,7 +5,7 @@ receiveMsgFromPhone();
 //------------------------------------------------------------------------------
 function receiveMsgFromPhone() {
 
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../database/database_ready_functions.php';
     require __DIR__ . '/../utils/dictionary.php';
     require __DIR__ . '/../utils/compression.php';

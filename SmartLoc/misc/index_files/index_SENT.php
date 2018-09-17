@@ -5,7 +5,7 @@ receiveSent();
 //------------------------------------------------------------------------------
 function receiveSent() {
 
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 //    require __DIR__ . '/../utils/compression.php';
 //    require __DIR__ . '/../utils/send_http_response.php';
 //    // phone missing - exit

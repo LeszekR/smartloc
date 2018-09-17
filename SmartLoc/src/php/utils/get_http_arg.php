@@ -29,7 +29,7 @@ function getHttpArg($httpArgs, $argName, $continueOnEmpty = true, $type = 'text'
         return '';
     }
     else {
-        $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         require __DIR__ . '/../utils/send_http_response.php';
         sendHttpResponse(400, 'brak_argumentu_post');
         return false;

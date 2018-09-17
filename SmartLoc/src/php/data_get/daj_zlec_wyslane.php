@@ -6,7 +6,7 @@ $slownik;
 //------------------------------------------------------------------------------
 if (isset($_GET["wiadomosc_id"]) && !empty($_GET["wiadomosc_id"])) {
 
-    $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../database/database_ready_functions.php';
     require __DIR__ . '/../utils/dictionary.php';
 

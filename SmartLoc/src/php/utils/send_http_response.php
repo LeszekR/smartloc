@@ -8,7 +8,7 @@ function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
 
     if ($dictionaryKey !== '') {
         // TODO zamienić require_once na require
-        $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         require_once __DIR__ . '/../utils/dictionary.php';
         $msg = dajSlownik(false)[$dictionaryKey];
     }
