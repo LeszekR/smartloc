@@ -2,8 +2,9 @@
 pipeline {
     agent any
 
-    // =========================================================================
+    // *************************************************************************
     stages {
+        // =====================================================================
         stage('Build') {
             parallel {                
                 // -------------------------------------------------------------
@@ -29,8 +30,18 @@ pipeline {
                         }
                     }
                 }
+                // -------------------------------------------------------------
+                stage ('Build PHP unit') {
+                    steps {
+                        dir ('Docker/compose/php_unit') {
+                            sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" docker-compose.override.yml'
+                            sh 'docker-compose up --no-start'
+                        }
+                    }
+                }
             }
         }
+        // =====================================================================
         stage('Test') {
             parallel {
                 
@@ -44,10 +55,23 @@ pipeline {
                 }                                                         
 
                 // -------------------------------------------------------------
-                stage ('Test JS unit') {
-                    steps {
-                        dir ('Docker/compose/js_unit') {
-                            sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
+                stage ('Test JS & PHP unit') {
+                    parallel { 
+                        // -----------------------------------------------------
+                        stage ('Test JS unit') {                            
+                            steps {
+                                dir ('Docker/compose/js_unit') {
+                                    sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
+                                }
+                            }
+                        }
+                        // -----------------------------------------------------
+                        stage ('Test PHP unit') {                            
+                            steps {
+                                dir ('Docker/compose/php_unit') {
+                                    sh 'docker-compose run smartloc run_tests.sh phpunit'
+                                }
+                            }
                         }
                     }
                 }
@@ -55,13 +79,16 @@ pipeline {
         }    
     }    
 
-    // =========================================================================
+    // *************************************************************************
     post {
         always {
             dir ('Docker/compose/js_integration') {
                 sh 'docker-compose down'
             }
             dir ('Docker/compose/js_unit') {
+                sh 'docker-compose down'
+            }
+            dir ('Docker/compose/php_unit') {
                 sh 'docker-compose down'
             }
             script {
@@ -71,14 +98,14 @@ pipeline {
                 //                mail bcc: '', 
                 //                    to: 'zarzur@wp.pl', cc: '', replyTo: '', 
                 //                    subject: 'Jenkins report',
-                //                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> GREEN"
+                //                    body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} **> GREEN"
             }
         }
         //        failure {
         //            mail bcc: '', 
         //                to: 'zarzur@wp.pl', cc: '', replyTo: '', 
         //                subject: 'Jenkins report',
-        //                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} ==> RED"
+        //                body: "This is automatic mail, do not reply. Repo: laptop-leszka, build: ${BUILD_TAG} **> RED"
         //        }
     }
 }
