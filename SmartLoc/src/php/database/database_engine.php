@@ -94,7 +94,7 @@ class BazaPg {
 
         if (!isset(self::$db)) {
 //            $ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//            $ini = parse_ini_file($ROOT . '/conf/smartloc.ini');
+//            $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
             $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
 
             $host = $ini['db_host'];
