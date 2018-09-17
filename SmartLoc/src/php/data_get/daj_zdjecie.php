@@ -14,7 +14,7 @@ if (isset($_GET["zdjecie"]) && !empty($_GET["zdjecie"])) {
     global $pixDir;
     global $picPath;
 
-    $pixDir = $ROOT . '/' . getGlobalVar('folder_zdjec');
+    $pixDir = __DIR__ . '/../../' . getGlobalVar('folder_zdjec');
     $picPath = $pixDir;
     $picName = sanitizeText($_GET["zdjecie"]);
 

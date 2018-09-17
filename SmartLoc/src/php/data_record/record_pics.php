@@ -38,7 +38,7 @@ function recordPixHttp($transportId) {
             }
 
             // save the file
-            move_uploaded_file($tmp_name, $ROOT . '/' . $pixDir . '/' . $picName);
+            move_uploaded_file($tmp_name, __DIR__ . '/../../' . $pixDir . '/' . $picName);
         }
     }
 

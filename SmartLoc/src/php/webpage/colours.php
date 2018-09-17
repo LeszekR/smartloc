@@ -62,7 +62,7 @@ $kolor = intval($kolor);
 
 
 //------------------------------------------------------------------------------
-$plik = $ROOT . '/css/0010_kolory.css';
+$plik = __DIR__ . '/../../css/0010_kolory.css';
 
 $klucze = array_keys($kolory);
 
