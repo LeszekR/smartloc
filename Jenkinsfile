@@ -10,7 +10,7 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('Build JS integration') {
                     steps {
-                        dir ('Docker/compose/js_integration') {                            
+                        dir ('Docker/compose/ci/js_integration') {                            
                             // Too keep concurrent builds separate docker-compose.yml must use different 
                             // names for containers and networks in separate builds.
                             // Change of network name cannot be achieved from within docker-compose.yml (version 3.7) 
@@ -24,7 +24,7 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('Build JS unit') {
                     steps {
-                        dir ('Docker/compose/js_unit') {
+                        dir ('Docker/compose/ci/js_unit') {
                             sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" docker-compose.override.yml'
                             sh 'docker-compose up --no-start'
                         }
@@ -33,7 +33,7 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('Build PHP unit') {
                     steps {
-                        dir ('Docker/compose/php_unit') {
+                        dir ('Docker/compose/ci/php_unit') {
                             sh 'sed -i "s/BUILD/${BUILD_NUMBER}/g" docker-compose.override.yml'
                             sh 'docker-compose up --no-start'
                         }
@@ -48,7 +48,7 @@ pipeline {
                 // -------------------------------------------------------------
                 stage ('Test JS integration') {
                     steps {
-                        dir ('Docker/compose/js_integration') {
+                        dir ('Docker/compose/ci/js_integration') {
                             sh 'docker-compose run nodetest run_tests.sh cypress run'
                         }
                     }
@@ -58,11 +58,11 @@ pipeline {
                 stage ('Test JS & PHP unit') {
                     steps {
                         // -----------------------------------------------------
-                        dir ('Docker/compose/js_unit') {
+                        dir ('Docker/compose/ci/js_unit') {
                             sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
                         }
                         // -----------------------------------------------------
-                        dir ('Docker/compose/php_unit') {
+                        dir ('Docker/compose/ci/php_unit') {
                             sh 'docker-compose run smartloc run_tests.sh phpunit'
                         }
                     }
@@ -74,13 +74,13 @@ pipeline {
     // *************************************************************************
     post {
         always {
-            dir ('Docker/compose/js_integration') {
+            dir ('Docker/compose/ci/js_integration') {
                 sh 'docker-compose down'
             }
-            dir ('Docker/compose/js_unit') {
+            dir ('Docker/compose/ci/js_unit') {
                 sh 'docker-compose down'
             }
-            dir ('Docker/compose/php_unit') {
+            dir ('Docker/compose/ci/php_unit') {
                 sh 'docker-compose down'
             }
             script {
