@@ -44,9 +44,8 @@ services:
         
     # --------------------------------------------------------------------------
     smartloc:
-        image: zarzur/apache-php7.0
+        image: zarzur/php-testools
         environment: [WORKSPACE, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
         ports: ["9080:80"]
         volumes: [*project-root]
         depends_on: ["postgres"]
-        command: "run_tests.sh phpunit"

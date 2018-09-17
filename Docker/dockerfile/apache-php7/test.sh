@@ -1,15 +1,6 @@
 #!/bin/bash
 set -e
 
-export "DOCUMENT_ROOT=${WORKSPACE}"
-#export "$_SERVER['DOCUMENT_ROOT']=Marianek_kulka"
-
-#>>>>>>>>>>>>>>>>>>>>>>>>>>
-echo "DOCUMENT_ROOT: $(printenv | grep DOCUMENT_ROOT)"
-/usr/bin/php ${WORKSPACE}/SmartLoc/src/php/ci/is_db_ready.php
-echo
-echo "AA--------------"
-#<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 # ------------------------------------------------------------------------------
 # set workspace location for this run
@@ -24,7 +15,7 @@ START=$(date +%s)
 
 while :
 do
-    if [ "$(/usr/bin/php ${WORKSPACE}/SmartLoc/src/php/ci/is_db_ready.php)" = "0" ]; then
+    if [ "$(php ${WORKSPACE}/SmartLoc/src/php/ci/is_db_ready.php)" = "0" ]; then
         printf "\n======> Baza zostala wczytana, ZACZYNAM TESTY <======================\n\n"
         break
     elif [ $(( `date +%s` - $TIMEOUT )) -gt $START ]; then

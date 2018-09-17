@@ -49,7 +49,7 @@ services:
         
     # --------------------------------------------------------------------------
     smartloc:
-        image: zarzur/apache-php7.0
+        image: zarzur/php-testools
         environment: [*db-pass, WORKSPACE, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
         volumes: [*project-root-ci]
         depends_on: ["postgres"]
