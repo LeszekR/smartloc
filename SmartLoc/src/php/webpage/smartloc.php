@@ -3,7 +3,7 @@
     Author     : LR
 -->
 <?php $gr = $_SESSION['grupa_id']; 
-$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require __DIR__ . '/../utils/dictionary.php';
 $slownik = dajSlownik(false);
 ?>

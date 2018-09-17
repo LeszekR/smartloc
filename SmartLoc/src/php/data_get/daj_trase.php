@@ -1,6 +1,6 @@
 <?php
 
-$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require __DIR__ . '/../database/database_ready_functions.php';
 
 //------------------------------------------------------------------------------

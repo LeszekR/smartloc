@@ -4,7 +4,7 @@ session_start();
 
 //------------------------------------------------------------------------------
 $grupa_id = $_SESSION['grupa_id'];
-$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 
 
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika

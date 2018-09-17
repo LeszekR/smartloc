@@ -35,7 +35,7 @@
  * - zakończyc przez  BazaPostgres::sqlCommit() 
  */
 
-$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require __DIR__ . '/../database/database_engine.php';
 require __DIR__ . '/../utils/sanitation.php';
 require __DIR__ . '/../utils/send_data.php';

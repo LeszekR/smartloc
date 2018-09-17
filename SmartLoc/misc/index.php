@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-$ROOT = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
+//$ROOT = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
 require __DIR__ . '/../sanitation.php';
 
 $_SESSION['grupa_id'] = 2;
