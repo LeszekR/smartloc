@@ -1,8 +1,14 @@
 #!/bin/bash
 set -e
 
+export "DOCUMENT_ROOT=${WORKSPACE}"
+#export "$_SERVER['DOCUMENT_ROOT']=Marianek_kulka"
+
 #>>>>>>>>>>>>>>>>>>>>>>>>>>
+echo "DOCUMENT_ROOT: $(printenv | grep DOCUMENT_ROOT)"
 /usr/bin/php ${WORKSPACE}/SmartLoc/src/php/ci/is_db_ready.php
+echo
+echo "AA--------------"
 #<<<<<<<<<<<<<<<<<<<<<<<<<<
 
 # ------------------------------------------------------------------------------
