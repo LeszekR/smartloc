@@ -56,22 +56,14 @@ pipeline {
 
                 // -------------------------------------------------------------
                 stage ('Test JS & PHP unit') {
-                    parallel { 
-                        // -----------------------------------------------------
-                        stage ('Test JS unit') {                            
-                            steps {
-                                dir ('Docker/compose/js_unit') {
-                                    sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
-                                }
-                            }
+                    steps {
+                        dir ('Docker/compose/js_unit') {
+                            sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
                         }
-                        // -----------------------------------------------------
-                        stage ('Test PHP unit') {                            
-                            steps {
-                                dir ('Docker/compose/php_unit') {
-                                    sh 'docker-compose run smartloc run_tests.sh phpunit'
-                                }
-                            }
+                    }
+                    steps {
+                        dir ('Docker/compose/php_unit') {
+                            sh 'docker-compose run smartloc run_tests.sh phpunit'
                         }
                     }
                 }
