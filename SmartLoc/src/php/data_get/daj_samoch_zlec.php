@@ -12,7 +12,7 @@ $data = false;
 
 if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
 
-    global $ROOT;
+//    global $ROOT;
     require __DIR__ . '/../database/database_simple_requests.php';
 
     $warunki = kryteriaZlecZamkn($grupa_id);
@@ -121,7 +121,7 @@ function zlaczDateGodz(&$dataRow, $poleWynik, $poleData, $poleGodz) {
 //  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
 function kryteriaZlecZamkn($grupa_id) {
 
-    global $ROOT;
+//    global $ROOT;
 
     $kryteria = '';
 
