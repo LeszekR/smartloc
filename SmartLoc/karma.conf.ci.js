@@ -102,7 +102,7 @@ module.exports = function (config) {
 
         junitReporter: {
             outputDir: 'test/test_reports/karma',
-            outputFile: 'karma-test.xml',
+            outputFile: 'karma-BUILD.xml',
             useBrowserName: true
         },
 //        coverageReporter = {

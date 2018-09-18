@@ -56,4 +56,11 @@ services:
         environment: [WORKSPACE]
         volumes: [*project-root]
         depends_on: ["smartloc"]
+        
+    # --------------------------------------------------------------------------
+    phptest:
+        image: zarzur/php-testools
+        environment: [WORKSPACE]
+        volumes: [*project-root]
+        depends_on: ["smartloc"]
 

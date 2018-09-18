@@ -50,34 +50,41 @@ RUN composer global require \
 #   1. check whether the mounted project's devDeps match the ones recorded here in the image
 #   2. => if they match   -> run the image
 #   3. => if they don't   -> print warning and install updated deps and run the image afterwards
-ARG LOCAL_PACKAGE_DIR=/var/source_packages
-VOLUME $LOCAL_PACKAGE_DIR
-COPY composer.json ${LOCAL_PACKAGE_DIR}/composer.json
-COPY composer.lock ${LOCAL_PACKAGE_DIR}/composer.lock
-
-## add 'smartloc' to www servers
-#COPY apache_default /etc/apache2/sites-available/000-default.conf
-#COPY phpinfo.php /var/www/phpinfo/phpinfo.php
-
-# copy running scripts
-ARG SCRIPT_DIR="/usr/local/bin"
-COPY docker-entrypoint.sh "${SCRIPT_DIR}"/
-COPY run_tests.sh "${SCRIPT_DIR}"/
+ARG LOCAL_PACKAGE_DIR="/var/source_packages"
+VOLUME "$LOCAL_PACKAGE_DIR"
+COPY composer.json "${LOCAL_PACKAGE_DIR}"/composer.json
+COPY composer.lock "${LOCAL_PACKAGE_DIR}"/composer.lock
 
 # create configuration of global run for phpunit with sources in ${WORKSPACE}
 COPY docker-phpunit.xml /phpunit.xml
 COPY docker-bootstrap.php /bootstrap.php
 
+# copy scripts which will run tests
+ARG SCRIPT_DIR="/usr/local/bin"
+COPY docker-entrypoint.sh "${SCRIPT_DIR}"/
+COPY wait-for-postgres.sh "${SCRIPT_DIR}"/
+COPY run-php-tests.sh "${SCRIPT_DIR}"/
+
 # prepare everything to run
-#RUN chmod +rx /var/www/phpinfo/phpinfo.php \
-#    && chmod +x "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
-#    && chmod +r /phpunit.xml /bootstrap.php
-#    # Turn off the frienly warning from apache on start
-#    && printf "\n\n# ================================\nServerName localhost\n" >> /etc/apache2/apache2.conf
-RUN chmod +x "${SCRIPT_DIR}"/docker-entrypoint.sh "${SCRIPT_DIR}"/run_tests.sh \
+RUN chmod +x \
+    "${SCRIPT_DIR}"/docker-entrypoint.sh \
+    "${SCRIPT_DIR}"/wait-for-postgres.sh \
+    "${SCRIPT_DIR}"/run-php-tests.sh \
+    \
     && chmod +r /phpunit.xml /bootstrap.php
 
+## add 'smartloc' to www servers
+#COPY apache_default /etc/apache2/sites-available/000-default.conf
+#COPY phpinfo.php /var/www/phpinfo/phpinfo.php
+
+## Turn off the frienly warning from apache on start
+#RUN chmod +rx /var/www/phpinfo/phpinfo.php \
+#    && printf "\n\n# ================================\nServerName localhost\n" >> /etc/apache2/apache2.conf
+
 ENTRYPOINT ["docker-entrypoint.sh"]
+
+# this will keep it alive and open for you to explore
+CMD ["tail", "-f", "/dev/null"]
 
 # End of added section
 #-------------------------------------------------------------------------------

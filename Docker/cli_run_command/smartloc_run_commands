@@ -36,13 +36,23 @@ docker run -d --rm `
     zarzur/apache-php7.0
 
 # TESTY JS
-docker run -it --rm `
+docker run -d --rm `
     -e "WORKSPACE=/mnt/src" `
     --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
     --network smartloc-net `
     --name nodetest `
     zarzur/node-testools `
-    /usr/local/bin/open.sh
+    tail -f /dev/null
+
+
+# TESTY PHP
+docker run -d --rm `
+    -e "WORKSPACE=/mnt/src" `
+    --mount source=c:/Programy/004_00_SmartLoc,target=/mnt/src,type=bind `
+    --network smartloc-net `
+    --name phptest `
+    zarzur/php-testools `
+    tail -f /dev/null
 
 # WAIT FOR POSTGRES => THEN POPULATE DATABASE WITH LATEST DUMP
 # teraz to jest wykonywane przy starcie postgres

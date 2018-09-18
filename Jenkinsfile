@@ -49,7 +49,7 @@ pipeline {
                 stage ('Test JS integration') {
                     steps {
                         dir ('Docker/compose/ci/js_integration') {
-                            sh 'docker-compose run nodetest run_tests.sh cypress run'
+                            sh 'docker-compose run nodetest run-node-tests.sh -w cypress run'
                         }
                     }
                 }                                                         
@@ -59,11 +59,11 @@ pipeline {
                     steps {
                         // -----------------------------------------------------
                         dir ('Docker/compose/ci/js_unit') {
-                            sh 'docker-compose run nodetest run_tests.sh karma start karma.conf.ci.js'
+                            sh 'docker-compose run nodetest run-node-tests.sh -n karma start karma.conf.ci.js'
                         }
                         // -----------------------------------------------------
                         dir ('Docker/compose/ci/php_unit') {
-                            sh 'docker-compose run smartloc run_tests.sh phpunit'
+                            sh 'docker-compose run smartloc run-php-tests.sh -n phpunit'
                         }
                     }
                 }

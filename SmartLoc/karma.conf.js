@@ -87,9 +87,9 @@ module.exports = function (config) {
 //        reporters: ['kjhtml', 'coverage-istanbul'],
 //        reporters: ['spec'],
         reporters: ['spec', 'kjhtml', 'coverage', 'junit'],
-        junitReporter = {
+        junitReporter: {
             outputDir: 'test/test_reports/karma',
-            outputFile: 'karma-[hash].xml',
+            outputFile: 'karma.xml',
             useBrowserName: true
         },
         coverageReporter: {

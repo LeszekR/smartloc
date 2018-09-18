@@ -2,8 +2,31 @@
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="phpunit.xsd"
          bootstrap="/bootstrap.php"
-         verbose="true">
-        
+         verbose="true"
+         colors="true"
+
+         cacheTokens="false"
+         convertErrorsToExceptions="true"
+         convertNoticesToExceptions="true"
+         convertWarningsToExceptions="true"
+         forceCoversAnnotation="false"
+         mapTestClassNameToCoveredClassName="false"
+         processIsolation="false"
+         stopOnError="false"
+         stopOnFailure="false"
+         stopOnIncomplete="false"
+         stopOnSkipped="false"
+         stopOnRisky="false"
+         timeoutForSmallTests="1"
+         timeoutForMediumTests="10"
+         timeoutForLargeTests="60"
+>
+    <!--testSuiteLoaderClass="PHPUnit_Runner_StandardTestSuiteLoader"-->
+    <!--verbose="false"-->
+    <!--printerClass="PHPUnit_TextUI_ResultPrinter"-->
+    <!--printerFile="/path/to/ResultPrinter.php"-->
+    <!--testSuiteLoaderFile="/path/to/StandardTestSuiteLoader.php"-->
+
     <testsuites>
         <testsuite name="unit">
             <directory suffix="Test.php">WORKSP/SmartLoc/test/phpunit</directory>
@@ -18,6 +41,11 @@
             </exclude>
         </whitelist>
     </filter>
+
+    <logging>
+        <!--<log type="coverage-html" target="WORKSP/SmartLoc/test/test_coverage" lowUpperBound="35" highLowerBound="70"/>-->
+        <log type="junit" target="WORKSP/SmartLoc/test/test_reports/phpunit/phpunit_report.xml"/>
+    </logging>
 
     <php>
         <const name="PHPUNIT_TESTSUITE" value="true"/>

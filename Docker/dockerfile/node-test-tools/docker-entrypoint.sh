@@ -9,16 +9,15 @@ printf "\n======> Sprawdzam aktualnosc zaleznosci w PACKAGE.JSON <==============
 
 OLD_PACKG_JSON="/var/source_packages/package.json"
 NEW_PACKG_JSON="${WORKSPACE}/SmartLoc/package.json"
-NEW_PACKG_LOCK_JSON="${WORKSPACE}/SmartLoc/package-lock.json"
 
-OLD_DEV_DEPS="$(sed '/^{/,/devDep/d' $OLD_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
-NEW_DEV_DEPS="$(sed '/^{/,/devDep/d' $NEW_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
-## >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
-#echo $OLD_DEV_DEPS > /mnt/src/smartloc/old.txt
-#echo $NEW_DEV_DEPS > /mnt/src/smartloc/new.txt
-## <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+OLD_RUN_DEPS="$(sed '/^{/,/dependencies/d' $OLD_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
+NEW_RUN_DEPS="$(sed '/^{/,/dependencies/d' $NEW_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
 
-if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ]; then
+OLD_DEV_DEPS="$(sed '/^{/,/devDependencies/d' $OLD_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
+NEW_DEV_DEPS="$(sed '/^{/,/devDependencies/d' $NEW_PACKG_JSON | sed '/}/,//d' | sed 's/[[:space:]]*//g')"
+
+
+if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ] || [ "$OLD_RUN_DEPS" != "$NEW_RUN_DEPS" ] ; then
     printf "\n\
 ======================================================================================================\n\
 ======> Nowy package.json zawiera inne zaleznosci niz te, ktore sa aktualnie \n\
@@ -53,7 +52,7 @@ if [ "$OLD_DEV_DEPS" != "$NEW_DEV_DEPS" ]; then
     done
     
     mv /package.copy /package.json
-    cp "$NEW_PACKG_LOCK_JSON" /
+    cp "${WORKSPACE}/SmartLoc/package-lock.json" /
 
     cd /
     pwd

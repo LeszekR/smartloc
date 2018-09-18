@@ -52,25 +52,6 @@ ENV npm_config_unsafe_perm true
 #   - copy package.json and package-lock.json form {ROOT}/SmartLoc to {ROOT}/Docker/node-test-tools
 #   - the script that keeps the container runnig (not closing) in file 'open' must be in {ROOT}/Docker/node-test-tools
 
-# Lock tools suite with versions as in original package.json.
-# Then in 'docker-entrypoint.sh': 
-#   1. check whether the mounted project's devDeps match the ones recorded here in the image
-#   2. => if they match   -> run the image
-#   3. => if they don't   -> abort runnig the image and log|echo message 
-ARG LOCAL_PACKAGE_DIR=/var/source_packages
-VOLUME $LOCAL_PACKAGE_DIR
-COPY package.json ${LOCAL_PACKAGE_DIR}/package.json
-COPY package-lock.json ${LOCAL_PACKAGE_DIR}/package-lock.json
-
-# add here entrypoint checking versions of installed deps => and stopping run if versions differ from current
-#COPY docker-entrypoint.sh /usr/local/bin/
-#RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
-#ENTRYPOINT ["docker-entrypoint.sh"]
-
-# copy run file, which will keep the container running if called as run cmd: ./run
-COPY run_tests.sh /usr/local/bin/run_tests.sh
-RUN chmod +rx /usr/local/bin/run_tests.sh
-
 # install testing tools as in package.json
 ENV npm_config_loglevel=warn
 
@@ -106,8 +87,31 @@ RUN npm init --yes \
     karma-spec-reporter@0.0.32 \
     requirejs@2.3.5
 
-COPY docker-entrypoint.sh /usr/local/bin/
-RUN ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
+
+# Lock tools suite with versions as in original package.json.
+# Then in 'docker-entrypoint.sh': 
+#   1. check whether the mounted project's devDeps match the ones recorded here in the image
+#   2. => if they match   -> run the image
+#   3. => if they don't   -> abort runnig the image and log|echo message 
+ARG LOCAL_PACKAGE_DIR=/var/source_packages
+VOLUME $LOCAL_PACKAGE_DIR
+COPY package.json ${LOCAL_PACKAGE_DIR}/package.json
+COPY package-lock.json ${LOCAL_PACKAGE_DIR}/package-lock.json
+
+# copy scripts which will run tests
+ARG SCRIPT_DIR="/usr/local/bin"
+COPY docker-entrypoint.sh "${SCRIPT_DIR}"/
+COPY wait-for-postgres.sh "${SCRIPT_DIR}"/
+COPY run-node-tests.sh "${SCRIPT_DIR}"/
+
+# prepare everything to run
+RUN chmod +x \
+    "${SCRIPT_DIR}"/docker-entrypoint.sh \
+    "${SCRIPT_DIR}"/wait-for-postgres.sh \
+    "${SCRIPT_DIR}"/run-node-tests.sh \
+    \
+    && ln -s usr/local/bin/docker-entrypoint.sh / # backwards compat
+
 ENTRYPOINT ["docker-entrypoint.sh"]
 
 # this will keep it alive and open for you to explore
