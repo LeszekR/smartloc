@@ -35,17 +35,17 @@ x-volumes:
 # ==============================================================================
 services:
 
-    # --------------------------------------------------------------------------
-    postgres:
-        image: zarzur/postgres
-        environment: [WORKSPACE, *db-pass]
-        volumes: [*project-root]
+#    # --------------------------------------------------------------------------
+#    postgres:
+#        image: zarzur/postgres
+#        environment: [WORKSPACE, *db-pass]
+#        volumes: [*project-root]
         
         
     # --------------------------------------------------------------------------
     smartloc:
         image: zarzur/php-testools
         environment: [WORKSPACE, *db-pass, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
-        ports: ["9080:80"]
+#        ports: ["9080:80"]
         volumes: [*project-root]
-        depends_on: ["postgres"]
+#        depends_on: ["postgres"]

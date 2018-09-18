@@ -11,16 +11,16 @@ version: '3.7'
 # Not using default behaviour of docker-compose.override.yml to make it possible
 # to commit the file but keep call from local cli simple: 'docker-compose up'.
 
-networks:
-    smtl-phpunit:
+#networks:
+#    smtl-phpunit:
 
 # ==============================================================================
 services:
-    postgres:
-        container_name: "postgres-phpunit"
-        networks: [smtl-phpunit]
+#    postgres:
+#        container_name: "postgres-phpunit"
+#        networks: [smtl-phpunit]
         
     # --------------------------------------------------------------------------
     smartloc:
         container_name: "smartloc-phpunit"
-        networks: [smtl-phpunit]
+#        networks: [smtl-phpunit]

@@ -8,10 +8,12 @@
 $transakcja = true;
 
 //------------------------------------------------------------------------------
-function logError($info) {
-    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+function logError($info, bool $rollback = false) {
+//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+    if ($rollback) {
+        BazaPg::Rollback();
+    }
     $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
-    BazaPg::Rollback();
     $czas = date('y-m-d H:i:s', time());
     $blad = $czas . ' ' . $info . "\n";
     error_log($blad, 3, $log_bledow);
@@ -30,7 +32,7 @@ class BazaPg {
     private static $baza = "";
     private static $port = "";
 
-    //......................................................
+//......................................................
 //    private static function setDataBaseAddr() {
 //
 //        // poza siecią biurową
@@ -66,7 +68,7 @@ class BazaPg {
 ////        }
 //    }
 //    
-    //......................................................
+//......................................................
     /**
      * Checks connection with database.
      * Usage
@@ -85,7 +87,7 @@ class BazaPg {
         return pg_connection_status(self::$db);
     }
 
-    //......................................................
+//......................................................
     /**
      * Connects to database.
      * @method polaczBaze
@@ -114,12 +116,12 @@ class BazaPg {
         }
     }
 
-    //......................................................
+//......................................................
     public static function prepareStatment($nazwaZapyt, $sql) {
 
         self::polaczBaze();
 
-        // sprawdzenie czy w bazie jest już ten prepared statement
+// sprawdzenie czy w bazie jest już ten prepared statement
         if ($nazwaZapyt !== '') {
             $result = @pg_query(self::$db, "SELECT * FROM pg_prepared_statements");
             $pp = array();
@@ -129,13 +131,13 @@ class BazaPg {
             foreach ($pp as $p) {
                 if ($p['name'] === $nazwaZapyt) {
 
-                    // w bazie jest już taki prepared statement
+// w bazie jest już taki prepared statement
                     return true;
                 }
             }
         }
 
-        // tworzymy nowy prepared statement
+// tworzymy nowy prepared statement
         try {
             return pg_prepare(self::$db, $nazwaZapyt, $sql);
         }
@@ -146,28 +148,28 @@ class BazaPg {
         }
     }
 
-    //......................................................
+//......................................................
     public static function Begin() {
         global $transakcja;
         $transakcja = false;
         self::sqlZapyt(null, 'BEGIN;');
     }
 
-    //......................................................
+//......................................................
     public static function Commit() {
         global $transakcja;
         $transakcja = true;
         self::sqlZapyt(null, 'COMMIT;');
     }
 
-    //......................................................
+//......................................................
     public static function Rollback() {
         global $transakcja;
         $transakcja = true;
         self::sqlZapyt(null, 'ROLLBACK;');
     }
 
-    //......................................................
+//......................................................
     public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null, $redukujWymiary = true) {
         global $transakcja;
         $maxCzasProbowania = 2;
@@ -198,7 +200,7 @@ class BazaPg {
         }
     }
 
-    //......................................................
+//......................................................
     private static function sqlZapyt($nazwaZapyt, $sql = null, $wartosci = null, $redukujWymiary = true) {
 
         self::polaczBaze();
@@ -206,7 +208,7 @@ class BazaPg {
         $result;
         if ($nazwaZapyt === null) {
 
-            // zapytanie bez parametrów od użytkownika - proste
+// zapytanie bez parametrów od użytkownika - proste
             $result = @pg_query(self::$db, $sql);
         }
         else if ($nazwaZapyt === '') {
@@ -216,22 +218,22 @@ class BazaPg {
 
             $nowy_prep_stat;
 
-            // jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
+// jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
             if (!in_array($nazwaZapyt, self::$prep_stat)) {
                 $nowy_prep_stat = self::prepareStatment($nazwaZapyt, $sql);
 
-                // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
+// przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
                 if ($nowy_prep_stat !== false) {
                     array_push(self::$prep_stat, $nazwaZapyt);
                 }
             }
 
-            // wykonanie zapytania z parametrami od użytkownika
+// wykonanie zapytania z parametrami od użytkownika
             $result = pg_execute(self::$db, $nazwaZapyt, $wartosci);
         }
 
 
-        // obsługa błędu
+// obsługa błędu
         if ($result === FALSE) {
             $error = pg_last_error(self::$db);
             $rs = pg_get_result(self::$db);
@@ -245,7 +247,7 @@ class BazaPg {
         }
 
 
-        // jeżeli to SELECT - zwrot wartości
+// jeżeli to SELECT - zwrot wartości
         if (substr($sql, 0, 6) === 'SELECT') {
 
             $wynik = array();
@@ -253,25 +255,25 @@ class BazaPg {
                 $wynik[] = $d;
             }
 
-            // jeżeli wynik jest pusty
+// jeżeli wynik jest pusty
             if (sizeof($wynik) === 0 && $redukujWymiary) {
                 return false;
             }
 
-            // jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
+// jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
             else if (sizeof($wynik) === 1 && $redukujWymiary) {
 
                 if (sizeof($wynik[0]) === 1) {
                     return $wynik[0][key($wynik[0])];
                 }
 
-                // jeżeli zapytano o jeden rekord - zwraca tablicę asocjacyjną jednowymiarową
+// jeżeli zapytano o jeden rekord - zwraca tablicę asocjacyjną jednowymiarową
                 else {
                     return $wynik[0];
                 }
             }
 
-            // jeżeli zapytano o więcej danych - zwraca tablicę asocjacyjną dwuwymiarową
+// jeżeli zapytano o więcej danych - zwraca tablicę asocjacyjną dwuwymiarową
             else {
                 return $wynik;
             }
@@ -287,7 +289,7 @@ class PostgresException extends Exception {
         parent::__construct(self::dajBlad($rs, $error, $sql));
     }
 
-    //......................................................
+//......................................................
     private static function dajBlad($rs, $error, $sql) {
 
         $polaBledu = array(
@@ -306,10 +308,10 @@ class PostgresException extends Exception {
         return "Postgres:<br>" . $error . "<br><br>Zapytanie SQL:<br>" . $sql . "<br><br>" . " - " . $tx;
     }
 
-    //......................................................
+//......................................................
     public function __toString() {
 
-        logError($this->message);
+        logError($this->message, true);
 
         $tx = $this->message . "<br>";
         $tx .= '================================================================'

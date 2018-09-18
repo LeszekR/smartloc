@@ -61,7 +61,7 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
 
         if ($truckData === false) {
             echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo<br>";
-            logError(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo");
+            logError(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo", true);
             continue;
         }
 

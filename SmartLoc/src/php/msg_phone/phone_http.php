@@ -84,7 +84,7 @@ function receiveMsgFromPhone() {
 
             if ($regNo === false) {
                 echo logError(' - zapisywanie zdjęcia od kierowcy - '
-                        . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
+                        . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id, true);
             }
             else {
                 require __DIR__ . '/../data_record/record_pics.php';

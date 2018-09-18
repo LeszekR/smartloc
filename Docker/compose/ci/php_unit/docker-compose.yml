@@ -41,16 +41,16 @@ x-env-db-pass:
 # ==============================================================================
 services:
 
-    # --------------------------------------------------------------------------
-    postgres:
-        image: zarzur/postgres
-        environment: [*db-pass, WORKSPACE]
-        volumes: [*project-root-ci]
+#    # --------------------------------------------------------------------------
+#    postgres:
+#        image: zarzur/postgres
+#        environment: [*db-pass, WORKSPACE]
+#        volumes: [*project-root-ci]
         
     # --------------------------------------------------------------------------
     smartloc:
         image: zarzur/php-testools
         environment: [*db-pass, WORKSPACE, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
         volumes: [*project-root-ci]
-        depends_on: ["postgres"]
+#        depends_on: ["postgres"]
 

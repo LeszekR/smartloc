@@ -41,24 +41,24 @@ x-env-db-pass:
 # ==============================================================================
 services:
 
-    # --------------------------------------------------------------------------
-    postgres:
-        image: zarzur/postgres
-        environment: [*db-pass, WORKSPACE]
-        volumes: [*project-root-ci]
-        
-    # --------------------------------------------------------------------------
-    smartloc:
-        image: zarzur/apache-php7.0
-        environment: [*db-pass, WORKSPACE, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
-        volumes: [*project-root-ci]
-        depends_on: ["postgres"]
+#    # --------------------------------------------------------------------------
+#    postgres:
+#        image: zarzur/postgres
+#        environment: [*db-pass, WORKSPACE]
+#        volumes: [*project-root-ci]
+#        
+#    # --------------------------------------------------------------------------
+#    smartloc:
+#        image: zarzur/apache-php7.0
+#        environment: [*db-pass, WORKSPACE, "PHP_ERROR_REPORTING='E_ALL & ~E_STRICT'"]
+#        volumes: [*project-root-ci]
+#        depends_on: ["postgres"]
         
     # --------------------------------------------------------------------------
     nodetest:
         image: zarzur/node-testools
         environment: [WORKSPACE]
         volumes: [*project-root-ci]
-        depends_on: ["smartloc"]
+#        depends_on: ["smartloc"]
         command: "cd ${WORKSPACE}/SmartLoc && npm run karma:ci"
 

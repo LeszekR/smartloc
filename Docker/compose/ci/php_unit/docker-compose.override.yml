@@ -7,18 +7,18 @@
 
 version: '3.7'
 
-networks:
-    smtl-BUILD-phpunit:
+#networks:
+#    smtl-BUILD-phpunit:
 
 
 # ==============================================================================
 services:
-    postgres:
-        container_name: "postgres-BUILD-phpunit"
-        networks: [smtl-BUILD-phpunit]
+#    postgres:
+#        container_name: "postgres-BUILD-phpunit"
+#        networks: [smtl-BUILD-phpunit]
           
     # --------------------------------------------------------------------------
     smartloc:
         container_name: "smartloc-BUILD-phpunit"
-        networks: [smtl-BUILD-phpunit]
+#        networks: [smtl-BUILD-phpunit]
 
