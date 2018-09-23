@@ -63,7 +63,7 @@ public class Config {
      */
 //    public static final String SERVER_IP = "192.168.2.254";
 //    public static final String SERVER_IP = "smartloc.pl";
-    public static final String SERVER_IP = "10.0.2.2:80";
+    private static final String SERVER_IP = "10.0.2.2:80";
 
     /**
      * Adres serwera

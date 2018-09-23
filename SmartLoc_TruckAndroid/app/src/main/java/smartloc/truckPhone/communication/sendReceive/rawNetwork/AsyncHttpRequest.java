@@ -23,7 +23,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     private static final String LOG_TAG = "AsyncHttpRequest";
 
     //Data
-    private CompositePacket compositePacket;
+    private final CompositePacket compositePacket;
     private String usedPassword;
 
     //Result

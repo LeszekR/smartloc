@@ -79,5 +79,7 @@
     <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
     <string name="coordinates_copied">Coordinates copied to clipboard.</string>
     <string name="trailer_type">trailer type</string>
+    <string name="ask_permissions">Permissions</string>
+    <string name="smartloc_needs_permissions">SmartLoc requires all permissions\nto be granted to operate.\nDo you want to try again?</string>
 
 </resources>

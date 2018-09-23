@@ -9,7 +9,7 @@ import smartloc.truckPhone.order.Order;
 public abstract class Entry {
     protected abstract int getLabelId();
 
-    protected String getFirstSectionExtraInfo() {
+    String getFirstSectionExtraInfo() {
         return null;
     }
 

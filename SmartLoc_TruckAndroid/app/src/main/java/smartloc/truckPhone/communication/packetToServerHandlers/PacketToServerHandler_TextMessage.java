@@ -16,7 +16,7 @@ public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
     public static Packet build(String text, int textMessageID) {
         Position position = LocationReadSave.getLocationForMessage();
 
-        Packet packet = new Packet(
+        return new Packet(
                 PacketTypeToServer.TEXT_MESSAGE,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
@@ -24,8 +24,6 @@ public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
                 position.getLongitude(),
                 position.getLatitude(),
                 text);
-
-        return packet;
     }
 
 
