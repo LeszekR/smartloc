@@ -1,5 +1,8 @@
 package smartloc.truckPhone.textMessages;
 
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+
 import java.util.Date;
 
 import smartloc.truckPhone.main.Main;
@@ -52,11 +55,12 @@ public class TextMessage implements Comparable<TextMessage> {
         return sender;
     }
 
+    @Nullable
     public String getPhoto() {
         return Main.getInstance().getPersistentData().getTextMessagePhoto(this);
     }
 
-    public void setPhoto(String photo) {
+    public void setPhoto(@NonNull String photo) {
         Main.getInstance().getPersistentData().setTextMessagePhoto(this, photo);
     }
 
@@ -64,6 +68,7 @@ public class TextMessage implements Comparable<TextMessage> {
         return sentTimestampSeconds;
     }
 
+    @NonNull
     public Date getSentDate() {
         return new Date(sentTimestampSeconds * 1000L);
     }
@@ -80,6 +85,7 @@ public class TextMessage implements Comparable<TextMessage> {
         return receivedTimestampSeconds;
     }
 
+    @NonNull
     public Date getReceivedDate() {
         return new Date(receivedTimestampSeconds * 1000L);
     }
@@ -92,6 +98,7 @@ public class TextMessage implements Comparable<TextMessage> {
         return viewedTimestampSeconds;
     }
 
+    @NonNull
     public Date getViewedDate() {
         return new Date(viewedTimestampSeconds * 1000L);
     }
@@ -137,8 +144,8 @@ public class TextMessage implements Comparable<TextMessage> {
     }
 
     @Override
-    public int compareTo(TextMessage other) {
-        return new Long(getTimeForComparison()).compareTo(other.getTimeForComparison());
+    public int compareTo(@NonNull TextMessage other) {
+        return Long.valueOf(getTimeForComparison()).compareTo(other.getTimeForComparison());
     }
 
     private long getTimeForComparison() {

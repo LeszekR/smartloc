@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.packetToServerHandlers;
 
+import android.support.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -47,7 +49,7 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
         packet.getVars().addAll(otherPacket.getVars()); // just append all timestamp/longitude/latitude entries
         Main.getInstance().getPersistentData().getPacketsToSend().remove(otherPacket);
         return true;

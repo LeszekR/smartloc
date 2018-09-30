@@ -52,7 +52,8 @@
                 android:hint="@string/edit_view_hint_new_message"
                 android:ems="10"
                 android:layout_weight="1"
-                android:id="@+id/edit_text_new_message" />
+                android:id="@+id/edit_text_new_message"
+                android:autofillHints="" />
 
             <ImageButton
                 android:layout_width="wrap_content"

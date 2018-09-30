@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.packet;
 
+import android.support.annotation.NonNull;
+
 import smartloc.truckPhone.communication.packetFromServerHandlers.*;
 
 
@@ -28,6 +30,7 @@ public enum PacketTypeFromServer {
     }
 
     //----------------------------------------------------------------------------------------------
+    @NonNull
     public static PacketTypeFromServer ofSymbol(char symbol) {
         for (PacketTypeFromServer packetType : PacketTypeFromServer.values()) {
             if (packetType.getSymbol() == symbol)

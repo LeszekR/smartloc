@@ -1,5 +1,7 @@
 package smartloc.truckPhone.utils.debugTools;
 
+import android.support.annotation.NonNull;
+
 import java.util.Comparator;
 
 import smartloc.truckPhone.communication.packet.Packet;
@@ -18,7 +20,7 @@ public class PacketCompareByTime implements Comparator<Packet> {
     // COMPARATOR
     //==============================================================================================
      @Override
-    public int compare(Packet p1, Packet p2) {
+    public int compare(@NonNull Packet p1, @NonNull Packet p2) {
 
         long time1 = Long.parseLong(p1.getVars().get(0));
         long time2 = Long.parseLong(p2.getVars().get(0));

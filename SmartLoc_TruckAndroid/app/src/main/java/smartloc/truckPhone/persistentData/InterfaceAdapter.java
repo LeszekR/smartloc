@@ -1,5 +1,7 @@
 package smartloc.truckPhone.persistentData;
 
+import android.support.annotation.NonNull;
+
 import com.google.gson.Gson;
 import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonDeserializer;
@@ -14,6 +16,7 @@ import java.lang.reflect.Type;
 
 final class InterfaceAdapter<T> implements JsonSerializer<T>, JsonDeserializer<T> {
 
+    @NonNull
     public JsonElement serialize(T object, Type interfaceType, JsonSerializationContext context) {
         final JsonObject wrapper = new JsonObject();
         wrapper.addProperty("type", object.getClass().getName());

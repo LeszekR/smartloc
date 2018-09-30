@@ -1,5 +1,7 @@
 package smartloc.truckPhone.tracking;
 
+import android.support.annotation.Nullable;
+
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -9,20 +11,24 @@ import static org.junit.Assert.*;
 
 public class PositionTest_01 {
 
-    Position pos;
+    @Nullable
+    private Position pos;
 
     @Before
     public void setUp() throws Exception {
-        pos = new Position("1000000", "2.22","3.33");
+        pos = new Position("1000000", "2.22", "3.33");
     }
+
     @After
     public void tearDown() throws Exception {
         pos = null;
     }
+
     @Test
     public void getLongitude_test() {
-        assertTrue("2.12" == pos.getLongitude());
+        assertSame("2.12", pos.getLongitude());
     }
+
     @Test
     public void getLatitude() {
         assertEquals("3.33", pos.getLatitude());

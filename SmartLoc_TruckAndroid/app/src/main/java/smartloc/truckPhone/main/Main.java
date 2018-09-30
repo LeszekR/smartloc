@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
 import android.os.Handler;
+import android.support.annotation.NonNull;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -12,24 +13,26 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
-import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
-import smartloc.truckPhone.config.Config;
-import smartloc.truckPhone.tracking.LocationReadSave;
-import smartloc.truckPhone.utils.AuthenticationChecker;
+import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
-import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
+import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NetworkErrorDialog;
 import smartloc.truckPhone.dialogs.PhoneNumberDialog;
 import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.LocationTracker;
 import smartloc.truckPhone.tracking.TrackingAutoActivator;
 import smartloc.truckPhone.tracking.TrackingOnOff;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.AuthenticationChecker;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+
+import static smartloc.truckPhone.utils.Util.getPhoneNumber;
 
 
 //==================================================================================================
@@ -38,19 +41,26 @@ public class Main extends Application {
     private static final String LOG_TAG = "Main";
 
     //Constants
-    // TODO przenieść ustawianie UPDADE_DELTA_MS do pliku konfiguracyjnego
+    // TODO przenieść ustawianie UPDATE_DELTA_MS do pliku konfiguracyjnego
     //public static final int UPDATE_INTERVAL_MS = 100;
 
     //Instance
     private static Main instance;
 
     //Data
+    @NonNull
     private Sender sender = new Sender();
+    @NonNull
     private Scheduler scheduler = new Scheduler();
+    @NonNull
     private Receiver receiver = new Receiver();
+    @NonNull
     private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
+    @NonNull
     private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
+    @NonNull
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
+    @NonNull
     private LocationReadSave locationRecorder = new LocationReadSave();
     private boolean permissionsGranted = false;
 
@@ -76,7 +86,7 @@ public class Main extends Application {
 
     // PUBLIC
     //==============================================================================================
-    public void onActivityCreated(Activity activity) {
+    public void onActivityCreated(@NonNull Activity activity) {
 
         checkLateInit(activity);
 
@@ -97,7 +107,7 @@ public class Main extends Application {
         ensureGooglePlayServicesAvailable(activity);
 
         // show phone number dialog
-        if (Util.getPhoneNumber() == null) {
+        if (getPhoneNumber() == null) {
             AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
             phoneNumberDialog.show();
         }
@@ -160,7 +170,7 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void checkLateInit(Activity activity) {
+    private void checkLateInit(@NonNull Activity activity) {
 
         if (lateInitDone)
             return;
@@ -185,12 +195,11 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * <p>
      * Starts timer which will regularly try to send all pending requests and turn on all switched
      * off activities  - by calling <code>triggerUpdateOfEverything()</code> on the controllers of those.
      * Each controller checks first if the time for its job has come by comparing present system
      * time with its internal counter (based on its variable which sets the job repetition interval).
-     * <p>
+     * <br><br>
      * The timer's interval is short and set in variable: <code>Main.UPDATE_INTERVAL_MS</code>.
      * The controllers' intervals can be longer and then their jobs will be triggered only on those
      * runs of this timer, on which their internal counters instruct to do so.
@@ -223,12 +232,11 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * <p>
      * Tries to send all pending requests, do all periodically repeated jobs and turn on all
-     * switched off activities - by calling <code>udate()</code> on the controllers of those.
+     * switched off activities - by calling <code>update()</code> on the controllers of those.
      * Each controller checks first if the time for its job has come by comparing present system time
      * with its internal counter (based on its variable which sets the job repetition interval).
-     * <p>
+     * <br><br>
      * It is triggered by timer activated in <code>Main.init()</code>. The timer loops itself into
      * regular call to <code>Main.triggerUpdateOfEverything()</code> here. The timer's interval is set in variable:
      * <code>Main.UPDATE_INTERVAL_MS</code>.
@@ -245,21 +253,8 @@ public class Main extends Application {
         if (!locationTracker.isRunning())
             locationTracker.start();
 
-        /*
-         * Mechanizm rejestrowania pozycji:
-         * 1. metoda Main.init()-> LocationTracker.start() uruchamia
-         * serwis Android, który wywołuje callback LocationTrackerProvider.onLocationChanged()
-         * 2. ten callback wykonuje czynności gdy upłynie wymagany okres od ostatniego odczytu pozycji
-         * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java:
-         * - zapamiętuje najnowszą odczytana pozycję
-         * - wywołuje LocationReadSave_receiver.saveCurrentLocation() - zapisuje odczytaną
-         * pozycję w schedulerze aby została później wysłana
-         * 3. pozycja zapamiętana w ten sposób
-         * - w LocationTrackerProviider'ze - jest odczytywana przez inne metody, które
-         * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję
-         * - w scheduler'ze - jest umieszczana w array z pozycjami i innymi wiadomościami do wysłania
-         * (Packet'ami) a następnie wysyłana do serwera przez sender.update()
-        */
+        // GPS tracking and recording of subsequent positions is described in javadoc
+        // for <code>LocationTracker</code>.
         if (locationTracker.isRunning())
             locationRecorder.update();
 
@@ -271,7 +266,7 @@ public class Main extends Application {
         // First however checks if enough time passed from the last try.
         authenticationChecker.update();
 
-        // If there are any packets waiting for sending in PresistentData - tries to send them all.
+        // If there are any packets waiting for sending in PersistentData - tries to send them all.
         // First however checks if enough time passed from the last try.
         sender.update();
     }
@@ -316,21 +311,26 @@ public class Main extends Application {
     public PersistentData getPersistentData() {
         return persistentData;
     }
+    @NonNull
     public Scheduler getScheduler() {
         return scheduler;
     }
+    @NonNull
     public Sender getSender() {
         return sender;
     }
+    @NonNull
     public Receiver getReceiver() {
         return receiver;
     }
     public LocationTracker getLocationTracker() {
         return locationTracker;
     }
+    @NonNull
     public GlobalJavascriptInterface getJavascriptInterface() {
         return javascriptInterface;
     }
+    @NonNull
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
     }

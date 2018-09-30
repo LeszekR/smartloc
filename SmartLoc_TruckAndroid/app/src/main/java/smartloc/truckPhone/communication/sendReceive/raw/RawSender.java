@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.sendReceive.raw;
 
+import android.support.annotation.NonNull;
+
 import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.RawSender_Http;
 import smartloc.truckPhone.utils.MyLog;
@@ -14,7 +16,9 @@ public class RawSender {
     private static final String LOG_TAG = "RawSender";
 
     //Data
+    @NonNull
     private RawSender_Http http = new RawSender_Http();
+    @NonNull
     private smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms sms = new smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms();
 
     //Constants
@@ -31,7 +35,7 @@ public class RawSender {
     /**
      * Sends messages to SmartLoc server.
      */
-    public void trySend(CompositePacket compositePacket, RawSendMethod method) {
+    public void trySend(@NonNull CompositePacket compositePacket, @NonNull RawSendMethod method) {
 //        MyLog.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet to server");
 
@@ -52,9 +56,11 @@ public class RawSender {
 
     //Getters
     //==============================================================================================
+    @NonNull
     public RawSender_Http getHttpRawSender() {
         return http;
     }
+    @NonNull
     public smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms getSmsRawSender() {
         return sms;
     }

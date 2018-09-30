@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.packetToServerHandlers;
 
+import android.support.annotation.NonNull;
+
 import java.util.List;
 
 import smartloc.truckPhone.tracking.Position;
@@ -32,7 +34,7 @@ public class PacketToServerHandler_ConfirmedTextMessageReception extends PacketT
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
         List<String> vars = packet.getVars();
         List<String> otherPacketVars = otherPacket.getVars();
 

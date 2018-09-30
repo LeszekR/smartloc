@@ -95,7 +95,7 @@ public class MainActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void updateTrackingButton() {
-        final Button trackingButton = (Button) findViewById(R.id.button_tracking);
+        final Button trackingButton = findViewById(R.id.button_tracking);
 
         if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
             trackingButton.setText(R.string.button_tracking_disable);
@@ -150,7 +150,7 @@ public class MainActivity extends BaseActivity {
 
         final MainActivity activity = this;
 
-        Button button = (Button) findViewById(R.id.button_exit);
+        Button button = findViewById(R.id.button_exit);
         button.setOnLongClickListener(new View.OnLongClickListener() {
 
                                           @Override

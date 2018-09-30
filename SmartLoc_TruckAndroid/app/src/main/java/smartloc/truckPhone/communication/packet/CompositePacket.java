@@ -1,13 +1,13 @@
 package smartloc.truckPhone.communication.packet;
 
+import android.support.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
-import smartloc.truckPhone.communication.compression.Compressor;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================
@@ -50,6 +50,7 @@ public class CompositePacket {
      * <p>Turns all packets of this <code>CompositePacket</code> into one string separating them
      * with <code>PACKET_SEPARATOR</code> from {@link PacketFormat}.
      */
+    @NonNull
     public String toSendableString() {
 
         StringBuilder sb = new StringBuilder();

@@ -1,7 +1,7 @@
 package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
-import android.util.Log;
+import android.support.annotation.NonNull;
 import android.view.View;
 
 import smartloc.truckPhone.R;
@@ -33,6 +33,7 @@ public class CurrentOrderActivity extends WebViewActivity {
 
 
     //----------------------------------------------------------------------------------------------
+    @NonNull
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
@@ -45,17 +46,18 @@ public class CurrentOrderActivity extends WebViewActivity {
             if (currentOrder != null) {
                 currentOrder.addToInterface(sb, false);
 
-                if( !currentOrder.wasRead() ) {
+                if (!currentOrder.wasRead()) {
                     sb.append("<div style='text-align: center; color: gray; padding: 35px;'>");
                     {
-                        sb.append("<button onClick=\"Android.setOrderAsRead('" + currentOrder.getOrderID() + "');\" style='width: 100%; height: 50px;'>");
+                        sb.append("<button onClick=\"Android.setOrderAsRead('");
+                        sb.append(currentOrder.getOrderID());
+                        sb.append("');\" style='width: 100%; height: 50px;'>");
                         sb.append(Util.translate(R.string.i_have_read_order));
                         sb.append("</button>");
                     }
                     sb.append("</div>");
                 }
-            }
-            else {
+            } else {
                 sb.append("<div style='text-align: center; color: gray; padding-top: 30px;'>");
                 sb.append(Util.translate(R.string.no_current_order));
                 sb.append("</div>");

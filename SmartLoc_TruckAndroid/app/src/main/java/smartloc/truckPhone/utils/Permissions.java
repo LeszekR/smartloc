@@ -2,11 +2,9 @@ package smartloc.truckPhone.utils;
 
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
-
-import java.util.Arrays;
-import java.util.List;
 
 // źrodło:
 // https://stackoverflow.com/questions/34342816/android-6-0-multiple-permissions
@@ -33,7 +31,7 @@ public class Permissions {
 
     // PUBLIC
     //==============================================================================================
-    public static void checkPermissions(Activity activity) {
+    public static void checkPermissions(@NonNull Activity activity) {
         if (!hasPermissions(activity))
             ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, REQUEST_CODE);
     }
@@ -67,7 +65,7 @@ public class Permissions {
 
     // PRIVATE
     //==============================================================================================
-    private static boolean hasPermissions(Activity activity) {
+    private static boolean hasPermissions(@NonNull Activity activity) {
 
         for (String permission : REQUIRED_PERMISSIONS) {
 

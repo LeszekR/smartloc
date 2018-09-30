@@ -1,8 +1,8 @@
 package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
+import android.support.annotation.NonNull;
 import android.text.Html;
-import android.util.Log;
 
 import java.io.BufferedReader;
 import java.io.IOException;
@@ -46,6 +46,7 @@ public class LogActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
+    @NonNull
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();

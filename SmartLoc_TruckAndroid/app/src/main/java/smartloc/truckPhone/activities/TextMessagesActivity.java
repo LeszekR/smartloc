@@ -10,6 +10,8 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 import android.support.v4.content.FileProvider;
 import android.text.Html;
 import android.view.View;
@@ -43,7 +45,6 @@ public class TextMessagesActivity extends WebViewActivity {
     private static final int PICK_IMAGE_REQUEST_CODE = 1;
     private static final int PHOTO_SIZE_LIMIT = 1024 * 1024; // 1MB
     private Uri imageUri;
-    private File photo;
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -58,6 +59,7 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
+    @NonNull
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();
@@ -138,7 +140,7 @@ public class TextMessagesActivity extends WebViewActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendMessageOnClick(View view) {
-        EditText editText = (EditText) findViewById(R.id.edit_text_new_message);
+        EditText editText = findViewById(R.id.edit_text_new_message);
 
         String text = editText.getText().toString();
 
@@ -167,6 +169,7 @@ public class TextMessagesActivity extends WebViewActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonNewPhotoOnClick(View view) {
+        File photo;
         try {
             photo = this.createTemporaryFile("picture", ".jpg");
         } catch (IOException e) {
@@ -196,7 +199,7 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void appendDate(StringBuilder sb, Date date) {
+    private void appendDate(@NonNull StringBuilder sb, Date date) {
         String text;
         if (Util.isToday(date))
             text = Util.translate(R.string.today);
@@ -213,7 +216,7 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void appendMessage(StringBuilder sb, String message, String photo, String sender, boolean alignLeft, Date date, int tickCount) {
+    private void appendMessage(StringBuilder sb, String message, @Nullable String photo, @Nullable String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
             if (alignLeft)
@@ -240,7 +243,7 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append(Html.fromHtml(message).toString());
 
             if (photo != null) {
-                sb.append("<img src='" + photo + "' style='width: 100px; height: 100px'/>");
+                sb.append("<img src='").append(photo).append("' style='width: 100px; height: 100px'/>");
             }
 
             sb.append("<br/>");
@@ -310,7 +313,7 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
-    private Bitmap rotatePhoto(Bitmap bitmap, Uri imageSource) {
+    private Bitmap rotatePhoto(@NonNull Bitmap bitmap, Uri imageSource) {
         int orientation = getOrientation(imageSource);
 
         Matrix matrix = new Matrix();
@@ -354,7 +357,7 @@ public class TextMessagesActivity extends WebViewActivity {
 
     //----------------------------------------------------------------------------------------------
     @Override
-    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+    protected void onActivityResult(int requestCode, int resultCode, @NonNull Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
         Uri source = null;

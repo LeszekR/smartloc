@@ -1,17 +1,17 @@
 package smartloc.truckPhone.activities;
 
 import android.os.Bundle;
-import android.util.Log;
+import android.support.annotation.NonNull;
 import android.view.View;
 
 import java.util.Set;
 
-import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.MyLog;
-import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.order.Order;
 import smartloc.truckPhone.textMessages.TextMessageUIUtility;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
 
 public class AllOrdersActivity extends WebViewActivity {
     //Constants
@@ -27,6 +27,7 @@ public class AllOrdersActivity extends WebViewActivity {
         return R.id.web_view_all_orders;
     }
 
+    @NonNull
     @Override
     protected String getWebViewContents() {
         StringBuilder sb = new StringBuilder();

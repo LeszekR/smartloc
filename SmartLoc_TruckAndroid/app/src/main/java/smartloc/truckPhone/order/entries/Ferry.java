@@ -1,5 +1,7 @@
 package smartloc.truckPhone.order.entries;
 
+import android.support.annotation.NonNull;
+
 import java.util.Date;
 
 import smartloc.truckPhone.R;
@@ -42,19 +44,19 @@ public class Ferry extends Entry {
     }
 
     @Override
-    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
+    public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         super.addToInterface(sb, compact, order);
 
         sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
         {
-            sb.append(Util.translate(R.string.ferry_from) + ": " + port);
+            sb.append(Util.translate(R.string.ferry_from)).append(": ").append(port);
 
             sb.append("<br/>");
-            sb.append(Util.translate(R.string.ferry_to) + ": " + targetPort);
+            sb.append(Util.translate(R.string.ferry_to)).append(": ").append(targetPort);
 
             if( shipowner != null && shipowner.length() > 0 ) {
                 sb.append("<br/>");
-                sb.append(Util.translate(R.string.shipowner) + ": " + shipowner);
+                sb.append(Util.translate(R.string.shipowner)).append(": ").append(shipowner);
             }
         }
         sb.append("</div>");
@@ -65,6 +67,7 @@ public class Ferry extends Entry {
         return R.string.order_ferry;
     }
 
+    @NonNull
     @Override
     protected String getFirstSectionExtraInfo() {
         if( departureDate == null )

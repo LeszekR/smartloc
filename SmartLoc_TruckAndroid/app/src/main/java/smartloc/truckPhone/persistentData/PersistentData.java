@@ -2,6 +2,8 @@ package smartloc.truckPhone.persistentData;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 
 import com.google.gson.reflect.TypeToken;
 
@@ -81,6 +83,7 @@ public class PersistentData {
 
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public String getPassword() {
         return sharedPreferences.getString(PASSWORD, null);
     }
@@ -117,7 +120,7 @@ public class PersistentData {
         return ID;
     }
     //----------------------------------------------------------------------------------------------
-    public int peekAtNextInternalPacketID() {
+    private int peekAtNextInternalPacketID() {
         return sharedPreferences.getInt(NEXT_INTERNAL_PACKET_ID, 0);
     }
 
@@ -133,11 +136,12 @@ public class PersistentData {
 
 
     //----------------------------------------------------------------------------------------------
-    public String getTextMessagePhoto(TextMessage message) {
+    @Nullable
+    public String getTextMessagePhoto(@NonNull TextMessage message) {
         return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
     }
     //----------------------------------------------------------------------------------------------
-    public void setTextMessagePhoto(TextMessage message, String photo){
+    public void setTextMessagePhoto(@NonNull TextMessage message, @NonNull String photo){
         Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
 
         textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);
@@ -177,6 +181,7 @@ public class PersistentData {
 
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public String getPhoneNumber() {
         return sharedPreferences.getString(PHONE_NUMBER, null);
     }
@@ -198,12 +203,13 @@ public class PersistentData {
 
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public Date getTrackingAutoActivatorDate() {
         long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE, Long.MIN_VALUE);
         return value != Long.MIN_VALUE ? new Date(value) : null;
     }
     //----------------------------------------------------------------------------------------------
-    public void setTrackingAutoActivatorDate(Date date) {
+    public void setTrackingAutoActivatorDate(@Nullable Date date) {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
         sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
     }

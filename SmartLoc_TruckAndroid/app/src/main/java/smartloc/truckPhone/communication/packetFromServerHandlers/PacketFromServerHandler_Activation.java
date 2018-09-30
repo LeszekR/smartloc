@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.packetFromServerHandlers;
 
+import android.support.annotation.NonNull;
+
 import java.util.List;
 import java.util.Set;
 
@@ -15,14 +17,14 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
     // PACKET FROM SERVER HANDLER
     //==============================================================================================
     @Override
-    public void received(List<String> vars) {
+    public void received(@NonNull List<String> vars) {
         received(vars.get(0), vars.get(1));
     }
 
 
     // PRIVATE
     //==============================================================================================
-    private void received(String password, String lastMessageID) {
+    private void received(String password, @NonNull String lastMessageID) {
 
         PersistentData persistentData = Main.getInstance().getPersistentData();
 

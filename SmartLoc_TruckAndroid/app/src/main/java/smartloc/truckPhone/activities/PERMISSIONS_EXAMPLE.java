@@ -1,7 +1,5 @@
 package smartloc.truckPhone.activities;
 
-import android.app.AlertDialog;
-
 
 /**
  * Created by Leszek on 2017-12-15.

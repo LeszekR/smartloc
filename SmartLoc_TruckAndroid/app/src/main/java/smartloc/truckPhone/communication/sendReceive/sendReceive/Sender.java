@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.sendReceive.sendReceive;
 
+import android.support.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -9,7 +11,6 @@ import smartloc.truckPhone.communication.sendReceive.raw.RawSendMethod;
 import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.utils.AuthenticationChecker;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.packet.CompositePacket;
@@ -30,6 +31,7 @@ public class Sender {
     //private static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
     //Data
+    @NonNull
     private RawSender rawSender = new RawSender();
     private int msUntilTrySend;
 
@@ -73,7 +75,7 @@ public class Sender {
 
     // PRIVATE
     //==============================================================================================
-    private void SendPackets(Set<Packet> packetsToSend, boolean trySmsToo) {
+    private void SendPackets(@NonNull Set<Packet> packetsToSend, boolean trySmsToo) {
 
         // ---HTTP---
         // Before sending via http check if the app has its authentication password - it is necessary
@@ -97,7 +99,7 @@ public class Sender {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void trySendScheduledPackets_network(Set<Packet> packetsToSend) {
+    private void trySendScheduledPackets_network(@NonNull Set<Packet> packetsToSend) {
 
         if (!Util.isNetworkConnected())
             return;
@@ -127,7 +129,7 @@ public class Sender {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void trySendScheduledPackets_sms(Set<Packet> packetsToSend) {
+    private void trySendScheduledPackets_sms(@NonNull Set<Packet> packetsToSend) {
 
         if (!rawSender.getSmsRawSender().canSendSmsNow())
             return;
@@ -171,6 +173,7 @@ public class Sender {
     // note that normally we could just merge them into a single CompositePacket which would be trivial,
     // however some packets have to be sent individually like the authorization packet
     //
+    @NonNull
     private List<CompositePacket> mergeIntoCompositePackets(List<Packet> packets) {
 
         List<CompositePacket> compositePackets = new ArrayList<>();
@@ -197,6 +200,7 @@ public class Sender {
 
     //Getters
     //==============================================================================================
+    @NonNull
     public RawSender getRawSender() {
         return rawSender;
     }

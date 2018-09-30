@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.sendReceive.sendReceive;
 
+import android.support.annotation.NonNull;
+
 import smartloc.truckPhone.communication.sendReceive.raw.RawReceiver;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
@@ -14,12 +16,13 @@ public class Receiver {
     private static final String LOG_TAG = "Receiver";
 
     //Data
+    @NonNull
     private RawReceiver rawReceiver = new RawReceiver();
 
 
     // PUBLIC
     //==============================================================================================
-    public void received(CompositePacket compositePacket) {
+    public void received(@NonNull CompositePacket compositePacket) {
         for (Packet packet : compositePacket.getPackets())
             received(packet);
     }
@@ -27,7 +30,7 @@ public class Receiver {
 
     // PRIVATE
     //==============================================================================================
-    private void received(Packet packet) {
+    private void received(@NonNull Packet packet) {
         try {
             packet.getPacketTypeFromServer().getHandler().received(packet.getVars());
         }
@@ -39,6 +42,7 @@ public class Receiver {
 
     // GETTERS
     //==============================================================================================
+    @NonNull
     public RawReceiver getRawReceiver() {
         return rawReceiver;
     }

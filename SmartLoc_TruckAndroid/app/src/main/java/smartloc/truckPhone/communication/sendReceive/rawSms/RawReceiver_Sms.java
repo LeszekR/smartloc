@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.support.annotation.NonNull;
 import android.telephony.SmsMessage;
 
 import smartloc.truckPhone.config.Config;
@@ -25,7 +26,7 @@ public class RawReceiver_Sms extends BroadcastReceiver {
     // BROADCAST RECEIVER
     //==============================================================================================
     @Override
-    public void onReceive(Context context, Intent intent) {
+    public void onReceive(Context context, @NonNull Intent intent) {
 
         if( !DebugSettings.USE_SMS )
             return;

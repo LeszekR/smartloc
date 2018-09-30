@@ -19,7 +19,7 @@ public class OrderUIUtility {
         {
             sb.append("<table style='width: 100%; text-align: center;'>");
             {
-                sb.append("<tr onClick=\"Android.copyLocation(" + latitude + ", " + longitude + ");\">");
+                sb.append("<tr onClick=\"Android.copyLocation(").append(latitude).append(", ").append(longitude).append(");\">");
                 {
                     //Latitude
                     sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");

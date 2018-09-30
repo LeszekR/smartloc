@@ -2,6 +2,7 @@ package smartloc.truckPhone.dialogs;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.support.annotation.NonNull;
 import android.view.View;
 import android.widget.Button;
 import android.widget.NumberPicker;
@@ -17,7 +18,8 @@ public class TurnOnTrackingTimeDialog {
 
     // PUBLIC
     //==============================================================================================
-    public static Dialog newInstance(Activity activity) {
+    @NonNull
+    public static Dialog newInstance(@NonNull Activity activity) {
 
         // first, disable tracking auto activator if it's active, so it doesn't
         // enable tracking while the user is choosing time
@@ -29,11 +31,11 @@ public class TurnOnTrackingTimeDialog {
         dialog.setContentView(R.layout.dialog_turn_on_tracking_time);
         dialog.setCancelable(false);
 
-        Button cancel = (Button)dialog.findViewById(R.id.cancel);
-        Button ok = (Button)dialog.findViewById(R.id.ok);
+        Button cancel = dialog.findViewById(R.id.cancel);
+        Button ok = dialog.findViewById(R.id.ok);
 
-        final NumberPicker hoursPicker = (NumberPicker)dialog.findViewById(R.id.hours);
-        final NumberPicker minutesPicker = (NumberPicker)dialog.findViewById(R.id.minutes);
+        final NumberPicker hoursPicker = dialog.findViewById(R.id.hours);
+        final NumberPicker minutesPicker = dialog.findViewById(R.id.minutes);
 
         hoursPicker.setMinValue(0);
         hoursPicker.setMaxValue(99);
