@@ -14,25 +14,34 @@ int minutesSinceEpoch = System.currentTimeMillis() / MILLIS_IN_MINUTE
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
 
-    defaultConfig {
-        applicationId "smartloc.truckPhone"
-        minSdkVersion rootProject.ext.minSdkVersion
-        targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode rootProject.ext.versionCode
-        versionName rootProject.ext.versionName
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
-    }
-
     buildTypes {
         debug {
+            // set to 'false' to speed up the build in debug mode
+            // set to 'true' to have the code shrank as in release version
+            // shrink the resources
+            shrinkResources true
+            // shrink the code
+            minifyEnabled true
+
+            // set to 'false' not to use Proguard but "experimental code shrinker that's built into
+            // the Android plugin for Gradle. This shrinker supports Instant Run, unlike ProGuard."
+            // source: https://developer.android.com/studio/build/shrink-code
             useProguard false
 //            ext.enableCrashlytics = false
+
+            // allow caching (?) and thus speed up the build
             ext.alwaysUpdateBuildId = false
         }
         release {
+            // make APK as small as possible and as difficult to reverse engineer as possible
+            // shrink the resources
             shrinkResources true
+            // shrink the code
             minifyEnabled true
+
+            // Proguard not only shrinks code and resources but also obfuscates and optimizes the code
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+
             // Disables PNG crunching for the release build type.
             crunchPngs false
         }
@@ -54,8 +63,17 @@ android {
         }
     }
 
-// When building a variant that uses this flavor, the following configurations
-// override those in the defaultConfig block.
+    defaultConfig {
+        applicationId "smartloc.truckPhone"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        versionCode rootProject.ext.versionCode
+        versionName rootProject.ext.versionName
+        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    }
+
+    // When building a variant that uses this flavor, the following configurations
+    // override those in the defaultConfig block.
     flavorDimensions 'stage', 'api'
     productFlavors {
 
@@ -74,6 +92,7 @@ android {
         }
 
         prod {
+            versionNameSuffix "-prod"
             dimension 'stage'
             // If you've configured the defaultConfig block for the release version of
             // your app, you can leave this block empty and Gradle uses configurations in
@@ -92,15 +111,18 @@ android {
             minSdkVersion 21
         }
     }
-//
-//    splits {
-//        density {
-//
-//        }
-//    }
+
+    splits {
+        density {
+            enable true
+        }
+    }
 }
 
 // =================================================================================================
+configurations {
+
+}
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
