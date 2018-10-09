@@ -7,7 +7,6 @@ import com.google.gson.GsonBuilder;
 
 import java.lang.reflect.Type;
 
-import smartloc.truckPhone.order.Order;
 import smartloc.truckPhone.order.entries.Entry;
 
 //==================================================================================================

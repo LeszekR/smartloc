@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.compression;
 
+import android.support.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -35,7 +37,7 @@ public class Compressor {
 
     // PUBLIC
     //==============================================================================================
-    public static String compressPositionPackets(Packet packet, StringBuilder sb) {
+    public static String compressPositionPackets(Packet packet, @NonNull StringBuilder sb) {
 
         String time1, lng1, lat1;
         String time2, lng2, lat2;

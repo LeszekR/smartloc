@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.packetFromServerHandlers;
 
+import android.support.annotation.NonNull;
+
 import java.util.List;
 import java.util.Set;
 
@@ -21,7 +23,7 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
     // PACKET FROM SERVER HANDLER
     //==============================================================================================
     @Override
-    public void received(List<String> vars) {
+    public void received(@NonNull List<String> vars) {
         received(Integer.valueOf(vars.get(0)), Long.valueOf(vars.get(1)), vars.get(2), vars.get(3));
     }
 

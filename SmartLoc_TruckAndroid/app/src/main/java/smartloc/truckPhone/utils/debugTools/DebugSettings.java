@@ -1,5 +1,7 @@
 package smartloc.truckPhone.utils.debugTools;
 
+import android.support.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
@@ -28,6 +30,7 @@ public class DebugSettings {
     public static final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
     public static final boolean ADD_DEBUG_BUTTON = true;
 
+    @NonNull
     public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
 
 
@@ -100,8 +103,8 @@ public class DebugSettings {
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void setConf(String key, boolean value) {
-        debugConf.put(key, new Boolean(value));
+    private static void setConf(@NonNull String key, boolean value) {
+        debugConf.put(key, Boolean.valueOf(value));
     }
 
     //----------------------------------------------------------------------------------------------
@@ -110,12 +113,12 @@ public class DebugSettings {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void logAllPacketsInList(Set<Packet> packets, boolean sort) {
+    public static void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
         logAllPacketsInList(new ArrayList<Packet>(packets), sort);
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void logAllPacketsInList(List<Packet> packets, boolean sort) {
+    private static void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
         if (sort) Collections.sort(packets, new PacketCompareByTime());
         List<String> vars;
 
@@ -130,7 +133,7 @@ public class DebugSettings {
                 logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
             }
             else
-                logText = " other - type: " + new Character(symbol).toString();
+                logText = " other - type: " + Character.valueOf(symbol).toString();
 
             beingSent = Main.getInstance().getSender().getRawSender().getHttpRawSender().getPacketsBeingSent().contains(packet) ?
                         " (busy) " : " (FREE) ";

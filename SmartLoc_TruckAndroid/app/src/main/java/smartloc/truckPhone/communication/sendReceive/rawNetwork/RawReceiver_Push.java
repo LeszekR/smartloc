@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
+import android.support.annotation.NonNull;
+
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
@@ -7,7 +9,6 @@ import java.util.Map;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
 import smartloc.truckPhone.utils.MyLog;
 
 
@@ -21,7 +22,7 @@ public class RawReceiver_Push extends FirebaseMessagingService {
     // FIREBASE MESSAGING SERVICE
     //==============================================================================================
     @Override
-    public void onMessageReceived(RemoteMessage remoteMessage) {
+    public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
 
         MyLog.d(LOG_TAG, "Received push message from: " + remoteMessage.getFrom());
 

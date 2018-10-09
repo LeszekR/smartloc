@@ -91,7 +91,8 @@
                 android:onClick="buttonCurrentOrderOnClick"
                 android:textStyle="normal"
                 android:textSize="18sp"
-                android:textAlignment="viewStart" />
+                android:textAlignment="viewStart"
+                android:gravity="start" />
 
             <Button
                 android:text="@string/button_all_orders"
@@ -106,7 +107,8 @@
                 android:onClick="buttonAllOrdersOnClick"
                 android:textStyle="normal"
                 android:textSize="18sp"
-                android:textAlignment="viewStart" />
+                android:textAlignment="viewStart"
+                android:gravity="start" />
 
             <Button
                 android:text="@string/button_driving_style"
@@ -121,7 +123,8 @@
                 android:onClick="buttonDrivingStyleOnClick"
                 android:textStyle="normal"
                 android:textSize="18sp"
-                android:textAlignment="viewStart" />
+                android:textAlignment="viewStart"
+                android:gravity="start" />
 
             <Button
                 android:text="@string/button_tracking_enable"
@@ -136,7 +139,8 @@
                 android:onClick="buttonTrackingOnClick"
                 android:textStyle="normal"
                 android:textSize="18sp"
-                android:textAlignment="viewStart" />
+                android:textAlignment="viewStart"
+                android:gravity="start" />
 
             <Button
                 android:text="@string/button_exit"
@@ -151,7 +155,8 @@
                 android:textSize="18sp"
                 android:textStyle="normal"
                 android:textColor="#900"
-                android:textAlignment="viewStart" />
+                android:textAlignment="viewStart"
+                android:gravity="start" />
 
         </LinearLayout>
     </LinearLayout>

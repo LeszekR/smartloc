@@ -1,6 +1,7 @@
 package smartloc.truckPhone.communication.sendReceive.rawSms;
 
 import android.content.Context;
+import android.support.annotation.NonNull;
 import android.telephony.SmsManager;
 import android.telephony.TelephonyManager;
 
@@ -24,7 +25,7 @@ public class RawSender_Sms {
     private static final String LOG_TAG = "RawSender_SMS";
 
     //----------------------------------------------------------------------------------------------
-    public void trySend(CompositePacket compositePacket) {
+    public void trySend(@NonNull CompositePacket compositePacket) {
 //        MyLog.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet via sms: ");
 
@@ -64,9 +65,6 @@ public class RawSender_Sms {
         int simState = manager.getSimState();
 
         // sim not ready
-        if( simState != TelephonyManager.SIM_STATE_READY )
-            return false;
-
-        return true;
+        return simState == TelephonyManager.SIM_STATE_READY;
     }
 }

@@ -3,6 +3,7 @@ package smartloc.truckPhone.activities;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
+import android.support.annotation.Nullable;
 import android.view.View;
 import android.widget.Toast;
 
@@ -210,7 +211,9 @@ public class DebugActivity extends BaseActivity {
             if( sb.length() > 0 )
                 sb.append("\n\n");
 
-            sb.append(String.valueOf(index + 1) + ") " + packet.toSendableString());
+            sb.append(String.valueOf(index + 1));
+            sb.append(") ");
+            sb.append(packet.toSendableString());
 
             index++;
         }
@@ -234,7 +237,7 @@ public class DebugActivity extends BaseActivity {
 
     // PRIVATE
     //==============================================================================================
-    private void showLocation(Position position) {
+    private void showLocation(@Nullable Position position) {
         String text;
         if( position != null )
             text = position.getLongitude() + ' ' + position.getLatitude();

@@ -27,11 +27,14 @@
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.c!ategory.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity android:name=".activities.CurrentOrderActivity" />
+
         <activity android:name=".activities.AllOrdersActivity" />
+
         <activity android:name=".activities.DrivingStyleActivity" />
 
         <service android:name=".communication.sendReceive.rawNetwork.RawReceiver_Push">
@@ -39,6 +42,7 @@
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
+
         <service android:name=".communication.firebase.InstanceIDService">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
@@ -53,20 +57,18 @@
             </intent-filter>
         </receiver>
 
-
         <!--<service android:name=".tracking.trackingService.LocationReadSave_service"/>-->
         <!--<receiver android:name=".tracking.trackingService.LocationReadSave_receiver">-->
-            <!--<intent-filter>-->
-                <!--<action android:name="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" />-->
-            <!--</intent-filter>-->
+        <!--<intent-filter>-->
+        <!--<action android:name="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" />-->
+        <!--</intent-filter>-->
         <!--</receiver>-->
-
 
         <!--<service android:name=".tracking.trackingService.LocationSend_service"/>-->
         <!--<receiver android:name=".tracking.trackingService.LocationSend_receiver">-->
-            <!--<intent-filter>-->
-                <!--<action android:name="LOCATION_SEND_RECEIVER"/>-->
-            <!--</intent-filter>-->
+        <!--<intent-filter>-->
+        <!--<action android:name="LOCATION_SEND_RECEIVER"/>-->
+        <!--</intent-filter>-->
         <!--</receiver>-->
 
         <!--<service android:name=".tracking.MonitorLocations_service" />-->
@@ -76,7 +78,6 @@
         <activity android:name=".activities.DebugActivity" />
         <activity android:name=".activities.LogActivity"></activity>
 
-
         <provider
             android:name="android.support.v4.content.FileProvider"
             android:authorities="${applicationId}.provider"
@@ -84,7 +85,7 @@
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/provider_paths"/>
+                android:resource="@xml/provider_paths" />
         </provider>
     </application>
 

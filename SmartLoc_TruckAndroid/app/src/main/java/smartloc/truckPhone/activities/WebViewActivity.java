@@ -2,6 +2,7 @@ package smartloc.truckPhone.activities;
 
 import android.graphics.Color;
 import android.os.Bundle;
+import android.support.annotation.NonNull;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -25,6 +26,7 @@ public abstract class WebViewActivity extends BaseActivity {
     // ABSTRACT
     //==============================================================================================
     protected abstract int getWebViewId();
+    @NonNull
     protected abstract String getWebViewContents();
     protected boolean scrollToBottomInitially() {
         return false;
@@ -73,7 +75,7 @@ public abstract class WebViewActivity extends BaseActivity {
                 String newContents = getWebViewContents();
 
                 if (!newContents.equals(previousWebViewContents)) {
-                    WebView webView = (WebView) findViewById(getWebViewId());
+                    WebView webView = findViewById(getWebViewId());
 
                     if (useAnimation)
                         webView.setVisibility(View.INVISIBLE);
@@ -94,13 +96,13 @@ public abstract class WebViewActivity extends BaseActivity {
     // PRIVATE
     //==============================================================================================
     private void doWebViewInit() {
-        WebView webView = (WebView) findViewById(getWebViewId());
+        WebView webView = findViewById(getWebViewId());
 
         webView.setBackgroundColor(Color.TRANSPARENT);
 
         webView.setWebViewClient(new WebViewClient() {
             @Override
-            public void onPageFinished(WebView view, String url) {
+            public void onPageFinished(@NonNull WebView view, String url) {
                 super.onPageFinished(view, url);
 
                 // we need to do this in many places, because WebView is weird
@@ -114,7 +116,7 @@ public abstract class WebViewActivity extends BaseActivity {
             }
 
             @Override
-            public void onPageCommitVisible(WebView view, String url) {
+            public void onPageCommitVisible(@NonNull WebView view, String url) {
                 super.onPageCommitVisible(view, url);
 
                 // we need to do this in many places, because WebView is weird

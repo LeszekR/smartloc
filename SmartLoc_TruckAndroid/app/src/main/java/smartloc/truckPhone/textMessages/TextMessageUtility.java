@@ -1,6 +1,7 @@
 package smartloc.truckPhone.textMessages;
 
 import android.graphics.Bitmap;
+import android.support.annotation.Nullable;
 import android.util.Base64;
 import android.widget.Toast;
 
@@ -46,7 +47,7 @@ public class TextMessageUtility {
         sendAndRegister(message, null);
     }
 
-    public static void sendAndRegister(String message, Bitmap photo) {
+    public static void sendAndRegister(String message, @Nullable Bitmap photo) {
         Main main = Main.getInstance();
         PersistentData persistentData = main.getPersistentData();
 

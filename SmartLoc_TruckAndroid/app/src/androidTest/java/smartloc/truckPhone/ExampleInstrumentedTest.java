@@ -23,4 +23,10 @@ public class ExampleInstrumentedTest {
 
         assertEquals("smartloc.truckPhone", appContext.getPackageName());
     }
+
+    // Test intended to fail
+    @Test
+    public void anyTest() throws Exception {
+        assertEquals("seven", "seven");
+    }
 }

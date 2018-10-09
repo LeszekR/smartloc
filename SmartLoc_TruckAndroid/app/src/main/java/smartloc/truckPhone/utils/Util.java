@@ -10,6 +10,8 @@ import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.provider.Settings;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 import android.util.DisplayMetrics;
 import android.view.View;
 
@@ -41,6 +43,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public static String getPhoneNumber() {
         if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
@@ -81,7 +84,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static String exceptionToString(Exception e) {
+    public static String exceptionToString(@Nullable Exception e) {
         if (e == null)
             return "null";
 
@@ -161,7 +164,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void askToTurnOnGpsIfShould(Activity activity) {
+    public static void askToTurnOnGpsIfShould(@NonNull Activity activity) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
         if( persistentData.isTrackingEnabled() ) {
@@ -178,7 +181,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean stringsSame(String a, String b) {
+    public static boolean stringsSame(@Nullable String a, @Nullable String b) {
         return (a == null) ? (b == null) : a.equals(b);
     }
 }

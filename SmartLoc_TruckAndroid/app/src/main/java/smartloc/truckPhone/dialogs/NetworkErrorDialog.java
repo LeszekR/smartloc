@@ -3,6 +3,8 @@ package smartloc.truckPhone.dialogs;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 
 import java.net.HttpURLConnection;
 
@@ -17,7 +19,7 @@ public class NetworkErrorDialog {
 
     // PUBLIC
     //==============================================================================================
-    public static AlertDialog newInstance(Activity activity, int statusCode, String response) {
+    public static AlertDialog newInstance(Activity activity, int statusCode, @Nullable String response) {
 
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 
@@ -45,7 +47,7 @@ public class NetworkErrorDialog {
         }
 
         builder.setNeutralButton(R.string.dialog_ok, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int id) {
+            public void onClick(@NonNull DialogInterface dialog, int id) {
                 dialog.cancel();
             }
         });

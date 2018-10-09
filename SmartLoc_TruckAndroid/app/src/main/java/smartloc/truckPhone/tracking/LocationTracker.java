@@ -2,16 +2,37 @@ package smartloc.truckPhone.tracking;
 
 import android.content.Context;
 import android.location.Location;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 
 
 /**
  * Keeps the last locations received by its objects gps and network of class {@link LocationProvider}.
- *
- * Returns the best location it has access to at given moment by trying to get it
- * 1. from gps,
- * 2. if not possible then from network
+ * <p>
+ * Returns the best location it has access to at given moment by trying to get it:<br>
+ * 1. from gps,<br>
+ * 2. if not possible then from network<br>
  * 3. and if reading current location is not permitted at the moment then by getting the last
- * known location from those sources.
+ * known location from those sources.<br>
+ * <p>
+ * <p>
+ * =================================================================================================
+ * MECHANIZM REJESTROWANIA POZYCJI:<br>
+ * 1. metoda Main.init()-> LocationTracker.start() uruchamia
+ * serwis Android, który wywołuje callback LocationTrackerProvider.onLocationChanged()
+ * <br><br>
+ * 2. ten callback wykonuje czynności gdy upłynie wymagany okres od ostatniego odczytu pozycji
+ * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java:<br>
+ * - zapamiętuje najnowszą odczytana pozycję<br>
+ * - wywołuje LocationReadSave_receiver.saveCurrentLocation() - zapisuje odczytaną
+ * pozycję w schedulerze aby została później wysłana<br>
+ * <br><br>
+ * 3. pozycja zapamiętana w ten sposób:<br>
+ * - w LocationTrackerProviider'ze - jest odczytywana przez inne metody, które
+ * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję<br>
+ * - w scheduler'ze - jest umieszczana w array z pozycjami i innymi wiadomościami
+ * do wysłania Packet'ami) a następnie wysyłana do serwera przez sender.update()
+ * <br><br>
  */
 //==================================================================================================
 public class LocationTracker {
@@ -24,7 +45,7 @@ public class LocationTracker {
 
     // CONSTRUCTOR
     //==============================================================================================
-    public LocationTracker(Context context) {
+    public LocationTracker(@NonNull Context context) {
         gps = new LocationProvider(context, LocationProvider.ProviderType.GPS);
         network = new LocationProvider(context, LocationProvider.ProviderType.Network);
         isRunning = false;
@@ -51,6 +72,7 @@ public class LocationTracker {
     }
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public Location getLocation() {
         Location location = gps.getLocation();
         if (location != null)
@@ -59,6 +81,7 @@ public class LocationTracker {
     }
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public Location getPossiblyStaleLocation() {
         Location location = gps.getPossiblyStaleLocation();
         if (location != null)

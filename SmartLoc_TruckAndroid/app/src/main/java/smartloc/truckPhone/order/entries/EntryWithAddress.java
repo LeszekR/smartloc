@@ -1,10 +1,11 @@
 package smartloc.truckPhone.order.entries;
 
+import android.support.annotation.NonNull;
+
 import java.util.Date;
 
 import smartloc.truckPhone.order.Order;
 import smartloc.truckPhone.order.OrderUIUtility;
-import smartloc.truckPhone.order.OrderUtility;
 import smartloc.truckPhone.order.Status;
 
 public abstract class EntryWithAddress extends Entry {
@@ -112,7 +113,7 @@ public abstract class EntryWithAddress extends Entry {
     }
 
     @Override
-    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
+    public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         super.addToInterface(sb, compact, order);
 
         if( !compact ) {

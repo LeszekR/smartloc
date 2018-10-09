@@ -1,5 +1,8 @@
 package smartloc.truckPhone.communication.packet;
 
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -22,6 +25,7 @@ public class Packet {
 
     // Data: payload
     private List<String> vars;
+    @Nullable
     private BinaryDataWrapper binaryData;
 
 
@@ -94,6 +98,7 @@ public class Packet {
 
     // Public
     //==============================================================================================
+    @NonNull
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
@@ -139,7 +144,8 @@ public class Packet {
 
     // Private
     //==============================================================================================
-    private static String sanitize(String string) {
+    @Nullable
+    private static String sanitize(@Nullable String string) {
         if (string == null)
             return "";
 
@@ -158,6 +164,7 @@ public class Packet {
     public int getInternalPacketID() {
         return internalPacketID;
     }
+    @Nullable
     public BinaryDataWrapper getBinaryData() {
         return binaryData;
     }

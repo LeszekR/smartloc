@@ -1,7 +1,5 @@
 package smartloc.truckPhone.communication.packetToServerHandlers;
 
-import java.util.List;
-
 import smartloc.truckPhone.communication.packet.Packet;
 
 

@@ -3,6 +3,7 @@ package smartloc.truckPhone.dialogs;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
+import android.support.annotation.NonNull;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.tracking.LocationReadSave;
@@ -23,7 +24,7 @@ public class ConfirmExitDialog {
         builder.setMessage(Util.translate(R.string.dialog_really_quit));
 
         builder.setNegativeButton(R.string.cancel, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int id) {
+            public void onClick(@NonNull DialogInterface dialog, int id) {
                 dialog.cancel();
             }
         });

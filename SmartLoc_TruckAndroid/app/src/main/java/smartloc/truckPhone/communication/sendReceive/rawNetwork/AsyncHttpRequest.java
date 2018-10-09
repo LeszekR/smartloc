@@ -1,20 +1,20 @@
 package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
 import android.os.AsyncTask;
+import android.support.annotation.Nullable;
 import android.util.Pair;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import smartloc.truckPhone.config.Config;
-import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.utils.MyLog;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.packet.Packet;
-import smartloc.truckPhone.utils.BinaryDataWrapper;
-import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.utils.BinaryDataWrapper;
+import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
@@ -24,9 +24,11 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     //Data
     private final CompositePacket compositePacket;
+    @Nullable
     private String usedPassword;
 
     //Result
+    @Nullable
     private String response;
     private int statusCode = -1;
 
@@ -40,6 +42,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     // ASYNC TASK
     //==============================================================================================
+    @Nullable
     @Override
     protected String doInBackground(Void... methodParams) {
 

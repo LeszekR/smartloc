@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.compression;
 
+import android.support.annotation.NonNull;
+
 import java.util.Comparator;
 
 import smartloc.truckPhone.tracking.Position;
@@ -18,7 +20,7 @@ public class PositionCompareByTime implements Comparator<Position> {
     // COMPARATOR
     //==============================================================================================
      @Override
-    public int compare(Position p1, Position p2) {
+    public int compare(@NonNull Position p1, @NonNull Position p2) {
 
         long time1 = Long.parseLong(p1.getTime());
         long time2 = Long.parseLong(p2.getTime());

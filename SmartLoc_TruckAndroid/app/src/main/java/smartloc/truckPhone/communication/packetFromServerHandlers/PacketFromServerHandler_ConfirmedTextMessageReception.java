@@ -1,5 +1,7 @@
 package smartloc.truckPhone.communication.packetFromServerHandlers;
 
+import android.support.annotation.NonNull;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -18,7 +20,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageReception extends Packe
     // PACKET FROM SERVER HANDLER
     //==============================================================================================
     @Override
-    public void received(List<String> vars) {
+    public void received(@NonNull List<String> vars) {
         List<Integer> textMessageIDs = new ArrayList<>();
 
         for( int i = 1; i < vars.size(); i++ )
@@ -30,7 +32,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageReception extends Packe
 
     // PRIVATE
     //==============================================================================================
-    private void received(long timestamp, List<Integer> textMessageIDs) {
+    private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
 
         PersistentData data = Main.getInstance().getPersistentData();
         Set<TextMessage> messages = data.getTextMessages();

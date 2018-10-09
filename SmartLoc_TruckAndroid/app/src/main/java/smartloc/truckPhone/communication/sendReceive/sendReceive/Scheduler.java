@@ -1,6 +1,7 @@
 package smartloc.truckPhone.communication.sendReceive.sendReceive;
 
 import android.graphics.Bitmap;
+import android.support.annotation.NonNull;
 
 import java.util.List;
 import java.util.Set;
@@ -31,7 +32,7 @@ public class Scheduler {
 
     // PUBLIC
     //==============================================================================================
-    public void savePosition(Position position) {
+    public void savePosition(@NonNull Position position) {
 
         Packet packet = PacketToServerHandler_ReportPosition.build(
                 position.getTime(),
@@ -72,7 +73,7 @@ public class Scheduler {
     }
 
     //----------------------------------------------------------------------------------------------
-    public boolean tryMergeWithExistingPacket(Packet packet) {
+    public boolean tryMergeWithExistingPacket(@NonNull Packet packet) {
 
         Main main = Main.getInstance();
         PersistentData data = main.getPersistentData();
@@ -135,7 +136,7 @@ public class Scheduler {
      * @param packet               {@link Packet} to be scheduled (and maybe sent right away)
      * @param tryToSendImmediately if true - Sheduler will call {@link Sender} will try to send immediately
      */
-    private void schedule(Packet packet, boolean tryToSendImmediately) {
+    private void schedule(@NonNull Packet packet, boolean tryToSendImmediately) {
 
         Main main = Main.getInstance();
         RawSender rawSender = main.getSender().getRawSender();

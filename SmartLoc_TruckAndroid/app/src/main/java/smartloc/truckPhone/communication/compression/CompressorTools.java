@@ -1,6 +1,6 @@
 package smartloc.truckPhone.communication.compression;
 
-import android.location.Location;
+import android.support.annotation.NonNull;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -92,7 +92,7 @@ public class CompressorTools {
      * @param number2 czas do skompresowania
      * @return String skompresowany czas
      */
-    private static String compress(String number1, String number2) {
+    private static String compress(@NonNull String number1, String number2) {
 
         char character1 = '\0';
         char character2 = '\0';
@@ -119,7 +119,7 @@ public class CompressorTools {
      * @param timestamp2 czas do skompresowania
      * @return String skompresowany czas
      */
-    public static String compressTimestamp(String timestamp1, String timestamp2) {
+    public static String compressTimestamp(@NonNull String timestamp1, @NonNull String timestamp2) {
         return compress(timestamp1, timestamp2);
     }
 
@@ -208,6 +208,7 @@ public class CompressorTools {
      * @param value łańcuch znaków otrzymany w wyniku wykonania pierwszej części kompresji
      * @return String skompresowana pozycja
      */
+    @NonNull
     public static String secondCompression(String value, int defaultLength) {
         final int exclamationMark = 255;
         final int minusAndExclamationMark = 254;
@@ -220,7 +221,7 @@ public class CompressorTools {
         char plusMinusSign = '\0';
         char sign = '\0';
         String readNChars = "";
-        String result = "";
+        StringBuilder result = new StringBuilder();
         int resultLength;
 
         if (value.length() > 0) {
@@ -253,7 +254,7 @@ public class CompressorTools {
 
             //Zamiana liczby w systemie dziesiętnym na znaki ASCII w systemie 240-kowym
             do {
-                result = String.valueOf(number % 240) + result;
+                result.insert(0, String.valueOf(number % 240));
                 number /= 240;
             }
             while (number != 0);
@@ -265,16 +266,16 @@ public class CompressorTools {
                 readNChars = String.valueOf(zeroChars + resultLength);
             }
 
-            int tmpValue = Integer.parseInt(result);
+            int tmpValue = Integer.parseInt(result.toString());
             char bla = (char) tmpValue;
 
             if (plusMinusSign == '\0')
-                result = readNChars + String.valueOf(bla);
+                result = new StringBuilder(readNChars + String.valueOf(bla));
             else
-                result = String.valueOf(plusMinusSign) + readNChars + String.valueOf(bla);
+                result = new StringBuilder(String.valueOf(plusMinusSign) + readNChars + String.valueOf(bla));
         }
 
-        return result;
+        return result.toString();
     }
 
 

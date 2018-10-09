@@ -1,6 +1,8 @@
 package smartloc.truckPhone.communication.packetToServerHandlers;
 
 import android.graphics.Bitmap;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 
 import java.io.ByteArrayOutputStream;
 
@@ -18,7 +20,8 @@ public class PacketToServerHandler_TextMessageWithImage extends PacketToServerHa
 
     // PUBLIC
     //==============================================================================================
-    public static Packet build(String text, Bitmap photo, int textMessageID) {
+    @NonNull
+    public static Packet build(String text, @Nullable Bitmap photo, int textMessageID) {
         Position position = LocationReadSave.getLocationForMessage();
 
         Packet packet = new Packet(

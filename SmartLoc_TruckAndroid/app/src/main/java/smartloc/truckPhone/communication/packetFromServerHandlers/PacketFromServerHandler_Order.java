@@ -1,5 +1,8 @@
 package smartloc.truckPhone.communication.packetFromServerHandlers;
 
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -36,7 +39,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
      * Records new transport order in SharedPreferences. Triggers presenting it on screen.
      */
     @Override
-    public void received(List<String> vars) {
+    public void received(@NonNull List<String> vars) {
 
         int revision = Integer.valueOf(vars.get(0));
 
@@ -280,7 +283,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
     // PRIVATE
     //==============================================================================================
-    private Date tryParseDate(String str, MutableBoolean hasExactTime) {
+    @Nullable
+    private Date tryParseDate(@Nullable String str, @Nullable MutableBoolean hasExactTime) {
         if( str == null || str.length() == 0 )
             return null;
 
@@ -307,7 +311,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
 
     //----------------------------------------------------------------------------------------------
-    private boolean tryReadLocation(String longitudeStr, String latitudeStr, MutableFloat longitude, MutableFloat latitude) {
+    private boolean tryReadLocation(@Nullable String longitudeStr, @Nullable String latitudeStr, @NonNull MutableFloat longitude, @NonNull MutableFloat latitude) {
         if( longitudeStr == null
                 || longitudeStr.length() == 0
                 || latitudeStr == null

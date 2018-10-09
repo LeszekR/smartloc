@@ -7,6 +7,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.support.annotation.Nullable;
 import android.support.v4.app.ActivityCompat;
 
 // TODO: wyrzucić po testach ***********************
@@ -30,6 +31,7 @@ class LocationProvider implements LocationListener {
 
     private LocationManager locationManager;
     private String provider;
+    @Nullable
     private Location lastLocation;
     private long lastTimeMs;
     private boolean isRunning;
@@ -96,6 +98,7 @@ class LocationProvider implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public Location getLocation() {
 
         // TODO: wyrzucić po testach **************************
@@ -118,6 +121,7 @@ class LocationProvider implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
     public Location getPossiblyStaleLocation() {
         if (lastLocation != null)
             return lastLocation;

@@ -1,5 +1,8 @@
 package smartloc.truckPhone.order.entries;
 
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+
 import java.util.List;
 
 import smartloc.truckPhone.R;
@@ -9,11 +12,12 @@ import smartloc.truckPhone.order.Order;
 public abstract class Entry {
     protected abstract int getLabelId();
 
+    @Nullable
     String getFirstSectionExtraInfo() {
         return null;
     }
 
-    public void addToInterface(StringBuilder sb, boolean compact, Order order) {
+    public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         int number = getNumberToShow(order);
 
         //Title

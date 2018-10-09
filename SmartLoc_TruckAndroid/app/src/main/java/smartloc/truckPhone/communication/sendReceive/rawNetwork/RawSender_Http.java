@@ -1,6 +1,8 @@
 package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
 import android.net.Uri;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
 import android.util.Pair;
 
 import java.io.BufferedReader;
@@ -26,8 +28,6 @@ import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.packet.Packet;
-import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -36,6 +36,7 @@ public class RawSender_Http {
     private static final String LOG_TAG = "RawSender_HTTP";
 
     //Working vars
+    @NonNull
     public List<Packet> packetsBeingSent = new ArrayList<>();
 
     //Constants
@@ -46,7 +47,7 @@ public class RawSender_Http {
 
     // PUBLIC
     //==============================================================================================
-    public void trySend(CompositePacket compositePacket) {
+    public void trySend(@NonNull CompositePacket compositePacket) {
 
         MyLog.d(LOG_TAG, "SENDING: " + compositePacket.toSendableString());
 
@@ -70,10 +71,10 @@ public class RawSender_Http {
     // PACKAGE
     //==============================================================================================
     void handleAsyncHttpRequestResponse(
-            String response,
+            @Nullable String response,
             int statusCode,
             String usedPassword,
-            CompositePacket sentCompositePacket) {
+            @NonNull CompositePacket sentCompositePacket) {
 
         MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
@@ -131,7 +132,8 @@ public class RawSender_Http {
 //    }
 
     //----------------------------------------------------------------------------------------------
-    Pair<String, Integer> rawHttpRequest(Map<String, String> params, BinaryDataWrapper file) {
+    @Nullable
+    Pair<String, Integer> rawHttpRequest(Map<String, String> params, @Nullable BinaryDataWrapper file) {
 
         try {
             URL url = new URL(Config.SERVER_URL);
@@ -204,7 +206,7 @@ public class RawSender_Http {
 
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    buffer.append(line + '\n');
+                    buffer.append(line).append('\n');
                 }
 
                 return new Pair<>(buffer.toString(), conn.getResponseCode());
@@ -231,7 +233,7 @@ public class RawSender_Http {
 
     // PRIVATE
     //==============================================================================================
-    private void getUrlEncodedParameters(Map<String, String> params, OutputStream os) throws IOException {
+    private void getUrlEncodedParameters(@Nullable Map<String, String> params, OutputStream os) throws IOException {
         Uri.Builder builder = new Uri.Builder();
 
         if (params != null) {
@@ -265,7 +267,7 @@ public class RawSender_Http {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void getMultipartFormAndDataRequest(Map<String, String> params, BinaryDataWrapper file, OutputStream os) throws IOException {
+    private void getMultipartFormAndDataRequest(@Nullable Map<String, String> params, @Nullable BinaryDataWrapper file, @NonNull OutputStream os) throws IOException {
 
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
 
@@ -296,6 +298,7 @@ public class RawSender_Http {
     }
 
     //TODO - usunąć po testach
+    @NonNull
     public List<Packet> getPacketsBeingSent() {
         return packetsBeingSent;
     }

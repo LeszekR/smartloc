@@ -1,5 +1,7 @@
 package smartloc.truckPhone.order;
 
+import android.support.annotation.NonNull;
+
 import java.util.List;
 
 import smartloc.truckPhone.R;
@@ -79,11 +81,11 @@ public class Order {
         this.read = read;
     }
 
-    public void addToInterface(StringBuilder sb, boolean compact) {
+    public void addToInterface(@NonNull StringBuilder sb, boolean compact) {
         //Order ID and status
-        sb.append("<div style='background-color: " + status.colorHtml() + "; border-bottom: 1px solid gray; padding: 10px;'>");
+        sb.append("<div style='background-color: ").append(status.colorHtml()).append("; border-bottom: 1px solid gray; padding: 10px;'>");
         {
-            sb.append(Util.translate(R.string.order) + ' ' + orderID);
+            sb.append(Util.translate(R.string.order)).append(' ').append(orderID);
 
             //Status
             if (!compact) {
@@ -97,7 +99,7 @@ public class Order {
             //Trailor type
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                sb.append(Util.translate(R.string.trailer_type) + ':');
+                sb.append(Util.translate(R.string.trailer_type)).append(':');
                 sb.append("<br/>");
 
                 sb.append(trailerType);
@@ -107,7 +109,7 @@ public class Order {
             //Cargo
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                sb.append(Util.translate(R.string.cargo) + ':');
+                sb.append(Util.translate(R.string.cargo)).append(':');
                 sb.append("<br/>");
 
                 sb.append(cargo);
@@ -117,7 +119,7 @@ public class Order {
             //Loading ref no
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
             {
-                sb.append(Util.translate(R.string.loading_ref_no) + ':');
+                sb.append(Util.translate(R.string.loading_ref_no)).append(':');
                 sb.append("<br/>");
 
                 sb.append(loadingRefNo);
@@ -128,7 +130,7 @@ public class Order {
             if (extraInfo != null && !extraInfo.isEmpty()) {
                 sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
                 {
-                    sb.append(Util.translate(R.string.extra_info) + ':');
+                    sb.append(Util.translate(R.string.extra_info)).append(':');
                     sb.append("<br/>");
 
                     sb.append(extraInfo);
