@@ -26,7 +26,7 @@ public class PositionTest_01 {
 
     @Test
     public void getLongitude_test() {
-        assertSame("2.2", pos.getLongitude());
+        assertSame("2.22", pos.getLongitude());
     }
 
     @Test

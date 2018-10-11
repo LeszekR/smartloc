@@ -64,6 +64,7 @@ task clean(type: Delete) {
 // This block encapsulates custom properties and makes them available to all
 // modules in the project.
 ext {
+
     // Sdk and tools
     compileSdkVersion = 28
     minSdkVersion = 15
@@ -92,7 +93,7 @@ ext {
     testRulesVersion = '1.0.2'
     hamcrestLibraryVersion = '1.3'
     espressoCoreVersion = '3.0.2'
-    uiautomatorV18Version = '2.1.3'
+    uiAutomatorV18Version = '2.1.3'
     constraintLayoutVersion = '1.1.3'
 }
 

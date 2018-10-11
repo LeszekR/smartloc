@@ -74,23 +74,27 @@ android {
 
     // When building a variant that uses this flavor, the following configurations
     // override those in the defaultConfig block.
-    flavorDimensions 'stage', 'api'
+    flavorDimensions 'stage'
+//    flavorDimensions 'stage', 'api'
     productFlavors {
 
         // dimension: stage
         // ..........................................
+        // exclude language and density versions for quicker build while developing
         dev {
             dimension 'stage'
-            // To avoid using legacy multidex when building from the command line,
-            // set minSdkVersion to 21 or higher. When using Android Studio 2.3 or higher,
-            // the build automatically avoids legacy multidex when deploying to a device running
-            // API level 21 or higher—regardless of what you set as your minSdkVersion.
-            minSdkVersion 21
             versionNameSuffix "-dev"
 //            applicationIdSuffix '.dev'
             resConfigs 'pl', 'en', 'hdpi'
+
+//            // To avoid using legacy multidex when building from the command line,
+//            // set minSdkVersion to 21 or higher. When using Android Studio 2.3 or higher,
+//            // the build automatically avoids legacy multidex when deploying to a device running
+//            // API level 21 or higher—regardless of what you set as your minSdkVersion.
+//            minSdkVersion 21
         }
 
+        // include all language and density versions for full range of APKs in the final bundle
         prod {
             dimension 'stage'
             versionNameSuffix "-prod"
@@ -100,20 +104,52 @@ android {
             // Otherwise, all variants use the "dev" flavor configurations.
         }
 
-        // dimension: api version
-        // ..........................................
-        api403 {
-            dimension 'api'
-            minSdkVersion 15
-        }
-        api50 {
-            dimension 'api'
-            minSdkVersion 21
+//        // Do NOT differentiate for api versions - the app does not differ in its features for any version
+//        // dimension: api version
+//        // ..........................................
+//        api15 {
+//            dimension 'api'
+//            minSdkVersion 15
+//            targetSdkVersion 15
+//            maxSdkVersion 17
+//        }
+//        api18 {
+//            dimension 'api'
+//            minSdkVersion 18
+//        }
+    }
+
+    // finish lint regardless of errors
+    lintOptions {
+        abortOnError false
+    }
+
+
+    // Make sure to add language apks configuration manually as there is bug with 3.2.0-alpha14
+    // and 3.2.0-alpha15 versions, none of them generates language configuration apks.
+    // Open app/build.gradle and add the following inside the android {} block:
+    // source: https://medium.com/mindorks/android-app-bundle-part-2-bundletool-6705b50bea4c
+    bundle {
+        language {
+            enableSplit = true
         }
     }
 
+
 //    splits {
+//        // When using splits in tools 21 and above, resConfigs should not contain any densities.
+//        // Suggestion: remove these from resConfigs from build.gradle
 //        density {
+//            enable true
+//        }
+//        // Do NOT split APKs by language - the truck driver may want to change the language
+//        language {
+//            enable true
+//        }
+//        Znalezć prawidłowy argument dla: api {
+//            enable true
+//        }
+//        Znalezć prawidłowy argument dla: architecture {
 //            enable true
 //        }
 //    }
@@ -157,13 +193,21 @@ android {
 }
 
 // =================================================================================================
-// Przyczyna - build failed: ./gradlew test:
-// Execution failed for task ':app:processDevAndroid_403ReleaseResources'.
-//> Unable to make AAPT link command.
-// rozwiązanie: https://stackoverflow.com/questions/49171052/error-android-resource-linking-failed-aapt2-27-0-3-daemon-0
 //configurations.all {
 //    resolutionStrategy {
+//        // Przyczyna - build failed: ./gradlew test:
+//        // Execution failed for task ':app:processDevAndroid_403ReleaseResources'.
+//        //> Unable to make AAPT link command.
+//        // rozwiązanie: https://stackoverflow.com/questions/49171052/error-android-resource-linking-failed-aapt2-27-0-3-daemon-0
 //        force 'com.android.support:support-v4:28.0.0'
+//
+//        // gradlew assembleAndroidTest error:
+//        // minSdkVersion 15 cannot be smaller than version 18 declared in library ...
+//        // ...[com.android.support.test.uiautomator:uiautomator-v18:2.1.3]
+//        // Suggestion: use a compatible library with a minSdk of at most 15,
+//        // or increase this project's minSdk version to at least 18,
+//        // or use tools:overrideLibrary="android.support.test.uiautomator.v18" to force usage (may lead to runtime failures)
+//        force "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 //    }
 //}
 
@@ -197,7 +241,7 @@ dependencies {
     // Optional -- UI testing with Espresso
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
     // Optional -- UI testing with UI Automator
-    androidTestImplementation 'com.android.support.test.uiautomator:uiautomator-v18:2.1.3'
+    androidTestImplementation "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
     implementation 'com.android.support.constraint:constraint-layout:1.1.3'
 }
 
