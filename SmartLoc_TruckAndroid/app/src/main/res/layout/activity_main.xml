@@ -79,20 +79,20 @@
             </LinearLayout>
 
             <Button
-                android:text="@string/button_current_order"
-                android:background="@drawable/button_menu_current_order"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="6dp"
-                android:paddingLeft="120dp"
+                android:id="@+id/button_current_order"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/button_current_order"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
                 android:layout_weight="1"
+                android:background="@drawable/button_menu_current_order"
+                android:gravity="start"
                 android:onClick="buttonCurrentOrderOnClick"
-                android:textStyle="normal"
-                android:textSize="18sp"
+                android:paddingLeft="120dp"
+                android:text="@string/button_current_order"
                 android:textAlignment="viewStart"
-                android:gravity="start" />
+                android:textSize="28sp"
+                android:textStyle="normal" />
 
             <Button
                 android:text="@string/button_all_orders"
