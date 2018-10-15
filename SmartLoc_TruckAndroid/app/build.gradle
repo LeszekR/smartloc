@@ -66,7 +66,20 @@ android {
     defaultConfig {
         applicationId "smartloc.truckPhone"
         minSdkVersion rootProject.ext.minSdkVersion
+
+        // The targetSdkVersion attribute does not prevent your app from being installed on
+        // platform versions that are higher than the specified value, but it is important because
+        // it indicates to the system whether your app should inherit behavior changes in newer
+        // versions. If you don't update the targetSdkVersion to the latest version, the system
+        // assumes that your app requires some backward-compatibility behaviors when running on
+        // the latest version. For example, among the behavior changes in Android 4.4, alarms
+        // created with the AlarmManager APIs are now inexact by default so the system can batch
+        // app alarms and preserve system power, but the system will retain the previous API
+        // behavior for your app if your target API level is lower than "19".
+        // https://developer.android.com/guide/practices/compatibility#java
+        targetSdkVersion rootProject.ext.minSdkVersion
 //        targetSdkVersion rootProject.ext.targetSdkVersion
+
         versionCode rootProject.ext.versionCode
         versionName rootProject.ext.versionName
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"

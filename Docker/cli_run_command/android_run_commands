@@ -1,0 +1,8 @@
+# GRADLE   
+docker run --rm -it `
+--mount type=bind,source=c:/Programy/004_00_SmartLoc/SmartLoc_TruckAndroid,target=/smartloc `
+--mount type=bind,source=c:/Users/Leszek/AppData/Local/Android/Sdk,target=/android-sdk,ro `
+-e ANDROID_HOME="/android-sdk" `
+--name gradle `
+zarzur/gradle-base `
+/bin/bash
