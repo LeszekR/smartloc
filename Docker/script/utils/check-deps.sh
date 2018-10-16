@@ -19,6 +19,7 @@ function compareDeps() {
 # run zarzur/gradle-base
 
 # IN ZARZUR/GRADLE-BASE: copy new dependencies to /dependencies
+# IN ZARZUR/GRADLE-BASE: remove local.properties (host android-sdk address)
 # IN ZARZUR/GRADLE-BASE: run "gradle assembleDebug"
 
 # tag zarzur/gradle as zarzur/gradle-<current date>

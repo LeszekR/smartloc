@@ -37,11 +37,6 @@ RUN set -o errexit -o nounset \
 	&& echo "Symlinking root Gradle cache to gradle Gradle cache" \
 	&& ln -s /home/gradle/.gradle /root/.gradle
 
-# Create Gradle volume
-USER gradle
-VOLUME "/home/gradle/.gradle"
-WORKDIR /home/gradle
-
 # ==============================================================================
 # This is where both build.gradle files from their original locations will be
 # copied to this image.
@@ -60,8 +55,17 @@ WORKDIR /home/gradle
 # 3. run "gradle assembleDebug" to install all dependencies in /home/gradle/.gradle/
 # 4. commit this container as zarzur/gradle (tag previous one first to sth else)
 #
-VOLUME /dependencies
+USER root
+RUN mkdir /dependencies /dependencies/app /dependencies/root /android-sdk \
+    && chown gradle -R /dependencies /android-sdk
+
+ENV ANDROID_HOME /android-sdk
 # ==============================================================================
+
+# Create Gradle directory
+USER gradle
+#VOLUME "/home/gradle/.gradle"
+WORKDIR /home/gradle
 
 RUN set -o errexit -o nounset \
 	&& echo "Testing Gradle installation" \
