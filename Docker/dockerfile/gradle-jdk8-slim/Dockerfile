@@ -55,9 +55,10 @@ RUN set -o errexit -o nounset \
 # 3. run "gradle assembleDebug" to install all dependencies in /home/gradle/.gradle/
 # 4. commit this container as zarzur/gradle (tag previous one first to sth else)
 #
-USER root
-RUN mkdir /dependencies /dependencies/app /dependencies/root /android-sdk \
-    && chown gradle -R /dependencies /android-sdk
+#USER root
+#RUN mkdir /dependencies /dependencies/app /dependencies/root /android-sdk \
+#    && chown gradle -R /dependencies /android-sdk
+VOLUME "/android-sdk"
 
 ENV ANDROID_HOME /android-sdk
 # ==============================================================================
