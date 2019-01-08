@@ -42,11 +42,17 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".activities.CurrentOrderActivity" />
+        <activity android:name=".activities.CurrentOrderActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize" />
 
-        <activity android:name=".activities.AllOrdersActivity" />
+        <activity android:name=".activities.AllOrdersActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize"/>
 
-        <activity android:name=".activities.DrivingStyleActivity" />
+        <activity android:name=".activities.DrivingStyleActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize"/>
 
         <service android:name=".communication.sendReceive.rawNetwork.RawReceiver_Push">
             <intent-filter>
@@ -84,10 +90,21 @@
 
         <!--<service android:name=".tracking.MonitorLocations_service" />-->
 
-        <activity android:name=".activities.TextMessagesActivity" />
-        <activity android:name=".activities.QuickMessagesActivity" />
-        <activity android:name=".activities.DebugActivity" />
-        <activity android:name=".activities.LogActivity"></activity>
+        <activity android:name=".activities.TextMessagesActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize"/>
+
+        <activity android:name=".activities.QuickMessagesActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize"/>
+
+        <activity android:name=".activities.DebugActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize"/>
+
+        <activity android:name=".activities.LogActivity"
+            android:screenOrientation="portrait"
+            android:configChanges="orientation|screenSize"/>
 
         <provider
             android:name="android.support.v4.content.FileProvider"
