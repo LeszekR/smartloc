@@ -92,4 +92,10 @@
     </string>
     <string name="rodo_check_box_text">Czy wyrażasz zgodę na powyższe warunki?</string>
     <string name="rodo_ok_button_text">Dalej</string>
+
+    <!-- RODO NOTIFICATION DIALOG SECTION -->
+    <string name="rodo_notification_title">UWAGA</string>
+    <string name="rodo_notification_message">Brak wyrażonej zgody uniemożliwia korzystanie z aplikacji</string>
+    <string name="rodo_notification_positive_button_text">Wróć</string>
+    <string name="rodo_notification_negative_button_text">Wyjdź</string>
 </resources>
