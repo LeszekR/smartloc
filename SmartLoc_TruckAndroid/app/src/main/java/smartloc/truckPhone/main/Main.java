@@ -193,8 +193,12 @@ public class Main extends Application {
             mainActivity.startRodoActivity();
 
             persistentData.setFirstRun(false);
-
-
+        }
+        else {
+            if (!persistentData.isRodoAccepted()) {
+                activity.finish();
+                Util.exit();
+            }
         }
 
 

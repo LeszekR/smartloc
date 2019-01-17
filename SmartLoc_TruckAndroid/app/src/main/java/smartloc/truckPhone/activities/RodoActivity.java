@@ -11,7 +11,6 @@ import smartloc.truckPhone.R;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
-import smartloc.truckPhone.main.Main;
 
 
 public class RodoActivity extends FragmentActivity {
