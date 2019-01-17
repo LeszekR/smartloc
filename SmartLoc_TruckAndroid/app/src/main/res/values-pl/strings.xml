@@ -82,4 +82,14 @@
     <string name="cant_send_text_message_because_not_auth">Twoje konto jest nieaktywne.</string>
     <string name="coordinates_copied">Współrzędne skopiowane do schowka.</string>
     <string name="trailer_type">typ naczepy</string>
+
+    <!-- RODO SECTION -->
+    <string name="rodo_text_view_text">
+        25 maja 2018 roku weszło w życie rozporządzenie RODO. Przypominamy więc o przetwarzaniu
+        Twoich danych osobowych oraz zasadach, na jakich będzie się to odbywało. Szanujemy Twoją
+        prywatność i kiedy wyrazisz zgodę to zakres naszych uprawnień się nie zmieni. Twoje dane
+        są u nas bezpieczne, zgodę możesz wycofać w każdej chwili na naszej stronie internetowej.
+    </string>
+    <string name="rodo_check_box_text">Czy wyrażasz zgodę na powyższe warunki?</string>
+    <string name="rodo_ok_button_text">Dalej</string>
 </resources>

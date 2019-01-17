@@ -82,4 +82,14 @@
     <string name="ask_permissions">Permissions</string>
     <string name="smartloc_needs_permissions">SmartLoc requires all permissions\nto be granted to operate.\nDo you want to try again?</string>
 
+    <!-- RODO SECTION -->
+    <string name="rodo_text_view_text">
+        On 25 May 2018 RODO ordinance came into force. We want to remind you of processing your
+        personal data and how it works on. We respect your privacy and if assent our permissions
+        do not change and remain the same as before 25 May. Your personal data are save and you can
+        withdraw your consent at any time on our website.
+    </string>
+    <string name="rodo_check_box_text">Do you agreed with above terms?</string>
+    <string name="rodo_ok_button_text">Next</string>
+
 </resources>
