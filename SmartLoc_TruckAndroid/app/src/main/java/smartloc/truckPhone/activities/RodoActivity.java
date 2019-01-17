@@ -37,7 +37,7 @@ public class RodoActivity extends FragmentActivity {
             if (checkBox.isChecked()) {
                 Log.d(LOG_TAG, "Checkbox is checked");
                 // TODO Implementing positive response
-                
+
                 RodoActivity.this.finish();
             }
             else {

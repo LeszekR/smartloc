@@ -3,6 +3,7 @@ package smartloc.truckPhone.main;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
+import android.content.Intent;
 import android.os.Handler;
 import android.support.annotation.NonNull;
 
@@ -13,6 +14,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
+import smartloc.truckPhone.activities.RodoActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
@@ -185,8 +187,11 @@ public class Main extends Application {
 
         //TODO: create dialog
         // show first-run dialog
-        if (persistentData.isFirstRun())
+        if (persistentData.isFirstRun()) {
+            startRodoActivity(activity);
+
             persistentData.setFirstRun(false);
+        }
 
 
         // debug late init
@@ -302,6 +307,10 @@ public class Main extends Application {
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
 
+    private void startRodoActivity(@NonNull  Activity activity) {
+        Intent intent = new Intent(activity, RodoActivity.class);
+        activity.startActivityForResult(intent, Config.RODO_AGREEMENT_REQUEST_CODE);
+    }
 
     //GETTERS
     //==============================================================================================
