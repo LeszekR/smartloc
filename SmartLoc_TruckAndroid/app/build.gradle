@@ -137,7 +137,6 @@ android {
         abortOnError false
     }
 
-
     // Make sure to add language apks configuration manually as there is bug with 3.2.0-alpha14
     // and 3.2.0-alpha15 versions, none of them generates language configuration apks.
     // Open app/build.gradle and add the following inside the android {} block:
@@ -147,7 +146,6 @@ android {
             enableSplit = true
         }
     }
-
 
 //    splits {
 //        // When using splits in tools 21 and above, resConfigs should not contain any densities.
@@ -223,7 +221,6 @@ android {
 //        force "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 //    }
 //}
-
 
 // =================================================================================================
 dependencies {
