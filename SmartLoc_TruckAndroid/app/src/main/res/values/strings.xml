@@ -95,6 +95,7 @@
     <!-- RODO NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>
     <string name="rodo_notification_message">Without permission you cannot use this application</string>
+    <string name="rodo_refused_message">RODO statements were refused. Close application</string>
     <string name="rodo_notification_positive_button_text">Back</string>
     <string name="rodo_notification_negative_button_text">Quit</string>
 </resources>

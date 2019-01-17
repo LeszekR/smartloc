@@ -3,9 +3,9 @@ package smartloc.truckPhone.main;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
-import android.content.Intent;
 import android.os.Handler;
 import android.support.annotation.NonNull;
+import android.util.Log;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -14,14 +14,15 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
+import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.MainActivity;
-import smartloc.truckPhone.activities.RodoActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NetworkErrorDialog;
+import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.dialogs.PhoneNumberDialog;
 import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.LocationReadSave;
@@ -185,25 +186,56 @@ public class Main extends Application {
         // check permissions
         Permissions.checkPermissions(activity);
 
-
-        //TODO: create dialog
-        // show first-run dialog
+        // Create RODO dialog
         if (persistentData.isFirstRun()) {
+            // Display RODO dialog
             MainActivity mainActivity = (MainActivity) activity;
             mainActivity.startRodoActivity();
 
             persistentData.setFirstRun(false);
         }
         else {
+            // If application is launched second time, check RODO agreement, if refused, show info
+            // and close up
+            MainActivity mainActivity = (MainActivity) activity;
+
             if (!persistentData.isRodoAccepted()) {
-                activity.finish();
-                Util.exit();
+                NotificationDialogFragment fragment =
+                        createNotificationDialog(getResources().getString(R.string.rodo_notification_title),
+                                getResources().getString(R.string.rodo_refused_message),
+                                "",
+                                getResources().getString(R.string.rodo_notification_negative_button_text));
+
+                fragment.setPositiveButtonListener((v) -> {
+                    fragment.dismiss();
+                    activity.finish();
+                    Util.exit();
+                });
+
+                fragment.show(((MainActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
+
             }
         }
 
 
         // debug late init
         DebugSettings.doDebugLateInit();
+    }
+
+    private NotificationDialogFragment createNotificationDialog(String title, String message,
+                                                                String negButtonText, String posButtonText)
+    {
+        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(title, message,
+                negButtonText, posButtonText);
+
+        fragment.setCancelable(false);
+
+        fragment.setPositiveButtonListener((v) -> {
+            Log.d(LOG_TAG, "Positive button listener");
+            fragment.dismiss();
+        });
+
+        return fragment;
     }
 
     //----------------------------------------------------------------------------------------------
