@@ -14,6 +14,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
+import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.activities.RodoActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
@@ -188,9 +189,12 @@ public class Main extends Application {
         //TODO: create dialog
         // show first-run dialog
         if (persistentData.isFirstRun()) {
-            startRodoActivity(activity);
+            MainActivity mainActivity = (MainActivity) activity;
+            mainActivity.startRodoActivity();
 
             persistentData.setFirstRun(false);
+
+
         }
 
 
@@ -305,11 +309,6 @@ public class Main extends Application {
 
         // init firebase
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
-    }
-
-    private void startRodoActivity(@NonNull  Activity activity) {
-        Intent intent = new Intent(activity, RodoActivity.class);
-        activity.startActivityForResult(intent, Config.RODO_AGREEMENT_REQUEST_CODE);
     }
 
     //GETTERS

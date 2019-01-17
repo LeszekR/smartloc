@@ -1,5 +1,6 @@
 package smartloc.truckPhone.activities;
 
+import android.content.Intent;
 import android.support.v4.app.FragmentActivity;
 import android.os.Bundle;
 import android.util.Log;
@@ -7,6 +8,10 @@ import android.widget.Button;
 import android.widget.CheckBox;
 
 import smartloc.truckPhone.R;
+
+import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.dialogs.NotificationDialogFragment;
+import smartloc.truckPhone.main.Main;
 
 
 public class RodoActivity extends FragmentActivity {
@@ -36,13 +41,15 @@ public class RodoActivity extends FragmentActivity {
 
             if (checkBox.isChecked()) {
                 Log.d(LOG_TAG, "Checkbox is checked");
-                // TODO Implementing positive response
 
+                sendResponse(true);
                 RodoActivity.this.finish();
             }
             else {
                 Log.d(LOG_TAG, "Checkbox is not checked");
-                // TODO Show notification dialog
+
+                NotificationDialogFragment dialogFragment = createNotificationDialog();
+                dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             }
         });
     }
@@ -50,5 +57,37 @@ public class RodoActivity extends FragmentActivity {
     @Override
     public void onBackPressed() {
         Log.d(LOG_TAG, "ON_BACK_PRESSED()");
+    }
+
+    private NotificationDialogFragment createNotificationDialog() {
+
+        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                getResources().getString(R.string.rodo_notification_title),
+                getResources().getString(R.string.rodo_notification_message),
+                getResources().getString(R.string.rodo_notification_negative_button_text),
+                getResources().getString(R.string.rodo_notification_positive_button_text)
+        );
+
+        fragment.setCancelable(false);
+
+        fragment.setPositiveButtonListener((v) -> {
+            Log.d(LOG_TAG, "Quit button clicked");
+            fragment.dismiss();
+        });
+
+        fragment.setNegativeButtonListener((v) -> {
+            Log.d(LOG_TAG, "Back button clicked");
+            sendResponse(false);
+            fragment.dismiss();
+            RodoActivity.this.finish();
+        });
+
+        return fragment;
+    }
+
+    private void sendResponse(boolean flag) {
+        Intent intent = new Intent();
+        intent.putExtra(Config.RODO_RESPONSE, flag);
+        setResult(Config.RODO_AGREEMENT_REQUEST_CODE, intent);
     }
 }
