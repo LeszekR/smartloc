@@ -45,7 +45,7 @@ public class RodoDialogTest {
             SharedPreferences preferences = getInstrumentation().getTargetContext().getSharedPreferences("smartloc.truckPhone", Context.MODE_PRIVATE);
             SharedPreferences.Editor editor = preferences.edit();
 
-            editor.putBoolean("firstRun", true);
+            editor.putBoolean("firstRun", false);
             editor.putBoolean("rodoAgreement", false);
             editor.commit();
         }
