@@ -139,4 +139,14 @@ public class Config {
      * Plik: RawSender.java
      */
     public static final String PHONE_NUMBER_KEY = "t";
+
+    /**
+     * Kod żądania RODO
+     */
+    public static final int RODO_AGREEMENT_REQUEST_CODE = 1000;
+
+    /**
+     * Kod odpowiedzi RODO
+     */
+    public static final String RODO_RESPONSE = "rodo_response";
 }

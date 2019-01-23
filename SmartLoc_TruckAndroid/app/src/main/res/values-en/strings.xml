@@ -80,4 +80,21 @@
     <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
     <string name="coordinates_copied">Coordinates copied to clipboard.</string>
     <string name="trailer_type">trailer type</string>
+
+    <!-- RODO SECTION -->
+    <string name="rodo_text_view_text">
+        On 25 May 2018 RODO ordinance came into force. We want to remind you of processing your
+        personal data and how it works on. We respect your privacy and if assent our permissions
+        do not change and remain the same as before 25 May. Your personal data are save and you can
+        withdraw your consent at any time on our website.
+    </string>
+    <string name="rodo_check_box_text">Do you agreed with above terms?</string>
+    <string name="rodo_ok_button_text">Next</string>
+
+    <!-- RODO NOTIFICATION DIALOG SECTION -->
+    <string name="rodo_notification_title">CAUTION</string>
+    <string name="rodo_notification_message">Without permission you cannot use this application</string>
+    <string name="rodo_refused_message">RODO statements were refused. Close application</string>
+    <string name="rodo_notification_positive_button_text">Back</string>
+    <string name="rodo_notification_negative_button_text">Quit</string>
 </resources>
