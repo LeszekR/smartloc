@@ -6,9 +6,12 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
+import android.support.annotation.Nullable;
+import android.util.Log;
 import android.view.View;
 import android.widget.Button;
 
+import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.LanguageCodes;
 import smartloc.truckPhone.main.Main;
@@ -43,6 +46,33 @@ public class MainActivity extends BaseActivity {
         initLayout();
 
         MyLog.v(LOG_TAG, "MainActivity created.");
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == Config.RODO_AGREEMENT_REQUEST_CODE) {
+            if (data != null) {
+                boolean flag = data.getBooleanExtra(Config.RODO_RESPONSE, false);
+
+                if (flag) {
+                    Log.d(LOG_TAG, "Rodo zaakceptowane");
+                    Main.getInstance().getPersistentData().setRodoAccepted(flag);
+                }
+                else {
+                    Log.d(LOG_TAG, "Rodo niezaakceptowane");
+                    Main.getInstance().getPersistentData().setRodoAccepted(flag);
+                    this.finish();
+                    Util.exit();
+                }
+            }
+        }
+    }
+
+    public void startRodoActivity() {
+        Intent intent = new Intent(this, RodoActivity.class);
+        startActivityForResult(intent, Config.RODO_AGREEMENT_REQUEST_CODE);
     }
 
 
