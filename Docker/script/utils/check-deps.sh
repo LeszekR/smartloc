@@ -1,5 +1,11 @@
 #!/bin/bash
 
+#cp -f /mnt/jenkins_workspace/SmartLoc_TruckAndroid/build.gradle /home/gradle/persistent/dependencies/root/build.gradle
+#cp -f /mnt/jenkins_workspace/SmartLoc_TruckAndroid/app/build.gradle /home/gradle/persistent/dependencies/app/build.gradle
+
+#rsync -qrupEAXtm --delete --force /mnt/jenkins_workspace/SmartLoc_TruckAndroid/build /home/gradle/persistent/build/root/build/
+#rsync -qrupEAXtm --delete --force /mnt/jenkins_workspace/SmartLoc_TruckAndroid/app/build /home/gradle/persistent/build/app/build/
+
 # dependencies comparator
 function compareDeps() {
 

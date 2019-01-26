@@ -13,6 +13,7 @@ RUN apt-get update \
 	&& apt-get install -y --no-install-recommends \
 		unzip \
 		wget \
+                rsync \
 	&& rm -rf /var/lib/apt/lists/*
 
 RUN set -o errexit -o nounset \
