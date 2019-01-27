@@ -5,101 +5,125 @@
     android:id="@+id/activity_messages"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingBottom="0dp"
-    android:paddingLeft="0dp"
-    android:paddingRight="0dp"
-    android:paddingTop="0dp"
+    android:background="@color/activity_background"
     tools:context="smartloc.truckPhone.activities.TextMessagesActivity">
 
-    <LinearLayout
-        android:orientation="vertical"
+    <android.support.constraint.ConstraintLayout
+        android:id="@+id/linearLayout_messages"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" >
+        android:layout_height="match_parent"
+        android:background="@color/activity_background"
+        android:padding="@dimen/activity_padding">
 
         <TextView
-            android:text="@string/text_view_messages_title"
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:id="@+id/text_view_messages_title"
-            android:textSize="28sp"
-            android:layout_weight="0.04" />
+            android:layout_width="0dp"
+            android:layout_height="@dimen/activity_title_height"
+            android:background="@color/activity_title_background"
+            android:foreground="@color/common_google_signin_btn_text_dark_default"
+            android:foregroundGravity="center_vertical"
+            android:gravity="center"
+            android:text="@string/text_view_messages_title"
+            android:textSize="@dimen/activity_title_font_size"
+            app:layout_constraintBottom_toTopOf="@+id/web_view_messages"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_chainStyle="spread" />
 
         <WebView
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
-            android:layout_marginTop="16dp"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:id="@+id/web_view_messages" />
+            android:id="@+id/web_view_messages"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:background="@android:color/white"
+            app:layout_constraintBottom_toTopOf="@+id/edit_text_new_message"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/text_view_messages_title" />
 
-        <LinearLayout
-            android:layout_marginLeft="16dp"
-            android:layout_marginRight="16dp"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.04">
 
-            <EditText
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:inputType="text|textMultiLine|textNoSuggestions|textShortMessage"
-                android:hint="@string/edit_view_hint_new_message"
-                android:ems="10"
-                android:layout_weight="1"
-                android:id="@+id/edit_text_new_message"
-                android:autofillHints="" />
+        <EditText
+            android:id="@+id/edit_text_new_message"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="8dp"
+            android:autofillHints=""
+            android:background="@color/common_google_signin_btn_text_dark_default"
+            android:ems="10"
+            android:hint="@string/edit_view_hint_new_message"
+            android:inputType="text|textMultiLine|textNoSuggestions|textShortMessage"
+            android:padding="8dp"
+            app:layout_constraintBottom_toTopOf="@+id/button_quick_messages"
+            app:layout_constraintEnd_toStartOf="@+id/imageButton"
+            app:layout_constraintHorizontal_chainStyle="packed"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/web_view_messages"
+            tools:text="@tools:sample/first_names" />
 
-            <ImageButton
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:background="@null"
-                app:srcCompat="@android:drawable/ic_menu_send"
-                android:id="@+id/imageButton"
-                android:layout_weight="0.2"
-                android:onClick="buttonSendMessageOnClick" />
+        <ImageButton
+            android:id="@+id/imageButton"
+            android:layout_width="68dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:background="@android:color/holo_green_light"
+            android:onClick="buttonSendMessageOnClick"
+            app:layout_constraintBottom_toTopOf="@+id/button_quick_messages"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/edit_text_new_message"
+            app:layout_constraintTop_toBottomOf="@+id/web_view_messages"
+            app:srcCompat="@android:drawable/ic_menu_send" />
 
-        </LinearLayout>
 
         <Button
-            android:text="@string/button_quick_messages"
-            android:background="@drawable/button_misc"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
             android:id="@+id/button_quick_messages"
-            android:layout_weight="0.04"
-            android:onClick="buttonQuickMessagesOnClick" />
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/button"
+            android:onClick="buttonQuickMessagesOnClick"
+            android:text="@string/button_quick_messages"
+            android:textSize="@dimen/button_font_size_normal"
+            app:layout_constraintBottom_toTopOf="@+id/button_new_photo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/edit_text_new_message" />
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_weight="0.04">
 
-            <Button
-                android:text="@string/button_new_photo"
-                android:background="@drawable/button_misc"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:id="@+id/button_new_photo"
-                android:layout_weight="0.5"
-                android:onClick="buttonNewPhotoOnClick" />
+        <Button
+            android:id="@+id/button_new_photo"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:background="@drawable/button"
+            android:onClick="buttonNewPhotoOnClick"
+            android:text="@string/button_new_photo"
+            android:textSize="@dimen/button_font_size_normal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button_photo_from_gallery"
+            app:layout_constraintHorizontal_bias="1.0"
+            app:layout_constraintHorizontal_chainStyle="spread_inside"
+            app:layout_constraintStart_toStartOf="parent" />
 
-            <Button
-                android:text="@string/button_photo_from_gallery"
-                android:background="@drawable/button_misc"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:id="@+id/button_photo_from_gallery"
-                android:layout_weight="0.5"
-                android:onClick="buttonPhotoFromGalleryOnClick" />
-        </LinearLayout>
+        <Button
+            android:id="@+id/button_photo_from_gallery"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginLeft="8dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/button"
+            android:onClick="buttonPhotoFromGalleryOnClick"
+            android:text="@string/button_photo_from_gallery"
+            android:textSize="@dimen/button_font_size_normal"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/button_new_photo"
+            app:layout_constraintTop_toBottomOf="@+id/button_quick_messages"
+            app:layout_constraintVertical_bias="0.0" />
 
-    </LinearLayout>
+
+    </android.support.constraint.ConstraintLayout>
 
 </RelativeLayout>

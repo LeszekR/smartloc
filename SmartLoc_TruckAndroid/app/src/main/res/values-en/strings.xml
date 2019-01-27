@@ -13,8 +13,8 @@
     <string name="button_pl">PL</string>
     <string name="button_ok">Ok</string>
     <string name="button_exit">Exit</string>
-    <string name="button_tracking_enable">Enable tracking</string>
-    <string name="button_tracking_disable">Disable tracking</string>
+    <string name="button_tracking_enable">Enable GPS tracking</string>
+    <string name="button_tracking_disable">Disable GPS tracking</string>
     <string name="order">Order</string>
     <string name="Status_Unknown">unknown</string>
     <string name="Status_Closed">closed</string>
@@ -42,7 +42,7 @@
     <string name="button_loading_in_progress">Loading in progress</string>
     <string name="button_loading_completed">Loading completed</string>
     <string name="button_unloading_in_progress">Unloading in progress</string>
-    <string name="button_unloading_not_completed">Unloading not completed</string>
+    <string name="button_unloading_not_completed">Unloading completed</string>
     <string name="button_contact_me_now">Please contact me now</string>
     <string name="authentication_error_title">Authentication Error</string>
     <string name="authentication_error_message">Server rejected request. Please contact the office.</string>
@@ -92,4 +92,6 @@
     <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
     <string name="rodo_notification_positive_button_text">Back</string>
     <string name="rodo_notification_negative_button_text">Quit</string>
+    <string name="button_loading_arrived">Arrived to loading place</string>
+    <string name="button_unloading_arrived">Arrived to unloading place</string>
 </resources>

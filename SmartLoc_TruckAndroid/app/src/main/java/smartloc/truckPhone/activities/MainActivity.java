@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.Button;
 
 import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.textMessages.TextMessageUIUtility;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.LanguageCodes;
 import smartloc.truckPhone.main.Main;
@@ -105,6 +106,16 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     public void buttonAllOrdersOnClick(View view) {
         startActivity(new Intent(this, AllOrdersActivity.class));
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonMessagesOnClick(View view) {
+        TextMessageUIUtility.tryStartTextMessagesActivity(this);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonQuickMessagesOnClick(View view) {
+        startActivity(new Intent(this, QuickMessagesActivity.class));
     }
 
     //----------------------------------------------------------------------------------------------

@@ -151,11 +151,6 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void buttonQuickMessagesOnClick(View view) {
-        startActivity(new Intent(this, QuickMessagesActivity.class));
-    }
-
-    //----------------------------------------------------------------------------------------------
     private File createTemporaryFile(String part, String ext) throws IOException {
         File tempDir = new File(
                 Environment.getExternalStorageDirectory().getAbsolutePath()
@@ -165,6 +160,11 @@ public class TextMessagesActivity extends WebViewActivity {
             tempDir.mkdirs();
 
         return File.createTempFile(part, ext, tempDir);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonQuickMessagesOnClick(View view) {
+        startActivity(new Intent(this, QuickMessagesActivity.class));
     }
 
     //----------------------------------------------------------------------------------------------
