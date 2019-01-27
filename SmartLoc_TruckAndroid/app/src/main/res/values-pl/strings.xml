@@ -10,7 +10,7 @@
     <string name="button_pl">PL</string>
     <string name="order">Zlecenie</string>
 
-    <string name="button_tracking_enable">Włącz raportowanie</string>
+    <string name="button_tracking_enable">Włącz zapis trasy GPS</string>
     <string name="button_ok">Ok</string>
     <string name="button_exit">Zamknij SmartLoc</string>
     <string name="button_driving_style">Mój styl jazdy</string>
@@ -21,7 +21,7 @@
     <string name="Status_ForLater">przyszłe</string>
     <string name="Status_Current">bieżące</string>
     <string name="Status_Closed">zamknięte</string>
-    <string name="button_tracking_disable">Wyłącz raportowanie</string>
+    <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
     <string name="button_messages">Wiadomości</string>
     <string name="edit_view_hint_new_message">Napisz wiadomość...</string>
     <string name="text_view_messages_title">Wiadomości</string>
@@ -84,21 +84,14 @@
     <string name="trailer_type">typ naczepy</string>
 
     <!-- RODO SECTION -->
-    <string name="rodo_text_view_text">
-        25 maja 2018 roku weszło w życie rozporządzenie RODO. Przypominamy więc o przetwarzaniu
-        Twoich danych osobowych oraz zasadach, na jakich będzie się to odbywało. Szanujemy Twoją
-        prywatność i kiedy wyrazisz zgodę to zakres naszych uprawnień się nie zmieni. Twoje dane
-        są u nas bezpieczne, zgodę możesz wycofać w każdej chwili na naszej stronie internetowej.
-    </string>
-    <string name="rodo_check_box_text">Czy wyrażasz zgodę na powyższe warunki?</string>
+    <string name="rodo_text_view_text">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. Jak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
+    <string name="rodo_check_box_text">Czy wyrażasz zgodę?</string>
     <string name="rodo_ok_button_text">Dalej</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">UWAGA</string>
-    <string name="rodo_notification_message">Brak wyrażonej zgody uniemożliwia korzystanie z aplikacji</string>
-    <string name="rodo_refused_message">Postanowienia RODO zostały odrzucone.
-        Zamknij aplikację.
-    </string>
+    <string name="rodo_notification_message">Aby korzystać ze SmartLoc konieczne jest wyrażenie zgody.</string>
+    <string name="rodo_refused_message">Postanowienia RODO zostały odrzucone. Zamknij SmartLoc.</string>
     <string name="rodo_notification_positive_button_text">Wróć</string>
     <string name="rodo_notification_negative_button_text">Wyjdź</string>
 </resources>
