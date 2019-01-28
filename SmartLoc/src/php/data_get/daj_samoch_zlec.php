@@ -10,7 +10,7 @@ $grupa_id = $_SESSION['grupa_id'];
 // pobranie zestawu danych zależnych od grupy i firmy użytkownika
 $data = false;
 
-if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5) {
+if ($grupa_id === 1 || $grupa_id === 2 || $grupa_id === 3 || $grupa_id === 4 || $grupa_id === 5 || $grupa_id === 100) {
 
 //    global $ROOT;
     require __DIR__ . '/../database/database_simple_requests.php';
@@ -100,7 +100,8 @@ function dajZleceniaWybrane($grupa_id, $warunki) {
             FROM public.sl_samochod_zlecenie 
             
             WHERE ' . $warunki . ' ' . $gosc . ';';
-
+//' AND nr_zlec_naszego > 1899999' . 
+    
     return BazaPg::sqlZapytanie(null, $sql, null, false);
 }
 

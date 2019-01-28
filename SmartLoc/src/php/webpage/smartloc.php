@@ -94,11 +94,11 @@ $slownik = dajSlownik(false);
 
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <?php if ($gr < 3) { ?>
+        <?php if ($gr < 3 || $gr == 100) { ?>
             <script src="../js/screen_orders/order_list.js"></script>
             <script src="../js/screen_orders/actions_order_list.js"></script>
 
-        <?php } if ($gr < 3 || $gr == 5) { ?>
+        <?php } if ($gr < 3 || $gr == 100 || $gr == 5) { ?>
             <link rel="stylesheet" type="text/css" href="../css/0001_wymiary_sped.css"> 
             <script src="../js/views/viewParamsForw.js"></script>
             <script src="../js/actions/actions_forwarder.js"></script>
@@ -132,7 +132,7 @@ $slownik = dajSlownik(false);
         <?php } ?>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <?php if($gr<3){ ?>
+        <?php if($gr < 3 || $gr == 100){ ?>
         <script src="../js/dialog/window_add_user.js"></script>
         <script src="../js/dialog/window_addr_status.js"></script>
         <?php } ?>
@@ -140,6 +140,15 @@ $slownik = dajSlownik(false);
     </head>
 
     <body onload="smartloc_init()">
+
+        <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
+        <?php if($gr == 100){ ?>
+        <script src="../dev/js/jscolor.js"></script>
+	<script>
+	function setTextColor(picker) {document.getElementById('prawa_menu').style.backgroundColor = '#' + picker.toString()}
+	</script>
+        <?php } ?>
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
         <div id="smartloc">
 
@@ -160,7 +169,7 @@ $slownik = dajSlownik(false);
                             <td id="nag_nr_zlec_naszego" class="td_nr_zlec_naszego" data-tx="nr_zlec_naszego"></td>
                             <?php } ?>
 
-                            <?php if($gr<3){ ?>
+                            <?php if($gr < 3 || $gr == 100){ ?>
                             <td id="nag_klient" class="td_klient" data-tx="klient"></td>
                             <?php } ?>
 
@@ -168,7 +177,7 @@ $slownik = dajSlownik(false);
                             <td id="nag_nr_zlec_klienta" class="td_nr_zlec_klienta" data-tx="nr_zlec_klienta"></td>
                             <?php } ?>
 
-                            <?php if($gr<3){ ?>
+                            <?php if($gr < 3 || $gr == 100){ ?>
                             <td id="nag_przewoznik" class="td_przewoznik" data-tx="przewoznik"></td>
                             <?php } ?>
 
@@ -197,7 +206,7 @@ $slownik = dajSlownik(false);
                     </div>
                 </div>
 
-                <?php if($gr<3){ ?>
+                <?php if($gr < 3 || $gr == 100){ ?>
                 <!--=========================================================-->
                 <div id="zlecenia" class="ukryj">
                     <div id="zlec_naglowki" class="naglowki">
@@ -239,12 +248,12 @@ $slownik = dajSlownik(false);
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2 data-tx="zlecenie"></h2>
                         <h3 id="wiad_nr_zlec_naszego"></h3>
-                        <?php if($gr<3){ ?>
+                        <?php if($gr < 3 || $gr == 100){ ?>
                         <h3 id="wiad_przewoznik"></h3>
                         <?php } ?>
                     </div>
 
-                    <?php if($gr<3){ ?>
+                    <?php if($gr < 3 || $gr == 100){ ?>
                     <div id="wiadom_klient" class="wiadom_naglow">
                         <h2 data-tx="klient"></h2>
                         <h3 id="wiad_klient"></h3>
@@ -282,7 +291,7 @@ $slownik = dajSlownik(false);
             <div id="prawa" class="prawa_glowna">
 
                 <!--=========================================================-->
-                <div id="prawa_menu">
+                <div id="prawa_menu" <?php if($gr == 100){ ?>class="jscolor {valueElement:null, onFineChange:'setTextColor(this)'}}"<?php } ?>>
                     <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
                     <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
                     
@@ -371,7 +380,7 @@ $slownik = dajSlownik(false);
 
                     <input id="prz_sam_zlecenia" type="button" class="przycisk" data-tx="zlecenia" value=" ">
 
-                    <?php if($gr<3){ ?> 
+                    <?php if($gr < 3 || $gr == 100){ ?> 
                     <input id="prz_zlec_szukaj" type="button" class="przycisk ukryj" data-tx="szukaj" value=" ">
                     <input id="prz_zlec_odswiez" type="button" class="przycisk ukryj" data-tx="odswiez_zlecenia">
                     <?php } ?>
@@ -467,7 +476,7 @@ $slownik = dajSlownik(false);
                     </div>
                 </div>
 
-                <?php if ($gr < 3) { ?>
+                <?php if ($gr < 3 || $gr == 100) { ?>
                 <!--=========================================================-->
                 <div id="okno_akcje_samochodu" class="okno ukryj">
                     <div id="div_akc_sam_nagl">
@@ -497,7 +506,7 @@ $slownik = dajSlownik(false);
                 <div id="okno_menu" class="okno ukryj">
                     <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo" value=" ">
 
-                    <?php if ($gr < 3) { ?>
+                    <?php if ($gr < 3 || $gr == 100) { ?>
                     <input id="prz_ust_kontr_aut" type="button" class="przyc_menu" data-tx="ustawienia_kontroli_aut" value=" ">
                     <input id="prz_alarmy" type="button" class="przyc_menu" data-tx="alarmy" value=" ">
                     <input id="prz_dodaj_uzytk" type="button" class="przyc_menu" data-tx="dodaj_uzytkownika" value=" ">
@@ -535,7 +544,7 @@ $slownik = dajSlownik(false);
 
                     <form id="form_nowy_uzytk" class="form_dane">
 
-                        <?php if ($gr < 3) { ?>
+                        <?php if ($gr < 3 || $gr == 100) { ?>
                         <div id="div_nowy_uzytk" class="form_dane">
 
                             <!-- ........................................... --> 
@@ -595,7 +604,7 @@ $slownik = dajSlownik(false);
 
                             <h2 id="lab_zlec_zamkn_nr" data-tx="tyt_zlec_zamkn_nr" class="sub_tytul"></h2>
 
-                            <?php  if ($gr < 3) { ?>
+                            <?php  if ($gr < 3 || $gr == 100) { ?>
                             <h2 id="zlec_zamkn_nr_nasz_lab" data-tx="nr_zlec_zamkn_naszego" class="form_opis_pola"></h2>
                             <input id="zlec_zamkn_nr_nasz" type="text" pattern="[1-2]{1}[0-9]{6}" class="pole_tekst"></select>
                             <?php } ?>
@@ -627,7 +636,7 @@ $slownik = dajSlownik(false);
 
                             <h2 id="lab_zlec_zamkn_kryteria" data-tx="tyt_zlec_zamkn_kryteria" class="sub_tytul"></h2>
 
-                            <?php  if ($gr < 3) { ?>
+                            <?php  if ($gr < 3 || $gr == 100) { ?>
                             <h2 id="zlec_zamkn_klient_lab" data-tx="klient" class="form_opis_pola"></h2>
                             <select id="zlec_zamkn_klient" class="pole_tekst"></select>
 
@@ -646,7 +655,7 @@ $slownik = dajSlownik(false);
                             <select id="zlec_zamkn_kierowca" class="pole_tekst"></select>
                             <?php } ?>
 
-                            <?php  if ($gr < 3) { ?>
+                            <?php  if ($gr < 3 || $gr == 100) { ?>
                             <h2 id="zlec_zamkn_spedytor_lab" data-tx="zlec_zamkn_sped" class="form_opis_pola"></h2>
                             <select id="zlec_zamkn_spedytor" class="pole_tekst"></select>
                             <?php } ?>
@@ -665,7 +674,7 @@ $slownik = dajSlownik(false);
                 </div>
 
                 <!--=========================================================-->
-                <?php if($gr<3){ ?>
+                <?php if($gr < 3 || $gr == 100){ ?>
                 <div id="okno_adres_zlec" class="okno ukryj">
                     <h2 id="lab_adr_zlec_kolejn" class="dialog_lab">załadunek 2</h2>
                     <h2 id="lab_adr_zlec_kontrah" class="dialog_lab">Roquette Freres SA</h2>
