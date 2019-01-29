@@ -96,4 +96,20 @@
     <string name="rodo_notification_negative_button_text">Wyjdź</string>
     <string name="button_loading_arrived">Jestem na załadunku</string>
     <string name="button_unloading_arrived">Jestem na rozładunku</string>
+
+    <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
+    <string name="permissions_explanation_dialog_title">UWAGA</string>
+    <string name="permissions_explanation_dialog_message">Aby używać aplikacji muszą zostać przyznane
+        wszystkie uprawnienia.
+    </string>
+    <string name="permissions_explanation_dialog_negative_button_text">Wyjdź</string>
+    <string name="permissions_explanation_dialog_positive_button_text">Przyznaj</string>
+
+    <!-- DISABLED PERMISSION DIALOG SECTION -->
+    <string name="disabled_permission_dialog_titile">UWAGA</string>
+    <string name="disabled_permission_dialog_message">Pewne uprawnienia zostały odrzucone z opcją
+        "Nie pytaj ponownie". Przyznaj wszystkie uprawnienia przechodząc do [Ustawienia] -> [Uprawnienia]
+    </string>
+    <string name="disabled_permission_negative_button_text">Wyjdź</string>
+    <string name="disabled_permission_positive_button_text">Ustawienia</string>
 </resources>

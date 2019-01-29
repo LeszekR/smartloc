@@ -21,7 +21,7 @@ public class AskPermissionsDialog {
 
     // NEW INSTANCE
     //==============================================================================================
-    public static AlertDialog newInstance(@NonNull final Activity activity) {
+    /*public static AlertDialog newInstance(@NonNull final Activity activity) {
 
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 
@@ -48,5 +48,5 @@ public class AskPermissionsDialog {
                 });
 
         return builder.create();
-    }
+    }*/
 }

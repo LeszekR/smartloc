@@ -3,7 +3,10 @@ package smartloc.truckPhone.main;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.Application;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Handler;
+import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.util.Log;
 
@@ -95,14 +98,21 @@ public class Main extends Application {
 
         checkLateInit(activity);
 
-        // make sure that the tracking status is correct
-        if (persistentData.isTrackingEnabled())
-            TrackingOnOff.startTracking();
-        else
-            TrackingOnOff.stopTracking();
+        if (persistentData.isRodoAccepted()) {
 
-        // ask user to turn on gps
-        Util.askToTurnOnGpsIfShould(activity);
+            if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
+                // Make sure that the tracking status is correct
+                if (persistentData.isTrackingEnabled())
+                    TrackingOnOff.startTracking();
+                else
+                    TrackingOnOff.stopTracking();
+
+                Util.askToTurnOnGpsIfShould(activity);
+            }
+            else {
+                Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
+            }
+        }
     }
 
     public void onActivityRestarted(@NonNull Activity activity) {
@@ -115,6 +125,62 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
+
+        BaseActivity baseActivity = (BaseActivity) activity;
+
+        if (baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
+            NotificationDialogFragment fragment = createNotificationDialog(
+                    getResources().getString(R.string.permissions_explanation_dialog_title),
+                    getResources().getString(R.string.permissions_explanation_dialog_message),
+                    getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
+                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
+            );
+
+            fragment.setNegativeButtonListener(v -> {
+                fragment.dismiss();
+                Util.exit();
+            });
+
+            fragment.setPositiveButtonListener(v -> {
+                baseActivity.setShouldShowRequestDialog(false);
+                baseActivity.setReturnFromCallback(false);
+                fragment.dismiss();
+                Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
+            });
+
+            fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
+            return;
+        }
+
+        if (!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
+            NotificationDialogFragment fragment = createNotificationDialog(
+                    getResources().getString(R.string.disabled_permission_dialog_titile),
+                    getResources().getString(R.string.disabled_permission_dialog_message),
+                    getResources().getString(R.string.disabled_permission_negative_button_text),
+                    getResources().getString(R.string.disabled_permission_positive_button_text)
+            );
+
+            fragment.setNegativeButtonListener(v -> {
+                fragment.dismiss();
+                Util.exit();
+            });
+
+            fragment.setPositiveButtonListener(v -> {
+                baseActivity.setShouldShowRequestDialog(false);
+                baseActivity.setReturnFromCallback(false);
+
+                fragment.dismiss();
+
+                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", getPackageName(), null));
+
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+            });
+
+            fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
+            return;
+        }
 
         // ensure google play services available
         ensureGooglePlayServicesAvailable(activity);

@@ -94,4 +94,20 @@
     <string name="rodo_notification_negative_button_text">Quit</string>
     <string name="button_loading_arrived">Arrived to loading place</string>
     <string name="button_unloading_arrived">Arrived to unloading place</string>
+
+    <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
+    <string name="permissions_explanation_dialog_title">CAUTION</string>
+    <string name="permissions_explanation_dialog_message">In order to use this application
+        all permissions must be granted.
+    </string>
+    <string name="permissions_explanation_dialog_negative_button_text">Quit</string>
+    <string name="permissions_explanation_dialog_positive_button_text">Grant</string>
+
+    <!-- DISABLED PERMISSION DIALOG SECTION -->
+    <string name="disabled_permission_dialog_titile">CAUTION</string>
+    <string name="disabled_permission_dialog_message">Some permissions have been denied with
+        "Don't ask again" option. Grant all permissions at [Settings] -> [Permissions]
+    </string>
+    <string name="disabled_permission_negative_button_text">Quit</string>
+    <string name="disabled_permission_positive_button_text">Settings</string>
 </resources>
