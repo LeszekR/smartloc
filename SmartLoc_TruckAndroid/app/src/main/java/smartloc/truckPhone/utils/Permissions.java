@@ -1,81 +1,66 @@
 package smartloc.truckPhone.utils;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.pm.PackageManager;
-import android.support.annotation.NonNull;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
 
-// źrodło:
-// https://stackoverflow.com/questions/34342816/android-6-0-multiple-permissions
+import java.util.LinkedList;
+import java.util.List;
 
-//==================================================================================================
+import smartloc.truckPhone.config.Config;
+
 public class Permissions {
 
-    // Constants
-    // permissions must match those in AndroidManifest.xml
-    private static final String[] REQUIRED_PERMISSIONS = {
-            "android.permission.INTERNET",
-            "android.permission.ACCESS_NETWORK_STATE",
-            "android.permission.ACCESS_FINE_LOCATION",
-            "android.permission.ACCESS_COARSE_LOCATION",
-            "android.permission.READ_PHONE_STATE",
-            "android.permission.READ_SMS",
-            "android.permission.SEND_SMS",
-            "android.permission.CAMERA",
-            "android.permission.WRITE_EXTERNAL_STORAGE"
+    private Permissions() {}
+
+    private static final String[] APP_PERMISSIONS = {
+            Manifest.permission.INTERNET,
+            Manifest.permission.ACCESS_NETWORK_STATE,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.READ_SMS,
+            Manifest.permission.SEND_SMS,
+            Manifest.permission.CAMERA,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.READ_EXTERNAL_STORAGE
     };
 
-    private static final int REQUEST_CODE = 0;
+    public static boolean checkIfAllPermissionsAreGranted(Activity activity) {
 
+        int ungrantedPermissionsCount = 0;
 
-    // PUBLIC
-    //==============================================================================================
-    public static void checkPermissions(@NonNull Activity activity) {
-        if (!hasPermissions(activity))
-            ActivityCompat.requestPermissions(activity, REQUIRED_PERMISSIONS, REQUEST_CODE);
-    }
-
-
-    //----------------------------------------------------------------------------------------------
-    public static boolean checkGrantResults(int[] grantResults) {
-        for (int i = 0; i < grantResults.length; i++)
-            if (grantResults[i] == PackageManager.PERMISSION_DENIED)
-                return false;
-        return true;
-    }
-
-//    public static boolean checkGrantResults(
-//            int requestCode,
-//            String permissions[],
-//            int[] grantResults) {
-//
-//        switch (requestCode) {
-//            case REQUEST_CODE:
-//                if (Arrays.asList(grantResults).contains(PackageManager.PERMISSION_DENIED))
-//                    return false;
-//
-//            default:
-//                break;
-//        }
-//
-//        return true;
-//    }
-
-
-    // PRIVATE
-    //==============================================================================================
-    private static boolean hasPermissions(@NonNull Activity activity) {
-
-        for (String permission : REQUIRED_PERMISSIONS) {
-
-            int permissionCheck = ContextCompat.checkSelfPermission(activity, permission);
-
-            if (permissionCheck != PackageManager.PERMISSION_GRANTED) {
-                return false;
-            }
+        for (String permission : APP_PERMISSIONS) {
+            if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
+                ungrantedPermissionsCount++;
         }
 
-        return true;
+        if (ungrantedPermissionsCount == 0)
+            return true;
+
+        return false;
+    }
+
+    public static List<String> getUngrantedPermissions(Activity activity) {
+
+        List<String> permissions = new LinkedList<>();
+
+        for (String permission : APP_PERMISSIONS) {
+
+            if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
+                permissions.add(permission);
+        }
+
+        return permissions;
+    }
+
+    public static void grantPermissions(Activity activity, List<String> permissions) {
+
+        ActivityCompat.requestPermissions(activity,
+                permissions.toArray(new String[permissions.size()]),
+                Config.PERMISSIONS_REQUEST_CODE
+        );
     }
 }
