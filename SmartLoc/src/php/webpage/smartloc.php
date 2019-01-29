@@ -144,6 +144,7 @@ $slownik = dajSlownik(false);
         <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr == 100){ ?>
         <script src="../dev/js/jscolor.js"></script>
+        <script src="../dev/js/css_toggler.js"></script>
 	<script>
 	function setTextColor(picker) {document.getElementById('prawa_menu').style.backgroundColor = '#' + picker.toString()}
 	</script>
@@ -286,7 +287,6 @@ $slownik = dajSlownik(false);
                 <?php } ?>
             </div>
 
-
             <!--=============================================================-->
             <div id="prawa" class="prawa_glowna">
 
@@ -298,13 +298,13 @@ $slownik = dajSlownik(false);
                     <!--<input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">-->
                     <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value=" ">
 
-<!--                    <input id="prz_A" type="button" class="przyc_maly" data-tx="A" value=" ">
-                    <input id="prz_a" type="button" class="przyc_maly" data-tx="a" value=" ">-->
-
                     <input id="prz_fr" type="button" class="przyc_maly" data-tx="fr" value=" ">
                     <input id="prz_en" type="button" class="przyc_maly" data-tx="en" value=" ">
                     <input id="prz_pl" type="button" class="przyc_maly" data-tx="pl" value=" ">
 
+                    <?php if($gr == 100){ ?>
+                    <input id="prz_pl" type="button" class="przyc_sredni" value="Colour test" onclick="TEST_setOneColor()">
+                    <?php } ?>
                 </div>
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->

@@ -980,7 +980,7 @@ var jsc = {
 
 	jscolor : function (targetElement, options) {
 
-                // ADDED function
+                // LR: ADDED function
                 this.originalColor = function (targetElement, cssProperty) {
                     return $(targetElement).css(cssProperty);
                 }
@@ -1858,9 +1858,6 @@ jsc.jscolor.installByClassName = function (className) {
 //	jsc.tryInstallOnElements(buttonElms, className);
 
 	var jscolorElms = document.getElementsByClassName(jsc.jscolor.lookupClass);
-        // *******************************************
-        console.log("Znaleziono elementy: " + jscolorElms.toString());
-        // *******************************************
 	jsc.tryInstallOnElements(jscolorElms, className);
 };
 

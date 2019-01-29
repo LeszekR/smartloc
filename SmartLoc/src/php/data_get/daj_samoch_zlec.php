@@ -55,6 +55,12 @@ function dajZleceniaWybrane($grupa_id, $warunki) {
 //    if ($warunki === '') {
 //        $warunki = '(status IS NULL OR NOT status = \'r\') AND NOT zrealizowane = true';
 //    }
+    
+    // dla celów dev - ograniczamy do tylko trochę zleceń
+    $warunki = $warunki . ' ' . ' AND nr_zlec_naszego > \'1899999\'';
+    $limit = ' LIMIT 10';
+//    $limit = '';
+    
     // dostosowanie zapytania do uprawnień użytkownika (spedytor, klient, przewoźnik)
     switch ($grupa_id) {
 
@@ -99,8 +105,7 @@ function dajZleceniaWybrane($grupa_id, $warunki) {
             
             FROM public.sl_samochod_zlecenie 
             
-            WHERE ' . $warunki . ' ' . $gosc . ';';
-//' AND nr_zlec_naszego > 1899999' . 
+            WHERE ' . $warunki . ' ' . $gosc . $limit . ';';
     
     return BazaPg::sqlZapytanie(null, $sql, null, false);
 }
@@ -174,8 +179,8 @@ function kryteriaZlecZamkn($grupa_id) {
     // oraz zlecenia zakończone nie dawniej niż $daysAfter od dzisiaj
     else {
         $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
-        $kryteria = "(status IS NULL OR NOT status = 'r') AND zrealizowane = false"
-                . ordersTimePeriod($grupa_id, $ini['daysAfterUnload']);
+        $kryteria = "(status IS NULL OR NOT status = 'r') "
+                . "AND (zrealizowane = false ". ordersTimePeriod($grupa_id, $ini['daysAfterUnload']) .")";
     }
 
 
