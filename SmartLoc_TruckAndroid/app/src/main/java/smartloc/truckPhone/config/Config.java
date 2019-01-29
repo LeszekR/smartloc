@@ -149,4 +149,9 @@ public class Config {
      * Kod odpowiedzi RODO
      */
     public static final String RODO_RESPONSE = "rodo_response";
+
+    /**
+     * Kod żądania uprawnień
+     */
+    public static final int PERMISSIONS_REQUEST_CODE = 12345;
 }
