@@ -73,7 +73,6 @@ public abstract class BaseActivity
         Main.getInstance().onActivityRestarted(this);
     }
 
-
     // ActivityCompat.OnRequestPermissionsResultCallback
     //==============================================================================================
     @Override
@@ -125,7 +124,7 @@ public abstract class BaseActivity
 
                     // Check permissions for the first time
                     if (!Permissions.checkIfAllPermissionsAreGranted(this)) {
-                        Permissions.grantPermissions(this, Permissions.getUngrantedPermissions(this));
+                        //Permissions.grantPermissions(this, Permissions.getUngrantedPermissions(this));
                     }
                     else {
                         // Debug late init

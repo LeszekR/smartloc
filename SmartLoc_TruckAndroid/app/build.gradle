@@ -63,8 +63,7 @@ android {
     }
     defaultConfig {
         applicationId "smartloc.truckPhone"
-        minSdkVersion rootProject.ext.minSdkVersion
-
+        minSdkVersion 23
         // The targetSdkVersion attribute does not prevent your app from being installed on
         // platform versions that are higher than the specified value, but it is important because
         // it indicates to the system whether your app should inherit behavior changes in newer
@@ -75,10 +74,8 @@ android {
         // app alarms and preserve system power, but the system will retain the previous API
         // behavior for your app if your target API level is lower than "19".
         // https://developer.android.com/guide/practices/compatibility#java
-        targetSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion 28
 //        targetSdkVersion rootProject.ext.targetSdkVersion
-
-        versionCode rootProject.ext.versionCode
         versionName rootProject.ext.versionName
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
     }
@@ -87,7 +84,6 @@ android {
     flavorDimensions 'stage'
 //    flavorDimensions 'stage', 'api'
     productFlavors {
-
         // dimension: stage
         // ..........................................
         // exclude language and density versions for quicker build while developing
@@ -96,14 +92,12 @@ android {
             versionNameSuffix "-dev"
 //            applicationIdSuffix '.dev'
             resConfigs 'pl', 'en', 'hdpi'
-
 //            // To avoid using legacy multidex when building from the command line,
 //            // set minSdkVersion to 21 or higher. When using Android Studio 2.3 or higher,
 //            // the build automatically avoids legacy multidex when deploying to a device running
 //            // API level 21 or higher—regardless of what you set as your minSdkVersion.
 //            minSdkVersion 21
         }
-
         // include all language and density versions for full range of APKs in the final bundle
         prod {
             dimension 'stage'
@@ -113,7 +107,6 @@ android {
             // the defaultConfig block instead. You still need to create this flavor.
             // Otherwise, all variants use the "dev" flavor configurations.
         }
-
 //        // Do NOT differentiate for api versions - the app does not differ in its features for any version
 //        // dimension: api version
 //        // ..........................................

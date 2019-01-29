@@ -47,6 +47,7 @@ import static smartloc.truckPhone.utils.Util.getPhoneNumber;
 public class Main extends Application {
 
     private static final String LOG_TAG = "Main";
+    private boolean PERM_FIRST_RUN = true;
 
     //Constants
     // TODO przenieść ustawianie UPDATE_DELTA_MS do pliku konfiguracyjnego
@@ -96,22 +97,19 @@ public class Main extends Application {
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity) {
 
+        BaseActivity baseActivity = (BaseActivity) activity;
+
         checkLateInit(activity);
 
         if (persistentData.isRodoAccepted()) {
 
-            if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
-                // Make sure that the tracking status is correct
-                if (persistentData.isTrackingEnabled())
-                    TrackingOnOff.startTracking();
-                else
-                    TrackingOnOff.stopTracking();
+            if (persistentData.isTrackingEnabled())
+                TrackingOnOff.startTracking();
+            else
+                TrackingOnOff.stopTracking();
 
-                Util.askToTurnOnGpsIfShould(activity);
-            }
-            else {
-                Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
-            }
+
+            Util.askToTurnOnGpsIfShould(activity);
         }
     }
 
@@ -119,8 +117,13 @@ public class Main extends Application {
 
         BaseActivity baseActivity = (BaseActivity) activity;
 
-        if (!Permissions.checkIfAllPermissionsAreGranted(baseActivity))
-            Permissions.grantPermissions(baseActivity, Permissions.getUngrantedPermissions(baseActivity));
+        // Prevention from re-displaying permission dialog when screen was off when RODO is not accepted
+        if (persistentData.isRodoAccepted()) {
+            if (!Permissions.checkIfAllPermissionsAreGranted(baseActivity)) {
+                baseActivity.setShouldShowRequestDialog(false);
+                baseActivity.setReturnFromCallback(false);
+            }
+        }
     }
 
     //----------------------------------------------------------------------------------------------
@@ -128,99 +131,111 @@ public class Main extends Application {
 
         BaseActivity baseActivity = (BaseActivity) activity;
 
-        if (baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
-            NotificationDialogFragment fragment = createNotificationDialog(
-                    getResources().getString(R.string.permissions_explanation_dialog_title),
-                    getResources().getString(R.string.permissions_explanation_dialog_message),
-                    getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
-                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
-            );
 
-            fragment.setNegativeButtonListener(v -> {
-                fragment.dismiss();
-                Util.exit();
-            });
+        if (persistentData.isRodoAccepted()) {
 
-            fragment.setPositiveButtonListener(v -> {
-                baseActivity.setShouldShowRequestDialog(false);
-                baseActivity.setReturnFromCallback(false);
-                fragment.dismiss();
+            if (!Permissions.checkIfAllPermissionsAreGranted(activity) && PERM_FIRST_RUN) {
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
-            });
-
-            fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
-            return;
-        }
-
-        if (!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
-            NotificationDialogFragment fragment = createNotificationDialog(
-                    getResources().getString(R.string.disabled_permission_dialog_titile),
-                    getResources().getString(R.string.disabled_permission_dialog_message),
-                    getResources().getString(R.string.disabled_permission_negative_button_text),
-                    getResources().getString(R.string.disabled_permission_positive_button_text)
-            );
-
-            fragment.setNegativeButtonListener(v -> {
-                fragment.dismiss();
-                Util.exit();
-            });
-
-            fragment.setPositiveButtonListener(v -> {
-                baseActivity.setShouldShowRequestDialog(false);
-                baseActivity.setReturnFromCallback(false);
-
-                fragment.dismiss();
-
-                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", getPackageName(), null));
-
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(intent);
-            });
-
-            fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
-            return;
-        }
-
-        // ensure google play services available
-        ensureGooglePlayServicesAvailable(activity);
-
-        // show phone number dialog
-        if (getPhoneNumber() == null) {
-            AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
-            phoneNumberDialog.show();
-        }
-
-        // show network error dialog
-        LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
-
-        if (lastNetworkRequestStatus != null
-                && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
-
-            int statusCode = lastNetworkRequestStatus.getStatusCode();
-
-            // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
-            // is the same we have now (it could change in the meantime)
-            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
-
-            String persistentPassword = persistentData.getPassword();
-            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
-            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
-
-            if (unauthorized || samePassword) {
-
-                // set password to null because it's invalid
-                persistentData.setPassword(null);
-
-                AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
-                        activity,
-                        statusCode,
-                        lastNetworkRequestStatus.getResponse());
-
-                networkErrorDialog.show();
+                PERM_FIRST_RUN = false;
             }
 
-            persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
+            if (baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
+                NotificationDialogFragment fragment = createNotificationDialog(
+                        getResources().getString(R.string.permissions_explanation_dialog_title),
+                        getResources().getString(R.string.permissions_explanation_dialog_message),
+                        getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
+                        getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
+                );
+
+                fragment.setNegativeButtonListener(v -> {
+                    fragment.dismiss();
+                    Util.exit();
+                });
+
+                fragment.setPositiveButtonListener(v -> {
+                    baseActivity.setShouldShowRequestDialog(false);
+                    baseActivity.setReturnFromCallback(false);
+                    fragment.dismiss();
+                    Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
+                });
+
+                fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
+                return;
+            }
+
+            if (!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
+                NotificationDialogFragment fragment = createNotificationDialog(
+                        getResources().getString(R.string.disabled_permission_dialog_titile),
+                        getResources().getString(R.string.disabled_permission_dialog_message),
+                        getResources().getString(R.string.disabled_permission_negative_button_text),
+                        getResources().getString(R.string.disabled_permission_positive_button_text)
+                );
+
+                fragment.setNegativeButtonListener(v -> {
+                    fragment.dismiss();
+                    Util.exit();
+                });
+
+                fragment.setPositiveButtonListener(v -> {
+                    //baseActivity.setShouldShowRequestDialog(false);
+                    //baseActivity.setReturnFromCallback(false);
+
+                    fragment.dismiss();
+
+                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                            Uri.fromParts("package", getPackageName(), null));
+
+                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                });
+
+                PERM_FIRST_RUN = true;
+
+                fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
+                return;
+            }
+
+                // ensure google play services available
+                ensureGooglePlayServicesAvailable(activity);
+
+                // show phone number dialog
+                if (getPhoneNumber() == null) {
+                    AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
+                    phoneNumberDialog.show();
+                }
+
+                // show network error dialog
+                LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+
+                if (lastNetworkRequestStatus != null
+                        && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+
+                    int statusCode = lastNetworkRequestStatus.getStatusCode();
+
+                    // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
+                    // is the same we have now (it could change in the meantime)
+                    boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+
+                    String persistentPassword = persistentData.getPassword();
+                    String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
+                    boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+
+                    if (unauthorized || samePassword) {
+
+                        // set password to null because it's invalid
+                        persistentData.setPassword(null);
+
+                        AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
+                                activity,
+                                statusCode,
+                                lastNetworkRequestStatus.getResponse());
+
+                        networkErrorDialog.show();
+                    }
+
+                    persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
+                }
+
         }
     }
 
