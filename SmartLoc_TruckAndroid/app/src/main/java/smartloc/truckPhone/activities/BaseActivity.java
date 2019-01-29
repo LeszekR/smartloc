@@ -1,15 +1,19 @@
 package smartloc.truckPhone.activities;
 
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
 
+import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.AskPermissionsDialog;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.Permissions;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
@@ -68,6 +72,35 @@ public abstract class BaseActivity
 //            Util.exit();
         } else
             Main.getInstance().setPermissionsGranted(true);
+    }
+
+    // Activity.onActivityResult Callback
+    // =============================================================================================
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == Config.RODO_AGREEMENT_REQUEST_CODE) {
+            if (data != null) {
+                boolean flag = data.getBooleanExtra(Config.RODO_RESPONSE, false);
+
+                if (flag) {
+                    Log.d(LOG_TAG, "Rodo zaakceptowane");
+                    Main.getInstance().getPersistentData().setRodoAccepted(flag);
+                }
+                else {
+                    Log.d(LOG_TAG, "Rodo niezaakceptowane");
+                    Main.getInstance().getPersistentData().setRodoAccepted(flag);
+                    this.finish();
+                    Util.exit();
+                }
+            }
+        }
+    }
+
+    public void startRodoActivity() {
+        Intent intent = new Intent(this, RodoActivity.class);
+        startActivityForResult(intent, Config.RODO_AGREEMENT_REQUEST_CODE);
     }
 
 
