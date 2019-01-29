@@ -1,6 +1,7 @@
 package smartloc.truckPhone.activities;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
@@ -8,11 +9,14 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 
+import java.util.LinkedList;
+import java.util.List;
+
 import smartloc.truckPhone.config.Config;
-import smartloc.truckPhone.dialogs.AskPermissionsDialog;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -66,18 +70,36 @@ public abstract class BaseActivity
     // ActivityCompat.OnRequestPermissionsResultCallback
     //==============================================================================================
     @Override
-    public void onRequestPermissionsResult(
-            int requestCode,
-            @NonNull String permissions[],
-            @NonNull int[] grantResults) {
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
 
-//        if (!Permissions.checkGrantResults(requestCode, permissions, grantResults)) {
-        if (!Permissions.checkGrantResults(grantResults)) {
-            AskPermissionsDialog.newInstance(this).show();
-//            MyLog.i(LOG_TAG, "Required permissions not granted. Stopping everything.");
-//            Util.exit();
-        } else
-            Main.getInstance().setPermissionsGranted(true);
+        List<String> neededPermissions = new LinkedList<>();
+
+        if (requestCode == Config.PERMISSIONS_REQUEST_CODE) {
+
+            // Get permission grant results
+            for (int i = 0; i < grantResults.length; i++) {
+
+                // Add only permissions that are not granted
+                if (grantResults[i] == PackageManager.PERMISSION_DENIED)
+                    neededPermissions.add(permissions[i]);
+            }
+
+            // Check if all permissions are granted
+            if (!neededPermissions.isEmpty()) {
+
+                for (String permission : neededPermissions) {
+                    if (ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
+                        shouldShowRequestDialog = true;
+                        returnFromCallback = true;
+                    }
+                    else {
+                        shouldShowRequestDialog = false;
+                        returnFromCallback = true;
+                        break;
+                    }
+                }
+            }
+        }
     }
 
     // Activity.onActivityResult Callback
@@ -93,6 +115,15 @@ public abstract class BaseActivity
                 if (flag) {
                     Log.d(LOG_TAG, "Rodo zaakceptowane");
                     Main.getInstance().getPersistentData().setRodoAccepted(flag);
+
+                    // Check permissions for the first time
+                    if (!Permissions.checkIfAllPermissionsAreGranted(this)) {
+                        Permissions.grantPermissions(this, Permissions.getUngrantedPermissions(this));
+                    }
+                    else {
+                        // Debug late init
+                        DebugSettings.doDebugLateInit();
+                    }
                 }
                 else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
@@ -120,5 +151,21 @@ public abstract class BaseActivity
     @Nullable
     public static BaseActivity getCurrentActivity() {
         return currentActivity;
+    }
+
+    public boolean isShouldShowRequestDialog() {
+        return shouldShowRequestDialog;
+    }
+
+    public boolean isReturnFromCallback() {
+        return returnFromCallback;
+    }
+
+    public void setReturnFromCallback(boolean returnFromCallback) {
+        this.returnFromCallback = returnFromCallback;
+    }
+
+    public void setShouldShowRequestDialog(boolean shouldShowRequestDialog) {
+        this.shouldShowRequestDialog = shouldShowRequestDialog;
     }
 }

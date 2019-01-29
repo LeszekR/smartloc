@@ -209,12 +209,8 @@ public class Main extends Application {
                 });
 
                 fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
-
             }
         }
-
-        // debug late init
-        DebugSettings.doDebugLateInit();
     }
 
     private NotificationDialogFragment createNotificationDialog(String title, String message,
