@@ -66,6 +66,13 @@ public abstract class BaseActivity
         currentActivity = null;
     }
 
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        currentActivity = this;
+        Main.getInstance().onActivityRestarted(this);
+    }
+
 
     // ActivityCompat.OnRequestPermissionsResultCallback
     //==============================================================================================

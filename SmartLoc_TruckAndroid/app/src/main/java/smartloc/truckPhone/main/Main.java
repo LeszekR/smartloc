@@ -105,6 +105,14 @@ public class Main extends Application {
         Util.askToTurnOnGpsIfShould(activity);
     }
 
+    public void onActivityRestarted(@NonNull Activity activity) {
+
+        BaseActivity baseActivity = (BaseActivity) activity;
+
+        if (!Permissions.checkIfAllPermissionsAreGranted(baseActivity))
+            Permissions.grantPermissions(baseActivity, Permissions.getUngrantedPermissions(baseActivity));
+    }
+
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
 
