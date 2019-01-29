@@ -15,6 +15,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.net.HttpURLConnection;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
@@ -183,22 +184,17 @@ public class Main extends Application {
 
         MyLog.v(LOG_TAG, "Late init.");
 
-        // check permissions
-        Permissions.checkPermissions(activity);
-
         // Create RODO dialog
         if (persistentData.isFirstRun()) {
             // Display RODO dialog
-            MainActivity mainActivity = (MainActivity) activity;
-            mainActivity.startRodoActivity();
+            BaseActivity baseActivity = (BaseActivity) activity;
+            baseActivity.startRodoActivity();
 
             persistentData.setFirstRun(false);
         }
         else {
             // If application is launched second time, check RODO agreement, if refused, show info
             // and close up
-            MainActivity mainActivity = (MainActivity) activity;
-
             if (!persistentData.isRodoAccepted()) {
                 NotificationDialogFragment fragment =
                         createNotificationDialog(getResources().getString(R.string.rodo_notification_title),
@@ -212,11 +208,10 @@ public class Main extends Application {
                     Util.exit();
                 });
 
-                fragment.show(((MainActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
+                fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
 
             }
         }
-
 
         // debug late init
         DebugSettings.doDebugLateInit();
