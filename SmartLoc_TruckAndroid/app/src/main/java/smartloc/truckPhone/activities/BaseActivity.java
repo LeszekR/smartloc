@@ -1,7 +1,6 @@
 package smartloc.truckPhone.activities;
 
 import android.content.Intent;
-import android.content.pm.ActivityInfo;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
@@ -27,6 +26,13 @@ public abstract class BaseActivity
 
     //Constants
     private static final String LOG_TAG = "BaseActivity";
+    private static final String DIALOG_TAG = "notification_dialog";
+
+    // Flag indicating if permission explanation dialog should be shown
+    private boolean shouldShowRequestDialog = false;
+
+    // Flag indicating if activity is displayed after returning from onRequestPermissionsResult callback
+    private boolean returnFromCallback = false;
 
 
     // AppCompatActivity
