@@ -531,10 +531,19 @@ var jsc = {
 
 	onDocumentMouseDown : function (e) {
 		if (!e) { e = window.event; }
+                                
 		var target = e.target || e.srcElement;
 
 		if (target._jscLinkedInstance) {
-			if (target._jscLinkedInstance.showOnClick) {
+                        // LR --------------------------------------------------
+                        if (!e.shiftKey) 
+                            return;
+                        // -----------------------------------------------------
+			else if (target._jscLinkedInstance.showOnClick) {
+                                // LR ------------------------------------------
+                                if (target._jscLinkedInstance.cssParams == null)
+                                    jscolorOnCreate(target._jscLinkedInstance);
+                                // ---------------------------------------------
 				target._jscLinkedInstance.show();
 			}
 		} else if (target._jscControlName) {
@@ -980,17 +989,11 @@ var jsc = {
 
 	jscolor : function (targetElement, options) {
 
-                // LR: ADDED function
-                this.originalColor = function (targetElement, cssProperty) {
-                    return $(targetElement).css(cssProperty);
-                }
-
 
 		// General options
 		//
-//		this.value = null; // initial HEX color. To change it later, use methods fromString(), fromHSV() and fromRGB()
-		this.value = this.originalColor(targetElement, "backgroundColor"); // initial HEX color. To change it later, use methods fromString(), fromHSV() and fromRGB()
-		this.valueElement = targetElement; // element that will be used to display and input the color code
+		this.value = null; // initial HEX color. To change it later, use methods fromString(), fromHSV() and fromRGB()
+                this.valueElement = null; // element that will be used to display and input the color code
 		this.styleElement = targetElement; // element that will preview the picked color using CSS backgroundColor
 		this.required = true; // whether the associated text <input> can be left empty
 		this.refine = true; // whether to refine the entered color code (e.g. uppercase it and remove whitespace)
@@ -1004,6 +1007,23 @@ var jsc = {
 		this.minV = 0; // min allowed value (brightness) (0 - 100)
 		this.maxV = 100; // max allowed value (brightness) (0 - 100)
 
+
+                // LR ----------------------------------------------------------
+                this.originalColor = function (targetElement, cssProperty) {
+                    return $(targetElement).css(cssProperty);
+                }
+		this.value = this.originalColor(targetElement, "backgroundColor");
+
+                this.paramsList = null;
+                this.inlineParam = null;
+                this.currentMode = null;
+                this.cssParams = null;
+
+//                jscolorOnCreate(this);
+                // -------------------------------------------------------------
+                 
+                 
+                 
 		// Accessing the picked color
 		//
 		this.hsv = [0, 0, 100]; // read-only  [0-360, 0-100, 0-100]
@@ -1021,7 +1041,8 @@ var jsc = {
 		this.smartPosition = true; // automatically change picker position when there is not enough space for it
 		this.sliderSize = 16; // px
 		this.crossSize = 8; // px
-		this.closable = false; // whether to display the Close button
+//		this.closable = false; // whether to display the Close button
+		this.closable = true; // whether to display the Close button
 		this.closeText = 'Close';
 		this.buttonColor = '#000000'; // CSS color
 		this.buttonHeight = 18; // px

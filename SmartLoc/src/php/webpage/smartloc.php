@@ -143,6 +143,7 @@ $slownik = dajSlownik(false);
 
         <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr == 100){ ?>
+        <script src="../dev/js/jscolor_add_in.js"></script>
         <script src="../dev/js/jscolor.js"></script>
         <script src="../dev/js/css_toggler.js"></script>
 	<script>
@@ -291,7 +292,7 @@ $slownik = dajSlownik(false);
             <div id="prawa" class="prawa_glowna">
 
                 <!--=========================================================-->
-                <div id="prawa_menu" <?php if($gr == 100){ ?>class="jscolor {valueElement:null, onFineChange:'setTextColor(this)'}}"<?php } ?>>
+                <div id="prawa_menu" <?php if($gr == 100){ ?>class="jscolor {onFineChange:'setTextColor(this)', paramsList:['okno_backcolor','bord_okno_bordcolor','bord_cienki_bordpixel','bord_gruby_bordpixel']}}"<?php } ?>>
                     <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
                     <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
                     

@@ -37,12 +37,12 @@ select:focus {
     color: przyc_textcolor;
 }
 .przycisk:hover, .przyc_sredni:hover , .przyc_maly:hover, .przyc_menu:hover {
-    background-color: przyc_hover_backcolor;
-    color: przyc_hover_textcolor;
+    background-color: przyc_backhover;
+    color: przyc_texthover;
 }
 .przycisk:active, .przyc_sredni:active , .przyc_maly:active, .przyc_menu:active {
-    background-color: przyc_active_backcolor;
-    color: przyc_active_textcolor;
+    background-color: przyc_backactiv;
+    color: przyc_textactiv;
 }
 
 
@@ -77,8 +77,8 @@ select:focus {
     background-color: okno_backcolor;
 }    
 .nag_body td:hover  {
-    background-color: przyc_hover_backcolor;
-    color: przyc_hover_textcolor;
+    background-color: przyc_backhover;
+    color: przyc_texthover;
 }
 
 /*-----------------------------------*/
@@ -98,7 +98,7 @@ select:focus {
 }
 .lista_body > tr:hover > *,
 .zlec_lista_body > tr:hover {
-    background-color: sam_hover_backcolor;
+    background-color: sam_backhover;
 }
 .wrsz_wybrany {
     background-color: okno_backcolor;
@@ -133,10 +133,10 @@ select:focus {
 
 
 .wiadom_wych:hover, 
-.wiadom_wych:hover *:not(.alarm) {background-color: wiad_wych_hover_backcolor;}
+.wiadom_wych:hover *:not(.alarm) {background-color: wiad_wych_backhover;}
 
 .wiadom_przych:hover, 
-.wiadom_przych:hover *:not(.alarm) {background-color: wiad_prz_hover_backcolor;}
+.wiadom_przych:hover *:not(.alarm) {background-color: wiad_prz_backhover;}
 
 .wiadom_wych:hover .alarm *,
 .wiadom_przych:hover .alarm * {background-color: alarm_backcolor;}
@@ -199,7 +199,7 @@ select:focus {
     background-color: okno_backcolor;
 }
 #dialog_tresc {
-    background-color: okno_backcolor; /*sam_hover_backcolor; /*  white; /*  dialog_backcolor; */
+    background-color: okno_backcolor; /*sam_backhover; /*  white; /*  dialog_backcolor; */
     opacity: 1;
 }
 #dialog_przyc {

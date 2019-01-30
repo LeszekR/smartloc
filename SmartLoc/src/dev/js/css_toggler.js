@@ -3,9 +3,14 @@
 var cssLinkTemplate;
 var cssColorValues;
 
+
+// Initialization of globals controlling colors in css
 // =============================================================================
 getColorArrAndTemplate();
 
+
+
+// Setting global colors
 // =============================================================================
 function toggleColorCss(cssKey, newValue) {
     setCssValue(cssKey, newValue);
@@ -44,7 +49,9 @@ function changeCss(cssId, newCss) {
     document.getElementsByTagName("head").item(0).replaceChild(newlink, oldlink);
 }
 
-//------------------------------------------------------------------------------
+
+// Getting linkTemplate & colorValues from the server (from DB)
+// =============================================================================
 function getColorArrAndTemplate() {
     ajaxGet(setColorArrAndTemplate, '/dev/php/colour_picker.php', true);
 }
