@@ -75,7 +75,7 @@ function TEST_setOneColor() {
             break;
     }
     changeN += 1;
-    toggleColorCss('oknoTlo', newColor);
+    toggleColorCss('okno_backcolor', newColor);
 }
 
 function saveColorTemplate() {
