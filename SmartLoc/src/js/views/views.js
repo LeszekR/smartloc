@@ -223,7 +223,7 @@ function ukryjFiltrSamochodow() {
 
 // MENU
 //==============================================================================
-function pokazMenu() {
+function pokazMenu(e) {
     var przycisk = dajElemPoId("prz_ustawienia");
     var menu = dajElemPoId("okno_menu");
     var przycRect = przycisk.getBoundingClientRect();

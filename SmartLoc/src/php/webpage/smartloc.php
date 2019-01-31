@@ -146,9 +146,9 @@ $slownik = dajSlownik(false);
         <script src="../dev/js/jscolor_add_in.js"></script>
         <script src="../dev/js/jscolor.js"></script>
         <script src="../dev/js/css_toggler.js"></script>
-	<script>
+<!--	<script>
 	function setTextColor(picker) {document.getElementById('prawa_menu').style.backgroundColor = '#' + picker.toString()}
-	</script>
+	</script>-->
         <?php } ?>
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 
@@ -292,7 +292,15 @@ $slownik = dajSlownik(false);
             <div id="prawa" class="prawa_glowna">
 
                 <!--=========================================================-->
-                <div id="prawa_menu" <?php if($gr == 100){ ?>class="jscolor {onFineChange:'setTextColor(this)', paramsList:['okno_backcolor','bord_okno_bordcolor','bord_cienki_bordpixel','bord_gruby_bordpixel']}}"<?php } ?>>
+                <div id="prawa_menu" 
+                    <?php if($gr == 100){ ?>
+                     class="jscolor {onFineChange:'setTextColor(this)', 
+                                    paramsList:['okno_backcolor',
+                                                'bord_cienki_bordpixel-top',
+                                                'bord_okno_bordcolor-top',
+                                                'bord_gruby_bordpixel-bottom',
+                                                'bord_okno_bordcolor-bottom']}}"
+                    <?php } ?>>
                     <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
                     <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
                     
@@ -303,10 +311,19 @@ $slownik = dajSlownik(false);
                     <input id="prz_en" type="button" class="przyc_maly" data-tx="en" value=" ">
                     <input id="prz_pl" type="button" class="przyc_maly" data-tx="pl" value=" ">
 
-                    <?php if($gr == 100){ ?>
-                    <input id="prz_pl" type="button" class="przyc_sredni" value="Colour test" onclick="TEST_setOneColor()">
-                    <?php } ?>
-                </div>
+                    <input id="prz_jscolor" type="button" class="przyc_sredni 
+                        <?php if($gr == 100){ ?>
+                                jscolor {onFineChange:'setTextColor(this)', 
+                                                paramsList:['przyc_backcolor',
+                                                            'przyc_textcolor',
+                                                            'przyc_backhover',
+                                                            'przyc_texthover',
+                                                            'przyc_backactiv',
+                                                            'przyc_textactiv',
+                                                            'bord_cienki_bordpixel',
+                                                            'bord_okno_bordcolor']}}
+                        <?php } ?>" value="JSColor">
+                     </div>
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                 <div id="samoch_mapa"></div>

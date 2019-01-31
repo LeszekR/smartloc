@@ -980,8 +980,7 @@ var jsc = {
 
 		// General options
 		//
-//		this.value = null; // initial HEX color. To change it later, use methods fromString(), fromHSV() and fromRGB()
-		this.value = this.originalColor(targetElement, "backgroundColor"); // initial HEX color. To change it later, use methods fromString(), fromHSV() and fromRGB()
+		this.value = null; // initial HEX color. To change it later, use methods fromString(), fromHSV() and fromRGB()
 		this.valueElement = targetElement; // element that will be used to display and input the color code
 		this.styleElement = targetElement; // element that will preview the picked color using CSS backgroundColor
 		this.required = true; // whether the associated text <input> can be left empty
@@ -1003,10 +1002,8 @@ var jsc = {
 
 		// Color Picker options
 		//
-//		this.width = 181; // width of color palette (in px)
-//		this.height = 101; // height of color palette (in px)
-		this.width = 250; // width of color palette (in px)
-		this.height = 250; // height of color palette (in px)
+		this.width = 181; // width of color palette (in px)
+		this.height = 101; // height of color palette (in px)
 		this.showOnClick = true; // whether to display the color picker when user clicks on its target element
 		this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls
 		this.position = 'bottom'; // left | right | top | bottom - position relative to the target element
