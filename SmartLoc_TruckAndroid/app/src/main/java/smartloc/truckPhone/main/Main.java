@@ -47,7 +47,6 @@ import static smartloc.truckPhone.utils.Util.getPhoneNumber;
 public class Main extends Application {
 
     private static final String LOG_TAG = "Main";
-    private boolean PERM_FIRST_RUN = true;
 
     //Constants
     // TODO przenieść ustawianie UPDATE_DELTA_MS do pliku konfiguracyjnego
@@ -134,12 +133,15 @@ public class Main extends Application {
 
         if (persistentData.isRodoAccepted()) {
 
-            if (!Permissions.checkIfAllPermissionsAreGranted(activity) && PERM_FIRST_RUN) {
+            // Pytam o uprawnienia poraz pierwszy
+            if (!Permissions.checkIfAllPermissionsAreGranted(activity) && persistentData.isFirsTimeAskingPermissions()) {
+                persistentData.setFirstTimeAskingPermissions(false);
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
-                PERM_FIRST_RUN = false;
+                return;
             }
 
-            if (baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
+            // Wyświetlam zbiorczy dialog o braku upranień bez zaznaczenia "Nie pytaj ponownie"
+            if (baseActivity.isReturnFromCallback() && baseActivity.isShouldShowRequestDialog()) {
                 NotificationDialogFragment fragment = createNotificationDialog(
                         getResources().getString(R.string.permissions_explanation_dialog_title),
                         getResources().getString(R.string.permissions_explanation_dialog_message),
@@ -163,7 +165,15 @@ public class Main extends Application {
                 return;
             }
 
-            if (!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) {
+            // Wyświetlam zbiorczy dialog o braku uprawnień z zaznaczeniem "Nie pytaj ponownie"
+            if ((!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) || baseActivity.isReturnFromSettings()) {
+
+                if (baseActivity.isReturnFromSettings()) {
+                    if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
+                        return;
+                    }
+                }
+
                 NotificationDialogFragment fragment = createNotificationDialog(
                         getResources().getString(R.string.disabled_permission_dialog_titile),
                         getResources().getString(R.string.disabled_permission_dialog_message),
@@ -177,8 +187,7 @@ public class Main extends Application {
                 });
 
                 fragment.setPositiveButtonListener(v -> {
-                    //baseActivity.setShouldShowRequestDialog(false);
-                    //baseActivity.setReturnFromCallback(false);
+                    baseActivity.setReturnFromSettings(true);
 
                     fragment.dismiss();
 
@@ -188,8 +197,6 @@ public class Main extends Application {
                     intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                     startActivity(intent);
                 });
-
-                PERM_FIRST_RUN = true;
 
                 fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
                 return;

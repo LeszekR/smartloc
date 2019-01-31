@@ -14,7 +14,6 @@ import java.util.List;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
@@ -37,6 +36,9 @@ public abstract class BaseActivity
 
     // Flag indicating if activity is displayed after returning from onRequestPermissionsResult callback
     private boolean returnFromCallback = false;
+
+    // Flag indicating if activity is displayed after returning from Settings
+    private boolean returnFromSettings = false;
 
 
     // AppCompatActivity
@@ -122,14 +124,7 @@ public abstract class BaseActivity
                     Log.d(LOG_TAG, "Rodo zaakceptowane");
                     Main.getInstance().getPersistentData().setRodoAccepted(flag);
 
-                    // Check permissions for the first time
-                    if (!Permissions.checkIfAllPermissionsAreGranted(this)) {
-                        //Permissions.grantPermissions(this, Permissions.getUngrantedPermissions(this));
-                    }
-                    else {
-                        // Debug late init
-                        DebugSettings.doDebugLateInit();
-                    }
+                    DebugSettings.doDebugLateInit();
                 }
                 else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
@@ -167,11 +162,19 @@ public abstract class BaseActivity
         return returnFromCallback;
     }
 
+    public boolean isReturnFromSettings() {
+        return returnFromSettings;
+    }
+
     public void setReturnFromCallback(boolean returnFromCallback) {
         this.returnFromCallback = returnFromCallback;
     }
 
     public void setShouldShowRequestDialog(boolean shouldShowRequestDialog) {
         this.shouldShowRequestDialog = shouldShowRequestDialog;
+    }
+
+    public void setReturnFromSettings(boolean value) {
+        returnFromSettings = value;
     }
 }

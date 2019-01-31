@@ -28,6 +28,7 @@ public class PersistentData {
     private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
     private static final String RODO_AGREEMENT = "rodoAgreement";
+    private static final String FIRST_TIME_ASKING_PERMISSIONS = "firstTimeAskingPermissions";
     private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
     private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
     private static final String TEXT_MESSAGES = "textMessages";
@@ -88,6 +89,14 @@ public class PersistentData {
 
     public void setRodoAccepted(boolean value) {
         sharedPreferences.edit().putBoolean(RODO_AGREEMENT, value).apply();
+    }
+
+    public boolean isFirsTimeAskingPermissions() {
+        return sharedPreferences.getBoolean(FIRST_TIME_ASKING_PERMISSIONS, true);
+    }
+
+    public void setFirstTimeAskingPermissions(boolean value) {
+        sharedPreferences.edit().putBoolean(FIRST_TIME_ASKING_PERMISSIONS, value).apply();
     }
 
 
