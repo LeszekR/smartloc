@@ -133,14 +133,14 @@ public class Main extends Application {
 
         if (persistentData.isRodoAccepted()) {
 
-            // Pytam o uprawnienia poraz pierwszy
+            // Ask for permissions for the first time
             if (!Permissions.checkIfAllPermissionsAreGranted(activity) && persistentData.isFirsTimeAskingPermissions()) {
                 persistentData.setFirstTimeAskingPermissions(false);
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 return;
             }
 
-            // Wyświetlam zbiorczy dialog o braku upranień bez zaznaczenia "Nie pytaj ponownie"
+            // Display notification about denied permissions without "Don't ask again" checked
             if (baseActivity.isReturnFromCallback() && baseActivity.isShouldShowRequestDialog()) {
                 NotificationDialogFragment fragment = createNotificationDialog(
                         getResources().getString(R.string.permissions_explanation_dialog_title),
@@ -165,10 +165,13 @@ public class Main extends Application {
                 return;
             }
 
-            // Wyświetlam zbiorczy dialog o braku uprawnień z zaznaczeniem "Nie pytaj ponownie"
+            // Display notification about denied permissions with "Don't ask again" checked
             if ((!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) || baseActivity.isReturnFromSettings()) {
 
+                // If dialog is displayed and screen turns off this statement should prevent from
+                // displaying dialog again (I hope this works properly)
                 if (baseActivity.isReturnFromSettings()) {
+                    baseActivity.setReturnFromSettings(false);
                     if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
                         return;
                     }
