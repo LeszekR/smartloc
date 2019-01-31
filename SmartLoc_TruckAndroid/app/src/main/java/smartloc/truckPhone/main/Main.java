@@ -205,50 +205,49 @@ public class Main extends Application {
                 return;
             }
 
-                // ensure google play services available
-                ensureGooglePlayServicesAvailable(activity);
+            // ensure google play services available
+            ensureGooglePlayServicesAvailable(activity);
 
-                // show phone number dialog
-                if (getPhoneNumber() == null) {
-                    AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
-                    phoneNumberDialog.show();
+            // show phone number dialog
+            if (getPhoneNumber() == null) {
+                AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
+                phoneNumberDialog.show();
+            }
+
+            // show network error dialog
+            LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+
+            if (lastNetworkRequestStatus != null
+                    && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+
+                int statusCode = lastNetworkRequestStatus.getStatusCode();
+
+                // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
+                // is the same we have now (it could change in the meantime)
+                boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+
+                String persistentPassword = persistentData.getPassword();
+                String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
+                boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+
+                if (unauthorized || samePassword) {
+
+                    // set password to null because it's invalid
+                    persistentData.setPassword(null);
+
+                    AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
+                            activity,
+                            statusCode,
+                            lastNetworkRequestStatus.getResponse());
+
+                    networkErrorDialog.show();
                 }
 
-                // show network error dialog
-                LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+                persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
 
-                if (lastNetworkRequestStatus != null
-                        && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
-
-                    int statusCode = lastNetworkRequestStatus.getStatusCode();
-
-                    // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
-                    // is the same we have now (it could change in the meantime)
-                    boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
-
-                    String persistentPassword = persistentData.getPassword();
-                    String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
-                    boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
-
-                    if (unauthorized || samePassword) {
-
-                        // set password to null because it's invalid
-                        persistentData.setPassword(null);
-
-                        AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
-                                activity,
-                                statusCode,
-                                lastNetworkRequestStatus.getResponse());
-
-                        networkErrorDialog.show();
-                    }
-
-                    persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
-                }
-
+            }
         }
     }
-
 
     // PRIVATE
     //==============================================================================================
