@@ -488,7 +488,10 @@ if (!window.jscolor) {
                     2 * thisObj.insetWidth + 2 * thisObj.padding + thisObj.width +
                             (displaySlider ? 2 * thisObj.insetWidth + jsc.getPadToSliderPadding(thisObj) + thisObj.sliderSize : 0),
                     2 * thisObj.insetWidth + 2 * thisObj.padding + thisObj.height +
-                            (thisObj.closable ? 2 * thisObj.insetWidth + thisObj.padding + thisObj.buttonHeight : 0)
+                            (thisObj.closable ? 2 * thisObj.insetWidth + thisObj.padding + thisObj.buttonHeight : 0) +
+                            // LR ----------------------------------------------
+                            thisObj.radioHeight
+                            // LR ----------------------------------------------
                 ];
                 return dims;
             },
@@ -549,7 +552,10 @@ if (!window.jscolor) {
                     }
                 }
                 else if (target._jscControlName) {
-                    jsc.onControlPointerStart(e, target, target._jscControlName, 'mouse');
+                    // LR ------------------------------------------
+                    if (target._jscControlName !== 'radio')
+                    // ---------------------------------------------
+                        jsc.onControlPointerStart(e, target, target._jscControlName, 'mouse');
                 }
                 else {
                     // Mouse is outside the picker controls -> hide the color picker!
@@ -1031,16 +1037,19 @@ if (!window.jscolor) {
                 //
 //		this.width = 181; // width of color palette (in px)
 //		this.height = 101; // height of color palette (in px)
-                // ------------------------------------
+                // .............................................................
                 this.width = 250; // width of color palette (in px)
                 this.height = 250; // height of color palette (in px)
                 this.padding = 12; // px
                 this.sliderSize = 16; // px
-                this.crossSize = 8; // px
                 this.buttonHeight = 18; // px
                 this.borderWidth = 1; // px
                 this.insetWidth = 1; // px
-                // ------------------------------------
+                this.crossSize = 8; // px
+                // LR ----------------------------------------------------------
+                this.radioDiv = null;
+                this.radioHeight = 0;
+                // .............................................................
                 this.showOnClick = true; // whether to display the color picker when user clicks on its target element
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls
                 this.position = 'bottom'; // left | right | top | bottom - position relative to the target element
@@ -1048,8 +1057,10 @@ if (!window.jscolor) {
                 this.closable = false; // whether to display the Close button
                 this.closeText = 'Close';
                 this.buttonColor = '#000000'; // CSS color
-                this.backgroundColor = '#FFFFFF'; // CSS color
-                this.borderRadius = 8; // px
+//                this.backgroundColor = '#FFFFFF'; // CSS color
+//                this.borderRadius = 8; // px
+                this.backgroundColor = 'lightgray'; // CSS color  //LR
+                this.borderRadius = 2; // px  //LR
                 this.borderColor = '#BBBBBB'; // CSS color
                 this.insetColor = '#BBBBBB'; // CSS color
                 this.shadow = true; // whether to display shadow
@@ -1487,7 +1498,7 @@ if (!window.jscolor) {
                             sldPtrMB: document.createElement('div'), // slider pointer middle border
                             sldPtrOB: document.createElement('div'), // slider pointer outer border
                             btn: document.createElement('div'),
-                            btnT: document.createElement('span') // text
+                            btnT : document.createElement('span') // text
                         };
 
                         jsc.picker.pad.appendChild(jsc.picker.padPal.elm);
@@ -1497,8 +1508,8 @@ if (!window.jscolor) {
                         jsc.picker.cross.appendChild(jsc.picker.crossLY);
                         jsc.picker.cross.appendChild(jsc.picker.crossLX);
                         jsc.picker.padB.appendChild(jsc.picker.cross);
-                        jsc.picker.box.appendChild(jsc.picker.padB);
-                        jsc.picker.box.appendChild(jsc.picker.padM);
+                        jsc.picker.box.appendChild(jsc.picker.padB); // palette border
+                        jsc.picker.box.appendChild(jsc.picker.padM); // palette mouse events area
 
                         jsc.picker.sld.appendChild(jsc.picker.sldGrad.elm);
                         jsc.picker.sldB.appendChild(jsc.picker.sld);
@@ -1506,15 +1517,17 @@ if (!window.jscolor) {
                         jsc.picker.sldPtrOB.appendChild(jsc.picker.sldPtrMB);
                         jsc.picker.sldPtrMB.appendChild(jsc.picker.sldPtrIB);
                         jsc.picker.sldPtrIB.appendChild(jsc.picker.sldPtrS);
-                        jsc.picker.box.appendChild(jsc.picker.sldB);
-                        jsc.picker.box.appendChild(jsc.picker.sldM);
-                        // LR --------------------------------------------------------------------
-                        let dim = jsc.getPickerDims(THIS);
-                        jsc.picker.box.appendChild(createRadioDiv(THIS));
-                        // -----------------------------------------------------------------------
+                        jsc.picker.box.appendChild(jsc.picker.sldB); // slider border
+                        jsc.picker.box.appendChild(jsc.picker.sldM); // slider mouse events area
 
-                        jsc.picker.btn.appendChild(jsc.picker.btnT);
-                        jsc.picker.box.appendChild(jsc.picker.btn);
+                        jsc.picker.btn.appendChild(jsc.picker.btnT); // button text
+                        jsc.picker.box.appendChild(jsc.picker.btn); // button div
+
+                        // LR --------------------------------------------------------------------
+                        THIS.radioDiv = createRadioDiv(THIS);
+                        THIS.radioDiv._jscControlName = 'radio';
+                        jsc.picker.box.appendChild(THIS.radioDiv);
+                        // -----------------------------------------------------------------------
 
                         jsc.picker.boxB.appendChild(jsc.picker.box);
                         jsc.picker.wrap.appendChild(jsc.picker.boxS);
@@ -1534,25 +1547,27 @@ if (!window.jscolor) {
                     var padCursor = 'crosshair';
 
                     // wrap
-                    // LR --------------------------------------------------------------------
+                    // LR ********************************************************************
                     p.wrap.id = "jsc-wrap";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************
                     p.wrap.style.clear = 'both';
-                    p.wrap.style.width = (dims[0] + THIS.padding + THIS.width + 2 * THIS.borderWidth) + 'px';
-//                    p.wrap.style.width = (dims[0] + 2 * THIS.borderWidth) + 'px';
-                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
+//                    p.wrap.style.width = (dims[0] + THIS.padding + THIS.width + 2 * THIS.borderWidth) + 'px'; //LR
+                    p.wrap.style.width = (dims[0] + 2 * THIS.borderWidth) + 'px';
+                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioHeight) + 'px'; //LR
+//                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
                     p.wrap.style.zIndex = THIS.zIndex;
 
-                    // picker
-                    // LR --------------------------------------------------------------------
+                    // picker window (box inside border - boxB)
+                    // LR ********************************************************************
                     p.box.id = "jsc-box";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************
                     p.box.style.width = dims[0] + 'px';
                     p.box.style.height = dims[1] + 'px';
 
-                    // LR --------------------------------------------------------------------
+                    // shadow area
+                    // LR ********************************************************************
                     p.boxS.id = "jsc-boxS";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************                   
                     p.boxS.style.position = 'absolute';
                     p.boxS.style.left = '0';
                     p.boxS.style.top = '0';
@@ -1561,9 +1576,9 @@ if (!window.jscolor) {
                     jsc.setBorderRadius(p.boxS, borderRadius + 'px');
 
                     // picker border
-                    // LR --------------------------------------------------------------------
+                    // LR ********************************************************************
                     p.boxB.id = "jsc-boxB";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************                   
                     p.boxB.style.position = 'relative';
                     p.boxB.style.border = THIS.borderWidth + 'px solid';
                     p.boxB.style.borderColor = THIS.borderColor;
@@ -1573,9 +1588,9 @@ if (!window.jscolor) {
                     // IE hack:
                     // If the element is transparent, IE will trigger the event on the elements under it,
                     // e.g. on Canvas or on elements with border
-                    // LR --------------------------------------------------------------------
+                    // LR ********************************************************************
                     p.padM.id = "jsc-padM";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************                   
                     p.padM.style.background =
                             p.sldM.style.background =
                             '#FFF';
@@ -1583,23 +1598,23 @@ if (!window.jscolor) {
                     jsc.setStyle(p.sldM, 'opacity', '0');
 
                     // pad
-                    // LR --------------------------------------------------------------------
+                    // LR ********************************************************************
                     p.pad.id = "jsc-pad";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************                   
                     p.pad.style.position = 'relative';
                     p.pad.style.width = THIS.width + 'px';
                     p.pad.style.height = THIS.height + 'px';
 
                     // pad palettes (HSV and HVS)
-                    // LR --------------------------------------------------------------------
+                    // LR ********************************************************************
                     p.padPal.id = "jsc-padPal";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************                   
                     p.padPal.draw(THIS.width, THIS.height, jsc.getPadYComponent(THIS));
 
                     // pad border
-                    // LR --------------------------------------------------------------------
+                    // LR ********************************************************************
                     p.padB.id = "jsc-padB";
-                    // LR --------------------------------------------------------------------                   
+                    // LR ********************************************************************                   
                     p.padB.style.position = 'absolute';
                     p.padB.style.left = THIS.padding + 'px';
                     p.padB.style.top = THIS.padding + 'px';
@@ -1613,7 +1628,8 @@ if (!window.jscolor) {
                     p.padM.style.left = '0';
                     p.padM.style.top = '0';
                     p.padM.style.width = (THIS.padding + 2 * THIS.insetWidth + THIS.width + padToSliderPadding / 2) + 'px';
-                    p.padM.style.height = dims[1] + 'px';
+//                    p.padM.style.height = dims[1] + 'px';
+                    p.padM.style.height = dims[1] - THIS.radioHeight + 'px'; //LR
                     p.padM.style.cursor = padCursor;
 
                     // pad cross
@@ -1682,8 +1698,8 @@ if (!window.jscolor) {
                     // LR --------------------------------------------------------------------                   
                     p.sldB.style.display = displaySlider ? 'block' : 'none';
                     p.sldB.style.position = 'absolute';
-//                    p.sldB.style.right = THIS.padding + 'px';
-                    p.sldB.style.left = THIS.padding + THIS.width + jsc.getPadToSliderPadding(THIS) + 'px';
+                    p.sldB.style.right = THIS.padding + 'px';
+//                    p.sldB.style.left = THIS.padding + THIS.width + jsc.getPadToSliderPadding(THIS) + 'px';  //LR
                     p.sldB.style.top = THIS.padding + 'px';
                     p.sldB.style.border = THIS.insetWidth + 'px solid';
                     p.sldB.style.borderColor = THIS.insetColor;
