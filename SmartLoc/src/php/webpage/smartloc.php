@@ -701,6 +701,7 @@ $slownik = dajSlownik(false);
         <?php if($gr == 100){ ?>
         <script src="../dev/js/jscolor_DOM_elements.js"></script>
         <script src="../dev/js/jscolor_add_in.js"></script>
+        <script src="../dev/js/jscolor_radio_div.js"></script>
         <script src="../dev/js/jscolor.js"></script>
         <script src="../dev/js/css_toggler.js"></script>
         <?php } ?>
