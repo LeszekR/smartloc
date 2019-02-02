@@ -10,7 +10,7 @@ const BORD_COLOR = 'BORD-COLOR';
 function setTextColor(jsCol) {
     let newColor = jsCol.toHEXString();
     jsCol.styleElement.style[jsCol.cssParam] = newColor;
-    toggleColorCss(jsCol.cssPlaceholder, newColor);
+//    toggleColorCss(jsCol.cssPlaceholder, newColor);
 }
 
 // -----------------------------------------------------------------------------
@@ -51,7 +51,7 @@ function makeParameter(cssInlParam, newVal) {
         cssParam: cssInlParam,
         cssParamIdx: '',
 //        cssPlacehold: '',
-        newValue: '',
+        newValue: newVal,
         oldValue: ''
     };
 }
@@ -66,7 +66,7 @@ function setCurrentParams(jsColr, paramName, cssMode) {
     let param = jsColr.cssParams[paramName];
     jsColr.value = param.newValue;
     jsColr.cssPlaceholder = paramName;
-//    jsColr.cssParam = param.cssParam;
+    jsColr.cssParam = param.cssParam;
     jsColr.currentMode = cssMode ? cssMode : param.cssMode;
     jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
@@ -140,7 +140,8 @@ function setCssMode(jsColr, newCssMode) {
 
     styleElem.removeAttribute('style');
 
-    let cssElem, inlineStyleTxt;
+    let cssElem;
+//    let inlineStyleTxt;
     for (let i in cssToSet) {
         cssElem = cssToSet[i];
         styleElem.style[cssElem.cssParam] = cssElem.newValue;
@@ -171,28 +172,23 @@ function getCurrCssParams(jsColr) {
         if ((isAny || isCurrent) && par.editingTool === 'radio') {
             switch (cssInlParam) {
                 case 'border':
-                    if (!borderPar)
-                        borderPar = makeBorderParam(cssInlParam);
+                    if (!borderPar) borderPar = makeBorderParam(cssInlParam);
                     borderPar.newValue = borderPar.newValue.replace(par['cssParamIdx'], par['newValue']);
                     break;
                 case 'border-top':
-                    if (!borderTop)
-                        borderTop = makeBorderParam(cssInlParam);
+                    if (!borderTop) borderTop = makeBorderParam(cssInlParam);
                     borderTop.newValue = borderTop.newValue.replace(par['cssParamIdx'], par['newValue']);
                     break;
                 case 'border-left':
-                    if (!borderLeft)
-                        borderLeft = makeBorderParam(cssInlParam);
+                    if (!borderLeft) borderLeft = makeBorderParam(cssInlParam);
                     borderLeft.newValue = borderLeft.newValue.replace(par['cssParamIdx'], par['newValue']);
                     break;
                 case 'border-bottom':
-                    if (!borderBottom)
-                        borderBottom = makeBorderParam(cssInlParam);
+                    if (!borderBottom) borderBottom = makeBorderParam(cssInlParam);
                     borderBottom.newValue = borderBottom.newValue.replace(par['cssParamIdx'], par['newValue']);
                     break;
                 case 'border-right':
-                    if (!borderRight)
-                        borderRight = makeBorderParam(cssInlParam);
+                    if (!borderRight) borderRight = makeBorderParam(cssInlParam);
                     borderRight.newValue = borderRight.newValue.replace(par['cssParamIdx'], par['newValue']);
                     break;
                 default:
@@ -203,16 +199,11 @@ function getCurrCssParams(jsColr) {
         currCssParams.push(par);
     }
 
-    if (borderPar)
-        currCssParams.push(borderPar);
-    if (borderTop)
-        currCssParams.push(borderTop);
-    if (borderLeft)
-        currCssParams.push(borderLeft);
-    if (borderBottom)
-        currCssParams.push(borderBottom);
-    if (borderRight)
-        currCssParams.push(borderRight);
+    if (borderPar) currCssParams.push(borderPar);
+    if (borderTop) currCssParams.push(borderTop);
+    if (borderLeft) currCssParams.push(borderLeft);
+    if (borderBottom) currCssParams.push(borderBottom);
+    if (borderRight) currCssParams.push(borderRight);
 
     return currCssParams;
 }
@@ -233,4 +224,16 @@ function checkError(paramsList) {
         return false;
     }
     return true;
+}
+
+// -----------------------------------------------------------------------------
+function digJscControlName(target){
+    let parent = target;
+    while (parent) {
+        if (parent._jscControlName)
+            return true;
+        else
+            parent = parent.parentNode;
+    }    
+    return false;
 }

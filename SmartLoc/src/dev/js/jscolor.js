@@ -489,9 +489,7 @@ if (!window.jscolor) {
                             (displaySlider ? 2 * thisObj.insetWidth + jsc.getPadToSliderPadding(thisObj) + thisObj.sliderSize : 0),
                     2 * thisObj.insetWidth + 2 * thisObj.padding + thisObj.height +
                             (thisObj.closable ? 2 * thisObj.insetWidth + thisObj.padding + thisObj.buttonHeight : 0) +
-                            // LR ----------------------------------------------
-                            thisObj.radioHeight
-                            // LR ----------------------------------------------
+                            thisObj.radioAndTextsHeight + thisObj.radioHeight + thisObj.textsHeight //LR
                 ];
                 return dims;
             },
@@ -551,7 +549,7 @@ if (!window.jscolor) {
                         target._jscLinkedInstance.show();
                     }
                 }
-                else if (target._jscControlName) {
+                else if (target._jscControlName || digJscControlName(target)) {
                     // LR ------------------------------------------
                     if (target._jscControlName !== 'radio')
                     // ---------------------------------------------
@@ -1047,8 +1045,9 @@ if (!window.jscolor) {
                 this.insetWidth = 1; // px
                 this.crossSize = 8; // px
                 // LR ----------------------------------------------------------
-                this.radioDiv = null;
+                this.radioAndTextsHeight = 0;
                 this.radioHeight = 0;
+                this.textsHeight = 0;
                 // .............................................................
                 this.showOnClick = true; // whether to display the color picker when user clicks on its target element
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls
@@ -1057,9 +1056,9 @@ if (!window.jscolor) {
                 this.closable = false; // whether to display the Close button
                 this.closeText = 'Close';
                 this.buttonColor = '#000000'; // CSS color
-//                this.backgroundColor = '#FFFFFF'; // CSS color
+                this.backgroundColor = '#FFFFFF'; // CSS color
+//                this.backgroundColor = 'lightgray'; // CSS color  //LR
 //                this.borderRadius = 8; // px
-                this.backgroundColor = 'lightgray'; // CSS color  //LR
                 this.borderRadius = 2; // px  //LR
                 this.borderColor = '#BBBBBB'; // CSS color
                 this.insetColor = '#BBBBBB'; // CSS color
@@ -1498,7 +1497,9 @@ if (!window.jscolor) {
                             sldPtrMB: document.createElement('div'), // slider pointer middle border
                             sldPtrOB: document.createElement('div'), // slider pointer outer border
                             btn: document.createElement('div'),
-                            btnT : document.createElement('span') // text
+                            btnT : document.createElement('span'), // text
+                            radioDiv : null,
+                            textsDiv : null
                         };
 
                         jsc.picker.pad.appendChild(jsc.picker.padPal.elm);
@@ -1524,9 +1525,9 @@ if (!window.jscolor) {
                         jsc.picker.box.appendChild(jsc.picker.btn); // button div
 
                         // LR --------------------------------------------------------------------
-                        THIS.radioDiv = createRadioDiv(THIS);
-                        THIS.radioDiv._jscControlName = 'radio';
-                        jsc.picker.box.appendChild(THIS.radioDiv);
+                        THIS.radioTextsDiv = createRadioAndTextsDiv(THIS, jsc.picker);
+                        THIS.radioTextsDiv._jscControlName = 'radio';
+                        jsc.picker.box.appendChild(THIS.radioTextsDiv);
                         // -----------------------------------------------------------------------
 
                         jsc.picker.boxB.appendChild(jsc.picker.box);
@@ -1534,6 +1535,14 @@ if (!window.jscolor) {
                         jsc.picker.wrap.appendChild(jsc.picker.boxB);
 
                     }
+                    
+                    // LR --------------------------------------------------------------------
+                    // Here: 
+                    // - radioDiv and textsDiv are filled with elements accoriding to cssParams of the DOM element
+                    // - total height of picker's css-mode controls is calculated and set in THIS object
+                    // This height is then used to calculate dims in jsc.getPickerDims(THIS) - which set height of the window.
+                    makeRadioAndTexts(THIS, jsc.picker, cssColorValues);
+                    // -----------------------------------------------------------------------
 
                     var p = jsc.picker;
 
@@ -1553,8 +1562,8 @@ if (!window.jscolor) {
                     p.wrap.style.clear = 'both';
 //                    p.wrap.style.width = (dims[0] + THIS.padding + THIS.width + 2 * THIS.borderWidth) + 'px'; //LR
                     p.wrap.style.width = (dims[0] + 2 * THIS.borderWidth) + 'px';
-                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioHeight) + 'px'; //LR
-//                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
+//                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioAndTextsHeight) + 'px'; //LR
+                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
                     p.wrap.style.zIndex = THIS.zIndex;
 
                     // picker window (box inside border - boxB)
@@ -1629,7 +1638,7 @@ if (!window.jscolor) {
                     p.padM.style.top = '0';
                     p.padM.style.width = (THIS.padding + 2 * THIS.insetWidth + THIS.width + padToSliderPadding / 2) + 'px';
 //                    p.padM.style.height = dims[1] + 'px';
-                    p.padM.style.height = dims[1] - THIS.radioHeight + 'px'; //LR
+                    p.padM.style.height = dims[1] - THIS.radioAndTextsHeight - THIS.radioHeight - THIS.textsHeight + 'px'; //LR
                     p.padM.style.cursor = padCursor;
 
                     // pad cross
