@@ -551,7 +551,7 @@ if (!window.jscolor) {
                 }
                 else if (target._jscControlName || digJscControlName(target)) {
                     // LR ------------------------------------------
-                    if (target._jscControlName !== 'radio')
+                    if (target._jscControlName !== CSS_MODE_RADIO &&  digJscControlName(target) !== CSS_MODE_RADIO )
                     // ---------------------------------------------
                         jsc.onControlPointerStart(e, target, target._jscControlName, 'mouse');
                 }
@@ -1057,7 +1057,6 @@ if (!window.jscolor) {
                 this.closeText = 'Close';
                 this.buttonColor = '#000000'; // CSS color
                 this.backgroundColor = '#FFFFFF'; // CSS color
-//                this.backgroundColor = 'lightgray'; // CSS color  //LR
 //                this.borderRadius = 8; // px
                 this.borderRadius = 2; // px  //LR
                 this.borderColor = '#BBBBBB'; // CSS color
@@ -1526,7 +1525,7 @@ if (!window.jscolor) {
 
                         // LR --------------------------------------------------------------------
                         THIS.radioTextsDiv = createRadioAndTextsDiv(THIS, jsc.picker);
-                        THIS.radioTextsDiv._jscControlName = 'radio';
+                        THIS.radioTextsDiv._jscControlName = CSS_MODE_RADIO;
                         jsc.picker.box.appendChild(THIS.radioTextsDiv);
                         // -----------------------------------------------------------------------
 

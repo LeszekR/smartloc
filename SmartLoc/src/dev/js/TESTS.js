@@ -58,31 +58,31 @@ function jsc_MOCK() {
         cssParams: {
             cos: {
                 cssMode: 'idle',
-                cssParam: 'background-color',
-                editingTool: 'radio'
+                inlineParam: 'background-color',
+                editingTool: RADIO_TOOL
             },
             nic: {
                 cssMode: 'activ',
-                cssParam: 'background-color',
-                editingTool: 'radio'},
+                inlineParam: 'background-color',
+                editingTool: RADIO_TOOL},
             jeszcze: {
                 cssMode: 'hover',
-                cssParam: 'background-color',
-                editingTool: 'radio'},
+                inlineParam: 'background-color',
+                editingTool: RADIO_TOOL},
             cos_bordpixel: {
 //                cssMode: 'idle',
-                cssParam: 'border',
-                cssParamIdx: 'BORD_SHAPE',
+                inlineParam: 'border',
+                inlineParamIdx: 'BORD_SHAPE',
                 editingTool: 'textfield'},
             nic_bordpixel: {
 //                cssMode: 'activ',
-                cssParam: 'border',
-                cssParamIdx: 'BORD_SHAPE',
+                inlineParam: 'border',
+                inlineParamIdx: 'BORD_SHAPE',
                 editingTool: 'textfield'},
             jeszcze_bordpixel: {
                 cssMode: 'hover',
-                cssParam: 'border',
-                cssParamIdx: 'BORD_SHAPE',
+                inlineParam: 'border',
+                inlineParamIdx: 'BORD_SHAPE',
                 editingTool: 'textfield'},
         }};
 }

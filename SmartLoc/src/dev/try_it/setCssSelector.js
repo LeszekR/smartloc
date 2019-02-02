@@ -10,11 +10,11 @@
                 'przyc_backactiv',
                 'przyc_textactiv'];
 
-            jscolorSetCssParams(cssSels);
+            jscolorSetcssParams(cssSels);
             
             var cssParams = {};
 
-            function jscolorSetCssParams(cssSelectors) {
+            function jscolorSetcssParams(cssSelectors) {
                 if (!cssSelectors)
                     return null;
                 for (var sel in cssSelectors)

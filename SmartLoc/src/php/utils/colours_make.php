@@ -69,14 +69,14 @@ function getColorCss($kolory) {
     $klucze = array_keys($kolory);
 
     for ($i = 0; $i < sizeof($kolory); $i++) {
-        $cssKey = $klucze[$i];
-        $new = $kolory[$cssKey][$colorIndex];
+        $cssPlacehold = $klucze[$i];
+        $new = $kolory[$cssPlacehold][$colorIndex];
 
         if (strpos($new, 'gradient') !== false) {            
             $new = 'white; background: ' . $new;
         }
 
-        $plikGotowy = str_replace($cssKey, $new, $plikGotowy);
+        $plikGotowy = str_replace($cssPlacehold, $new, $plikGotowy);
     }
 
     return $plikGotowy;

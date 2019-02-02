@@ -12,21 +12,21 @@ getColorArrAndTemplate();
 
 // Setting global colors
 // =============================================================================
-function toggleColorCss(cssKey, newValue) {
-    setCssValue(cssKey, newValue);
+function toggleColorCss(cssPlacehold, newValue) {
+    setCssValue(cssPlacehold, newValue);
     changeCss("css_kolory", getNewCssFile(getNewCssTxt()));
 }
 
 // -----------------------------------------------------------------------------
-function setCssValue(cssKey, newValue) {
-    cssColorValues[cssKey] = newValue;
+function setCssValue(cssPlacehold, newValue) {
+    cssColorValues[cssPlacehold] = newValue;
 }
 
 // -----------------------------------------------------------------------------
 function getNewCssTxt() {
     var cssTx = cssLinkTemplate;
-    for (let key of Object.keys(cssColorValues)) {
-        cssTx = cssTx.replace(new RegExp(key, 'g'), cssColorValues[key]);
+    for (let cssPlacehold of Object.keys(cssColorValues)) {
+        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssColorValues[key]);
     }
     return cssTx;
 }
