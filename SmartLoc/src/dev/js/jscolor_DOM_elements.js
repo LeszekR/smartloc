@@ -3,8 +3,13 @@
  
 // Adding class "jscolor" to all the chosen DOM elements
 // =============================================================================
- addJscolorClasses();
- 
+// UNCOMMENT AFTER TESTS ********************************************** 
+//addJscolorClasses(makeElementArr());
+
+// COMMENT AFTER TESTS **********************************************
+addJscolorClasses(makeElementArr_TEST());
+// ******************************************************************
+
  
 // =============================================================================
 // jscolor takes all class parameters as string from DOM element's class list.
@@ -28,13 +33,6 @@ function makeElementArr() {
                                 'bord_okno_bordcolor',
                                 'bord_cienki_bordpixel',
                                 'bord_gruby_bordpixel']});
-//                            ,
-//                        inlineCss: 
-//                                'border-top: bord_cienki_bordpixel bord_okno_bord,' +
-//                                'border-left: none,' +
-//                                'border-bottom: bord_gruby_bordpixel bord_okno_bord,' +
-//                                'border-right: none,' +
-//                                'background-: okno_back'});
 
     elementsOfDOM.push({id: "prz_jscolor",
                         params: ['przyc_backcolor',
@@ -45,15 +43,11 @@ function makeElementArr() {
                                 'przyc_textactiv',
                                 'bord_cienki_bordpixel',
                                 'bord_okno_bordcolor']});
-//                            ,
-//                        inlineCss: 
-//                                'przyc_back,bord_cienki_bordpixel,' +
-//                                'bord_okno_bord,przyc_text'});
     return elementsOfDOM;
 }
 
 // -----------------------------------------------------------------------------
-function addJscolorClasses() {
+function addJscolorClasses(elementArr) {
     let baseTxt = "jscolor {onFineChange:'setTextColor(this)',";
     let paramsTxt;
     let paramsArrString;
@@ -61,7 +55,6 @@ function addJscolorClasses() {
     let endTxt =  "}"
     let classFullTxt;
 
-    let elementArr = makeElementArr();
     let elem, domNode, id, classList;
     
     for (let i in elementArr) {

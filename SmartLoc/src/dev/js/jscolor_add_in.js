@@ -62,12 +62,13 @@ function makeBorderParam(inlineParam) {
 }
 
 // -----------------------------------------------------------------------------
-function setCurrentParams(jsColr, cssPlacehold, cssMode) {
+//function setCurrentParams(jsColr, cssPlacehold, cssMode) {
+function setCurrentParams(jsColr, cssPlacehold) {
     let param = jsColr.cssParams[cssPlacehold];
     jsColr.value = param.newValue;
     jsColr.cssPlacehold = cssPlacehold;
-    jsColr.inlineParam = param.inlineParam;
-    jsColr.currCssMode = cssMode ? cssMode : param.cssMode;
+//    jsColr.inlineParam = param.inlineParam;
+//    jsColr.currCssMode = cssMode ? cssMode : param.cssMode;
     jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
 
@@ -121,7 +122,7 @@ function setParamInlineAndRole(cssPlacehold, objParam) {
         case "bordpixel":
             objParam.inlineParam = 'border' + '-' + divSide;
             objParam.inlineParamIdx = BORD_SHAPE;
-            objParam.editingTool = 'textfield';
+            objParam.editingTool = TEXT_TOOL;
             break;
         case "bordcolor":
             objParam.inlineParam = 'border' + '-' + divSide;

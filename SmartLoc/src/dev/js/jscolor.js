@@ -1036,8 +1036,8 @@ if (!window.jscolor) {
 //		this.width = 181; // width of color palette (in px)
 //		this.height = 101; // height of color palette (in px)
                 // .............................................................
-                this.width = 250; // width of color palette (in px)
-                this.height = 250; // height of color palette (in px)
+                this.width = 250; // width of color palette (in px) //LR
+                this.height = 250; // height of color palette (in px) //LR
                 this.padding = 12; // px
                 this.sliderSize = 16; // px
                 this.buttonHeight = 18; // px
@@ -1048,6 +1048,8 @@ if (!window.jscolor) {
                 this.radioAndTextsHeight = 0;
                 this.radioHeight = 0;
                 this.textsHeight = 0;
+                this.cssPlacehold = '';
+                this.showNew  = {idle_MODE: false, hover_MODE: false, activ_MODE: false}; 
                 // .............................................................
                 this.showOnClick = true; // whether to display the color picker when user clicks on its target element
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls

@@ -6,8 +6,12 @@ var cssColorValues;
 
 // Initialization of globals controlling colors in css
 // =============================================================================
-getColorArrAndTemplate();
+// UNCOMMENT AFTER TESTS ********************************************** 
+//getColorArrAndTemplate();
 
+// COMMENT AFTER TESTS **********************************************
+toggleColorCss('nic', 0);
+// ******************************************************************
 
 
 // Setting global colors
@@ -26,7 +30,7 @@ function setCssValue(cssPlacehold, newValue) {
 function getNewCssTxt() {
     var cssTx = cssLinkTemplate;
     for (let cssPlacehold of Object.keys(cssColorValues)) {
-        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssColorValues[key]);
+        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssColorValues[cssPlacehold]);
     }
     return cssTx;
 }

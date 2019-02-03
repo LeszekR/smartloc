@@ -11,7 +11,7 @@
                 'przyc_textactiv'];
 
             jscolorSetcssParams(cssSels);
-            
+
             var cssParams = {};
 
             function jscolorSetcssParams(cssSelectors) {
@@ -24,9 +24,9 @@
             console.log(cssSels[2]);
 
             function setCssSelector(sel) {
-                    sel.oldValues = {};
-                    sel.newValues = {};
-                    sel.show ='background-color';
-                };
+                sel.oldValues = {};
+                sel.newValues = {};
+                sel.show = 'background-color';
             }
+            ;
         })();

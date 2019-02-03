@@ -1,7 +1,11 @@
 
 const RADIO_TOOL = 'radio';
+const TEXT_TOOL = 'textfield';
 const CSS_MODE_RADIO = 'cssModeRadio';
 
+
+// Radio div creation
+// =============================================================================
 function createRadioAndTextsDiv(THIS, picker) {
     let insets = THIS.insetWidth;
     let padding = THIS.padding;
@@ -49,25 +53,28 @@ function createRadioAndTextsDiv(THIS, picker) {
 
 // -----------------------------------------------------------------------------
 function makeRadioAndTexts(THIS, picker, cssColorValues) {
-    let params = THIS.cssParams;
+    let cssParams = THIS.cssParams;
     let radioHeight = 0, textsHeight = 0;
     
     let radioDiv = picker.radioDiv;
     let textsDiv = picker.textsDiv;
     radioDiv.innerHTML = '';
     textsDiv.innerHTML = '';
+    
+    let shouldSetRadio = true;
 
-    for (let param of Object.keys(params)) {
-        if (!params.hasOwnProperty(param))
+    for (let cssPlacehold of Object.keys(cssParams)) {
+        if (!cssParams.hasOwnProperty(cssPlacehold))
             continue;
-        switch (params[param].editingTool) {
+        switch (cssParams[cssPlacehold].editingTool) {
             case RADIO_TOOL:
-                let newRadio = makeRadio(THIS, 'css_mode_radio', param, onColorRadioClick);
+                let newRadio = makeRadio(THIS, 'css_mode_radio', cssPlacehold, onColorRadioClick, shouldSetRadio);
+                shouldSetRadio = false;
                 radioDiv.appendChild(newRadio);
                 radioHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
                 break;
             case 'textfield':
-                let newTxt = makeTxt(THIS, cssColorValues, param, onBorderTxtChange);
+                let newTxt = makeTxt(THIS, cssColorValues, cssPlacehold, onBorderTxtChange);
                 textsDiv.appendChild(newTxt);
                 textsHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
                 break;
@@ -83,11 +90,10 @@ function makeRadioAndTexts(THIS, picker, cssColorValues) {
     }
     THIS.radioHeight = radioHeight;
     THIS.textsHeight = textsHeight;
-//    return radioHeight + textsHeight;
 }
 
 // -----------------------------------------------------------------------------
-function makeRadio(THIS, radioName, cssPlacehold, onClick) {
+function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
     let cssParameter = THIS.cssParams[cssPlacehold];
 
     // control radio
@@ -98,6 +104,7 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick) {
     radio.cssMode = cssParameter.cssMode;
     radio.cssPlacehold = cssPlacehold;
     radio.jscParent = THIS;
+    radio.checked  = shouldSetRadio;
     setcssParams(radio, {display: 'inline', border: 0,
                         width: px(THIS.buttonHeight * 2), height: px(THIS.buttonHeight / 9 * 7), 
                         margin: 0, 'margin-top': px(THIS.insetWidth), 'margin-right': px(THIS.padding)});
@@ -117,10 +124,11 @@ function makeTxt(THIS, cssColorValues, cssPlacehold, onChange) {
     // control text field
     let textField = document.createElement('INPUT');
     textField.type = 'text';
-    textField.value = /([0-9])(.*)/.exec(cssColorValues[cssPlacehold])[1];
+    textField.value = getFirstDigits(cssColorValues[cssPlacehold]);
     textField.onchange = onChange;
     textField.cssMode = cssParameter.cssMode;
     textField.cssPlacehold = cssPlacehold;
+    textField.jscParent = THIS;
     setcssParams(textField,
             {display: 'inline', 'text-align': 'center', 
                 padding: 0, 'border': '1px solid gray',
@@ -133,49 +141,6 @@ function makeTxt(THIS, cssColorValues, cssPlacehold, onChange) {
     // final div
     let wrap = makeJscControlDiv(THIS, '', [textField, textspan]);
     return wrap;
-}
-
-// -----------------------------------------------------------------------------
-function setcssParams(elem, cssParams) {
-    for (let param of Object.keys(cssParams))
-        if (cssParams.hasOwnProperty(param))
-            elem.style[param] = cssParams[param];
-}
-
-// -----------------------------------------------------------------------------
-function makeJscControlDiv(THIS, id, elems) {
-    return makeDiv(id, elems, {display: 'block',
-                                width: px(THIS.width), height: px(THIS.buttonHeight - 1),
-                                padding: 0, 'padding-bottom': px(THIS.insetWidth), 'padding-top': px(THIS.insetWidth), 
-                                'border-bottom': '1px solid gray'});
-}
-
-// -----------------------------------------------------------------------------
-function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
-    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
-    let cssMode = cssParameter.cssMode;
-    let cssModeTx = (cssMode === 'idle' || cssMode === '') ? '' : ' : ' + cssParameter.cssMode;
-    return makeSpan(id, cssPlaceholdShort + cssModeTx, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
-}
-
-// -----------------------------------------------------------------------------
-function makeDiv(id, elems, cssParams) {
-    let d = document.createElement('div');
-    d.id = id;
-    setcssParams(d, cssParams);
-    if (elems)
-        for (let i = 0; i < elems.length; i++)
-            d.appendChild(elems[i])
-    return d;
-}
-
-// -----------------------------------------------------------------------------
-function makeSpan(id, txt, cssParams) {
-    var sp = document.createElement('span');
-    setcssParams(sp, cssParams);
-    sp.id = id;
-    sp.appendChild(document.createTextNode(txt));
-    return sp;
 }
 
 // -----------------------------------------------------------------------------
@@ -223,40 +188,53 @@ function makeButton(THIS, id, name, onClick) {
     return btn;
 }
 
+
+// Tools
+// =============================================================================
+function makeDiv(id, elems, cssParams) {
+    let d = document.createElement('div');
+    d.id = id;
+    setcssParams(d, cssParams);
+    if (elems)
+        for (let i = 0; i < elems.length; i++)
+            d.appendChild(elems[i])
+    return d;
+}
+// -----------------------------------------------------------------------------
+function setcssParams(elem, cssParams) {
+    for (let param of Object.keys(cssParams))
+        if (cssParams.hasOwnProperty(param))
+            elem.style[param] = cssParams[param];
+}
+// -----------------------------------------------------------------------------
+function makeJscControlDiv(THIS, id, elems) {
+    return makeDiv(id, elems, {display: 'block',
+                                width: px(THIS.width), height: px(THIS.buttonHeight - 1),
+                                padding: 0, 'padding-bottom': px(THIS.insetWidth), 'padding-top': px(THIS.insetWidth), 
+                                'border-bottom': '1px solid gray'});
+}
+// -----------------------------------------------------------------------------
+function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
+    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
+    let cssMode = cssParameter.cssMode;
+    let cssModeTx = (cssMode === 'idle' || cssMode === '') ? '' : ' : ' + cssParameter.cssMode;
+    return makeSpan(id, cssPlaceholdShort + cssModeTx, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
+}
+// -----------------------------------------------------------------------------
+function makeSpan(id, txt, cssParams) {
+    var sp = document.createElement('span');
+    setcssParams(sp, cssParams);
+    sp.id = id;
+    sp.appendChild(document.createTextNode(txt));
+    return sp;
+}
+// -----------------------------------------------------------------------------
+function getFirstDigits(tx) {
+    return /([0-9]+)(.*)/.exec(tx)[1];
+}
 // -----------------------------------------------------------------------------
 function px(number) {
     return number + 'px';
 }
 
-// -----------------------------------------------------------------------------
-function onColorRadioClick(e) {
-    let target = e.target || e.srcElement;
-//    alert(target.cssMode + '\n' + target.cssPlacehold);
-    setCurrentParams(target.jscParent, target.cssPlacehold, target.cssMode);
-}
 
-// -----------------------------------------------------------------------------
-function onBorderTxtChange(e) {
-    let target = e.target || e.srcElement;
-    alert(target.cssMode + '\n' + target.cssPlacehold + '\n' + target.value + 'px');
-}
-
-// -----------------------------------------------------------------------------
-function onJscOkClick(e) {
-//    alert('onJscOkClick() not implemented yet');
-    let target = e.target || e.srcElement;
-    let jscParent = target.jscParent;
-    toggleColorCss(jscParent.cssPlacehold, jscParent.cssParams[jscParent.cssPlacehold].newColor);
-}
-
-// -----------------------------------------------------------------------------
-function onJscResetClick() {
-//    alert('onJscResetClick() not implemented yet');
-    let target = e.target || e.srcElement;
-    target.styleElement.style = null;
-}
-
-// -----------------------------------------------------------------------------
-function onJscSubmitClick() {
-    alert('onJscSubmitClick() not implemented yet');   
-}

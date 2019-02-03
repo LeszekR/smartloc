@@ -1,0 +1,67 @@
+.main_screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+.bar {
+    /*position: absolute;*/
+    left: 0;   
+    width: 100%;
+    min-height: 9%;
+    padding: 8px;
+    background-color: okno_backcolor;
+    border-top: gruby_bordpixel okno_bordcolor;
+    border-bottom: gruby_bordpixel okno_bordcolor;
+}
+.middle {
+    /*position: static;*/
+    width: 100%;
+    height: 78%;
+}
+.tab_mid {
+    width: 100%;
+    height: 100%;
+}
+.top_bar {
+    height: 20px;
+    text-align: left;
+    width: 100%;
+    border-bottom: gruby_bordpixel butt_bordcolor;
+} 
+.row {
+    display: block;
+    width: 100%;
+    height: 25px;
+    border-bottom: cienki_bordpixel butt_bordcolor;
+}
+.row:hover {
+    background-color: row_backhover;
+}
+.butt {
+/*    position: static;
+    display: inline;*/
+    width: 150px;
+    height: 30px;
+    background-color: butt_backcolor;
+    color: butt_frntcolor;
+    border: cienki_bordpixel butt_bordcolor;
+    font-weight: bold;
+}
+.butt:hover {
+    background-color: butt_backhover;
+    color: butt_frnthover;
+}
+.butt:active {
+    background-color: butt_backactive;
+    color: butt_frntactive;   
+}
+.alarm {
+    background-color: alarm_backcolor;
+}
+.warning {
+    background-color: warn_backcolor;
+}
+#top_bar { top: 0;}
+#bottom_bar { bottom: 0;}
