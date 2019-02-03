@@ -22,7 +22,7 @@ addJscolorClasses(makeElementArr_TEST());
 // of their final part of type: 'color', 'hover', activ'.
 // (e.g. 'przyc_backcolor', 'przyc_backhover', 'przyc_backactiv' here has to be 
 // cut down to 'przyc_back').
-// This way, independently of its current cssMode, the jscolor object will replace
+// This way, independently of its current mouseMode, the jscolor object will replace
 // the inline css template placeholders with values for this mode.
 //
 function makeElementArr() {
@@ -31,7 +31,7 @@ function makeElementArr() {
     elementsOfDOM.push({id: "prawa_menu",
                         params: ['okno_backcolor',
                                 'bord_okno_bordcolor',
-                                'bord_cienki_bordpixel',
+                                'bord_bord_cienki_bordpixel',
                                 'bord_gruby_bordpixel']});
 
     elementsOfDOM.push({id: "prz_jscolor",
@@ -41,14 +41,14 @@ function makeElementArr() {
                                 'przyc_texthover',
                                 'przyc_backactiv',
                                 'przyc_textactiv',
-                                'bord_cienki_bordpixel',
+                                'bord_bord_cienki_bordpixel',
                                 'bord_okno_bordcolor']});
     return elementsOfDOM;
 }
 
 // -----------------------------------------------------------------------------
 function addJscolorClasses(elementArr) {
-    let baseTxt = "jscolor {onFineChange:'setTextColor(this)',";
+    let baseTxt = "jscolor {onFineChange:'changeElemColor(this)',";
     let paramsTxt;
     let paramsArrString;
 //    let inlineTxt;

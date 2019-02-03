@@ -37,31 +37,31 @@
     border-bottom: cienki_bordpixel butt_bordcolor;
 }
 .row:hover {
-    background-color: row_backhover;
+    background-color: row_back_backhover;
 }
 .butt {
 /*    position: static;
     display: inline;*/
     width: 150px;
     height: 30px;
-    background-color: butt_backcolor;
-    color: butt_frntcolor;
+    background-color: butt_back_backcolor;
+    color: butt_front_frntcolor;
     border: cienki_bordpixel butt_bordcolor;
     font-weight: bold;
 }
 .butt:hover {
-    background-color: butt_backhover;
-    color: butt_frnthover;
+    background-color: butt_back_backhover;
+    color: butt_front_frnthover;
 }
 .butt:active {
-    background-color: butt_backactive;
-    color: butt_frntactive;   
+    background-color: butt_back_backactive;
+    color: butt_front_frntactive;   
 }
 .alarm {
-    background-color: alarm_backcolor;
+    background-color: alarm_back_backcolor;
 }
 .warning {
-    background-color: warn_backcolor;
+    background-color: warn_back_backcolor;
 }
 #top_bar { top: 0;}
 #bottom_bar { bottom: 0;}

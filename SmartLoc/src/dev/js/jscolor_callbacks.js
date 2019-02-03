@@ -6,14 +6,14 @@ const activ_MODE = "activ";
 // =============================================================================
 function onColorRadioClick(e) {
     let target = e.target || e.srcElement;
-//    alert(target.cssMode + '\n' + target.cssPlacehold);
-    setCurrentParams(target.jscParent, target.cssPlacehold, target.cssMode);
+//    alert(target.mouseMode + '\n' + target.cssPlacehold);
+    setCurrentParams(target.jscParent, target.cssPlacehold, target.mouseMode);
 }
 
 // -----------------------------------------------------------------------------
 function onBorderTxtChange(e) {
     let target = e.target || e.srcElement;
-    alert(target.cssMode + '\n' + target.cssPlacehold + '\n' + target.value + 'px');
+    alert(target.mouseMode + '\n' + target.cssPlacehold + '\n' + target.value + 'px');
 }
 
 // -----------------------------------------------------------------------------

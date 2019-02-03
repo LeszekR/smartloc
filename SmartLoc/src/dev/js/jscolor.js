@@ -1045,11 +1045,12 @@ if (!window.jscolor) {
                 this.insetWidth = 1; // px
                 this.crossSize = 8; // px
                 // LR ----------------------------------------------------------
+                this.radioTextsDiv = null;
                 this.radioAndTextsHeight = 0;
                 this.radioHeight = 0;
                 this.textsHeight = 0;
                 this.cssPlacehold = '';
-                this.showNew  = {idle_MODE: false, hover_MODE: false, activ_MODE: false}; 
+                this.showNew  = {idle: false, hover: false, activ: false}; 
                 // .............................................................
                 this.showOnClick = true; // whether to display the color picker when user clicks on its target element
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls

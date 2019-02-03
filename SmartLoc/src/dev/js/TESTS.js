@@ -57,30 +57,30 @@ function jsc_MOCK() {
         insetColor: '#BBBBBB',
         cssParams: {
             cos: {
-                cssMode: 'idle',
+                mouseMode: 'idle',
                 inlineParam: 'background-color',
                 editingTool: RADIO_TOOL
             },
             nic: {
-                cssMode: 'activ',
+                mouseMode: 'activ',
                 inlineParam: 'background-color',
                 editingTool: RADIO_TOOL},
             jeszcze: {
-                cssMode: 'hover',
+                mouseMode: 'hover',
                 inlineParam: 'background-color',
                 editingTool: RADIO_TOOL},
             cos_bordpixel: {
-//                cssMode: 'idle',
+//                mouseMode: 'idle',
                 inlineParam: 'border',
                 inlineParamIdx: 'BORD_SHAPE',
                 editingTool: 'textfield'},
             nic_bordpixel: {
-//                cssMode: 'activ',
+//                mouseMode: 'activ',
                 inlineParam: 'border',
                 inlineParamIdx: 'BORD_SHAPE',
                 editingTool: 'textfield'},
             jeszcze_bordpixel: {
-                cssMode: 'hover',
+                mouseMode: 'hover',
                 inlineParam: 'border',
                 inlineParamIdx: 'BORD_SHAPE',
                 editingTool: 'textfield'},

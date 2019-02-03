@@ -7,7 +7,7 @@ const BORD_COLOR = 'BORD-COLOR';
 
 // Add-in for jscolor
 // =============================================================================
-function setTextColor(jsColr) {
+function changeElemColor(jsColr) {
     let newColor = jsColr.toHEXString();
     jsColr.styleElement.style[jsColr.inlineParam] = newColor;
     jsColr.cssParams[jsColr.cssPlacehold].newValue = newColor;
@@ -44,31 +44,13 @@ function jscolorOnCreate(jsColr) {
 }
 
 // -----------------------------------------------------------------------------
-function makeParameter(inlineParam, newVal) {
-//function makeParameter() {
-    return {
-        cssMode: '',
-        inlineParam: inlineParam,
-        inlineParamIdx: '',
-        editingTool: '',
-        newValue: newVal,
-        oldValue:  newVal
-    };
-}
-
-// -----------------------------------------------------------------------------
-function makeBorderParam(inlineParam) {
-    return makeParameter(inlineParam, BORD_SHAPE + ' ' + BORD_COLOR);
-}
-
-// -----------------------------------------------------------------------------
-//function setCurrentParams(jsColr, cssPlacehold, cssMode) {
+//function setCurrentParams(jsColr, cssPlacehold, mouseMode) {
 function setCurrentParams(jsColr, cssPlacehold) {
     let param = jsColr.cssParams[cssPlacehold];
     jsColr.value = param.newValue;
     jsColr.cssPlacehold = cssPlacehold;
 //    jsColr.inlineParam = param.inlineParam;
-//    jsColr.currCssMode = cssMode ? cssMode : param.cssMode;
+//    jsColr.currCssMode = mouseMode ? mouseMode : param.mouseMode;
     jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
 
@@ -88,33 +70,33 @@ function setParamInlineAndRole(cssPlacehold, objParam) {
 
     switch (baseType) {
         case "backactiv":
-            objParam.cssMode = 'activ';
+            objParam.mouseMode = 'activ';
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
         case "backcolor":
-            objParam.cssMode = 'idle';
+            objParam.mouseMode = 'idle';
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
         case "backhover":
-            objParam.cssMode = 'hover';
+            objParam.mouseMode = 'hover';
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
 
         case "textactiv":
-            objParam.cssMode = 'activ';
+            objParam.mouseMode = 'activ';
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
         case "textcolor":
-            objParam.cssMode = 'idle';
+            objParam.mouseMode = 'idle';
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
         case "texthover":
-            objParam.cssMode = 'hover';
+            objParam.mouseMode = 'hover';
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
@@ -133,11 +115,11 @@ function setParamInlineAndRole(cssPlacehold, objParam) {
 }
 
 // -----------------------------------------------------------------------------
-function setCssMode(jsColr, newCssMode) {
-    jsColr.currCssMode = newCssMode;
+function setCssMode(jsColr, mouseMode) {
+    jsColr.currCssMode = mouseMode;
 
     let styleElem = jsColr.styleElement;
-    let cssToSet = getCurrcssParams(jsColr);
+    let cssToSet = getCurrCssParams(jsColr);
 
     styleElem.removeAttribute('style');
 
@@ -153,7 +135,7 @@ function setCssMode(jsColr, newCssMode) {
 
 // -----------------------------------------------------------------------------
 // Gather all elements for current mode (idle | hover | activ) in an array
-function getCurrcssParams(jsColr) {
+function getCurrCssParams(jsColr) {
     let jsColrParams = jsColr.cssParams;
 
     let currcssParams = Array();
@@ -163,8 +145,8 @@ function getCurrcssParams(jsColr) {
 
     for (const cssPlacehold of Object.keys(jsColrParams)) {
         par = jsColrParams[cssPlacehold];
-        isAny = (par['cssMode'] === '');
-        isCurrent = (par['cssMode'] === jsColr.currCssMode);
+        isAny = (par['mouseMode'] === '');
+        isCurrent = (par['mouseMode'] === jsColr.currCssMode);
         inlineParam = par['inlineParam'];
 
 //        if ((isAny || isCurrent) && par.editingTool === RADIO_TOOL) {
@@ -207,6 +189,24 @@ function getCurrcssParams(jsColr) {
     if (borderRight) currcssParams.push(borderRight);
 
     return currcssParams;
+}
+
+// -----------------------------------------------------------------------------
+function makeParameter(inlineParam, newVal) {
+//function makeParameter() {
+    return {
+        mouseMode: '',
+        inlineParam: inlineParam,
+        inlineParamIdx: '',
+        editingTool: '',
+        newValue: newVal,
+        oldValue:  newVal
+    };
+}
+
+// -----------------------------------------------------------------------------
+function makeBorderParam(inlineParam) {
+    return makeParameter(inlineParam, BORD_SHAPE + ' ' + BORD_COLOR);
 }
 
 // -----------------------------------------------------------------------------

@@ -2,6 +2,7 @@
 const RADIO_TOOL = 'radio';
 const TEXT_TOOL = 'textfield';
 const CSS_MODE_RADIO = 'cssModeRadio';
+const CSS_RADIO_NAME = 'css_radio';
 
 
 // Radio div creation
@@ -17,11 +18,11 @@ function createRadioAndTextsDiv(THIS, picker) {
     let btnHeight = THIS.buttonHeight + 2 * THIS.insetWidth;
 
     // buttons
-    let btnOk = makeButton(THIS, 'prz_radio_ok', 'OK', onJscOkClick);
-    setcssParams(btnOk, {'margin-right': px(padding)});
-    let btnReset = makeButton(THIS, 'prz_radio_reset', 'Reset', onJscResetClick);
-    setcssParams(btnReset, {'margin-right': px(padding)});
-    let btnRecord = makeButton(THIS, 'prz_radio_zapisz', 'Zapisz', onJscSubmitClick);
+    let btnOk = makeButton(THIS, 'but_radio_ok', 'OK', onJscOkClick);
+    setcssParams(btnOk, {'margin-right': px(padding / 2)});
+    let btnToggle = makeButton(THIS, 'but_radio_toggle', 'New look', onJscResetClick);
+    setcssParams(btnToggle, {'margin-right': px(padding / 2)});
+    let btnRecord = makeButton(THIS, 'but_radio_submit', 'Submit', onJscSubmitClick);
 
     let radioDiv = makeDiv('jsc_radio', [],
             {display: 'block', width: px(width), padding: 0});
@@ -29,7 +30,7 @@ function createRadioAndTextsDiv(THIS, picker) {
     let textsDiv = makeDiv('jsc_texts', [],
             {display: 'block', width: px(width), padding: 0});
 
-    let buttDiv = makeDiv('radio_przyc', [btnOk, btnReset, btnRecord],
+    let buttDiv = makeDiv('radio_przyc', [btnOk, btnToggle, btnRecord],
             {display: 'block', width: px(width), height: px(btnHeight),
                 padding: 0, 'margin-top': px(padding)});
             
@@ -68,7 +69,7 @@ function makeRadioAndTexts(THIS, picker, cssColorValues) {
             continue;
         switch (cssParams[cssPlacehold].editingTool) {
             case RADIO_TOOL:
-                let newRadio = makeRadio(THIS, 'css_mode_radio', cssPlacehold, onColorRadioClick, shouldSetRadio);
+                let newRadio = makeRadio(THIS, CSS_RADIO_NAME, cssPlacehold, onColorRadioClick, shouldSetRadio);
                 shouldSetRadio = false;
                 radioDiv.appendChild(newRadio);
                 radioHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
@@ -101,7 +102,7 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
     radio.type = 'radio';
     radio.name = radioName;
     radio.onclick = onClick;
-    radio.cssMode = cssParameter.cssMode;
+    radio.mouseMode = cssParameter.mouseMode;
     radio.cssPlacehold = cssPlacehold;
     radio.jscParent = THIS;
     radio.checked  = shouldSetRadio;
@@ -126,7 +127,7 @@ function makeTxt(THIS, cssColorValues, cssPlacehold, onChange) {
     textField.type = 'text';
     textField.value = getFirstDigits(cssColorValues[cssPlacehold]);
     textField.onchange = onChange;
-    textField.cssMode = cssParameter.cssMode;
+    textField.mouseMode = cssParameter.mouseMode;
     textField.cssPlacehold = cssPlacehold;
     textField.jscParent = THIS;
     setcssParams(textField,
@@ -157,10 +158,10 @@ function makeButton(THIS, id, name, onClick) {
     // creating button
     var insetColors = THIS.insetColor.split(/\s+/);
     var outsetColor = insetColors.length < 2 ? insetColors[0] : insetColors[1] + ' ' + insetColors[0] + ' ' + insetColors[0] + ' ' + insetColors[1];
-    let buttWidth = Math.round((THIS.width - 2 * THIS.padding) / 3) - 2 * THIS.insetWidth - 2 * 15 - 1;
+    let buttWidth = Math.round((THIS.width - THIS.padding) / 3) - 2 * THIS.insetWidth - 2 * 5 - 1;
     cssParams = {
         display: 'inline-block',
-        padding: '0 15px',
+        padding: '0 5px',
         height: THIS.buttonHeight + 'px',
         width: buttWidth + 'px',
         'min-width': buttWidth + 'px',
@@ -169,7 +170,7 @@ function makeButton(THIS, id, name, onClick) {
         borderColor: outsetColor,
         color: THIS.buttonColor,
         font: '12px sans-serif',
-        textAlign: 'center'
+        'text-align': 'center'
     }
     var btn = makeDiv(id, [inside], cssParams);
 
@@ -216,8 +217,8 @@ function makeJscControlDiv(THIS, id, elems) {
 // -----------------------------------------------------------------------------
 function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
     let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
-    let cssMode = cssParameter.cssMode;
-    let cssModeTx = (cssMode === 'idle' || cssMode === '') ? '' : ' : ' + cssParameter.cssMode;
+    let mouseMode = cssParameter.mouseMode;
+    let cssModeTx = (mouseMode === 'idle' || mouseMode === '') ? '' : ' : ' + cssParameter.mouseMode;
     return makeSpan(id, cssPlaceholdShort + cssModeTx, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
 }
 // -----------------------------------------------------------------------------
