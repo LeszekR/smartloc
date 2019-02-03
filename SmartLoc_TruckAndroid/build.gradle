@@ -69,7 +69,7 @@ ext {
     // Sdk and tools
     compileSdkVersion = 28
     minSdkVersion = 15
-    targetSdkVersion = 15
+    targetSdkVersion = 28
 
     //Default config and flavors
     versionCode = 1

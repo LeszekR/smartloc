@@ -63,7 +63,7 @@ android {
     }
     defaultConfig {
         applicationId "smartloc.truckPhone"
-        minSdkVersion 23
+        minSdkVersion 15
         // The targetSdkVersion attribute does not prevent your app from being installed on
         // platform versions that are higher than the specified value, but it is important because
         // it indicates to the system whether your app should inherit behavior changes in newer
