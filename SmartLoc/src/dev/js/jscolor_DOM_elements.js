@@ -45,43 +45,4 @@ function makeElementArr() {
                                 'bord_okno_bordcolor']});
     return elementsOfDOM;
 }
-
-// -----------------------------------------------------------------------------
-function addJscolorClasses(elementArr) {
-    let baseTxt = "jscolor {onFineChange:'changeElemColor(this)',";
-    let paramsTxt;
-    let paramsArrString;
-//    let inlineTxt;
-    let endTxt =  "}"
-    let classFullTxt;
-
-    let elem, domNode, id, classList;
-    
-    for (let i in elementArr) {
-        elem = elementArr[i];
-        id = elem.id;
-        paramsArrString = paramsToString(elem.params);
-        paramsTxt = "paramsList:[~]".replace('~', paramsArrString);
-//        paramsTxt = ',' + paramsTxt.replace('~', paramsToString(elem.params));
-//        inlineTxt = ',' + elem.inlineCss;
-        
-        domNode = document.getElementById(id);
-        classList = domNode.getAttribute("class");
-        classList = (classList === null) ? '' : classList + ' ';
-        
-        classFullTxt = classList + baseTxt + paramsTxt + endTxt;
-//        classFullTxt = classList + ' ' + baseTxt + paramsTxt + inlineTxt + endTxt;
-
-        domNode.removeAttribute("class");
-        domNode.setAttribute('class', classFullTxt);
-    }
-}
-
-// -----------------------------------------------------------------------------
-function paramsToString(arr){
-    let arrString = '';
-    for (let i in arr) 
-        arrString += ',' + "'" + arr[i] + "'";
-    return arrString.substr(1);
-}
    

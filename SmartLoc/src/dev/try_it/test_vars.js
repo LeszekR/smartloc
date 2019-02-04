@@ -13,12 +13,12 @@ function makeElementArr_TEST() {
                                 'warn_back_backcolor']});
     elementsOfDOM.push({id: "button2",
                         params: ['butt_back_backcolor',
-                                'butt_front_frntcolor',
-                                'butt_bord_bordcolor',
+                                'butt_front_textcolor',
                                 'butt_back_backhover',
-                                'butt_front_frnthover',
-                                'butt_back_backactive',
-                                'butt_front_frntactive',
+                                'butt_front_texthover',
+                                'butt_back_backactiv',
+                                'butt_front_textactiv',
+                                'butt_bord_bordcolor',
                                 'cienki_bordpixel']});
     return elementsOfDOM;
 }
@@ -26,13 +26,13 @@ function makeElementArr_TEST() {
 // -----------------------------------------------------------------------------
 var cssColorValues = {
     okno_backcolor: 'green',
-    butt_back_backactive: 'yellow',
+    butt_back_backactiv: 'yellow',
     butt_back_backcolor: 'lightblue',
     butt_back_backhover: 'blue',
     butt_bord_bordcolor: 'gray',
-    butt_front_frntactive: 'red',
-    butt_front_frntcolor: 'blue',
-    butt_front_frnthover: 'yellow',
+    butt_front_textactiv: 'red',
+    butt_front_textcolor: 'blue',
+    butt_front_texthover: 'yellow',
     okno_bordcolor: 'gray',
     cienki_bordpixel: '1px solid',
     gruby_bordpixel: '2px solid',
@@ -90,17 +90,17 @@ var cssLinkTemplate = "\
     width: 150px;\n\
     height: 30px;\n\
     background-color: butt_back_backcolor;\n\
-    color: butt_front_frntcolor;\n\
+    color: butt_front_textcolor;\n\
     border: cienki_bordpixel butt_bord_bordcolor;\n\
     font-weight: bold;\n\
 }\n\
 .butt:hover {\n\
     background-color: butt_back_backhover;\n\
-    color: butt_front_frnthover;\n\
+    color: butt_front_texthover;\n\
 }\n\
 .butt:active {\n\
-    background-color: butt_back_backactive;\n\
-    color: butt_front_frntactive;   \n\
+    background-color: butt_back_backactiv;\n\
+    color: butt_front_textactiv;   \n\
 }\n\
 .alarm {\n\
     background-color: alarm_back_backcolor;\n\

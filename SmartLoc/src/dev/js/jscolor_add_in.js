@@ -7,51 +7,14 @@ const BORD_COLOR = 'BORD-COLOR';
 
 // Add-in for jscolor
 // =============================================================================
-function changeElemColor(jsColr) {
-    let newColor = jsColr.toHEXString();
-    jsColr.styleElement.style[jsColr.inlineParam] = newColor;
-    jsColr.cssParams[jsColr.cssPlacehold].newValue = newColor;
-//    toggleColorCss(jsCol.cssPlacehold, newColor);
-}
-
-// -----------------------------------------------------------------------------
-function jscolorOnCreate(jsColr) {
-
-    let paramsList = jsColr.paramsList;
-
-    // check if params hwave been passed properly
-    if (!checkError(paramsList))
-        return;
-
-    // build cssParams object with all params to control in linked DOM element
-    jsColr.cssParams = {};
-    let i, cssPlacehold, objParam; //, initcssPlacehold;
-
-    for (i in paramsList) {
-        cssPlacehold = paramsList[i];
-        objParam = makeParameter();
-        initParamValues(cssPlacehold, objParam);
-        setParamInlineAndRole(cssPlacehold, objParam);
-        jsColr.cssParams[cssPlacehold] = objParam;
-    }
-
-    // set initial color, inlineParam and mode
-    setCurrentParams(jsColr, paramsList[0], 'idle');
-
-
-    // TU PRERWAŁEM
-    //4.	create radio    
-}
-
-// -----------------------------------------------------------------------------
-//function setCurrentParams(jsColr, cssPlacehold, mouseMode) {
-function setCurrentParams(jsColr, cssPlacehold) {
-    let param = jsColr.cssParams[cssPlacehold];
-    jsColr.value = param.newValue;
+function setJscMode(jsColr, cssPlacehold, setPicker) {
+    let mouseMode = getPlaceholdMouseMode(cssPlacehold);
+    let showNew = jsColr.showNew[mouseMode];
     jsColr.cssPlacehold = cssPlacehold;
-//    jsColr.inlineParam = param.inlineParam;
-//    jsColr.currCssMode = mouseMode ? mouseMode : param.mouseMode;
-    jsColr.fromString(jsColr.value) || jsColr.exportColor();
+    if (setPicker) {
+        toggleResetBut(showNew);
+        showStyle(jsColr, mouseMode, showNew);
+    }
 }
 
 // -----------------------------------------------------------------------------
@@ -61,12 +24,10 @@ function initParamValues(cssPlacehold, objParam) {
 }
 
 // -----------------------------------------------------------------------------
-function setParamInlineAndRole(cssPlacehold, objParam) {
+function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
     let param = cssPlacehold.replace(/.*_/g, '');
     let baseType = param.replace(/-.*/, '');
     let divSide = param.replace(/.*-/, '-');
-
-//    objParam.cssPlacehold = param.replace(/(color)|(hover)|(activ).*/,'');
 
     switch (baseType) {
         case "backactiv":
@@ -115,22 +76,19 @@ function setParamInlineAndRole(cssPlacehold, objParam) {
 }
 
 // -----------------------------------------------------------------------------
-function setCssMode(jsColr, mouseMode) {
+function setJscMouseMode(jsColr, mouseMode) {
     jsColr.currCssMode = mouseMode;
 
     let styleElem = jsColr.styleElement;
-    let cssToSet = getCurrCssParams(jsColr);
+    let cssParams = getCurrCssParams(jsColr);
 
     styleElem.removeAttribute('style');
 
-    let cssElem;
-//    let inlineStyleTxt;
-    for (let i in cssToSet) {
-        cssElem = cssToSet[i];
-        styleElem.style[cssElem.inlineParam] = cssElem.newValue;
-//        inlineStyleTxt += ',' + cssElem.cssPlacehold;
-    }
-//    styleElem.style = inlineStyleTxt.substr(1);
+    let cssParam;
+    for (let i in cssParams) {
+        cssParam = cssParams[i];
+        styleElem.style[cssParam.inlineParam] = cssParam.newValue;
+   }
 }
 
 // -----------------------------------------------------------------------------
@@ -138,7 +96,7 @@ function setCssMode(jsColr, mouseMode) {
 function getCurrCssParams(jsColr) {
     let jsColrParams = jsColr.cssParams;
 
-    let currcssParams = Array();
+    let currCssParams = Array();
     let par;
     let isAny, isCurrent;
     let inlineParam, borderPar, borderTop, borderLeft, borderRight, borderBottom;
@@ -149,59 +107,100 @@ function getCurrCssParams(jsColr) {
         isCurrent = (par['mouseMode'] === jsColr.currCssMode);
         inlineParam = par['inlineParam'];
 
-//        if ((isAny || isCurrent) && par.editingTool === RADIO_TOOL) {
-//            currcssParams.push(par);
-
         if ((isAny || isCurrent) && par.editingTool === RADIO_TOOL) {
             switch (inlineParam) {
                 case 'border':
-                    if (!borderPar) borderPar = makeBorderParam(inlineParam);
+                    if (!borderPar)
+                        borderPar = makeBorderParam(inlineParam);
                     borderPar.newValue = borderPar.newValue.replace(par['inlineParamIdx'], par['newValue']);
                     break;
                 case 'border-top':
-                    if (!borderTop) borderTop = makeBorderParam(inlineParam);
+                    if (!borderTop)
+                        borderTop = makeBorderParam(inlineParam);
                     borderTop.newValue = borderTop.newValue.replace(par['inlineParamIdx'], par['newValue']);
                     break;
                 case 'border-left':
-                    if (!borderLeft) borderLeft = makeBorderParam(inlineParam);
+                    if (!borderLeft)
+                        borderLeft = makeBorderParam(inlineParam);
                     borderLeft.newValue = borderLeft.newValue.replace(par['inlineParamIdx'], par['newValue']);
                     break;
                 case 'border-bottom':
-                    if (!borderBottom) borderBottom = makeBorderParam(inlineParam);
+                    if (!borderBottom)
+                        borderBottom = makeBorderParam(inlineParam);
                     borderBottom.newValue = borderBottom.newValue.replace(par['inlineParamIdx'], par['newValue']);
                     break;
                 case 'border-right':
-                    if (!borderRight) borderRight = makeBorderParam(inlineParam);
+                    if (!borderRight)
+                        borderRight = makeBorderParam(inlineParam);
                     borderRight.newValue = borderRight.newValue.replace(par['inlineParamIdx'], par['newValue']);
                     break;
                 default:
-                    currcssParams.push(par);
+                    currCssParams.push(par);
             }
-            currcssParams.push(par);
+            currCssParams.push(par);
         }
-        currcssParams.push(par);
+        currCssParams.push(par);
     }
 
-    if (borderPar) currcssParams.push(borderPar);
-    if (borderTop) currcssParams.push(borderTop);
-    if (borderLeft) currcssParams.push(borderLeft);
-    if (borderBottom) currcssParams.push(borderBottom);
-    if (borderRight) currcssParams.push(borderRight);
+    if (borderPar)
+        currCssParams.push(borderPar);
+    if (borderTop)
+        currCssParams.push(borderTop);
+    if (borderLeft)
+        currCssParams.push(borderLeft);
+    if (borderBottom)
+        currCssParams.push(borderBottom);
+    if (borderRight)
+        currCssParams.push(borderRight);
 
-    return currcssParams;
+    return currCssParams;
+}
+
+// -----------------------------------------------------------------------------
+function addJscolorClasses(elementArr) {
+    let baseTxt = "jscolor {onFineChange:'onChangeColor(this)',";
+    let paramsTxt;
+    let paramsArrString;
+    let endTxt = "}"
+    let classFullTxt;
+
+    let elem, domNode, id, classList;
+
+    for (let i in elementArr) {
+        elem = elementArr[i];
+        id = elem.id;
+        paramsArrString = paramsToString(elem.params);
+        paramsTxt = "paramsList:[~]".replace('~', paramsArrString);
+
+        domNode = document.getElementById(id);
+        classList = domNode.getAttribute("class");
+        classList = (classList === null) ? '' : classList + ' ';
+
+        classFullTxt = classList + baseTxt + paramsTxt + endTxt;
+
+        domNode.removeAttribute("class");
+        domNode.setAttribute('class', classFullTxt);
+    }
 }
 
 // -----------------------------------------------------------------------------
 function makeParameter(inlineParam, newVal) {
-//function makeParameter() {
     return {
         mouseMode: '',
         inlineParam: inlineParam,
         inlineParamIdx: '',
         editingTool: '',
         newValue: newVal,
-        oldValue:  newVal
+        oldValue: newVal
     };
+}
+
+// -----------------------------------------------------------------------------
+function paramsToString(arr) {
+    let arrString = '';
+    for (let i in arr)
+        arrString += ',' + "'" + arr[i] + "'";
+    return arrString.substr(1);
 }
 
 // -----------------------------------------------------------------------------
@@ -216,7 +215,7 @@ function getComputedCss(element, cssProp) {
 
 // -----------------------------------------------------------------------------
 function checkError(paramsList) {
-    if (!paramsList == null) {
+    if (!paramsList) {
         throw "JSColor for " + jsColr.styleElement.id + " - paramsList == null (none passed to the constructor).";
         return false;
     }
@@ -225,16 +224,4 @@ function checkError(paramsList) {
         return false;
     }
     return true;
-}
-
-// -----------------------------------------------------------------------------
-function digJscControlName(target){
-    let parent = target;
-    while (parent) {
-        if (parent._jscControlName)
-            return parent._jscControlName;
-        else
-            parent = parent.parentNode;
-    }    
-    return false;
 }

@@ -1,4 +1,4 @@
-// TESTED
+// -----------------------------------------------------------------------------
 function getPlaceholdMouseMode(cssPlacehold) {
     let placehParamType = cssPlacehold.replace(/.*_/g, '');
     if (/activ/.test(placehParamType))
@@ -8,43 +8,33 @@ function getPlaceholdMouseMode(cssPlacehold) {
     else
         return 'idle';
 }
-// TESTED
+// -----------------------------------------------------------------------------
 function getMouseMode(THIS) {
     return getPlaceholdMouseMode(THIS.cssPlacehold);
 }
-// TESTED
+// -----------------------------------------------------------------------------
 function getShowNew(THIS, mouseMode) {
     return THIS.showNew[mouseMode];
 }
-// TESTED
+// -----------------------------------------------------------------------------
 function setShowNew(THIS, mouseMode, showNew) {
     THIS.showNew[mouseMode] = showNew;
 }
-// TESTED
-function getStyleElement(THIS) {
-    return THIS.styleElement;
-}
-// TESTED
-function getCssParam(THIS) {
-    return THIS.cssParams[THIS.cssPlacehold];
-}
-// TESTED
-function getInlineParam(THIS) {
-    return getCssParam(THIS).inlineParam;
-}
-// TESTED
+// -----------------------------------------------------------------------------
 function getElementsOfMode(THIS, mouseMode) {
-    let elementsOfMode = [], cssParam, cssParams = THIS.cssParams;
+    let cssParam, cssParams = THIS.cssParams;
+    let elementsOfMode = {}
     for (let cssPlacehold of Object.keys(cssParams)) {
         if (cssParams.hasOwnProperty(cssPlacehold)) {
             cssParam = cssParams[cssPlacehold];
-            if (cssParam.mouseMode === mouseMode || (!cssParam.mouseMode && mouseMode === 'idle'))
-                elementsOfMode.push(cssParam);
+            if (cssParam.mouseMode === mouseMode || (!cssParam.mouseMode && mouseMode === 'idle')) {
+                elementsOfMode[cssPlacehold] = cssParam;
+            }
         }
     }
     return elementsOfMode;
 }
-// TESTED
+// -----------------------------------------------------------------------------
 function getAllRadios(THIS) {
     let inputsArr = THIS.radioTextsDiv.getElementsByTagName('input');
     let radiosArr = [];
@@ -53,7 +43,7 @@ function getAllRadios(THIS) {
             radiosArr.push(inp);
     return radiosArr;
 }
-// TESTED
+// -----------------------------------------------------------------------------
 function getCheckedRadio(THIS) {
     for (let radio of getAllRadios(THIS))
         if (radio.checked)
@@ -61,24 +51,70 @@ function getCheckedRadio(THIS) {
     throw "Error: getCheckedRadio() did not find checked radio in jsObject."
     return null;
 }
-// TESTED
+// -----------------------------------------------------------------------------
+function getAllTextfields(THIS) {
+    let inputsArr = THIS.radioTextsDiv.getElementsByTagName('input');
+    let textfieldsArr = [];
+    for (let inp of inputsArr)
+        if (inp.type === 'text')
+            textfieldsArr.push(inp);
+    return textfieldsArr;
+}
+// -----------------------------------------------------------------------------
+function getTextFieldForParam(THIS, cssPlacehold) {
+    let textsArr = getAllTextfields(THIS);
+    for (let textField of textsArr)
+        if (textField.cssPlacehold === cssPlacehold)
+            return textField;
+    throw "Error: getTextfieldForParam() did not find textfield for cssPlacehold: " + cssPlacehold
+    return null;
+}
+// -----------------------------------------------------------------------------
 function toggleResetBut(showNew) {
     let butTxtSpan = document.getElementById('but_radio_toggle_txt');
     butTxtSpan.innerHTML = (showNew ? "Old look" : "New look");
 }
-// TESTED
+// -----------------------------------------------------------------------------
 function setNewValue(THIS, cssPlacehold, newValue) {
     THIS.cssParams[cssPlacehold].newValue = newValue;
 }
-
-function setElementStyle(THIS, cssPlacehold, newValue) {
-    let inlineParam = THIS.cssParams[cssPlacehold].inlineParam;
+// -----------------------------------------------------------------------------
+function setElementStyle(THIS, cssParam, newValue) {
+    let inlineParam = cssParam.inlineParam;
     THIS.styleElement.style[inlineParam] = newValue;
 }
-function setElemTxtField(elem, newValue) {
-    elem.txtField.value = valueOf(newValue);
+// -----------------------------------------------------------------------------
+function setParamEditTxt(THIS, cssPlacehold, newValue) {
+    getTextFieldForParam(THIS, cssPlacehold).value = getFirstDigits(newValue);
+}
+// -----------------------------------------------------------------------------
+function digJscControlName(target) {
+    let parent = target;
+    while (parent) {
+        if (parent._jscControlName)
+            return parent._jscControlName;
+        else
+            parent = parent.parentNode;
+    }
+    return null;
+}
+// -----------------------------------------------------------------------------
+function digJscLinkedInstance(target) {
+    let parent = target;
+    while (parent) {
+        if (parent._jscLinkedInstance)
+            return parent._jscLinkedInstance;
+        else
+            parent = parent.parentNode;
+    }
+    return null;
 }
 
+//}
+//// -----------------------------------------------------------------------------
+//function getInlineParam(THIS) {
+//    return getCssParam(THIS).inlineParam;
+//}
 //function getRadioMouseMode(THIS, radio) {
 //    let radio = getCheckedRadio(THIS);
 //    let cssPlacehold = radio.cssPlacehold;

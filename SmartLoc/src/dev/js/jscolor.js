@@ -13,6 +13,10 @@
 
 "use strict";
 
+//*************************************************
+// TODO usunąć po testach
+var jso;
+//*************************************************
 
 if (!window.jscolor) {
     window.jscolor = (function () {
@@ -31,6 +35,12 @@ if (!window.jscolor) {
                 if (jsc.jscolor.lookupClass) {
                     jsc.jscolor.installByClassName(jsc.jscolor.lookupClass);
                 }
+                //*************************************************
+                // TODO usunąć po testach
+                jso = document.getElementById('button2')._jscLinkedInstance;
+//                drawPicker();
+//                onJscCreate(jso)            
+                //*************************************************
             },
 
             tryInstallOnElements: function (elms, className) {
@@ -489,7 +499,7 @@ if (!window.jscolor) {
                             (displaySlider ? 2 * thisObj.insetWidth + jsc.getPadToSliderPadding(thisObj) + thisObj.sliderSize : 0),
                     2 * thisObj.insetWidth + 2 * thisObj.padding + thisObj.height +
                             (thisObj.closable ? 2 * thisObj.insetWidth + thisObj.padding + thisObj.buttonHeight : 0) +
-                            thisObj.radioAndTextsHeight + thisObj.radioHeight + thisObj.textsHeight //LR
+                            thisObj.radioTextsHeight //LR
                 ];
                 return dims;
             },
@@ -544,15 +554,17 @@ if (!window.jscolor) {
                     else if (target._jscLinkedInstance.showOnClick) {
                         // LR ------------------------------------------
                         if (target._jscLinkedInstance.cssParams == null)
-                            jscolorOnCreate(target._jscLinkedInstance);
+                            onJscCreate(target._jscLinkedInstance);
+                        else
+                            onJscOpen(target._jscLinkedInstance);
                         // ---------------------------------------------
                         target._jscLinkedInstance.show();
                     }
                 }
                 else if (target._jscControlName || digJscControlName(target)) {
                     // LR ------------------------------------------
-                    if (target._jscControlName !== CSS_MODE_RADIO &&  digJscControlName(target) !== CSS_MODE_RADIO )
-                    // ---------------------------------------------
+                    if (target._jscControlName !== CSS_MODE_RADIO && digJscControlName(target) !== CSS_MODE_RADIO)
+                        // ---------------------------------------------
                         jsc.onControlPointerStart(e, target, target._jscControlName, 'mouse');
                 }
                 else {
@@ -1045,12 +1057,12 @@ if (!window.jscolor) {
                 this.insetWidth = 1; // px
                 this.crossSize = 8; // px
                 // LR ----------------------------------------------------------
+                this.radioTextsHeight = 0;
                 this.radioTextsDiv = null;
-                this.radioAndTextsHeight = 0;
-                this.radioHeight = 0;
-                this.textsHeight = 0;
+//                this.radioHeight = 0;
+//                this.textsHeight = 0;
                 this.cssPlacehold = '';
-                this.showNew  = {idle: false, hover: false, activ: false}; 
+                this.showNew = {idle: false, hover: false, activ: false};
                 // .............................................................
                 this.showOnClick = true; // whether to display the color picker when user clicks on its target element
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls
@@ -1085,6 +1097,7 @@ if (!window.jscolor) {
                 this.hide = function () {
                     if (isPickerOwner()) {
                         detachPicker();
+                        onJscClose(this);
                     }
                 };
 
@@ -1462,7 +1475,7 @@ if (!window.jscolor) {
                 function detachPicker() {
                     jsc.unsetClass(THIS.targetElement, THIS.activeClass);
                     jsc.picker.wrap.parentNode.removeChild(jsc.picker.wrap);
-                    delete jsc.picker.owner;
+//                    delete jsc.picker.owner; //LR
                 }
 
 
@@ -1499,9 +1512,10 @@ if (!window.jscolor) {
                             sldPtrMB: document.createElement('div'), // slider pointer middle border
                             sldPtrOB: document.createElement('div'), // slider pointer outer border
                             btn: document.createElement('div'),
-                            btnT : document.createElement('span'), // text
-                            radioDiv : null,
-                            textsDiv : null
+                            btnT: document.createElement('span'), // text
+                            // LR ----------------------------------------------
+                            pickerRadioDiv: document.createElement('div')
+                            // -------------------------------------------------
                         };
 
                         jsc.picker.pad.appendChild(jsc.picker.padPal.elm);
@@ -1527,9 +1541,7 @@ if (!window.jscolor) {
                         jsc.picker.box.appendChild(jsc.picker.btn); // button div
 
                         // LR --------------------------------------------------------------------
-                        THIS.radioTextsDiv = createRadioAndTextsDiv(THIS, jsc.picker);
-                        THIS.radioTextsDiv._jscControlName = CSS_MODE_RADIO;
-                        jsc.picker.box.appendChild(THIS.radioTextsDiv);
+                        jsc.picker.box.appendChild(jsc.picker.pickerRadioDiv);
                         // -----------------------------------------------------------------------
 
                         jsc.picker.boxB.appendChild(jsc.picker.box);
@@ -1537,13 +1549,26 @@ if (!window.jscolor) {
                         jsc.picker.wrap.appendChild(jsc.picker.boxB);
 
                     }
-                    
+
+
                     // LR --------------------------------------------------------------------
-                    // Here: 
-                    // - radioDiv and textsDiv are filled with elements accoriding to cssParams of the DOM element
-                    // - total height of picker's css-mode controls is calculated and set in THIS object
-                    // This height is then used to calculate dims in jsc.getPickerDims(THIS) - which set height of the window.
-                    makeRadioAndTexts(THIS, jsc.picker, cssColorValues);
+                    if (!THIS.radioTextsDiv) {
+                        // Here: 
+                        // - radioAndTextsDiv is filled with elements accoriding to cssParams of the DOM element
+                        // - total height of picker's css-mode controls is calculated
+                        // This div is put into picker's window in drawPicker().
+                        // This height is used to calculate dims in jsc.getPickerDims(THIS) - theese set height of picker.
+                        let rt = createRadioAndTextsDiv(THIS);
+                        THIS.radioTextsHeight = rt.radioTextsHeight;
+                        THIS.radioTextsDiv = rt.radioTextsDiv;
+                        THIS.radioTextsDiv._jscControlName = CSS_MODE_RADIO;
+                    }
+ 
+                    // There is just one picker in the app and there is one radioTextsDiv in each jscolor.
+                    // Here picker's box for radios and texts has its contents replaced 
+                    // with radios and texts for this jscolor.
+                    jsc.picker.pickerRadioDiv.innerHTML = '';
+                    jsc.picker.pickerRadioDiv.appendChild(THIS.radioTextsDiv);
                     // -----------------------------------------------------------------------
 
                     var p = jsc.picker;
@@ -1564,7 +1589,7 @@ if (!window.jscolor) {
                     p.wrap.style.clear = 'both';
 //                    p.wrap.style.width = (dims[0] + THIS.padding + THIS.width + 2 * THIS.borderWidth) + 'px'; //LR
                     p.wrap.style.width = (dims[0] + 2 * THIS.borderWidth) + 'px';
-//                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioAndTextsHeight) + 'px'; //LR
+//                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioTextsHeight) + 'px'; //LR
                     p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
                     p.wrap.style.zIndex = THIS.zIndex;
 
@@ -1640,7 +1665,7 @@ if (!window.jscolor) {
                     p.padM.style.top = '0';
                     p.padM.style.width = (THIS.padding + 2 * THIS.insetWidth + THIS.width + padToSliderPadding / 2) + 'px';
 //                    p.padM.style.height = dims[1] + 'px';
-                    p.padM.style.height = dims[1] - THIS.radioAndTextsHeight - THIS.radioHeight - THIS.textsHeight + 'px'; //LR
+                    p.padM.style.height = dims[1] - THIS.radioTextsHeight - THIS.radioHeight - THIS.textsHeight + 'px'; //LR
                     p.padM.style.cursor = padCursor;
 
                     // pad cross
@@ -1994,8 +2019,6 @@ if (!window.jscolor) {
                 }
             }
         };
-
-
 //================================
 // Public properties and methods
 //================================
@@ -2006,15 +2029,15 @@ if (!window.jscolor) {
 // You can change what class name will be looked for by setting the property jscolor.lookupClass
 // anywhere in your HTML document. To completely disable the automatic lookup, set it to null.
 //
-        jsc.jscolor.lookupClass = 'jscolor';
+                jsc.jscolor.lookupClass = 'jscolor';
 
 
         jsc.jscolor.installByClassName = function (className) {
-//	var inputElms = document.getElementsByTagName('input');
-//	var buttonElms = document.getElementsByTagName('button');
+//            var inputElms = document.getElementsByTagName('input');
+//            var buttonElms = document.getElementsByTagName('button');
 //
-//	jsc.tryInstallOnElements(inputElms, className);
-//	jsc.tryInstallOnElements(buttonElms, className);
+//            jsc.tryInstallOnElements(inputElms, className);
+//            jsc.tryInstallOnElements(buttonElms, className);
 
             var jscolorElms = document.getElementsByClassName(jsc.jscolor.lookupClass);
             jsc.tryInstallOnElements(jscolorElms, className);
