@@ -10,11 +10,13 @@ const BORD_COLOR = 'BORD-COLOR';
 function setJscMode(jsColr, cssPlacehold, setPicker) {
     let mouseMode = getPlaceholdMouseMode(cssPlacehold);
     let showNew = jsColr.showNew[mouseMode];
+    jsColr.value = jsColr.cssParams[cssPlacehold].newValue;
     jsColr.cssPlacehold = cssPlacehold;
     if (setPicker) {
-        toggleResetBut(showNew);
+        toggleResetBut(jsColr, showNew);
         showStyle(jsColr, mouseMode, showNew);
     }
+    jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
 
 // -----------------------------------------------------------------------------
@@ -88,7 +90,7 @@ function setJscMouseMode(jsColr, mouseMode) {
     for (let i in cssParams) {
         cssParam = cssParams[i];
         styleElem.style[cssParam.inlineParam] = cssParam.newValue;
-   }
+    }
 }
 
 // -----------------------------------------------------------------------------

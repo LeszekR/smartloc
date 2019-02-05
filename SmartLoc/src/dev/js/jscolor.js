@@ -553,7 +553,7 @@ if (!window.jscolor) {
                     // -----------------------------------------------------
                     else if (target._jscLinkedInstance.showOnClick) {
                         // LR ------------------------------------------
-                        if (target._jscLinkedInstance.cssParams == null)
+                        if (target._jscLinkedInstance.cssParams === null)
                             onJscCreate(target._jscLinkedInstance);
                         else
                             onJscOpen(target._jscLinkedInstance);
@@ -1018,6 +1018,9 @@ if (!window.jscolor) {
 
             jscolor: function (targetElement, options) {
 
+                //*************************************************************
+                console.log('START jscolor: function (targetElement, options)');
+                //*************************************************************
 
                 // General options
                 //
@@ -1059,10 +1062,9 @@ if (!window.jscolor) {
                 // LR ----------------------------------------------------------
                 this.radioTextsHeight = 0;
                 this.radioTextsDiv = null;
-//                this.radioHeight = 0;
-//                this.textsHeight = 0;
                 this.cssPlacehold = '';
                 this.showNew = {idle: false, hover: false, activ: false};
+                this.cssParams = null;
                 // .............................................................
                 this.showOnClick = true; // whether to display the color picker when user clicks on its target element
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls
@@ -1488,6 +1490,9 @@ if (!window.jscolor) {
                     THIS._processParentElementsInDOM();
 
                     if (!jsc.picker) {
+                        //*************************************************************
+                        console.log('NOW create jscPicker');
+                        //*************************************************************
                         jsc.picker = {
                             owner: null,
                             wrap: document.createElement('div'),
@@ -1553,8 +1558,11 @@ if (!window.jscolor) {
 
                     // LR --------------------------------------------------------------------
                     if (!THIS.radioTextsDiv) {
+                        //*************************************************************
+                        console.log('NOW createRadioAndTextsDiv(THIS)');
+                        //*************************************************************
                         // Here: 
-                        // - radioAndTextsDiv is filled with elements accoriding to cssParams of the DOM element
+                        // - radioTextsDiv is filled with elements accoriding to cssParams of the DOM element
                         // - total height of picker's css-mode controls is calculated
                         // This div is put into picker's window in drawPicker().
                         // This height is used to calculate dims in jsc.getPickerDims(THIS) - theese set height of picker.
@@ -1586,8 +1594,7 @@ if (!window.jscolor) {
                     // LR ********************************************************************
                     p.wrap.id = "jsc-wrap";
                     // LR ********************************************************************
-                    p.wrap.style.clear = 'both';
-//                    p.wrap.style.width = (dims[0] + THIS.padding + THIS.width + 2 * THIS.borderWidth) + 'px'; //LR
+                    p.wrap.style.clear = 'both';0
                     p.wrap.style.width = (dims[0] + 2 * THIS.borderWidth) + 'px';
 //                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioTextsHeight) + 'px'; //LR
                     p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
@@ -1664,8 +1671,7 @@ if (!window.jscolor) {
                     p.padM.style.left = '0';
                     p.padM.style.top = '0';
                     p.padM.style.width = (THIS.padding + 2 * THIS.insetWidth + THIS.width + padToSliderPadding / 2) + 'px';
-//                    p.padM.style.height = dims[1] + 'px';
-                    p.padM.style.height = dims[1] - THIS.radioTextsHeight - THIS.radioHeight - THIS.textsHeight + 'px'; //LR
+                    p.padM.style.height = dims[1] + 'px';
                     p.padM.style.cursor = padCursor;
 
                     // pad cross
@@ -1735,7 +1741,6 @@ if (!window.jscolor) {
                     p.sldB.style.display = displaySlider ? 'block' : 'none';
                     p.sldB.style.position = 'absolute';
                     p.sldB.style.right = THIS.padding + 'px';
-//                    p.sldB.style.left = THIS.padding + THIS.width + jsc.getPadToSliderPadding(THIS) + 'px';  //LR
                     p.sldB.style.top = THIS.padding + 'px';
                     p.sldB.style.border = THIS.insetWidth + 'px solid';
                     p.sldB.style.borderColor = THIS.insetColor;

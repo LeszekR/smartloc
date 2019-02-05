@@ -6,6 +6,9 @@ const activ_MODE = "activ";
 // Callbacks for buttons, radio, textFields
 // =============================================================================
 function onJscCreate(jsColr) {
+    //*************************************************************
+    console.log('START onJscCreate(jsColr)');
+    //*************************************************************
     let paramsList = jsColr.paramsList;
     
     // check if params hwave been passed properly
@@ -37,7 +40,7 @@ function onJscOpen(jsColr) {
 // -----------------------------------------------------------------------------
 function onJscClose(jsColr) {
     let mouseMode = getMouseMode(jsColr);
-    showStyle(jsColr, mouseMode, false);
+//    showStyle(jsColr, mouseMode, false);
 }
 
 // -----------------------------------------------------------------------------
@@ -75,19 +78,19 @@ function onJscResetClick(e) {
     let showNew = getShowNew(jsColr, mouseMode);
     showNew = (!showNew);
     setShowNew(jsColr, mouseMode, showNew);
-    toggleResetBut(showNew);
+    toggleResetBut(jsColr, showNew);
     showStyle(jsColr, mouseMode, showNew);
 }
 
 // -----------------------------------------------------------------------------
-function onJscCancel() {
-    let mouseMode = getMouseMode(THIS);
-    let showNew = getShowNew(THIS, mouseMode);
+function onJscCancel(jsColr) {
+    let mouseMode = getMouseMode(jsColr);
+    let showNew = getShowNew(jsColr, mouseMode);
     if (!showNew)
         return;
-    let elementsArr = getElementsOfMode(THIS, mouseMode);
+    let elementsArr = getElementsOfMode(jsColr, mouseMode);
     replaceCssFile(elementsArr, true);
-    toggleResetBut(false);
+    toggleResetBut(jsColr, false);
 }
 
 // -----------------------------------------------------------------------------
@@ -110,7 +113,7 @@ function resetIfShould(jsColr, mouseMode) {
     if (!showNew) {
         setShowNew(jsColr, mouseMode, true);
         toggleResetBut(jsColr, true);
-        resetValuesToOld(jsColr, mouseMode);
+        resetValues(jsColr, mouseMode);
     }
 }
 
@@ -122,17 +125,19 @@ function showStyle(jsColr, mouseMode, showNew) {
         if (elems.hasOwnProperty(cssPlacehold)) {
             cssParam = elems[cssPlacehold];
             let newValue = showNew ? cssParam.newValue : cssParam.oldValue;
-            setElementStyle(jsColr, cssParam, newValue);
+            setElementStyle(jsColr, cssPlacehold, newValue);
             if (cssParam.editingTool === TEXT_TOOL)
                 setParamEditTxt(jsColr, cssPlacehold, newValue);
         }
 }
 
+// -----------------------------------------------------------------------------
 function setValueAndStyle(jsColr, cssPlacehold, newValue) {
     let mouseMode = getMouseMode(jsColr);
     resetIfShould(jsColr, mouseMode);
-    setNewValue(jsColr, cssPlacehold, newValue);
+    setParamNewValue(jsColr, cssPlacehold, newValue);
     setElementStyle(jsColr, cssPlacehold, newValue);
+//    setPlaceholdValue()
 }
 
 // create function
@@ -145,6 +150,12 @@ function changeElemDimen(jsColr, target) {
     setValueAndStyle(jsColr, cssPlacehold, newValue);
 }
 
+function getJsObj(e) {
+    let target = e.target || e.srcElement;
+    return digJscLinkedInstance(target);
+}
+
+
 //// (create function);
 //function replaceCssFile(elementsArr, showNew) {
 //    for (let cssParam of elementsArr) {
@@ -153,8 +164,3 @@ function changeElemDimen(jsColr, target) {
 //    }
 //    replace css file ….
 //}
-
-function getJsObj(e) {
-    let target = e.target || e.srcElement;
-    return digJscLinkedInstance(target);
-}

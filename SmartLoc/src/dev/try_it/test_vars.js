@@ -2,11 +2,10 @@ function makeElementArr_TEST() {
     let elementsOfDOM = [];
     
     elementsOfDOM.push({id: "top_bar",
-                        params: ['okno_backcolor',
-                                'gruby_bordpixel',
-                                'okno_bordcolor',
-                                'gruby_bordpixel',
-                                'okno_bordcolor']});
+                        params: ['okno_back_backcolor',
+                                'gruby_border_bordpixel',
+                                'okno_border_bordcolor',
+                                'gruby_border_bordpixel']});
     elementsOfDOM.push({id: "tab_row",
                         params: ['row_back_backhover',
                                 'alarm_back_backcolor',
@@ -19,26 +18,26 @@ function makeElementArr_TEST() {
                                 'butt_back_backactiv',
                                 'butt_front_textactiv',
                                 'butt_bord_bordcolor',
-                                'cienki_bordpixel']});
+                                'cienki_border_bordpixel']});
     return elementsOfDOM;
 }
 
 // -----------------------------------------------------------------------------
 var cssColorValues = {
-    okno_backcolor: 'green',
-    butt_back_backactiv: 'yellow',
-    butt_back_backcolor: 'lightblue',
-    butt_back_backhover: 'blue',
-    butt_bord_bordcolor: 'gray',
-    butt_front_textactiv: 'red',
-    butt_front_textcolor: 'blue',
-    butt_front_texthover: 'yellow',
-    okno_bordcolor: 'gray',
-    cienki_bordpixel: '1px solid',
-    gruby_bordpixel: '2px solid',
-    row_back_backhover: 'lightgreen',
-    warn_back_backcolor: 'yellow',
-    alarm_back_backcolor: 'red'
+    okno_back_backcolor: 'rgb(166,192,173)',
+    butt_back_backactiv: 'rgb(51,153,102)',
+    butt_back_backcolor: 'rgb(255,226,101)',
+    butt_back_backhover: 'rgb(246,199,0)',
+    butt_bord_bordcolor: 'rgba(102,102,102,0.5)',
+    butt_front_textactiv: 'rgb(255,226,101)',
+    butt_front_textcolor: 'rgb(0,0,0)',
+    butt_front_texthover: 'rgb(0,0,0)',
+    okno_border_bordcolor: 'rgba(102,102,102,0.5)',
+    cienki_border_bordpixel: '1px solid',
+    gruby_border_bordpixel: '2px solid',
+    row_back_backhover: 'rgb(239,255,239)',
+    warn_back_backcolor: 'rgb(255,25 5,201)',
+    alarm_back_backcolor: 'rgb(255,143,143)'
 }
 
 // -----------------------------------------------------------------------------
@@ -56,9 +55,9 @@ var cssLinkTemplate = "\
     width: 100%;\n\
     min-height: 9%;\n\
     padding: 8px;\n\
-    background-color: okno_backcolor;\n\
-    border-top: gruby_bordpixel okno_bordcolor;\n\
-    border-bottom: gruby_bordpixel okno_bordcolor;\n\
+    background-color: okno_back_backcolor;\n\
+    border-top: gruby_border_bordpixel okno_border_bordcolor;\n\
+    border-bottom: gruby_border_bordpixel okno_border_bordcolor;\n\
 }\n\
 .middle {\n\
     /*position: static;*/\n\
@@ -73,13 +72,13 @@ var cssLinkTemplate = "\
     height: 20px;\n\
     text-align: left;\n\
     width: 100%;\n\
-    border-bottom: gruby_bordpixel butt_bord_bordcolor;\n\
+    border-bottom: gruby_border_bordpixel butt_bord_bordcolor;\n\
 } \n\
 .row {\n\
     display: block;\n\
     width: 100%;\n\
     height: 25px;\n\
-    border-bottom: cienki_bordpixel butt_bord_bordcolor;\n\
+    border-bottom: cienki_border_bordpixel butt_bord_bordcolor;\n\
 }\n\
 .row:hover {\n\
     background-color: row_back_backhover;\n\
@@ -91,7 +90,7 @@ var cssLinkTemplate = "\
     height: 30px;\n\
     background-color: butt_back_backcolor;\n\
     color: butt_front_textcolor;\n\
-    border: cienki_bordpixel butt_bord_bordcolor;\n\
+    border: cienki_border_bordpixel butt_bord_bordcolor;\n\
     font-weight: bold;\n\
 }\n\
 .butt:hover {\n\

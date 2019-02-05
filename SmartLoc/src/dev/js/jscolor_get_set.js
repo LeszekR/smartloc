@@ -70,22 +70,29 @@ function getTextFieldForParam(THIS, cssPlacehold) {
     return null;
 }
 // -----------------------------------------------------------------------------
-function toggleResetBut(showNew) {
-    let butTxtSpan = document.getElementById('but_radio_toggle_txt');
-    butTxtSpan.innerHTML = (showNew ? "Old look" : "New look");
+function getResetButTxt(jsColr) {
+    let spans = jsColr.radioTextsDiv.getElementsByTagName('span');
+    for (let sp of spans)
+        if (sp.name === BUT_RESET + '_txt')
+            return sp;
 }
 // -----------------------------------------------------------------------------
-function setNewValue(THIS, cssPlacehold, newValue) {
+function setParamNewValue(THIS, cssPlacehold, newValue) {
     THIS.cssParams[cssPlacehold].newValue = newValue;
 }
 // -----------------------------------------------------------------------------
-function setElementStyle(THIS, cssParam, newValue) {
-    let inlineParam = cssParam.inlineParam;
+function setElementStyle(THIS, cssPlacehold, newValue) {
+    let inlineParam = THIS.cssParams[cssPlacehold].inlineParam;
     THIS.styleElement.style[inlineParam] = newValue;
 }
 // -----------------------------------------------------------------------------
 function setParamEditTxt(THIS, cssPlacehold, newValue) {
     getTextFieldForParam(THIS, cssPlacehold).value = getFirstDigits(newValue);
+}
+// -----------------------------------------------------------------------------
+function toggleResetBut(jsColr, showNew) {
+    let butTxtSpan = getResetButTxt(jsColr);
+    butTxtSpan.innerHTML = (showNew ? "Old look" : "New look");
 }
 // -----------------------------------------------------------------------------
 function digJscControlName(target) {

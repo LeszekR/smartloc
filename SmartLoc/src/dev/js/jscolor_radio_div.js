@@ -3,6 +3,7 @@ const RADIO_TOOL = 'radio';
 const TEXT_TOOL = 'textfield';
 const CSS_MODE_RADIO = 'cssModeRadio';
 const CSS_RADIO_NAME = 'css_radio';
+const BUT_RESET = 'but_radio_toggle';
 
 
 // Radio div creation
@@ -20,7 +21,7 @@ function createRadioAndTextsDiv(THIS) {
     // buttons
     let btnOk = makeButton(THIS, 'but_radio_ok', 'OK', onJscOkClick);
     setcssParams(btnOk, {'margin-right': px(padding / 2)});
-    let btnToggle = makeButton(THIS, 'but_radio_toggle', 'New look', onJscResetClick);
+    let btnToggle = makeButton(THIS, BUT_RESET, 'New look', onJscResetClick);
     setcssParams(btnToggle, {'margin-right': px(padding / 2)});
     let btnRecord = makeButton(THIS, 'but_radio_submit', 'Submit', onJscSubmitClick);
 
@@ -137,7 +138,7 @@ function makeTxt(THIS, cssColorValues, cssPlacehold, onChange) {
 }
 
 // -----------------------------------------------------------------------------
-function makeButton(THIS, id, name, onClick) {
+function makeButton(THIS, id, text, onClick) {
     let cssParams;
 
     // textField on button
@@ -145,7 +146,7 @@ function makeButton(THIS, id, name, onClick) {
         lineHeight: THIS.buttonHeight + 'px',
         innerHTML: ''
     }
-    var inside = makeSpan(id + '_txt', name, cssParams);
+    var inside = makeSpan(id + '_txt', text, cssParams);
 
     // creating button
     var insetColors = THIS.insetColor.split(/\s+/);
@@ -175,7 +176,6 @@ function makeButton(THIS, id, name, onClick) {
     }
 
     // action calllback
-//    btn.jscParent = THIS;
     btn.onmousedown = onClick;
 
     return btn;
@@ -215,11 +215,11 @@ function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
     return makeSpan(id, cssPlaceholdShort + cssModeTx, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
 }
 // -----------------------------------------------------------------------------
-function makeSpan(id, txt, cssParams) {
+function makeSpan(name, text, cssParams) {
     var sp = document.createElement('span');
     setcssParams(sp, cssParams);
-    sp.id = id;
-    sp.appendChild(document.createTextNode(txt));
+    sp.name = name;
+    sp.appendChild(document.createTextNode(text));
     return sp;
 }
 // -----------------------------------------------------------------------------
