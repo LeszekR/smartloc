@@ -3,13 +3,13 @@ function makeElementArr_TEST() {
     
     elementsOfDOM.push({id: "top_bar",
                         params: ['okno_back_backcolor',
-                                'gruby_border_bordpixel',
                                 'okno_border_bordcolor',
                                 'gruby_border_bordpixel']});
     elementsOfDOM.push({id: "tab_row",
-                        params: ['row_back_backhover',
-                                'alarm_back_backcolor',
-                                'warn_back_backcolor']});
+                        params: ['row_back_backcolor',
+                                'row_back_backhover',
+                                'alarm_back_backalarm',
+                                'warn_back_backwarng']});
     elementsOfDOM.push({id: "button2",
                         params: ['butt_back_backcolor',
                                 'butt_front_textcolor',
@@ -23,8 +23,10 @@ function makeElementArr_TEST() {
 }
 
 // -----------------------------------------------------------------------------
-var cssColorValues = {
+var cssPlaceholdGlobArray = {
     okno_back_backcolor: 'rgb(166,192,173)',
+    okno_border_bordcolor: 'rgba(102,102,102,0.5)',
+
     butt_back_backactiv: 'rgb(51,153,102)',
     butt_back_backcolor: 'rgb(255,226,101)',
     butt_back_backhover: 'rgb(246,199,0)',
@@ -32,12 +34,15 @@ var cssColorValues = {
     butt_front_textactiv: 'rgb(255,226,101)',
     butt_front_textcolor: 'rgb(0,0,0)',
     butt_front_texthover: 'rgb(0,0,0)',
-    okno_border_bordcolor: 'rgba(102,102,102,0.5)',
+    
     cienki_border_bordpixel: '1px solid',
     gruby_border_bordpixel: '2px solid',
+    
+    row_back_backcolor: 'rgb(230,230,230)',
     row_back_backhover: 'rgb(239,255,239)',
-    warn_back_backcolor: 'rgb(255,25 5,201)',
-    alarm_back_backcolor: 'rgb(255,143,143)'
+    
+    alarm_back_backalarm: 'rgb(255,143,143)',
+    warn_back_backwarng: 'rgb(255,25 5,201)'
 }
 
 // -----------------------------------------------------------------------------
@@ -78,6 +83,7 @@ var cssLinkTemplate = "\
     display: block;\n\
     width: 100%;\n\
     height: 25px;\n\
+    background-color: row_back_backcolor;\n\
     border-bottom: cienki_border_bordpixel butt_bord_bordcolor;\n\
 }\n\
 .row:hover {\n\
@@ -102,10 +108,10 @@ var cssLinkTemplate = "\
     color: butt_front_textactiv;   \n\
 }\n\
 .alarm {\n\
-    background-color: alarm_back_backcolor;\n\
+    background-color: alarm_back_backalarm;\n\
 }\n\
 .warning {\n\
-    background-color: warn_back_backcolor;\n\
+    background-color: warn_back_backwarng;\n\
 }\n\
 #top_bar { top: 0;}\n\
 #bottom_bar { bottom: 0;}\n\

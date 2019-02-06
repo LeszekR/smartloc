@@ -1,7 +1,7 @@
 "use strict";
 
 var cssLinkTemplate;
-var cssColorValues;
+var cssPlaceholdGlobArray;
 
 
 // Initialization of globals controlling colors in css
@@ -23,14 +23,14 @@ function toggleColorCss(cssPlacehold, newValue) {
 
 // -----------------------------------------------------------------------------
 function setCssValue(cssPlacehold, newValue) {
-    cssColorValues[cssPlacehold] = newValue;
+    cssPlaceholdGlobArray[cssPlacehold] = newValue;
 }
 
 // -----------------------------------------------------------------------------
 function getNewCssTxt() {
     var cssTx = cssLinkTemplate;
-    for (let cssPlacehold of Object.keys(cssColorValues)) {
-        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssColorValues[cssPlacehold]);
+    for (let cssPlacehold of Object.keys(cssPlaceholdGlobArray)) {
+        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssPlaceholdGlobArray[cssPlacehold]);
     }
     return cssTx;
 }
@@ -63,7 +63,7 @@ function setColorArrAndTemplate(json) {
     if (!sprawdzBlad(json))
         return;
     let colorArrTempl = JSON.parse(json).colorArrayAndTemplate;
-    cssColorValues = colorArrTempl.colorArray;
+    cssPlaceholdGlobArray = colorArrTempl.colorArray;
     cssLinkTemplate = colorArrTempl.colorCssTemplate;
 }
 

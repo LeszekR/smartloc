@@ -9,7 +9,6 @@ const BUT_RESET = 'but_radio_toggle';
 // Radio div creation
 // =============================================================================
 function createRadioAndTextsDiv(THIS) {
-    let insets = THIS.insetWidth;
     let padding = THIS.padding;
     let borderWidth = THIS.borderWidth;
     let sliderWidth = THIS.sliderSize;
@@ -35,7 +34,7 @@ function createRadioAndTextsDiv(THIS) {
             {display: 'block', width: px(width), height: px(btnHeight),
                 padding: 0, 'margin-top': px(padding)});
             
-    let radioTextsHeight = makeRadioAndTexts(THIS, radioDiv, textsDiv, cssColorValues);
+    let radioTextsHeight = makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobArray);
 
     // all-wrapping div
     let wrapTop = borderWidth + padding + height;
@@ -48,11 +47,13 @@ function createRadioAndTextsDiv(THIS) {
                 padding: 0, 'margin-botom': px(padding)});
                 
     wrapDiv._jscLinkedInstance = THIS;
-    return {radioTextsDiv: wrapDiv, radioTextsHeight: wrapHeight};
+    wrapDiv._jscControlName = CSS_MODE_RADIO;
+    THIS.radioTextsDiv = wrapDiv;
+    THIS.radioTextsHeight = wrapHeight;
 }
 
 // -----------------------------------------------------------------------------
-function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssColorValues) {
+function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobArray) {
     let cssParams = THIS.cssParams;
     let radioHeight = 0, textsHeight = 0;
     
@@ -69,7 +70,7 @@ function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssColorValues) {
                 radioHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
                 break;
             case 'textfield':
-                let newTxt = makeTxt(THIS, cssColorValues, cssPlacehold, onBorderTxtChange);
+                let newTxt = makeTxt(THIS, cssPlaceholdGlobArray, cssPlacehold, onBorderTxtChange);
                 textsDiv.appendChild(newTxt);
                 textsHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
                 break;
@@ -97,7 +98,6 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
     radio.onclick = onClick;
     radio.mouseMode = cssParameter.mouseMode;
     radio.cssPlacehold = cssPlacehold;
-//    radio.jscParent = THIS;
     radio.checked  = shouldSetRadio;
     setcssParams(radio, {display: 'inline', border: 0,
                         width: px(THIS.buttonHeight * 2), height: px(THIS.buttonHeight / 9 * 7), 
@@ -112,17 +112,16 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
 }
 
 // -----------------------------------------------------------------------------
-function makeTxt(THIS, cssColorValues, cssPlacehold, onChange) {
+function makeTxt(THIS, cssPlaceholdGlobArray, cssPlacehold, onChange) {
     let cssParameter = THIS.cssParams[cssPlacehold];
 
     // control text field
     let textField = document.createElement('INPUT');
     textField.type = 'text';
-    textField.value = getFirstDigits(cssColorValues[cssPlacehold]);
+    textField.value = getFirstDigits(cssPlaceholdGlobArray[cssPlacehold]);
     textField.onchange = onChange;
     textField.mouseMode = cssParameter.mouseMode;
     textField.cssPlacehold = cssPlacehold;
-//    textField.jscParent = THIS;
     setcssParams(textField,
             {display: 'inline', 'text-align': 'center', 
                 padding: 0, 'border': '1px solid gray',
@@ -186,7 +185,6 @@ function makeButton(THIS, id, text, onClick) {
 // =============================================================================
 function makeDiv(name, elems, cssParams) {
     let d = document.createElement('div');
-//    d.id = id;
     d.name = name;
     setcssParams(d, cssParams);
     if (elems)

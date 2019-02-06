@@ -10,18 +10,22 @@ const BORD_COLOR = 'BORD-COLOR';
 function setJscMode(jsColr, cssPlacehold, setPicker) {
     let mouseMode = getPlaceholdMouseMode(cssPlacehold);
     let showNew = jsColr.showNew[mouseMode];
+    toggleResetBut(jsColr, showNew);
+    showStyle(jsColr, mouseMode, showNew);
+
     jsColr.value = jsColr.cssParams[cssPlacehold].newValue;
     jsColr.cssPlacehold = cssPlacehold;
-    if (setPicker) {
-        toggleResetBut(jsColr, showNew);
-        showStyle(jsColr, mouseMode, showNew);
-    }
+    fireJscRedrawPad(jsColr)
+}
+
+// -----------------------------------------------------------------------------
+function fireJscRedrawPad(jsColr) {
     jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
 
 // -----------------------------------------------------------------------------
 function initParamValues(cssPlacehold, objParam) {
-    objParam.oldValue = cssColorValues[cssPlacehold.replace(/-.*/, '')];
+    objParam.oldValue = cssPlaceholdGlobArray[cssPlacehold.replace(/-.*/, '')];
     objParam.newValue = objParam.oldValue;
 }
 
@@ -29,7 +33,8 @@ function initParamValues(cssPlacehold, objParam) {
 function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
     let param = cssPlacehold.replace(/.*_/g, '');
     let baseType = param.replace(/-.*/, '');
-    let divSide = param.replace(/.*-/, '-');
+    let divSide = /-/.test(param) ? param.replace(/.*-/, '-') : '';
+    
 
     switch (baseType) {
         case "backactiv":
@@ -44,6 +49,16 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             break;
         case "backhover":
             objParam.mouseMode = 'hover';
+            objParam.inlineParam = 'background-color';
+            objParam.editingTool = RADIO_TOOL;
+            break;
+        case "backalarm":
+            objParam.mouseMode = 'alarm';
+            objParam.inlineParam = 'background-color';
+            objParam.editingTool = RADIO_TOOL;
+            break;
+        case "backwarng":
+            objParam.mouseMode = 'warng';
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
@@ -65,13 +80,16 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             break;
 
         case "bordpixel":
-            objParam.inlineParam = 'border' + '-' + divSide;
-            objParam.inlineParamIdx = BORD_SHAPE;
+            objParam.inlineParam = 'border' + divSide;
+            objParam.inlineParamTemplate = BORD_SHAPE + ' ' + BORD_COLOR;
+            objParam.inlineParamPlacehold = BORD_SHAPE;
+            objParam.inlineParamConst = 'px solid';
             objParam.editingTool = TEXT_TOOL;
             break;
         case "bordcolor":
-            objParam.inlineParam = 'border' + '-' + divSide;
-            objParam.inlineParamIdx = BORD_COLOR;
+            objParam.inlineParam = 'border' + divSide;
+            objParam.inlineParamTemplate = BORD_SHAPE + ' ' + BORD_COLOR;
+            objParam.inlineParamPlacehold = BORD_COLOR;
             objParam.editingTool = RADIO_TOOL;
             break;
     }
@@ -114,27 +132,27 @@ function getCurrCssParams(jsColr) {
                 case 'border':
                     if (!borderPar)
                         borderPar = makeBorderParam(inlineParam);
-                    borderPar.newValue = borderPar.newValue.replace(par['inlineParamIdx'], par['newValue']);
+                    borderPar.newValue = borderPar.newValue.replace(par['inlineParamPlacehold'], par['newValue']);
                     break;
                 case 'border-top':
                     if (!borderTop)
                         borderTop = makeBorderParam(inlineParam);
-                    borderTop.newValue = borderTop.newValue.replace(par['inlineParamIdx'], par['newValue']);
+                    borderTop.newValue = borderTop.newValue.replace(par['inlineParamPlacehold'], par['newValue']);
                     break;
                 case 'border-left':
                     if (!borderLeft)
                         borderLeft = makeBorderParam(inlineParam);
-                    borderLeft.newValue = borderLeft.newValue.replace(par['inlineParamIdx'], par['newValue']);
+                    borderLeft.newValue = borderLeft.newValue.replace(par['inlineParamPlacehold'], par['newValue']);
                     break;
                 case 'border-bottom':
                     if (!borderBottom)
                         borderBottom = makeBorderParam(inlineParam);
-                    borderBottom.newValue = borderBottom.newValue.replace(par['inlineParamIdx'], par['newValue']);
+                    borderBottom.newValue = borderBottom.newValue.replace(par['inlineParamPlacehold'], par['newValue']);
                     break;
                 case 'border-right':
                     if (!borderRight)
                         borderRight = makeBorderParam(inlineParam);
-                    borderRight.newValue = borderRight.newValue.replace(par['inlineParamIdx'], par['newValue']);
+                    borderRight.newValue = borderRight.newValue.replace(par['inlineParamPlacehold'], par['newValue']);
                     break;
                 default:
                     currCssParams.push(par);
@@ -160,7 +178,7 @@ function getCurrCssParams(jsColr) {
 
 // -----------------------------------------------------------------------------
 function addJscolorClasses(elementArr) {
-    let baseTxt = "jscolor {onFineChange:'onChangeColor(this)',";
+    let baseTxt = "jscolor {onFineChange:'onColorPickerChange(this)',";
     let paramsTxt;
     let paramsArrString;
     let endTxt = "}"
@@ -190,7 +208,6 @@ function makeParameter(inlineParam, newVal) {
     return {
         mouseMode: '',
         inlineParam: inlineParam,
-        inlineParamIdx: '',
         editingTool: '',
         newValue: newVal,
         oldValue: newVal

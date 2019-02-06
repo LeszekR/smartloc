@@ -553,10 +553,9 @@ if (!window.jscolor) {
                     // -----------------------------------------------------
                     else if (target._jscLinkedInstance.showOnClick) {
                         // LR ------------------------------------------
-                        if (target._jscLinkedInstance.cssParams === null)
+                        if (!isJscInitiated(target._jscLinkedInstance))
                             onJscCreate(target._jscLinkedInstance);
-                        else
-                            onJscOpen(target._jscLinkedInstance);
+                        onJscOpen(target._jscLinkedInstance);
                         // ---------------------------------------------
                         target._jscLinkedInstance.show();
                     }
@@ -569,7 +568,8 @@ if (!window.jscolor) {
                 }
                 else {
                     // Mouse is outside the picker controls -> hide the color picker!
-                    if (jsc.picker && jsc.picker.owner) {
+//                    if (jsc.picker && jsc.picker.owner) {
+                    if (jsc.picker && jsc.picker.owner && jsc.picker.wrap.parentNode) {  //LR
                         jsc.picker.owner.hide();
                     }
                 }
@@ -1018,9 +1018,9 @@ if (!window.jscolor) {
 
             jscolor: function (targetElement, options) {
 
-                //*************************************************************
-                console.log('START jscolor: function (targetElement, options)');
-                //*************************************************************
+//                //*************************************************************
+//                console.log('START jscolor: function (targetElement, options)');
+//                //*************************************************************
 
                 // General options
                 //
@@ -1520,7 +1520,7 @@ if (!window.jscolor) {
                             btnT: document.createElement('span'), // text
                             // LR ----------------------------------------------
                             pickerRadioDiv: document.createElement('div')
-                            // -------------------------------------------------
+                                    // -------------------------------------------------
                         };
 
                         jsc.picker.pad.appendChild(jsc.picker.padPal.elm);
@@ -1557,21 +1557,6 @@ if (!window.jscolor) {
 
 
                     // LR --------------------------------------------------------------------
-                    if (!THIS.radioTextsDiv) {
-                        //*************************************************************
-                        console.log('NOW createRadioAndTextsDiv(THIS)');
-                        //*************************************************************
-                        // Here: 
-                        // - radioTextsDiv is filled with elements accoriding to cssParams of the DOM element
-                        // - total height of picker's css-mode controls is calculated
-                        // This div is put into picker's window in drawPicker().
-                        // This height is used to calculate dims in jsc.getPickerDims(THIS) - theese set height of picker.
-                        let rt = createRadioAndTextsDiv(THIS);
-                        THIS.radioTextsHeight = rt.radioTextsHeight;
-                        THIS.radioTextsDiv = rt.radioTextsDiv;
-                        THIS.radioTextsDiv._jscControlName = CSS_MODE_RADIO;
-                    }
- 
                     // There is just one picker in the app and there is one radioTextsDiv in each jscolor.
                     // Here picker's box for radios and texts has its contents replaced 
                     // with radios and texts for this jscolor.
@@ -1594,9 +1579,9 @@ if (!window.jscolor) {
                     // LR ********************************************************************
                     p.wrap.id = "jsc-wrap";
                     // LR ********************************************************************
-                    p.wrap.style.clear = 'both';0
+                    p.wrap.style.clear = 'both';
+                    0
                     p.wrap.style.width = (dims[0] + 2 * THIS.borderWidth) + 'px';
-//                    p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth + THIS.radioTextsHeight) + 'px'; //LR
                     p.wrap.style.height = (dims[1] + 2 * THIS.borderWidth) + 'px';
                     p.wrap.style.zIndex = THIS.zIndex;
 
@@ -2034,7 +2019,7 @@ if (!window.jscolor) {
 // You can change what class name will be looked for by setting the property jscolor.lookupClass
 // anywhere in your HTML document. To completely disable the automatic lookup, set it to null.
 //
-                jsc.jscolor.lookupClass = 'jscolor';
+        jsc.jscolor.lookupClass = 'jscolor';
 
 
         jsc.jscolor.installByClassName = function (className) {

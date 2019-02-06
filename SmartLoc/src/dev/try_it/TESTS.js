@@ -1,8 +1,8 @@
 function createRadioAndTextsDiv_TEST() {
     let testDiv = document.getElementById('testDiv');
     let jscMOCK = jsc_MOCK();
-    let cssColorValuesMOCK = cssColorValues_MOCK();
-    let radioDiv = createRadioAndTextsDiv(jscMOCK, cssColorValuesMOCK);
+    let cssPlaceholdGlobArrayMOCK = cssPlaceholdGlobArray_MOCK();
+    let radioDiv = createRadioAndTextsDiv(jscMOCK, cssPlaceholdGlobArrayMOCK);
     radioDiv.style.position = 'static';
     testDiv.appendChild(radioDiv);
 }
@@ -26,11 +26,11 @@ function makeRadio_TEST() {
 function makeText_TEST() {
     let testDiv = document.getElementById('testDiv');
     let jscMOCK = jsc_MOCK();
-    let cssColorValuesMOCK = cssColorValues_MOCK();
+    let cssPlaceholdGlobArrayMOCK = cssPlaceholdGlobArray_MOCK();
 
-    let Cos = makeTxt(jscMOCK, cssColorValuesMOCK, 'cos_border', onBorderTxtChange);
-    let Nic = makeTxt(jscMOCK, cssColorValuesMOCK, 'nic_border', onBorderTxtChange);
-    let Jeszcze = makeTxt(jscMOCK, cssColorValuesMOCK, 'jeszcze_border', onBorderTxtChange);
+    let Cos = makeTxt(jscMOCK, cssPlaceholdGlobArrayMOCK, 'cos_border', onBorderTxtChange);
+    let Nic = makeTxt(jscMOCK, cssPlaceholdGlobArrayMOCK, 'nic_border', onBorderTxtChange);
+    let Jeszcze = makeTxt(jscMOCK, cssPlaceholdGlobArrayMOCK, 'jeszcze_border', onBorderTxtChange);
 
     testDiv.appendChild(Cos);
     testDiv.appendChild(Nic);
@@ -72,23 +72,23 @@ function jsc_MOCK() {
             cos_bordpixel: {
 //                mouseMode: 'idle',
                 inlineParam: 'border',
-                inlineParamIdx: 'BORD_SHAPE',
+                inlineParamPlacehold: 'BORD_SHAPE',
                 editingTool: 'textfield'},
             nic_bordpixel: {
 //                mouseMode: 'activ',
                 inlineParam: 'border',
-                inlineParamIdx: 'BORD_SHAPE',
+                inlineParamPlacehold: 'BORD_SHAPE',
                 editingTool: 'textfield'},
             jeszcze_bordpixel: {
                 mouseMode: 'hover',
                 inlineParam: 'border',
-                inlineParamIdx: 'BORD_SHAPE',
+                inlineParamPlacehold: 'BORD_SHAPE',
                 editingTool: 'textfield'},
         }};
 }
 
 // -----------------------------------------------------------------------------
-function cssColorValues_MOCK() {
+function cssPlaceholdGlobArray_MOCK() {
     return {
         cos_bordpixel: 11,
         nic_bordpixel: 21,

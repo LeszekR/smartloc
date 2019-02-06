@@ -1,4 +1,5 @@
-// -----------------------------------------------------------------------------
+// GETTERS
+// =============================================================================
 function getPlaceholdMouseMode(cssPlacehold) {
     let placehParamType = cssPlacehold.replace(/.*_/g, '');
     if (/activ/.test(placehParamType))
@@ -70,31 +71,122 @@ function getTextFieldForParam(THIS, cssPlacehold) {
     return null;
 }
 // -----------------------------------------------------------------------------
-function getResetButTxt(jsColr) {
-    let spans = jsColr.radioTextsDiv.getElementsByTagName('span');
+function getResetButTxt(THIS) {
+    let spans = THIS.radioTextsDiv.getElementsByTagName('span');
     for (let sp of spans)
         if (sp.name === BUT_RESET + '_txt')
             return sp;
 }
 // -----------------------------------------------------------------------------
-function setParamNewValue(THIS, cssPlacehold, newValue) {
+function getJsObj(e) {
+    let target = e.target || e.srcElement;
+    return digJscLinkedInstance(target);
+}
+// -----------------------------------------------------------------------------
+function getCssParamValue(THIS, cssPlacehold, showNew) {
+    return showNew ? THIS.cssParams[cssPlacehold].newValue : THIS.cssParams[cssPlacehold].oldValue;
+}
+// -----------------------------------------------------------------------------
+function getInlineParam(THIS, cssPlacehold) {
+    return THIS.cssParams[cssPlacehold].inlineParam;
+}
+// -----------------------------------------------------------------------------
+function getInlineValue(THIS, cssPlacehold, showNew) {
+    if (hasSiblings(THIS, cssPlacehold))
+        return makeInlineValue(THIS, cssPlacehold, showNew);
+    else
+        return getCssParamValue(THIS, cssPlacehold, showNew);
+}
+
+
+// SETTERS
+// =============================================================================
+function setJscNewValue(THIS, cssPlacehold, newValue) {
     THIS.cssParams[cssPlacehold].newValue = newValue;
 }
 // -----------------------------------------------------------------------------
 function setElementStyle(THIS, cssPlacehold, newValue) {
-    let inlineParam = THIS.cssParams[cssPlacehold].inlineParam;
-    THIS.styleElement.style[inlineParam] = newValue;
+    let inlineParam = getInlineParam(THIS, cssPlacehold);
+    THIS.styleElement.style[inlineParam] = getInlineValue(THIS, cssPlacehold, newValue);
+}
+// -----------------------------------------------------------------------------
+function setPlaceholdGlobValue(cssPlacehold, newValue) {
+    cssPlaceholdGlobArray[cssPlacehold] = newValue;
 }
 // -----------------------------------------------------------------------------
 function setParamEditTxt(THIS, cssPlacehold, newValue) {
     getTextFieldForParam(THIS, cssPlacehold).value = getFirstDigits(newValue);
 }
-// -----------------------------------------------------------------------------
-function toggleResetBut(jsColr, showNew) {
-    let butTxtSpan = getResetButTxt(jsColr);
-    butTxtSpan.innerHTML = (showNew ? "Old look" : "New look");
+
+
+// MAKE SPECIAL THINGS
+// =============================================================================
+// Makes compound inline value from values of the cssPlacehold and its siblings.
+// Dedicated to borders and possibly other elems that need to combine several 
+// css ingredients to build the inline style value.
+function makeInlineValue(THIS, cssPlacehold, showNew) {
+    let cssParams = THIS.cssParams;
+    let param = cssParams[cssPlacehold];
+
+    let inlineParam = param.inlineParam;
+    let inlineTemplate = param.inlineParamTemplate;
+    let inlineAllPlaceholds = param.inlineParamPlacehold + ',';
+
+    let sibling, sibInlinePlaceh, nSiblings = 0, rgx, newValue;
+    let shouldNSiblings = inlineTemplate.split(' ').length - 1;
+
+    for (let sibPlaceh of Object.keys(cssParams)) {
+        if (sibPlaceh === cssPlacehold)
+            continue;
+
+        else if (cssParams.hasOwnProperty(sibPlaceh)) {
+            sibling = cssParams[sibPlaceh];
+        
+            if (sibling.inlineParam === inlineParam) {
+                sibInlinePlaceh = sibling.inlineParamPlacehold;
+                
+                rgx = / + sibInlinePlaceh + /;
+                if (rgx.test(inlineAllPlaceholds)) {
+                    throw 'Error: More than one inlineParamPlacehold "' + sibInlinePlaceh +
+                            '" passed to Jscolor in setParamMousemodeInlineEditool() for "' + cssPlacehold + '".';
+                }
+                else {
+                    newValue = getCssParamValue(THIS, sibPlaceh, showNew);
+                    inlineTemplate = inlineTemplate.replace(sibInlinePlaceh, newValue);
+                    inlineAllPlaceholds += sibInlinePlaceh + ',';
+                }
+                nSiblings++;
+            }
+        }
+    }
+
+    if (nSiblings !== shouldNSiblings)
+        throw 'Error: Incorrect number of siblings passed to Jscolor in setParamMousemodeInlineEditool() for ' + cssPlacehold + '".';
+    else {
+        newValue = getCssParamValue(THIS, cssPlacehold, showNew);
+        return inlineTemplate.replace(param.inlineParamPlacehold, newValue);
+    }
 }
 // -----------------------------------------------------------------------------
+function makeFullInlineValue(THIS, cssPlacehold, newValue) {
+    let cssParam = THIS.cssParams[cssPlacehold];
+    let inlineConst = '';
+    if (cssParam.inlineParamConst)
+        inlineConst = cssParam.inlineParamConst;
+    return newValue + inlineConst;
+}
+
+
+// TOGGLE BUTTONS
+// =============================================================================
+function toggleResetBut(THIS, showNew) {
+    let butTxtSpan = getResetButTxt(THIS);
+    butTxtSpan.innerHTML = (showNew ? "Old look" : "New look");
+}
+
+
+// GET PARENT OR THEIR PROPERTY
+// =============================================================================
 function digJscControlName(target) {
     let parent = target;
     while (parent) {
@@ -116,14 +208,14 @@ function digJscLinkedInstance(target) {
     }
     return null;
 }
-
-//}
-//// -----------------------------------------------------------------------------
-//function getInlineParam(THIS) {
-//    return getCssParam(THIS).inlineParam;
-//}
-//function getRadioMouseMode(THIS, radio) {
-//    let radio = getCheckedRadio(THIS);
-//    let cssPlacehold = radio.cssPlacehold;
-//    return getPlaceholdMouseMode(cssPlacehold);
-//}
+ 
+ 
+// QUESTIONS
+// =============================================================================
+function isJscInitiated(THIS) {
+    return (THIS.cssParams !== null && THIS.radioTextsDiv !== null)
+}
+// -----------------------------------------------------------------------------
+function hasSiblings(THIS, cssPlacehold) {
+    return THIS.cssParams[cssPlacehold].inlineParamPlacehold;
+}

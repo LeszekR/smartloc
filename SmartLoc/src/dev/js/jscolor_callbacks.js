@@ -1,16 +1,15 @@
+// Callbacks for buttons, radio, textFields
+// =============================================================================
 const idle_MODE = "idle";
 const hover_MODE = "hover";
 const activ_MODE = "activ";
 
 
-// Callbacks for buttons, radio, textFields
+// INIT
 // =============================================================================
 function onJscCreate(jsColr) {
-    //*************************************************************
-    console.log('START onJscCreate(jsColr)');
-    //*************************************************************
     let paramsList = jsColr.paramsList;
-    
+
     // check if params hwave been passed properly
     if (!checkError(paramsList))
         return;
@@ -26,51 +25,56 @@ function onJscCreate(jsColr) {
         setParamMousemodeInlineEditool(cssPlacehold, objParam);
         jsColr.cssParams[cssPlacehold] = objParam;
     }
-    // set initial color, inlineParam and mode
-    cssPlacehold = jsColr.paramsList[0];
-    setJscMode(jsColr, cssPlacehold, false);
-}
 
+    // create div with jscolor-controls custom made for this UI element
+    createRadioAndTextsDiv(jsColr);
+}
 // -----------------------------------------------------------------------------
 function onJscOpen(jsColr) {
     radio = getCheckedRadio(jsColr);
     setJscMode(jsColr, radio.cssPlacehold, true);
 }
-
 // -----------------------------------------------------------------------------
 function onJscClose(jsColr) {
-    let mouseMode = getMouseMode(jsColr);
+//    let mouseMode = getMouseMode(jsColr);
 //    showStyle(jsColr, mouseMode, false);
 }
 
-// -----------------------------------------------------------------------------
-function onChangeColor(jsColr) {
-    let newValue = jsColr.toHEXString(jsColr);
-    let cssPlacehold = jsColr.cssPlacehold;
-    setValueAndStyle(jsColr, cssPlacehold, newValue);
-}
 
-// -----------------------------------------------------------------------------
+// SETTING STYLE ACTIONS
+// =============================================================================
 function onColorRadioClick(e) {
     let radio = e.target || e.srcElement;
     let jsColr = digJscLinkedInstance(radio);
     setJscMode(jsColr, radio.cssPlacehold, true);
 }
-
+// -----------------------------------------------------------------------------
+function onColorPickerChange(jsColr) {
+    let newValue = jsColr.toHEXString(jsColr);
+    let cssPlacehold = jsColr.cssPlacehold;
+    setValueAndStyle(jsColr, cssPlacehold, newValue);
+}
 // -----------------------------------------------------------------------------
 function onBorderTxtChange(e) {
     let target = e.target || e.srcElement;
-    alert(target.mouseMode + '\n' + target.cssPlacehold + '\n' + target.value + 'px');
+    let newValue = changeElemDimen(target);
+    if (newValue) {
+        let jsColr = digJscLinkedInstance(target);
+        let cssPlacehold = target.cssPlacehold;
+        let inlineValue = makeFullInlineValue(jsColr, cssPlacehold, newValue);
+        setValueAndStyle(jsColr, cssPlacehold, inlineValue);
+    }
 }
 
-// -----------------------------------------------------------------------------
+
+// BUTTONS' ACTIONS
+// =============================================================================
 function onJscOkClick(e) {
     let jsColr = getJsObj(e);
     let mouseMode = getMouseMode(jsColr);
     elementsArr = getElementsOfMode(jsColr, mouseMode);
     replaceCssFile(elementsArr, true);
 }
-
 // -----------------------------------------------------------------------------
 function onJscResetClick(e) {
     let jsColr = getJsObj(e);
@@ -81,7 +85,6 @@ function onJscResetClick(e) {
     toggleResetBut(jsColr, showNew);
     showStyle(jsColr, mouseMode, showNew);
 }
-
 // -----------------------------------------------------------------------------
 function onJscCancel(jsColr) {
     let mouseMode = getMouseMode(jsColr);
@@ -92,13 +95,13 @@ function onJscCancel(jsColr) {
     replaceCssFile(elementsArr, true);
     toggleResetBut(jsColr, false);
 }
-
 // -----------------------------------------------------------------------------
 function onJscSubmitClick() {
     alert('onJscSubmitClick() not implemented yet');
 }
 
-// 
+
+// TOOLS
 // =============================================================================
 function resetValues(jsColr, mouseMode) {
     elems = getElementsOfMode(jsColr, mouseMode);
@@ -106,7 +109,6 @@ function resetValues(jsColr, mouseMode) {
         if (elems.hasOwnProperty(cssPlacehold))
             elems[cssPlacehold].newValue = elems[cssPlacehold].oldValue;
 }
-
 // -----------------------------------------------------------------------------
 function resetIfShould(jsColr, mouseMode) {
     let showNew = getShowNew(jsColr, mouseMode);
@@ -116,43 +118,36 @@ function resetIfShould(jsColr, mouseMode) {
         resetValues(jsColr, mouseMode);
     }
 }
-
 // -----------------------------------------------------------------------------
 function showStyle(jsColr, mouseMode, showNew) {
     elems = getElementsOfMode(jsColr, mouseMode);
-    let cssParam;
-    for (let cssPlacehold of Object.keys(elems))
+    let cssParam, cssPlacehold, inlineValue;
+    for (cssPlacehold of Object.keys(elems))
         if (elems.hasOwnProperty(cssPlacehold)) {
             cssParam = elems[cssPlacehold];
-            let newValue = showNew ? cssParam.newValue : cssParam.oldValue;
-            setElementStyle(jsColr, cssPlacehold, newValue);
+            inlineValue = getInlineValue(jsColr, cssPlacehold, showNew);
+            setElementStyle(jsColr, cssPlacehold, showNew);
             if (cssParam.editingTool === TEXT_TOOL)
-                setParamEditTxt(jsColr, cssPlacehold, newValue);
+                setParamEditTxt(jsColr, cssPlacehold, getFirstDigits(inlineValue));
         }
 }
-
 // -----------------------------------------------------------------------------
 function setValueAndStyle(jsColr, cssPlacehold, newValue) {
     let mouseMode = getMouseMode(jsColr);
+    let showNew = true;
     resetIfShould(jsColr, mouseMode);
-    setParamNewValue(jsColr, cssPlacehold, newValue);
-    setElementStyle(jsColr, cssPlacehold, newValue);
-//    setPlaceholdValue()
+    setJscNewValue(jsColr, cssPlacehold, newValue);
+    let inlineValue = getInlineValue(jsColr, cssPlacehold, showNew);
+    setPlaceholdGlobValue(cssPlacehold, newValue);
+    setElementStyle(jsColr, cssPlacehold, inlineValue);
 }
-
-// create function
-function changeElemDimen(jsColr, target) {
+// -----------------------------------------------------------------------------
+function changeElemDimen(target) {
     let newValue = getFirstDigits(target.value);
     target.value = newValue;
     if (!newValue)
-        return;
-    let cssPlacehold = target.cssPlacehold;
-    setValueAndStyle(jsColr, cssPlacehold, newValue);
-}
-
-function getJsObj(e) {
-    let target = e.target || e.srcElement;
-    return digJscLinkedInstance(target);
+        return false;
+    return newValue;
 }
 
 
