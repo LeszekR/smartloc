@@ -1,20 +1,6 @@
 "use strict";
 
 
-var cssLinkTemplate;
-var cssPlaceholdGlobArray;
-
-
-// Initialization of globals controlling colors in css
-// =============================================================================
-// UNCOMMENT AFTER TESTS ********************************************** 
-//getColorArrAndTemplate();
-
-// COMMENT AFTER TESTS **********************************************
-changeGlobalCss();
-// ******************************************************************
-
-
 // Setting global colors
 // =============================================================================
 function changeGlobalCss() {
@@ -38,7 +24,7 @@ function replaceCssFile(cssLinkId, cssFileTxt) {
 // -----------------------------------------------------------------------------
 function makeNewCssTxt(cssValuesArr, cssTx) {
     for (let cssPlacehold of Object.keys(cssValuesArr)) {
-        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssPlaceholdGlobArray[cssPlacehold]);
+        cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), getGlobPlacehValue(cssPlacehold));
     }
     return cssTx;
 }
@@ -55,7 +41,7 @@ function setCssValue(cssPlacehold, newValue) {
 // Getting linkTemplate & colorValues from the server (from DB)
 // =============================================================================
 function getColorArrAndTemplate() {
-    ajaxGet(setColorArrAndTemplate, '/dev/php/colour_picker.php', true);
+    ajaxGet(setColorArrAndTemplate, '/../../php/webpage/color_picker.php', true);
 }
 function setColorArrAndTemplate(json) {
     if (!sprawdzBlad(json))
@@ -63,6 +49,7 @@ function setColorArrAndTemplate(json) {
     let colorArrTempl = JSON.parse(json).colorArrayAndTemplate;
     cssPlaceholdGlobArray = colorArrTempl.colorArray;
     cssLinkTemplate = colorArrTempl.colorCssTemplate;
+    changeGlobalCss();
 }
 
 
@@ -84,7 +71,7 @@ function TEST_setOneColor() {
             break;
     }
     changeN += 1;
-    setCssValue('okno_backcolor', newColor);
+    setCssValue('okno_backidle', newColor);
 //    changeGlobalCss("css_kolory", getNewCssFile(getNewCssTxt()));
     changeGlobalCss();
 }

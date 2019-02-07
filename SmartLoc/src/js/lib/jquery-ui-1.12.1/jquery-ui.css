@@ -137,7 +137,7 @@
 	border-width: 1px 0 0 0;
 }
 .ui-menu .ui-state-focus,
-.ui-menu .ui-state-active {
+.ui-menu .ui-stateactive {
 	margin: -1px;
 }
 
@@ -328,8 +328,8 @@ button.ui-button::-moz-focus-inner {
 	width: 1.8em;
 	height: 1.8em;
 }
-.ui-datepicker .ui-datepicker-prev-hover,
-.ui-datepicker .ui-datepicker-next-hover {
+.ui-datepicker .ui-datepicker-prevhover,
+.ui-datepicker .ui-datepicker-nexthover {
 	top: 1px;
 }
 .ui-datepicker .ui-datepicker-prev {
@@ -338,10 +338,10 @@ button.ui-button::-moz-focus-inner {
 .ui-datepicker .ui-datepicker-next {
 	right: 2px;
 }
-.ui-datepicker .ui-datepicker-prev-hover {
+.ui-datepicker .ui-datepicker-prevhover {
 	left: 1px;
 }
-.ui-datepicker .ui-datepicker-next-hover {
+.ui-datepicker .ui-datepicker-nexthover {
 	right: 1px;
 }
 .ui-datepicker .ui-datepicker-prev span,
@@ -853,16 +853,16 @@ button.ui-button::-moz-focus-inner {
 	padding: .5em 1em;
 	text-decoration: none;
 }
-.ui-tabs .ui-tabs-nav li.ui-tabs-active {
+.ui-tabs .ui-tabs-nav li.ui-tabsactive {
 	margin-bottom: -1px;
 	padding-bottom: 1px;
 }
-.ui-tabs .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor,
+.ui-tabs .ui-tabs-nav li.ui-tabsactive .ui-tabs-anchor,
 .ui-tabs .ui-tabs-nav li.ui-state-disabled .ui-tabs-anchor,
 .ui-tabs .ui-tabs-nav li.ui-tabs-loading .ui-tabs-anchor {
 	cursor: text;
 }
-.ui-tabs-collapsible .ui-tabs-nav li.ui-tabs-active .ui-tabs-anchor {
+.ui-tabs-collapsible .ui-tabs-nav li.ui-tabsactive .ui-tabs-anchor {
 	cursor: pointer;
 }
 .ui-tabs .ui-tabs-panel {
@@ -944,9 +944,9 @@ a:visited.ui-button,
 	color: #454545;
 	text-decoration: none;
 }
-.ui-state-hover,
-.ui-widget-content .ui-state-hover,
-.ui-widget-header .ui-state-hover,
+.ui-statehover,
+.ui-widget-content .ui-statehover,
+.ui-widget-header .ui-statehover,
 .ui-state-focus,
 .ui-widget-content .ui-state-focus,
 .ui-widget-header .ui-state-focus,
@@ -957,10 +957,10 @@ a:visited.ui-button,
 	font-weight: normal;
 	color: #2b2b2b;
 }
-.ui-state-hover a,
-.ui-state-hover a:hover,
-.ui-state-hover a:link,
-.ui-state-hover a:visited,
+.ui-statehover a,
+.ui-statehover a:hover,
+.ui-statehover a:link,
+.ui-statehover a:visited,
 .ui-state-focus a,
 .ui-state-focus a:hover,
 .ui-state-focus a:link,
@@ -974,25 +974,25 @@ a.ui-button:focus {
 .ui-visual-focus {
 	box-shadow: 0 0 3px 1px rgb(94, 158, 214);
 }
-.ui-state-active,
-.ui-widget-content .ui-state-active,
-.ui-widget-header .ui-state-active,
+.ui-stateactive,
+.ui-widget-content .ui-stateactive,
+.ui-widget-header .ui-stateactive,
 a.ui-button:active,
 .ui-button:active,
-.ui-button.ui-state-active:hover {
+.ui-button.ui-stateactive:hover {
 	border: 1px solid #003eff;
 	background: #007fff;
 	font-weight: normal;
 	color: #ffffff;
 }
 .ui-icon-background,
-.ui-state-active .ui-icon-background {
+.ui-stateactive .ui-icon-background {
 	border: #003eff;
 	background-color: #ffffff;
 }
-.ui-state-active a,
-.ui-state-active a:link,
-.ui-state-active a:visited {
+.ui-stateactive a,
+.ui-stateactive a:link,
+.ui-stateactive a:visited {
 	color: #ffffff;
 	text-decoration: none;
 }
@@ -1070,13 +1070,13 @@ a.ui-button:active,
 .ui-widget-header .ui-icon {
 	background-image: url("images/ui-icons_444444_256x240.png");
 }
-.ui-state-hover .ui-icon,
+.ui-statehover .ui-icon,
 .ui-state-focus .ui-icon,
 .ui-button:hover .ui-icon,
 .ui-button:focus .ui-icon {
 	background-image: url("images/ui-icons_555555_256x240.png");
 }
-.ui-state-active .ui-icon,
+.ui-stateactive .ui-icon,
 .ui-button:active .ui-icon {
 	background-image: url("images/ui-icons_ffffff_256x240.png");
 }

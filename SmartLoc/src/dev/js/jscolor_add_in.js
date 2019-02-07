@@ -13,7 +13,7 @@ function setJscMode(jsColr, cssPlacehold) {
 
     let mouseMode = getMouseMode(jsColr);
     let showNew = getShowNew(jsColr, mouseMode);
-    
+
     toggleResetBut(jsColr, showNew);
     fireJscRedrawPad(jsColr, cssPlacehold)
     showStyle(jsColr, mouseMode, showNew);
@@ -24,7 +24,7 @@ function fireJscRedrawPad(jsColr) {
 }
 // -----------------------------------------------------------------------------
 function initParamValues(cssPlacehold, objParam) {
-    objParam.oldValue = cssPlaceholdGlobArray[cssPlacehold.replace(/-.*/, '')];
+    objParam.oldValue = getGlobPlacehValue(cssPlacehold);
     objParam.newValue = objParam.oldValue;
 }
 // -----------------------------------------------------------------------------
@@ -32,21 +32,28 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
     let param = cssPlacehold.replace(/.*_/g, '');
     let baseType = param.replace(/-.*/, '');
     let divSide = /-/.test(param) ? param.replace(/.*-/, '-') : '';
-
+//    let baseId = baseType.substr(0, 4);
+//    let mouseMode = baseType.replace(/-.*/, '').substr(5);
 
     switch (baseType) {
-        case "backactiv":
-            objParam.mouseMode = 'activ';
-            objParam.inlineParam = 'background-color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "backcolor":
+//    switch (baseId) {
+//        case "back":
+//            objParam.mouseMode = mouseMode;
+//            objParam.inlineParam = 'background-color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+        case "backidle":
             objParam.mouseMode = 'idle';
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
         case "backhover":
             objParam.mouseMode = 'hover';
+            objParam.inlineParam = 'background-color';
+            objParam.editingTool = RADIO_TOOL;
+            break;
+        case "backactiv":
+            objParam.mouseMode = 'activ';
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
@@ -61,18 +68,23 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             objParam.editingTool = RADIO_TOOL;
             break;
 
-        case "textactiv":
-            objParam.mouseMode = 'activ';
-            objParam.inlineParam = 'color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "textcolor":
+//        case "text":
+//            objParam.mouseMode = mouseMode;
+//            objParam.inlineParam = 'color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+        case "textidle":
             objParam.mouseMode = 'idle';
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
         case "texthover":
             objParam.mouseMode = 'hover';
+            objParam.inlineParam = 'color';
+            objParam.editingTool = RADIO_TOOL;
+            break;
+        case "textactiv":
+            objParam.mouseMode = 'activ';
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
@@ -84,7 +96,7 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             objParam.inlineParamConst = 'px solid';
             objParam.editingTool = TEXT_TOOL;
             break;
-        case "bordcolor":
+        case "bordidle":
             objParam.inlineParam = 'border' + divSide;
             objParam.inlineParamTemplate = BORD_SHAPE + ' ' + BORD_COLOR;
             objParam.inlineParamPlacehold = BORD_COLOR;
@@ -229,3 +241,15 @@ function checkError(paramsList) {
     else if (paramsList.length == 0)
         throw "JSColor for " + jsColr.styleElement.id + " - paramsList.length == 0 (empty array passed to the constructor).";
 }
+// -----------------------------------------------------------------------------
+function stripCssPlacehold(cssPlacehold) {
+    return cssPlacehold.replace(/-.*/, '');
+}
+//// -----------------------------------------------------------------------------
+//function isSibling(paramInline, siblingInline) {
+//    let paramStripped = stripCssPlacehold(paramInline);
+//    let siblingStripped = stripCssPlacehold(siblingInline);
+//    if (paramInline === siblingInline || paramInline === siblingStripped || paramStripped === siblingInline)
+//        return true;
+//    return false;
+//}

@@ -83,6 +83,11 @@ function getInlineValue(THIS, cssPlacehold, showNew) {
     else
         return getCurrValue(THIS, cssPlacehold, showNew);
 }
+// -----------------------------------------------------------------------------
+function getGlobPlacehValue(cssPlacehold) {
+    let cssPlacehCore = stripCssPlacehold(cssPlacehold);
+    return cssPlaceholdGlobArray[cssPlacehCore];
+}
 
 
 // SETTERS
@@ -109,7 +114,8 @@ function clearElementStyle(THIS) {
 }
 // -----------------------------------------------------------------------------
 function setGlobPlaceholdValue(cssPlacehold, newValue) {
-    cssPlaceholdGlobArray[cssPlacehold] = newValue;
+    let cssPlacehCore = stripCssPlacehold(cssPlacehold);
+    cssPlaceholdGlobArray[cssPlacehCore] = newValue;
 }
 // -----------------------------------------------------------------------------
 function setGlobAllValues(THIS) {
@@ -126,52 +132,72 @@ function setGlobAllValues(THIS) {
 }
 
 
-// MAKE SPECIAL THINGS
+// MAKE INLINE VALUES
 // =============================================================================
 // Makes compound inline value from values of the cssPlacehold and its siblings.
 // Dedicated to borders and possibly other elems that need to combine several 
 // css ingredients to build the inline style value.
 function makeInlineValue(THIS, cssPlacehold, showNew) {
-    let cssParams = THIS.cssParams;
-    let param = cssParams[cssPlacehold];
-
-    let inlineParam = param.inlineParam;
+    let param = THIS.cssParams[cssPlacehold];
+    let cssParams = getSiblings(THIS, param);
     let inlineTemplate = param.inlineParamTemplate;
-    let inlineAllPlaceholds = param.inlineParamPlacehold + ',';
 
-    let sibling, sibInlinePlaceh, nSiblings = 0, rgx, newValue;
-    let shouldNSiblings = inlineTemplate.split(' ').length - 1;
+    let sibling, sibInlinePlaceh, newValue;
 
     for (let sibPlaceh of Object.keys(cssParams)) {
-        if (sibPlaceh === cssPlacehold)
-            continue;
-        else if (cssParams.hasOwnProperty(sibPlaceh)) {
+        if (cssParams.hasOwnProperty(sibPlaceh)) {
             sibling = cssParams[sibPlaceh];
+            sibInlinePlaceh = sibling.inlineParamPlacehold;
+            newValue = getCurrValue(THIS, sibPlaceh, showNew);
+            inlineTemplate = inlineTemplate.replace(sibInlinePlaceh, newValue);
+        }
+    }
+    newValue = getCurrValue(THIS, cssPlacehold, showNew);
+    return inlineTemplate.replace(param.inlineParamPlacehold, newValue);
+}
+// -----------------------------------------------------------------------------
+function getSiblings(jsColr, cssParam) {
+    let cssParams = jsColr.cssParams;
+    let paramInlTempl = cssParam.inlineParamTemplate;
+    let paramInlParam = cssParam.inlineParam;
+    let paramInlPlaceh = cssParam.inlineParamPlacehold;
+    let paramInlPlacehArr = paramInlTempl.split(' ');
+    let paramInlStrip;
 
-            if (sibling.inlineParam === inlineParam) {
-                sibInlinePlaceh = sibling.inlineParamPlacehold;
+    let siblings = {}, sibling, sibPlaceh, sibInlParam, sibInlPlaceh;
 
-                rgx = / + sibInlinePlaceh + /;
-                if (rgx.test(inlineAllPlaceholds)) {
-                    throw 'Error: More than one inlineParamPlacehold "' + sibInlinePlaceh +
-                            '" passed to Jscolor in setParamMousemodeInlineEditool() for "' + cssPlacehold + '".';
-                }
+    for (sibInlPlaceh of paramInlPlacehArr) {
+        for (sibPlaceh of Object.keys(cssParams)) {
+
+            sibling = cssParams[sibPlaceh];
+            // skip myself
+            if (sibling === cssParam)
+                continue;
+
+            sibInlParam = sibling.inlineParam;
+            sibInlPlaceh = sibling.inlineParamPlacehold;
+
+            if (sibInlPlaceh === paramInlPlaceh) {
+                // wrong params to jscolor
+                if (sibInlParam === paramInlParam)
+                    throw 'Error: Incorrect number of siblings passed to Jscolor in setParamMousemodeInlineEditool()';
+            }
+            else {
+                // different role in inline-style but same inline param
+                if (paramInlParam === sibInlParam)
+                    siblings[sibPlaceh] = sibling;
+
+                // finally add universal params
                 else {
-                    newValue = getCurrValue(THIS, sibPlaceh, showNew);
-                    inlineTemplate = inlineTemplate.replace(sibInlinePlaceh, newValue);
-                    inlineAllPlaceholds += sibInlinePlaceh + ',';
+                    paramInlStrip = stripCssPlacehold(paramInlParam);
+                    if (paramInlStrip !== paramInlParam)
+                        if (paramInlStrip === sibInlParam)
+                            siblings[sibPlaceh] = sibling;
                 }
-                nSiblings++;
             }
         }
     }
-
-    if (nSiblings !== shouldNSiblings)
-        throw 'Error: Incorrect number of siblings passed to Jscolor in setParamMousemodeInlineEditool() for ' + cssPlacehold + '".';
-    else {
-        newValue = getCurrValue(THIS, cssPlacehold, showNew);
-        return inlineTemplate.replace(param.inlineParamPlacehold, newValue);
-    }
+    return siblings;
 }
 // -----------------------------------------------------------------------------
 function makeFullInlineValue(THIS, cssPlacehold, newValue) {

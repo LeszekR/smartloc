@@ -17,7 +17,7 @@
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
 
         <!--<link rel="stylesheet" type="text/css" href="../css/0010_kolory.css">--> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="php/webpage/colours.php?kolor=1"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="php/webpage/colors.php?kolor=1"> 
 
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0102_wiadomosci.css"> 

@@ -3,8 +3,8 @@
 
         (function () {
             var cssSels = [
-                'przyc_backcolor',
-                'przyc_textcolor',
+                'przyc_backidle',
+                'przyc_textidle',
                 'przyc_backhover',
                 'przyc_texthover',
                 'przyc_backactiv',

@@ -15,7 +15,7 @@
 
 //*************************************************
 // TODO usunąć po testach
-var jso;
+//var jso;
 //*************************************************
 
 if (!window.jscolor) {
@@ -37,9 +37,7 @@ if (!window.jscolor) {
                 }
                 //*************************************************
                 // TODO usunąć po testach
-                jso = document.getElementById('button2')._jscLinkedInstance;
-//                drawPicker();
-//                onJscCreate(jso)            
+//                jso = document.getElementById('button2')._jscLinkedInstance;
                 //*************************************************
             },
 
@@ -1032,7 +1030,7 @@ if (!window.jscolor) {
                 this.hash = false; // whether to prefix the HEX color code with # symbol
                 this.uppercase = true; // whether to show the color code in upper case
                 this.onFineChange = null; // called instantly every time the color changes (value can be either a function or a string with javascript code)
-                this.activeClass = 'jscolor-active'; // class to be set to the target element when a picker window is open on it
+                this.activeClass = 'jscoloractive'; // class to be set to the target element when a picker window is open on it
                 this.overwriteImportant = false; // whether to overwrite colors of styleElement using !important
                 this.minS = 0; // min allowed saturation (0 - 100)
                 this.maxS = 100; // max allowed saturation (0 - 100)

@@ -25,7 +25,7 @@ $slownik = dajSlownik(false);
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/colours.php"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/colors.php"> 
         <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
@@ -143,10 +143,10 @@ $slownik = dajSlownik(false);
 
         <div id="smartloc">
 
-            <!--=============================================================-->
+            <!-- lewa =======================================================-->
             <div id="lewa" class="lewa_glowna">
 
-                <!--=========================================================-->
+                <!-- samochody ==============================================-->
                 <div id="samochody">
                     <div id="samoch_naglowki" class="naglowki">
                         <table id="samoch_nag" class="nag">
@@ -192,13 +192,12 @@ $slownik = dajSlownik(false);
                         </table>
                     </div>
                     <div id="samoch_lista" class="lista">
-<!--                        <table id="samoch_lista_tab" class="lista_tab">
-                        </table>-->
+                        <!--<table id="samoch_lista_tab" class="lista_tab"></table>-->
                     </div>
                 </div>
 
                 <?php if($gr < 3 || $gr == 100){ ?>
-                <!--=========================================================-->
+                <!-- zlecenia ===============================================-->
                 <div id="zlecenia" class="ukryj">
                     <div id="zlec_naglowki" class="naglowki">
                         <table id="zlec_nag" class="nag">
@@ -234,7 +233,7 @@ $slownik = dajSlownik(false);
                 <?php } ?>
 
                 <?php if($gr!=3){ ?>
-                <!--=========================================================-->
+                <!-- wiadom_naglowki ========================================-->
                 <div id="wiadom_naglowki" class="ukryj">
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2 data-tx="zlecenie"></h2>
@@ -277,10 +276,10 @@ $slownik = dajSlownik(false);
                 <?php } ?>
             </div>
 
-            <!--=============================================================-->
+            <!-- prawa ======================================================-->
             <div id="prawa" class="prawa_glowna">
 
-                <!--=========================================================-->
+                <!-- prawa_menu =============================================-->
                 <div id="prawa_menu">
                     <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
                     <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
@@ -355,7 +354,7 @@ $slownik = dajSlownik(false);
 
             </div>
 
-            <!--=============================================================-->
+            <!-- przyciski_dol ==============================================-->
             <div id="przyciski_dol">
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
@@ -400,13 +399,13 @@ $slownik = dajSlownik(false);
 
             </div>
 
-            <!--=============================================================-->
+            <!-- szyba ======================================================-->
             <div id="szyba" class="ukryj">
 
-                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                <!-- okno_filtr_samochodow ================================= -->
                 <div id="okno_filtr_samochodow" class="okno ukryj">
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <!-- div_filtr_lewa  - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_lewa">
                         <input id="prz_wszystkie" type="button" class="przycisk prz_filtr" data-tx="wszystkie"  value=" ">
                         <input id="prz_moje" type="button" class="przycisk prz_filtr" data-tx="moje" value=" ">
@@ -414,7 +413,7 @@ $slownik = dajSlownik(false);
                         <input id="prz_puste" type="button" class="przycisk prz_filtr" data-tx="puste" value=" ">
                     </div>
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <!-- div_filtr_prawa - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_prawa">
 
                         <div class="div_filtr_kryteria">
@@ -459,7 +458,7 @@ $slownik = dajSlownik(false);
                         </div>
                     </div>
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <!-- div_filtr_sam_dol - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_sam_dol">
                         <input id="prz_filtr_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
                         <input id="prz_filtr_wyczysc_wszystkie" type="button" class="przycisk" data-tx="filtr_wyczysc_wszystkie" value=" ">
@@ -492,7 +491,7 @@ $slownik = dajSlownik(false);
                 </div>
                 <?php } ?>
 
-                <!--=========================================================-->
+                <!-- okno_menu ==============================================-->
                 <div id="okno_menu" class="okno ukryj">
                     <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo" value=" ">
 
@@ -505,14 +504,14 @@ $slownik = dajSlownik(false);
                     <input id="prz_kolory" type="button" class="przyc_menu" data-tx="kolory" value=" ">
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_menu_zlec_zamkn ===================================-->
                 <div id="okno_menu_zlec_zamkn" class="okno ukryj">
                     <input id="prz_zlec_w_toku" type="button" class="przyc_menu" data-tx="zlec_w_toku">
                     <input id="prz_zlec_zamkniete" type="button" class="przyc_menu" data-tx="zlec_zamkniete">
                     <input id="prz_zlec_otwarte" type="button" class="przyc_menu" data-tx="zlec_otwarte">
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_kolory ============================================-->
                 <div id="okno_kolory" class="okno ukryj">
                     <div id="okno_kolory_gora">                        
                         <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">
@@ -526,7 +525,7 @@ $slownik = dajSlownik(false);
                     </div>
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_dodaj_uzytk =======================================-->
                 <div id="okno_dodaj_uzytk" class="okno ukryj">
 
                     <div id="tytul_nowy_uzytk" class="okno_tytul" data-tx="dodaj_uzytk"></div>
@@ -581,14 +580,14 @@ $slownik = dajSlownik(false);
                         <?php require __DIR__ . '/../log_in/log_in_html.php'; ?>
                 </div>
 
-                <!--=========================================================-->
+                <!-- oko_zlec-zamkn =========================================-->
                 <div id="okno_zlec_zamkn" class="okno ukryj">
 
                     <div id="tytul_zlec_zamkn" class="okno_tytul" data-tx="wybierz_zlec_zamkn"></div>
 
                     <form id="form_zlec_zamkn" class="form_dane">
 
-                        <!-- ............................................... --> 
+                        <!-- div_nr_zlecenia ............................... --> 
                         <?php  if ($gr != 4) { ?>
                         <div id="div_nr_zlecenia" class="form_dane krawedz_dolna">
 
@@ -606,7 +605,7 @@ $slownik = dajSlownik(false);
                         </div>
                         <?php } ?>
 
-                        <!-- ............................................... --> 
+                        <!-- div_zlec_zamkn_okres .......................... --> 
                         <div id="div_zlec_zamkn_okres" class="form_dane krawedz_dolna">
 
                             <h2 id="lab_zlecen_zamkn_okres" data-tx="tyt_zlec_zamkn_okres" class="sub_tytul"></h2>
@@ -621,7 +620,7 @@ $slownik = dajSlownik(false);
 
                         </div>
 
-                        <!-- ............................................... --> 
+                        <!-- div_zlec_zamkn_kryteria ....................... --> 
                         <div id="div_zlec_zamkn_kryteria" class="form_dane krawedz_dolna">
 
                             <h2 id="lab_zlec_zamkn_kryteria" data-tx="tyt_zlec_zamkn_kryteria" class="sub_tytul"></h2>
@@ -654,7 +653,7 @@ $slownik = dajSlownik(false);
 
                         </div>
 
-                        <!-- ............................................... --> 
+                        <!-- div_zlec_zamkn_przyc .......................... --> 
                         <div id="div_zlec_zamkn_przyc">
                             <input id="prz_zlec_zamkn_moje" type="button" class="przycisk" data-tx="moje" value=" ">
                             <input id="prz_zlec_zamkn_ok" type="button" class="przycisk" data-tx="ok" value=" ">
@@ -663,7 +662,7 @@ $slownik = dajSlownik(false);
                     </form>
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_adres_zlec ========================================-->
                 <?php if($gr < 3 || $gr == 100){ ?>
                 <div id="okno_adres_zlec" class="okno ukryj">
                     <h2 id="lab_adr_zlec_kolejn" class="dialog_lab">załadunek 2</h2>
@@ -675,7 +674,7 @@ $slownik = dajSlownik(false);
                 </div>
                 <?php } ?>
 
-                <!--=========================================================-->
+                <!--= okno_dialog ===========================================-->
                 <div id="okno_dialog" class="okno ukryj">
                     <div id="dialog_tresc">
                         <h2 id="dialog_tekst"></h2>
@@ -687,7 +686,7 @@ $slownik = dajSlownik(false);
                     </div>
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_progres ===========================================-->
                 <div id="okno_progres" class="okno ukryj">
                     <div id="progres_tresc">
                         <h2 id="progres_tekst" data-tx="wczytuje"></h2>
@@ -699,13 +698,14 @@ $slownik = dajSlownik(false);
 
         <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr == 100){ ?>
-        <script src="../dev/js/jscolor_DOM_elements.js"></script>
         <script src="../dev/js/jscolor_add_in.js"></script>
         <script src="../dev/js/jscolor_callbacks.js"></script>
+        <script src="../dev/js/jscolor_DOM_elements.js"></script>
         <script src="../dev/js/jscolor_get_set.js"></script>
         <script src="../dev/js/jscolor_radio_div.js"></script>
         <script src="../dev/js/jscolor.js"></script>
         <script src="../dev/js/css_toggler.js"></script>
+        <script src="../dev/js/css_toggler_init.js"></script>
         <?php } ?>
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
     </body>

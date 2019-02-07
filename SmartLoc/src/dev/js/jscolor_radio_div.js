@@ -118,7 +118,7 @@ function makeTxt(THIS, cssPlaceholdGlobArray, cssPlacehold, onChange) {
     // control text field
     let textField = document.createElement('INPUT');
     textField.type = 'text';
-    textField.value = getFirstDigits(cssPlaceholdGlobArray[cssPlacehold]);
+    textField.value = getFirstDigits(getGlobPlacehValue(cssPlacehold));
     textField.onchange = onChange;
     textField.mouseMode = cssParameter.mouseMode;
     textField.cssPlacehold = cssPlacehold;

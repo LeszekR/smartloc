@@ -17,3 +17,10 @@ function makeJson($data, $name) {
     $data = str_replace('null', '""', $data);
     return '{"' . $name . '":' . $data . '}';
 }
+
+//------------------------------------------------------------------------------
+function sendCleanBuffer($data) {
+    ob_end_clean();
+    ob_start(null, 0, PHP_OUTPUT_HANDLER_CLEANABLE);
+    echo $data;
+}

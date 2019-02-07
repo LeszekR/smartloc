@@ -114,7 +114,7 @@ function ustawAdresyPelne(json) {
 
 //------------------------------------------------------------------------------
 function dajKolory(kolor) {
-    ajaxGet(ustawMotyw, '/php/webpage/colours.php', true, 'kolor=' + kolor);
+    ajaxGet(ustawMotyw, '/php/webpage/colors.php', true, 'kolor=' + kolor);
 }
 
 

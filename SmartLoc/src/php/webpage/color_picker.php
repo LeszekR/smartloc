@@ -1,11 +1,11 @@
 <?php
 
 //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require __DIR__ . '/../../php/utils/colours_make.php';
-require __DIR__ . '/../../php/utils/send_data.php';
+require __DIR__ . '/../utils/colors_make.php';
+require __DIR__ . '/../utils/send_data.php';
 
 //------------------------------------------------------------------------------
-function getColorArray($kolory, $colorIdx) {
+function makeColorArray($kolory, $colorIdx) {
     $colorArray = array();
     $keysAll = array_keys($kolory);
     foreach ($keysAll as $color) {
@@ -15,14 +15,16 @@ function getColorArray($kolory, $colorIdx) {
 }
 
 //------------------------------------------------------------------------------
+$kolory = getColorArray();
 $colorIdx = getColorIndex();
-$colorArray = getColorArray($kolory, $colorIdx);
+$colorArray = makeColorArray($kolory, $colorIdx);
 $colorCssTemplate = getColorCssTemplate();
 
 $colorArrayAndTemplate = array();
 $colorArrayAndTemplate['colorArray'] = $colorArray;
 $colorArrayAndTemplate['colorCssTemplate'] = $colorCssTemplate;
-$dataToSend = makeJson($colorArrayAndTemplate, "colorArrayAndTemplate");
+$data = makeJson($colorArrayAndTemplate, "colorArrayAndTemplate");
 
-echo $dataToSend;
+//echo $data;
+sendCleanBuffer($data);
 

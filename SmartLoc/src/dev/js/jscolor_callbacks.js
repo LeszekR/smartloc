@@ -92,16 +92,6 @@ function onJscOkAllParamsClick(e) {
     setGlobAllValues(jsColr);
     changeGlobalCss();
 }
-// -----------------------------------------------------------------------------
-//function onJscCancel(jsColr) {
-//    let mouseMode = getMouseMode(jsColr);
-//    let showNew = getShowNew(jsColr, mouseMode);
-//    if (!showNew)
-//        return;
-//    let elementsArr = getElementsOfMode(jsColr, mouseMode);
-//    replaceCssFile(elementsArr, true);
-//    toggleResetBut(jsColr, false);
-//}
 
 
 // TOOLS
