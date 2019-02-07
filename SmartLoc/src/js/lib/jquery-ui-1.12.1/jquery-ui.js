@@ -487,7 +487,7 @@ $.Widget.prototype = {
 
 		// If the widget is becoming disabled, then nothing is interactive
 		if ( value ) {
-			this._removeClass( this.hoverable, null, "ui-statehover" );
+			this._removeClass( this.hoverable, null, "ui-state-hover" );
 			this._removeClass( this.focusable, null, "ui-state-focus" );
 		}
 	},
@@ -648,10 +648,10 @@ $.Widget.prototype = {
 		this.hoverable = this.hoverable.add( element );
 		this._on( element, {
 			mouseenter: function( event ) {
-				this._addClass( $( event.currentTarget ), null, "ui-statehover" );
+				this._addClass( $( event.currentTarget ), null, "ui-state-hover" );
 			},
 			mouseleave: function( event ) {
-				this._removeClass( $( event.currentTarget ), null, "ui-statehover" );
+				this._removeClass( $( event.currentTarget ), null, "ui-state-hover" );
 			}
 		} );
 	},
@@ -4562,7 +4562,7 @@ var widgetsAccordion = $.widget( "ui.accordion", {
 		this._addClass( this.headers, "ui-accordion-header ui-accordion-header-collapsed",
 			"ui-state-default" );
 
-		this.panels = this.headers.next().filter( ":not(.ui-accordion-contentactive)" ).hide();
+		this.panels = this.headers.next().filter( ":not(.ui-accordion-content-active)" ).hide();
 		this._addClass( this.panels, "ui-accordion-content", "ui-helper-reset ui-widget-content" );
 
 		// Avoid memory leaks (#10056)
@@ -4579,9 +4579,9 @@ var widgetsAccordion = $.widget( "ui.accordion", {
 			parent = this.element.parent();
 
 		this.active = this._findActive( options.active );
-		this._addClass( this.active, "ui-accordion-headeractive", "ui-stateactive" )
+		this._addClass( this.active, "ui-accordion-header-active", "ui-state-active" )
 			._removeClass( this.active, "ui-accordion-header-collapsed" );
-		this._addClass( this.active.next(), "ui-accordion-contentactive" );
+		this._addClass( this.active.next(), "ui-accordion-content-active" );
 		this.active.next().show();
 
 		this.headers
@@ -4744,7 +4744,7 @@ var widgetsAccordion = $.widget( "ui.accordion", {
 
 		// Switch classes
 		// corner classes on the previously active header stay after the animation
-		this._removeClass( active, "ui-accordion-headeractive", "ui-stateactive" );
+		this._removeClass( active, "ui-accordion-header-active", "ui-state-active" );
 		if ( options.icons ) {
 			activeChildren = active.children( ".ui-accordion-header-icon" );
 			this._removeClass( activeChildren, null, options.icons.activeHeader )
@@ -4753,14 +4753,14 @@ var widgetsAccordion = $.widget( "ui.accordion", {
 
 		if ( !clickedIsActive ) {
 			this._removeClass( clicked, "ui-accordion-header-collapsed" )
-				._addClass( clicked, "ui-accordion-headeractive", "ui-stateactive" );
+				._addClass( clicked, "ui-accordion-header-active", "ui-state-active" );
 			if ( options.icons ) {
 				clickedChildren = clicked.children( ".ui-accordion-header-icon" );
 				this._removeClass( clickedChildren, null, options.icons.header )
 					._addClass( clickedChildren, null, options.icons.activeHeader );
 			}
 
-			this._addClass( clicked.next(), "ui-accordion-contentactive" );
+			this._addClass( clicked.next(), "ui-accordion-content-active" );
 		}
 	},
 
@@ -4877,8 +4877,8 @@ var widgetsAccordion = $.widget( "ui.accordion", {
 		var toHide = data.oldPanel,
 			prev = toHide.prev();
 
-		this._removeClass( toHide, "ui-accordion-contentactive" );
-		this._removeClass( prev, "ui-accordion-headeractive" )
+		this._removeClass( toHide, "ui-accordion-content-active" );
+		this._removeClass( prev, "ui-accordion-header-active" )
 			._addClass( prev, "ui-accordion-header-collapsed" );
 
 		// Work around for rendering bug in IE (#5421)
@@ -5028,10 +5028,10 @@ var widgetsMenu = $.widget( "ui.menu", {
 					return;
 				}
 
-				// Remove ui-stateactive class from siblings of the newly focused menu item
+				// Remove ui-state-active class from siblings of the newly focused menu item
 				// to avoid a jump caused by adjacent elements both having a class with a border
-				this._removeClass( target.siblings().children( ".ui-stateactive" ),
-					null, "ui-stateactive" );
+				this._removeClass( target.siblings().children( ".ui-state-active" ),
+					null, "ui-state-active" );
 				this.focus( event, target );
 			},
 			mouseleave: "collapseAll",
@@ -5084,7 +5084,7 @@ var widgetsMenu = $.widget( "ui.menu", {
 
 		// Destroy (sub)menus
 		this.element
-			.removeAttr( "ariaactivedescendant" )
+			.removeAttr( "aria-activedescendant" )
 			.find( ".ui-menu" ).addBack()
 				.removeAttr( "role aria-labelledby aria-expanded aria-hidden aria-disabled " +
 					"tabIndex" )
@@ -5286,12 +5286,12 @@ var widgetsMenu = $.widget( "ui.menu", {
 		this.active = item.first();
 
 		focused = this.active.children( ".ui-menu-item-wrapper" );
-		this._addClass( focused, null, "ui-stateactive" );
+		this._addClass( focused, null, "ui-state-active" );
 
-		// Only update ariaactivedescendant if there's a role
+		// Only update aria-activedescendant if there's a role
 		// otherwise we assume focus is managed elsewhere
 		if ( this.options.role ) {
-			this.element.attr( "ariaactivedescendant", focused.attr( "id" ) );
+			this.element.attr( "aria-activedescendant", focused.attr( "id" ) );
 		}
 
 		// Highlight active parent menu item, if any
@@ -5299,7 +5299,7 @@ var widgetsMenu = $.widget( "ui.menu", {
 			.parent()
 				.closest( ".ui-menu-item" )
 					.children( ".ui-menu-item-wrapper" );
-		this._addClass( activeParent, null, "ui-stateactive" );
+		this._addClass( activeParent, null, "ui-state-active" );
 
 		if ( event && event.type === "keydown" ) {
 			this._close();
@@ -5346,7 +5346,7 @@ var widgetsMenu = $.widget( "ui.menu", {
 		}
 
 		this._removeClass( this.active.children( ".ui-menu-item-wrapper" ),
-			null, "ui-stateactive" );
+			null, "ui-state-active" );
 
 		this._trigger( "blur", event, { item: this.active } );
 		this.active = null;
@@ -5403,7 +5403,7 @@ var widgetsMenu = $.widget( "ui.menu", {
 			this.blur( event );
 
 			// Work around active item staying active after menu is blurred
-			this._removeClass( currentMenu.find( ".ui-stateactive" ), null, "ui-stateactive" );
+			this._removeClass( currentMenu.find( ".ui-state-active" ), null, "ui-state-active" );
 
 			this.activeMenu = currentMenu;
 		}, this.delay );
@@ -6624,9 +6624,9 @@ $.widget( "ui.checkboxradio", [ $.ui.formResetMixin, {
 		this._enhance();
 
 		if ( checked ) {
-			this._addClass( this.label, "ui-checkboxradio-checked", "ui-stateactive" );
+			this._addClass( this.label, "ui-checkboxradio-checked", "ui-state-active" );
 			if ( this.icon ) {
-				this._addClass( this.icon, null, "ui-statehover" );
+				this._addClass( this.icon, null, "ui-state-hover" );
 			}
 		}
 
@@ -6683,7 +6683,7 @@ $.widget( "ui.checkboxradio", [ $.ui.formResetMixin, {
 
 	_toggleClasses: function() {
 		var checked = this.element[ 0 ].checked;
-		this._toggleClass( this.label, "ui-checkboxradio-checked", "ui-stateactive", checked );
+		this._toggleClass( this.label, "ui-checkboxradio-checked", "ui-state-active", checked );
 
 		if ( this.options.icon && this.type === "checkbox" ) {
 			this._toggleClass( this.icon, null, "ui-icon-check ui-state-checked", checked )
@@ -6697,7 +6697,7 @@ $.widget( "ui.checkboxradio", [ $.ui.formResetMixin, {
 
 					if ( instance ) {
 						instance._removeClass( instance.label,
-							"ui-checkboxradio-checked", "ui-stateactive" );
+							"ui-checkboxradio-checked", "ui-state-active" );
 					}
 				} );
 		}
@@ -6779,7 +6779,7 @@ $.widget( "ui.checkboxradio", [ $.ui.formResetMixin, {
 			isDisabled = this.element[ 0 ].disabled;
 
 		this._updateIcon( checked );
-		this._toggleClass( this.label, "ui-checkboxradio-checked", "ui-stateactive", checked );
+		this._toggleClass( this.label, "ui-checkboxradio-checked", "ui-state-active", checked );
 		if ( this.options.label !== null ) {
 			this._updateLabel();
 		}
@@ -8963,7 +8963,7 @@ $.extend( Datepicker.prototype, {
 							( otherMonth && !showOtherMonths ? "&#xa0;" : // display for other months
 							( unselectable ? "<span class='ui-state-default'>" + printDate.getDate() + "</span>" : "<a class='ui-state-default" +
 							( printDate.getTime() === today.getTime() ? " ui-state-highlight" : "" ) +
-							( printDate.getTime() === currentDate.getTime() ? " ui-stateactive" : "" ) + // highlight selected day
+							( printDate.getTime() === currentDate.getTime() ? " ui-state-active" : "" ) + // highlight selected day
 							( otherMonth ? " ui-priority-secondary" : "" ) + // distinguish dates from other months
 							"' href='#'>" + printDate.getDate() + "</a>" ) ) + "</td>"; // display selectable date
 						printDate.setDate( printDate.getDate() + 1 );
@@ -9184,12 +9184,12 @@ $.extend( Datepicker.prototype, {
 function datepicker_bindHover( dpDiv ) {
 	var selector = "button, .ui-datepicker-prev, .ui-datepicker-next, .ui-datepicker-calendar td a";
 	return dpDiv.on( "mouseout", selector, function() {
-			$( this ).removeClass( "ui-statehover" );
+			$( this ).removeClass( "ui-state-hover" );
 			if ( this.className.indexOf( "ui-datepicker-prev" ) !== -1 ) {
-				$( this ).removeClass( "ui-datepicker-prevhover" );
+				$( this ).removeClass( "ui-datepicker-prev-hover" );
 			}
 			if ( this.className.indexOf( "ui-datepicker-next" ) !== -1 ) {
-				$( this ).removeClass( "ui-datepicker-nexthover" );
+				$( this ).removeClass( "ui-datepicker-next-hover" );
 			}
 		} )
 		.on( "mouseover", selector, datepicker_handleMouseover );
@@ -9197,13 +9197,13 @@ function datepicker_bindHover( dpDiv ) {
 
 function datepicker_handleMouseover() {
 	if ( !$.datepicker._isDisabledDatepicker( datepicker_instActive.inline ? datepicker_instActive.dpDiv.parent()[ 0 ] : datepicker_instActive.input[ 0 ] ) ) {
-		$( this ).parents( ".ui-datepicker-calendar" ).find( "a" ).removeClass( "ui-statehover" );
-		$( this ).addClass( "ui-statehover" );
+		$( this ).parents( ".ui-datepicker-calendar" ).find( "a" ).removeClass( "ui-state-hover" );
+		$( this ).addClass( "ui-state-hover" );
 		if ( this.className.indexOf( "ui-datepicker-prev" ) !== -1 ) {
-			$( this ).addClass( "ui-datepicker-prevhover" );
+			$( this ).addClass( "ui-datepicker-prev-hover" );
 		}
 		if ( this.className.indexOf( "ui-datepicker-next" ) !== -1 ) {
-			$( this ).addClass( "ui-datepicker-nexthover" );
+			$( this ).addClass( "ui-datepicker-next-hover" );
 		}
 	}
 }
@@ -13079,19 +13079,19 @@ $.widget( "ui.droppable", {
 	// Extension points just to make backcompat sane and avoid duplicating logic
 	// TODO: Remove in 1.13 along with call to it below
 	_addHoverClass: function() {
-		this._addClass( "ui-droppablehover" );
+		this._addClass( "ui-droppable-hover" );
 	},
 
 	_removeHoverClass: function() {
-		this._removeClass( "ui-droppablehover" );
+		this._removeClass( "ui-droppable-hover" );
 	},
 
 	_addActiveClass: function() {
-		this._addClass( "ui-droppableactive" );
+		this._addClass( "ui-droppable-active" );
 	},
 
 	_removeActiveClass: function() {
-		this._removeClass( "ui-droppableactive" );
+		this._removeClass( "ui-droppable-active" );
 	}
 } );
 
@@ -13962,7 +13962,7 @@ var widgetsSelectmenu = $.widget( "ui.selectmenu", [ $.ui.formResetMixin, {
 					}
 					that.focusIndex = item.index;
 
-					that.button.attr( "ariaactivedescendant",
+					that.button.attr( "aria-activedescendant",
 						that.menuItems.eq( item.index ).attr( "id" ) );
 				}
 			} )
@@ -14037,7 +14037,7 @@ var widgetsSelectmenu = $.widget( "ui.selectmenu", [ $.ui.formResetMixin, {
 		} else {
 
 			// Menu clears focus on close, reset focus to selected item
-			this._removeClass( this.menu.find( ".ui-stateactive" ), null, "ui-stateactive" );
+			this._removeClass( this.menu.find( ".ui-state-active" ), null, "ui-state-active" );
 			this.menuInstance.focus( null, this._getSelectedItem() );
 		}
 
@@ -14318,9 +14318,9 @@ var widgetsSelectmenu = $.widget( "ui.selectmenu", [ $.ui.formResetMixin, {
 
 		this.button.attr( {
 			"aria-labelledby": id,
-			"ariaactivedescendant": id
+			"aria-activedescendant": id
 		} );
-		this.menu.attr( "ariaactivedescendant", id );
+		this.menu.attr( "aria-activedescendant", id );
 	},
 
 	_setOption: function( key, value ) {
@@ -14663,7 +14663,7 @@ var widgetsSlider = $.widget( "ui.slider", $.ui.mouse, {
 
 		this._handleIndex = index;
 
-		this._addClass( closestHandle, null, "ui-stateactive" );
+		this._addClass( closestHandle, null, "ui-state-active" );
 		closestHandle.trigger( "focus" );
 
 		offset = closestHandle.offset();
@@ -14677,7 +14677,7 @@ var widgetsSlider = $.widget( "ui.slider", $.ui.mouse, {
 				( parseInt( closestHandle.css( "marginTop" ), 10 ) || 0 )
 		};
 
-		if ( !this.handles.hasClass( "ui-statehover" ) ) {
+		if ( !this.handles.hasClass( "ui-state-hover" ) ) {
 			this._slide( event, index, normValue );
 		}
 		this._animateOff = true;
@@ -14698,7 +14698,7 @@ var widgetsSlider = $.widget( "ui.slider", $.ui.mouse, {
 	},
 
 	_mouseStop: function( event ) {
-		this._removeClass( this.handles, null, "ui-stateactive" );
+		this._removeClass( this.handles, null, "ui-state-active" );
 		this._mouseSliding = false;
 
 		this._stop( event, this._handleIndex );
@@ -15134,7 +15134,7 @@ var widgetsSlider = $.widget( "ui.slider", $.ui.mouse, {
 					event.preventDefault();
 					if ( !this._keySliding ) {
 						this._keySliding = true;
-						this._addClass( $( event.target ), null, "ui-stateactive" );
+						this._addClass( $( event.target ), null, "ui-state-active" );
 						allowed = this._start( event, index );
 						if ( allowed === false ) {
 							return;
@@ -15191,7 +15191,7 @@ var widgetsSlider = $.widget( "ui.slider", $.ui.mouse, {
 				this._keySliding = false;
 				this._stop( event, index );
 				this._change( event, index );
-				this._removeClass( $( event.target ), null, "ui-stateactive" );
+				this._removeClass( $( event.target ), null, "ui-state-active" );
 			}
 		}
 	}
@@ -16924,8 +16924,8 @@ $.widget( "ui.spinner", {
 		"mouseup .ui-spinner-button": "_stop",
 		"mouseenter .ui-spinner-button": function( event ) {
 
-			// button will add ui-stateactive if mouse was down while mouseleave and kept down
-			if ( !$( event.currentTarget ).hasClass( "ui-stateactive" ) ) {
+			// button will add ui-state-active if mouse was down while mouseleave and kept down
+			if ( !$( event.currentTarget ).hasClass( "ui-state-active" ) ) {
 				return;
 			}
 
@@ -17412,7 +17412,7 @@ $.widget( "ui.tabs", {
 
 			// Check for a tab marked active via a class
 			if ( active === null ) {
-				active = this.tabs.index( this.tabs.filter( ".ui-tabsactive" ) );
+				active = this.tabs.index( this.tabs.filter( ".ui-tabs-active" ) );
 			}
 
 			// No active tab, set to false
@@ -17657,7 +17657,7 @@ $.widget( "ui.tabs", {
 					"aria-expanded": "true",
 					tabIndex: 0
 				} );
-			this._addClass( this.active, "ui-tabsactive", "ui-stateactive" );
+			this._addClass( this.active, "ui-tabs-active", "ui-state-active" );
 			this._getPanelForTab( this.active )
 				.show()
 				.attr( {
@@ -17929,7 +17929,7 @@ $.widget( "ui.tabs", {
 		}
 
 		function show() {
-			that._addClass( eventData.newTab.closest( "li" ), "ui-tabsactive", "ui-stateactive" );
+			that._addClass( eventData.newTab.closest( "li" ), "ui-tabs-active", "ui-state-active" );
 
 			if ( toShow.length && that.options.show ) {
 				that._show( toShow, that.options.show, complete );
@@ -17943,12 +17943,12 @@ $.widget( "ui.tabs", {
 		if ( toHide.length && this.options.hide ) {
 			this._hide( toHide, this.options.hide, function() {
 				that._removeClass( eventData.oldTab.closest( "li" ),
-					"ui-tabsactive", "ui-stateactive" );
+					"ui-tabs-active", "ui-state-active" );
 				show();
 			} );
 		} else {
 			this._removeClass( eventData.oldTab.closest( "li" ),
-				"ui-tabsactive", "ui-stateactive" );
+				"ui-tabs-active", "ui-state-active" );
 			toHide.hide();
 			show();
 		}
