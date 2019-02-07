@@ -18,7 +18,6 @@ function getColorArray($kolory, $colorIdx) {
 $colorIdx = getColorIndex();
 $colorArray = getColorArray($kolory, $colorIdx);
 $colorCssTemplate = getColorCssTemplate();
-//$colorCssTemplate = str_replace('"', '\"', $colorCssTemplate);
 
 $colorArrayAndTemplate = array();
 $colorArrayAndTemplate['colorArray'] = $colorArray;

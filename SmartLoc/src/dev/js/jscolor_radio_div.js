@@ -18,11 +18,11 @@ function createRadioAndTextsDiv(THIS) {
     let btnHeight = THIS.buttonHeight + 2 * THIS.insetWidth;
 
     // buttons
-    let btnOk = makeButton(THIS, 'but_radio_ok', 'OK', onJscOkClick);
-    setcssParams(btnOk, {'margin-right': px(padding / 2)});
     let btnToggle = makeButton(THIS, BUT_RESET, 'New look', onJscResetClick);
     setcssParams(btnToggle, {'margin-right': px(padding / 2)});
-    let btnRecord = makeButton(THIS, 'but_radio_submit', 'Submit', onJscSubmitClick);
+    let btnOkOne = makeButton(THIS, 'but_radio_sperad_one', 'Spread', onJscOkParamClick);
+    setcssParams(btnOkOne, {'margin-right': px(padding / 2)});
+    let btnOkAll = makeButton(THIS, 'but_radio_spread_all', 'Spread all', onJscOkAllParamsClick);
 
     let radioDiv = makeDiv('jsc_radio', [],
             {display: 'block', width: px(width), padding: 0});
@@ -30,7 +30,7 @@ function createRadioAndTextsDiv(THIS) {
     let textsDiv = makeDiv('jsc_texts', [],
             {display: 'block', width: px(width), padding: 0});
 
-    let buttDiv = makeDiv('radio_przyc', [btnOk, btnToggle, btnRecord],
+    let buttDiv = makeDiv('radio_przyc', [btnToggle, btnOkOne, btnOkAll],
             {display: 'block', width: px(width), height: px(btnHeight),
                 padding: 0, 'margin-top': px(padding)});
             
@@ -156,8 +156,9 @@ function makeButton(THIS, id, text, onClick) {
         padding: '0 5px',
         height: THIS.buttonHeight + 'px',
         width: buttWidth + 'px',
-        'min-width': buttWidth + 'px',
-        'max-width': buttWidth + 'px',
+//        'min-width': buttWidth + 'px',
+//        'max-width': buttWidth + 'px',
+        'max-width': THIS.width + 'px',
         border: THIS.insetWidth + 'px solid',
         borderColor: outsetColor,
         color: THIS.buttonColor,

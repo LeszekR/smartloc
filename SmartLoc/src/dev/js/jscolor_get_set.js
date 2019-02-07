@@ -1,25 +1,11 @@
 // GETTERS
 // =============================================================================
-function getPlaceholdMouseMode(cssPlacehold) {
-    let placehParamType = cssPlacehold.replace(/.*_/g, '');
-    if (/activ/.test(placehParamType))
-        return 'activ';
-    else if (/hover/.test(placehParamType))
-        return 'hover';
-    else
-        return 'idle';
-}
-// -----------------------------------------------------------------------------
 function getMouseMode(THIS) {
-    return getPlaceholdMouseMode(THIS.cssPlacehold);
+    return THIS.cssParams[THIS.cssPlacehold].mouseMode;
 }
 // -----------------------------------------------------------------------------
 function getShowNew(THIS, mouseMode) {
     return THIS.showNew[mouseMode];
-}
-// -----------------------------------------------------------------------------
-function setShowNew(THIS, mouseMode, showNew) {
-    THIS.showNew[mouseMode] = showNew;
 }
 // -----------------------------------------------------------------------------
 function getElementsOfMode(THIS, mouseMode) {
@@ -83,7 +69,7 @@ function getJsObj(e) {
     return digJscLinkedInstance(target);
 }
 // -----------------------------------------------------------------------------
-function getCssParamValue(THIS, cssPlacehold, showNew) {
+function getCurrValue(THIS, cssPlacehold, showNew) {
     return showNew ? THIS.cssParams[cssPlacehold].newValue : THIS.cssParams[cssPlacehold].oldValue;
 }
 // -----------------------------------------------------------------------------
@@ -95,7 +81,7 @@ function getInlineValue(THIS, cssPlacehold, showNew) {
     if (hasSiblings(THIS, cssPlacehold))
         return makeInlineValue(THIS, cssPlacehold, showNew);
     else
-        return getCssParamValue(THIS, cssPlacehold, showNew);
+        return getCurrValue(THIS, cssPlacehold, showNew);
 }
 
 
@@ -105,17 +91,38 @@ function setJscNewValue(THIS, cssPlacehold, newValue) {
     THIS.cssParams[cssPlacehold].newValue = newValue;
 }
 // -----------------------------------------------------------------------------
+function setShowNew(THIS, mouseMode, showNew) {
+    THIS.showNew[mouseMode] = showNew;
+}
+// -----------------------------------------------------------------------------
 function setElementStyle(THIS, cssPlacehold, newValue) {
     let inlineParam = getInlineParam(THIS, cssPlacehold);
     THIS.styleElement.style[inlineParam] = getInlineValue(THIS, cssPlacehold, newValue);
 }
 // -----------------------------------------------------------------------------
-function setPlaceholdGlobValue(cssPlacehold, newValue) {
+function setParamEditTxt(THIS, cssPlacehold, newValue) {
+    getTextFieldForParam(THIS, cssPlacehold).value = getFirstDigits(newValue);
+}
+// -----------------------------------------------------------------------------
+function clearElementStyle(THIS) {
+    THIS.styleElement.style = '';
+}
+// -----------------------------------------------------------------------------
+function setGlobPlaceholdValue(cssPlacehold, newValue) {
     cssPlaceholdGlobArray[cssPlacehold] = newValue;
 }
 // -----------------------------------------------------------------------------
-function setParamEditTxt(THIS, cssPlacehold, newValue) {
-    getTextFieldForParam(THIS, cssPlacehold).value = getFirstDigits(newValue);
+function setGlobAllValues(THIS) {
+    let cssParams = THIS.cssParams;
+    let cssPlacehold, showNew, mouseMode, currValue;
+    for (cssPlacehold of Object.keys(cssParams)) {
+        if (cssParams.hasOwnProperty(cssPlacehold)) {
+            mouseMode = cssParams[cssPlacehold].mouseMode;
+            showNew = getShowNew(THIS, mouseMode);
+            currValue = getCurrValue(THIS, cssPlacehold, showNew);
+            setGlobPlaceholdValue(cssPlacehold, currValue);
+        }
+    }
 }
 
 
@@ -138,20 +145,19 @@ function makeInlineValue(THIS, cssPlacehold, showNew) {
     for (let sibPlaceh of Object.keys(cssParams)) {
         if (sibPlaceh === cssPlacehold)
             continue;
-
         else if (cssParams.hasOwnProperty(sibPlaceh)) {
             sibling = cssParams[sibPlaceh];
-        
+
             if (sibling.inlineParam === inlineParam) {
                 sibInlinePlaceh = sibling.inlineParamPlacehold;
-                
+
                 rgx = / + sibInlinePlaceh + /;
                 if (rgx.test(inlineAllPlaceholds)) {
                     throw 'Error: More than one inlineParamPlacehold "' + sibInlinePlaceh +
                             '" passed to Jscolor in setParamMousemodeInlineEditool() for "' + cssPlacehold + '".';
                 }
                 else {
-                    newValue = getCssParamValue(THIS, sibPlaceh, showNew);
+                    newValue = getCurrValue(THIS, sibPlaceh, showNew);
                     inlineTemplate = inlineTemplate.replace(sibInlinePlaceh, newValue);
                     inlineAllPlaceholds += sibInlinePlaceh + ',';
                 }
@@ -163,7 +169,7 @@ function makeInlineValue(THIS, cssPlacehold, showNew) {
     if (nSiblings !== shouldNSiblings)
         throw 'Error: Incorrect number of siblings passed to Jscolor in setParamMousemodeInlineEditool() for ' + cssPlacehold + '".';
     else {
-        newValue = getCssParamValue(THIS, cssPlacehold, showNew);
+        newValue = getCurrValue(THIS, cssPlacehold, showNew);
         return inlineTemplate.replace(param.inlineParamPlacehold, newValue);
     }
 }
@@ -208,8 +214,8 @@ function digJscLinkedInstance(target) {
     }
     return null;
 }
- 
- 
+
+
 // QUESTIONS
 // =============================================================================
 function isJscInitiated(THIS) {

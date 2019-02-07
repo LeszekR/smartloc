@@ -1,5 +1,6 @@
 "use strict";
 
+
 var cssLinkTemplate;
 var cssPlaceholdGlobArray;
 
@@ -10,47 +11,44 @@ var cssPlaceholdGlobArray;
 //getColorArrAndTemplate();
 
 // COMMENT AFTER TESTS **********************************************
-toggleColorCss('nic', 0);
+changeGlobalCss();
 // ******************************************************************
 
 
 // Setting global colors
 // =============================================================================
-function toggleColorCss(cssPlacehold, newValue) {
-    setCssValue(cssPlacehold, newValue);
-    changeCss("css_kolory", getNewCssFile(getNewCssTxt()));
+function changeGlobalCss() {
+    let cssLinkId = "css_kolory";
+    let newCssTxt = makeNewCssTxt(cssPlaceholdGlobArray, cssLinkTemplate);
+    let cssFileTxt = makeNewCssFile(newCssTxt);
+    replaceCssFile(cssLinkId, cssFileTxt);
 }
-
 // -----------------------------------------------------------------------------
-function setCssValue(cssPlacehold, newValue) {
-    cssPlaceholdGlobArray[cssPlacehold] = newValue;
+function replaceCssFile(cssLinkId, cssFileTxt) {
+    let oldlink = document.getElementById(cssLinkId);
+
+    let newlink = document.createElement("link");
+    newlink.setAttribute("id", cssLinkId);
+    newlink.setAttribute("rel", "stylesheet");
+    newlink.setAttribute("type", "text/css");
+    newlink.setAttribute("href", window.URL.createObjectURL(cssFileTxt));
+
+    document.getElementsByTagName("head").item(0).replaceChild(newlink, oldlink);
 }
-
 // -----------------------------------------------------------------------------
-function getNewCssTxt() {
-    var cssTx = cssLinkTemplate;
-    for (let cssPlacehold of Object.keys(cssPlaceholdGlobArray)) {
+function makeNewCssTxt(cssValuesArr, cssTx) {
+    for (let cssPlacehold of Object.keys(cssValuesArr)) {
         cssTx = cssTx.replace(new RegExp(cssPlacehold, 'g'), cssPlaceholdGlobArray[cssPlacehold]);
     }
     return cssTx;
 }
-
 // -----------------------------------------------------------------------------
-function getNewCssFile(cssTx) {
+function makeNewCssFile(cssTx) {
     return new Blob([cssTx], {type: 'text/css'});
 }
-
 // -----------------------------------------------------------------------------
-function changeCss(cssId, newCss) {
-    var oldlink = document.getElementById(cssId);
-
-    var newlink = document.createElement("link");
-    newlink.setAttribute("id", cssId);
-    newlink.setAttribute("rel", "stylesheet");
-    newlink.setAttribute("type", "text/css");
-    newlink.setAttribute("href", window.URL.createObjectURL(newCss));
-
-    document.getElementsByTagName("head").item(0).replaceChild(newlink, oldlink);
+function setCssValue(cssPlacehold, newValue) {
+    cssPlaceholdGlobArray[cssPlacehold] = newValue;
 }
 
 
@@ -86,9 +84,10 @@ function TEST_setOneColor() {
             break;
     }
     changeN += 1;
-    toggleColorCss('okno_backcolor', newColor);
+    setCssValue('okno_backcolor', newColor);
+//    changeGlobalCss("css_kolory", getNewCssFile(getNewCssTxt()));
+    changeGlobalCss();
 }
-
 function saveColorTemplate() {
     localStorage.cssTemplate = "div {\n\
                                     background: backCol; \n\
@@ -102,5 +101,5 @@ function TEST_setNewAll() {
     setCssValue('backCol', 'yellow');
     setCssValue('rectWidth', '400px');
     setCssValue('rectHeight', '200px');
-    toggleColorCss();
+    changeGlobalCss("css_kolory", makeNewCssFile(makeNewCssTxt()));
 }

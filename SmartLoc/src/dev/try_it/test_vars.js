@@ -23,7 +23,7 @@ function makeElementArr_TEST() {
 }
 
 // -----------------------------------------------------------------------------
-var cssPlaceholdGlobArray = {
+cssPlaceholdGlobArray = {
     okno_back_backcolor: 'rgb(166,192,173)',
     okno_border_bordcolor: 'rgba(102,102,102,0.5)',
 
@@ -42,11 +42,11 @@ var cssPlaceholdGlobArray = {
     row_back_backhover: 'rgb(239,255,239)',
     
     alarm_back_backalarm: 'rgb(255,143,143)',
-    warn_back_backwarng: 'rgb(255,25 5,201)'
+    warn_back_backwarng: 'rgb(255,255,201)'
 }
 
 // -----------------------------------------------------------------------------
-var cssLinkTemplate = "\
+cssLinkTemplate = "\
 .main_screen {\n\
     position: absolute;\n\
     width: 100%;\n\

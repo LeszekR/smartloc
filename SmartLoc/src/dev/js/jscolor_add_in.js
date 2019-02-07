@@ -7,34 +7,32 @@ const BORD_COLOR = 'BORD-COLOR';
 
 // Add-in for jscolor
 // =============================================================================
-function setJscMode(jsColr, cssPlacehold, setPicker) {
-    let mouseMode = getPlaceholdMouseMode(cssPlacehold);
-    let showNew = jsColr.showNew[mouseMode];
-    toggleResetBut(jsColr, showNew);
-    showStyle(jsColr, mouseMode, showNew);
-
-    jsColr.value = jsColr.cssParams[cssPlacehold].newValue;
+function setJscMode(jsColr, cssPlacehold) {
     jsColr.cssPlacehold = cssPlacehold;
-    fireJscRedrawPad(jsColr)
-}
+    jsColr.value = jsColr.cssParams[cssPlacehold].newValue;
 
+    let mouseMode = getMouseMode(jsColr);
+    let showNew = getShowNew(jsColr, mouseMode);
+    
+    toggleResetBut(jsColr, showNew);
+    fireJscRedrawPad(jsColr, cssPlacehold)
+    showStyle(jsColr, mouseMode, showNew);
+}
 // -----------------------------------------------------------------------------
 function fireJscRedrawPad(jsColr) {
     jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
-
 // -----------------------------------------------------------------------------
 function initParamValues(cssPlacehold, objParam) {
     objParam.oldValue = cssPlaceholdGlobArray[cssPlacehold.replace(/-.*/, '')];
     objParam.newValue = objParam.oldValue;
 }
-
 // -----------------------------------------------------------------------------
 function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
     let param = cssPlacehold.replace(/.*_/g, '');
     let baseType = param.replace(/-.*/, '');
     let divSide = /-/.test(param) ? param.replace(/.*-/, '-') : '';
-    
+
 
     switch (baseType) {
         case "backactiv":
@@ -94,7 +92,6 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             break;
     }
 }
-
 // -----------------------------------------------------------------------------
 function setJscMouseMode(jsColr, mouseMode) {
     jsColr.currCssMode = mouseMode;
@@ -110,7 +107,6 @@ function setJscMouseMode(jsColr, mouseMode) {
         styleElem.style[cssParam.inlineParam] = cssParam.newValue;
     }
 }
-
 // -----------------------------------------------------------------------------
 // Gather all elements for current mode (idle | hover | activ) in an array
 function getCurrCssParams(jsColr) {
@@ -175,7 +171,6 @@ function getCurrCssParams(jsColr) {
 
     return currCssParams;
 }
-
 // -----------------------------------------------------------------------------
 function addJscolorClasses(elementArr) {
     let baseTxt = "jscolor {onFineChange:'onColorPickerChange(this)',";
@@ -202,7 +197,6 @@ function addJscolorClasses(elementArr) {
         domNode.setAttribute('class', classFullTxt);
     }
 }
-
 // -----------------------------------------------------------------------------
 function makeParameter(inlineParam, newVal) {
     return {
@@ -213,7 +207,6 @@ function makeParameter(inlineParam, newVal) {
         oldValue: newVal
     };
 }
-
 // -----------------------------------------------------------------------------
 function paramsToString(arr) {
     let arrString = '';
@@ -221,26 +214,18 @@ function paramsToString(arr) {
         arrString += ',' + "'" + arr[i] + "'";
     return arrString.substr(1);
 }
-
 // -----------------------------------------------------------------------------
 function makeBorderParam(inlineParam) {
     return makeParameter(inlineParam, BORD_SHAPE + ' ' + BORD_COLOR);
 }
-
 // -----------------------------------------------------------------------------
 function getComputedCss(element, cssProp) {
     return window.getComputedStyle(element).getPropertyValue(cssProp);
 }
-
 // -----------------------------------------------------------------------------
 function checkError(paramsList) {
-    if (!paramsList) {
+    if (!paramsList)
         throw "JSColor for " + jsColr.styleElement.id + " - paramsList == null (none passed to the constructor).";
-        return false;
-    }
-    else if (paramsList.length == 0) {
+    else if (paramsList.length == 0)
         throw "JSColor for " + jsColr.styleElement.id + " - paramsList.length == 0 (empty array passed to the constructor).";
-        return false;
-    }
-    return true;
 }
