@@ -68,7 +68,7 @@ var cssLinkTemplate = "\
     background-color: row_back_backidle;\n\
     border-bottom: cienki_border_bordpixel butt_bord_bordidle;\n\
 }\n\
-.rowhover {\n\
+.row:hover {\n\
     background-color: row_back_backhover;\n\
 }\n\
 .butt {\n\
@@ -79,17 +79,19 @@ var cssLinkTemplate = "\
     background-color: butt_back_backidle;\n\
     color: butt_front_textidle;\n\
     border: cienki_border_bordpixel butt_bord_bordidle;\n\
-    border-top: gruby_border_bordpixel butt_bordidle;\n\
+    border-bottom: gruby_border_bordpixel butt_bord_bordidle;\n\
+    border-right: gruby_border_bordpixel butt_bord_bordidle;\n\
     font-weight: bold;\n\
 }\n\
-.butthover {\n\
+.butt:hover {\n\
     background-color: butt_back_backhover;\n\
     color: butt_front_texthover;\n\
 }\n\
-.buttactive {\n\
+.butt:active {\n\
     background-color: butt_back_backactiv;\n\
     color: butt_front_textactiv;   \n\
-}\n\
+    border-top: gruby_border_bordpixel butt_bord_bordidle;\n\
+    border-left: gruby_border_bordpixel butt_bord_bordidle;\n\}\n\
 .alarm {\n\
     background-color: alarm_back_backalarm;\n\
 }\n\
@@ -108,8 +110,7 @@ function makeElementArr_TEST() {
     elementsOfDOM.push({id: "top_bar",
                         params: ['okno_back_backidle',
                                 'okno_border_bordidle',
-                                'gruby_border_bordpixel-top',
-                                'gruby_border_bordpixel-bottom']});
+                                'gruby_border_bordpixel']});
     elementsOfDOM.push({id: "tab_row",
                         params: ['row_back_backidle',
                                 'row_back_backhover',
@@ -124,7 +125,7 @@ function makeElementArr_TEST() {
                                 'butt_front_textactiv',
                                 'butt_bord_bordidle',
                                 'cienki_border_bordpixel',
-                                'gruby_border_bordpixel-bottom']});
+                                'gruby_border_bordpixel']});
     return elementsOfDOM;
 }
 

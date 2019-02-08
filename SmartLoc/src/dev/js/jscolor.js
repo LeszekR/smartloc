@@ -1488,9 +1488,6 @@ if (!window.jscolor) {
                     THIS._processParentElementsInDOM();
 
                     if (!jsc.picker) {
-                        //*************************************************************
-                        console.log('NOW create jscPicker');
-                        //*************************************************************
                         jsc.picker = {
                             owner: null,
                             wrap: document.createElement('div'),
