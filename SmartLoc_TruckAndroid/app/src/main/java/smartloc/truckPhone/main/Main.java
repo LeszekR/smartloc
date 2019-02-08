@@ -47,6 +47,7 @@ import static smartloc.truckPhone.utils.Util.getPhoneNumber;
 public class Main extends Application {
 
     private static final String LOG_TAG = "Main";
+    private static final String DIALOG_TAG = "notification_dialog_fragment";
 
     //Constants
     // TODO przenieść ustawianie UPDATE_DELTA_MS do pliku konfiguracyjnego
@@ -77,6 +78,8 @@ public class Main extends Application {
     private PersistentData persistentData;
     private LocationTracker locationTracker;
 
+    private NotificationDialogFragment dialogFragment;
+
 
     // APP START
     //==============================================================================================
@@ -94,6 +97,18 @@ public class Main extends Application {
 
     // PUBLIC
     //==============================================================================================
+    public void onActivityStarted(Activity activity) {
+
+        BaseActivity baseActivity = (BaseActivity) activity;
+
+        if (baseActivity.isReturnFromSettings()) {
+            if (!Permissions.checkIfAllPermissionsAreGranted(activity))
+                baseActivity.setReturnFromCallback(true);
+            else
+                baseActivity.setReturnFromCallback(false);
+        }
+    }
+
     public void onActivityCreated(@NonNull Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
@@ -112,88 +127,57 @@ public class Main extends Application {
         }
     }
 
-    public void onActivityRestarted(@NonNull Activity activity) {
-
-        BaseActivity baseActivity = (BaseActivity) activity;
-
-        // Prevention from re-displaying permission dialog when screen was off when RODO is not accepted
-        if (persistentData.isRodoAccepted()) {
-            if (!Permissions.checkIfAllPermissionsAreGranted(baseActivity)) {
-                baseActivity.setShouldShowRequestDialog(false);
-                baseActivity.setReturnFromCallback(false);
-            }
-        }
-    }
-
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
 
-
         if (persistentData.isRodoAccepted()) {
 
-            // Ask for permissions for the first time
-            if (!Permissions.checkIfAllPermissionsAreGranted(activity) && persistentData.isFirsTimeAskingPermissions()) {
+            if (persistentData.isFirsTimeAskingPermissions() && !Permissions.checkIfAllPermissionsAreGranted(activity)) {
                 persistentData.setFirstTimeAskingPermissions(false);
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 return;
             }
 
-            // Display notification about denied permissions without "Don't ask again" checked
-            if (baseActivity.isReturnFromCallback() && baseActivity.isShouldShowRequestDialog()) {
-                NotificationDialogFragment fragment = createNotificationDialog(
+            if (baseActivity.isReturnFromCallback() && !baseActivity.isDontAskAgainChecked()) {
+
+                dialogFragment = NotificationDialogFragment.newInstance(
                         getResources().getString(R.string.permissions_explanation_dialog_title),
                         getResources().getString(R.string.permissions_explanation_dialog_message),
                         getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
                         getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
                 );
 
-                fragment.setNegativeButtonListener(v -> {
-                    fragment.dismiss();
-                    Util.exit();
-                });
+                dialogFragment.setCancelable(false);
 
-                fragment.setPositiveButtonListener(v -> {
-                    baseActivity.setShouldShowRequestDialog(false);
+                dialogFragment.setNegativeButtonListener(v -> Util.exit());
+
+                dialogFragment.setPositiveButtonListener(v -> {
                     baseActivity.setReturnFromCallback(false);
-                    fragment.dismiss();
+                    dialogFragment.dismiss();
                     Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 });
 
-                fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
+                dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
                 return;
             }
 
-            // Display notification about denied permissions with "Don't ask again" checked
-            if ((!baseActivity.isShouldShowRequestDialog() && baseActivity.isReturnFromCallback()) || baseActivity.isReturnFromSettings()) {
-
-                // If dialog is displayed and screen turns off this statement should prevent from
-                // displaying dialog again (I hope this works properly)
-                if (baseActivity.isReturnFromSettings()) {
-                    baseActivity.setReturnFromSettings(false);
-                    if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
-                        return;
-                    }
-                }
-
-                NotificationDialogFragment fragment = createNotificationDialog(
+            if (baseActivity.isReturnFromCallback() && baseActivity.isDontAskAgainChecked()) {
+                dialogFragment = NotificationDialogFragment.newInstance(
                         getResources().getString(R.string.disabled_permission_dialog_titile),
                         getResources().getString(R.string.disabled_permission_dialog_message),
                         getResources().getString(R.string.disabled_permission_negative_button_text),
                         getResources().getString(R.string.disabled_permission_positive_button_text)
                 );
 
-                fragment.setNegativeButtonListener(v -> {
-                    fragment.dismiss();
-                    Util.exit();
-                });
+                dialogFragment.setCancelable(false);
 
-                fragment.setPositiveButtonListener(v -> {
+                dialogFragment.setNegativeButtonListener(v -> Util.exit());
+
+                dialogFragment.setPositiveButtonListener(v -> {
                     baseActivity.setReturnFromSettings(true);
-
-                    fragment.dismiss();
-
+                    dialogFragment.dismiss();
                     Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                             Uri.fromParts("package", getPackageName(), null));
 
@@ -201,9 +185,16 @@ public class Main extends Application {
                     startActivity(intent);
                 });
 
-                fragment.show(baseActivity.getSupportFragmentManager(), "PERM_DIALOG");
+                dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
                 return;
             }
+
+            // Set default values for permissions to enable checking in other activities or when
+            // user disables any
+            baseActivity.setReturnFromSettings(false);
+            baseActivity.setReturnFromCallback(false);
+            baseActivity.setDontAskAgainChecked(false);
+            persistentData.setFirstTimeAskingPermissions(true);
 
             // ensure google play services available
             ensureGooglePlayServicesAvailable(activity);
@@ -246,6 +237,13 @@ public class Main extends Application {
                 persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
 
             }
+        }
+    }
+
+    public void onActivityPaused(Activity activity) {
+        if (dialogFragment != null) {
+            dialogFragment.dismiss();
+            dialogFragment = null;
         }
     }
 

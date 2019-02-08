@@ -1,5 +1,6 @@
 package smartloc.truckPhone.activities;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
@@ -9,11 +10,13 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
@@ -31,13 +34,8 @@ public abstract class BaseActivity
     private static final String LOG_TAG = "BaseActivity";
     private static final String DIALOG_TAG = "notification_dialog";
 
-    // Flag indicating if permission explanation dialog should be shown
-    private boolean shouldShowRequestDialog = false;
-
-    // Flag indicating if activity is displayed after returning from onRequestPermissionsResult callback
     private boolean returnFromCallback = false;
-
-    // Flag indicating if activity is displayed after returning from Settings
+    private boolean dontAskAgainChecked =false;
     private boolean returnFromSettings = false;
 
 
@@ -54,6 +52,13 @@ public abstract class BaseActivity
 
     //----------------------------------------------------------------------------------------------
     @Override
+    protected void onStart() {
+        super.onStart();
+
+        Main.getInstance().onActivityStarted(this);
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         currentActivity = this;
@@ -65,14 +70,8 @@ public abstract class BaseActivity
     @Override
     protected void onPause() {
         super.onPause();
+        Main.getInstance().onActivityPaused(this);
         currentActivity = null;
-    }
-
-    @Override
-    protected void onRestart() {
-        super.onRestart();
-        currentActivity = this;
-        Main.getInstance().onActivityRestarted(this);
     }
 
     // ActivityCompat.OnRequestPermissionsResultCallback
@@ -80,7 +79,7 @@ public abstract class BaseActivity
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
 
-        List<String> neededPermissions = new LinkedList<>();
+        List<String> nonGrantedPermissions = new ArrayList<>();
 
         if (requestCode == Config.PERMISSIONS_REQUEST_CODE) {
 
@@ -89,19 +88,18 @@ public abstract class BaseActivity
 
                 // Add only permissions that are not granted
                 if (grantResults[i] == PackageManager.PERMISSION_DENIED)
-                    neededPermissions.add(permissions[i]);
+                    nonGrantedPermissions.add(permissions[i]);
             }
 
             // Check if all permissions are granted
-            if (!neededPermissions.isEmpty()) {
-
-                for (String permission : neededPermissions) {
+            if (!nonGrantedPermissions.isEmpty()) {
+                for (String permission : nonGrantedPermissions) {
                     if (ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
-                        shouldShowRequestDialog = true;
+                        dontAskAgainChecked = false;
                         returnFromCallback = true;
                     }
                     else {
-                        shouldShowRequestDialog = false;
+                        dontAskAgainChecked = true;
                         returnFromCallback = true;
                         break;
                     }
@@ -154,9 +152,6 @@ public abstract class BaseActivity
         return currentActivity;
     }
 
-    public boolean isShouldShowRequestDialog() {
-        return shouldShowRequestDialog;
-    }
 
     public boolean isReturnFromCallback() {
         return returnFromCallback;
@@ -166,15 +161,19 @@ public abstract class BaseActivity
         return returnFromSettings;
     }
 
+    public boolean isDontAskAgainChecked() {
+        return dontAskAgainChecked;
+    }
+
     public void setReturnFromCallback(boolean returnFromCallback) {
         this.returnFromCallback = returnFromCallback;
     }
 
-    public void setShouldShowRequestDialog(boolean shouldShowRequestDialog) {
-        this.shouldShowRequestDialog = shouldShowRequestDialog;
-    }
-
     public void setReturnFromSettings(boolean value) {
         returnFromSettings = value;
+    }
+
+    public void setDontAskAgainChecked(boolean value) {
+        dontAskAgainChecked = value;
     }
 }
