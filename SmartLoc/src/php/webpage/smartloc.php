@@ -25,7 +25,7 @@ $slownik = dajSlownik(false);
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/colors.php"> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/color_picker.php"> 
         <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
@@ -399,7 +399,7 @@ $slownik = dajSlownik(false);
 
             </div>
 
-            <!-- szyba ======================================================-->
+            <!-- szyba i dialogi ============================================-->
             <div id="szyba" class="ukryj">
 
                 <!-- okno_filtr_samochodow ================================= -->
@@ -523,6 +523,15 @@ $slownik = dajSlownik(false);
                         <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
                         <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok" value=" ">
                     </div>
+                    <?php if ($gr == 100) { ?>
+                    <div id="dev_okno_kolory">
+                        <input id="dev_txt_motyw_nazwa" type="text" class="textarea" data-tx="theme_name">
+                        <div id="dev_okno_kolory_zapisz">
+                            <input id="dev_prz_motyw_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">
+                            <input id="dev_prz_motyw_zapisz" type="button" class="przyc_sredni" data-tx="theme_save">
+                        </div>                      
+                    </div>
+                    <?php } ?>                  
                 </div>
 
                 <!-- okno_dodaj_uzytk =======================================-->
@@ -698,6 +707,7 @@ $slownik = dajSlownik(false);
 
         <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
         <?php if($gr == 100){ ?>
+        <link rel="stylesheet" type="text/css" href="../css/9000_dev_wymiary_motyw.css"> 
         <script src="../dev/js/jscolor_add_in.js"></script>
         <script src="../dev/js/jscolor_callbacks.js"></script>
         <script src="../dev/js/jscolor_DOM_elements.js"></script>

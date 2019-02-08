@@ -15,7 +15,7 @@ input, select {
     border: bord_cienki_bordpixel bord_okno_bordidle;
 }
 .krawedz_dolna {
-    border-bottom: bord_cienki_bordpixel bord_okno_bordidle;
+    border-bottom: bord_tab_bordpixel bord_okno_bordidle;
 }
 input:focus, 
 select:focus {

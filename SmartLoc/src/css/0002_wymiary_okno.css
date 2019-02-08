@@ -67,7 +67,6 @@
 /* TRUCK FILTER */
 /*============================================================================*/
 #okno_filtr_samochodow {
-    /*    display: block;*/
     width: 56%;
     height: 50%;
 }
@@ -237,7 +236,7 @@
     height: 6rem;
 }
 #okno_kolory_dol {
-    height: 3.3rem;
+    height: 1.3rem;
 }
 
 

@@ -53,7 +53,6 @@ function setColorArrAndTemplate(json) {
 }
 
 
-
 // TESTY
 // =============================================================================
 var changeN = 0;
