@@ -23,6 +23,9 @@ szary::szary
 zielony::zielony
 rozowy::różowy
 blekitny::błękitny
+theme_toggle::pokaż nowy
+theme_save_new::zapisz nowy motyw
+theme_save_chng::zapisz zmiany
 tyt_samochody_aktualne::Samochody monitorowane
 czas_od_odpyt::odp.
 nr_zlec_naszego::nr zlecenia~naszego

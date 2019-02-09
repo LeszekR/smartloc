@@ -1,8 +1,8 @@
 function createRadioAndTextsDiv_TEST() {
     let testDiv = document.getElementById('testDiv');
     let jscMOCK = jsc_MOCK();
-    let cssPlaceholdGlobArrayMOCK = cssPlaceholdGlobArray_MOCK();
-    let radioDiv = createRadioAndTextsDiv(jscMOCK, cssPlaceholdGlobArrayMOCK);
+    let cssPlaceholdGlobObjMOCK = cssPlaceholdGlobObj_MOCK();
+    let radioDiv = createRadioAndTextsDiv(jscMOCK, cssPlaceholdGlobObjMOCK);
     radioDiv.style.position = 'static';
     testDiv.appendChild(radioDiv);
 }
@@ -26,11 +26,11 @@ function makeRadio_TEST() {
 function makeText_TEST() {
     let testDiv = document.getElementById('testDiv');
     let jscMOCK = jsc_MOCK();
-    let cssPlaceholdGlobArrayMOCK = cssPlaceholdGlobArray_MOCK();
+    let cssPlaceholdGlobObjMOCK = cssPlaceholdGlobObj_MOCK();
 
-    let Cos = makeTxt(jscMOCK, cssPlaceholdGlobArrayMOCK, 'cos_border', onBorderTxtChange);
-    let Nic = makeTxt(jscMOCK, cssPlaceholdGlobArrayMOCK, 'nic_border', onBorderTxtChange);
-    let Jeszcze = makeTxt(jscMOCK, cssPlaceholdGlobArrayMOCK, 'jeszcze_border', onBorderTxtChange);
+    let Cos = makeTxt(jscMOCK, cssPlaceholdGlobObjMOCK, 'cos_border', onBorderTxtChange);
+    let Nic = makeTxt(jscMOCK, cssPlaceholdGlobObjMOCK, 'nic_border', onBorderTxtChange);
+    let Jeszcze = makeTxt(jscMOCK, cssPlaceholdGlobObjMOCK, 'jeszcze_border', onBorderTxtChange);
 
     testDiv.appendChild(Cos);
     testDiv.appendChild(Nic);
@@ -88,7 +88,7 @@ function jsc_MOCK() {
 }
 
 // -----------------------------------------------------------------------------
-function cssPlaceholdGlobArray_MOCK() {
+function cssPlaceholdGlobObj_MOCK() {
     return {
         cos_bordpixel: 11,
         nic_bordpixel: 21,

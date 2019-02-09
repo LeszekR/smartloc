@@ -34,7 +34,7 @@ function createRadioAndTextsDiv(THIS) {
             {display: 'block', width: px(width), height: px(btnHeight),
                 padding: 0, 'margin-top': px(padding)});
             
-    let radioTextsHeight = makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobArray);
+    let radioTextsHeight = makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobObj);
 
     // all-wrapping div
     let wrapTop = borderWidth + padding + height;
@@ -53,7 +53,7 @@ function createRadioAndTextsDiv(THIS) {
 }
 
 // -----------------------------------------------------------------------------
-function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobArray) {
+function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobObj) {
     let cssParams = THIS.cssParams;
     let radioHeight = 0, textsHeight = 0;
     
@@ -70,7 +70,7 @@ function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobArray) {
                 radioHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
                 break;
             case 'textfield':
-                let newTxt = makeTxt(THIS, cssPlaceholdGlobArray, cssPlacehold, onBorderTxtChange);
+                let newTxt = makeTxt(THIS, cssPlaceholdGlobObj, cssPlacehold, onBorderTxtChange);
                 textsDiv.appendChild(newTxt);
                 textsHeight += THIS.buttonHeight + 2 * THIS.insetWidth;
                 break;
@@ -112,7 +112,7 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
 }
 
 // -----------------------------------------------------------------------------
-function makeTxt(THIS, cssPlaceholdGlobArray, cssPlacehold, onChange) {
+function makeTxt(THIS, cssPlaceholdGlobObj, cssPlacehold, onChange) {
     let cssParameter = THIS.cssParams[cssPlacehold];
 
     // control text field

@@ -3,7 +3,7 @@
 // Globals controlling colors in css
 // MOCK DATA
 // =============================================================================
-var cssPlaceholdGlobArray = {
+var cssPlaceholdGlobObj = {
     okno_back_backidle: 'rgb(166,192,173)',
     okno_border_bordidle: 'rgba(102,102,102,0.5)',
 

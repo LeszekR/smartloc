@@ -5,7 +5,7 @@
 // =============================================================================
 function changeGlobalCss() {
     let cssLinkId = "css_kolory";
-    let newCssTxt = makeNewCssTxt(cssPlaceholdGlobArray, cssLinkTemplate);
+    let newCssTxt = makeNewCssTxt(cssPlaceholdGlobObj, cssLinkTemplate);
     let cssFileTxt = makeNewCssFile(newCssTxt);
     replaceCssFile(cssLinkId, cssFileTxt);
 }
@@ -34,22 +34,19 @@ function makeNewCssFile(cssTx) {
 }
 // -----------------------------------------------------------------------------
 function setCssValue(cssPlacehold, newValue) {
-    cssPlaceholdGlobArray[cssPlacehold] = newValue;
+    cssPlaceholdGlobObj[cssPlacehold] = newValue;
 }
 
 
-// Getting linkTemplate & colorValues from the server (from DB)
+// GETTERS, SETTERS
 // =============================================================================
-function getColorArrAndTemplate() {
-    ajaxGet(setColorArrAndTemplate, '/../../php/webpage/color_picker.php', true);
+function getGlobPlacehValue(cssPlacehold) {
+    let cssPlacehCore = stripCssPlacehold(cssPlacehold);
+    return cssPlaceholdGlobObj[cssPlacehCore];
 }
-function setColorArrAndTemplate(json) {
-    if (!sprawdzBlad(json))
-        return;
-    let colorArrTempl = JSON.parse(json).colorArrayAndTemplate;
-    cssPlaceholdGlobArray = colorArrTempl.colorArray;
-    cssLinkTemplate = colorArrTempl.colorCssTemplate;
-    changeGlobalCss();
+// -----------------------------------------------------------------------------
+function stripCssPlacehold(cssPlacehold) {
+    return cssPlacehold.replace(/-.*/, '');
 }
 
 

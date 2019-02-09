@@ -84,7 +84,7 @@ select:focus {
 /*-----------------------------------*/
 .lista_body td {
     border-top: none;
-    /*background-color: sam_backidle;*/
+    background-color: sam_backidle;
 }
 [id*="_wybierz"] {
     border-left: none;
@@ -221,4 +221,8 @@ select:focus {
 #blad_haslo_nowe {
     border-bottom: bord_cienki_bordpixel bord_okno_bordidle;
     color: red;
+}
+/*============================================================================*/
+#dev_okno_kolory  {
+    border-top: bord_tab_bordpixel bord_okno_bordidle;
 }

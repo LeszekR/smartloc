@@ -241,10 +241,6 @@ function checkError(paramsList) {
     else if (paramsList.length == 0)
         throw "JSColor for " + jsColr.styleElement.id + " - paramsList.length == 0 (empty array passed to the constructor).";
 }
-// -----------------------------------------------------------------------------
-function stripCssPlacehold(cssPlacehold) {
-    return cssPlacehold.replace(/-.*/, '');
-}
 //// -----------------------------------------------------------------------------
 //function isSibling(paramInline, siblingInline) {
 //    let paramStripped = stripCssPlacehold(paramInline);

@@ -1,3 +1,6 @@
+//"use strict"
+
+
 //==============================================================================
 function initTruckList() {
 
@@ -51,7 +54,7 @@ function makeTruckList() {
 function refreshTrucksList(rebuild) {
 
     var teraz = Math.round((new Date()).getTime() / 1000);
-    var czasOdpyt;
+    var czasOdpyt, i;
 
     for (i = 0; i < truckData.length; i++) {
 
@@ -191,7 +194,7 @@ function ustawKolory(teraz) {
 
         // ostrzeżenie przed możliwym spóźnieniem
         pole = dajDzieckoPoKlasie(wiersz, ["td_czas_dojazdu", "div_czas_dojazdu"]);
-        alarm = alarmSpoznienia(truckData[i], teraz);
+        let alarm = alarmSpoznienia(truckData[i], teraz);
 
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");

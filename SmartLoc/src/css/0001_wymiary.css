@@ -49,6 +49,9 @@ body,
 #zlec_nag_body tr,
 #zlec_lista_tab, 
 #zlec_lista_body,
+#kolory_lista,
+#kolory_lista_tab, 
+#koolory_lista_body,
 #prawa_menu,
 #samoch_mapa, 
 #trasa_mapa,
@@ -83,7 +86,9 @@ body,
 #samoch_lista_tab ,
 #samoch_lista_body,
 #zlec_lista_tab ,
-#zlec_lista_body
+#zlec_lista_body,
+#kolory_lista_tab,
+#kolory_lista_body
 {
     min-height: 0;
     max-height: 100%;
@@ -96,10 +101,16 @@ body,
     padding-bottom: 0.15rem;
 }
 #samoch_lista_body td,
-#zlec_lista_body td
+#zlec_lista_body td,
+#kolory_lista_body td
 {
     min-height: 1.8rem;
     height: 1.8rem;
+}
+#kolory_lista_body tr
+{
+    min-height: 1rem;
+    max-height: 1rem;
 }
 #wiadomosc_zdjecie_duze {
     min-width: 100%;

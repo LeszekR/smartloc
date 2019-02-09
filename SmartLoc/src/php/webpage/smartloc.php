@@ -21,11 +21,12 @@ $slownik = dajSlownik(false);
         <link rel="icon" href="data:,">
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/log_in/colors.php"> 
+        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/color_picker.php">--> 
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/color_picker.php"> 
         <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
@@ -56,6 +57,8 @@ $slownik = dajSlownik(false);
         <script src="../js/utils/sort.js"></script>
         <script src="../js/utils/variables.js"></script>
 
+        <script src="../js/utils/css_toggler.js"></script>
+
         <script src="../js/views/viewParams.js"></script>
         <script src="../js/views/viewSwitch.js"></script>
         <script src="../js/views/viewUtils.js"></script>
@@ -84,12 +87,13 @@ $slownik = dajSlownik(false);
         <script src="../js/screen_route/geofencing.js"></script>
 
         <script src="../js/dialog/dialog.js"></script>
-        <script src="../js/dialog/window_orders_closed.js"></script>
-        <script src="../js/dialog/window_truck_actions.js"></script>
         <script src="../js/screen_trucks/truck_data.js"></script>
         <script src="../js/screen_route/route_data.js"></script>
         <script src="../js/screen_orders/new_order.js"></script>
+        <script src="../js/dialog/window_colors.js"></script>
         <script src="../js/dialog/window_log_in.js"></script>
+        <script src="../js/dialog/window_orders_closed.js"></script>
+        <script src="../js/dialog/window_truck_actions.js"></script>
         <script src="../js/components/form_field.js"></script>
 
         
@@ -513,22 +517,28 @@ $slownik = dajSlownik(false);
 
                 <!-- okno_kolory ============================================-->
                 <div id="okno_kolory" class="okno ukryj">
-                    <div id="okno_kolory_gora">                        
-                        <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">
-                        <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value=" ">
-                        <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy" value=" ">
-                        <input id="prz_blekitny" type="button" class="przycisk" data-tx="blekitny" value=" ">
+                    <div id="okno_kolory_gora">                 
+                        <!--<input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">-->
+                        <!--<input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value=" ">-->
+                        <!--<input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy" value=" ">-->
+                        <!--<input id="prz_blekitny" type="button" class="przycisk" data-tx="blekitny" value=" ">-->
+                        <div id="kolory_lista" class="lista">
+                            <table id="kolory_lista_tab" class="lista_tab">
+                                <tbody id="kolory_lista_body" class="lista_body"></tbody>
+                            </table>
+                        </div>
                     </div>
                     <div id="okno_kolory_dol">                        
-                        <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
-                        <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok" value=" ">
+                        <input id="prz_kolory_anuluj" type="button" class="przyc_sredni" data-tx="anuluj" value=" ">
+                        <input id="prz_kolory_ok" type="button" class="przyc_sredni" data-tx="ok" value=" ">
                     </div>
                     <?php if ($gr == 100) { ?>
                     <div id="dev_okno_kolory">
-                        <input id="dev_txt_motyw_nazwa" type="text" class="textarea" data-tx="theme_name">
+                        <input id="dev_txt_motyw_nazwa" type="text" class="textarea">
                         <div id="dev_okno_kolory_zapisz">
-                            <input id="dev_prz_motyw_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">
-                            <input id="dev_prz_motyw_zapisz" type="button" class="przyc_sredni" data-tx="theme_save">
+                            <input id="dev_prz_motyw_pokaz_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">
+                            <input id="dev_prz_motyw_zapisz_nowy" type="button" class="przyc_sredni" data-tx="theme_save_new">
+                            <input id="dev_prz_motyw_zapisz_zmiany" type="button" class="przyc_sredni" data-tx="theme_save_chng">
                         </div>                      
                     </div>
                     <?php } ?>                  
@@ -714,8 +724,7 @@ $slownik = dajSlownik(false);
         <script src="../dev/js/jscolor_get_set.js"></script>
         <script src="../dev/js/jscolor_radio_div.js"></script>
         <script src="../dev/js/jscolor.js"></script>
-        <script src="../dev/js/css_toggler.js"></script>
-        <script src="../dev/js/css_toggler_init.js"></script>
+        <script src="../dev/js/css_toggler_init_dev.js"></script>
         <?php } ?>
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
     </body>

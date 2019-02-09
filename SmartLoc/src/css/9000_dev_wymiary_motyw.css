@@ -1,25 +1,24 @@
 #dev_okno_kolory {
-    display: block;
-    top: 11.7rem;
-    width: 100%;
-    height: 2.8rem;
-    padding: 0.2rem;
+    padding: 1rem;
+    padding-right: 5%;
+    padding-left: 5%;
 }
 #dev_txt_motyw_nazwa {
-    width: 100%;
     height: 1.3rem;
-    margin-bottom: 0.2rem;
+    margin-bottom: 1rem;
     text-align: left;
     padding-left: 0.1rem;
 }
 #dev_okno_kolory_zapisz {
     display: block;
-    width: 100%;
     height: 1.3rem;
 }
-#dev_prz_motyw_nowy {
+#dev_prz_motyw_pokaz_nowy {
+    width: 5.5rem;
     float: left;
 }
-#dev_prz_motyw_zapisz {
+#dev_prz_motyw_zapisz_nowy,
+#dev_prz_motyw_zapisz_zmiany {
+    width: 8.9rem;
     float: right;
 }

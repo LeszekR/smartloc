@@ -89,11 +89,6 @@ function getInlineValue(THIS, cssPlacehold, showNew) {
 //    else
     return getCurrValue(THIS, cssPlacehold, showNew);
 }
-// -----------------------------------------------------------------------------
-function getGlobPlacehValue(cssPlacehold) {
-    let cssPlacehCore = stripCssPlacehold(cssPlacehold);
-    return cssPlaceholdGlobArray[cssPlacehCore];
-}
 
 
 // SETTERS
@@ -116,7 +111,7 @@ function clearElementStyle(THIS) {
 // -----------------------------------------------------------------------------
 function setGlobPlaceholdValue(cssPlacehold, newValue) {
     let cssPlacehCore = stripCssPlacehold(cssPlacehold);
-    cssPlaceholdGlobArray[cssPlacehCore] = newValue;
+    cssPlaceholdGlobObj[cssPlacehCore] = newValue;
 }
 
 

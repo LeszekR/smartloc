@@ -51,7 +51,6 @@ function ustawTrase(json) {
 
 // FORM ZLECENIA ZAMKNIĘTE
 //==============================================================================
-//------------------------------------------------------------------------------
 function dajComboZlecZamkn() {
     ajaxGet(ustawComboZlecZamkn, '/php/data_get/daj_combo_zlec_zamkn.php', false, '');
 }
@@ -112,16 +111,37 @@ function ustawAdresyPelne(json) {
     dan_adr_pelne = JSON.parse(json).adresy;
 }
 
-//------------------------------------------------------------------------------
-function dajKolory(kolor) {
-    ajaxGet(ustawMotyw, '/php/webpage/color_picker.php', true, 'kolor=' + kolor);
+// Getting linkTemplate & colorValues from the server (from DB)
+// =============================================================================
+function getColorThemes() {
+    ajaxGet(setColorThemes, '/php/webpage/color_themes.php', false);
 }
+function setColorThemes(json) {
+    if (!sprawdzBlad(json))
+        return;
+    let colorThemesObj = JSON.parse(json).colorThemes;
+    makeThemesTable(colorThemesObj);
+}
+//------------------------------------------------------------------------------
+function getColorArrAndTemplate(themeId) {
+    let themeGet = themeId ? 'kolor=' + themeId : '';
+    ajaxGet(setColorArrAndTemplate, '/../../php/webpage/color_picker.php', false, themeGet);
+}
+function setColorArrAndTemplate(json) {
+    if (!sprawdzBlad(json))
+        return;
+    let colorArrTempl = JSON.parse(json).colorArrayAndTemplate;
+    cssPlaceholdGlobObj = colorArrTempl.colorArray;
+    cssLinkTemplate = colorArrTempl.colorCssTemplate;
+    changeGlobalCss();
+}
+
+
 
 
 
 // FORM NOWY UŻYTKOWNIK
 //==============================================================================
-//------------------------------------------------------------------------------
 function dajGrupy() {
     ajaxGet(ustawGrupy, '/php/data_get/daj_grupy.php', false, '');
 }

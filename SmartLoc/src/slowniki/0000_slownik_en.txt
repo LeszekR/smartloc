@@ -23,6 +23,9 @@ szary::gray
 zielony::green
 rozowy::pink
 blekitny::blue
+theme_toggle::show new
+theme_save_new::save new theme
+theme_save_chng::save changes
 tyt_samochody_aktualne::Trucks presently trucked
 czas_od_odpyt::loc.
 nr_zlec_naszego::our~order No
@@ -176,7 +179,7 @@ akcje_samochodu::Truck actions
 zestaw::truck and trailor
 wybierz_1_auto::Choose only one truck.
 zamknij_zlecenie::close the order
-potwierdz_zamkn_zlec::If you click "yes" then all addresses of this transport order will be recorded as done (loaded, or unloaded).<br><br>Are you sure you want to do this?
+potwierdz_zamkn_zlec::If you click "yes" then all addresses of this transport order will be recorded as done (loaded or unloaded).<br><br>Are you sure you want to do this?
 zadzwon_kierowca::call the driver
 zadzwon_przewoznik::call the carrier
 monitoruj_start::start monitoring

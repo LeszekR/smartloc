@@ -1,18 +1,10 @@
 "use strict"
 
- 
-// Globals controlling colors in css
-var cssLinkTemplate;
-var cssPlaceholdGlobArray;
 
-// Getting colorArray and cssTemplate from server
-getColorArrAndTemplate();
- 
 // Adding class "jscolor" to all the chosen DOM elements
 addJscolorClasses(makeElementArr());
 
 resizeDialogColors();
-
 
 
 
@@ -26,4 +18,4 @@ function resizeDialogColors() {
     let themeSaveHeight = jedn * 3;
     dialogColors.style['height'] = height + themeSaveHeight + 'px';
 }
-//parseFloat(getComputedStyle(document.getElementById('okno_kolory')).height.replace('px',''));
+

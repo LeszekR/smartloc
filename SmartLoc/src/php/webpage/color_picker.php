@@ -1,7 +1,7 @@
 <?php
 
 //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require __DIR__ . '/../utils/colors_make.php';
+require __DIR__ . '/../webpage/colors_make.php';
 require __DIR__ . '/../utils/send_data.php';
 
 //------------------------------------------------------------------------------
@@ -25,6 +25,5 @@ $colorArrayAndTemplate['colorArray'] = $colorArray;
 $colorArrayAndTemplate['colorCssTemplate'] = $colorCssTemplate;
 $data = makeJson($colorArrayAndTemplate, "colorArrayAndTemplate");
 
-//echo $data;
 sendCleanBuffer($data);
 

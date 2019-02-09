@@ -262,6 +262,7 @@ function ukryjMenuZlecZamkn() {
 // OKNO KOLORY
 //==============================================================================
 function pokazKolory() {
+    getColorThemes();
     ukryjMenu();
     pokazElement("szyba,okno_kolory");
 }
