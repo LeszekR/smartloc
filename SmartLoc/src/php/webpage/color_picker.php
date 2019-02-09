@@ -2,28 +2,24 @@
 
 //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
 require __DIR__ . '/../webpage/colors_make.php';
-require __DIR__ . '/../utils/send_data.php';
 
 //------------------------------------------------------------------------------
-function makeColorArray($kolory, $colorIdx) {
-    $colorArray = array();
-    $keysAll = array_keys($kolory);
-    foreach ($keysAll as $color) {
-        $colorArray[$color] = $kolory[$color][$colorIdx];
-    }
-    return $colorArray;
+function makeColorArrayAndTemplate($colorIdx) {
+    $theme = selTheme($colorIdx);
+    $colorArray = cutTheme($theme);
+
+    $colorCssTemplate = getColorCssTemplate();
+
+    $colorArrayAndTemplate = array();
+    $colorArrayAndTemplate['colorArray'] = $colorArray;
+    $colorArrayAndTemplate['colorCssTemplate'] = $colorCssTemplate;
+    return makeJson($colorArrayAndTemplate, "colorArrayAndTemplate");
 }
 
 //------------------------------------------------------------------------------
-$kolory = getColorArray();
 $colorIdx = getColorIndex();
-$colorArray = makeColorArray($kolory, $colorIdx);
-$colorCssTemplate = getColorCssTemplate();
+$data = makeColorArrayAndTemplate($colorIdx);
 
-$colorArrayAndTemplate = array();
-$colorArrayAndTemplate['colorArray'] = $colorArray;
-$colorArrayAndTemplate['colorCssTemplate'] = $colorCssTemplate;
-$data = makeJson($colorArrayAndTemplate, "colorArrayAndTemplate");
-
+setcookie('kolor', $colorIdx, -1, '/');
 sendCleanBuffer($data);
 

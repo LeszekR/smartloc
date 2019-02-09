@@ -268,11 +268,9 @@ function selMsgData($id) {
 }
 //------------------------------------------------------------------------------
 function selPhonesAll() {
-
     $sql = 'SELECT telefon, cron_sms 
             FROM smartloc.telefon_monitorowany 
             ORDER BY telefon;';
-
     return BazaPg::sqlZapytanie(null, $sql);
 }
 //------------------------------------------------------------------------------
@@ -389,7 +387,21 @@ function selMessages($samochod_id, $start, $koniec){
 
     return BazaPg::sqlZapytanie('selMessages', $sql, array($samochod_id, $start, $koniec), false);
 }
-
+//------------------------------------------------------------------------------
+function selColorThemes() {
+    $sql = 'SELECT id, nazwa 
+            FROM smartloc.kolor_motyw 
+            WHERE skasowany = false 
+            ORDER BY nazwa';
+    return BazaPg::sqlZapytanie(null, $sql);
+}
+//------------------------------------------------------------------------------
+function selTheme($colorIdx){
+    $sql = 'SELECT * 
+            FROM smartloc.kolor_motyw 
+            WHERE id=$1';
+    return BazaPg::sqlZapytanie('selTheme', $sql, array($colorIdx));
+}
 
 //==============================================================================
 //------------------------------------------------------------------------------

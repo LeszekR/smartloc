@@ -1,17 +1,17 @@
 <?php
 
 require __DIR__ . '/../webpage/colors_make.php';
-require __DIR__ . '/../utils/send_data.php';
 
 //------------------------------------------------------------------------------
 function prepColorsCssFile() {
-    $kolory = getColorArray();
-    return makeColorCssFile($kolory);
+    $colorIdx = getColorIndex();
+    $theme = selTheme($colorIdx);
+    $colorArray = cutTheme($theme);
+    return makeColorCssFile($colorArray, $colorIdx);
 }
 
 //------------------------------------------------------------------------------
 $plikGotowy = prepColorsCssFile();
 header('Content-Type: text/css');
-setcookie('kolor', $colorIndex, -1, '/');
 
 sendCleanBuffer($plikGotowy);

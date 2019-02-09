@@ -206,9 +206,8 @@ class BazaPg {
         self::polaczBaze();
 
         $result;
+        // zapytanie bez parametrów od użytkownika - proste
         if ($nazwaZapyt === null) {
-
-// zapytanie bez parametrów od użytkownika - proste
             $result = @pg_query(self::$db, $sql);
         }
         else if ($nazwaZapyt === '') {
@@ -218,22 +217,22 @@ class BazaPg {
 
             $nowy_prep_stat;
 
-// jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
+            // jednorazowy prep.stat. - zostanie zamazany następnym bez nazwy
             if (!in_array($nazwaZapyt, self::$prep_stat)) {
                 $nowy_prep_stat = self::prepareStatment($nazwaZapyt, $sql);
 
-// przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
+                // przechowuję listę utworzonych, żeby szybciej sprawdzać czy taki już jest
                 if ($nowy_prep_stat !== false) {
                     array_push(self::$prep_stat, $nazwaZapyt);
                 }
             }
 
-// wykonanie zapytania z parametrami od użytkownika
+            // wykonanie zapytania z parametrami od użytkownika
             $result = pg_execute(self::$db, $nazwaZapyt, $wartosci);
         }
 
 
-// obsługa błędu
+        // obsługa błędu
         if ($result === FALSE) {
             $error = pg_last_error(self::$db);
             $rs = pg_get_result(self::$db);
@@ -247,7 +246,7 @@ class BazaPg {
         }
 
 
-// jeżeli to SELECT - zwrot wartości
+        // jeżeli to SELECT - zwrot wartości
         if (substr($sql, 0, 6) === 'SELECT') {
 
             $wynik = array();
@@ -255,25 +254,25 @@ class BazaPg {
                 $wynik[] = $d;
             }
 
-// jeżeli wynik jest pusty
+            // jeżeli wynik jest pusty
             if (sizeof($wynik) === 0 && $redukujWymiary) {
                 return false;
             }
 
-// jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
+            // jeżeli zapytano o pojedynczą wartość - zwraca tę wartość lub null jeżeli nie znaleziono
             else if (sizeof($wynik) === 1 && $redukujWymiary) {
 
                 if (sizeof($wynik[0]) === 1) {
                     return $wynik[0][key($wynik[0])];
                 }
 
-// jeżeli zapytano o jeden rekord - zwraca tablicę asocjacyjną jednowymiarową
+                // jeżeli zapytano o jeden rekord - zwraca tablicę asocjacyjną jednowymiarową
                 else {
                     return $wynik[0];
                 }
             }
 
-// jeżeli zapytano o więcej danych - zwraca tablicę asocjacyjną dwuwymiarową
+            // jeżeli zapytano o więcej danych - zwraca tablicę asocjacyjną dwuwymiarową
             else {
                 return $wynik;
             }
