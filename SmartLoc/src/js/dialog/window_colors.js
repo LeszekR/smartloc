@@ -19,15 +19,15 @@ function makeThemesTable(colorThemesObj) {
 
 //------------------------------------------------------------------------------
 function switchColorTheme(e) {
-    let colorRow = e.target || e.srcElement;
-    let id = colorRow.id.replace('theme_', '');
+    let colorCell = e.target || e.srcElement;
+    let id = colorCell.id.replace('theme_', '');
     nowyKolorGUI = id;      // does not affect old id, allows for cancel => restoration of prev colour
     getColorArrAndTemplate(nowyKolorGUI);
 
     // for dev only
     let nameEditField = document.getElementById('dev_txt_motyw_nazwa');
-    if (nameEditField)
-        nameEditField.innerHTML = colorThemesGlobObj[id];
+    if (nameEditField) colorCell
+        nameEditField.value = colorCell.innerHTML;
 }
 
 

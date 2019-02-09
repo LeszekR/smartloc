@@ -539,6 +539,7 @@ $slownik = dajSlownik(false);
                             <input id="dev_prz_motyw_pokaz_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">
                             <input id="dev_prz_motyw_zapisz_nowy" type="button" class="przyc_sredni" data-tx="theme_save_new">
                             <input id="dev_prz_motyw_zapisz_zmiany" type="button" class="przyc_sredni" data-tx="theme_save_chng">
+                            <input id="dev_prz_motyw_usun" type="button" class="przyc_sredni" data-tx="theme_delete">
                         </div>                      
                     </div>
                     <?php } ?>                  

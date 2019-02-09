@@ -24,8 +24,9 @@ zielony::green
 rozowy::pink
 blekitny::blue
 theme_toggle::show new
-theme_save_new::save new theme
+theme_delete::delete
 theme_save_chng::save changes
+theme_save_new::save new
 tyt_samochody_aktualne::Trucks presently trucked
 czas_od_odpyt::loc.
 nr_zlec_naszego::our~order No
