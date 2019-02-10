@@ -198,6 +198,24 @@ public class MainActivityFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))),
                     LAUNCH_TIMEOUT);
 
+            // Click Settings button
+            UiObject settingButton = device.findObject(new UiSelector()
+                    .text(context.getString(R.string.disabled_permission_positive_button_text))
+                    .className("android.widget.Button"));
+
+            settingButton.click();
+
+            // Wait for Settings activity
+            device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
+
+            // Find and click Permissions Linear Layout (SUCCESS FOR THE VERY FIRST TIME YAYAYAYYAYAAY!!!!!!!!!!!!!!!!!!!!!!!!!)
+            UiObject permissions = device.findObject(new UiSelector()
+                    .resourceId("android:id/list")).getChild(new UiSelector().index(3));
+
+            permissions.click();
+
+            System.out.print("BLAA");
+
         }
         catch (RemoteException ex) {
             System.out.print(ex.getStackTrace());
