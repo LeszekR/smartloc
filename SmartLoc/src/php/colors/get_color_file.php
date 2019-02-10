@@ -1,6 +1,11 @@
 <?php
 
-require __DIR__ . '/../webpage/colors_make.php';
+require __DIR__ . '/colors_make.php';
+
+//------------------------------------------------------------------------------
+$plikGotowy = prepColorsCssFile();
+header('Content-Type: text/css');
+sendCleanBuffer($plikGotowy);
 
 //------------------------------------------------------------------------------
 function prepColorsCssFile() {
@@ -9,9 +14,3 @@ function prepColorsCssFile() {
     $colorArray = cutTheme($theme);
     return makeColorCssFile($colorArray, $colorIdx);
 }
-
-//------------------------------------------------------------------------------
-$plikGotowy = prepColorsCssFile();
-header('Content-Type: text/css');
-
-sendCleanBuffer($plikGotowy);

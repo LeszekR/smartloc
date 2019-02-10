@@ -13,9 +13,9 @@
         <script src="../js/lib/jquery-ui.min.js"></script>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-<!--        <link id="css_kolory" rel="stylesheet" type="text/css" href="./php/webpage/color_picker.php"> -->
-        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="./php/webpage/color_picker.php">--> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../../php/log_in/colors.php"> 
+<!--        <link id="css_kolory" rel="stylesheet" type="text/css" href="./php/colors/get_color_arr_templ.php"> -->
+        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="./php/colors/get_color_arr_templ.php">--> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../../php/colors/get_color_file.php"> 
         <link rel="stylesheet" type="text/css" href="../../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../../css/0003_przyciski.css">
         <script src="../js/dialog/window_log_in.js"></script>

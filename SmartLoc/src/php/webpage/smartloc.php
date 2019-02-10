@@ -21,8 +21,8 @@ $slownik = dajSlownik(false);
         <link rel="icon" href="data:,">
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/log_in/colors.php"> 
-        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/color_picker.php">--> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/colors/get_color_file.php"> 
+        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="../php/colors/get_color_arr_templ.php">--> 
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 

@@ -3,7 +3,6 @@
 require __DIR__ . '/../database/database_simple_requests.php';
 
 //==============================================================================
-//------------------------------------------------------------------------------
 function getGlobalVar($variableName) {
     return sqlSelect(null, 'smartloc.zmienne_globalne', $variableName);
 }
@@ -16,18 +15,16 @@ function setCronSms($phone, $activateSms) {
 }
 
 
+// SELECT
 //==============================================================================
-//------------------------------------------------------------------------------
 function selLogIn($log_login) {
     return sqlSelect('selLogIn', 'smartloc.uzytkownik', 'imie, nazwisko, haslo, firma_id, grupa_id', "login=$1", array($log_login));
 }
-
 //------------------------------------------------------------------------------
 function selEmail($log_login) {
     $sql = 'SELECT mail FROM smartloc.uzytkownik WHERE login=$1';
     return BazaPg::sqlZapytanie('selEmail', $sql, [$log_login]);
 }
-
 //------------------------------------------------------------------------------
 function selFirebaseId($phone) {
     return sqlSelect('selFirebaseId', 'smartloc.telefon_monitorowany', 'firebase_id', "telefon = $1", array($phone));
@@ -403,16 +400,16 @@ function selTheme($colorIdx){
     return BazaPg::sqlZapytanie('selTheme', $sql, array($colorIdx));
 }
 
+
+// EXISTS
 //==============================================================================
-//------------------------------------------------------------------------------
 function existsPosition($samochod_id, $c) {
     return sqlExists('existsPosition', 'smartloc.pozycja', 'samochod_id=$1 AND c=$2', array($samochod_id, $c));
 }
 
 
-//==============================================================================
 // INSERT
-//------------------------------------------------------------------------------
+//==============================================================================
 function insOfficeMsgTime($samochod_id, $sendTime) {
     return insIdPosition($samochod_id, $sendTime, null, null);
 }
@@ -423,9 +420,9 @@ function insUser($imie, $nazwisko, $firma_id, $login, $hash, $mail, $grupa_id) {
     return sqlInsert('', 'smartloc.uzytkownik', $kolumny, $wartosci);
 }
 
-//==============================================================================
+
 // INSERT, RETURN ID
-//------------------------------------------------------------------------------
+//==============================================================================
 function insIdPosition($samochod_id, $c, $x, $y) {
     return BazaPg::sqlZapytanie(
             'insIdPosition', "SELECT smartloc.zapisz_pozycje($1,$2,$3,$4)", array($samochod_id, $x, $y, $c));
@@ -452,11 +449,14 @@ function insIdOrderSent($wiadomosc_id, $ordNo, $orderMsg) {
     $wartosci = array($wiadomosc_id, $ordNo, $orderMsg);
     return sqlIndeksInsert('insIdOrderSent', "smartloc.zlecenie_wyslane", $kolumny, $wartosci);
 }
-
-
-//==============================================================================
-// UPDATE
 //------------------------------------------------------------------------------
+function insIdColorTheme($columnsStr, $themeArr) {
+    return sqlIndeksInsert('insIdColorTheme', "smartloc.kolor_motyw", $columnsStr, $themeArr);
+}
+
+
+// UPDATE
+//==============================================================================
 function updViaSms($msgId) {
     sqlUpdate('updViaSms', 'smartloc.wiadomosc', 'sent_via_sms=$2', 'id=$1', array($msgId, true));
 }
@@ -494,6 +494,7 @@ function updPhonePassword($hash, $phone) {
                 'haslo_http=$1, czas_ost_sms_aktyw=null', 
                 'telefon=$2', array($hash, $phone));
 }
+//------------------------------------------------------------------------------
 function updLoginPass($superUserLogin, $login, $hash) {
     sqlUpdate('updLoginPass', 'smartloc.uzytkownik', 'login=$2, haslo=$3', 'login=$1', array($superUserLogin, $login, $hash));
 }
@@ -511,11 +512,8 @@ function updOrdStatus($ordNo, $status) {
 }
 
 
-
-
-//==============================================================================
 // DELETE
-//------------------------------------------------------------------------------
+//==============================================================================
 function delSmsOld() {
 // TODO ==> UZUPEŁNIĆ: usunięcie z bazy sms na które zbyt długo nie przyszło potwierdzenie odbioru wszystkich części
 // czas oczekiwania na odbiór może być np. 2 miesiące - te wiadomości albo zostały doręczone

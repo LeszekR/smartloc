@@ -1,7 +1,7 @@
 <?php
 
 //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-require __DIR__ . '/../webpage/colors_make.php';
+require __DIR__ . '/../colors/colors_make.php';
 
 //------------------------------------------------------------------------------
 function makeColorArrayAndTemplate($colorIdx) {
@@ -11,6 +11,7 @@ function makeColorArrayAndTemplate($colorIdx) {
     $colorCssTemplate = getColorCssTemplate();
 
     $colorArrayAndTemplate = array();
+    $colorArrayAndTemplate['themeId'] = $colorIdx;   
     $colorArrayAndTemplate['colorArray'] = $colorArray;
     $colorArrayAndTemplate['colorCssTemplate'] = $colorCssTemplate;
     return makeJson($colorArrayAndTemplate, "colorArrayAndTemplate");

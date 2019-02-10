@@ -24,7 +24,7 @@ function onJscCreate(jsColr) {
         setParamMousemodeInlineEditool(cssPlacehold, objParam);
         jsColr.cssParams[cssPlacehold] = objParam;
     }
-
+    
     // create div with jscolor-controls customised for linked DOM element
     createRadioAndTextsDiv(jsColr);
 }
