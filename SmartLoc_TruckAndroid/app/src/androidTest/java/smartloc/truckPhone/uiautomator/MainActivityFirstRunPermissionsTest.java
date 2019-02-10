@@ -143,11 +143,61 @@ public class MainActivityFirstRunPermissionsTest {
                 }
             }
 
-            // Wait for rationale dialog
+            // Wait for rationale dialog and click Grant button
             device.wait(Until.hasObject(By.text(context.getString(R.string.permissions_explanation_dialog_title))),
                     LAUNCH_TIMEOUT);
 
-            
+            UiObject dontAskAgainCheckbox = device.findObject(new UiSelector()
+                    .text(context.getString(R.string.permissions_explanation_dialog_positive_button_text))
+                    .className("android.widget.Button"));
+            dontAskAgainCheckbox.click();
+
+            // Wait for system permission dialog (with Don't ask again option)
+            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
+                    LAUNCH_TIMEOUT);
+
+            // Four dialogs about permissions should be displayed with Don't ask again option (one after another)
+            // 0. Location -> deny
+            // 1. SMS -> don't ask again
+            // 2. Pictures and Camera -> allow
+            // 3. File access -> don't ask again
+
+            for (int i = 0; i < 4; i++) {
+                UiObject denyButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                UiObject allowButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                UiObject dontAskAgain = device.findObject(new UiSelector()
+                        .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
+                        .className("android.widget.CheckBox"));
+
+                // Location denied
+                if (i == 0) {
+                    denyButton.click();
+                    continue;
+                }
+
+                // SMS and file access -> don't ask again
+                if (i == 1 || i == 3) {
+                    dontAskAgain.click();
+                    denyButton.click();
+                    continue;
+                }
+
+                // Pictures and camera -> allow (simulate phone call twice)
+                for (int j = 0; j < 2; j++) {
+                    device.pressHome();
+                    device.pressRecentApps();
+                    device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+                    findAppInRecentApps().click();
+                    device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
+                            LAUNCH_TIMEOUT);
+                }
+                allowButton.click();
+            }
+
+            // Wait for dialog with Settings message
+            device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))),
+                    LAUNCH_TIMEOUT);
+
         }
         catch (RemoteException ex) {
             System.out.print(ex.getStackTrace());
