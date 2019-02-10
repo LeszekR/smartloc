@@ -13,7 +13,7 @@ function logError($info, bool $rollback = false) {
     if ($rollback) {
         BazaPg::Rollback();
     }
-    $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
+    $log_bledow = __DIR__ . '/../../../log/bledy_bazy_danych.txt';
     $czas = date('y-m-d H:i:s', time());
     $blad = $czas . ' ' . $info . "\n";
     error_log($blad, 3, $log_bledow);

@@ -31,6 +31,10 @@ function cutTheme($theme) {
 
 //==============================================================================
 function saveTheme($name, $theme, $id) {
+    if ($id && isThemeLocked($id)) {
+        return false;
+    }
+
     $columnsColors = getColumnsColors($theme);
     $columnsStr = $columnsColors[0];
     $themeArr = $columnsColors[1];
@@ -97,4 +101,19 @@ function makeColorThemesArr($colorThemes) {
         $colorThemesArr[$theme['id']] = $theme['nazwa'];
     }
     return $colorThemesArr;
+}
+
+//==============================================================================
+function deleteTheme($id) {
+    if (isThemeLocked($id)) {
+        return false;
+    }
+    delColorTheme($id);
+    return getColorThemes();
+}
+
+//------------------------------------------------------------------------------
+function isThemeLocked($id) {
+    $locked = sqlSelect('isThemeLocked', 'smartloc.kolor_motyw', 'zablokowany', 'id=$1', [$id]);
+    return $locked === 't';
 }

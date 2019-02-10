@@ -189,6 +189,36 @@ function addJscolorClasses(elementArr) {
         domNode.setAttribute('class', classFullTxt);
     }
 }
+//------------------------------------------------------------------------------
+function resetJscolorsAll() {
+    let jsColorOwners = document.getElementsByClassName('jscolor');
+    let elem, cssParams, jsColr;
+    for (elem of jsColorOwners) {
+        jsColr = elem._jscLinkedInstance;
+        cssParams = jsColr.cssParams;
+        if (cssParams) {
+            resetCssParams(cssParams);
+            resetShowNew(jsColr);
+            toggleResetBut(jsColr, false);
+            elem.style = '';
+        }
+    }
+}
+// -----------------------------------------------------------------------------
+function resetCssParams(cssParams) {
+    let cssPlacehold;
+    for (cssPlacehold of Object.keys(cssParams))
+        if (cssParams.hasOwnProperty(cssPlacehold))
+            initParamValues(cssPlacehold, cssParams[cssPlacehold]);
+}
+// -----------------------------------------------------------------------------
+function resetShowNew(jsColr) {
+    let mouseMode;
+    let showNewObj = jsColr.showNew;
+    for (mouseMode of Object.keys(showNewObj))
+        if (showNewObj.hasOwnProperty(mouseMode))
+            setShowNew(jsColr, mouseMode, false);
+}
 // -----------------------------------------------------------------------------
 function makeParameter(inlineParam, newVal) {
     return {

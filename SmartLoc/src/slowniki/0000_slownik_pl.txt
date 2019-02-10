@@ -25,6 +25,7 @@ rozowy::różowy
 blekitny::błękitny
 theme_toggle::pokaż nowy
 theme_delete::usuń
+theme_is_locked::Ten motyw jest zablokowany. Nie można go zmienić ani usunąć.
 theme_save_chng::zapisz zmiany
 theme_save_new::zapisz nowy
 tyt_samochody_aktualne::Samochody monitorowane

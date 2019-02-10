@@ -19,6 +19,10 @@ function makeThemesTable(colorThemesObj) {
 //------------------------------------------------------------------------------
 function switchColorTheme(e) {
     let colorCell = e.target || e.srcElement;
+    switchTheme(colorCell);
+}
+//------------------------------------------------------------------------------
+function switchTheme(colorCell) {
     let id = colorCell.id.replace('theme_', '');
     nowyKolorGUI = id;      // does not affect old id, allows for cancel => restoration of prev colour
     replaceCssColors(nowyKolorGUI);
@@ -27,23 +31,9 @@ function switchColorTheme(e) {
     // we have jscolor objects in the app.
     let nameEditField = document.getElementById('dev_txt_motyw_nazwa');
     if (nameEditField) {
-        resetJscolors();
+        resetJscolorsAll();
         nameEditField.value = colorCell.innerHTML;
-    }
-}
-//------------------------------------------------------------------------------
-function resetJscolors() {
-    let jsColorOwners = document.getElementsByClassName('jscolor');
-    let elem, cssParams, cssPlacehold;
-    for (elem of jsColorOwners) {
-        cssParams = elem._jscLinkedInstance.cssParams;
-        if (!cssParams)
-            continue;
-        elem.style = '';
-        for (cssPlacehold of Object.keys(cssParams))
-            if (cssParams.hasOwnProperty(cssPlacehold))
-                initParamValues(cssPlacehold, cssParams[cssPlacehold]);
-    }
+    }   
 }
 //------------------------------------------------------------------------------
 function replaceCssColors(nowyKolorGUI) {

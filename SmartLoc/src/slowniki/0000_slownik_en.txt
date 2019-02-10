@@ -25,6 +25,7 @@ rozowy::pink
 blekitny::blue
 theme_toggle::show new
 theme_delete::delete
+theme_is_locked::This theme is locked. You can not change nor delete it.
 theme_save_chng::save changes
 theme_save_new::save new
 tyt_samochody_aktualne::Trucks presently trucked

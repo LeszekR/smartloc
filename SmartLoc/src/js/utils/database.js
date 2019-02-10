@@ -148,7 +148,11 @@ function saveColorTheme(name, themeObj, themeId) {
         themeIdArg = '&id=' + themeId;
     ajaxPost(setColorThemes, '/php/colors/db_theme_save.php', true, nameArg + themeObjArg + themeIdArg, );
 }
-
+//------------------------------------------------------------------------------
+function deleteColorTheme(name, id) {
+//    var delThemeResult = function (result) {dialog(result);}; 
+    ajaxPost(setColorThemes, '/php/colors/db_theme_del.php', true, 'id=' + id + '&name=' + name);    
+}
 
 
 // FORM NOWY UŻYTKOWNIK

@@ -23,15 +23,21 @@ function addButColorsActions() {
     butShowNew.addEventListener('click', showNewColorTheme);
     butSaveNew.addEventListener('click', saveNewColorTheme);
     butSaveChng.addEventListener('click', saveChngColorTheme);
-    butDelete.addEventListener('click', deleteColorTheme);
+    butDelete.addEventListener('click', deleteTheme);
 }
 //------------------------------------------------------------------------------
 function showNewColorTheme() {
     alert ("showNewColorTheme() not implemented yet..");
 }
 //------------------------------------------------------------------------------
-function deleteColorTheme() {
-    alert ("deleteColorTheme() not implemented yet..");
+function deleteTheme() {
+    let themeName = document.getElementById('dev_txt_motyw_nazwa').value;
+    let deleteTheme = function() {
+        deleteColorTheme(themeName, nowyKolorGUI);
+        switchTheme(document.getElementById('theme_2'));
+    };
+    dialog("Are you sure you want to delete " + themeName + "?", 
+            true, {type: 'yes-no', actYes: deleteTheme});
 }
 //------------------------------------------------------------------------------
 function saveNewColorTheme() {
