@@ -510,6 +510,10 @@ function updAddrStatus($addrId, $status) {
 function updOrdStatus($ordNo, $status) {
     sqlUpdate('updOrdStatus', 'public.sl_adres', 'zrealizowane=$2', 'nr_zlec_naszego=$1', [$ordNo, $status]);
 }
+//------------------------------------------------------------------------------
+function updColorTheme($columnsStr, $themeArr) {
+    sqlUpdate('updColorTheme', 'smartloc.kolor_motyw', $columnsStr, 'id=$1', $themeArr);
+}
 
 
 // DELETE

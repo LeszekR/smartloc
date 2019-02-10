@@ -33,7 +33,7 @@ function createRadioAndTextsDiv(THIS) {
     let buttDiv = makeDiv('radio_przyc', [btnToggle, btnOkOne, btnOkAll],
             {display: 'block', width: px(width), height: px(btnHeight),
                 padding: 0, 'margin-top': px(padding)});
-            
+
     let radioTextsHeight = makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobObj);
 
     // all-wrapping div
@@ -45,7 +45,7 @@ function createRadioAndTextsDiv(THIS) {
                 top: px(wrapTop), left: px(wrapLeft),
                 width: px(width), height: px(wrapHeight),
                 padding: 0, 'margin-botom': px(padding)});
-                
+
     wrapDiv._jscLinkedInstance = THIS;
     wrapDiv._jscControlName = CSS_MODE_RADIO;
     THIS.radioTextsDiv = wrapDiv;
@@ -56,7 +56,7 @@ function createRadioAndTextsDiv(THIS) {
 function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobObj) {
     let cssParams = THIS.cssParams;
     let radioHeight = 0, textsHeight = 0;
-    
+
     let shouldSetRadio = true;
 
     for (let cssPlacehold of Object.keys(cssParams)) {
@@ -80,7 +80,7 @@ function makeRadioAndTexts(THIS, radioDiv, textsDiv, cssPlaceholdGlobObj) {
         radioDiv.style['margin-top'] = px(THIS.padding);
         radioHeight += THIS.padding;
     }
-    if (textsHeight > 0){
+    if (textsHeight > 0) {
         textsDiv.style['margin-top'] = px(THIS.padding);
         textsHeight += THIS.padding;
     }
@@ -98,14 +98,14 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
     radio.onclick = onClick;
     radio.mouseMode = cssParameter.mouseMode;
     radio.cssPlacehold = cssPlacehold;
-    radio.checked  = shouldSetRadio;
+    radio.checked = shouldSetRadio;
     setcssParams(radio, {display: 'inline', border: 0,
-                        width: px(THIS.buttonHeight * 2), height: px(THIS.buttonHeight / 9 * 7), 
-                        margin: 0, 'margin-top': px(THIS.insetWidth), 'margin-right': px(THIS.padding)});
+        width: px(THIS.buttonHeight * 2), height: px(THIS.buttonHeight / 9 * 7),
+        margin: 0, 'margin-top': px(THIS.insetWidth), 'margin-right': px(THIS.padding)});
 
     // text span
     let textspan = makeJscControlSpan(THIS, '', cssParameter, cssPlacehold);
-    
+
     // final div
     let wrap = makeJscControlDiv(THIS, '', [radio, textspan]);
     return wrap;
@@ -123,7 +123,7 @@ function makeTxt(THIS, cssPlaceholdGlobObj, cssPlacehold, onChange) {
     textField.mouseMode = cssParameter.mouseMode;
     textField.cssPlacehold = cssPlacehold;
     setcssParams(textField,
-            {display: 'inline', 'text-align': 'center', 
+            {display: 'inline', 'text-align': 'center',
                 padding: 0, 'border': '1px solid gray',
                 width: px(THIS.buttonHeight * 2), 'max-height': px(THIS.buttonHeight - 2),
                 'margin-right': px(THIS.padding)});
@@ -202,16 +202,25 @@ function setcssParams(elem, cssParams) {
 // -----------------------------------------------------------------------------
 function makeJscControlDiv(THIS, id, elems) {
     return makeDiv(id, elems, {display: 'block',
-                                width: px(THIS.width), height: px(THIS.buttonHeight - 1),
-                                padding: 0, 'padding-bottom': px(THIS.insetWidth), 'padding-top': px(THIS.insetWidth), 
-                                'border-bottom': '1px solid gray'});
+        width: px(THIS.width), height: px(THIS.buttonHeight - 1),
+        padding: 0, 'padding-bottom': px(THIS.insetWidth), 'padding-top': px(THIS.insetWidth),
+        'border-bottom': '1px solid gray'});
 }
 // -----------------------------------------------------------------------------
 function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
-    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
+    let cssPlaceholdShort = makeTxtForRadio(cssPlacehold);
     let mouseMode = cssParameter.mouseMode;
     let cssModeTx = (mouseMode === 'idle' || mouseMode === '') ? '' : ' : ' + cssParameter.mouseMode;
     return makeSpan(id, cssPlaceholdShort + cssModeTx, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
+}
+// -----------------------------------------------------------------------------
+function makeTxtForRadio(cssPlacehold) {
+    let nameParts = cssPlacehold.split('_');
+    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
+    if (nameParts.length > 2)
+        return cssPlaceholdShort;
+    else
+        return cssPlaceholdShort + '_' + nameParts[nameParts.length - 1].substr(0, 4);
 }
 // -----------------------------------------------------------------------------
 function makeSpan(name, text, cssParams) {

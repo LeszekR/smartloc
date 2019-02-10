@@ -16,18 +16,41 @@ function makeThemesTable(colorThemesObj) {
             themesTabBody.appendChild(row);
         }
 }
-
 //------------------------------------------------------------------------------
 function switchColorTheme(e) {
     let colorCell = e.target || e.srcElement;
     let id = colorCell.id.replace('theme_', '');
     nowyKolorGUI = id;      // does not affect old id, allows for cancel => restoration of prev colour
-    getColorArrAndTemplate(nowyKolorGUI);
+    replaceCssColors(nowyKolorGUI);
 
-    // for dev only
+    // for dev only - 'nameEditField' existance means we're in 'dev' mode - 
+    // we have jscolor objects in the app.
     let nameEditField = document.getElementById('dev_txt_motyw_nazwa');
-    if (nameEditField) colorCell
+    if (nameEditField) {
+        resetJscolors();
         nameEditField.value = colorCell.innerHTML;
+    }
+}
+//------------------------------------------------------------------------------
+function resetJscolors() {
+    let jsColorOwners = document.getElementsByClassName('jscolor');
+    let elem, cssParams, cssPlacehold;
+    for (elem of jsColorOwners) {
+        cssParams = elem._jscLinkedInstance.cssParams;
+        if (!cssParams)
+            continue;
+        elem.style = '';
+        for (cssPlacehold of Object.keys(cssParams))
+            if (cssParams.hasOwnProperty(cssPlacehold))
+                initParamValues(cssPlacehold, cssParams[cssPlacehold]);
+    }
+}
+//------------------------------------------------------------------------------
+function replaceCssColors(nowyKolorGUI) {
+    // For shortage of dev time here broader function has been used- it may be
+    // corrected by replacing it with a new one just pulling new colors and 
+    // replacing css file - without touching cssTemplate file.
+    getColorArrAndTemplate(nowyKolorGUI);
 }
 
 

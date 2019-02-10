@@ -120,3 +120,14 @@ function paramString($kolumny) {
     }
     return substr($params, 1);
 }
+
+//------------------------------------------------------------------------------
+function columnValueString($kolumny, $startIdx = 1) {
+    $columnValueStr = '';
+    str_replace(' ', '', $kolumny);
+    $kl = explode(',', $kolumny);
+    for ($i = 0; $i < count($kl); $i++) {
+        $columnValueStr .= ',' . $kl[$i] . '=$' . ($i + $startIdx);
+    }
+    return substr($columnValueStr, 1);
+}

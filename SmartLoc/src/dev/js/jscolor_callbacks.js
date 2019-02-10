@@ -15,14 +15,14 @@ function onJscCreate(jsColr) {
 
     // build cssParams object with all params to control in linked DOM element
     jsColr.cssParams = {};
-    let i, cssPlacehold, objParam; //, initcssPlacehold;
+    let i, cssPlacehold, cssParam; //, initcssPlacehold;
 
     for (i in paramsList) {
         cssPlacehold = paramsList[i];
-        objParam = makeParameter();
-        initParamValues(cssPlacehold, objParam);
-        setParamMousemodeInlineEditool(cssPlacehold, objParam);
-        jsColr.cssParams[cssPlacehold] = objParam;
+        cssParam = makeParameter();
+        initParamValues(cssPlacehold, cssParam);
+        setParamMousemodeInlineEditool(cssPlacehold, cssParam);
+        jsColr.cssParams[cssPlacehold] = cssParam;
     }
     
     // create div with jscolor-controls customised for linked DOM element

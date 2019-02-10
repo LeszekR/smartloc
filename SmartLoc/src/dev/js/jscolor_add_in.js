@@ -23,25 +23,16 @@ function fireJscRedrawPad(jsColr) {
     jsColr.fromString(jsColr.value) || jsColr.exportColor();
 }
 // -----------------------------------------------------------------------------
-function initParamValues(cssPlacehold, objParam) {
-    objParam.oldValue = getGlobPlacehValue(cssPlacehold);
-    objParam.newValue = objParam.oldValue;
+function initParamValues(cssPlacehold, cssParam) {
+    cssParam.oldValue = getGlobPlacehValue(cssPlacehold);
+    cssParam.newValue = cssParam.oldValue;
 }
 // -----------------------------------------------------------------------------
 function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
     let param = cssPlacehold.replace(/.*_/g, '');
     let baseType = param.replace(/-.*/, '');
-//    let divSide = /-/.test(param) ? param.replace(/.*-/, '-') : '';
-//    let baseId = baseType.substr(0, 4);
-//    let mouseMode = baseType.replace(/-.*/, '').substr(5);
 
     switch (baseType) {
-//    switch (baseId) {
-//        case "back":
-//            objParam.mouseMode = mouseMode;
-//            objParam.inlineParam = 'background-color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
         case "backidle":
             objParam.mouseMode = 'idle';
             objParam.inlineParam = 'background-color';
@@ -68,11 +59,6 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             objParam.editingTool = RADIO_TOOL;
             break;
 
-//        case "text":
-//            objParam.mouseMode = mouseMode;
-//            objParam.inlineParam = 'color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
         case "textidle":
             objParam.mouseMode = 'idle';
             objParam.inlineParam = 'color';
@@ -90,16 +76,10 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
             break;
 
         case "bordpixel":
-//            objParam.inlineParam = 'border' + divSide;
-//            objParam.inlineParamTemplate = BORD_SHAPE + ' ' + BORD_COLOR;
-//            objParam.inlineParamPlacehold = BORD_SHAPE;
             objParam.inlineParamConst = 'px solid';
             objParam.editingTool = TEXT_TOOL;
             break;
         case "bordidle":
-//            objParam.inlineParam = 'border' + divSide;
-//            objParam.inlineParamTemplate = BORD_SHAPE + ' ' + BORD_COLOR;
-//            objParam.inlineParamPlacehold = BORD_COLOR;
             objParam.editingTool = RADIO_TOOL;
             break;
     }
@@ -241,11 +221,3 @@ function checkError(paramsList) {
     else if (paramsList.length == 0)
         throw "JSColor for " + jsColr.styleElement.id + " - paramsList.length == 0 (empty array passed to the constructor).";
 }
-//// -----------------------------------------------------------------------------
-//function isSibling(paramInline, siblingInline) {
-//    let paramStripped = stripCssPlacehold(paramInline);
-//    let siblingStripped = stripCssPlacehold(siblingInline);
-//    if (paramInline === siblingInline || paramInline === siblingStripped || paramStripped === siblingInline)
-//        return true;
-//    return false;
-//}

@@ -12,7 +12,6 @@ resizeDialogColors();
 addButColorsActions();
 
 
-
 // DIALOG COLORS
 // =============================================================================
 function addButColorsActions() {
@@ -21,8 +20,18 @@ function addButColorsActions() {
     let butSaveChng = document.getElementById('dev_prz_motyw_zapisz_zmiany');
     let butDelete = document.getElementById('dev_prz_motyw_usun');
 
+    butShowNew.addEventListener('click', showNewColorTheme);
     butSaveNew.addEventListener('click', saveNewColorTheme);
     butSaveChng.addEventListener('click', saveChngColorTheme);
+    butDelete.addEventListener('click', deleteColorTheme);
+}
+//------------------------------------------------------------------------------
+function showNewColorTheme() {
+    alert ("showNewColorTheme() not implemented yet..");
+}
+//------------------------------------------------------------------------------
+function deleteColorTheme() {
+    alert ("deleteColorTheme() not implemented yet..");
 }
 //------------------------------------------------------------------------------
 function saveNewColorTheme() {
@@ -43,4 +52,3 @@ function resizeDialogColors() {
     let themeSaveHeight = jedn * 3;
     dialogColors.style['height'] = height + themeSaveHeight + 'px';
 }
-

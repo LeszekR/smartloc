@@ -20,6 +20,7 @@ function getColorIndex() {
 
     return $colorIdx;
 }
+
 //------------------------------------------------------------------------------
 function cutTheme($theme) {
     unset($theme['id']);
@@ -30,21 +31,22 @@ function cutTheme($theme) {
 
 //==============================================================================
 function saveTheme($name, $theme, $id) {
+    $columnsColors = getColumnsColors($theme);
+    $columnsStr = $columnsColors[0];
+    $themeArr = $columnsColors[1];
+    $columnsStr = 'nazwa' . $columnsStr;
+    array_unshift($themeArr, $name);
     if ($id === '') {
-        $columnsColors = getColumnsColors($theme);
-        $columnsStr = $columnsColors[0];
-        $themeArr = $columnsColors[1];
-        
-        $columnsStr = 'nazwa' . $columnsStr;
-        array_unshift($themeArr, $name);
-        
         insIdColorTheme($columnsStr, $themeArr);
-        return getColorthemes();
     }
     else {
-        
+        $columnValueStr = columnValueString($columnsStr, 2);
+        array_unshift($themeArr, strval($id));
+        updColorTheme($columnValueStr, $themeArr);
     }
+    return getColorthemes();
 }
+
 //------------------------------------------------------------------------------
 function getColumnsColors($theme) {
     $themeAssoc = get_object_vars($theme);
@@ -62,12 +64,13 @@ function getColorCssTemplate() {
     $template = __DIR__ . '/../../css/0010_kolory.css';
     return file_get_contents($template);
 }
+
 //------------------------------------------------------------------------------
 function makeColorCssFile($kolory) {
     $plikGotowy = getColorCssTemplate();
-    
+
     $klucze = array_keys($kolory);
-    
+
     for ($i = 0; $i < sizeof($kolory); $i++) {
         $cssPlacehold = $klucze[$i];
         $new = $kolory[$cssPlacehold];
@@ -86,6 +89,7 @@ function getColorThemes() {
     $colorThemesArr = makeColorThemesArr($colorThemes);
     return makeJson($colorThemesArr, "colorThemes");
 }
+
 //------------------------------------------------------------------------------
 function makeColorThemesArr($colorThemes) {
     $colorThemesArr = array();
