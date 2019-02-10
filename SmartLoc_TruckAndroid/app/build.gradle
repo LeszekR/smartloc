@@ -18,9 +18,9 @@ android {
             // set to 'false' to speed up the build in debug mode
             // set to 'true' to have the code shrank as in release version
             // shrink the resources
-            shrinkResources true
+            shrinkResources false
             // shrink the code
-            minifyEnabled true
+            minifyEnabled false
 
             // set to 'false' not to use Proguard but "experimental code shrinker that's built into
             // the Android plugin for Gradle. This shrinker supports Instant Run, unlike ProGuard."
