@@ -77,6 +77,7 @@ public class MainActivityFirstRunPermissionsTest {
 
         UiObject positiveButton;
         UiObject negativeButton;
+        UiObject permissions;
         UiObject checkBox;
 
         // Simulate random situation (for example phone call, so application is not visible for the user)
@@ -219,10 +220,8 @@ public class MainActivityFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
 
             // Find and click Permissions Linear Layout (SUCCESS FOR THE VERY FIRST TIME YAYAYAYYAYAAY!!!!!!!!!!!!!!!!!!!!!!!!!)
-            UiObject permissions = device.findObject(new UiSelector()
-                    .resourceId("android:id/list")).getChild(new UiSelector().index(3));
+            openPermissions().click();
 
-            permissions.click();
 
             // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
             device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
@@ -240,10 +239,38 @@ public class MainActivityFirstRunPermissionsTest {
             // Clear object list
             objectList.clear();
 
+            // Return to the application
+            returnToApplication();
+
+            device.wait(Until.hasObject(By.res("android:id/alertTitle")), LAUNCH_TIMEOUT);
+
+            // Check if there is only one instance of android:id/alertTitle
+            objectList = device.findObjects(By.res("android:id/alertTitle"));
+            assertThat(objectList, hasSize(1));
+
+            // Find settings button and click
+            positiveButton = device.findObject(new UiSelector()
+                    .text(context.getString(R.string.disabled_permission_positive_button_text))
+                    .className("android.widget.Button"));
+
+            positiveButton.click();
+
+            // Open permissions and wait
+            openPermissions().click();
+            device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
+
+            // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
+            objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
+            objectList.get(2).click();
+
+            objectList.clear();
+
             // Return to the activity
+            returnToApplication();
 
+            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
 
-            System.out.print("BLAA");
+            
 
         }
         catch (RemoteException ex) {
@@ -282,6 +309,24 @@ public class MainActivityFirstRunPermissionsTest {
             throw new UiObjectNotFoundException("SmartLoc application not found");
 
         return app;
+    }
+
+    private UiObject openPermissions() throws UiObjectNotFoundException {
+
+        UiObject perm = device.findObject(new UiSelector()
+                .resourceId("android:id/list")).getChild(new UiSelector().index(3));
+
+        if (perm == null)
+            throw new UiObjectNotFoundException("Application cannot be found in Recent Apps");
+
+        return perm;
+    }
+
+    private void returnToApplication() throws UiObjectNotFoundException, RemoteException {
+
+        device.pressRecentApps();
+        device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+        findAppInRecentApps().click();
     }
 
     private UiObject findButtonByResourceId(String resourceId) throws UiObjectNotFoundException {
