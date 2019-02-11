@@ -73,6 +73,12 @@ public class MainActivityFirstRunPermissionsTest {
 
         Context context = InstrumentationRegistry.getTargetContext();
 
+        List<UiObject2> objectList;
+
+        UiObject positiveButton;
+        UiObject negativeButton;
+        UiObject checkBox;
+
         // Simulate random situation (for example phone call, so application is not visible for the user)
         device.pressHome();
 
@@ -86,24 +92,25 @@ public class MainActivityFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of RodoActivity class
-            List<UiObject2> rodoActivityList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
-            assertThat(rodoActivityList, hasSize(1));
+            objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
+            assertThat(objectList, hasSize(1));
 
-            // Select RODO check box
-            UiObject rodoCheckBox = device.findObject(new UiSelector()
+            // Clear objectList
+            objectList.clear();
+
+            // Find and click RODO check box
+            checkBox = device.findObject(new UiSelector()
                     .text(context.getString(R.string.rodo_check_box_text))
                     .className("android.widget.CheckBox"));
 
-            // Click RODO check box
-            rodoCheckBox.click();
+            checkBox.click();
 
             // Find and click Next button
-            //UiObject rodoNextButton = findButtonByResourceId(context.getString(R.string.rodo_ok_button_text));
-            UiObject rodoNextButton = device.findObject(new UiSelector()
+            positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.rodo_ok_button_text))
                     .className("android.widget.Button"));
 
-            rodoNextButton.click();
+            positiveButton.click();
 
             device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                     LAUNCH_TIMEOUT);
@@ -117,18 +124,18 @@ public class MainActivityFirstRunPermissionsTest {
             // Because I want to simulate situations when activity goes to the background, I don't use for loop
 
             for (int i = 0; i < 5; i++) {
-                UiObject denyButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
-                UiObject allowButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
 
                 // Location denied
                 if (i == 0 || i == 2 || i == 3 || i == 4) {
-                    denyButton.click();
+                    negativeButton.click();
                     continue;
                 }
 
                 // Phone calls allowed
                 if (i == 1) {
-                    allowButton.click();
+                    positiveButton.click();
 
                     // Simulate phone call twice
                     for (int j = 0; j < 2; j++) {
@@ -147,10 +154,11 @@ public class MainActivityFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.text(context.getString(R.string.permissions_explanation_dialog_title))),
                     LAUNCH_TIMEOUT);
 
-            UiObject dontAskAgainCheckbox = device.findObject(new UiSelector()
+            // Find and click rationale message positive button
+            positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.permissions_explanation_dialog_positive_button_text))
                     .className("android.widget.Button"));
-            dontAskAgainCheckbox.click();
+            positiveButton.click();
 
             // Wait for system permission dialog (with Don't ask again option)
             device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
@@ -163,22 +171,24 @@ public class MainActivityFirstRunPermissionsTest {
             // 3. File access -> don't ask again
 
             for (int i = 0; i < 4; i++) {
-                UiObject denyButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
-                UiObject allowButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
-                UiObject dontAskAgain = device.findObject(new UiSelector()
+                negativeButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+
+                positiveButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+
+                checkBox = device.findObject(new UiSelector()
                         .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
                         .className("android.widget.CheckBox"));
 
                 // Location denied
                 if (i == 0) {
-                    denyButton.click();
+                    negativeButton.click();
                     continue;
                 }
 
                 // SMS and file access -> don't ask again
                 if (i == 1 || i == 3) {
-                    dontAskAgain.click();
-                    denyButton.click();
+                    checkBox.click();
+                    negativeButton.click();
                     continue;
                 }
 
@@ -191,7 +201,7 @@ public class MainActivityFirstRunPermissionsTest {
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                             LAUNCH_TIMEOUT);
                 }
-                allowButton.click();
+                positiveButton.click();
             }
 
             // Wait for dialog with Settings message
@@ -199,11 +209,11 @@ public class MainActivityFirstRunPermissionsTest {
                     LAUNCH_TIMEOUT);
 
             // Click Settings button
-            UiObject settingButton = device.findObject(new UiSelector()
+            positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.disabled_permission_positive_button_text))
                     .className("android.widget.Button"));
 
-            settingButton.click();
+            positiveButton.click();
 
             // Wait for Settings activity
             device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
@@ -213,6 +223,25 @@ public class MainActivityFirstRunPermissionsTest {
                     .resourceId("android:id/list")).getChild(new UiSelector().index(3));
 
             permissions.click();
+
+            // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
+            device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
+
+            // Get all elements with resource-id: com.android.packageinstaller:id/switchWidget
+            objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
+
+            // Check if list contains exactly 5 elements
+            assertThat(objectList, hasSize(5));
+
+            // Enable permissions at indexes 1 and 3
+            objectList.get(1).click();
+            objectList.get(3).click();
+
+            // Clear object list
+            objectList.clear();
+
+            // Return to the activity
+
 
             System.out.print("BLAA");
 
