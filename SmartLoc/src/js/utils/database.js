@@ -150,7 +150,6 @@ function saveColorTheme(name, themeObj, themeId) {
 }
 //------------------------------------------------------------------------------
 function deleteColorTheme(name, id) {
-//    var delThemeResult = function (result) {dialog(result);}; 
     ajaxPost(setColorThemes, '/php/colors/db_theme_del.php', true, 'id=' + id + '&name=' + name);    
 }
 

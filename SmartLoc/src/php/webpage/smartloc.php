@@ -536,7 +536,7 @@ $slownik = dajSlownik(false);
                     <div id="dev_okno_kolory">
                         <input id="dev_txt_motyw_nazwa" type="text" class="textarea">
                         <div id="dev_okno_kolory_zapisz">
-                            <input id="dev_prz_motyw_pokaz_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">
+                            <!--<input id="dev_prz_motyw_pokaz_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">-->
                             <input id="dev_prz_motyw_zapisz_nowy" type="button" class="przyc_sredni" data-tx="theme_save_new">
                             <input id="dev_prz_motyw_zapisz_zmiany" type="button" class="przyc_sredni" data-tx="theme_save_chng">
                             <input id="dev_prz_motyw_usun" type="button" class="przyc_sredni" data-tx="theme_delete">

@@ -28,6 +28,7 @@ theme_delete::delete
 theme_is_locked::This theme is locked. You can not change nor delete it.
 theme_save_chng::save changes
 theme_save_new::save new
+theme_name_too_short::Theme name is too short. I has to be at least 5 characters long.
 tyt_samochody_aktualne::Trucks presently trucked
 czas_od_odpyt::loc.
 nr_zlec_naszego::our~order No

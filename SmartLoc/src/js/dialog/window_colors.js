@@ -46,7 +46,7 @@ function replaceCssColors(nowyKolorGUI) {
 
 // TESTS
 //==============================================================================
-function makeThemesTable_TEST() {
-    let colorThemesGlobObj_MOCK = {0: 'szary', 2: 'zielony', 3: 'niebieski', 4: 'żółty pyziaty'};
-    makeThemesTable(colorThemesGlobObj_MOCK);
-}
+//function makeThemesTable_TEST() {
+//    let colorThemesGlobObj_MOCK = {0: 'szary', 2: 'zielony', 3: 'niebieski', 4: 'żółty pyziaty'};
+//    makeThemesTable(colorThemesGlobObj_MOCK);
+//}
