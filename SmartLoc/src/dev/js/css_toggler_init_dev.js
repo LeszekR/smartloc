@@ -5,7 +5,7 @@
 getColorArrAndTemplate(kolorGUI);
 
 // Adding class "jscolor" to all the chosen DOM elements
-addJscolorClasses(makeElementArr());
+//addJscolorClasses(makeJscWindowElemsArr());
 
 // prepare window 'colors'
 resizeDialogColors();
@@ -25,10 +25,6 @@ function addButColorsActions() {
     butSaveChng.addEventListener('click', saveChngColorTheme);
     butDelete.addEventListener('click', deleteTheme);
 }
-////------------------------------------------------------------------------------
-//function showNewColorTheme() {
-//    alert ("showNewColorTheme() not implemented yet..");
-//}
 //------------------------------------------------------------------------------
 function deleteTheme() {
     let themeName = document.getElementById('dev_txt_motyw_nazwa').value;

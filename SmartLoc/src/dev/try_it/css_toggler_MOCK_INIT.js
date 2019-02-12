@@ -104,7 +104,7 @@ var cssLinkTemplate = "\
 
 // INITIATION OF MOCK VALUES
 // =============================================================================
-function makeElementArr_TEST() {
+function makeJscWindowElemsArr_TEST() {
     let elementsOfDOM = [];
     
     elementsOfDOM.push({id: "top_bar",
@@ -130,7 +130,7 @@ function makeElementArr_TEST() {
 }
 
 // -----------------------------------------------------------------------------
-addJscolorClasses(makeElementArr_TEST());
+addJscolorClasses(makeJscWindowElemsArr_TEST());
 
 // -----------------------------------------------------------------------------
 changeGlobalCss();

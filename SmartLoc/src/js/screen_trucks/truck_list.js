@@ -112,40 +112,40 @@ function truckModified(oldData, newData) {
 }
 
 //------------------------------------------------------------------------------
-function wstawTekst(wrsz, newRow, id, tekst) {
+function wstawTekst(wrsz, newRow, classId, tekst) {
     if (tekst.indexOf("(0)") > -1)
         tekst = '';
     tekst = tekst.replace('undefined', '');
     if (newRow) {
         var pole = "";
-        pole += "<td class=\"" + id + "\">";
+        pole += "<td class=\"" + classId + "\">";
         pole += "</td>\n";
 
         $(wrsz).append(pole);
     }
-    $("." + id, $(wrsz)).html(tekst);
+    $("." + classId, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawPoleKolor(wrsz, newRow, id, tekst) {
+function wstawPoleKolor(wrsz, newRow, classId, tekst) {
     if (newRow) {
         var pole = "";
-        pole += "<td  class=\"td_" + id + "\">";
-        pole += "<div class=\"div_" + id + "\">";
+        pole += "<td  class=\"td_" + classId + "\">";
+        pole += "<div class=\"div_" + classId + "\">";
         pole += "</div></td>\n";
 
         $(wrsz).append(pole);
     }
-    $(".div_" + id, $(wrsz)).html(tekst);
+    $(".div_" + classId, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawChkb(wrsz, newRow, id) {
+function wstawChkb(wrsz, newRow, classId) {
     if (newRow) {
         var chk = "";
-        chk += "<td  class=\"td_" + id + "\">";
-        chk += "<div class=\"div_" + id + "\">";
-        chk += "<input class=\"" + id + "\" type=\"checkbox\"></input>";
+        chk += "<td  class=\"td_" + classId + "\">";
+        chk += "<div class=\"div_" + classId + "\">";
+        chk += "<input class=\"" + classId + "\" type=\"checkbox\"></input>";
         chk += "</div></td>\n";
 
         $(wrsz).append(chk);
@@ -159,7 +159,6 @@ function ustawKolory(teraz) {
 
     for (var i = 0; i < truckData.length; i++) {
 
-//        wiersz = dajElemPoId("wiersz_" + i);
         wiersz = dajElemPoId(truckData[i].wiersz.id);
 
         // sygnalizacja, że dawno nie odpytano pozycji

@@ -29,8 +29,7 @@ function switchTheme(colorCell) {
 
     // for dev only - 'nameEditField' existance means we're in 'dev' mode - 
     // we have jscolor objects in the app.
-    let nameEditField = document.getElementById('dev_txt_motyw_nazwa');
-    if (nameEditField) {
+    if (isDevMode()) {
         resetJscolorsAll();
         nameEditField.value = colorCell.innerHTML;
     }   
@@ -42,11 +41,8 @@ function replaceCssColors(nowyKolorGUI) {
     // replacing css file - without touching cssTemplate file.
     getColorArrAndTemplate(nowyKolorGUI);
 }
+//------------------------------------------------------------------------------
+function isDevMode() {
+    return document.getElementById('dev_txt_motyw_nazwa');
+}
 
-
-// TESTS
-//==============================================================================
-//function makeThemesTable_TEST() {
-//    let colorThemesGlobObj_MOCK = {0: 'szary', 2: 'zielony', 3: 'niebieski', 4: 'żółty pyziaty'};
-//    makeThemesTable(colorThemesGlobObj_MOCK);
-//}

@@ -168,9 +168,9 @@ function showStyleForMouseMode(jsColr, mouseMode, showNew) {
         }
 }
 // -----------------------------------------------------------------------------
-function setElementInlineStyle(THIS, cssPlacehold, newValue) {
+function setElementInlineStyle(THIS, cssPlacehold, showNew) {
     let inlineParam = getInlineParam(THIS, cssPlacehold);
-    THIS.styleElement.style[inlineParam] = getInlineValue(THIS, cssPlacehold, newValue);
+    THIS.styleElement.style[inlineParam] = getInlineValue(THIS, cssPlacehold, showNew);
 }
 // -----------------------------------------------------------------------------
 function changeElemDimen(target) {

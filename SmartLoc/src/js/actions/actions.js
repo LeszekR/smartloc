@@ -39,6 +39,12 @@ function smartloc_init() {
         addEscapeAction();
 
         dodajAkcjeMapyTrasy();
+        
+        // for dev only
+        if (isDevMode()) {
+            addJscolorClasses(makeJscWindowElemsArr());
+            window.jscolor();
+        }
     });
 }
 

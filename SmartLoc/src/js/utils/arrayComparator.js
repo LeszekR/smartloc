@@ -1,4 +1,7 @@
-////------------------------------------------------------------------------------
+"use strict"
+
+
+//////------------------------------------------------------------------------------
 //function refreshData(dataTab, key, getData, compareKeys,
 //        onNewElement, onDeleteElement, onModifyElement,
 //        fillLackingFields) {
@@ -33,15 +36,15 @@ function mergeArrays(
     var fieldName;
 
     // searching for corresponding rows in two sets of data - old and new
-    var newData, oldData;
+    var newData, oldData, i, j, key;
 
-    for (var i in newArray) {
+    for (i in newArray) {
         newData = newArray[i];
 
         rowFound = false;
 
         // searching rows of new data
-        for (var j in oldArray) {
+        for (j in oldArray) {
             oldData = oldArray[j];
 
             // checking the first row-identity field
@@ -69,7 +72,7 @@ function mergeArrays(
 
             // transfer of fields: wiersz, wybierz, znacznik, etc.
             var keyAdded;
-            for (var key in oldData) {
+            for (key in oldData) {
 
                 keyAdded = false;
                 if (!(key in newData) && fillLackingFields) {
@@ -94,7 +97,7 @@ function mergeArrays(
 
     // deleting of the remaining rows
     if (onDeleteElement !== null)
-        for (var i in oldArray)
+        for (i in oldArray)
             onDeleteElement(oldArray[i], i);
 
     return dataChanged;

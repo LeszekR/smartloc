@@ -2035,5 +2035,6 @@ if (!window.jscolor) {
         return jsc.jscolor;
 
 
-    })();
+//    })();
+    });
 }
