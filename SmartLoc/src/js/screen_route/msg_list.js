@@ -19,7 +19,7 @@ function refreshRouteView() {
         return;
     }
 
-//    // make sure the map has ben initialised
+//    // make sure the map has ben initiated
 //    makeRouteMap();
 
     // replace route with another one

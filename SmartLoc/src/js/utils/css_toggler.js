@@ -67,7 +67,7 @@ function TEST_setOneColor() {
             break;
     }
     changeN += 1;
-    setCssValue('okno__back_ALL', newColor);
+    setCssValue('okno__back_alla', newColor);
 //    changeGlobalCss("css_kolory", getNewCssFile(getNewCssTxt()));
     changeGlobalCss();
 }

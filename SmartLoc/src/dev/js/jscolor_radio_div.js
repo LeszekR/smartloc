@@ -96,7 +96,7 @@ function makeRadio(THIS, radioName, cssPlacehold, onClick, shouldSetRadio) {
     radio.type = 'radio';
     radio.name = radioName;
     radio.onclick = onClick;
-    radio.mouseMode = cssParameter.mouseMode;
+    radio.modeGroup = cssParameter.modeGroup;
     radio.cssPlacehold = cssPlacehold;
     radio.checked = shouldSetRadio;
     setcssParams(radio, {display: 'inline', border: 0,
@@ -120,7 +120,7 @@ function makeTxt(THIS, cssPlaceholdGlobObj, cssPlacehold, onChange) {
     textField.type = 'text';
     textField.value = getFirstDigits(getGlobPlacehValue(cssPlacehold));
     textField.onchange = onChange;
-    textField.mouseMode = cssParameter.mouseMode;
+    textField.modeGroup = cssParameter.modeGroup;
     textField.cssPlacehold = cssPlacehold;
     setcssParams(textField,
             {display: 'inline', 'text-align': 'center',
@@ -208,23 +208,16 @@ function makeJscControlDiv(THIS, id, elems) {
 }
 // -----------------------------------------------------------------------------
 function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
-    let cssPlaceholdShort = makeTxtForRadio(cssPlacehold);
-    let mouseMode = cssParameter.mouseMode;
-    let cssModeTx = (mouseMode === 'idle' || mouseMode === '') ? '' : ' : ' + cssParameter.mouseMode;
-    return makeSpan(id, cssPlaceholdShort + cssModeTx, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
+    let nameParts = cssPlacehold.split('__');
+    let cssPlaceholdShort = nameParts[0] + ' (' + nameParts[1].split('_')[0] + ')';
+    let cssModeTx = nameParts[1].split('_')[1];
+    let spanTxt = cssPlaceholdShort + (cssModeTx ? ' : ' + cssModeTx : '');
+    return makeSpan(id, spanTxt, {display: 'inline', width: px(THIS.width), height: px(THIS.buttonHeight)});
 }
 // -----------------------------------------------------------------------------
 function makeTxtForRadio(cssPlacehold) {
-//    let nameParts = cssPlacehold.split('_');
-//    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
-    let cssPlaceholdName = cssPlacehold.replace(/__.*/, '');
-    let cssPlaceholdBaseMode = cssPlacehold.replace(/.*__/, '');
-    let nameParts = cssPlaceholdName.split('_');
-    if (nameParts.length > 2)
-        return cssPlaceholdName;
-    else
-//        return cssPlaceholdName + '_' + nameParts[nameParts.length - 1].substr(0, 4);
-        return cssPlaceholdName + '_' + cssPlaceholdBaseMode.split('_')[0];
+    let nameParts = cssPlacehold.split('__');
+    return nameParts[0] + ' (' + nameParts[1].split('_')[0] + ')';
 }
 // -----------------------------------------------------------------------------
 function makeSpan(name, text, cssParams) {

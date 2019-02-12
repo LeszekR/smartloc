@@ -4,7 +4,7 @@
 // MOCK DATA
 // =============================================================================
 var cssPlaceholdGlobObj = {
-    okno__back_NONE: 'rgb(166,192,173)',
+    okno__back_alla: 'rgb(166,192,173)',
     okno_border__colr_idle: 'rgba(102,102,102,0.5)',
 
     butt_back__back_activ: 'rgb(51,153,102)',
@@ -40,7 +40,7 @@ var cssLinkTemplate = "\
     width: 100%;\n\
     min-height: 9%;\n\
     padding: 8px;\n\
-    background-color: okno__back_NONE;\n\
+    background-color: okno__back_alla;\n\
     border-left: 0;\n\
     border-right: 0;\n\
     border-top: gruby_border__pixel_bord okno_border__colr_idle;\n\
@@ -108,7 +108,7 @@ function makeJscWindowElemsArr_TEST() {
     let elementsOfDOM = [];
     
     elementsOfDOM.push({id: "top_bar",
-                        params: ['okno__back_NONE',
+                        params: ['okno__back_alla',
                                 'okno_border__colr_idle',
                                 'gruby_border__pixel_bord']});
     elementsOfDOM.push({id: "tab_row",

@@ -69,18 +69,18 @@ function onBorderTxtChange(e) {
 // =============================================================================
 function onJscResetClick(e) {
     let jsColr = getJsObj(e);
-    let mouseMode = getMouseMode(jsColr);
-    let showNew = getShowNew(jsColr, mouseMode);
+    let modeGroup = getModeGroup(jsColr);
+    let showNew = getShowNew(jsColr, modeGroup);
     showNew = (!showNew);
-    setShowNew(jsColr, mouseMode, showNew);
+    setShowNew(jsColr, modeGroup, showNew);
     toggleResetBut(jsColr, showNew);
-    showStyleForMouseMode(jsColr, mouseMode, showNew);
+    showStyleForModeGroup(jsColr, modeGroup, showNew);
 }
 // -----------------------------------------------------------------------------
 function onJscOkParamClick(e) {
     let jsColr = getJsObj(e);
-    let mouseMode = getMouseMode(jsColr);
-    let showNew = getShowNew(jsColr, mouseMode);
+    let modeGroup = getModeGroup(jsColr);
+    let showNew = getShowNew(jsColr, modeGroup);
     let cssPlacehold = jsColr.cssPlacehold;
     let currValue = getCurrValue(jsColr, cssPlacehold, showNew)
     setGlobPlaceholdValue(cssPlacehold, currValue);
@@ -97,17 +97,17 @@ function onJscOkAllParamsClick(e) {
 // TOOLS
 // =============================================================================
 // Restores old values if they are to be shown in element style
-function resetIfShould(jsColr, mouseMode) {
-    let showNew = getShowNew(jsColr, mouseMode);
+function resetIfShould(jsColr, modeGroup) {
+    let showNew = getShowNew(jsColr, modeGroup);
     if (!showNew) {
-        setShowNew(jsColr, mouseMode, true);
+        setShowNew(jsColr, modeGroup, true);
         toggleResetBut(jsColr, true);
-        resetValues(jsColr, mouseMode);
+        resetValues(jsColr, modeGroup);
     }
 }
 // -----------------------------------------------------------------------------
-function resetValues(jsColr, mouseMode) {
-    elems = getElementsOfMode(jsColr, mouseMode);
+function resetValues(jsColr, modeGroup) {
+    elems = getElementsOfMode(jsColr, modeGroup);
     for (let cssPlacehold of Object.keys(elems))
         if (elems.hasOwnProperty(cssPlacehold)) {
 //            elems[cssPlacehold].newValue = elems[cssPlacehold].oldValue;
@@ -117,11 +117,11 @@ function resetValues(jsColr, mouseMode) {
 // -----------------------------------------------------------------------------
 // Called in reaction to change in jscolor picker or texts value
 function setValueAndStyle(jsColr, cssPlacehold, newValue) {
-    let mouseMode = getMouseMode(jsColr);
+    let modeGroup = getModeGroup(jsColr);
     let showNew = true;
 
     // restore old values if old look is to be activated
-    resetIfShould(jsColr, mouseMode);
+    resetIfShould(jsColr, modeGroup);
 
     // set value of jscolor object
     setJscNewValue(jsColr, cssPlacehold, newValue);
@@ -147,25 +147,14 @@ function setValueAndStyle(jsColr, cssPlacehold, newValue) {
 // It only sets inline style with elements that do not replace css file at 
 // their every change. 
 // (What has been propagated to css file will show anyway.)
-function showStyleForMouseMode(jsColr, mouseMode, showNew) {
+function showStyleForModeGroup(jsColr, modeGroup, showNew) {
+    
     // only gathers elements that do not replace css file with every change
-    elems = getElementsOfMode(jsColr, mouseMode);
-//    let cssParam, cssPlacehold, inlineValue;
+    elems = getElementsOfMode(jsColr, modeGroup);
+
     for (let cssPlacehold of Object.keys(elems))
-        if (elems.hasOwnProperty(cssPlacehold)) {
+        if (elems.hasOwnProperty(cssPlacehold))
             setElementInlineStyle(jsColr, cssPlacehold, showNew);
-//            cssParam = elems[cssPlacehold];
-//            if (cssParam.inlineParam)
-//                setElementInlineStyle(jsColr, cssPlacehold, showNew);
-//            else {
-//                setGlobPlaceholdValue(cssPlacehold, currValue);
-//                changeGlobalCss();
-//            }
-//            if (elems[cssPlacehold].editingTool === TEXT_TOOL) {
-//                inlineValue = getInlineValue(jsColr, cssPlacehold, showNew);
-//                setParamEditTxt(jsColr, cssPlacehold, getFirstDigits(inlineValue));
-//            }
-        }
 }
 // -----------------------------------------------------------------------------
 function setElementInlineStyle(THIS, cssPlacehold, showNew) {
@@ -194,11 +183,11 @@ function makeFullInlineValue(THIS, cssPlacehold, newValue) {
 // -----------------------------------------------------------------------------
 function setGlobAllValues(THIS) {
     let cssParams = THIS.cssParams;
-    let cssPlacehold, showNew, mouseMode, currValue;
+    let cssPlacehold, showNew, modeGroup, currValue;
     for (cssPlacehold of Object.keys(cssParams)) {
         if (cssParams.hasOwnProperty(cssPlacehold)) {
-            mouseMode = cssParams[cssPlacehold].mouseMode;
-            showNew = getShowNew(THIS, mouseMode);
+            modeGroup = cssParams[cssPlacehold].modeGroup;
+            showNew = getShowNew(THIS, modeGroup);
             currValue = getCurrValue(THIS, cssPlacehold, showNew);
             setGlobPlaceholdValue(cssPlacehold, currValue);
         }

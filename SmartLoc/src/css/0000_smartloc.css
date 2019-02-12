@@ -4,10 +4,24 @@
 
 /*----------------------------------------------------------------------------*/
 * {cursor: default;}
-
+/*----------------------------------------------------------------------------*/
+.enable_select {
+    -webkit-touch-callout: '';
+    -webkit-user-select: ''; /* webkit (safari, chrome) */
+    -khtml-user-select: ''; /* webkit (konqueror) */
+    -moz-user-select: ''; /* mozilla */
+    -ms-user-select: ''; /* IE10+ */
+    user-select: '';
+}
 /*----------------------------------------------------------------------------*/
 html, body {
     overflow: hidden;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 body > div {
     position: absolute;
@@ -24,13 +38,6 @@ body > div {
 }
 #lewa_przyciski > input {
     float: left;
-}
-/*----------------------------------------------------------------------------*/
-.no_select {
-    -webkit-user-select: none; /* webkit (safari, chrome) */
-    -moz-user-select: none; /* mozilla */
-    -khtml-user-select: none; /* webkit (konqueror) */
-    -ms-user-select: none; /* IE10+ */
 }
 /*----------------------------------------------------------------------------*/
 /*#szyba_wczytywanie {

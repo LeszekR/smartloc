@@ -1068,7 +1068,7 @@ if (!window.jscolor) {
                 this.mode = 'HSV'; // HSV | HVS | HS | HV - layout of the color picker controls
                 this.position = 'bottom'; // left | right | top | bottom - position relative to the target element
                 this.smartPosition = true; // automatically change picker position when there is not enough space for it
-                this.closable = false; // whether to display the Close button
+                this.closable = true; // whether to display the Close button
                 this.closeText = 'Close';
                 this.buttonColor = '#000000'; // CSS color
                 this.backgroundColor = '#FFFFFF'; // CSS color

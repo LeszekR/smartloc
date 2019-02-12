@@ -1,20 +1,20 @@
 // GETTERS
 // =============================================================================
-function getMouseMode(THIS) {
-    return THIS.cssParams[THIS.cssPlacehold].mouseMode;
+function getModeGroup(THIS) {
+    return THIS.cssParams[THIS.cssPlacehold].modeGroup;
 }
 // -----------------------------------------------------------------------------
-function getShowNew(THIS, mouseMode) {
-    return THIS.showNew[mouseMode];
+function getShowNew(THIS, modeGroup) {
+    return THIS.showNew[modeGroup];
 }
 // -----------------------------------------------------------------------------
-function getElementsOfMode(THIS, mouseMode) {
+function getElementsOfMode(THIS, modeGroup) {
     let cssParam, cssParams = THIS.cssParams;
-    let elementsOfMode = {}
+    let elementsOfMode = {};
     for (let cssPlacehold of Object.keys(cssParams)) {
         if (cssParams.hasOwnProperty(cssPlacehold)) {
             cssParam = cssParams[cssPlacehold];
-            if (cssParam.mouseMode === mouseMode || (!cssParam.mouseMode && mouseMode === 'idle')) {
+            if ((cssParam.modeGroup === modeGroup) || (!cssParam.modeGroup && modeGroup === 'ALL')) {
                 // only take elements that do not replace css file at their every change
                 if (cssParam.inlineParam)
                     elementsOfMode[cssPlacehold] = cssParam;
@@ -97,8 +97,8 @@ function setJscNewValue(THIS, cssPlacehold, newValue) {
     THIS.cssParams[cssPlacehold].newValue = newValue;
 }
 // -----------------------------------------------------------------------------
-function setShowNew(THIS, mouseMode, showNew) {
-    THIS.showNew[mouseMode] = showNew;
+function setShowNew(THIS, modeGroup, showNew) {
+    THIS.showNew[modeGroup] = showNew;
 }
 // -----------------------------------------------------------------------------
 function setParamEditTxt(THIS, cssPlacehold, newValue) {

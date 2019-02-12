@@ -11,12 +11,12 @@ function setJscMode(jsColr, cssPlacehold) {
     jsColr.cssPlacehold = cssPlacehold;
     jsColr.value = jsColr.cssParams[cssPlacehold].newValue;
 
-    let mouseMode = getMouseMode(jsColr);
-    let showNew = getShowNew(jsColr, mouseMode);
+    let modeGroup = getModeGroup(jsColr);
+    let showNew = getShowNew(jsColr, modeGroup);
 
     toggleResetBut(jsColr, showNew);
     fireJscRedrawPad(jsColr, cssPlacehold)
-    showStyleForMouseMode(jsColr, mouseMode, showNew);
+    showStyleForModeGroup(jsColr, modeGroup, showNew);
 }
 // -----------------------------------------------------------------------------
 function fireJscRedrawPad(jsColr) {
@@ -29,70 +29,24 @@ function initParamValues(cssPlacehold, cssParam) {
 }
 // -----------------------------------------------------------------------------
 function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
-//    let param = cssPlacehold.replace(/.*_/g, '');
-//    let baseType = param.replace(/-.*/, '');
+    let paramNameAndGroup = cssPlacehold.replace(/.*__/, '').split('_');
+    let name = paramNameAndGroup[0];
+    let group = paramNameAndGroup[1];
 
-    let paramBaseMode = cssPlacehold.replace(/.*__/, '').split('_');
-    let base = paramBaseMode[0];
-    let mode = paramBaseMode[1];
-
-    switch (base) {
+    switch (name) {
         case "back":
-            objParam.mouseMode = mode;
+            objParam.modeGroup = group;
             objParam.inlineParam = 'background-color';
             objParam.editingTool = RADIO_TOOL;
             break;
-//        case "backidle":
-//            objParam.mouseMode = 'idle';
-//            objParam.inlineParam = 'background-color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-//        case "backhover":
-//            objParam.mouseMode = 'hover';
-//            objParam.inlineParam = 'background-color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-//        case "backactiv":
-//            objParam.mouseMode = 'activ';
-//            objParam.inlineParam = 'background-color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-//        case "backalarm":
-//            objParam.mouseMode = 'alarm';
-//            objParam.inlineParam = 'background-color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-//        case "backwarng":
-//            objParam.mouseMode = 'warng';
-//            objParam.inlineParam = 'background-color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-
         case "text":
-            objParam.mouseMode = mode;
+            objParam.modeGroup = group;
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
-//        case "textidle":
-//            objParam.mouseMode = 'idle';
-//            objParam.inlineParam = 'color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-//        case "texthover":
-//            objParam.mouseMode = 'hover';
-//            objParam.inlineParam = 'color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-//        case "textactiv":
-//            objParam.mouseMode = 'activ';
-//            objParam.inlineParam = 'color';
-//            objParam.editingTool = RADIO_TOOL;
-//            break;
-
         case "bord":
             objParam.editingTool = RADIO_TOOL;
             break;
-
         case "pixel":
             objParam.inlineParamConst = 'px solid';
             objParam.editingTool = TEXT_TOOL;
@@ -100,8 +54,8 @@ function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
     }
 }
 // -----------------------------------------------------------------------------
-function setJscMouseMode(jsColr, mouseMode) {
-    jsColr.currCssMode = mouseMode;
+function setJscModeGroup(jsColr, modeGroup) {
+    jsColr.currCssMode = modeGroup;
 
     let styleElem = jsColr.styleElement;
     let cssParams = getCurrCssParams(jsColr);
@@ -126,8 +80,8 @@ function getCurrCssParams(jsColr) {
 
     for (const cssPlacehold of Object.keys(jsColrParams)) {
         par = jsColrParams[cssPlacehold];
-        isAny = (par['mouseMode'] === '');
-        isCurrent = (par['mouseMode'] === jsColr.currCssMode);
+        isAny = (par['modeGroup'] === '');
+        isCurrent = (par['modeGroup'] === jsColr.currCssMode);
         inlineParam = par['inlineParam'];
 
         if ((isAny || isCurrent) && par.editingTool === RADIO_TOOL) {
@@ -230,16 +184,16 @@ function resetCssParams(cssParams) {
 }
 // -----------------------------------------------------------------------------
 function resetShowNew(jsColr) {
-    let mouseMode;
+    let modeGroup;
     let showNewObj = jsColr.showNew;
-    for (mouseMode of Object.keys(showNewObj))
-        if (showNewObj.hasOwnProperty(mouseMode))
-            setShowNew(jsColr, mouseMode, false);
+    for (modeGroup of Object.keys(showNewObj))
+        if (showNewObj.hasOwnProperty(modeGroup))
+            setShowNew(jsColr, modeGroup, false);
 }
 // -----------------------------------------------------------------------------
 function makeParameter(inlineParam, newVal) {
     return {
-        mouseMode: '',
+        modeGroup: '',
         inlineParam: inlineParam,
         editingTool: '',
         newValue: newVal,

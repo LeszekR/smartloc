@@ -3,12 +3,12 @@
 
         (function () {
             var cssSels = [
-                'przyc__back_IDLE',
-                'przyc__text_IDLE',
-                'przyc__back_HOVR',
-                'przyc__text_HOVR',
-                'przyc__back_ACTV',
-                'przyc__text_ACTV'];
+                'przyc__back_idle',
+                'przyc__text_idle',
+                'przyc__back_hovr',
+                'przyc__text_hovr',
+                'przyc__back_actv',
+                'przyc__text_actv'];
 
             jscolorSetcssParams(cssSels);
 

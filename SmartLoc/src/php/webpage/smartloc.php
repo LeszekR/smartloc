@@ -337,7 +337,7 @@ $slownik = dajSlownik(false);
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_wiad_tekst">
-                        <textarea id="wiad_tekst" class="textarea"></textarea>
+                        <textarea id="wiad_tekst" class="textarea enable_select"></textarea>
                     </div>
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->

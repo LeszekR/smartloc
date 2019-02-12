@@ -41,7 +41,7 @@ function smartloc_init() {
         dodajAkcjeMapyTrasy();
         
         // for dev only
-        if (isDevMode()) {
+        if (getThemeNameEditTxt()) {
             addJscolorClasses(makeJscWindowElemsArr());
             window.jscolor();
         }

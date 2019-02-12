@@ -1,7 +1,7 @@
 /*==============================================================================*/
-.jestOk  {background-color: jest_ok__back_NONE;}
-.ostrzezenie {background-color: ostrzez__back_NONE;}
-.alarm {background-color: alarm__back_NONE; font-weight: bold;}
+.jestOk  {background-color: jest_ok__back_good;}
+.ostrzezenie {background-color: ostrzez__back_wrng;}
+.alarm {background-color: alarm__back_alrm; font-weight: bold;}
 .off {color: nieakt__text_MUTE; font-style: italic; font-weight: normal;}
 
 .fontAlarm{color: red; }
@@ -12,37 +12,37 @@ input:disabled, select:disabled {background-color: nieakt__back_MUTE; color: nie
 /*============================================================================*/
 /* formularze */
 input, select {
-    border: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border: bord_cienki__pixel_alla bord_okno__colr_alla;
 }
 .krawedz_dolna {
-    border-bottom: bord_tab__pixel_ALL bord_okno__colr_ALL;
+    border-bottom: bord_tab__pixel_alla bord_okno__colr_alla;
 }
 input:focus, 
 select:focus {
-    outline-color: bord_okno__colr_ALL;
-    outline-width: bord_gruby__pixel_ALL;
+    outline-color: bord_okno__colr_alla;
+    outline-width: bord_gruby__pixel_alla;
 }
 
 /*============================================================================*/
 /* przyciski */
 
 .przycisk, .przyc_sredni, .przyc_maly {
-    background-color: przyc__back_IDLE;
-    border: bord_cienki__pixel_ALL bord_okno__colr_ALL;
-    color: przyc__text_IDLE;
+    background-color: przyc__back_idle;
+    border: bord_cienki__pixel_alla bord_okno__colr_alla;
+    color: przyc__text_idle;
 }
 .przyc_menu {
     background-color: rgba(0,0,0,0);
     border: none;
-    color: przyc__text_IDLE;
+    color: przyc__text_idle;
 }
 .przycisk:hover, .przyc_sredni:hover , .przyc_maly:hover, .przyc_menu:hover {
-    background-color: przyc__back_HOVR;
-    color: przyc__text_HOVR;
+    background-color: przyc__back_hovr;
+    color: przyc__text_hovr;
 }
 .przycisk:active, .przyc_sredni:active , .przyc_maly:active, .przyc_menu:active {
-    background-color: przyc__back_ACTV;
-    color: przyc__text_ACTV;
+    background-color: przyc__back_actv;
+    color: przyc__text_actv;
 }
 
 
@@ -50,10 +50,10 @@ select:focus {
 /* ramka przyciski na dole */
 
 #lewa_przyciski, #prawa_przyciski {
-    background-color: okno__back_ALL;
-    border-top: bord_gruby__pixel_ALL bord_okno__colr_ALL;
+    background-color: okno__back_alla;
+    border-top: bord_gruby__pixel_alla bord_okno__colr_alla;
     border-left: none;
-    border-bottom: bord_gruby__pixel_ALL bord_okno__colr_ALL;
+    border-bottom: bord_gruby__pixel_alla bord_okno__colr_alla;
     border-right: none;
 }
 
@@ -63,119 +63,119 @@ select:focus {
 /*.lista_tab, */
 /*.lista_body,*/
 .lista_body td {
-    border-bottom: bord_tab__pixel_ALL bord_tab__colr_ALL;
+    border-bottom: bord_tab__pixel_alla bord_tab__colr_alla;
     border-left: none;
     border-right: none;
     border-collapse: collapse;
 }
 .naglowki,
 #prawa_menu {
-    border-top: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border-top: bord_cienki__pixel_alla bord_okno__colr_alla;
     border-left: none;
-    border-bottom: bord_gruby__pixel_ALL bord_okno__colr_ALL;
+    border-bottom: bord_gruby__pixel_alla bord_okno__colr_alla;
     border-right: none;
-    background-color: okno__back_ALL;
+    background-color: okno__back_alla;
 }    
 .nag_body td:hover  {
-    background-color: przyc__back_HOVR;
-    color: przyc__text_HOVR;
+    background-color: przyc__back_hovr;
+    color: przyc__text_hovr;
 }
 
 /*-----------------------------------*/
 /*.lista_body td {*/
 .lista_body tr {
     border-top: none;
-    background-color: sam__back_IDLE;
+    background-color: sam__back_idle;
 }
 .lista_body > tr.wybrany > *,
 .zlec_lista_body > tr.wybrany > * {
-    background-color: sam_wybr__back_NONE;
+    background-color: sam__back_mrkd;
 }
 .lista_body > tr.zaznaczChkb > * {
-    background-color: sam_chkb__back_NONE;
+    background-color: sam__back_chkb;
 }
 .lista_body > tr:hover > *,
 .zlec_lista_body > tr:hover {
-    background-color: sam__back_HOVR;
+    background-color: sam__back_hovr;
 }
 /*[id*="_wybierz"] {
     border-left: none;
 }*/
 /*.wrsz_wybrany {
-    background-color: okno__back_ALL;
+    background-color: okno__back_alla;
 }*/
 
 /*============================================================================*/
 /* wiadomosci */
 
 #wiadom_naglowki {
-    border-top: bord_cienki__pixel_ALL bord_okno__colr_ALL;
-    border-bottom: bord_gruby__pixel_ALL bord_okno__colr_ALL;
-    background-color: okno__back_ALL;
+    border-top: bord_cienki__pixel_alla bord_okno__colr_alla;
+    border-bottom: bord_gruby__pixel_alla bord_okno__colr_alla;
+    background-color: okno__back_alla;
 }
 .wiadom_naglow {
-    border-right: bord_tab__pixel_ALL bord_okno__colr_ALL;
+    border-right: bord_tab__pixel_alla bord_okno__colr_alla;
 }
 #wiadom_rozlad {
     border: none;
 }
 #wiadom_lista {
-    border-right: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border-right: bord_cienki__pixel_alla bord_okno__colr_alla;
 }
 
-.wiadom_czasy, .wiadom_autor {border-top: bord_tab__pixel_ALL bord_okno__colr_ALL;}
+.wiadom_czasy, .wiadom_autor {border-top: bord_tab__pixel_alla bord_okno__colr_alla;}
 
-.wiadom_wych        {background-color: wiad_wych__back_IDLE;}
-.wiadom_przych      {background-color: wiad_prz__back_IDLE;}
+.wiadom_wych        {background-color: wiad_wych__back_idle;}
+.wiadom_przych      {background-color: wiad_prz__back_idle;}
 
 
 .wiadom_wych:hover, 
-.wiadom_wych:hover *:not(.alarm) {background-color: wiad_wych__back_HOVR;}
+.wiadom_wych:hover *:not(.alarm) {background-color: wiad_wych__back_hovr;}
 
 .wiadom_przych:hover, 
-.wiadom_przych:hover *:not(.alarm) {background-color: wiad_prz__back_HOVR;}
+.wiadom_przych:hover *:not(.alarm) {background-color: wiad_prz__back_hovr;}
 
 .wiadom_wych:hover .alarm *,
-.wiadom_przych:hover .alarm * {background-color: alarm__back_NONE;}
+.wiadom_przych:hover .alarm * {background-color: alarm__back_alrm;}
 
 .wiadom_wych:hover,
-.wiadom_przych:hover  {border: bord_cienki__pixel_ALL bord_okno__colr_ALL;}
+.wiadom_przych:hover  {border: bord_cienki__pixel_alla bord_okno__colr_alla;}
 
 
 .wiadom_wych.wybrany,
-.wiadom_wych.wybrany *  {background-color: wiad_wych_wybr__back_MARK;}
+.wiadom_wych.wybrany *  {background-color: wiad_wych__back_mrkd;}
 
 .wiadom_przych.wybrany,
-.wiadom_przych.wybrany *  {background-color: wiad_prz_wybr__back_MARK;}
+.wiadom_przych.wybrany *  {background-color: wiad_prz__back_mrkd;}
 
 .wiadom_przych.wybrany,
-.wiadom_wych.wybrany {border: bord_cienki__pixel_ALL bord_okno__colr_ALL;}
+.wiadom_wych.wybrany {border: bord_cienki__pixel_alla bord_okno__colr_alla;}
 
 /*============================================================================*/
 /* prawa */
 
 #wiadomosc_zdjecie_duze {
-    background-color: zdj_duze__back_NONE;
+    background-color: zdj_duze__back;
 }
 
 
 /*============================================================================*/
 [id*="szyba"]{
-    background-color: szyba__back_NONE;
+    background-color: szyba__back_alla;
 }
 .okno {
-    background-color: okno__back_ALL;
-    border: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    background-color: okno__back_alla;
+    border: bord_cienki__pixel_alla bord_okno__colr_alla;
     box-shadow:         1px 1px 8px rgba(0, 0, 0, 0.5);                
     -webkit-box-shadow: 1px 1px 8px rgba(0, 0, 0, 0.5);
     -moz-box-shadow:    1px 1px 8px rgba(0, 0, 0, 0.5);
 }
 /*----------------------------------------------------------------------------*/
 #div_filtr_lewa {
-    border-right: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border-right: bord_cienki__pixel_alla bord_okno__colr_alla;
 }
 #div_filtr_sam_dol {
-    border-top: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border-top: bord_cienki__pixel_alla bord_okno__colr_alla;
 }
 /*----------------------------------------------------------------------------*/
 #prz_szary {
@@ -193,33 +193,33 @@ select:focus {
 
 /*============================================================================*/
 #okno_dialog {
-    background-color: okno__back_ALL;
+    background-color: okno__back_alla;
 }
 #dialog_tresc {
-    background-color: okno__back_ALL; /*sam__back_HOVR; /*  white; /*  dialog__back_NONE; */
+    background-color: okno__back_alla; /*sam__back_hovr; /*  white; /*  dialog__back_alla; */
     opacity: 1;
 }
 #dialog_przyc {
-    border-top: bord_cienki__pixel_ALL solid bord_okno__colr_ALL;
+    border-top: bord_cienki__pixel_alla solid bord_okno__colr_alla;
 }
 
 /*============================================================================*/
 #okno_wiadomosc {
-    background-color: okno__back_ALL;
+    background-color: okno__back_alla;
 }
 #wiad_rozladunek,
 #div_wiad_tekst,
 #div_wiad_szybkie,
 #div_wiad_sms
 {
-    border-top: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border-top: bord_cienki__pixel_alla bord_okno__colr_alla;
 }
 /*============================================================================*/
 #blad_haslo_nowe {
-    border-bottom: bord_cienki__pixel_ALL bord_okno__colr_ALL;
+    border-bottom: bord_cienki__pixel_alla bord_okno__colr_alla;
     color: red;
 }
 /*============================================================================*/
 #dev_okno_kolory  {
-    border-top: bord_tab__pixel_ALL bord_okno__colr_ALL;
+    border-top: bord_tab__pixel_alla bord_okno__colr_alla;
 }
