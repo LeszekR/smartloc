@@ -69,17 +69,17 @@ function jsc_MOCK() {
                 mouseMode: 'hover',
                 inlineParam: 'background-color',
                 editingTool: RADIO_TOOL},
-            cos_bordpixel: {
+            cos__pixel_bord: {
 //                mouseMode: 'idle',
                 inlineParam: 'border',
                 inlineParamPlacehold: 'BORD_SHAPE',
                 editingTool: 'textfield'},
-            nic_bordpixel: {
+            nic__pixel_bord: {
 //                mouseMode: 'activ',
                 inlineParam: 'border',
                 inlineParamPlacehold: 'BORD_SHAPE',
                 editingTool: 'textfield'},
-            jeszcze_bordpixel: {
+            jeszcze__pixel_bord: {
                 mouseMode: 'hover',
                 inlineParam: 'border',
                 inlineParamPlacehold: 'BORD_SHAPE',
@@ -90,9 +90,9 @@ function jsc_MOCK() {
 // -----------------------------------------------------------------------------
 function cssPlaceholdGlobObj_MOCK() {
     return {
-        cos_bordpixel: 11,
-        nic_bordpixel: 21,
-        jeszcze_bordpixel: 31
+        cos__pixel_bord: 11,
+        nic__pixel_bord: 21,
+        jeszcze__pixel_bord: 31
     };
 }
 

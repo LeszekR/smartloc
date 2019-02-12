@@ -215,12 +215,16 @@ function makeJscControlSpan(THIS, id, cssParameter, cssPlacehold) {
 }
 // -----------------------------------------------------------------------------
 function makeTxtForRadio(cssPlacehold) {
-    let nameParts = cssPlacehold.split('_');
-    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
+//    let nameParts = cssPlacehold.split('_');
+//    let cssPlaceholdShort = cssPlacehold.replace(/_[^_]*$/, '');
+    let cssPlaceholdName = cssPlacehold.replace(/__.*/, '');
+    let cssPlaceholdBaseMode = cssPlacehold.replace(/.*__/, '');
+    let nameParts = cssPlaceholdName.split('_');
     if (nameParts.length > 2)
-        return cssPlaceholdShort;
+        return cssPlaceholdName;
     else
-        return cssPlaceholdShort + '_' + nameParts[nameParts.length - 1].substr(0, 4);
+//        return cssPlaceholdName + '_' + nameParts[nameParts.length - 1].substr(0, 4);
+        return cssPlaceholdName + '_' + cssPlaceholdBaseMode.split('_')[0];
 }
 // -----------------------------------------------------------------------------
 function makeSpan(name, text, cssParams) {

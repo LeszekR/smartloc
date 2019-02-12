@@ -29,58 +29,73 @@ function initParamValues(cssPlacehold, cssParam) {
 }
 // -----------------------------------------------------------------------------
 function setParamMousemodeInlineEditool(cssPlacehold, objParam) {
-    let param = cssPlacehold.replace(/.*_/g, '');
-    let baseType = param.replace(/-.*/, '');
+//    let param = cssPlacehold.replace(/.*_/g, '');
+//    let baseType = param.replace(/-.*/, '');
 
-    switch (baseType) {
-        case "backidle":
-            objParam.mouseMode = 'idle';
-            objParam.inlineParam = 'background-color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "backhover":
-            objParam.mouseMode = 'hover';
-            objParam.inlineParam = 'background-color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "backactiv":
-            objParam.mouseMode = 'activ';
-            objParam.inlineParam = 'background-color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "backalarm":
-            objParam.mouseMode = 'alarm';
-            objParam.inlineParam = 'background-color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "backwarng":
-            objParam.mouseMode = 'warng';
-            objParam.inlineParam = 'background-color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
+    let paramBaseMode = cssPlacehold.replace(/.*__/, '').split('_');
+    let base = paramBaseMode[0];
+    let mode = paramBaseMode[1];
 
-        case "textidle":
-            objParam.mouseMode = 'idle';
+    switch (base) {
+        case "back":
+            objParam.mouseMode = mode;
+            objParam.inlineParam = 'background-color';
+            objParam.editingTool = RADIO_TOOL;
+            break;
+//        case "backidle":
+//            objParam.mouseMode = 'idle';
+//            objParam.inlineParam = 'background-color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+//        case "backhover":
+//            objParam.mouseMode = 'hover';
+//            objParam.inlineParam = 'background-color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+//        case "backactiv":
+//            objParam.mouseMode = 'activ';
+//            objParam.inlineParam = 'background-color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+//        case "backalarm":
+//            objParam.mouseMode = 'alarm';
+//            objParam.inlineParam = 'background-color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+//        case "backwarng":
+//            objParam.mouseMode = 'warng';
+//            objParam.inlineParam = 'background-color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+
+        case "text":
+            objParam.mouseMode = mode;
             objParam.inlineParam = 'color';
             objParam.editingTool = RADIO_TOOL;
             break;
-        case "texthover":
-            objParam.mouseMode = 'hover';
-            objParam.inlineParam = 'color';
-            objParam.editingTool = RADIO_TOOL;
-            break;
-        case "textactiv":
-            objParam.mouseMode = 'activ';
-            objParam.inlineParam = 'color';
+//        case "textidle":
+//            objParam.mouseMode = 'idle';
+//            objParam.inlineParam = 'color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+//        case "texthover":
+//            objParam.mouseMode = 'hover';
+//            objParam.inlineParam = 'color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+//        case "textactiv":
+//            objParam.mouseMode = 'activ';
+//            objParam.inlineParam = 'color';
+//            objParam.editingTool = RADIO_TOOL;
+//            break;
+
+        case "bord":
             objParam.editingTool = RADIO_TOOL;
             break;
 
-        case "bordpixel":
+        case "pixel":
             objParam.inlineParamConst = 'px solid';
             objParam.editingTool = TEXT_TOOL;
-            break;
-        case "bordidle":
-            objParam.editingTool = RADIO_TOOL;
             break;
     }
 }
