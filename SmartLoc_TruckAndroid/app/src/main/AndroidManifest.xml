@@ -43,16 +43,16 @@
         </activity>
         <activity
             android:name=".activities.CurrentOrderActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait"-->
         <activity
             android:name=".activities.AllOrdersActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait"-->
         <activity
             android:name=".activities.DrivingStyleActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait"-->
 
         <service android:name=".communication.sendReceive.rawNetwork.RawReceiver_Push">
             <intent-filter>
@@ -93,25 +93,25 @@
 
         <activity
             android:name=".activities.TextMessagesActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait" />-->
         <activity
             android:name=".activities.QuickMessagesActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait" />-->
         <activity
             android:name=".activities.DebugActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait" />-->
         <activity
             android:name=".activities.LogActivity"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait" />-->
 
         <activity android:name=".activities.RodoActivity"
             android:theme="@android:style/Theme.Holo.Light.Dialog"
-            android:configChanges="orientation|screenSize"
-            android:screenOrientation="portrait" />
+            android:configChanges="orientation|screenSize"/>
+            <!--android:screenOrientation="portrait" />-->
 
         <provider
             android:name="android.support.v4.content.FileProvider"
