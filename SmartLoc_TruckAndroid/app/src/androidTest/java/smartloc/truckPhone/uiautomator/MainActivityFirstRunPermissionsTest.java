@@ -146,7 +146,7 @@ public class MainActivityFirstRunPermissionsTest {
                         device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                                 LAUNCH_TIMEOUT);
 
-                        //nowa
+                        // Check if there is no rationale dialog instance
                         objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
                         assertThat(objectList, hasSize(0));
                         objectList.clear();
@@ -206,7 +206,7 @@ public class MainActivityFirstRunPermissionsTest {
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                             LAUNCH_TIMEOUT);
 
-                    // nowa
+                    // Check if there is no rationale dialog or settings dialog
                     objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
                     assertThat(objectList, hasSize(0));
                     objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));
@@ -280,7 +280,7 @@ public class MainActivityFirstRunPermissionsTest {
 
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
 
-            // nowa
+            // Check if there is on rationale dialog or settings dialog
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
             assertThat(objectList, hasSize(0));
             objectList = device.findObjects(By.res("smartloc.truckPhone.dialog_text_view"));
