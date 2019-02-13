@@ -2082,3 +2082,5 @@ funkcja PL/pgSQL smartloc.zapisz_pozycje(integer,numeric,numeric,integer), wiers
 19-02-12 17:41:01 ERROR: HTTP status 403; msg:Ten motyw jest zablokowany. Nie można go zmienić ani usunąć.
 19-02-12 17:42:14 ERROR: HTTP status 403; msg:Ten motyw jest zablokowany. Nie można go zmienić ani usunąć.
 19-02-12 17:42:40 ERROR: HTTP status 403; msg:Ten motyw jest zablokowany. Nie można go zmienić ani usunąć.
+19-02-13 10:19:45 ERROR: HTTP status 401; msg:
+19-02-13 10:19:53 ERROR: HTTP status 401; msg:

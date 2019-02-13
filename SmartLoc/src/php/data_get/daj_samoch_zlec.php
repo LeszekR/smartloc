@@ -58,8 +58,8 @@ function dajZleceniaWybrane($grupa_id, $warunki) {
     
     // dla celów dev - ograniczamy do tylko trochę zleceń
     $warunki = $warunki . ' ' . ' AND nr_zlec_naszego > \'1899999\'';
-    $limit = ' LIMIT 10';
-//    $limit = '';
+//    $limit = ' LIMIT 10';
+    $limit = '';
     
     // dostosowanie zapytania do uprawnień użytkownika (spedytor, klient, przewoźnik)
     switch ($grupa_id) {
@@ -127,10 +127,7 @@ function zlaczDateGodz(&$dataRow, $poleWynik, $poleData, $poleGodz) {
 //  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
 function kryteriaZlecZamkn($grupa_id) {
 
-//    global $ROOT;
-
     $kryteria = '';
-
 
     // numer konkretnego zlecenia
     if (isset($_GET['nr_nasz']) && !empty($_GET['nr_nasz'])) {
@@ -194,21 +191,18 @@ function kryteriaZlecZamkn($grupa_id) {
 // $daysAfter: dni odejmowane od daty końc. wydłużające okres pobieranych zlec.
 //
 function ordersTimePeriod($grupa_id, $daysAfterUnload = null) {
-
-    if ($grupa_id !== 4) {
-        $czyjTermin = 'przew';
-    }
-    else {
-        $czyjTermin = 'klient';
-    }
-
-
+    $czyjTermin = ($grupa_id === 4) ? 'klient' : 'przew';
+   
     // default period : orders with unloading date not older than today less $daysAfter
     if ($daysAfterUnload !== null) {
         $end = date('Y-m-d', time() - 86400 * $daysAfterUnload);
-        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        *******************************************************************************************
+//        TODO po testach zmienić warunek na 'OR' - teraz 'AND' służy tylko do ogranicznenia liczby 
+//        pobieranych zleceń w czasie testów.
+        return ' AND ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        *******************************************************************************************
     }
-
     // period chosen by the user in 'closed orders' window
     else {
         return ' AND ' .
