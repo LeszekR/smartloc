@@ -129,6 +129,13 @@ function addButtonActions() {
         }
     });
 
+
+    // *********************************************************************
+    // TODO - usunąć po testach
+    dajElemPoId('prz_zadzwon_kierowca').value = 'MOCK: Wyślij żądanie hasła do serwera';
+    dajElemPoId('prz_zadzwon_przewoznik').value = 'MOCK: Wyślij wiadomość z telefonu';
+    // *********************************************************************
+
     dodajAkcjeZdjeciaDuzego();
 
 //    // czyszczenie tekstu wiadomości z niedozwolonych znaków

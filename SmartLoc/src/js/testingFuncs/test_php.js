@@ -35,14 +35,14 @@ function testWiadomMobil() {
 
     if (typ === 'w') {
         lastMsgId++;
-        msgId = lastMsgId + '*';
+        msgId = lastMsgId;
     }
     if (typ !== 'p') {
         var data = new Date();
         czas = data.getTime().toString().substr(0, 8);
-        pozycja = '*18.611*54.371*';
+        pozycja = '18.611*54.371';
     }
-    tx = typ + msgId + czas + pozycja + tx.substr(2);
+    tx = typ + msgId + '*' + czas + '*' + pozycja + '*' + tx.substr(2);
 
     // zgromadzenie plików wybranych do wysłania z wiadomością
     var pliki = $('#wybor_plikow');
@@ -184,8 +184,6 @@ function testUsunPozOdbioru() {
                 error: httpErrorShow
             });
 }
-
-
 //------------------------------------------------------------------------------
 function testUsunOstPozycje() {
     var daneWyslij = new FormData();
@@ -202,11 +200,8 @@ function testUsunOstPozycje() {
                 error: httpErrorShow
             });
 }
-
 //------------------------------------------------------------------------------
 function testSent() {
-
-
     $.ajax(
             {
                 type: 'GET',

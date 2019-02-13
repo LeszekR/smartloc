@@ -4,24 +4,10 @@
 
 /*----------------------------------------------------------------------------*/
 * {cursor: default;}
+
 /*----------------------------------------------------------------------------*/
-.enable_select {
-    -webkit-touch-callout: '';
-    -webkit-user-select: ''; /* webkit (safari, chrome) */
-    -khtml-user-select: ''; /* webkit (konqueror) */
-    -moz-user-select: ''; /* mozilla */
-    -ms-user-select: ''; /* IE10+ */
-    user-select: '';
-}
-/*----------------------------------------------------------------------------*/
-html, body {
+html, body  {
     overflow: hidden;
-    -webkit-touch-callout: none;
-    -webkit-user-select: none;
-    -khtml-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
-    user-select: none;
 }
 body > div {
     position: absolute;
@@ -32,6 +18,22 @@ body > div {
     overflow: hidden;
 }
 /*----------------------------------------------------------------------------*/
+html, body * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.enable_select {
+    -webkit-touch-callout: '';
+    -webkit-user-select: ''; /* webkit (safari, chrome) */
+    -khtml-user-select: ''; /* webkit (konqueror) */
+    -moz-user-select: ''; /* mozilla */
+    -ms-user-select: ''; /* IE10+ */
+    user-select: '';
+}/*----------------------------------------------------------------------------*/
 #lewa_przyciski, #prawa_przyciski {
     float: left;
     border-top: 1px solid grey;

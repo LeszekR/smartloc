@@ -114,4 +114,7 @@ function receiveMsgFromPhone() {
         require __DIR__ . '/../map_functions/route_duration.php';
         newRouteDuration($phoneData['samochod_id']);
     }
+    
+    // TODO PRZETESTOWAĆ!!!
+    sendHttpResponse(200);
 }

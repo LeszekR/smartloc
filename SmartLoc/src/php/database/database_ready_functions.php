@@ -248,7 +248,6 @@ function selPendingMsgs($phone, $time = null) {
 
     return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone), false);
 }
-
 //------------------------------------------------------------------------------
 function selSmsGaps($phone, $cronWaitWithSms = null) {
 
@@ -261,7 +260,6 @@ function selSmsGaps($phone, $cronWaitWithSms = null) {
     // ==> USUNĄĆ po uzupełnieniu obsługi dzielonych sms
     return false;
 }
-
 //------------------------------------------------------------------------------
 function selMsgRecivTime($msgId, $samochod_id) {
 
@@ -272,9 +270,8 @@ function selMsgRecivTime($msgId, $samochod_id) {
                  FROM smartloc.wiadomosc
                  WHERE od_kierowcy = $1 AND samochod_id = $2);';
 
-    return BazaPg::sqlZapytanie('selMsgRecivTime', $sql, array($msgId, $samochod_id));
+    return BazaPg::sqlZapytanie('selMsgRecivTime', $sql, [$msgId, $samochod_id]);
 }
-
 //------------------------------------------------------------------------------
 function selMsgData($id) {
 
