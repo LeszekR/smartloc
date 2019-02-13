@@ -77,7 +77,6 @@ public class MainActivityFirstRunPermissionsTest {
 
         UiObject positiveButton;
         UiObject negativeButton;
-        UiObject permissions;
         UiObject checkBox;
 
         // Simulate random situation (for example phone call, so application is not visible for the user)
@@ -269,8 +268,6 @@ public class MainActivityFirstRunPermissionsTest {
             returnToApplication();
 
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
-
-            
 
         }
         catch (RemoteException ex) {

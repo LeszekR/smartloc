@@ -111,8 +111,6 @@ public class Main extends Application {
 
     public void onActivityCreated(@NonNull Activity activity) {
 
-        BaseActivity baseActivity = (BaseActivity) activity;
-
         checkLateInit(activity);
 
         if (persistentData.isRodoAccepted()) {
