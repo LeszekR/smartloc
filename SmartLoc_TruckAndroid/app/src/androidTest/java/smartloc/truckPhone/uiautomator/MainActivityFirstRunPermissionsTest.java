@@ -145,6 +145,11 @@ public class MainActivityFirstRunPermissionsTest {
                         findAppInRecentApps().click();
                         device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                                 LAUNCH_TIMEOUT);
+
+                        //nowa
+                        objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
+                        assertThat(objectList, hasSize(0));
+                        objectList.clear();
                     }
                     continue;
                 }
@@ -200,6 +205,12 @@ public class MainActivityFirstRunPermissionsTest {
                     findAppInRecentApps().click();
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                             LAUNCH_TIMEOUT);
+
+                    // nowa
+                    objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
+                    assertThat(objectList, hasSize(0));
+                    objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));
+                    assertThat(objectList, hasSize(0));
                 }
                 positiveButton.click();
             }
@@ -268,6 +279,12 @@ public class MainActivityFirstRunPermissionsTest {
             returnToApplication();
 
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
+
+            // nowa
+            objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
+            assertThat(objectList, hasSize(0));
+            objectList = device.findObjects(By.res("smartloc.truckPhone.dialog_text_view"));
+            assertThat(objectList, hasSize(0));
 
         }
         catch (RemoteException ex) {
