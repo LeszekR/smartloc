@@ -111,6 +111,7 @@ Marker.prototype.setDomNode = function (node) {
         this.addEventListenerPriv(listener.eventType, listener.callback, listener.eventScope);
     }
 }
+
 //------------------------------------------------------------------------------
 Marker.prototype.getDomNode = function () {
     return this.domNode;

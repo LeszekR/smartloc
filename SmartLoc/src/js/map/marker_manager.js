@@ -354,14 +354,14 @@ MarkerManager.prototype.addEventListener = function (eventType, callback, eventS
         eventScope = "oba";
 
     (function (markerManager, callback) {
-//        callbackPriv = function (e) {
-//            var node = this;
-//            var marker = markerManager.getMarker(node);
-//            callback(marker, markerManager);
-//        };
         callbackPriv = function (e) {
-            callback(markerManager.getMarker(this));
+            var node = this;
+            var marker = markerManager.getMarker(node);
+            callback(marker, markerManager);
         };
+//        callbackPriv = function (e) {
+//            callback(markerManager.getMarker(this));
+//        };
         markerManager.addEventListenerPriv(eventType, callback, eventScope, callbackPriv, "marker");
     })(this, callback);
 }

@@ -19,44 +19,55 @@ function refreshRouteView() {
         return;
     }
 
-//    // make sure the map has ben initiated
-//    makeRouteMap();
+    // make sure the map has ben initiated
+    makeRouteMap();
+
+    // nothing's changed
+    if (oldRouteData === routeData)
+        return;
 
     // replace route with another one
     if (currentOrderId !== oldOrderId) {
+//        drawRouteMap();
         tworzListeWiadomosci();
-        drawRouteMap();
-        pokazGeofencing(true);
+//        pokazGeofencing(true);
         oldOrderId = currentOrderId;
+//        return;
     }
 
-    // nothing's changed
-    else if (oldRouteData === routeData)
-        return;
-
-
     // introduce changes to current route
-    var posChange, adrChange;
+//    var posChange, msgChange, adrChange;
+//
+//    if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
+//        posChange = true;
+//        mergeArrays(
+    let posChange, msgChange, adrChange;
 
-    if (oldRouteData['pozycje'].length !== routeData['pozycje'].length) {
-        posChange = true;
-        mergeArrays(
+    // TODO - TU PRZERWAŁEM - POSITION ARRAYS MUST BE DEEP-COMPARED - SAME NUMBER IS NOT ENOUGH FOR DIFF ROUTES
+    posChange = oldRouteData['pozycje'].length !== routeData['pozycje'].length;
+
+    if (posChange)
+        msgChange = mergeArrays(
                 oldRouteData['wiadomosci'], routeData['wiadomosci'],
                 'id',
                 newMessage, null, messageUpdated,
-                true)
-    }
+                true);
 
-    adrChange = mergeArrays(
+    let adrChange = mergeArrays(
             oldRouteData['adresy'], routeData['adresy'],
             'id',
-            newRouteAddrMarker, null, routeAddressUpdate, 
+            newRouteAddrMarker, null, routeAddressUpdate,
             false);
 
-    if (posChange || adrChange) {
+    if (posChange || msgChange || adrChange) {
         drawRouteMap();
         pokazGeofencing(true);
+        addActionsMsgList();
     }
+
+    // dev mode
+    if (isDevMode())
+        addJscToMsgs(routeData);
 }
 
 //------------------------------------------------------------------------------
@@ -78,7 +89,6 @@ function tworzListeWiadomosci() {
 
     // usunięcie poprzednich wiadoości
     document.getElementById("wiadom_lista").innerHTML = "";
-
 
     // pobranie zlecenia wybranego z listy przez użytkownika
     var zlec;
@@ -107,19 +117,28 @@ function tworzListeWiadomosci() {
     // wstawienie danych zlecenia do nagłówków wiadomości
     htmlWiadomosci(zlec, currentOrderId, zalad_termin, rozlad_termin, zalad, rozlad);
 
-    // utworzenie elementów DOM dla wszystkich wiadomości
-    for (var i = 0; i < dane_wiad.length; i++)
-        newMessage(dane_wiad[i], i);
+//    // utworzenie elementów DOM dla wszystkich wiadomości
+//    for (var i = 0; i < dane_wiad.length; i++)
+//        newMessage(dane_wiad[i], i);
 
     // wstawienie opisów
     wstawOpisyElementu('wiadom_lista');
 
-    // actions
+//    // actions
+//    addActions("listaWiadomosci");
+//    $("#wiadom_lista").on("scroll", onMessagesScroll);
+//    onMessagesScroll();
+
+//    // dev mode
+//    if (isDevMode())
+//        addJscToMsgs(routeData);
+}
+//------------------------------------------------------------------------------
+function addActionsMsgList() {
     addActions("listaWiadomosci");
     $("#wiadom_lista").on("scroll", onMessagesScroll);
     onMessagesScroll();
 }
-
 //------------------------------------------------------------------------------
 function newMessage(w, i) {
     var kierunek;
@@ -140,7 +159,6 @@ function newMessage(w, i) {
     c_czas = dajTekstDatyPozycji(w.c_poz);
     o_tlo = (o_czas === "" ? czerwona : "");
     c_tlo = (c_czas === "" ? czerwona : "");
-
 
     // utworzenie pojedynczej wiadomości
 
@@ -170,22 +188,19 @@ function newMessage(w, i) {
     dodajWezly(divAutor, hAutorTx, hAutorAutor);
 
     var divWiadomInfo = newNode("div", ["class", "wiadom_info"]);
-    dodajWezly(divWiadomInfo, divPrzeczytana,
-            divOdebrana,
-            divNadana,
-            divAutor);
+    dodajWezly(divWiadomInfo, divPrzeczytana, divOdebrana, divNadana, divAutor);
 
     // tekst i zdjęcie wiadomości
     var divWiadomTrescZdjecie = newNode("div", ["class", "wiadom_tresc_zdjecie"]);
-    if (zdjecie != "") {
+    if (zdjecie === "") {
+        var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_szeroka"]);
+        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
+    }
+    else {
         var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_waska"]);
         var canvZdjecieWiad = newNode("canvas", ["class", "wiadom_zdjecie"]);
         wstawZdjecie(canvZdjecieWiad, zdjecie, false);
         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
-    }
-    else {
-        var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_szeroka"]);
-        dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
     }
     divWiadomTresc.innerHTML = w.tresc;
 
@@ -203,7 +218,7 @@ function newMessage(w, i) {
     // wstawienie opisów
     wstawOpisyElementu(wiad);
     onMessagesScroll();
-    newMapMessage(w, i);
+    newMapMessage(w, wiad);
 }
 
 //------------------------------------------------------------------------------
@@ -254,13 +269,14 @@ function dajTekstDatyPozycji(locationId) {
 
 //------------------------------------------------------------------------------
 function onMessagesScroll() {
+    var message, element;
     for (var i = 0; i < routeData['wiadomosci'].length; i++) {
-
-        var message = routeData['wiadomosci'][i];
+        message = routeData['wiadomosci'][i];
 
         if (message.od_kier === 0)
             continue;
-        var element = $("#wiad_" + message.id_wiad);
+
+        element = $("#wiad_" + message.id_wiad);
 
         if (!$(".czas_c", element).hasClass("alarm"))
             continue;

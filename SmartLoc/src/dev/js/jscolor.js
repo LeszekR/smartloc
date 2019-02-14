@@ -2028,6 +2028,12 @@ if (!window.jscolor) {
             jsc.tryInstallOnElements(jscolorElms, className);
         };
 
+        // LR ------------------------------------------------------------------
+        jsc.jscolor.installOnDomNode = function (domNode) {
+            jsc.tryInstallOnElements([domNode], jsc.jscolor.lookupClass);
+        }
+        // LR ------------------------------------------------------------------
+
 
         jsc.register();
 

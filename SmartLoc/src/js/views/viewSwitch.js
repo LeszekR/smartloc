@@ -53,7 +53,7 @@ function activateView(viewName) {
         case "route":
             refreshRouteView();
             refreshMap(routeMap);
-            timer = setInterval(refreshRouteView, refreshInterval * 4);
+//            timer = setInterval(refreshRouteView, refreshInterval * 4);
             break;
     }
 }

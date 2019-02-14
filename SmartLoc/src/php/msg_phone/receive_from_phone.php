@@ -157,13 +157,11 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
         array_push($sendAll, substr($recivConfirmStr, 1));
     }
 
-
     // send:
     // - pending messages
     // - request for sms-gaps (missing parts of sms msgs.)
     // - reception confirmations
     prepareSendToPhone($phone, $sendAll, $replyMethod);
-
 
 
     // clear sms-texts from db where all parts of sms have been delivered

@@ -140,16 +140,13 @@ function addJscolorClasses(elementArr) {
     let endTxt = "}"
     let classFullTxt;
 
-//    let elem, domNode, id, classList;
     let elem, domNode, classList;
 
     for (let i in elementArr) {
         elem = elementArr[i];
-//        id = elem.id;
         paramsArrString = paramsToString(elem.params);
         paramsTxt = "paramsList:[~]".replace('~', paramsArrString);
 
-//        domNode = document.getElementById(id);
         domNode = elem.domNode;
         classList = domNode.getAttribute("class");
         classList = (classList === null) ? '' : classList + ' ';

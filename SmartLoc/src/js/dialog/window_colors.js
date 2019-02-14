@@ -29,11 +29,10 @@ function switchTheme(colorCell) {
 
     // for dev only - 'nameEditField' existance means we're in 'dev' mode - 
     // we have jscolor objects in the app.
-    let nameEditField = getThemeNameEditTxt();
-    if (nameEditField) {
+    if (isDevMode()) {
         resetJscolorsAll();
-        nameEditField.value = colorCell.innerHTML;
-    }   
+        getThemeNameEditTxt().value = colorCell.innerHTML;
+    }
 }
 //------------------------------------------------------------------------------
 function replaceCssColors(nowyKolorGUI) {
@@ -45,5 +44,9 @@ function replaceCssColors(nowyKolorGUI) {
 //------------------------------------------------------------------------------
 function getThemeNameEditTxt() {
     return document.getElementById('dev_txt_motyw_nazwa');
+}
+//------------------------------------------------------------------------------
+function isDevMode() {
+    return getThemeNameEditTxt() !== undefined;
 }
 

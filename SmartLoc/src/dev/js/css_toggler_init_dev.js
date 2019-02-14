@@ -4,9 +4,6 @@
 // make sure globals are initiated
 getColorArrAndTemplate(kolorGUI);
 
-// Adding class "jscolor" to all the chosen DOM elements
-//addJscolorClasses(makeJscWindowElemsArr());
-
 // prepare window 'colors'
 resizeDialogColors();
 addButColorsActions();

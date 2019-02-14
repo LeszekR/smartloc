@@ -268,7 +268,7 @@ function getMessageLocationId(message) {
 function setRouteMarkerSelection(marker) {
     if (marker.getData().typ != "message")
         return;
-    marker.getDomNode().addClass("wybrany");
+    $(marker.getDomNode()).addClass("wybrany");
     przewinDoElementu(marker.getDomNode(), $("#wiadom_lista"));
     routeMapMarkerManager.centerOnMarker(marker);
 }
@@ -277,7 +277,7 @@ function setRouteMarkerSelection(marker) {
 function unsetRouteMarkerSelection(marker) {
     if (marker.getData().typ != "message") 
         return;
-    marker.getDomNode().removeClass("wybrany");
+    $(marker.getDomNode()).removeClass("wybrany");
 }
 
 //------------------------------------------------------------------------------
@@ -327,7 +327,6 @@ function prepareRouteData(markers) {
 
         data[i].typ = marker.getData().typ;
     }
-
     return data;
 }
 
