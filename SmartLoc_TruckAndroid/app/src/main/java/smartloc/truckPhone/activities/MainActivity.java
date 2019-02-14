@@ -12,6 +12,7 @@ import android.view.View;
 import android.widget.Button;
 
 import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.textMessages.TextMessageUIUtility;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.LanguageCodes;
@@ -31,6 +32,7 @@ public class MainActivity extends BaseActivity {
 
     //Constants
     private static final String LOG_TAG = "MainActivity";
+    private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
 
     @Override
     protected int getLayoutID() {
@@ -102,8 +104,24 @@ public class MainActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonExitOnClick(View view) {
-        AlertDialog confirm = ConfirmExitDialog.newInstance(this);
-        confirm.show();
+        
+        NotificationDialogFragment exitDialog = NotificationDialogFragment.newInstance(
+                getResources().getString(R.string.dialog_really_quit_title),
+                getResources().getString(R.string.dialog_really_quit),
+                getResources().getString(R.string.cancel),
+                getResources().getString(R.string.button_exit)
+        );
+
+        exitDialog.setCancelable(false);
+
+        exitDialog.setNegativeButtonListener(v -> exitDialog.dismiss());
+
+        exitDialog.setPositiveButtonListener(v -> {
+            LocationReadSave.saveCurrentLocation();
+            Util.exit();
+        });
+
+        exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);
     }
 
     //----------------------------------------------------------------------------------------------

@@ -12,7 +12,7 @@
 
     <string name="button_tracking_enable">Włącz zapis trasy GPS</string>
     <string name="button_ok">Ok</string>
-    <string name="button_exit">Zamknij SmartLoc</string>
+    <string name="button_exit">Zamknij</string>
     <string name="button_driving_style">Mój styl jazdy</string>
     <string name="button_current_order">Zlecenie aktualne</string>
     <string name="button_all_orders">Wszystkie zlecenia</string>
