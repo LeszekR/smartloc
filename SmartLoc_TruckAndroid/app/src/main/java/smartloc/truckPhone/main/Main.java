@@ -290,13 +290,15 @@ public class Main extends Application {
             // If application is launched second time, check RODO agreement, if refused, show info
             // and close up
             if (!persistentData.isRodoAccepted()) {
-                NotificationDialogFragment fragment =
-                        createNotificationDialog(getResources().getString(R.string.rodo_notification_title),
-                                getResources().getString(R.string.rodo_refused_message),
-                                "",
-                                getResources().getString(R.string.rodo_notification_negative_button_text));
+                NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                        getResources().getString(R.string.rodo_notification_title),
+                        getResources().getString(R.string.rodo_notification_message),
+                        "",
+                        getResources().getString(R.string.rodo_notification_negative_button_text)
+                );
 
-                fragment.setPositiveButtonListener((v) -> {
+                fragment.setCancelable(false);
+                fragment.setPositiveButtonListener(v -> {
                     fragment.dismiss();
                     activity.finish();
                     Util.exit();
@@ -305,22 +307,6 @@ public class Main extends Application {
                 fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
             }
         }
-    }
-
-    private NotificationDialogFragment createNotificationDialog(String title, String message,
-                                                                String negButtonText, String posButtonText)
-    {
-        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(title, message,
-                negButtonText, posButtonText);
-
-        fragment.setCancelable(false);
-
-        fragment.setPositiveButtonListener((v) -> {
-            Log.d(LOG_TAG, "Positive button listener");
-            fragment.dismiss();
-        });
-
-        return fragment;
     }
 
     //----------------------------------------------------------------------------------------------
