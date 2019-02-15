@@ -175,8 +175,6 @@ public class Util {
             try {
                 int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
                 if (off == 0) {
-                    //AlertDialog dialog = TurnOnGpsDialog.newInstance(activity);
-                    //dialog.show();
                     NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                             activity.getResources().getString(R.string.turn_on_gps_title),
                             activity.getResources().getString(R.string.turn_on_gps),
