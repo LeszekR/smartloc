@@ -8,7 +8,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
-import android.util.Log;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -19,7 +18,6 @@ import java.net.HttpURLConnection;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
-import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
@@ -27,7 +25,6 @@ import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NetworkErrorDialog;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
-import smartloc.truckPhone.dialogs.PhoneNumberDialog;
 import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.LocationTracker;
@@ -199,8 +196,9 @@ public class Main extends Application {
 
             // show phone number dialog
             if (getPhoneNumber() == null) {
-                AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
-                phoneNumberDialog.show();
+                // TODO Create phone number dialog
+                //AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
+                //phoneNumberDialog.show();
             }
 
             // show network error dialog
