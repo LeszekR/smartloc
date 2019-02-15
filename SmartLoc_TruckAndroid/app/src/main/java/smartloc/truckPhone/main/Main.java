@@ -222,12 +222,19 @@ public class Main extends Application {
                     // set password to null because it's invalid
                     persistentData.setPassword(null);
 
-                    AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
+                    /*AlertDialog networkErrorDialog = NetworkErrorDialog.newInstance(
                             activity,
                             statusCode,
                             lastNetworkRequestStatus.getResponse());
 
-                    networkErrorDialog.show();
+                    networkErrorDialog.show();*/
+
+                    NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
+                            activity, statusCode, lastNetworkRequestStatus.getResponse());
+
+                    networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
+
+                    networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(), "NETWORK_ERROR_DIALOG");
                 }
 
                 persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
