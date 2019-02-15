@@ -1,7 +1,6 @@
 package smartloc.truckPhone.utils;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -28,7 +27,6 @@ import java.util.Locale;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
-import smartloc.truckPhone.dialogs.TurnOnGpsDialog;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.TrackingOnOff;
