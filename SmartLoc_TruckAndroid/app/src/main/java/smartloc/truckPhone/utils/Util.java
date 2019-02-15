@@ -37,6 +37,8 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 //==================================================================================================
 public class Util {
 
+    private Util() {}
+
     //Constants
     private static final String LOG_TAG = "Util";
 
