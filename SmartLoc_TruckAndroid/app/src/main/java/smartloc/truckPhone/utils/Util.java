@@ -20,6 +20,7 @@ import com.google.android.gms.common.GoogleApiAvailability;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
+import java.net.HttpURLConnection;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -196,6 +197,53 @@ public class Util {
                 MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
             }
         }
+    }
+
+    /**
+     * Method that is responsible for creating various kinds of dialogs describing network errors.
+     *
+     * @author Dominik Kreński
+     * @since 2019-02-15
+     * @param activity Activity on which dialog will be displayed
+     * @param statusCode HTTP status code
+     * @param response Response from the server
+     * @return New instance of NotificationDialogFragment
+     */
+    public static NotificationDialogFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
+
+        String message = "";
+        String title = "";
+
+        if (statusCode == HttpURLConnection.HTTP_BAD_REQUEST) {
+
+            if (response != null) {
+                message = response;
+                title = activity.getResources().getString(R.string.authentication_error_title);
+            }
+        }
+        else if (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) {
+            message = activity.getResources().getString(R.string.authentication_error_message);
+
+            if (Main.getInstance().getPersistentData().hasEverHadPassword())
+                message += " " + activity.getResources().getString(R.string.contact_office);
+
+            title = activity.getResources().getString(R.string.authentication_error_title);
+        }
+        else {
+            message = activity.getResources().getString(R.string.default_network_error_message);
+
+            if (response != null)
+                message += "\n\n" + response;
+
+            title = activity.getResources().getString(R.string.default_network_error_title);
+        }
+
+        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                title, message, "", activity.getResources().getString(R.string.dialog_ok));
+
+        fragment.setCancelable(false);
+
+        return fragment;
     }
 
     //----------------------------------------------------------------------------------------------
