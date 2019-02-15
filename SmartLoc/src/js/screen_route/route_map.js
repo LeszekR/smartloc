@@ -5,8 +5,7 @@ var directionsService;
 var routeViewPolyline = null;
 var remainingRouteViewPolyline = null;
 
-
-//------------------------------------------------------------------------------
+//==============================================================================
 function makeRouteMap() {
     if (routeMap !== undefined)
         return;
@@ -29,29 +28,23 @@ function makeRouteMap() {
 
     directionsService = new google.maps.DirectionsService();
 }
-
 //------------------------------------------------------------------------------
 function drawRouteMap() {
-    makeRouteMap();
+//    makeRouteMap();
     drawRoute();
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
 }
-
 //------------------------------------------------------------------------------
 function drawRoute() {
-    routeMapMarkerManager.deleteAll();
-
+//    routeMapMarkerManager.deleteAll();
     clearRoutePolyline();
-
     if (routeData['adresy'] !== "") {
         routeData['adresy'].sort(sortAddress);
         drawRoutePolyline();
-
-        routeMapMarkerManager.centerAllMarkers();
+//        routeMapMarkerManager.centerAllMarkers();
     }
 }
-
 //------------------------------------------------------------------------------
 function clearRoutePolyline() {
     if (routeViewPolyline !== null)
@@ -60,7 +53,6 @@ function clearRoutePolyline() {
     if (remainingRouteViewPolyline !== null)
         remainingRouteViewPolyline.setMap(null);
 }
-
 //------------------------------------------------------------------------------
 function drawRoutePolyline() {
     if (routeData['pozycje'].length === 0 && routeData['adresy'].length === 0)
@@ -68,7 +60,6 @@ function drawRoutePolyline() {
     var coveredRoute = drawCoveredRoute();
     drawRemainingRoute(coveredRoute);
 }
-
 //------------------------------------------------------------------------------
 // Draws polyline of the route part ALREADY COVERED by the truck
 function drawCoveredRoute() {
@@ -98,7 +89,6 @@ function drawCoveredRoute() {
     }
     return route;
 }
-
 //------------------------------------------------------------------------------
 // Draws polyline of the route part NOT COVERED yet by the truck
 function drawRemainingRoute(coveredRoute) {
@@ -129,7 +119,6 @@ function drawRemainingRoute(coveredRoute) {
         return;
     
 
-
     // settting the beginning of the remaining route polyline
     var lastKnownPosition;
 
@@ -146,7 +135,6 @@ function drawRemainingRoute(coveredRoute) {
         lastKnownPosition = remainingAdrs[0];
         remainingAdrs.splice(0, 1);
     }
-
 
 
     // drawing the polyline on the map
@@ -181,7 +169,6 @@ function drawRemainingRoute(coveredRoute) {
             remainingRouteViewPolyline = null;
     });
 }
-
 //------------------------------------------------------------------------------
 function centerRouteMap() {
     var bounds = new google.maps.LatLngBounds();
@@ -224,12 +211,10 @@ function centerRouteMap() {
 
     setMapBounds(routeMap, bounds);
 }
-
 //------------------------------------------------------------------------------
 function messageSender(message) {
     return (message.do_kier == "1" ? "spedytor" : "kierowca");
 }
-
 //------------------------------------------------------------------------------
 function getMessageStatus(message) {
     if (message.c_poz !== "")
@@ -240,17 +225,14 @@ function getMessageStatus(message) {
 
     return "nadana";
 }
-
 //------------------------------------------------------------------------------
 function getAddressType(adres) {
     return (adres.zal_rozl === "zal" ? "loading" : "unloading");
 }
-
 //------------------------------------------------------------------------------
 function getAddressStatus(address) {
     return (address.status === "t" ? "visited" : "before");
 }
-
 //------------------------------------------------------------------------------
 function getMessageLocationId(message) {
     if (message.do_kier == "1") {
@@ -263,7 +245,6 @@ function getMessageLocationId(message) {
     }
     return message.n_poz;
 }
-
 //------------------------------------------------------------------------------
 function setRouteMarkerSelection(marker) {
     if (marker.getData().typ != "message")
@@ -272,20 +253,17 @@ function setRouteMarkerSelection(marker) {
     przewinDoElementu(marker.getDomNode(), $("#wiadom_lista"));
     routeMapMarkerManager.centerOnMarker(marker);
 }
-
 //------------------------------------------------------------------------------
 function unsetRouteMarkerSelection(marker) {
     if (marker.getData().typ != "message") 
         return;
     $(marker.getDomNode()).removeClass("wybrany");
 }
-
 //------------------------------------------------------------------------------
 function unselectAllMessages(e) {
     if ($(e.target).is("#wiadom_lista")) 
         routeMapMarkerManager.deselectAll();
 }
-
 //------------------------------------------------------------------------------
 function showRoutePointDataWindow(marker) {
     var data = prepareRouteData([marker]);
@@ -299,19 +277,16 @@ function showRoutePointDataWindow(marker) {
     var tooltipWindow = tworzOknoDaneTrasy(data);
     routeMapMarkerManager.showMarkerInformation(marker, tooltipWindow, delay);
 }
-
 //------------------------------------------------------------------------------
 function showRoutePointsGroupDataWindow(grupa) {
     var data = prepareRouteData(grupa.getAllMarkers());
     var tooltipWindow = tworzOknoDaneTrasy(data);
     routeMapMarkerManager.showMarkerInformation(grupa, tooltipWindow, czas_opozn_dymkow_mapy_wiad);
 }
-
 //------------------------------------------------------------------------------
 function hideRoutePointDataWindow() {
     routeMapMarkerManager.hideMarkerInformation();
 }
-
 //------------------------------------------------------------------------------
 function prepareRouteData(markers) {
     var data = [];
@@ -329,7 +304,6 @@ function prepareRouteData(markers) {
     }
     return data;
 }
-
 //------------------------------------------------------------------------------
 function sortPositByTime(a, b) {
     if (a.t != b.t)
@@ -337,17 +311,14 @@ function sortPositByTime(a, b) {
 
     return parseInt(a.id) - parseInt(b.id);
 }
-
 //------------------------------------------------------------------------------
 function sortAddress(a, b) {
     if (a.zal_rozl !== b.zal_rozl)
         return a.zal_rozl === 'zal' ? -1 : 1;
     return parseInt(a.kolejn) - parseInt(b.kolejn);
 }
-
 //------------------------------------------------------------------------------
 function newMapMessage(msgData, msgNode) {
-
     var locationId = getMessageLocationId(msgData);
     if (locationId == null)
         return;
@@ -357,26 +328,20 @@ function newMapMessage(msgData, msgNode) {
         return;
 
     var id = "W" + msgData.id_wiad;
-
     var marker = new MarkerRouteMsg(id, location, msgNode);
-
     marker.setData({
         typ: "message",
         message: msgData,
     });
-
     routeMapMarkerManager.addMarker(marker);
 }
-
 //------------------------------------------------------------------------------
 function messageMapUpdate(msgData, msgNode) {
     routeMapMarkerManager.deleteMarker("W" + msgData.id);
     newMapMessage(msgData, msgNode);
 }
-
 //------------------------------------------------------------------------------
 function newRouteAddrMarker(address) {
-
     var location = getLatLngObject(address);
     if (location === null)
         return;
@@ -384,16 +349,13 @@ function newRouteAddrMarker(address) {
     var id = "A" + address.id;
     var typ = getAddressType(address);
     var marker = new MarkerRouteAddr(id, location, typ, address.status);
-
     marker.setData({
         typ: typ,
         adres: address,
         ordTruck: currentOrderId + ':' + currentTruckNo
     });
-
     routeMapMarkerManager.addMarker(marker);
 }
-
 //------------------------------------------------------------------------------
 function routeAddressUpdate(address) {
     routeMapMarkerManager.deleteMarker("A" + address.id);

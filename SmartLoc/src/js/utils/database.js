@@ -21,9 +21,9 @@ function dajSamochody() {
 function ustawSamochody(json) {
     if (!sprawdzBlad(json))
         return;
-    var newTruckData = JSON.parse(json).samochody;
-    truckData = newTruckData;
-    truckDataAll['currentOrders'] = newTruckData;
+    var newTruckDataArr = JSON.parse(json).samochody;
+    truckDataArr = newTruckDataArr;
+    truckDataAllScreens['currentOrders'] = newTruckDataArr;
 }
 
 //------------------------------------------------------------------------------
@@ -83,9 +83,9 @@ function dajZlecZamkn() {
 function ustawZlecZamkn(json) {
     if (!sprawdzBlad(json))
         return;
-    truckDataAll['closedOrders'] = [];
-    truckDataAll['closedOrders'] = JSON.parse(json).samochody;
-    truckData = truckDataAll['closedOrders'];
+    truckDataAllScreens['closedOrders'] = [];
+    truckDataAllScreens['closedOrders'] = JSON.parse(json).samochody;
+    truckDataArr = truckDataAllScreens['closedOrders'];
 }
 
 
@@ -150,7 +150,7 @@ function saveColorTheme(name, themeObj, themeId) {
 }
 //------------------------------------------------------------------------------
 function deleteColorTheme(name, id) {
-    ajaxPost(setColorThemes, '/php/colors/db_theme_del.php', true, 'id=' + id + '&name=' + name);    
+    ajaxPost(setColorThemes, '/php/colors/db_theme_del.php', true, 'id=' + id + '&name=' + name);
 }
 
 
@@ -256,7 +256,7 @@ function wynikZapytBazy(tekst) {
         dialog(tekst);
 }
 //------------------------------------------------------------------------------
-function markMessageAsRead(message) {
+function dbMarkMessageAsRead(message) {
     $.post('../php/msg_office/office_read_confirm.php',
             {
                 id: message.id_wiad
@@ -333,12 +333,12 @@ function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
 
         var oldHash = dataHashes[url];
         if (oldHash !== undefined) {
-
-            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
-                argumenty = '';
-            else
-                argumenty += "&";
-            argumenty += "previousDataHash=" + oldHash;
+//            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
+//                argumenty = '';
+//            else
+//                argumenty += "&";
+            let noArgs = typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '';
+            argumenty += (noArgs ? '' : "&") + "previousDataHash=" + oldHash;
         }
 
         ajaxGet(newOnlyCallback, url, asynch, argumenty);

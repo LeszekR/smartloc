@@ -262,13 +262,13 @@ function wstawOpisy() {
 }
 
 //------------------------------------------------------------------------------
-function wstawOpisyElementu(nazwa) {
-    var element;
-    if (typeof nazwa === 'string')
-        element = document.getElementById(nazwa);
-    else
-        element = nazwa;
-
+function wstawOpisyElementu(nameOrNode) {
+//    var element;
+//    if (typeof nazwa === 'string')
+//        element = document.getElementById(nazwa);
+//    else
+//        element = nazwa;
+    let element = (typeof nameOrNode === 'string') ? document.getElementById(nameOrNode) : nameOrNode;
     Array.from(element.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
 

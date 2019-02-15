@@ -56,17 +56,17 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
     foreach ($truckArr as $regNo) {
 
         BazaPg::Begin();
-        $truckData = selTruckIdPhone($regNo);
+        $truckDataArr = selTruckIdPhone($regNo);
 
 
-        if ($truckData === false) {
+        if ($truckDataArr === false) {
             echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo<br>";
             logError(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo", true);
             continue;
         }
 
-        $samochod_id = $truckData['samochod_id'];
-        $telefon = $truckData['telefon'];
+        $samochod_id = $truckDataArr['samochod_id'];
+        $telefon = $truckDataArr['telefon'];
 
 
         // no firebase id for the phone

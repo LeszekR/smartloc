@@ -73,7 +73,7 @@ function switchView(replaceTrucks) {
     listBody = listBodyAll[actiView];
 
     // przestawienie aktualnej tablicy ze zleceniami dla filtrów, sortowania, odświeżania
-    truckData = truckDataAll[actiView];
+    truckDataArr = truckDataAllScreens[actiView];
 
     // przywórcenie ostatnich ustawień filtrów dla aktualnego ekranu zleceń i samomchodów
     filt = filtAll[actiView];

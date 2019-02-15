@@ -143,13 +143,15 @@ MarkerManager.prototype.deleteMarker = function (marker) {
     var index = this.getMarkerIndex(marker);
     if (index === null)
         return false;
+    
+    let markerObj = this.markers[index];
 
 //    var id = this.markers[index].getId();
 //
 //    if (this.markerToLayerRefs[id] !== null) {
 //        this.deleteMarkerFromGroup(this.markers[index]);
 //        this.deleteMarkerFromGroup(marker);
-    this.markerLayers[marker.getLayerName()].deleteMarker(marker);
+    this.markerLayers[markerObj.getLayerName()].deleteMarker(marker);
     this.refreshGroups();
 //    }
     this.markers[index].setVisibility(false);
