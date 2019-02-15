@@ -1,0 +1,25 @@
+#dev_okno_kolory {
+    padding: 1rem;
+    padding-right: 5%;
+    padding-left: 5%;
+}
+#dev_txt_motyw_nazwa {
+    height: 2rem;
+    margin-bottom: 1rem;
+    text-align: left;
+    padding-left: 0.4rem;
+}
+#dev_okno_kolory_zapisz {
+    display: block;
+    height: 1.3rem;
+}
+/*#dev_prz_motyw_pokaz_nowy {
+    width: 5.5rem;
+    float: left;
+}*/
+#dev_prz_motyw_zapisz_nowy,
+#dev_prz_motyw_zapisz_zmiany,
+#dev_prz_motyw_usun {
+    width: 6rem;
+    float: right;
+}

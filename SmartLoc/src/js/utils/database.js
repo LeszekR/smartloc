@@ -21,9 +21,9 @@ function dajSamochody() {
 function ustawSamochody(json) {
     if (!sprawdzBlad(json))
         return;
-    var newTruckData = JSON.parse(json).samochody;
-    truckData = newTruckData;
-    truckDataAll['currentOrders'] = newTruckData;
+    var newTruckDataArr = JSON.parse(json).samochody;
+    truckDataArr = newTruckDataArr;
+    truckDataAllScreens['currentOrders'] = newTruckDataArr;
 }
 
 //------------------------------------------------------------------------------
@@ -51,7 +51,6 @@ function ustawTrase(json) {
 
 // FORM ZLECENIA ZAMKNIĘTE
 //==============================================================================
-//------------------------------------------------------------------------------
 function dajComboZlecZamkn() {
     ajaxGet(ustawComboZlecZamkn, '/php/data_get/daj_combo_zlec_zamkn.php', false, '');
 }
@@ -84,9 +83,9 @@ function dajZlecZamkn() {
 function ustawZlecZamkn(json) {
     if (!sprawdzBlad(json))
         return;
-    truckDataAll['closedOrders'] = [];
-    truckDataAll['closedOrders'] = JSON.parse(json).samochody;
-    truckData = truckDataAll['closedOrders'];
+    truckDataAllScreens['closedOrders'] = [];
+    truckDataAllScreens['closedOrders'] = JSON.parse(json).samochody;
+    truckDataArr = truckDataAllScreens['closedOrders'];
 }
 
 
@@ -101,7 +100,6 @@ function ustawZlecWyslane(json) {
         return;
     dane_zlec_wysl = JSON.parse(json).zlecenie;
 }
-
 //------------------------------------------------------------------------------
 function dajAdresyPelne(nrZlecenia) {
     ajaxGet(ustawAdresyPelne, '/php/data_get/daj_adresy.php', false, 'zlecenie=' + nrZlecenia + '&pelne=true');
@@ -112,16 +110,52 @@ function ustawAdresyPelne(json) {
     dan_adr_pelne = JSON.parse(json).adresy;
 }
 
-//------------------------------------------------------------------------------
-function dajKolory(kolor) {
-    ajaxGet(ustawMotyw, '/php/webpage/colours.php', true, 'kolor=' + kolor);
-}
 
+// COLORS
+// =============================================================================
+function getColorThemes() {
+    ajaxGet(setColorThemes, '/php/colors/get_color_themes.php', false);
+}
+function setColorThemes(json) {
+    if (!sprawdzBlad(json))
+        return;
+    let colorThemesObj = JSON.parse(json).colorThemes;
+    makeThemesTable(colorThemesObj);
+}
+//------------------------------------------------------------------------------
+function getColorArrAndTemplate(themeId) {
+    let themeGet = themeId ? 'kolor=' + themeId : '';
+    ajaxGet(setColorArrAndTemplate, '/../../php/colors/get_color_arr_templ.php', false, themeGet);
+}
+function setColorArrAndTemplate(json) {
+    if (!sprawdzBlad(json))
+        return;
+    let colorArrTempl = JSON.parse(json).colorArrayAndTemplate;
+    cssPlaceholdGlobObj = colorArrTempl.colorArray;
+    cssLinkTemplate = colorArrTempl.colorCssTemplate;
+    let themeId = colorArrTempl.themeId;
+    if (themeId !== kolorGUI) {
+        changeGlobalCss();
+        kolorGUI = themeId;
+    }
+}
+//------------------------------------------------------------------------------
+function saveColorTheme(name, themeObj, themeId) {
+    let nameArg, themeObjArg, themeIdArg = '';
+    nameArg = 'name=' + name;
+    themeObjArg = '&themeObj=' + JSON.stringify(themeObj);
+    if (themeId)
+        themeIdArg = '&id=' + themeId;
+    ajaxPost(setColorThemes, '/php/colors/db_theme_save.php', true, nameArg + themeObjArg + themeIdArg, );
+}
+//------------------------------------------------------------------------------
+function deleteColorTheme(name, id) {
+    ajaxPost(setColorThemes, '/php/colors/db_theme_del.php', true, 'id=' + id + '&name=' + name);
+}
 
 
 // FORM NOWY UŻYTKOWNIK
 //==============================================================================
-//------------------------------------------------------------------------------
 function dajGrupy() {
     ajaxGet(ustawGrupy, '/php/data_get/daj_grupy.php', false, '');
 }
@@ -130,7 +164,6 @@ function ustawGrupy(json) {
         return;
     daneGrupy = JSON.parse(json).grupy;
 }
-
 //------------------------------------------------------------------------------
 function dajKontrahentow() {
     ajaxGet(ustawKontrah, '/php/data_get/daj_kontrahentow.php', false, '');
@@ -140,11 +173,9 @@ function ustawKontrah(json) {
         return;
     daneKontrah = JSON.parse(json).kontrahenci;
 }
-
 //------------------------------------------------------------------------------
 function zapiszUzytk() {
     var form = $('#form_nowy_uzytk');
-
     $.ajax({
         method: 'POST',
         url: '../php/data_record/record_user.php',
@@ -181,7 +212,6 @@ function updStatusAddr() {
         error: httpErrorShow
     });
 }
-
 //------------------------------------------------------------------------------
 function updStatusOrd() {
     $.ajax({
@@ -200,7 +230,6 @@ function updStatusOrd() {
 
 // INNE
 //==============================================================================
-//------------------------------------------------------------------------------
 function dajSlownik(jezyk) {
     if (jezyk === undefined)
         ajaxGet(ustawSlownik, './php/data_get/daj_slownik.php', false);
@@ -213,7 +242,6 @@ function ustawSlownik(json) {
     slownik = JSON.parse(json);
     wstawOpisy();
 }
-
 //------------------------------------------------------------------------------
 function sprawdzBlad(json) {
     if (json.substring(0, 20).replace(/\s+/g, '').indexOf("{") != 0) {
@@ -222,22 +250,19 @@ function sprawdzBlad(json) {
     }
     return true;
 }
-
 //------------------------------------------------------------------------------
 function wynikZapytBazy(tekst) {
     if (tekst !== null)
         dialog(tekst);
 }
-
 //------------------------------------------------------------------------------
-function markMessageAsRead(message) {
+function dbMarkMessageAsRead(message) {
     $.post('../php/msg_office/office_read_confirm.php',
             {
                 id: message.id_wiad
             },
             wynikZapytBazy);
 }
-
 //------------------------------------------------------------------------------
 function postSendTrpOrder(data) {
     $.ajax(
@@ -284,52 +309,43 @@ function ajaxGet(funkcja, url, asynch, argumenty, naglowki) {
 
     if (argumenty != '')
         url += "?" + argumenty;
-
     var xhttp = new XMLHttpRequest();
     xhttp.open("GET", url, asynch);
-
     dodajNaglowki(xhttp, naglowki);
-
     xhttp.onreadystatechange = function () {
         if (this.readyState == 4 && this.status == 200)
             funkcja(this.responseText);
     };
     xhttp.send();
 }
-
 //------------------------------------------------------------------------------
 function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
     (function (callback, url) {
         var newOnlyCallback = function (data) {
             if (data == null || data == '')
                 return;
-
             var newHash = md5(data);
             if (oldHash == newHash)
                 return;
-
             dataHashes[url] = newHash;
             callback(data);
         }
 
         var oldHash = dataHashes[url];
-
         if (oldHash !== undefined) {
-
-            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
-                argumenty = '';
-            else
-                argumenty += "&";
-
-            argumenty += "previousDataHash=" + oldHash;
+//            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
+//                argumenty = '';
+//            else
+//                argumenty += "&";
+            let noArgs = typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '';
+            argumenty += (noArgs ? '' : "&") + "previousDataHash=" + oldHash;
         }
 
         ajaxGet(newOnlyCallback, url, asynch, argumenty);
     })(funkcja, url);
 }
-
 //------------------------------------------------------------------------------
-function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
+function ajaxPost(successCallback, url, asynch, argumenty, naglowki) {
 
     arg = argumenty.split('&');
     var daneWyslij = new FormData();
@@ -338,22 +354,24 @@ function ajaxPost(funkcja, url, asynch, argumenty, naglowki) {
         daneWyslij.append(a[0], a[1]);
     }
 
-    // wysłanie do serwera
-    $.ajax(
-            {
-                type: 'POST',
-                url: url,
-                data: daneWyslij,
-                cache: false,
-                contentType: false,
-                processData: false,
-                async: asynch,
-                success: funkcja,
-                error: httpErrorShow
-            });
+//    addHeaders = function (xhrObj, naglowki) {
+//            xhrObj.setRequestHeader("Content-Type", "application/json");
+//            xhrObj.setRequestHeader("Accept", "application/json");
+//        }
+
+// wysłanie do serwera
+    $.ajax({
+        type: 'POST',
+        url: url,
+        data: daneWyslij,
+        cache: false,
+        contentType: false,
+        processData: false,
+        async: asynch,
+        success: successCallback,
+        error: httpErrorShow
+    });
 }
-
-
 //------------------------------------------------------------------------------
 function dodajNaglowki(xhttp, naglowki) {
     if (naglowki !== undefined && naglowki !== null)

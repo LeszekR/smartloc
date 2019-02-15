@@ -23,6 +23,13 @@ function getHttpArg($httpArgs, $argName, $continueOnEmpty = true, $type = 'text'
             case 'password':
                 return sanitizePassword($httpArgs[$argName]);
                 break;
+            case 'json':
+                $argRaw = $httpArgs[$argName];
+                $argDecoded = htmlspecialchars_decode($argRaw);
+                $argObjOrArr = json_decode($argDecoded);
+                return $argObjOrArr;
+//                return json_decode(htmlspecialchars_decode($httpArgs[$argName]));
+                break;
         }
     }
     else if ($continueOnEmpty) {

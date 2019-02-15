@@ -1,4 +1,7 @@
-////------------------------------------------------------------------------------
+"use strict"
+
+
+//////------------------------------------------------------------------------------
 //function refreshData(dataTab, key, getData, compareKeys,
 //        onNewElement, onDeleteElement, onModifyElement,
 //        fillLackingFields) {
@@ -25,7 +28,7 @@ function mergeArrays(
         onNewElement, onDeleteElement, onModifyElement,
         fillLackingFields) {
 
-    var dataChanged;
+    let arrayChanged, dataChanged, keyAdded, rowAdded;
 
     // a row may be identified by more than one field
     var idFields = rowIdFieldNames.split(",");
@@ -33,15 +36,15 @@ function mergeArrays(
     var fieldName;
 
     // searching for corresponding rows in two sets of data - old and new
-    var newData, oldData;
+    var newData, oldData, i, j, key;
 
-    for (var i in newArray) {
+    for (i in newArray) {
         newData = newArray[i];
 
         rowFound = false;
 
         // searching rows of new data
-        for (var j in oldArray) {
+        for (j in oldArray) {
             oldData = oldArray[j];
 
             // checking the first row-identity field
@@ -68,36 +71,42 @@ function mergeArrays(
         if (rowFound) {
 
             // transfer of fields: wiersz, wybierz, znacznik, etc.
-            var keyAdded;
-            for (var key in oldData) {
+            for (key in oldData) {
+                keyAdded = dataChanged = false;
 
-                keyAdded = false;
                 if (!(key in newData) && fillLackingFields) {
                     newData[key] = oldData[key];
                     keyAdded = true;
                 }
-                else if (newData[key] != oldData[key] && onModifyElement !== null)
-                    dataChanged = true;
+                else if (newData[key] != oldData[key]) {
 
-                if (dataChanged || keyAdded)
-                    onModifyElement(oldData, newData);
+                    if (dataChanged && onModifyElement !== null)
+                        onModifyElement(oldData, newData);
+                    
+                    dataChanged = true;
+                }
+
+                arrayChanged = arrayChanged || dataChanged || keyAdded;
             }
             oldArray.splice(j, 1);
         }
 
 
         // creating new row
-        else if (onNewElement != null)
+        else if (onNewElement != null) {
             onNewElement(newData, i);
+            arrayChanged = true;
+        }
     }
 
 
     // deleting of the remaining rows
+    arrayChanged = arrayChanged || oldArray.length > 0;
     if (onDeleteElement !== null)
-        for (var i in oldArray)
+        for (i in oldArray)
             onDeleteElement(oldArray[i], i);
 
-    return dataChanged;
+    return arrayChanged;
 }
 
 //------------------------------------------------------------------------------

@@ -38,14 +38,14 @@ function sortTrucks(e) {
 
 //------------------------------------------------------------------------------
 function sortTruckTable() {
-    if (truckData.prop && truckData.prop.constructor !== Array)
+    if (truckDataArr.prop && truckDataArr.prop.constructor !== Array)
         return;
     
-    truckData.sort(sortFunc);
+    truckDataArr.sort(sortFunc);
 
     listBody.innerHTML = "";
-    for (var i in truckData)
-        listBody.appendChild(truckData[i]["wiersz"]);
+    for (var i in truckDataArr)
+        listBody.appendChild(truckDataArr[i]["wiersz"]);
 }
 
 
@@ -131,8 +131,8 @@ function sortCzasDojazdu(wiersz_1, wiersz_2) {
 //function sortTrucksListeSamoch() {
 ////    var listBody = dajElemPoId("samoch_lista_body");
 //    listBody.innerHTML = "";
-//    for (var i in truckData)
-//        listBody.appendChild(truckData[i]["wiersz"]);
+//    for (var i in truckDataArr)
+//        listBody.appendChild(truckDataArr[i]["wiersz"]);
 //}
 
 

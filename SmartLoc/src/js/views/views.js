@@ -130,7 +130,7 @@ function ukryjOknoZlecZamkn(cancel) {
 function pokazZdjecie(powiazanaWiadomosc) {
     stopTimer();
     wiadZrodlowa = powiazanaWiadomosc;
-    zdj = routeData['wiadomosci'][powiazanaWiadomosc.wiersz_routeData['wiadomosci']]["plik"];
+    zdj = routeData['wiadomosci'][powiazanaWiadomosc.wiersz_dane_wiad['wiadomosci']]["plik"];
     zdj = zdj.replace(/-m\./, '\.');
     var canvasElem = dajElemPoId("wiadomosc_zdjecie_duze");
     wstawZdjecie(canvasElem, zdj, true);
@@ -223,7 +223,7 @@ function ukryjFiltrSamochodow() {
 
 // MENU
 //==============================================================================
-function pokazMenu() {
+function pokazMenu(e) {
     var przycisk = dajElemPoId("prz_ustawienia");
     var menu = dajElemPoId("okno_menu");
     var przycRect = przycisk.getBoundingClientRect();
@@ -262,6 +262,7 @@ function ukryjMenuZlecZamkn() {
 // OKNO KOLORY
 //==============================================================================
 function pokazKolory() {
+    getColorThemes();
     ukryjMenu();
     pokazElement("szyba,okno_kolory");
 }

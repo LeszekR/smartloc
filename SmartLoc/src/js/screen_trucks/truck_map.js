@@ -27,18 +27,18 @@ function showTruckMap() {
 }
 
 //------------------------------------------------------------------------------
-function addCarOntoMap(truckData) {
+function addCarOntoMap(oneTruckData) {
 
-    var location = getTruckLatLngObject(truckData);
+    var location = getTruckLatLngObject(oneTruckData);
     if (location === null)
         return;
 
 
-//    var id = truckData.sam_nr_rej;
+//    var id = truckDataArr.sam_nr_rej;
 //
 //    var iconData = markerIconsData.trucks.truck;
 //
-//    if (truckData.nowa_wiadom == "t")
+//    if (truckDataArr.nowa_wiadom == "t")
 //        iconData = iconData.newMessage;
 //
 //    else
@@ -49,15 +49,15 @@ function addCarOntoMap(truckData) {
 //    var selectedIcon = iconData.selected;
 
     var marker = new MarkerTruck(
-            truckData.nr_zlec_naszego + ':' + truckData.sam_nr_rej,
+            oneTruckData.nr_zlec_naszego + ':' + oneTruckData.sam_nr_rej,
             location,
-            truckData.wiersz,
-            truckData.nowa_wiadom);
+            oneTruckData.wiersz,
+            oneTruckData.nowa_wiadom);
 
-    truckData.marker = marker;
+    oneTruckData.marker = marker;
 
     marker.setData({
-        truck: truckData,
+        truck: oneTruckData,
     });
 
 //    truckMapMarkerManager.addMarker(marker);

@@ -59,6 +59,8 @@ function ukryjJedenElem(nazwa, jquer) {
 
 //------------------------------------------------------------------------------
 function escZamknijDialog(evt) {
+    
+    if (openDialogs.length == 0) return;
 
     evt = evt || window.event;
     var isEscape = false;

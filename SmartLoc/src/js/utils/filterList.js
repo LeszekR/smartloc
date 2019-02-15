@@ -81,18 +81,18 @@ function refreshFiltering(background) {
 	for (var f in filt){
 		var filter = filt[f];
 		
-		for (var i in truckData){
+		for (var i in truckDataArr){
 			filtrujWiersz(filter, i);
 		}
 	}
 
     var wiersz;
-    for (var i in truckData) {
+    for (var i in truckDataArr) {
 
-        wiersz = truckData[i]["wiersz"];
-        var znacznik = truckData[i].marker
+        wiersz = truckDataArr[i]["wiersz"];
+        var znacznik = truckDataArr[i].marker
 
-        if (pokazWiersz(truckData, i)) {
+        if (pokazWiersz(truckDataArr, i)) {
             wiersz.classList.remove("ukryj");
             changeTruckMarkerVisibility(znacznik, true);
         }
@@ -117,8 +117,8 @@ function odkryjFiltryAllSamoch() {
 
 //------------------------------------------------------------------------------
 function odkryjFiltrKolumnySamoch() {
-    for (var i in truckData)
-        zapiszFiltrKolumny(truckData, filtColumn, i, true)
+    for (var i in truckDataArr)
+        zapiszFiltrKolumny(truckDataArr, filtColumn, i, true)
 
     ukryjFiltrSamochodow();
     refreshFiltering(false);
@@ -132,11 +132,11 @@ function ukryjPelneSamoch() {
     filtrujSamochody(false)
 }
 function filtrujSamochody(pokazPelne) {
-    for (var i in truckData)
-        if (truckData[i][filtColumn] != "")
-            zapiszFiltrKolumny(truckData, filtColumn, i, pokazPelne)
+    for (var i in truckDataArr)
+        if (truckDataArr[i][filtColumn] != "")
+            zapiszFiltrKolumny(truckDataArr, filtColumn, i, pokazPelne)
         else
-            zapiszFiltrKolumny(truckData, filtColumn, i, !pokazPelne)
+            zapiszFiltrKolumny(truckDataArr, filtColumn, i, !pokazPelne)
 
     ukryjFiltrSamochodow();
     refreshFiltering(false);
@@ -260,9 +260,9 @@ function listaElementowKolumny(filtColumn) {
     var elementy = {};
     var lu = [];
 
-    for (var i in truckData)
-        if (pokazWiersz(truckData, i, filtColumn))
-            lista.push(truckData[i][filtColumn]);
+    for (var i in truckDataArr)
+        if (pokazWiersz(truckDataArr, i, filtColumn))
+            lista.push(truckDataArr[i][filtColumn]);
 
     lista = lista.sort();
 
@@ -334,7 +334,7 @@ function filtruj() {
 //------------------------------------------------------------------------------
 function filtrujWiersz(filtr, i) {
 
-    var wart = truckData[i][filtColumn].toLowerCase();
+    var wart = truckDataArr[i][filtColumn].toLowerCase();
     var pokaz;
 
     var kryteria = {
@@ -441,15 +441,15 @@ function filtrujWiersz(filtr, i) {
     }
 
     // zapisanie wyniku dla srawdzowego wiersza tablicy danych
-    zapiszFiltrKolumny(truckData, filtColumn, i, pokaz);
+    zapiszFiltrKolumny(truckDataArr, filtColumn, i, pokaz);
 }
 
 //------------------------------------------------------------------------------
-// zapisuje filtr każdej kolumny na osobnej pozycji stringu 'filtry' w tablicy 'truckData'
+// zapisuje filtr każdej kolumny na osobnej pozycji stringu 'filtry' w tablicy 'truckDataArr'
 // to pozwala na nakładanie wielu filtrów bez dodawania pola do tablicy dla każdego z nich
 function zapiszFiltrKolumny(tablica, filtColumn, i, pokaz) {
 
-    var stanFiltrow = truckData[i]["filtry"];
+    var stanFiltrow = truckDataArr[i]["filtry"];
 
     if (stanFiltrow == undefined)
         stanFiltrow = "1111111111111";
@@ -457,7 +457,7 @@ function zapiszFiltrKolumny(tablica, filtColumn, i, pokaz) {
     var poz = dajIndeksKolumny(tablica, filtColumn);
     stanFiltrow = zmienStanFiltra(stanFiltrow, pokaz, poz);
 
-    truckData[i]["filtry"] = stanFiltrow;
+    truckDataArr[i]["filtry"] = stanFiltrow;
 }
 
 //------------------------------------------------------------------------------
@@ -471,7 +471,7 @@ function zmienStanFiltra(stanFiltrow, pokaz, poz) {
 function dajIndeksKolumny(tablica, filtColumn) {
     var poz;
     switch (tablica) {
-        case truckData:
+        case truckDataArr:
         {
             poz = filtListColumns;
             break;

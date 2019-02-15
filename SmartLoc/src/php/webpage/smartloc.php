@@ -21,11 +21,12 @@ $slownik = dajSlownik(false);
         <link rel="icon" href="data:,">
         
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/colors/get_color_file.php"> 
+        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="../php/colors/get_color_arr_templ.php">--> 
         <link rel="stylesheet" type="text/css" href="../css/0000_smartloc.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0001_wymiary.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0002_wymiary_okno.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="../php/webpage/colours.php"> 
         <link rel="stylesheet" type="text/css" href="../css/0100_logowanie.css">
         <link rel="stylesheet" type="text/css" href="../css/0101_samochody.css"> 
         <link rel="stylesheet" type="text/css" href="../css/0103_mapa.css"> 
@@ -56,6 +57,8 @@ $slownik = dajSlownik(false);
         <script src="../js/utils/sort.js"></script>
         <script src="../js/utils/variables.js"></script>
 
+        <script src="../js/utils/css_toggler.js"></script>
+
         <script src="../js/views/viewParams.js"></script>
         <script src="../js/views/viewSwitch.js"></script>
         <script src="../js/views/viewUtils.js"></script>
@@ -84,12 +87,13 @@ $slownik = dajSlownik(false);
         <script src="../js/screen_route/geofencing.js"></script>
 
         <script src="../js/dialog/dialog.js"></script>
-        <script src="../js/dialog/window_orders_closed.js"></script>
-        <script src="../js/dialog/window_truck_actions.js"></script>
         <script src="../js/screen_trucks/truck_data.js"></script>
         <script src="../js/screen_route/route_data.js"></script>
         <script src="../js/screen_orders/new_order.js"></script>
+        <script src="../js/dialog/window_colors.js"></script>
         <script src="../js/dialog/window_log_in.js"></script>
+        <script src="../js/dialog/window_orders_closed.js"></script>
+        <script src="../js/dialog/window_truck_actions.js"></script>
         <script src="../js/components/form_field.js"></script>
 
         
@@ -141,21 +145,12 @@ $slownik = dajSlownik(false);
 
     <body onload="smartloc_init()">
 
-        <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
-        <?php if($gr == 100){ ?>
-        <script src="../dev/js/jscolor.js"></script>
-	<script>
-	function setTextColor(picker) {document.getElementById('prawa_menu').style.backgroundColor = '#' + picker.toString()}
-	</script>
-        <?php } ?>
-        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-
         <div id="smartloc">
 
-            <!--=============================================================-->
+            <!-- lewa =======================================================-->
             <div id="lewa" class="lewa_glowna">
 
-                <!--=========================================================-->
+                <!-- samochody ==============================================-->
                 <div id="samochody">
                     <div id="samoch_naglowki" class="naglowki">
                         <table id="samoch_nag" class="nag">
@@ -201,13 +196,12 @@ $slownik = dajSlownik(false);
                         </table>
                     </div>
                     <div id="samoch_lista" class="lista">
-<!--                        <table id="samoch_lista_tab" class="lista_tab">
-                        </table>-->
+                        <!--<table id="samoch_lista_tab" class="lista_tab"></table>-->
                     </div>
                 </div>
 
                 <?php if($gr < 3 || $gr == 100){ ?>
-                <!--=========================================================-->
+                <!-- zlecenia ===============================================-->
                 <div id="zlecenia" class="ukryj">
                     <div id="zlec_naglowki" class="naglowki">
                         <table id="zlec_nag" class="nag">
@@ -243,7 +237,7 @@ $slownik = dajSlownik(false);
                 <?php } ?>
 
                 <?php if($gr!=3){ ?>
-                <!--=========================================================-->
+                <!-- wiadom_naglowki ========================================-->
                 <div id="wiadom_naglowki" class="ukryj">
                     <div id="wiadom_zlec_nasze" class="wiadom_naglow">
                         <h2 data-tx="zlecenie"></h2>
@@ -286,25 +280,24 @@ $slownik = dajSlownik(false);
                 <?php } ?>
             </div>
 
-
-            <!--=============================================================-->
+            <!-- prawa ======================================================-->
             <div id="prawa" class="prawa_glowna">
 
-                <!--=========================================================-->
-                <div id="prawa_menu" <?php if($gr == 100){ ?>class="jscolor {valueElement:null, onFineChange:'setTextColor(this)'}}"<?php } ?>>
+                <!-- prawa_menu =============================================-->
+                <div id="prawa_menu">
                     <input id="prz_showLeftPanel" type="button" class="przyc_maly przyc_lewy ukryj" value=">">
                     <input id="prz_hideLeftPanel" type="button" class="przyc_maly przyc_lewy" value="<">
                     
                     <!--<input id="prz_zamknij" type="button" class="przyc_sredni" data-tx="zamknij" value=" ">-->
                     <input id="prz_ustawienia" type="button" class="przyc_sredni" data-tx="ustawienia" value=" ">
 
-<!--                    <input id="prz_A" type="button" class="przyc_maly" data-tx="A" value=" ">
-                    <input id="prz_a" type="button" class="przyc_maly" data-tx="a" value=" ">-->
-
                     <input id="prz_fr" type="button" class="przyc_maly" data-tx="fr" value=" ">
                     <input id="prz_en" type="button" class="przyc_maly" data-tx="en" value=" ">
                     <input id="prz_pl" type="button" class="przyc_maly" data-tx="pl" value=" ">
 
+                    <?php if($gr == 100){ ?>
+                    <input id="prz_jscolor" type="button" class="przyc_sredni" value="JSColor">
+                    <?php } ?>
                 </div>
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
@@ -344,7 +337,7 @@ $slownik = dajSlownik(false);
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
                     <div id="div_wiad_tekst">
-                        <textarea id="wiad_tekst" class="textarea"></textarea>
+                        <textarea id="wiad_tekst" class="textarea enable_select"></textarea>
                     </div>
 
                     <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
@@ -365,7 +358,7 @@ $slownik = dajSlownik(false);
 
             </div>
 
-            <!--=============================================================-->
+            <!-- przyciski_dol ==============================================-->
             <div id="przyciski_dol">
 
                 <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
@@ -410,13 +403,13 @@ $slownik = dajSlownik(false);
 
             </div>
 
-            <!--=============================================================-->
+            <!-- szyba i dialogi ============================================-->
             <div id="szyba" class="ukryj">
 
-                <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                <!-- okno_filtr_samochodow ================================= -->
                 <div id="okno_filtr_samochodow" class="okno ukryj">
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <!-- div_filtr_lewa  - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_lewa">
                         <input id="prz_wszystkie" type="button" class="przycisk prz_filtr" data-tx="wszystkie"  value=" ">
                         <input id="prz_moje" type="button" class="przycisk prz_filtr" data-tx="moje" value=" ">
@@ -424,7 +417,7 @@ $slownik = dajSlownik(false);
                         <input id="prz_puste" type="button" class="przycisk prz_filtr" data-tx="puste" value=" ">
                     </div>
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <!-- div_filtr_prawa - - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_prawa">
 
                         <div class="div_filtr_kryteria">
@@ -469,7 +462,7 @@ $slownik = dajSlownik(false);
                         </div>
                     </div>
 
-                    <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - -->
+                    <!-- div_filtr_sam_dol - - - - - - - - - - - - - - - - - -->
                     <div id="div_filtr_sam_dol">
                         <input id="prz_filtr_sam_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
                         <input id="prz_filtr_wyczysc_wszystkie" type="button" class="przycisk" data-tx="filtr_wyczysc_wszystkie" value=" ">
@@ -502,7 +495,7 @@ $slownik = dajSlownik(false);
                 </div>
                 <?php } ?>
 
-                <!--=========================================================-->
+                <!-- okno_menu ==============================================-->
                 <div id="okno_menu" class="okno ukryj">
                     <input id="prz_zmien_haslo" type="button" class="przyc_menu" data-tx="zmien_haslo" value=" ">
 
@@ -515,28 +508,44 @@ $slownik = dajSlownik(false);
                     <input id="prz_kolory" type="button" class="przyc_menu" data-tx="kolory" value=" ">
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_menu_zlec_zamkn ===================================-->
                 <div id="okno_menu_zlec_zamkn" class="okno ukryj">
                     <input id="prz_zlec_w_toku" type="button" class="przyc_menu" data-tx="zlec_w_toku">
                     <input id="prz_zlec_zamkniete" type="button" class="przyc_menu" data-tx="zlec_zamkniete">
                     <input id="prz_zlec_otwarte" type="button" class="przyc_menu" data-tx="zlec_otwarte">
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_kolory ============================================-->
                 <div id="okno_kolory" class="okno ukryj">
-                    <div id="okno_kolory_gora">                        
-                        <input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">
-                        <input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value=" ">
-                        <input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy" value=" ">
-                        <input id="prz_blekitny" type="button" class="przycisk" data-tx="blekitny" value=" ">
+                    <div id="okno_kolory_gora">                 
+                        <!--<input id="prz_szary" type="button" class="przycisk" data-tx="szary" value=" ">-->
+                        <!--<input id="prz_zielony" type="button" class="przycisk" data-tx="zielony" value=" ">-->
+                        <!--<input id="prz_rozowy" type="button" class="przycisk" data-tx="rozowy" value=" ">-->
+                        <!--<input id="prz_blekitny" type="button" class="przycisk" data-tx="blekitny" value=" ">-->
+                        <div id="kolory_lista" class="lista">
+                            <table id="kolory_lista_tab" class="lista_tab">
+                                <tbody id="kolory_lista_body" class="lista_body"></tbody>
+                            </table>
+                        </div>
                     </div>
                     <div id="okno_kolory_dol">                        
-                        <input id="prz_kolory_anuluj" type="button" class="przycisk" data-tx="anuluj" value=" ">
-                        <input id="prz_kolory_ok" type="button" class="przycisk" data-tx="ok" value=" ">
+                        <input id="prz_kolory_anuluj" type="button" class="przyc_sredni" data-tx="anuluj" value=" ">
+                        <input id="prz_kolory_ok" type="button" class="przyc_sredni" data-tx="ok" value=" ">
                     </div>
+                    <?php if ($gr == 100) { ?>
+                    <div id="dev_okno_kolory">
+                        <input id="dev_txt_motyw_nazwa" type="text" class="textarea">
+                        <div id="dev_okno_kolory_zapisz">
+                            <!--<input id="dev_prz_motyw_pokaz_nowy" type="button" class="przyc_sredni" data-tx="theme_toggle">-->
+                            <input id="dev_prz_motyw_zapisz_nowy" type="button" class="przyc_sredni" data-tx="theme_save_new">
+                            <input id="dev_prz_motyw_zapisz_zmiany" type="button" class="przyc_sredni" data-tx="theme_save_chng">
+                            <input id="dev_prz_motyw_usun" type="button" class="przyc_sredni" data-tx="theme_delete">
+                        </div>                      
+                    </div>
+                    <?php } ?>                  
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_dodaj_uzytk =======================================-->
                 <div id="okno_dodaj_uzytk" class="okno ukryj">
 
                     <div id="tytul_nowy_uzytk" class="okno_tytul" data-tx="dodaj_uzytk"></div>
@@ -591,14 +600,14 @@ $slownik = dajSlownik(false);
                         <?php require __DIR__ . '/../log_in/log_in_html.php'; ?>
                 </div>
 
-                <!--=========================================================-->
+                <!-- oko_zlec-zamkn =========================================-->
                 <div id="okno_zlec_zamkn" class="okno ukryj">
 
                     <div id="tytul_zlec_zamkn" class="okno_tytul" data-tx="wybierz_zlec_zamkn"></div>
 
                     <form id="form_zlec_zamkn" class="form_dane">
 
-                        <!-- ............................................... --> 
+                        <!-- div_nr_zlecenia ............................... --> 
                         <?php  if ($gr != 4) { ?>
                         <div id="div_nr_zlecenia" class="form_dane krawedz_dolna">
 
@@ -616,7 +625,7 @@ $slownik = dajSlownik(false);
                         </div>
                         <?php } ?>
 
-                        <!-- ............................................... --> 
+                        <!-- div_zlec_zamkn_okres .......................... --> 
                         <div id="div_zlec_zamkn_okres" class="form_dane krawedz_dolna">
 
                             <h2 id="lab_zlecen_zamkn_okres" data-tx="tyt_zlec_zamkn_okres" class="sub_tytul"></h2>
@@ -631,7 +640,7 @@ $slownik = dajSlownik(false);
 
                         </div>
 
-                        <!-- ............................................... --> 
+                        <!-- div_zlec_zamkn_kryteria ....................... --> 
                         <div id="div_zlec_zamkn_kryteria" class="form_dane krawedz_dolna">
 
                             <h2 id="lab_zlec_zamkn_kryteria" data-tx="tyt_zlec_zamkn_kryteria" class="sub_tytul"></h2>
@@ -664,7 +673,7 @@ $slownik = dajSlownik(false);
 
                         </div>
 
-                        <!-- ............................................... --> 
+                        <!-- div_zlec_zamkn_przyc .......................... --> 
                         <div id="div_zlec_zamkn_przyc">
                             <input id="prz_zlec_zamkn_moje" type="button" class="przycisk" data-tx="moje" value=" ">
                             <input id="prz_zlec_zamkn_ok" type="button" class="przycisk" data-tx="ok" value=" ">
@@ -673,7 +682,7 @@ $slownik = dajSlownik(false);
                     </form>
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_adres_zlec ========================================-->
                 <?php if($gr < 3 || $gr == 100){ ?>
                 <div id="okno_adres_zlec" class="okno ukryj">
                     <h2 id="lab_adr_zlec_kolejn" class="dialog_lab">załadunek 2</h2>
@@ -685,7 +694,7 @@ $slownik = dajSlownik(false);
                 </div>
                 <?php } ?>
 
-                <!--=========================================================-->
+                <!--= okno_dialog ===========================================-->
                 <div id="okno_dialog" class="okno ukryj">
                     <div id="dialog_tresc">
                         <h2 id="dialog_tekst"></h2>
@@ -697,7 +706,7 @@ $slownik = dajSlownik(false);
                     </div>
                 </div>
 
-                <!--=========================================================-->
+                <!-- okno_progres ===========================================-->
                 <div id="okno_progres" class="okno ukryj">
                     <div id="progres_tresc">
                         <h2 id="progres_tekst" data-tx="wczytuje"></h2>
@@ -706,6 +715,19 @@ $slownik = dajSlownik(false);
 
             </div>
         </div>
+
+        <! - DEVELOPER'S TOOLS - - - - - - - - - - - - - - - - - - - - - - - -->
+        <?php if($gr == 100){ ?>
+        <link rel="stylesheet" type="text/css" href="../css/9000_dev_wymiary_motyw.css"> 
+        <script src="../dev/js/jscolor_add_in.js"></script>
+        <script src="../dev/js/jscolor_callbacks.js"></script>
+        <script src="../dev/js/jscolor_DOM_elements.js"></script>
+        <script src="../dev/js/jscolor_get_set.js"></script>
+        <script src="../dev/js/jscolor_radio_div.js"></script>
+        <script src="../dev/js/jscolor.js"></script>
+        <script src="../dev/js/css_toggler_init_dev.js"></script>
+        <?php } ?>
+        <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
     </body>
 </html>
     

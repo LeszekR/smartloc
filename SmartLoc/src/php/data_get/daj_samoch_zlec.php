@@ -55,6 +55,12 @@ function dajZleceniaWybrane($grupa_id, $warunki) {
 //    if ($warunki === '') {
 //        $warunki = '(status IS NULL OR NOT status = \'r\') AND NOT zrealizowane = true';
 //    }
+    
+    // dla celów dev - ograniczamy do tylko trochę zleceń
+    $warunki = $warunki . ' ' . ' AND nr_zlec_naszego > \'1899999\'';
+//    $limit = ' LIMIT 10';
+    $limit = '';
+    
     // dostosowanie zapytania do uprawnień użytkownika (spedytor, klient, przewoźnik)
     switch ($grupa_id) {
 
@@ -99,8 +105,7 @@ function dajZleceniaWybrane($grupa_id, $warunki) {
             
             FROM public.sl_samochod_zlecenie 
             
-            WHERE ' . $warunki . ' ' . $gosc . ';';
-//' AND nr_zlec_naszego > 1899999' . 
+            WHERE ' . $warunki . ' ' . $gosc . $limit . ';';
     
     return BazaPg::sqlZapytanie(null, $sql, null, false);
 }
@@ -122,10 +127,7 @@ function zlaczDateGodz(&$dataRow, $poleWynik, $poleData, $poleGodz) {
 //  te warunki realizuje zapytanie SELECT do widoku sl_samochod_zlecenie.
 function kryteriaZlecZamkn($grupa_id) {
 
-//    global $ROOT;
-
     $kryteria = '';
-
 
     // numer konkretnego zlecenia
     if (isset($_GET['nr_nasz']) && !empty($_GET['nr_nasz'])) {
@@ -174,8 +176,8 @@ function kryteriaZlecZamkn($grupa_id) {
     // oraz zlecenia zakończone nie dawniej niż $daysAfter od dzisiaj
     else {
         $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
-        $kryteria = "(status IS NULL OR NOT status = 'r') AND zrealizowane = false"
-                . ordersTimePeriod($grupa_id, $ini['daysAfterUnload']);
+        $kryteria = "(status IS NULL OR NOT status = 'r') "
+                . "AND (zrealizowane = false ". ordersTimePeriod($grupa_id, $ini['daysAfterUnload']) .")";
     }
 
 
@@ -189,21 +191,18 @@ function kryteriaZlecZamkn($grupa_id) {
 // $daysAfter: dni odejmowane od daty końc. wydłużające okres pobieranych zlec.
 //
 function ordersTimePeriod($grupa_id, $daysAfterUnload = null) {
-
-    if ($grupa_id !== 4) {
-        $czyjTermin = 'przew';
-    }
-    else {
-        $czyjTermin = 'klient';
-    }
-
-
+    $czyjTermin = ($grupa_id === 4) ? 'klient' : 'przew';
+   
     // default period : orders with unloading date not older than today less $daysAfter
     if ($daysAfterUnload !== null) {
         $end = date('Y-m-d', time() - 86400 * $daysAfterUnload);
-        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        *******************************************************************************************
+//        TODO po testach zmienić warunek na 'OR' - teraz 'AND' służy tylko do ogranicznenia liczby 
+//        pobieranych zleceń w czasie testów.
+        return ' AND ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        *******************************************************************************************
     }
-
     // period chosen by the user in 'closed orders' window
     else {
         return ' AND ' .

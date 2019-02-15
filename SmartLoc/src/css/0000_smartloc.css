@@ -6,7 +6,7 @@
 * {cursor: default;}
 
 /*----------------------------------------------------------------------------*/
-html, body {
+html, body  {
     overflow: hidden;
 }
 body > div {
@@ -18,19 +18,28 @@ body > div {
     overflow: hidden;
 }
 /*----------------------------------------------------------------------------*/
+html, body * {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.enable_select {
+    -webkit-touch-callout: '';
+    -webkit-user-select: ''; /* webkit (safari, chrome) */
+    -khtml-user-select: ''; /* webkit (konqueror) */
+    -moz-user-select: ''; /* mozilla */
+    -ms-user-select: ''; /* IE10+ */
+    user-select: '';
+}/*----------------------------------------------------------------------------*/
 #lewa_przyciski, #prawa_przyciski {
     float: left;
     border-top: 1px solid grey;
 }
 #lewa_przyciski > input {
     float: left;
-}
-/*----------------------------------------------------------------------------*/
-.no_select {
-    -webkit-user-select: none; /* webkit (safari, chrome) */
-    -moz-user-select: none; /* mozilla */
-    -khtml-user-select: none; /* webkit (konqueror) */
-    -ms-user-select: none; /* IE10+ */
 }
 /*----------------------------------------------------------------------------*/
 /*#szyba_wczytywanie {

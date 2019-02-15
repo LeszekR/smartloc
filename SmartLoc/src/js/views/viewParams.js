@@ -9,8 +9,8 @@ var listBodyAll = {
 
 //------------------------------------------------------------------------------
 // data of orders visible in the right part of the screen
-var truckData = [];
-var truckDataAll = {
+var truckDataArr = [];
+var truckDataAllScreens = {
     currentOrders: [],
     closedOrders: [],
     unassignedOrders: []
