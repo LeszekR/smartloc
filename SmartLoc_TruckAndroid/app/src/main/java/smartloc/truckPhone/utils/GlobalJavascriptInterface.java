@@ -10,6 +10,7 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.activities.CurrentOrderActivity;
 import smartloc.truckPhone.activities.WebViewActivity;
+import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.dialogs.ReadOrderBeforeCopyingCoordinatesDialog;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.order.Order;
@@ -33,8 +34,18 @@ public class GlobalJavascriptInterface {
 
         if( !OrderUtility.currentOrderReadOrNoCurrentOrder() ) {
             if( activity != null ) {
-                AlertDialog dialog = ReadOrderBeforeCopyingCoordinatesDialog.newInstance(activity);
-                dialog.show();
+                NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                        activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
+                        activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
+                        "",
+                        activity.getResources().getString(R.string.dialog_ok)
+                );
+
+                fragment.setCancelable(false);
+
+                fragment.setPositiveButtonListener(v -> fragment.dismiss());
+
+                fragment.show(activity.getSupportFragmentManager(), "CURRENT_ORDER");
             }
 
             return;
