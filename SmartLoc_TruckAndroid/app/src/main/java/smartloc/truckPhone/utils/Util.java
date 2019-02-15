@@ -5,6 +5,7 @@ import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
@@ -24,6 +25,9 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.dialogs.TurnOnGpsDialog;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
@@ -171,8 +175,26 @@ public class Util {
             try {
                 int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
                 if (off == 0) {
-                    AlertDialog dialog = TurnOnGpsDialog.newInstance(activity);
-                    dialog.show();
+                    //AlertDialog dialog = TurnOnGpsDialog.newInstance(activity);
+                    //dialog.show();
+                    NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                            activity.getResources().getString(R.string.turn_on_gps_title),
+                            activity.getResources().getString(R.string.turn_on_gps),
+                            activity.getResources().getString(R.string.turn_on_gps_no),
+                            activity.getResources().getString(R.string.turn_on_gps_yes)
+                    );
+
+                    fragment.setCancelable(false);
+
+                    fragment.setNegativeButtonListener(v -> fragment.dismiss());
+
+                    fragment.setPositiveButtonListener(v -> {
+                        fragment.dismiss();
+                        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                        activity.startActivity(intent);
+
+                        fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
+                    });
                 }
             } catch (Settings.SettingNotFoundException e) {
                 MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
