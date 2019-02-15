@@ -73,18 +73,20 @@ function mergeArrays(
             // transfer of fields: wiersz, wybierz, znacznik, etc.
             for (key in oldData) {
                 keyAdded = dataChanged = false;
-                
+
                 if (!(key in newData) && fillLackingFields) {
                     newData[key] = oldData[key];
                     keyAdded = true;
                 }
-                else if (newData[key] != oldData[key] && onModifyElement !== null)
-                    dataChanged = true;
+                else if (newData[key] != oldData[key]) {
 
-                if (dataChanged || keyAdded) 
-                    onModifyElement(oldData, newData);
-                
-                arrayChanged |= dataChanged || keyAdded;
+                    if (dataChanged && onModifyElement !== null)
+                        onModifyElement(oldData, newData);
+                    
+                    dataChanged = true;
+                }
+
+                arrayChanged = arrayChanged || dataChanged || keyAdded;
             }
             oldArray.splice(j, 1);
         }
@@ -99,7 +101,7 @@ function mergeArrays(
 
 
     // deleting of the remaining rows
-    arrayChanged |= oldArray.length > 0;
+    arrayChanged = arrayChanged || oldArray.length > 0;
     if (onDeleteElement !== null)
         for (i in oldArray)
             onDeleteElement(oldArray[i], i);

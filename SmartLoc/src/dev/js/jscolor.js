@@ -1049,8 +1049,8 @@ if (!window.jscolor) {
 //		this.width = 181; // width of color palette (in px)
 //		this.height = 101; // height of color palette (in px)
                 // .............................................................
-                this.width = 250; // width of color palette (in px) //LR
-                this.height = 250; // height of color palette (in px) //LR
+                this.width = 800; // width of color palette (in px) //LR
+                this.height = 400; // height of color palette (in px) //LR
                 this.padding = 12; // px
                 this.sliderSize = 16; // px
                 this.buttonHeight = 18; // px

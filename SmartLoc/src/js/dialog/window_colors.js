@@ -47,6 +47,7 @@ function getThemeNameEditTxt() {
 }
 //------------------------------------------------------------------------------
 function isDevMode() {
-    return getThemeNameEditTxt() !== undefined;
+    let themeNameEditTxt = getThemeNameEditTxt();
+    return (themeNameEditTxt !== undefined) && (themeNameEditTxt !== null);
 }
 

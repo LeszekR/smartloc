@@ -1,3 +1,6 @@
+"use strict"
+
+
 var routeData = {
     pozycje: [],
     wiadomosci: [],
@@ -9,30 +12,26 @@ var dane_zlec_wysl = '';
 
 //==============================================================================
 function refreshRouteView() {
+    // make sure the map has ben initiated
+    makeRouteMap();
+
+    // get new data from server
     var oldRouteData = routeData;
     dajTrase();
-
     if (routeData === '') {
         dialog('W bazie danych nie ma żadnych wiadomości ani pozycji do zlecenia ' + currentOrderId + '.');
         clearOldMsgs();
         return;
     }
-
-    // make sure the map has ben initiated
-    makeRouteMap();
-
-
+    
     // nothing's changed
     // ......................................................
     if (oldRouteData === routeData)
         return;
 
-
-    let ordChange, posChange, msgChange, adrChange;
-    ordChange = oldOrderId !== currentOrderId;
-
     // replace route with another one
     // ......................................................
+    let ordChange = oldOrderId !== currentOrderId;
     if (ordChange) {
         oldOrderId = currentOrderId;
         routeMapMarkerManager.deleteAll();
@@ -42,116 +41,50 @@ function refreshRouteView() {
 
     // create or update route msgs and markers
     // ......................................................
-    posChange = oldRouteData['pozycje'].length !== routeData['pozycje'].length;
-
+    let posChange = isPosChange(oldRouteData, routeData);
+    let adrChange = updAddresses(oldRouteData, routeData, newRouteAddrMarker, routeAddressUpdate);
+    let msgChange;
     if (ordChange || posChange)
-        msgChange = mergeArrays(
-                oldRouteData['wiadomosci'], routeData['wiadomosci'],
-                'id',
-                newMessage, null, messageUpdated,
-                true);
+        msgChange = updMsgList(oldRouteData, routeData, newMessage, messageUpdate);
 
-    adrChange = mergeArrays(
-            oldRouteData['adresy'], routeData['adresy'],
-            'id',
-            newRouteAddrMarker, null, routeAddressUpdate,
-            false);
-
-    pokazGeofencing(true);
 
     // update route map: covered route, remaining route, centering of the map
     // ......................................................
-    if (ordChange || posChange || msgChange || adrChange) {
+    if (ordChange || posChange || adrChange || msgChange) {
         if (msgChange)
             addActionsMsgList();
         routeMapMarkerManager.centerAllMarkers();
         drawRouteMap();
+        pokazGeofencing(true);
         if (isDevMode())
             addJscToMsgs(routeData);
     }
 }
 //------------------------------------------------------------------------------
-function dajPozycje(nr_pozycji) {
-    var pozycja;
-    for (var i in routeData['pozycje']) {
-        pozycja = routeData['pozycje'][i];
-        if (pozycja.id === nr_pozycji)
-            return pozycja;
-    }
-    return null;
+function isPosChange(oldRouteData, routeData) {
+    return oldRouteData['pozycje'].length !== routeData['pozycje'].length;
 }
 //------------------------------------------------------------------------------
-function refillMsgListHeaders(truckDataArr, routeData, currentOrderId) {
-    let dane_adr = routeData['adresy'];
-    let truckData = getClickedOrder(truckDataArr, currentOrderId);
-    fillRouteWindowHeaders(dane_adr, truckData, currentOrderId);
+function updAddresses(oldRouteData, routeData, newRouteAddrMarker, routeAddressUpdate) {
+    return mergeArrays(
+            oldRouteData['adresy'], routeData['adresy'],
+            'id',
+            newRouteAddrMarker, null, routeAddressUpdate,
+            false);
 }
 //------------------------------------------------------------------------------
-function clearOldMsgs() {
-    document.getElementById("wiadom_lista").innerHTML = "";
+function updMsgList(oldRouteData, routeData, newMessage, messageUpdate) {
+    return mergeArrays(
+            oldRouteData['wiadomosci'], routeData['wiadomosci'],
+            'id',
+            newMessage, null, messageUpdate,
+            true);
 }
-////------------------------------------------------------------------------------
-//function createMsgDomNodes(dane_wiad) {
-//    for (var i = 0; i < dane_wiad.length; i++)
-//        newMessage(dane_wiad[i], i);
-//}
-//------------------------------------------------------------------------------
-function fillRouteWindowHeaders(dane_adr, truckData, currentOrderId) {
-    let zalad = "", rozlad = "";
-    if (dane_adr !== "") {
-        dane_adr.forEach(function (miejsce) {
-            if (miejsce["zal_rozl"] === "zal")
-                zalad = zalad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
-            else
-                rozlad = rozlad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
-        });
-    }
-    zalad.slice(1, zalad.length - 4);
-    rozlad.slice(1, rozlad.length - 4);
 
-    var zalad_termin = truckData["zalad_termin"];
-    var rozlad_termin = truckData["rozlad_termin"];
 
-    // wstawienie danych zlecenia do nagłówków wiadomości
-    htmlWiadomosci(truckData, currentOrderId, zalad_termin, rozlad_termin, zalad, rozlad);
-}
-//------------------------------------------------------------------------------
-function getClickedOrder(truckDataArr, currentOrderId) {
-    let truckData;
-    for (var i = 0; i < truckDataArr.length; i++) {
-        truckData = truckDataArr[i];
-        if (truckData["nr_zlec_naszego"] === currentOrderId)
-            return truckData;
-    }
-    throw 'ERROR: msg_list.js / getMarkedOrder() - marked order has not been found';
-}
-//------------------------------------------------------------------------------
-function addActionsMsgList() {
-    addActions("listaWiadomosci");
-    $("#wiadom_lista").on("scroll", onMessagesScroll);
-}
-//------------------------------------------------------------------------------
-function newMessage(msgData, i) {
-    let msgNode = createMsgNode(msgData);
-    wstawOpisyElementu(msgNode);
-    putMsgNodeOnScreen(msgNode);
-    linkMsgNodeWithRouteData(msgNode, routeData, i);
-    onMsgScrollVisible(msgData, msgNode);
-    newMapMessage(msgData, msgNode);
-}
-//------------------------------------------------------------------------------
-function putMsgNodeOnScreen(msgNode) {
-    var msgWrap = newNode("div", ["class", "wiadomosc"]);
-    msgWrap.appendChild(msgNode);
-    document.getElementById("wiadom_lista").appendChild(msgWrap);
-}
-//------------------------------------------------------------------------------
-function linkMsgNodeWithRouteData(msgNode, routeData, i) {
-    routeData['wiadomosci'][i]["wiadomosc"] = msgNode;
-    msgNode["wiersz_dane_wiad"] = i;
-}
-//------------------------------------------------------------------------------
-function messageUpdated(oldData, newData) {
+// CALLBACKS
+//==============================================================================
+function messageUpdate(oldData, newData) {
     $(newData.wiersz).data = $(oldData.wiersz).data;
 
     var msgNode = $("#wiad_" + newData.id_wiad);
@@ -181,15 +114,6 @@ function messageUpdated(oldData, newData) {
     messageMapUpdate(newData, msgParentNode);
 }
 //------------------------------------------------------------------------------
-function dajTekstDatyPozycji(locationId) {
-    if (locationId == "")
-        return "";
-    var location = dajPozycje(locationId);
-    if (location == null)
-        return "";
-    return dajTekstDaty(location.t);
-}
-//------------------------------------------------------------------------------
 function onMessagesScroll() {
     var msgData, msgNode;
     for (var i = 0; i < routeData['wiadomosci'].length; i++) {
@@ -208,6 +132,67 @@ function onMsgScrollVisible(msgData, msgNode) {
         dbMarkMessageAsRead(msgData);
         $(".czas_c", msgNode).removeClass("alarm");
     }
+}
+
+
+// MSG LIST WINDOW CONSTRUCTION
+//==============================================================================
+function clearOldMsgs() {
+    document.getElementById("wiadom_lista").innerHTML = "";
+}
+//------------------------------------------------------------------------------
+function refillMsgListHeaders(truckDataArr, routeData, currentOrderId) {
+    let dane_adr = routeData['adresy'];
+    let truckData = getClickedOrder(truckDataArr, currentOrderId);
+    fillRouteWindowHeaders(dane_adr, truckData, currentOrderId);
+}
+//------------------------------------------------------------------------------
+function fillRouteWindowHeaders(dane_adr, truckData, currentOrderId) {
+    let zalad = "", rozlad = "";
+    if (dane_adr !== "") {
+        dane_adr.forEach(function (miejsce) {
+            if (miejsce["zal_rozl"] === "zal")
+                zalad = zalad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
+            else
+                rozlad = rozlad + miejsce["kod"] + " " + miejsce["miasto"] + "<br>";
+        });
+    }
+    zalad.slice(1, zalad.length - 4);
+    rozlad.slice(1, rozlad.length - 4);
+
+    var zalad_termin = truckData["zalad_termin"];
+    var rozlad_termin = truckData["rozlad_termin"];
+
+    // wstawienie danych zlecenia do nagłówków wiadomości
+    htmlWiadomosci(truckData, currentOrderId, zalad_termin, rozlad_termin, zalad, rozlad);
+}
+
+
+// MSG DIVS CONSTRUCTION
+//==============================================================================
+function newMessage(msgData, i) {
+    let msgNode = createMsgNode(msgData);
+    wstawOpisyElementu(msgNode);
+    putMsgNodeOnScreen(msgNode);
+    linkMsgNodeWithRouteData(msgNode, routeData, i);
+    onMsgScrollVisible(msgData, msgNode);
+    newMapMessage(msgData, msgNode);
+}
+//------------------------------------------------------------------------------
+function putMsgNodeOnScreen(msgNode) {
+    var msgWrap = newNode("div", ["class", "wiadomosc"]);
+    msgWrap.appendChild(msgNode);
+    document.getElementById("wiadom_lista").appendChild(msgWrap);
+}
+//------------------------------------------------------------------------------
+function linkMsgNodeWithRouteData(msgNode, routeData, i) {
+    routeData['wiadomosci'][i]["wiadomosc"] = msgNode;
+    msgNode["wiersz_dane_wiad"] = i;
+}
+//------------------------------------------------------------------------------
+function addActionsMsgList() {
+    addActions("listaWiadomosci");
+    $("#wiadom_lista").on("scroll", onMessagesScroll);
 }
 //------------------------------------------------------------------------------
 function createMsgNode(msgData) {
@@ -260,13 +245,14 @@ function createMsgNode(msgData) {
 
     // tekst i zdjęcie wiadomości
     var divWiadomTrescZdjecie = newNode("div", ["class", "wiadom_tresc_zdjecie"]);
+    var divWiadomTresc, canvZdjecieWiad;
     if (zdjecie === "") {
-        var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_szeroka"]);
+        divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_szeroka"]);
         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc);
     }
     else {
-        var divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_waska"]);
-        var canvZdjecieWiad = newNode("canvas", ["class", "wiadom_zdjecie"]);
+        divWiadomTresc = newNode("div", ["class", "wiadom_tresc wiadom_waska"]);
+        canvZdjecieWiad = newNode("canvas", ["class", "wiadom_zdjecie"]);
         wstawZdjecie(canvZdjecieWiad, zdjecie, false);
         dodajWezly(divWiadomTrescZdjecie, divWiadomTresc, canvZdjecieWiad);
     }
@@ -277,4 +263,36 @@ function createMsgNode(msgData) {
     dodajWezly(wiad, divWiadomTrescZdjecie, divWiadomInfo);
 
     return wiad;
+}
+
+
+// GETTERS
+//==============================================================================
+function getClickedOrder(truckDataArr, currentOrderId) {
+    let truckData;
+    for (var i = 0; i < truckDataArr.length; i++) {
+        truckData = truckDataArr[i];
+        if (truckData["nr_zlec_naszego"] === currentOrderId)
+            return truckData;
+    }
+    throw 'ERROR: msg_list.js / getMarkedOrder() - marked order has not been found';
+}
+//------------------------------------------------------------------------------
+function dajTekstDatyPozycji(locationId) {
+    if (locationId == "")
+        return "";
+    var location = dajPozycje(locationId);
+    if (location == null)
+        return "";
+    return dajTekstDaty(location.t);
+}
+//------------------------------------------------------------------------------
+function dajPozycje(nr_pozycji) {
+    var pozycja;
+    for (var i in routeData['pozycje']) {
+        pozycja = routeData['pozycje'][i];
+        if (pozycja.id === nr_pozycji)
+            return pozycja;
+    }
+    return null;
 }

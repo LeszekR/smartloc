@@ -39,8 +39,8 @@ function addActions(type) {
         }
         case "listaWiadomosci":
         {
-            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
             Array.from(document.getElementsByClassName("wiadom_tresc")).forEach(dodajAkcjeTekstuWiadomosci);
+            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
             break;
         }
 //        case "listaZlecen":

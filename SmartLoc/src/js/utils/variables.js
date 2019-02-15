@@ -14,7 +14,6 @@ var kolorGUI = 0;
 var nowyKolorGUI;
 var cssLinkTemplate = '';
 var cssPlaceholdGlobObj = {};
-var colorThemesGlobObj = {};
 
 
 // mapa

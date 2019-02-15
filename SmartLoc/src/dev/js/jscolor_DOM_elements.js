@@ -70,22 +70,24 @@ function makeJscWindowElemsArr() {
 }
 //------------------------------------------------------------------------------
 function makeJscMsgElemsArr(msgInOut) {
-    let msg, jscMsgElems = [];
-    for (msg of msgInOut)
-        if (isMsgIncoming(msg))
+    let msgData, msgNode, jscMsgElems = [];
+    for (msgData of msgInOut) {
+        msgNode = msgData['wiadomosc'].getElementsByClassName('wiadom_tresc')[0];
+        if (isMsgIncoming(msgData))
             jscMsgElems.push({
-                domNode: msg['wiadomosc'],
+                domNode: msgNode,
                 params: [
                     'wiad_prz__back_hovr',
                     'wiad_prz__back_idle',
                     'wiad_prz__back_mrkd']});
-    else
+        else
             jscMsgElems.push({
-                domNode: msg['wiadomosc'],
+                domNode: msgNode,
                 params: [
                     'wiad_wych__back_hovr',
                     'wiad_wych__back_idle',
                     'wiad_wych__back_mrkd']});
+    }
     return jscMsgElems;
 }
 
