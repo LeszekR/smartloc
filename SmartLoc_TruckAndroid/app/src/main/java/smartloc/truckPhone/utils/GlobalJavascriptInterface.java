@@ -1,6 +1,5 @@
 package smartloc.truckPhone.utils;
 
-import android.app.AlertDialog;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
 
@@ -11,7 +10,6 @@ import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.activities.CurrentOrderActivity;
 import smartloc.truckPhone.activities.WebViewActivity;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
-import smartloc.truckPhone.dialogs.ReadOrderBeforeCopyingCoordinatesDialog;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.order.Order;
 import smartloc.truckPhone.order.OrderUtility;
