@@ -1,7 +1,6 @@
 package smartloc.truckPhone.main;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.app.Application;
 import android.content.Intent;
 import android.net.Uri;
@@ -23,7 +22,6 @@ import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.config.Config;
-import smartloc.truckPhone.dialogs.NetworkErrorDialog;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.LocationReadSave;
