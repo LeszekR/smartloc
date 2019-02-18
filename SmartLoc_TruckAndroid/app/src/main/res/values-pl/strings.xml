@@ -113,6 +113,12 @@
     <string name="disabled_permission_negative_button_text">Wyjdź</string>
     <string name="disabled_permission_positive_button_text">Ustawienia</string>
 
+    <!-- PHONE DIALOG SECTION -->
+    <string name="phone_number_title">Enter your phone number</string>
+    <string name="country_code_label">Country code:</string>
+    <string name="phone_number_label">Phone number:</string>
+    <string name="phone_positive_button_text">Next</string>
+
     <!-- COUNTRY CODES -->
     <string-array name="country_codes">
         <item>AL</item>
