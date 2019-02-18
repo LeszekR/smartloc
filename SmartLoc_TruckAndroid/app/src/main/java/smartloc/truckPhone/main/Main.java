@@ -17,12 +17,14 @@ import java.net.HttpURLConnection;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
+import smartloc.truckPhone.dialogs.PhoneDialogFragment;
 import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.LocationTracker;
@@ -189,15 +191,24 @@ public class Main extends Application {
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
 
+            // Display phone number dialog (only if an activity is an instance of MainActivity)
+            if (Main.getInstance().getPersistentData().getPhoneNumber() == null) {
+                if (activity instanceof MainActivity) {
+                    PhoneDialogFragment fragment = new PhoneDialogFragment();
+                    fragment.setCancelable(false);
+                    fragment.show(((MainActivity) activity).getSupportFragmentManager(), "PHONE_DIALOG");
+                }
+            }
+
             // ensure google play services available
             ensureGooglePlayServicesAvailable(activity);
 
             // show phone number dialog
-            if (getPhoneNumber() == null) {
+            //if (getPhoneNumber() == null) {
                 // TODO Create phone number dialog
                 //AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
                 //phoneNumberDialog.show();
-            }
+            //}
 
             // show network error dialog
             LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();

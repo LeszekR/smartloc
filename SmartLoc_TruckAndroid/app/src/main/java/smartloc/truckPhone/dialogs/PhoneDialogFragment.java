@@ -23,7 +23,6 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     Spinner spinner;
     EditText editText;
     Button button;
-    //OnPhoneDialogListener listener;
 
     Activity activity;
 
@@ -31,21 +30,6 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
     private static final String LOG_TAG = "PHONE_DIALOG";
 
-    //public interface OnPhoneDialogListener {
-    //    void onButtonClicked();
-    //}
-
-    /*@Override
-    public void onAttach(Context context) {
-        super.onAttach(context);
-
-        try {
-            listener = (OnPhoneDialogListener) context;
-        }
-        catch (ClassCastException ex) {
-            throw new ClassCastException(context.toString() + " must implement OnPhoneDialogListener");
-        }
-    }*/
 
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
@@ -64,14 +48,18 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
                 android.R.layout.simple_spinner_item);
 
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+
+        selectedCountry = adapter.getItem(0).toString();
         spinner.setAdapter(adapter);
+        spinner.setOnItemSelectedListener(this);
 
         button.setEnabled(false);
+        button.setTextColor(getResources().getColor(android.R.color.darker_gray));
 
         button.setOnClickListener(v -> {
             dismiss();
             Log.d(LOG_TAG, "WCIŚNIĘTO PRZYCISK");
-            //listener.onButtonClicked();
+            Log.d(LOG_TAG, selectedCountry);
         });
 
         editText.addTextChangedListener(new TextWatcher() {
@@ -82,10 +70,14 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isPhoneEmpty())
+                if (isPhoneInvalid()) {
                     button.setEnabled(false);
-                else
+                    button.setTextColor(getResources().getColor(android.R.color.darker_gray));
+                }
+                else {
                     button.setEnabled(true);
+                    button.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+                }
             }
 
             @Override
@@ -106,15 +98,16 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
 
         selectedCountry = parent.getItemAtPosition(position).toString();
+        Log.d(LOG_TAG, selectedCountry);
     }
 
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
-        Log.d(LOG_TAG, "NO COUNTRY CODE SELECTED");
         selectedCountry = parent.getItemAtPosition(0).toString();
+        Log.d(LOG_TAG, selectedCountry);
     }
 
-    private boolean isPhoneEmpty() {
-        return editText.getText().toString().length() == 0;
+    private boolean isPhoneInvalid() {
+        return editText.getText().toString().length() < 9;
     }
 }
