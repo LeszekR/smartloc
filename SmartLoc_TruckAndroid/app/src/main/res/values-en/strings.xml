@@ -110,4 +110,58 @@
     </string>
     <string name="disabled_permission_negative_button_text">Quit</string>
     <string name="disabled_permission_positive_button_text">Settings</string>
+
+    <!-- COUNTRY CODES -->
+    <string-array name="country_codes">
+        <item>AL</item>
+        <item>AD</item>
+        <item>AM</item>
+        <item>AT</item>
+        <item>AZ</item>
+        <item>BY</item>
+        <item>BE</item>
+        <item>BA</item>
+        <item>BG</item>
+        <item>HR</item>
+        <item>CY</item>
+        <item>ME</item>
+        <item>CZ</item>
+        <item>DK</item>
+        <item>EE</item>
+        <item>FI</item>
+        <item>FR</item>
+        <item>EL</item>
+        <item>GE</item>
+        <item>ES</item>
+        <item>NL</item>
+        <item>IS</item>
+        <item>IE</item>
+        <item>KZ</item>
+        <item>XK</item>
+        <item>LI</item>
+        <item>LT</item>
+        <item>LU</item>
+        <item>LV</item>
+        <item>MK</item>
+        <item>MT</item>
+        <item>MD</item>
+        <item>MC</item>
+        <item>DE</item>
+        <item>NO</item>
+        <item>PL</item>
+        <item>PT</item>
+        <item>RU</item>
+        <item>RO</item>
+        <item>SM</item>
+        <item>RS</item>
+        <item>SK</item>
+        <item>SI</item>
+        <item>CH</item>
+        <item>SE</item>
+        <item>TR</item>
+        <item>UA</item>
+        <item>HU</item>
+        <item>UK</item>
+        <item>IT</item>
+    </string-array>
 </resources>
