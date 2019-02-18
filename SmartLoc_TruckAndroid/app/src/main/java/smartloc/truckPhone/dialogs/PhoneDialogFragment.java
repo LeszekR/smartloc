@@ -111,6 +111,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
         Log.d(LOG_TAG, "NO COUNTRY CODE SELECTED");
+        selectedCountry = parent.getItemAtPosition(0).toString();
     }
 
     private boolean isPhoneEmpty() {
