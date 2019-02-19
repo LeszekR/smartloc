@@ -196,6 +196,7 @@ public class Main extends Application {
                 if (activity instanceof MainActivity) {
                     PhoneDialogFragment fragment = new PhoneDialogFragment();
                     fragment.setCancelable(false);
+                    fragment.setRetainInstance(true);
                     fragment.show(((MainActivity) activity).getSupportFragmentManager(), "PHONE_DIALOG");
                 }
             }
