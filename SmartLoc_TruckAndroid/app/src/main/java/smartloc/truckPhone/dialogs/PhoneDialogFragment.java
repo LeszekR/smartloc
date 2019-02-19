@@ -23,7 +23,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
     private static final String LOG_TAG = "PHONE_DIALOG";
     private static String PHONE_NUMBER = "";
-    private static int COUNTRY_INDEX = -1;
+    private static int COUNTRY_POSITION = -1;
 
     Spinner spinner;
     EditText editText;
@@ -79,9 +79,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
         return view;
     }
-}
 
-/*
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -89,23 +87,29 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
         if (!PHONE_NUMBER.equals("")) {
             editText.setText(PHONE_NUMBER);
             editText.setSelection(editText.length());
-
         }
+
+        if (COUNTRY_POSITION != -1) {
+            spinner.setSelection(COUNTRY_POSITION);
+        }
+
 
     }
 
-
     @Override
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-
+        Log.d(LOG_TAG, "ON_ITEM_SELECTED()");
+        Log.d(LOG_TAG, String.valueOf(position));
+        COUNTRY_POSITION = position;
     }
 
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
-
+        Log.d(LOG_TAG, "ON_NOTHING_SELECTED");
     }
 
-    private boolean isPhoneInvalid() {
-        return editText.getText().toString().length() < 9;
+    private boolean isPhoneValid() {
+        return editText.length();
     }
-}*/
+}
+
