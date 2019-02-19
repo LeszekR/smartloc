@@ -69,6 +69,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 PHONE_NUMBER = editText.getText().toString();
+                setButtonTextColor();
             }
 
             @Override
@@ -93,6 +94,8 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
             spinner.setSelection(COUNTRY_POSITION);
         }
 
+        setButtonTextColor();
+
 
     }
 
@@ -109,7 +112,21 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     }
 
     private boolean isPhoneValid() {
-        return editText.length();
+        String pattern = "^\\d{9,12}$";
+
+        return PHONE_NUMBER.matches(pattern);
+    }
+
+    private void setButtonTextColor() {
+
+        if (isPhoneValid()) {
+            button.setEnabled(true);
+            button.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
+        }
+        else {
+            button.setEnabled(false);
+            button.setTextColor(getResources().getColor(android.R.color.darker_gray));
+        }
     }
 }
 
