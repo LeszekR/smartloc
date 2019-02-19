@@ -76,6 +76,7 @@ public class Main extends Application {
     private LocationTracker locationTracker;
 
     private NotificationDialogFragment dialogFragment;
+    private PhoneDialogFragment phoneDialogFragment;
 
 
     // APP START
@@ -194,22 +195,15 @@ public class Main extends Application {
             // Display phone number dialog (only if an activity is an instance of MainActivity)
             if (Main.getInstance().getPersistentData().getPhoneNumber() == null) {
                 if (activity instanceof MainActivity) {
-                    PhoneDialogFragment fragment = new PhoneDialogFragment();
-                    fragment.setCancelable(false);
-                    fragment.setRetainInstance(true);
-                    fragment.show(((MainActivity) activity).getSupportFragmentManager(), "PHONE_DIALOG");
+                    phoneDialogFragment = new PhoneDialogFragment();
+                    phoneDialogFragment.setCancelable(false);
+                    //phoneDialogFragment.setRetainInstance(true);
+                    phoneDialogFragment.show(((MainActivity) activity).getSupportFragmentManager(), "PHONE_DIALOG");
                 }
             }
 
             // ensure google play services available
             ensureGooglePlayServicesAvailable(activity);
-
-            // show phone number dialog
-            //if (getPhoneNumber() == null) {
-                // TODO Create phone number dialog
-                //AlertDialog phoneNumberDialog = PhoneNumberDialog.newInstance(activity);
-                //phoneNumberDialog.show();
-            //}
 
             // show network error dialog
             LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
@@ -250,6 +244,11 @@ public class Main extends Application {
         if (dialogFragment != null) {
             dialogFragment.dismiss();
             dialogFragment = null;
+        }
+
+        if (phoneDialogFragment != null) {
+            phoneDialogFragment.dismiss();
+            phoneDialogFragment = null;
         }
     }
 
