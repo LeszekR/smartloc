@@ -53,7 +53,7 @@ public class NotificationDialogFragment extends DialogFragment {
             dialog.setDismissMessage(null);
         }
 
-        super.onDestroyView();;
+        super.onDestroyView();
     }
 
     @Override
