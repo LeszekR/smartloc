@@ -66,6 +66,11 @@ public final class CountryCodes {
         return Holder.INSTANCE;
     }
 
+    public String getPhoneNumber(String countryCode) {
+
+        return phoneNumbers.get(countryCode);
+    }
+
     private static class Holder {
         private static final CountryCodes INSTANCE = new CountryCodes();
     }

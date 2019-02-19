@@ -18,6 +18,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.CountryCodes;
 
 public class PhoneDialogFragment extends DialogFragment implements AdapterView.OnItemSelectedListener {
 
@@ -28,6 +29,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     Spinner spinner;
     EditText editText;
     Button button;
+    CountryCodes countryCodes;
 
     @Override
     public void onDestroyView() {
@@ -45,6 +47,8 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         super.onCreateView(inflater, container, savedInstanceState);
+
+        countryCodes = CountryCodes.getInstance();
 
         View view = inflater.inflate(R.layout.dialog_phone_number, container, false);
 
@@ -76,6 +80,12 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
             public void afterTextChanged(Editable s) {
 
             }
+        });
+
+        button.setOnClickListener(v -> {
+            String country = spinner.getSelectedItem().toString();
+            String countryCode = countryCodes.getPhoneNumber(country);
+            Log.d(LOG_TAG, countryCode + PHONE_NUMBER);
         });
 
         return view;
