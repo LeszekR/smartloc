@@ -84,6 +84,7 @@
     <string name="trailer_type">typ naczepy</string>
 
     <!-- RODO SECTION -->
+    <string name="rodo_dialog_title">RODO</string>
     <string name="rodo_text_view_text">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. Jak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
     <string name="rodo_check_box_text">Czy wyrażasz zgodę?</string>
     <string name="rodo_ok_button_text">Dalej</string>
