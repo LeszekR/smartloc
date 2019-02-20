@@ -41,6 +41,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
         <activity
             android:name=".activities.CurrentOrderActivity"
             android:configChanges="orientation|screenSize"/>
@@ -109,6 +110,7 @@
 
 
         <activity android:name=".activities.RodoActivity"
+            android:label="@string/rodo_dialog_title"
             android:theme="@android:style/Theme.Holo.Light.Dialog"
             android:configChanges="orientation|screenSize"/>
             
