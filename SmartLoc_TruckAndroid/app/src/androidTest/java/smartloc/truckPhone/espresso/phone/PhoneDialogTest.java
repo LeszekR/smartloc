@@ -71,7 +71,7 @@ public class PhoneDialogTest {
     }
 
     @Test
-    public void checkIfButtonIsDisabledWhenTooShortNumberIsTyped() {
+    public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
@@ -82,7 +82,7 @@ public class PhoneDialogTest {
     }
 
     @Test
-    public void checkIfButtonIsDisabledWhenNumberWithWrongCharactersIsTyped() {
+    public void checkIfButtonIsDisabledWhenNumberWithWrongCharactersWasTyped() {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
@@ -93,7 +93,7 @@ public class PhoneDialogTest {
     }
 
     @Test
-    public void checkIfButtonIsEnabledWhenCorrectNumberIsTyped() {
+    public void checkIfButtonIsEnabledWhenCorrectNumberWasTyped() {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
