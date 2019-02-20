@@ -151,8 +151,24 @@ public class PhoneDialogAutomatorTest {
             // Check if RODO dialog is displayed
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/rodo_text_view"));
             assertThat(objectList, hasSize(1));
+            objectList.clear();
 
+            // Click RODO agreement checkbox
+            checkBox = device.findObject(new UiSelector()
+                    .resourceId("smartloc.truckPhone:id/rodo_check_box")
+                    .className("android.widget.CheckBox"));
 
+            checkBox.click();
+
+            // Click Next button
+            positiveButton = device.findObject(new UiSelector()
+                    .resourceId("smartloc.truckPhone:id/rodo_ok_button")
+                    .className("android.widget.Button"));
+
+            positiveButton.click();
+
+            // Wait until phone number dialog appears
+            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/phone_number_title")), LAUNCH_TIMEOUT);
         }
         catch (RemoteException ex) {
             System.out.print(ex.getStackTrace());
