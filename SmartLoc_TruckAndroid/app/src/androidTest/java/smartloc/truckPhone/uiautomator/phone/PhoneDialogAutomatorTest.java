@@ -10,15 +10,20 @@ import android.support.test.rule.GrantPermissionRule;
 import android.support.test.runner.AndroidJUnit4;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.UiDevice;
+import android.support.test.uiautomator.UiObject;
+import android.support.test.uiautomator.UiObject2;
 import android.support.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
+import org.junit.Test;
 import org.junit.runner.RunWith;
+
+import java.util.List;
 
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
-public class PhoneDialogTest {
+public class PhoneDialogAutomatorTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
@@ -63,5 +68,19 @@ public class PhoneDialogTest {
 
         // Wait for activity to appear
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), LAUNCH_TIMEOUT);
+    }
+
+    @Test
+    public void phoneDialogTest() {
+
+        Context context = InstrumentationRegistry.getTargetContext();
+
+        List<UiObject2> objectList;
+
+        UiObject positiveButton;
+        UiObject negativeButton;
+        UiObject checkBox;
+        UiObject editText;
+        UiObject slider;
     }
 }

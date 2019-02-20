@@ -34,7 +34,7 @@ import smartloc.truckPhone.activities.MainActivity;
  * @since 2019-02-20
  */
 @RunWith(AndroidJUnit4.class)
-public class PhoneDialogTest {
+public class PhoneDialogEspressoTest {
 
     private static final String PARTIAL_NUMBER = "2345";
     private static final String WRONG_NUMBER = "123(456+34";
