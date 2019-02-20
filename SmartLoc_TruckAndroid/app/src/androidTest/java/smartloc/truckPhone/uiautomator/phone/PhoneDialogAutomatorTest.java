@@ -33,6 +33,14 @@ import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 
+/**
+ * This class contains method that is used for testing if PhoneDialogFragment is displayed properly
+ * on the screen and that it stores phone number in SharedPreferences
+ *
+ * @author Dominik Kreński
+ * @version 1.0
+ * @since 2019-02-20
+ */
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
 public class PhoneDialogAutomatorTest {
