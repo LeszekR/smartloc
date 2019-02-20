@@ -37,7 +37,7 @@ public class PhoneDialogTest {
 
     private static final String PARTIAL_NUMBER = "2345";
     private static final String WRONG_NUMBER = "123(456+34";
-    private static final String FULL_NUMBER  = "123456789";
+    private static final String CORRECT_NUMBER  = "123456789";
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -90,5 +90,16 @@ public class PhoneDialogTest {
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
+    }
+
+    @Test
+    public void checkIfButtonIsEnabledWhenCorrectNumberIsTyped() {
+
+        onView(withId(R.id.phone_number_edit_text))
+                .perform(click())
+                .perform(typeText(CORRECT_NUMBER));
+
+        onView(withId(R.id.phone_positive_button))
+                .check(matches(isEnabled()));
     }
 }
