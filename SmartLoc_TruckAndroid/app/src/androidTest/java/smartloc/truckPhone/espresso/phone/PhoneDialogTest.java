@@ -9,9 +9,14 @@ import android.support.test.runner.AndroidJUnit4;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
+import static android.support.test.espresso.action.ViewActions.click;
+import static android.support.test.espresso.action.ViewActions.typeText;
 import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static android.support.test.espresso.matcher.ViewMatchers.isEnabled;
 import static android.support.test.espresso.matcher.ViewMatchers.withId;
 import static android.support.test.espresso.assertion.ViewAssertions.matches;
+
+import static org.hamcrest.Matchers.not;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -29,6 +34,10 @@ import smartloc.truckPhone.activities.MainActivity;
  */
 @RunWith(AndroidJUnit4.class)
 public class PhoneDialogTest {
+
+    private static final String PARTIAL_NUMBER = "2345";
+    private static final String WRONG_NUMBER = "123(456+34";
+    private static final String FULL_NUMBER  = "123456789";
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -59,5 +68,16 @@ public class PhoneDialogTest {
 
         onView(withId(R.id.phone_number_title))
                 .check(matches(isDisplayed()));
+    }
+
+    @Test
+    public void checkIfButtonIsDisabledWhenPartialNumberIsTyped() {
+
+        onView(withId(R.id.phone_number_edit_text))
+                .perform(click())
+                .perform(typeText(PARTIAL_NUMBER));
+
+        onView(withId(R.id.phone_positive_button))
+                .check(matches(not(isEnabled())));
     }
 }
