@@ -14,6 +14,7 @@ import android.support.test.uiautomator.UiDevice;
 import android.support.test.uiautomator.UiObject;
 import android.support.test.uiautomator.UiObject2;
 import android.support.test.uiautomator.UiObjectNotFoundException;
+import android.support.test.uiautomator.UiScrollable;
 import android.support.test.uiautomator.UiSelector;
 import android.support.test.uiautomator.Until;
 
@@ -26,9 +27,11 @@ import java.util.LinkedList;
 import java.util.List;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.CountryCodes;
 
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
+import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
@@ -37,6 +40,7 @@ public class PhoneDialogAutomatorTest {
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
     private static final String APP_NAME = "SmartLoc";
+    private static final String PHONE_NUMBER = "536171969";
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
@@ -87,10 +91,12 @@ public class PhoneDialogAutomatorTest {
         List<UiObject2> objectList;
 
         UiObject positiveButton;
-        UiObject negativeButton;
         UiObject checkBox;
         UiObject editText;
-        UiObject slider;
+        UiObject countryCode;
+        UiScrollable spinner;
+
+        CountryCodes countryCodes = CountryCodes.getInstance();
 
         try {
             // Check if RODO dialog is displayed
@@ -169,6 +175,68 @@ public class PhoneDialogAutomatorTest {
 
             // Wait until phone number dialog appears
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/phone_number_title")), LAUNCH_TIMEOUT);
+
+            // Find spinner element with text PL and click
+            spinner = new UiScrollable(new UiSelector().scrollable(true));
+            spinner.clickAndWaitForNewWindow();
+            spinner.scrollIntoView(new UiSelector().text("PL"));
+
+            countryCode = device.findObject(new UiSelector().text("PL"));
+
+            // Check if country code equals PL
+            assertThat("PL", equalToIgnoringCase(countryCode.getText()));
+
+            // Close spinner
+            countryCode.clickAndWaitForNewWindow();
+
+            device.wait(Until.hasObject(By.res("phone_number_edit_text")), LAUNCH_TIMEOUT);
+
+            // Set phone number
+            editText = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/phone_number_edit_text"));
+            editText.clickAndWaitForNewWindow();
+
+            editText.setText(PHONE_NUMBER);
+
+            // Simulate unexpected behavior
+            device.pressHome();
+            device.pressRecentApps();
+
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+
+            findAppInRecentApps().click();
+            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
+
+            // Check if there is only one instance of PhoneDialogFragment
+            objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_title"));
+
+            assertThat(objectList, hasSize(1));
+
+            objectList.clear();
+
+            // Check if selected country code is PL
+            objectList = device.findObjects(By.text("PL"));
+            assertThat(objectList, hasSize(1));
+
+            // Check if phone number is preserved
+            editText = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/phone_number_edit_text"));
+            assertThat(PHONE_NUMBER, equalToIgnoringCase(editText.getText()));
+
+            // Find and click Next button
+            positiveButton = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/phone_positive_button"));
+            positiveButton.click();
+
+            device.wait(Until.hasObject(By.text("PL")), LAUNCH_TIMEOUT);
+
+            // Check if no phone dialog is displayed
+            objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_edit_text"));
+            assertThat(objectList, hasSize(0));
+
+            // Check if phone number was saved in SharedPreferences correctly
+            SharedPreferences preferences = context.getSharedPreferences("smartloc.truckPhone", Context.MODE_PRIVATE);
+            String phoneNumber = preferences.getString("phoneNumber", null);
+
+            assertThat(phoneNumber, equalToIgnoringCase("+48" + PHONE_NUMBER));
+
         }
         catch (RemoteException ex) {
             System.out.print(ex.getStackTrace());
