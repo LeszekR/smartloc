@@ -1,14 +1,9 @@
-package smartloc.truckPhone.espresso;
+package smartloc.truckPhone.espresso.rodo;
 
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.support.test.rule.ActivityTestRule;
 import android.support.test.runner.AndroidJUnit4;
-
-import static android.support.test.espresso.Espresso.onView;
-import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static android.support.test.espresso.matcher.ViewMatchers.withId;
-import static android.support.test.espresso.assertion.ViewAssertions.matches;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -18,17 +13,19 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.MainActivity;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
+import static android.support.test.espresso.Espresso.onView;
+import static android.support.test.espresso.assertion.ViewAssertions.doesNotExist;
+import static android.support.test.espresso.matcher.ViewMatchers.withText;
 
 /**
- * This class contains method that is used for testing if RodoActivity is displayed on the screen
- * when application is running for the first time.
- *
+ * This class contains method for checking if dialog with info about refusing RODO
+ * is not displayed.
  * @author Dominik Kreński
  * @version 1.0
- * @since 2019-01-23
+ * @since 2019-23-01
  */
 @RunWith(AndroidJUnit4.class)
-public class MainActivityRodoFirstRunTest {
+public class MainActivitySecondRunWithRodoAccepted {
 
     @Rule
     public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
@@ -42,20 +39,19 @@ public class MainActivityRodoFirstRunTest {
 
             SharedPreferences.Editor editor = preferences.edit();
 
-            editor.putBoolean("firstRun", true);
-            editor.putBoolean("rodoAgreement", false);
+            editor.putBoolean("firstRun", false);
+            editor.putBoolean("rodoAgreement", true);
             editor.commit();
         }
     };
 
     /**
-     * This method is used for checking if RodoActivity is displayed properly when application
-     * is running for the firs time.
+     * This method checks if info about refusing RODO is not displayed.
      */
     @Test
-    public void checkIfRodoNotificationDialogIsDisplayedAtFirstApplicationRun() {
+    public void checkIfRodoRefusedDialogIsNotDisplayed() {
 
-        onView(withId(R.id.rodo_text_view))
-                .check(matches(isDisplayed()));
+        onView(withText(R.string.rodo_notification_negative_button_text))
+                .check(doesNotExist());
     }
 }

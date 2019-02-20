@@ -1,4 +1,4 @@
-package smartloc.truckPhone.uiautomator;
+package smartloc.truckPhone.uiautomator.permissions;
 
 import android.content.Context;
 import android.content.Intent;
