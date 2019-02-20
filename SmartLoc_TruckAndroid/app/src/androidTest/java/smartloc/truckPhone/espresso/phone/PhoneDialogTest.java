@@ -9,6 +9,7 @@ import android.support.test.runner.AndroidJUnit4;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
+import static android.support.test.espresso.action.ViewActions.clearText;
 import static android.support.test.espresso.action.ViewActions.click;
 import static android.support.test.espresso.action.ViewActions.typeText;
 import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -58,7 +59,7 @@ public class PhoneDialogTest {
 
             editor.putBoolean("firstRun", false);
             editor.putBoolean("rodoAgreement", true);
-            editor.putString("PHONE_NUMBER", null);
+            editor.putString("phoneNumber", null);
             editor.apply();
         }
     };
@@ -75,7 +76,7 @@ public class PhoneDialogTest {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
-                .perform(typeText(PARTIAL_NUMBER));
+                .perform(clearText(),typeText(PARTIAL_NUMBER));
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
@@ -86,7 +87,7 @@ public class PhoneDialogTest {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
-                .perform(typeText(WRONG_NUMBER));
+                .perform(clearText(), typeText(WRONG_NUMBER));
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
@@ -97,7 +98,7 @@ public class PhoneDialogTest {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
-                .perform(typeText(CORRECT_NUMBER));
+                .perform(clearText(), typeText(CORRECT_NUMBER));
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(isEnabled()));
