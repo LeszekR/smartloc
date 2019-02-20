@@ -71,11 +71,22 @@ public class PhoneDialogTest {
     }
 
     @Test
-    public void checkIfButtonIsDisabledWhenPartialNumberIsTyped() {
+    public void checkIfButtonIsDisabledWhenTooShortNumberIsTyped() {
 
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
                 .perform(typeText(PARTIAL_NUMBER));
+
+        onView(withId(R.id.phone_positive_button))
+                .check(matches(not(isEnabled())));
+    }
+
+    @Test
+    public void checkIfButtonIsDisabledWhenNumberWithWrongCharactersIsTyped() {
+
+        onView(withId(R.id.phone_number_edit_text))
+                .perform(click())
+                .perform(typeText(WRONG_NUMBER));
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
