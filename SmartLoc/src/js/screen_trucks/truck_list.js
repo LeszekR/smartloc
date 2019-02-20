@@ -1,3 +1,6 @@
+//"use strict"
+
+
 //==============================================================================
 function initTruckList() {
 
@@ -19,7 +22,7 @@ function initTruckList() {
 function makeTruckList() {
 
     // zapamiętanie starych danych dla porównania z nowymi po ich otrzymaniu
-    var oldTruckData = truckData;
+    var oldTruckData = truckDataArr;
 
     // pobranie danych
     switch (actiView) {
@@ -32,11 +35,11 @@ function makeTruckList() {
     }
 
     // odświeżenie oraz / lub odbudowanie listy zleceń i samochodów
-    if (oldTruckData === truckData)
+    if (oldTruckData === truckDataArr)
         refreshTrucksList(false);
 
     else {
-        mergeArrays(oldTruckData, truckData,
+        mergeArrays(oldTruckData, truckDataArr,
                 'nr_zlec_naszego,sam_nr_rej',
                 newTruck, truckDeleted, truckModified,
                 true);
@@ -51,18 +54,18 @@ function makeTruckList() {
 function refreshTrucksList(rebuild) {
 
     var teraz = Math.round((new Date()).getTime() / 1000);
-    var czasOdpyt;
+    var czasOdpyt, i;
 
-    for (i = 0; i < truckData.length; i++) {
+    for (i = 0; i < truckDataArr.length; i++) {
 
-        czasOdpyt = truckData[i]["ost_odpyt"];
+        czasOdpyt = truckDataArr[i]["ost_odpyt"];
         if (czasOdpyt !== '')
             czasOdpyt = dajCzasTxt((teraz - parseInt(czasOdpyt)), 's');
 
         if (rebuild)
-            htmlWierszSamochod(truckData[i], czasOdpyt);
+            htmlWierszSamochod(truckDataArr[i], czasOdpyt);
         else
-            dajDzieckoPoKlasie(truckData[i]["wiersz"], ["td_ost_odpyt", "div_ost_odpyt"]).innerHTML = czasOdpyt;
+            dajDzieckoPoKlasie(truckDataArr[i]["wiersz"], ["td_ost_odpyt", "div_ost_odpyt"]).innerHTML = czasOdpyt;
     }
     ustawKolory(teraz);
 
@@ -77,20 +80,20 @@ function refreshTrucksList(rebuild) {
 }
 
 //------------------------------------------------------------------------------
-function newTruck(truckData, index) {
+function newTruck(truckDataArr, index) {
 
-    var wiersz = truckData["wiersz"];
+    var wiersz = truckDataArr["wiersz"];
 
     if (wiersz === undefined) {
         wiersz = newNode("tr", ["id", "wiersz_" + index]);
-        $(wiersz).data("dane_samochodu", truckData);
+        $(wiersz).data("dane_samochodu", truckDataArr);
         $(wiersz).data("newRow", true);
-        truckData["wiersz"] = wiersz;
-        truckData["wybierz"] = false;
+        truckDataArr["wiersz"] = wiersz;
+        truckDataArr["wybierz"] = false;
 
         $("#samoch_lista_body").append(wiersz);
     }
-    addCarOntoMap(truckData);
+    addCarOntoMap(truckDataArr);
 }
 
 //------------------------------------------------------------------------------
@@ -109,40 +112,40 @@ function truckModified(oldData, newData) {
 }
 
 //------------------------------------------------------------------------------
-function wstawTekst(wrsz, newRow, id, tekst) {
+function wstawTekst(wrsz, newRow, classId, tekst) {
     if (tekst.indexOf("(0)") > -1)
         tekst = '';
     tekst = tekst.replace('undefined', '');
     if (newRow) {
         var pole = "";
-        pole += "<td class=\"" + id + "\">";
+        pole += "<td class=\"" + classId + "\">";
         pole += "</td>\n";
 
         $(wrsz).append(pole);
     }
-    $("." + id, $(wrsz)).html(tekst);
+    $("." + classId, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawPoleKolor(wrsz, newRow, id, tekst) {
+function wstawPoleKolor(wrsz, newRow, classId, tekst) {
     if (newRow) {
         var pole = "";
-        pole += "<td  class=\"td_" + id + "\">";
-        pole += "<div class=\"div_" + id + "\">";
+        pole += "<td  class=\"td_" + classId + "\">";
+        pole += "<div class=\"div_" + classId + "\">";
         pole += "</div></td>\n";
 
         $(wrsz).append(pole);
     }
-    $(".div_" + id, $(wrsz)).html(tekst);
+    $(".div_" + classId, $(wrsz)).html(tekst);
 }
 
 //------------------------------------------------------------------------------
-function wstawChkb(wrsz, newRow, id) {
+function wstawChkb(wrsz, newRow, classId) {
     if (newRow) {
         var chk = "";
-        chk += "<td  class=\"td_" + id + "\">";
-        chk += "<div class=\"div_" + id + "\">";
-        chk += "<input class=\"" + id + "\" type=\"checkbox\"></input>";
+        chk += "<td  class=\"td_" + classId + "\">";
+        chk += "<div class=\"div_" + classId + "\">";
+        chk += "<input class=\"" + classId + "\" type=\"checkbox\"></input>";
         chk += "</div></td>\n";
 
         $(wrsz).append(chk);
@@ -154,14 +157,13 @@ function ustawKolory(teraz) {
 
     var wiersz, pole, czasOdpytania;
 
-    for (var i = 0; i < truckData.length; i++) {
+    for (var i = 0; i < truckDataArr.length; i++) {
 
-//        wiersz = dajElemPoId("wiersz_" + i);
-        wiersz = dajElemPoId(truckData[i].wiersz.id);
+        wiersz = dajElemPoId(truckDataArr[i].wiersz.id);
 
         // sygnalizacja, że dawno nie odpytano pozycji
         pole = dajDzieckoPoKlasie(wiersz, ["td_ost_odpyt", "div_ost_odpyt"]);
-        czasOdpytania = truckData[i]["ost_odpyt"];
+        czasOdpytania = truckDataArr[i]["ost_odpyt"];
 
         if (czasOdpytania == '') {
             pole.classList.remove("ostrzezenie");
@@ -183,7 +185,7 @@ function ustawKolory(teraz) {
         // informacja o nie odczytanej wiadomości
         pole = dajDzieckoPoKlasie(wiersz, ["td_nowa_wiadom", "div_nowa_wiadom"]);
 
-        if (truckData[i]["nowa_wiadom"] == "1")
+        if (truckDataArr[i]["nowa_wiadom"] == "1")
             pole.classList.add("jestOk");
         else
             pole.classList.remove("jestOk");
@@ -191,7 +193,7 @@ function ustawKolory(teraz) {
 
         // ostrzeżenie przed możliwym spóźnieniem
         pole = dajDzieckoPoKlasie(wiersz, ["td_czas_dojazdu", "div_czas_dojazdu"]);
-        alarm = alarmSpoznienia(truckData[i], teraz);
+        let alarm = alarmSpoznienia(truckDataArr[i], teraz);
 
         if (alarm == 2) {
             pole.classList.remove("ostrzezenie");
@@ -208,7 +210,7 @@ function ustawKolory(teraz) {
 
         // ostrzeżenie, że kierowca ma wyłączoną aplikację na smartfonie
         pole = dajDzieckoPoKlasie(wiersz, ["td_tel_aktywny", "div_tel_aktywny"]);
-        var akt = truckData[i]["tel_aktywny"];
+        var akt = truckDataArr[i]["tel_aktywny"];
 
         if (akt == 'aktywny') {
             pole.classList.add("jestOk");

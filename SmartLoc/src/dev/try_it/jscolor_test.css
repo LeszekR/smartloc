@@ -1,0 +1,71 @@
+.main_screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: scroll;
+}
+.bar {
+    /*position: absolute;*/
+    left: 0;   
+    width: 100%;
+    min-height: 9%;
+    padding: 8px;
+    background-color: okno__back_alla;
+    border-left: 0;
+    border-right: 0;
+    border-top: gruby__pixel_bord-top okno__colr_idle;
+    border-bottom: gruby__pixel_bord-bottom okno__colr_idle;
+}
+.middle {
+    /*position: static;*/
+    width: 100%;
+    height: 78%;
+}
+.tab_mid {
+    width: 100%;
+    height: 100%;
+}
+.top_bar {
+    height: 20px;
+    text-align: left;
+    width: 100%;
+    border-bottom: gruby__pixel_bord butt__colr_idle;
+} 
+.row {
+    background-color: row_back__back_idle;
+    display: block;
+    width: 100%;
+    height: 25px;
+    border-bottom: cienki__pixel_bord butt__colr_idle;
+}
+.row:hover {
+    background-color: row_back__back_hover;
+}
+.butt {
+/*    position: static;
+    display: inline;*/
+    width: 150px;
+    height: 30px;
+    background-color: butt_back__back_idle;
+    color: butt_front__text_idle;
+    border: cienki__pixel_bord butt__colr_idle;
+    border-top: gruby__pixel_bord-top butt__colr_idle;
+    font-weight: bold;
+}
+.butt:hover {
+    background-color: butt_back__back_hover;
+    color: butt_front__text_hover;
+}
+.buttactive {
+    background-color: butt_back__back_activ;
+    color: butt_front__text_activ;   
+}
+.alarm {
+    background-color: alarm_back__back_idle;
+}
+.warning {
+    background-color: warn_back__back_idle;
+}
+#top_bar { top: 0;}
+#bottom_bar { bottom: 0;}

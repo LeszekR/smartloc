@@ -1,3 +1,21 @@
+"use strict"
+
+/**
+ * @class Init
+ */
+
+
+// Globals controlling colors in css
+/**
+ * @property kolorGUI 
+ * @type {Number}
+ */
+var kolorGUI = 0;
+var nowyKolorGUI;
+var cssLinkTemplate = '';
+var cssPlaceholdGlobObj = {};
+
+
 // mapa
 var maxZoom = 12;
 

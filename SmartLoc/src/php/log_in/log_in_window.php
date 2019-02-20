@@ -5,9 +5,6 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="stylesheet" type="text/css" href="./css/0003_przyciski.css"> 
-        <link id="css_kolory" rel="stylesheet" type="text/css" href="./php/webpage/colours.php"> 
-
         <!--<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.3.1.min.js"></script>-->
         <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
         <script src="../js/lib/jquery-3.1.1.min.js"></script>
@@ -16,8 +13,11 @@
         <script src="../js/lib/jquery-ui.min.js"></script>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <link rel="stylesheet" type="text/css" href="./css/0100_logowanie.css">
-        <link rel="stylesheet" type="text/css" href="./css/0003_przyciski.css">
+<!--        <link id="css_kolory" rel="stylesheet" type="text/css" href="./php/colors/get_color_arr_templ.php"> -->
+        <!--<link id="css_kolory" rel="stylesheet" type="text/css" href="./php/colors/get_color_arr_templ.php">--> 
+        <link id="css_kolory" rel="stylesheet" type="text/css" href="../../php/colors/get_color_file.php"> 
+        <link rel="stylesheet" type="text/css" href="../../css/0100_logowanie.css">
+        <link rel="stylesheet" type="text/css" href="../../css/0003_przyciski.css">
         <script src="../js/dialog/window_log_in.js"></script>
         <script src="../js/components/form_field.js"></script>
 

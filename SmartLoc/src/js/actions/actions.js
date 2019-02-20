@@ -2,14 +2,6 @@
  * @class Init
  */
 
-
-/**
- * @property kolorGUI 
- * @type {Number}
- */
-var kolorGUI = 0;
-var nowyKolorGUI;
-
 var currentOrderId;
 var currentTruckNo;
 var oldOrderId = -1;
@@ -47,6 +39,12 @@ function smartloc_init() {
         addEscapeAction();
 
         dodajAkcjeMapyTrasy();
+        
+        // for dev only
+        if (isDevMode()) {
+            addJscolorClasses(makeJscWindowElemsArr());
+            window.jscolor();
+        }
     });
 }
 
@@ -111,10 +109,10 @@ function addButtonActionsCommon() {
         ["prz_zlec_zamkn_anuluj", ukryjOknoZlecZamkn],
 
         // okno kolory
-        ["prz_szary", kolorSzary],
-        ["prz_zielony", kolorZielony],
-        ["prz_rozowy", kolorRozowy],
-        ["prz_blekitny", kolorBlekitny],
+//        ["prz_szary", kolorSzary],
+//        ["prz_zielony", kolorZielony],
+//        ["prz_rozowy", kolorRozowy],
+//        ["prz_blekitny", kolorBlekitny],
         ["prz_kolory_ok", zapiszKolory],
         ["prz_kolory_anuluj", anulujKolory],
 
@@ -264,13 +262,13 @@ function wstawOpisy() {
 }
 
 //------------------------------------------------------------------------------
-function wstawOpisyElementu(nazwa) {
-    var element;
-    if (typeof nazwa === 'string')
-        element = document.getElementById(nazwa);
-    else
-        element = nazwa;
-
+function wstawOpisyElementu(nameOrNode) {
+//    var element;
+//    if (typeof nazwa === 'string')
+//        element = document.getElementById(nazwa);
+//    else
+//        element = nazwa;
+    let element = (typeof nameOrNode === 'string') ? document.getElementById(nameOrNode) : nameOrNode;
     Array.from(element.querySelectorAll("[data-tx]")).forEach(wstawOpis);
 }
 
@@ -318,59 +316,16 @@ function dodajWezly(wezelParent) {
 }
 
 //==============================================================================
-function kolorSzary() {
-    nowyKolorGUI = 0;
-    dajKolory(nowyKolorGUI);
-}
-function kolorZielony() {
-    nowyKolorGUI = 1;
-    dajKolory(nowyKolorGUI);
-}
-function kolorRozowy() {
-    nowyKolorGUI = 2;
-    dajKolory(nowyKolorGUI);
-}
-function kolorBlekitny() {
-    nowyKolorGUI = 3;
-    dajKolory(nowyKolorGUI);
-}
-
-//------------------------------------------------------------------------------
 function anulujKolory() {
-    if (nowyKolorGUI != kolorGUI) {
+    if (nowyKolorGUI !== kolorGUI) {
         nowyKolorGUI = kolorGUI;
-        dajKolory(nowyKolorGUI);
+        getColorArrAndTemplate(nowyKolorGUI);
     }
     ukryjKolory();
 }
 function zapiszKolory() {
     kolorGUI = nowyKolorGUI;
     ukryjKolory();
-}
-
-//------------------------------------------------------------------------------
-function ustawMotyw() {
-
-    // znalezienie indeksu linku do wymiany
-    var head = document.getElementsByTagName("head");
-    var i = 0;
-    for (var n in head.childNodes)
-        if (n.id == "css_kolory")
-            break;
-        else
-            i += 1;
-
-    // stary plik css
-    var stary = dajElemPoId("css_kolory");
-
-    // nowy plik css
-    var nowy = document.createElement("link");
-    nowy.setAttribute("id", "css_kolory");
-    nowy.setAttribute("rel", "stylesheet");
-    nowy.setAttribute("type", "text/css");
-    nowy.setAttribute("href", "../php/webpage/colours.php?kolor=" + nowyKolorGUI);
-
-    head[i].replaceChild(nowy, stary);
 }
 
 //==============================================================================

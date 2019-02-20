@@ -39,8 +39,8 @@ function addActions(type) {
         }
         case "listaWiadomosci":
         {
-            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
             Array.from(document.getElementsByClassName("wiadom_tresc")).forEach(dodajAkcjeTekstuWiadomosci);
+            Array.from(document.getElementsByClassName("wiadom_zdjecie")).forEach(dodajAkcjeListyWiadomosci);
             break;
         }
 //        case "listaZlecen":
@@ -128,6 +128,13 @@ function addButtonActions() {
             element.addEventListener('click', p[1]);
         }
     });
+
+
+    // *********************************************************************
+    // TODO - usunąć po testach
+    dajElemPoId('prz_zadzwon_kierowca').value = 'MOCK: Wyślij żądanie hasła do serwera';
+    dajElemPoId('prz_zadzwon_przewoznik').value = 'MOCK: Wyślij wiadomość z telefonu';
+    // *********************************************************************
 
     dodajAkcjeZdjeciaDuzego();
 

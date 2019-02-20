@@ -42,11 +42,10 @@ function makeOrderList() {
 
 //------------------------------------------------------------------------------
 function makeOrderListRow(i) {
-
     var dane = ordUnassignData[i];
 
     var nowyWiersz = newNode("tr", ["id", "wiersz_" + i]);
-    $(nowyWiersz).data("truckDataAllia", ordUnassignData[i]);
+    $(nowyWiersz).data("truckDataAllScreens", ordUnassignData[i]);
     $(nowyWiersz).data("newRow", true);
     ordUnassignData[i]["wiersz"] = nowyWiersz;
     ordUnassignData[i]["wybierz"] = false;

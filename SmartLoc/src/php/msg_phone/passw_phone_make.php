@@ -23,10 +23,7 @@ function phonePasswMsg($phone) {
 
 
         // hash new password and record it in DB
-        $options = [
-            'cost' => 9,
-            'salt' => mcrypt_create_iv(22, MCRYPT_DEV_URANDOM)
-        ];
+        $options = ['cost' => 9];
         $hash = password_hash($password, PASSWORD_BCRYPT, $options);
         updPhonePassword($hash, $phone);
 

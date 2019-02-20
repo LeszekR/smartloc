@@ -67,7 +67,6 @@
 /* TRUCK FILTER */
 /*============================================================================*/
 #okno_filtr_samochodow {
-    /*    display: block;*/
     width: 56%;
     height: 50%;
 }
@@ -213,10 +212,8 @@
 /* COLOURS */
 /*============================================================================*/
 #okno_kolory {
-    top: 32%;
-    left: 38%;
-    width: 16rem;
-    height: 11.7rem;
+    width: 32rem;
+    height: 23rem;
 }
 #okno_kolory_gora .przycisk {
     width: 100%;
@@ -227,17 +224,33 @@
     min-width: 4rem;
 }
 #okno_kolory_gora, #okno_kolory_dol {
-    width: 80%;
     padding-top: 1rem;
-    padding-left: 10%;
+    padding-left: 5%;
     padding-bottom: 1rem;
-    padding-right: 10%;
+    padding-right: 5%;
 }
 #okno_kolory_gora {
-    height: 6rem;
+    height: 14.3rem;
 }
 #okno_kolory_dol {
-    height: 3.3rem;
+    height: 1.3rem;
+}
+#kolory_lista {
+    height: 100%;
+}
+#kolory_lista_body,
+#kolory_lista_tab 
+{
+    width: 99.5%;
+    min-height: 0;
+    max-height: 100%;
+}
+#kolory_lista_tab td {
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    text-decoration: none;
+    font-size: 80%;
+    font-weight: bold;
 }
 
 

@@ -35,7 +35,7 @@ function zaznaczWiersz(wiersz) {
     // clear marking of the previously clicked row
     if (wierszWybrany !== undefined) {
 
-        if (wierszWybrany.classList !== null)
+        if (wierszWybrany.classList !== undefined)
             wierszWybrany.classList.remove('wybrany');
 
         marker = $(wierszWybrany).data('dane_samochodu')['marker'];
