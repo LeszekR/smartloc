@@ -28,6 +28,7 @@ import java.util.List;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.CountryCodes;
+import smartloc.truckPhone.utils.TestUtil;
 
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
@@ -118,10 +119,11 @@ public class PhoneDialogAutomatorTest {
             device.pressHome();
 
             // Start application from Recent Apps and check if there is only one instance of RodoDialog
-            device.pressRecentApps();
+            /*device.pressRecentApps();
             device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
 
-            findAppInRecentApps().click();
+            findAppInRecentApps().click();*/
+            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
 
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
@@ -144,10 +146,12 @@ public class PhoneDialogAutomatorTest {
 
             // Simulate unexpected situation
             device.pressHome();
-            device.pressRecentApps();
+            /*device.pressRecentApps();
             device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
 
-            findAppInRecentApps().click();
+            findAppInRecentApps().click();*/
+            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
+
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of RodoNotificationDialog class
@@ -207,11 +211,13 @@ public class PhoneDialogAutomatorTest {
 
             // Simulate unexpected behavior
             device.pressHome();
-            device.pressRecentApps();
+            /*device.pressRecentApps();
 
             device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
 
-            findAppInRecentApps().click();
+            findAppInRecentApps().click();*/
+            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
+            
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of PhoneDialogFragment
@@ -254,7 +260,7 @@ public class PhoneDialogAutomatorTest {
         }
     }
 
-    private UiObject2 findAppInRecentApps() throws UiObjectNotFoundException {
+    /*private UiObject2 findAppInRecentApps() throws UiObjectNotFoundException {
 
         // Get all instances of android.widget.FrameLayout
         List<UiObject2> frameLayouts = device.findObjects(By.clazz("android.widget.FrameLayout"));
@@ -281,5 +287,5 @@ public class PhoneDialogAutomatorTest {
             throw new UiObjectNotFoundException("SmartLoc application not found");
 
         return app;
-    }
+    }*/
 }
