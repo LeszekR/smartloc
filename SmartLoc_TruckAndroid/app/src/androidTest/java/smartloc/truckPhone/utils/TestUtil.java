@@ -12,10 +12,26 @@ import android.support.test.uiautomator.Until;
 import java.util.LinkedList;
 import java.util.List;
 
+/**
+ * This class contains utility methods that are used by different tests (Espresso and UiAutomator)
+ *
+ * @author Dominik Kreński
+ * @version 1.0
+ * @since 2019-02-22
+ */
 public class TestUtil {
 
     private TestUtil() {}
 
+    /**
+     * Method for finding application by its name in Recent Apps. Useful when simulating unexpected situation that causes activity goes into background
+     * @author Dominik Kreński
+     * @since 2019-02-22
+     * @param device test device instance
+     * @param appName name of the application that should be finded
+     * @return element found in Recent Apps
+     * @throws UiObjectNotFoundException
+     */
     public static UiObject2 findAppInRecentApps(UiDevice device, String appName) throws UiObjectNotFoundException {
 
         // Get all instances of android.widget.FrameLayout
@@ -45,6 +61,14 @@ public class TestUtil {
         return app;
     }
 
+    /**
+     * Method for opening Permissions activity
+     * @author Dominik Kreński
+     * @since 2019-02-22
+     * @param device test device instance
+     * @return App permissions activity
+     * @throws UiObjectNotFoundException
+     */
     public static UiObject openPermissions(UiDevice device) throws UiObjectNotFoundException {
 
         UiObject perm = device.findObject(new UiSelector()
@@ -56,6 +80,16 @@ public class TestUtil {
         return perm;
     }
 
+    /**
+     * Method that allows returning to the application from Recent Apps
+     * @author Dominik Kreński
+     * @since 2019-02-22
+     * @param device test device instance
+     * @param appName name of the application
+     * @param launchTime time to wait for UI element to appear
+     * @throws UiObjectNotFoundException
+     * @throws RemoteException
+     */
     public static void returnToApplication(UiDevice device, String appName, int launchTime) throws UiObjectNotFoundException, RemoteException {
 
         device.pressRecentApps();
