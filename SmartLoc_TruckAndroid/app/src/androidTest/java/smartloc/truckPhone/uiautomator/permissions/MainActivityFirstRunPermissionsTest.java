@@ -26,6 +26,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.TestUtil;
 
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
@@ -87,7 +88,8 @@ public class MainActivityFirstRunPermissionsTest {
             device.pressRecentApps();
             device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
 
-            findAppInRecentApps().click();
+            //findAppInRecentApps().click();
+            TestUtil.findAppInRecentApps(device, APP_NAME).click();
 
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
@@ -124,8 +126,10 @@ public class MainActivityFirstRunPermissionsTest {
             // Because I want to simulate situations when activity goes to the background, I don't use for loop
 
             for (int i = 0; i < 5; i++) {
-                negativeButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
-                positiveButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                //negativeButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                //positiveButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                negativeButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
+                positiveButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
 
                 // Location denied
                 if (i == 0 || i == 2 || i == 3 || i == 4) {
@@ -142,7 +146,8 @@ public class MainActivityFirstRunPermissionsTest {
                         device.pressHome();
                         device.pressRecentApps();
                         device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-                        findAppInRecentApps().click();
+                        //findAppInRecentApps().click();
+                        TestUtil.findAppInRecentApps(device, APP_NAME).click();
                         device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                                 LAUNCH_TIMEOUT);
 
@@ -176,9 +181,11 @@ public class MainActivityFirstRunPermissionsTest {
             // 3. File access -> don't ask again
 
             for (int i = 0; i < 4; i++) {
-                negativeButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                //negativeButton = findButtonByResourceId("com.android.packageinstaller:id/permission_deny_button");
+                negativeButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
 
-                positiveButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                //positiveButton = findButtonByResourceId("com.android.packageinstaller:id/permission_allow_button");
+                positiveButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
 
                 checkBox = device.findObject(new UiSelector()
                         .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
@@ -202,7 +209,8 @@ public class MainActivityFirstRunPermissionsTest {
                     device.pressHome();
                     device.pressRecentApps();
                     device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-                    findAppInRecentApps().click();
+                    //findAppInRecentApps().click();
+                    TestUtil.findAppInRecentApps(device, APP_NAME).click();
                     device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
                             LAUNCH_TIMEOUT);
 
@@ -230,8 +238,8 @@ public class MainActivityFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
 
             // Find and click Permissions Linear Layout (SUCCESS FOR THE VERY FIRST TIME YAYAYAYYAYAAY!!!!!!!!!!!!!!!!!!!!!!!!!)
-            openPermissions().click();
-
+            //openPermissions().click();
+            TestUtil.openPermissions(device).click();
 
             // Now we have three non granted permissions at indexes 1, 2, 3 and we check indexes 1 and 3
             device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
@@ -250,7 +258,8 @@ public class MainActivityFirstRunPermissionsTest {
             objectList.clear();
 
             // Return to the application
-            returnToApplication();
+            //returnToApplication();
+            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
 
             device.wait(Until.hasObject(By.res("android:id/alertTitle")), LAUNCH_TIMEOUT);
 
@@ -266,7 +275,8 @@ public class MainActivityFirstRunPermissionsTest {
             positiveButton.click();
 
             // Open permissions and wait
-            openPermissions().click();
+            //openPermissions().click();
+            TestUtil.openPermissions(device).click();
             device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
             // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
@@ -276,7 +286,8 @@ public class MainActivityFirstRunPermissionsTest {
             objectList.clear();
 
             // Return to the activity
-            returnToApplication();
+            //returnToApplication();
+            TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
 
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
 
@@ -296,7 +307,7 @@ public class MainActivityFirstRunPermissionsTest {
     }
 
 
-    private UiObject2 findAppInRecentApps() throws UiObjectNotFoundException {
+    /*private UiObject2 findAppInRecentApps() throws UiObjectNotFoundException {
 
         // Get all instances of android.widget.FrameLayout
         List<UiObject2> frameLayouts = device.findObjects(By.clazz("android.widget.FrameLayout"));
@@ -352,5 +363,5 @@ public class MainActivityFirstRunPermissionsTest {
             throw new UiObjectNotFoundException("Cannot find button with given resource id");
 
         return button;
-    }
+    }*/
 }
