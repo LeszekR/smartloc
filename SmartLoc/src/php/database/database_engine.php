@@ -13,7 +13,7 @@ function logError($info, bool $rollback = false) {
     if ($rollback) {
         BazaPg::Rollback();
     }
-    $log_bledow = __DIR__ . '/../../../log/bledy_bazy_danych.txt';
+    $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
     $czas = date('y-m-d H:i:s', time());
     $blad = $czas . ' ' . $info . "\n";
     error_log($blad, 3, $log_bledow);
@@ -32,43 +32,6 @@ class BazaPg {
     private static $baza = "";
     private static $port = "";
 
-//......................................................
-//    private static function setDataBaseAddr() {
-//
-//        // poza siecią biurową
-////        $ad = gethostbyaddr('192.168.2.254');
-////        if (gethostbyaddr('192.168.2.254') === '192.168.2.254') {
-////        if (gethostbyname('qnap-ubuntu') === 'qnap-ubuntu') {
-////            self::$host = ($_SERVER['SERVER_ADDR']);
-////            self::$baza = 'rm_robocza_develop';
-////        }
-////
-////        // w biurze
-////        else {
-//            $adrStart = htmlspecialchars($_SERVER['DOCUMENT_ROOT']);
-//
-//            // lokalnie
-//            if (strpos($adrStart, '/XAMPP/htdocs/') !== false) {
-//                self::$host = ('192.168.2.252');
-//                self::$baza = 'rm_robocza_develop';
-//            }
-//
-//            // lokalnie - Dominik
-//            else if (strpos ($adrStart, '/Xampp/htdocs/') !== false) {
-//                self::$host = ('localhost');
-//                self::$baza = 'rm_robocza_develop';
-//            }
-//
-//            // z serwera
-//            else {
-//                self::$host = ('192.168.2.252');
-////                self::$host = ($_SERVER['SERVER_ADDR']);
-//                self::$baza = 'rm_robocza_develop';
-//            }
-////        }
-//    }
-//    
-//......................................................
     /**
      * Checks connection with database.
      * Usage
@@ -121,23 +84,37 @@ class BazaPg {
 
         self::polaczBaze();
 
-// sprawdzenie czy w bazie jest już ten prepared statement
+        // sprawdzenie czy w bazie jest już ten prepared statement
         if ($nazwaZapyt !== '') {
+//            $result = @pg_query(self::$db, "SELECT * FROM pg_prepared_statements");
+//            $pp = array();
+//            while (($d = pg_fetch_assoc($result)) !== FALSE) {
+//                $pp[] = $d;
+//            }
+//            foreach ($pp as $p) {
+//                if ($p['name'] === $nazwaZapyt) {
+//
+//                    // w bazie jest już taki prepared statement
+//                    return true;
+//                }
+//            }
             $result = @pg_query(self::$db, "SELECT * FROM pg_prepared_statements");
-            $pp = array();
-            while (($d = pg_fetch_assoc($result)) !== FALSE) {
-                $pp[] = $d;
+            if (!$result) {
+                logError(pg_last_error(self::$db));
+                exit(1);
             }
-            foreach ($pp as $p) {
-                if ($p['name'] === $nazwaZapyt) {
+            else {
+                while (($d = pg_fetch_assoc($result)) !== FALSE) {
 
-// w bazie jest już taki prepared statement
-                    return true;
+                    // w bazie jest już taki prepared statement
+                    if ($d['name'] === $nazwaZapyt) {
+                        return true;
+                    }
                 }
             }
         }
 
-// tworzymy nowy prepared statement
+        // tworzymy nowy prepared statement
         try {
             return pg_prepare(self::$db, $nazwaZapyt, $sql);
         }

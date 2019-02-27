@@ -333,12 +333,11 @@ function ajaxGetNewOnly(funkcja, url, asynch, argumenty) {
 
         var oldHash = dataHashes[url];
         if (oldHash !== undefined) {
-//            if (typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '')
-//                argumenty = '';
-//            else
-//                argumenty += "&";
-            let noArgs = typeof (argumenty) == 'undefined' || argumenty === null || argumenty === '';
-            argumenty += (noArgs ? '' : "&") + "previousDataHash=" + oldHash;
+            if (typeof (argumenty) === 'undefined' || argumenty === null || argumenty === '')
+                argumenty = '';
+            else
+                argumenty += "&";
+            argumenty += "previousDataHash=" + oldHash;
         }
 
         ajaxGet(newOnlyCallback, url, asynch, argumenty);

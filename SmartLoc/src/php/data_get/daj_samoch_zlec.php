@@ -196,11 +196,11 @@ function ordersTimePeriod($grupa_id, $daysAfterUnload = null) {
     // default period : orders with unloading date not older than today less $daysAfter
     if ($daysAfterUnload !== null) {
         $end = date('Y-m-d', time() - 86400 * $daysAfterUnload);
-//        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+        return ' OR ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
 //        *******************************************************************************************
 //        TODO po testach zmienić warunek na 'OR' - teraz 'AND' służy tylko do ogranicznenia liczby 
 //        pobieranych zleceń w czasie testów.
-        return ' AND ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
+//        return ' AND ' . $czyjTermin . "_rozl_data >= '" . $end . "'::date";
 //        *******************************************************************************************
     }
     // period chosen by the user in 'closed orders' window

@@ -41,6 +41,9 @@ function sortTruckTable() {
     if (truckDataArr.prop && truckDataArr.prop.constructor !== Array)
         return;
     
+    if (truckDataArr === '')
+        return;
+    
     truckDataArr.sort(sortFunc);
 
     listBody.innerHTML = "";
