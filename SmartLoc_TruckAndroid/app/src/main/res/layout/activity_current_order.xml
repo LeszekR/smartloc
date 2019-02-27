@@ -33,7 +33,7 @@
             android:id="@+id/linearLayout2"
             android:layout_width="0dp"
             android:layout_height="@dimen/activity_title_height"
-            android:background="@drawable/button_misc"
+            android:background="@drawable/button"
             android:onClick="buttonMessagesOnClick"
             android:text="@string/button_messages"
             app:layout_constraintBottom_toBottomOf="parent"
