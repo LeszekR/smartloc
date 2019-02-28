@@ -28,7 +28,7 @@ public class CurrentOrderActivity extends WebViewActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
-        return R.id.web_view_current_order;
+        return R.id.curr_order_web_view;
     }
 
 

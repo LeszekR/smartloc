@@ -24,7 +24,7 @@ public class AllOrdersActivity extends WebViewActivity {
 
     @Override
     protected int getWebViewId() {
-        return R.id.web_view_all_orders;
+        return R.id.all_orders_web_view;
     }
 
     @NonNull

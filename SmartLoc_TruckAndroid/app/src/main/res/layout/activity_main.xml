@@ -21,22 +21,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toTopOf="@+id/main_navigation_body"
-
-        <Button
-            android:id="@+id/button_de"
-            android:layout_width="0dp"
-            android:layout_height="@dimen/activity_title_height"
-            android:background="@color/activity_title_background"
-            android:onClick="buttonDeOnClick"
-            android:text="@string/button_de"
-            android:textSize="18sp"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/button_fr"
-            app:layout_constraintTop_toTopOf="parent" />
 
         <Button
             android:id="@+id/button_pl"
@@ -52,6 +36,22 @@
             app:layout_constraintEnd_toStartOf="@+id/button_en"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <Button
+            android:id="@+id/button_en"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/activity_title_height"
+            android:layout_marginEnd="8dp"
+            android:layout_marginRight="@dimen/button_margin"
+            android:background="@color/activity_title_background"
+            android:onClick="buttonEnOnClick"
+            android:text="@string/button_en"
+            android:textSize="18sp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@+id/button_fr"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/button_pl"
             app:layout_constraintTop_toTopOf="parent" />
 
         <Button
@@ -71,19 +71,18 @@
             app:layout_constraintTop_toTopOf="parent" />
 
         <Button
-            android:id="@+id/button_en"
+            android:id="@+id/button_de"
             android:layout_width="0dp"
             android:layout_height="@dimen/activity_title_height"
-            android:layout_marginRight="@dimen/button_margin"
             android:background="@color/activity_title_background"
-            android:onClick="buttonEnOnClick"
-            android:text="@string/button_en"
+            android:onClick="buttonDeOnClick"
+            android:text="@string/button_de"
             android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toStartOf="@+id/button_fr"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/button_pl"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@+id/button_fr"
             app:layout_constraintTop_toTopOf="parent" />
+
     </android.support.constraint.ConstraintLayout>
 
     <android.support.constraint.ConstraintLayout
@@ -95,9 +94,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/main_bar_langs">
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-        app:layout_constraintBottom_toBottomOf="parent"
 
         <Button
             android:id="@+id/button_tracking"
