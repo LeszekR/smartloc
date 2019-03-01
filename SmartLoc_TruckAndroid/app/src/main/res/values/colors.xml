@@ -4,6 +4,18 @@
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#ff4081</color>
 
+    <!--buttons-->
+    <color name="but_idle_grad_gray_start">#d8d8d8</color>
+    <color name="but_idle_grad_gray_end">#ffffff</color>
+
+    <!--<color name="but_focus_grad_gray_start">#c0c0c0</color>-->
+    <!--<color name="but_focus_grad_gray_end">#fafafa</color>-->
+    <color name="but_focus_grad_gray_start">#a0a0a0</color>
+    <color name="but_focus_grad_gray_end">#d5d5d5</color>
+
+    <color name="but_press_grad_gray_start">#909090</color>
+    <color name="but_press_grad_gray_end">#d5d5d5</color>
+
     <!--activity backgrounds-->
     <color name="activity_title_background">#99cc00</color>
     <color name="activity_background">@color/common_google_signin_btn_text_dark_focused</color>

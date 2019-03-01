@@ -84,4 +84,9 @@ public class CurrentOrderActivity extends WebViewActivity {
     public void buttonQuickMessagesOnClick(View view) {
         startActivity(new Intent(this, QuickMessagesActivity.class));
     }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonHome(View view) {
+        startActivity(new Intent(this, MainActivity.class));
+    }
 }

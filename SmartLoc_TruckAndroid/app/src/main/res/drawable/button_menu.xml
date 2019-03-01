@@ -1,25 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item android:state_pressed="true">
         <shape android:shape="rectangle">
-         <corners android:radius="0dip"/>
-         <stroke android:width="1dip" android:color="#8c8c8c"/>
-         <gradient android:startColor="#b9b9b9" android:endColor="#f0f0f0"/>
+            <corners android:radius="0dip"/>
+            <stroke android:width="1dip" android:color="#8c8c8c"/>
+            <gradient android:startColor="@color/but_press_grad_gray_start" android:endColor="@color/but_press_grad_gray_end"/>
         </shape>
     </item>
+
     <item android:state_focused="true">
         <shape android:shape="rectangle">
-            <corners android:radius="0dip" />
+            <corners android:radius="0dip"/>
             <stroke android:width="1dip" android:color="#8c8c8c"/>
-            <solid android:color="#ffffff"/>
+            <!--<solid android:color="#ffffff"/>-->
+            <gradient android:startColor="@color/but_focus_grad_gray_start" android:endColor="@color/but_focus_grad_gray_end"/>
         </shape>
     </item>
+
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="0dip"/>
             <stroke android:width="1dip" android:color="#8c8c8c"/>
-            <gradient android:startColor="#b9b9b9" android:endColor="#ffffff"/>
+            <gradient android:startColor="@color/but_idle_grad_gray_start" android:endColor="@color/but_idle_grad_gray_end"/>
         </shape>
     </item>
+
 </selector>

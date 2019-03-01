@@ -49,13 +49,13 @@ public class TextMessagesActivity extends WebViewActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_messages;
+        return R.layout.activity_text_messages;
     }
 
     //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
-        return R.id.web_view_messages;
+        return R.id.text_msgs_web_view;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -140,7 +140,7 @@ public class TextMessagesActivity extends WebViewActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendMessageOnClick(View view) {
-        EditText editText = findViewById(R.id.edit_text_new_message);
+        EditText editText = findViewById(R.id.text_msgs_edit_text_new);
 
         String text = editText.getText().toString();
 
@@ -160,6 +160,11 @@ public class TextMessagesActivity extends WebViewActivity {
             tempDir.mkdirs();
 
         return File.createTempFile(part, ext, tempDir);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonHome(View view) {
+        startActivity(new Intent(this, MainActivity.class));
     }
 
     //----------------------------------------------------------------------------------------------
