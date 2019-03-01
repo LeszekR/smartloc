@@ -21,3 +21,5 @@ Jenkins/*/*/
 BackupWebDeploys/
 Pliki_pomocnicze/
 Git_excluded
+**/Ikony
+

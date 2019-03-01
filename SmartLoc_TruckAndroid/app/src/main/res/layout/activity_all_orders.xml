@@ -13,7 +13,7 @@
         android:id="@+id/all_orders_title"
         android:layout_width="0dp"
         android:layout_height="@dimen/activity_title_height"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="@dimen/activity_padding"
         android:background="@color/activity_title_background"
         android:foreground="@color/common_google_signin_btn_text_dark_default"
         android:foregroundGravity="center_vertical"
@@ -31,7 +31,7 @@
         android:id="@+id/all_orders_web_view"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="@dimen/activity_padding"
         app:layout_constraintBottom_toTopOf="@+id/all_orders_but_messages"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -40,15 +40,34 @@
     <Button
         android:id="@+id/all_orders_but_messages"
         android:layout_width="0dp"
-        android:layout_height="@dimen/activity_title_height"
+        android:layout_height="@dimen/button_height_normal"
+        android:layout_marginRight="@dimen/activity_padding"
         android:background="@drawable/button"
         android:onClick="buttonMessagesOnClick"
         android:text="@string/button_messages"
         android:textSize="@dimen/button_font_size_normal"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintEnd_toStartOf="@+id/all_orders_but_quick_messages"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintHorizontal_weight="2"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/all_orders_web_view" />
+        app:layout_constraintTop_toBottomOf="@+id/all_orders_web_view"
+        android:layout_marginEnd="@dimen/activity_padding" />
+
+    <Button
+        android:id="@+id/all_orders_but_quick_messages"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height_normal"
+        android:background="@drawable/button"
+        android:onClick="buttonQuickMessagesOnClick"
+        android:text="@string/button_quick_messages"
+        android:textSize="@dimen/button_font_size_normal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_chainStyle="spread_inside"
+        app:layout_constraintHorizontal_weight="3"
+        app:layout_constraintStart_toEndOf="@+id/all_orders_but_messages"
+        app:layout_constraintTop_toTopOf="@+id/all_orders_but_messages"
+        app:layout_constraintWidth_percent="65" />
 
 </android.support.constraint.ConstraintLayout>

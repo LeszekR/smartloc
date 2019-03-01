@@ -1,5 +1,6 @@
 package smartloc.truckPhone.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.view.View;
@@ -13,20 +14,25 @@ import smartloc.truckPhone.textMessages.TextMessageUIUtility;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
 
+
+//==================================================================================================
 public class AllOrdersActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "AllOrdersActivity";
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_all_orders;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.all_orders_web_view;
     }
 
+    //----------------------------------------------------------------------------------------------
     @NonNull
     @Override
     protected String getWebViewContents() {
@@ -53,6 +59,7 @@ public class AllOrdersActivity extends WebViewActivity {
         return sb.toString();
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -60,7 +67,13 @@ public class AllOrdersActivity extends WebViewActivity {
         MyLog.v(LOG_TAG, "AllOrdersActivity created.");
     }
 
+    //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         TextMessageUIUtility.tryStartTextMessagesActivity(this);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonQuickMessagesOnClick(View view) {
+        startActivity(new Intent(this, QuickMessagesActivity.class));
     }
 }

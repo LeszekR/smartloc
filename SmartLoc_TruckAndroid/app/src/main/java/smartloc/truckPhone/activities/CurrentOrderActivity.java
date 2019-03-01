@@ -1,5 +1,6 @@
 package smartloc.truckPhone.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
 import android.view.View;
@@ -17,20 +18,17 @@ public class CurrentOrderActivity extends WebViewActivity {
     //Constants
     private static final String LOG_TAG = "CurrentOrderActivity";
 
-
     //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_current_order;
     }
 
-
     //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.curr_order_web_view;
     }
-
 
     //----------------------------------------------------------------------------------------------
     @NonNull
@@ -69,7 +67,6 @@ public class CurrentOrderActivity extends WebViewActivity {
         return sb.toString();
     }
 
-
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,9 +75,13 @@ public class CurrentOrderActivity extends WebViewActivity {
         MyLog.v(LOG_TAG, "CurrentOrderActivity created.");
     }
 
-
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         TextMessageUIUtility.tryStartTextMessagesActivity(this);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonQuickMessagesOnClick(View view) {
+        startActivity(new Intent(this, QuickMessagesActivity.class));
     }
 }

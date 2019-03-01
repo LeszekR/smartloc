@@ -37,7 +37,7 @@ public class DebugActivity extends BaseActivity {
     //==============================================================================================
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_debug;
+        return R.layout.dbg_debug_buttons;
     }
 
     //----------------------------------------------------------------------------------------------

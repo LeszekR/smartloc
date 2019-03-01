@@ -14,9 +14,11 @@
     <dimen name="activity_padding">8dp</dimen>
 
     <!--buttons-->
+    <dimen name="button_height_normal">50sp</dimen>
     <dimen name="button_font_size_normal">20sp</dimen>
     <dimen name="button_font_size_large">24sp</dimen>
     <dimen name="button_margin">8dp</dimen>
-    <dimen name="button_group_margin">24dp</dimen>
-    <dimen name="main_bar_langs_height">61dp</dimen>
+    <dimen name="button_group_margin">32dp</dimen>
+    <dimen name="main_bar_langs_height">30dp</dimen>
+    <dimen name="main_padding_groups">24</dimen>
 </resources>

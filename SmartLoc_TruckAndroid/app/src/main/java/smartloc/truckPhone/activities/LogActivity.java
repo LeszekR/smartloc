@@ -23,7 +23,7 @@ public class LogActivity extends WebViewActivity {
     //==============================================================================================
     @Override
     protected int getLayoutID() {
-        return R.layout.activity_log;
+        return R.layout.dbg_log;
     }
 
     //----------------------------------------------------------------------------------------------
