@@ -85,7 +85,7 @@
     <!-- RODO SECTION -->
     <string name="rodo_dialog_title">RODO</string>
     <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. How to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
-    <string name="rodo_check_box_text">Do you agree?</string>
+    <string name="rodo_check_box_text">Do you accept?</string>
     <string name="rodo_ok_button_text">Next</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
@@ -114,11 +114,11 @@
     <string name="disabled_permission_positive_button_text">Settings</string>
 
     <!-- PHONE DIALOG SECTION -->
-    <string name="phone_dialog_title">REGISTRATION</string>
+    <string name="phone_dialog_title">Phone registration</string>
     <string name="phone_number_title">Enter your phone number</string>
-    <string name="country_code_label">Country code:</string>
+    <string name="phone_country_code_label">Country:</string>
     <string name="phone_number_label">Phone number:</string>
-    <string name="phone_positive_button_text">Next</string>
+    <string name="phone_ok_button_text">Next</string>
 
     <!-- COUNTRY CODES -->
     <string-array name="country_codes">

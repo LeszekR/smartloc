@@ -22,4 +22,14 @@
     <color name="button_background_red_light">#facdb3</color>
     <color name="text_color_red">#dc1f11</color>
     <color name="text_color_green">#259d0d</color>
+
+    <!--dialogs-->
+    <color name="dialog_background">#f5f5f5</color>
+    <color name="text_view_background">#ffffff</color>
+
+    <color name="but_dialog_gray_press">#999999</color>
+    <color name="but_dialog_gray_focus">#b0b0b0</color>
+    <color name="but_dialog_gray_idle">#d0d0d0</color>
+
+
 </resources>

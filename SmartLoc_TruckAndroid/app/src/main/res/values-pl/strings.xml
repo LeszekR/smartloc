@@ -72,7 +72,7 @@
     <string name="ferry_to">Do</string>
     <string name="i_have_read_order">Przeczytałem całe zlecenie</string>
     <string name="cant_open_messages_because_order_not_read">Najpierw musisz przeczytać aktualne zlecenie.</string>
-    <string name="phone_number_dialog_message">Wprowadź swój numer telefonu</string>
+    <string name="phone_number_dialog_message">Wpisz swój numer telefonu</string>
     <string name="phone_number_dialog_title">Numer telefonu wymagany</string>
     <string name="i_have_read_order_text_message">Zlecenie przeczytane</string>
     <string name="dialog_read_order_before_copying_coordinates_title">Najpierw przeczytaj zlecenie</string>
@@ -115,11 +115,10 @@
     <string name="disabled_permission_positive_button_text">Ustawienia</string>
 
     <!-- PHONE DIALOG SECTION -->
-    <string name="phone_dialog_title">REJESTRACJA</string>
-    <string name="phone_number_title">Enter your phone number</string>
-    <string name="country_code_label">Country code:</string>
-    <string name="phone_number_label">Phone number:</string>
-    <string name="phone_positive_button_text">Next</string>
+    <string name="phone_dialog_title">"Rejestracja telefonu "</string>
+    <string name="phone_number_title">Wpisz numer swojego telefonu</string>
+    <string name="phone_country_code_label">Kraj:</string>
+    <string name="phone_number_label">Numer telefonu:</string>
 
     <!-- COUNTRY CODES -->
     <string-array name="country_codes">
@@ -174,4 +173,5 @@
         <item>UK</item>
         <item>IT</item>
     </string-array>
+    <string name="phone_ok_button_text">Dalej</string>
 </resources>

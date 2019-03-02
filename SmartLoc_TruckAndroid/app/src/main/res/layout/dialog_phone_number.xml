@@ -1,91 +1,92 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:layout_margin="@dimen/activity_padding"
+    android:background="@color/dialog_background"
+    android:padding="@dimen/activity_padding">
 
     <TextView
         android:id="@+id/phone_number_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginRight="8dp"
-        android:gravity="center"
-        android:text="@string/phone_dialog_title"
-        android:textSize="20dp"
-        android:textColor="@android:color/holo_green_dark"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <TextView
-        android:id="@+id/country_code_text_view"
-        android:layout_width="98dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/country_code_label"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_title" />
-
-    <TextView
-        android:id="@+id/phone_number_text_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginLeft="8dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="48dp"
-        android:layout_marginRight="48dp"
-        android:text="@string/phone_number_label"
+        android:gravity="center"
+        android:text="@string/phone_dialog_title"
+        android:textColor="@color/text_color_green"
+        android:textSize="@dimen/label_font_size_large"
+        app:layout_constraintBottom_toTopOf="@+id/phone_number_label"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.489"
-        app:layout_constraintStart_toEndOf="@+id/country_code_text_view"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_title" />
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="spread_inside" />
+
+    <TextView
+        android:id="@+id/phone_country_code_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/phone_country_code_label"
+        android:textSize="@dimen/label_font_size_medium"
+        app:layout_constraintEnd_toEndOf="@+id/phone_country_code_spinner"
+        app:layout_constraintStart_toStartOf="@+id/phone_country_code_spinner"
+        app:layout_constraintTop_toTopOf="@+id/phone_number_label" />
+
+    <TextView
+        android:id="@+id/phone_number_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/button_group_margin"
+        android:text="@string/phone_number_label"
+        android:textSize="@dimen/label_font_size_medium"
+        app:layout_constraintTop_toBottomOf="@+id/phone_number_title"
+        app:layout_constraintBottom_toTopOf="@+id/phone_number_edit_text"
+        app:layout_constraintEnd_toEndOf="@+id/phone_number_edit_text"
+        app:layout_constraintStart_toStartOf="@+id/phone_number_edit_text"
+        app:layout_constraintVertical_chainStyle="spread_inside" />
 
     <Spinner
-        android:id="@+id/country_code_spinner"
+        android:id="@+id/phone_country_code_spinner"
         android:layout_width="97dp"
-        android:layout_height="34dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="@dimen/button_height_normal"
+        android:layout_marginTop="@dimen/activity_padding"
+        android:layout_marginRight="@dimen/activity_padding"
+        android:background="@color/text_view_background"
+        android:padding="@dimen/activity_padding"
+        app:layout_constraintEnd_toStartOf="@+id/phone_number_edit_text"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/country_code_text_view" />
+        app:layout_constraintTop_toBottomOf="@+id/phone_country_code_label"
+        app:layout_constraintVertical_chainStyle="spread_inside"
+        android:layout_marginEnd="@dimen/activity_padding" />
 
     <EditText
         android:id="@+id/phone_number_edit_text"
-        android:layout_width="201dp"
-        android:layout_height="39dp"
-        android:layout_marginStart="12dp"
-        android:layout_marginLeft="12dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:layout_marginRight="8dp"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height_normal"
+        android:layout_marginTop="@dimen/activity_padding"
+        android:layout_marginBottom="@dimen/button_group_margin"
+        android:background="@color/text_view_background"
+        android:gravity="center"
         android:ems="10"
         android:inputType="phone"
+        android:padding="@dimen/activity_padding"
+        app:layout_constraintBottom_toTopOf="@+id/phone_positive_button"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.883"
-        app:layout_constraintStart_toEndOf="@+id/country_code_spinner"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_text_view" />
+        app:layout_constraintStart_toEndOf="@+id/phone_country_code_spinner"
+        app:layout_constraintTop_toBottomOf="@+id/phone_number_label"
+        app:layout_constraintVertical_chainStyle="spread_inside"
+        app:layout_constraintWidth_min="200sp" />
 
     <Button
         android:id="@+id/phone_positive_button"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="16dp"
-        android:layout_marginRight="16dp"
-        android:layout_marginTop="12dp"
-        android:text="@string/phone_positive_button_text"
-        android:background="@android:color/transparent"
-        android:textColor="@android:color/holo_green_dark"
+        android:layout_width="@dimen/dialog_button_solo_width"
+        android:layout_height="@dimen/button_height_normal"
+        android:background="@drawable/button_dialog"
+        android:text="@string/phone_ok_button_text"
+        android:textSize="@dimen/button_font_size_normal"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_edit_text" />
+        app:layout_constraintTop_toBottomOf="@+id/phone_number_edit_text"
+        app:layout_constraintVertical_chainStyle="spread_inside" />
 
 </android.support.constraint.ConstraintLayout>

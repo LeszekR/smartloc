@@ -1,86 +1,112 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/linearLayout1"
-    android:layout_width="300dip"
-    android:layout_height="fill_parent"
-    android:orientation="vertical"
-    android:padding="15dip" >
+<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/dial_tracking_layout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/dialog_background"
+    android:padding="@dimen/activity_padding"
+    android:paddingTop="@dimen/activity_vertical_margin"
+    android:paddingBottom="@dimen/activity_vertical_margin">
 
     <TextView
+        android:id="@+id/dial_tracking_prompt"
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:layout_marginTop="@dimen/fab_margin"
+        android:layout_marginBottom="@dimen/activity_horizontal_margin"
         android:text="@string/turn_off_tracking_how_long"
-        android:layout_width="match_parent"
+        android:textColor="@android:color/black"
+        android:textSize="@dimen/label_font_size_medium"
+        app:layout_constraintBottom_toTopOf="@+id/textView7"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:id="@+id/textView6"
-        android:layout_marginBottom="20dip"
-        android:textColor="@android:color/black" />
+        android:layout_marginBottom="@dimen/activity_padding"
+        android:text="@string/hours"
+        android:textAlignment="center"
+        android:textSize="@dimen/label_font_size_medium"
+        app:layout_constraintBottom_toTopOf="@+id/hours"
+        app:layout_constraintEnd_toStartOf="@+id/textView8"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/dial_tracking_prompt" />
 
-    <LinearLayout
-        android:orientation="vertical"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    <TextView
+        android:id="@+id/textView8"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/minutes"
+        android:textAlignment="center"
+        android:textSize="@dimen/label_font_size_medium"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/textView7"
+        app:layout_constraintTop_toTopOf="@+id/textView7" />
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
 
-            <TextView
-                android:text="@string/hours"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:id="@+id/textView7"
-                android:layout_weight="1"
-                android:textAlignment="center" />
+    <NumberPicker
+        android:id="@+id/hours"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginRight="@dimen/activity_padding"
+        android:layout_marginBottom="@dimen/activity_horizontal_margin"
+        android:background="@color/text_view_background"
+        android:theme="@style/NumberPickerText"
+        app:layout_constraintBottom_toTopOf="@+id/cancel"
+        app:layout_constraintEnd_toStartOf="@+id/minutes"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView7"
+        android:layout_marginEnd="@dimen/activity_padding" />
 
-            <TextView
-                android:text="@string/minutes"
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:id="@+id/textView8"
-                android:layout_weight="1"
-                android:textAlignment="center" />
+    <NumberPicker
+        android:id="@+id/minutes"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/text_view_background"
+        android:theme="@style/NumberPickerText"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/hours"
+        app:layout_constraintTop_toTopOf="@+id/hours" />
 
-        </LinearLayout>
 
-        <LinearLayout
-            android:orientation="horizontal"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+    <Button
+        android:id="@+id/cancel"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height_normal"
+        android:layout_marginRight="@dimen/activity_padding"
+        android:layout_marginBottom="@dimen/activity_vertical_margin"
+        android:background="@drawable/button_dialog"
+        android:text="@string/cancel"
+        android:textSize="@dimen/button_font_size_normal"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/ok"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/hours"
+        android:layout_marginEnd="@dimen/activity_padding" />
 
-            <NumberPicker
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:id="@+id/hours"
-                android:layout_weight="1"/>
+    <Button
+        android:id="@+id/ok"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/button_height_normal"
+        android:background="@drawable/button_dialog"
+        android:text="@string/OK"
+        android:textSize="@dimen/button_font_size_normal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.5"
+        app:layout_constraintStart_toEndOf="@+id/cancel"
+        app:layout_constraintTop_toTopOf="@+id/cancel" />
 
-            <NumberPicker
-                android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:id="@+id/minutes"
-                android:layout_weight="1"/>
-        </LinearLayout>
-    </LinearLayout>
 
-    <LinearLayout
-        android:orientation="horizontal"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <Button
-            android:text="@string/cancel"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:id="@+id/cancel"
-            android:layout_weight="1"
-            style="@style/Widget.AppCompat.Button.ButtonBar.AlertDialog" />
-
-        <Button
-            android:text="@string/OK"
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            android:id="@+id/ok"
-            style="@style/Widget.AppCompat.Button.ButtonBar.AlertDialog"
-            android:layout_weight="1" />
-    </LinearLayout>
-
-</LinearLayout>
+</android.support.constraint.ConstraintLayout>

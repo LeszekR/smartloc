@@ -21,6 +21,8 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.CountryCodes;
 
+
+//==================================================================================================
 public class PhoneDialogFragment extends DialogFragment implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";
@@ -32,18 +34,8 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     Button button;
     CountryCodes countryCodes;
 
-    @Override
-    public void onDestroyView() {
-        Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
-
-        Dialog dialog = getDialog();
-
-        if (dialog != null && getRetainInstance())
-            dialog.setDismissMessage(null);
-
-        super.onDestroyView();
-    }
-
+    // OVERRIDES
+    //==============================================================================================
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -53,7 +45,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
         View view = inflater.inflate(R.layout.dialog_phone_number, container, false);
 
-        spinner = view.findViewById(R.id.country_code_spinner);
+        spinner = view.findViewById(R.id.phone_country_code_spinner);
         editText = view.findViewById(R.id.phone_number_edit_text);
         button = view.findViewById(R.id.phone_positive_button);
 
@@ -93,6 +85,20 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
         return view;
     }
 
+    //----------------------------------------------------------------------------------------------
+    @Override
+    public void onDestroyView() {
+        Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
+
+        Dialog dialog = getDialog();
+
+        if (dialog != null && getRetainInstance())
+            dialog.setDismissMessage(null);
+
+        super.onDestroyView();
+    }
+
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -111,6 +117,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
         Log.d(LOG_TAG, "ON_ITEM_SELECTED()");
@@ -118,17 +125,22 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
         COUNTRY_POSITION = position;
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
         Log.d(LOG_TAG, "ON_NOTHING_SELECTED");
     }
 
+
+    // GETTERS & SETTERS
+    //==============================================================================================
     private boolean isPhoneValid() {
         String pattern = "^\\d{9,12}$";
 
         return PHONE_NUMBER.matches(pattern);
     }
 
+    //----------------------------------------------------------------------------------------------
     private void setButtonTextColor() {
 
         if (isPhoneValid()) {

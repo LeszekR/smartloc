@@ -35,7 +35,7 @@
 
                 <Button
                     android:text="Show password"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button11"
@@ -44,7 +44,7 @@
 
                 <Button
                     android:text="Show Firebase ID"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button12"
@@ -61,7 +61,7 @@
 
                 <Button
                     android:text="Show next message ID"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -70,7 +70,7 @@
 
                 <Button
                     android:text="Show phone number"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button15"
@@ -85,7 +85,7 @@
 
                 <Button
                     android:text="Show location we can send now"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button19"
@@ -94,7 +94,7 @@
 
                 <Button
                     android:text="Show location"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button14"
@@ -109,7 +109,7 @@
 
                 <Button
                     android:text="Show queued packets to send"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button20"
@@ -130,7 +130,7 @@
 
                 <Button
                     android:text="Remove all text messages"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button4"
@@ -139,7 +139,7 @@
 
                 <Button
                     android:text="Clear password"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button5"
@@ -156,7 +156,7 @@
 
                 <Button
                     android:text="Clear orders"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button6"
@@ -165,7 +165,7 @@
 
                 <Button
                     android:text="Clear text messages"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button7"
@@ -180,7 +180,7 @@
 
                 <Button
                     android:text="Clear queued packets to send"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button8"
@@ -189,7 +189,7 @@
 
                 <Button
                     android:text="Clear phone number"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button10"
@@ -205,7 +205,7 @@
 
                 <Button
                     android:text="Resend text message view confirmations"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button21"
@@ -228,7 +228,7 @@
 
                 <Button
                     android:text="Set next text message ID to 0"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button9"
@@ -237,7 +237,7 @@
 
                 <Button
                     android:text="Set password to abc"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button16"
@@ -258,7 +258,7 @@
 
                 <Button
                     android:text="Send current position"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:id="@+id/button2"
                     android:onClick="buttonSendCurrentPositionOnClick"
@@ -267,7 +267,7 @@
 
                 <Button
                     android:text="Send fake route"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button3"
@@ -291,7 +291,7 @@
 
                 <Button
                     android:text="Show log"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button18"
@@ -300,7 +300,7 @@
 
                 <Button
                     android:text="Clear log"
-                    android:background="@drawable/button_misc"
+                    android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:id="@+id/button17"
