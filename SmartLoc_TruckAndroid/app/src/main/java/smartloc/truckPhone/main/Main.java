@@ -68,7 +68,7 @@ public class Main extends Application {
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
     @NonNull
     private LocationReadSave locationRecorder = new LocationReadSave();
-    private boolean permissionsGranted = false;
+//    private boolean permissionsGranted = false;
 
     // late-created
     private boolean lateInitDone;
@@ -366,10 +366,9 @@ public class Main extends Application {
      */
     private void triggerUpdateOfEverything() {
 
-
-        // The app must be granted all required permissions. Otherwise its operation is useless.
-        if (!permissionsGranted)
-            return;
+//        // The app must be granted all required permissions. Otherwise its operation is useless.
+//        if (!permissionsGranted)
+//            return;
 
         // start tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
@@ -458,9 +457,9 @@ public class Main extends Application {
     }
 
 
-    // SETTERS
-    //==============================================================================================
-    public void setPermissionsGranted(boolean permissionsGranted) {
-        this.permissionsGranted = permissionsGranted;
-    }
+//    // SETTERS
+//    //==============================================================================================
+//    public void setPermissionsGranted(boolean permissionsGranted) {
+//        this.permissionsGranted = permissionsGranted;
+//    }
 }
