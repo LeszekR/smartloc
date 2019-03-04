@@ -55,7 +55,6 @@ public abstract class WebViewActivity extends BaseActivity {
         doWebViewInit();
     }
 
-
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onResume() {
@@ -63,7 +62,6 @@ public abstract class WebViewActivity extends BaseActivity {
 
         rebuildWebView(true);
     }
-
 
     //----------------------------------------------------------------------------------------------
     protected void rebuildWebView(final boolean useAnimation) {

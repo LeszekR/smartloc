@@ -81,8 +81,8 @@ public class PERMISSIONS_EXAMPLE {
 //    private void showDialogOK(String message, DialogInterface.OnClickListener okListener) {
 //        new AlertDialog.Builder(this)
 //                .setMessage(message)
-//                .setPositiveButton("OK", okListener)
-//                .setNegativeButton("Cancel", okListener)
+//                .setPositiveButton("button_ok", okListener)
+//                .setNegativeButton("button_cancel", okListener)
 //                .create()
 //                .show();
 //    }

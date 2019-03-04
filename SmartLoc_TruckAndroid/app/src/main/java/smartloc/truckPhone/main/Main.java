@@ -95,18 +95,6 @@ public class Main extends Application {
 
     // PUBLIC
     //==============================================================================================
-    public void onActivityStarted(Activity activity) {
-
-        BaseActivity baseActivity = (BaseActivity) activity;
-
-        if (baseActivity.isReturnFromSettings()) {
-            if (!Permissions.checkIfAllPermissionsAreGranted(activity))
-                baseActivity.setReturnFromCallback(true);
-            else
-                baseActivity.setReturnFromCallback(false);
-        }
-    }
-
     public void onActivityCreated(@NonNull Activity activity) {
 
         checkLateInit(activity);
@@ -124,133 +112,154 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
+    public void onActivityStarted(Activity activity) {
+
+        BaseActivity baseActivity = (BaseActivity) activity;
+
+        if (baseActivity.isReturnFromSettings()) {
+            if (!Permissions.checkIfAllPermissionsAreGranted(activity))
+                baseActivity.setReturnFromCallback(true);
+            else
+                baseActivity.setReturnFromCallback(false);
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
 
-        if (persistentData.isRodoAccepted()) {
+        // RODO not accepted
+        // .............................................................
+        if (!persistentData.isRodoAccepted())
+            return;
 
-            if (persistentData.isFirsTimeAskingPermissions() && !Permissions.checkIfAllPermissionsAreGranted(activity)) {
-                persistentData.setFirstTimeAskingPermissions(false);
+
+        // FIRST RUN and not all PERMISSIONS accepted
+        // .............................................................
+        if (persistentData.isFirsTimeAskingPermissions() && !Permissions.checkIfAllPermissionsAreGranted(activity)) {
+            persistentData.setFirstTimeAskingPermissions(false);
+            Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
+            return;
+        }
+
+        // STILL not all PERMISSIONS accepted, asking for them is still allowed
+        // .............................................................
+        if (baseActivity.isReturnFromCallback() && !baseActivity.isDontAskAgainChecked()) {
+
+            dialogFragment = NotificationDialogFragment.newInstance(
+                    getResources().getString(R.string.permissions_explanation_dialog_title),
+                    getResources().getString(R.string.permissions_explanation_dialog_message),
+                    getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
+                    getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
+            );
+
+            dialogFragment.setCancelable(false);
+
+            dialogFragment.setNegativeButtonListener(v -> Util.exit());
+
+            dialogFragment.setPositiveButtonListener(v -> {
+                baseActivity.setReturnFromCallback(false);
+                dialogFragment.dismiss();
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
-                return;
-            }
+            });
 
-            if (baseActivity.isReturnFromCallback() && !baseActivity.isDontAskAgainChecked()) {
+            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
+            return;
+        }
 
-                dialogFragment = NotificationDialogFragment.newInstance(
-                        getResources().getString(R.string.permissions_explanation_dialog_title),
-                        getResources().getString(R.string.permissions_explanation_dialog_message),
-                        getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
-                        getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
-                );
+        // STILL not all PERMISSIONS accepted but asking for them not possible now
+        // .............................................................
+        if (baseActivity.isReturnFromCallback() && baseActivity.isDontAskAgainChecked()) {
+            dialogFragment = NotificationDialogFragment.newInstance(
+                    getResources().getString(R.string.disabled_permission_dialog_titile),
+                    getResources().getString(R.string.disabled_permission_dialog_message),
+                    getResources().getString(R.string.disabled_permission_negative_button_text),
+                    getResources().getString(R.string.disabled_permission_positive_button_text)
+            );
 
-                dialogFragment.setCancelable(false);
+            dialogFragment.setCancelable(false);
 
-                dialogFragment.setNegativeButtonListener(v -> Util.exit());
+            dialogFragment.setNegativeButtonListener(v -> Util.exit());
 
-                dialogFragment.setPositiveButtonListener(v -> {
-                    baseActivity.setReturnFromCallback(false);
-                    dialogFragment.dismiss();
-                    Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
-                });
+            dialogFragment.setPositiveButtonListener(v -> {
+                baseActivity.setReturnFromSettings(true);
+                dialogFragment.dismiss();
+                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", getPackageName(), null));
 
-                dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-                return;
-            }
+                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(intent);
+            });
 
-            if (baseActivity.isReturnFromCallback() && baseActivity.isDontAskAgainChecked()) {
-                dialogFragment = NotificationDialogFragment.newInstance(
-                        getResources().getString(R.string.disabled_permission_dialog_titile),
-                        getResources().getString(R.string.disabled_permission_dialog_message),
-                        getResources().getString(R.string.disabled_permission_negative_button_text),
-                        getResources().getString(R.string.disabled_permission_positive_button_text)
-                );
+            dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
+            return;
+        }
 
-                dialogFragment.setCancelable(false);
 
-                dialogFragment.setNegativeButtonListener(v -> Util.exit());
+        // RODO and PERMISSIONS are accepted
+        // .............................................................
+        // Set default values for permissions to enable checking in other activities or when
+        // user disables any
+        baseActivity.setReturnFromSettings(false);
+        baseActivity.setReturnFromCallback(false);
+        baseActivity.setDontAskAgainChecked(false);
+        persistentData.setFirstTimeAskingPermissions(true);
 
-                dialogFragment.setPositiveButtonListener(v -> {
-                    baseActivity.setReturnFromSettings(true);
-                    dialogFragment.dismiss();
-                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                            Uri.fromParts("package", getPackageName(), null));
 
-                    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    startActivity(intent);
-                });
-
-                dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-                return;
-            }
-
-            // Set default values for permissions to enable checking in other activities or when
-            // user disables any
-            baseActivity.setReturnFromSettings(false);
-            baseActivity.setReturnFromCallback(false);
-            baseActivity.setDontAskAgainChecked(false);
-            persistentData.setFirstTimeAskingPermissions(true);
-
-            // Display phone number dialog (only if an activity is an instance of MainActivity)
+        // Display phone number dialog (only if an activity is an instance of MainActivity)
+        if (activity instanceof MainActivity) {
             if (Main.getInstance().getPersistentData().getPhoneNumber() == null) {
-                if (activity instanceof MainActivity) {
-                    phoneDialogFragment = new PhoneDialogFragment();
-                    phoneDialogFragment.setCancelable(false);
-                    //phoneDialogFragment.setRetainInstance(true);
-                    phoneDialogFragment.show(((MainActivity) activity).getSupportFragmentManager(), "PHONE_DIALOG");
-                }
+                phoneDialogFragment = new PhoneDialogFragment();
+                phoneDialogFragment.setCancelable(false);
+                //phoneDialogFragment.setRetainInstance(true);
+                phoneDialogFragment.show(((MainActivity) activity).getSupportFragmentManager(), "PHONE_DIALOG");
             }
+        }
 
-            // ensure google play services available
-            ensureGooglePlayServicesAvailable(activity);
+        // ensure google play services available
+        ensureGooglePlayServicesAvailable(activity);
 
-            // show network error dialog
-            LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
 
-            if (lastNetworkRequestStatus != null
-                    && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+        // show network error dialog
+        LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
 
-                int statusCode = lastNetworkRequestStatus.getStatusCode();
+        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
 
-                // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
-                // is the same we have now (it could change in the meantime)
-                boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+            int statusCode = lastNetworkRequestStatus.getStatusCode();
 
-                String persistentPassword = persistentData.getPassword();
-                String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
-                boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+            // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
+            // is the same we have now (it could change in the meantime)
+            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
 
-                if (unauthorized || samePassword) {
+            String persistentPassword = persistentData.getPassword();
+            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
+            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
 
-                    // set password to null because it's invalid
-                    persistentData.setPassword(null);
-
-                    NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
-                            activity, statusCode, lastNetworkRequestStatus.getResponse());
-
-                    networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
-
-                    networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(), "NETWORK_ERROR_DIALOG");
-                }
-
-                persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be OK
-
+            if (unauthorized || samePassword) {
+                // set password to null because it's invalid
+                persistentData.setPassword(null);
+                NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
+                        activity, statusCode, lastNetworkRequestStatus.getResponse());
+                networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
+                networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(), "NETWORK_ERROR_DIALOG");
             }
+            persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }
     }
 
+    //----------------------------------------------------------------------------------------------
     public void onActivityPaused(Activity activity) {
         if (dialogFragment != null) {
             dialogFragment.dismiss();
             dialogFragment = null;
         }
-
         if (phoneDialogFragment != null) {
             phoneDialogFragment.dismiss();
             phoneDialogFragment = null;
         }
     }
+
 
     // PRIVATE
     //==============================================================================================
@@ -290,27 +299,26 @@ public class Main extends Application {
             // Display RODO dialog
             BaseActivity baseActivity = (BaseActivity) activity;
             baseActivity.startRodoActivity();
-
             persistentData.setFirstRun(false);
         }
+
         else {
             // If application is launched second time, check RODO agreement, if refused, show info
             // and close up
             if (!persistentData.isRodoAccepted()) {
+
                 NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                         getResources().getString(R.string.rodo_notification_title),
                         getResources().getString(R.string.rodo_notification_message),
                         "",
                         getResources().getString(R.string.rodo_notification_negative_button_text)
                 );
-
                 fragment.setCancelable(false);
                 fragment.setPositiveButtonListener(v -> {
                     fragment.dismiss();
                     activity.finish();
                     Util.exit();
                 });
-
                 fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
             }
         }
@@ -339,11 +347,9 @@ public class Main extends Application {
             public void run() {
                 try {
                     triggerUpdateOfEverything();
-                }
-                catch (Exception e) {
+                } catch (Exception e) {
                     MyLog.e(LOG_TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
-                }
-                finally {
+                } finally {
                     updateHandler.postDelayed(this, Config.UPDATE_INTERVAL_MS);
                 }
             }
@@ -365,7 +371,6 @@ public class Main extends Application {
      * <code>Main.UPDATE_INTERVAL_MS</code>.
      */
     private void triggerUpdateOfEverything() {
-
 
         // The app must be granted all required permissions. Otherwise its operation is useless.
         if (!permissionsGranted)
@@ -403,16 +408,16 @@ public class Main extends Application {
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
 
         googleApiAvailability.makeGooglePlayServicesAvailable(activity)
-                             .addOnCompleteListener(new OnCompleteListener<Void>() {
-                                 @Override
-                                 public void onComplete(Task<Void> task) {
+                .addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(Task<Void> task) {
 
-                                     if (task.isSuccessful())
-                                         tryInitEverythingWhichDependsOnGooglePlayServices();
-                                     else
-                                         Util.exit();
-                                 }
-                             });
+                        if (task.isSuccessful())
+                            tryInitEverythingWhichDependsOnGooglePlayServices();
+                        else
+                            Util.exit();
+                    }
+                });
     }
 
     //----------------------------------------------------------------------------------------------
@@ -425,33 +430,41 @@ public class Main extends Application {
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
 
+
     //GETTERS
     //==============================================================================================
     public static Main getInstance() {
         return instance;
     }
+
     public PersistentData getPersistentData() {
         return persistentData;
     }
+
     @NonNull
     public Scheduler getScheduler() {
         return scheduler;
     }
+
     @NonNull
     public Sender getSender() {
         return sender;
     }
+
     @NonNull
     public Receiver getReceiver() {
         return receiver;
     }
+
     public LocationTracker getLocationTracker() {
         return locationTracker;
     }
+
     @NonNull
     public GlobalJavascriptInterface getJavascriptInterface() {
         return javascriptInterface;
     }
+
     @NonNull
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;

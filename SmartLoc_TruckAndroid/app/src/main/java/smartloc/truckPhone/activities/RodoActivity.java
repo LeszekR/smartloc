@@ -13,6 +13,7 @@ import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 
 
+//==================================================================================================
 public class RodoActivity extends FragmentActivity {
 
     private static final String DIALOG_TAG = "RODO_NOTIFICATION_TAG";
@@ -21,6 +22,9 @@ public class RodoActivity extends FragmentActivity {
     private CheckBox checkBox;
     private Button button;
 
+
+    // ACTIVITY CALLBACKS
+    //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -53,11 +57,15 @@ public class RodoActivity extends FragmentActivity {
         });
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onBackPressed() {
         Log.d(LOG_TAG, "ON_BACK_PRESSED()");
     }
 
+
+    // PRIVATE
+    //==============================================================================================
     private NotificationDialogFragment createNotificationDialog() {
 
         NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
@@ -84,6 +92,7 @@ public class RodoActivity extends FragmentActivity {
         return fragment;
     }
 
+    //----------------------------------------------------------------------------------------------
     private void sendResponse(boolean flag) {
         Intent intent = new Intent();
         intent.putExtra(Config.RODO_RESPONSE, flag);

@@ -29,7 +29,7 @@
 
     <!--dialogs labels-->
     <dimen name="label_font_size_large">24sp</dimen>
-    <dimen name="label_font_size_medium">20sp</dimen>
+    <dimen name="label_font_size_small">20sp</dimen>
     <dimen name="dialog_font_size">16sp</dimen>
 
 </resources>

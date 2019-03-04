@@ -5,7 +5,7 @@
     <string name="button_en">EN</string>
     <string name="button_fr">FR</string>
     <string name="button_pl">PL</string>
-    <string name="button_ok">Ok</string>
+    <string name="button_ok">OK</string>
     <string name="button_exit">Sortie</string>
     <string name="button_tracking_enable">Permettre localisation</string>
     <string name="order">Ordre</string>
@@ -20,5 +20,4 @@
     <string name="button_tracking_disable">Refuser localisation</string>
     <string name="edit_view_hint_new_message"></string>
     <string name="entry_number"></string>
-    <string name="dialog_ok">OK</string>
 </resources>

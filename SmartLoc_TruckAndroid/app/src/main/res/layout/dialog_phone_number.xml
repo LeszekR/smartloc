@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="@dimen/activity_padding"
     android:background="@color/dialog_background"
+    android:layout_margin="@dimen/activity_padding"
     android:padding="@dimen/activity_padding">
 
     <TextView
@@ -27,7 +27,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/phone_country_code_label"
-        android:textSize="@dimen/label_font_size_medium"
+        android:textSize="@dimen/label_font_size_small"
         app:layout_constraintEnd_toEndOf="@+id/phone_country_code_spinner"
         app:layout_constraintStart_toStartOf="@+id/phone_country_code_spinner"
         app:layout_constraintTop_toTopOf="@+id/phone_number_label" />
@@ -38,7 +38,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/button_group_margin"
         android:text="@string/phone_number_label"
-        android:textSize="@dimen/label_font_size_medium"
+        android:textSize="@dimen/label_font_size_small"
         app:layout_constraintTop_toBottomOf="@+id/phone_number_title"
         app:layout_constraintBottom_toTopOf="@+id/phone_number_edit_text"
         app:layout_constraintEnd_toEndOf="@+id/phone_number_edit_text"
@@ -82,7 +82,7 @@
         android:layout_width="@dimen/dialog_button_solo_width"
         android:layout_height="@dimen/button_height_normal"
         android:background="@drawable/button_dialog"
-        android:text="@string/phone_ok_button_text"
+        android:text="@string/button_ok"
         android:textSize="@dimen/button_font_size_normal"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"

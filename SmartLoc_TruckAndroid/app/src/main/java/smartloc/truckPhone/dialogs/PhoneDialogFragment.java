@@ -34,6 +34,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     Button button;
     CountryCodes countryCodes;
 
+
     // OVERRIDES
     //==============================================================================================
     @Nullable
@@ -41,61 +42,47 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         super.onCreateView(inflater, container, savedInstanceState);
 
-        countryCodes = CountryCodes.getInstance();
-
         View view = inflater.inflate(R.layout.dialog_phone_number, container, false);
 
-        spinner = view.findViewById(R.id.phone_country_code_spinner);
-        editText = view.findViewById(R.id.phone_number_edit_text);
-        button = view.findViewById(R.id.phone_positive_button);
-
-        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(), R.array.country_codes,
-                android.R.layout.simple_spinner_item);
-
+        // Country code spinner
+        // ...............................................
+        ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(getActivity(),
+                R.array.country_codes, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-
+        spinner = view.findViewById(R.id.phone_country_code_spinner);
         spinner.setAdapter(adapter);
         spinner.setOnItemSelectedListener(this);
 
+        // Phone number text view
+        // ...............................................
+        editText = view.findViewById(R.id.phone_number_edit_text);
         editText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-
-            }
-
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
                 PHONE_NUMBER = editText.getText().toString();
                 setButtonTextColor();
             }
-
             @Override
-            public void afterTextChanged(Editable s) {
-
-            }
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override
+            public void afterTextChanged(Editable s) {}
         });
 
+        // Button
+        // ...............................................
+        countryCodes = CountryCodes.getInstance();
+        button = view.findViewById(R.id.phone_positive_button);
         button.setOnClickListener(v -> {
             String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
+
+            // after this Main in its update loop will soon request password for the phone
             Main.getInstance().getPersistentData().setPhoneNumber(countryCode + PHONE_NUMBER);
+
             dismiss();
             Log.d(LOG_TAG, Main.getInstance().getPersistentData().getPhoneNumber());
         });
 
         return view;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    @Override
-    public void onDestroyView() {
-        Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
-
-        Dialog dialog = getDialog();
-
-        if (dialog != null && getRetainInstance())
-            dialog.setDismissMessage(null);
-
-        super.onDestroyView();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -113,8 +100,19 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
         }
 
         setButtonTextColor();
+    }
 
+    //----------------------------------------------------------------------------------------------
+    @Override
+    public void onDestroyView() {
+        Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
 
+        Dialog dialog = getDialog();
+
+        if (dialog != null && getRetainInstance())
+            dialog.setDismissMessage(null);
+
+        super.onDestroyView();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -136,13 +134,11 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
     //==============================================================================================
     private boolean isPhoneValid() {
         String pattern = "^\\d{9,12}$";
-
         return PHONE_NUMBER.matches(pattern);
     }
 
     //----------------------------------------------------------------------------------------------
     private void setButtonTextColor() {
-
         if (isPhoneValid()) {
             button.setEnabled(true);
             button.setTextColor(getResources().getColor(android.R.color.holo_green_dark));
