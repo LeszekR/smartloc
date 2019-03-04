@@ -50,20 +50,22 @@ public abstract class BaseActivity
         Main.getInstance().onActivityCreated(this);
     }
 
+
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onStart() {
         super.onStart();
+
         Main.getInstance().onActivityStarted(this);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onResume() {
         super.onResume();
         currentActivity = this;
         Main.getInstance().onActivityResumed(this);
     }
+
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -72,8 +74,6 @@ public abstract class BaseActivity
         Main.getInstance().onActivityPaused(this);
         currentActivity = null;
     }
-
-
 
     // ActivityCompat.OnRequestPermissionsResultCallback
     //==============================================================================================
@@ -109,8 +109,7 @@ public abstract class BaseActivity
         }
     }
 
-
-    // Activity.onActivityResult
+    // Activity.onActivityResult Callback
     // =============================================================================================
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -123,6 +122,7 @@ public abstract class BaseActivity
                 if (flag) {
                     Log.d(LOG_TAG, "Rodo zaakceptowane");
                     Main.getInstance().getPersistentData().setRodoAccepted(flag);
+
                     DebugSettings.doDebugLateInit();
                 }
                 else {
@@ -135,9 +135,6 @@ public abstract class BaseActivity
         }
     }
 
-
-    // PUBLIC
-    //==============================================================================================
     public void startRodoActivity() {
         Intent intent = new Intent(this, RodoActivity.class);
         startActivityForResult(intent, Config.RODO_AGREEMENT_REQUEST_CODE);
@@ -155,6 +152,7 @@ public abstract class BaseActivity
     public static BaseActivity getCurrentActivity() {
         return currentActivity;
     }
+
 
     public boolean isReturnFromCallback() {
         return returnFromCallback;

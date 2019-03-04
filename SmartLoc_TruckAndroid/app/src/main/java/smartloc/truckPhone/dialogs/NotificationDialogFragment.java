@@ -13,8 +13,6 @@ import android.widget.TextView;
 
 import smartloc.truckPhone.R;
 
-
-//==================================================================================================
 public class NotificationDialogFragment extends DialogFragment {
 
     private static final String LOG_TAG = "NOTIFICATION_DIALOG";
@@ -28,12 +26,9 @@ public class NotificationDialogFragment extends DialogFragment {
 
     private Activity activity;
 
-
-    // CONSTRUCTOR
-    //==============================================================================================
     public static final NotificationDialogFragment newInstance(String title, String message,
-                                                               String negativeButtonText, String positiveButtonText) {
-
+                                                               String negativeButtonText, String positiveButtonText)
+    {
         NotificationDialogFragment fragment = new NotificationDialogFragment();
 
         Bundle bundle = new Bundle(4);
@@ -48,9 +43,19 @@ public class NotificationDialogFragment extends DialogFragment {
         return fragment;
     }
 
+    @Override
+    public void onDestroyView() {
+        Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
 
-    // CALLBACKS
-    //==============================================================================================
+        Dialog dialog = getDialog();
+
+        if (dialog != null && getRetainInstance()) {
+            dialog.setDismissMessage(null);
+        }
+
+        super.onDestroyView();
+    }
+
     @Override
     public Dialog onCreateDialog(Bundle savedInstanceState) {
         Log.d(LOG_TAG, "ON_CREATE_DIALOG()");
@@ -84,23 +89,6 @@ public class NotificationDialogFragment extends DialogFragment {
         return builder.create();
     }
 
-    //----------------------------------------------------------------------------------------------
-    @Override
-    public void onDestroyView() {
-        Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
-
-        Dialog dialog = getDialog();
-
-        if (dialog != null && getRetainInstance()) {
-            dialog.setDismissMessage(null);
-        }
-
-        super.onDestroyView();
-    }
-
-
-    // GETTERS & SETTERS
-    //==============================================================================================
     public void setPositiveButtonListener(View.OnClickListener clickListener) {
         positiveButtonListener = clickListener;
     }

@@ -36,7 +36,7 @@ public class GlobalJavascriptInterface {
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
                         "",
-                        activity.getResources().getString(R.string.button_ok)
+                        activity.getResources().getString(R.string.dialog_ok)
                 );
 
                 fragment.setCancelable(false);

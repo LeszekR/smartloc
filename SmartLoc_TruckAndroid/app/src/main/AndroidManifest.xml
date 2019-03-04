@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="smartloc.truckPhone">
 
@@ -30,11 +29,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="GoogleAppIndexingWarning">
-
-
-        <!--ACTIVITIES-->
-        <!--=====================================================================================-->
-
         <activity
             android:name=".activities.MainActivity"
             android:configChanges="orientation|screenSize"
@@ -43,79 +37,34 @@
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
         <activity
-            android:name=".activities.RodoActivity"
-            android:configChanges="orientation|screenSize"
-            android:label="@string/rodo_dialog_title"
-            android:theme="@android:style/Theme.Holo.Light.Dialog" />
-
-        <activity
             android:name=".activities.CurrentOrderActivity"
-            android:configChanges="orientation|screenSize" />
+            android:configChanges="orientation|screenSize"/>
 
         <activity
             android:name=".activities.AllOrdersActivity"
-            android:configChanges="orientation|screenSize" />
+            android:configChanges="orientation|screenSize"/>
 
         <activity
             android:name=".activities.DrivingStyleActivity"
-            android:configChanges="orientation|screenSize" />
+            android:configChanges="orientation|screenSize"/>
 
-        <activity
-            android:name=".activities.TextMessagesActivity"
-            android:configChanges="orientation|screenSize" />
-
-        <activity
-            android:name=".activities.QuickMessagesActivity"
-            android:configChanges="orientation|screenSize" />
-
-        <activity
-            android:name=".activities.DebugActivity"
-            android:configChanges="orientation|screenSize" />
-
-        <activity
-            android:name=".activities.LogActivity"
-            android:configChanges="orientation|screenSize" />
-
-
-        <!--SERVICES-->
-        <!--=====================================================================================-->
 
         <service android:name=".communication.sendReceive.rawNetwork.RawReceiver_Push">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
-
         <service android:name=".communication.firebase.InstanceIDService">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
             </intent-filter>
         </service>
-
-        <!-- <service android:name=".tracking.trackingService.LocationReadSave_service"/> -->
-        <!-- <receiver android:name=".tracking.trackingService.LocationReadSave_receiver"> -->
-        <!-- <intent-filter> -->
-        <!-- <action android:name="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" /> -->
-        <!-- </intent-filter> -->
-        <!-- </receiver> -->
-
-        <!-- <service android:name=".tracking.trackingService.LocationSend_service"/> -->
-        <!-- <receiver android:name=".tracking.trackingService.LocationSend_receiver"> -->
-        <!-- <intent-filter> -->
-        <!-- <action android:name="LOCATION_SEND_RECEIVER"/> -->
-        <!-- </intent-filter> -->
-        <!-- </receiver> -->
-
-        <!-- <service android:name=".tracking.MonitorLocations_service" /> -->
-
-
-        <!--OTHER-->
-        <!--=====================================================================================-->
 
         <receiver
             android:name=".communication.sendReceive.rawSms.RawReceiver_Sms"
@@ -124,6 +73,47 @@
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />
             </intent-filter>
         </receiver>
+
+        <!-- <service android:name=".tracking.trackingService.LocationReadSave_service"/> -->
+        <!-- <receiver android:name=".tracking.trackingService.LocationReadSave_receiver"> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" /> -->
+        <!-- </intent-filter> -->
+        <!-- </receiver> -->
+
+
+        <!-- <service android:name=".tracking.trackingService.LocationSend_service"/> -->
+        <!-- <receiver android:name=".tracking.trackingService.LocationSend_receiver"> -->
+        <!-- <intent-filter> -->
+        <!-- <action android:name="LOCATION_SEND_RECEIVER"/> -->
+        <!-- </intent-filter> -->
+        <!-- </receiver> -->
+
+
+        <!-- <service android:name=".tracking.MonitorLocations_service" /> -->
+
+        <activity
+            android:name=".activities.TextMessagesActivity"
+            android:configChanges="orientation|screenSize"/>
+
+        <activity
+            android:name=".activities.QuickMessagesActivity"
+            android:configChanges="orientation|screenSize"/>
+
+        <activity
+            android:name=".activities.DebugActivity"
+            android:configChanges="orientation|screenSize"/>
+
+        <activity
+            android:name=".activities.LogActivity"
+            android:configChanges="orientation|screenSize"/>
+
+
+        <activity android:name=".activities.RodoActivity"
+            android:label="@string/rodo_dialog_title"
+            android:theme="@android:style/Theme.Holo.Light.Dialog"
+            android:configChanges="orientation|screenSize"/>
+            
 
         <provider
             android:name="android.support.v4.content.FileProvider"
@@ -134,7 +124,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/provider_paths" />
         </provider>
-
     </application>
 
 </manifest>

@@ -24,38 +24,21 @@ import smartloc.truckPhone.textMessages.TextMessage;
 public class PersistentData {
 
     //Constants
-//    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
-//    private static final String TRACKING = "tracking";
-//    private static final String FIRST_RUN = "firstRun";
-//    private static final String RODO_AGREEMENT = "rodoAgreement";
-//    private static final String FIRST_TIME_ASKING_PERMISSIONS = "firstTimeAskingPermissions";
-//    private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
-//    private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
-//    private static final String TEXT_MESSAGES = "textMessages";
-//    private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
-//    private static final String PASSWORD = "password";
-//    private static final String PACKETS_TO_SEND = "packetsToSend";
-//    private static final String ORDERS = "orders";
-//    private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
-//    private static final String PHONE_NUMBER = "phoneNumber";
-//    private static final String EVER_HAD_PASSWORD = "everHadPassword";
-//    private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
-
-    private static final String EVER_HAD_PASSWORD = "everHadPassword";
+    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
+    private static final String TRACKING = "tracking";
     private static final String FIRST_RUN = "firstRun";
+    private static final String RODO_AGREEMENT = "rodoAgreement";
     private static final String FIRST_TIME_ASKING_PERMISSIONS = "firstTimeAskingPermissions";
-    private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
     private static final String NEXT_INTERNAL_PACKET_ID = "nextInternalPacketID";
     private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
-    private static final String ORDERS = "orders";
-    private static final String PACKETS_TO_SEND = "packetsToSend";
-    private static final String PASSWORD = "password";
-    private static final String PHONE_NUMBER = "phoneNumber";
-    private static final String RODO_AGREEMENT = "rodoAgreement";
-    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
     private static final String TEXT_MESSAGES = "textMessages";
     private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
-    private static final String TRACKING = "tracking";
+    private static final String PASSWORD = "password";
+    private static final String PACKETS_TO_SEND = "packetsToSend";
+    private static final String ORDERS = "orders";
+    private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
+    private static final String PHONE_NUMBER = "phoneNumber";
+    private static final String EVER_HAD_PASSWORD = "everHadPassword";
     private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
 
     //Data

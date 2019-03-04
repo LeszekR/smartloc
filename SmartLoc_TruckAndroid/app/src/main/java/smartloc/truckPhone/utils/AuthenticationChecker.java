@@ -39,8 +39,8 @@ public class AuthenticationChecker {
         PersistentData persistentData = Main.getInstance().getPersistentData();
         Set<Packet> packetsToSend = persistentData.getPacketsToSend();
 
-        for (Packet packet : packetsToSend) {
-            if (packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE)
+        for(Packet packet : packetsToSend) {
+            if( packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE )
                 return packet;
         }
 
@@ -62,22 +62,22 @@ public class AuthenticationChecker {
 
         if (persistentData.getPassword() == null) {
 
-            if (passwordRequestPacketQueued() != null)
+            if( passwordRequestPacketQueued() != null)
                 return;
 
-            if (!Util.isGooglePlayServicesAvailable()) {
+            if( !Util.isGooglePlayServicesAvailable() ) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because google play services are not available.");
                 return;
             }
 
             String firebaseId = FirebaseInstanceId.getInstance().getToken();
-            if (firebaseId == null) {
-                MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
-                return;
-            }
 
-            Main.getInstance().getScheduler().schedPasswordRequest(firebaseId);
-            MyLog.d(LOG_TAG, "Sent password request.");
+            if( firebaseId != null ) {
+                Main.getInstance().getScheduler().schedPasswordRequest(firebaseId);
+                MyLog.d(LOG_TAG, "Sent password request.");
+            }
+            else
+                MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
         }
     }
 }

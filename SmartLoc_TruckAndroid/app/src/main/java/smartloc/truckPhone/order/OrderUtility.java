@@ -4,10 +4,7 @@ import java.util.Set;
 
 import smartloc.truckPhone.main.Main;
 
-//==================================================================================================
 public class OrderUtility {
-
-    //----------------------------------------------------------------------------------------------
     public static boolean orderExists(int revision) {
         Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
@@ -19,7 +16,6 @@ public class OrderUtility {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public static Order findCurrentOrder() {
         Set<Order> orders = Main.getInstance().getPersistentData().getOrders();
 
@@ -31,7 +27,6 @@ public class OrderUtility {
         return null;
     }
 
-    //----------------------------------------------------------------------------------------------
     public static boolean currentOrderReadOrNoCurrentOrder() {
         Order currentOrder = findCurrentOrder();
         return currentOrder == null || currentOrder.wasRead();

@@ -17,13 +17,10 @@ import smartloc.truckPhone.activities.TextMessagesActivity;
 import smartloc.truckPhone.activities.WebViewActivity;
 import smartloc.truckPhone.persistentData.PersistentData;
 
-//==================================================================================================
 public class TextMessageUtility {
-
     //Constants
     private static final String LOG_TAG = "TextMessageUtility";
 
-    //----------------------------------------------------------------------------------------------
     public static boolean textMessageExistsSentFromServer(int textMessageID) {
         Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
 
@@ -35,7 +32,6 @@ public class TextMessageUtility {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public static boolean textMessageExistsSentToServer(int textMessageID) {
         Set<TextMessage> messages = Main.getInstance().getPersistentData().getTextMessages();
 
@@ -47,12 +43,10 @@ public class TextMessageUtility {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public static void sendAndRegister(String message) {
         sendAndRegister(message, null);
     }
 
-    //----------------------------------------------------------------------------------------------
     public static void sendAndRegister(String message, @Nullable Bitmap photo) {
         Main main = Main.getInstance();
         PersistentData persistentData = main.getPersistentData();
