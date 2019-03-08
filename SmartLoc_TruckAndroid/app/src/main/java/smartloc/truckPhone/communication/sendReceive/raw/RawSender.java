@@ -22,8 +22,8 @@ public class RawSender {
     private smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms sms = new smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms();
 
     //Constants
-    //public static final String SERVER_IP = "31.179.162.230";
-    //public static final String SERVER_IP = "192.168.2.254";
+    //public static final String SERVER_IP_WEB = "31.179.162.230";
+    //public static final String SERVER_IP_WEB = "192.168.2.254";
     //public static final String SERVER_PHONE = "123456789";
     //public static final String COMPOSITE_PACKET_KEY = "w";
     //public static final String PASSWORD_KEY = "p";

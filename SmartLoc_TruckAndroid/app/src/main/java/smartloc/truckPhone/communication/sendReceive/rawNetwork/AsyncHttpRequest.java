@@ -47,19 +47,23 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     protected String doInBackground(Void... methodParams) {
 
         PersistentData persistentData = Main.getInstance().getPersistentData();
-
         Map<String, String> params = new HashMap<>();
-        params.put(Config.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
 
+
+        // phone number
+        params.put(Config.PHONE_NUMBER_KEY, Util.getPhoneNumber());
+
+        // password, if we have one
+        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         String password = persistentData.getPassword();
         usedPassword = password;
-
-        // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
         if (password != null)
             params.put(Config.PASSWORD_KEY, password);
 
-        params.put(Config.PHONE_NUMBER_KEY, Util.getPhoneNumber());
+        // payload - packets we want to send to the server
+        params.put(Config.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
 
+        // picture, if found it in a packet - but only one per one transmission
         BinaryDataWrapper data = null;
         for (Packet packet : compositePacket.getPackets()) {
             if (packet.getBinaryData() != null) {
@@ -70,12 +74,13 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
             }
         }
 
+        // send request to the server
         Pair<String, Integer> result = Main.getInstance()
                                            .getSender()
                                            .getRawSender()
-                                           .getHttpRawSender()
-                                           .rawHttpRequest(params, data);
+                                           .getHttpRawSender().rawHttpRequest(params, data);
 
+        // process the response
         if (result != null) {
             response = result.first;
             statusCode = result.second;

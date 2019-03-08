@@ -94,11 +94,9 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
             editText.setText(PHONE_NUMBER);
             editText.setSelection(editText.length());
         }
-
         if (COUNTRY_POSITION != -1) {
             spinner.setSelection(COUNTRY_POSITION);
         }
-
         setButtonTextColor();
     }
 

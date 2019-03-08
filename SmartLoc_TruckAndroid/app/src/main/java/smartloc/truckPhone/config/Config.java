@@ -61,15 +61,16 @@ public class Config {
      * Adres IP serwera
      * Plik: RawSender.java
      */
-//    public static final String SERVER_IP = "192.168.2.254";
-//    public static final String SERVER_IP = "smartloc.pl";
-    private static final String SERVER_IP = "10.0.2.2:80";
+    public static final String SERVER_IP_WEB = "smartloc.pl";
+    public static final String SERVER_IP_EMULATOR = "10.0.2.2";
+//    public static final String SERVER_IP_LAN = "192.168.2.254";
 
     /**
      * Adres serwera
      * Plik: RawSender_Http.java
      */
-    public static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
+//    public static final String SERVER_URL = "https://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
+    public static final String SERVER_URL = "https://***/php/msg_phone/phone_http.php";
 
     /**
      * Numer telefonu serwera

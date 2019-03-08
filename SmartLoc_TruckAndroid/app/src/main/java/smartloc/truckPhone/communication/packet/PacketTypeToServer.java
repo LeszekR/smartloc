@@ -9,14 +9,14 @@ public enum PacketTypeToServer {
 
     // Enum values
     UNKNOWN('?', false, false, new PacketToServerHandler_Unknown()),
-    TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
-    TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_TextMessageWithImage()),
-    REPORT_POSITION('p', false, false, new PacketToServerHandler_ReportPosition()),
+    ACTIVATE('a', true, true, new PacketToServerHandler_Activate()),
     CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false, new PacketToServerHandler_ConfirmedTextMessageReception()),
     CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false, new PacketToServerHandler_ConfirmedTextMessageView()),
-    TEXT_MESSAGE_PART('s', true, false, new PacketToServerHandler_TextMessagePart()),
     MISSING_SMS_PARTS_REQUEST('b', true, false, new PacketToServerHandler_MissingSmsPartsRequest()),
-    ACTIVATE('a', true, true, new PacketToServerHandler_Activate());
+    REPORT_POSITION('p', false, false, new PacketToServerHandler_ReportPosition()),
+    TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
+    TEXT_MESSAGE_PART('s', true, false, new PacketToServerHandler_TextMessagePart()),
+    TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_TextMessageWithImage());
 
 
     //Data

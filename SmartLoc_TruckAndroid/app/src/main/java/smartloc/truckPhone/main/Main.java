@@ -46,10 +46,6 @@ public class Main extends Application {
     private static final String LOG_TAG = "Main";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
 
-    //Constants
-    // TODO przenieść ustawianie UPDATE_DELTA_MS do pliku konfiguracyjnego
-    //public static final int UPDATE_INTERVAL_MS = 100;
-
     //Instance
     private static Main instance;
 
@@ -74,7 +70,6 @@ public class Main extends Application {
     private boolean lateInitDone;
     private PersistentData persistentData;
     private LocationTracker locationTracker;
-
     private NotificationDialogFragment dialogFragment;
     private PhoneDialogFragment phoneDialogFragment;
 
@@ -83,12 +78,9 @@ public class Main extends Application {
     //==============================================================================================
     @Override
     public void onCreate() {
-
         super.onCreate();
-
         instance = this;
         init();
-
         MyLog.i(LOG_TAG, "Application instance created.");
     }
 

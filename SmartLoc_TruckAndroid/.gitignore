@@ -8,3 +8,4 @@
 /build
 /captures
 .externalNativeBuild
+apache_local_selfsigned*

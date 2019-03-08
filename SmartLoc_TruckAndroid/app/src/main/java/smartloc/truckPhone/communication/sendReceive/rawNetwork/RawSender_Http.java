@@ -15,11 +15,20 @@ import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.security.KeyStore;
+import java.security.cert.Certificate;
+import java.security.cert.CertificateFactory;
+import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManagerFactory;
+
+import smartloc.truckPhone.R;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
@@ -40,7 +49,7 @@ public class RawSender_Http {
     public List<Packet> packetsBeingSent = new ArrayList<>();
 
     //Constants
-    //private static final String SERVER_URL = "http://" + Config.SERVER_IP + "/php/msg_phone/phone_http.php";
+    //private static final String SERVER_URL = "http://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
     private static final String BOUNDARY_PREFIX = "--";
     private static final String BOUNDARY_NAME = "*****";
 
@@ -55,8 +64,7 @@ public class RawSender_Http {
 
         try {
             new AsyncHttpRequest(compositePacket).execute();
-        }
-        catch (Exception e) {
+        } catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
             packetsBeingSent.removeAll(compositePacket.getPackets());
         }
@@ -68,8 +76,32 @@ public class RawSender_Http {
     }
 
 
-    // PACKAGE
+    // HTTP REQUEST AND RESPONSE
     //==============================================================================================
+    @Nullable
+    Pair<String, Integer> rawHttpRequest(Map<String, String> params, @Nullable BinaryDataWrapper file) {
+        try {
+            // prepare connection address and general params
+            HttpsURLConnection conn = makeHttpsURLConn();
+
+            // try to set connection payload and payload-specific params
+            if (!trySendPayload(params, file, conn)) return null;
+
+            // execute of the request
+            conn.connect();
+
+            // get the response
+            return retrieveResponse(conn);
+        }
+
+        // connection failed
+        catch (Exception e) {
+            MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
+            return null;
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
     void handleAsyncHttpRequestResponse(
             @Nullable String response,
             int statusCode,
@@ -98,7 +130,6 @@ public class RawSender_Http {
             persistentData.setLastNetworkRequestStatus(lastNetRequestStatus);
         }
 
-
         // Server rejected the message -
         // merge packets which failed to be sent back with new ones that were added
         // to PersistentData while they waited for their http response
@@ -107,10 +138,8 @@ public class RawSender_Http {
                 Main.getInstance().getScheduler().tryMergeWithExistingPacket(packet);
         }
 
-
         // Succesful transmission to server
         else {
-
             // remove successfully sent packets from packets to send waiting in persistentData
             Set<Packet> packetsToSend = persistentData.getPacketsToSend();
             packetsToSend.removeAll(sentPackets);
@@ -131,109 +160,154 @@ public class RawSender_Http {
 //        return rawHttpRequest(params, null);
 //    }
 
-    //----------------------------------------------------------------------------------------------
-    @Nullable
-    Pair<String, Integer> rawHttpRequest(Map<String, String> params, @Nullable BinaryDataWrapper file) {
-
-        try {
-            URL url = new URL(Config.SERVER_URL);
-            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-
-            conn.setReadTimeout(10000);
-            conn.setConnectTimeout(15000);
-            conn.setRequestMethod("POST");
-            conn.setDoInput(true);
-            conn.setDoOutput(true);
-
-            if (file == null) {
-                conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
-            }
-            else {
-                conn.setRequestProperty("Connection", "Keep-Alive");
-                conn.setRequestProperty("Cache-Control", "no-cache");
-                conn.setRequestProperty("Content-Type", "multipart/form-data;boundary=" + BOUNDARY_NAME);
-            }
-
-            OutputStream os = null;
-            BufferedWriter writer = null;
-            try {
-                os = conn.getOutputStream();
-
-                if (file == null) {
-                    getUrlEncodedParameters(params, os);
-                }
-                else {
-                    getMultipartFormAndDataRequest(params, file, os);
-                }
-            }
-            finally {
-                try {
-                    if (os != null)
-                        os.close();
-
-                    if (writer != null)
-                        writer.close();
-                }
-                catch (Exception e) {
-                    MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
-                    return null;
-                }
-            }
-
-            conn.connect();
-
-            BufferedReader reader = null;
-            try {
-                InputStream inputStream;
-
-                try {
-                    inputStream = conn.getInputStream();
-                }
-                catch (Exception e) {
-                    try {
-                        inputStream = conn.getErrorStream();
-                    }
-                    catch (Exception e2) {
-                        inputStream = null;
-                    }
-                }
-
-                if (inputStream == null)
-                    return new Pair<>(null, conn.getResponseCode());
-
-                StringBuffer buffer = new StringBuffer();
-                reader = new BufferedReader(new InputStreamReader(inputStream));
-
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    buffer.append(line).append('\n');
-                }
-
-                return new Pair<>(buffer.toString(), conn.getResponseCode());
-            }
-            finally {
-                conn.disconnect();
-
-                try {
-                    if (reader != null)
-                        reader.close();
-                }
-                catch (Exception e) {
-                    MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
-                    return null;
-                }
-            }
-        }
-        catch (Exception e) {
-            MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
-            return null;
-        }
-    }
-
 
     // PRIVATE
     //==============================================================================================
-    private void getUrlEncodedParameters(@Nullable Map<String, String> params, OutputStream os) throws IOException {
+    private HttpsURLConnection makeHttpsURLConn() throws Exception {
+
+        HttpsURLConnection urlConnection;
+
+        if (!Util.isEmulator()) {
+            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_WEB);
+            URL url = new URL(serverAddress);
+            urlConnection = (HttpsURLConnection) url.openConnection();
+            urlConnection.setReadTimeout(10000);
+            urlConnection.setConnectTimeout(15000);
+        }
+
+        else {
+            // localhost addres for android emulator
+            // ...................................................
+            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
+            URL url = new URL(serverAddress);
+
+
+            // only for emulator on local network - add local-machine apache self-signed cert to trusted ones
+            // ...................................................
+
+            // Load CAs from an InputStream
+            // (could be from a resource or ByteArrayInputStream or ...)
+            CertificateFactory cf = CertificateFactory.getInstance("X.509");
+            // From https://www.washington.edu/itconnect/security/ca/load-der.crt
+//            InputStream caInput = new BufferedInputStream(new FileInputStream("load-der.crt"));
+            InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.apache_local_selfsigned);
+            Certificate ca;
+            try {
+                ca = cf.generateCertificate(caInput);
+                System.out.println("ca=" + ((X509Certificate) ca).getSubjectDN());
+            } finally {
+                caInput.close();
+            }
+
+            // Create a KeyStore containing our trusted CAs
+            String keyStoreType = KeyStore.getDefaultType();
+            KeyStore keyStore = KeyStore.getInstance(keyStoreType);
+            keyStore.load(null, null);
+            keyStore.setCertificateEntry("apache_local_emul", ca);
+
+            // Create a TrustManager that trusts the CAs in our KeyStore
+            String tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm();
+            TrustManagerFactory tmf = TrustManagerFactory.getInstance(tmfAlgorithm);
+            tmf.init(keyStore);
+
+            // Create an SSLContext that uses our TrustManager
+            SSLContext context = SSLContext.getInstance("TLS");
+            context.init(null, tmf.getTrustManagers(), null);
+
+            // Tell the URLConnection to use a SocketFactory from our SSLContext
+            urlConnection = (HttpsURLConnection) url.openConnection();
+            urlConnection.setSSLSocketFactory(context.getSocketFactory());
+
+            urlConnection.setReadTimeout(30000);
+            urlConnection.setConnectTimeout(45000);
+        }
+
+        urlConnection.setRequestMethod("POST");
+        urlConnection.setDoInput(true);
+        urlConnection.setDoOutput(true);
+        return urlConnection;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private boolean trySendPayload(
+            Map<String, String> params,
+            @Nullable BinaryDataWrapper file,
+            HttpsURLConnection conn)
+            throws IOException {
+
+        // payload type
+        if (file == null) {
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+        } else {
+            conn.setRequestProperty("Connection", "Keep-Alive");
+            conn.setRequestProperty("Cache-Control", "no-cache");
+            conn.setRequestProperty("Content-Type", "multipart/form-data;boundary=" + BOUNDARY_NAME);
+        }
+
+        // put payload in the request
+        OutputStream os = null;
+        try {
+            os = conn.getOutputStream();
+            if (file == null)
+                setUrlEncodedParameters(params, os);
+            else
+                setMultipartFormAndDataRequest(params, file, os);
+        } finally {
+            try {
+                if (os != null)
+                    os.close();
+            } catch (Exception e) {
+                MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
+                return false;
+            }
+        }
+        return true;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Nullable
+    private Pair<String, Integer> retrieveResponse(HttpsURLConnection conn) throws IOException {
+        BufferedReader reader = null;
+        try {
+            InputStream inputStream;
+
+            try {
+                inputStream = conn.getInputStream();
+            } catch (Exception e) {
+                try {
+                    inputStream = conn.getErrorStream();
+                } catch (Exception e2) {
+                    inputStream = null;
+                }
+            }
+
+            // no payload in the response
+            if (inputStream == null)
+                return new Pair<>(null, conn.getResponseCode());
+
+            // retrieving payload
+            reader = new BufferedReader(new InputStreamReader(inputStream));
+            StringBuffer buffer = new StringBuffer();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                buffer.append(line).append('\n');
+            }
+            return new Pair<>(buffer.toString(), conn.getResponseCode());
+        }
+        finally {
+            conn.disconnect();
+            try {
+                if (reader != null)
+                    reader.close();
+            } catch (Exception e) {
+                MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
+                return null;
+            }
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void setUrlEncodedParameters(@Nullable Map<String, String> params, OutputStream os) throws IOException {
         Uri.Builder builder = new Uri.Builder();
 
         if (params != null) {
@@ -241,7 +315,6 @@ public class RawSender_Http {
                 builder.appendQueryParameter(elem.getKey(), elem.getValue());
             }
         }
-
         String query = builder.build().getEncodedQuery();
 
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
@@ -267,7 +340,11 @@ public class RawSender_Http {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void getMultipartFormAndDataRequest(@Nullable Map<String, String> params, @Nullable BinaryDataWrapper file, @NonNull OutputStream os) throws IOException {
+    private void setMultipartFormAndDataRequest(
+            @Nullable Map<String, String> params,
+            @Nullable BinaryDataWrapper file,
+            @NonNull OutputStream os)
+            throws IOException {
 
         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
 
@@ -297,9 +374,14 @@ public class RawSender_Http {
         writer.flush();
     }
 
+
+    // ********************************************
     //TODO - usunąć po testach
+    // FOR TESTING ONLY
+    //==============================================================================================
     @NonNull
     public List<Packet> getPacketsBeingSent() {
         return packetsBeingSent;
     }
+    // ********************************************
 }

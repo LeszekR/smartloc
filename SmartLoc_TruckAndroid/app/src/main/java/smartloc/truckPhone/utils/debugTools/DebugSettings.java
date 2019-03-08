@@ -135,8 +135,10 @@ public class DebugSettings {
             else
                 logText = " other - type: " + Character.valueOf(symbol).toString();
 
-            beingSent = Main.getInstance().getSender().getRawSender().getHttpRawSender().getPacketsBeingSent().contains(packet) ?
-                        " (busy) " : " (FREE) ";
+            beingSent = Main.getInstance()
+                        .getSender()
+                        .getRawSender()
+                        .getHttpRawSender().getPacketsBeingSent().contains(packet) ? " (busy) " : " (FREE) ";
             MyLog.d("CHECK", "------------ ID: " + packet.hashCode() + beingSent + logText);
         }
         MyLog.d("CHECK", "------------------------------------------------------------");

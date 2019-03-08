@@ -70,7 +70,15 @@ public class AuthenticationChecker {
                 return;
             }
 
+            // TODO zaktualizować obsługę firebase: https://firebase.google.com/docs/cloud-messaging/android/client
+            // TODO: https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/FirebaseMessagingService
+            // TODO: https://firebase.google.com/docs/reference/android/com/google/firebase/iid/package-summary
             String firebaseId = FirebaseInstanceId.getInstance().getToken();
+            // *******************************************
+            // TODO zastąpić prawdziwym firebaseId
+            firebaseId = "mock_firebase_id";
+            // *******************************************
+
             if (firebaseId == null) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
                 return;

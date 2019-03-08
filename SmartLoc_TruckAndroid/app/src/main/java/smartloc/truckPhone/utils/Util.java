@@ -9,6 +9,7 @@ import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.os.Build;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
@@ -27,6 +28,7 @@ import java.util.Locale;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
@@ -37,7 +39,8 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 //==================================================================================================
 public class Util {
 
-    private Util() {}
+    private Util() {
+    }
 
     //Constants
     private static final String LOG_TAG = "Util";
@@ -149,7 +152,7 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     public static boolean isGooglePlayServicesAvailable() {
-        if( DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK )
+        if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
@@ -172,7 +175,7 @@ public class Util {
     public static void askToTurnOnGpsIfShould(@NonNull Activity activity) {
         PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        if( persistentData.isTrackingEnabled() ) {
+        if (persistentData.isTrackingEnabled()) {
             try {
                 int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
                 if (off == 0) {
@@ -204,12 +207,12 @@ public class Util {
     /**
      * Method that is responsible for creating various kinds of dialogs describing network errors.
      *
+     * @param activity   Activity on which dialog will be displayed
+     * @param statusCode HTTP status code
+     * @param response   Response from the server
+     * @return New instance of NotificationDialogFragment
      * @author Dominik Kreński
      * @since 2019-02-15
-     * @param activity Activity on which dialog will be displayed
-     * @param statusCode HTTP status code
-     * @param response Response from the server
-     * @return New instance of NotificationDialogFragment
      */
     public static NotificationDialogFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
 
@@ -222,16 +225,14 @@ public class Util {
                 message = response;
                 title = activity.getResources().getString(R.string.authentication_error_title);
             }
-        }
-        else if (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) {
+        } else if (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) {
             message = activity.getResources().getString(R.string.authentication_error_message);
 
             if (Main.getInstance().getPersistentData().hasEverHadPassword())
                 message += " " + activity.getResources().getString(R.string.contact_office);
 
             title = activity.getResources().getString(R.string.authentication_error_title);
-        }
-        else {
+        } else {
             message = activity.getResources().getString(R.string.default_network_error_message);
 
             if (response != null)
@@ -251,5 +252,17 @@ public class Util {
     //----------------------------------------------------------------------------------------------
     public static boolean stringsSame(@Nullable String a, @Nullable String b) {
         return (a == null) ? (b == null) : a.equals(b);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public static boolean isEmulator() {
+        return Build.FINGERPRINT.startsWith("generic")
+                || Build.FINGERPRINT.startsWith("unknown")
+                || Build.MODEL.contains("google_sdk")
+                || Build.MODEL.contains("Emulator")
+                || Build.MODEL.contains("Android SDK built for x86")
+                || Build.MANUFACTURER.contains("Genymotion")
+                || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
+                || "google_sdk".equals(Build.PRODUCT);
     }
 }
