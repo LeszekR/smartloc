@@ -14,6 +14,7 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
+import java.net.ProtocolException;
 import java.net.URL;
 import java.security.KeyStore;
 import java.security.cert.Certificate;
@@ -26,6 +27,7 @@ import java.util.Set;
 
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManagerFactory;
 
 import smartloc.truckPhone.R;
@@ -80,17 +82,16 @@ public class RawSender_Http {
     //==============================================================================================
     @Nullable
     Pair<String, Integer> rawHttpRequest(Map<String, String> params, @Nullable BinaryDataWrapper file) {
+        HttpsURLConnection conn = null;
         try {
-            // prepare connection address and general params
-            HttpsURLConnection conn = makeHttpsURLConn();
-
-            // try to set connection payload and payload-specific params
-            if (!trySendPayload(params, file, conn)) return null;
-
-            // execute of the request
+            conn = makeHttpsURLConn();
+            conn.setRequestMethod("POST");
+            conn.setDoInput(true);
+            conn.setDoOutput(true);
             conn.connect();
 
-            // get the response
+            if (!trySendPayload(params, file, conn)) return null;
+
             return retrieveResponse(conn);
         }
 
@@ -99,6 +100,11 @@ public class RawSender_Http {
             MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
             return null;
         }
+
+//        finally {
+//            if (conn != null)
+//                conn.disconnect();
+//        }
     }
 
     //----------------------------------------------------------------------------------------------
@@ -167,6 +173,7 @@ public class RawSender_Http {
 
         HttpsURLConnection urlConnection;
 
+        // production version
         if (!Util.isEmulator()) {
             String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_WEB);
             URL url = new URL(serverAddress);
@@ -175,15 +182,10 @@ public class RawSender_Http {
             urlConnection.setConnectTimeout(15000);
         }
 
+        // only for emulator - we set self-signed apache cert as trusted
         else {
-            // localhost addres for android emulator
-            // ...................................................
             String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
-
-
-            // only for emulator on local network - add local-machine apache self-signed cert to trusted ones
-            // ...................................................
 
             // Load CAs from an InputStream
             // (could be from a resource or ByteArrayInputStream or ...)
@@ -220,11 +222,14 @@ public class RawSender_Http {
 
             urlConnection.setReadTimeout(30000);
             urlConnection.setConnectTimeout(45000);
+
+            // ***************************************
+            SSLSocketFactory contxSF = context.getSocketFactory();
+            SSLSocketFactory connSF = urlConnection.getSSLSocketFactory();
+            boolean same = (contxSF == connSF);
+            // ***************************************
         }
 
-        urlConnection.setRequestMethod("POST");
-        urlConnection.setDoInput(true);
-        urlConnection.setDoOutput(true);
         return urlConnection;
     }
 
@@ -249,9 +254,9 @@ public class RawSender_Http {
         try {
             os = conn.getOutputStream();
             if (file == null)
-                setUrlEncodedParameters(params, os);
+                sendUrlEncodedParameters(params, os);
             else
-                setMultipartFormAndDataRequest(params, file, os);
+                sendMultipartFormAndDataRequest(params, file, os);
         } finally {
             try {
                 if (os != null)
@@ -293,8 +298,7 @@ public class RawSender_Http {
                 buffer.append(line).append('\n');
             }
             return new Pair<>(buffer.toString(), conn.getResponseCode());
-        }
-        finally {
+        } finally {
             conn.disconnect();
             try {
                 if (reader != null)
@@ -307,7 +311,7 @@ public class RawSender_Http {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void setUrlEncodedParameters(@Nullable Map<String, String> params, OutputStream os) throws IOException {
+    private void sendUrlEncodedParameters(@Nullable Map<String, String> params, OutputStream os) throws IOException {
         Uri.Builder builder = new Uri.Builder();
 
         if (params != null) {
@@ -340,7 +344,7 @@ public class RawSender_Http {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void setMultipartFormAndDataRequest(
+    private void sendMultipartFormAndDataRequest(
             @Nullable Map<String, String> params,
             @Nullable BinaryDataWrapper file,
             @NonNull OutputStream os)
