@@ -40,3 +40,36 @@
 19-03-08 17:45:40 ERROR: HTTP status 400; msg:Missing phone No. The server rejected http connection.
 19-03-08 17:46:34 ERROR: HTTP status 400; msg:Missing phone No. The server rejected http connection.
 19-03-08 18:07:21 ERROR: HTTP status 400; msg:Missing phone No. The server rejected http connection.
+19-03-10 14:34:26 Postgres:<br>Błąd: nie udało się połączyć z bazą danych<br><br>Zapytanie SQL:<br><br><br> - 0
+19-03-10 14:36:20  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:
+19-03-10 14:36:20 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:46:04  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:
+19-03-10 14:46:04 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:47:01  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:
+19-03-10 14:47:01 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:49:08  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:
+19-03-10 14:49:08 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:52:05  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 14:52:05 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:53:10  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 14:53:10 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:56:01  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 14:56:01 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:56:09  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 14:56:09 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 14:57:20  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 14:57:20 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:00:17  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:00:17 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:00:17  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:00:17 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:00:27  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:00:27 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:00:50  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:00:50 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:00:56  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:00:56 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:01:01  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:01:01 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 15:01:47  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 15:01:47 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.

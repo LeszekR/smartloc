@@ -25,8 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSession;
 import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManagerFactory;
 
@@ -88,9 +90,10 @@ public class RawSender_Http {
             conn.setRequestMethod("POST");
             conn.setDoInput(true);
             conn.setDoOutput(true);
-            conn.connect();
 
             if (!trySendPayload(params, file, conn)) return null;
+
+            conn.connect();
 
             return retrieveResponse(conn);
         }
@@ -172,6 +175,7 @@ public class RawSender_Http {
     private HttpsURLConnection makeHttpsURLConn() throws Exception {
 
         HttpsURLConnection urlConnection;
+        HostnameVerifier hostnameVerifier;
 
         // production version
         if (!Util.isEmulator()) {
@@ -192,7 +196,7 @@ public class RawSender_Http {
             CertificateFactory cf = CertificateFactory.getInstance("X.509");
             // From https://www.washington.edu/itconnect/security/ca/load-der.crt
 //            InputStream caInput = new BufferedInputStream(new FileInputStream("load-der.crt"));
-            InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.apache_local_selfsigned);
+            InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.smartloc_for_emulator);
             Certificate ca;
             try {
                 ca = cf.generateCertificate(caInput);
@@ -219,6 +223,18 @@ public class RawSender_Http {
             // Tell the URLConnection to use a SocketFactory from our SSLContext
             urlConnection = (HttpsURLConnection) url.openConnection();
             urlConnection.setSSLSocketFactory(context.getSocketFactory());
+
+//            // Tell the URLConnection to use a SocketFactory from our SSLContext
+//            hostnameVerifier = new HostnameVerifier() {
+//                @Override
+//                public boolean verify(String hostname, SSLSession session) {
+//                    HostnameVerifier hv = HttpsURLConnection.getDefaultHostnameVerifier();
+//                    boolean serverOk =  hv.verify("10.0.2.2", session);
+//                    return serverOk;
+//                }
+//            };
+//            urlConnection = (HttpsURLConnection) url.openConnection();
+//            urlConnection.setHostnameVerifier(hostnameVerifier);
 
             urlConnection.setReadTimeout(30000);
             urlConnection.setConnectTimeout(45000);

@@ -16,6 +16,7 @@ import java.util.Set;
 import smartloc.truckPhone.tracking.Position;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
@@ -51,6 +52,12 @@ public class DebugActivity extends BaseActivity {
 
     // PUBLIC
     //==============================================================================================
+    public void onHttpsTestClick(View view) {
+        Toast.makeText(this, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
+        new HttpsTester(this).execute();
+    }
+
+    //----------------------------------------------------------------------------------------------
     public void buttonSendCurrentPositionOnClick(View view) {
         if( !Main.getInstance().getPersistentData().isTrackingEnabled() ) {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
