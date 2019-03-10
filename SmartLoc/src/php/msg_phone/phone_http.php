@@ -7,13 +7,16 @@ function receiveMsgFromPhone() {
 
     //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../database/database_ready_functions.php';
-    require __DIR__ . '/../utils/dictionary.php';
-    require __DIR__ . '/../utils/compression.php';
-    require __DIR__ . '/../utils/send_http_response.php';
+//    require __DIR__ . '/../utils/dictionary.php';
     require __DIR__ . '/../msg_phone/receive_from_phone.php';
     require __DIR__ . '/../msg_phone/send_to_phone.php';
+    require __DIR__ . '/../utils/compression.php';
+    require __DIR__ . '/../utils/send_http_response.php';
+
+    $logId = 'receiveMsgFromPhone()';
 
     $newPassword = false;
+
 
     // phone missing - exit
     if (!isset($_POST['t'])) {
@@ -24,6 +27,7 @@ function receiveMsgFromPhone() {
     require __DIR__ . '/../database/get_phone_data.php';
 
     $phone = sanitizeText($_POST['t']);
+    logDebug($logId . ' phone: ' . $phone);
     $phoneData = getPhoneData($phone);
     if ($phoneData === false) {
         sendHttpResponse(400, 'brak_tel_w_db');
@@ -83,8 +87,8 @@ function receiveMsgFromPhone() {
             $regNo = selRegNo($samochod_id);
 
             if ($regNo === false) {
-                echo logError(' - zapisywanie zdjęcia od kierowcy - '
-                        . 'nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id, true);
+                logErrorDb(' - zapisywanie zdjęcia od kierowcy - nie znaleziono w bazie samochodu dla samochod_id: ' . $samochod_id);
+                BazaPg::Rollback();
             }
             else {
                 require __DIR__ . '/../data_record/record_pics.php';
@@ -114,7 +118,7 @@ function receiveMsgFromPhone() {
         require __DIR__ . '/../map_functions/route_duration.php';
         newRouteDuration($phoneData['samochod_id']);
     }
-    
+
     // TODO PRZETESTOWAĆ!!!
     sendHttpResponse(200);
 }

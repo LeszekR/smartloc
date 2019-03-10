@@ -17,15 +17,17 @@ function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
     httpHeader($status);
 
     // log error message
-    if ($status >= 400)
-        logError('ERROR: HTTP status ' . $status . '; msg:' . $msg);
-
+    if ($status >= 400) {
+        logErrorHttp('ERROR: HTTP status ' . $status . '; msg:' . $msg);
+    }
+    
     // send http response
     echo $msg;
 
     // end program
-    if ($terminate)
+    if ($terminate) {
         exit(1);
+    }
 }
 
 //------------------------------------------------------------------------------

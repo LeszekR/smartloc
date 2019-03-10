@@ -60,8 +60,9 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
 
 
         if ($truckDataArr === false) {
+            BazaPg::Rollback();       
+            logErrorDb(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo");
             echo "Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo<br>";
-            logError(" - nowa pozycja. Nie znaleziono w bazie id samochodu dla nr rejestr.: $regNo", true);
             continue;
         }
 

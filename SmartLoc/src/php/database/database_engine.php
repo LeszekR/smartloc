@@ -5,21 +5,23 @@
  * 
  * Obsługuje *exception*, wykonuje preparedStatements.
  */
+require __DIR__ . '/../utils/logger.php';
+
 $transakcja = true;
 
-//------------------------------------------------------------------------------
-function logError($info, bool $rollback = false) {
-//$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-    if ($rollback) {
-        BazaPg::Rollback();
-    }
-    $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
-    $czas = date('y-m-d H:i:s', time());
-    $blad = $czas . ' ' . $info . "\n";
-    error_log($blad, 3, $log_bledow);
-    return $blad;
-}
-
+////------------------------------------------------------------------------------
+//function logErrorDb($info, bool $rollback = false) {
+////$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
+////    if ($rollback) {
+////        BazaPg::Rollback();
+////    }
+//    $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
+//    $czas = date('y-m-d H:i:s', time());
+//    $blad = $czas . ' ' . $info . "\n";
+//    error_log($blad, 3, $log_bledow);
+//    return $blad;
+//}
+//
 //------------------------------------------------------------------------------
 /**
  * @class BazaPg
@@ -50,7 +52,7 @@ class BazaPg {
         return pg_connection_status(self::$db);
     }
 
-//......................................................
+    //......................................................
     /**
      * Connects to database.
      * @method polaczBaze
@@ -79,7 +81,7 @@ class BazaPg {
         }
     }
 
-//......................................................
+    //......................................................
     public static function prepareStatment($nazwaZapyt, $sql) {
 
         self::polaczBaze();
@@ -100,7 +102,7 @@ class BazaPg {
 //            }
             $result = @pg_query(self::$db, "SELECT * FROM pg_prepared_statements");
             if (!$result) {
-                logError(pg_last_error(self::$db));
+                logErrorDb(pg_last_error(self::$db));
                 exit(1);
             }
             else {
@@ -125,28 +127,28 @@ class BazaPg {
         }
     }
 
-//......................................................
+    //......................................................
     public static function Begin() {
         global $transakcja;
         $transakcja = false;
         self::sqlZapyt(null, 'BEGIN;');
     }
 
-//......................................................
+    //......................................................
     public static function Commit() {
         global $transakcja;
         $transakcja = true;
         self::sqlZapyt(null, 'COMMIT;');
     }
 
-//......................................................
+    //......................................................
     public static function Rollback() {
         global $transakcja;
         $transakcja = true;
         self::sqlZapyt(null, 'ROLLBACK;');
     }
 
-//......................................................
+    //......................................................
     public static function sqlZapytanie($nazwaZapyt, $sql, $wartosci = null, $redukujWymiary = true) {
         global $transakcja;
         $maxCzasProbowania = 2;
@@ -177,7 +179,7 @@ class BazaPg {
         }
     }
 
-//......................................................
+    //......................................................
     private static function sqlZapyt($nazwaZapyt, $sql = null, $wartosci = null, $redukujWymiary = true) {
 
         self::polaczBaze();
@@ -265,7 +267,7 @@ class PostgresException extends Exception {
         parent::__construct(self::dajBlad($rs, $error, $sql));
     }
 
-//......................................................
+    //......................................................
     private static function dajBlad($rs, $error, $sql) {
 
         $polaBledu = array(
@@ -284,10 +286,13 @@ class PostgresException extends Exception {
         return "Postgres:<br>" . $error . "<br><br>Zapytanie SQL:<br>" . $sql . "<br><br>" . " - " . $tx;
     }
 
-//......................................................
+    //......................................................
     public function __toString() {
 
-        logError($this->message, true);
+//        logError($this->message, true);
+        BazaPg::Rollback();
+        logErrorDb($this->message);
+
 
         $tx = $this->message . "<br>";
         $tx .= '================================================================'

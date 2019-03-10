@@ -73,3 +73,56 @@
 19-03-10 15:01:01 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
 19-03-10 15:01:47  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
 19-03-10 15:01:47 ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 19:51:52 DEBUG: receiveMsgFromPhone() phone: +48607572007
+19-03-10 19:51:54 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 19:51:54 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 19:52:07 DEBUG: receiveMsgFromPhone() phone: +48607572007
+19-03-10 19:52:09 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 19:52:09 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 19:54:57 DEBUG: receiveMsgFromPhone() phone: +48607572007
+19-03-10 19:54:59 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:+48607572007
+19-03-10 19:54:59 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 19:58:25 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 19:58:25 ERROR_HTTP: ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+19-03-10 19:58:45 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 19:58:46 ERROR_HTTP: ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+19-03-10 20:00:11 ERROR_HTTP: ERROR: HTTP status 401; msg:
+19-03-10 20:00:17 ERROR_HTTP: ERROR: HTTP status 401; msg:
+19-03-10 20:02:17 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:02:30 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:02:30 ERROR_HTTP: ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+19-03-10 20:03:36 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:03:37 ERROR_HTTP: ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+19-03-10 20:03:51 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:03:52 ERROR_HTTP: ERROR: HTTP status 401; msg:Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
+19-03-10 20:04:58 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:05:19 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:05:19 ERROR_HTTP: ERROR: HTTP status 408; msg:Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.
+19-03-10 20:08:39 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:17:03 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:17:05 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:17:05 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:17:05 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:17:07 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:17:07 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:17:39 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:17:41 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:17:41 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:17:44 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:17:46 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:17:46 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:17:58 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:18:00 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:18:00 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:18:10 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:18:12 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:18:12 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:18:20 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:18:22 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:18:22 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:18:32 DEBUG: receiveMsgFromPhone() phone: null
+19-03-10 20:18:34 ERROR_DB:  - zapisywanie wiadomości od kierowcy - nie znaleziono w bazie kierowcy dla telefonu:null
+19-03-10 20:18:34 ERROR_HTTP: ERROR: HTTP status 400; msg:Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
+19-03-10 20:18:51 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:21:39 DEBUG: receiveMsgFromPhone() phone: 607572007
+19-03-10 20:24:44 DEBUG: receiveMsgFromPhone() phone: 607572007

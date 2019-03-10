@@ -239,11 +239,11 @@ public class RawSender_Http {
             urlConnection.setReadTimeout(30000);
             urlConnection.setConnectTimeout(45000);
 
-            // ***************************************
-            SSLSocketFactory contxSF = context.getSocketFactory();
-            SSLSocketFactory connSF = urlConnection.getSSLSocketFactory();
-            boolean same = (contxSF == connSF);
-            // ***************************************
+//            // ***************************************
+//            SSLSocketFactory contxSF = context.getSocketFactory();
+//            SSLSocketFactory connSF = urlConnection.getSSLSocketFactory();
+//            boolean same = (contxSF == connSF);
+//            // ***************************************
         }
 
         return urlConnection;

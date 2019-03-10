@@ -21,6 +21,7 @@ public class Config {
     public static final String SERVER_IP_WEB = "smartloc.pl";
     public static final String SERVER_IP_EMULATOR = "10.0.2.2";
 //    public static final String SERVER_IP_LAN = "192.168.2.254";
+//    public static final String SERVER_IP_WEB = "31.179.162.230";
 
     /**
      * Adres serwera

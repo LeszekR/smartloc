@@ -56,7 +56,6 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
     //----------------------------------------------------------------------------------------------
     @Override
     protected String doInBackground(Void... params) {
-//        Toast.makeText(context, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
 //        String tx = connectWiki();
 //        return tx;
 

@@ -384,11 +384,11 @@ public class Main extends Application {
 
         // Checks if we have server-access password; if not - requests a new one from the server.
         // First however checks if enough time passed from the last try.
-//        authenticationChecker.update();
+        authenticationChecker.update();
 
         // If there are any packets waiting for sending in PersistentData - tries to send them all.
         // First however checks if enough time passed from the last try.
-//        sender.update();
+        sender.update();
     }
 
     //----------------------------------------------------------------------------------------------

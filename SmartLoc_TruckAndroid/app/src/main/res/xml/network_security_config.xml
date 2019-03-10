@@ -2,6 +2,7 @@
 <network-security-config>
     <debug-overrides>
         <trust-anchors>
+            <!--uncomment for LR apache self-signed cert for 10.0.2.2 to verify server for the emulator-->
             <!--<certificates src="@raw/smartloc_for_emulator"/>-->
         </trust-anchors>
     </debug-overrides>
