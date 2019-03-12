@@ -17,7 +17,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
 
     //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../msg_office/get_pendig_msgs.php';
-
+    $logId = 'msgFromPhone()';
 
     // prepare confirmation of reception of the message(s)
     $recivTime = cutTimeString((string) time());
@@ -52,6 +52,7 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "p":
                 $newPosition = true;
                 unpackPosition($m, true, false);
+                logDebug($logId . ' phone: ' . $phone . ', positions: ' . implode(' | ', $m));
 //                 TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 //                if ($msgId !== false) {

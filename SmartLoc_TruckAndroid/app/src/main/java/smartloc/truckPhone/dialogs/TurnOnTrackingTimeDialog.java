@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.Button;
 import android.widget.NumberPicker;
 
+import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.tracking.LocationReadSave;
@@ -40,6 +41,7 @@ public class TurnOnTrackingTimeDialog {
 
 
         // cancel callback
+        // ...............................................................................
         butCancel.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 dialog.cancel();
@@ -48,6 +50,7 @@ public class TurnOnTrackingTimeDialog {
 
 
         // ok callback
+        // ...............................................................................
         butOk.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
 
@@ -69,6 +72,9 @@ public class TurnOnTrackingTimeDialog {
                 int hours = hoursPicker.getValue();
                 int minutes = minutesPicker.getValue();
                 trackingAutoActivator.activateAfter(hours, minutes);
+
+                // set tracking button
+                ((MainActivity) activity).updateTrackingButton();
 
                 dialog.cancel();
             }

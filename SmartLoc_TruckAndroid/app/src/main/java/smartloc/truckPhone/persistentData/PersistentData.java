@@ -41,7 +41,6 @@ public class PersistentData {
     private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
     private static final String TRACKING = "tracking";
     private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
-    private static final String TRACKING_AUTO_ACTIVATOR_DATE_OLD = "trackingAutoActivatorDateOld";
 
     //Data
     private SharedPreferences sharedPreferences;
@@ -77,6 +76,19 @@ public class PersistentData {
 
 
     //----------------------------------------------------------------------------------------------
+    @Nullable
+    public Date getTrackingAutoActivatorDate() {
+        long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE, Long.MIN_VALUE);
+        return value != Long.MIN_VALUE ? new Date(value) : null;
+    }
+    //----------------------------------------------------------------------------------------------
+    public void setTrackingAutoActivatorDate(@Nullable Date date) {
+        long value = date != null ? date.getTime() : Long.MIN_VALUE;
+        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
+    }
+
+
+    //----------------------------------------------------------------------------------------------
     public boolean isFirstRun() {
         return sharedPreferences.getBoolean(FIRST_RUN, true);
     }
@@ -85,18 +97,22 @@ public class PersistentData {
         sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public boolean isRodoAccepted() {
         return sharedPreferences.getBoolean(RODO_AGREEMENT, false);
     }
-
+    //----------------------------------------------------------------------------------------------
     public void setRodoAccepted(boolean value) {
         sharedPreferences.edit().putBoolean(RODO_AGREEMENT, value).apply();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public boolean isFirsTimeAskingPermissions() {
         return sharedPreferences.getBoolean(FIRST_TIME_ASKING_PERMISSIONS, true);
     }
-
+    //----------------------------------------------------------------------------------------------
     public void setFirstTimeAskingPermissions(boolean value) {
         sharedPreferences.edit().putBoolean(FIRST_TIME_ASKING_PERMISSIONS, value).apply();
     }
@@ -219,29 +235,4 @@ public class PersistentData {
     public void setEverHadPassword(boolean value) {
         sharedPreferences.edit().putBoolean(EVER_HAD_PASSWORD, value).apply();
     }
-
-
-    //----------------------------------------------------------------------------------------------
-    @Nullable
-    public Date getTrackingAutoActivatorDate() {
-        long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE, Long.MIN_VALUE);
-        return value != Long.MIN_VALUE ? new Date(value) : null;
-    }
-    //----------------------------------------------------------------------------------------------
-    public void setTrackingAutoActivatorDate(@Nullable Date date) {
-        long value = date != null ? date.getTime() : Long.MIN_VALUE;
-        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
-    }
-
-//    //----------------------------------------------------------------------------------------------
-//    public void memTrackingAutoActivatorDate() {
-//        long value = getTrackingAutoActivatorDate().getTime();
-//        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE_OLD, value).apply();
-//    }
-//    //----------------------------------------------------------------------------------------------
-//    @Nullable
-//    public void restoreTrackingAutoActivatorDate() {
-//        long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE_OLD, Long.MIN_VALUE);
-//        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
-//    }
 }

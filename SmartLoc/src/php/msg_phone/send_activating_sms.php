@@ -13,7 +13,6 @@ else {
     require __DIR__ . '/../database/database_ready_functions.php';
     require __DIR__ . '/../msg_office/get_pendig_msgs.php';
     require __DIR__ . '/../msg_phone/send_to_phone.php';
-//    require __DIR__ . '/../utils/dictionary.php';
     require __DIR__ . '/../utils/compression.php';
 
     $truckRegNo = sanitizeText($_POST['sam_nr_rej']);

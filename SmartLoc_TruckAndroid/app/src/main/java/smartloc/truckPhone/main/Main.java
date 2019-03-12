@@ -368,7 +368,9 @@ public class Main extends Application {
 //        if (!permissionsGranted)
 //            return;
 
-        // start tracker of the geographic position of the telephone - it will  record positions
+        // locationTracker may be stopped if the user has not accepted permissions.
+        // If so - here it is started when the permissions are granted.
+        // Starts tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
         if (!locationTracker.isRunning())
             locationTracker.start();

@@ -26,10 +26,6 @@ public class Sender {
 
     private static final String LOG_TAG = "Sender";
 
-    //Constants
-    //private static final int TRY_SEND_INTERVAL_MS = 1000 * 5;
-    //private static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
-
     //Data
     @NonNull
     private RawSender rawSender = new RawSender();
@@ -45,7 +41,6 @@ public class Sender {
             msUntilTrySend = Config.TRY_SEND_INTERVAL_MS;
         }
     }
-
 
     //----------------------------------------------------------------------------------------------
     /**

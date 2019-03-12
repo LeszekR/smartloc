@@ -7,7 +7,6 @@ function receiveMsgFromPhone() {
 
     //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../database/database_ready_functions.php';
-//    require __DIR__ . '/../utils/dictionary.php';
     require __DIR__ . '/../msg_phone/receive_from_phone.php';
     require __DIR__ . '/../msg_phone/send_to_phone.php';
     require __DIR__ . '/../utils/compression.php';
@@ -27,7 +26,6 @@ function receiveMsgFromPhone() {
     require __DIR__ . '/../database/get_phone_data.php';
 
     $phone = sanitizeText($_POST['t']);
-    logDebug($logId . ' phone: ' . $phone);
     $phoneData = getPhoneData($phone);
     if ($phoneData === false) {
         sendHttpResponse(400, 'brak_tel_w_db');

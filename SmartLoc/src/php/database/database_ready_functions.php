@@ -248,6 +248,7 @@ function selPendingMsgs($phone, $time = null) {
 
     return BazaPg::sqlZapytanie($prepStatName, $sql, array($phone), false);
 }
+
 //------------------------------------------------------------------------------
 function selSmsGaps($phone, $cronWaitWithSms = null) {
 
@@ -260,6 +261,7 @@ function selSmsGaps($phone, $cronWaitWithSms = null) {
     // ==> USUNĄĆ po uzupełnieniu obsługi dzielonych sms
     return false;
 }
+
 //------------------------------------------------------------------------------
 function selMsgRecivTime($msgId, $samochod_id) {
 
@@ -272,6 +274,7 @@ function selMsgRecivTime($msgId, $samochod_id) {
 
     return BazaPg::sqlZapytanie('selMsgRecivTime', $sql, [$msgId, $samochod_id]);
 }
+
 //------------------------------------------------------------------------------
 function selMsgData($id) {
 
@@ -337,8 +340,14 @@ function selLastMsgId($phone) {
 function selOrderDeadlines($ordNr) {
     // TODO ==> zmienić terminy dla pobierania wiadomości i pozycji na: od wysłania zlecenia do jego rozładunku
     // (obecnie są to granice miedzy załadunikiem a rozładunkiem    
-    return sqlSelect('selOrderDeadlines', 'public.sl_samochod_zlecenie', 'EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,\'00:00\'))) AS start, 
-            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,\'00:00\'))) AS koniec', 'nr_zlec_naszego=$1', array($ordNr));
+//    $sql = 'EXTRACT(epoch from (klient_zal_data + COALESCE(klient_zal_godz,\'00:00\'))) AS start, 
+//            EXTRACT(epoch from (klient_rozl_data + COALESCE(klient_rozl_godz,\'00:00\'))) AS koniec';
+    // *************************************************************************
+    // TODO usunąć po testach
+    $sql = '0 AS start, 
+            1700000000 AS koniec';
+    // *************************************************************************
+    return sqlSelect('selOrderDeadlines', 'public.sl_samochod_zlecenie', $sql, 'nr_zlec_naszego=$1', array($ordNr));
 }
 
 //------------------------------------------------------------------------------

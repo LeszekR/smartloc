@@ -46,6 +46,13 @@ public class MainActivity extends BaseActivity {
         MyLog.v(LOG_TAG, "MainActivity created.");
     }
 
+    //----------------------------------------------------------------------------------------------
+    @Override
+    protected void onStart() {
+        super.onStart();
+        updateTrackingButton();
+    }
+
     // BUTTONS ONCLICK
     //==============================================================================================
     public void buttonPLOnClick(View view) {
@@ -156,11 +163,13 @@ public class MainActivity extends BaseActivity {
         if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
             Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
             dialog.show();
+            // tracking button will be updated asynchronously in TurnOnTrackingTimeDialog
         }
         else {
             Main.getInstance().getTrackingAutoActivator().disable();
             TrackingOnOff.startTracking();
             Util.askToTurnOnGpsIfShould(this);
+            updateTrackingButton();
         }
     }
 

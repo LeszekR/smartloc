@@ -31,23 +31,35 @@ public class TrackingOnOff {
     // PUBLIC
     //==============================================================================================
     public static void startTracking() {
-
         MyLog.i(LOG_TAG, "Starting tracking.");
 
-        Context context = Main.getInstance();
-
-//        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
-//        context.startService(locReadSaveIntent);
-//
-//        Intent locSendIntent = new Intent(context, LocationSend_service.class);
-//        context.startService(locSendIntent);
-
-
-        // activate tracking (?)
+        // activate tracking
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
 
+        // show status bar icon
+        addTrackingStatusBarIcon();
+    }
 
-        // add status bar icon
+    //----------------------------------------------------------------------------------------------
+    public static void stopTracking() {
+        MyLog.i(LOG_TAG, "Stopping tracking.");
+
+        // stop tracking
+        Main.getInstance().getPersistentData().setTrackingEnabled(false);
+
+        // remove status bar icon
+        Context context = Main.getInstance();
+        ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    /**
+     * Adds status bar icon
+     */
+    private static void addTrackingStatusBarIcon() {
+        Context context = Main.getInstance();
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
                 .setContentTitle(Util.translate(R.string.app_name));
@@ -62,24 +74,5 @@ public class TrackingOnOff {
         notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
         NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         mNotifyMgr.notify(NOTIFICATION_ID, notification);
-
-
-        // update of TrackingButton in GUI
-        if(BaseActivity.getCurrentActivity() instanceof MainActivity)
-            ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public static void stopTracking() {
-        MyLog.i(LOG_TAG, "Stopping tracking.");
-
-        // remove status bar icon
-        Context context = Main.getInstance();
-        ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
-
-        Main.getInstance().getPersistentData().setTrackingEnabled(false);
-
-        if(BaseActivity.getCurrentActivity() instanceof MainActivity)
-            ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
     }
 }

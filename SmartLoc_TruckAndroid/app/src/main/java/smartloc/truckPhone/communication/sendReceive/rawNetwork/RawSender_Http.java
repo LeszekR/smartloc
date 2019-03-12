@@ -14,10 +14,13 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.net.HttpURLConnection;
-import java.net.ProtocolException;
 import java.net.URL;
+import java.security.KeyManagementException;
 import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
 import java.security.cert.Certificate;
+import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
@@ -28,8 +31,6 @@ import java.util.Set;
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
-import javax.net.ssl.SSLSession;
-import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.TrustManagerFactory;
 
 import smartloc.truckPhone.R;
@@ -91,7 +92,7 @@ public class RawSender_Http {
             conn.setDoInput(true);
             conn.setDoOutput(true);
 
-            if (!trySendPayload(params, file, conn)) return null;
+            if (!trySetPayload(params, file, conn)) return null;
 
             conn.connect();
 
@@ -102,12 +103,10 @@ public class RawSender_Http {
         catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
             return null;
+        } finally {
+            if (conn != null)
+                conn.disconnect();
         }
-
-//        finally {
-//            if (conn != null)
-//                conn.disconnect();
-//        }
     }
 
     //----------------------------------------------------------------------------------------------
@@ -175,7 +174,6 @@ public class RawSender_Http {
     private HttpsURLConnection makeHttpsURLConn() throws Exception {
 
         HttpsURLConnection urlConnection;
-        HostnameVerifier hostnameVerifier;
 
         // production version
         if (!Util.isEmulator()) {
@@ -190,67 +188,53 @@ public class RawSender_Http {
         else {
             String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
-
-            // Load CAs from an InputStream
-            // (could be from a resource or ByteArrayInputStream or ...)
-            CertificateFactory cf = CertificateFactory.getInstance("X.509");
-            // From https://www.washington.edu/itconnect/security/ca/load-der.crt
-//            InputStream caInput = new BufferedInputStream(new FileInputStream("load-der.crt"));
-            InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.smartloc_for_emulator);
-            Certificate ca;
-            try {
-                ca = cf.generateCertificate(caInput);
-                System.out.println("ca=" + ((X509Certificate) ca).getSubjectDN());
-            } finally {
-                caInput.close();
-            }
-
-            // Create a KeyStore containing our trusted CAs
-            String keyStoreType = KeyStore.getDefaultType();
-            KeyStore keyStore = KeyStore.getInstance(keyStoreType);
-            keyStore.load(null, null);
-            keyStore.setCertificateEntry("apache_local_emul", ca);
-
-            // Create a TrustManager that trusts the CAs in our KeyStore
-            String tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm();
-            TrustManagerFactory tmf = TrustManagerFactory.getInstance(tmfAlgorithm);
-            tmf.init(keyStore);
-
-            // Create an SSLContext that uses our TrustManager
-            SSLContext context = SSLContext.getInstance("TLS");
-            context.init(null, tmf.getTrustManagers(), null);
-
-            // Tell the URLConnection to use a SocketFactory from our SSLContext
-            urlConnection = (HttpsURLConnection) url.openConnection();
-            urlConnection.setSSLSocketFactory(context.getSocketFactory());
-
-//            // Tell the URLConnection to use a SocketFactory from our SSLContext
-//            hostnameVerifier = new HostnameVerifier() {
-//                @Override
-//                public boolean verify(String hostname, SSLSession session) {
-//                    HostnameVerifier hv = HttpsURLConnection.getDefaultHostnameVerifier();
-//                    boolean serverOk =  hv.verify("10.0.2.2", session);
-//                    return serverOk;
-//                }
-//            };
-//            urlConnection = (HttpsURLConnection) url.openConnection();
-//            urlConnection.setHostnameVerifier(hostnameVerifier);
-
+            urlConnection = makeURLConnWithLocalSelfSignedCA(url);
             urlConnection.setReadTimeout(30000);
             urlConnection.setConnectTimeout(45000);
-
-//            // ***************************************
-//            SSLSocketFactory contxSF = context.getSocketFactory();
-//            SSLSocketFactory connSF = urlConnection.getSSLSocketFactory();
-//            boolean same = (contxSF == connSF);
-//            // ***************************************
         }
-
         return urlConnection;
     }
 
     //----------------------------------------------------------------------------------------------
-    private boolean trySendPayload(
+    @NonNull
+    private HttpsURLConnection makeURLConnWithLocalSelfSignedCA(URL url)
+            throws CertificateException, IOException, KeyStoreException, NoSuchAlgorithmException, KeyManagementException {
+
+        // Load CAs from an InputStream
+        // (CA could be from a resource or ByteArrayInputStream or ...)
+        CertificateFactory cf = CertificateFactory.getInstance("X.509");
+        InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.smartloc_for_emulator);
+        Certificate ca;
+        try {
+            ca = cf.generateCertificate(caInput);
+        } finally {
+            caInput.close();
+        }
+
+        // Create a KeyStore containing our trusted CAs
+        String keyStoreType = KeyStore.getDefaultType();
+        KeyStore keyStore = KeyStore.getInstance(keyStoreType);
+        keyStore.load(null, null);
+        keyStore.setCertificateEntry("apache_local_emul", ca);
+
+        // Create a TrustManager that trusts the CAs in our KeyStore
+        String tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm();
+        TrustManagerFactory tmf = TrustManagerFactory.getInstance(tmfAlgorithm);
+        tmf.init(keyStore);
+
+        // Create an SSLContext that uses our TrustManager
+        SSLContext context = SSLContext.getInstance("TLS");
+        context.init(null, tmf.getTrustManagers(), null);
+
+        // Tell the URLConnection to use a SocketFactory from our SSLContext
+        HttpsURLConnection urlConnection;
+        urlConnection = (HttpsURLConnection) url.openConnection();
+        urlConnection.setSSLSocketFactory(context.getSocketFactory());
+        return urlConnection;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private boolean trySetPayload(
             Map<String, String> params,
             @Nullable BinaryDataWrapper file,
             HttpsURLConnection conn)
@@ -270,18 +254,22 @@ public class RawSender_Http {
         try {
             os = conn.getOutputStream();
             if (file == null)
-                sendUrlEncodedParameters(params, os);
+                setUrlEncodedParameters(params, os);
             else
-                sendMultipartFormAndDataRequest(params, file, os);
-        } finally {
+                setMultipartFormAndDataRequest(params, file, os);
+        }
+
+        // clean up
+        finally {
             try {
                 if (os != null)
                     os.close();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "Could not close oubput stream while sending HTTP request: " + Util.exceptionToString(e));
                 return false;
             }
         }
+
         return true;
     }
 
@@ -295,14 +283,16 @@ public class RawSender_Http {
             try {
                 inputStream = conn.getInputStream();
             } catch (Exception e) {
+                MyLog.e(LOG_TAG, "Could not get input stream from HTTP reseponse: " + Util.exceptionToString(e));
                 try {
                     inputStream = conn.getErrorStream();
                 } catch (Exception e2) {
+                    MyLog.e(LOG_TAG, "Could not get error stream from HTTP reseponse: " + Util.exceptionToString(e));
                     inputStream = null;
                 }
             }
 
-            // no payload in the response
+            // no payload in the response or error
             if (inputStream == null)
                 return new Pair<>(null, conn.getResponseCode());
 
@@ -314,20 +304,25 @@ public class RawSender_Http {
                 buffer.append(line).append('\n');
             }
             return new Pair<>(buffer.toString(), conn.getResponseCode());
-        } finally {
-            conn.disconnect();
+        }
+
+        // clean up
+        finally {
             try {
                 if (reader != null)
                     reader.close();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "Could not close streams while sending HTTP request: " + Util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "could not close input stream while sending HTTP request: " + Util.exceptionToString(e));
                 return null;
             }
         }
     }
 
     //----------------------------------------------------------------------------------------------
-    private void sendUrlEncodedParameters(@Nullable Map<String, String> params, OutputStream os) throws IOException {
+    private void setUrlEncodedParameters(
+            @Nullable Map<String, String> params,
+            OutputStream os)
+            throws IOException {
         Uri.Builder builder = new Uri.Builder();
 
         if (params != null) {
@@ -343,24 +338,7 @@ public class RawSender_Http {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
-        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
-        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
-        writer.write("Content-Disposition: form-data; name=\"" +
-                fieldName + "\";filename=\"" +
-                filename + "\"\r\n");
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void sendMultipartFormAndDataRequest(
+    private void setMultipartFormAndDataRequest(
             @Nullable Map<String, String> params,
             @Nullable BinaryDataWrapper file,
             @NonNull OutputStream os)
@@ -392,6 +370,23 @@ public class RawSender_Http {
 
         printBoundary(true, writer);
         writer.flush();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
+        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" +
+                fieldName + "\";filename=\"" +
+                filename + "\"\r\n");
     }
 
 

@@ -4,6 +4,7 @@ import android.widget.Toast;
 
 import java.util.Date;
 
+import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.Util;
@@ -35,9 +36,10 @@ public class TrackingAutoActivator {
                 TrackingOnOff.startTracking();
                 disable();
 
+                // update tracking button
                 BaseActivity currentActivity = BaseActivity.getCurrentActivity();
-                if( currentActivity != null )
-                    Toast.makeText(currentActivity, Util.translate(R.string.tracking_auto_activated), Toast.LENGTH_SHORT).show();
+                if (currentActivity instanceof MainActivity)
+                    ((MainActivity)currentActivity).updateTrackingButton();
             }
         }
     }
