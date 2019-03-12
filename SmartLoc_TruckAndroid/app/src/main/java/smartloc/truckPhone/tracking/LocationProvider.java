@@ -38,7 +38,7 @@ class LocationProvider implements LocationListener {
     private Context context;
 
     // TODO: wyrzucić po testach **************************
-    static private Location testLoc;
+    private Location testLoc;
     // TODO: wyrzucić po testach **************************
 
 

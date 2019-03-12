@@ -41,6 +41,7 @@ public class PersistentData {
     private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
     private static final String TRACKING = "tracking";
     private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
+    private static final String TRACKING_AUTO_ACTIVATOR_DATE_OLD = "trackingAutoActivatorDateOld";
 
     //Data
     private SharedPreferences sharedPreferences;
@@ -231,4 +232,16 @@ public class PersistentData {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
         sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
     }
+
+//    //----------------------------------------------------------------------------------------------
+//    public void memTrackingAutoActivatorDate() {
+//        long value = getTrackingAutoActivatorDate().getTime();
+//        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE_OLD, value).apply();
+//    }
+//    //----------------------------------------------------------------------------------------------
+//    @Nullable
+//    public void restoreTrackingAutoActivatorDate() {
+//        long value = sharedPreferences.getLong(TRACKING_AUTO_ACTIVATOR_DATE_OLD, Long.MIN_VALUE);
+//        sharedPreferences.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
+//    }
 }

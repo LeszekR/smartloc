@@ -43,6 +43,10 @@ public class TrackingOnOff {
 //        context.startService(locSendIntent);
 
 
+        // activate tracking (?)
+        Main.getInstance().getPersistentData().setTrackingEnabled(true);
+
+
         // add status bar icon
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
@@ -59,10 +63,8 @@ public class TrackingOnOff {
         NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         mNotifyMgr.notify(NOTIFICATION_ID, notification);
 
-        Main.getInstance().getPersistentData().setTrackingEnabled(true);
 
-
-        // updating of TrackingButton in GUI
+        // update of TrackingButton in GUI
         if(BaseActivity.getCurrentActivity() instanceof MainActivity)
             ((MainActivity)BaseActivity.getCurrentActivity()).updateTrackingButton();
     }
@@ -71,23 +73,8 @@ public class TrackingOnOff {
     public static void stopTracking() {
         MyLog.i(LOG_TAG, "Stopping tracking.");
 
-        Context context = Main.getInstance();
-
-//        AlarmManager alarmManager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-//        Intent intent = new Intent(LocationReadSave_receiver.ACTION_PULSE_SERVER_ALARM);
-//        PendingIntent alarmIntent = PendingIntent.getBroadcast(context, 0, intent, 0);
-//        alarmManager.cancel(alarmIntent);
-
-//        Intent intentService = new Intent(context, MonitorLocations_service.class);
-//        context.stopService(intentService);
-
-//        Intent locReadSaveIntent = new Intent(context, LocationReadSave_service.class);
-//        context.stopService(locReadSaveIntent);
-//
-//        Intent locSendIntent = new Intent(context, LocationSend_service.class);
-//        context.stopService(locSendIntent);
-
         // remove status bar icon
+        Context context = Main.getInstance();
         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
 
         Main.getInstance().getPersistentData().setTrackingEnabled(false);

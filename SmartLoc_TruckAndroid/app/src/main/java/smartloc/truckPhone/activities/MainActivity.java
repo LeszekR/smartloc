@@ -153,18 +153,13 @@ public class MainActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     private void toggleTracking() {
-        PersistentData data = Main.getInstance().getPersistentData();
-
-        if (data.isTrackingEnabled()) {
-            LocationReadSave.saveCurrentLocation(); // send current position while we still can, TODO: this should be a special message
-            TrackingOnOff.stopTracking();
-
+        if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
             Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
             dialog.show();
         }
         else {
-            TrackingOnOff.startTracking();
             Main.getInstance().getTrackingAutoActivator().disable();
+            TrackingOnOff.startTracking();
             Util.askToTurnOnGpsIfShould(this);
         }
     }

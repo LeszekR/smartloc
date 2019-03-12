@@ -9,7 +9,9 @@ import android.widget.NumberPicker;
 
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingAutoActivator;
+import smartloc.truckPhone.tracking.TrackingOnOff;
 
 
 //==================================================================================================
@@ -21,18 +23,12 @@ public class TurnOnTrackingTimeDialog {
     @NonNull
     public static Dialog newInstance(@NonNull Activity activity) {
 
-        // first, disable tracking auto activator if it's active, so it doesn't
-        // enable tracking while the user is choosing time
-        final TrackingAutoActivator trackingAutoActivator = Main.getInstance().getTrackingAutoActivator();
-        trackingAutoActivator.disable();
-
+        // show tracking-off dialog
         final Dialog dialog = new Dialog(activity);
 
         dialog.setContentView(R.layout.dialog_turn_on_tracking_time);
-        dialog.setCancelable(false);
-
-        Button cancel = dialog.findViewById(R.id.cancel);
-        Button ok = dialog.findViewById(R.id.ok);
+        Button butCancel = dialog.findViewById(R.id.cancel);
+        Button butOk = dialog.findViewById(R.id.ok);
 
         final NumberPicker hoursPicker = dialog.findViewById(R.id.hours);
         final NumberPicker minutesPicker = dialog.findViewById(R.id.minutes);
@@ -42,19 +38,37 @@ public class TurnOnTrackingTimeDialog {
         minutesPicker.setMinValue(0);
         minutesPicker.setMaxValue(59);
 
-        cancel.setOnClickListener(new View.OnClickListener() {
+
+        // cancel callback
+        butCancel.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
                 dialog.cancel();
             }
         });
 
-        ok.setOnClickListener(new View.OnClickListener() {
+
+        // ok callback
+        butOk.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {
+
+                final TrackingAutoActivator trackingAutoActivator = Main.getInstance().getTrackingAutoActivator();
+
+                // first, disable tracking auto activator if it's active, so it doesn't
+                // enable tracking while the user is setting time
+                trackingAutoActivator.disable();
+
+                // TODO: saving last position before switching off should be a special message to the server
+                // send current position while we still can,
+                LocationReadSave.saveCurrentLocation();
+
+                // switch off tracking
+                // (only after saving current location, otherwise it can't be accessed in LocationReadSave.getLocation())
+                TrackingOnOff.stopTracking();
+
+                // set time after which tracking will be automatically activated
                 int hours = hoursPicker.getValue();
                 int minutes = minutesPicker.getValue();
-
-                if( hours != 0 || minutes != 0 )
-                    trackingAutoActivator.activateAfter(hours, minutes);
+                trackingAutoActivator.activateAfter(hours, minutes);
 
                 dialog.cancel();
             }

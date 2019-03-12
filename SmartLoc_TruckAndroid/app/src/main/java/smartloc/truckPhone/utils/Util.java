@@ -173,34 +173,32 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     public static void askToTurnOnGpsIfShould(@NonNull Activity activity) {
-        PersistentData persistentData = Main.getInstance().getPersistentData();
 
-        if (persistentData.isTrackingEnabled()) {
-            try {
-                int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
-                if (off == 0) {
-                    NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-                            activity.getResources().getString(R.string.turn_on_gps_title),
-                            activity.getResources().getString(R.string.turn_on_gps),
-                            activity.getResources().getString(R.string.turn_on_gps_no),
-                            activity.getResources().getString(R.string.turn_on_gps_yes)
-                    );
+        if (!Main.getInstance().getPersistentData().isTrackingEnabled())
+            return;
 
-                    fragment.setCancelable(false);
 
-                    fragment.setNegativeButtonListener(v -> fragment.dismiss());
+        try {
+            int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
+            if (off == 0) {
+                NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                        activity.getResources().getString(R.string.turn_on_gps_title),
+                        activity.getResources().getString(R.string.turn_on_gps),
+                        activity.getResources().getString(R.string.turn_on_gps_no),
+                        activity.getResources().getString(R.string.turn_on_gps_yes)
+                );
+                fragment.setCancelable(false);
+                fragment.setNegativeButtonListener(v -> fragment.dismiss());
 
-                    fragment.setPositiveButtonListener(v -> {
-                        fragment.dismiss();
-                        Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-                        activity.startActivity(intent);
-
-                        fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
-                    });
-                }
-            } catch (Settings.SettingNotFoundException e) {
-                MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+                fragment.setPositiveButtonListener(v -> {
+                    fragment.dismiss();
+                    Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                    activity.startActivity(intent);
+                    fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
+                });
             }
+        } catch (Settings.SettingNotFoundException e) {
+            MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
         }
     }
 
