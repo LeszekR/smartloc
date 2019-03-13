@@ -11,6 +11,7 @@ import android.support.annotation.Nullable;
 import android.support.v4.app.ActivityCompat;
 
 import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 /**
@@ -34,9 +35,9 @@ class LocationProvider implements LocationListener {
     private boolean isRunning;
     private Context context;
 
-//    // TODO: wyrzucić po testach **************************
-//    private Location testLoc;
-//    // TODO: wyrzucić po testach **************************
+    // TODO: wyrzucić po testach **************************
+    private Location testLoc;
+    // TODO: wyrzucić po testach **************************
 
 
     //----------------------------------------------------------------------------------------------
@@ -52,12 +53,12 @@ class LocationProvider implements LocationListener {
         locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
         provider = (type == ProviderType.Network) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
 
-//        // TODO: wyrzucić po testach **************************
-//        testLoc = new Location("nikt");
-//        testLoc.setTime(System.currentTimeMillis() / 1000);
-//        testLoc.setLongitude(18.589007);
-//        testLoc.setLatitude(54.403768);
-//        // TODO: wyrzucić po testach **************************
+        // TODO: wyrzucić po testach **************************
+        testLoc = new Location("nikt");
+        testLoc.setTime(System.currentTimeMillis() / 1000);
+        testLoc.setLongitude(18.589007);
+        testLoc.setLatitude(54.403768);
+        // TODO: wyrzucić po testach **************************
     }
 
 
@@ -98,21 +99,23 @@ class LocationProvider implements LocationListener {
     @Nullable
     public Location getLocation() {
 
-//        // TODO: wyrzucić po testach **************************
-//        lastTimeMs = System.currentTimeMillis();
-//        long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
-//
-//        double newLat = testLoc.getLatitude();
-//        newLat += - 0.01 + (0.5 - Math.random()) / 30 * ((Math.random() > 0.3 ? 1 : -1));
-//
-//        double newLng = testLoc.getLongitude();
-//        newLng += - 0.06 + (0.5 - Math.random()) / 30;
-//
-//        testLoc.setTime(newTime);
-//        testLoc.setLongitude(newLng);
-//        testLoc.setLatitude(newLat);
-//        lastLocation = testLoc;
-//        // TODO: wyrzucić po testach **************************
+        // TODO: wyrzucić po testach **************************
+        if (DebugSettings.USE_FAKE_LOCATIONS) {
+            lastTimeMs = System.currentTimeMillis();
+            long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
+
+            double newLat = testLoc.getLatitude();
+            newLat += -0.01 + (0.5 - Math.random()) / 30 * ((Math.random() > 0.3 ? 1 : -1));
+
+            double newLng = testLoc.getLongitude();
+            newLng += -0.06 + (0.5 - Math.random()) / 30;
+
+            testLoc.setTime(newTime);
+            testLoc.setLongitude(newLng);
+            testLoc.setLatitude(newLat);
+            lastLocation = testLoc;
+        }
+        // TODO: wyrzucić po testach **************************
 
         if (hasLocation())
             return lastLocation;
@@ -150,6 +153,7 @@ class LocationProvider implements LocationListener {
 
     // LOCATION LISTENER
     //==============================================================================================
+
     /**
      * Android interface intended to implement app reaction to the phone location change.
      * <p>
@@ -169,9 +173,11 @@ class LocationProvider implements LocationListener {
     @Override
     public void onStatusChanged(String s, int i, Bundle bundle) {
     }
+
     @Override
     public void onProviderEnabled(String s) {
     }
+
     @Override
     public void onProviderDisabled(String s) {
     }

@@ -70,6 +70,9 @@ public class AuthenticationChecker {
                 return;
             }
 
+            if (Util.getPhoneNumber() == null)
+                return;
+
             // TODO zaktualizować obsługę firebase: https://firebase.google.com/docs/cloud-messaging/android/client
             // TODO: https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/FirebaseMessagingService
             // TODO: https://firebase.google.com/docs/reference/android/com/google/firebase/iid/package-summary

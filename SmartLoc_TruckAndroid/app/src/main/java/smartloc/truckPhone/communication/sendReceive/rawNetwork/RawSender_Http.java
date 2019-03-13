@@ -42,6 +42,7 @@ import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -175,22 +176,29 @@ public class RawSender_Http {
 
         HttpsURLConnection urlConnection;
 
-        // production version
-        if (!Util.isEmulator()) {
-            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_WEB);
-            URL url = new URL(serverAddress);
-            urlConnection = (HttpsURLConnection) url.openConnection();
-            urlConnection.setReadTimeout(10000);
-            urlConnection.setConnectTimeout(15000);
-        }
-
-        // only for emulator - we set self-signed apache cert as trusted
-        else {
+        // DEBUG on emulator - we set self-signed apache cert as trusted
+        if (Util.isEmulator()) {
             String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);
             urlConnection.setReadTimeout(30000);
             urlConnection.setConnectTimeout(45000);
+        }
+        // DEBUG real device in LAN - we set self-signed apache cert as trusted
+        else if (DebugSettings.USE_LAN_SERVER) {
+            String serverAddress = Config.SERVER_URL.replace("***", DebugSettings.SERVER_LAN_IP);
+            URL url = new URL(serverAddress);
+            urlConnection = makeURLConnWithLocalSelfSignedCA(url);
+            urlConnection.setReadTimeout(10000);
+            urlConnection.setConnectTimeout(15000);
+        }
+        // PRODUCTION version - CA cert must be publicly valid
+        else {
+            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_WEB);
+            URL url = new URL(serverAddress);
+            urlConnection = (HttpsURLConnection) url.openConnection();
+            urlConnection.setReadTimeout(10000);
+            urlConnection.setConnectTimeout(15000);
         }
         return urlConnection;
     }
