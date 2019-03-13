@@ -52,7 +52,9 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "p":
                 $newPosition = true;
                 unpackPosition($m, true, false);
-                logDebug($logId . ' phone: ' . $phone . ', positions: ' . implode(' | ', $m));
+
+//                logDebug($logId . ' phone: ' . $phone . ', positions: ' . implode(' | ', $m));
+
 //                 TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 //                if ($msgId !== false) {
