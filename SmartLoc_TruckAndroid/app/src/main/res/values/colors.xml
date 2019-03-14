@@ -24,7 +24,7 @@
     <color name="text_color_green">#259d0d</color>
 
     <!--dialogs-->
-    <color name="dialog_background">#f5f5f5</color>
+    <color name="dialog_background">#ebebeb</color>
     <color name="text_view_background">#ffffff</color>
 
     <color name="but_dialog_gray_press">#999999</color>

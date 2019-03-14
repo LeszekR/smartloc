@@ -118,16 +118,16 @@ public abstract class BaseActivity
 
         if (requestCode == Config.RODO_AGREEMENT_REQUEST_CODE) {
             if (data != null) {
-                boolean flag = data.getBooleanExtra(Config.RODO_RESPONSE, false);
+                boolean isRodoAccepted = data.getBooleanExtra(Config.RODO_RESPONSE, false);
 
-                if (flag) {
+                if (isRodoAccepted) {
                     Log.d(LOG_TAG, "Rodo zaakceptowane");
-                    Main.getInstance().getPersistentData().setRodoAccepted(flag);
+                    Main.getInstance().getPersistentData().setRodoAccepted(true);
                     DebugSettings.doDebugLateInit();
                 }
                 else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
-                    Main.getInstance().getPersistentData().setRodoAccepted(flag);
+                    Main.getInstance().getPersistentData().setRodoAccepted(false);
                     this.finish();
                     Util.exit();
                 }
@@ -156,27 +156,33 @@ public abstract class BaseActivity
         return currentActivity;
     }
 
+
+    //----------------------------------------------------------------------------------------------
+    public void setReturnFromCallback(boolean returnFromCallback) {
+        this.returnFromCallback = returnFromCallback;
+    }
+    //----------------------------------------------------------------------------------------------
     public boolean isReturnFromCallback() {
         return returnFromCallback;
     }
 
+
+    //----------------------------------------------------------------------------------------------
+    public void setReturnFromSettings(boolean value) {
+        returnFromSettings = value;
+    }
+    //----------------------------------------------------------------------------------------------
     public boolean isReturnFromSettings() {
         return returnFromSettings;
     }
 
-    public boolean isDontAskAgainChecked() {
-        return dontAskAgainChecked;
-    }
 
-    public void setReturnFromCallback(boolean returnFromCallback) {
-        this.returnFromCallback = returnFromCallback;
-    }
-
-    public void setReturnFromSettings(boolean value) {
-        returnFromSettings = value;
-    }
-
+    //----------------------------------------------------------------------------------------------
     public void setDontAskAgainChecked(boolean value) {
         dontAskAgainChecked = value;
+    }
+    //----------------------------------------------------------------------------------------------
+    public boolean isDontAskAgainChecked() {
+        return dontAskAgainChecked;
     }
 }

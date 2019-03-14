@@ -10,7 +10,7 @@
     <TextView
         android:id="@+id/dialog_text_view"
         android:layout_width="0dp"
-        android:layout_height="24dp"
+        android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/button_group_margin"
         android:textSize="@dimen/dialog_font_size"
         app:layout_constraintBottom_toTopOf="@+id/dialog_positive_button"

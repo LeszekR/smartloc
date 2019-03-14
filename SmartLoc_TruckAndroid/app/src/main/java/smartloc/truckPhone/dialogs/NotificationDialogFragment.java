@@ -66,15 +66,20 @@ public class NotificationDialogFragment extends DialogFragment {
         View view = inflater.inflate(R.layout.dialog_notification, null);
 
         textView = view.findViewById(R.id.dialog_text_view);
-        negativeButton = view.findViewById(R.id.dialog_negative_button);
-        positiveButton = view.findViewById(R.id.dialog_positive_button);
-
         textView.setText(message);
-        negativeButton.setText(negativeButtonText);
-        positiveButton.setText(positiveButtonText);
 
-        negativeButton.setOnClickListener(negativeButtonListener);
+        negativeButton = view.findViewById(R.id.dialog_negative_button);
+        if (negativeButtonText == null)
+            negativeButton.setVisibility(View.INVISIBLE);
+        else {
+            negativeButton.setText(negativeButtonText);
+            negativeButton.setOnClickListener(negativeButtonListener);
+        }
+
+        positiveButton = view.findViewById(R.id.dialog_positive_button);
+        positiveButton.setText(positiveButtonText);
         positiveButton.setOnClickListener(positiveButtonListener);
+
 
         AlertDialog.Builder builder = new AlertDialog.Builder(activity);
 

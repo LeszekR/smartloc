@@ -182,35 +182,41 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void askToTurnOnGpsIfShould(@NonNull Activity activity) {
+    public static void askTurnOnGpsIfShould(@NonNull Activity activity) {
 
         if (!Main.getInstance().getPersistentData().isTrackingEnabled())
             return;
 
+        if (isGpsOn())
+            return;
 
+        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                activity.getResources().getString(R.string.turn_on_gps_title),
+                activity.getResources().getString(R.string.turn_on_gps),
+                activity.getResources().getString(R.string.turn_on_gps_no),
+                activity.getResources().getString(R.string.turn_on_gps_yes)
+        );
+        fragment.setCancelable(false);
+        fragment.setNegativeButtonListener(v -> fragment.dismiss());
+        fragment.setPositiveButtonListener(v -> {
+            fragment.dismiss();
+            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            activity.startActivity(intent);
+            fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
+        });
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public static boolean isGpsOn() {
         try {
-            int off = Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE);
-            if (off == 0) {
-                NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-                        activity.getResources().getString(R.string.turn_on_gps_title),
-                        activity.getResources().getString(R.string.turn_on_gps),
-                        activity.getResources().getString(R.string.turn_on_gps_no),
-                        activity.getResources().getString(R.string.turn_on_gps_yes)
-                );
-                fragment.setCancelable(false);
-                fragment.setNegativeButtonListener(v -> fragment.dismiss());
-
-                fragment.setPositiveButtonListener(v -> {
-                    fragment.dismiss();
-                    Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-                    activity.startActivity(intent);
-                    fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
-                });
-            }
+            return Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
         } catch (Settings.SettingNotFoundException e) {
             MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+            return false;
         }
     }
+
+    //----------------------------------------------------------------------------------------------
 
     /**
      * Method that is responsible for creating various kinds of dialogs describing network errors.
@@ -228,32 +234,28 @@ public class Util {
         String title = "";
 
         if (statusCode == HttpURLConnection.HTTP_BAD_REQUEST) {
-
             if (response != null) {
-                message = response;
                 title = activity.getResources().getString(R.string.authentication_error_title);
+                message = response;
             }
         } else if (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) {
+            title = activity.getResources().getString(R.string.authentication_error_title);
             message = activity.getResources().getString(R.string.authentication_error_message);
-
             if (Main.getInstance().getPersistentData().hasEverHadPassword())
                 message += " " + activity.getResources().getString(R.string.contact_office);
 
-            title = activity.getResources().getString(R.string.authentication_error_title);
         } else {
+            title = activity.getResources().getString(R.string.default_network_error_title);
             message = activity.getResources().getString(R.string.default_network_error_message);
-
             if (response != null)
                 message += "\n\n" + response;
 
-            title = activity.getResources().getString(R.string.default_network_error_title);
         }
 
         NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                 title, message, "", activity.getResources().getString(R.string.button_ok));
 
         fragment.setCancelable(false);
-
         return fragment;
     }
 

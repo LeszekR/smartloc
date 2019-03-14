@@ -28,7 +28,7 @@ public class DebugSettings {
     public static final boolean USE_LAN_SERVER = true;
     public static final String SERVER_LAN_IP = Config.SERVER_IP_LAN_LR;
 
-    public static final boolean USE_FAKE_LOCATIONS = true;
+    public static final boolean USE_FAKE_LOCATIONS = false;
 
     public static final boolean USE_SMS = false;
     public static final boolean USE_FAKE_PHONE_NUMBER = false;

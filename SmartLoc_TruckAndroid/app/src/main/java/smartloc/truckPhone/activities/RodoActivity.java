@@ -20,7 +20,7 @@ public class RodoActivity extends FragmentActivity {
     private static final String LOG_TAG = "RODO_ACTIVITY";
 
     private CheckBox checkBox;
-    private Button button;
+    private Button buttonOk;
 
 
     // ACTIVITY CALLBACKS
@@ -34,23 +34,20 @@ public class RodoActivity extends FragmentActivity {
         setContentView(R.layout.activity_rodo);
 
         checkBox = findViewById(R.id.rodo_check_box);
-        button = findViewById(R.id.rodo_ok_button);
+        buttonOk = findViewById(R.id.rodo_ok_button);
 
         // This flag ensures that activity cannot be cancelled
         setFinishOnTouchOutside(false);
 
-        // Adding click listener to button
-        button.setOnClickListener((v) -> {
-
+        // Adding click listener to buttonOk
+        buttonOk.setOnClickListener((v) -> {
             if (checkBox.isChecked()) {
-                Log.d(LOG_TAG, "Checkbox is checked");
-
+                Log.d(LOG_TAG,"RODO checkbox is checked");
                 sendResponse(true);
                 RodoActivity.this.finish();
             }
             else {
-                Log.d(LOG_TAG, "Checkbox is not checked");
-
+                Log.d(LOG_TAG, "RODO checkbox is not checked");
                 NotificationDialogFragment dialogFragment = createNotificationDialog();
                 dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             }
@@ -78,12 +75,12 @@ public class RodoActivity extends FragmentActivity {
         fragment.setCancelable(false);
 
         fragment.setPositiveButtonListener((v) -> {
-            Log.d(LOG_TAG, "Quit button clicked");
+            Log.d(LOG_TAG, "RODO notification Quit buttonOk clicked");
             fragment.dismiss();
         });
 
         fragment.setNegativeButtonListener((v) -> {
-            Log.d(LOG_TAG, "Back button clicked");
+            Log.d(LOG_TAG, "RODO notification Back buttonOk clicked");
             sendResponse(false);
             fragment.dismiss();
             RodoActivity.this.finish();
@@ -93,9 +90,9 @@ public class RodoActivity extends FragmentActivity {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void sendResponse(boolean flag) {
+    private void sendResponse(boolean isRodoAccepted) {
         Intent intent = new Intent();
-        intent.putExtra(Config.RODO_RESPONSE, flag);
+        intent.putExtra(Config.RODO_RESPONSE, isRodoAccepted);
         setResult(Config.RODO_AGREEMENT_REQUEST_CODE, intent);
     }
 }

@@ -91,10 +91,10 @@
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
     <string name="rodo_notification_title">CAUTION</string>
-    <string name="rodo_notification_message">To use SmartLoc you must accept RODO agreement.</string>
+    <string name="rodo_notification_message">SmartLoc will not run until you accept RODO agreement.</string>
     <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
-    <string name="rodo_notification_positive_button_text">Back</string>
-    <string name="rodo_notification_negative_button_text">Quit</string>
+    <string name="rodo_notification_positive_button_text">Back to RODO</string>
+    <string name="rodo_notification_negative_button_text">Quit SmartLoc</string>
     <string name="button_loading_arrived">Arrived to loading place</string>
     <string name="button_unloading_arrived">Arrived to unloading place</string>
 

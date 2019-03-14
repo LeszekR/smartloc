@@ -17,7 +17,6 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.dialogs.TurnOnTrackingTimeDialog;
-import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingOnOff;
 
@@ -155,7 +154,7 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     private void initLayout() {
         addDebugButton();
-        updateTrackingButton();
+//        updateTrackingButton();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -168,7 +167,7 @@ public class MainActivity extends BaseActivity {
         else {
             Main.getInstance().getTrackingAutoActivator().disable();
             TrackingOnOff.startTracking();
-            Util.askToTurnOnGpsIfShould(this);
+            Util.askTurnOnGpsIfShould(this);
             updateTrackingButton();
         }
     }
