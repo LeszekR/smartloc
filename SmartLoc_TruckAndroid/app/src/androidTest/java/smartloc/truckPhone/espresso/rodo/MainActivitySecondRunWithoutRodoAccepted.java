@@ -54,7 +54,7 @@ public class MainActivitySecondRunWithoutRodoAccepted {
     @Test
     public void checkIfRodoRefusedDialogIsDisplayed() {
 
-        onView(withText(R.string.rodo_notification_negative_button_text))
+        onView(withText(R.string.button_quit_smartloc))
                 .check(matches(isDisplayed()));
 
         onView(withText("Quit"))

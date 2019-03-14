@@ -21,14 +21,33 @@
     <string name="button_no">No</string>
     <string name="button_ok">OK</string>
     <string name="button_cancel">Cancel</string>
-    <string name="button_exit">Exit</string>
     <string name="button_next">Next</string>
+    <string name="button_back">Back</string>
+    <string name="button_exit">Exit</string>
+    <string name="button_quit_smartloc">Quit SmartLoc</string>
 
+    <!-- RODO SECTION -->
+    <string name="rodo_dialog_title">RODO</string>
+    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. How to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
+    <string name="rodo_check_box_text">I accept</string>
+    <string name="rodo_ok_button_text">Next</string>
+
+    <!-- RODO NOTIFICATION DIALOG SECTION -->
+    <string name="rodo_notification_title">CAUTION</string>
+    <string name="rodo_notification_message">SmartLoc  will not run until you accept RODO agreement.</string>
+    <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
+    <string name="rodo_notification_positive_button_text">Back to RODO</string>
+
+    <!--text messages activity-->
     <string name="button_quick_messages">Quick messages</string>
     <string name="button_new_photo">New photo</string>
     <string name="button_photo_from_gallery">Photo from gallery</string>
+
+    <!--quick messages ac-->
+    <string name="button_loading_arrived">Arrived to loading place</string>
     <string name="button_loading_in_progress">Loading in progress</string>
     <string name="button_loading_completed">Loading completed</string>
+    <string name="button_unloading_arrived">Arrived to unloading place</string>
     <string name="button_unloading_in_progress">Unloading in progress</string>
     <string name="button_unloading_not_completed">Unloading completed</string>
     <string name="button_contact_me_now">Please contact me now</string>
@@ -87,21 +106,6 @@
     <string name="trailer_type">trailer type</string>
     <string name="ask_permissions">Permissions</string>
     <string name="smartloc_needs_permissions">SmartLoc requires all permissions\nto be granted to operate.\nDo you want to try again?</string>
-
-    <!-- RODO SECTION -->
-    <string name="rodo_dialog_title">RODO</string>
-    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. How to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
-    <string name="rodo_check_box_text">Do you accept?</string>
-    <string name="rodo_ok_button_text">Next</string>
-
-    <!-- RODO NOTIFICATION DIALOG SECTION -->
-    <string name="rodo_notification_title">CAUTION</string>
-    <string name="rodo_notification_message">SmartLoc  will not run until you accept RODO agreement.</string>
-    <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
-    <string name="rodo_notification_positive_button_text">Back to RODO</string>
-    <string name="rodo_notification_negative_button_text">Quit SmartLoc</string>
-    <string name="button_loading_arrived">Arrived to loading place</string>
-    <string name="button_unloading_arrived">Arrived to unloading place</string>
 
     <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
     <string name="permissions_explanation_dialog_title">CAUTION</string>

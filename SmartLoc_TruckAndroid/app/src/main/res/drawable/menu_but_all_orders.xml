@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android" >
-    <!--<item android:drawable="@drawable/button_menu" />-->
-    <item android:drawable="@drawable/button" />
+    <item android:drawable="@drawable/button_menu" />
+    <!--<item android:drawable="@drawable/button" />-->
 
     <item android:drawable="@drawable/menu_icon_all_orders"
         android:width="30dp"
         android:height="30dp"
         android:gravity="center_vertical"
-        android:left="60dp" />
+        android:left="30dp" />
 </layer-list>

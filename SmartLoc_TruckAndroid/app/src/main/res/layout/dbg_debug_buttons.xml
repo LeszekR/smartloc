@@ -39,7 +39,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="1"
                     android:background="@drawable/quick_msg_but"
-                    android:onClick="onHttpsTestClick"
+                    android:onClick="buttonHttpsTestOnClick"
                     android:text="Https test" />
 
                 <Button
@@ -64,22 +64,22 @@
                 android:layout_height="wrap_content">
 
                 <Button
-                    android:text="Show password"
-                    android:background="@drawable/quick_msg_but"
+                    android:id="@+id/butShowPass"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button11"
                     android:layout_weight="1"
-                    android:onClick="buttonShowPasswordOnClick" />
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonShowPasswordOnClick"
+                    android:text="Show password" />
 
                 <Button
-                    android:text="Show Firebase ID"
-                    android:background="@drawable/quick_msg_but"
+                    android:id="@+id/butShowPhone"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button12"
                     android:layout_weight="1"
-                    android:onClick="buttonShowFirebaseIDOnClick" />
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonShowPhoneNumberOnClick"
+                    android:text="Show phone number" />
 
             </LinearLayout>
 
@@ -90,6 +90,15 @@
                 android:layout_weight="1">
 
                 <Button
+                    android:id="@+id/button12"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonShowFirebaseIDOnClick"
+                    android:text="Show Firebase ID" />
+
+                <Button
                     android:text="Show next message ID"
                     android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
@@ -98,14 +107,6 @@
                     android:id="@+id/button13"
                     android:onClick="buttonShowNextMessageIDOnClick" />
 
-                <Button
-                    android:text="Show phone number"
-                    android:background="@drawable/quick_msg_but"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:id="@+id/button15"
-                    android:layout_weight="1"
-                    android:onClick="buttonShowPhoneNumberOnClick" />
             </LinearLayout>
 
             <LinearLayout
@@ -159,22 +160,22 @@
                 android:layout_height="wrap_content">
 
                 <Button
-                    android:text="Remove all text messages"
-                    android:background="@drawable/quick_msg_but"
+                    android:id="@+id/butClearPass"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button4"
-                    android:onClick="buttonRemoveAllTextMessagesOnClick"
-                    android:layout_weight="1" />
+                    android:layout_weight="1"
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonClearPasswordOnClick"
+                    android:text="Clear password" />
 
                 <Button
-                    android:text="Clear password"
-                    android:background="@drawable/quick_msg_but"
+                    android:id="@+id/butClearPhone"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button5"
-                    android:onClick="buttonClearPasswordOnClick"
-                    android:layout_weight="1" />
+                    android:layout_weight="1"
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonClearPhoneNumberOnClick"
+                    android:text="Clear phone number" />
 
             </LinearLayout>
 
@@ -185,13 +186,13 @@
                 android:layout_weight="1">
 
                 <Button
-                    android:text="Clear orders"
-                    android:background="@drawable/quick_msg_but"
+                    android:id="@+id/butRodoClear"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button6"
-                    android:onClick="buttonClearOrdersOnClick"
-                    android:layout_weight="1" />
+                    android:layout_weight="1"
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonClearRodoOnClick"
+                    android:text="Clear RODO" />
 
                 <Button
                     android:text="Clear text messages"
@@ -209,6 +210,15 @@
                 android:layout_height="wrap_content">
 
                 <Button
+                    android:id="@+id/button4"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonRemoveAllTextMessagesOnClick"
+                    android:text="Remove all text messages" />
+
+                <Button
                     android:text="Clear queued packets to send"
                     android:background="@drawable/quick_msg_but"
                     android:layout_width="match_parent"
@@ -217,21 +227,21 @@
                     android:onClick="buttonClearQueuedPacketsToSendOnClick"
                     android:layout_weight="1"/>
 
-                <Button
-                    android:text="Clear phone number"
-                    android:background="@drawable/quick_msg_but"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:id="@+id/button10"
-                    android:onClick="buttonClearPhoneNumberOnClick"
-                    android:layout_weight="1" />
-
             </LinearLayout>
 
             <LinearLayout
                 android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
+
+                <Button
+                    android:id="@+id/button6"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@drawable/quick_msg_but"
+                    android:onClick="buttonClearOrdersOnClick"
+                    android:text="Clear orders" />
 
                 <Button
                     android:text="Resend text message view confirmations"

@@ -23,7 +23,7 @@
 
     <Button
         android:id="@+id/dialog_negative_button"
-        android:layout_width="@dimen/dialog_button_solo_width"
+        android:layout_width="0dp"
         android:layout_height="@dimen/button_height_normal"
         android:layout_marginEnd="@dimen/activity_padding"
         android:layout_marginRight="@dimen/activity_padding"
@@ -36,9 +36,10 @@
 
     <Button
         android:id="@+id/dialog_positive_button"
-        android:layout_width="@dimen/dialog_button_solo_width"
+        android:layout_width="0dp"
         android:layout_height="@dimen/button_height_normal"
         android:background="@drawable/button_dialog"
+        android:gravity="center"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"

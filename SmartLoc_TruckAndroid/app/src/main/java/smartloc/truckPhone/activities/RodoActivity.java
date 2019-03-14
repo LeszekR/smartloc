@@ -11,6 +11,7 @@ import smartloc.truckPhone.R;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
@@ -68,22 +69,23 @@ public class RodoActivity extends FragmentActivity {
         NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                 getResources().getString(R.string.rodo_notification_title),
                 getResources().getString(R.string.rodo_notification_message),
-                getResources().getString(R.string.rodo_notification_negative_button_text),
-                getResources().getString(R.string.rodo_notification_positive_button_text)
+                getResources().getString(R.string.rodo_notification_positive_button_text),
+                getResources().getString(R.string.button_quit_smartloc)
         );
 
         fragment.setCancelable(false);
 
-        fragment.setPositiveButtonListener((v) -> {
-            Log.d(LOG_TAG, "RODO notification Quit buttonOk clicked");
+        fragment.setNegativeButtonListener((v) -> {
+            Log.d(LOG_TAG, "RODO notification Back clicked");
             fragment.dismiss();
         });
 
-        fragment.setNegativeButtonListener((v) -> {
-            Log.d(LOG_TAG, "RODO notification Back buttonOk clicked");
+        fragment.setPositiveButtonListener((v) -> {
+            Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
             sendResponse(false);
             fragment.dismiss();
             RodoActivity.this.finish();
+            Util.exit();
         });
 
         return fragment;

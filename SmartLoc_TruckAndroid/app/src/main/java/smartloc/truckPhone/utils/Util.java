@@ -253,7 +253,7 @@ public class Util {
         }
 
         NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-                title, message, "", activity.getResources().getString(R.string.button_ok));
+                title, message, null, activity.getResources().getString(R.string.button_ok));
 
         fragment.setCancelable(false);
         return fragment;

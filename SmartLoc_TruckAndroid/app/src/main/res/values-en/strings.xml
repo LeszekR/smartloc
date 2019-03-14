@@ -86,7 +86,7 @@
     <!-- RODO SECTION -->
     <string name="rodo_dialog_title">RODO</string>
     <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. How to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
-    <string name="rodo_check_box_text">Do you accept?</string>
+    <string name="rodo_check_box_text">I accept</string>
     <string name="rodo_ok_button_text">Next</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
@@ -94,7 +94,7 @@
     <string name="rodo_notification_message">SmartLoc will not run until you accept RODO agreement.</string>
     <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
     <string name="rodo_notification_positive_button_text">Back to RODO</string>
-    <string name="rodo_notification_negative_button_text">Quit SmartLoc</string>
+    <string name="button_quit_smartloc">Quit SmartLoc</string>
     <string name="button_loading_arrived">Arrived to loading place</string>
     <string name="button_unloading_arrived">Arrived to unloading place</string>
 
@@ -176,4 +176,5 @@
     </string-array>
     <string name="button_no">No</string>
     <string name="button_yes">Yes</string>
+    <string name="button_back">Back</string>
 </resources>

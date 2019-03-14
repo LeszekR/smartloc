@@ -31,8 +31,8 @@ public class NotificationDialogFragment extends DialogFragment {
 
     // CONSTRUCTOR
     //==============================================================================================
-    public static final NotificationDialogFragment newInstance(String title, String message,
-                                                               String negativeButtonText, String positiveButtonText) {
+    public static final NotificationDialogFragment newInstance(
+            String title, String message, String negativeButtonText, String positiveButtonText) {
 
         NotificationDialogFragment fragment = new NotificationDialogFragment();
 

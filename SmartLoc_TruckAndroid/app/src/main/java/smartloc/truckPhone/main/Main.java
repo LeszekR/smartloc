@@ -18,6 +18,7 @@ import java.net.HttpURLConnection;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.activities.MainActivity;
+import smartloc.truckPhone.activities.RodoActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
@@ -87,17 +88,19 @@ public class Main extends Application {
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity) {
 
-        if (!setPermisRodoPhoneGoogle(activity))
-            return;
-
-        // start tracking if possible
-        if (persistentData.isTrackingEnabled()) {
-            TrackingOnOff.startTracking();
-            Util.askTurnOnGpsIfShould(activity);
-        }
-        // or stop tracking
-        else
-            TrackingOnOff.stopTracking();
+//        if (!setPermisRodoPhoneGoogle(activity)) {
+//            TrackingOnOff.stopTracking();
+//            return;
+//        }
+//
+//        // start tracking if possible
+//        if (persistentData.isTrackingEnabled()) {
+//            TrackingOnOff.startTracking();
+//            Util.askTurnOnGpsIfShould(activity);
+//        }
+//        // or stop tracking
+//        else
+//            TrackingOnOff.stopTracking();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -127,8 +130,35 @@ public class Main extends Application {
 //
 //        ensureGooglePlayServicesAvailable(activity);
 
-        if (!setPermisRodoPhoneGoogle(activity))
+        if (!checkPermissionsAccepted(activity)){
+            TrackingOnOff.stopTracking();
             return;
+        }
+
+        if (!(activity instanceof RodoActivity) && !persistentData.isRodoAccepted())
+            ((BaseActivity) activity).startRodoActivity();
+
+        if (!persistentData.isRodoAccepted()) {
+            // TODO dialog that RODO must be accepted with buttons: Exit, Return to RODO
+            TrackingOnOff.stopTracking();
+            return;
+        }
+
+        if (Main.getInstance().getPersistentData().getPhoneNumber() == null)
+            askForPhoneNo((MainActivity) activity);
+
+        // start tracking if possible
+        if (persistentData.isTrackingEnabled()) {
+            TrackingOnOff.startTracking();
+            Util.askTurnOnGpsIfShould(activity);
+        }
+        // or stop tracking
+        else
+            TrackingOnOff.stopTracking();
+
+        ensureGooglePlayServicesAvailable(activity);
+
+
 
         showLastNetworkError(activity);
     }
@@ -191,7 +221,7 @@ public class Main extends Application {
 ////                    getResources().getString(R.string.rodo_notification_title),
 ////                    getResources().getString(R.string.rodo_notification_message),
 ////                    "",
-////                    getResources().getString(R.string.rodo_notification_negative_button_text)
+////                    getResources().getString(R.string.button_quit_smartloc)
 ////            );
 ////            fragment.setCancelable(false);
 ////            fragment.setPositiveButtonListener(v -> {
@@ -205,21 +235,25 @@ public class Main extends Application {
 //        setPermisRodoPhoneGoogle(activity);
 //    }
 
-    //----------------------------------------------------------------------------------------------
-    private boolean setPermisRodoPhoneGoogle(@NonNull Activity activity) {
-        if (!checkPermissionsAccepted(activity))
-            return false;
-
-        if (!persistentData.isRodoAccepted())
-            return false;
-
-        if (Main.getInstance().getPersistentData().getPhoneNumber() == null)
-            askForPhoneNo((MainActivity) activity);
-
-        ensureGooglePlayServicesAvailable(activity);
-
-        return true;
-    }
+//    //----------------------------------------------------------------------------------------------
+//    private boolean setPermisRodoPhoneGoogle(@NonNull Activity activity) {
+//        if (!checkPermissionsAccepted(activity))
+//            return false;
+//
+//        if (!persistentData.isRodoAccepted())
+//            ((BaseActivity) activity).startRodoActivity();
+//
+//        if (!persistentData.isRodoAccepted())
+//            // TODO dialog that RODO must be accepted with buttons: Exit, Return to RODO
+//            return false;
+//
+//        if (Main.getInstance().getPersistentData().getPhoneNumber() == null)
+//            askForPhoneNo((MainActivity) activity);
+//
+//        ensureGooglePlayServicesAvailable(activity);
+//
+//        return true;
+//    }
 
     //----------------------------------------------------------------------------------------------
 
@@ -350,7 +384,7 @@ public class Main extends Application {
             dialogFragment = NotificationDialogFragment.newInstance(
                     getResources().getString(R.string.permissions_explanation_dialog_title),
                     getResources().getString(R.string.permissions_explanation_dialog_message),
-                    getResources().getString(R.string.permissions_explanation_dialog_negative_button_text),
+                    getResources().getString(R.string.button_quit_smartloc),
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
 
@@ -439,7 +473,8 @@ public class Main extends Application {
                 NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
                         activity, statusCode, lastNetworkRequestStatus.getResponse());
                 networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
-                networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(), "NETWORK_ERROR_DIALOG");
+                networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
+                        "NETWORK_ERROR_DIALOG");
             }
             persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }

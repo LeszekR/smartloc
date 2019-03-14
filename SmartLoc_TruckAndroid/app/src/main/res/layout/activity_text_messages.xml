@@ -6,15 +6,15 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/activity_background"
-    android:padding="@dimen/activity_padding"
+    android:paddingTop="@dimen/activity_padding"
     tools:context="smartloc.truckPhone.activities.TextMessagesActivity">
 
     <ImageButton
         android:id="@+id/text_msgs_but_home"
         android:layout_width="@dimen/activity_title_height"
         android:layout_height="@dimen/activity_title_height"
-        android:layout_marginRight="@dimen/button_margin"
         android:layout_marginEnd="@dimen/button_margin"
+        android:layout_marginRight="@dimen/button_margin"
         android:background="@drawable/nav_but_home"
         android:foregroundGravity="center"
         android:onClick="buttonHome"
@@ -34,13 +34,12 @@
         android:gravity="center"
         android:text="@string/text_view_messages_title"
         android:textSize="@dimen/activity_title_font_size"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/text_msgs_but_home"
         app:layout_constraintBottom_toTopOf="@+id/text_msgs_web_view"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/text_msgs_but_home"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintVertical_bias="1.0"
-        app:layout_constraintVertical_chainStyle="spread_inside"
-        />
+        app:layout_constraintVertical_chainStyle="spread_inside" />
 
 
     <WebView

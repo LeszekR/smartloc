@@ -35,7 +35,7 @@ public class GlobalJavascriptInterface {
                 NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
-                        "",
+                        null,
                         activity.getResources().getString(R.string.button_ok)
                 );
 

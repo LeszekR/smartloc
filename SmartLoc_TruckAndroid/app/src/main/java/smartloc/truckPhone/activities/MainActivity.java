@@ -109,8 +109,8 @@ public class MainActivity extends BaseActivity {
         NotificationDialogFragment exitDialog = NotificationDialogFragment.newInstance(
                 getResources().getString(R.string.dialog_really_quit_title),
                 getResources().getString(R.string.dialog_really_quit),
-                getResources().getString(R.string.button_no),
-                getResources().getString(R.string.button_yes)
+                getResources().getString(R.string.button_back),
+                getResources().getString(R.string.button_quit_smartloc)
         );
 
         exitDialog.setCancelable(false);
@@ -119,6 +119,7 @@ public class MainActivity extends BaseActivity {
 
         exitDialog.setPositiveButtonListener(v -> {
             LocationReadSave.saveCurrentLocation();
+            this.finish();
             Util.exit();
         });
 

@@ -88,7 +88,7 @@
     <!-- RODO SECTION -->
     <string name="rodo_dialog_title">RODO</string>
     <string name="rodo_text_view_text">Zgodnie z przepisami RODO administratorem Twoich danych osobowych będzie Rudniccy-Magetra. Możesz wycofać swoją zgodę na ich przetwarzanie w każdej chwili. Jak to zrobić oraz wszystkie inne szczegóły twoich praw wg. RODO możesz znaleźć na naszej stronie: www.rudniccy-magetra.pl.</string>
-    <string name="rodo_check_box_text">Czy wyrażasz zgodę?</string>
+    <string name="rodo_check_box_text">Zgadzam się</string>
     <string name="rodo_ok_button_text">Dalej</string>
 
     <!-- RODO NOTIFICATION DIALOG SECTION -->
@@ -177,5 +177,6 @@
     <string name="button_next">Dalej</string>
     <string name="button_no">Nie</string>
     <string name="button_yes">Tak</string>
-    <string name="rodo_notification_negative_button_text">Zamknij SmartLoc</string>
+    <string name="button_quit_smartloc">Zamknij SmartLoc</string>
+    <string name="button_back">Wróć</string>
 </resources>

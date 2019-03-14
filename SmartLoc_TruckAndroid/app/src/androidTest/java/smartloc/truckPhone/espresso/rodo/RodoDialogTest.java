@@ -106,7 +106,7 @@ public class RodoDialogTest {
         onView(withId(R.id.rodo_ok_button))
                 .perform(click());
 
-        onView(withText(R.string.rodo_notification_negative_button_text))
+        onView(withText(R.string.button_quit_smartloc))
                 .perform(click());
 
         assertTrue(activityTestRule.getActivity().isDestroyed());

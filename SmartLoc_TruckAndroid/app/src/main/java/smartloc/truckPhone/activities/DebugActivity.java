@@ -52,7 +52,12 @@ public class DebugActivity extends BaseActivity {
 
     // PUBLIC
     //==============================================================================================
-    public void onHttpsTestClick(View view) {
+    public void buttonClearRodoOnClick(View view) {
+        Main.getInstance().getPersistentData().setRodoAccepted(false);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void buttonHttpsTestOnClick(View view) {
         Toast.makeText(this, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
         new HttpsTester(this).execute();
     }
