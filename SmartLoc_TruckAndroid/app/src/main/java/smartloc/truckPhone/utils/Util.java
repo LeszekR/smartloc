@@ -275,23 +275,4 @@ public class Util {
                 || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
                 || "google_sdk".equals(Build.PRODUCT);
     }
-
-//    //----------------------------------------------------------------------------------------------
-//    public static String getServerAddress(ENM_ServerAddr server) {
-//        String address = null;
-//        switch (server) {
-//            case LAN:
-//                address = DebugSettings.SERVER_LAN_IP;
-//                break;
-//            case WAN:
-//                address = Config.SERVER_IP_WEB;
-//                break;
-//            case EMULATOR:
-//                address = Config.SERVER_IP_EMULATOR;
-//                break;
-//            default:
-//                return null;
-//        }
-//        return Config.SERVER_URL.replace("***", address);
-//    }
 }

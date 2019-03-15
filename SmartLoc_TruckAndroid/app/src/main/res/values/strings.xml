@@ -121,7 +121,7 @@
         \"Don\'t ask again\" option. Grant all permissions at [Settings] -> [Permissions]
     </string>
     <string name="disabled_permission_negative_button_text">Quit</string>
-    <string name="disabled_permission_positive_button_text">Open \"Settings\"</string>
+    <string name="disabled_permission_positive_button_text">Open Settings\"</string>
 
     <!-- PHONE DIALOG SECTION -->
     <string name="phone_dialog_title">Phone registration</string>

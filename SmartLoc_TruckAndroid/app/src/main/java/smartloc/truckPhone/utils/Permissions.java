@@ -41,18 +41,6 @@ public class Permissions {
     //==============================================================================================
     public static boolean checkIfAllPermissionsAreGranted(Activity activity) {
 
-//        int ungrantedPermissionsCount = 0;
-//
-//        for (String permission : APP_PERMISSIONS) {
-//            if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
-//                ungrantedPermissionsCount++;
-//        }
-//
-//        if (ungrantedPermissionsCount == 0)
-//            return true;
-//
-//        return false;
-
         for (String permission : APP_PERMISSIONS)
             if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
                 return false;

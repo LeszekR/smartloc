@@ -38,6 +38,8 @@ import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
+import static smartloc.truckPhone.activities.BaseActivity.*;
+
 
 //==================================================================================================
 public class Main extends Application {
@@ -87,77 +89,15 @@ public class Main extends Application {
     // PUBLIC
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity) {
-
-//        if (!setPermisRodoPhoneGoogle(activity)) {
-//            TrackingOnOff.stopTracking();
-//            return;
-//        }
-//
-//        // start tracking if possible
-//        if (persistentData.isTrackingEnabled()) {
-//            TrackingOnOff.startTracking();
-//            Util.askTurnOnGpsIfShould(activity);
-//        }
-//        // or stop tracking
-//        else
-//            TrackingOnOff.stopTracking();
     }
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
-
-        BaseActivity baseActivity = (BaseActivity) activity;
-
-        if (baseActivity.isReturnFromSettings()) {
-            if (!Permissions.checkIfAllPermissionsAreGranted(activity))
-                baseActivity.setReturnFromCallback(true);
-            else
-                baseActivity.setReturnFromCallback(false);
-        }
     }
 
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
-
-//        if (!checkPermissionsAccepted(activity))
-//            return;
-//
-//        if (!persistentData.isRodoAccepted())
-//            return;
-//
-//        if (Main.getInstance().getPersistentData().getPhoneNumber() == null)
-//            askForPhoneNo((MainActivity) activity);
-//
-//        ensureGooglePlayServicesAvailable(activity);
-
-        if (!checkPermissionsAccepted(activity)) {
-            TrackingOnOff.stopTracking();
-            return;
-        }
-
-        if (!(activity instanceof RodoActivity) && !persistentData.isRodoAccepted())
-            ((BaseActivity) activity).startRodoActivity();
-
-        if (!persistentData.isRodoAccepted()) {
-            // TODO dialog that RODO must be accepted with buttons: Exit, Return to RODO
-            TrackingOnOff.stopTracking();
-            return;
-        }
-
-        if (Main.getInstance().getPersistentData().getPhoneNumber() == null)
-            askForPhoneNo((MainActivity) activity);
-
-        // start tracking if possible
-        if (persistentData.isTrackingEnabled()) {
-            TrackingOnOff.startTracking();
-            Util.askTurnOnGpsIfShould(activity);
-        }
-        // or stop tracking
-        else
-            TrackingOnOff.stopTracking();
-
-        ensureGooglePlayServicesAvailable(activity);
-
+        checkPermisRodoPhoneGoogle(activity);
         showLastNetworkError(activity);
     }
 
@@ -174,87 +114,8 @@ public class Main extends Application {
     }
 
 
-    // PRIVATE
+    // MAIN LOOP OF THE APPLICATION
     //==============================================================================================
-    private void init() {
-
-        // instantiate late-created components
-        persistentData = new PersistentData();
-        locationTracker = new LocationTracker(this);
-
-        // debug init
-        DebugSettings.doDebugInit();
-
-        MyLog.v(LOG_TAG, "Initializing.");
-
-        // init everything that depends on google play services
-        tryInitEverythingWhichDependsOnGooglePlayServices();
-
-        // Start the loop of regular sending data, requests, turning on activities, etc.
-        // - everything that will be done in regular intervals, set in time-interval variables
-        // associated with each of corresponding activities.
-        startUpdateTimerLoop();
-    }
-
-//    //----------------------------------------------------------------------------------------------
-//    private void checkLateInit(@NonNull Activity activity) {
-//
-//        if (lateInitDone)
-//            return;
-//
-//        lateInitDone = true;
-//
-//        MyLog.v(LOG_TAG, "Late init.");
-//
-////        // Display RODO dialog
-////        if (persistentData.isFirstRun()) {
-////            ((BaseActivity) activity).startRodoActivity();
-////            persistentData.setFirstRun(false);
-////        }
-////
-////        // If application is launched second time, check RODO agreement, if refused, show info
-////        // and close up
-////        else if (!persistentData.isRodoAccepted()) {
-////            NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-////                    getResources().getString(R.string.rodo_notification_title),
-////                    getResources().getString(R.string.rodo_notification_message),
-////                    "",
-////                    getResources().getString(R.string.button_quit_smartloc)
-////            );
-////            fragment.setCancelable(false);
-////            fragment.setPositiveButtonListener(v -> {
-////                fragment.dismiss();
-////                activity.finish();
-////                Util.exit();
-////            });
-////            fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
-////        }
-//
-//        setPermisRodoPhoneGoogle(activity);
-//    }
-
-//    //----------------------------------------------------------------------------------------------
-//    private boolean setPermisRodoPhoneGoogle(@NonNull Activity activity) {
-//        if (!checkPermissionsAccepted(activity))
-//            return false;
-//
-//        if (!persistentData.isRodoAccepted())
-//            ((BaseActivity) activity).startRodoActivity();
-//
-//        if (!persistentData.isRodoAccepted())
-//            // TODO dialog that RODO must be accepted with buttons: Exit, Return to RODO
-//            return false;
-//
-//        if (Main.getInstance().getPersistentData().getPhoneNumber() == null)
-//            askForPhoneNo((MainActivity) activity);
-//
-//        ensureGooglePlayServicesAvailable(activity);
-//
-//        return true;
-//    }
-
-    //----------------------------------------------------------------------------------------------
-
     /**
      * Starts timer which will regularly try to send all pending requests and turn on all switched
      * off activities  - by calling <code>triggerUpdateOfEverything()</code> on the controllers of those.
@@ -290,7 +151,6 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-
     /**
      * Tries to send all pending requests, do all periodically repeated jobs and turn on all
      * switched off activities - by calling <code>update()</code> on the controllers of those.
@@ -303,9 +163,12 @@ public class Main extends Application {
      */
     private void triggerUpdateOfEverything() {
 
-//        // The app must be granted all required permissions. Otherwise its operation is useless.
-//        if (!permissionsGranted)
-//            return;
+        // The app must be granted all required permissions. Otherwise its operation is useless.
+        if (!Permissions.checkIfAllPermissionsAreGranted(BaseActivity.getCurrentActivity()))
+            return;
+
+        if (!persistentData.isRodoAccepted())
+            return;
 
         // locationTracker may be stopped if the user has not accepted permissions.
         // If so - here it is started when the permissions are granted.
@@ -332,48 +195,54 @@ public class Main extends Application {
         sender.update();
     }
 
-    //----------------------------------------------------------------------------------------------
-    private void ensureGooglePlayServicesAvailable(Activity activity) {
 
-        if (Util.isGooglePlayServicesAvailable())
-            return;
+    // PERMISSIONS, RODO, GOOGLE
+    //==============================================================================================
+    private boolean checkPermisRodoPhoneGoogle(Activity activity) {
 
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (!checkPermissions(activity)) {
+            TrackingOnOff.stopTracking();
+            return false;
+        }
 
-        googleApiAvailability.makeGooglePlayServicesAvailable(activity)
-                .addOnCompleteListener(new OnCompleteListener<Void>() {
-                    @Override
-                    public void onComplete(Task<Void> task) {
-                        if (task.isSuccessful())
-                            tryInitEverythingWhichDependsOnGooglePlayServices();
-                        else
-                            Util.exit();
-                    }
-                });
-    }
+        if (!persistentData.isRodoAccepted()) {
+            if (!(activity instanceof RodoActivity))
+                ((BaseActivity) activity).startRodoActivity();
+            TrackingOnOff.stopTracking();
+            return false;
+        }
 
-    //----------------------------------------------------------------------------------------------
-    private void tryInitEverythingWhichDependsOnGooglePlayServices() {
+        if (persistentData.getPhoneNumber() == null) {
+            askForPhoneNo((MainActivity) activity);
+            return false;
+        }
 
         if (!Util.isGooglePlayServicesAvailable())
-            return;
+            ensureGooglePlayServicesAvailable(activity);
 
-        // init firebase
-        FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+
+        if (persistentData.isTrackingEnabled()) {
+            TrackingOnOff.startTracking();
+            Util.askTurnOnGpsIfShould(activity);
+        }
+        else
+            TrackingOnOff.stopTracking();
+
+        return true;
     }
 
     //----------------------------------------------------------------------------------------------
-    private boolean checkPermissionsAccepted(Activity activity) {
+    private boolean checkPermissions(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
 
         // PERMISSIONS accepted
-        // .............................................................
         // Set default values for permissions to enable checking them in other activities or when
         // user disables any
+        // .............................................................
         if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
-            baseActivity.setReturnFromSettings(false);
-            baseActivity.setReturnFromCallback(false);
+//            baseActivity.setReturnFromSettings(false);
+//            baseActivity.setReturnFromCallback(false);
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
             return true;
@@ -381,7 +250,7 @@ public class Main extends Application {
 
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
-        else if (persistentData.isFirsTimeAskingPermissions()) {
+        if (persistentData.isFirsTimeAskingPermissions()) {
             persistentData.setFirstTimeAskingPermissions(false);
             Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
             return false;
@@ -389,7 +258,6 @@ public class Main extends Application {
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
         // .............................................................
-//        if (baseActivity.isReturnFromCallback() && !baseActivity.isDontAskAgainChecked()) {
         else if (!baseActivity.isDontAskAgainChecked()) {
             dialogFragment = NotificationDialogFragment.newInstance(
                     getResources().getString(R.string.permissions_explanation_dialog_title),
@@ -411,7 +279,6 @@ public class Main extends Application {
 
         // STILL not all PERMISSIONS accepted but asking for them not possible now
         // .............................................................
-//        if (baseActivity.isReturnFromCallback() && baseActivity.isDontAskAgainChecked()) {
         else {
             dialogFragment = NotificationDialogFragment.newInstance(
                     getResources().getString(R.string.disabled_permission_dialog_titile),
@@ -437,12 +304,97 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     private void askForPhoneNo(MainActivity activity) {
-//        if (activity instanceof MainActivity) {
         phoneDialogFragment = new PhoneDialogFragment();
         phoneDialogFragment.setCancelable(false);
         //phoneDialogFragment.setRetainInstance(true);
         phoneDialogFragment.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
-//    }
+    }
+
+
+    // INIT
+    //==============================================================================================
+    private void init() {
+
+        // instantiate late-created components
+        persistentData = new PersistentData();
+        locationTracker = new LocationTracker(this);
+
+        // debug init
+        DebugSettings.doDebugInit();
+
+        MyLog.v(LOG_TAG, "Initializing.");
+
+        // init everything that depends on google play services
+        tryInitEverythingWhichDependsOnGooglePlayServices();
+
+        // Start the loop of regular sending data, requests, turning on activities, etc.
+        // - everything that will be done in regular intervals, set in time-interval variables
+        // associated with each of corresponding activities.
+        startUpdateTimerLoop();
+    }
+    //----------------------------------------------------------------------------------------------
+//    private void checkLateInit(@NonNull Activity activity) {
+
+//
+//        if (lateInitDone)
+//            return;
+//
+//        lateInitDone = true;
+//
+//        MyLog.v(LOG_TAG, "Late init.");
+//
+////        // Display RODO dialog
+////        if (persistentData.isFirstRun()) {
+////            ((BaseActivity) activity).startRodoActivity();
+////            persistentData.setFirstRun(false);
+////        }
+////
+////        // If application is launched second time, check RODO agreement, if refused, show info
+////        // and close up
+////        else if (!persistentData.isRodoAccepted()) {
+////            NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+////                    getResources().getString(R.string.rodo_notification_title),
+////                    getResources().getString(R.string.rodo_notification_message),
+////                    "",
+////                    getResources().getString(R.string.button_quit_smartloc)
+////            );
+////            fragment.setCancelable(false);
+////            fragment.setPositiveButtonListener(v -> {
+////                fragment.dismiss();
+////                activity.finish();
+////                Util.exit();
+////            });
+////            fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
+////        }
+//
+//        checkPermisRodoPhoneGoogle(activity);
+//}
+
+    //----------------------------------------------------------------------------------------------
+    private void ensureGooglePlayServicesAvailable(Activity activity) {
+
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+
+        googleApiAvailability.makeGooglePlayServicesAvailable(activity)
+                .addOnCompleteListener(new OnCompleteListener<Void>() {
+                    @Override
+                    public void onComplete(Task<Void> task) {
+                        if (task.isSuccessful())
+                            tryInitEverythingWhichDependsOnGooglePlayServices();
+                        else
+                            Util.exit();
+                    }
+                });
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void tryInitEverythingWhichDependsOnGooglePlayServices() {
+
+        if (!Util.isGooglePlayServicesAvailable())
+            return;
+
+        // init firebase
+        FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
 
     //----------------------------------------------------------------------------------------------
@@ -482,43 +434,43 @@ public class Main extends Application {
         return instance;
     }
 
+    //----------------------------------------------------------------------------------------------
     public PersistentData getPersistentData() {
         return persistentData;
     }
 
+    //----------------------------------------------------------------------------------------------
     @NonNull
     public Scheduler getScheduler() {
         return scheduler;
     }
 
+    //----------------------------------------------------------------------------------------------
     @NonNull
     public Sender getSender() {
         return sender;
     }
 
+    //----------------------------------------------------------------------------------------------
     @NonNull
     public Receiver getReceiver() {
         return receiver;
     }
 
+    //----------------------------------------------------------------------------------------------
     public LocationTracker getLocationTracker() {
         return locationTracker;
     }
 
+    //----------------------------------------------------------------------------------------------
     @NonNull
     public GlobalJavascriptInterface getJavascriptInterface() {
         return javascriptInterface;
     }
 
+    //----------------------------------------------------------------------------------------------
     @NonNull
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
     }
-
-
-//    // SETTERS
-//    //==============================================================================================
-//    public void setPermissionsGranted(boolean permissionsGranted) {
-//        this.permissionsGranted = permissionsGranted;
-//    }
 }

@@ -18,6 +18,7 @@ import android.widget.EditText;
 import android.widget.Spinner;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.CountryCodes;
 
