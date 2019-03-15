@@ -113,15 +113,15 @@
         all permissions must be granted.
     </string>
     <string name="permissions_explanation_dialog_negative_button_text">Quit</string>
-    <string name="permissions_explanation_dialog_positive_button_text">Grant</string>
+    <string name="permissions_explanation_dialog_positive_button_text">Grant permissions</string>
 
     <!-- DISABLED PERMISSION DIALOG SECTION -->
     <string name="disabled_permission_dialog_titile">CAUTION</string>
     <string name="disabled_permission_dialog_message">Some permissions have been denied with
-        "Don't ask again" option. Grant all permissions at [Settings] -> [Permissions]
+        \"Don\'t ask again\" option. Grant all permissions at [Settings] -> [Permissions]
     </string>
     <string name="disabled_permission_negative_button_text">Quit</string>
-    <string name="disabled_permission_positive_button_text">Settings</string>
+    <string name="disabled_permission_positive_button_text">Open \"Settings\"</string>
 
     <!-- PHONE DIALOG SECTION -->
     <string name="phone_dialog_title">Phone registration</string>

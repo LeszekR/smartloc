@@ -105,15 +105,13 @@
         wszystkie uprawnienia.
     </string>
     <string name="permissions_explanation_dialog_negative_button_text">Wyjdź</string>
-    <string name="permissions_explanation_dialog_positive_button_text">Przyznaj</string>
+    <string name="permissions_explanation_dialog_positive_button_text">Przyznaj uprawnienia</string>
 
     <!-- DISABLED PERMISSION DIALOG SECTION -->
     <string name="disabled_permission_dialog_titile">UWAGA</string>
-    <string name="disabled_permission_dialog_message">Pewne uprawnienia zostały odrzucone z opcją
-        "Nie pytaj ponownie". Przyznaj wszystkie uprawnienia przechodząc do [Ustawienia] -> [Uprawnienia]
-    </string>
+    <string name="disabled_permission_dialog_message">Niektóre uprawnienia zostały odrzucone z opcją \"Nie pytaj ponownie\". Przyznaj wszystkie uprawnienia przechodząc do [Ustawienia] -> [Uprawnienia]</string>
     <string name="disabled_permission_negative_button_text">Wyjdź</string>
-    <string name="disabled_permission_positive_button_text">Ustawienia</string>
+    <string name="disabled_permission_positive_button_text">Otwórz \"Ustawienia\"</string>
 
     <!-- PHONE DIALOG SECTION -->
     <string name="phone_dialog_title">"Rejestracja telefonu "</string>

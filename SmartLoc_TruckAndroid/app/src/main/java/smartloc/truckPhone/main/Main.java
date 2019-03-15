@@ -130,7 +130,7 @@ public class Main extends Application {
 //
 //        ensureGooglePlayServicesAvailable(activity);
 
-        if (!checkPermissionsAccepted(activity)){
+        if (!checkPermissionsAccepted(activity)) {
             TrackingOnOff.stopTracking();
             return;
         }
@@ -157,8 +157,6 @@ public class Main extends Application {
             TrackingOnOff.stopTracking();
 
         ensureGooglePlayServicesAvailable(activity);
-
-
 
         showLastNetworkError(activity);
     }
@@ -369,9 +367,21 @@ public class Main extends Application {
 
         BaseActivity baseActivity = (BaseActivity) activity;
 
+        // PERMISSIONS accepted
+        // .............................................................
+        // Set default values for permissions to enable checking them in other activities or when
+        // user disables any
+        if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
+            baseActivity.setReturnFromSettings(false);
+            baseActivity.setReturnFromCallback(false);
+            baseActivity.setDontAskAgainChecked(false);
+            persistentData.setFirstTimeAskingPermissions(true);
+            return true;
+        }
+
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
-        if (persistentData.isFirsTimeAskingPermissions() && !Permissions.checkIfAllPermissionsAreGranted(activity)) {
+        else if (persistentData.isFirsTimeAskingPermissions()) {
             persistentData.setFirstTimeAskingPermissions(false);
             Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
             return false;
@@ -379,21 +389,19 @@ public class Main extends Application {
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
         // .............................................................
-        if (baseActivity.isReturnFromCallback() && !baseActivity.isDontAskAgainChecked()) {
-
+//        if (baseActivity.isReturnFromCallback() && !baseActivity.isDontAskAgainChecked()) {
+        else if (!baseActivity.isDontAskAgainChecked()) {
             dialogFragment = NotificationDialogFragment.newInstance(
                     getResources().getString(R.string.permissions_explanation_dialog_title),
                     getResources().getString(R.string.permissions_explanation_dialog_message),
                     getResources().getString(R.string.button_quit_smartloc),
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
-
             dialogFragment.setPositiveButtonListener(v -> {
                 baseActivity.setReturnFromCallback(false);
                 dialogFragment.dismiss();
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
             });
-
             dialogFragment.setNegativeButtonListener(v -> Util.exit());
 
             dialogFragment.setCancelable(false);
@@ -403,41 +411,28 @@ public class Main extends Application {
 
         // STILL not all PERMISSIONS accepted but asking for them not possible now
         // .............................................................
-        if (baseActivity.isReturnFromCallback() && baseActivity.isDontAskAgainChecked()) {
+//        if (baseActivity.isReturnFromCallback() && baseActivity.isDontAskAgainChecked()) {
+        else {
             dialogFragment = NotificationDialogFragment.newInstance(
                     getResources().getString(R.string.disabled_permission_dialog_titile),
                     getResources().getString(R.string.disabled_permission_dialog_message),
-                    getResources().getString(R.string.disabled_permission_negative_button_text),
+                    getResources().getString(R.string.button_quit_smartloc),
                     getResources().getString(R.string.disabled_permission_positive_button_text)
             );
-
             dialogFragment.setPositiveButtonListener(v -> {
                 baseActivity.setReturnFromSettings(true);
                 dialogFragment.dismiss();
                 Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", getPackageName(), null));
-
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
             });
-
             dialogFragment.setNegativeButtonListener(v -> Util.exit());
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
             return false;
         }
-
-        // PERMISSIONS accepted
-        // .............................................................
-        // Set default values for permissions to enable checking them in other activities or when
-        // user disables any
-        baseActivity.setReturnFromSettings(false);
-        baseActivity.setReturnFromCallback(false);
-        baseActivity.setDontAskAgainChecked(false);
-        persistentData.setFirstTimeAskingPermissions(true);
-
-        return true;
     }
 
     //----------------------------------------------------------------------------------------------
