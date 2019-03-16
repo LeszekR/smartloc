@@ -85,7 +85,7 @@
 
     <!-- RODO SECTION -->
     <string name="rodo_dialog_title">RODO</string>
-    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. How to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
+    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
     <string name="rodo_check_box_text">I accept</string>
     <string name="rodo_ok_button_text">Next</string>
 

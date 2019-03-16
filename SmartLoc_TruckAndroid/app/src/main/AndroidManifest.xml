@@ -17,8 +17,8 @@
 
     <supports-screens
         android:smallScreens="true"
-        android:largeScreens="true"
         android:normalScreens="true"
+        android:largeScreens="true"
         android:xlargeScreens="false" />
 
     <application

@@ -5,16 +5,20 @@
     <color name="colorAccent">#ff4081</color>
 
     <!--buttons-->
-    <color name="but_idle_grad_gray_start">#d8d8d8</color>
-    <color name="but_idle_grad_gray_end">#ffffff</color>
-
-    <!--<color name="but_focus_grad_gray_start">#c0c0c0</color>-->
-    <!--<color name="but_focus_grad_gray_end">#fafafa</color>-->
-    <color name="but_focus_grad_gray_start">#a0a0a0</color>
-    <color name="but_focus_grad_gray_end">#d5d5d5</color>
-
     <color name="but_press_grad_gray_start">#717171</color>
     <color name="but_press_grad_gray_end">#d5d5d5</color>
+    <color name="but_focus_grad_gray_start">#a0a0a0</color>
+    <color name="but_focus_grad_gray_end">#d5d5d5</color>
+    <color name="but_idle_grad_gray_start">#d8d8d8</color>
+    <color name="but_idle_grad_gray_end">#ffffff</color>
+    <color name="stroke_but">#8c8c8c</color>
+
+    <!--icons-->
+    <color name="icon_menu_button_filling">#68a358</color>
+
+
+    <!--main activity button special colors-->
+    <color name="font_color_exit_button">#900</color>
 
     <!--activity backgrounds-->
     <color name="activity_title_background">#99cc00</color>

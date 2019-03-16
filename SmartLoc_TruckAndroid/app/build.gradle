@@ -78,6 +78,7 @@ android {
 //        targetSdkVersion rootProject.ext.targetSdkVersion
         versionName rootProject.ext.versionName
         testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
     }
     // When building a variant that uses this flavor, the following configurations
     // override those in the defaultConfig block.

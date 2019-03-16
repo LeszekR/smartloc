@@ -4,9 +4,9 @@
     <!--<item android:drawable="@drawable/button_menu" />-->
     <item android:drawable="@drawable/button" />
 
-    <item android:drawable="@drawable/menu_icon_exit"
-        android:width="30dp"
-        android:height="30dp"
+    <item android:drawable="@drawable/ic_twotone_power_settings_new_24px"
+        android:width="@dimen/icon_size_main_button"
+        android:height="@dimen/icon_size_main_button"
         android:gravity="center_vertical"
-        android:left="60dp" />
+        android:left="@dimen/icon_margin_left" />
 </layer-list>
