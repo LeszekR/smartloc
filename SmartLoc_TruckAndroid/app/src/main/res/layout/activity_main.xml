@@ -96,147 +96,339 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/main_bar_langs">
 
-        <Button
+
+        <!--BUTTON CURRENT ORDER-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonCurrentOrderOnClick"-->
+        <android.support.constraint.ConstraintLayout
             android:id="@+id/button_current_order"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@+id/button_all_orders"
+            android:layout_marginBottom="@dimen/margin_button"
+
+            android:clickable="true"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginBottom="@dimen/margin_button"
-            android:background="@drawable/menu_but_order_current"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonCurrentOrderOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_current_order"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
-            app:layout_constraintBottom_toTopOf="@+id/button_all_orders"
+            android:background="@drawable/button"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="spread_inside" />
+            app:layout_constraintVertical_chainStyle="spread_inside">
 
-        <Button
+            <ImageView
+                android:id="@+id/icon_order_current"
+                app:layout_constraintEnd_toStartOf="@+id/text_order_current"
+                app:srcCompat="@drawable/ic_twotone_local_shipping_24px"
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                />
+
+            <TextView
+                android:id="@+id/text_order_current"
+                app:layout_constraintStart_toEndOf="@+id/icon_order_current"
+                android:text="@string/button_current_order"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
+
+
+        <!--BUTTON ALL ORDERS-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonAllOrdersOnClick"-->
+        <android.support.constraint.ConstraintLayout
             android:id="@+id/button_all_orders"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginBottom="@dimen/margin_button_group"
-            android:background="@drawable/menu_but_orders_all"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonAllOrdersOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_all_orders"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
+            app:layout_constraintTop_toBottomOf="@+id/button_current_order"
             app:layout_constraintBottom_toTopOf="@+id/button_messages_main"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button_current_order" />
-
-        <Button
-            android:id="@+id/button_messages_main"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginBottom="@dimen/margin_button"
-            android:background="@drawable/menu_but_msgs_text"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonMessagesOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_messages"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
-            app:layout_constraintBottom_toTopOf="@+id/button_quick_messages_main"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button_all_orders" />
-
-        <Button
-            android:id="@+id/button_quick_messages_main"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
             android:layout_marginBottom="@dimen/margin_button_group"
-            android:background="@drawable/menu_but_msgs_quick"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonQuickMessagesOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_quick_messages"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
+
+            android:clickable="true"
+            android:background="@drawable/button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside">
+
+            <ImageView
+                android:id="@+id/icon_all_orders"
+                app:layout_constraintEnd_toStartOf="@+id/text_all_orders"
+                app:srcCompat="@drawable/ic_twotone_description_24px"
+
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/text_all_orders"
+                android:text="@string/button_all_orders"
+                app:layout_constraintStart_toEndOf="@+id/icon_all_orders"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
+
+
+        <!--BUTTON MESSAGES-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonMessagesOnClick"-->
+        <android.support.constraint.ConstraintLayout
+            android:id="@+id/button_messages_main"
+            app:layout_constraintTop_toBottomOf="@+id/button_all_orders"
+            app:layout_constraintBottom_toTopOf="@+id/button_quick_messages_main"
+            android:layout_marginBottom="@dimen/margin_button"
+
+            android:clickable="true"
+            android:background="@drawable/button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside">
+
+            <ImageView
+                android:id="@+id/ins_mesasges_icon"
+                app:layout_constraintEnd_toStartOf="@+id/ins_messages_text"
+                app:srcCompat="@drawable/ic_twotone_create_24px"
+
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/ins_messages_text"
+                app:layout_constraintStart_toEndOf="@+id/ins_mesasges_icon"
+                android:text="@string/button_messages"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
+
+
+        <!--BUTTON QUICK MESSAGES-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonQuickMessagesOnClick"-->
+        <android.support.constraint.ConstraintLayout
+            android:id="@+id/button_quick_messages_main"
+            app:layout_constraintTop_toBottomOf="@+id/button_messages_main"
             app:layout_constraintBottom_toTopOf="@+id/button_driving_style"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button_messages_main" />
+            android:layout_marginBottom="@dimen/margin_button_group"
 
-        <Button
+            android:clickable="true"
+            android:background="@drawable/button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside">
+
+            <ImageView
+                android:id="@+id/icon_mesasges_quick"
+                app:layout_constraintEnd_toStartOf="@+id/text_messages_quick"
+                app:srcCompat="@drawable/ic_twotone_send_24px"
+
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/text_messages_quick"
+                app:layout_constraintStart_toEndOf="@+id/icon_mesasges_quick"
+                android:text="@string/button_quick_messages"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
+
+
+        <!--BUTTON DRIVING STYLE-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonDrivingStyleOnClick"-->
+        <android.support.constraint.ConstraintLayout
             android:id="@+id/button_driving_style"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:background="@drawable/menu_but_driving_style"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonDrivingStyleOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_driving_style"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
+            app:layout_constraintTop_toBottomOf="@+id/button_quick_messages_main"
             app:layout_constraintBottom_toTopOf="@+id/button_tracking"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button_quick_messages_main" />
+            android:layout_marginBottom="@dimen/margin_button"
 
-        <Button
+            android:clickable="true"
+            android:background="@drawable/button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside">
+
+            <ImageView
+                android:id="@+id/icon_driving_style"
+                app:layout_constraintEnd_toStartOf="@+id/text_driving_style"
+                app:srcCompat="@drawable/ic_twotone_thumb_up_24px"
+
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/text_driving_style"
+                app:layout_constraintStart_toEndOf="@+id/icon_driving_style"
+                android:text="@string/button_driving_style"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
+
+
+        <!--BUTTON TRACKING-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonTrackingOnClick"-->
+        <android.support.constraint.ConstraintLayout
             android:id="@+id/button_tracking"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_marginTop="@dimen/margin_button"
-            android:background="@drawable/menu_but_tracking"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonTrackingOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_tracking_enable"
-            android:textAlignment="viewStart"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
+            app:layout_constraintTop_toBottomOf="@+id/button_driving_style"
             app:layout_constraintBottom_toTopOf="@+id/button_exit"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/button_driving_style" />
+            android:layout_marginBottom="@dimen/margin_button_group"
 
-        <Button
-            android:id="@+id/button_exit"
+            android:clickable="true"
+            android:background="@drawable/button"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="@dimen/margin_button_group"
-            android:background="@drawable/menu_but_exit"
-            android:gravity="center_vertical|start"
-            android:onClick="buttonExitOnClick"
-            android:paddingStart="@dimen/padding_left_button_main_activity"
-            android:paddingLeft="@dimen/padding_left_button_main_activity"
-            android:text="@string/button_exit"
-            android:textAlignment="viewStart"
-            android:textColor="@color/font_color_exit_button"
-            android:textSize="@dimen/font_size_button_normal"
-            android:textStyle="normal"
-            app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintHorizontal_bias="0.0"
             app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside">
+
+            <ImageView
+                android:id="@+id/icon_tracking"
+                app:layout_constraintEnd_toStartOf="@+id/text_tracking"
+                app:srcCompat="@drawable/ic_twotone_location_on_24px"
+
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/text_tracking"
+                app:layout_constraintStart_toEndOf="@+id/icon_tracking"
+                android:text="@string/button_driving_style"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
+
+
+        <!--BUTTON exit-->
+        <!--...................................................................-->
+        <!--android:onClick="buttonExitOnClick"-->
+        <android.support.constraint.ConstraintLayout
+            android:id="@+id/button_exit"
             app:layout_constraintTop_toBottomOf="@+id/button_tracking"
-            app:layout_constraintVertical_bias="1.0" />
+            app:layout_constraintBottom_toBottomOf="parent"
+
+            android:clickable="true"
+            android:background="@drawable/button"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.0"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintVertical_chainStyle="spread_inside">
+
+            <ImageView
+                android:id="@+id/icon_exit"
+                app:layout_constraintEnd_toStartOf="@+id/text_exit"
+                app:srcCompat="@drawable/ic_twotone_power_settings_new_24px"
+
+                android:layout_width="@dimen/icon_size_main_button"
+                android:layout_height="@dimen/icon_size_main_button"
+                android:layout_marginLeft="@dimen/icon_margin_left"
+                android:layout_marginRight="@dimen/icon_margin_left"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHorizontal_bias="0.5"
+                app:layout_constraintStart_toStartOf="parent" />
+
+            <TextView
+                android:id="@+id/text_exit"
+                app:layout_constraintStart_toEndOf="@+id/icon_exit"
+                android:text="@string/button_exit"
+
+                style="@style/ButtonMainActivity"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="left"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                android:layout_marginRight="@dimen/activity_vertical_margin" />
+        </android.support.constraint.ConstraintLayout>
 
     </android.support.constraint.ConstraintLayout>
 

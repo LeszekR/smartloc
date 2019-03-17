@@ -5,6 +5,9 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
+import android.support.constraint.ConstraintLayout;
+import android.support.constraint.Group;
+import android.text.Layout;
 import android.view.View;
 import android.widget.Button;
 
@@ -106,7 +109,7 @@ public class MainActivity extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonExitOnClick(View view) {
-        
+
         NotificationDialogFragment exitDialog = NotificationDialogFragment.newInstance(
                 getResources().getString(R.string.dialog_really_quit_title),
                 getResources().getString(R.string.dialog_really_quit),
@@ -156,7 +159,7 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     private void initLayout() {
         addDebugButton();
-//        updateTrackingButton();
+        addClickToMainButtons();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -181,14 +184,104 @@ public class MainActivity extends BaseActivity {
 
         final MainActivity activity = this;
 
-        Button button = findViewById(R.id.button_exit);
-        button.setOnLongClickListener(new View.OnLongClickListener() {
-              @Override
+//        Button button = findViewById(R.id.button_exit);
+//        button.setOnLongClickListener(new View.OnLongClickListener() {
+//              @Override
+//              public boolean onLongClick(View view) {
+//                  startActivity(new Intent(activity, DebugActivity.class));
+//                  return false;
+//              }
+//          }
+//        );
+
+        Group button;
+        int refIds[];
+
+        button = findViewById(R.id.button_current_order);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnLongClickListener(new View.OnLongClickListener() {
               public boolean onLongClick(View view) {
                   startActivity(new Intent(activity, DebugActivity.class));
                   return false;
               }
-          }
-        );
+            });
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void addClickToMainButtons() {
+        Group button;
+        int refIds[];
+
+        button = findViewById(R.id.button_current_order);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonCurrentOrderOnClick(view);
+                }
+            });
+        };
+
+        button = findViewById(R.id.button_all_orders);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonAllOrdersOnClick(view);
+                }
+            });
+        };
+
+        button = findViewById(R.id.button_messages_main);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonMessagesOnClick(view);
+                }
+            });
+        };
+
+        button = findViewById(R.id.button_quick_messages_main);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonQuickMessagesOnClick(view);
+                }
+            });
+        };
+
+        button = findViewById(R.id.button_driving_style);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonDrivingStyleOnClick(view);
+                }
+            });
+        };
+
+        button = findViewById(R.id.button_tracking);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonTrackingOnClick(view);
+                }
+            });
+        };
+
+        button = findViewById(R.id.button_exit);
+        refIds = button.getReferencedIds();
+        for (int id : refIds) {
+            findViewById(id).setOnClickListener(new View.OnClickListener() {
+                public void onClick(View view) {
+                    buttonExitOnClick(view);
+                }
+            });
+        };
     }
 }

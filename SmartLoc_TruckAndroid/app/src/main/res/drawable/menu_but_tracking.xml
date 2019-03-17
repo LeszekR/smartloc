@@ -4,9 +4,9 @@
     <!--<item android:drawable="@drawable/button_menu" />-->
     <item android:drawable="@drawable/button" />
 
-    <item android:drawable="@drawable/ic_twotone_location_on_24px"
-        android:width="@dimen/icon_size_main_button"
-        android:height="@dimen/icon_size_main_button"
-        android:gravity="center_vertical"
-        android:left="@dimen/icon_margin_left" />
+    <!--<item android:drawable="@drawable/ic_twotone_location_on_24px"-->
+        <!--android:width="@dimen/icon_size_main_button"-->
+        <!--android:height="@dimen/icon_size_main_button"-->
+        <!--android:gravity="center_vertical"-->
+        <!--android:left="@dimen/icon_margin_left" />-->
 </layer-list>
