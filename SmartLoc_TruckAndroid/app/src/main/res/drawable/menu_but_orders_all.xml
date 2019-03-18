@@ -7,7 +7,7 @@
     <item
         android:width="@dimen/icon_size_main_button"
         android:height="@dimen/icon_size_main_button"
+        android:drawable="@drawable/ic_twotone_description_24px"
         android:gravity="center_vertical|left"
-        android:left="@dimen/icon_margin_left"
-        android:drawable="@drawable/ic_twotone_description_24px" />
+        android:left="@dimen/icon_margin_left" />
 </layer-list>

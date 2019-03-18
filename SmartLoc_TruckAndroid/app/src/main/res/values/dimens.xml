@@ -18,7 +18,7 @@
     <dimen name="width_button_send_msg">68dp</dimen>
     <dimen name="button_height_normal">45dp</dimen>
     <dimen name="height_main_bar_langs">30dp</dimen>
-    <dimen name="margin_button">8dp</dimen>
+    <dimen name="margin_button">4dp</dimen>
     <dimen name="margin_button_group">32dp</dimen>
     <dimen name="padding_button_group">24</dimen>
     <dimen name="font_size_button_normal">20sp</dimen>
@@ -27,9 +27,6 @@
     <dimen name="stroke_width_button">0dp</dimen>
     <dimen name="angle_gradient_button">-90</dimen>
 
-
-    <!--main activity buttons-->
-    <dimen name="padding_left_button_main_activity">100dp</dimen>
 
     <!--telephone No dialog-->
     <dimen name="width_spinner_country_code">97dp</dimen>
@@ -48,11 +45,14 @@
     <!--<style name="NumberPickerText">-->
     <dimen name="font_size_number_picker">30sp</dimen>
 
+    <!--main activity buttons-->
+    <dimen name="padding_left_button_main_activity">112dp</dimen>
+
     <!--icons-->
-    <dimen name="icon_size_main_button">42dp</dimen>
+    <dimen name="icon_size_main_button">36dp</dimen>
     <dimen name="icon_size_home">36dp</dimen>
     <dimen name="icon_viewport_home">24</dimen>
-    <dimen name="icon_margin_left">30dp</dimen>
+    <dimen name="icon_margin_left">35dp</dimen>
     <dimen name="icon_alpha_stroke">1</dimen>
     <dimen name="icon_alpha_fill">1</dimen>
     <dimen name="icon_home_alpha_fill">0.3</dimen>

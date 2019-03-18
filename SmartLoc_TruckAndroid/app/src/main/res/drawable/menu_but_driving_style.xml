@@ -8,6 +8,6 @@
         android:width="@dimen/icon_size_main_button"
         android:height="@dimen/icon_size_main_button"
         android:drawable="@drawable/ic_twotone_thumb_up_24px"
+        android:gravity="center_vertical"
         android:left="@dimen/icon_margin_left" />
-    android:gravity="center_vertical"
 </layer-list>

@@ -159,7 +159,7 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     private void initLayout() {
         addDebugButton();
-        addClickToMainButtons();
+//        addClickToMainButtons();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -184,104 +184,104 @@ public class MainActivity extends BaseActivity {
 
         final MainActivity activity = this;
 
-//        Button button = findViewById(R.id.button_exit);
-//        button.setOnLongClickListener(new View.OnLongClickListener() {
-//              @Override
-//              public boolean onLongClick(View view) {
-//                  startActivity(new Intent(activity, DebugActivity.class));
-//                  return false;
-//              }
-//          }
-//        );
-
-        Group button;
-        int refIds[];
-
-        button = findViewById(R.id.button_current_order);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnLongClickListener(new View.OnLongClickListener() {
+        Button button = findViewById(R.id.button_exit);
+        button.setOnLongClickListener(new View.OnLongClickListener() {
+              @Override
               public boolean onLongClick(View view) {
                   startActivity(new Intent(activity, DebugActivity.class));
                   return false;
               }
-            });
-        }
+          }
+        );
+
+//        Group button;
+//        int refIds[];
+//
+//        button = findViewById(R.id.button_current_order);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnLongClickListener(new View.OnLongClickListener() {
+//              public boolean onLongClick(View view) {
+//                  startActivity(new Intent(activity, DebugActivity.class));
+//                  return false;
+//              }
+//            });
+//        }
     }
 
-    //----------------------------------------------------------------------------------------------
-    private void addClickToMainButtons() {
-        Group button;
-        int refIds[];
-
-        button = findViewById(R.id.button_current_order);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonCurrentOrderOnClick(view);
-                }
-            });
-        };
-
-        button = findViewById(R.id.button_all_orders);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonAllOrdersOnClick(view);
-                }
-            });
-        };
-
-        button = findViewById(R.id.button_messages_main);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonMessagesOnClick(view);
-                }
-            });
-        };
-
-        button = findViewById(R.id.button_quick_messages_main);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonQuickMessagesOnClick(view);
-                }
-            });
-        };
-
-        button = findViewById(R.id.button_driving_style);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonDrivingStyleOnClick(view);
-                }
-            });
-        };
-
-        button = findViewById(R.id.button_tracking);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonTrackingOnClick(view);
-                }
-            });
-        };
-
-        button = findViewById(R.id.button_exit);
-        refIds = button.getReferencedIds();
-        for (int id : refIds) {
-            findViewById(id).setOnClickListener(new View.OnClickListener() {
-                public void onClick(View view) {
-                    buttonExitOnClick(view);
-                }
-            });
-        };
-    }
+//    //----------------------------------------------------------------------------------------------
+//    private void addClickToMainButtons() {
+//        Group button;
+//        int refIds[];
+//
+//        button = findViewById(R.id.button_current_order);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonCurrentOrderOnClick(view);
+//                }
+//            });
+//        };
+//
+//        button = findViewById(R.id.button_all_orders);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonAllOrdersOnClick(view);
+//                }
+//            });
+//        };
+//
+//        button = findViewById(R.id.button_messages_main);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonMessagesOnClick(view);
+//                }
+//            });
+//        };
+//
+//        button = findViewById(R.id.button_quick_messages_main);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonQuickMessagesOnClick(view);
+//                }
+//            });
+//        };
+//
+//        button = findViewById(R.id.button_driving_style);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonDrivingStyleOnClick(view);
+//                }
+//            });
+//        };
+//
+//        button = findViewById(R.id.button_tracking);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonTrackingOnClick(view);
+//                }
+//            });
+//        };
+//
+//        button = findViewById(R.id.button_exit);
+//        refIds = button.getReferencedIds();
+//        for (int id : refIds) {
+//            findViewById(id).setOnClickListener(new View.OnClickListener() {
+//                public void onClick(View view) {
+//                    buttonExitOnClick(view);
+//                }
+//            });
+//        };
+//    }
 }
