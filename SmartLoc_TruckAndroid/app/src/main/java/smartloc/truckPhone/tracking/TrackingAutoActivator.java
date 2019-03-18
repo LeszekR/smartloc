@@ -36,7 +36,7 @@ public class TrackingAutoActivator {
                 TrackingOnOff.startTracking();
                 disable();
 
-                // update tracking button
+                // update tracking state_list_button_main
                 BaseActivity currentActivity = BaseActivity.getCurrentActivity();
                 if (currentActivity instanceof MainActivity)
                     ((MainActivity)currentActivity).updateTrackingButton();

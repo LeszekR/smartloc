@@ -47,11 +47,11 @@ public class CurrentOrderActivity extends WebViewActivity {
                 if (!currentOrder.wasRead()) {
                     sb.append("<div style='text-align: center; color: gray; padding: 35px;'>");
                     {
-                        sb.append("<button onClick=\"Android.setOrderAsRead('");
+                        sb.append("<state_list_button_main onClick=\"Android.setOrderAsRead('");
                         sb.append(currentOrder.getOrderID());
                         sb.append("');\" style='width: 100%; height: 50px;'>");
                         sb.append(Util.translate(R.string.i_have_read_order));
-                        sb.append("</button>");
+                        sb.append("</state_list_button_main>");
                     }
                     sb.append("</div>");
                 }

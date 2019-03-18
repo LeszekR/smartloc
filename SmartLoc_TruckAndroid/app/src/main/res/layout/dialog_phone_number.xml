@@ -80,7 +80,7 @@
         android:id="@+id/phone_positive_button"
         android:layout_width="@dimen/width_dialog_button_solo"
         android:layout_height="@dimen/button_height_normal"
-        android:background="@drawable/button_dialog"
+        android:background="@drawable/state_list_button_dialog"
         android:text="@string/button_ok"
         android:textSize="@dimen/font_size_button_normal"
         app:layout_constraintBottom_toBottomOf="parent"

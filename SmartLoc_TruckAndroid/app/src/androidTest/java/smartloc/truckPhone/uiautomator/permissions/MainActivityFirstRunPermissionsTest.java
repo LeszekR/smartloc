@@ -106,7 +106,7 @@ public class MainActivityFirstRunPermissionsTest {
 
             checkBox.click();
 
-            // Find and click Next button
+            // Find and click Next state_list_button_main
             positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.rodo_ok_button_text))
                     .className("android.widget.Button"));
@@ -156,11 +156,11 @@ public class MainActivityFirstRunPermissionsTest {
                 }
             }
 
-            // Wait for rationale dialog and click Grant button
+            // Wait for rationale dialog and click Grant state_list_button_main
             device.wait(Until.hasObject(By.text(context.getString(R.string.permissions_explanation_dialog_title))),
                     LAUNCH_TIMEOUT);
 
-            // Find and click rationale message positive button
+            // Find and click rationale message positive state_list_button_main
             positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.permissions_explanation_dialog_positive_button_text))
                     .className("android.widget.Button"));
@@ -220,7 +220,7 @@ public class MainActivityFirstRunPermissionsTest {
             device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))),
                     LAUNCH_TIMEOUT);
 
-            // Click Settings button
+            // Click Settings state_list_button_main
             positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.disabled_permission_positive_button_text))
                     .className("android.widget.Button"));
@@ -258,7 +258,7 @@ public class MainActivityFirstRunPermissionsTest {
             objectList = device.findObjects(By.res("android:id/alertTitle"));
             assertThat(objectList, hasSize(1));
 
-            // Find settings button and click
+            // Find settings state_list_button_main and click
             positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.disabled_permission_positive_button_text))
                     .className("android.widget.Button"));

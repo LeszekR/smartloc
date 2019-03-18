@@ -103,7 +103,7 @@ public class TestUtil {
                 .className("android.widget.Button"));
 
         if (button == null)
-            throw new UiObjectNotFoundException("Cannot find button with given resource id");
+            throw new UiObjectNotFoundException("Cannot find state_list_button_main with given resource id");
 
         return button;
     }

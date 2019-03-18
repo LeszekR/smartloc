@@ -50,7 +50,7 @@
         android:layout_width="@dimen/width_dialog_button_solo"
         android:layout_height="@dimen/button_height_normal"
         android:layout_marginTop="@dimen/margin_button_group"
-        android:background="@drawable/button_dialog"
+        android:background="@drawable/state_list_button_dialog"
         android:text="@string/rodo_ok_button_text"
         android:textSize="@dimen/font_size_button_normal"
         app:layout_constraintEnd_toEndOf="parent"

@@ -73,7 +73,7 @@ public class TurnOnTrackingTimeDialog {
                 int minutes = minutesPicker.getValue();
                 trackingAutoActivator.activateAfter(hours, minutes);
 
-                // set tracking button
+                // set tracking state_list_button_main
                 ((MainActivity) activity).updateTrackingButton();
 
                 dialog.cancel();

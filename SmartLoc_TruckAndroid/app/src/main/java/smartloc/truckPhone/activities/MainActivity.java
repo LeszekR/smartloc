@@ -167,7 +167,7 @@ public class MainActivity extends BaseActivity {
         if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
             Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
             dialog.show();
-            // tracking button will be updated asynchronously in TurnOnTrackingTimeDialog
+            // tracking state_list_button_main will be updated asynchronously in TurnOnTrackingTimeDialog
         }
         else {
             Main.getInstance().getTrackingAutoActivator().disable();
@@ -194,11 +194,11 @@ public class MainActivity extends BaseActivity {
           }
         );
 
-//        Group button;
+//        Group state_list_button_main;
 //        int refIds[];
 //
-//        button = findViewById(R.id.button_current_order);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_current_order);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnLongClickListener(new View.OnLongClickListener() {
 //              public boolean onLongClick(View view) {
@@ -211,11 +211,11 @@ public class MainActivity extends BaseActivity {
 
 //    //----------------------------------------------------------------------------------------------
 //    private void addClickToMainButtons() {
-//        Group button;
+//        Group state_list_button_main;
 //        int refIds[];
 //
-//        button = findViewById(R.id.button_current_order);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_current_order);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {
@@ -224,8 +224,8 @@ public class MainActivity extends BaseActivity {
 //            });
 //        };
 //
-//        button = findViewById(R.id.button_all_orders);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_all_orders);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {
@@ -234,8 +234,8 @@ public class MainActivity extends BaseActivity {
 //            });
 //        };
 //
-//        button = findViewById(R.id.button_messages_main);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_messages_main);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {
@@ -244,8 +244,8 @@ public class MainActivity extends BaseActivity {
 //            });
 //        };
 //
-//        button = findViewById(R.id.button_quick_messages_main);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_quick_messages_main);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {
@@ -254,8 +254,8 @@ public class MainActivity extends BaseActivity {
 //            });
 //        };
 //
-//        button = findViewById(R.id.button_driving_style);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_driving_style);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {
@@ -264,8 +264,8 @@ public class MainActivity extends BaseActivity {
 //            });
 //        };
 //
-//        button = findViewById(R.id.button_tracking);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_tracking);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {
@@ -274,8 +274,8 @@ public class MainActivity extends BaseActivity {
 //            });
 //        };
 //
-//        button = findViewById(R.id.button_exit);
-//        refIds = button.getReferencedIds();
+//        state_list_button_main = findViewById(R.id.button_exit);
+//        refIds = state_list_button_main.getReferencedIds();
 //        for (int id : refIds) {
 //            findViewById(id).setOnClickListener(new View.OnClickListener() {
 //                public void onClick(View view) {

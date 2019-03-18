@@ -67,7 +67,7 @@ public class RodoDialogTest {
 
     /**
      * This method is used for checking if NotificationDialogFragment instance is displayed
-     * on the screen when "Next" button is clicked and checkbox is not checked.
+     * on the screen when "Next" state_list_button_main is clicked and checkbox is not checked.
      */
     @Test
     public void checkIfCautionDialogIsDisplayedWhenCheckboxIsNotChecked() {
@@ -81,7 +81,7 @@ public class RodoDialogTest {
 
     /**
      * This method is used for checking if NotificationDialogFragment instance disappears
-     * when "Back" button is clicked.
+     * when "Back" state_list_button_main is clicked.
      */
     @Test
     public void checkIfCautionDialogDisappearsAfterBackButtonIsClicked() {
@@ -98,7 +98,7 @@ public class RodoDialogTest {
 
     /**
      * This method is used for checking if NotificationDialogInstance is destroyed
-     * when "Quit" button is clicked.
+     * when "Quit" state_list_button_main is clicked.
      */
     @Test
     public void checkIfMainActivityIsClosedAfterQuitButtonIsClicked() {
@@ -114,7 +114,7 @@ public class RodoDialogTest {
 
     /**
      * This method is used for checking if RodoActivity is destroyed when checkbox is checked
-     * and "Next" button is clicked.
+     * and "Next" state_list_button_main is clicked.
      */
     @Test
     public void checkIfRodoDialogDisappearsAfterCheckboxIsCheckedAndNextButtonIsClicked() {
@@ -129,7 +129,7 @@ public class RodoDialogTest {
     }
 
     /**
-     * This method is used for checking if RodoActivity is destroyed when system back button
+     * This method is used for checking if RodoActivity is destroyed when system back state_list_button_main
      * is pressed.
      */
     @Test

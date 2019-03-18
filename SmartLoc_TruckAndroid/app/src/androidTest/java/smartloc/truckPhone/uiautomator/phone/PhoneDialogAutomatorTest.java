@@ -124,7 +124,7 @@ public class PhoneDialogAutomatorTest {
 
             objectList.clear();
 
-            // Find and click RODO next button
+            // Find and click RODO next state_list_button_main
             positiveButton = device.findObject(new UiSelector()
                     .text(context.getString(R.string.rodo_ok_button_text))
                     .className("android.widget.Button"));
@@ -148,7 +148,7 @@ public class PhoneDialogAutomatorTest {
             assertThat(objectList, hasSize(1));
             objectList.clear();
 
-            // Find RodoNotificationDialog's Back button
+            // Find RodoNotificationDialog's Back state_list_button_main
             positiveButton = device.findObject(new UiSelector()
                     .resourceId("smartloc.truckPhone:id/dialog_positive_button")
                     .className("android.widget.Button"));
@@ -167,7 +167,7 @@ public class PhoneDialogAutomatorTest {
 
             checkBox.click();
 
-            // Click Next button
+            // Click Next state_list_button_main
             positiveButton = device.findObject(new UiSelector()
                     .resourceId("smartloc.truckPhone:id/rodo_ok_button")
                     .className("android.widget.Button"));
@@ -220,7 +220,7 @@ public class PhoneDialogAutomatorTest {
             editText = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/phone_number_edit_text"));
             assertThat(PHONE_NUMBER, equalToIgnoringCase(editText.getText()));
 
-            // Find and click Next button
+            // Find and click Next state_list_button_main
             positiveButton = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/phone_positive_button"));
             positiveButton.click();
 
