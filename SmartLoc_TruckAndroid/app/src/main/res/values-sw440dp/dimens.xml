@@ -46,13 +46,13 @@
     <dimen name="font_size_number_picker">30sp</dimen>
 
     <!--main activity buttons-->
-    <dimen name="padding_left_button_main_activity">112dp</dimen>
-
-    <!--icons-->
+    <dimen name="padding_left_button_main_activity">32dp</dimen>
+    <dimen name="icon_margin_left">35dp</dimen>
     <dimen name="icon_size_main_button">36dp</dimen>
     <dimen name="icon_size_home">36dp</dimen>
+
+    <!--icons-->
     <dimen name="icon_viewport_home">24</dimen>
-    <dimen name="icon_margin_left">35dp</dimen>
     <dimen name="icon_alpha_stroke">1</dimen>
     <dimen name="icon_alpha_fill">1</dimen>
     <dimen name="icon_home_alpha_fill">0.3</dimen>
