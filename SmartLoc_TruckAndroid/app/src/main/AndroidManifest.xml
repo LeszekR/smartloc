@@ -92,12 +92,6 @@
             </intent-filter>
         </service>
 
-        <!--<service android:name=".communication.firebase.InstanceIDService">
-            <intent-filter>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
-            </intent-filter>
-        </service>-->
-
         <!-- <service android:name=".tracking.trackingService.LocationReadSave_service"/> -->
         <!-- <receiver android:name=".tracking.trackingService.LocationReadSave_receiver"> -->
         <!-- <intent-filter> -->

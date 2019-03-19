@@ -75,7 +75,7 @@ public class AuthenticationChecker {
                 return;
 
             String firebaseId = RawReceiver_Push.getCurrentFirebaseInstanceId();
-            
+
             if (firebaseId == null) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
                 return;
