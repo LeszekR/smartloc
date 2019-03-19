@@ -11,8 +11,8 @@
 
     <ImageButton
         android:id="@+id/curr_order_but_home"
-        android:layout_width="@dimen/activity_title_height"
-        android:layout_height="@dimen/activity_title_height"
+        android:layout_width="@dimen/height_activity_title"
+        android:layout_height="@dimen/height_activity_title"
         android:layout_marginRight="@dimen/margin_button"
         android:layout_marginEnd="@dimen/margin_button"
         android:background="@drawable/nav_but_home"
@@ -26,7 +26,7 @@
     <TextView
         android:id="@+id/curr_order_title"
         android:layout_width="0dp"
-        android:layout_height="@dimen/activity_title_height"
+        android:layout_height="@dimen/height_activity_title"
         android:layout_marginBottom="@dimen/padding_activity"
         android:background="@color/activity_title_background"
         android:foreground="@color/common_google_signin_btn_text_dark_default"
@@ -46,7 +46,7 @@
     <!--<TextView-->
         <!--android:id="@+id/curr_order_title"-->
         <!--android:layout_width="0dp"-->
-        <!--android:layout_height="@dimen/activity_title_height"-->
+        <!--android:layout_height="@dimen/height_activity_title"-->
         <!--android:layout_marginBottom="@dimen/margin_button"-->
         <!--android:background="@color/activity_title_background"-->
         <!--android:foreground="@color/common_google_signin_btn_text_dark_default"-->
@@ -78,7 +78,7 @@
     <Button
         android:id="@+id/curr_order_butt_messages"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:layout_marginEnd="@dimen/padding_activity"
         android:layout_marginRight="@dimen/padding_activity"
         android:background="@drawable/state_list_button_main"
@@ -95,7 +95,7 @@
     <Button
         android:id="@+id/curr_order_but_quick_messages"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:background="@drawable/state_list_button_main"
         android:onClick="buttonQuickMessagesOnClick"
         android:text="@string/button_quick_messages"

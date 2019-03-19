@@ -48,7 +48,7 @@
     <Spinner
         android:id="@+id/phone_country_code_spinner"
         android:layout_width="@dimen/width_spinner_country_code"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:layout_marginTop="@dimen/padding_activity"
         android:layout_marginRight="@dimen/padding_activity"
         android:background="@color/text_view_background"
@@ -62,7 +62,7 @@
     <EditText
         android:id="@+id/phone_number_edit_text"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:layout_marginTop="@dimen/padding_activity"
         android:layout_marginBottom="@dimen/margin_button_group"
         android:background="@color/text_view_background"
@@ -79,7 +79,7 @@
     <Button
         android:id="@+id/phone_positive_button"
         android:layout_width="@dimen/width_dialog_button_solo"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:background="@drawable/state_list_button_dialog"
         android:text="@string/button_ok"
         android:textSize="@dimen/font_size_button_normal"

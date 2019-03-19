@@ -11,8 +11,8 @@
 
     <ImageButton
         android:id="@+id/text_msgs_but_home"
-        android:layout_width="@dimen/activity_title_height"
-        android:layout_height="@dimen/activity_title_height"
+        android:layout_width="@dimen/height_activity_title"
+        android:layout_height="@dimen/height_activity_title"
         android:layout_marginEnd="@dimen/padding_activity"
         android:layout_marginRight="@dimen/padding_activity"
         android:background="@drawable/nav_but_home"
@@ -27,7 +27,7 @@
     <TextView
         android:id="@+id/quick_msgs_view_title"
         android:layout_width="0dp"
-        android:layout_height="@dimen/activity_title_height"
+        android:layout_height="@dimen/height_activity_title"
         android:layout_marginBottom="@dimen/padding_activity"
         android:background="@color/activity_title_background"
         android:foreground="@color/common_google_signin_btn_text_dark_default"
@@ -63,7 +63,7 @@
             android:minHeight="@dimen/height_min_msgs_list"
             app:layout_constraintBottom_toTopOf="@+id/text_msgs_edit_text_new"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHeight_min="@dimen/button_height_normal"
+            app:layout_constraintHeight_min="@dimen/height_activity_button_normal"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="@+id/text_msgs_edit_layout"></WebView>
@@ -77,11 +77,11 @@
             android:ems="10"
             android:hint="@string/edit_view_hint_new_message"
             android:inputType="text|textMultiLine|textNoSuggestions|textShortMessage"
-            android:minHeight="@dimen/button_height_normal"
+            android:minHeight="@dimen/height_activity_button_normal"
             android:padding="@dimen/padding_activity"
             app:layout_constraintBottom_toBottomOf="@+id/text_msgs_edit_layout"
             app:layout_constraintEnd_toStartOf="@+id/text_msgs_but_send"
-            app:layout_constraintHeight_min="@dimen/button_height_normal"
+            app:layout_constraintHeight_min="@dimen/height_activity_button_normal"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintHorizontal_chainStyle="packed"
             app:layout_constraintStart_toStartOf="parent"
@@ -91,7 +91,7 @@
         <ImageButton
             android:id="@+id/text_msgs_but_send"
             android:layout_width="@dimen/width_button_send_msg"
-            android:layout_height="@dimen/button_height_normal"
+            android:layout_height="@dimen/height_activity_button_normal"
             android:layout_marginStart="@dimen/padding_activity"
             android:layout_marginLeft="@dimen/padding_activity"
             android:background="@android:color/holo_green_light"
@@ -105,7 +105,7 @@
     <Button
         android:id="@+id/text_msgs_but_quick_msgs"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:layout_marginBottom="@dimen/padding_activity"
         android:background="@drawable/state_list_button_main"
         android:onClick="buttonQuickMessagesOnClick"
@@ -119,7 +119,7 @@
     <Button
         android:id="@+id/text_msgs_but_photo_new"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:layout_marginRight="@dimen/padding_activity"
         android:background="@drawable/state_list_button_main"
         android:onClick="buttonNewPhotoOnClick"
@@ -135,7 +135,7 @@
     <Button
         android:id="@+id/text_msgs_but_photo_from_gallery"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:background="@drawable/state_list_button_main"
         android:onClick="buttonPhotoFromGalleryOnClick"
         android:text="@string/button_photo_from_gallery"

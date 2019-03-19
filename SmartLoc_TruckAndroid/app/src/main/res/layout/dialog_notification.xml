@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@color/dialog_background"
-    android:padding="@dimen/activity_vertical_margin">
+    android:padding="@dimen/margin_activity_vertical">
 
     <TextView
         android:id="@+id/dialog_text_view"
@@ -24,7 +24,7 @@
     <Button
         android:id="@+id/dialog_negative_button"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:layout_marginEnd="@dimen/padding_activity"
         android:layout_marginRight="@dimen/padding_activity"
         android:background="@drawable/state_list_button_dialog"
@@ -37,7 +37,7 @@
     <Button
         android:id="@+id/dialog_positive_button"
         android:layout_width="0dp"
-        android:layout_height="@dimen/button_height_normal"
+        android:layout_height="@dimen/height_activity_button_normal"
         android:background="@drawable/state_list_button_dialog"
         android:gravity="center"
         app:layout_constraintBottom_toBottomOf="parent"
