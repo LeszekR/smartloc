@@ -5,10 +5,10 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/activity_background"
-    android:paddingLeft="@dimen/margin_activity_horizontal"
-    android:paddingTop="@dimen/margin_activity_vertical"
-    android:paddingRight="@dimen/margin_activity_horizontal"
-    android:paddingBottom="@dimen/margin_activity_vertical"
+    android:paddingLeft="@dimen/margin_big_5"
+    android:paddingTop="@dimen/margin_small_4"
+    android:paddingRight="@dimen/margin_big_5"
+    android:paddingBottom="@dimen/margin_small_4"
     tools:context="smartloc.truckPhone.activities.DrivingStyleActivity">
 
     <Button

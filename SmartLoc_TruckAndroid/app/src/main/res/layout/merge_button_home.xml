@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <ImageButton
+        android:id="@+id/but_home"
+        android:layout_width="@dimen/height_big_4"
+        android:layout_height="@dimen/height_big_4"
+        android:background="@drawable/nav_but_home"
+        android:foregroundGravity="center"
+        android:onClick="buttonHome" />
+
+</merge>
+

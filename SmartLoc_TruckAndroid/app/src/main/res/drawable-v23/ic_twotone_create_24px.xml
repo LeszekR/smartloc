@@ -1,6 +1,6 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="@dimen/icon_size_main_button"
-    android:height="@dimen/icon_size_main_button"
+    android:width="@dimen/icon_size_big"
+    android:height="@dimen/icon_size_big"
     android:viewportWidth="@dimen/icon_viewport_main"
     android:viewportHeight="@dimen/icon_viewport_main">
     <path

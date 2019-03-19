@@ -4,8 +4,8 @@
     <item android:drawable="@drawable/state_list_button_nav" />
 
     <item
-        android:width="@dimen/icon_size_home"
-        android:height="@dimen/icon_size_home"
+        android:width="@dimen/icon_size_med"
+        android:height="@dimen/icon_size_med"
         android:drawable="@drawable/ic_twotone_home_24px"
         android:gravity="center" />
 </layer-list>

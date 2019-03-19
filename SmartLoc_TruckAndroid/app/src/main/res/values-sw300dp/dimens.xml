@@ -1,0 +1,65 @@
+<resources>
+
+    <!--FONTS-->
+    <dimen name="font_size_small">16sp</dimen>
+    <dimen name="font_size_normal">20sp</dimen>
+    <dimen name="font_size_large">22sp</dimen>
+    <dimen name="font_size_number_picker">30sp</dimen>
+
+    <!--PADDINGS-->
+    <dimen name="padding_small_1">4dp</dimen>
+    <dimen name="padding_small_4">16dp</dimen>
+    <dimen name="padding_small_6">24dp</dimen>
+    <dimen name="padding_big_1">32dp</dimen>
+
+    <!--MARGINS-->
+    <dimen name="margin_small_1">4dp</dimen>
+    <dimen name="margin_small_4">16dp</dimen>
+    <dimen name="margin_big_1">32dp</dimen>
+    <dimen name="margin_big_2">36dp</dimen>
+    <dimen name="margin_big_5">64dp</dimen>
+
+    <!--HEIGHTS-->
+    <dimen name="height_big_1">36dp</dimen>
+    <dimen name="height_big_3">44dp</dimen>
+    <dimen name="height_big_4">48dp</dimen>
+
+    <!--WIDTHS-->
+    <dimen name="width_dialog_button_solo">150dp</dimen>
+
+    <!--BUTTONS-->
+    <dimen name="corner_radius_button">0dp</dimen>
+    <dimen name="stroke_width_button">0dp</dimen>
+    <dimen name="angle_gradient_button">-90</dimen>
+
+    <!--ICONS-->
+    <dimen name="icon_size_med">36dp</dimen>
+    <dimen name="icon_size_big">42dp</dimen>
+    <dimen name="icon_viewport_home">24</dimen>
+    <dimen name="icon_viewport_main">24</dimen>
+
+
+    <!--ACTIVITY TITLE-->
+    <!--.............................................................-->
+    <dimen name="icon_home_alpha_fill">0.3</dimen>
+
+
+    <!--ACTIVITY TEXT MESSAGES-->
+    <!--.............................................................-->
+    <dimen name="height_min_msgs_list">200dp</dimen>
+    <dimen name="width_button_send_msg">68dp</dimen>
+
+
+    <!--ACTIVITY MAIN-->
+    <!--.............................................................-->
+    <!--icons-->
+    <dimen name="icon_alpha_main_stroke">1</dimen>
+    <dimen name="icon_alpha_main_fill">1</dimen>
+
+
+    <!--DIALOG TELEPHONE NO-->
+    <!--.............................................................-->
+    <dimen name="width_spinner_country_code">97dp</dimen>
+
+</resources>
+
