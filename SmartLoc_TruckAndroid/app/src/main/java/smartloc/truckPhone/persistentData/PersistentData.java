@@ -41,6 +41,7 @@ public class PersistentData {
     private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
     private static final String TRACKING = "tracking";
     private static final String TRACKING_AUTO_ACTIVATOR_DATE = "trackingAutoActivatorDate";
+    private static final String FIREBASE_INSTANCE_ID = "firebaseInstanceId";
 
     //Data
     private SharedPreferences sharedPreferences;
@@ -66,6 +67,14 @@ public class PersistentData {
 
     // GETTERS & SETTERS ETC.
     //==============================================================================================
+    public String getFirebaseInstanceId() {
+        return sharedPreferences.getString(FIREBASE_INSTANCE_ID, null);
+    }
+
+    public void setFirebaseInstanceId(String firebaseInstanceId) {
+        sharedPreferences.edit().putString(FIREBASE_INSTANCE_ID, firebaseInstanceId).apply();
+    }
+
     public boolean isTrackingEnabled() {
         return sharedPreferences.getBoolean(TRACKING, false);
     }
