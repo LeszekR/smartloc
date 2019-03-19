@@ -1,28 +1,35 @@
 <resources>
 
     <!--FONTS-->
-    <dimen name="font_size_small">16sp</dimen>
-    <dimen name="font_size_normal">20sp</dimen>
-    <dimen name="font_size_large">22sp</dimen>
-    <dimen name="font_size_number_picker">30sp</dimen>
+    <dimen name="font_size_01">12sp</dimen>
+    <dimen name="font_size_02">14sp</dimen>
+    <dimen name="font_size_03">16sp</dimen>
+    <dimen name="font_size_04">18sp</dimen>
+    <dimen name="font_size_05">20sp</dimen>
+    <dimen name="font_size_06">22sp</dimen>
+    <dimen name="font_size_07">24sp</dimen>
+    <dimen name="font_size_08">26sp</dimen>
+    <dimen name="font_size_09">28sp</dimen>
+    <dimen name="font_size_10">30sp</dimen>
 
-    <!--PADDINGS-->
-    <dimen name="padding_small_1">4dp</dimen>
-    <dimen name="padding_small_4">16dp</dimen>
-    <dimen name="padding_small_6">24dp</dimen>
-    <dimen name="padding_big_1">32dp</dimen>
+    <!--MARGINS, PADDINGS -->
+    <dimen name="offset_small_1">4dp</dimen>
+    <dimen name="offset_small_2">8dp</dimen>
+    <dimen name="offset_small_3">12dp</dimen>
+    <dimen name="offset_small_4">16dp</dimen>
+    <dimen name="offset_small_5">20dp</dimen>
+    <dimen name="offset_small_6">24dp</dimen>
+    <dimen name="offset_small_7">28dp</dimen>
 
-    <!--MARGINS-->
-    <dimen name="margin_small_1">4dp</dimen>
-    <dimen name="margin_small_4">16dp</dimen>
-    <dimen name="margin_big_1">32dp</dimen>
-    <dimen name="margin_big_2">36dp</dimen>
-    <dimen name="margin_big_5">64dp</dimen>
-
-    <!--HEIGHTS-->
-    <dimen name="height_big_1">36dp</dimen>
-    <dimen name="height_big_3">44dp</dimen>
-    <dimen name="height_big_4">48dp</dimen>
+    <dimen name="offset_big_01">32dp</dimen>
+    <dimen name="offset_big_02">36dp</dimen>
+    <dimen name="offset_big_03">40dp</dimen>
+    <dimen name="offset_big_04">44dp</dimen>
+    <dimen name="offset_big_05">48dp</dimen>
+    <dimen name="offset_big_06">52dp</dimen>
+    <dimen name="offset_big_07">56dp</dimen>
+    <dimen name="offset_big_08">60dp</dimen>
+    <dimen name="offset_big_09">64dp</dimen>
 
     <!--WIDTHS-->
     <dimen name="width_dialog_button_solo">150dp</dimen>
@@ -59,7 +66,7 @@
 
     <!--DIALOG TELEPHONE NO-->
     <!--.............................................................-->
-    <dimen name="width_spinner_country_code">97dp</dimen>
+    <dimen name="width_spinner_country_code">96dp</dimen>
 
 </resources>
 

@@ -12,16 +12,6 @@
         </shape>
     </item>
 
-    <item android:state_focused="true">
-        <shape android:shape="rectangle">
-            <corners android:radius="@dimen/corner_radius_button" />
-            <gradient
-                android:angle="@dimen/angle_gradient_button"
-                android:startColor="@color/but_focus_grad_gray_start"
-                android:endColor="@color/but_focus_grad_gray_end"/>
-        </shape>
-    </item>
-
     <item>
         <shape android:shape="rectangle">
             <corners android:radius="@dimen/corner_radius_button" />

@@ -1,0 +1,70 @@
+<resources>
+
+    <!--FONTS-->
+    <dimen name="font_size_01">15sp</dimen>
+    <dimen name="font_size_02">18sp</dimen>
+    <dimen name="font_size_03">20sp</dimen>
+    <dimen name="font_size_04">23sp</dimen>
+    <dimen name="font_size_05">25sp</dimen>
+    <dimen name="font_size_06">28sp</dimen>
+    <dimen name="font_size_07">30sp</dimen>
+    <dimen name="font_size_08">33sp</dimen>
+    <dimen name="font_size_09">35sp</dimen>
+    <dimen name="font_size_10">38sp</dimen>
+
+    <!--MARGINS, PADDINGS -->
+    <dimen name="offset_small_1">5dp</dimen>
+    <dimen name="offset_small_2">10dp</dimen>
+    <dimen name="offset_small_3">15dp</dimen>
+    <dimen name="offset_small_4">20dp</dimen>
+    <dimen name="offset_small_5">25dp</dimen>
+    <dimen name="offset_small_6">30dp</dimen>
+    <dimen name="offset_small_7">35dp</dimen>
+
+    <dimen name="offset_big_01">40dp</dimen>
+    <dimen name="offset_big_02">45dp</dimen>
+    <dimen name="offset_big_03">50dp</dimen>
+    <dimen name="offset_big_04">55dp</dimen>
+    <dimen name="offset_big_05">60dp</dimen>
+    <dimen name="offset_big_06">65dp</dimen>
+    <dimen name="offset_big_07">70dp</dimen>
+    <dimen name="offset_big_08">75dp</dimen>
+    <dimen name="offset_big_09">80dp</dimen>
+
+    <!--WIDTHS-->
+    <dimen name="width_dialog_button_solo">188dp</dimen>
+
+    <!--BUTTONS-->
+    <dimen name="corner_radius_button">0dp</dimen>
+    <dimen name="stroke_width_button">0dp</dimen>
+
+    <!--ICONS-->
+    <dimen name="icon_size_med">45dp</dimen>
+    <dimen name="icon_size_big">53dp</dimen>
+    <dimen name="icon_viewport_home">30</dimen>
+    <dimen name="icon_viewport_main">30</dimen>
+
+
+    <!--ACTIVITY TITLE-->
+    <!--.............................................................-->
+    <dimen name="icon_home_alpha_fill">0dp</dimen>
+
+
+    <!--ACTIVITY TEXT MESSAGES-->
+    <!--.............................................................-->
+    <dimen name="height_min_msgs_list">250dp</dimen>
+    <dimen name="width_button_send_msg">85dp</dimen>
+
+
+    <!--NOT SCALABLE-->
+    <!--.............................................................-->
+    <dimen name="angle_gradient_button">-90</dimen>
+    <dimen name="icon_alpha_main_stroke">0</dimen>
+    <dimen name="icon_alpha_main_fill">1</dimen>
+
+
+    <!--DIALOG TELEPHONE NO-->
+    <!--.............................................................-->
+    <dimen name="width_spinner_country_code">120dp</dimen>
+
+</resources>

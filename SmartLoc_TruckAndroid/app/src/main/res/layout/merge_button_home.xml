@@ -6,8 +6,8 @@
 
     <ImageButton
         android:id="@+id/but_home"
-        android:layout_width="@dimen/height_big_4"
-        android:layout_height="@dimen/height_big_4"
+        android:layout_width="@dimen/offset_big_05"
+        android:layout_height="@dimen/offset_big_05"
         android:background="@drawable/nav_but_home"
         android:foregroundGravity="center"
         android:onClick="buttonHome" />

@@ -4,10 +4,10 @@
     android:id="@+id/activity_log"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingBottom="@dimen/margin_small_4"
-    android:paddingLeft="@dimen/margin_big_5"
-    android:paddingRight="@dimen/margin_big_5"
-    android:paddingTop="@dimen/margin_small_4"
+    android:paddingBottom="@dimen/offset_small_4"
+    android:paddingLeft="@dimen/offset_big_09"
+    android:paddingRight="@dimen/offset_big_09"
+    android:paddingTop="@dimen/offset_small_4"
     tools:context="smartloc.truckPhone.activities.LogActivity">
 
     <WebView

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/activity_background"
-    android:padding="@dimen/padding_small_1"
+    android:padding="@dimen/offset_small_1"
     tools:context="smartloc.truckPhone.activities.AllOrdersActivity">
 
     <LinearLayout
@@ -17,22 +17,19 @@
         app:layout_constraintHorizontal_chainStyle="spread_inside"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@+id/all_orders_title">
+
         <include layout="@layout/merge_button_home" />
     </LinearLayout>
 
     <TextView
         android:id="@+id/all_orders_title"
+        style="@style/activity_title"
         android:layout_width="0dp"
-        android:layout_height="@dimen/height_big_4"
-        android:layout_marginStart="@dimen/margin_small_1"
-        android:layout_marginLeft="@dimen/margin_small_1"
-        android:layout_marginBottom="@dimen/padding_small_1"
-        android:background="@color/activity_title_background"
-        android:foreground="@color/common_google_signin_btn_text_dark_default"
-        android:foregroundGravity="center_vertical"
-        android:gravity="center"
+        android:layout_height="@dimen/offset_big_05"
+        android:layout_marginStart="@dimen/offset_small_1"
+        android:layout_marginLeft="@dimen/offset_small_1"
+        android:layout_marginBottom="@dimen/offset_small_1"
         android:text="@string/button_all_orders"
-        android:textSize="@dimen/font_size_small"
         app:layout_constraintBottom_toTopOf="@+id/all_orders_web_view"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/all_orders_but_home"
@@ -42,8 +39,8 @@
         android:id="@+id/all_orders_web_view"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/padding_small_1"
-        android:layout_marginBottom="@dimen/padding_small_1"
+        android:layout_marginTop="@dimen/offset_small_1"
+        android:layout_marginBottom="@dimen/offset_small_1"
         android:background="@color/activity_title_background"
         app:layout_constraintBottom_toTopOf="@+id/all_orders_but_messages"
         app:layout_constraintEnd_toEndOf="parent"
@@ -61,6 +58,7 @@
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/all_orders_web_view">
+
         <include layout="@layout/merge_button_bar_msgs" />
     </android.support.constraint.ConstraintLayout>
 
