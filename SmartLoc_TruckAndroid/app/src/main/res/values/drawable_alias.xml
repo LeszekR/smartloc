@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--ACTIVITY MAIN-->
+    <drawable name="main_but_order_curr">@drawable/twotone_local_shipping_black_36</drawable>
+    <drawable name="main_but_orders_all">@drawable/twotone_description_black_36</drawable>
+    <drawable name="main_but_messages">@drawable/twotone_create_black_36</drawable>
+    <drawable name="main_but_quick_messages">@drawable/twotone_send_black_36</drawable>
+    <drawable name="main_but_driving_style">@drawable/twotone_thumb_up_black_36</drawable>
+    <drawable name="main_but_tracking">@drawable/twotone_location_on_black_36</drawable>
+    <drawable name="main_but_exit">@drawable/twotone_power_settings_new_black_36</drawable>
+
+    <!--NAVIGATION-->
+    <drawable name="nav_but_home">@drawable/twotone_home_black_36</drawable>
+
+    <!--&lt;!&ndash;BUTTONS' STATE LISTS&ndash;&gt;-->
+    <!--<drawable name="state_list_dialog">@drawable/state_list_button_dialog</drawable>-->
+    <!--<drawable name="state_list_language">@drawable/state_list_button_language</drawable>-->
+    <!--<drawable name="state_list_menu">@drawable/state_list_menu</drawable>-->
+    <!--<drawable name="state_list_nav">@drawable/state_list_nav</drawable>-->
+
+</resources>

@@ -15,21 +15,21 @@
     </style>
 
     <style name="but_language">
+        <item name="android:background">@drawable/state_list_button_language</item>
         <item name="android:layout_marginEnd">@dimen/offset_small_1</item>
         <item name="android:layout_marginRight">@dimen/offset_small_1</item>
-        <item name="android:background">@color/activity_title_background</item>
         <item name="android:textSize">@dimen/font_size_05</item>
     </style>
 
     <style name="but_main_activity">
         <item name="android:background">@drawable/state_list_button_main</item>
-        <item name="android:drawablePadding">@dimen/offset_big_03</item>
+        <item name="android:drawablePadding">@dimen/main_but_icon_offset</item>
+        <item name="android:paddingStart">@dimen/main_but_icon_offset</item>
+        <item name="android:paddingLeft">@dimen/main_but_icon_offset</item>
+        <item name="android:paddingEnd">@dimen/main_but_padding_end</item>
         <item name="android:gravity">start|center_vertical</item>
-        <item name="android:paddingStart">@dimen/offset_big_01</item>
-        <item name="android:paddingLeft">@dimen/offset_big_01</item>
-        <item name="android:paddingEnd">@dimen/offset_small_4</item>
         <item name="android:paddingRight">@dimen/offset_small_4</item>
-        <item name="android:textSize">@dimen/font_size_04</item>
+        <item name="android:textSize">@dimen/main_button_font_size</item>
         <item name="android:textStyle">normal</item>
     </style>
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:state_pressed="true"
+        android:color="#ffffff"
+        >
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/corner_radius_button" />
+            <solid android:color="@color/button_language_pressed" />
+        </shape>
+    </item>
+
+    <item>
+        <shape
+            android:shape="rectangle"
+            android:color="#000000">
+            <corners android:radius="@dimen/corner_radius_button" />
+            <solid android:color="@color/activity_title_background" />
+        </shape>
+    </item>
+
+</selector>

@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools">
+    xmlns:android="http://schemas.android.com/apk/res/android" >
 
     <ImageButton
         android:id="@+id/but_home"
         android:layout_width="@dimen/offset_big_05"
         android:layout_height="@dimen/offset_big_05"
-        android:background="@drawable/nav_but_home"
+        android:background="@drawable/state_list_button_nav"
+        android:src="@drawable/nav_but_home"
         android:foregroundGravity="center"
         android:onClick="buttonHome" />
 

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--ACTIVITY MAIN-->
+    <drawable name="main_but_order_curr">@drawable/ic_twotone_local_shipping_24px</drawable>
+    <drawable name="main_but_orders_all">@drawable/ic_twotone_description_24px</drawable>
+    <drawable name="main_but_messages">@drawable/ic_twotone_create_24px</drawable>
+    <drawable name="main_but_quick_messages">@drawable/ic_twotone_send_24px</drawable>
+    <drawable name="main_but_driving_style">@drawable/ic_twotone_thumb_up_24px</drawable>
+    <drawable name="main_but_tracking">@drawable/ic_twotone_location_on_24px</drawable>
+    <drawable name="main_but_exit">@drawable/ic_twotone_power_settings_new_24px</drawable>
+
+    <!--NAVIGATION-->
+    <drawable name="nav_but_home">@drawable/ic_twotone_home_24px</drawable>
+
+    <!--&lt;!&ndash;BUTTONS' STATE LISTS&ndash;&gt;-->
+    <!--<drawable name="state_list_dialog">@drawable/state_list_button_dialog</drawable>-->
+    <!--<drawable name="state_list_language">@drawable/state_list_button_language</drawable>-->
+    <!--<drawable name="state_list_menu">@drawable/state_list_menu</drawable>-->
+    <!--<drawable name="state_list_nav">@drawable/state_list_nav</drawable>-->
+
+</resources>

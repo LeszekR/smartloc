@@ -22,6 +22,7 @@
 
     <!--activity backgrounds-->
     <color name="activity_title_background">#99cc00</color>
+    <color name="button_language_pressed">#7da700</color>
     <color name="activity_background">@color/common_google_signin_btn_text_dark_focused</color>
     <color name="button_background_red_light">#facdb3</color>
     <color name="text_color_red">#dc1f11</color>
