@@ -3,7 +3,7 @@
 
     <!--ACTIVITY MAIN-->
     <!--.............................................................-->
-    <dimen name="main_button_font_size">@dimen/font_size_07</dimen>
+    <dimen name="main_button_font_size">@dimen/font_size_06</dimen>
     <dimen name="main_button_group_margin">@dimen/offset_small_7</dimen>
     <dimen name="main_but_icon_offset">@dimen/offset_big_01</dimen>
     <dimen name="main_but_padding_end">@dimen/offset_small_2</dimen>

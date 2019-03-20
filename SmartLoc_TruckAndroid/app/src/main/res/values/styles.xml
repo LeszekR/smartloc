@@ -14,8 +14,9 @@
         <item name="android:textSize">@dimen/font_size_05</item>
     </style>
 
-    <style name="but_language">
-        <item name="android:background">@drawable/state_list_button_language</item>
+    <style name="but_language_background">
+        <item name="android:background">@drawable/state_list_button_language_back</item>
+        <item name="android:textColor">@drawable/state_list_button_language_front</item>
         <item name="android:layout_marginEnd">@dimen/offset_small_1</item>
         <item name="android:layout_marginRight">@dimen/offset_small_1</item>
         <item name="android:textSize">@dimen/font_size_05</item>

@@ -13,10 +13,4 @@
     <!--NAVIGATION-->
     <drawable name="nav_but_home">@drawable/ic_twotone_home_24px</drawable>
 
-    <!--&lt;!&ndash;BUTTONS' STATE LISTS&ndash;&gt;-->
-    <!--<drawable name="state_list_dialog">@drawable/state_list_button_dialog</drawable>-->
-    <!--<drawable name="state_list_language">@drawable/state_list_button_language</drawable>-->
-    <!--<drawable name="state_list_menu">@drawable/state_list_menu</drawable>-->
-    <!--<drawable name="state_list_nav">@drawable/state_list_nav</drawable>-->
-
 </resources>
