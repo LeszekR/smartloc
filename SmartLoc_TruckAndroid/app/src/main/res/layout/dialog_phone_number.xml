@@ -69,6 +69,7 @@
         android:gravity="center"
         android:ems="10"
         android:inputType="phone"
+        android:digits="0123456789"
         android:padding="@dimen/activity_padding"
         app:layout_constraintBottom_toTopOf="@+id/phone_positive_button"
         app:layout_constraintEnd_toEndOf="parent"
