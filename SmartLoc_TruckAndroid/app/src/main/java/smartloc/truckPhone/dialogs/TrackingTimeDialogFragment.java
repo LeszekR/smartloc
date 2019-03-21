@@ -1,5 +1,6 @@
 package smartloc.truckPhone.dialogs;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.os.Bundle;
 import android.support.annotation.NonNull;
@@ -12,15 +13,24 @@ import android.widget.Button;
 import android.widget.NumberPicker;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.activities.MainActivity;
+import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.tracking.LocationReadSave;
+import smartloc.truckPhone.tracking.TrackingAutoActivator;
+import smartloc.truckPhone.tracking.TrackingOnOff;
 
 public class TrackingTimeDialogFragment extends DialogFragment {
 
     public static final String LOG_TAG = "TIME_DIALOG";
+    public static int MINUTES = -1;
+    public static int HOURS = -1;
 
     private NumberPicker hoursPicker;
     private NumberPicker minutesPicker;
     private Button cancelButton;
     private Button okButton;
+
+    private Activity activity;
 
     @Nullable
     @Override
@@ -34,6 +44,39 @@ public class TrackingTimeDialogFragment extends DialogFragment {
         cancelButton = view.findViewById(R.id.cancel);
         okButton = view.findViewById(R.id.ok);
 
+        hoursPicker.setMinValue(0);
+        hoursPicker.setMaxValue(99);
+
+        minutesPicker.setMinValue(0);
+        minutesPicker.setMaxValue(59);
+
+        hoursPicker.setOnValueChangedListener((picker, oldVal, newVal) -> HOURS = newVal);
+
+        minutesPicker.setOnValueChangedListener((picker, oldVal, newVal) -> MINUTES = newVal);
+
+        cancelButton.setOnClickListener(v -> getDialog().dismiss());
+
+        okButton.setOnClickListener(v -> {
+
+            HOURS = -1;
+            MINUTES = -1;
+
+            final TrackingAutoActivator trackingAutoActivator = Main.getInstance().getTrackingAutoActivator();
+            trackingAutoActivator.disable();
+
+            LocationReadSave.saveCurrentLocation();
+
+            TrackingOnOff.stopTracking();
+
+            int hours = hoursPicker.getValue();
+            int minutes = minutesPicker.getValue();
+
+            trackingAutoActivator.activateAfter(hours, minutes);
+
+            ((MainActivity)activity).updateTrackingButton();
+            getDialog().dismiss();
+        });
+
         return view;
     }
 
@@ -42,6 +85,13 @@ public class TrackingTimeDialogFragment extends DialogFragment {
         super.onViewCreated(view, savedInstanceState);
 
         // TODO restore variables state
+        if (HOURS != -1) {
+            hoursPicker.setValue(HOURS);
+        }
+
+        if (MINUTES != -1) {
+            minutesPicker.setValue(MINUTES);
+        }
     }
 
     @Override
@@ -53,5 +103,9 @@ public class TrackingTimeDialogFragment extends DialogFragment {
         }
 
         super.onDestroyView();
+    }
+
+    public void setActivity(Activity activity) {
+        this.activity = activity;
     }
 }
