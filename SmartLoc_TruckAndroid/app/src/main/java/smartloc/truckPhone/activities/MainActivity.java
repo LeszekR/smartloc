@@ -1,6 +1,5 @@
 package smartloc.truckPhone.activities;
 
-import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
@@ -17,8 +16,6 @@ import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.dialogs.TurnOnTrackingTimeDialog;
-import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingOnOff;
 
