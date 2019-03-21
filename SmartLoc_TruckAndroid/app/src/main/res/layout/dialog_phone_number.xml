@@ -2,20 +2,14 @@
 <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/dialog_background"
-    android:layout_margin="@dimen/offset_small_1"
-    android:padding="@dimen/offset_small_1">
+    style="@style/dialog_window">
 
     <TextView
         android:id="@+id/phone_number_title"
+        style="@style/dialog_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:gravity="center"
         android:text="@string/phone_dialog_title"
-        android:textColor="@color/text_color_green"
-        android:textSize="@dimen/font_size_06"
         app:layout_constraintBottom_toTopOf="@+id/phone_number_label"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -24,25 +18,25 @@
 
     <TextView
         android:id="@+id/phone_country_code_label"
+        style="@style/dialog_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/phone_country_code_label"
-        android:textSize="@dimen/font_size_03"
         app:layout_constraintEnd_toEndOf="@+id/phone_country_code_spinner"
         app:layout_constraintStart_toStartOf="@+id/phone_country_code_spinner"
         app:layout_constraintTop_toTopOf="@+id/phone_number_label" />
 
     <TextView
         android:id="@+id/phone_number_label"
+        style="@style/dialog_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/offset_big_01"
         android:text="@string/phone_number_label"
-        android:textSize="@dimen/font_size_03"
-        app:layout_constraintTop_toBottomOf="@+id/phone_number_title"
         app:layout_constraintBottom_toTopOf="@+id/phone_number_edit_text"
         app:layout_constraintEnd_toEndOf="@+id/phone_number_edit_text"
         app:layout_constraintStart_toStartOf="@+id/phone_number_edit_text"
+        app:layout_constraintTop_toBottomOf="@+id/phone_number_title"
         app:layout_constraintVertical_chainStyle="spread_inside" />
 
     <Spinner
@@ -50,14 +44,14 @@
         android:layout_width="@dimen/width_spinner_country_code"
         android:layout_height="@dimen/offset_big_04"
         android:layout_marginTop="@dimen/offset_small_1"
-        android:layout_marginRight="@dimen/offset_small_1"
+        android:layout_marginEnd="@dimen/offset_small_2"
+        android:layout_marginRight="@dimen/offset_small_2"
         android:background="@color/text_view_background"
         android:padding="@dimen/offset_small_1"
         app:layout_constraintEnd_toStartOf="@+id/phone_number_edit_text"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/phone_country_code_label"
-        app:layout_constraintVertical_chainStyle="spread_inside"
-        android:layout_marginEnd="@dimen/offset_small_1" />
+        app:layout_constraintVertical_chainStyle="spread_inside" />
 
     <EditText
         android:id="@+id/phone_number_edit_text"
@@ -74,15 +68,15 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toEndOf="@+id/phone_country_code_spinner"
         app:layout_constraintTop_toBottomOf="@+id/phone_number_label"
-        app:layout_constraintVertical_chainStyle="spread_inside" />
+        app:layout_constraintVertical_chainStyle="spread_inside"
+        tools:text="@tools:sample/us_phones" />
 
     <Button
         android:id="@+id/phone_positive_button"
+        style="@style/dialog_button"
         android:layout_width="@dimen/width_dialog_button_solo"
         android:layout_height="@dimen/offset_big_04"
-        android:background="@drawable/state_list_button_dialog"
         android:text="@string/button_ok"
-        android:textSize="@dimen/font_size_05"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/phone_number_edit_text"

@@ -18,7 +18,7 @@ import static android.support.test.espresso.assertion.ViewAssertions.doesNotExis
 import static android.support.test.espresso.matcher.ViewMatchers.withText;
 
 /**
- * This class contains method for checking if dialog with info about refusing RODO
+ * This class contains method for checking if dialog_window with info about refusing RODO
  * is not displayed.
  * @author Dominik Kreński
  * @version 1.0

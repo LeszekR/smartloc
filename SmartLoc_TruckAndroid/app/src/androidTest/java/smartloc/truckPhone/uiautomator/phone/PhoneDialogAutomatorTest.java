@@ -104,7 +104,7 @@ public class PhoneDialogAutomatorTest {
         UiScrollable spinner;
 
         try {
-            // Check if RODO dialog is displayed
+            // Check if RODO dialog_window is displayed
             objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
             assertThat(objectList, hasSize(1));
 
@@ -155,7 +155,7 @@ public class PhoneDialogAutomatorTest {
 
             positiveButton.click();
 
-            // Check if RODO dialog is displayed
+            // Check if RODO dialog_window is displayed
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/rodo_text_view"));
             assertThat(objectList, hasSize(1));
             objectList.clear();
@@ -174,7 +174,7 @@ public class PhoneDialogAutomatorTest {
 
             positiveButton.click();
 
-            // Wait until phone number dialog appears
+            // Wait until phone number dialog_window appears
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/phone_number_title")), LAUNCH_TIMEOUT);
 
             // Find spinner element with text PL and click
@@ -226,7 +226,7 @@ public class PhoneDialogAutomatorTest {
 
             device.wait(Until.hasObject(By.text("PL")), LAUNCH_TIMEOUT);
 
-            // Check if no phone dialog is displayed
+            // Check if no phone dialog_window is displayed
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_edit_text"));
             assertThat(objectList, hasSize(0));
 

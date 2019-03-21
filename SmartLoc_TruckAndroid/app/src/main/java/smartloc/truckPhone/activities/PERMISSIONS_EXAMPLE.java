@@ -41,7 +41,7 @@ public class PERMISSIONS_EXAMPLE {
 //                        //permission is denied (this is the first time, when "never ask again" is
 //                        // not checked) so ask again explaining the usage of permission
 //                        // shouldShowRequestPermissionRationale will return true
-//                        //show the dialog or snackbar saying its necessary and try again otherwise proceed with setup.
+//                        //show the dialog_window or snackbar saying its necessary and try again otherwise proceed with setup.
 //                        boolean demandSms = ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.SEND_SMS);
 //                        boolean demandFineLoc = ActivityCompat.shouldShowRequestPermissionRationale(this, Manifest.permission.ACCESS_FINE_LOCATION);
 //
@@ -51,7 +51,7 @@ public class PERMISSIONS_EXAMPLE {
 //
 //                                    new DialogInterface.OnClickListener() {
 //                                        @Override
-//                                        public void onClick(DialogInterface dialog, int which) {
+//                                        public void onClick(DialogInterface dialog_window, int which) {
 //                                            switch (which) {
 //                                                case DialogInterface.BUTTON_POSITIVE:
 //                                                    checkAndRequestPermissions();

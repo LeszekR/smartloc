@@ -24,7 +24,7 @@ public class TurnOnTrackingTimeDialog {
     @NonNull
     public static Dialog newInstance(@NonNull Activity activity) {
 
-        // show tracking-off dialog
+        // show tracking-off dialog_window
         final Dialog dialog = new Dialog(activity);
 
         dialog.setContentView(R.layout.dialog_turn_on_tracking_time);

@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Handler;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
+import android.widget.Toast;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -38,8 +39,6 @@ import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
-import static smartloc.truckPhone.activities.BaseActivity.*;
-
 
 //==================================================================================================
 public class Main extends Application {
@@ -68,7 +67,8 @@ public class Main extends Application {
 //    private boolean permissionsGranted = false;
 
     // late-created
-    private boolean lateInitDone;
+//    private boolean lateInitDone;
+//    private boolean holdUpdates;
     private PersistentData persistentData;
     private LocationTracker locationTracker;
     private NotificationDialogFragment dialogFragment;
@@ -163,12 +163,20 @@ public class Main extends Application {
      */
     private void triggerUpdateOfEverything() {
 
-        // The app must be granted all required permissions. Otherwise its operation is useless.
-        if (!Permissions.checkIfAllPermissionsAreGranted(BaseActivity.getCurrentActivity()))
-            return;
-
-        if (!persistentData.isRodoAccepted())
-            return;
+//        if (holdUpdates)
+//            return;
+//
+//        // The app must be granted all required permissions. Otherwise its operation is useless.
+//        if (BaseActivity.getCurrentActivity() != null)
+//            if (!Permissions.checkIfAllPermissionsAreGranted(BaseActivity.getCurrentActivity())) {
+//                Toast.makeText(BaseActivity.getCurrentActivity(), "Permissions in Main.loop", Toast.LENGTH_SHORT).show();
+//                return;
+//            }
+//
+//        if (!persistentData.isRodoAccepted()){
+//            Toast.makeText(BaseActivity.getCurrentActivity(), "RODO in Main.loop", Toast.LENGTH_SHORT).show();
+//            return;
+//        }
 
         // locationTracker may be stopped if the user has not accepted permissions.
         // If so - here it is started when the permissions are granted.
@@ -200,6 +208,8 @@ public class Main extends Application {
     //==============================================================================================
     private boolean checkPermisRodoPhoneGoogle(Activity activity) {
 
+//        setHoldUpdates(true);
+
         if (!checkPermissions(activity)) {
             TrackingOnOff.stopTracking();
             return false;
@@ -228,6 +238,7 @@ public class Main extends Application {
         else
             TrackingOnOff.stopTracking();
 
+//        setHoldUpdates(false);
         return true;
     }
 
@@ -237,12 +248,8 @@ public class Main extends Application {
         BaseActivity baseActivity = (BaseActivity) activity;
 
         // PERMISSIONS accepted
-        // Set default values for permissions to enable checking them in other activities or when
-        // user disables any
         // .............................................................
         if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
-//            baseActivity.setReturnFromSettings(false);
-//            baseActivity.setReturnFromCallback(false);
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
             return true;
@@ -343,7 +350,7 @@ public class Main extends Application {
 //
 //        MyLog.v(LOG_TAG, "Late init.");
 //
-////        // Display RODO dialog
+////        // Display RODO dialog_window
 ////        if (persistentData.isFirstRun()) {
 ////            ((BaseActivity) activity).startRodoActivity();
 ////            persistentData.setFirstRun(false);
@@ -405,7 +412,7 @@ public class Main extends Application {
 
             int statusCode = lastNetworkRequestStatus.getStatusCode();
 
-            // if it's HTTP_UNAUTHORIZED, then show the dialog only if the password we used
+            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
             // is the same we have now (it could change in the meantime)
 //            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
             boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
@@ -473,4 +480,9 @@ public class Main extends Application {
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
     }
+
+//    //----------------------------------------------------------------------------------------------
+//    public void setHoldUpdates(boolean wait) {
+//        holdUpdates = wait;
+//    }
 }

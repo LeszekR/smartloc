@@ -20,7 +20,7 @@ import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static android.support.test.espresso.matcher.ViewMatchers.withText;
 
 /**
- * This class contains methods that are used for testing behavior of dialog showing info
+ * This class contains methods that are used for testing behavior of dialog_window showing info
  * about refusing RODO agreement when application is running for the second time.
  *
  * @author Dominik Kreński
@@ -49,7 +49,7 @@ public class MainActivitySecondRunWithoutRodoAccepted {
     };
 
     /**
-     * This method is used for checking if dialog with info about refusing RODO is displayed.
+     * This method is used for checking if dialog_window with info about refusing RODO is displayed.
      */
     @Test
     public void checkIfRodoRefusedDialogIsDisplayed() {

@@ -2,17 +2,14 @@
 <android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="wrap_content"
-    android:background="@color/dialog_background"
-    android:padding="@dimen/offset_small_4">
+    style="@style/dialog_window">
 
     <TextView
         android:id="@+id/dialog_text_view"
+        style="@style/dialog_text"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/offset_big_01"
-        android:textSize="@dimen/font_size_03"
         app:layout_constraintBottom_toTopOf="@+id/dialog_positive_button"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
@@ -23,27 +20,29 @@
 
     <Button
         android:id="@+id/dialog_negative_button"
+        style="@style/dialog_button"
         android:layout_width="0dp"
         android:layout_height="@dimen/offset_big_04"
-        android:layout_marginEnd="@dimen/offset_small_1"
-        android:layout_marginRight="@dimen/offset_small_1"
-        android:background="@drawable/state_list_button_dialog"
+        android:layout_marginEnd="@dimen/offset_small_2"
+        android:layout_marginRight="@dimen/offset_small_2"
         app:layout_constraintEnd_toStartOf="@+id/dialog_positive_button"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintHorizontal_chainStyle="spread"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialog_positive_button" />
+        app:layout_constraintTop_toTopOf="@+id/dialog_positive_button"
+        tools:text="@tools:sample/full_names" />
 
     <Button
         android:id="@+id/dialog_positive_button"
+        style="@style/dialog_button"
         android:layout_width="0dp"
         android:layout_height="@dimen/offset_big_04"
-        android:background="@drawable/state_list_button_dialog"
-        android:gravity="center"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toEndOf="@+id/dialog_negative_button"
         app:layout_constraintTop_toBottomOf="@+id/dialog_text_view"
-        app:layout_constraintVertical_chainStyle="packed" />
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:text="@tools:sample/full_names" />
+
 </android.support.constraint.ConstraintLayout>

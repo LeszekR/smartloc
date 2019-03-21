@@ -13,7 +13,7 @@ import smartloc.truckPhone.activities.BaseActivity;
 
 /**
  * The user can disable tracking. It is done with the use of {@link smartloc.truckPhone.dialogs.TurnOnTrackingTimeDialog}.
- * In that dialog the user must set period of time after which the tracking will start automatically
+ * In that dialog_window the user must set period of time after which the tracking will start automatically
  * again.
  * This class does the auto-start of tracking.
  */

@@ -3,6 +3,7 @@
     <color name="colorPrimary">#3F51B5</color>
     <color name="colorPrimaryDark">#303F9F</color>
     <color name="colorAccent">#ff4081</color>
+    <color name="colorBlack">#000000</color>
 
     <!--buttons-->
     <color name="but_press_grad_gray_start">#717171</color>

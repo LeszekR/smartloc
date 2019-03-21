@@ -221,7 +221,7 @@ public class Util {
     /**
      * Method that is responsible for creating various kinds of dialogs describing network errors.
      *
-     * @param activity   Activity on which dialog will be displayed
+     * @param activity   Activity on which dialog_window will be displayed
      * @param statusCode HTTP status code
      * @param response   Response from the server
      * @return New instance of NotificationDialogFragment
