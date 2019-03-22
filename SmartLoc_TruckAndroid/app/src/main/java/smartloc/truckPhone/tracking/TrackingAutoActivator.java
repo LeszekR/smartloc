@@ -1,13 +1,9 @@
 package smartloc.truckPhone.tracking;
 
-import android.widget.Toast;
-
 import java.util.Date;
 
 import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.activities.BaseActivity;
 
 
@@ -33,7 +29,7 @@ public class TrackingAutoActivator {
             Date now = new Date();
 
             if( activateDate.before(now) ) {
-                TrackingOnOff.startTracking();
+                TrackingOnOff.enableTrackingInPersistent();
                 disable();
 
                 // update tracking state_list_button_main

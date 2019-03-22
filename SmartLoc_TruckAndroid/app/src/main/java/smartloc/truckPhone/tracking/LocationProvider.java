@@ -11,7 +11,10 @@ import android.support.annotation.Nullable;
 import android.support.v4.app.ActivityCompat;
 
 import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
+
+import static android.content.Context.LOCATION_SERVICE;
 
 
 /**
@@ -203,5 +206,10 @@ class LocationProvider implements LocationListener {
         boolean accessCoarseGranted = accessCoarseLoc == PackageManager.PERMISSION_GRANTED;
 
         return accessFineGranted && accessCoarseGranted;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public boolean isGpsOn() {
+        return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
 }

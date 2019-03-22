@@ -5,9 +5,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.os.Bundle;
-import android.support.constraint.ConstraintLayout;
-import android.support.constraint.Group;
-import android.text.Layout;
 import android.view.View;
 import android.widget.Button;
 
@@ -137,8 +134,7 @@ public class MainActivity extends BaseActivity {
         if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
             trackingButton.setText(R.string.button_tracking_disable);
             trackingButton.getBackground().setColorFilter(Color.argb(255, 220, 255, 220), PorterDuff.Mode.MULTIPLY);
-        }
-        else {
+        } else {
             trackingButton.setText(R.string.button_tracking_enable);
             trackingButton.getBackground().setColorFilter(Color.argb(255, 255, 220, 220), PorterDuff.Mode.MULTIPLY);
         }
@@ -165,15 +161,14 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     private void toggleTracking() {
         if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
-            Dialog dialog = TurnOnTrackingTimeDialog.newInstance(this);
-            dialog.show();
-            // tracking state_list_button_main will be updated asynchronously in TurnOnTrackingTimeDialog
-        }
-        else {
+            TurnOnTrackingTimeDialog.newInstance(this).show();
+            // updateTrackingButton() will be done asynchronously in TurnOnTrackingTimeDialog
+        } else {
             Main.getInstance().getTrackingAutoActivator().disable();
-            TrackingOnOff.startTracking();
-            Util.askTurnOnGpsIfShould(this);
+            TrackingOnOff.enableTrackingInPersistent();
             updateTrackingButton();
+            // uruchomienie gps sprawdzane jest w checkPermisRodoPhoneGoogle() cyklicznie
+//            if (!Util.isGpsOn()) Util.askTurnOnGps(this);
         }
     }
 
@@ -186,12 +181,12 @@ public class MainActivity extends BaseActivity {
 
         Button button = findViewById(R.id.button_exit);
         button.setOnLongClickListener(new View.OnLongClickListener() {
-              @Override
-              public boolean onLongClick(View view) {
-                  startActivity(new Intent(activity, DebugActivity.class));
-                  return false;
-              }
-          }
+                                          @Override
+                                          public boolean onLongClick(View view) {
+                                              startActivity(new Intent(activity, DebugActivity.class));
+                                              return false;
+                                          }
+                                      }
         );
     }
 }

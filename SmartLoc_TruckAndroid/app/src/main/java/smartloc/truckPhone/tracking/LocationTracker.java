@@ -105,4 +105,9 @@ public class LocationTracker {
     public boolean isRunning() {
         return isRunning;
     }
+
+    //----------------------------------------------------------------------------------------------
+    public boolean isGpsOn() {
+        return gps.isGpsOn();
+    }
 }

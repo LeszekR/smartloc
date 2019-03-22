@@ -7,7 +7,6 @@ import android.net.Uri;
 import android.os.Handler;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
-import android.widget.Toast;
 
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
@@ -68,7 +67,9 @@ public class Main extends Application {
 
     // late-created
 //    private boolean lateInitDone;
-//    private boolean holdUpdates;
+    private boolean waitForPermissions = false;
+    private boolean waitForInput = false;
+    private boolean permissionsRodoGranted;
     private PersistentData persistentData;
     private LocationTracker locationTracker;
     private NotificationDialogFragment dialogFragment;
@@ -86,7 +87,7 @@ public class Main extends Application {
     }
 
 
-    // PUBLIC
+    // ACTIVITY LIFE-CYCLE CALLBACKS
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity) {
     }
@@ -97,7 +98,7 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
-        checkPermisRodoPhoneGoogle(activity);
+//        checkPermisRodoPhoneGoogle(activity);
         showLastNetworkError(activity);
     }
 
@@ -114,8 +115,58 @@ public class Main extends Application {
     }
 
 
+    // INIT
+    //==============================================================================================
+    private void init() {
+
+        // instantiate late-created components
+        persistentData = new PersistentData();
+        locationTracker = new LocationTracker(this);
+
+        // debug init
+        DebugSettings.doDebugInit();
+        MyLog.v(LOG_TAG, "Initializing.");
+
+        // Start the loop of regular sending data, requests, turning on activities, etc.
+        // - everything that will be done in regular intervals, set in time-interval variables
+        // associated with each of corresponding activities.
+        startUpdateTimerLoop();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void showLastNetworkError(Activity activity) {
+        LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+
+        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
+
+            int statusCode = lastNetworkRequestStatus.getStatusCode();
+
+            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
+            // is the same we have now (it could change in the meantime)
+//            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
+
+            String persistentPassword = persistentData.getPassword();
+            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
+            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+
+            if (unauthorized || samePassword) {
+                // set password to null because it's invalid
+                persistentData.setPassword(null);
+                NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
+                        activity, statusCode, lastNetworkRequestStatus.getResponse());
+                networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
+                networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
+                        "NETWORK_ERROR_DIALOG");
+            }
+            persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
+        }
+    }
+
+
     // MAIN LOOP OF THE APPLICATION
     //==============================================================================================
+
     /**
      * Starts timer which will regularly try to send all pending requests and turn on all switched
      * off activities  - by calling <code>triggerUpdateOfEverything()</code> on the controllers of those.
@@ -151,6 +202,7 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
+
     /**
      * Tries to send all pending requests, do all periodically repeated jobs and turn on all
      * switched off activities - by calling <code>update()</code> on the controllers of those.
@@ -163,20 +215,8 @@ public class Main extends Application {
      */
     private void triggerUpdateOfEverything() {
 
-//        if (holdUpdates)
-//            return;
-//
-//        // The app must be granted all required permissions. Otherwise its operation is useless.
-//        if (BaseActivity.getCurrentActivity() != null)
-//            if (!Permissions.checkIfAllPermissionsAreGranted(BaseActivity.getCurrentActivity())) {
-//                Toast.makeText(BaseActivity.getCurrentActivity(), "Permissions in Main.loop", Toast.LENGTH_SHORT).show();
-//                return;
-//            }
-//
-//        if (!persistentData.isRodoAccepted()){
-//            Toast.makeText(BaseActivity.getCurrentActivity(), "RODO in Main.loop", Toast.LENGTH_SHORT).show();
-//            return;
-//        }
+        if (!checkPermisRodoPhoneGoogle())
+            return;
 
         // locationTracker may be stopped if the user has not accepted permissions.
         // If so - here it is started when the permissions are granted.
@@ -206,39 +246,53 @@ public class Main extends Application {
 
     // PERMISSIONS, RODO, GOOGLE
     //==============================================================================================
-    private boolean checkPermisRodoPhoneGoogle(Activity activity) {
+    private boolean checkPermisRodoPhoneGoogle() {
 
-//        setHoldUpdates(true);
+        Activity activity = BaseActivity.getCurrentActivity();
 
-        if (!checkPermissions(activity)) {
-            TrackingOnOff.stopTracking();
+        // If Android hasn't killed all our activities to reclaim resources - check permissions.
+        if (activity != null)
+            permissionsRodoGranted = checkPermissions(activity);
+
+
+        // If all our activities are dead or if permissions are being checked in parallel thread
+        // we will assume last state of permissions as valid for the time being.
+        // (checkPermissions called above runs on separate thread.)
+        if (!permissionsRodoGranted) {
+            TrackingOnOff.disableTrackingInPersistent();
             return false;
         }
+
+        // if there is a dialog on top - wait for it to be closed by the user
+        // waitForInput will be closed asynchronously in each dialog window
+        if (shouldWaitForInput())
+            return false;
+
 
         if (!persistentData.isRodoAccepted()) {
-            if (!(activity instanceof RodoActivity))
-                ((BaseActivity) activity).startRodoActivity();
-            TrackingOnOff.stopTracking();
+            TrackingOnOff.disableTrackingInPersistent();
+            ((BaseActivity) activity).startRodoActivity();
             return false;
         }
 
-        if (persistentData.getPhoneNumber() == null) {
+        if (persistentData.getPhoneNumber() == null && activity != null) {
             askForPhoneNo((MainActivity) activity);
             return false;
+        }
+
+        // We start tracking right away (asynchronously) not waiting for the phone No.
+        if (persistentData.isTrackingEnabled() && activity != null) {
+            if (Main.getInstance().getLocationTracker().isGpsOn())
+                TrackingOnOff.enableTrackingInPersistent();
+            else {
+                TrackingOnOff.disableTrackingInPersistent();
+                Util.askTurnOnGps(activity);
+            }
         }
 
         if (!Util.isGooglePlayServicesAvailable())
             ensureGooglePlayServicesAvailable(activity);
 
-
-        if (persistentData.isTrackingEnabled()) {
-            TrackingOnOff.startTracking();
-            Util.askTurnOnGpsIfShould(activity);
-        }
-        else
-            TrackingOnOff.stopTracking();
-
-//        setHoldUpdates(false);
         return true;
     }
 
@@ -250,10 +304,18 @@ public class Main extends Application {
         // PERMISSIONS accepted
         // .............................................................
         if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
+            waitForPermissions = false;
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
             return true;
         }
+
+
+        // PERMISSIONS have been reverted or not granted yet - make sure dialog is created just once
+        // .............................................................
+        if (waitForPermissions) return false;
+        waitForPermissions = true;
+
 
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
@@ -317,66 +379,6 @@ public class Main extends Application {
         phoneDialogFragment.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 
-
-    // INIT
-    //==============================================================================================
-    private void init() {
-
-        // instantiate late-created components
-        persistentData = new PersistentData();
-        locationTracker = new LocationTracker(this);
-
-        // debug init
-        DebugSettings.doDebugInit();
-
-        MyLog.v(LOG_TAG, "Initializing.");
-
-        // init everything that depends on google play services
-        tryInitEverythingWhichDependsOnGooglePlayServices();
-
-        // Start the loop of regular sending data, requests, turning on activities, etc.
-        // - everything that will be done in regular intervals, set in time-interval variables
-        // associated with each of corresponding activities.
-        startUpdateTimerLoop();
-    }
-    //----------------------------------------------------------------------------------------------
-//    private void checkLateInit(@NonNull Activity activity) {
-
-//
-//        if (lateInitDone)
-//            return;
-//
-//        lateInitDone = true;
-//
-//        MyLog.v(LOG_TAG, "Late init.");
-//
-////        // Display RODO dialog_window
-////        if (persistentData.isFirstRun()) {
-////            ((BaseActivity) activity).startRodoActivity();
-////            persistentData.setFirstRun(false);
-////        }
-////
-////        // If application is launched second time, check RODO agreement, if refused, show info
-////        // and close up
-////        else if (!persistentData.isRodoAccepted()) {
-////            NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-////                    getResources().getString(R.string.rodo_notification_title),
-////                    getResources().getString(R.string.rodo_notification_message),
-////                    "",
-////                    getResources().getString(R.string.button_quit_smartloc)
-////            );
-////            fragment.setCancelable(false);
-////            fragment.setPositiveButtonListener(v -> {
-////                fragment.dismiss();
-////                activity.finish();
-////                Util.exit();
-////            });
-////            fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "REJECT_TAG");
-////        }
-//
-//        checkPermisRodoPhoneGoogle(activity);
-//}
-
     //----------------------------------------------------------------------------------------------
     private void ensureGooglePlayServicesAvailable(Activity activity) {
 
@@ -405,33 +407,12 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void showLastNetworkError(Activity activity) {
-        LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+    private boolean shouldWaitForInput() {
+        if (waitForInput)
+            return true;
 
-        if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
-
-            int statusCode = lastNetworkRequestStatus.getStatusCode();
-
-            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
-            // is the same we have now (it could change in the meantime)
-//            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
-            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
-
-            String persistentPassword = persistentData.getPassword();
-            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
-            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
-
-            if (unauthorized || samePassword) {
-                // set password to null because it's invalid
-                persistentData.setPassword(null);
-                NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
-                        activity, statusCode, lastNetworkRequestStatus.getResponse());
-                networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
-                networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
-                        "NETWORK_ERROR_DIALOG");
-            }
-            persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
-        }
+        setWaitForInput(true);
+        return false;
     }
 
 
@@ -481,8 +462,8 @@ public class Main extends Application {
         return trackingAutoActivator;
     }
 
-//    //----------------------------------------------------------------------------------------------
-//    public void setHoldUpdates(boolean wait) {
-//        holdUpdates = wait;
-//    }
+    //----------------------------------------------------------------------------------------------
+    public void setWaitForInput(boolean wait) {
+        waitForInput = wait;
+    }
 }

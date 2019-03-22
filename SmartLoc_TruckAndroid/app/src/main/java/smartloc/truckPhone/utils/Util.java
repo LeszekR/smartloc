@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
@@ -28,12 +29,13 @@ import java.util.Locale;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
-import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.tracking.TrackingOnOff;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
+
+import static android.content.Context.LOCATION_SERVICE;
 
 
 //==================================================================================================
@@ -171,7 +173,7 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     public static void exit() {
-        TrackingOnOff.stopTracking();
+        TrackingOnOff.disableTrackingInPersistent();
         android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }
@@ -182,14 +184,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void askTurnOnGpsIfShould(@NonNull Activity activity) {
-
-        if (!Main.getInstance().getPersistentData().isTrackingEnabled())
-            return;
-
-        if (isGpsOn())
-            return;
-
+    public static void askTurnOnGps(@NonNull Activity activity) {
         NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                 activity.getResources().getString(R.string.turn_on_gps_title),
                 activity.getResources().getString(R.string.turn_on_gps),
@@ -206,15 +201,15 @@ public class Util {
         });
     }
 
-    //----------------------------------------------------------------------------------------------
-    public static boolean isGpsOn() {
-        try {
-            return Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
-        } catch (Settings.SettingNotFoundException e) {
-            MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
-            return false;
-        }
-    }
+//    //----------------------------------------------------------------------------------------------
+//    public static boolean isGpsOn() {
+//                try {
+//            return Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
+//        } catch (Settings.SettingNotFoundException e) {
+//            MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+//            return false;
+//        }
+//    }
 
     //----------------------------------------------------------------------------------------------
 

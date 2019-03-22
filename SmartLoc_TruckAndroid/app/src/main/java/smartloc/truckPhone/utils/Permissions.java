@@ -24,7 +24,7 @@ public class Permissions {
 
     // NECESSARY PERMISSIONS LIST
     //==============================================================================================
-    private static final String[] APP_PERMISSIONS = {
+    private static final String[] APP_PERMISSIONS_ARRAY = {
             Manifest.permission.INTERNET,
             Manifest.permission.ACCESS_NETWORK_STATE,
             Manifest.permission.ACCESS_FINE_LOCATION,
@@ -41,7 +41,7 @@ public class Permissions {
     //==============================================================================================
     public static boolean checkIfAllPermissionsAreGranted(Activity activity) {
 
-        for (String permission : APP_PERMISSIONS)
+        for (String permission : APP_PERMISSIONS_ARRAY)
             if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
                 return false;
 
@@ -53,7 +53,7 @@ public class Permissions {
 
         List<String> permissions = new LinkedList<>();
 
-        for (String permission : APP_PERMISSIONS) {
+        for (String permission : APP_PERMISSIONS_ARRAY) {
             if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
                 permissions.add(permission);
         }

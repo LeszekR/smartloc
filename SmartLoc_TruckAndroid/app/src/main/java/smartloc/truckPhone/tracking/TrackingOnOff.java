@@ -30,7 +30,7 @@ public class TrackingOnOff {
 
     // PUBLIC
     //==============================================================================================
-    public static void startTracking() {
+    public static void enableTrackingInPersistent() {
         MyLog.i(LOG_TAG, "Starting tracking.");
 
         // activate tracking
@@ -41,7 +41,7 @@ public class TrackingOnOff {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void stopTracking() {
+    public static void disableTrackingInPersistent() {
         MyLog.i(LOG_TAG, "Stopping tracking.");
 
         // stop tracking

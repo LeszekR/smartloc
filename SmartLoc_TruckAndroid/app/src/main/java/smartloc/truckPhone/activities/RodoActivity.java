@@ -11,6 +11,7 @@ import smartloc.truckPhone.R;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
+import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -53,6 +54,13 @@ public class RodoActivity extends FragmentActivity {
                 dialogFragment.show(getSupportFragmentManager(), DIALOG_TAG);
             }
         });
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Main.getInstance().setWaitForInput(false);
     }
 
     //----------------------------------------------------------------------------------------------

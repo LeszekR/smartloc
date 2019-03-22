@@ -66,7 +66,7 @@ public class TurnOnTrackingTimeDialog {
 
                 // switch off tracking
                 // (only after saving current location, otherwise it can't be accessed in LocationReadSave.getLocation())
-                TrackingOnOff.stopTracking();
+                TrackingOnOff.disableTrackingInPersistent();
 
                 // set time after which tracking will be automatically activated
                 int hours = hoursPicker.getValue();

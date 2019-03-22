@@ -162,10 +162,10 @@ public abstract class BaseActivity
     public void setReturnFromCallback(boolean returnFromCallback) {
         this.returnFromCallback = returnFromCallback;
     }
-    //----------------------------------------------------------------------------------------------
-    public boolean isReturnFromCallback() {
-        return returnFromCallback;
-    }
+//    //----------------------------------------------------------------------------------------------
+//    public boolean isReturnFromCallback() {
+//        return returnFromCallback;
+//    }
 
 
     //----------------------------------------------------------------------------------------------
