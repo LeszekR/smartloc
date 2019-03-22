@@ -36,7 +36,7 @@ public abstract class BaseActivity
     private static final String DIALOG_TAG = "notification_dialog";
 
     private boolean returnFromCallback = false;
-    private boolean dontAskAgainChecked =false;
+    private boolean dontAskAgainChecked = false;
     private boolean returnFromSettings = false;
 
 
@@ -74,39 +74,60 @@ public abstract class BaseActivity
     }
 
 
-
     // ActivityCompat.OnRequestPermissionsResultCallback
     //==============================================================================================
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
-
-        List<String> nonGrantedPermissions = new ArrayList<>();
-
         if (requestCode == Config.PERMISSIONS_REQUEST_CODE) {
 
-            // Get permission grant results
-            for (int i = 0; i < grantResults.length; i++) {
+            // if request for permissions has not been cancelled ...
+            if (grantResults.length > 0) {
 
-                // Add only permissions that are not granted
-                if (grantResults[i] == PackageManager.PERMISSION_DENIED)
-                    nonGrantedPermissions.add(permissions[i]);
-            }
-
-            // Check if all permissions are granted
-            if (!nonGrantedPermissions.isEmpty()) {
-                for (String permission : nonGrantedPermissions) {
-                    if (ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
-                        dontAskAgainChecked = false;
-                        returnFromCallback = true;
-                    }
-                    else {
-                        dontAskAgainChecked = true;
-                        returnFromCallback = true;
-                        break;
+                // ... check if any permission was marked "Don't ask again"
+                for (int i = 0; i < grantResults.length; i++) {
+                    if (grantResults[i] == PackageManager.PERMISSION_DENIED) {
+                        if (ActivityCompat.shouldShowRequestPermissionRationale(this, permissions[i]))
+                            dontAskAgainChecked = false;
+                        else {
+                            dontAskAgainChecked = true;
+                            break;
+                        }
                     }
                 }
             }
+
+            // Release lock preventing opening more than one permissions dialog in Main.checkPermissions(..)
+            Main.getInstance().setWaitForPermissions(false);
         }
+
+
+//        List<String> nonGrantedPermissions = new ArrayList<>();
+//
+//        if (requestCode == Config.PERMISSIONS_REQUEST_CODE) {
+//
+//            // Get permission grant results
+//            for (int i = 0; i < grantResults.length; i++) {
+//
+//                // Add only permissions that are not granted
+//                if (grantResults[i] == PackageManager.PERMISSION_DENIED)
+//                    nonGrantedPermissions.add(permissions[i]);
+//            }
+//
+//            // Check if all permissions are granted
+//            if (!nonGrantedPermissions.isEmpty()) {
+//                for (String permission : nonGrantedPermissions) {
+//                    if (ActivityCompat.shouldShowRequestPermissionRationale(this, permission)) {
+//                        dontAskAgainChecked = false;
+//                        returnFromCallback = true;
+//                    }
+//                    else {
+//                        dontAskAgainChecked = true;
+//                        returnFromCallback = true;
+//                        break;
+//                    }
+//                }
+//            }
+//        }
     }
 
 
@@ -172,6 +193,7 @@ public abstract class BaseActivity
     public void setReturnFromSettings(boolean value) {
         returnFromSettings = value;
     }
+
     //----------------------------------------------------------------------------------------------
     public boolean isReturnFromSettings() {
         return returnFromSettings;
@@ -182,6 +204,7 @@ public abstract class BaseActivity
     public void setDontAskAgainChecked(boolean value) {
         dontAskAgainChecked = value;
     }
+
     //----------------------------------------------------------------------------------------------
     public boolean isDontAskAgainChecked() {
         return dontAskAgainChecked;

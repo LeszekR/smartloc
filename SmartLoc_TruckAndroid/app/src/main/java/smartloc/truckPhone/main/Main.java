@@ -98,6 +98,8 @@ public class Main extends Application {
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
 //        checkPermisRodoPhoneGoogle(activity);
+        Main.getInstance().setWaitForPermissions(false);
+        Main.getInstance().setWaitForInput(false);
         showLastNetworkError(activity);
     }
 
@@ -307,7 +309,7 @@ public class Main extends Application {
         if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
-            waitForUserPermissions = false;
+            setWaitForPermissions(false);
             return;
         }
 
@@ -315,7 +317,7 @@ public class Main extends Application {
         // PERMISSIONS have been reverted or not granted yet - make sure dialog is created just once
         // .............................................................
         if (waitForUserPermissions) return;
-        waitForUserPermissions = true;
+        setWaitForPermissions(true);
 
 
         // FIRST RUN and not all PERMISSIONS accepted
@@ -335,8 +337,8 @@ public class Main extends Application {
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
             dialogFragment.setPositiveButtonListener(v -> {
-                baseActivity.setReturnFromCallback(false);
                 dialogFragment.dismiss();
+                Main.getInstance().setWaitForPermissions(false);
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
             });
             dialogFragment.setNegativeButtonListener(v -> Util.exit());
@@ -355,8 +357,8 @@ public class Main extends Application {
                     getResources().getString(R.string.disabled_permission_positive_button_text)
             );
             dialogFragment.setPositiveButtonListener(v -> {
-                baseActivity.setReturnFromSettings(true);
                 dialogFragment.dismiss();
+                Main.getInstance().setWaitForPermissions(false);
                 Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", getPackageName(), null));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -464,4 +466,7 @@ public class Main extends Application {
     public void setWaitForInput(boolean wait) {
         waitForInput = wait;
     }
+
+    //----------------------------------------------------------------------------------------------
+    public void setWaitForPermissions(boolean wait) { waitForUserPermissions = wait; }
 }
