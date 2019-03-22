@@ -3,6 +3,7 @@ package smartloc.truckPhone.utils;
 import android.Manifest;
 import android.app.Activity;
 import android.content.pm.PackageManager;
+import android.os.Build;
 import android.support.v4.app.ActivityCompat;
 import android.support.v4.content.ContextCompat;
 
@@ -41,6 +42,19 @@ public class Permissions {
     //==============================================================================================
     public static boolean checkIfAllPermissionsAreGranted(Activity activity) {
 
+        /**
+         * ANDROID VERSION LOWER THAN 6
+         * "Beginning with Android 6.0 (API level 23), users grant and revoke app permissions 
+         * at run time, instead of doing so when they install the app. [...]
+         * Prior to Android 6.0, you could reasonably assume that if your app is running at all, 
+         * it has all the permissions it declares in the app manifest." 
+         * source:
+         * https://developer.android.com/training/permissions/usage-notes
+         */
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
+            return true;
+
+        // Android version 6 and above
         for (String permission : APP_PERMISSIONS_ARRAY)
             if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
                 return false;

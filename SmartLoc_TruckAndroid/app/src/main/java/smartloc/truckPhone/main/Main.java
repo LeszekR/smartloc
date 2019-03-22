@@ -18,7 +18,6 @@ import java.net.HttpURLConnection;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.activities.MainActivity;
-import smartloc.truckPhone.activities.RodoActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
@@ -67,9 +66,9 @@ public class Main extends Application {
 
     // late-created
 //    private boolean lateInitDone;
-    private boolean waitForPermissions = false;
+    private boolean waitForUserPermissions = false;
     private boolean waitForInput = false;
-    private boolean permissionsRodoGranted;
+    private boolean permissionsGranted;
     private PersistentData persistentData;
     private LocationTracker locationTracker;
     private NotificationDialogFragment dialogFragment;
@@ -252,41 +251,41 @@ public class Main extends Application {
 
         // If Android hasn't killed all our activities to reclaim resources - check permissions.
         if (activity != null)
-            permissionsRodoGranted = checkPermissions(activity);
+            checkPermissions(activity);
 
 
         // If all our activities are dead or if permissions are being checked in parallel thread
         // we will assume last state of permissions as valid for the time being.
         // (checkPermissions called above runs on separate thread.)
-        if (!permissionsRodoGranted) {
+        if (!permissionsGranted) {
             TrackingOnOff.disableTrackingInPersistent();
             return false;
         }
 
-        // if there is a dialog on top - wait for it to be closed by the user
-        // waitForInput will be closed asynchronously in each dialog window
+        // if there is a dialog on top - wait for it to be closed by the user.
+        // User will set waitForInput = false asynchronously in each dialog window.
         if (shouldWaitForInput())
             return false;
 
 
         if (!persistentData.isRodoAccepted()) {
             TrackingOnOff.disableTrackingInPersistent();
-            ((BaseActivity) activity).startRodoActivity();
+            if (activity != null)((BaseActivity) activity).startRodoActivity();
             return false;
         }
 
-        if (persistentData.getPhoneNumber() == null && activity != null) {
-            askForPhoneNo((MainActivity) activity);
+        if (persistentData.getPhoneNumber() == null) {
+            if (activity instanceof MainActivity) askForPhoneNo((MainActivity) activity);
             return false;
         }
 
         // We start tracking right away (asynchronously) not waiting for the phone No.
-        if (persistentData.isTrackingEnabled() && activity != null) {
+        if (persistentData.isTrackingEnabled()) {
             if (Main.getInstance().getLocationTracker().isGpsOn())
                 TrackingOnOff.enableTrackingInPersistent();
             else {
                 TrackingOnOff.disableTrackingInPersistent();
-                Util.askTurnOnGps(activity);
+                if (activity != null) Util.askTurnOnGps(activity);
             }
         }
 
@@ -297,24 +296,26 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-    private boolean checkPermissions(Activity activity) {
+    private void checkPermissions(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
+        permissionsGranted = Permissions.checkIfAllPermissionsAreGranted(activity);
+
 
         // PERMISSIONS accepted
         // .............................................................
-        if (Permissions.checkIfAllPermissionsAreGranted(activity)) {
-            waitForPermissions = false;
+        if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
-            return true;
+            waitForUserPermissions = false;
+            return;
         }
 
 
         // PERMISSIONS have been reverted or not granted yet - make sure dialog is created just once
         // .............................................................
-        if (waitForPermissions) return false;
-        waitForPermissions = true;
+        if (waitForUserPermissions) return;
+        waitForUserPermissions = true;
 
 
         // FIRST RUN and not all PERMISSIONS accepted
@@ -322,7 +323,6 @@ public class Main extends Application {
         if (persistentData.isFirsTimeAskingPermissions()) {
             persistentData.setFirstTimeAskingPermissions(false);
             Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
-            return false;
         }
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
@@ -343,7 +343,6 @@ public class Main extends Application {
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-            return false;
         }
 
         // STILL not all PERMISSIONS accepted but asking for them not possible now
@@ -367,7 +366,6 @@ public class Main extends Application {
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
-            return false;
         }
     }
 
