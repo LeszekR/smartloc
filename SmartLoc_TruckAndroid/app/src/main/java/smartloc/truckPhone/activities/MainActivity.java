@@ -180,13 +180,14 @@ public class MainActivity extends BaseActivity {
         final MainActivity activity = this;
 
         Button button = findViewById(R.id.button_exit);
-        button.setOnLongClickListener(new View.OnLongClickListener() {
-                                          @Override
-                                          public boolean onLongClick(View view) {
-                                              startActivity(new Intent(activity, DebugActivity.class));
-                                              return false;
-                                          }
-                                      }
+        button.setOnLongClickListener(
+                new View.OnLongClickListener() {
+                    @Override
+                    public boolean onLongClick(View view) {
+                        startActivity(new Intent(activity, DebugActivity.class));
+                        return false;
+                    }
+                }
         );
     }
 }

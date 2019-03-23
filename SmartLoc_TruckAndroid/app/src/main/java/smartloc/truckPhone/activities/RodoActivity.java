@@ -93,7 +93,7 @@ public class RodoActivity extends FragmentActivity {
             sendResponse(false);
             fragment.dismiss();
             RodoActivity.this.finish();
-            Util.exit();
+//            Util.exit();
         });
 
         return fragment;

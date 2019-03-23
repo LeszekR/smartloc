@@ -62,10 +62,8 @@ public class Main extends Application {
     private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
     @NonNull
     private LocationReadSave locationRecorder = new LocationReadSave();
-//    private boolean permissionsGranted = false;
 
     // late-created
-//    private boolean lateInitDone;
     private boolean waitForUserPermissions = false;
     private boolean waitForInput = false;
     private boolean permissionsGranted;
@@ -97,9 +95,14 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
-//        checkPermisRodoPhoneGoogle(activity);
-        Main.getInstance().setWaitForPermissions(false);
-        Main.getInstance().setWaitForInput(false);
+
+        // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
+        // but in case an activity is resumed between that loop cycles here they are additionally
+        // checked the moment an activity resumes.
+        // Those two calls to waitPermisRodoPhoneGoogle() will not lock each other since
+        // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
+        if (waitPermisRodoPhoneGoogle()) return;
+
         showLastNetworkError(activity);
     }
 
@@ -113,6 +116,8 @@ public class Main extends Application {
             phoneDialogFragment.dismiss();
             phoneDialogFragment = null;
         }
+        setWaitForPermissions(false);
+        setWaitForInput(false);
     }
 
 
@@ -129,7 +134,7 @@ public class Main extends Application {
         MyLog.v(LOG_TAG, "Initializing.");
 
         // Start the loop of regular sending data, requests, turning on activities, etc.
-        // - everything that will be done in regular intervals, set in time-interval variables
+        // - everything that will be done in regular intervals set in time-interval variables
         // associated with each of corresponding activities.
         startUpdateTimerLoop();
     }
@@ -216,11 +221,17 @@ public class Main extends Application {
      */
     private void triggerUpdateOfEverything() {
 
-        if (!checkPermisRodoPhoneGoogle())
+        // Permisssions and gps can be switched off by the user while SmartLoc is active and showing.
+        // Therefore they have to be checked regularly here, not only in BaseActivity.onResume().
+        // If the user switched any of them off - here they will be prompted to switch back on.
+        // (RODO, phone No and Google services can not but for the sake of code clarity they are
+        // checked together with permissions and gps in one function. Resuliting verhead is negligible
+        // since only simple values have to be read from shared preferences to check those.)
+        if (waitPermisRodoPhoneGoogle())
             return;
 
-        // locationTracker may be stopped if the user has not accepted permissions.
-        // If so - here it is started when the permissions are granted.
+        // locationTracker may be stopped if the user withdrew permissions.
+        // If so - here it is started when the permissions are granted again.
         // Starts tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
         if (!locationTracker.isRunning())
@@ -245,56 +256,72 @@ public class Main extends Application {
     }
 
 
-    // PERMISSIONS, RODO, GOOGLE
+    // PERMISSIONS, RODO, GPS, GOOGLE
     //==============================================================================================
-    private boolean checkPermisRodoPhoneGoogle() {
+    private boolean waitPermisRodoPhoneGoogle() {
 
         Activity activity = BaseActivity.getCurrentActivity();
 
+        // PERMISSIONS
         // If Android hasn't killed all our activities to reclaim resources - check permissions.
         if (activity != null)
             checkPermissions(activity);
 
 
-        // If all our activities are dead or if permissions are being checked in parallel thread
-        // we will assume last state of permissions as valid for the time being.
-        // (checkPermissions called above runs on separate thread.)
+        // If all our activities are dead or if permissions are still being checked in parallel thread
+        // we will assume the last state of permissions as valid for the time being.
+        // (checkPermissions() called above runs on separate thread.)
         if (!permissionsGranted) {
             TrackingOnOff.disableTrackingInPersistent();
-            return false;
+            return true;
         }
 
-        // if there is a dialog on top - wait for it to be closed by the user.
-        // User will set waitForInput = false asynchronously in each dialog window.
-        if (shouldWaitForInput())
-            return false;
+        // If there is a dialog on top - wait for it to be closed by the user.
+        // User will release it (set waitForInput = false) asynchronously in each dialog window.
+        // It will also be released automatically in onPause (for dialogs) or onStop (for RodoActivity)
+        if (waitForInput)
+            return true;
 
 
+        // RODO
         if (!persistentData.isRodoAccepted()) {
             TrackingOnOff.disableTrackingInPersistent();
-            if (activity != null)((BaseActivity) activity).startRodoActivity();
-            return false;
+            if (activity != null){
+                setWaitForInput(true);
+                ((BaseActivity) activity).startRodoActivity();
+            }
+            return true;
         }
 
+        // PHONE NO
         if (persistentData.getPhoneNumber() == null) {
-            if (activity instanceof MainActivity) askForPhoneNo((MainActivity) activity);
-            return false;
+            if (activity instanceof MainActivity) {
+                setWaitForInput(true);
+                askForPhoneNo((MainActivity) activity);
+            }
+            return true;
         }
 
-        // We start tracking right away (asynchronously) not waiting for the phone No.
+        // PHONE GPS -> TRACKING
         if (persistentData.isTrackingEnabled()) {
             if (Main.getInstance().getLocationTracker().isGpsOn())
                 TrackingOnOff.enableTrackingInPersistent();
             else {
                 TrackingOnOff.disableTrackingInPersistent();
-                if (activity != null) Util.askTurnOnGps(activity);
+                if (activity != null) {
+                    setWaitForInput(true);
+                    Util.askTurnOnGps(activity);
+                }
             }
         }
 
+        // FIREBASE
         if (!Util.isGooglePlayServicesAvailable())
             ensureGooglePlayServicesAvailable(activity);
 
-        return true;
+
+        // All ok - do not wait any longer
+        return false;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -406,15 +433,6 @@ public class Main extends Application {
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
 
-    //----------------------------------------------------------------------------------------------
-    private boolean shouldWaitForInput() {
-        if (waitForInput)
-            return true;
-
-        setWaitForInput(true);
-        return false;
-    }
-
 
     //GETTERS
     //==============================================================================================
@@ -463,9 +481,7 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void setWaitForInput(boolean wait) {
-        waitForInput = wait;
-    }
+    public void setWaitForInput(boolean wait) { waitForInput = wait; }
 
     //----------------------------------------------------------------------------------------------
     public void setWaitForPermissions(boolean wait) { waitForUserPermissions = wait; }

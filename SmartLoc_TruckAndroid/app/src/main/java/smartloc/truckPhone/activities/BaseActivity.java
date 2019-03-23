@@ -142,17 +142,16 @@ public abstract class BaseActivity
                 boolean isRodoAccepted = data.getBooleanExtra(Config.RODO_RESPONSE, false);
                 Main.getInstance().getPersistentData().setRodoAccepted(isRodoAccepted);
 
-//                if (isRodoAccepted) {
-//                    Log.d(LOG_TAG, "Rodo zaakceptowane");
+                if (isRodoAccepted) {
+                    Log.d(LOG_TAG, "Rodo zaakceptowane");
 //                    Main.getInstance().getPersistentData().setRodoAccepted(true);
 //                    DebugSettings.doDebugLateInit();
-//                }
-//                else {
-//                    Log.d(LOG_TAG, "Rodo niezaakceptowane");
+                } else {
+                    Log.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    Main.getInstance().getPersistentData().setRodoAccepted(false);
-//                    this.finish();
-//                    Util.exit();
-//                }
+                    this.finish();
+                    Util.exit();
+                }
             }
         }
     }
