@@ -17,6 +17,7 @@ import java.util.List;
 
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.persistentData.PersistentData;
 import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;

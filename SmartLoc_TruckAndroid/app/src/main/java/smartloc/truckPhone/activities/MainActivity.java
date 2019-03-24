@@ -1,6 +1,5 @@
 package smartloc.truckPhone.activities;
 
-import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
@@ -9,6 +8,7 @@ import android.view.View;
 import android.widget.Button;
 
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
+import smartloc.truckPhone.dialogs.TrackingTimeDialogFragment;
 import smartloc.truckPhone.textMessages.TextMessageUIUtility;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.LanguageCodes;
@@ -16,7 +16,7 @@ import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.dialogs.TurnOnTrackingTimeDialog;
+
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingOnOff;
 
@@ -27,6 +27,9 @@ public class MainActivity extends BaseActivity {
     //Constants
     private static final String LOG_TAG = "MainActivity";
     private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
+    private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
+
+    private TrackingTimeDialogFragment trackingDialogFragment;
 
     @Override
     protected int getLayoutID() {
@@ -52,6 +55,17 @@ public class MainActivity extends BaseActivity {
         updateTrackingButton();
     }
 
+    //----------------------------------------------------------------------------------------------
+    @Override
+    protected void onPause() {
+
+        if (trackingDialogFragment != null) {
+            trackingDialogFragment.dismiss();
+            trackingDialogFragment = null;
+        }
+
+        super.onPause();
+    }
 
     // BUTTONS ONCLICK
     //==============================================================================================
@@ -161,9 +175,14 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     private void toggleTracking() {
         if (Main.getInstance().getPersistentData().isTrackingEnabled()) {
-            TurnOnTrackingTimeDialog.newInstance(this).show();
+            trackingDialogFragment = new TrackingTimeDialogFragment();
+            trackingDialogFragment.setCancelable(false);
+            trackingDialogFragment.setActivity(this);
+            trackingDialogFragment.setRetainInstance(true);
+            trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
             // updateTrackingButton() will be done asynchronously in TurnOnTrackingTimeDialog
-        } else {
+        }
+        else {
             Main.getInstance().getTrackingAutoActivator().disable();
             TrackingOnOff.enableTrackingInPersistent();
             updateTrackingButton();

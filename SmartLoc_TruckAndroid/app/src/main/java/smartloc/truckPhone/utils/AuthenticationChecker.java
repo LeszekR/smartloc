@@ -4,6 +4,7 @@ import com.google.firebase.iid.FirebaseInstanceId;
 
 import java.util.Set;
 
+import smartloc.truckPhone.communication.sendReceive.rawNetwork.RawReceiver_Push;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.communication.packet.Packet;
@@ -73,14 +74,7 @@ public class AuthenticationChecker {
             if (Util.getPhoneNumber() == null)
                 return;
 
-            // TODO zaktualizować obsługę firebase: https://firebase.google.com/docs/cloud-messaging/android/client
-            // TODO: https://firebase.google.com/docs/reference/android/com/google/firebase/messaging/FirebaseMessagingService
-            // TODO: https://firebase.google.com/docs/reference/android/com/google/firebase/iid/package-summary
-            String firebaseId = FirebaseInstanceId.getInstance().getToken();
-            // *******************************************
-            // TODO zastąpić prawdziwym firebaseId
-            firebaseId = "mock_firebase_id";
-            // *******************************************
+            String firebaseId = RawReceiver_Push.getCurrentFirebaseInstanceId();
 
             if (firebaseId == null) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");
