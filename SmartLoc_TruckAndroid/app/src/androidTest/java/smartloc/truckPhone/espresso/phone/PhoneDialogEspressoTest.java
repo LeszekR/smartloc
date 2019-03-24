@@ -3,9 +3,12 @@ package smartloc.truckPhone.espresso.phone;
 import android.Manifest;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.support.test.InstrumentationRegistry;
+import android.support.test.espresso.Espresso;
 import android.support.test.rule.ActivityTestRule;
 import android.support.test.rule.GrantPermissionRule;
 import android.support.test.runner.AndroidJUnit4;
+import android.support.test.uiautomator.UiDevice;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
@@ -88,6 +91,10 @@ public class PhoneDialogEspressoTest {
                 .perform(click())
                 .perform(clearText(),typeText(PARTIAL_NUMBER));
 
+//        // on small screens keyboard obscures our window - close it
+//        UiDevice mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+//        mDevice.pressBack();
+
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
     }
@@ -100,6 +107,9 @@ public class PhoneDialogEspressoTest {
                 .perform(click())
                 .perform(clearText(), typeText(WRONG_NUMBER));
 
+//        // on small screens keyboard obscures our window - close it
+//        Espresso.pressBack();
+
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
     }
@@ -111,6 +121,9 @@ public class PhoneDialogEspressoTest {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click())
                 .perform(clearText(), typeText(CORRECT_NUMBER));
+
+//        // on small screens keyboard obscures our window - close it
+//        Espresso.pressBack();
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(isEnabled()));

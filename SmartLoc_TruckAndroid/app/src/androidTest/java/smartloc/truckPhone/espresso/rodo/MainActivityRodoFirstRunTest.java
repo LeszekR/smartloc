@@ -30,6 +30,9 @@ import static android.support.test.InstrumentationRegistry.getInstrumentation;
 @RunWith(AndroidJUnit4.class)
 public class MainActivityRodoFirstRunTest {
 
+
+    // RULES
+    //==============================================================================================
     @Rule
     public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
 
@@ -48,6 +51,9 @@ public class MainActivityRodoFirstRunTest {
         }
     };
 
+
+    // TESTS
+    //==============================================================================================
     /**
      * This method is used for checking if RodoActivity is displayed properly when application
      * is running for the firs time.

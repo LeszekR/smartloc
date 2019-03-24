@@ -1,5 +1,7 @@
 package smartloc.truckPhone.espresso.rodo;
 
+
+//==================================================================================================
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.support.test.rule.ActivityTestRule;
@@ -14,6 +16,7 @@ import smartloc.truckPhone.activities.MainActivity;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
+import static android.support.test.espresso.action.ViewActions.click;
 import static android.support.test.espresso.action.ViewActions.pressBack;
 import static android.support.test.espresso.assertion.ViewAssertions.matches;
 import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
@@ -30,6 +33,9 @@ import static android.support.test.espresso.matcher.ViewMatchers.withText;
 @RunWith(AndroidJUnit4.class)
 public class MainActivitySecondRunWithoutRodoAccepted {
 
+
+    // RULES
+    //==============================================================================================
     @Rule
     public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
 
@@ -48,11 +54,17 @@ public class MainActivitySecondRunWithoutRodoAccepted {
         }
     };
 
+
+    // TESTS
+    //==============================================================================================
     /**
      * This method is used for checking if dialog_window with info about refusing RODO is displayed.
      */
     @Test
     public void checkIfRodoRefusedDialogIsDisplayed() {
+
+        onView(withText(R.string.rodo_ok_button_text))
+                .perform(click());
 
         onView(withText(R.string.button_quit_smartloc))
                 .check(matches(isDisplayed()));

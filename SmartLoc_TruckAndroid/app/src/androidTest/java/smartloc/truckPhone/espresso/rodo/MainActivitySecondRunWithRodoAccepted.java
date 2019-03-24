@@ -17,6 +17,8 @@ import static android.support.test.espresso.Espresso.onView;
 import static android.support.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static android.support.test.espresso.matcher.ViewMatchers.withText;
 
+
+//==================================================================================================
 /**
  * This class contains method for checking if dialog_window with info about refusing RODO
  * is not displayed.
@@ -27,6 +29,9 @@ import static android.support.test.espresso.matcher.ViewMatchers.withText;
 @RunWith(AndroidJUnit4.class)
 public class MainActivitySecondRunWithRodoAccepted {
 
+
+    // RULES
+    //==============================================================================================
     @Rule
     public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
 
@@ -45,6 +50,9 @@ public class MainActivitySecondRunWithRodoAccepted {
         }
     };
 
+
+    // TESTS
+    //==============================================================================================
     /**
      * This method checks if info about refusing RODO is not displayed.
      */

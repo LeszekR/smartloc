@@ -88,10 +88,8 @@ public class PhoneDialogAutomatorTest {
 
         // Launch the application
         Context context = InstrumentationRegistry.getInstrumentation().getContext();
-
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
-
         context.startActivity(intent);
 
         // Wait for activity to appear
@@ -128,11 +126,11 @@ public class PhoneDialogAutomatorTest {
             // Simulate random situation when activity goes into background
             device.pressHome();
 
-            // Start application from Recent Apps and check if there is only one instance of RodoDialog
+            // Start application from Recent Apps
             TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
-
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
+            // check if there is only one instance of RodoDialog
             objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
             assertThat(objectList, hasSize(1));
             objectList.clear();
