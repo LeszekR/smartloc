@@ -12,7 +12,6 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
@@ -77,7 +76,7 @@ public class RodoActivity extends FragmentActivity {
         NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
                 getResources().getString(R.string.rodo_notification_title),
                 getResources().getString(R.string.rodo_notification_message),
-                getResources().getString(R.string.rodo_notification_positive_button_text),
+                getResources().getString(R.string.buton_back_to_rodo),
                 getResources().getString(R.string.button_quit_smartloc)
         );
 

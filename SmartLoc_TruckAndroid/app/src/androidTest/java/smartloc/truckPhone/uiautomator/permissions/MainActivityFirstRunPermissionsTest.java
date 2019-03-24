@@ -28,6 +28,8 @@ import static org.hamcrest.Matchers.hasSize;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.TestUtil;
 
+
+//==================================================================================================
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
 public class MainActivityFirstRunPermissionsTest {
@@ -39,6 +41,9 @@ public class MainActivityFirstRunPermissionsTest {
 
     private UiDevice device;
 
+
+    // SET APP STATE
+    //==============================================================================================
     @Before
     public void startMainActivityFromHomeScreen() {
         SharedPreferences preferences = InstrumentationRegistry.getInstrumentation().getTargetContext()
@@ -66,9 +71,11 @@ public class MainActivityFirstRunPermissionsTest {
 
         // Wait for activity to appear
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), LAUNCH_TIMEOUT);
-
     }
 
+
+    // TESTS
+    //==============================================================================================
     @Test
     public void grantPermissionsWithSettingsActivity() {
 
@@ -84,45 +91,34 @@ public class MainActivityFirstRunPermissionsTest {
         device.pressHome();
 
         try {
-            // Start application from Recent Apps and check if there is only one instance of RodoDialog
+            // With app started from Recent Apps => there should be only one instance of RodoDialog
+            // ..........................................................................
             device.pressRecentApps();
             device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-
             TestUtil.findAppInRecentApps(device, APP_NAME).click();
-
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of RodoActivity class
             objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
             assertThat(objectList, hasSize(1));
-
-            // Clear objectList
             objectList.clear();
 
-            // Find and click RODO check box
-            checkBox = device.findObject(new UiSelector()
-                    .text(context.getString(R.string.rodo_check_box_text))
-                    .className("android.widget.CheckBox"));
 
-            checkBox.click();
+            // With RODO accepted => permission demands should appear
+            // With no "don't ask again" checked => no rationale-window should appear
+            // ..........................................................................
+            // Accept RODO
+            device.findObject(new UiSelector().text(context.getString(R.string.rodo_check_box_text)).className("android.widget.CheckBox")).click();
+            device.findObject(new UiSelector().text(context.getString(R.string.rodo_ok_button_text)).className("android.widget.Button")).click();
+            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
 
-            // Find and click Next state_list_button_main
-            positiveButton = device.findObject(new UiSelector()
-                    .text(context.getString(R.string.rodo_ok_button_text))
-                    .className("android.widget.Button"));
-
-            positiveButton.click();
-
-            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
-                    LAUNCH_TIMEOUT);
-
-            // Five dialogs about permissions should be displayed (one after another)
+            // Five dialogs with permissions should be displayed (one after another)
             // 0. Location -> deny
             // 1. Phone calls -> grant
             // 2. SMS -> deny
             // 3. Pictures and Camera -> deny
             // 4. File access -> deny
-            // Because I want to simulate situations when activity goes to the background, I don't use for loop
+            // Because we want to simulate situations when activity goes to the background, we don't use "for" loop
 
             for (int i = 0; i < 5; i++) {
                 negativeButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
@@ -144,8 +140,7 @@ public class MainActivityFirstRunPermissionsTest {
                         device.pressRecentApps();
                         device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
                         TestUtil.findAppInRecentApps(device, APP_NAME).click();
-                        device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
-                                LAUNCH_TIMEOUT);
+                        device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
 
                         // Check if there is no rationale dialog_window instance
                         objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
@@ -156,19 +151,14 @@ public class MainActivityFirstRunPermissionsTest {
                 }
             }
 
+
+            // With one permission granted => system should ask for the remaining ones
+            // With permissions being shown => rationale window should not appear
+            // ..........................................................................
             // Wait for rationale dialog_window and click Grant state_list_button_main
-            device.wait(Until.hasObject(By.text(context.getString(R.string.permissions_explanation_dialog_title))),
-                    LAUNCH_TIMEOUT);
-
-            // Find and click rationale message positive state_list_button_main
-            positiveButton = device.findObject(new UiSelector()
-                    .text(context.getString(R.string.permissions_explanation_dialog_positive_button_text))
-                    .className("android.widget.Button"));
-            positiveButton.click();
-
-            // Wait for system permission dialog_window (with Don't ask again option)
-            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")),
-                    LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.text(context.getString(R.string.permissions_explanation_dialog_title))), LAUNCH_TIMEOUT);
+            device.findObject(new UiSelector().text(context.getString(R.string.permissions_explanation_dialog_positive_button_text)).className("android.widget.Button")).click();
+            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
 
             // Four dialogs about permissions should be displayed with Don't ask again option (one after another)
             // 0. Location -> deny
@@ -178,9 +168,7 @@ public class MainActivityFirstRunPermissionsTest {
 
             for (int i = 0; i < 4; i++) {
                 negativeButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_deny_button");
-
                 positiveButton = TestUtil.findButtonByResourceId(device, "com.android.packageinstaller:id/permission_allow_button");
-
                 checkBox = device.findObject(new UiSelector()
                         .resourceId("com.android.packageinstaller:id/do_not_ask_checkbox")
                         .className("android.widget.CheckBox"));
@@ -216,16 +204,15 @@ public class MainActivityFirstRunPermissionsTest {
                 positiveButton.click();
             }
 
+
+            // With 2 permissions accepted and a "Don't ask again" checked => dialog "quit-go settings" shoud apopear
+            // With 5 dangerous permissions required by app => Settings should show 5 switches
+            // ..........................................................................
             // Wait for dialog_window with Settings message
-            device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))),
-                    LAUNCH_TIMEOUT);
+            device.wait(Until.hasObject(By.text(context.getString(R.string.disabled_permission_dialog_message))), LAUNCH_TIMEOUT);
 
             // Click Settings state_list_button_main
-            positiveButton = device.findObject(new UiSelector()
-                    .text(context.getString(R.string.disabled_permission_positive_button_text))
-                    .className("android.widget.Button"));
-
-            positiveButton.click();
+            device.findObject(new UiSelector().text(context.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
 
             // Wait for Settings activity
             device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
@@ -242,6 +229,10 @@ public class MainActivityFirstRunPermissionsTest {
             // Check if list contains exactly 5 elements
             assertThat(objectList, hasSize(5));
 
+
+            // With 1 permission still not granted => dialog "quit-open settings" should appear
+            // => there should be just one instance of the dialog
+            // ..........................................................................
             // Enable permissions at indexes 1 and 3
             objectList.get(1).click();
             objectList.get(3).click();
@@ -251,36 +242,28 @@ public class MainActivityFirstRunPermissionsTest {
 
             // Return to the application
             TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
-
             device.wait(Until.hasObject(By.res("android:id/alertTitle")), LAUNCH_TIMEOUT);
 
             // Check if there is only one instance of android:id/alertTitle
             objectList = device.findObjects(By.res("android:id/alertTitle"));
             assertThat(objectList, hasSize(1));
 
-            // Find settings state_list_button_main and click
-            positiveButton = device.findObject(new UiSelector()
-                    .text(context.getString(R.string.disabled_permission_positive_button_text))
-                    .className("android.widget.Button"));
 
-            positiveButton.click();
-
+            // With all permissions granted => no dialog should appear
+            // ..........................................................................
             // Open permissions and wait
+            device.findObject(new UiSelector().text(context.getString(R.string.disabled_permission_positive_button_text)).className("android.widget.Button")).click();
             TestUtil.openPermissions(device).click();
             device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
             // Get all switch widgets and enable the last unchecked (at index 2) and return to the activity
             objectList = device.findObjects(By.res("com.android.packageinstaller:id/switchWidget"));
             objectList.get(2).click();
-
             objectList.clear();
-
-            // Return to the activity
             TestUtil.returnToApplication(device, APP_NAME, LAUNCH_TIMEOUT);
-
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/main_content")), LAUNCH_TIMEOUT);
 
-            // Check if there is on rationale dialog_window or settings dialog_window
+            // Check if there is no rationale dialog_window or settings dialog_window
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
             assertThat(objectList, hasSize(0));
             objectList = device.findObjects(By.res("smartloc.truckPhone.dialog_text_view"));

@@ -25,6 +25,8 @@ import static org.junit.Assert.assertTrue;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.RodoActivity;
 
+
+//==================================================================================================
 /**
  * This class contains methods that are used for testing user interaction with RodoActivity.
  *
@@ -35,6 +37,9 @@ import smartloc.truckPhone.activities.RodoActivity;
 @RunWith(AndroidJUnit4.class)
 public class RodoDialogTest {
 
+
+    // RULES
+    //==============================================================================================
     @Rule
     public ActivityTestRule<RodoActivity> activityTestRule = new ActivityTestRule<RodoActivity>(RodoActivity.class, false, true) {
 
@@ -51,6 +56,9 @@ public class RodoDialogTest {
         }
     };
 
+
+    // TESTS
+    //==============================================================================================
     /**
      * This method is used for checking if RodoActivity is displayed on the screen
      * and that checkbox is not checked.
@@ -65,6 +73,7 @@ public class RodoDialogTest {
                 .check(matches(isNotChecked()));
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if NotificationDialogFragment instance is displayed
      * on the screen when "Next" state_list_button_main is clicked and checkbox is not checked.
@@ -79,6 +88,7 @@ public class RodoDialogTest {
                 .check(matches(isDisplayed()));
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if NotificationDialogFragment instance disappears
      * when "Back" state_list_button_main is clicked.
@@ -89,13 +99,14 @@ public class RodoDialogTest {
         onView(withId(R.id.rodo_ok_button))
                 .perform(click());
 
-        onView(withText(R.string.rodo_notification_positive_button_text))
+        onView(withText(R.string.buton_back_to_rodo))
                 .perform(click());
 
         onView(withId(R.id.dialog_text_view))
                .check(doesNotExist());
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if NotificationDialogInstance is destroyed
      * when "Quit" state_list_button_main is clicked.
@@ -112,6 +123,7 @@ public class RodoDialogTest {
         assertTrue(activityTestRule.getActivity().isDestroyed());
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if RodoActivity is destroyed when checkbox is checked
      * and "Next" state_list_button_main is clicked.
@@ -128,6 +140,7 @@ public class RodoDialogTest {
         assertTrue(activityTestRule.getActivity().isDestroyed());
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if RodoActivity is destroyed when system back state_list_button_main
      * is pressed.

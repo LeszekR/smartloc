@@ -103,7 +103,7 @@ public class Main extends Application {
         // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
         if (waitPermisRodoPhoneGoogle()) return;
 
-        showLastNetworkError(activity);
+//        showLastNetworkError(activity);
     }
 
     //----------------------------------------------------------------------------------------------

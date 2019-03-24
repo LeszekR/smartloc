@@ -95,7 +95,7 @@
     <string name="rodo_notification_title">UWAGA</string>
     <string name="rodo_notification_message">Aby korzystać ze SmartLoc musisz zaakceptować warunki RODO.</string>
     <string name="rodo_refused_message">Postanowienia RODO zostały odrzucone. Zamknij SmartLoc.</string>
-    <string name="rodo_notification_positive_button_text">Wróć do RODO</string>
+    <string name="buton_back_to_rodo">Wróć do RODO</string>
     <string name="button_loading_arrived">Jestem na załadunku</string>
     <string name="button_unloading_arrived">Jestem na rozładunku</string>
 

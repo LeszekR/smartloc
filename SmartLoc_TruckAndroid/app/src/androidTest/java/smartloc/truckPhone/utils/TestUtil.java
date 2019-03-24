@@ -12,6 +12,8 @@ import android.support.test.uiautomator.Until;
 import java.util.LinkedList;
 import java.util.List;
 
+
+//==================================================================================================
 /**
  * This class contains utility methods that are used by different tests (Espresso and UiAutomator)
  *
@@ -23,8 +25,10 @@ public class TestUtil {
 
     private TestUtil() {}
 
+    //----------------------------------------------------------------------------------------------
     /**
-     * Method for finding application by its name in Recent Apps. Useful when simulating unexpected situation that causes activity goes into background
+     * Method for finding application by its name in Recent Apps. Useful when simulating unexpected
+     * situation that causes activity go into background.
      * @author Dominik Kreński
      * @since 2019-02-22
      * @param device test device instance
@@ -61,6 +65,7 @@ public class TestUtil {
         return app;
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Method for opening Permissions activity
      * @author Dominik Kreński
@@ -80,6 +85,7 @@ public class TestUtil {
         return perm;
     }
 
+    //----------------------------------------------------------------------------------------------
     /**
      * Method that allows returning to the application from Recent Apps
      * @author Dominik Kreński
@@ -91,12 +97,12 @@ public class TestUtil {
      * @throws RemoteException
      */
     public static void returnToApplication(UiDevice device, String appName, int launchTime) throws UiObjectNotFoundException, RemoteException {
-
         device.pressRecentApps();
         device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), launchTime);
         findAppInRecentApps(device, appName).click();
     }
 
+    //----------------------------------------------------------------------------------------------
     public static UiObject findButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
         UiObject button = device.findObject(new UiSelector()
                 .resourceId(resourceId)

@@ -57,7 +57,7 @@ public class MainActivitySecondRunWithoutRodoAccepted {
         onView(withText(R.string.button_quit_smartloc))
                 .check(matches(isDisplayed()));
 
-        onView(withText("Quit"))
+        onView(withText(R.string.buton_back_to_rodo))
                 .perform(pressBack())
                 .check(matches(isDisplayed()));
     }

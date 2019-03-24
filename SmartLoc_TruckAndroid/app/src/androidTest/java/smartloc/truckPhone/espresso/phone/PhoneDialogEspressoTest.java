@@ -26,6 +26,8 @@ import org.junit.runner.RunWith;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.MainActivity;
 
+
+//==================================================================================================
 /**
  * This class contains methods that are used for testing user interaction with PhoneDialogFragment
  *
@@ -40,6 +42,9 @@ public class PhoneDialogEspressoTest {
     private static final String WRONG_NUMBER = "123(456+34";
     private static final String CORRECT_NUMBER  = "123456789";
 
+
+    // RULES
+    //==============================================================================================
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
             Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
@@ -47,6 +52,7 @@ public class PhoneDialogEspressoTest {
             Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
             Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
+    //----------------------------------------------------------------------------------------------
     @Rule
     public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
 
@@ -64,6 +70,9 @@ public class PhoneDialogEspressoTest {
         }
     };
 
+
+    // TESTS
+    //==============================================================================================
     @Test
     public void checkIfPhoneDialogIsDisplayed() {
 
@@ -71,6 +80,7 @@ public class PhoneDialogEspressoTest {
                 .check(matches(isDisplayed()));
     }
 
+    //----------------------------------------------------------------------------------------------
     @Test
     public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
 
@@ -82,6 +92,7 @@ public class PhoneDialogEspressoTest {
                 .check(matches(not(isEnabled())));
     }
 
+    //----------------------------------------------------------------------------------------------
     @Test
     public void checkIfButtonIsDisabledWhenNumberWithWrongCharactersWasTyped() {
 
@@ -93,6 +104,7 @@ public class PhoneDialogEspressoTest {
                 .check(matches(not(isEnabled())));
     }
 
+    //----------------------------------------------------------------------------------------------
     @Test
     public void checkIfButtonIsEnabledWhenCorrectNumberWasTyped() {
 
