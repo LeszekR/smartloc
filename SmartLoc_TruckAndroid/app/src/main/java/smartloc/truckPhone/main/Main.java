@@ -87,6 +87,7 @@ public class Main extends Application {
     // ACTIVITY LIFE-CYCLE CALLBACKS
     //==============================================================================================
     public void onActivityCreated(@NonNull Activity activity) {
+//        waitPermisRodoPhoneGoogle();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -116,8 +117,8 @@ public class Main extends Application {
             phoneDialogFragment.dismiss();
             phoneDialogFragment = null;
         }
-        setWaitForPermissions(false);
-        setWaitForInput(false);
+//        setWaitForPermissions(false);
+//        setWaitForInput(false);
     }
 
 
@@ -221,14 +222,14 @@ public class Main extends Application {
      */
     private void triggerUpdateOfEverything() {
 
-        // Permisssions and gps can be switched off by the user while SmartLoc is active and showing.
-        // Therefore they have to be checked regularly here, not only in BaseActivity.onResume().
-        // If the user switched any of them off - here they will be prompted to switch back on.
-        // (RODO, phone No and Google services can not but for the sake of code clarity they are
-        // checked together with permissions and gps in one function. Resuliting verhead is negligible
-        // since only simple values have to be read from shared preferences to check those.)
-        if (waitPermisRodoPhoneGoogle())
-            return;
+//        // Permisssions and gps can be switched off by the user while SmartLoc is active but in background.
+//        // Therefore they have to be checked regularly here, not only in BaseActivity.onResume().
+//        // If the user switched any of them off - here they will be prompted to switch back on.
+//        // (RODO, phone No and Google services can not but for the sake of code clarity they are
+//        // checked together with permissions and gps in one function. Resuliting verhead is negligible
+//        // since only simple values have to be read from shared preferences to check those.)
+//        if (waitPermisRodoPhoneGoogle())
+//            return;
 
         // locationTracker may be stopped if the user withdrew permissions.
         // If so - here it is started when the permissions are granted again.
@@ -279,8 +280,8 @@ public class Main extends Application {
         // If there is a dialog on top - wait for it to be closed by the user.
         // User will release it (set waitForInput = false) asynchronously in each dialog window.
         // It will also be released automatically in onPause (for dialogs) or onStop (for RodoActivity)
-        if (waitForInput)
-            return true;
+//        if (waitForInput)
+//            return true;
 
 
         // RODO
@@ -364,11 +365,11 @@ public class Main extends Application {
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
             dialogFragment.setPositiveButtonListener(v -> {
+                Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 dialogFragment.dismiss();
                 Main.getInstance().setWaitForPermissions(false);
-                Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
             });
-            dialogFragment.setNegativeButtonListener(v -> Util.exit());
+            dialogFragment.setNegativeButtonListener(v -> Util.exit(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -385,13 +386,13 @@ public class Main extends Application {
             );
             dialogFragment.setPositiveButtonListener(v -> {
                 dialogFragment.dismiss();
-                Main.getInstance().setWaitForPermissions(false);
                 Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                         Uri.fromParts("package", getPackageName(), null));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
+                Main.getInstance().setWaitForPermissions(false);
             });
-            dialogFragment.setNegativeButtonListener(v -> Util.exit());
+            dialogFragment.setNegativeButtonListener(v -> Util.exit(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -418,7 +419,7 @@ public class Main extends Application {
                         if (task.isSuccessful())
                             tryInitEverythingWhichDependsOnGooglePlayServices();
                         else
-                            Util.exit();
+                            Util.exit(activity);
                     }
                 });
     }

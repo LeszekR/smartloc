@@ -32,6 +32,7 @@ import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingOnOff;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
@@ -171,10 +172,20 @@ public class Util {
         return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
     }
 
+//    //----------------------------------------------------------------------------------------------
+//    public static void exitOld() {
+//        LocationReadSave.saveCurrentLocation();
+//        TrackingOnOff.disableTrackingInPersistent();
+//        android.os.Process.killProcess(android.os.Process.myPid());
+//        System.exit(1);
+//    }
+
     //----------------------------------------------------------------------------------------------
-    public static void exit() {
-        TrackingOnOff.disableTrackingInPersistent();
-        android.os.Process.killProcess(android.os.Process.myPid());
+    public static void exit(Activity activity) {
+        LocationReadSave.saveCurrentLocation();
+//        TrackingOnOff.disableTrackingInPersistent();
+        activity.finish();
+//        android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
     }
 

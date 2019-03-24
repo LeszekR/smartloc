@@ -150,8 +150,8 @@ public abstract class BaseActivity
                 } else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    Main.getInstance().getPersistentData().setRodoAccepted(false);
-                    this.finish();
-                    Util.exit();
+//                    this.finish();
+                    Util.exit(this);
                 }
             }
         }

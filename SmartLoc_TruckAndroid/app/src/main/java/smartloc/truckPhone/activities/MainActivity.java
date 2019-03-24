@@ -133,9 +133,9 @@ public class MainActivity extends BaseActivity {
         exitDialog.setNegativeButtonListener(v -> exitDialog.dismiss());
 
         exitDialog.setPositiveButtonListener(v -> {
-            LocationReadSave.saveCurrentLocation();
-            this.finish();
-            Util.exit();
+//            LocationReadSave.saveCurrentLocation();
+//            this.finish();
+            Util.exit(this);
         });
 
         exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);

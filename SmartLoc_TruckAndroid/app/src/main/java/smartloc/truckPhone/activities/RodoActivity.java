@@ -12,6 +12,7 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
@@ -46,6 +47,7 @@ public class RodoActivity extends FragmentActivity {
                 Log.d(LOG_TAG,"RODO checkbox is checked");
                 sendResponse(true);
                 RodoActivity.this.finish();
+                Main.getInstance().setWaitForInput(false);
             }
             else {
                 Log.d(LOG_TAG, "RODO checkbox is not checked");
@@ -55,18 +57,17 @@ public class RodoActivity extends FragmentActivity {
         });
     }
 
-    //----------------------------------------------------------------------------------------------
-    @Override
-    protected void onStop() {
-        super.onStop();
-        Main.getInstance().setWaitForInput(false);
-    }
+//    //----------------------------------------------------------------------------------------------
+//    @Override
+//    protected void onStop() {
+//        super.onStop();
+//    }
 
-    //----------------------------------------------------------------------------------------------
-    @Override
-    public void onBackPressed() {
-        Log.d(LOG_TAG, "ON_BACK_PRESSED()");
-    }
+//    //----------------------------------------------------------------------------------------------
+//    @Override
+//    public void onBackPressed() {
+//        Log.d(LOG_TAG, "ON_BACK_PRESSED()");
+//    }
 
 
     // PRIVATE
@@ -89,8 +90,8 @@ public class RodoActivity extends FragmentActivity {
 
         fragment.setPositiveButtonListener((v) -> {
             Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
-            sendResponse(false);
             fragment.dismiss();
+            sendResponse(false);
             RodoActivity.this.finish();
 //            Util.exit();
         });
