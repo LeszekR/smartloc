@@ -113,4 +113,9 @@ public class TestUtil {
 
         return button;
     }
+
+    //----------------------------------------------------------------------------------------------
+    public static int waitTime (int waitTimeUnit) {
+        return Util.isEmulator() ? waitTimeUnit * 3 : waitTimeUnit;
+    }
 }
