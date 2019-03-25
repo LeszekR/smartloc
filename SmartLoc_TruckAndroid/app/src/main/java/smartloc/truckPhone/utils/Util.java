@@ -177,11 +177,11 @@ public class Util {
 //        LocationReadSave.saveCurrentLocation();
 //        TrackingOnOff.disableTrackingInPersistent();
 //        android.os.Process.killProcess(android.os.Process.myPid());
-//        System.exit(1);
+//        System.exitWithLocationSave(1);
 //    }
 
     //----------------------------------------------------------------------------------------------
-    public static void exit(Activity activity) {
+    public static void exitWithLocationSave(Activity activity) {
         LocationReadSave.saveCurrentLocation();
 //        TrackingOnOff.disableTrackingInPersistent();
         activity.finish();

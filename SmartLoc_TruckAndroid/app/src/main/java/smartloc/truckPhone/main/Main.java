@@ -369,7 +369,7 @@ public class Main extends Application {
                 dialogFragment.dismiss();
                 Main.getInstance().setWaitForPermissions(false);
             });
-            dialogFragment.setNegativeButtonListener(v -> Util.exit(dialogFragment.getDialogActivity()));
+            dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -392,7 +392,7 @@ public class Main extends Application {
                 startActivity(intent);
                 Main.getInstance().setWaitForPermissions(false);
             });
-            dialogFragment.setNegativeButtonListener(v -> Util.exit(dialogFragment.getDialogActivity()));
+            dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -419,7 +419,7 @@ public class Main extends Application {
                         if (task.isSuccessful())
                             tryInitEverythingWhichDependsOnGooglePlayServices();
                         else
-                            Util.exit(activity);
+                            Util.exitWithLocationSave(activity);
                     }
                 });
     }

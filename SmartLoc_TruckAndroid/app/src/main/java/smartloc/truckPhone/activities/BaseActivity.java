@@ -1,6 +1,5 @@
 package smartloc.truckPhone.activities;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -11,16 +10,9 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.List;
-
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.persistentData.PersistentData;
-import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -151,7 +143,7 @@ public abstract class BaseActivity
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    Main.getInstance().getPersistentData().setRodoAccepted(false);
 //                    this.finish();
-                    Util.exit(this);
+                    Util.exitWithLocationSave(this);
                 }
             }
         }

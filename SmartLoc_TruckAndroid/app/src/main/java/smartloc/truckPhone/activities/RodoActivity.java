@@ -57,17 +57,17 @@ public class RodoActivity extends FragmentActivity {
         });
     }
 
-//    //----------------------------------------------------------------------------------------------
-//    @Override
-//    protected void onStop() {
-//        super.onStop();
-//    }
+    //----------------------------------------------------------------------------------------------
+    @Override
+    protected void onStop() {
+        super.onStop();
+    }
 
-//    //----------------------------------------------------------------------------------------------
-//    @Override
-//    public void onBackPressed() {
-//        Log.d(LOG_TAG, "ON_BACK_PRESSED()");
-//    }
+    //----------------------------------------------------------------------------------------------
+    @Override
+    public void onBackPressed() {
+        Log.d(LOG_TAG, "ON_BACK_PRESSED()");
+    }
 
 
     // PRIVATE
@@ -93,7 +93,7 @@ public class RodoActivity extends FragmentActivity {
             fragment.dismiss();
             sendResponse(false);
             RodoActivity.this.finish();
-//            Util.exit();
+//            Util.exitWithLocationSave();
         });
 
         return fragment;

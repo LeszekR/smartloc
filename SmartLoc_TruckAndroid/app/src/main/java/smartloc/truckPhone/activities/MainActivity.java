@@ -17,7 +17,6 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
 
-import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingOnOff;
 
 
@@ -135,7 +134,7 @@ public class MainActivity extends BaseActivity {
         exitDialog.setPositiveButtonListener(v -> {
 //            LocationReadSave.saveCurrentLocation();
 //            this.finish();
-            Util.exit(this);
+            Util.exitWithLocationSave(this);
         });
 
         exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);
