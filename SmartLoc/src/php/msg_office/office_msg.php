@@ -119,7 +119,7 @@ function receiveMsgFromOffice($trucks, $msg, $short) {
             foreach ($messages as $m) {
                 $msgStr = prepareMsg($m[1], $sendTime, $author, $msg, $pic);
                 sendToPhone($m[0], $msgStr, 'push');
-                setCronSms($telefon__, true);
+                setCronSms($telefon, true);
             }
         }
     }

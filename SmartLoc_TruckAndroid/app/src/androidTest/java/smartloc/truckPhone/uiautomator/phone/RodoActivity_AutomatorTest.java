@@ -157,9 +157,12 @@ public class RodoActivity_AutomatorTest {
             // Start application from Recent Apps
             TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            UiObject rodoTextView = device.findObject(new UiSelector().resourceId("com.android.systemui:id/rodo_text_view"));
+            rodoTextView.waitForExists(LAUNCH_TIMEOUT);
 
             // check if there is only one instance of RodoDialog
-            objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
+//            objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
+            objectList = device.findObjects(By.res("com.android.systemui:id/rodo_text_view"));
             assertThat(objectList, hasSize(1));
             objectList.clear();
 

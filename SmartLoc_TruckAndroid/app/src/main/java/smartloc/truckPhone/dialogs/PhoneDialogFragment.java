@@ -78,7 +78,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
 
             // after this Main in its update loop will soon request password for the phone
             Main.getInstance().getPersistentData().setPhoneNumber(countryCode + PHONE_NUMBER);
-            Main.getInstance().setWaitForInput(false);
+//            Main.getInstance().setWaitForInput(false);
 
             dismiss();
             Log.d(LOG_TAG, Main.getInstance().getPersistentData().getPhoneNumber());

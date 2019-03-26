@@ -90,7 +90,7 @@ public abstract class BaseActivity
             }
 
             // Release lock preventing opening more than one permissions dialog in Main.checkPermissions(..)
-            Main.getInstance().setWaitForPermissions(false);
+//            Main.getInstance().setWaitForPermissions(false);
         }
 
 

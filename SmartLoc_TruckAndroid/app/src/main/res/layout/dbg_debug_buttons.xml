@@ -4,23 +4,22 @@
     android:id="@+id/activity_debug"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:paddingBottom="@dimen/offset_small_4"
-    android:paddingLeft="@dimen/offset_big_09"
-    android:paddingRight="@dimen/offset_big_09"
-    android:paddingTop="@dimen/offset_small_4"
+    android:padding="@dimen/offset_small_4"
     tools:context="smartloc.truckPhone.activities.DebugActivity">
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true">
 
         <LinearLayout
-            android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_alignParentTop="true"
+            android:layout_alignParentStart="true"
             android:layout_alignParentLeft="true"
-            android:layout_alignParentStart="true">
+            android:layout_alignParentTop="true"
+            android:orientation="vertical">
 
             <TextView
                 android:id="@+id/test_actions"
@@ -35,324 +34,324 @@
 
                 <Button
                     android:id="@+id/butHttpsTest"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonHttpsTestOnClick"
                     android:text="Https test" />
 
                 <Button
                     android:id="@+id/but_test_action_2"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:text="...." />
 
             </LinearLayout>
 
             <TextView
-                android:text="Show"
+                android:id="@+id/textView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/textView" />
+                android:text="Show" />
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/butShowPass"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonShowPasswordOnClick"
                     android:text="Show password" />
 
                 <Button
                     android:id="@+id/butShowPhone"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonShowPhoneNumberOnClick"
                     android:text="Show phone number" />
 
             </LinearLayout>
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/button12"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonShowFirebaseIDOnClick"
                     android:text="Show Firebase ID" />
 
                 <Button
-                    android:text="Show next message ID"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1"
                     android:id="@+id/button13"
-                    android:onClick="buttonShowNextMessageIDOnClick" />
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonShowNextMessageIDOnClick"
+                    android:text="Show next message ID" />
 
             </LinearLayout>
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <Button
-                    android:text="Show location we can send now"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:id="@+id/button19"
-                    android:layout_weight="1"
-                    android:onClick="buttonShowLocationWeCanSendNowOnClick"/>
-
-                <Button
-                    android:text="Show location"
-                    android:background="@drawable/state_list_button_main"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button14"
                     android:layout_weight="1"
-                    android:onClick="buttonShowLocationOnClick"/>
+                    android:onClick="buttonShowLocationWeCanSendNowOnClick"
+                    android:text="Show location we can send now" />
+
+                <Button
+                    android:id="@+id/button14"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonShowLocationOnClick"
+                    android:text="Show location" />
             </LinearLayout>
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <Button
-                    android:text="Show queued packets to send"
-                    android:background="@drawable/state_list_button_main"
+                    android:id="@+id/button20"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button20"
                     android:layout_weight="1"
-                    android:onClick="buttonShowQueuedPacketsToSendOnClick"/>
+                    android:onClick="buttonShowQueuedPacketsToSendOnClick"
+                    android:text="Show queued packets to send" />
             </LinearLayout>
 
             <TextView
-                android:text="Reset"
+                android:id="@+id/textView2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/textView2" />
+                android:text="Reset" />
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/butClearPass"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonClearPasswordOnClick"
                     android:text="Clear password" />
 
                 <Button
                     android:id="@+id/butClearPhone"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonClearPhoneNumberOnClick"
                     android:text="Clear phone number" />
 
             </LinearLayout>
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/butRodoClear"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonClearRodoOnClick"
                     android:text="Clear RODO" />
 
                 <Button
-                    android:text="Clear text messages"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:id="@+id/button7"
-                    android:onClick="buttonClearTextMessagesOnClick"
-                    android:layout_weight="1" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:orientation="horizontal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content">
-
-                <Button
-                    android:id="@+id/button4"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
+                    android:onClick="buttonClearTextMessagesOnClick"
+                    android:text="Clear text messages" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/button4"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:onClick="buttonRemoveAllTextMessagesOnClick"
                     android:text="Remove all text messages" />
 
                 <Button
-                    android:text="Clear queued packets to send"
-                    android:background="@drawable/state_list_button_main"
+                    android:id="@+id/button8"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button8"
+                    android:layout_weight="1"
                     android:onClick="buttonClearQueuedPacketsToSendOnClick"
-                    android:layout_weight="1"/>
+                    android:text="Clear queued packets to send" />
 
             </LinearLayout>
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <Button
                     android:id="@+id/button6"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:background="@drawable/state_list_button_main"
                     android:onClick="buttonClearOrdersOnClick"
                     android:text="Clear orders" />
 
                 <Button
-                    android:text="Resend text message view confirmations"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:id="@+id/button21"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:onClick="buttonResendTextMessageViewConfirmationsOnClick"/>
+                    android:onClick="buttonResendTextMessageViewConfirmationsOnClick"
+                    android:text="Resend text message view confirmations" />
             </LinearLayout>
 
             <TextView
-                android:text="Set"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
                 android:id="@+id/textView4"
-                android:layout_weight="1" />
-
-            <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:text="Set" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
                 <Button
-                    android:text="Set next text message ID to 0"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:id="@+id/button9"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:onClick="buttonSetNextTextMessageIDTo0OnClick"
-                    android:layout_weight="1" />
+                    android:text="Set next text message ID to 0" />
 
                 <Button
-                    android:text="Set password to abc"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:id="@+id/button16"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:onClick="buttonSetPasswordToAbcOnClick" />
+                    android:onClick="buttonSetPasswordToAbcOnClick"
+                    android:text="Set password to abc" />
             </LinearLayout>
 
             <TextView
-                android:text="Actions"
+                android:id="@+id/textView3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/textView3" />
+                android:text="Actions" />
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
 
                 <Button
-                    android:text="Send current position"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
                     android:id="@+id/button2"
-                    android:onClick="buttonSendCurrentPositionOnClick"
-                    android:layout_height="match_parent"
-                    android:layout_weight="1" />
-
-                <Button
-                    android:text="Send fake route"
-                    android:background="@drawable/state_list_button_main"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonSendCurrentPositionOnClick"
+                    android:text="Send current position" />
+
+                <Button
                     android:id="@+id/button3"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
                     android:onClick="buttonSendFakeRouteOnClick"
-                    android:layout_weight="1" />
+                    android:text="Send fake route" />
 
             </LinearLayout>
 
             <TextView
-                android:text="Log"
+                android:id="@+id/textView5"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/textView5"
-                android:layout_weight="1" />
+                android:layout_weight="1"
+                android:text="Log" />
 
             <LinearLayout
-                android:orientation="horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
                 <Button
-                    android:text="Show log"
-                    android:background="@drawable/state_list_button_main"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
                     android:id="@+id/button18"
-                    android:layout_weight="1"
-                    android:onClick="buttonShowLogOnClick" />
-
-                <Button
-                    android:text="Clear log"
-                    android:background="@drawable/state_list_button_main"
+                    style="@style/but_debug"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:id="@+id/button17"
                     android:layout_weight="1"
-                    android:onClick="buttonClearLogOnClick"/>
+                    android:onClick="buttonShowLogOnClick"
+                    android:text="Show log" />
+
+                <Button
+                    android:id="@+id/button17"
+                    style="@style/but_debug"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:onClick="buttonClearLogOnClick"
+                    android:text="Clear log" />
             </LinearLayout>
 
             <LinearLayout
-                android:orientation="vertical"
                 android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:layout_weight="9999999999"
-                android:layout_height="wrap_content">
+                android:orientation="vertical">
 
             </LinearLayout>
 

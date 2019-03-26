@@ -34,6 +34,7 @@ public class RawReceiver_Push extends FirebaseMessagingService {
         Log.d(LOG_TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + Main.getInstance().getPersistentData().getFirebaseInstanceId());
     }
 
+    //----------------------------------------------------------------------------------------------
     public static String getCurrentFirebaseInstanceId() {
         FirebaseInstanceId.getInstance().getInstanceId()
                 .addOnCompleteListener((Task<InstanceIdResult> task) -> {
@@ -50,6 +51,7 @@ public class RawReceiver_Push extends FirebaseMessagingService {
         return Main.getInstance().getPersistentData().getFirebaseInstanceId();
     }
 
+    //----------------------------------------------------------------------------------------------
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
 
@@ -63,11 +65,9 @@ public class RawReceiver_Push extends FirebaseMessagingService {
                 String messageString = messageData.get(Config.COMPOSITE_PACKET_KEY);
                 MyLog.v(LOG_TAG, "Received push message: " + messageString);
                 Main.getInstance().getReceiver().getRawReceiver().received(messageString);
-            }
-            else
+            } else
                 MyLog.d(LOG_TAG, "Push message doesn't contain key " + Config.COMPOSITE_PACKET_KEY);
-        }
-        else
+        } else
             MyLog.d(LOG_TAG, "Push message is empty.");
 
         if (remoteMessage.getNotification() != null)

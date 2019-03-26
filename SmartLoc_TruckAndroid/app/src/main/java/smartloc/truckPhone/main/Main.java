@@ -104,7 +104,7 @@ public class Main extends Application {
         // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
         if (waitPermisRodoPhoneGoogle()) return;
 
-//        showLastNetworkError(activity);
+        showLastNetworkError(activity);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -287,19 +287,19 @@ public class Main extends Application {
         // RODO
         if (!persistentData.isRodoAccepted()) {
             TrackingOnOff.disableTrackingInPersistent();
-            if (activity != null){
-                setWaitForInput(true);
+//            if (activity != null){
+//                setWaitForInput(true);
                 ((BaseActivity) activity).startRodoActivity();
-            }
+//            }
             return true;
         }
 
         // PHONE NO
         if (persistentData.getPhoneNumber() == null) {
-            if (activity instanceof MainActivity) {
-                setWaitForInput(true);
+//            if (activity instanceof MainActivity) {
+//                setWaitForInput(true);
                 askForPhoneNo((MainActivity) activity);
-            }
+//            }
             return true;
         }
 
@@ -309,10 +309,10 @@ public class Main extends Application {
                 TrackingOnOff.enableTrackingInPersistent();
             else {
                 TrackingOnOff.disableTrackingInPersistent();
-                if (activity != null) {
-                    setWaitForInput(true);
+//                if (activity != null) {
+//                    setWaitForInput(true);
                     Util.askTurnOnGps(activity);
-                }
+//                }
             }
         }
 
@@ -337,7 +337,7 @@ public class Main extends Application {
         if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
-            setWaitForPermissions(false);
+//            setWaitForPermissions(false);
             return;
         }
 
@@ -345,7 +345,7 @@ public class Main extends Application {
         // PERMISSIONS have been reverted or not granted yet - make sure dialog is created just once
         // .............................................................
         if (waitForUserPermissions) return;
-        setWaitForPermissions(true);
+//        setWaitForPermissions(true);
 
 
         // FIRST RUN and not all PERMISSIONS accepted
@@ -367,7 +367,7 @@ public class Main extends Application {
             dialogFragment.setPositiveButtonListener(v -> {
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 dialogFragment.dismiss();
-                Main.getInstance().setWaitForPermissions(false);
+//                Main.getInstance().setWaitForPermissions(false);
             });
             dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
@@ -390,7 +390,7 @@ public class Main extends Application {
                         Uri.fromParts("package", getPackageName(), null));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
-                Main.getInstance().setWaitForPermissions(false);
+//                Main.getInstance().setWaitForPermissions(false);
             });
             dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
@@ -481,9 +481,9 @@ public class Main extends Application {
         return trackingAutoActivator;
     }
 
-    //----------------------------------------------------------------------------------------------
-    public void setWaitForInput(boolean wait) { waitForInput = wait; }
-
-    //----------------------------------------------------------------------------------------------
-    public void setWaitForPermissions(boolean wait) { waitForUserPermissions = wait; }
+//    //----------------------------------------------------------------------------------------------
+//    public void setWaitForInput(boolean wait) { waitForInput = wait; }
+//
+//    //----------------------------------------------------------------------------------------------
+//    public void setWaitForPermissions(boolean wait) { waitForUserPermissions = wait; }
 }

@@ -47,7 +47,7 @@ public class RodoActivity extends FragmentActivity {
                 Log.d(LOG_TAG,"RODO checkbox is checked");
                 sendResponse(true);
                 RodoActivity.this.finish();
-                Main.getInstance().setWaitForInput(false);
+//                Main.getInstance().setWaitForInput(false);
             }
             else {
                 Log.d(LOG_TAG, "RODO checkbox is not checked");
