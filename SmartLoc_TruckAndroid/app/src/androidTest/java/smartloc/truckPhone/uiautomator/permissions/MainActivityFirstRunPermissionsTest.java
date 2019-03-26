@@ -50,7 +50,7 @@ public class MainActivityFirstRunPermissionsTest {
                 .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", true).apply();
-        preferences.edit().putBoolean("rodoAgreement", false).apply();
+        preferences.edit().putBoolean("rodoAgreement", true).apply();
 
         // Initialize UiDevice instance
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
@@ -91,27 +91,9 @@ public class MainActivityFirstRunPermissionsTest {
         device.pressHome();
 
         try {
-            // With app started from Recent Apps => there should be only one instance of RodoDialog
-            // ..........................................................................
-            device.pressRecentApps();
-            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-            TestUtil.findAppInRecentApps(device, APP_NAME).click();
-            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
-
-            // Check if there is only one instance of RodoActivity class
-            objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
-            assertThat(objectList, hasSize(1));
-            objectList.clear();
-
-
             // With RODO accepted => permission demands should appear
             // With no "don't ask again" checked => no rationale-window should appear
             // ..........................................................................
-            // Accept RODO
-            device.findObject(new UiSelector().text(context.getString(R.string.rodo_check_box_text)).className("android.widget.CheckBox")).click();
-            device.findObject(new UiSelector().text(context.getString(R.string.rodo_ok_button_text)).className("android.widget.Button")).click();
-            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
-
             // Five dialogs with permissions should be displayed (one after another)
             // 0. Location -> deny
             // 1. Phone calls -> grant

@@ -137,11 +137,8 @@ public abstract class BaseActivity
 
                 if (isRodoAccepted) {
                     Log.d(LOG_TAG, "Rodo zaakceptowane");
-//                    Main.getInstance().getPersistentData().setRodoAccepted(true);
-//                    DebugSettings.doDebugLateInit();
                 } else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
-//                    Main.getInstance().getPersistentData().setRodoAccepted(false);
 //                    this.finish();
                     Util.exitWithLocationSave(this);
                 }

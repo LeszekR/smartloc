@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.RemoteException;
 import android.support.test.InstrumentationRegistry;
+import android.support.test.filters.MediumTest;
 import android.support.test.filters.SdkSuppress;
 import android.support.test.rule.GrantPermissionRule;
 import android.support.test.runner.AndroidJUnit4;
@@ -17,6 +18,7 @@ import android.support.test.uiautomator.UiObjectNotFoundException;
 import android.support.test.uiautomator.UiScrollable;
 import android.support.test.uiautomator.UiSelector;
 import android.support.test.uiautomator.Until;
+import android.view.View;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -27,6 +29,7 @@ import java.util.List;
 
 import smartloc.truckPhone.utils.TestUtil;
 
+import static android.support.test.espresso.matcher.ViewMatchers.hasFocus;
 import static org.hamcrest.Matchers.hasSize;
 import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 import static org.junit.Assert.assertThat;
@@ -44,14 +47,15 @@ import static org.junit.Assert.assertThat;
  */
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
+@MediumTest
 public class PhoneNoDialog_AutomatorTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
     private static final String APP_NAME = "SmartLoc";
     private static final String PHONE_NUMBER = "536171969";
-    private static final String COUNTRY_SYMBOL = "FR";
-    private static final String COUNTRY_CODE_NO = "33";
+    private static final String COUNTRY_SYMBOL = "IT";
+    private static final String COUNTRY_CODE_NO = "39";
     private static final int LAUNCH_TIMEOUT = 3000;
 
     private UiDevice device;
@@ -88,7 +92,8 @@ public class PhoneNoDialog_AutomatorTest {
 
         // Launch the application
         Context context = InstrumentationRegistry.getInstrumentation().getContext();
-        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
+        Intent intent = context
+                .getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
 
@@ -100,7 +105,7 @@ public class PhoneNoDialog_AutomatorTest {
     // TESTS
     //==============================================================================================
     @Test
-    public void phoneDialogShouldAppear_Test() {
+    public void phoneDialogShows() {
 
         List<UiObject2> objectList;
 
@@ -114,7 +119,7 @@ public class PhoneNoDialog_AutomatorTest {
 
     //----------------------------------------------------------------------------------------------
     @Test
-    public void phoneDialogPickCountryCode_Test() {
+    public void phoneDialogCountryCodePickerReturnsCorrectCode() {
         List<UiObject2> objectList;
         UiObject countryCode;
         UiScrollable spinner;
@@ -141,6 +146,7 @@ public class PhoneNoDialog_AutomatorTest {
             device.wait(Until.hasObject(By.res("phone_number_edit_text")), TestUtil.waitTime(LAUNCH_TIMEOUT));
 //            editText = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/phone_number_edit_text"));
 //            HOW TO CHECK FOCUS?? assertThat(...);
+//            assertThat(editText,hasFocus());
 
 
             // Picked conutry-code should be COUNTRY_SYMBOL
@@ -153,10 +159,9 @@ public class PhoneNoDialog_AutomatorTest {
         }
     }
 
-
     //----------------------------------------------------------------------------------------------
     @Test
-    public void phoneDialogShouldBeOnlyOne_Test() {
+    public void phoneDialogShouldBeJustOneInstance() {
         List<UiObject2> objectList;
         UiObject editText;
 
@@ -177,7 +182,7 @@ public class PhoneNoDialog_AutomatorTest {
             // Check if there is only one instance of PhoneDialogFragment
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_title"));
             assertThat(objectList, hasSize(1));
-            objectList.clear();
+//            objectList.clear();
 
 
         } catch (RemoteException ex) {
@@ -189,12 +194,9 @@ public class PhoneNoDialog_AutomatorTest {
 
     //----------------------------------------------------------------------------------------------
     @Test
-    public void phoneDialogEditedTextIsPreserved_Test() {
+    public void phoneDialogEditedTextIsPreserved() {
         List<UiObject2> objectList;
-        UiObject positiveButton;
         UiObject editText;
-        UiObject countryCode;
-        UiScrollable spinner;
 
         try {
             // Check if phone number is preserved
@@ -222,7 +224,7 @@ public class PhoneNoDialog_AutomatorTest {
 
     //----------------------------------------------------------------------------------------------
     @Test
-    public void phoneDialogClosesAndNoIsSaved_Test() {
+    public void phoneDialogClosesAndPhoneIsSaved() {
         List<UiObject2> objectList;
         UiObject positiveButton;
         UiObject editText;

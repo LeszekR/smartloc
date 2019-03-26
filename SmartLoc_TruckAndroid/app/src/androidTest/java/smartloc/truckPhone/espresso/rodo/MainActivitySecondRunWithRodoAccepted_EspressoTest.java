@@ -1,7 +1,5 @@
 package smartloc.truckPhone.espresso.rodo;
 
-
-//==================================================================================================
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.support.test.rule.ActivityTestRule;
@@ -16,22 +14,20 @@ import smartloc.truckPhone.activities.MainActivity;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
-import static android.support.test.espresso.action.ViewActions.click;
-import static android.support.test.espresso.action.ViewActions.pressBack;
-import static android.support.test.espresso.assertion.ViewAssertions.matches;
-import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static android.support.test.espresso.assertion.ViewAssertions.doesNotExist;
 import static android.support.test.espresso.matcher.ViewMatchers.withText;
 
+
+//==================================================================================================
 /**
- * This class contains methods that are used for testing behavior of dialog_window showing info
- * about refusing RODO agreement when application is running for the second time.
- *
+ * This class contains method for checking if dialog_window with info about refusing RODO
+ * is not displayed.
  * @author Dominik Kreński
  * @version 1.0
  * @since 2019-23-01
  */
 @RunWith(AndroidJUnit4.class)
-public class MainActivitySecondRunWithoutRodoAccepted {
+public class MainActivitySecondRunWithRodoAccepted_EspressoTest {
 
 
     // RULES
@@ -49,7 +45,7 @@ public class MainActivitySecondRunWithoutRodoAccepted {
             SharedPreferences.Editor editor = preferences.edit();
 
             editor.putBoolean("firstRun", false);
-            editor.putBoolean("rodoAgreement", false);
+            editor.putBoolean("rodoAgreement", true);
             editor.commit();
         }
     };
@@ -58,19 +54,12 @@ public class MainActivitySecondRunWithoutRodoAccepted {
     // TESTS
     //==============================================================================================
     /**
-     * This method is used for checking if dialog_window with info about refusing RODO is displayed.
+     * This method checks if info about refusing RODO is not displayed.
      */
     @Test
-    public void checkIfRodoRefusedDialogIsDisplayed() {
-
-        onView(withText(R.string.rodo_ok_button_text))
-                .perform(click());
+    public void checkIfRodoRefusedDialogIsNotDisplayed() {
 
         onView(withText(R.string.button_quit_smartloc))
-                .check(matches(isDisplayed()));
-
-        onView(withText(R.string.buton_back_to_rodo))
-                .perform(pressBack())
-                .check(matches(isDisplayed()));
+                .check(doesNotExist());
     }
 }

@@ -35,7 +35,7 @@ import smartloc.truckPhone.activities.RodoActivity;
  * @since 2019-01-23
  */
 @RunWith(AndroidJUnit4.class)
-public class RodoDialogTest {
+public class RodoDialog_EspressoTest {
 
 
     // RULES

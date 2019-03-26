@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.RemoteException;
+import android.support.annotation.Nullable;
 import android.support.test.InstrumentationRegistry;
 import android.support.test.filters.SdkSuppress;
 import android.support.test.rule.GrantPermissionRule;
@@ -26,15 +27,18 @@ import org.junit.runner.RunWith;
 import java.util.List;
 
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.utils.TestUtil;
 import smartloc.truckPhone.utils.Util;
 
+import static org.hamcrest.Matchers.comparesEqualTo;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
 import static org.hamcrest.text.IsEqualIgnoringCase.equalToIgnoringCase;
 
 
 //==================================================================================================
+
 /**
  * This class contains method that is used for testing if PhoneDialogFragment is displayed properly
  * on the screen and that it stores phone number in SharedPreferences
@@ -50,7 +54,6 @@ public class RodoActivity_AutomatorTest {
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
     private static final String APP_NAME = "SmartLoc";
-    private static final String PHONE_NUMBER = "536171969";
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
@@ -98,21 +101,54 @@ public class RodoActivity_AutomatorTest {
     // TESTS
     //==============================================================================================
     @Test
-    public void phoneDialogTest() {
+    public void shouldShowRodoActivity() {
+
+        Context context = InstrumentationRegistry.getTargetContext();
+        List<UiObject2> objectList;
+
+        // Check if RODO ACTIVITY is displayed
+        // ..........................................................................
+        objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
+        assertThat(objectList, hasSize(1));
+        objectList.clear();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Test
+    public void shouldInstantiateOnlyOneRodoActivityFromRecent() {
 
         Context context = InstrumentationRegistry.getTargetContext();
 
         List<UiObject2> objectList;
 
         try {
-
-            // Check if RODO ACTIVITY is displayed
+            // With app started from Recent Apps => there should be only one instance of RodoDialog
             // ..........................................................................
-            objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
+            device.pressRecentApps();
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+            TestUtil.findAppInRecentApps(device, APP_NAME).click();
+            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
+
+            // Check if there is only one instance of RodoActivity class
+            objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
             assertThat(objectList, hasSize(1));
-            objectList.clear();
 
+        } catch (RemoteException ex) {
+            System.out.print(ex.getStackTrace());
+        } catch (UiObjectNotFoundException ex) {
+            System.out.print(ex.getStackTrace());
+        }
+    }
 
+    //----------------------------------------------------------------------------------------------
+    @Test
+    public void shouldInstantiateOnlyOneRodoActivityFromHome() {
+
+        Context context = InstrumentationRegistry.getTargetContext();
+
+        List<UiObject2> objectList;
+
+        try {
             // RODO ACTIVITY should be displayed after the app comes back from backgound
             // ..........................................................................
             // Simulate random situation when activity goes into background
@@ -127,11 +163,36 @@ public class RodoActivity_AutomatorTest {
             assertThat(objectList, hasSize(1));
             objectList.clear();
 
-        }
-        catch (RemoteException ex) {
+        } catch (RemoteException ex) {
+            System.out.print(ex.getStackTrace());
+        } catch (UiObjectNotFoundException ex) {
             System.out.print(ex.getStackTrace());
         }
-        catch (UiObjectNotFoundException ex) {
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Test
+    public void shouldSaveRodoAccepted() {
+        Context context = InstrumentationRegistry.getTargetContext();
+
+        try {
+            // Accept RODO
+            device.findObject(new UiSelector()
+                    .text(context.getString(R.string.rodo_check_box_text))
+                    .className("android.widget.CheckBox"))
+                    .click();
+            device.findObject(new UiSelector()
+                    .text(context.getString(R.string.rodo_ok_button_text))
+                    .className("android.widget.Button"))
+                    .click();
+            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
+
+            // Check if RODO is accepted in shared preferences
+            SharedPreferences preferences = context.getSharedPreferences("smartloc.truckPhone", Context.MODE_PRIVATE);
+            Boolean rodoAccepted = preferences.getBoolean("rodoAgreement", false);
+            assertThat(rodoAccepted, comparesEqualTo(true));
+
+        } catch (UiObjectNotFoundException ex) {
             System.out.print(ex.getStackTrace());
         }
     }

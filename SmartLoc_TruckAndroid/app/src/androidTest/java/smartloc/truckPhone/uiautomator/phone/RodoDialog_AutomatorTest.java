@@ -99,7 +99,7 @@ public class RodoDialog_AutomatorTest {
         try {
             UiObject positiveButton;
             positiveButton = device.findObject(new UiSelector()
-                    .text(context.getString(R.string.rodo_ok_button_text))
+                    .resourceId("smartloc.truckPhone:id/rodo_ok_button")
                     .className("android.widget.Button"));
             positiveButton.click();
         } catch (UiObjectNotFoundException ex) {
@@ -111,18 +111,23 @@ public class RodoDialog_AutomatorTest {
     // TESTS
     //==============================================================================================
     @Test
-    public void phoneDialogTest() {
+    public void shouldShowRodoMustBeGrantedDialog() {
+        List<UiObject2> objectList;
+
+        // Check if RODO DIALOG is displayed
+        // ..........................................................................
+        objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));
+        assertThat(objectList, hasSize(1));
+        objectList.clear();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Test
+    public void shouldInstantiateOnlyOneRodoMustBeDialog() {
 
         List<UiObject2> objectList;
 
         try {
-            // Check if RODO DIALOG is displayed
-            // ..........................................................................
-            objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));
-            assertThat(objectList, hasSize(1));
-            objectList.clear();
-
-
             // After pause in app => there should be only one instance of RODO DIALOG
             // ..........................................................................
             // Simulate unexpected situation
@@ -137,29 +142,39 @@ public class RodoDialog_AutomatorTest {
             assertThat(objectList, hasSize(1));
             objectList.clear();
 
-
-//            // ###################################################################################
-//            // This seems impossible to test since this action kills the app - UIAutomator cannot
-//            // cope with this situation.
-//            //
-//            // With "Quit SmartLoc" button clicked => the app should exit
-//            // ..........................................................................
-//            // Find RodoNotificationDialog's Back state_list_button_main
-//            positiveButton = device.findObject(new UiSelector()
-//                    .resourceId("smartloc.truckPhone:id/dialog_positive_button")
-//                    .className("android.widget.Button"));
-//            positiveButton.click();
-//
-//            // Check if RODO dialog_window is displayed
-//            objectList = device.findObjects(By.res("smartloc.truckPhone:id/rodo_text_view"));
-//            assertThat(objectList, hasSize(0));
-//            objectList.clear();
-//            // ###################################################################################
-
         } catch (RemoteException ex) {
             System.out.print(ex.getStackTrace());
         } catch (UiObjectNotFoundException ex) {
             System.out.print(ex.getStackTrace());
         }
     }
+
+    //----------------------------------------------------------------------------------------------
+//    // ###################################################################################
+//    // This seems impossible to test since this action kills the app - UIAutomator cannot
+//    // cope with this situation.
+//    //
+//    @Test
+//    public void shouldExitOnRodoMustBeDialogQuitButton() {
+//
+//        List<UiObject2> objectList;
+//
+//        try {
+//            // With "Quit SmartLoc" button clicked => the app should exit
+//            // ..........................................................................
+//            // Find RodoNotificationDialog's Back state_list_button_main
+//            device.findObject(new UiSelector()
+//                    .resourceId("smartloc.truckPhone:id/dialog_positive_button"))
+//                    .click();
+//
+//            // Check if RODO dialog_window is displayed
+//            objectList = device.findObjects(By.res("smartloc.truckPhone:id/rodo_text_view"));
+//            assertThat(objectList, hasSize(0));
+//            objectList.clear();
+//
+//        } catch (UiObjectNotFoundException ex) {
+//            System.out.print(ex.getStackTrace());
+//        }
+//    }
+//    // ###################################################################################
 }

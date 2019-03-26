@@ -28,7 +28,7 @@ import static android.support.test.InstrumentationRegistry.getInstrumentation;
  * @since 2019-01-23
  */
 @RunWith(AndroidJUnit4.class)
-public class MainActivityRodoFirstRunTest {
+public class MainActivityRodoFirstRun_EspressoTest {
 
 
     // RULES

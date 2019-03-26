@@ -14,12 +14,16 @@ import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
 import static android.support.test.espresso.action.ViewActions.clearText;
 import static android.support.test.espresso.action.ViewActions.click;
+import static android.support.test.espresso.action.ViewActions.closeSoftKeyboard;
 import static android.support.test.espresso.action.ViewActions.typeText;
 import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
 import static android.support.test.espresso.matcher.ViewMatchers.isEnabled;
 import static android.support.test.espresso.matcher.ViewMatchers.withId;
 import static android.support.test.espresso.assertion.ViewAssertions.matches;
 
+import static android.support.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.contains;
+import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
 
 import org.junit.Rule;
@@ -31,6 +35,7 @@ import smartloc.truckPhone.activities.MainActivity;
 
 
 //==================================================================================================
+
 /**
  * This class contains methods that are used for testing user interaction with PhoneDialogFragment
  *
@@ -39,11 +44,11 @@ import smartloc.truckPhone.activities.MainActivity;
  * @since 2019-02-20
  */
 @RunWith(AndroidJUnit4.class)
-public class PhoneDialogEspressoTest {
+public class PhoneDialog_EspressoTest {
 
     private static final String PARTIAL_NUMBER = "2345";
-    private static final String WRONG_NUMBER = "123(456+34";
-    private static final String CORRECT_NUMBER  = "123456789";
+    private static final String WRONG_NUMBER = "7 7%%7(3_3-39+99";
+    private static final String CORRECT_NUMBER = "777333999";
 
 
     // RULES
@@ -85,30 +90,38 @@ public class PhoneDialogEspressoTest {
 
     //----------------------------------------------------------------------------------------------
     @Test
-    public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
+    public void shouldExcludeWrongCharactersFromPhoneNo() {
+        onView(withId(R.id.phone_number_edit_text))
+                .perform(click(), clearText())
+                .perform(typeText(WRONG_NUMBER))
+                .perform(closeSoftKeyboard());
 
         onView(withId(R.id.phone_number_edit_text))
-                .perform(click())
-                .perform(clearText(),typeText(PARTIAL_NUMBER));
-
-//        // on small screens keyboard obscures our window - close it
-//        UiDevice mDevice = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-//        mDevice.pressBack();
-
-        onView(withId(R.id.phone_positive_button))
-                .check(matches(not(isEnabled())));
+                .check(matches(withText(CORRECT_NUMBER)));
     }
 
     //----------------------------------------------------------------------------------------------
     @Test
-    public void checkIfButtonIsDisabledWhenNumberWithWrongCharactersWasTyped() {
+    public void shouldAcceptCorrectPhoneNo() {
+        onView(withId(R.id.phone_number_edit_text))
+                .perform(click(), clearText())
+                .perform(typeText(CORRECT_NUMBER))
+                .perform(closeSoftKeyboard());
 
         onView(withId(R.id.phone_number_edit_text))
-                .perform(click())
-                .perform(clearText(), typeText(WRONG_NUMBER));
+                .check(matches(withText(CORRECT_NUMBER)));
 
-//        // on small screens keyboard obscures our window - close it
-//        Espresso.pressBack();
+        onView(withId(R.id.phone_positive_button))
+                .check(matches(isEnabled()));
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Test
+    public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
+        onView(withId(R.id.phone_number_edit_text))
+                .perform(click(), clearText())
+                .perform(typeText(PARTIAL_NUMBER))
+                .perform(closeSoftKeyboard());
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
@@ -117,13 +130,10 @@ public class PhoneDialogEspressoTest {
     //----------------------------------------------------------------------------------------------
     @Test
     public void checkIfButtonIsEnabledWhenCorrectNumberWasTyped() {
-
         onView(withId(R.id.phone_number_edit_text))
-                .perform(click())
-                .perform(clearText(), typeText(CORRECT_NUMBER));
-
-//        // on small screens keyboard obscures our window - close it
-//        Espresso.pressBack();
+                .perform(click(), clearText())
+                .perform(typeText(CORRECT_NUMBER))
+                .perform(closeSoftKeyboard());
 
         onView(withId(R.id.phone_positive_button))
                 .check(matches(isEnabled()));
