@@ -63,7 +63,6 @@ function getLatLngObject(object) {
 }
 
 //==============================================================================
-//------------------------------------------------------------------------------
 function getMetersPerPixel(lat, zoom) {
     return 156543.03392 * Math.cos(lat * Math.PI / 180) / Math.pow(2, zoom)
 }

@@ -13,11 +13,11 @@ MarkerRouteAddr.prototype.setVisited = function (visited) {
     
     if (visited === 't') {
         this.iconParams.status = 'visited';
-        this.data.adres.status = 't';
+        this.markerData.adres.status = 't';
     }
     else {
         this.iconParams.status = 'before';
-        this.data.adres.status = 'f';
+        this.markerData.adres.status = 'f';
     }
 
     this.setMyIcon();

@@ -18,7 +18,7 @@ function makeOrderList() {
     var lista = document.getElementById("zlec_lista_body");
     lista.innerHtml = '';
 
-    for (i = 0; i < ordUnassignData.length; i++)
+    for (var i = 0; i < ordUnassignData.length; i++)
         lista.appendChild(makeOrderListRow(i));
 
     addActions("listaZlecen");

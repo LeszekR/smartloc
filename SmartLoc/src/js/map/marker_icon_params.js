@@ -30,7 +30,7 @@ var plainGroupMarkerHeight = 1.2 * plainMarkerHeight;
 var groupingDistancePx = 25;
 
 //------------------------------------------------------------------------------
-// Zamiast danych markera (marker(...)) może być ścieżka do obrazka, 
+// Zamiast danych markera (markerIcon(...)) może być ścieżka do obrazka, 
 // np {plain: {link: "../graphics/trucks/truck.png"}, selected: {link: "../graphics/trucks/truck_selected.png"}, height: 20, width: 20}
 var markerIconsData = {
 
@@ -76,11 +76,11 @@ var markerIconsData = {
 //------------------------------------------------------------------------------
 // Sprawdzane od góry do dołu - jeśli grupa contains markers wszystkich podgrup, to wybierany jest odpowiedni rodzaj markera
 // Struktura danych markera taka jak powyżej - data są osobne dla typu "plain" i "selected". Ustawienia ikony też takie jak powyżej
-var groupsIconsData = {
+var groupIconsData = {
     trucks: [
         {
-            subgroups: [], // plain
-            marker: {
+            markerTypes: ['truck'], // at least one type must be defined for marker group to identify its icon in parent marker layer
+            markerIcon: {
                 //plain: enlargeMarker(plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.trucks.truck.plain.plain),
                 plain: extendMarkerData("#cccc00", null, null,
                         plainGroupMarkerWidth, plainGroupMarkerHeight, markerIconsData.truck_default),
@@ -90,36 +90,36 @@ var groupsIconsData = {
             }
         },
     ],
-    // IMPOORTANT: subgroups elements must be declared in alphabetical order 
+    // IMPOORTANT: markerTypes elements must be declared in alphabetical order 
     // for MarkerGroup to properly find its icon
     route: [
         {
-            subgroups: ["loading", "message", "unloading"],
-            marker: markerIconsData.loading_before
+            markerTypes: ["loading", "message", "unloading"],
+            markerIcon: markerIconsData.loading_before
         },
         {
-            subgroups: ["loading", "unloading"],
-            marker: markerIconsData.loading_visited
+            markerTypes: ["loading", "unloading"],
+            markerIcon: markerIconsData.loading_visited
         },
         {
-            subgroups: ["loading", "message"],
-            marker: markerIconsData.loading_before
+            markerTypes: ["loading", "message"],
+            markerIcon: markerIconsData.loading_before
         },
         {
-            subgroups: ["message", "unloading"],
-            marker: markerIconsData.unloading_visited
+            markerTypes: ["message", "unloading"],
+            markerIcon: markerIconsData.unloading_visited
         },
         {
-            subgroups: ["message"],
-            marker: markerIconsData.message
+            markerTypes: ["message"],
+            markerIcon: markerIconsData.message
         },
         {
-            subgroups: ["loading"],
-            marker: markerIconsData.loading_before
+            markerTypes: ["loading"],
+            markerIcon: markerIconsData.loading_before
         },
         {
-            subgroups: ["unloading"],
-            marker: markerIconsData.unloading_before
+            markerTypes: ["unloading"],
+            markerIcon: markerIconsData.unloading_before
         },
     ],
 };

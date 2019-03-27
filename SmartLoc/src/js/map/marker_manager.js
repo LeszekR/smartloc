@@ -8,54 +8,38 @@ function MarkerManager(map, options) {
     this.markers = []; // Wszystkie markery mapy
     this.markerLayers = {}; // Lista osobnych warstw markerów ("trucks", "route", itd) - zawierających markery oraz grupy markerów pod wspólną ikoną
     this.markerInformationTimer = null; // rączka od setTimeout używana przy chowaniu dymków
-    this.markerInformationLayer = new MarkerInformationLayer(this.map, this);
+    this.markerInfoNode = new MarkerInfoNode(this.map, this); // dymek z informacją otwierany gdy mysz nad markerem
     this.eventListeners = [];
-   
-//    MarkerManager eventListener object contains the following fields:
-//        eventType: eventType,
-//        callback: callback,
-//        callbackPriv: callbackPriv,
-//        eventScope: eventScope,
-//        eventSenderType: eventSenderType,
 
 
     // Zaznaczanie z ctrl i shift - shift działa dzięki sprawdzaniu kolejności powiązanych węzłów
     // Google mapy nie przekazują tych danych w eventach
     this.ctrl = false; 
     this.shift = false;
-
-    var thisManager = this;
+    var THIS = this;
     var shiftCtrl = function (e, active) {
-        if (e.which == 16)
-            thisManager.shift = active;
-        if (e.which == 17)
-            thisManager.ctrl = active;
+        if (e.which === 16) THIS.shift = active;
+        if (e.which === 17) THIS.ctrl = active;
     };
-
     if (options.advancedSelectionEnabled === true) {
-        $(window).keydown(function (e) {
-            shiftCtrl(e, true)
-        });
-        $(window).keyup(function (e) {
-            shiftCtrl(e, false)
-        });
+        $(window).keydown(function (e) { shiftCtrl(e, true) });
+        $(window).keyup(function (e) { shiftCtrl(e, false) });
     }
+    
 
-
-    // {eventType: "", eventScope: "marker|node|oba", callback: "", callbackPriv: "", eventSenderType="marker|group"}
-
-    thisManager.addEventListener("click", function (marker) {
-        thisManager.selectionEvent(marker);
+    // Reakcja na kliknięcie markera - pojedynczego samochodu lub grupy
+    this.addEventListener("click", function (marker) {
+        THIS.selectionEvent(marker);
     });
-    thisManager.addEventListenerGrup("click", function (group) {
-        thisManager.selectionEvent(group);
+    this.addEventListenerGrup("click", function (group) {
+        THIS.selectionEvent(group);
     });
 }
 
 //------------------------------------------------------------------------------
-MarkerManager.prototype.makeMarkerLayer = function (group, markerIconsData) {
+MarkerManager.prototype.makeMarkerLayer = function (group, groupIconParams) {
 
-    var markerLayer = new MarkerLayer(this.map, this, markerIconsData);
+    var markerLayer = new MarkerLayer(this.map, this, groupIconParams);
 
     var listener, eventType, callback;
 
@@ -74,7 +58,6 @@ MarkerManager.prototype.makeMarkerLayer = function (group, markerIconsData) {
 }
 
 //------------------------------------------------------------------------------
-//MarkerManager.prototype.addMarker = function (newMarker) {
 MarkerManager.prototype.addMarker = function (marker) {
 
     if (this.getMarker(marker) !== null)
@@ -103,7 +86,7 @@ MarkerManager.prototype.addMarker = function (marker) {
 ////MarkerManager.prototype.addMarkerToGroup = function (newMarker, group, subgroup) {
 //MarkerManager.prototype.addMarkerToGroup = function (newMarker, group) {
 //
-////    var subgroup = newMarker.data.typId;
+////    var subgroup = newMarker.markerData.typId;
 ////    if (typeof (subgroup) === 'undefined' || subgroup === null)
 ////        subgroup = "1";
 //
@@ -323,9 +306,9 @@ MarkerManager.prototype.notifySelection = function (marker) {
 
     for (var i in this.eventListeners) {
         listener = this.eventListeners[i];
-        if (listener.eventSenderType != "marker")
+        if (listener.eventSenderType !== "marker")
             continue;
-        if (listener.eventType != "selected")
+        if (listener.eventType !== "selected")
             continue;
         listener.callback(marker);
     }
@@ -337,9 +320,9 @@ MarkerManager.prototype.notifyDeselection = function (marker) {
     for (var i in this.eventListeners) {
         listener = this.eventListeners[i];
 
-        if (listener.eventSenderType != "marker")
+        if (listener.eventSenderType !== "marker")
             continue;
-        if (listener.eventType != "deselected")
+        if (listener.eventType !== "deselected")
             continue;
 
         listener.callback(marker);
@@ -348,11 +331,12 @@ MarkerManager.prototype.notifyDeselection = function (marker) {
 
 //------------------------------------------------------------------------------
 /* eventScope - oba | marker | node
- callback dostanie dwa parametry - marker i wysyłajacy menedzer markerow
+ * eventSenderType="marker|group"
+ * callback dostanie dwa parametry - marker i wysyłajacy menedzer markerow
  */
 MarkerManager.prototype.addEventListener = function (eventType, callback, eventScope) {
 
-    if (typeof (eventScope) == 'undefined' || eventScope === null)
+    if (typeof (eventScope) === 'undefined' || eventScope === null)
         eventScope = "oba";
 
     (function (markerManager, callback) {
@@ -380,7 +364,7 @@ MarkerManager.prototype.addEventListenerPriv = function (eventType, callback, ev
         callback: callback,
         callbackPriv: callbackPriv,
         eventScope: eventScope,
-        eventSenderType: eventSenderType,
+        eventSenderType: eventSenderType
     };
 }
 
@@ -463,21 +447,21 @@ MarkerManager.prototype.showSelectedOnly = function () {
 MarkerManager.prototype.showMarkerInformation = function (node, data, delay) {
     clearTimeout(this.markerInformationTimer);
 
-    var markerInformationLayer = this.markerInformationLayer;
+    var markerInfoNode = this.markerInfoNode;
 
     this.markerInformationTimer = setTimeout(function () {
-        markerInformationLayer.show(node, data);
+        markerInfoNode.show(node, data);
     }, delay);
 }
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.hideMarkerInformation = function () {
     clearTimeout(this.markerInformationTimer);
-    this.markerInformationLayer.hide();
+    this.markerInfoNode.hide();
 }
 
 //------------------------------------------------------------------------------
 MarkerManager.prototype.refreshGroups = function () {
     for (var i in this.markerLayers)
-        this.markerLayers[i].refresh();
+        this.markerLayers[i].refreshMarkerLayer();
 }

@@ -2,23 +2,23 @@
 MarkerLayer.prototype = new google.maps.OverlayView();
 
 //------------------------------------------------------------------------------
-function MarkerLayer(map, markerManager, groupIconsParams) {
+function MarkerLayer(map, markerManager, groupIconParams) {
 
+    // attributes
     this.map = map;
-    this.groupIconsParams = groupIconsParams;
-
     this.markers = [];
     this.groups = [];
-    this.subgroups = {};    // map: Marker -> symbol subgroups
-
+    this.groupIconParams = [];  // params of icons 
     this.eventListeners = [];
+    this.node; // DOM node covering the whole map? and receiving events?
+    this.previousZoom = 0;
+    this.ready = false;
+//    this.markerTypes = {};    // map: Marker -> markerType
 
+    // init
+    this.groupIconParams = groupIconParams;
     this.node = $(document.createElement("div"));
     this.node.css("position", "absolute");
-
-    this.previousZoom = 0;
-
-    this.ready = false;
     this.setMap(map);
 
     // calculate new location of all marker groups in this layer 
@@ -26,7 +26,7 @@ function MarkerLayer(map, markerManager, groupIconsParams) {
     (function (MarkerLayer) {
         var selectionChangedListener = function () {
             for (i in MarkerLayer.groups)
-                MarkerLayer.groups[i].refresh();
+                MarkerLayer.groups[i].adjustGroupIconPositionOnMap();
         };
         markerManager.addEventListener("selected", selectionChangedListener);
         markerManager.addEventListener("deselected", selectionChangedListener);
@@ -36,7 +36,7 @@ function MarkerLayer(map, markerManager, groupIconsParams) {
 //------------------------------------------------------------------------------
 MarkerLayer.prototype.addMarker = function (marker) {
     this.markers[this.markers.length] = marker;
-    this.subgroups[marker.id] = marker.data.typ;
+//    this.markerTypes[marker.id] = marker.markerData.typ;
     this.tryAddMarkerToGroup(marker);
 }
 
@@ -60,8 +60,8 @@ MarkerLayer.prototype.tryAddMarkerToGroup = function (marker) {
             marker2 = this.markers[i];
             
             // if this is route map - only look for markers of the same truck and trp. order
-            if (marker.data.ordTruck != undefined)
-                if (marker.data.ordTruck != marker2.data.ordTruck)
+            if (marker.markerData.ordTruck != undefined)
+                if (marker.markerData.ordTruck != marker2.markerData.ordTruck)
                     continue;
 
             if (marker === marker2)
@@ -78,14 +78,14 @@ MarkerLayer.prototype.tryAddMarkerToGroup = function (marker) {
 
     if (chosenGroup !== undefined) {
         chosenGroup.addMarker(marker);
-        chosenGroup.refresh();
+        chosenGroup.adjustGroupIconPositionOnMap();
     }
 
 
     (function (MarkerLayer) {
         marker.addEventListener("togglevisibility", function (marker) {
             if (marker.isVisible())
-                MarkerLayer.refresh();
+                MarkerLayer.refreshMarkerLayer();
 
             else {
                 var group = MarkerLayer.getMarkerGroup(marker);
@@ -106,11 +106,11 @@ MarkerLayer.prototype.newGroup = function (markers) {
         group.addMarker(markers[i]);
 
     this.addAllEventsListener(group);
-    group.refresh();
+    group.adjustGroupIconPositionOnMap();
 }
 
 //------------------------------------------------------------------------------
-MarkerLayer.prototype.refresh = function () {
+MarkerLayer.prototype.refreshMarkerLayer = function () {
 
     // rozbicie grup
     var group, groupLocation, marker, markerLocation, allMarkers;
@@ -240,7 +240,7 @@ MarkerLayer.prototype.refresh = function () {
     }
 
     for (i in this.groups)
-        this.groups[i].refresh();
+        this.groups[i].adjustGroupIconPositionOnMap();
 };
 
 //------------------------------------------------------------------------------
@@ -253,7 +253,7 @@ MarkerLayer.prototype.onAdd = function () {
 
     (function (MarkerLayer) {
         MarkerLayer.map.addListener("zoom_changed", function () {
-            MarkerLayer.refresh();
+            MarkerLayer.refreshMarkerLayer();
         });
     })(this);
 };
@@ -261,7 +261,7 @@ MarkerLayer.prototype.onAdd = function () {
 //------------------------------------------------------------------------------
 // Ta implementacja jest niezbędna - wywołuje ją google.api
 MarkerLayer.prototype.draw = function () {
-    this.refresh();
+    this.refreshMarkerLayer();
 };
 
 //------------------------------------------------------------------------------
@@ -278,10 +278,10 @@ MarkerLayer.prototype.getMarkerGroup = function (marker) {
     return null;
 }
 
-//------------------------------------------------------------------------------
-MarkerLayer.prototype.getMarkerSubgroup = function (marker) {
-    return this.subgroups[marker.getId()];
-}
+////------------------------------------------------------------------------------
+//MarkerLayer.prototype.getMarkerSubgroup = function (marker) {
+//    return this.markerTypes[marker.getId()];
+//}
 
 //------------------------------------------------------------------------------
 MarkerLayer.prototype.distanceInPixels = function (latlng1, latlng2) {
@@ -307,7 +307,7 @@ MarkerLayer.prototype.deleteMarker = function (marker) {
         return true;
 
     group.deleteMarker(marker);
-    group.refresh();
+    group.adjustGroupIconPositionOnMap();
 
     return true;
 };

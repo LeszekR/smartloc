@@ -9,7 +9,7 @@ function Marker(id, location, map, domNode, iconParams, markerLayer) {
     this.markerLayer = markerLayer;
 
     // dane pobrane z bazy danych dotyczące tego markera
-    this.data = {};
+    this.markerData = {};
 
     // obiekt zawierający parametry, które definiują wygląd ikony
     this.iconParams = iconParams;
@@ -138,13 +138,13 @@ Marker.prototype.isVisible = function () {
 }
 
 //------------------------------------------------------------------------------
-Marker.prototype.setData = function (data) {
-    this.data = data;
+Marker.prototype.setData = function (markerData) {
+    this.markerData = markerData;
 }
 
 //------------------------------------------------------------------------------
 Marker.prototype.getData = function () {
-    return this.data;
+    return this.markerData;
 }
 
 //------------------------------------------------------------------------------

@@ -24,7 +24,7 @@ function makeRouteMap() {
     routeMapMarkerManager.addEventListenerGrup("click", showRoutePointsGroupDataWindow);
     routeMapMarkerManager.addEventListenerGrup("mouseout", hideRoutePointDataWindow);
 
-    routeMapMarkerManager.makeMarkerLayer("route", groupsIconsData.route);
+    routeMapMarkerManager.makeMarkerLayer("route", groupIconsData.route);
 
     directionsService = new google.maps.DirectionsService();
 }

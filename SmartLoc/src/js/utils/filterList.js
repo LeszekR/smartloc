@@ -90,7 +90,7 @@ function refreshFiltering(background) {
     for (var i in truckDataArr) {
 
         wiersz = truckDataArr[i]["wiersz"];
-        var znacznik = truckDataArr[i].marker
+        var znacznik = truckDataArr[i].markerIcon
 
         if (pokazWiersz(truckDataArr, i)) {
             wiersz.classList.remove("ukryj");

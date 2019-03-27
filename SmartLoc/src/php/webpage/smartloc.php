@@ -67,17 +67,17 @@ $slownik = dajSlownik(false);
         <script src="../js/actions/actions.js"></script>
         <script src="../js/screen_trucks/actions_truck_list.js"></script>
 
-        <script src="../js/map/map_info.js"></script>
         <script src="../js/map/map_utils.js"></script>
 
         <script src="../js/map/marker.js"></script>
         <script src="../js/map/markerRoute.js"></script>
         <script src="../js/map/markerTrucks.js"></script>
         <script src="../js/map/marker_group.js"></script>
+        <script src="../js/map/marker_info_node.js"></script>
         <script src="../js/map/marker_layer.js"></script>
         <script src="../js/map/marker_manager.js"></script>
         <script src="../js/map/marker_utils.js"></script>
-        <script src="../js/map/marker_icons_params.js"></script>
+        <script src="../js/map/marker_icon_params.js"></script>
       
         <script src="../js/screen_trucks/truck_map.js"></script>
         <script src="../js/screen_trucks/truck_list.js"></script>

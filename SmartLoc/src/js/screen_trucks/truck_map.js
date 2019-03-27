@@ -23,7 +23,7 @@ function showTruckMap() {
     truckMapMarkerManager.addEventListenerGrup("click", showTruckGroupInformation);
     truckMapMarkerManager.addEventListenerGrup("mouseout", hideDymekSamochodow);
 
-    truckMapMarkerManager.makeMarkerLayer("trucks", groupsIconsData.trucks);
+    truckMapMarkerManager.makeMarkerLayer("trucks", groupIconsData.trucks);
 }
 
 //------------------------------------------------------------------------------
@@ -57,7 +57,8 @@ function addCarOntoMap(oneTruckData) {
     oneTruckData.marker = marker;
 
     marker.setData({
-        truck: oneTruckData,
+        typ: 'truck',
+        truck: oneTruckData
     });
 
 //    truckMapMarkerManager.addMarker(marker);
