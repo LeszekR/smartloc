@@ -28,8 +28,8 @@
 
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
-        <script src="../js/lib/jquery-3.1.1.min.js"></script>
-        <script src="../js/lib/jquery-ui.min.js"></script>
+        <script src="../lib/js/jquery-3.1.1.min.js"></script>
+        <script src="../lib/js/jquery-ui.min.js"></script>
 
         <!--==> odkomentować dla DEMO-->
         <!--<script src="https://maps.googleapis.com/maps/api/js?sensor=false&v=3&libraries=geometry"></script>-->

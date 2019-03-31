@@ -46,3 +46,4 @@ nbproject
 dane/zdjecia/tmp/
 dane/
 TMP/
+**/log/

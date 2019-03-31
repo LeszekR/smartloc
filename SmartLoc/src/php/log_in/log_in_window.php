@@ -7,10 +7,10 @@
 
         <!--<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.3.1.min.js"></script>-->
         <!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
-        <script src="../js/lib/jquery-3.1.1.min.js"></script>
+        <script src="../lib/js/jquery-3.1.1.min.js"></script>
 
         <!--<script src="http://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>-->
-        <script src="../js/lib/jquery-ui.min.js"></script>
+        <script src="../lib/js/jquery-ui.min.js"></script>
 
         <!-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -->
 <!--        <link id="css_kolory" rel="stylesheet" type="text/css" href="./php/colors/get_color_arr_templ.php"> -->
