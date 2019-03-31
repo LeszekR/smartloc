@@ -25,16 +25,15 @@ import smartloc.truckPhone.utils.MyLog;
 //==================================================================================================
 public class DebugSettings {
 
-    public static final boolean USE_LAN_SERVER = true;
-    public static final String SERVER_LAN_IP = Config.SERVER_IP_LAN_LR;
-
-    public static final boolean USE_FAKE_LOCATIONS = false;
-
-    public static final boolean USE_SMS = false;
+    public static final boolean USE_LAN_SERVER = false;
     public static final boolean USE_FAKE_PHONE_NUMBER = false;
-    public static final String FAKE_PHONE_NUMBER = "607572007";
+    public static final boolean USE_FAKE_LOCATIONS = false;
+    public static final boolean USE_SMS = false;
     public static final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
     public static final boolean ADD_DEBUG_BUTTON = true;
+
+    public static final String SERVER_LAN_IP = Config.SERVER_IP_LAN_LR;
+    public static final String FAKE_PHONE_NUMBER = "607572007";
 
     @NonNull
     public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
