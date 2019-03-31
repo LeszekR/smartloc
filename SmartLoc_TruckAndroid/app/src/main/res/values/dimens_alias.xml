@@ -8,4 +8,9 @@
     <dimen name="main_but_icon_offset">@dimen/offset_small_6</dimen>
     <dimen name="main_but_padding_end">@dimen/offset_small_2</dimen>
 
+
+    <!--NOTIFICATION DIALOG -->
+    <!--.............................................................-->
+    <dimen name="height_max_notification_content">320dp</dimen>
+
 </resources>

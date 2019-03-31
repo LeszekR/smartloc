@@ -1,5 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!--ERROR MSGS: NETWORK-->
+    <string name="error_title_network_default_err">Connection to server failure</string>
+    <string name="error_title_authentication">Authentication Error</string>
+    <string name="error_msg_network_default">Server error occured. Please contact the office.</string>
+    <string name="error_msg_contact_office">Please contact the office.</string>
+    <string name="error_msg_authentication">Server rejected request. Please contact the office.</string>
+    <string name="error_msg_network_server_unreachable">Server can not be found on the network. It can be Internet failure or server is down. Please contact the office.</string>
+    <string name="error_label_http_code">HTTP error code</string>
+    <string name="error_label_response_text">SmartLoc error type</string>
+    <string name="error_label_msg_from_server">Message from the server</string>
+
+    <!-- RODO SECTION -->
+    <string name="rodo_dialog_title">RODO</string>
+    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
+    <string name="rodo_check_box_text">I accept</string>
+    <string name="rodo_ok_button_text">Next</string>
+
+    <!-- RODO NOTIFICATION DIALOG SECTION -->
+    <string name="rodo_notification_title">CAUTION</string>
+    <string name="rodo_notification_message">SmartLoc will not run until you accept RODO agreement.</string>
+    <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
+    <string name="buton_back_to_rodo">Back to RODO</string>
+    <string name="button_quit_smartloc">Quit SmartLoc</string>
+    <string name="button_loading_arrived">Arrived to loading place</string>
+    <string name="button_unloading_arrived">Arrived to unloading place</string>
+
+    <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
+    <string name="permissions_explanation_dialog_title">CAUTION</string>
+    <string name="permissions_explanation_dialog_message">In order to use this application
+        all permissions must be granted.
+    </string>
+    <string name="permissions_explanation_dialog_negative_button_text">Quit</string>
+    <string name="permissions_explanation_dialog_positive_button_text">Grant permissions</string>
+
+    <!-- DISABLED PERMISSION DIALOG SECTION -->
+    <string name="disabled_permission_dialog_titile">CAUTION</string>
+    <string name="disabled_permission_dialog_message">Some permissions have been denied with
+        \"Don\'t ask again\" option. Grant all permissions at Settings -> Permissions
+    </string>
+    <string name="disabled_permission_negative_button_text">Quit</string>
+    <string name="disabled_permission_positive_button_text">Open Settings</string>
+
+    <!-- PHONE DIALOG SECTION -->
+    <string name="phone_dialog_title">Phone registration</string>
+    <string name="phone_number_title">Enter your phone number</string>
+    <string name="phone_country_code_label">Country:</string>
+    <string name="phone_number_label">Phone number:</string>
+    <string name="button_next">Next</string>
+
+
     <string name="ask_permissions">Permissions</string>
     <string name="smartloc_needs_permissions">SmartLoc requires all permissions\nto be granted to operate.\nDo you want to try again?</string>
     <string name="app_name">SmartLoc</string>
@@ -47,8 +98,6 @@
     <string name="order_border_customs">BORDER CUSTOMS CLEARANCE</string>
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
-    <string name="authentication_error_title">Authentication Error</string>
-    <string name="authentication_error_message">Server rejected request. Please contact the office.</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="select_picture">Select picture</string>
@@ -69,9 +118,6 @@
     <string name="ferry_to">To</string>
     <string name="i_have_read_order">I have read the whole order</string>
     <string name="cant_open_messages_because_order_not_read">You must read your current order first.</string>
-    <string name="contact_office">Please contact the office.</string>
-    <string name="default_network_error_message">Server returned an error. Please contact the office.</string>
-    <string name="default_network_error_title">Server Error</string>
     <string name="phone_number_dialog_message">Please enter your phone number</string>
     <string name="phone_number_dialog_title">Phone number required</string>
     <string name="i_have_read_order_text_message">I have read the whole order</string>
@@ -82,45 +128,6 @@
     <string name="cant_send_text_message_because_not_auth">Your account is inactive.</string>
     <string name="coordinates_copied">Coordinates copied to clipboard.</string>
     <string name="trailer_type">trailer type</string>
-
-    <!-- RODO SECTION -->
-    <string name="rodo_dialog_title">RODO</string>
-    <string name="rodo_text_view_text">According to RODO regulations your personal data passed here will be managed by Rudniccy-Magetra. You can withdraw your consent to processing them at any moment. \n\nHow to do it and all the details of your RODO rights are on our webpage: www.rudniccy-magetra.pl.</string>
-    <string name="rodo_check_box_text">I accept</string>
-    <string name="rodo_ok_button_text">Next</string>
-
-    <!-- RODO NOTIFICATION DIALOG SECTION -->
-    <string name="rodo_notification_title">CAUTION</string>
-    <string name="rodo_notification_message">SmartLoc will not run until you accept RODO agreement.</string>
-    <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
-    <string name="buton_back_to_rodo">Back to RODO</string>
-    <string name="button_quit_smartloc">Quit SmartLoc</string>
-    <string name="button_loading_arrived">Arrived to loading place</string>
-    <string name="button_unloading_arrived">Arrived to unloading place</string>
-
-    <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
-    <string name="permissions_explanation_dialog_title">CAUTION</string>
-    <string name="permissions_explanation_dialog_message">In order to use this application
-        all permissions must be granted.
-    </string>
-    <string name="permissions_explanation_dialog_negative_button_text">Quit</string>
-    <string name="permissions_explanation_dialog_positive_button_text">Grant permissions</string>
-
-    <!-- DISABLED PERMISSION DIALOG SECTION -->
-    <string name="disabled_permission_dialog_titile">CAUTION</string>
-    <string name="disabled_permission_dialog_message">Some permissions have been denied with
-        \"Don\'t ask again\" option. Grant all permissions at Settings -> Permissions
-    </string>
-    <string name="disabled_permission_negative_button_text">Quit</string>
-    <string name="disabled_permission_positive_button_text">Open Settings</string>
-
-    <!-- PHONE DIALOG SECTION -->
-    <string name="phone_dialog_title">Phone registration</string>
-    <string name="phone_number_title">Enter your phone number</string>
-    <string name="phone_country_code_label">Country:</string>
-    <string name="phone_number_label">Phone number:</string>
-    <string name="button_next">Next</string>
-
     <!-- COUNTRY CODES -->
     <string-array name="country_codes">
         <item>AD</item>

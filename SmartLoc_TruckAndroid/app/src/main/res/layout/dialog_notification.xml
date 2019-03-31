@@ -13,6 +13,7 @@
         android:layout_marginBottom="@dimen/offset_big_01"
         app:layout_constraintBottom_toTopOf="@+id/dialog_positive_button"
         app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_max="@dimen/height_max_notification_content"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"

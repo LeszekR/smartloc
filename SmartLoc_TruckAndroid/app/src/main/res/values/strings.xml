@@ -2,6 +2,18 @@
     <string name="app_name">SmartLoc</string>
     <string name="action_settings">Settings</string>
 
+    <!--ERROR MSGS: NETWORK-->
+    <string name="error_title_authentication">Authentication Error</string>
+    <string name="error_title_network_default_err">"Connection to server failure"</string>
+    <string name="error_msg_authentication">Server rejected request</string>
+    <string name="error_msg_contact_office">Please contact the office.</string>
+    <string name="error_msg_network_default">Server error occured. Please contact the office.</string>
+    <string name="error_msg_network_server_unreachable">Server can not be found on the network. It can be Internet failure or server is down. Please contact the office.</string>
+    <string name="error_label_http_code">HTTP error code</string>
+    <string name="error_label_response_text">SmartLoc error type</string>
+    <string name="error_label_msg_from_server">Message from the server</string>
+
+
     <!--LANGUAGE BUTTONS-->
     <string name="button_pl">PL</string>
     <string name="button_en">EN</string>
@@ -70,13 +82,8 @@
     <string name="order_border_customs">BORDER CUSTOMS CLEARANCE</string>
     <string name="no_current_order">No current order</string>
     <string name="no_orders">No orders</string>
-    <string name="authentication_error_title">Authentication Error</string>
-    <string name="authentication_error_message">Server rejected request.</string>
-    <string name="default_network_error_title">Server Error</string>
     <string name="phone_number_dialog_title">Phone number required</string>
     <string name="phone_number_dialog_message">Please enter your phone number</string>
-    <string name="default_network_error_message">Server returned an error. Please contact the office.</string>
-    <string name="contact_office">Please contact the office.</string>
     <string name="today">Today</string>
     <string name="yesterday">Yesterday</string>
     <string name="select_picture">Select picture</string>

@@ -1,7 +1,7 @@
 anuluj::anuluj
 brak_tel_w_http::Brak numeru telefonu. Serwer odrzucił połączenie http.
 brak_tel_w_db::Brak telefonu w bazie danych. Serwer odrzucił połączenie http.
-brak_hasla_w_http::Brak hasła. Serwer odrzucił połączenie http.Missing password. The server rejected http connection.
+brak_hasla_w_http::Brak hasła. Serwer odrzucił połączenie http.
 blad_hasla_http::Błąd hasła. Serwer odrzucił połączenie http. Zadzwoń do biura - potrzebny nowy sms aktywacyjny.
 brak_wiadomosci_http::Brak wiadomości.
 brak_zgody_na_nowe_haslo::Czas na wysłanie nowego hasła zakończył się. Zadzwoń do biura aby przydzielić ci nowe hasło.

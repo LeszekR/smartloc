@@ -30,19 +30,16 @@ function makeRouteMap() {
 }
 //------------------------------------------------------------------------------
 function drawRouteMap() {
-//    makeRouteMap();
     drawRoute();
     centerRouteMap();
     $("#wiadom_lista").click(unselectAllMessages);
 }
 //------------------------------------------------------------------------------
 function drawRoute() {
-//    routeMapMarkerManager.deleteAll();
     clearRoutePolyline();
     if (routeData['adresy'] !== "") {
         routeData['adresy'].sort(sortAddress);
         drawRoutePolyline();
-//        routeMapMarkerManager.centerAllMarkers();
     }
 }
 //------------------------------------------------------------------------------
@@ -320,11 +317,11 @@ function sortAddress(a, b) {
 //------------------------------------------------------------------------------
 function newMapMessage(msgData, msgNode) {
     var locationId = getMessageLocationId(msgData);
-    if (locationId == null)
+    if (locationId === null)
         return;
 
     var location = getLocationObject(locationId);
-    if (location == null)
+    if (location === null)
         return;
 
     var id = "W" + msgData.id_wiad;

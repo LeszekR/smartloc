@@ -53,6 +53,7 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
         spinner = view.findViewById(R.id.phone_country_code_spinner);
         spinner.setAdapter(adapter);
         spinner.setOnItemSelectedListener(this);
+        spinner.setSelection(37);
 
         // Phone number text view
         // ...............................................

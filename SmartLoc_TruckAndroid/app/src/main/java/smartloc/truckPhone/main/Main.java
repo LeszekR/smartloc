@@ -148,24 +148,25 @@ public class Main extends Application {
 
             int statusCode = lastNetworkRequestStatus.getStatusCode();
 
-            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
-            // is the same we have now (it could change in the meantime)
+//            // if it's HTTP_UNAUTHORIZED, then show the dialog_window only if the password we used
+//            // is the same we have now (it could change in the meantime)
 //            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
-            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
+//            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
+//
+//            String persistentPassword = persistentData.getPassword();
+//            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
+//            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
+//
+//            if (unauthorized || samePassword) {
+//                // set password to null because it's invalid
+//                persistentData.setPassword(null);
 
-            String persistentPassword = persistentData.getPassword();
-            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
-            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
-
-            if (unauthorized || samePassword) {
-                // set password to null because it's invalid
-                persistentData.setPassword(null);
                 NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
                         activity, statusCode, lastNetworkRequestStatus.getResponse());
                 networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
                 networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
                         "NETWORK_ERROR_DIALOG");
-            }
+//            }
             persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }
     }

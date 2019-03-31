@@ -3,23 +3,21 @@
 //------------------------------------------------------------------------------
 function sendHttpResponse($status, $dictionaryKey = '', $terminate = true) {
 
-//    global $ROOT;
     $msg = '';
 
     if ($dictionaryKey !== '') {
         // TODO zamienić require_once na require
-        //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
         require_once __DIR__ . '/../utils/dictionary.php';
         $msg = dajSlownik(false)[$dictionaryKey];
     }
-
-    // header
-    httpHeader($status);
 
     // log error message
     if ($status >= 400) {
         logErrorHttp('ERROR: HTTP status ' . $status . '; msg:' . $msg);
     }
+
+    // header
+    httpHeader($status);
     
     // send http response
     echo $msg;

@@ -236,31 +236,32 @@ public class Util {
      */
     public static NotificationDialogFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
 
+        Resources res = activity.getResources();
         String message = "";
         String title = "";
 
-        if (statusCode == HttpURLConnection.HTTP_BAD_REQUEST) {
-            if (response != null) {
-                title = activity.getResources().getString(R.string.authentication_error_title);
-                message = response;
-            }
-        } else if (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED) {
-            title = activity.getResources().getString(R.string.authentication_error_title);
-            message = activity.getResources().getString(R.string.authentication_error_message);
-            if (Main.getInstance().getPersistentData().hasEverHadPassword())
-                message += " " + activity.getResources().getString(R.string.contact_office);
+        title = res.getString(R.string.error_title_network_default_err);
 
-        } else {
-            title = activity.getResources().getString(R.string.default_network_error_title);
-            message = activity.getResources().getString(R.string.default_network_error_message);
-            if (response != null)
-                message += "\n\n" + response;
+        message = res.getString(R.string.error_label_http_code) + ":   " + statusCode;
+        message += "\n\n" + res.getString(R.string.error_label_response_text) + ":   ";
 
+        switch (statusCode) {
+            case HttpURLConnection.HTTP_UNAUTHORIZED:
+                message += activity.getResources().getString(R.string.error_title_authentication);
+                break;
+            case HttpURLConnection.HTTP_BAD_REQUEST:
+                message += activity.getResources().getString(R.string.error_msg_authentication);
+                break;
+            case -1:
+                message += activity.getResources().getString(R.string.error_msg_network_server_unreachable);
+                break;
+            default:
+                message += activity.getResources().getString(R.string.error_msg_network_default);
         }
+        if (response != null)
+            message += res.getString(R.string.error_label_msg_from_server) + ":   " + response;
 
-        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-                title, message, null, activity.getResources().getString(R.string.button_ok));
-
+        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
         fragment.setCancelable(false);
         return fragment;
     }

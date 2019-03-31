@@ -130,21 +130,24 @@ public class RawSender_Http {
 
         // Change the password if:
         // - it's been rejected by the server
-        // - or it has not changed (it could've changed in the meantime)
-        boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
+        // - and it has not changed (it could've changed asynchronously in the meantime)
+        // Setting password to null will trigger authenticationChecker.update in Main.triggerUpdateOfEverything()
+        boolean unauthorized = statusCode == HttpURLConnection.HTTP_UNAUTHORIZED;
         boolean passwordSame = Util.stringsSame(persistentData.getPassword(), usedPassword);
-        if (unauthorized || passwordSame) {
-            LastNetworkRequestStatus lastNetRequestStatus = new LastNetworkRequestStatus(
-                    statusCode, response, usedPassword);
-            persistentData.setLastNetworkRequestStatus(lastNetRequestStatus);
-        }
+        if (unauthorized && passwordSame)
+            persistentData.setPassword(null);
 
-        // Server rejected the message -
-        // merge packets which failed to be sent back with new ones that were added
-        // to PersistentData while they waited for their http response
+
+        // Server rejected the message
         if (statusCode != HttpURLConnection.HTTP_OK) {
+
+            // merge packets which failed to be sent back with new ones that were added
+            // to PersistentData while they waited for their http response
             for (Packet packet : sentPackets)
                 Main.getInstance().getScheduler().tryMergeWithExistingPacket(packet);
+
+            // record error-response for the user to see it
+            persistentData.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
         }
 
         // Succesful transmission to server
@@ -157,7 +160,6 @@ public class RawSender_Http {
             // handle message if any
             if (response != null) {
                 response = response.trim(); // for some reason it ends with a newline
-
                 if (!response.isEmpty())
                     Main.getInstance().getReceiver().getRawReceiver().received(response);
             }

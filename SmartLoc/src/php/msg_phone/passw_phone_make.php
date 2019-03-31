@@ -1,6 +1,5 @@
 <?php
 
-//require __DIR__ . '/../database/database_ready_functions.php';
 require __DIR__ . '/../utils/password_generator.php';
 
 //------------------------------------------------------------------------------
@@ -21,7 +20,6 @@ function phonePasswMsg($phone) {
 
         $password = generateUserPassword();
 
-
         // hash new password and record it in DB
         $options = ['cost' => 9];
         $hash = password_hash($password, PASSWORD_BCRYPT, $options);
@@ -35,8 +33,7 @@ function phonePasswMsg($phone) {
             $lastMsgId = 0;
         }
 
-
-        // send the driver the password and the last msg id
+        // send the password and the last msg id to the phone
         $msg = 'a' . $password . '*' . $lastMsgId;
     }
 

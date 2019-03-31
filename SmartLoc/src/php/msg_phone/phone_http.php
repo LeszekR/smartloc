@@ -5,7 +5,6 @@ receiveMsgFromPhone();
 //------------------------------------------------------------------------------
 function receiveMsgFromPhone() {
 
-    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
     require __DIR__ . '/../database/database_ready_functions.php';
     require __DIR__ . '/../msg_phone/receive_from_phone.php';
     require __DIR__ . '/../msg_phone/send_to_phone.php';
@@ -63,6 +62,7 @@ function receiveMsgFromPhone() {
 
     //--------------------------------------------------------------------------
     // request for new password
+    // here response will be sent to the phone - hence we skip end response here
     if ($newPassword) {
         require __DIR__ . '/../msg_phone/passw_phone_request.php';
         $newPosition = phonePasswRequest($phoneData, $message);
@@ -117,6 +117,9 @@ function receiveMsgFromPhone() {
         newRouteDuration($phoneData['samochod_id']);
     }
 
-    // TODO PRZETESTOWAĆ!!!
-    sendHttpResponse(200);
+    
+    // Send respnse unless it has already been sent in password-creating function
+    if (!$newPassword) {
+        sendHttpResponse(200);
+    }
 }

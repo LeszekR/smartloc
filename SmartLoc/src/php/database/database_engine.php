@@ -74,9 +74,10 @@ class BazaPg {
 
             if (self::$db === FALSE) {
 //                // TODO: remove for production - db password revealed here - DEV ONLY!
+                  logErrorDb("host=$host dbname=$baza user=$uzytk password=$haslo");
 //                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" .
 //                "<br> " . "host=$host dbname=$baza user=$uzytk password=$haslo"));
-                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
+                  throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
             }
         }
     }

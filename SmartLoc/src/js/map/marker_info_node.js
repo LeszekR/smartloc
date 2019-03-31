@@ -48,7 +48,7 @@ MarkerInfoNode.prototype.setInfoContentPositionAndShowIt = function (location, c
     this.contents = contents;
     this.iconHeight = markerHeight;
 
-    if (this.node.parent() == null) 
+    if (this.node.parent() === null) 
         return;
 
     // set contents of the window

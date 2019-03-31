@@ -54,7 +54,6 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
                 unpackPosition($m, true, false);
 
 //                logDebug($logId . ' phone: ' . $phone . ', positions: ' . implode(' | ', $m));
-
 //                 TODO ==> USUNĄĆ po ostatecznym zatwierdzeniu, że wiadomości z pozycjami nie mają id
 //                $msgId = addRecivConfirm($m, $samochod_id, $recivConfirm, $type);
 //                if ($msgId !== false) {
@@ -227,7 +226,7 @@ function clearReceivedSms($receivedMsgsIds) {
 function recordPosition($samochod_id, $c, $x, $y) {
 
     // Baza danych sprawdza sama czy taka pozycja jest już zapisana 
-    // database/functions: smartloc.zapisz_pozycje(...) will not record position found in database.
+    // database/functions: smartloc.zapisz_pozycje(...) will not record same position twice in database.
 
     if ($x == '') {
         $x = null;
@@ -239,5 +238,6 @@ function recordPosition($samochod_id, $c, $x, $y) {
         $x = null;
         $y = null;
     }
+
     return insIdPosition($samochod_id, $c, $x, $y);
 }

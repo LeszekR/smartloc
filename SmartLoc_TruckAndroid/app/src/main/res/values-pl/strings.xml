@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!--ERROR MSGS: NETWORK-->
+    <string name="error_title_authentication">Błąd uwierzytelniania</string>
+    <string name="error_title_network_default_err">Błąd połączenia z serwerem.</string>
+    <string name="error_msg_contact_office">Proszę skontaktować się z biurem.</string>
+    <string name="error_msg_network_default">Wystąpił błąd serwera. Skontaktuj się z biurem</string>
+    <string name="error_msg_network_server_unreachable">Nie udało się połączyć z serwerem. Może to być awaria Internetu lub serwer jest wyłączony. Zadzwoń do biura.</string>
+    <string name="error_msg_authentication">Serwer odrzucił żądanie. Skontaktuj się z biurem.</string>
+    <string name="error_label_http_code">Kod błędu HTTP</string>
+    <string name="error_label_response_text">Typ błędu SmartLoc</string>
+    <string name="error_label_msg_from_server">Informacja z serwera</string>
+
+
     <string name="ask_permissions">Zezwolenia</string>
     <string name="smartloc_needs_permissions">SmartLoc wymaga wszystkich żądanych zezwoleń\naby mógł pracować.Czy chcesz spróbować ponownie?</string>
     <string name="app_name">SmartLoc</string>
@@ -50,11 +63,6 @@
     <string name="order_border_customs">ODPRAWA CELNA NA GRANICY</string>
     <string name="no_current_order">Brak aktualnego zlecenia</string>
     <string name="no_orders">Brak zleceń</string>
-    <string name="authentication_error_title">Błąd uwierzytelniania</string>
-    <string name="default_network_error_title">Błąd serwera</string>
-    <string name="authentication_error_message">Serwer odrzucił żądanie.</string>
-    <string name="default_network_error_message">Serwer zwrócił błąd. Skontaktuj się z biurem</string>
-    <string name="contact_office">Proszę skontaktować się z biurem.</string>
     <string name="today">Dzisiaj</string>
     <string name="yesterday">Wczoraj</string>
     <string name="select_picture">Wybierz zdjęcie</string>

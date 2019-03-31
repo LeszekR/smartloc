@@ -68,7 +68,7 @@ public class Config {
     // TODO: odkomentować po testach
 //    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60;
     // TODO: usunąc po testach
-    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 3;
+    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 15;
 
     /**
      * Czas między kolejnymi próbami wysłania wiadomości (w milisekundach)
