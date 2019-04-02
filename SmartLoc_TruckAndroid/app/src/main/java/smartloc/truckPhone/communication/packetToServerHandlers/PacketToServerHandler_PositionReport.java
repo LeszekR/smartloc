@@ -12,7 +12,7 @@ import smartloc.truckPhone.utils.MyLog;
 
 
 //==================================================================================================
-public class PacketToServerHandler_ReportPosition extends PacketToServerHandler {
+public class PacketToServerHandler_PositionReport extends PacketToServerHandler {
 
 
     // PACKET TO SERVER HANDLER
@@ -29,21 +29,20 @@ public class PacketToServerHandler_ReportPosition extends PacketToServerHandler 
     //----------------------------------------------------------------------------------------------
     public static Packet build(List<Packet> packets) {
 
-        List<String> vars = new ArrayList<>();
+        List<String> timeAndCoords = new ArrayList<>();
 
         for (Packet packet : packets) {
             if( packet == null ) {
                 MyLog.e(LOG_TAG, "One of the packets we tried to send was null.");
                 continue;
             }
-            vars.addAll(packet.getVars());
+            timeAndCoords.addAll(packet.getVars());
         }
-//        String compressedPositions = Compressor.compressPositionPackets(packets);
 
         return new Packet(
                 PacketTypeToServer.REPORT_POSITION,
                 Main.getInstance().getPersistentData().takeNextInternalPacketID(),
-                vars);
+                timeAndCoords);
     }
 
     // PACKET TO SERVER HANDLER

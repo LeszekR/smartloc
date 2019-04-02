@@ -124,7 +124,7 @@ public abstract class BaseActivity
     }
 
 
-    // Activity.onActivityResult
+    // ON ACTIVITY RESULT
     // =============================================================================================
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
@@ -169,27 +169,6 @@ public abstract class BaseActivity
 
 
     //----------------------------------------------------------------------------------------------
-    public void setReturnFromCallback(boolean returnFromCallback) {
-        this.returnFromCallback = returnFromCallback;
-    }
-//    //----------------------------------------------------------------------------------------------
-//    public boolean isReturnFromCallback() {
-//        return returnFromCallback;
-//    }
-
-
-    //----------------------------------------------------------------------------------------------
-    public void setReturnFromSettings(boolean value) {
-        returnFromSettings = value;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean isReturnFromSettings() {
-        return returnFromSettings;
-    }
-
-
-    //----------------------------------------------------------------------------------------------
     public void setDontAskAgainChecked(boolean value) {
         dontAskAgainChecked = value;
     }
@@ -198,4 +177,24 @@ public abstract class BaseActivity
     public boolean isDontAskAgainChecked() {
         return dontAskAgainChecked;
     }
+
+
+//    //----------------------------------------------------------------------------------------------
+//    public void setReturnFromCallback(boolean returnFromCallback) {
+//        this.returnFromCallback = returnFromCallback;
+//    }
+//    //----------------------------------------------------------------------------------------------
+//    public boolean isReturnFromCallback() {
+//        return returnFromCallback;
+//    }
+//
+//
+//    //----------------------------------------------------------------------------------------------
+//    public void setReturnFromSettings(boolean value) {
+//        returnFromSettings = value;
+//    }
+//    //----------------------------------------------------------------------------------------------
+//    public boolean isReturnFromSettings() {
+//        return returnFromSettings;
+//    }
 }

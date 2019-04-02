@@ -46,7 +46,10 @@ public class TextMessagesActivity extends WebViewActivity {
     private static final int PHOTO_SIZE_LIMIT = 1024 * 1024; // 1MB
     private Uri imageUri;
 
-    //----------------------------------------------------------------------------------------------
+
+
+    // WEB VIEW ACTIVITY IMPLEMENTATION
+    //==============================================================================================
     @Override
     protected int getLayoutID() {
         return R.layout.activity_text_messages;
@@ -130,7 +133,9 @@ public class TextMessagesActivity extends WebViewActivity {
         return true;
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // ACTIVITY LIFE CYCLE
+    //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -139,6 +144,48 @@ public class TextMessagesActivity extends WebViewActivity {
     }
 
     //----------------------------------------------------------------------------------------------
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @NonNull Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        Uri source = null;
+
+        if (resultCode == RESULT_OK) {
+            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+
+            if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
+                bitmap = grabImage();
+                source = imageUri;
+
+            } else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
+                try {
+                    bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), data.getData());
+                    source = data.getData();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    MyLog.e(LOG_TAG, "IO error: " + e.getMessage());
+                    Toast.makeText(
+                            this,
+                            "Something is broken. Cannot get selected image.",
+                            Toast.LENGTH_LONG
+                    ).show();
+                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
+                    source = null;
+                }
+            }
+
+            if (source != null) {
+                bitmap = rotatePhoto(bitmap, source);
+            }
+            bitmap = resizePhoto(bitmap);
+            TextMessageUtility.sendAndRegister("", bitmap);
+        }
+    }
+
+
+
+    // BUTTON ACTIONS
+    //==============================================================================================
     public void buttonSendMessageOnClick(View view) {
         EditText editText = findViewById(R.id.text_msgs_edit_text_new);
 
@@ -148,18 +195,6 @@ public class TextMessagesActivity extends WebViewActivity {
             TextMessageUtility.sendAndRegister(text);
             editText.setText("");
         }
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private File createTemporaryFile(String part, String ext) throws IOException {
-        File tempDir = new File(
-                Environment.getExternalStorageDirectory().getAbsolutePath()
-                        + "/.temp/"
-        );
-        if (!tempDir.exists())
-            tempDir.mkdirs();
-
-        return File.createTempFile(part, ext, tempDir);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -203,7 +238,10 @@ public class TextMessagesActivity extends WebViewActivity {
                 PICK_IMAGE_REQUEST_CODE);
     }
 
-    //----------------------------------------------------------------------------------------------
+
+
+    // PRIVATE
+    //==============================================================================================
     private void appendDate(@NonNull StringBuilder sb, Date date) {
         String text;
         if (Util.isToday(date))
@@ -218,6 +256,18 @@ public class TextMessagesActivity extends WebViewActivity {
             sb.append(text);
         }
         sb.append("</div>");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private File createTemporaryFile(String part, String ext) throws IOException {
+        File tempDir = new File(
+                Environment.getExternalStorageDirectory().getAbsolutePath()
+                        + "/.temp/"
+        );
+        if (!tempDir.exists())
+            tempDir.mkdirs();
+
+        return File.createTempFile(part, ext, tempDir);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -358,44 +408,5 @@ public class TextMessagesActivity extends WebViewActivity {
         float scale = (float) Math.sqrt(PHOTO_SIZE_LIMIT / size);
 
         return Bitmap.createScaledBitmap(photo, (int) (scale * width), (int) (scale * height), false);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    @Override
-    protected void onActivityResult(int requestCode, int resultCode, @NonNull Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-
-        Uri source = null;
-
-        if (resultCode == RESULT_OK) {
-            Bitmap bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-
-            if (requestCode == TAKE_PHOTO_REQUEST_CODE) {
-                bitmap = grabImage();
-                source = imageUri;
-
-            } else if (requestCode == PICK_IMAGE_REQUEST_CODE) {
-                try {
-                    bitmap = MediaStore.Images.Media.getBitmap(this.getContentResolver(), data.getData());
-                    source = data.getData();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    MyLog.e(LOG_TAG, "IO error: " + e.getMessage());
-                    Toast.makeText(
-                            this,
-                            "Something is broken. Cannot get selected image.",
-                            Toast.LENGTH_LONG
-                    ).show();
-                    bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
-                    source = null;
-                }
-            }
-
-            if (source != null) {
-                bitmap = rotatePhoto(bitmap, source);
-            }
-            bitmap = resizePhoto(bitmap);
-            TextMessageUtility.sendAndRegister("", bitmap);
-        }
     }
 }

@@ -66,14 +66,14 @@ public class TrackingTimeDialogFragment extends DialogFragment {
 
             LocationReadSave.saveCurrentLocation();
 
-            TrackingOnOff.disableTrackingInPersistent();
+            TrackingOnOff.disableTracking();
 
             int hours = hoursPicker.getValue();
             int minutes = minutesPicker.getValue();
 
             trackingAutoActivator.activateAfter(hours, minutes);
 
-            ((MainActivity)activity).updateTrackingButton();
+//            ((MainActivity)activity).updateTrackingButton();
             getDialog().dismiss();
         });
 

@@ -37,7 +37,7 @@
         <whitelist processUncoveredFilesFromWhitelist="true">
             <directory suffix=".php">src/php</directory>            
             <exclude>
-                <file>src/php/PHPMailer</file>
+                <file>src/lib/php/PHPMailer</file>
             </exclude>
         </whitelist>
     </filter>

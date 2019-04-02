@@ -33,20 +33,31 @@ public class Config {
 //    public static final String SERVER_URL = "https://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
     public static final String SERVER_URL = "https://***/php/msg_phone/phone_http.php";
 
+    /** Numer telefonu serwera */
+    public static final String SERVER_PHONE = "123456789";
+
+
+
     /** Uaktualnienie pozycji po przebyciu danego dystansu (w metrach) */
     // TODO: odkomentować po testach
-//     public static final int MIN_DISTANCE_CHANGE_M = 10;
+     public static final int MIN_DISTANCE_CHANGE_M = 10;
     // TODO: usunąc po testach
-    public static final int MIN_DISTANCE_CHANGE_M = 0;
+//    public static final int MIN_DISTANCE_CHANGE_M = 0;
 
     /** Minimalny czas pomiędzy odczytami kolejnych pozycji (w milisekundach) */
     // TODO: odkomentować po testach
-//    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 600;
+//    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60 * 10;
     // TODO: usunąc po testach
-    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 15;
+    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 5;
 
-    /** Numer telefonu serwera */
-    public static final String SERVER_PHONE = "123456789";
+    /** Max time for which last location is still regarded valid. After it passess
+     * without fresh location read LocationProvider.hasLocation() will return false.
+     * Rationale: for truck driving at 85 km/h 20 min results in location changed by approx. 30km,
+     * what we assume here as the biggest acceptable error in truck position for forwarder.
+     * At the same time we try to keep location reads as infrequent as possible - like only every 10 min,
+     * to keep phone messages transferring locations to server as short as possible. */
+//    public static final int MAX_WAIT_FOR_NEW_LOCATION_MS = 1000 * 60 * 20;
+    public static final int MAX_WAIT_FOR_NEW_LOCATION_MS = LOCATION_READSAVE_INTERVAL_MS * 2;
 
     /** Częstotliwość wywoływania Main.triggerUpdateOfEverything()
      * Ta metoda wywołuje update() na wszystkich obiektach cyklicznie wykonujących jakieś
@@ -61,6 +72,8 @@ public class Config {
 
     /** Czas między kolejnymi próbami wysłania wiadomości przez SML (w milisekundach) */
     public static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
+
+
 
     /** Klucz stosowany do oznaczania COMPOSITE_PACKET */
     public static final String COMPOSITE_PACKET_KEY = "w";

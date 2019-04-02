@@ -30,22 +30,34 @@ public class TrackingOnOff {
 
     // PUBLIC
     //==============================================================================================
-    public static void enableTrackingInPersistent() {
+    public static void enableTracking() {
         MyLog.i(LOG_TAG, "Starting tracking.");
 
-        // activate tracking
+        // activate receiving fresh locations and keeping last one available
+        Main.getInstance().getLocationTracker().start();
+
+        // Save current decision of the user for future launches
         Main.getInstance().getPersistentData().setTrackingEnabled(true);
+
+        // if MainActivity is on top now then update tracking button
+        updateTrackingButton();
 
         // show status bar icon
         addTrackingStatusBarIcon();
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void disableTrackingInPersistent() {
+    public static void disableTracking() {
         MyLog.i(LOG_TAG, "Stopping tracking.");
 
-        // stop tracking
+        // stop receiving fresh locations
+        Main.getInstance().getLocationTracker().stop();
+
+        // activate recording receiving fresh locations
         Main.getInstance().getPersistentData().setTrackingEnabled(false);
+
+        // if MainActivity is on top now then update tracking button
+        updateTrackingButton();
 
         // remove status bar icon
         Context context = Main.getInstance();
@@ -55,9 +67,7 @@ public class TrackingOnOff {
 
     // PRIVATE
     //==============================================================================================
-    /**
-     * Adds status bar icon
-     */
+    // Adds status bar icon
     private static void addTrackingStatusBarIcon() {
         Context context = Main.getInstance();
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
@@ -74,5 +84,12 @@ public class TrackingOnOff {
         notification.flags |= Notification.FLAG_NO_CLEAR | Notification.FLAG_ONGOING_EVENT;
         NotificationManager mNotifyMgr = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         mNotifyMgr.notify(NOTIFICATION_ID, notification);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private static void updateTrackingButton() {
+        BaseActivity currentActivity = BaseActivity.getCurrentActivity();
+        if (currentActivity instanceof MainActivity)
+            ((MainActivity)currentActivity).updateTrackingButton();
     }
 }

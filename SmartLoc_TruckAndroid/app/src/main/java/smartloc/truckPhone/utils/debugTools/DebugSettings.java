@@ -25,7 +25,7 @@ import smartloc.truckPhone.utils.MyLog;
 //==================================================================================================
 public class DebugSettings {
 
-    public static final boolean USE_LAN_SERVER = false;
+    public static final boolean USE_LAN_SERVER = true;
     public static final boolean USE_FAKE_PHONE_NUMBER = false;
     public static final boolean USE_FAKE_LOCATIONS = false;
     public static final boolean USE_SMS = false;

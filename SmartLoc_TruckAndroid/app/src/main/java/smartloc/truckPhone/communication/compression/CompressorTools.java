@@ -24,8 +24,7 @@ public class CompressorTools {
      * Bezparametrowy konstruktor prywatny mający na celu uniemożliwienie
      * przypadkowego utworzenia instancji klasy CompressorTools
      */
-    private CompressorTools() {
-    }
+    private CompressorTools() {}
 
 
     // PUBLIC
@@ -68,6 +67,7 @@ public class CompressorTools {
         //Dopisanie do StringBuild liczb przed przecinkiem
         sb.append(stringArray[0]);
 
+        // Przecinek
         sb.append('.');
 
         // Dopisanie do StringBuilder liczb po przecinku

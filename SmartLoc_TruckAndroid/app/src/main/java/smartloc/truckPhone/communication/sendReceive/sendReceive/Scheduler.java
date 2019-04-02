@@ -34,7 +34,7 @@ public class Scheduler {
     //==============================================================================================
     public void savePosition(@NonNull Position position) {
 
-        Packet packet = PacketToServerHandler_ReportPosition.build(
+        Packet packet = PacketToServerHandler_PositionReport.build(
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude());
@@ -62,13 +62,13 @@ public class Scheduler {
 
     //----------------------------------------------------------------------------------------------
     public void schedConfirmedTextMessageReception(int textMessageID) {
-        Packet packet = PacketToServerHandler_ConfirmedTextMessageReception.build(textMessageID);
+        Packet packet = PacketToServerHandler_ConfirmTextMessageReception.build(textMessageID);
         schedule(packet, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void schedConfirmedTextMessageView(int textMessageID) {
-        Packet packet = PacketToServerHandler_ConfirmedTextMessageView.build(textMessageID);
+        Packet packet = PacketToServerHandler_ConfirmTextMessageView.build(textMessageID);
         schedule(packet, true);
     }
 

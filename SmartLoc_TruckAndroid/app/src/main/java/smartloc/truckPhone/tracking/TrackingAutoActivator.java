@@ -29,13 +29,13 @@ public class TrackingAutoActivator {
             Date now = new Date();
 
             if( activateDate.before(now) ) {
-                TrackingOnOff.enableTrackingInPersistent();
-                disable();
-
-                // update tracking state_list_button_main
-                BaseActivity currentActivity = BaseActivity.getCurrentActivity();
-                if (currentActivity instanceof MainActivity)
-                    ((MainActivity)currentActivity).updateTrackingButton();
+                TrackingOnOff.enableTracking();
+                this.disable();
+//
+//                // update tracking state_list_button_main
+//                BaseActivity currentActivity = BaseActivity.getCurrentActivity();
+//                if (currentActivity instanceof MainActivity)
+//                    ((MainActivity)currentActivity).updateTrackingButton();
             }
         }
     }

@@ -93,7 +93,6 @@ public class Util {
     public static void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
         View vg = activity.findViewById(mainViewId);
         vg.invalidate();
-
         activity.setContentView(activityLayoutId);
     }
 
@@ -175,7 +174,7 @@ public class Util {
 //    //----------------------------------------------------------------------------------------------
 //    public static void exitOld() {
 //        LocationReadSave.saveCurrentLocation();
-//        TrackingOnOff.disableTrackingInPersistent();
+//        TrackingOnOff.disableTracking();
 //        android.os.Process.killProcess(android.os.Process.myPid());
 //        System.exitWithLocationSave(1);
 //    }
@@ -183,7 +182,7 @@ public class Util {
     //----------------------------------------------------------------------------------------------
     public static void exitWithLocationSave(Activity activity) {
         LocationReadSave.saveCurrentLocation();
-//        TrackingOnOff.disableTrackingInPersistent();
+//        TrackingOnOff.disableTracking();
         activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);

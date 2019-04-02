@@ -12,7 +12,7 @@ import smartloc.truckPhone.tracking.LocationReadSave;
 
 
 //==================================================================================================
-public class PacketToServerHandler_ConfirmedTextMessageView extends PacketToServerHandler {
+public class PacketToServerHandler_ConfirmTextMessageView extends PacketToServerHandler {
 
 
     // PUBLIC

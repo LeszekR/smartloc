@@ -6,7 +6,6 @@ import smartloc.truckPhone.communication.compression.CompressorTools;
 
 
 //==================================================================================================
-//public class Position implements Comparable {
 public class Position {
 
     private final String time;
@@ -26,7 +25,7 @@ public class Position {
         //
         String timeStr = String.valueOf(location.getTime());
         if (fullTimestamp)
-            time = String.valueOf(timeStr);   // full-length string with timestamp of the location
+            time = timeStr;   // full-length string with timestamp of the location
         else
             time = CompressorTools.shortenTimestampStr(timeStr);
     }

@@ -12,14 +12,15 @@ import android.support.annotation.Nullable;
  * Returns the best location it has access to at given moment by trying to get it:<br>
  * 1. from gps,<br>
  * 2. if not possible then from network<br>
- * 3. and if reading current location is not permitted at the moment then by getting the last
- * known location from those sources.<br>
+ * 3. (not implemented since seems conterproductive to the app's goal: there is possibility to do this:
+ * if reading current location is not permitted at the moment then it might return the last
+ * known location from those sources.)<br>
  * <p>
  * <p>
  * =================================================================================================
  * MECHANIZM REJESTROWANIA POZYCJI:<br>
  * 1. metoda Main.init()-> LocationTracker.start() uruchamia
- * serwis Android, który wywołuje callback LocationTrackerProvider.onLocationChanged()
+ * serwis Android, który cyklicznie wywołuje callback LocationTrackerProvider.onLocationChanged()
  * <br><br>
  * 2. ten callback wykonuje czynności gdy upłynie wymagany okres od ostatniego odczytu pozycji
  * oraz zmiana pozycji przekroczy próg zadeklarowany w Cofig.java:<br>
@@ -28,10 +29,10 @@ import android.support.annotation.Nullable;
  * pozycję w schedulerze aby została później wysłana<br>
  * <br><br>
  * 3. pozycja zapamiętana w ten sposób:<br>
- * - w LocationTrackerProviider'ze - jest odczytywana przez inne metody, które
+ * - w LocationTrackerProvider'ze - jest odczytywana przez inne metody, które
  * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję<br>
  * - w scheduler'ze - jest umieszczana w array z pozycjami i innymi wiadomościami
- * do wysłania Packet'ami) a następnie wysyłana do serwera przez sender.update()
+ * do wysłania (Packet'ami) a następnie wysyłana do serwera przez sender.update()
  * <br><br>
  */
 //==================================================================================================
@@ -46,8 +47,8 @@ public class LocationTracker {
     // CONSTRUCTOR
     //==============================================================================================
     public LocationTracker(@NonNull Context context) {
-        gps = new LocationProvider(context, LocationProvider.ProviderType.GPS);
-        network = new LocationProvider(context, LocationProvider.ProviderType.Network);
+        gps = new LocationProvider(context, LocationProvider.ProviderType.GPS_LOCATOR);
+        network = new LocationProvider(context, LocationProvider.ProviderType.NETWORK_LOCATOR);
         isRunning = false;
     }
 
@@ -80,24 +81,24 @@ public class LocationTracker {
         return network.getLocation();
     }
 
-    //----------------------------------------------------------------------------------------------
-    @Nullable
-    public Location getPossiblyStaleLocation() {
-        Location location = gps.getPossiblyStaleLocation();
-        if (location != null)
-            return location;
-        return network.getPossiblyStaleLocation();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean hasLocation() {
-        return gps.hasLocation() || network.hasLocation();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean hasPossiblyStaleLocation() {
-        return gps.hasPossiblyStaleLocation() || network.hasPossiblyStaleLocation();
-    }
+//    //----------------------------------------------------------------------------------------------
+//    @Nullable
+//    public Location getPossiblyStaleLocation() {
+//        Location location = gps.getPossiblyStaleLocation();
+//        if (location != null)
+//            return location;
+//        return network.getPossiblyStaleLocation();
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    public boolean hasLocation() {
+//        return gps.hasLocation() || network.hasLocation();
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    public boolean hasPossiblyStaleLocation() {
+//        return gps.hasPossiblyStaleLocation() || network.hasPossiblyStaleLocation();
+//    }
 
 
     // GETTERS

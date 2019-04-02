@@ -11,32 +11,23 @@ import android.support.annotation.Nullable;
 import android.support.v4.app.ActivityCompat;
 
 import smartloc.truckPhone.config.Config;
-import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.utils.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
-
-import static android.content.Context.LOCATION_SERVICE;
 
 
 /**
  * Retrieves location from Android and stores it for later use by {@link LocationTracker}.
- * <p>
- * If getting current location is not permitted - has method for getting the last known
- * location: (@link {@link LocationProvider#getPossiblyStaleLocation()}
  */
 //==================================================================================================
 class LocationProvider implements LocationListener {
 
-    //private static final int MIN_DISTANCE_CHANGE_M = 10; // meters // TODO: Change to global
-    //    private static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60; // 1 minute // TODO: Change to global
-    //private static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 5; // TODO: Change to after testing
-
     private LocationManager locationManager;
-    private String provider;
-    @Nullable
-    private Location lastLocation;
-    private long lastTimeMs;
-    private boolean isRunning;
     private Context context;
+    private String provider;
+
+    private boolean isRunning = false;
+    @Nullable private Location lastLocation = null;
+//    private long lastTimeMs = 0;
 
     // TODO: wyrzucić po testach **************************
     private Location testLoc;
@@ -45,7 +36,7 @@ class LocationProvider implements LocationListener {
 
     //----------------------------------------------------------------------------------------------
     enum ProviderType {
-        Network, GPS
+        NETWORK_LOCATOR, GPS_LOCATOR
     }
 
 
@@ -54,7 +45,7 @@ class LocationProvider implements LocationListener {
     LocationProvider(Context context, ProviderType type) {
         this.context = context;
         locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        provider = (type == ProviderType.Network) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
+        provider = (type == ProviderType.NETWORK_LOCATOR) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
 
         // TODO: wyrzucić po testach **************************
         testLoc = new Location("nikt");
@@ -68,9 +59,6 @@ class LocationProvider implements LocationListener {
     // PUBLIC
     //==============================================================================================
     public void start() {
-        // TODO: wyjaśnić z Piotrem dlaczego warunki checkPermission() są tu ustawione na zaprzeczeniach...
-        // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
-//        if (!isRunning && !checkPermission()) {
         if (!isRunning && checkPermission()) {
 
             locationManager.requestLocationUpdates(
@@ -79,20 +67,13 @@ class LocationProvider implements LocationListener {
                     Config.MIN_DISTANCE_CHANGE_M,
                     this);
 
-            lastLocation = null;
-            lastTimeMs = 0;
-
             isRunning = true;
         }
     }
 
     //----------------------------------------------------------------------------------------------
     public void stop() {
-        // TODO: wyjaśnić z Piotrem dlaczego warunki checkPermission() są tu ustawione na zaprzeczeniach...
-        // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
-        // todo: wyjaśnieć z Piotrem po co sprawdzać permission przy zatrzymywaniu serwisu - jesli działa tzn. że permission jest
-//        if (isRunning && !checkPermission()) {
-        if (isRunning && checkPermission()) {
+        if (checkPermission() && isRunning) {
             locationManager.removeUpdates(this);
             isRunning = false;
         }
@@ -104,7 +85,7 @@ class LocationProvider implements LocationListener {
 
         // TODO: wyrzucić po testach **************************
         if (DebugSettings.USE_FAKE_LOCATIONS) {
-            lastTimeMs = System.currentTimeMillis();
+//            lastTimeMs = System.currentTimeMillis();
             long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
 
             double newLat = testLoc.getLatitude();
@@ -127,85 +108,46 @@ class LocationProvider implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
-    @Nullable
-    public Location getPossiblyStaleLocation() {
-        if (lastLocation != null)
-            return lastLocation;
-
-        if (checkPermission())
-            return null;
-
-        return locationManager.getLastKnownLocation(provider);
-    }
-
-    //----------------------------------------------------------------------------------------------
     public boolean hasLocation() {
-        return lastLocation != null &&
-                System.currentTimeMillis() - lastTimeMs <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean hasPossiblyStaleLocation() {
-        // TODO: wyjaśnić z Piotrem dlaczego warunki checkPermission() są tu ustawione na zaprzeczeniach...
-        // TODO: ...jeżeli to ma sens to przywrócić wykomentowany if
-//        return !checkPermission() &&
-        return checkPermission() &&
-                (lastLocation != null || locationManager.getLastKnownLocation(provider) != null);
+//        long timeSinceLastRead = System.currentTimeMillis() - lastTimeMs;
+//        return lastLocation != null
+//                && timeSinceLastRead < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
+//                && timeSinceLastRead <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
+        return lastLocation != null
+                && System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
     }
 
 
     // LOCATION LISTENER
     //==============================================================================================
-
-    /**
-     * Android interface intended to implement app reaction to the phone location change.
-     * <p>
+    /** Android interface intended to implement app reaction to the phone location change. <p>
      * It keeps {@link LocationProvider#lastLocation} constantly updated to the newest
-     * location calculated by Android.
-     */
+     * location calculated by Android. */
     @Override
     public void onLocationChanged(Location location) {
-
         lastLocation = location;
-        lastTimeMs = System.currentTimeMillis();
-
-        LocationReadSave.saveCurrentLocation();
     }
 
     //----------------------------------------------------------------------------------------------
     @Override
-    public void onStatusChanged(String s, int i, Bundle bundle) {
-    }
-
+    public void onStatusChanged(String s, int i, Bundle bundle) {}
     @Override
-    public void onProviderEnabled(String s) {
-    }
-
+    public void onProviderEnabled(String s) {}
     @Override
-    public void onProviderDisabled(String s) {
-    }
+    public void onProviderDisabled(String s) {}
 
 
     // PRIVATE
     //==============================================================================================
     private boolean checkPermission() {
-        // TODO: wyjaśnić z Piotrem dlaczego warunki są tu ustawione na zaprzeczeniach
+        return Permissions.checkLocationPermissions(context);
 //        int accessFineLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
-//        boolean accessFineGranted = accessFineLoc != PackageManager.PERMISSION_GRANTED;
+//        boolean accessFineGranted = accessFineLoc == PackageManager.PERMISSION_GRANTED;
 //
 //        int accessCoarseLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
-//        boolean accessCoarseGranted = accessCoarseLoc != PackageManager.PERMISSION_GRANTED;
+//        boolean accessCoarseGranted = accessCoarseLoc == PackageManager.PERMISSION_GRANTED;
 //
-//        return accessFineGranted && accessCoarseGranted;
-
-        // TODO: jesli Piotr uzasadni rozwiązanie wykoemntowane powyżej - przywrócić je, a poniższe wyrzucić
-        int accessFineLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
-        boolean accessFineGranted = accessFineLoc == PackageManager.PERMISSION_GRANTED;
-
-        int accessCoarseLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
-        boolean accessCoarseGranted = accessCoarseLoc == PackageManager.PERMISSION_GRANTED;
-
-        return accessFineGranted && accessCoarseGranted;
+//        return accessFineGranted || accessCoarseGranted;
     }
 
     //----------------------------------------------------------------------------------------------

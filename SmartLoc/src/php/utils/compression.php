@@ -32,6 +32,10 @@ function unpackPosition(&$msgArray, $positionSeries, $hasMsgId) {
     decompressFirstTimeStamp($msgArray[$k]);
     //=========================================================================
 
+    checkErrorCoord($msgArray[1], 'first_coord');
+    checkErrorCoord($msgArray[2], 'second_coord');
+
+
     $k += 3;
 
     if ($n > 3) {
@@ -220,33 +224,32 @@ function unpackMsg($zip) {
 }
 
 //------------------------------------------------------------------------------
-/*function unpackPosition(&$msgArr, $hasMsgId = false) {
-
-    $n = count($msgArr);  // ilość pozycji w tablicy
-
-    $k = 0;  // indeks bieżącego elementu
-
-    $dot = '.';  // kropka dziesiętna do wstawienia we współrzędnych geograficznych pierwszej przesłanej pozycji
-    $timestampComplement = '55';  // ciąg, który należy dopisać do czasu, aby odtworzyć oryginalną wartość
-
-    // first index is different when there is message id in $msgArr
-    if ($hasMsgId) {
-        $k = 1;
+function checkErrorCoord($coord, $type) {
+    $err = checkCoord($coord, $type);
+    if ($err) {
+        logErrorOther($err);
     }
-    
-    do {
-        // ==> DOKOŃCZYĆ: uzupełnić redundantne ostatnie 2 znaki czasu 5-kami
-        // ==> DOKOŃCZYĆ: rekonstrukcja pełnego timestamp z bazy i przyrostu
-//        $msg[0 + $k] =  ... 
-//        $msg[0 + $k] = (int)($msg[0 + $k] . '55');
-        $msgArr[0 + $k] = (int) ($msgArr[0 + $k]);
+}
 
-        // ==> DOKOŃCZYĆ: rekonstrukcja pełnych współrzędnych z bazy i przyrostu
-        // recreate lat & lng - add reduced redundant parts
-        $msgArr[1 + $k] = (float) $msgArr[1 + $k];
-        $msgArr[2 + $k] = (float) $msgArr[2 + $k];
+//------------------------------------------------------------------------------
+function checkCoord($coord, $type) {
+    $msg = 'Location received from phone ';
+    $coordName = $type . ' ' . $coord;
 
-        $k += 3;
+    if ($coord == '') {
+        return $msg . 'has empty coordinate ' . $coordName;
     }
-    while ($k + 2 < $n && !$hasMsgId);
-}*/
+
+    if (!strpos($coord, '.')) {
+        return $msg . 'has no dot in it: ' . $coordName;
+    }
+
+    $decimal = explode('.', $coord)[1];
+    if (strlen($decimal) < 4) {
+        return $msg . 'has incomplete decimal: ' . $coordName;
+    }
+
+    if (strlen($decimal) > 4) {
+        return $msg . 'has to long decimal: ' . $coordName;
+    }
+}

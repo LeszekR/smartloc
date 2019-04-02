@@ -19,23 +19,11 @@ public class LocationReadSave {
     public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "LocationReadSave_REC";
 
-    // TODO: usunąć po testach
-    //Data
     private int msToLocationReadSave;
-
-
-//    // BROADCAST RECEIVER
-//    //==============================================================================================
-//    @Override
-//    public void onReceive(Context context, Intent intent) {
-////        MyLog.d(LOG_TAG, "LocationReadSave_REC");
-//        saveCurrentLocation();
-//    }
 
 
     // PUBLIC
     //==============================================================================================
-    // TODO: usunąć po testach
     public void update() {
         msToLocationReadSave -= Config.UPDATE_INTERVAL_MS;
         if (msToLocationReadSave <= 0) {
@@ -46,17 +34,14 @@ public class LocationReadSave {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * Records freshly received location in {@link 'Sender} for it to be later:
+     * Records freshly received location for it to be later:
      * 1. appended to locations previously recorded there
      * 2. and later still - sent in one packet to SmartLoc server by {@link .tracking.LocationMonitorService.LocationSendService}.
      */
     public static void saveCurrentLocation() {
-//        Position position = getLocationForTracking();
-//        if (position != null)
-//            Main.getInstance().getScheduler().savePosition(position);
-
         Location location = getLocation();
 
+        // We only schedule existing proper locations, if location is null we schedule nothing
         if (location != null) {
             Position position = new Position(location, true);
             Main.getInstance().getScheduler().savePosition(position);
@@ -82,6 +67,8 @@ public class LocationReadSave {
         if (location != null)
             return new Position(location, false);
         else {
+            // TODO Zagwarantować osobną metodą natychmiastowe pobranie pozycji, jesli akutalna == null
+            // We have no position therefore we only record time
             String time = CompressorTools.shortenTimestampStr(String.valueOf(Util.getCurrentTimestamp()));
             return new Position(time, "", "");
         }

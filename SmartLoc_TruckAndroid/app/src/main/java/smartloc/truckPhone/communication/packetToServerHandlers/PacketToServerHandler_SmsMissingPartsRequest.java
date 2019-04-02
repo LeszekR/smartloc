@@ -4,7 +4,7 @@ import smartloc.truckPhone.communication.packet.Packet;
 
 
 //==================================================================================================
-public class PacketToServerHandler_MissingSmsPartsRequest extends PacketToServerHandler {
+public class PacketToServerHandler_SmsMissingPartsRequest extends PacketToServerHandler {
 
 
     // PACKET TO SERVER HANDLER

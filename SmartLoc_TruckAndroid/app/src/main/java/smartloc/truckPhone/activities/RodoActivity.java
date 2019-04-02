@@ -1,6 +1,7 @@
 package smartloc.truckPhone.activities;
 
 import android.content.Intent;
+import android.support.annotation.Nullable;
 import android.support.v4.app.FragmentActivity;
 import android.os.Bundle;
 import android.util.Log;
@@ -68,6 +69,7 @@ public class RodoActivity extends FragmentActivity {
     public void onBackPressed() {
         Log.d(LOG_TAG, "ON_BACK_PRESSED()");
     }
+
 
 
     // PRIVATE

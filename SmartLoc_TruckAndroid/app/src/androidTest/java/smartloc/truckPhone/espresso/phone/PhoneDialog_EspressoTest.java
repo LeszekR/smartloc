@@ -3,28 +3,9 @@ package smartloc.truckPhone.espresso.phone;
 import android.Manifest;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.support.test.InstrumentationRegistry;
-import android.support.test.espresso.Espresso;
 import android.support.test.rule.ActivityTestRule;
 import android.support.test.rule.GrantPermissionRule;
 import android.support.test.runner.AndroidJUnit4;
-import android.support.test.uiautomator.UiDevice;
-
-import static android.support.test.InstrumentationRegistry.getInstrumentation;
-import static android.support.test.espresso.Espresso.onView;
-import static android.support.test.espresso.action.ViewActions.clearText;
-import static android.support.test.espresso.action.ViewActions.click;
-import static android.support.test.espresso.action.ViewActions.closeSoftKeyboard;
-import static android.support.test.espresso.action.ViewActions.typeText;
-import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static android.support.test.espresso.matcher.ViewMatchers.isEnabled;
-import static android.support.test.espresso.matcher.ViewMatchers.withId;
-import static android.support.test.espresso.assertion.ViewAssertions.matches;
-
-import static android.support.test.espresso.matcher.ViewMatchers.withText;
-import static org.hamcrest.Matchers.contains;
-import static org.hamcrest.Matchers.containsString;
-import static org.hamcrest.Matchers.not;
 
 import org.junit.Rule;
 import org.junit.Test;
@@ -32,6 +13,19 @@ import org.junit.runner.RunWith;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.MainActivity;
+
+import static android.support.test.InstrumentationRegistry.getInstrumentation;
+import static android.support.test.espresso.Espresso.onView;
+import static android.support.test.espresso.action.ViewActions.clearText;
+import static android.support.test.espresso.action.ViewActions.click;
+import static android.support.test.espresso.action.ViewActions.closeSoftKeyboard;
+import static android.support.test.espresso.action.ViewActions.typeText;
+import static android.support.test.espresso.assertion.ViewAssertions.matches;
+import static android.support.test.espresso.matcher.ViewMatchers.isDisplayed;
+import static android.support.test.espresso.matcher.ViewMatchers.isEnabled;
+import static android.support.test.espresso.matcher.ViewMatchers.withId;
+import static android.support.test.espresso.matcher.ViewMatchers.withText;
+import static org.hamcrest.Matchers.not;
 
 
 //==================================================================================================
@@ -81,16 +75,12 @@ public class PhoneDialog_EspressoTest {
 
     // TESTS
     //==============================================================================================
-    @Test
-    public void checkIfPhoneDialogIsDisplayed() {
-
+    @Test public void checkIfPhoneDialogIsDisplayed() {
         onView(withId(R.id.phone_number_title))
                 .check(matches(isDisplayed()));
     }
-
     //----------------------------------------------------------------------------------------------
-    @Test
-    public void shouldExcludeWrongCharactersFromPhoneNo() {
+    @Test public void shouldExcludeWrongCharactersFromPhoneNo() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
                 .perform(typeText(WRONG_NUMBER))
@@ -99,10 +89,8 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_number_edit_text))
                 .check(matches(withText(CORRECT_NUMBER)));
     }
-
     //----------------------------------------------------------------------------------------------
-    @Test
-    public void shouldAcceptCorrectPhoneNo() {
+    @Test public void shouldAcceptCorrectPhoneNo() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
                 .perform(typeText(CORRECT_NUMBER))
@@ -114,10 +102,8 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_positive_button))
                 .check(matches(isEnabled()));
     }
-
     //----------------------------------------------------------------------------------------------
-    @Test
-    public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
+    @Test public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
                 .perform(typeText(PARTIAL_NUMBER))
@@ -126,10 +112,8 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
     }
-
     //----------------------------------------------------------------------------------------------
-    @Test
-    public void checkIfButtonIsEnabledWhenCorrectNumberWasTyped() {
+    @Test public void checkIfButtonIsEnabledWhenCorrectNumberWasTyped() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
                 .perform(typeText(CORRECT_NUMBER))

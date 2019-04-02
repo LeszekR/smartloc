@@ -70,11 +70,13 @@ public class PersistentData {
     public String getFirebaseInstanceId() {
         return sharedPreferences.getString(FIREBASE_INSTANCE_ID, null);
     }
-
+    //----------------------------------------------------------------------------------------------
     public void setFirebaseInstanceId(String firebaseInstanceId) {
         sharedPreferences.edit().putString(FIREBASE_INSTANCE_ID, firebaseInstanceId).apply();
     }
 
+
+    //----------------------------------------------------------------------------------------------
     public boolean isTrackingEnabled() {
         return sharedPreferences.getBoolean(TRACKING, false);
     }
@@ -97,14 +99,14 @@ public class PersistentData {
     }
 
 
-    //----------------------------------------------------------------------------------------------
-    public boolean isFirstRun() {
-        return sharedPreferences.getBoolean(FIRST_RUN, true);
-    }
-    //----------------------------------------------------------------------------------------------
-    public void setFirstRun(boolean value) {
-        sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
-    }
+//    //----------------------------------------------------------------------------------------------
+//    public boolean isFirstRun() {
+//        return sharedPreferences.getBoolean(FIRST_RUN, true);
+//    }
+//    //----------------------------------------------------------------------------------------------
+//    public void setFirstRun(boolean value) {
+//        sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
+//    }
 
 
     //----------------------------------------------------------------------------------------------

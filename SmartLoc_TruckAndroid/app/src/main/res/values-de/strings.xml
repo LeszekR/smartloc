@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--ERROR MSGS: NETWORK-->
+    <!--ERROR MSGS: NETWORK_LOCATOR-->
     <string name="error_title_authentication">Authentication Error</string>
     <string name="error_title_network_default_err">"Connection to server failure. "</string>
     <string name="error_msg_authentication">Server rejected request.</string>

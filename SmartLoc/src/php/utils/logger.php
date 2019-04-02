@@ -12,6 +12,10 @@ function logErrorHttp($info) {
 function logErrorDb($info) {
     logIt($info, 'ERROR_DB');
 }
+//------------------------------------------------------------------------------
+function logErrorOther($info) {
+    logIt($info, 'ERROR_OTHER');
+}
 
 //------------------------------------------------------------------------------
 function logIt($info, $logType) {

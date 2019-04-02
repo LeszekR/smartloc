@@ -161,11 +161,11 @@ public class Main extends Application {
 //                // set password to null because it's invalid
 //                persistentData.setPassword(null);
 
-                NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
-                        activity, statusCode, lastNetworkRequestStatus.getResponse());
-                networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
-                networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
-                        "NETWORK_ERROR_DIALOG");
+            NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
+                    activity, statusCode, lastNetworkRequestStatus.getResponse());
+            networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
+            networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
+                    "NETWORK_ERROR_DIALOG");
 //            }
             persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }
@@ -236,10 +236,10 @@ public class Main extends Application {
         // If so - here it is started when the permissions are granted again.
         // Starts tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
-        if (!locationTracker.isRunning())
+        if (persistentData.isTrackingEnabled() && !locationTracker.isRunning())
             locationTracker.start();
 
-        // GPS tracking and recording of subsequent positions is described in javadoc
+        // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc
         // for <code>LocationTracker</code>.
         if (locationTracker.isRunning())
             locationRecorder.update();
@@ -258,7 +258,7 @@ public class Main extends Application {
     }
 
 
-    // PERMISSIONS, RODO, GPS, GOOGLE
+    // PERMISSIONS, RODO, GPS_LOCATOR, GOOGLE
     //==============================================================================================
     private boolean waitPermisRodoPhoneGoogle() {
 
@@ -267,53 +267,37 @@ public class Main extends Application {
         // PERMISSIONS
         // If Android hasn't killed all our activities to reclaim resources - check permissions.
         if (activity != null)
-            checkPermissions(activity);
+            checkAndAskPermissions(activity);
 
 
         // If all our activities are dead or if permissions are still being checked in parallel thread
         // we will assume the last state of permissions as valid for the time being.
-        // (checkPermissions() called above runs on separate thread.)
+        // (checkAndAskPermissions() called above runs on separate thread.)
         if (!permissionsGranted) {
-            TrackingOnOff.disableTrackingInPersistent();
+            TrackingOnOff.disableTracking();
             return true;
         }
 
-        // If there is a dialog on top - wait for it to be closed by the user.
-        // User will release it (set waitForInput = false) asynchronously in each dialog window.
-        // It will also be released automatically in onPause (for dialogs) or onStop (for RodoActivity)
-//        if (waitForInput)
-//            return true;
-
-
         // RODO
         if (!persistentData.isRodoAccepted()) {
-            TrackingOnOff.disableTrackingInPersistent();
-//            if (activity != null){
-//                setWaitForInput(true);
-                ((BaseActivity) activity).startRodoActivity();
-//            }
+            TrackingOnOff.disableTracking();
+            ((BaseActivity) activity).startRodoActivity();
             return true;
         }
 
         // PHONE NO
         if (persistentData.getPhoneNumber() == null) {
-//            if (activity instanceof MainActivity) {
-//                setWaitForInput(true);
-                askForPhoneNo((MainActivity) activity);
-//            }
+            askForPhoneNo((MainActivity) activity);
             return true;
         }
 
         // PHONE GPS -> TRACKING
         if (persistentData.isTrackingEnabled()) {
             if (Main.getInstance().getLocationTracker().isGpsOn())
-                TrackingOnOff.enableTrackingInPersistent();
+                TrackingOnOff.enableTracking();
             else {
-                TrackingOnOff.disableTrackingInPersistent();
-//                if (activity != null) {
-//                    setWaitForInput(true);
-                    Util.askTurnOnGps(activity);
-//                }
+                TrackingOnOff.disableTracking();
+                Util.askTurnOnGps(activity);
             }
         }
 
@@ -327,7 +311,7 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-    private void checkPermissions(Activity activity) {
+    private void checkAndAskPermissions(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
         permissionsGranted = Permissions.checkIfAllPermissionsAreGranted(activity);
@@ -338,7 +322,6 @@ public class Main extends Application {
         if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
             persistentData.setFirstTimeAskingPermissions(true);
-//            setWaitForPermissions(false);
             return;
         }
 
@@ -346,7 +329,6 @@ public class Main extends Application {
         // PERMISSIONS have been reverted or not granted yet - make sure dialog is created just once
         // .............................................................
         if (waitForUserPermissions) return;
-//        setWaitForPermissions(true);
 
 
         // FIRST RUN and not all PERMISSIONS accepted
@@ -368,7 +350,6 @@ public class Main extends Application {
             dialogFragment.setPositiveButtonListener(v -> {
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 dialogFragment.dismiss();
-//                Main.getInstance().setWaitForPermissions(false);
             });
             dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
@@ -391,7 +372,6 @@ public class Main extends Application {
                         Uri.fromParts("package", getPackageName(), null));
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
-//                Main.getInstance().setWaitForPermissions(false);
             });
             dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
@@ -404,7 +384,6 @@ public class Main extends Application {
     private void askForPhoneNo(MainActivity activity) {
         phoneDialogFragment = new PhoneDialogFragment();
         phoneDialogFragment.setCancelable(false);
-        //phoneDialogFragment.setRetainInstance(true);
         phoneDialogFragment.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 

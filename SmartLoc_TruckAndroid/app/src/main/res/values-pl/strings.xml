@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <!--ERROR MSGS: NETWORK-->
+    <!--ERROR MSGS: NETWORK_LOCATOR-->
     <string name="error_title_authentication">Błąd uwierzytelniania</string>
     <string name="error_title_network_default_err">Błąd połączenia z serwerem.</string>
     <string name="error_msg_contact_office">Proszę skontaktować się z biurem.</string>
@@ -11,6 +11,10 @@
     <string name="error_label_http_code">Kod błędu HTTP</string>
     <string name="error_label_response_text">Typ błędu SmartLoc</string>
     <string name="error_label_msg_from_server">Informacja z serwera</string>
+
+    <!--DIALOG TURN ON TRACKING-->
+    <string name="dialog_tracking_on_title">Włącz zapis trasy</string>
+    <string name="dialog_tracking_on_prompt">Chcesz włączyć zapis trasy?</string>
 
 
     <string name="ask_permissions">Zezwolenia</string>
@@ -25,9 +29,9 @@
 
     <string name="order">Zlecenie</string>
 
-    <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
     <string name="button_messages">Wiadomości</string>
     <string name="button_tracking_enable">Włącz zapis trasy GPS</string>
+    <string name="button_tracking_disable">Wyłącz zapis trasy GPS</string>
 
     <string name="button_ok">Ok</string>
     <string name="button_exit">Zamknij</string>

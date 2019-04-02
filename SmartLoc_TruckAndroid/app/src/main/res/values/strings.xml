@@ -2,7 +2,7 @@
     <string name="app_name">SmartLoc</string>
     <string name="action_settings">Settings</string>
 
-    <!--ERROR MSGS: NETWORK-->
+    <!--ERROR MSGS: NETWORK_LOCATOR-->
     <string name="error_title_authentication">Authentication Error</string>
     <string name="error_title_network_default_err">"Connection to server failure"</string>
     <string name="error_msg_authentication">Server rejected request</string>
@@ -49,6 +49,11 @@
     <string name="rodo_notification_message">SmartLoc  will not run until you accept RODO agreement.</string>
     <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
     <string name="buton_back_to_rodo">Back to RODO</string>
+
+    <!--DIALOG TURN ON TRACKING-->
+    <string name="dialog_tracking_on_title">Turn on tracking</string>
+    <string name="dialog_tracking_on_prompt">Do you want to turn on tracking?</string>
+
 
     <!--text messages activity-->
     <string name="button_quick_messages">Quick messages</string>

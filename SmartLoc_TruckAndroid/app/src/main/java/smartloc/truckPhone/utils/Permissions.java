@@ -2,6 +2,7 @@ package smartloc.truckPhone.utils;
 
 import android.Manifest;
 import android.app.Activity;
+import android.content.Context;
 import android.content.pm.PackageManager;
 import android.os.Build;
 import android.support.v4.app.ActivityCompat;
@@ -11,6 +12,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import smartloc.truckPhone.config.Config;
+import smartloc.truckPhone.main.Main;
 
 
 //==================================================================================================
@@ -40,35 +42,64 @@ public class Permissions {
 
     // PUBLIC
     //==============================================================================================
-    public static boolean checkIfAllPermissionsAreGranted(Activity activity) {
+    public static boolean checkIfAllPermissionsAreGranted(Context context) {
 
-        /**
-         * ANDROID VERSION LOWER THAN 6
-         * "Beginning with Android 6.0 (API level 23), users grant and revoke app permissions 
-         * at run time, instead of doing so when they install the app. [...]
-         * Prior to Android 6.0, you could reasonably assume that if your app is running at all, 
-         * it has all the permissions it declares in the app manifest." 
-         * source:
-         * https://developer.android.com/training/permissions/usage-notes
-         */
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M)
+        // ANDROID VERSION LOWER THAN 6 - read in arePermissionsBuildGuaranteed()
+        if (arePermissionsBuildGuaranteed())
             return true;
 
-        // Android version 6 and above
+        // Android version 6 and higher
         for (String permission : APP_PERMISSIONS_ARRAY)
-            if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
+            if (!hasPermission(context, permission))
                 return false;
 
         return true;
     }
 
     //----------------------------------------------------------------------------------------------
-    public static List<String> getUngrantedPermissions(Activity activity) {
+    public static boolean checkLocationPermissions(Context context) {
+
+        // ANDROID VERSION LOWER THAN 6 - read in arePermissionsBuildGuaranteed()
+        if (arePermissionsBuildGuaranteed())
+            return true;
+
+
+        // If GPS is off we will need network to provide our location
+        if (!Main.getInstance().getLocationTracker().isGpsOn()) {
+            String[] NETWORK_PERMISSIONS_ARRAY = {
+                    Manifest.permission.INTERNET,
+                    Manifest.permission.ACCESS_NETWORK_STATE
+            };
+            if (checkMultiplePermissions(context, NETWORK_PERMISSIONS_ARRAY))
+                return false;
+        }
+
+        // Check location access permissions
+        return hasLocationPermission(context);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private static boolean hasLocationPermission(Context context) {
+        boolean fine = hasPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
+        boolean coarse = hasPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
+        return fine || coarse;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private static boolean checkMultiplePermissions(Context context, String[] permissionsArr) {
+        for (String permission : permissionsArr)
+            if (!hasPermission(context, permission))
+                return true;
+        return false;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public static List<String> getUngrantedPermissions(Context context) {
 
         List<String> permissions = new LinkedList<>();
 
         for (String permission : APP_PERMISSIONS_ARRAY) {
-            if (ContextCompat.checkSelfPermission(activity, permission) == PackageManager.PERMISSION_DENIED)
+            if (ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_DENIED)
                 permissions.add(permission);
         }
         return permissions;
@@ -81,4 +112,27 @@ public class Permissions {
                 Config.PERMISSIONS_REQUEST_CODE
         );
     }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private static boolean hasPermission(Context context, String permisId) {
+        return ContextCompat.checkSelfPermission(context, permisId) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    //----------------------------------------------------------------------------------------------
+
+    /**
+     * ANDROID VERSION LOWER THAN 6
+     * "Beginning with Android 6.0 (API level 23), users grant and revoke app permissions
+     * at run time, instead of doing so when they install the app. [...]
+     * Prior to Android 6.0, you could reasonably assume that if your app is running at all,
+     * it has all the permissions it declares in the app manifest."
+     * source:
+     * https://developer.android.com/training/permissions/usage-notes
+     */
+    private static boolean arePermissionsBuildGuaranteed() {
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.M;
+    }
+
 }

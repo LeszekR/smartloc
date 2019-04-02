@@ -27,7 +27,7 @@ public class MainActivity extends BaseActivity {
     private static final String LOG_TAG = "MainActivity";
     private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
     private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
-
+    private static final String DIALOG_TURN_TRACKING_ON_TAG = "dialog_turn_tracking_on";
     private TrackingTimeDialogFragment trackingDialogFragment;
 
     @Override
@@ -41,9 +41,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        initLayout();
-
+        addDebugButton();
         MyLog.v(LOG_TAG, "MainActivity created.");
     }
 
@@ -57,12 +55,10 @@ public class MainActivity extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onPause() {
-
         if (trackingDialogFragment != null) {
             trackingDialogFragment.dismiss();
             trackingDialogFragment = null;
         }
-
         super.onPause();
     }
 
@@ -162,12 +158,6 @@ public class MainActivity extends BaseActivity {
 
         Util.setLocale(lang);
         Util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
-        initLayout();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void initLayout() {
-        addDebugButton();
         updateTrackingButton();
     }
 
@@ -179,14 +169,21 @@ public class MainActivity extends BaseActivity {
             trackingDialogFragment.setActivity(this);
             trackingDialogFragment.setRetainInstance(true);
             trackingDialogFragment.show(getSupportFragmentManager(), TRACKING_DIALOG_TAG);
-            // updateTrackingButton() will be done asynchronously in TurnOnTrackingTimeDialog
         }
         else {
-            Main.getInstance().getTrackingAutoActivator().disable();
-            TrackingOnOff.enableTrackingInPersistent();
-            updateTrackingButton();
-            // uruchomienie gps sprawdzane jest w checkPermisRodoPhoneGoogle() cyklicznie
-//            if (!Util.isGpsOn()) Util.askTurnOnGps(this);
+            NotificationDialogFragment msgBox = NotificationDialogFragment.newInstance(
+                    getResources().getString(R.string.dialog_tracking_on_title),
+                    getResources().getString(R.string.dialog_tracking_on_prompt),
+                    getResources().getString(R.string.button_no),
+                    getResources().getString(R.string.button_yes));
+            msgBox.setPositiveButtonListener(v -> {
+                        Main.getInstance().getTrackingAutoActivator().disable();
+                        TrackingOnOff.enableTracking();
+                        msgBox.dismiss();
+                    }
+            );
+            msgBox.setNegativeButtonListener(v -> msgBox.dismiss());
+            msgBox.show(getSupportFragmentManager(), DIALOG_TURN_TRACKING_ON_TAG);
         }
     }
 
