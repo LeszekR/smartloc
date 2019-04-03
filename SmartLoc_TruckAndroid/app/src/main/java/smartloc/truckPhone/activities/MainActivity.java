@@ -36,7 +36,7 @@ public class MainActivity extends BaseActivity {
     }
 
 
-    // PUBLIC
+    // ACTIVITY LIFE CYCLE
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,7 +62,8 @@ public class MainActivity extends BaseActivity {
         super.onPause();
     }
 
-    // BUTTONS ONCLICK
+
+    // LANGUAGE BUTTONS ONCLICK
     //==============================================================================================
     public void buttonPLOnClick(View view) {
         setLocale(LanguageCodes.POLISH);
@@ -83,7 +84,9 @@ public class MainActivity extends BaseActivity {
         setLocale(LanguageCodes.GERMAN);
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // MAIN BUTTONS ONCLICK
+    //==============================================================================================
     public void buttonCurrentOrderOnClick(View view) {
         startActivity(new Intent(this, CurrentOrderActivity.class));
     }
@@ -136,7 +139,9 @@ public class MainActivity extends BaseActivity {
         exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);
     }
 
-    //----------------------------------------------------------------------------------------------
+
+    // PUBLIC
+    //==============================================================================================
     public void updateTrackingButton() {
         final Button trackingButton = findViewById(R.id.button_tracking);
 

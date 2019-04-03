@@ -9,20 +9,6 @@ require __DIR__ . '/../utils/logger.php';
 
 $transakcja = true;
 
-////------------------------------------------------------------------------------
-//function logErrorDb($info, bool $rollback = false) {
-////$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-////    if ($rollback) {
-////        BazaPg::Rollback();
-////    }
-//    $log_bledow = __DIR__ . '/../../log/bledy_bazy_danych.txt';
-//    $czas = date('y-m-d H:i:s', time());
-//    $blad = $czas . ' ' . $info . "\n";
-//    error_log($blad, 3, $log_bledow);
-//    return $blad;
-//}
-//
-//------------------------------------------------------------------------------
 /**
  * @class BazaPg
  */
@@ -60,8 +46,6 @@ class BazaPg {
     private static function polaczBaze() {
 
         if (!isset(self::$db)) {
-//    //$ROOT = str_replace('//', '/', htmlspecialchars($_SERVER['DOCUMENT_ROOT']));
-//            $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
             $ini = parse_ini_file(__DIR__ . '/../../conf/smartloc.ini');
 
             $host = $ini['db_host'];
@@ -74,7 +58,7 @@ class BazaPg {
 
             if (self::$db === FALSE) {
 //                // TODO: remove for production - db password revealed here - DEV ONLY!
-                  logErrorDb("host=$host dbname=$baza user=$uzytk password=$haslo");
+//                  logErrorDb("host=$host dbname=$baza user=$uzytk password=$haslo");
 //                throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych:" .
 //                "<br> " . "host=$host dbname=$baza user=$uzytk password=$haslo"));
                   throw(new PostgresException(self::$db, "Błąd: nie udało się połączyć z bazą danych"));
@@ -290,7 +274,6 @@ class PostgresException extends Exception {
     //......................................................
     public function __toString() {
 
-//        logError($this->message, true);
         BazaPg::Rollback();
         logErrorDb($this->message);
 
@@ -311,11 +294,9 @@ class PostgresException extends Exception {
 
 //------------------------------------------------------------------------------
 class DependencyException extends PostgresException {
-
     function __construct($db) {
         parent::__construct($db, "Deadlock w bazie postgres. Powtarzam próbę.");
     }
-
 }
 
 //------------------------------------------------------------------------------

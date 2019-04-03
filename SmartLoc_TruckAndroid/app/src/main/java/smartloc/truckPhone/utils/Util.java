@@ -207,8 +207,8 @@ public class Util {
             fragment.dismiss();
             Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
             activity.startActivity(intent);
-            fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
         });
+        fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
     }
 
 //    //----------------------------------------------------------------------------------------------

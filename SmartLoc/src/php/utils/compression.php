@@ -28,12 +28,11 @@ function unpackPosition(&$msgArray, $positionSeries, $hasMsgId) {
         $startIndex = 1;
     }
 
+    checkPositionArray($msgArray);
+
     //==============Rozpakowanie pierwszego znacznika czasu====================
     decompressFirstTimeStamp($msgArray[$k]);
     //=========================================================================
-
-    checkErrorCoord($msgArray[1], 'first_coord');
-    checkErrorCoord($msgArray[2], 'second_coord');
 
 
     $k += 3;
@@ -223,33 +222,50 @@ function unpackMsg($zip) {
     return $text;
 }
 
-//------------------------------------------------------------------------------
-function checkErrorCoord($coord, $type) {
-    $err = checkCoord($coord, $type);
-    if ($err) {
-        logErrorOther($err);
+// Testing position array correctness
+//==============================================================================
+function checkPositionArray($msgArray) {
+    $lonOk = checkErrorCoord($msgArray[1 + $k], 'longitude', $msgArray[0 + $k]);
+    $latOk = checkErrorCoord($msgArray[2 + $k], 'latitude', $msgArray[0 + $k]);
+    if (!$lonOk || !$latOk) {
+        logErrorOther('Positions array: ' . printMsgArray($msgArray));
     }
 }
 
 //------------------------------------------------------------------------------
-function checkCoord($coord, $type) {
-    $msg = 'Location received from phone ';
-    $coordName = $type . ' ' . $coord;
+function printMsgArray($msgArr) {
+    $msgString = '';
+    $n = count($msgArr);  //liczba elementów tablicy
+    for ($i = 0; $i < $n; $i += 3) {
+        $msgString .= ' | ' . $msgArr[$i] . ',' . $msgArr[$i + 1] . ',' . $msgArr[$i + 2];
+    }
+    return $msgString;
+}
 
+//------------------------------------------------------------------------------
+function checkErrorCoord($coord, $type, $time) {
+    $err = checkCoord($coord);
+    if ($err) {
+        $msg = 'Location from phone ';
+        $coordName = ': ' . $type . ' ' . $coord . ', time ' . $time;
+        logErrorOther($msg . $err . $coordName);
+        return false;
+    }
+    return true;
+}
+
+//------------------------------------------------------------------------------
+function checkCoord($coord) {
     if ($coord == '') {
-        return $msg . 'has empty coordinate ' . $coordName;
+        return 'has empty coordinate';
     }
-
-    if (!strpos($coord, '.')) {
-        return $msg . 'has no dot in it: ' . $coordName;
+//    if (!strpos($coord, '.')) {
+//        return 'has no dot in it';
+//    }
+    if (strlen($coord) < 5) {
+        return 'is too short';
     }
-
-    $decimal = explode('.', $coord)[1];
-    if (strlen($decimal) < 4) {
-        return $msg . 'has incomplete decimal: ' . $coordName;
-    }
-
-    if (strlen($decimal) > 4) {
-        return $msg . 'has to long decimal: ' . $coordName;
+    if (strlen($coord) > 7) {
+        return 'is too long';
     }
 }

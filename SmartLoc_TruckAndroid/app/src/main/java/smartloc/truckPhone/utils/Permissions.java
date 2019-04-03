@@ -30,12 +30,16 @@ public class Permissions {
     private static final String[] APP_PERMISSIONS_ARRAY = {
             Manifest.permission.INTERNET,
             Manifest.permission.ACCESS_NETWORK_STATE,
+
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION,
-            Manifest.permission.READ_PHONE_STATE,
+
             Manifest.permission.READ_SMS,
             Manifest.permission.SEND_SMS,
+
             Manifest.permission.CAMERA,
+
+            Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.READ_EXTERNAL_STORAGE
     };
@@ -50,7 +54,7 @@ public class Permissions {
 
         // Android version 6 and higher
         for (String permission : APP_PERMISSIONS_ARRAY)
-            if (!hasPermission(context, permission))
+                if (!hasPermission(context, permission))
                 return false;
 
         return true;

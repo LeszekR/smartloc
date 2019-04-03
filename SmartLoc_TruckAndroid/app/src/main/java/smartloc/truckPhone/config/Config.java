@@ -22,6 +22,9 @@ public class Config {
 
     // APP'S PARAMS
     //==============================================================================================
+
+    // SERVER ADDRESS
+    // ........................................................................
     /** Adres IP serwera */
 //    public static final String SERVER_IP_WEB = "31.179.162.230";
     public static final String SERVER_IP_WEB = "smartloc.pl";
@@ -37,18 +40,33 @@ public class Config {
     public static final String SERVER_PHONE = "123456789";
 
 
-
+    // TRACKING PARAMS
+    // ........................................................................
     /** Uaktualnienie pozycji po przebyciu danego dystansu (w metrach) */
     // TODO: odkomentować po testach
      public static final int MIN_DISTANCE_CHANGE_M = 10;
     // TODO: usunąc po testach
 //    public static final int MIN_DISTANCE_CHANGE_M = 0;
 
+
+
+    // TIME INTERVALS FOR UPDATE OF EVERYTHING
+    // ........................................................................
+    /** Częstotliwość wywoływania Main.triggerUpdateOfEverything()
+     * Ta metoda wywołuje update() na wszystkich obiektach cyklicznie wykonujących jakieś
+     * procedury - żądanie hasła, odczyt pozycji, wysłanie pakietów, itd. */
+    public static final int UPDATE_INTERVAL_MS = 100;
+
+    /** Czas między kolejnymi próbami wysłania wiadomości (w milisekundach) */
+    // TODO: przestawić po testach na wersję produkcyjną
+//    public static final int TRY_SEND_INTERVAL_MS = 1000 * 60;
+    public static final int TRY_SEND_INTERVAL_MS = 1000 * 15;
+
     /** Minimalny czas pomiędzy odczytami kolejnych pozycji (w milisekundach) */
-    // TODO: odkomentować po testach
-//    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60 * 10;
-    // TODO: usunąc po testach
-    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 5;
+    // TODO: przestawić po testach na wersję produkcyjną
+//    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60 * 10;    // 10 min
+//    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 5;
+    public static final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 30;
 
     /** Max time for which last location is still regarded valid. After it passess
      * without fresh location read LocationProvider.hasLocation() will return false.
@@ -56,25 +74,20 @@ public class Config {
      * what we assume here as the biggest acceptable error in truck position for forwarder.
      * At the same time we try to keep location reads as infrequent as possible - like only every 10 min,
      * to keep phone messages transferring locations to server as short as possible. */
-//    public static final int MAX_WAIT_FOR_NEW_LOCATION_MS = 1000 * 60 * 20;
-    public static final int MAX_WAIT_FOR_NEW_LOCATION_MS = LOCATION_READSAVE_INTERVAL_MS * 2;
+    // TODO: przestawić po testach na wersję produkcyjną
+    public static final int MAX_WAIT_FOR_NEW_LOCATION_MS = 1000 * 60 * 20;
+//    public static final int MAX_WAIT_FOR_NEW_LOCATION_MS = LOCATION_READSAVE_INTERVAL_MS * 2;
 
-    /** Częstotliwość wywoływania Main.triggerUpdateOfEverything()
-     * Ta metoda wywołuje update() na wszystkich obiektach cyklicznie wykonujących jakieś
-     * procedury - żądanie hasła, odczyt pozycji, wysłanie pakietów, itd. */
-    public static final int UPDATE_INTERVAL_MS = 100;
+    /** Czas między kolejnymi próbami wysłania wiadomości przez SML (w milisekundach) */
+    public static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 1L; // 1 day
 
     /** Interwał żądania nowego hasła od serwera, wywoływanego dopóki nie otrzymamy hasła */
     public static final int CHECK_PASSWORD_INTERVAL_MS = 1000;
 
-    /** Czas między kolejnymi próbami wysłania wiadomości (w milisekundach) */
-    public static final int TRY_SEND_INTERVAL_MS = 1000 * 15;
-
-    /** Czas między kolejnymi próbami wysłania wiadomości przez SML (w milisekundach) */
-    public static final long WAIT_BEFORE_TRY_SEND_VIA_SMS_MS = 1000L * 60L * 60L * 24L * 2L; // 2 days
 
 
-
+    // MESSAGE TO SERVER KEYS
+    // ........................................................................
     /** Klucz stosowany do oznaczania COMPOSITE_PACKET */
     public static final String COMPOSITE_PACKET_KEY = "w";
 
@@ -84,6 +97,9 @@ public class Config {
     /** Klucz stosowany do oznaczania numeru telefonu */
     public static final String PHONE_NUMBER_KEY = "t";
 
+
+    // REQUEST CODES
+    // ........................................................................
     /** Kod żądania RODO */
     public static final int RODO_AGREEMENT_REQUEST_CODE = 1000;
 
