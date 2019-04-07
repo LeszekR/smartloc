@@ -28,6 +28,10 @@ public class Permissions {
     // NECESSARY PERMISSIONS LIST
     //==============================================================================================
     private static final String[] APP_PERMISSIONS_ARRAY = {
+            Manifest.permission.READ_PHONE_STATE,
+            Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            Manifest.permission.READ_EXTERNAL_STORAGE,
+
             Manifest.permission.INTERNET,
             Manifest.permission.ACCESS_NETWORK_STATE,
 
@@ -37,11 +41,7 @@ public class Permissions {
             Manifest.permission.READ_SMS,
             Manifest.permission.SEND_SMS,
 
-            Manifest.permission.CAMERA,
-
-            Manifest.permission.READ_PHONE_STATE,
-            Manifest.permission.WRITE_EXTERNAL_STORAGE,
-            Manifest.permission.READ_EXTERNAL_STORAGE
+            Manifest.permission.CAMERA
     };
 
     // PUBLIC
