@@ -51,7 +51,7 @@ public class PacketToServerHandler_TextMessageWithImage extends PacketToServerHa
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacketVars) {
+    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
         return false;
     }
 }
