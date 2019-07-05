@@ -180,7 +180,7 @@ public class Util {
 //    }
 
     //----------------------------------------------------------------------------------------------
-    public static void exitWithLocationSave(Activity activity) {
+    public static void exitWithLocationSave(@NonNull Activity activity) {
         LocationReadSave.saveCurrentLocation();
 //        TrackingOnOff.disableTracking();
         activity.finish();
