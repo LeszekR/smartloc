@@ -29,6 +29,7 @@ import java.util.Locale;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.activities.ExitActivity;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.persistentData.PersistentData;
@@ -183,9 +184,26 @@ public class Util {
     public static void exitWithLocationSave(@NonNull Activity activity) {
         LocationReadSave.saveCurrentLocation();
 //        TrackingOnOff.disableTracking();
-        activity.finish();
+        //==================================================
+        // Commented out by Dominik
+        //activity.finish();
+        //==================================================
 //        android.os.Process.killProcess(android.os.Process.myPid());
-        System.exit(1);
+
+        //=================================================
+        // Commented out by Dominik
+        //System.exit(1);
+        //=================================================
+
+        //============= Added by Dominik on 05/07/2019 ==========================
+        if (Build.VERSION.SDK_INT >= 21) {
+            activity.finishAndRemoveTask();
+        } else if (Build.VERSION.SDK_INT >= 16 && Build.VERSION.SDK_INT < 21) {
+            activity.finishAffinity();
+        } else {
+            ExitActivity.exit(activity);
+        }
+        //=======================================================================
     }
 
     //----------------------------------------------------------------------------------------------
