@@ -285,6 +285,8 @@ public class Main extends Application {
             return true;
         }
 
+        Util.checkIfGpsIsWorking((BaseActivity)activity);
+
         // PHONE NO
         if (persistentData.getPhoneNumber() == null) {
             askForPhoneNo((MainActivity) activity);

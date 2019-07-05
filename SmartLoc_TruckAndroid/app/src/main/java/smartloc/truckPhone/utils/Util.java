@@ -16,6 +16,7 @@ import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import android.util.DisplayMetrics;
 import android.view.View;
+import android.widget.Toast;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -298,5 +299,19 @@ public class Util {
                 || Build.MANUFACTURER.contains("Genymotion")
                 || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
                 || "google_sdk".equals(Build.PRODUCT);
+    }
+
+    public static boolean checkIfGpsIsWorking(@NonNull Context context) {
+        LocationManager locationManager = (LocationManager)context.getSystemService(context.LOCATION_SERVICE);
+
+        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
+            Toast.makeText(context, "GPS is enabled", Toast.LENGTH_LONG).show();
+            return true;
+        } else {
+            Toast.makeText(context, "GPS is disabled", Toast.LENGTH_LONG).show();
+        }
+
+        return false;
+
     }
 }
