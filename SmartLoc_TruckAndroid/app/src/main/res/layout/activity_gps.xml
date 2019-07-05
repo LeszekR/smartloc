@@ -11,7 +11,7 @@
     android:paddingBottom="@dimen/offset_small_4">
 
     <TextView
-        android:id="@+id/rodo_text_view"
+        android:id="@+id/gps_text_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
@@ -19,40 +19,23 @@
         android:layout_marginBottom="@dimen/offset_small_4"
         android:minWidth="300dp"
         android:padding="@dimen/offset_small_1"
-        android:text="@string/rodo_text_view_text"
+        android:text="@string/gps_text_view_text"
         android:textSize="@dimen/font_size_03"
-        app:layout_constraintBottom_toTopOf="@+id/rodo_check_box"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.5"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <CheckBox
-        android:id="@+id/rodo_check_box"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginLeft="16dp"
-        android:layout_marginBottom="@dimen/offset_small_4"
-        android:background="@color/text_view_background"
-        android:minHeight="@dimen/offset_big_04"
-        android:padding="@dimen/offset_small_1"
-        android:paddingRight="@dimen/offset_small_4"
-        android:text="@string/rodo_check_box_text"
-        android:textSize="@dimen/font_size_03"
-        app:layout_constraintBottom_toTopOf="@+id/rodo_ok_button"
-        app:layout_constraintHeight_min="@dimen/offset_big_04"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rodo_text_view" />
-
     <Button
-        android:id="@+id/rodo_ok_button"
+        android:id="@+id/gps_ok_button"
         android:layout_width="@dimen/width_dialog_button_solo"
         android:layout_height="@dimen/offset_big_04"
-        android:layout_marginTop="@dimen/offset_big_01"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="4dp"
+        android:layout_marginRight="4dp"
         android:background="@drawable/state_list_button_dialog"
-        android:text="@string/rodo_ok_button_text"
+        android:text="@string/gps_ok_button_text"
         android:textSize="@dimen/font_size_05"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/rodo_check_box" />
+        app:layout_constraintTop_toBottomOf="@+id/gps_text_view" />
 </android.support.constraint.ConstraintLayout>
