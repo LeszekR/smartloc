@@ -304,14 +304,13 @@ public class Util {
     public static boolean checkIfGpsIsWorking(@NonNull Context context) {
         LocationManager locationManager = (LocationManager)context.getSystemService(context.LOCATION_SERVICE);
 
-        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER)) {
-            Toast.makeText(context, "GPS is enabled", Toast.LENGTH_LONG).show();
-            return true;
-        } else {
-            Toast.makeText(context, "GPS is disabled", Toast.LENGTH_LONG).show();
-        }
+        boolean flag = false;
 
-        return false;
+        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER))
+            flag = true;
+
+
+        return flag;
 
     }
 }

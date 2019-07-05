@@ -43,6 +43,7 @@ public class Main extends Application {
 
     private static final String LOG_TAG = "Main";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
+    private static final String GPS_DIALOG_TAG = "gps_dialog_fragment";
 
     //Instance
     private static Main instance;
@@ -70,6 +71,7 @@ public class Main extends Application {
     private PersistentData persistentData;
     private LocationTracker locationTracker;
     private NotificationDialogFragment dialogFragment;
+    private NotificationDialogFragment gpsDialog;
     private PhoneDialogFragment phoneDialogFragment;
 
 
@@ -116,6 +118,10 @@ public class Main extends Application {
         if (phoneDialogFragment != null) {
             phoneDialogFragment.dismiss();
             phoneDialogFragment = null;
+        }
+        if (gpsDialog != null) {
+            gpsDialog.dismiss();
+            gpsDialog = null;
         }
 //        setWaitForPermissions(false);
 //        setWaitForInput(false);
@@ -285,7 +291,29 @@ public class Main extends Application {
             return true;
         }
 
-        Util.checkIfGpsIsWorking((BaseActivity)activity);
+        // CHECK IF GPS IS TURNED OFF
+        if (!Util.checkIfGpsIsWorking((BaseActivity)activity)) {
+            gpsDialog = NotificationDialogFragment.newInstance(
+                    getResources().getString(R.string.gps_dialog_title),
+                    getResources().getString(R.string.gps_text_view_text),
+                    null,
+                    getResources().getString(R.string.gps_ok_button_text)
+            );
+
+            gpsDialog.setPositiveButtonListener(v -> {
+                gpsDialog.dismiss();
+
+                Intent gpsIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                gpsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(gpsIntent);
+            });
+
+            gpsDialog.setCancelable(false);
+
+            gpsDialog.show(((BaseActivity) activity).getSupportFragmentManager(), GPS_DIALOG_TAG);
+
+            return true;
+        }
 
         // PHONE NO
         if (persistentData.getPhoneNumber() == null) {
