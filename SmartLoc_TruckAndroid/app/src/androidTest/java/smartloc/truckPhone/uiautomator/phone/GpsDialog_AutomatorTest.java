@@ -90,11 +90,16 @@ public class GpsDialog_AutomatorTest {
 
         assertThat(objects, hasSize(1));
 
+        // Go to localization settings
         objects.get(0).click();
         device.wait(Until.hasObject(By.pkg("com.android.settings")), LAUNCH_TIMEOUT);
+        objects.clear();
 
+        objects = device.findObjects(By.clazz("android.widget.Switch"));
+        assertThat(objects, hasSize(1));
 
-
-
+        if (objects.get(0).getText().equalsIgnoreCase("OFF")) {
+            objects.get(0).click();
+        }
     }
 }
