@@ -110,7 +110,7 @@ public class Permissions {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void grantPermissions(Activity activity, List<String> permissions) {
+        public static void grantPermissions(Activity activity, List<String> permissions) {
         ActivityCompat.requestPermissions(activity,
                 permissions.toArray(new String[permissions.size()]),
                 Config.PERMISSIONS_REQUEST_CODE
