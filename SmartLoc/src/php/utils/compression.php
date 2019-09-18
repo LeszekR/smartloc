@@ -28,7 +28,7 @@ function unpackPosition(&$msgArray, $positionSeries, $hasMsgId) {
         $startIndex = 1;
     }
 
-    checkPositionArray($msgArray);
+    checkPositionArray(array_slice($msgArray, $k));
 
     //==============Rozpakowanie pierwszego znacznika czasu====================
     decompressFirstTimeStamp($msgArray[$k]);
@@ -225,8 +225,8 @@ function unpackMsg($zip) {
 // Testing position array correctness
 //==============================================================================
 function checkPositionArray($msgArray) {
-    $lonOk = checkErrorCoord($msgArray[1 + $k], 'longitude', $msgArray[0 + $k]);
-    $latOk = checkErrorCoord($msgArray[2 + $k], 'latitude', $msgArray[0 + $k]);
+    $lonOk = checkErrorCoord($msgArray[1], 'longitude', $msgArray[0]);
+    $latOk = checkErrorCoord($msgArray[2], 'latitude', $msgArray[0]);
     if (!$lonOk || !$latOk) {
         logErrorOther('Positions array: ' . printMsgArray($msgArray));
     }
@@ -235,10 +235,14 @@ function checkPositionArray($msgArray) {
 //------------------------------------------------------------------------------
 function printMsgArray($msgArr) {
     $msgString = '';
+    $msg1 = '';
+    $msg2 = '';
     $n = count($msgArr);  //liczba elementów tablicy
     for ($i = 0; $i < $n; $i += 3) {
-        $msgString .= ' | ' . $msgArr[$i] . ',' . $msgArr[$i + 1] . ',' . $msgArr[$i + 2];
-    }
+        $msg1 = $i + 1 < $n ? $msgArr[$i + 1] : '';
+        $msg2 = $i + 2 < $n ? $msgArr[$i + 2] : '';
+        $msgString .= ' | ' . $msgArr[$i] . ',' . $msg1 . ',' . $msg2;
+    }   
     return $msgString;
 }
 

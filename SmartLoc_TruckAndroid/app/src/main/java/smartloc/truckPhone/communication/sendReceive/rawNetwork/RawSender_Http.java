@@ -103,7 +103,7 @@ public class RawSender_Http {
         // connection failed
         catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
-            return null;
+            return null;    // TODO connection will not be closed in "finally" - perhaps remove this "return"?
         } finally {
             if (conn != null)
                 conn.disconnect();
