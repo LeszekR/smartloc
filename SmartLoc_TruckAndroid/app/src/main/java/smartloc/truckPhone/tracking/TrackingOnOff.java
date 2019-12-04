@@ -11,8 +11,8 @@ import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.activities.BaseActivity;
-import smartloc.truckPhone.activities.MainActivity;
+import smartloc.truckPhone.activityComponents.BaseActivity;
+import smartloc.truckPhone.main.MainActivity;
 //import smartloc.truckPhone.tracking.trackingService.LocationReadSave_service;
 //import smartloc.truckPhone.tracking.trackingService.LocationSend_service;
 
@@ -37,7 +37,7 @@ public class TrackingOnOff {
         Main.getInstance().getLocationTracker().start();
 
         // Save current decision of the user for future launches
-        Main.getInstance().getPersistentData().setTrackingEnabled(true);
+        Main.getInstance().getStorage().setTrackingEnabled(true);
 
         // if MainActivity is on top now then update tracking button
         updateTrackingButton();
@@ -54,7 +54,7 @@ public class TrackingOnOff {
         Main.getInstance().getLocationTracker().stop();
 
         // activate recording receiving fresh locations
-        Main.getInstance().getPersistentData().setTrackingEnabled(false);
+        Main.getInstance().getStorage().setTrackingEnabled(false);
 
         // if MainActivity is on top now then update tracking button
         updateTrackingButton();

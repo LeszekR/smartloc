@@ -13,12 +13,12 @@ import java.util.Set;
 import smartloc.truckPhone.communication.packet.Packet;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.order.Order;
-import smartloc.truckPhone.order.Status;
-import smartloc.truckPhone.order.entries.Entry;
-import smartloc.truckPhone.order.entries.FinalCustoms;
-import smartloc.truckPhone.order.entries.Loading;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.orders.Order;
+import smartloc.truckPhone.orders.OrderStatus;
+import smartloc.truckPhone.orders.entries.Entry;
+import smartloc.truckPhone.orders.entries.FinalCustoms;
+import smartloc.truckPhone.orders.entries.Loading;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.utils.MyLog;
 
 
@@ -60,20 +60,20 @@ public class DebugSettings {
 
         setConf("AllErrors", true);
         setConf("Everything", false);
-        setConf("DebugActivity", true);
+        setConf("ActvDebug", true);
 
         setConf("Main", false);
 
         setConf("AskPermissions_DIALOG", true);
 
-        setConf("AllOrdersActivity", false);
+        setConf("ActvOrdersAll", false);
         setConf("BaseActivity", false);
-        setConf("CurrentOrderActivity", false);
+        setConf("ActvOrderCurrent", false);
         setConf("DrivingStyleActivity", false);
-        setConf("LogActivity", false);
+        setConf("ActvLog", false);
         setConf("MainActivity", false);
-        setConf("QuickMessagesActivity", false);
-        setConf("TextMessagesActivity", false);
+        setConf("ActvMessageQuick", false);
+        setConf("ActvMessage", false);
 
         setConf("AsyncHttpRequest", true);
         setConf("AuthenticationChecker", false);
@@ -114,7 +114,7 @@ public class DebugSettings {
 
     //----------------------------------------------------------------------------------------------
     private static void clearPacketsToSend() {
-        Main.getInstance().getPersistentData().setPacketsToSend(new HashSet<Packet>());
+        Main.getInstance().getStorage().setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------
@@ -151,9 +151,9 @@ public class DebugSettings {
 
     //----------------------------------------------------------------------------------------------
     private static void addExampleOrder() {
-        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Storage storage = Main.getInstance().getStorage();
 
-        Set<Order> orders = new HashSet<>();//persistentData.getOrders();
+        Set<Order> orders = new HashSet<>();//storage.getOrders();
 
         if (!orders.isEmpty())
             return;
@@ -215,7 +215,7 @@ public class DebugSettings {
 
             order1 = new Order(0,
                     "16000286",
-                    Status.CURRENT,
+                    OrderStatus.CURRENT,
                     "plandeka",
                     "neutralny, środki chemiczne, blacha w rolkach",
                     "8165A/900-300/400m/632a/924c",
@@ -263,7 +263,7 @@ public class DebugSettings {
 
             order2 = new Order(1,
                     "194871",
-                    Status.FOR_LATER,
+                    OrderStatus.FOR_LATER,
                     "cośtam",
                     "jakiś opis",
                     "3333/4444-300/5555/aaaa/gggg",
@@ -273,6 +273,6 @@ public class DebugSettings {
 
         orders.add(order1);
         orders.add(order2);
-        persistentData.setOrders(orders);
+        storage.setOrders(orders);
     }
 }

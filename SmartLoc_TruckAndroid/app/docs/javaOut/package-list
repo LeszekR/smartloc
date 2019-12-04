@@ -1,4 +1,4 @@
-smartloc.truckPhone.activities
+activityComponents
 smartloc.truckPhone.communication.compression
 smartloc.truckPhone.communication.firebase
 smartloc.truckPhone.communication.packet
@@ -11,10 +11,10 @@ smartloc.truckPhone.communication.sendReceive.sendReceive
 smartloc.truckPhone.config
 smartloc.truckPhone.dialogs
 smartloc.truckPhone.main
-smartloc.truckPhone.order
-smartloc.truckPhone.order.entries
-smartloc.truckPhone.persistentData
-smartloc.truckPhone.textMessages
+orders
+orders.entries
+smartloc.truckPhone.storage
+textMessage
 smartloc.truckPhone.tracking
 smartloc.truckPhone.utils
 smartloc.truckPhone.utils.debugTools

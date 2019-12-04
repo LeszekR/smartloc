@@ -23,7 +23,7 @@ import org.junit.runner.RunWith;
 import static org.junit.Assert.assertTrue;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.RodoActivity;
+import smartloc.truckPhone.dialogs.RodoActivity;
 
 
 //==================================================================================================

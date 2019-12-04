@@ -2,9 +2,7 @@ package smartloc.truckPhone.communication.sendReceive.rawNetwork;
 
 import android.support.annotation.NonNull;
 import android.util.Log;
-import android.widget.Toast;
 
-import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.InstanceIdResult;
@@ -30,8 +28,8 @@ public class RawReceiver_Push extends FirebaseMessagingService {
     @Override
     public void onNewToken(String token) {
         Log.d(LOG_TAG, "New Instance ID token: " + token);
-        Main.getInstance().getPersistentData().setFirebaseInstanceId(token);
-        Log.d(LOG_TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + Main.getInstance().getPersistentData().getFirebaseInstanceId());
+        Main.getInstance().getStorage().setFirebaseInstanceId(token);
+        Log.d(LOG_TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + Main.getInstance().getStorage().getFirebaseInstanceId());
     }
 
     //----------------------------------------------------------------------------------------------
@@ -44,11 +42,11 @@ public class RawReceiver_Push extends FirebaseMessagingService {
 
                     String token = task.getResult().getToken();
 
-                    if ((Main.getInstance().getPersistentData().getFirebaseInstanceId() != token) && token != null) {
-                        Main.getInstance().getPersistentData().setFirebaseInstanceId(token);
+                    if ((Main.getInstance().getStorage().getFirebaseInstanceId() != token) && token != null) {
+                        Main.getInstance().getStorage().setFirebaseInstanceId(token);
                     }
                 });
-        return Main.getInstance().getPersistentData().getFirebaseInstanceId();
+        return Main.getInstance().getStorage().getFirebaseInstanceId();
     }
 
     //----------------------------------------------------------------------------------------------

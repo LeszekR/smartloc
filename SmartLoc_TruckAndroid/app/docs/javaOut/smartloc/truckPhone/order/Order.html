@@ -50,7 +50,7 @@ var activeTableTab = "activeTableTab";
 <div class="subNav">
 <ul class="navList">
 <li>Prev&nbsp;Class</li>
-<li><a href="../../../smartloc/truckPhone/order/OrderUIUtility.html" title="class in smartloc.truckPhone.order"><span class="typeNameLink">Next&nbsp;Class</span></a></li>
+<li><a href="../../../smartloc/truckPhone/order/OrderUIUtility.html" title="class in smartloc.truckPhone.orders"><span class="typeNameLink">Next&nbsp;Class</span></a></li>
 </ul>
 <ul class="navList">
 <li><a href="../../../index.html?smartloc/truckPhone/order/Order.html" target="_top">Frames</a></li>
@@ -92,7 +92,7 @@ var activeTableTab = "activeTableTab";
 <!-- ========= END OF TOP NAVBAR ========= -->
 <!-- ======== START OF CLASS DATA ======== -->
 <div class="header">
-<div class="subTitle">smartloc.truckPhone.order</div>
+<div class="subTitle">smartloc.truckPhone.orders</div>
 <h2 title="Class Order" class="title">Class Order</h2>
 </div>
 <div class="contentContainer">
@@ -100,7 +100,7 @@ var activeTableTab = "activeTableTab";
 <li>java.lang.Object</li>
 <li>
 <ul class="inheritance">
-<li>smartloc.truckPhone.order.Order</li>
+<li>smartloc.truckPhone.orders.Order</li>
 </ul>
 </li>
 </ul>
@@ -132,14 +132,14 @@ extends java.lang.Object</pre>
 <td class="colOne"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#Order--">Order</a></span>()</code>&nbsp;</td>
 </tr>
 <tr class="rowColor">
-<td class="colOne"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#Order-int-java.lang.String-smartloc.truckPhone.order.Status-java.lang.String-java.lang.String-java.lang.String-java.lang.String-java.util.List-">Order</a></span>(int&nbsp;revision,
+<td class="colOne"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#Order-int-java.lang.String-orders.Status-java.lang.String-java.lang.String-java.lang.String-java.lang.String-java.util.List-">Order</a></span>(int&nbsp;revision,
      java.lang.String&nbsp;orderID,
-     <a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.order">Status</a>&nbsp;status,
+     <a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.orders">Status</a>&nbsp;orderStatus,
      java.lang.String&nbsp;trailerType,
      java.lang.String&nbsp;cargo,
      java.lang.String&nbsp;loadingRefNo,
      java.lang.String&nbsp;extraInfo,
-     java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.order.entries">Entry</a>&gt;&nbsp;entries)</code>&nbsp;</td>
+     java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.orders.entries">Entry</a>&gt;&nbsp;entries)</code>&nbsp;</td>
 </tr>
 </table>
 </li>
@@ -170,7 +170,7 @@ extends java.lang.Object</pre>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#getCargo--">getCargo</a></span>()</code>&nbsp;</td>
 </tr>
 <tr id="i3" class="rowColor">
-<td class="colFirst"><code>java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.order.entries">Entry</a>&gt;</code></td>
+<td class="colFirst"><code>java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.orders.entries">Entry</a>&gt;</code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#getEntries--">getEntries</a></span>()</code>&nbsp;</td>
 </tr>
 <tr id="i4" class="altColor">
@@ -190,7 +190,7 @@ extends java.lang.Object</pre>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#getRevision--">getRevision</a></span>()</code>&nbsp;</td>
 </tr>
 <tr id="i8" class="altColor">
-<td class="colFirst"><code><a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.order">Status</a></code></td>
+<td class="colFirst"><code><a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.orders">Status</a></code></td>
 <td class="colLast"><code><span class="memberNameLink"><a href="../../../smartloc/truckPhone/order/Order.html#getStatus--">getStatus</a></span>()</code>&nbsp;</td>
 </tr>
 <tr id="i9" class="rowColor">
@@ -240,7 +240,7 @@ extends java.lang.Object</pre>
 <pre>public&nbsp;Order()</pre>
 </li>
 </ul>
-<a name="Order-int-java.lang.String-smartloc.truckPhone.order.Status-java.lang.String-java.lang.String-java.lang.String-java.lang.String-java.util.List-">
+<a name="Order-int-java.lang.String-smartloc.truckPhone.orders.Status-java.lang.String-java.lang.String-java.lang.String-java.lang.String-java.util.List-">
 <!--   -->
 </a>
 <ul class="blockListLast">
@@ -248,12 +248,12 @@ extends java.lang.Object</pre>
 <h4>Order</h4>
 <pre>public&nbsp;Order(int&nbsp;revision,
              java.lang.String&nbsp;orderID,
-             <a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.order">Status</a>&nbsp;status,
+             <a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.orders">Status</a>&nbsp;orderStatus,
              java.lang.String&nbsp;trailerType,
              java.lang.String&nbsp;cargo,
              java.lang.String&nbsp;loadingRefNo,
              java.lang.String&nbsp;extraInfo,
-             java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.order.entries">Entry</a>&gt;&nbsp;entries)</pre>
+             java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.orders.entries">Entry</a>&gt;&nbsp;entries)</pre>
 </li>
 </ul>
 </li>
@@ -288,7 +288,7 @@ extends java.lang.Object</pre>
 <ul class="blockList">
 <li class="blockList">
 <h4>getStatus</h4>
-<pre>public&nbsp;<a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.order">Status</a>&nbsp;getStatus()</pre>
+<pre>public&nbsp;<a href="../../../smartloc/truckPhone/order/Status.html" title="enum in smartloc.truckPhone.orders">Status</a>&nbsp;getStatus()</pre>
 </li>
 </ul>
 <a name="getTrailerType--">
@@ -333,7 +333,7 @@ extends java.lang.Object</pre>
 <ul class="blockList">
 <li class="blockList">
 <h4>getEntries</h4>
-<pre>public&nbsp;java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.order.entries">Entry</a>&gt;&nbsp;getEntries()</pre>
+<pre>public&nbsp;java.util.List&lt;<a href="../../../smartloc/truckPhone/order/entries/Entry.html" title="class in smartloc.truckPhone.orders.entries">Entry</a>&gt;&nbsp;getEntries()</pre>
 </li>
 </ul>
 <a name="wasRead--">
@@ -419,7 +419,7 @@ extends java.lang.Object</pre>
 <div class="subNav">
 <ul class="navList">
 <li>Prev&nbsp;Class</li>
-<li><a href="../../../smartloc/truckPhone/order/OrderUIUtility.html" title="class in smartloc.truckPhone.order"><span class="typeNameLink">Next&nbsp;Class</span></a></li>
+<li><a href="../../../smartloc/truckPhone/order/OrderUIUtility.html" title="class in smartloc.truckPhone.orders"><span class="typeNameLink">Next&nbsp;Class</span></a></li>
 </ul>
 <ul class="navList">
 <li><a href="../../../index.html?smartloc/truckPhone/order/Order.html" target="_top">Frames</a></li>

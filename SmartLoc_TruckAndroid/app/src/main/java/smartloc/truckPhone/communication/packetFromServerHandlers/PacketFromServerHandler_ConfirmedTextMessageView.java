@@ -7,10 +7,10 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.activities.TextMessagesActivity;
-import smartloc.truckPhone.activities.WebViewActivity;
-import smartloc.truckPhone.persistentData.PersistentData;
-import smartloc.truckPhone.textMessages.TextMessage;
+import smartloc.truckPhone.messages.ActvMessage;
+import smartloc.truckPhone.activityComponents.WebViewActivity;
+import smartloc.truckPhone.storage.Storage;
+import smartloc.truckPhone.messages.TextMessage;
 
 public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFromServerHandler {
     @Override
@@ -25,7 +25,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFrom
     }
 
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
-        PersistentData data = Main.getInstance().getPersistentData();
+        Storage data = Main.getInstance().getStorage();
         Set<TextMessage> messages = data.getTextMessages();
         boolean changedAnything = false;
 
@@ -38,7 +38,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFrom
 
         if( changedAnything ) {
             data.setTextMessages(messages);
-            WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(ActvMessage.class);
         }
     }
 }

@@ -6,11 +6,11 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.activities.TextMessagesActivity;
-import smartloc.truckPhone.activities.WebViewActivity;
-import smartloc.truckPhone.persistentData.PersistentData;
-import smartloc.truckPhone.textMessages.TextMessage;
-import smartloc.truckPhone.textMessages.TextMessageUtility;
+import smartloc.truckPhone.messages.ActvMessage;
+import smartloc.truckPhone.activityComponents.WebViewActivity;
+import smartloc.truckPhone.storage.Storage;
+import smartloc.truckPhone.messages.TextMessage;
+import smartloc.truckPhone.messages.TextMessageUtility;
 
 
 /**
@@ -40,7 +40,7 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
         if (TextMessageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
-        PersistentData data = Main.getInstance().getPersistentData();
+        Storage data = Main.getInstance().getStorage();
         Set<TextMessage> messages = data.getTextMessages();
 
         TextMessage newMessage = new TextMessage(text, true);
@@ -52,6 +52,6 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
         messages.add(newMessage);
         data.setTextMessages(messages);
 
-        WebViewActivity.rebuildWebViewInCurrentActivity(TextMessagesActivity.class);
+        WebViewActivity.rebuildWebViewInCurrentActivity(ActvMessage.class);
     }
 }

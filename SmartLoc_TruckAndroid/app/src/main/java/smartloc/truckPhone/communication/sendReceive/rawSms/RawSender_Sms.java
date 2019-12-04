@@ -11,7 +11,7 @@ import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.MyLog;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.packet.Packet;
@@ -40,7 +40,7 @@ public class RawSender_Sms {
 
             // we assume that it always succeeds if there was no exception,
             // so we can remove these packets from the packets to send
-            PersistentData data = Main.getInstance().getPersistentData();
+            Storage data = Main.getInstance().getStorage();
             Set<Packet> packetsToSend = data.getPacketsToSend();
             packetsToSend.removeAll(compositePacket.getPackets());
             data.setPacketsToSend(packetsToSend);

@@ -19,7 +19,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
 
         return new Packet(
                 PacketTypeToServer.ACTIVATE,
-                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                Main.getInstance().getStorage().takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude(),

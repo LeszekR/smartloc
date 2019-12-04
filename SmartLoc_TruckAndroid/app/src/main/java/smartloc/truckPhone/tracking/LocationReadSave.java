@@ -82,7 +82,7 @@ public class LocationReadSave {
         Main main = Main.getInstance();
 
         // null if disabled, even if we could get the position
-        if (!main.getPersistentData().isTrackingEnabled())
+        if (!main.getStorage().isTrackingEnabled())
             return null;
 
         return main.getLocationTracker().getLocation();

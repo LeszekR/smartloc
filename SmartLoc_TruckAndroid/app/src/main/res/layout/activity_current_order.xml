@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/activity_background"
     android:padding="@dimen/offset_small_1"
-    tools:context="smartloc.truckPhone.activities.CurrentOrderActivity">
+    tools:context="smartloc.truckPhone.orders.ActvOrderCurrent">
 
     <LinearLayout
         android:id="@+id/curr_order_but_home"

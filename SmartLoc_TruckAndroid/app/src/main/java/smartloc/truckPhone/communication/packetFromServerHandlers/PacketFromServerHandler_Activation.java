@@ -6,8 +6,8 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.persistentData.PersistentData;
-import smartloc.truckPhone.textMessages.TextMessage;
+import smartloc.truckPhone.storage.Storage;
+import smartloc.truckPhone.messages.TextMessage;
 
 
 //==================================================================================================
@@ -26,19 +26,19 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
     //==============================================================================================
     private void received(String password, @NonNull String lastMessageID) {
 
-        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Storage storage = Main.getInstance().getStorage();
 
-        persistentData.setPassword(password);
-        persistentData.setEverHadPassword(true);
+        storage.setPassword(password);
+        storage.setEverHadPassword(true);
 
         int lastMessageIDInt = Integer.valueOf(lastMessageID);
         // also look at all text messages, e.g. if we queued a new text message before this packet arrived
-        Set<TextMessage> textMessages = persistentData.getTextMessages();
+        Set<TextMessage> textMessages = storage.getTextMessages();
         for (TextMessage textMessage : textMessages) {
             if (!textMessage.isFromServer())
                 lastMessageIDInt = Math.max(lastMessageIDInt, textMessage.getTextMessageIDAssignedByMe());
         }
 
-        persistentData.setNextTextMessageID(lastMessageIDInt + 1);
+        storage.setNextTextMessageID(lastMessageIDInt + 1);
     }
 }

@@ -22,7 +22,7 @@ public class PacketToServerHandler_ConfirmTextMessageView extends PacketToServer
 
         return new Packet(
                 PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
-                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                Main.getInstance().getStorage().takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude(),

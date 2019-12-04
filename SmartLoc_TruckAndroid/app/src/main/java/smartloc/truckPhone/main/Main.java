@@ -16,8 +16,7 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.net.HttpURLConnection;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.BaseActivity;
-import smartloc.truckPhone.activities.MainActivity;
+import smartloc.truckPhone.activityComponents.BaseActivity;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
@@ -25,7 +24,7 @@ import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.dialogs.PhoneDialogFragment;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.LocationTracker;
 import smartloc.truckPhone.tracking.TrackingAutoActivator;
@@ -67,7 +66,7 @@ public class Main extends Application {
     private boolean waitForUserPermissions = false;
     private boolean waitForInput = false;
     private boolean permissionsGranted;
-    private PersistentData persistentData;
+    private Storage storage;
     private LocationTracker locationTracker;
     private NotificationDialogFragment dialogFragment;
     private PhoneDialogFragment phoneDialogFragment;
@@ -127,22 +126,22 @@ public class Main extends Application {
     private void init() {
 
         // instantiate late-created components
-        persistentData = new PersistentData();
+        storage = new Storage();
         locationTracker = new LocationTracker(this);
 
         // debug init
         DebugSettings.doDebugInit();
         MyLog.v(LOG_TAG, "Initializing.");
 
-        // Start the loop of regular sending data, requests, turning on activities, etc.
+        // Start the loop of regular sending data, requests, turning on activityComponents, etc.
         // - everything that will be done in regular intervals set in time-interval variables
-        // associated with each of corresponding activities.
+        // associated with each of corresponding activityComponents.
         startUpdateTimerLoop();
     }
 
     //----------------------------------------------------------------------------------------------
     private void showLastNetworkError(Activity activity) {
-        LastNetworkRequestStatus lastNetworkRequestStatus = persistentData.getLastNetworkRequestStatus();
+        LastNetworkRequestStatus lastNetworkRequestStatus = storage.getLastNetworkRequestStatus();
 
         if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
 
@@ -153,13 +152,13 @@ public class Main extends Application {
 //            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
 //            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
 //
-//            String persistentPassword = persistentData.getPassword();
+//            String persistentPassword = storage.getPassword();
 //            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
 //            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
 //
 //            if (unauthorized || samePassword) {
 //                // set password to null because it's invalid
-//                persistentData.setPassword(null);
+//                storage.setPassword(null);
 
             NotificationDialogFragment networkErrorDialog = Util.createNetworkErrorDialog(
                     activity, statusCode, lastNetworkRequestStatus.getResponse());
@@ -167,7 +166,7 @@ public class Main extends Application {
             networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
                     "NETWORK_ERROR_DIALOG");
 //            }
-            persistentData.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
+            storage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }
     }
 
@@ -177,7 +176,7 @@ public class Main extends Application {
 
     /**
      * Starts timer which will regularly try to send all pending requests and turn on all switched
-     * off activities  - by calling <code>triggerUpdateOfEverything()</code> on the controllers of those.
+     * off activityComponents  - by calling <code>triggerUpdateOfEverything()</code> on the controllers of those.
      * Each controller checks first if the time for its job has come by comparing present system
      * time with its internal counter (based on its variable which sets the job repetition interval).
      * <br><br>
@@ -213,7 +212,7 @@ public class Main extends Application {
 
     /**
      * Tries to send all pending requests, do all periodically repeated jobs and turn on all
-     * switched off activities - by calling <code>update()</code> on the controllers of those.
+     * switched off activityComponents - by calling <code>update()</code> on the controllers of those.
      * Each controller checks first if the time for its job has come by comparing present system time
      * with its internal counter (based on its variable which sets the job repetition interval).
      * <br><br>
@@ -236,7 +235,7 @@ public class Main extends Application {
         // If so - here it is started when the permissions are granted again.
         // Starts tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
-        if (persistentData.isTrackingEnabled() && !locationTracker.isRunning())
+        if (storage.isTrackingEnabled() && !locationTracker.isRunning())
             locationTracker.start();
 
         // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc
@@ -252,7 +251,7 @@ public class Main extends Application {
         // First however checks if enough time passed from the last try.
         authenticationChecker.update();
 
-        // If there are any packets waiting for sending in PersistentData - tries to send them all.
+        // If there are any packets waiting for sending in Storage - tries to send them all.
         // First however checks if enough time passed from the last try.
         sender.update();
     }
@@ -265,12 +264,12 @@ public class Main extends Application {
         Activity activity = BaseActivity.getCurrentActivity();
 
         // PERMISSIONS
-        // If Android hasn't killed all our activities to reclaim resources - check permissions.
+        // If Android hasn't killed all our activityComponents to reclaim resources - check permissions.
         if (activity != null)
             checkAndAskPermissions(activity);
 
 
-        // If all our activities are dead or if permissions are still being checked in parallel thread
+        // If all our activityComponents are dead or if permissions are still being checked in parallel thread
         // we will assume the last state of permissions as valid for the time being.
         // (checkAndAskPermissions() called above runs on separate thread.)
         if (!permissionsGranted) {
@@ -279,20 +278,20 @@ public class Main extends Application {
         }
 
         // RODO
-        if (!persistentData.isRodoAccepted()) {
+        if (!storage.isRodoAccepted()) {
             TrackingOnOff.disableTracking();
             ((BaseActivity) activity).startRodoActivity();
             return true;
         }
 
         // PHONE NO
-        if (persistentData.getPhoneNumber() == null) {
+        if (storage.getPhoneNumber() == null) {
             askForPhoneNo((MainActivity) activity);
             return true;
         }
 
         // PHONE GPS -> TRACKING
-        if (persistentData.isTrackingEnabled()) {
+        if (storage.isTrackingEnabled()) {
             if (Main.getInstance().getLocationTracker().isGpsOn())
                 TrackingOnOff.enableTracking();
             else {
@@ -321,7 +320,7 @@ public class Main extends Application {
         // .............................................................
         if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
-            persistentData.setFirstTimeAskingPermissions(true);
+            storage.setFirstTimeAskingPermissions(true);
             return;
         }
 
@@ -333,8 +332,8 @@ public class Main extends Application {
 
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
-        if (persistentData.isFirsTimeAskingPermissions()) {
-            persistentData.setFirstTimeAskingPermissions(false);
+        if (storage.isFirsTimeAskingPermissions()) {
+            storage.setFirstTimeAskingPermissions(false);
             Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
         }
 
@@ -422,8 +421,8 @@ public class Main extends Application {
     }
 
     //----------------------------------------------------------------------------------------------
-    public PersistentData getPersistentData() {
-        return persistentData;
+    public Storage getStorage() {
+        return storage;
     }
 
     //----------------------------------------------------------------------------------------------

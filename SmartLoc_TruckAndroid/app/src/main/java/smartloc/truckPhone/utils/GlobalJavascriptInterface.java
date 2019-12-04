@@ -6,15 +6,15 @@ import android.widget.Toast;
 import java.util.Set;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.BaseActivity;
-import smartloc.truckPhone.activities.CurrentOrderActivity;
-import smartloc.truckPhone.activities.WebViewActivity;
+import smartloc.truckPhone.activityComponents.BaseActivity;
+import smartloc.truckPhone.orders.ActvOrderCurrent;
+import smartloc.truckPhone.activityComponents.WebViewActivity;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.order.Order;
-import smartloc.truckPhone.order.OrderUtility;
-import smartloc.truckPhone.persistentData.PersistentData;
-import smartloc.truckPhone.textMessages.TextMessageUtility;
+import smartloc.truckPhone.orders.Order;
+import smartloc.truckPhone.orders.OrderUtility;
+import smartloc.truckPhone.storage.Storage;
+import smartloc.truckPhone.messages.TextMessageUtility;
 
 
 //==================================================================================================
@@ -58,17 +58,17 @@ public class GlobalJavascriptInterface {
     //----------------------------------------------------------------------------------------------
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        PersistentData persistentData = Main.getInstance().getPersistentData();
-        Set<Order> orders = persistentData.getOrders();
+        Storage storage = Main.getInstance().getStorage();
+        Set<Order> orders = storage.getOrders();
 
         for(Order order : orders) {
             if( order.getOrderID().equals(orderID) ) {
                 order.setRead(true);
-                persistentData.setOrders(orders);
+                storage.setOrders(orders);
 
                 TextMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
 
-                WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
+                WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 
                 return;
             }

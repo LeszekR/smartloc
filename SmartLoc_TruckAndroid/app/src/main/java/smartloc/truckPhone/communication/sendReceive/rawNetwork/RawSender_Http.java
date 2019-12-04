@@ -22,13 +22,11 @@ import java.security.NoSuchAlgorithmException;
 import java.security.cert.Certificate;
 import java.security.cert.CertificateException;
 import java.security.cert.CertificateFactory;
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.TrustManagerFactory;
@@ -38,7 +36,7 @@ import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 import smartloc.truckPhone.utils.MyLog;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.packet.Packet;
@@ -119,7 +117,7 @@ public class RawSender_Http {
 
         MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
-        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Storage storage = Main.getInstance().getStorage();
         List<Packet> sentPackets = sentCompositePacket.getPackets();
 
 
@@ -133,29 +131,29 @@ public class RawSender_Http {
         // - and it has not changed (it could've changed asynchronously in the meantime)
         // Setting password to null will trigger authenticationChecker.update in Main.triggerUpdateOfEverything()
         boolean unauthorized = statusCode == HttpURLConnection.HTTP_UNAUTHORIZED;
-        boolean passwordSame = Util.stringsSame(persistentData.getPassword(), usedPassword);
+        boolean passwordSame = Util.stringsSame(storage.getPassword(), usedPassword);
         if (unauthorized && passwordSame)
-            persistentData.setPassword(null);
+            storage.setPassword(null);
 
 
         // Server rejected the message
         if (statusCode != HttpURLConnection.HTTP_OK) {
 
             // merge packets which failed to be sent back with new ones that were added
-            // to PersistentData while they waited for their http response
+            // to Storage while they waited for their http response
             for (Packet packet : sentPackets)
                 Main.getInstance().getScheduler().tryMergeWithExistingPacket(packet);
 
             // record error-response for the user to see it
-            persistentData.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
+            storage.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
         }
 
         // Succesful transmission to server
         else {
-            // remove successfully sent packets from packets to send waiting in persistentData
-            Set<Packet> packetsToSend = persistentData.getPacketsToSend();
+            // remove successfully sent packets from packets to send waiting in storage
+            Set<Packet> packetsToSend = storage.getPacketsToSend();
             packetsToSend.removeAll(sentPackets);
-            persistentData.setPacketsToSend(packetsToSend);
+            storage.setPacketsToSend(packetsToSend);
 
             // handle message if any
             if (response != null) {

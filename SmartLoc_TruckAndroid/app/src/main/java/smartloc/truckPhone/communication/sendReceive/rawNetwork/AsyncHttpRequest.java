@@ -11,7 +11,7 @@ import smartloc.truckPhone.communication.packet.CompositePacket;
 import smartloc.truckPhone.communication.packet.Packet;
 import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
@@ -46,7 +46,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Override
     protected String doInBackground(Void... methodParams) {
 
-        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Storage storage = Main.getInstance().getStorage();
         Map<String, String> params = new HashMap<>();
 
 
@@ -55,7 +55,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
         // password, if we have one
         // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
-        String password = persistentData.getPassword();
+        String password = storage.getPassword();
         usedPassword = password;
         if (password != null)
             params.put(Config.PASSWORD_KEY, password);

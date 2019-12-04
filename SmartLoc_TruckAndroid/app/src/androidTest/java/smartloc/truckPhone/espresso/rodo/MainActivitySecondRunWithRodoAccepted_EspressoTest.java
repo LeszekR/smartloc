@@ -10,7 +10,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.MainActivity;
+import smartloc.truckPhone.main.MainActivity;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;

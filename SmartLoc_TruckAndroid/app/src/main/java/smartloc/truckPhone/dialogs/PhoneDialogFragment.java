@@ -18,7 +18,6 @@ import android.widget.EditText;
 import android.widget.Spinner;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.BaseActivity;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.utils.CountryCodes;
 
@@ -78,11 +77,11 @@ public class PhoneDialogFragment extends DialogFragment implements AdapterView.O
             String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
 
             // after this Main in its update loop will soon request password for the phone
-            Main.getInstance().getPersistentData().setPhoneNumber(countryCode + PHONE_NUMBER);
+            Main.getInstance().getStorage().setPhoneNumber(countryCode + PHONE_NUMBER);
 //            Main.getInstance().setWaitForInput(false);
 
             dismiss();
-            Log.d(LOG_TAG, Main.getInstance().getPersistentData().getPhoneNumber());
+            Log.d(LOG_TAG, Main.getInstance().getStorage().getPhoneNumber());
         });
 
         return view;

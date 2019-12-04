@@ -49,7 +49,7 @@ public class Sender {
      */
     public void trySendScheduledPackets() {
 
-        Set<Packet> packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        Set<Packet> packetsToSend = Main.getInstance().getStorage().getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 
@@ -63,7 +63,7 @@ public class Sender {
         }
 
         // If password has been successfully received from server - try send everything else.
-        if (Main.getInstance().getPersistentData().getPassword() != null)
+        if (Main.getInstance().getStorage().getPassword() != null)
             SendPackets(packetsToSend, true);
     }
 
@@ -82,7 +82,7 @@ public class Sender {
         // Sending via network will have removed all successfully sent packets,
         // hence we need to get new packetsToSend and check if there are any left.
         // See : RawSender_Http.handleAsyncHttpRequestResponse()
-        packetsToSend = Main.getInstance().getPersistentData().getPacketsToSend();
+        packetsToSend = Main.getInstance().getStorage().getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 

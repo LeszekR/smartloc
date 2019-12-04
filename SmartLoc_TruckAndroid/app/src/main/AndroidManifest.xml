@@ -37,7 +37,7 @@
         <!--=====================================================================================-->
 
         <activity
-            android:name=".activities.MainActivity"
+            android:name=".main.MainActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
@@ -49,37 +49,37 @@
         </activity>
 
         <activity
-            android:name=".activities.RodoActivity"
+            android:name=".dialogs.RodoActivity"
             android:configChanges="orientation|screenSize"
             android:label="@string/rodo_dialog_title"
             android:theme="@android:style/Theme.Holo.Light.Dialog" />
 
         <activity
-            android:name=".activities.CurrentOrderActivity"
+            android:name=".orders.ActvOrderCurrent"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.AllOrdersActivity"
+            android:name=".orders.ActvOrdersAll"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.DrivingStyleActivity"
+            android:name=".drivingStyle.DrivingStyleActivity"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.TextMessagesActivity"
+            android:name=".messages.ActvMessage"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.QuickMessagesActivity"
+            android:name=".messages.ActvMessageQuick"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.DebugActivity"
+            android:name=".utils.debugTools.ActvDebug"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".activities.LogActivity"
+            android:name=".utils.debugTools.ActvLog"
             android:configChanges="orientation|screenSize" />
 
 

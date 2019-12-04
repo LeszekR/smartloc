@@ -1,7 +1,5 @@
 package smartloc.truckPhone.utils;
 
-import com.google.firebase.iid.FirebaseInstanceId;
-
 import java.util.Set;
 
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.RawReceiver_Push;
@@ -9,7 +7,7 @@ import smartloc.truckPhone.config.Config;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.communication.packet.Packet;
 import smartloc.truckPhone.communication.packet.PacketTypeToServer;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 
 
 //==================================================================================================
@@ -37,8 +35,8 @@ public class AuthenticationChecker {
     //----------------------------------------------------------------------------------------------
     public static Packet passwordRequestPacketQueued() {
 
-        PersistentData persistentData = Main.getInstance().getPersistentData();
-        Set<Packet> packetsToSend = persistentData.getPacketsToSend();
+        Storage storage = Main.getInstance().getStorage();
+        Set<Packet> packetsToSend = storage.getPacketsToSend();
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE)
@@ -53,7 +51,7 @@ public class AuthenticationChecker {
     //==============================================================================================
     private void checkPassword() {
 
-        PersistentData persistentData = Main.getInstance().getPersistentData();
+        Storage storage = Main.getInstance().getStorage();
 
 //        // Password request msg includes current position. If it is still not available
 //        // then wait until it is. (It may be unavailable when the user has not yet accepted
@@ -61,7 +59,7 @@ public class AuthenticationChecker {
 //        if (!Main.getInstance().getLocationTracker().hasLocation())
 //            return;
 
-        if (persistentData.getPassword() == null) {
+        if (storage.getPassword() == null) {
 
             if (passwordRequestPacketQueued() != null)
                 return;

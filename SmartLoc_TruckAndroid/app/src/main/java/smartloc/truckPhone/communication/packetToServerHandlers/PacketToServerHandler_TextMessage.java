@@ -18,7 +18,7 @@ public class PacketToServerHandler_TextMessage extends PacketToServerHandler {
 
         return new Packet(
                 PacketTypeToServer.TEXT_MESSAGE,
-                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                Main.getInstance().getStorage().takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
                 position.getTime(),
                 position.getLongitude(),

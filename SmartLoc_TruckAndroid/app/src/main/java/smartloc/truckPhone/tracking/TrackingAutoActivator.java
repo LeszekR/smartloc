@@ -2,9 +2,7 @@ package smartloc.truckPhone.tracking;
 
 import java.util.Date;
 
-import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.activities.BaseActivity;
 
 
 /**
@@ -22,7 +20,7 @@ public class TrackingAutoActivator {
     /** Starts tracking if the period of waiting expired. */
     public void update() {
 
-        Date activateDate = Main.getInstance().getPersistentData().getTrackingAutoActivatorDate();
+        Date activateDate = Main.getInstance().getStorage().getTrackingAutoActivatorDate();
 
         if( activateDate != null ) {
 
@@ -53,7 +51,7 @@ public class TrackingAutoActivator {
                 + minutes * 1000 * 60
                 + hours * 1000 * 60 * 60);
 
-        Main.getInstance().getPersistentData().setTrackingAutoActivatorDate(activateDate);
+        Main.getInstance().getStorage().setTrackingAutoActivatorDate(activateDate);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -61,6 +59,6 @@ public class TrackingAutoActivator {
      * Disables this TrackingAutoActivator while the user chooses new tracking auto-start time.
      */
     public void disable() {
-        Main.getInstance().getPersistentData().setTrackingAutoActivatorDate(null);
+        Main.getInstance().getStorage().setTrackingAutoActivatorDate(null);
     }
 }

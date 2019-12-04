@@ -12,22 +12,19 @@ import java.util.List;
 import java.util.Set;
 
 import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.orders.*;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.utils.MutableBoolean;
 import smartloc.truckPhone.utils.MutableFloat;
 import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.activities.AllOrdersActivity;
-import smartloc.truckPhone.activities.CurrentOrderActivity;
-import smartloc.truckPhone.activities.WebViewActivity;
-import smartloc.truckPhone.order.Order;
-import smartloc.truckPhone.order.OrderUtility;
-import smartloc.truckPhone.order.Status;
-import smartloc.truckPhone.order.entries.*;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.orders.ActvOrdersAll;
+import smartloc.truckPhone.activityComponents.WebViewActivity;
+import smartloc.truckPhone.orders.entries.*;
 
 
 /**
- * Records new transport order in SharedPreferences. Triggers presenting it on screen.
+ * Records new transport orders in SharedPreferences. Triggers presenting it on screen.
  */
 //==================================================================================================
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
@@ -36,7 +33,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
     // PACKET FROM SERVER HANDLER
     //==============================================================================================
     /**
-     * Records new transport order in SharedPreferences. Triggers presenting it on screen.
+     * Records new transport orders in SharedPreferences. Triggers presenting it on screen.
      */
     @Override
     public void received(@NonNull List<String> vars) {
@@ -260,12 +257,12 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         //Add
         {
-            PersistentData data = Main.getInstance().getPersistentData();
+            Storage data = Main.getInstance().getStorage();
             Set<Order> orders = data.getOrders();
 
             Order newOrder = new Order(revision,
                     orderID,
-                    Status.CURRENT,
+                    OrderStatus.CURRENT,
                     trailerType,
                     cargo,
                     loadingRefNo,
@@ -275,8 +272,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             orders.add(newOrder);
             data.setOrders(orders);
 
-            WebViewActivity.rebuildWebViewInCurrentActivity(AllOrdersActivity.class);
-            WebViewActivity.rebuildWebViewInCurrentActivity(CurrentOrderActivity.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrdersAll.class);
+            WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
         }
     }
 

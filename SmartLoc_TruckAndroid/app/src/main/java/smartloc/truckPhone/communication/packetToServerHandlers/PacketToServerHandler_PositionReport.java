@@ -20,7 +20,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     public static Packet build(String timestamp, String longitude, String latitude) {
         return new Packet(
                 PacketTypeToServer.REPORT_POSITION,
-                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                Main.getInstance().getStorage().takeNextInternalPacketID(),
                 timestamp,
                 longitude,
                 latitude);
@@ -41,7 +41,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
 
         return new Packet(
                 PacketTypeToServer.REPORT_POSITION,
-                Main.getInstance().getPersistentData().takeNextInternalPacketID(),
+                Main.getInstance().getStorage().takeNextInternalPacketID(),
                 timeAndCoords);
     }
 
@@ -50,7 +50,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     @Override
     public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
         packet.getVars().addAll(otherPacket.getVars()); // just append all timestamp/longitude/latitude entries
-        Main.getInstance().getPersistentData().getPacketsToSend().remove(otherPacket);
+        Main.getInstance().getStorage().getPacketsToSend().remove(otherPacket);
         return true;
     }
 }

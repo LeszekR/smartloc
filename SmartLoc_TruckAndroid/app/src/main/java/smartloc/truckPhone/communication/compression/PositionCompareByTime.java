@@ -10,7 +10,7 @@ import smartloc.truckPhone.tracking.Position;
 //==================================================================================================
 /**
  * <br>
- * Enables sorting packets held in PersistentData by time.
+ * Enables sorting packets held in Storage by time.
  * <br><br>
  * Created by Leszek on 2017-10-11.
  */

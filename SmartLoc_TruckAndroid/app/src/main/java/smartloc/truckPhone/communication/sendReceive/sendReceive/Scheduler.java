@@ -10,7 +10,7 @@ import smartloc.truckPhone.communication.packet.Packet;
 import smartloc.truckPhone.communication.sendReceive.rawNetwork.RawSender_Http;
 import smartloc.truckPhone.communication.sendReceive.rawSms.RawSender_Sms;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.tracking.Position;
 import smartloc.truckPhone.communication.packetToServerHandlers.*;
 import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
@@ -18,7 +18,7 @@ import smartloc.truckPhone.utils.MyLog;
 
 
 /**
- * Schedules (records) every new location and message in {@link PersistentData}, to be retrieved
+ * Schedules (records) every new location and message in {@link Storage}, to be retrieved
  * later and sent to the server by {@link Sender}.
  * <p>
  * {@link Sender} will try to send them immediately or later, depending on requirement.
@@ -76,7 +76,7 @@ public class Scheduler {
     public boolean tryMergeWithExistingPacket(@NonNull Packet packet) {
 
         Main main = Main.getInstance();
-        PersistentData data = main.getPersistentData();
+        Storage data = main.getStorage();
         RawSender_Http httpRawSender = main.getSender().getRawSender().getHttpRawSender();
         List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
         Set<Packet> packetsToSend = data.getPacketsToSend();
@@ -118,18 +118,18 @@ public class Scheduler {
     // PRIVATE
     //==============================================================================================
     /**
-     * Schedules (records) every new location and message in {@link PersistentData}, to be retrieved
+     * Schedules (records) every new location and message in {@link Storage}, to be retrieved
      * later and sent to the server by {@link Sender}.
      * <p>With each new packet (location, message, etc.) it looks for packets of the same type
-     * in {@link PersistentData} and if it finds another packet of the type - merges them into one,
+     * in {@link Storage} and if it finds another packet of the type - merges them into one,
      * containing multiple messages. With positions in particular this results in just one <b>'p'</b> packet
      * (packet with positions) waiting to be sent to server. That makes it possible for the
      * {@link smartloc.truckPhone.communication.compression.Compressor} to sort by time
      * all waiting positions (stored together in the one packet) and compress them in a single
-     * string trimmed from all redundant characters in order to reduce transfer.
+     * string trimmed from all redundant characters in orders to reduce transfer.
      * <p>(It may happen that during scheduling a new message or position the packet holding all
      * previously gathered msgs of this type is being sent by {@link RawSender_Http} or {@link RawSender_Sms}.
-     * In such a case new packet will be created and stored in {@link PersistentData}to be merged with
+     * In such a case new packet will be created and stored in {@link Storage}to be merged with
      * the one being sent immediately if the sending fails and the busy packet returns to queue.)</p>
      * {@link Sender} will try to send them immediately or later, depending on requirement.
      *
@@ -146,7 +146,7 @@ public class Scheduler {
             return;
         }
 
-        PersistentData data = main.getPersistentData();
+        Storage data = main.getStorage();
         Set<Packet> packetsToSend = data.getPacketsToSend();
 
         if (packetsToSend.contains(packet)) {

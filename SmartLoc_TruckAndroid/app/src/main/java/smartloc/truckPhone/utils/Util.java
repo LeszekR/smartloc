@@ -7,7 +7,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Build;
@@ -28,15 +27,12 @@ import java.util.Date;
 import java.util.Locale;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.BaseActivity;
+import smartloc.truckPhone.activityComponents.BaseActivity;
 import smartloc.truckPhone.dialogs.NotificationDialogFragment;
 import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.persistentData.PersistentData;
+import smartloc.truckPhone.storage.Storage;
 import smartloc.truckPhone.tracking.LocationReadSave;
-import smartloc.truckPhone.tracking.TrackingOnOff;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
-
-import static android.content.Context.LOCATION_SERVICE;
 
 
 //==================================================================================================
@@ -69,7 +65,7 @@ public class Util {
         if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
 
-        PersistentData data = Main.getInstance().getPersistentData();
+        Storage data = Main.getInstance().getStorage();
         return data.getPhoneNumber();
     }
 

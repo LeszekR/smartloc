@@ -13,7 +13,6 @@ import android.widget.Button;
 import android.widget.NumberPicker;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.MainActivity;
 import smartloc.truckPhone.main.Main;
 import smartloc.truckPhone.tracking.LocationReadSave;
 import smartloc.truckPhone.tracking.TrackingAutoActivator;
