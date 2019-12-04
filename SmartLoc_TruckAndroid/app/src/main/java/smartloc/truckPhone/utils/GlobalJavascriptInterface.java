@@ -6,15 +6,15 @@ import android.widget.Toast;
 import java.util.Set;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activityComponents.BaseActivity;
-import smartloc.truckPhone.orders.ActvOrderCurrent;
-import smartloc.truckPhone.activityComponents.WebViewActivity;
-import smartloc.truckPhone.dialogs.NotificationDialogFragment;
-import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.orders.Order;
-import smartloc.truckPhone.orders.OrderUtility;
-import smartloc.truckPhone.storage.Storage;
-import smartloc.truckPhone.messages.TextMessageUtility;
+import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
+import smartloc.truckPhone.features.orders.view.ActvWebView;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.main.model.storage.Storage;
+import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
 
 
 //==================================================================================================
@@ -32,7 +32,7 @@ public class GlobalJavascriptInterface {
 
         if( !OrderUtility.currentOrderReadOrNoCurrentOrder() ) {
             if( activity != null ) {
-                NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
+                DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates),
                         null,
@@ -68,7 +68,7 @@ public class GlobalJavascriptInterface {
 
                 TextMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
 
-                WebViewActivity.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
+                ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 
                 return;
             }

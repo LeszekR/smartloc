@@ -4,7 +4,7 @@ import android.support.annotation.NonNull;
 
 import java.util.Comparator;
 
-import smartloc.truckPhone.communication.packet.Packet;
+import smartloc.truckPhone.netGsmComm.packet.Packet;
 
 
 //==================================================================================================

@@ -23,12 +23,12 @@ import org.junit.runner.RunWith;
 import static org.junit.Assert.assertTrue;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.dialogs.RodoActivity;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.ActvRodo;
 
 
 //==================================================================================================
 /**
- * This class contains methods that are used for testing user interaction with RodoActivity.
+ * This class contains methods that are used for testing user interaction with ActvRodo.
  *
  * @author Dominik Kreński
  * @version 1.0
@@ -41,7 +41,7 @@ public class RodoDialog_EspressoTest {
     // RULES
     //==============================================================================================
     @Rule
-    public ActivityTestRule<RodoActivity> activityTestRule = new ActivityTestRule<RodoActivity>(RodoActivity.class, false, true) {
+    public ActivityTestRule<ActvRodo> activityTestRule = new ActivityTestRule<ActvRodo>(ActvRodo.class, false, true) {
 
         @Override
         protected void beforeActivityLaunched() {
@@ -60,7 +60,7 @@ public class RodoDialog_EspressoTest {
     // TESTS
     //==============================================================================================
     /**
-     * This method is used for checking if RodoActivity is displayed on the screen
+     * This method is used for checking if ActvRodo is displayed on the screen
      * and that checkbox is not checked.
      */
     @Test
@@ -75,7 +75,7 @@ public class RodoDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * This method is used for checking if NotificationDialogFragment instance is displayed
+     * This method is used for checking if DlgNotificationFragment instance is displayed
      * on the screen when "Next" state_list_button_main is clicked and checkbox is not checked.
      */
     @Test
@@ -90,7 +90,7 @@ public class RodoDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * This method is used for checking if NotificationDialogFragment instance disappears
+     * This method is used for checking if DlgNotificationFragment instance disappears
      * when "Back" state_list_button_main is clicked.
      */
     @Test
@@ -125,7 +125,7 @@ public class RodoDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * This method is used for checking if RodoActivity is destroyed when checkbox is checked
+     * This method is used for checking if ActvRodo is destroyed when checkbox is checked
      * and "Next" state_list_button_main is clicked.
      */
     @Test
@@ -142,7 +142,7 @@ public class RodoDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * This method is used for checking if RodoActivity is destroyed when system back state_list_button_main
+     * This method is used for checking if ActvRodo is destroyed when system back state_list_button_main
      * is pressed.
      */
     @Test

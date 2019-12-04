@@ -1,8 +1,6 @@
 package smartloc.truckPhone.trySome;
 
 import android.app.Activity;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
 import android.os.AsyncTask;
 import android.support.annotation.NonNull;
 import android.widget.Toast;
@@ -16,11 +14,10 @@ import java.net.URL;
 
 import javax.net.ssl.HttpsURLConnection;
 
-import smartloc.truckPhone.communication.sendReceive.raw.RawSender;
-import smartloc.truckPhone.communication.sendReceive.sendReceive.Sender;
-import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.utils.AuthenticationChecker;
-import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.appState.AppState;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -43,7 +40,7 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
     //==============================================================================================
     @Override
     protected void onPreExecute() {
-        if (!Util.isNetworkConnected()) {
+        if (!AppState.isNetworkConnected()) {
             // If no connectivity, cancel task and update Callback with null data.
             Toast.makeText(context, "Brak sieci - nie mogę wykonać połączenia", Toast.LENGTH_SHORT).show();
             cancel(true);

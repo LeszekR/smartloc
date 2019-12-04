@@ -4,20 +4,13 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
-import android.net.ConnectivityManager;
-import android.net.NetworkInfo;
 import android.os.Build;
-import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import android.util.DisplayMetrics;
 import android.view.View;
-
-import com.google.android.gms.common.ConnectionResult;
-import com.google.android.gms.common.GoogleApiAvailability;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -27,11 +20,10 @@ import java.util.Date;
 import java.util.Locale;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activityComponents.BaseActivity;
-import smartloc.truckPhone.dialogs.NotificationDialogFragment;
-import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.storage.Storage;
-import smartloc.truckPhone.tracking.LocationReadSave;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.storage.Storage;
+import smartloc.truckPhone.features.tracking.LocReadSave;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
@@ -93,13 +85,6 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isNetworkConnected() {
-        ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo netInfo = connMan.getActiveNetworkInfo();
-        return netInfo != null && netInfo.isConnected();
-    }
-
-    //----------------------------------------------------------------------------------------------
     public static String exceptionToString(@Nullable Exception e) {
         if (e == null)
             return "null";
@@ -158,18 +143,9 @@ public class Util {
         return isSameDay(date, yesterday);
     }
 
-    //----------------------------------------------------------------------------------------------
-    public static boolean isGooglePlayServicesAvailable() {
-        if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
-            return true;
-
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
-    }
-
-//    //----------------------------------------------------------------------------------------------
+    //    //----------------------------------------------------------------------------------------------
 //    public static void exitOld() {
-//        LocationReadSave.saveCurrentLocation();
+//        LocReadSave.saveCurrentLocation();
 //        TrackingOnOff.disableTracking();
 //        android.os.Process.killProcess(android.os.Process.myPid());
 //        System.exitWithLocationSave(1);
@@ -177,7 +153,7 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     public static void exitWithLocationSave(Activity activity) {
-        LocationReadSave.saveCurrentLocation();
+        LocReadSave.saveCurrentLocation();
 //        TrackingOnOff.disableTracking();
         activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
@@ -189,25 +165,7 @@ public class Util {
         return System.currentTimeMillis() / 1000;
     }
 
-    //----------------------------------------------------------------------------------------------
-    public static void askTurnOnGps(@NonNull Activity activity) {
-        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(
-                activity.getResources().getString(R.string.turn_on_gps_title),
-                activity.getResources().getString(R.string.turn_on_gps),
-                activity.getResources().getString(R.string.turn_on_gps_no),
-                activity.getResources().getString(R.string.turn_on_gps_yes)
-        );
-        fragment.setCancelable(false);
-        fragment.setNegativeButtonListener(v -> fragment.dismiss());
-        fragment.setPositiveButtonListener(v -> {
-            fragment.dismiss();
-            Intent intent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-            activity.startActivity(intent);
-        });
-        fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
-    }
-
-//    //----------------------------------------------------------------------------------------------
+    //    //----------------------------------------------------------------------------------------------
 //    public static boolean isGpsOn() {
 //                try {
 //            return Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
@@ -225,11 +183,11 @@ public class Util {
      * @param activity   Activity on which dialog_window will be displayed
      * @param statusCode HTTP status code
      * @param response   Response from the server
-     * @return New instance of NotificationDialogFragment
+     * @return New instance of DlgNotificationFragment
      * @author Dominik Kreński
      * @since 2019-02-15
      */
-    public static NotificationDialogFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
+    public static DlgNotificationFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
 
         Resources res = activity.getResources();
         String message = "";
@@ -256,7 +214,7 @@ public class Util {
         if (response != null)
             message += res.getString(R.string.error_label_msg_from_server) + ":   " + response;
 
-        NotificationDialogFragment fragment = NotificationDialogFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
+        DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
         fragment.setCancelable(false);
         return fragment;
     }

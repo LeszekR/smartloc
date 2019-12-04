@@ -10,16 +10,15 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.truckPhone.communication.packet.Packet;
-import smartloc.truckPhone.config.Config;
-import smartloc.truckPhone.main.Main;
-import smartloc.truckPhone.orders.Order;
-import smartloc.truckPhone.orders.OrderStatus;
-import smartloc.truckPhone.orders.entries.Entry;
-import smartloc.truckPhone.orders.entries.FinalCustoms;
-import smartloc.truckPhone.orders.entries.Loading;
-import smartloc.truckPhone.storage.Storage;
-import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.netGsmComm.packet.Packet;
+import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.orders.model.OrderStatus;
+import smartloc.truckPhone.features.orders.model.orderElements.Entry;
+import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
+import smartloc.truckPhone.features.orders.model.orderElements.Loading;
+import smartloc.truckPhone.main.model.storage.Storage;
 
 
 //==================================================================================================
@@ -69,11 +68,11 @@ public class DebugSettings {
         setConf("ActvOrdersAll", false);
         setConf("BaseActivity", false);
         setConf("ActvOrderCurrent", false);
-        setConf("DrivingStyleActivity", false);
+        setConf("ActvDrivingStyle", false);
         setConf("ActvLog", false);
-        setConf("MainActivity", false);
-        setConf("ActvMessageQuick", false);
-        setConf("ActvMessage", false);
+        setConf("ActvMain", false);
+        setConf("ActvMessagesQuick", false);
+        setConf("ActvMessages", false);
 
         setConf("AsyncHttpRequest", true);
         setConf("AuthenticationChecker", false);

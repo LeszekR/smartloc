@@ -13,19 +13,18 @@ import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
-import smartloc.truckPhone.activityComponents.BaseActivity;
-import smartloc.truckPhone.storage.Storage;
-import smartloc.truckPhone.tracking.Position;
-import smartloc.truckPhone.main.Main;
+import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.main.model.storage.Storage;
+import smartloc.truckPhone.features.tracking.LocReadSave;
+import smartloc.truckPhone.features.tracking.Position;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.trySome.HttpsTester;
-import smartloc.truckPhone.utils.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.communication.sendReceive.sendReceive.Scheduler;
-import smartloc.truckPhone.communication.packet.Packet;
-import smartloc.truckPhone.orders.Order;
-import smartloc.truckPhone.messages.TextMessage;
-import smartloc.truckPhone.tracking.LocationReadSave;
+import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.packet.Packet;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.messages.model.TextMessage;
 
 
 //==================================================================================================
@@ -70,7 +69,7 @@ public class ActvDebug extends BaseActivity {
             return;
         }
 
-        LocationReadSave.saveCurrentLocation();
+        LocReadSave.saveCurrentLocation();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -204,13 +203,13 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Position position = LocationReadSave.getLocationForMessage();
+        Position position = LocReadSave.getLocationForMessage();
         showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
-        Position position = LocationReadSave.getLocationForMessage();
+        Position position = LocReadSave.getLocationForMessage();
         showLocation(position);
     }
 

@@ -9,7 +9,7 @@
     android:paddingTop="@dimen/offset_small_4"
     android:paddingRight="@dimen/offset_big_09"
     android:paddingBottom="@dimen/offset_small_4"
-    tools:context="smartloc.truckPhone.drivingStyle.DrivingStyleActivity">
+    tools:context=".features.drivingStyle.ActvDrivingStyle">
 
     <Button
         android:id="@+id/button"

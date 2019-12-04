@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/activity_background"
-    tools:context="smartloc.truckPhone.messages.ActvMessageQuick">
+    tools:context=".features.messages.view.ActvMessagesQuick">
 
     <LinearLayout
         android:id="@+id/quick_msgs_but_home"

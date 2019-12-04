@@ -25,7 +25,7 @@
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:name=".main.Main"
+        android:name=".main.controller.main.Main"
         android:networkSecurityConfig="@xml/network_security_config"
         android:resizeableActivity="false"
         android:supportsRtl="true"
@@ -37,7 +37,7 @@
         <!--=====================================================================================-->
 
         <activity
-            android:name=".main.MainActivity"
+            android:name=".main.view.ActvMain"
             android:configChanges="orientation|screenSize"
             android:label="@string/app_name"
             android:screenOrientation="portrait"
@@ -49,29 +49,29 @@
         </activity>
 
         <activity
-            android:name=".dialogs.RodoActivity"
+            android:name=".info.infoForPhoneUser.view.dialogs.ActvRodo"
             android:configChanges="orientation|screenSize"
             android:label="@string/rodo_dialog_title"
             android:theme="@android:style/Theme.Holo.Light.Dialog" />
 
         <activity
-            android:name=".orders.ActvOrderCurrent"
+            android:name=".features.orders.view.ActvOrderCurrent"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".orders.ActvOrdersAll"
+            android:name=".features.orders.view.ActvOrdersAll"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".drivingStyle.DrivingStyleActivity"
+            android:name=".features.drivingStyle.ActvDrivingStyle"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".messages.ActvMessage"
+            android:name=".features.messages.view.ActvMessages"
             android:configChanges="orientation|screenSize" />
 
         <activity
-            android:name=".messages.ActvMessageQuick"
+            android:name=".features.messages.view.ActvMessagesQuick"
             android:configChanges="orientation|screenSize" />
 
         <activity
@@ -86,7 +86,7 @@
         <!--SERVICES-->
         <!--=====================================================================================-->
 
-        <service android:name=".communication.sendReceive.rawNetwork.RawReceiver_Push">
+        <service android:name=".netGsmComm.sendReceive.sendReceiveRaw.rawNetwork.RawReceiver_Push">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
@@ -113,7 +113,7 @@
         <!--=====================================================================================-->
 
         <receiver
-            android:name=".communication.sendReceive.rawSms.RawReceiver_Sms"
+            android:name=".netGsmComm.sendReceive.sendReceiveRaw.rawSms.RawReceiver_Sms"
             android:enabled="true">
             <intent-filter android:priority="2147483647">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />

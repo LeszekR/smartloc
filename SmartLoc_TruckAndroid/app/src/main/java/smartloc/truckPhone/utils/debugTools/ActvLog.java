@@ -9,12 +9,11 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activityComponents.WebViewActivity;
-import smartloc.truckPhone.utils.MyLog;
+import smartloc.truckPhone.features.orders.view.ActvWebView;
 
 
 //==================================================================================================
-public class ActvLog extends WebViewActivity {
+public class ActvLog extends ActvWebView {
 
     //Constants
     private static final String LOG_TAG = "ActvLog";

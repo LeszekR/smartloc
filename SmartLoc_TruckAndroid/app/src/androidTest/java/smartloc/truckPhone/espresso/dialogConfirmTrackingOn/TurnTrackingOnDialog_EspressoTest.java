@@ -12,7 +12,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.MainActivity;
+import smartloc.truckPhone.main.view.ActvMain;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
@@ -25,7 +25,7 @@ import static android.support.test.espresso.matcher.ViewMatchers.withId;
 
 //==================================================================================================
 /**
- * This class contains methods that are used for testing user interaction with PhoneDialogFragment
+ * This class contains methods that are used for testing user interaction with DlgPhoneFragment
  *
  * @author Leszek Rudnicki
  * @version 1.0
@@ -48,7 +48,7 @@ public class TurnTrackingOnDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     @Rule
-    public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
+    public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
 
         @Override
         protected void beforeActivityLaunched() {
@@ -99,8 +99,8 @@ public class TurnTrackingOnDialog_EspressoTest {
     //-	dismiss dialog
     //-	tracking should stay off
     //-	sharedPreferences time to turn tracking back should be over 5 hours
-    //-	MainActivity.trackingButton should remaing red
-    //-	MainActivity.trackingButton.text should remain "Turn on tracking"
+    //-	ActvMain.trackingButton should remaing red
+    //-	ActvMain.trackingButton.text should remain "Turn on tracking"
     //
     //    With
     //-	tracking is off
@@ -109,6 +109,6 @@ public class TurnTrackingOnDialog_EspressoTest {
     //    Should
     //-	dismiss dialog
     //-	tracking should be turned on
-    //-	MainActivity.trackingButton should turn green
-    //-	MainActivity.trackingButton.text should change to "Turn off tracking"
+    //-	ActvMain.trackingButton should turn green
+    //-	ActvMain.trackingButton.text should change to "Turn off tracking"
 }

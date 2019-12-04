@@ -12,7 +12,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.MainActivity;
+import smartloc.truckPhone.main.view.ActvMain;
 
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 import static android.support.test.espresso.Espresso.onView;
@@ -31,7 +31,7 @@ import static org.hamcrest.Matchers.not;
 //==================================================================================================
 
 /**
- * This class contains methods that are used for testing user interaction with PhoneDialogFragment
+ * This class contains methods that are used for testing user interaction with DlgPhoneFragment
  *
  * @author Dominik Kreński
  * @version 1.0
@@ -56,7 +56,7 @@ public class PhoneDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     @Rule
-    public ActivityTestRule<MainActivity> activityTestRule = new ActivityTestRule<MainActivity>(MainActivity.class, false, true) {
+    public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
 
         @Override
         protected void beforeActivityLaunched() {
