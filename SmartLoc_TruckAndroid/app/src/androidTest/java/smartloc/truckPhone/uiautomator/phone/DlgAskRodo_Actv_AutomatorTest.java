@@ -35,7 +35,7 @@ import static org.junit.Assert.assertThat;
 //==================================================================================================
 
 /**
- * This class contains method that is used for testing if DlgPhoneFragment is displayed properly
+ * This class contains method that is used for testing if DlgAskPhoneFrag is displayed properly
  * on the screen and that it stores phone number in SharedPreferences
  *
  * @author Dominik Kreński
@@ -44,7 +44,7 @@ import static org.junit.Assert.assertThat;
  */
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
-public class ActvRodo_AutomatorTest {
+public class DlgAskRodo_Actv_AutomatorTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
@@ -124,7 +124,7 @@ public class ActvRodo_AutomatorTest {
             TestUtil.findAppInRecentApps(device, APP_NAME).click();
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
 
-            // Check if there is only one instance of ActvRodo class
+            // Check if there is only one instance of DlgAskRodoActv class
             objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
             assertThat(objectList, hasSize(1));
 

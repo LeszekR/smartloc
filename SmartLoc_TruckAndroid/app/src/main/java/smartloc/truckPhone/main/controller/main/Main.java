@@ -17,6 +17,7 @@ import java.net.HttpURLConnection;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.netGsmComm.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
@@ -25,7 +26,6 @@ import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Scheduler;
 import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgPhoneFragment;
 import smartloc.truckPhone.main.model.appState.AppState;
 import smartloc.truckPhone.main.model.storage.Storage;
 import smartloc.truckPhone.main.view.ActvMain;
@@ -71,7 +71,7 @@ public class Main extends Application {
     private Storage storage;
     private LocTracker locTracker;
     private DlgNotificationFragment dialogFragment;
-    private DlgPhoneFragment dlgPhoneFragment;
+    private DlgAskPhoneFrag dlgAskPhoneFrag;
 
 
     // APP START
@@ -114,9 +114,9 @@ public class Main extends Application {
             dialogFragment.dismiss();
             dialogFragment = null;
         }
-        if (dlgPhoneFragment != null) {
-            dlgPhoneFragment.dismiss();
-            dlgPhoneFragment = null;
+        if (dlgAskPhoneFrag != null) {
+            dlgAskPhoneFrag.dismiss();
+            dlgAskPhoneFrag = null;
         }
 //        setWaitForPermissions(false);
 //        setWaitForInput(false);
@@ -383,9 +383,9 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     private void askForPhoneNo(ActvMain activity) {
-        dlgPhoneFragment = new DlgPhoneFragment();
-        dlgPhoneFragment.setCancelable(false);
-        dlgPhoneFragment.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
+        dlgAskPhoneFrag = new DlgAskPhoneFrag();
+        dlgAskPhoneFrag.setCancelable(false);
+        dlgAskPhoneFrag.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 
     //----------------------------------------------------------------------------------------------

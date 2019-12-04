@@ -20,7 +20,7 @@ import smartloc.truckPhone.main.view.ActvMain;
 import static android.support.test.InstrumentationRegistry.getInstrumentation;
 
 /**
- * This class contains method that is used for testing if ActvRodo is displayed on the screen
+ * This class contains method that is used for testing if DlgAskRodoActv is displayed on the screen
  * when application is running for the first time.
  *
  * @author Dominik Kreński
@@ -55,7 +55,7 @@ public class ActvMainRodoFirstRun_EspressoTest {
     // TESTS
     //==============================================================================================
     /**
-     * This method is used for checking if ActvRodo is displayed properly when application
+     * This method is used for checking if DlgAskRodoActv is displayed properly when application
      * is running for the firs time.
      */
     @Test

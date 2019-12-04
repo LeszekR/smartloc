@@ -13,7 +13,7 @@ import smartloc.truckPhone.main.controller.main.Config;
 
 
 //==================================================================================================
-public class ActvRodo extends FragmentActivity {
+public class DlgAskRodoActv extends FragmentActivity {
 
     private static final String DIALOG_TAG = "RODO_NOTIFICATION_TAG";
     private static final String LOG_TAG = "RODO_ACTIVITY";
@@ -43,7 +43,7 @@ public class ActvRodo extends FragmentActivity {
             if (checkBox.isChecked()) {
                 Log.d(LOG_TAG,"RODO checkbox is checked");
                 sendResponse(true);
-                ActvRodo.this.finish();
+                DlgAskRodoActv.this.finish();
 //                Main.getInstance().setWaitForInput(false);
             }
             else {
@@ -90,7 +90,7 @@ public class ActvRodo extends FragmentActivity {
             Log.d(LOG_TAG, "RODO notification Quit SmartLoc clicked");
             fragment.dismiss();
             sendResponse(false);
-            ActvRodo.this.finish();
+            DlgAskRodoActv.this.finish();
 //            Util.exitWithLocationSave();
         });
 

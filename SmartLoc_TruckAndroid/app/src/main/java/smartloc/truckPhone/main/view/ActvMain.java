@@ -13,7 +13,7 @@ import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFra
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.utils.debugTools.ActvDebug;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgTrackingTimeFragment;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.messages.view.TextMessageUIUtility;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
@@ -34,7 +34,7 @@ public class ActvMain extends BaseActivity {
     private static final String EXIT_DIALOG_TAG = "EXIT_DIALOG";
     private static final String TRACKING_DIALOG_TAG = "tracking_time_dialog_fragment";
     private static final String DIALOG_TURN_TRACKING_ON_TAG = "dialog_turn_tracking_on";
-    private DlgTrackingTimeFragment trackingDialogFragment;
+    private DlgLocTrackerStartFrag trackingDialogFragment;
 
     @Override
     protected int getLayoutID() {
@@ -175,7 +175,7 @@ public class ActvMain extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     private void toggleTracking() {
         if (Main.getInstance().getStorage().isTrackingEnabled()) {
-            trackingDialogFragment = new DlgTrackingTimeFragment();
+            trackingDialogFragment = new DlgLocTrackerStartFrag();
             trackingDialogFragment.setCancelable(false);
             trackingDialogFragment.setActivity(this);
             trackingDialogFragment.setRetainInstance(true);

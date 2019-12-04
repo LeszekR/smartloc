@@ -18,7 +18,7 @@ import smartloc.truckPhone.features.tracking.LocReadSave;
 import smartloc.truckPhone.features.tracking.TrackingAutoActivator;
 import smartloc.truckPhone.features.tracking.TrackingOnOff;
 
-public class DlgTrackingTimeFragment extends DialogFragment {
+public class DlgLocTrackerStartFrag extends DialogFragment {
 
     public static final String LOG_TAG = "TIME_DIALOG";
     public static int MINUTES = -1;

@@ -23,7 +23,7 @@ import smartloc.truckPhone.utils.CountryCodes;
 
 
 //==================================================================================================
-public class DlgPhoneFragment extends DialogFragment implements AdapterView.OnItemSelectedListener {
+public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";
     private static String PHONE_NUMBER = "";

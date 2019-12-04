@@ -25,7 +25,7 @@ import static android.support.test.espresso.matcher.ViewMatchers.withId;
 
 //==================================================================================================
 /**
- * This class contains methods that are used for testing user interaction with DlgPhoneFragment
+ * This class contains methods that are used for testing user interaction with DlgAskPhoneFrag
  *
  * @author Leszek Rudnicki
  * @version 1.0

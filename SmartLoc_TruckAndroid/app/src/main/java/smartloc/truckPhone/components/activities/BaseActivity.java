@@ -10,8 +10,8 @@ import android.support.v4.app.ActivityCompat;
 import android.support.v7.app.AppCompatActivity;
 import android.util.Log;
 
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.ActvRodo;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.Util;
 
@@ -151,7 +151,7 @@ public abstract class BaseActivity
     // PUBLIC
     //==============================================================================================
     public void startRodoActivity() {
-        Intent intent = new Intent(this, ActvRodo.class);
+        Intent intent = new Intent(this, DlgAskRodoActv.class);
         startActivityForResult(intent, Config.RODO_AGREEMENT_REQUEST_CODE);
     }
 

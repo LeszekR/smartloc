@@ -38,7 +38,7 @@ import static org.junit.Assert.assertThat;
 //==================================================================================================
 
 /**
- * This class contains method that is used for testing if DlgPhoneFragment is displayed properly
+ * This class contains method that is used for testing if DlgAskPhoneFrag is displayed properly
  * on the screen and that it stores phone number in SharedPreferences
  *
  * @author Dominik Kreński
@@ -179,7 +179,7 @@ public class PhoneNoDialog_AutomatorTest {
             TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
 
-            // Check if there is only one instance of DlgPhoneFragment
+            // Check if there is only one instance of DlgAskPhoneFrag
             objectList = device.findObjects(By.res("smartloc.truckPhone:id/phone_number_title"));
             assertThat(objectList, hasSize(1));
 //            objectList.clear();

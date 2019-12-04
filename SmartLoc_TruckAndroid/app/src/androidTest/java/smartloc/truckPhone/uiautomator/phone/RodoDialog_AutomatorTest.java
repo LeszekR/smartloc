@@ -36,7 +36,7 @@ import static org.junit.Assert.assertThat;
 //==================================================================================================
 
 /**
- * This class contains method that is used for testing if DlgPhoneFragment is displayed properly
+ * This class contains method that is used for testing if DlgAskPhoneFrag is displayed properly
  * on the screen and that it stores phone number in SharedPreferences
  *
  * @author Dominik Kreński

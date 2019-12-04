@@ -31,7 +31,7 @@ import static org.hamcrest.Matchers.not;
 //==================================================================================================
 
 /**
- * This class contains methods that are used for testing user interaction with DlgPhoneFragment
+ * This class contains methods that are used for testing user interaction with DlgAskPhoneFrag
  *
  * @author Dominik Kreński
  * @version 1.0

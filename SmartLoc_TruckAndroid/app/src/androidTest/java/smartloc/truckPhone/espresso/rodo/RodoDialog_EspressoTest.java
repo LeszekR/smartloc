@@ -23,12 +23,12 @@ import org.junit.runner.RunWith;
 import static org.junit.Assert.assertTrue;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.ActvRodo;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 
 
 //==================================================================================================
 /**
- * This class contains methods that are used for testing user interaction with ActvRodo.
+ * This class contains methods that are used for testing user interaction with DlgAskRodoActv.
  *
  * @author Dominik Kreński
  * @version 1.0
@@ -41,7 +41,7 @@ public class RodoDialog_EspressoTest {
     // RULES
     //==============================================================================================
     @Rule
-    public ActivityTestRule<ActvRodo> activityTestRule = new ActivityTestRule<ActvRodo>(ActvRodo.class, false, true) {
+    public ActivityTestRule<DlgAskRodoActv> activityTestRule = new ActivityTestRule<DlgAskRodoActv>(DlgAskRodoActv.class, false, true) {
 
         @Override
         protected void beforeActivityLaunched() {
@@ -60,7 +60,7 @@ public class RodoDialog_EspressoTest {
     // TESTS
     //==============================================================================================
     /**
-     * This method is used for checking if ActvRodo is displayed on the screen
+     * This method is used for checking if DlgAskRodoActv is displayed on the screen
      * and that checkbox is not checked.
      */
     @Test
@@ -125,7 +125,7 @@ public class RodoDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * This method is used for checking if ActvRodo is destroyed when checkbox is checked
+     * This method is used for checking if DlgAskRodoActv is destroyed when checkbox is checked
      * and "Next" state_list_button_main is clicked.
      */
     @Test
@@ -142,7 +142,7 @@ public class RodoDialog_EspressoTest {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * This method is used for checking if ActvRodo is destroyed when system back state_list_button_main
+     * This method is used for checking if DlgAskRodoActv is destroyed when system back state_list_button_main
      * is pressed.
      */
     @Test

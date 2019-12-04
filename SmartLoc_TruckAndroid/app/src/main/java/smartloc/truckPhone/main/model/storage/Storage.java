@@ -288,13 +288,13 @@ public class Storage {
 
     // MESSAGES
     // ----------------------------------------------------------------------------------------------
-    // addMsgToConversation () {
+    // addMsgToConversation (id) {
     // }
 
-    // setMsgTimeRead () {
+    // setMsgTimeRead (id) {
     // }
 
-    // setMsgTimeReceived () {
+    // setMsgTimeReceived (id) {
     // }
 
     // getMessages (timeFrom, timeTo) {
