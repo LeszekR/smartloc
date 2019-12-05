@@ -10,7 +10,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
-import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.R;

@@ -57,11 +57,11 @@ public class TextMessage implements Comparable<TextMessage> {
 
     @Nullable
     public String getPhoto() {
-        return Main.getInstance().getStorage().getTextMessagePhoto(this);
+        return Main.getInstance().getStorageMsgs().getTextMessagePhoto(this);
     }
 
     public void setPhoto(@NonNull String photo) {
-        Main.getInstance().getStorage().setTextMessagePhoto(this, photo);
+        Main.getInstance().getStorageMsgs().setTextMessagePhoto(this, photo);
     }
 
     public long getSentTimestampSeconds() {

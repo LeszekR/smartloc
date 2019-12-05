@@ -27,6 +27,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
+import smartloc.truckPhone.features.messages.model.StorageMsgs;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
@@ -35,8 +36,7 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Scheduler;
-import smartloc.truckPhone.main.model.storage.Storage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
 
 //==================================================================================================
 public class ActvMessages extends ActvWebView {
@@ -72,7 +72,7 @@ public class ActvMessages extends ActvWebView {
         sb.append("<body>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            List<TextMessage> messages = new ArrayList<>(Main.getInstance().getStorage().getTextMessages());
+            List<TextMessage> messages = new ArrayList<>(Main.getInstance().getStorageMsgs().getTextMessages());
             Collections.sort(messages);
 
             Date previousMessageDate = null;
@@ -113,11 +113,11 @@ public class ActvMessages extends ActvWebView {
 
         Main main = Main.getInstance();
         Scheduler sender = main.getScheduler();
-        Storage storage = main.getStorage();
+        StorageMsgs storageMsgs = main.getStorageMsgs();
 
         // send view confirmation
         boolean changedAnything = false;
-        Set<TextMessage> messages = storage.getTextMessages();
+        Set<TextMessage> messages = storageMsgs.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
                 sender.schedConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
@@ -126,7 +126,7 @@ public class ActvMessages extends ActvWebView {
             }
         }
         if (changedAnything)
-            storage.setTextMessages(messages);
+            storageMsgs.setTextMessages(messages);
     }
 
     //----------------------------------------------------------------------------------------------

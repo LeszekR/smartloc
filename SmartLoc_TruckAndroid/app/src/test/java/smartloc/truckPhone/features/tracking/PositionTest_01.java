@@ -5,6 +5,7 @@ import android.support.annotation.Nullable;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+import smartloc.truckPhone.features.tracking.model.Position;
 
 import static org.junit.Assert.*;
 

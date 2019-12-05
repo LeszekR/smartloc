@@ -5,7 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
 import smartloc.truckPhone.utils.debugTools.MyLog;

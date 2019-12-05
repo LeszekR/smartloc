@@ -12,7 +12,7 @@ import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.features.messages.view.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
 
 
 //==================================================================================================

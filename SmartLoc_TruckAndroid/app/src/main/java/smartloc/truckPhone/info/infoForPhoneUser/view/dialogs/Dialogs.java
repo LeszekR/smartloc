@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
 
 public class Dialogs {
 

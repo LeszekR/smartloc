@@ -14,9 +14,9 @@ import android.widget.NumberPicker;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.features.tracking.LocReadSave;
-import smartloc.truckPhone.features.tracking.TrackingAutoActivator;
-import smartloc.truckPhone.features.tracking.TrackingOnOff;
+import smartloc.truckPhone.features.tracking.controller.LocReadSave;
+import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
+import smartloc.truckPhone.features.tracking.controller.TrackingOnOff;
 
 public class DlgLocTrackerStartFrag extends DialogFragment {
 

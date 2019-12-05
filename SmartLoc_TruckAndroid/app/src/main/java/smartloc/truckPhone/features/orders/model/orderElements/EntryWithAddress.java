@@ -5,7 +5,7 @@ import android.support.annotation.NonNull;
 import java.util.Date;
 
 import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.features.orders.view.OrderUIUtility;
+import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
 
 public abstract class EntryWithAddress extends Entry {

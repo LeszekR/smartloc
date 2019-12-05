@@ -1,0 +1,403 @@
+package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork;
+
+import android.net.Uri;
+import android.support.annotation.NonNull;
+import android.support.annotation.Nullable;
+import android.util.Pair;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.utils.BinaryDataWrapper;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.debugTools.MyLog;
+
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManagerFactory;
+import java.io.*;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.security.KeyManagementException;
+import java.security.KeyStore;
+import java.security.KeyStoreException;
+import java.security.NoSuchAlgorithmException;
+import java.security.cert.Certificate;
+import java.security.cert.CertificateException;
+import java.security.cert.CertificateFactory;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+
+//==================================================================================================
+public class RawSender_Http {
+
+    private static final String LOG_TAG = "RawSender_HTTP";
+
+    //Working vars
+    @NonNull
+    public List<Packet> packetsBeingSent = new ArrayList<>();
+
+    //Constants
+    //private static final String SERVER_URL = "http://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
+    private static final String BOUNDARY_PREFIX = "--";
+    private static final String BOUNDARY_NAME = "*****";
+
+
+    // PUBLIC
+    //==============================================================================================
+    public void trySend(@NonNull CompositePacket compositePacket) {
+
+        MyLog.d(LOG_TAG, "SENDING: " + compositePacket.toSendableString());
+
+        packetsBeingSent.addAll(compositePacket.getPackets());
+
+        try {
+            new AsyncHttpRequest(compositePacket).execute();
+        } catch (Exception e) {
+            MyLog.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
+            packetsBeingSent.removeAll(compositePacket.getPackets());
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public boolean isBeingSent(Packet packet) {
+        return packetsBeingSent.contains(packet);
+    }
+
+
+    // HTTP REQUEST AND RESPONSE
+    //==============================================================================================
+    @Nullable
+    Pair<String, Integer> rawHttpRequest(Map<String, String> params, @Nullable BinaryDataWrapper file) {
+        HttpsURLConnection conn = null;
+        try {
+            conn = makeHttpsURLConn();
+            conn.setRequestMethod("POST");
+            conn.setDoInput(true);
+            conn.setDoOutput(true);
+
+            if (!trySetPayload(params, file, conn)) return null;
+
+            conn.connect();
+
+            return retrieveResponse(conn);
+        }
+
+        // connection failed
+        catch (Exception e) {
+            MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
+            return null;    // TODO connection will not be closed in "finally" - perhaps remove this "return"?
+        } finally {
+            if (conn != null)
+                conn.disconnect();
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    void handleAsyncHttpRequestResponse(
+            @Nullable String response,
+            int statusCode,
+            String usedPassword,
+            @NonNull CompositePacket sentCompositePacket) {
+
+        MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
+
+        Main M = Main.getInstance();
+        StorageMain storageMain = M.getStorageMain();
+        List<Packet> sentPackets = sentCompositePacket.getPackets();
+
+
+        // remove packets sent just now from packets still remaining to be sent
+        // in this instance of RawSender_Http
+        packetsBeingSent.removeAll(sentPackets);
+
+
+        // Change the password if:
+        // - it's been rejected by the server
+        // - and it has not changed (it could've changed asynchronously in the meantime)
+        // Setting password to null will trigger authenticationChecker.update in Main.triggerUpdateOfEverything()
+        boolean unauthorized = statusCode == HttpURLConnection.HTTP_UNAUTHORIZED;
+        boolean passwordSame = Util.stringsSame(M.getStorageReqs().getPassword(), usedPassword);
+        if (unauthorized && passwordSame)
+            M.getStorageReqs().setPassword(null);
+
+
+        // Server rejected the message
+        if (statusCode != HttpURLConnection.HTTP_OK) {
+
+            // merge packets which failed to be sent back with new ones that were added
+            // to StorageMain while they waited for their http response
+            for (Packet packet : sentPackets)
+                M.getScheduler().tryMergeWithExistingPacket(packet);
+
+            // record error-response for the user to see it
+            M.getStorageReqs().setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
+        }
+
+        // Succesful transmission to server
+        else {
+            // remove successfully sent packets from packets to send waiting in storageMain
+            Set<Packet> packetsToSend = M.getStorageSend().getPacketsToSend();
+            packetsToSend.removeAll(sentPackets);
+            M.getStorageSend().setPacketsToSend(packetsToSend);
+
+            // handle message if any
+            if (response != null) {
+                response = response.trim(); // for some reason it ends with a newline
+                if (!response.isEmpty())
+                    M.getReceiver().getRawReceiver().received(response);
+            }
+        }
+    }
+
+//    //----------------------------------------------------------------------------------------------
+//    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
+//        return rawHttpRequest(params, null);
+//    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private HttpsURLConnection makeHttpsURLConn() throws Exception {
+
+        HttpsURLConnection urlConnection;
+
+        // DEBUG on emulator - we set self-signed apache cert as trusted
+        if (Util.isEmulator()) {
+            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
+            URL url = new URL(serverAddress);
+            urlConnection = makeURLConnWithLocalSelfSignedCA(url);
+            urlConnection.setReadTimeout(30000);
+            urlConnection.setConnectTimeout(45000);
+        }
+        // DEBUG real device in LAN - we set self-signed apache cert as trusted
+        else if (DebugSettings.USE_LAN_SERVER) {
+            String serverAddress = Config.SERVER_URL.replace("***", DebugSettings.SERVER_LAN_IP);
+            URL url = new URL(serverAddress);
+            urlConnection = makeURLConnWithLocalSelfSignedCA(url);
+            urlConnection.setReadTimeout(10000);
+            urlConnection.setConnectTimeout(15000);
+        }
+        // PRODUCTION version - CA cert must be publicly valid
+        else {
+            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_WEB);
+            URL url = new URL(serverAddress);
+            urlConnection = (HttpsURLConnection) url.openConnection();
+            urlConnection.setReadTimeout(10000);
+            urlConnection.setConnectTimeout(15000);
+        }
+        return urlConnection;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @NonNull
+    private HttpsURLConnection makeURLConnWithLocalSelfSignedCA(URL url)
+            throws CertificateException, IOException, KeyStoreException, NoSuchAlgorithmException, KeyManagementException {
+
+        // Load CAs from an InputStream
+        // (CA could be from a resource or ByteArrayInputStream or ...)
+        CertificateFactory cf = CertificateFactory.getInstance("X.509");
+        InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.smartloc_for_emulator);
+//        InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.readme_ssl_cert_needed_here);
+        Certificate ca;
+        try {
+            ca = cf.generateCertificate(caInput);
+        } finally {
+            caInput.close();
+        }
+
+        // Create a KeyStore containing our trusted CAs
+        String keyStoreType = KeyStore.getDefaultType();
+        KeyStore keyStore = KeyStore.getInstance(keyStoreType);
+        keyStore.load(null, null);
+        keyStore.setCertificateEntry("apache_local_emul", ca);
+
+        // Create a TrustManager that trusts the CAs in our KeyStore
+        String tmfAlgorithm = TrustManagerFactory.getDefaultAlgorithm();
+        TrustManagerFactory tmf = TrustManagerFactory.getInstance(tmfAlgorithm);
+        tmf.init(keyStore);
+
+        // Create an SSLContext that uses our TrustManager
+        SSLContext context = SSLContext.getInstance("TLS");
+        context.init(null, tmf.getTrustManagers(), null);
+
+        // Tell the URLConnection to use a SocketFactory from our SSLContext
+        HttpsURLConnection urlConnection;
+        urlConnection = (HttpsURLConnection) url.openConnection();
+        urlConnection.setSSLSocketFactory(context.getSocketFactory());
+        return urlConnection;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private boolean trySetPayload(
+            Map<String, String> params,
+            @Nullable BinaryDataWrapper file,
+            HttpsURLConnection conn)
+            throws IOException {
+
+        // payload type
+        if (file == null) {
+            conn.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
+        } else {
+            conn.setRequestProperty("Connection", "Keep-Alive");
+            conn.setRequestProperty("Cache-Control", "no-cache");
+            conn.setRequestProperty("Content-Type", "multipart/form-data;boundary=" + BOUNDARY_NAME);
+        }
+
+        // put payload in the request
+        OutputStream os = null;
+        try {
+            os = conn.getOutputStream();
+            if (file == null)
+                setUrlEncodedParameters(params, os);
+            else
+                setMultipartFormAndDataRequest(params, file, os);
+        }
+
+        // clean up
+        finally {
+            try {
+                if (os != null)
+                    os.close();
+            } catch (Exception e) {
+                MyLog.e(LOG_TAG, "Could not close oubput stream while sending HTTP request: " + Util.exceptionToString(e));
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Nullable
+    private Pair<String, Integer> retrieveResponse(HttpsURLConnection conn) throws IOException {
+        BufferedReader reader = null;
+        try {
+            InputStream inputStream;
+
+            try {
+                inputStream = conn.getInputStream();
+            } catch (Exception e) {
+                MyLog.e(LOG_TAG, "Could not get input stream from HTTP reseponse: " + Util.exceptionToString(e));
+                try {
+                    inputStream = conn.getErrorStream();
+                } catch (Exception e2) {
+                    MyLog.e(LOG_TAG, "Could not get error stream from HTTP reseponse: " + Util.exceptionToString(e));
+                    inputStream = null;
+                }
+            }
+
+            // no payload in the response or error
+            if (inputStream == null)
+                return new Pair<>(null, conn.getResponseCode());
+
+            // retrieving payload
+            reader = new BufferedReader(new InputStreamReader(inputStream));
+            StringBuffer buffer = new StringBuffer();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                buffer.append(line).append('\n');
+            }
+            return new Pair<>(buffer.toString(), conn.getResponseCode());
+        }
+
+        // clean up
+        finally {
+            try {
+                if (reader != null)
+                    reader.close();
+            } catch (Exception e) {
+                MyLog.e(LOG_TAG, "could not close input stream while sending HTTP request: " + Util.exceptionToString(e));
+                return null;
+            }
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void setUrlEncodedParameters(
+            @Nullable Map<String, String> params,
+            OutputStream os)
+            throws IOException {
+        Uri.Builder builder = new Uri.Builder();
+
+        if (params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                builder.appendQueryParameter(elem.getKey(), elem.getValue());
+            }
+        }
+        String query = builder.build().getEncodedQuery();
+
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+        writer.write(query);
+        writer.flush();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void setMultipartFormAndDataRequest(
+            @Nullable Map<String, String> params,
+            @Nullable BinaryDataWrapper file,
+            @NonNull OutputStream os)
+            throws IOException {
+
+        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
+
+        if (params != null) {
+            for (Map.Entry<String, String> elem : params.entrySet()) {
+                printBoundary(false, writer);
+                printContentDisposition(elem.getKey(), writer);
+
+                writer.write("\r\n");
+                writer.write(elem.getValue());
+                writer.write("\r\n");
+            }
+        }
+
+        if (file != null) {
+            printBoundary(false, writer);
+            printContentDisposition(file.getName(), file.getFilename(), writer);
+            writer.write("\r\n");
+            writer.flush();
+
+            os.write(file.getData());
+
+            writer.write("\r\n");
+        }
+
+        printBoundary(true, writer);
+        writer.flush();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printBoundary(boolean isFinal, Writer writer) throws IOException {
+        writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
+        writer.write("Content-Disposition: form-data; name=\"" +
+                fieldName + "\";filename=\"" +
+                filename + "\"\r\n");
+    }
+
+
+    // ********************************************
+    //TODO - usunąć po testach
+    // FOR TESTING ONLY
+    //==============================================================================================
+    @NonNull
+    public List<Packet> getPacketsBeingSent() {
+        return packetsBeingSent;
+    }
+    // ********************************************
+}

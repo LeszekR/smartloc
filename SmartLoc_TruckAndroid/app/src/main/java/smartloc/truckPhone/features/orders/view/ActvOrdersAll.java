@@ -11,7 +11,7 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
-import smartloc.truckPhone.features.messages.view.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
@@ -43,7 +43,7 @@ public class ActvOrdersAll extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Set<Order> orders = Main.getInstance().getStorage().getOrders();
+            Set<Order> orders = Main.getInstance().getStorageOrders().getOrders();
 
             if (!orders.isEmpty()) {
                 for (Order order : orders) {

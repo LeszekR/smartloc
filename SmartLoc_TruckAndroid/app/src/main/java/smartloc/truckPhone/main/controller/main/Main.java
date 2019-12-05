@@ -2,48 +2,55 @@ package smartloc.truckPhone.main.controller.main;
 
 import android.app.Activity;
 import android.app.Application;
+import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Handler;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
-
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
-
-import java.net.HttpURLConnection;
-
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.tracking.controller.LocReadSave;
+import smartloc.truckPhone.features.tracking.controller.LocTracker;
+import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
+import smartloc.truckPhone.features.tracking.controller.TrackingOnOff;
+import smartloc.truckPhone.features.tracking.model.StorageTrack;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Receiver;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Scheduler;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Sender;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.main.model.appState.AppState;
-import smartloc.truckPhone.main.model.storage.Storage;
+import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.main.model.StorageReqs;
 import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.features.tracking.LocReadSave;
-import smartloc.truckPhone.features.tracking.LocTracker;
-import smartloc.truckPhone.features.tracking.TrackingAutoActivator;
-import smartloc.truckPhone.features.tracking.TrackingOnOff;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
+import smartloc.truckPhone.netGsmComm.model.StorageSend;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
-import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.debugTools.MyLog;
+
+import java.net.HttpURLConnection;
 
 
 //==================================================================================================
 public class Main extends Application {
 
+    //Constants
     private static final String LOG_TAG = "Main";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
+    private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
     //Instance
     private static Main instance;
@@ -66,10 +73,21 @@ public class Main extends Application {
 
     // late-created
     private boolean waitForUserPermissions = false;
-    private boolean waitForInput = false;
     private boolean permissionsGranted;
-    private Storage storage;
+    private boolean waitForInput = false;
+
+    private SharedPreferences sharedPrefs;
+    private StorageMain storageMain;
+    private StorageMsgs storageMsgs;
+    private StorageOrders storageOrders;
+    private StorageTrack storageTrack;
+    private StorageReqs storageReqs;
+    private StorageSend storageSend;
+
+    private AppState appState;
     private LocTracker locTracker;
+
+    // TODO move everything related to dialogs to "dialogs" package
     private DlgNotificationFragment dialogFragment;
     private DlgAskPhoneFrag dlgAskPhoneFrag;
 
@@ -100,7 +118,7 @@ public class Main extends Application {
 
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
         // but in case an activity is resumed between that loop cycles here they are additionally
-        // checked the moment an activity resumes.
+        // checked the moment the activity resumes.
         // Those two calls to waitPermisRodoPhoneGoogle() will not lock each other since
         // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
         if (waitPermisRodoPhoneGoogle()) return;
@@ -128,7 +146,16 @@ public class Main extends Application {
     private void init() {
 
         // instantiate late-created components
-        storage = new Storage();
+        sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+
+        storageMain = new StorageMain(sharedPrefs);
+        storageMsgs = new StorageMsgs(sharedPrefs);
+        storageOrders = new StorageOrders(sharedPrefs);
+        storageTrack = new StorageTrack(sharedPrefs);
+        storageReqs = new StorageReqs(sharedPrefs);
+        storageSend = new StorageSend(sharedPrefs);
+
+        appState = new AppState();
         locTracker = new LocTracker(this);
 
         // debug init
@@ -143,7 +170,7 @@ public class Main extends Application {
 
     //----------------------------------------------------------------------------------------------
     private void showLastNetworkError(Activity activity) {
-        LastNetworkRequestStatus lastNetworkRequestStatus = storage.getLastNetworkRequestStatus();
+        LastNetworkRequestStatus lastNetworkRequestStatus = storageReqs.getLastNetworkRequestStatus();
 
         if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
 
@@ -154,13 +181,13 @@ public class Main extends Application {
 //            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
 //            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
 //
-//            String persistentPassword = storage.getPassword();
+//            String persistentPassword = storageMain.getPassword();
 //            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
 //            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
 //
 //            if (unauthorized || samePassword) {
 //                // set password to null because it's invalid
-//                storage.setPassword(null);
+//                storageMain.setPassword(null);
 
             DlgNotificationFragment networkErrorDialog = Util.createNetworkErrorDialog(
                     activity, statusCode, lastNetworkRequestStatus.getResponse());
@@ -168,7 +195,7 @@ public class Main extends Application {
             networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
                     "NETWORK_ERROR_DIALOG");
 //            }
-            storage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
+            storageReqs.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }
     }
 
@@ -237,7 +264,7 @@ public class Main extends Application {
         // If so - here it is started when the permissions are granted again.
         // Starts tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "start tracking", until the user clicks "stop tracking"
-        if (storage.isTrackingEnabled() && !locTracker.isRunning())
+        if (appState.isTrackingOn() && !locTracker.isRunning())
             locTracker.start();
 
         // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc
@@ -253,7 +280,7 @@ public class Main extends Application {
         // First however checks if enough time passed from the last try.
         authenticationChecker.update();
 
-        // If there are any packets waiting for sending in Storage - tries to send them all.
+        // If there are any packets waiting for sending in StorageMain - tries to send them all.
         // First however checks if enough time passed from the last try.
         sender.update();
     }
@@ -280,20 +307,20 @@ public class Main extends Application {
         }
 
         // RODO
-        if (!storage.isRodoAccepted()) {
+        if (!appState.isRodoAccepted()) {
             TrackingOnOff.disableTracking();
             ((BaseActivity) activity).startRodoActivity();
             return true;
         }
 
         // PHONE NO
-        if (storage.getPhoneNumber() == null) {
+        if (storageReqs.getPhoneNo() == null) {
             askForPhoneNo((ActvMain) activity);
             return true;
         }
 
         // PHONE GPS -> TRACKING
-        if (storage.isTrackingEnabled()) {
+        if (appState.isTrackingOn()) {
             if (Main.getInstance().getLocTracker().isGpsOn())
                 TrackingOnOff.enableTracking();
             else {
@@ -322,7 +349,7 @@ public class Main extends Application {
         // .............................................................
         if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
-            storage.setFirstTimeAskingPermissions(true);
+            storageReqs.setFirstTimeAskingPermissions(true);
             return;
         }
 
@@ -334,8 +361,8 @@ public class Main extends Application {
 
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
-        if (storage.isFirsTimeAskingPermissions()) {
-            storage.setFirstTimeAskingPermissions(false);
+        if (storageReqs.isFirsTimeAskingPermissions()) {
+            storageReqs.setFirstTimeAskingPermissions(false);
             Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
         }
 
@@ -422,49 +449,51 @@ public class Main extends Application {
         return instance;
     }
 
-    //----------------------------------------------------------------------------------------------
-    public Storage getStorage() {
-        return storage;
+    public StorageMain getStorageMain() {
+        return storageMain;
+    }
+    public StorageMsgs getStorageMsgs() {
+        return storageMsgs;
+    }
+    public StorageOrders getStorageOrders() {return storageOrders;}
+    public StorageTrack getStorageTrack() {return storageTrack;}
+    public StorageReqs getStorageReqs() {return storageReqs;}
+    public StorageSend getStorageSend() {return storageSend;}
+
+    public AppState getAppState() {
+        return appState;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public Scheduler getScheduler() {
         return scheduler;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public Sender getSender() {
         return sender;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public Receiver getReceiver() {
         return receiver;
     }
 
-    //----------------------------------------------------------------------------------------------
     public LocTracker getLocTracker() {
         return locTracker;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public GlobalJavascriptInterface getJavascriptInterface() {
         return javascriptInterface;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
     }
 
-//    //----------------------------------------------------------------------------------------------
 //    public void setWaitForInput(boolean wait) { waitForInput = wait; }
 //
-//    //----------------------------------------------------------------------------------------------
 //    public void setWaitForPermissions(boolean wait) { waitForUserPermissions = wait; }
 }

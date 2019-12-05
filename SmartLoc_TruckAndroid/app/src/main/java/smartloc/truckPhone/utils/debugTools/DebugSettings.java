@@ -1,24 +1,17 @@
 package smartloc.truckPhone.utils.debugTools;
 
 import android.support.annotation.NonNull;
-
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
-import smartloc.truckPhone.netGsmComm.packet.Packet;
-import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
+import smartloc.truckPhone.features.orders.model.StorageOrders;
 import smartloc.truckPhone.features.orders.model.orderElements.Entry;
 import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
 import smartloc.truckPhone.features.orders.model.orderElements.Loading;
-import smartloc.truckPhone.main.model.storage.Storage;
+import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+
+import java.util.*;
 
 
 //==================================================================================================
@@ -113,7 +106,7 @@ public class DebugSettings {
 
     //----------------------------------------------------------------------------------------------
     private static void clearPacketsToSend() {
-        Main.getInstance().getStorage().setPacketsToSend(new HashSet<Packet>());
+        Main.getInstance().getStorageSend().setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------
@@ -150,9 +143,9 @@ public class DebugSettings {
 
     //----------------------------------------------------------------------------------------------
     private static void addExampleOrder() {
-        Storage storage = Main.getInstance().getStorage();
+        StorageOrders storageOrders = Main.getInstance().getStorageOrders();
 
-        Set<Order> orders = new HashSet<>();//storage.getOrders();
+        Set<Order> orders = new HashSet<>();//storageOrders.getOrders();
 
         if (!orders.isEmpty())
             return;
@@ -272,6 +265,6 @@ public class DebugSettings {
 
         orders.add(order1);
         orders.add(order2);
-        storage.setOrders(orders);
+        storageOrders.setOrders(orders);
     }
 }

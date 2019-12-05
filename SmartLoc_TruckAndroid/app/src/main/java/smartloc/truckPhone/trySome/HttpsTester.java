@@ -14,9 +14,9 @@ import java.net.URL;
 
 import javax.net.ssl.HttpsURLConnection;
 
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.appState.AppState;
+import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 

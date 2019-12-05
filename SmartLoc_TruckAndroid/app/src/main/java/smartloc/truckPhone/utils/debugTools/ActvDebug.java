@@ -6,25 +6,24 @@ import android.os.Bundle;
 import android.support.annotation.Nullable;
 import android.view.View;
 import android.widget.Toast;
-
 import com.google.firebase.iid.FirebaseInstanceId;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.messages.model.TextMessage;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.tracking.controller.LocReadSave;
+import smartloc.truckPhone.features.tracking.model.Position;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.StorageReqs;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.trySome.HttpsTester;
+import smartloc.truckPhone.utils.Util;
 
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
-
-import smartloc.truckPhone.components.activities.BaseActivity;
-import smartloc.truckPhone.main.model.storage.Storage;
-import smartloc.truckPhone.features.tracking.LocReadSave;
-import smartloc.truckPhone.features.tracking.Position;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.trySome.HttpsTester;
-import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceive.Scheduler;
-import smartloc.truckPhone.netGsmComm.packet.Packet;
-import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.features.messages.model.TextMessage;
 
 
 //==================================================================================================
@@ -53,7 +52,7 @@ public class ActvDebug extends BaseActivity {
     // PUBLIC
     //==============================================================================================
     public void buttonClearRodoOnClick(View view) {
-        Main.getInstance().getStorage().setRodoAccepted(false);
+        Main.getInstance().getStorageReqs().setRodoAccepted(false);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -64,7 +63,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendCurrentPositionOnClick(View view) {
-        if( !Main.getInstance().getStorage().isTrackingEnabled() ) {
+        if( !Main.getInstance().getAppState().isTrackingOn() ) {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -104,49 +103,50 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonRemoveAllTextMessagesOnClick(View view) {
-        Storage data = Main.getInstance().getStorage();
+        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
 
-        Set<TextMessage> messages = data.getTextMessages();
+        Set<TextMessage> messages = storageMsgs.getTextMessages();
         messages.clear();
-        data.setTextMessages(messages);
+        storageMsgs.setTextMessages(messages);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearPasswordOnClick(View view) {
-        Storage storage = Main.getInstance().getStorage();
+        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
+        StorageReqs storageReqs = Main.getInstance().getStorageReqs();
 
-        storage.setPassword(null);
-        storage.setNextTextMessageID(-1);
+        storageReqs.setPassword(null);
+        storageMsgs.setNextTextMessageID(-1);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearOrdersOnClick(View view) {
-        Main.getInstance().getStorage().setOrders(new HashSet<Order>());
+        Main.getInstance().getStorageOrders().setOrders(new HashSet<Order>());
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearTextMessagesOnClick(View view) {
-        Main.getInstance().getStorage().setTextMessages(new HashSet<TextMessage>());
+        Main.getInstance().getStorageMsgs().setTextMessages(new HashSet<TextMessage>());
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearQueuedPacketsToSendOnClick(View view) {
-        Main.getInstance().getStorage().setPacketsToSend(new HashSet<Packet>());
+        Main.getInstance().getStorageSend().setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearPhoneNumberOnClick(View view) {
-        Main.getInstance().getStorage().setPhoneNumber(null);
+        Main.getInstance().getStorageReqs().setPhoneNo(null);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
-        Main.getInstance().getStorage().setNextTextMessageID(0);
+        Main.getInstance().getStorageMsgs().setNextTextMessageID(0);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowPasswordOnClick(View view) {
-        String password = Main.getInstance().getStorage().getPassword();
+        String password = Main.getInstance().getStorageReqs().getPassword();
 
         if( password == null )
             password = "null";
@@ -166,7 +166,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowNextMessageIDOnClick(View view) {
-        int nextMessageID = Main.getInstance().getStorage().peekAtNextTextMessageID();
+        int nextMessageID = Main.getInstance().getStorageMsgs().peekAtNextTextMessageID();
 
         Toast.makeText(this, String.valueOf(nextMessageID), Toast.LENGTH_SHORT).show();
     }
@@ -180,7 +180,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSetPasswordToAbcOnClick(View view) {
-        Main.getInstance().getStorage().setPassword("abc");
+        Main.getInstance().getStorageReqs().setPassword("abc");
     }
 
     //----------------------------------------------------------------------------------------------
@@ -215,7 +215,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowQueuedPacketsToSendOnClick(View view) {
-        Set<Packet> packetsToSend = Main.getInstance().getStorage().getPacketsToSend();
+        Set<Packet> packetsToSend = Main.getInstance().getStorageSend().getPacketsToSend();
 
         StringBuilder sb = new StringBuilder();
         int index = 0;
@@ -235,15 +235,15 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
-        Storage storage = Main.getInstance().getStorage();
+        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
 
-        Set<TextMessage> messages = storage.getTextMessages();
+        Set<TextMessage> messages = storageMsgs.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() )
                 message.setViewConfirmationSentToServer(false);
         }
 
-        storage.setTextMessages(messages);
+        storageMsgs.setTextMessages(messages);
     }
 
 

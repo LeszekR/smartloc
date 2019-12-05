@@ -1,16 +1,16 @@
 package smartloc.truckPhone.main.controller.requirements;
 
-import java.util.Set;
-
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.netGsmComm.sendReceive.sendReceiveRaw.rawNetwork.RawReceiver_Push;
-import smartloc.truckPhone.netGsmComm.packet.Packet;
-import smartloc.truckPhone.netGsmComm.packet.PacketTypeToServer;
-import smartloc.truckPhone.main.model.appState.AppState;
-import smartloc.truckPhone.main.model.storage.Storage;
-import smartloc.truckPhone.utils.debugTools.MyLog;
+import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiver_Push;
+import smartloc.truckPhone.netGsmComm.model.StorageSend;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
+
+import java.util.Set;
 
 
 //==================================================================================================
@@ -38,8 +38,8 @@ public class AuthenticationChecker {
     //----------------------------------------------------------------------------------------------
     public static Packet passwordRequestPacketQueued() {
 
-        Storage storage = Main.getInstance().getStorage();
-        Set<Packet> packetsToSend = storage.getPacketsToSend();
+        StorageSend storageSend = Main.getInstance().getStorageSend();
+        Set<Packet> packetsToSend = storageSend.getPacketsToSend();
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE)
@@ -54,15 +54,13 @@ public class AuthenticationChecker {
     //==============================================================================================
     private void checkPassword() {
 
-        Storage storage = Main.getInstance().getStorage();
-
 //        // Password request msg includes current position. If it is still not available
 //        // then wait until it is. (It may be unavailable when the user has not yet accepted
 //        // permissions necessary for the app).
 //        if (!Main.getInstance().getLocTracker().hasLocation())
 //            return;
 
-        if (storage.getPassword() == null) {
+        if (Main.getInstance().getStorageReqs().getPassword() == null) {
 
             if (passwordRequestPacketQueued() != null)
                 return;

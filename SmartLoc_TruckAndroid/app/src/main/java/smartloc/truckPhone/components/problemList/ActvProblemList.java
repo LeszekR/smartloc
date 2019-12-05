@@ -5,22 +5,17 @@ import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
 
 public class ActvProblemList implements IProblemFix {
 
-    //     resource with scrollable view of reminder fragments;
-    // onStart_PROBLEM_LIST_ACTV (txt, Enum.PROBLEMS problems[]) {
-    //     // (follow sheet "problem_list" here);
-    //     … show txt as prompt in the window;
-    //     … pass problems to be shown in THIS.onStart_PROBLIST;
-    //     … THIS.show activity;
-    //     for each problem in problems[];
-    //         ANDROID.onCreate_PROBLEM_LIST_FRAG (problem);
-    // }
+    //     resource must have scrollable view of reminder fragments - problem list can be long;
 
-    // runFix (Enum.PROBLEMS problem) {
-    //     ...follow sheet "problem_list" here;
-    //     override PROBLEM_FIX_INTRF.runFix;
-    //     switch (problem)
-    //         Enum.PROBLEMS (problem).Fix;
-    // }
+    public void onStart(String txt, Problems problems[]) {
+        // onStart_PROBLEM_LIST_ACTV (txt, Enum.PROBLEMS problems[]) {
+        //     // (follow sheet "problem_list" here);
+        //     … show txt as prompt in the window;
+        //     … pass problems to be shown in THIS.onStart_PROBLIST;
+        //     … THIS.show activity;
+        //     for each problem in problems[];
+        //         ANDROID.onCreate_PROBLEM_LIST_FRAG (problem);
+     }
 
     public void runFix(Problems problem) {
         ProblemFixer.fix(problem);

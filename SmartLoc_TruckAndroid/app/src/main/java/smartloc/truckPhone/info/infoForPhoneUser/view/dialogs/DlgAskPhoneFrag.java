@@ -77,11 +77,11 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
             String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
 
             // after this Main in its update loop will soon request password for the phone
-            Main.getInstance().getStorage().setPhoneNumber(countryCode + PHONE_NUMBER);
+            Main.getInstance().getStorageReqs().setPhoneNo(countryCode + PHONE_NUMBER);
 //            Main.getInstance().setWaitForInput(false);
 
             dismiss();
-            Log.d(LOG_TAG, Main.getInstance().getStorage().getPhoneNumber());
+            Log.d(LOG_TAG, Main.getInstance().getStorageReqs().getPhoneNo());
         });
 
         return view;

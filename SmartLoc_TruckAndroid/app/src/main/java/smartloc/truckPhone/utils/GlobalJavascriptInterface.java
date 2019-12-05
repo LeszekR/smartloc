@@ -6,14 +6,14 @@ import android.widget.Toast;
 import java.util.Set;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activities.BaseActivity;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.orders.model.StorageOrders;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
-import smartloc.truckPhone.main.model.storage.Storage;
 import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
 
 
@@ -58,13 +58,13 @@ public class GlobalJavascriptInterface {
     //----------------------------------------------------------------------------------------------
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        Storage storage = Main.getInstance().getStorage();
-        Set<Order> orders = storage.getOrders();
+        StorageOrders storageOrders = Main.getInstance().getStorageOrders();
+        Set<Order> orders = storageOrders.getOrders();
 
         for(Order order : orders) {
             if( order.getOrderID().equals(orderID) ) {
                 order.setRead(true);
-                storage.setOrders(orders);
+                storageOrders.setOrders(orders);
 
                 TextMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
 

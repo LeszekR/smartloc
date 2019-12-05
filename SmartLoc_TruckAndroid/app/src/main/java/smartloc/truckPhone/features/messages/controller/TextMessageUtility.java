@@ -4,19 +4,17 @@ import android.graphics.Bitmap;
 import android.support.annotation.Nullable;
 import android.util.Base64;
 import android.widget.Toast;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.messages.model.TextMessage;
+import smartloc.truckPhone.features.messages.view.ActvMessages;
+import smartloc.truckPhone.features.orders.view.ActvWebView;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 import java.io.ByteArrayOutputStream;
 import java.util.Set;
-
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.model.storage.Storage;
-import smartloc.truckPhone.features.messages.model.TextMessage;
-import smartloc.truckPhone.features.messages.view.ActvMessages;
-import smartloc.truckPhone.utils.debugTools.MyLog;
-import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.components.activities.BaseActivity;
-import smartloc.truckPhone.features.orders.view.ActvWebView;
 
 //==================================================================================================
 public class TextMessageUtility {
@@ -26,7 +24,7 @@ public class TextMessageUtility {
 
     //----------------------------------------------------------------------------------------------
     public static boolean textMessageExistsSentFromServer(int textMessageID) {
-        Set<TextMessage> messages = Main.getInstance().getStorage().getTextMessages();
+        Set<TextMessage> messages = Main.getInstance().getStorageMsgs().getTextMessages();
 
         for (TextMessage message : messages) {
             if (message.getTextMessageIDAssignedByServer() == textMessageID)
@@ -38,7 +36,7 @@ public class TextMessageUtility {
 
     //----------------------------------------------------------------------------------------------
     public static boolean textMessageExistsSentToServer(int textMessageID) {
-        Set<TextMessage> messages = Main.getInstance().getStorage().getTextMessages();
+        Set<TextMessage> messages = Main.getInstance().getStorageMsgs().getTextMessages();
 
         for (TextMessage message : messages) {
             if (message.getTextMessageIDAssignedByMe() == textMessageID)
@@ -55,10 +53,9 @@ public class TextMessageUtility {
 
     //----------------------------------------------------------------------------------------------
     public static void sendAndRegister(String message, @Nullable Bitmap photo) {
-        Main main = Main.getInstance();
-        Storage storage = main.getStorage();
+        Main M = Main.getInstance();
 
-        int textMessageID = storage.takeNextTextMessageID();
+        int textMessageID = M.getStorageMsgs().takeNextTextMessageID();
         BaseActivity currentActivity = BaseActivity.getCurrentActivity();
 
         if (textMessageID < 0) {
@@ -69,7 +66,7 @@ public class TextMessageUtility {
             return;
         }
 
-        if( storage.getPassword() == null ) {
+        if( M.getStorageReqs().getPassword() == null ) {
             if( currentActivity != null ) {
                 Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
             }
@@ -78,7 +75,7 @@ public class TextMessageUtility {
             return;
         }
 
-        main.getScheduler().scheduleTextMessage(message, photo, textMessageID);
+        M.getScheduler().scheduleTextMessage(message, photo, textMessageID);
 
         String photoString = null;
         if (photo != null){
@@ -96,9 +93,9 @@ public class TextMessageUtility {
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
         newMessage.setPhoto(photoString);
 
-        Set<TextMessage> messages = storage.getTextMessages();
+        Set<TextMessage> messages = M.getStorageMsgs().getTextMessages();
         messages.add(newMessage);
-        storage.setTextMessages(messages);
+        M.getStorageMsgs().setTextMessages(messages);
 
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }

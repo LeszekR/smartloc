@@ -7,7 +7,7 @@ import java.util.Date;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.features.orders.view.OrderUIUtility;
+import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
 
 public class Ferry extends Entry {
     //Data
