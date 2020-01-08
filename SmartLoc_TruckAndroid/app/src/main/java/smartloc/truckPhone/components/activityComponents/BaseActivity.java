@@ -1,5 +1,6 @@
 package smartloc.truckPhone.components.activityComponents;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.pm.PackageManager;
@@ -41,7 +42,7 @@ public abstract class BaseActivity
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
-        Main.getInstance().onActivityCreated(this);
+        Main.getInstance().onActivityCreated(this, savedInstanceState);
     }
 
     //----------------------------------------------------------------------------------------------

@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
@@ -45,12 +46,17 @@ import java.net.HttpURLConnection;
 
 
 //==================================================================================================
-public class Main extends Application {
+public class Main extends Application implements Application.ActivityLifecycleCallbacks {
 
     //Constants
     private static final String LOG_TAG = "Main";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
+
+    // Internal variables to track application visibility
+    private int activityReferences = 0;
+    private boolean isActivityChangingConfiguration = false;
+    private boolean isAppInForeground = false;
 
     //Instance
     private static Main instance;
@@ -97,6 +103,7 @@ public class Main extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        registerActivityLifecycleCallbacks(this);
         instance = this;
         init();
         MyLog.i(LOG_TAG, "Application instance created.");
@@ -105,12 +112,17 @@ public class Main extends Application {
 
     // ACTIVITY LIFE-CYCLE CALLBACKS
     //==============================================================================================
-    public void onActivityCreated(@NonNull Activity activity) {
+    public void onActivityCreated(@NonNull Activity activity, Bundle bundle) {
 //        waitPermisRodoPhoneGoogle();
     }
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
+        if (++activityReferences == 1 && !isActivityChangingConfiguration) {
+            // Application enters foreground
+            isAppInForeground = true;
+
+        }
     }
 
     //----------------------------------------------------------------------------------------------
@@ -140,6 +152,24 @@ public class Main extends Application {
 //        setWaitForInput(false);
     }
 
+    public void onActivityStopped(Activity activity) {
+        isActivityChangingConfiguration = activity.isChangingConfigurations();
+
+        if (--activityReferences == 0 && !isActivityChangingConfiguration) {
+            // Application enters background
+            isAppInForeground = false;
+        }
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        return;
+    }
+
+    @Override
+    public void onActivityDestroyed(Activity activity) {
+        return;
+    }
 
     // INIT
     //==============================================================================================
@@ -440,6 +470,10 @@ public class Main extends Application {
 
         // init firebase
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+    }
+    //----------------------------------------------------------------------------------------------
+    public boolean isApplicationInForeground() {
+        return isAppInForeground;
     }
 
 
