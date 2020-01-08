@@ -166,6 +166,9 @@ public class AppState {
     // ----------------------------------------------------------------------------------------------
     // isAppVisible () {
     // }
+    public boolean isAppVisible() {
+        return Main.getInstance().isApplicationInForeground();
+    }
 
     // isMsgsVisible () {
     // }

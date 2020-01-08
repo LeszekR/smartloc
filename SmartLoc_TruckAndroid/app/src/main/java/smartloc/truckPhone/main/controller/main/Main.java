@@ -53,10 +53,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
-    // Internal variables to track application visibility
+    // Internal variables to track application and activity visibility
     private int activityReferences = 0;
     private boolean isActivityChangingConfiguration = false;
     private boolean isAppInForeground = false;
+    private boolean isActivityVisible = false;
 
     //Instance
     private static Main instance;
