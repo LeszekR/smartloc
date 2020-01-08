@@ -164,22 +164,23 @@ public class AppState {
 
     // WHAT IS VISIBLE ON TOP
     // ----------------------------------------------------------------------------------------------
-    // isAppVisible () {
-    // }
     public boolean isAppVisible() {
         return Main.getInstance().isApplicationInForeground();
     }
 
-    // isMsgsVisible () {
-    // }
+    public boolean isMainActvVisible() {
+        return Main.getInstance().isMainActivityVisible();
+    }
 
-    // isMainActvVisible () {
-    // }
+    public boolean isMsgsVisible() {
+        return Main.getInstance().isMessagesActivityVisible();
+    }
+
+    public boolean isAllOrdersVisible() {
+        return Main.getInstance().isAllOrdersActivityVisible();
+    }
 
     // isOrdVisible (ord) {
-    // }
-
-    // isAllOrdersVisible () {
     // }
 
     // isWholeOrdVisible () {

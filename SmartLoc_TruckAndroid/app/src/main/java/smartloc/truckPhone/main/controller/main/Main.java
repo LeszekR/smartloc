@@ -1,5 +1,4 @@
 package smartloc.truckPhone.main.controller.main;
-
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
@@ -17,7 +16,9 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
@@ -45,6 +46,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 import java.net.HttpURLConnection;
 
 
+
 //==================================================================================================
 public class Main extends Application implements Application.ActivityLifecycleCallbacks {
 
@@ -57,7 +59,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private int activityReferences = 0;
     private boolean isActivityChangingConfiguration = false;
     private boolean isAppInForeground = false;
-    private boolean isActivityVisible = false;
+    private boolean isMainActivityForeground = false;
+    private boolean isMessagesActivityForeground = false;
+    private boolean isAllOrdersActivityForeground = false;
 
     //Instance
     private static Main instance;
@@ -119,10 +123,17 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
-        if (++activityReferences == 1 && !isActivityChangingConfiguration) {
+        if (!isActivityChangingConfiguration) {
             // Application enters foreground
             isAppInForeground = true;
 
+            if (activity instanceof ActvMain) {
+                isMainActivityForeground = true;
+            } else if (activity instanceof ActvMessages) {
+                isMessagesActivityForeground = true;
+            } else if (activity instanceof ActvOrdersAll) {
+                isAllOrdersActivityForeground = true;
+            }
         }
     }
 
@@ -156,9 +167,18 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     public void onActivityStopped(Activity activity) {
         isActivityChangingConfiguration = activity.isChangingConfigurations();
 
-        if (--activityReferences == 0 && !isActivityChangingConfiguration) {
-            // Application enters background
-            isAppInForeground = false;
+        if (!isActivityChangingConfiguration) {
+            if (--activityReferences == 0) {
+                isAppInForeground = false;
+            }
+
+            if (activity instanceof  ActvMain) {
+                isMainActivityForeground = false;
+            } else if (activity instanceof ActvMessages) {
+                isMessagesActivityForeground = false;
+            } else if (activity instanceof ActvOrdersAll) {
+                isAllOrdersActivityForeground = false;
+            }
         }
     }
 
@@ -472,9 +492,22 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // init firebase
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
     }
-    //----------------------------------------------------------------------------------------------
+
+    //============================== VISIBILITY CHECKING============================================
     public boolean isApplicationInForeground() {
         return isAppInForeground;
+    }
+
+    public boolean isMainActivityVisible() {
+        return isMainActivityForeground;
+    }
+
+    public boolean isMessagesActivityVisible() {
+        return isMessagesActivityForeground;
+    }
+
+    public boolean isAllOrdersActivityVisible() {
+        return isAllOrdersActivityForeground;
     }
 
 
