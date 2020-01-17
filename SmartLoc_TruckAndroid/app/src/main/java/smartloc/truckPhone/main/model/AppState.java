@@ -6,6 +6,7 @@ import android.net.NetworkInfo;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 public class AppState {
@@ -165,19 +166,19 @@ public class AppState {
     // WHAT IS VISIBLE ON TOP
     // ----------------------------------------------------------------------------------------------
     public boolean isAppVisible() {
-        return Main.getInstance().isApplicationInForeground();
+        return VisibilityChecker.isAppVisible();
     }
 
     public boolean isMainActvVisible() {
-        return Main.getInstance().isMainActivityVisible();
+        return VisibilityChecker.isMainActivityVisible();
     }
 
     public boolean isMsgsVisible() {
-        return Main.getInstance().isMessagesActivityVisible();
+        return VisibilityChecker.isMessagesActivityVisible();
     }
 
     public boolean isAllOrdersVisible() {
-        return Main.getInstance().isAllOrdersActivityVisible();
+        return VisibilityChecker.isAllOrdersActivityVisible();
     }
 
     // isOrdVisible (ord) {

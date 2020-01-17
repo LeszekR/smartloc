@@ -494,19 +494,19 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     //============================== VISIBILITY CHECKING============================================
-    public boolean isApplicationInForeground() {
+    public boolean getIsAppInForeground() {
         return isAppInForeground;
     }
 
-    public boolean isMainActivityVisible() {
+    public boolean getIsMainActivityForeground() {
         return isMainActivityForeground;
     }
 
-    public boolean isMessagesActivityVisible() {
+    public boolean getIsMessaggesActivityForeground() {
         return isMessagesActivityForeground;
     }
 
-    public boolean isAllOrdersActivityVisible() {
+    public boolean getIsAllOrdersActivityForeground() {
         return isAllOrdersActivityForeground;
     }
 
