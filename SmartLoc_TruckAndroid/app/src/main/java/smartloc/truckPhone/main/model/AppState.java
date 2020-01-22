@@ -248,30 +248,34 @@ public class AppState {
     // ----------------------------------------------------------------------------------------------
     public boolean isWifiOn (Context context) {
         WifiManager manager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
-        if (manager.isWifiEnabled()) {
-            // WI-FI is turned on
-            WifiInfo info = manager.getConnectionInfo();
-            //theoretically info may be null
-            if (info != null && info.getNetworkId() == -1) {
-                return false;  // wi-fi is on, but not connected to any network
-            }
-            return true; // wi-fi is on and connected to network
-        } else {
-            return false;  // wi-fi is off
-        }
+        if (manager.isWifiEnabled())
+            return true;
+
+        return false;
     }
 
     // isGsmDataOn () {
     // }
 
-    // hasWifiSignal () {
-    // }
+    public boolean hasWifiSignal (Context context) {
+        WifiManager manager = (WifiManager) context.getSystemService((Context.WIFI_SERVICE));
+
+        if (isWifiOn(context)) {
+            WifiInfo info = manager.getConnectionInfo();
+            // theoretically info may be null
+            if (info != null) {
+                if (info.getNetworkId() == -1)
+                    return false;  // wi-fi is on, but no connection
+                else
+                    return true;  // wi-fi is on and connection is established
+            }
+            return false; // in case if WifiInfo cannot be obtained
+        }
+
+        return false; // wi-fi is off so there is no connection
+    }
 
     // hasGsmSignal () {
-    // }
-
-    // isWifiAvailable () {
-    //     return THIS.isWifiOn & THIS.hasWifiSignal;
     // }
 
     // isGsmDataAvailable () {
