@@ -7,6 +7,7 @@ import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.telephony.TelephonyManager;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -256,8 +257,15 @@ public class AppState {
         return false;
     }
 
-    // isGsmDataOn () {
-    // }
+    public boolean isGsmDataOn (Context context) {
+        TelephonyManager tmanager = (TelephonyManager)context.getSystemService(Context.TELEPHONY_SERVICE);
+
+        if (Build.VERSION.SDK_INT >= 26) {
+            return tmanager.isDataEnabled();
+        } else {
+            return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY) && (tmanager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
+        }
+    }
 
     public boolean hasWifiSignal (Context context) {
         WifiManager manager = (WifiManager) context.getSystemService((Context.WIFI_SERVICE));
@@ -287,7 +295,7 @@ public class AppState {
     // isNetAvailable () {
     //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
     // }
-    public static boolean isRoamingEnabled(final Context context) {
+    public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
                 return (Settings.System.getInt(context.getContentResolver(), Settings.Secure.DATA_ROAMING, 0) == 1);
@@ -297,7 +305,7 @@ public class AppState {
         }
     }
     //----------------------------------------------------------------------------------------------
-    public static boolean isNetworkConnected() {
+    public boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
