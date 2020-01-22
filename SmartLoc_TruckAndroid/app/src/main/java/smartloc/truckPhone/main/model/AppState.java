@@ -12,6 +12,8 @@ import android.telephony.TelephonyManager;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
+import java.lang.invoke.ConstantCallSite;
+
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -285,12 +287,15 @@ public class AppState {
         return false; // wi-fi is off so there is no connection
     }
 
-    // hasGsmSignal () {
-    // }
+    public boolean hasGsmSignal (Context context) {
+        TelephonyManager tmanager = (TelephonyManager)context.getSystemService(Context.TELEPHONY_SERVICE);
 
-    // isGsmDataAvailable () {
-    //     return THIS.isGsmDataOn & THIS.hasGsmSignal;
-    // }
+        return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY) && (tmanager.getDataState() == TelephonyManager.DATA_CONNECTED);
+     }
+
+    public boolean isGsmDataAvailable (Context context) {
+        return isGsmDataOn(context) && hasGsmSignal(context);
+    }
 
     // isNetAvailable () {
     //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
