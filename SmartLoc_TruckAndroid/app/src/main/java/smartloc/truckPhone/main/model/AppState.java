@@ -310,7 +310,7 @@ public class AppState {
         }
     }
     //----------------------------------------------------------------------------------------------
-    public boolean isNetworkConnected() {
+    public static boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
