@@ -12,6 +12,11 @@ int MILLIS_IN_MINUTE = 1000 * 60
 int minutesSinceEpoch = System.currentTimeMillis() / MILLIS_IN_MINUTE
 
 android {
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
     compileSdkVersion rootProject.ext.compileSdkVersion
     buildTypes {
         debug {
@@ -169,6 +174,7 @@ android {
 //        resultsDir "$rootDir/test-results"
 //
 //    unitTests {
+//        includeAndroidResources = true
 //        // By default, local unit tests throw an exception any time the code you are testing tries to access
 //        // Android platform APIs (unless you mock Android dependencies yourself or with a testing
 //        // framework like Mockito). However, you can enable the following property so that the test
@@ -186,7 +192,7 @@ android {
 //                systemProperty 'debug', 'true'
 //            }
 //        }
-//    }
+//   }
     buildToolsVersion '28.0.3'
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_1_8
@@ -237,6 +243,7 @@ dependencies {
     //    androidTestApi403Implementation 'com.android.support:support-annotations:24.0.3'
     // Unit tests
     testImplementation 'junit:junit:4.12'
+    testImplementation 'org.robolectric:robolectric:4.3'
     // Instrumented tests
     androidTestImplementation 'com.android.support.test.espresso:espresso-core:3.0.2'
     androidTestImplementation 'com.android.support.test:runner:1.0.2'

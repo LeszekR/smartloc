@@ -122,17 +122,17 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
-        if (!isActivityChangingConfiguration) {
+        if (++activityReferences == 1 && !isActivityChangingConfiguration) {
             // Application enters foreground
             isAppInForeground = true;
+        }
 
-            if (activity instanceof ActvMain) {
-                isMainActivityForeground = true;
-            } else if (activity instanceof ActvMessages) {
-                isMessagesActivityForeground = true;
-            } else if (activity instanceof ActvOrdersAll) {
-                isAllOrdersActivityForeground = true;
-            }
+        if (activity instanceof ActvMain) {
+            isMainActivityForeground = true;
+        } else if (activity instanceof ActvMessages) {
+            isMessagesActivityForeground = true;
+        } else if (activity instanceof ActvOrdersAll) {
+            isAllOrdersActivityForeground = true;
         }
     }
 
@@ -165,6 +165,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     @Override
     public void onActivityStopped(Activity activity) {
+        MyLog.i(LOG_TAG, "ACTIVITY STOPPED");
         isActivityChangingConfiguration = activity.isChangingConfigurations();
 
         if (!isActivityChangingConfiguration) {
