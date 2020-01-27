@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
 import android.support.annotation.NonNull;
@@ -16,7 +17,9 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
@@ -45,12 +48,20 @@ import java.net.HttpURLConnection;
 
 
 //==================================================================================================
-public class Main extends Application {
+public class Main extends Application implements Application.ActivityLifecycleCallbacks {
 
     //Constants
     private static final String LOG_TAG = "Main";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
+
+    // Internal variables to track application and activity visibility
+    private int activityReferences = 0;
+    private boolean isActivityChangingConfiguration = false;
+    private boolean isAppInForeground = false;
+    private boolean isMainActivityForeground = false;
+    private boolean isMessagesActivityForeground = false;
+    private boolean isAllOrdersActivityForeground = false;
 
     //Instance
     private static Main instance;
@@ -105,12 +116,24 @@ public class Main extends Application {
 
     // ACTIVITY LIFE-CYCLE CALLBACKS
     //==============================================================================================
-    public void onActivityCreated(@NonNull Activity activity) {
+    public void onActivityCreated(@NonNull Activity activity, Bundle bundle) {
 //        waitPermisRodoPhoneGoogle();
     }
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
+        if (!isActivityChangingConfiguration) {
+            // Application enters foreground
+            isAppInForeground = true;
+
+            if (activity instanceof ActvMain) {
+                isMainActivityForeground = true;
+            } else if (activity instanceof ActvMessages) {
+                isMessagesActivityForeground = true;
+            } else if (activity instanceof ActvOrdersAll) {
+                isAllOrdersActivityForeground = true;
+            }
+        }
     }
 
     //----------------------------------------------------------------------------------------------
@@ -138,6 +161,35 @@ public class Main extends Application {
         }
 //        setWaitForPermissions(false);
 //        setWaitForInput(false);
+    }
+
+    @Override
+    public void onActivityStopped(Activity activity) {
+        isActivityChangingConfiguration = activity.isChangingConfigurations();
+
+        if (!isActivityChangingConfiguration) {
+            if (--activityReferences == 0) {
+                isAppInForeground = false;
+            }
+
+            if (activity instanceof ActvMain) {
+                isMainActivityForeground = false;
+            } else if (activity instanceof ActvMessages) {
+                isMessagesActivityForeground = false;
+            } else if (activity instanceof ActvOrdersAll) {
+                isAllOrdersActivityForeground = false;
+            }
+        }
+    }
+
+    @Override
+    public void onActivitySaveInstanceState(Activity activity, Bundle bundle) {
+        return;
+    }
+
+    @Override
+    public void onActivityDestroyed(Activity activity) {
+        return;
     }
 
 
@@ -491,6 +543,23 @@ public class Main extends Application {
     @NonNull
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
+    }
+
+    //============================ VISIBILITY CHECKING =============================================
+    public boolean getIsAppInForeground() {
+        return isAppInForeground;
+    }
+
+    public boolean getIsMainActivityForeground() {
+        return isMainActivityForeground;
+    }
+
+    public boolean getIsMessagesActivityForeground() {
+        return isMessagesActivityForeground;
+    }
+
+    public boolean getIsAllOrdersActivityForeground() {
+        return isAllOrdersActivityForeground;
     }
 
 //    public void setWaitForInput(boolean wait) { waitForInput = wait; }

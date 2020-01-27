@@ -41,7 +41,7 @@ public abstract class BaseActivity
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
-        Main.getInstance().onActivityCreated(this);
+        Main.getInstance().onActivityCreated(this, savedInstanceState);
     }
 
     //----------------------------------------------------------------------------------------------
