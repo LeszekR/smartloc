@@ -12,8 +12,6 @@ import android.telephony.TelephonyManager;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
-import java.lang.invoke.ConstantCallSite;
-
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -252,11 +250,8 @@ public class AppState {
     // CONNECTIVITY
     // ----------------------------------------------------------------------------------------------
     public boolean isWifiOn (Context context) {
-        WifiManager manager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
-        if (manager.isWifiEnabled())
-            return true;
-
-        return false;
+        WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        return manager.isWifiEnabled();
     }
 
     public boolean isGsmDataOn (Context context) {
@@ -270,7 +265,7 @@ public class AppState {
     }
 
     public boolean hasWifiSignal (Context context) {
-        WifiManager manager = (WifiManager) context.getSystemService((Context.WIFI_SERVICE));
+        WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService((Context.WIFI_SERVICE));
 
         if (isWifiOn(context)) {
             WifiInfo info = manager.getConnectionInfo();
@@ -290,7 +285,8 @@ public class AppState {
     public boolean hasGsmSignal (Context context) {
         TelephonyManager tmanager = (TelephonyManager)context.getSystemService(Context.TELEPHONY_SERVICE);
 
-        return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY) && (tmanager.getDataState() == TelephonyManager.DATA_CONNECTED);
+        return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY)
+                && (tmanager.getDataState() == TelephonyManager.DATA_CONNECTED);
      }
 
     public boolean isGsmDataAvailable (Context context) {
