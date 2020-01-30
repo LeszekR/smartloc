@@ -171,6 +171,47 @@ public class VisibilityTest {
         }
     }
 
+    @Test
+    public void currentOrderActivityVisibilityTest() {
+        try {
+            Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            activityReferences.setAccessible(true);
+
+            //============================= GO TO CURRENT ORDER ACTIVITY ===========================
+            goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
+
+            assertTrue(VisibilityChecker.isCurrentOrderActivityVisible());
+            assertTrue(VisibilityChecker.isAppVisible());
+            assertFalse(VisibilityChecker.isMainActivityVisible());
+            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+
+            //======================== RETURN TO MAIN ACTIVITY =====================================
+            returnToMainActivity();
+
+            assertFalse(VisibilityChecker.isCurrentOrderActivityVisible());
+            assertTrue(VisibilityChecker.isAppVisible());
+            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+
+            //========RETURN TO CURRENT ORDER ACTIVITY AND PRESS HOME BUTTON =======================
+            goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
+            device.pressHome();
+
+            String launcherPackage = device.getLauncherPackageName();
+            device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+
+            assertFalse(VisibilityChecker.isCurrentOrderActivityVisible());
+            assertFalse(VisibilityChecker.isAppVisible());
+            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
+
+        } catch (NoSuchFieldException ex) {
+            System.out.println(ex.getMessage());
+        } catch (IllegalAccessException ex) {
+            System.out.println(ex.getMessage());
+        } catch (UiObjectNotFoundException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
     private void goToActivity(String startBtnResource, String targetObjectResource) throws UiObjectNotFoundException {
         UiObject button = device.findObject(new UiSelector().resourceId(startBtnResource));
         button.click();
