@@ -19,7 +19,6 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import java.lang.invoke.VolatileCallSite;
 import java.lang.reflect.Field;
 
 import static org.junit.Assert.assertEquals;
