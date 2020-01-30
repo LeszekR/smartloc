@@ -96,67 +96,56 @@ public class VisibilityTest {
             //======================================================================================
 
             //====== GO TO CURRENT ORDER ACTIVITY AND CHECK IF MAIN ACTIVITY IS NOT VISIBLE ========
-            currentOrderButton.click();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/curr_order_title")), LAUNCH_TIMEOUT);
+            goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
 
             assertFalse(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //=========================== RETURN TO MAIN ACTIVITY ==================================
-            device.pressBack();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+            returnToMainActivity();
 
             assertTrue(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //========================== GO TO ALL ORDERS ACTIVITY =================================
-            UiObject allOrdersButton = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/button_all_orders"));
-            allOrdersButton.click();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/but_quick_messages")), LAUNCH_TIMEOUT);
+            goToActivity("smartloc.truckPhone:id/button_all_orders", "smartloc.truckPhone:id/but_quick_messages");
 
             assertFalse(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //============================ RETURN TO MAIN ACTIVITY =================================
-            device.pressBack();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+            returnToMainActivity();
 
             assertTrue(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //========================= GO TO MESSAGES ACTIVITY ===================================
-            UiObject messagesButton = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/button_messages_main"));
-            messagesButton.click();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/text_msgs_but_photo_new")), LAUNCH_TIMEOUT);
+            goToActivity("smartloc.truckPhone:id/button_messages_main", "smartloc.truckPhone:id/text_msgs_but_photo_new");
 
             assertFalse(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //=========================== RETURN TO MAIN ACTIVITY ==================================
-            device.pressBack();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+            returnToMainActivity();
 
             assertTrue(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //====================== GO TO QUICK MESSAGES ACTIVITY =================================
-            UiObject quickMessagesButton = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/button_quick_messages_main"));
-            quickMessagesButton.click();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/quick_msgs_but_loading_arrived")), LAUNCH_TIMEOUT);
+            goToActivity("smartloc.truckPhone:id/button_quick_messages_main", "smartloc.truckPhone:id/quick_msgs_but_loading_arrived");
 
             assertFalse(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //======================== RETURN TO MAIN ACTIVITY =====================================
-            device.pressBack();
-            device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
+            returnToMainActivity();
 
             assertTrue(VisibilityChecker.isMainActivityVisible());
             assertTrue(VisibilityChecker.isAppVisible());
@@ -180,5 +169,16 @@ public class VisibilityTest {
         catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
+    }
+
+    private void goToActivity(String startBtnResource, String targetObjectResource) throws UiObjectNotFoundException {
+        UiObject button = device.findObject(new UiSelector().resourceId(startBtnResource));
+        button.click();
+        device.wait(Until.hasObject(By.res(targetObjectResource)), LAUNCH_TIMEOUT);
+    }
+
+    private void returnToMainActivity() {
+        device.pressBack();
+        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
     }
 }
