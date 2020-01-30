@@ -77,6 +77,11 @@ public class ActvOrderCurrent extends ActvWebView {
         MyLog.v(LOG_TAG, "ActvOrderCurrent created.");
     }
 
+    @Override
+    protected void onStart() {
+        super.onStart();
+    }
+
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         TextMessageUIUtility.tryStartTextMessagesActivity(this);

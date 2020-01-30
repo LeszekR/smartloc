@@ -21,4 +21,12 @@ public class VisibilityChecker {
     public static boolean isAllOrdersActivityVisible() {
         return Main.getInstance().getIsAllOrdersActivityForeground();
     }
+
+    public static boolean isCurrentOrderActivityVisible() {
+        return Main.getInstance().getIsCurrentOrderActivityForeground();
+    }
+
+    public static boolean isQuickMessagesActivityVisible() {
+        return Main.getInstance().getIsQuickMessagesActivityForeground();
+    }
 }

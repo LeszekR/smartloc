@@ -18,7 +18,9 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
+import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
@@ -62,6 +64,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private boolean isMainActivityForeground = false;
     private boolean isMessagesActivityForeground = false;
     private boolean isAllOrdersActivityForeground = false;
+    private boolean isCurrentOrderActivityForeground = false;
+    private boolean isQuickMessagesActivityForeground = false;
 
     //Instance
     private static Main instance;
@@ -123,7 +127,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
         if (++activityReferences == 1 && !isActivityChangingConfiguration) {
-            // Application enters foreground
             isAppInForeground = true;
         }
 
@@ -133,6 +136,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
             isMessagesActivityForeground = true;
         } else if (activity instanceof ActvOrdersAll) {
             isAllOrdersActivityForeground = true;
+        } else if (activity instanceof ActvOrderCurrent) {
+            isCurrentOrderActivityForeground = true;
+        } else if (activity instanceof ActvMessagesQuick) {
+            isQuickMessagesActivityForeground = true;
         }
     }
 
@@ -179,6 +186,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 isMessagesActivityForeground = false;
             } else if (activity instanceof ActvOrdersAll) {
                 isAllOrdersActivityForeground = false;
+            } else if (activity instanceof ActvOrderCurrent) {
+                isCurrentOrderActivityForeground = false;
+            } else if (activity instanceof ActvMessagesQuick) {
+                isQuickMessagesActivityForeground = false;
             }
         }
     }
@@ -561,6 +572,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public boolean getIsAllOrdersActivityForeground() {
         return isAllOrdersActivityForeground;
+    }
+
+    public boolean getIsCurrentOrderActivityForeground() {
+        return isCurrentOrderActivityForeground;
+    }
+
+    public boolean getIsQuickMessagesActivityForeground() {
+        return isQuickMessagesActivityForeground;
     }
 
 //    public void setWaitForInput(boolean wait) { waitForInput = wait; }
