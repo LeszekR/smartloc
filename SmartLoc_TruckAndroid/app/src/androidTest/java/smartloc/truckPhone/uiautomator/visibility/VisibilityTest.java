@@ -152,9 +152,7 @@ public class VisibilityTest {
             assertEquals(1, (int) activityReferences.get(Main.getInstance()));
 
             //=========== SET MAIN ACTIVITY IN BACKGROUND BY PRESSING HOME BUTTON ==================
-            device.pressHome();
-            String launcherPackage = device.getLauncherPackageName();
-            device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+            pressHomeButton();
 
             assertFalse(VisibilityChecker.isMainActivityVisible());
             assertFalse(VisibilityChecker.isAppVisible());
@@ -194,10 +192,8 @@ public class VisibilityTest {
 
             //========RETURN TO CURRENT ORDER ACTIVITY AND PRESS HOME BUTTON =======================
             goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
-            device.pressHome();
 
-            String launcherPackage = device.getLauncherPackageName();
-            device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+            pressHomeButton();
 
             assertFalse(VisibilityChecker.isCurrentOrderActivityVisible());
             assertFalse(VisibilityChecker.isAppVisible());
@@ -235,10 +231,8 @@ public class VisibilityTest {
 
             //===================== RETURN TO ALL ORDERS ACTIVITY ==================================
             goToActivity("smartloc.truckPhone:id/button_all_orders", "smartloc.truckPhone:id/but_quick_messages");
-            device.pressHome();
 
-            String launcherPackage = device.getLauncherPackageName();
-            device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+            pressHomeButton();
 
             assertFalse(VisibilityChecker.isAllOrdersActivityVisible());
             assertFalse(VisibilityChecker.isAppVisible());
@@ -275,12 +269,46 @@ public class VisibilityTest {
             //================== RETURN TO MESSAGES ACTIVITY =======================================
             goToActivity("smartloc.truckPhone:id/button_messages_main", "smartloc.truckPhone:id/text_msgs_but_photo_new");
 
-            device.pressHome();
-
-            String launcherPackage = device.getLauncherPackageName();
-            device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
+            pressHomeButton();
 
             assertFalse(VisibilityChecker.isMessageActivityVisible());
+            assertFalse(VisibilityChecker.isAppVisible());
+            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
+
+        } catch (NoSuchFieldException ex) {
+            System.out.println(ex.getMessage());
+        } catch (IllegalAccessException ex) {
+            System.out.println(ex.getMessage());
+        } catch (UiObjectNotFoundException ex) {
+            System.out.println(ex.getMessage());
+        }
+    }
+
+    @Test
+    public void quickMessagesVisibilityTest() {
+        try {
+            Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            activityReferences.setAccessible(true);
+
+            //============== GO TO QUICK MESSAGES ACTIVITY =========================================
+            goToActivity("smartloc.truckPhone:id/button_quick_messages_main", "smartloc.truckPhone:id/quick_msgs_but_loading_arrived");
+
+            assertTrue(VisibilityChecker.isQuickMessagesActivityVisible());
+            assertTrue(VisibilityChecker.isAppVisible());
+            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+
+            //=================== RETURN TO MAIN ACTIVITY ==========================================
+            returnToMainActivity();
+
+            assertFalse(VisibilityChecker.isQuickMessagesActivityVisible());
+            assertTrue(VisibilityChecker.isAppVisible());
+
+            //================= RETURN TO QUICK MESSAGES ACTIVITY ==================================
+            goToActivity("smartloc.truckPhone:id/button_quick_messages_main", "smartloc.truckPhone:id/quick_msgs_but_loading_arrived");
+
+            pressHomeButton();
+
+            assertFalse(VisibilityChecker.isQuickMessagesActivityVisible());
             assertFalse(VisibilityChecker.isAppVisible());
             assertEquals(0, (int) activityReferences.get(Main.getInstance()));
 
@@ -297,6 +325,12 @@ public class VisibilityTest {
         UiObject button = device.findObject(new UiSelector().resourceId(startBtnResource));
         button.click();
         device.wait(Until.hasObject(By.res(targetObjectResource)), LAUNCH_TIMEOUT);
+    }
+
+    private void pressHomeButton() {
+        device.pressHome();
+        String launcherPackage = device.getLauncherPackageName();
+        device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
     }
 
     private void returnToMainActivity() {
