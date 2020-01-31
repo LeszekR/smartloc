@@ -3,9 +3,17 @@ package smartloc.truckPhone.main.model;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
+import android.os.Build;
+import android.provider.Settings;
+import android.telephony.TelephonyManager;
+
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
+
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 public class AppState {
@@ -164,19 +172,23 @@ public class AppState {
 
     // WHAT IS VISIBLE ON TOP
     // ----------------------------------------------------------------------------------------------
-    // isAppVisible () {
-    // }
+    public boolean isAppVisible() {
+        return VisibilityChecker.isAppVisible();
+    }
 
-    // isMsgsVisible () {
-    // }
+    public boolean isMainActvVisible() {
+        return VisibilityChecker.isMainActivityVisible();
+    }
 
-    // isMainActvVisible () {
-    // }
+    public boolean isMsgsVisible() {
+        return VisibilityChecker.isMessagesActivityVisible();
+    }
+
+    public boolean isAllOrdersVisible() {
+        return VisibilityChecker.isAllOrdersActivityVisible();
+    }
 
     // isOrdVisible (ord) {
-    // }
-
-    // isAllOrdersVisible () {
     // }
 
     // isWholeOrdVisible () {
@@ -237,29 +249,62 @@ public class AppState {
 
     // CONNECTIVITY
     // ----------------------------------------------------------------------------------------------
-    // isWifiOn () {
-    // }
+    public boolean isWifiOn (Context context) {
+        WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        return manager.isWifiEnabled();
+    }
 
-    // isGsmDataOn () {
-    // }
+    public boolean isGsmDataOn (Context context) {
+        TelephonyManager tmanager = (TelephonyManager)context.getSystemService(Context.TELEPHONY_SERVICE);
 
-    // hasWifiSignal () {
-    // }
+        if (Build.VERSION.SDK_INT >= 26) {
+            return tmanager.isDataEnabled();
+        } else {
+            return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY) && (tmanager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
+        }
+    }
 
-    // hasGsmSignal () {
-    // }
+    public boolean hasWifiSignal (Context context) {
+        WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService((Context.WIFI_SERVICE));
 
-    // isWifiAvailable () {
-    //     return THIS.isWifiOn & THIS.hasWifiSignal;
-    // }
+        if (isWifiOn(context)) {
+            WifiInfo info = manager.getConnectionInfo();
+            // theoretically info may be null
+            if (info != null) {
+                if (info.getNetworkId() == -1)
+                    return false;  // wi-fi is on, but no connection
+                else
+                    return true;  // wi-fi is on and connection is established
+            }
+            return false; // in case if WifiInfo cannot be obtained
+        }
 
-    // isGsmDataAvailable () {
-    //     return THIS.isGsmDataOn & THIS.hasGsmSignal;
-    // }
+        return false; // wi-fi is off so there is no connection
+    }
+
+    public boolean hasGsmSignal (Context context) {
+        TelephonyManager tmanager = (TelephonyManager)context.getSystemService(Context.TELEPHONY_SERVICE);
+
+        return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY)
+                && (tmanager.getDataState() == TelephonyManager.DATA_CONNECTED);
+     }
+
+    public boolean isGsmDataAvailable (Context context) {
+        return isGsmDataOn(context) && hasGsmSignal(context);
+    }
 
     // isNetAvailable () {
     //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
     // }
+    public boolean isRoamingEnabled(final Context context) {
+        try {
+            if (Build.VERSION.SDK_INT < 17)
+                return (Settings.System.getInt(context.getContentResolver(), Settings.Secure.DATA_ROAMING, 0) == 1);
+            return (Settings.Global.getInt(context.getContentResolver(), Settings.Global.DATA_ROAMING,0) == 1);
+        } catch (Exception ex) {
+            return false;
+        }
+    }
     //----------------------------------------------------------------------------------------------
     public static boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);

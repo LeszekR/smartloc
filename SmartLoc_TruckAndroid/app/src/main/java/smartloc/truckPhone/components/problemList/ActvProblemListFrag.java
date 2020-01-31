@@ -19,7 +19,6 @@ public class ActvProblemListFrag {
     //     string problemName;
     // }
 
-    // ----------------------------------------------------------------------------------------------
      public void fixProblem () {
          iProblemFix.runFix(myProblem);
      }
