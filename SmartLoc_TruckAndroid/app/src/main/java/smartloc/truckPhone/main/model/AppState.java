@@ -5,6 +5,8 @@ import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
+import android.os.Build;
+import android.telephony.TelephonyManager;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
@@ -280,17 +282,17 @@ public class AppState {
         return false;  // wi-fi is off so there is no connection
     }
 
-    // isGsmDataOn () {
-    // }
+    public static boolean isGsmDataOn(Context context) {
+        TelephonyManager tmanager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
 
-    // hasWifiSignal () {
-    // }
+        if (Build.VERSION.SDK_INT >= 26) {
+            return tmanager.isDataEnabled();
+        } else {
+            return (tmanager.getSimState() == TelephonyManager.SIM_STATE_READY) && (tmanager.getDataState() != TelephonyManager.DATA_DISCONNECTED);
+        }
+    }
 
     // hasGsmSignal () {
-    // }
-
-    // isWifiAvailable () {
-    //     return THIS.isWifiOn & THIS.hasWifiSignal;
     // }
 
     // isGsmDataAvailable () {

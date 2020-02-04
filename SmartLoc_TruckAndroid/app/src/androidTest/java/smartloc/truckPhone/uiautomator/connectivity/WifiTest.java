@@ -4,11 +4,15 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.provider.Settings;
 import android.support.test.InstrumentationRegistry;
 import android.support.test.rule.GrantPermissionRule;
 import android.support.test.runner.AndroidJUnit4;
 import android.support.test.uiautomator.By;
 import android.support.test.uiautomator.UiDevice;
+import android.support.test.uiautomator.UiObject;
+import android.support.test.uiautomator.UiObjectNotFoundException;
+import android.support.test.uiautomator.UiSelector;
 import android.support.test.uiautomator.Until;
 
 import org.junit.Before;
@@ -24,9 +28,7 @@ import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.utils.TestUtil;
 
 /**
- * This class contains test methods for checking wifi and gsm settings.
- * Unfortunately, all methods require device to be manually prepared.
- * So, it is recommended to run each method separately.
+ * This class contains test methods for checking wifi settings.
  *
  * @author Dominik Kreński
  * @since 04/02/2020
@@ -74,35 +76,48 @@ public class WifiTest {
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
     }
 
-    /**
-     * Before running this method it is required to turn on wifi
-     */
-    @Test
-    public void wifiOnTest() {
-        assertTrue(AppState.isWifiOn(Main.getInstance()));
-    }
-
-    /**
-     * Before running this method it is required to turn off wifi
-     */
     @Test
     public void wifiOffTest() {
-        assertFalse(AppState.isWifiOn(Main.getInstance()));
+        try {
+            wifiSwitch(State.OFF);
+            assertFalse(AppState.isWifiOn(Main.getInstance()));
+        } catch (UiObjectNotFoundException ex) {
+            System.out.println(ex.getMessage());
+        }
     }
 
-    /**
-     * This method assumes that we are connected to any network
-     */
     @Test
-    public void hasWifiSignalTest() {
-        assertTrue(AppState.haWifiSignal(Main.getInstance()));
+    public void wifiOnTest() {
+        try {
+            wifiSwitch(State.ON);
+            assertTrue(AppState.isWifiOn(Main.getInstance()));
+        } catch (UiObjectNotFoundException ex) {
+            System.out.println(ex.getMessage());
+        }
     }
 
-    /**
-     * This method assumes that wi-fi is on but we have no connection
-     */
-    @Test
-    public void hasNoWifiSignalTest() {
-        assertFalse(AppState.haWifiSignal(Main.getInstance()));
+    private void wifiSwitch(State state) throws UiObjectNotFoundException {
+        Intent intent = new Intent(Settings.ACTION_WIFI_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Main.getInstance().startActivity(intent);
+        device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
+        UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
+
+        switch (state) {
+            case ON:
+                if (button.getText().equals("OFF")) {
+                    button.click();
+                }
+            case OFF:
+                if (button.getText().equals("ON")) {
+                    button.click();
+                }
+        }
+
+        device.pressBack();
+        device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
     }
+}
+
+enum State {
+    ON, OFF
 }
