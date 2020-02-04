@@ -3,6 +3,8 @@ package smartloc.truckPhone.main.model;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.wifi.WifiManager;
+
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -250,8 +252,13 @@ public class AppState {
 
     // CONNECTIVITY
     // ----------------------------------------------------------------------------------------------
-    // isWifiOn () {
-    // }
+    public static boolean isWifiOn (Context context) {
+        WifiManager manager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
+        if (manager.isWifiEnabled())
+            return true;
+
+        return false;
+    }
 
     // isGsmDataOn () {
     // }
