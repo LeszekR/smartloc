@@ -10,6 +10,7 @@ import android.telephony.TelephonyManager;
 
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
+
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -90,6 +91,24 @@ public class AppState {
         return Main.getInstance().getStorageReqs().getRodoAccepted();
     }
 
+    public static boolean isGoogleInstalled () {
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SERVICE_MISSING) {
+            return false;
+        }
+
+        return true;
+    }
+
+    public static boolean isGoogleOn () {
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS) {
+            return true;
+        }
+
+        return false;
+    }
+
     // isGoogleInstalled () {
     //     ... return (... GoogleServices is installed ? true : false);
     // }
@@ -99,13 +118,13 @@ public class AppState {
     // }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isGooglePlayServicesAvailable() {
+    /*public static boolean isGooglePlayServicesAvailable() {
         if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
-    }
+    }*/
 
     // hasPhoneNo () {
     //     return StorageMain.getPhoneNo != null;
