@@ -3,6 +3,7 @@ package smartloc.truckPhone.main.model;
 import android.content.Context;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
+import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -258,6 +259,25 @@ public class AppState {
             return true;
 
         return false;
+    }
+
+    public static boolean haWifiSignal(Context context) {
+        WifiManager manager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
+
+        if (isWifiOn(context)) {
+            WifiInfo info = manager.getConnectionInfo();
+
+            // info might be null
+            if (info != null) {
+                if (info.getNetworkId() == -1)
+                    return false;  // wi-fi is on, but no connection established
+                else
+                    return true;  // wi-fi is on and connection is established
+            }
+            return false;  // in case if WifiInfo cannot be obtained
+        }
+
+        return false;  // wi-fi is off so there is no connection
     }
 
     // isGsmDataOn () {

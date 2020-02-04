@@ -36,7 +36,6 @@ public class WifiTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
-    //private static final String APP_NAME = "SmartLoc";
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
@@ -89,5 +88,21 @@ public class WifiTest {
     @Test
     public void wifiOffTest() {
         assertFalse(AppState.isWifiOn(Main.getInstance()));
+    }
+
+    /**
+     * This method assumes that we are connected to any network
+     */
+    @Test
+    public void hasWifiSignalTest() {
+        assertTrue(AppState.haWifiSignal(Main.getInstance()));
+    }
+
+    /**
+     * This method assumes that wi-fi is on but we have no connection
+     */
+    @Test
+    public void hasNoWifiSignalTest() {
+        assertFalse(AppState.haWifiSignal(Main.getInstance()));
     }
 }
