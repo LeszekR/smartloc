@@ -107,10 +107,12 @@ public class WifiTest {
                 if (button.getText().equals("OFF")) {
                     button.click();
                 }
+                break;
             case OFF:
                 if (button.getText().equals("ON")) {
                     button.click();
                 }
+                break;
         }
 
         device.pressBack();
