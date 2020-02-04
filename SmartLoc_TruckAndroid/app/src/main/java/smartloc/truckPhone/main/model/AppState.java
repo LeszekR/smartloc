@@ -6,6 +6,7 @@ import android.net.NetworkInfo;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 public class AppState {
@@ -164,20 +165,32 @@ public class AppState {
 
     // WHAT IS VISIBLE ON TOP
     // ----------------------------------------------------------------------------------------------
-    // isAppVisible () {
-    // }
+    public static boolean isAppVisible () {
+        return VisibilityChecker.isAppVisible();
+    }
 
-    // isMsgsVisible () {
-    // }
+    public static boolean isMsgsVisible () {
+        return VisibilityChecker.isMessageActivityVisible();
+    }
 
-    // isMainActvVisible () {
-    // }
+    public static boolean isMainActvVisible () {
+        return VisibilityChecker.isMainActivityVisible();
+    }
+
+    public static boolean isCurrentOrderVisible() {
+        return VisibilityChecker.isCurrentOrderActivityVisible();
+    }
+
+    public static boolean isQuickMsgsVisible() {
+        return VisibilityChecker.isQuickMessagesActivityVisible();
+    }
 
     // isOrdVisible (ord) {
     // }
 
-    // isAllOrdersVisible () {
-    // }
+    public static boolean isAllOrdersVisible () {
+        return VisibilityChecker.isAllOrdersActivityVisible();
+    }
 
     // isWholeOrdVisible () {
     //     ... say whether the whole model fits on the screen (no part is invisible);
