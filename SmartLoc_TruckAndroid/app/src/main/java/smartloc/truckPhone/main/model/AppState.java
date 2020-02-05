@@ -356,7 +356,7 @@ public class AppState {
     }
 
     /**
-     * Method for checking if GSM data is on
+     * Method for checking if GSM is on
      *
      * @param context application context
      * @return TRUE if GSM data is on, FALSE otherwise
@@ -371,8 +371,17 @@ public class AppState {
         }
     }
 
-    // hasGsmSignal () {
-    // }
+    /**
+     * Method for checking if GSM is connected
+     * 
+     * @param context application context
+     * @return TRUE if there is an active connection, FALSE otherwise
+     */
+    public static boolean hasGsmSignal (Context context) {
+        TelephonyManager manager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
+
+        return manager.getDataState() == TelephonyManager.SIM_STATE_READY && manager.getDataState() == TelephonyManager.DATA_CONNECTED;
+    }
 
     // isGsmDataAvailable () {
     //     return THIS.isGsmDataOn & THIS.hasGsmSignal;
