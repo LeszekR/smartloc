@@ -1,6 +1,7 @@
 package smartloc.truckPhone.main.model;
 
 import android.content.Context;
+import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
@@ -118,13 +119,13 @@ public class AppState {
     // }
 
     //----------------------------------------------------------------------------------------------
-    /*public static boolean isGooglePlayServicesAvailable() {
+    public static boolean isGooglePlayServicesAvailable() {
         if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
-    }*/
+    }
 
     // hasPhoneNo () {
     //     return StorageMain.getPhoneNo != null;
@@ -260,8 +261,11 @@ public class AppState {
 
     // TRACKING
     // ----------------------------------------------------------------------------------------------
-    // isGpsOn () {
-    // }
+    public static boolean isGpsOn (Context context) {
+        LocationManager manager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+
+        return manager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+    }
 
      public boolean isTrackingOn () {
          return Main.getInstance().getStorageTrack().getTrackingEnabled();
