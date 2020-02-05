@@ -1,6 +1,5 @@
 package smartloc.truckPhone.main.model;
 
-import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
@@ -94,10 +93,9 @@ public class AppState {
             return true;
 
         return false;
-    //     ... return ANDROID.andrHasPermission (type) ... (is implemented);
     }
 
-    // isDontAskAgain (permission) {
+    //public static boolean isDontAskAgain (String permission, Context context) {
     //     return StorageMain.getDontAskAgain (permission);
     // }
 
