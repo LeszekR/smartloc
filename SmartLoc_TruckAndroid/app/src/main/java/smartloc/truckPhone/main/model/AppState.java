@@ -1,12 +1,15 @@
 package smartloc.truckPhone.main.model;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.support.v4.content.ContextCompat;
 import android.telephony.TelephonyManager;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -75,10 +78,24 @@ public class AppState {
 
 
     // REQUIREMENTS
-    // ----------------------------------------------------------------------------------------------
-    // apstHasPermission (name) {
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Method for checking if application has required permission
+     *
+     * @param permission permission name if form Manifest.permission.PERMISSION_NAME
+     * @param context application context
+     * @return TRUE if given permission is granted, FALSE otherwise
+     */
+    public static boolean apstHasPermission (String permission, Context context) {
+        int result = ContextCompat.checkSelfPermission(context, permission);
+
+        if (result == PackageManager.PERMISSION_GRANTED)
+            return true;
+
+        return false;
     //     ... return ANDROID.andrHasPermission (type) ... (is implemented);
-    // }
+    }
 
     // isDontAskAgain (permission) {
     //     return StorageMain.getDontAskAgain (permission);
