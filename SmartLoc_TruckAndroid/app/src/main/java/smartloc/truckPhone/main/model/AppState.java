@@ -110,14 +110,6 @@ public class AppState {
         return false;
     }
 
-    // isGoogleInstalled () {
-    //     ... return (... GoogleServices is installed ? true : false);
-    // }
-
-    // isGoogleOn () {
-    //     ... return (... GoogleServices is on ? true : false);
-    // }
-
     //----------------------------------------------------------------------------------------------
     public static boolean isGooglePlayServicesAvailable() {
         if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
