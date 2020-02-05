@@ -1,5 +1,6 @@
 package smartloc.truckPhone.main.model;
 
+import android.Manifest;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.location.LocationManager;
@@ -406,9 +407,20 @@ public class AppState {
         return isGsmDataOn(context) && hasGsmSignal(context);
     }
 
-    // isNetAvailable () {
+    /**
+     * Method for checking if device is connected to the network
+     * 
+     * @param context application context
+     * @return TRUE if there is a network connection, FALSE otherwise
+     */
+    public static boolean isNetAvailable (Context context) {
+        if (apstHasPermission(Manifest.permission.INTERNET, context) && haWifiSignal(context) && hasGsmSignal(context))
+            return true;
+
+        return false;
+        //if (apstHasPermission(Manifest.permission.INTERNET, context)) {
     //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
-    // }
+    }
     //----------------------------------------------------------------------------------------------
 
     /**
