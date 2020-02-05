@@ -87,7 +87,13 @@ public class AppState {
      * @return TRUE if given permission is granted, FALSE otherwise
      */
     public static boolean apstHasPermission (String permission, Context context) {
-        int result = ContextCompat.checkSelfPermission(context, permission);
+        int result = -1;
+
+        if (Build.VERSION.SDK_INT < 23) {
+            result = ContextCompat.checkSelfPermission(context, permission);
+        } else {
+            result = context.checkSelfPermission(permission);
+        }
 
         if (result == PackageManager.PERMISSION_GRANTED)
             return true;
