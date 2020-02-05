@@ -373,7 +373,7 @@ public class AppState {
 
     /**
      * Method for checking if GSM is connected
-     * 
+     *
      * @param context application context
      * @return TRUE if there is an active connection, FALSE otherwise
      */
@@ -383,9 +383,15 @@ public class AppState {
         return manager.getDataState() == TelephonyManager.SIM_STATE_READY && manager.getDataState() == TelephonyManager.DATA_CONNECTED;
     }
 
-    // isGsmDataAvailable () {
-    //     return THIS.isGsmDataOn & THIS.hasGsmSignal;
-    // }
+    /**
+     * Method for checking if GSM is on and has active connection
+     *
+     * @param context application context
+     * @return TRUE if GSM is enabled and has active connection, FALSE otherwise
+     */
+    public static boolean isGsmDataAvailable (Context context) {
+        return isGsmDataOn(context) && hasGsmSignal(context);
+    }
 
     // isNetAvailable () {
     //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
