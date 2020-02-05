@@ -190,22 +190,48 @@ public class AppState {
 
     // WHAT IS VISIBLE ON TOP
     // ----------------------------------------------------------------------------------------------
+
+    /**
+     * Method for checking if application is on the first plan
+     *
+     * @return TRUE if app is visible, FALSE otherwise
+     */
     public static boolean isAppVisible () {
         return VisibilityChecker.isAppVisible();
     }
 
+    /**
+     * Method for checking is Messages Activity is visible
+     *
+     * @return TRUE if activity is visible, FALSE otherwise
+     */
     public static boolean isMsgsVisible () {
         return VisibilityChecker.isMessageActivityVisible();
     }
 
+    /**
+     * Method for checking if Main Activity is visible
+     *
+     * @return TRUE if activity is visible, FALSE otherwise
+     */
     public static boolean isMainActvVisible () {
         return VisibilityChecker.isMainActivityVisible();
     }
 
+    /**
+     * Method for checking if Current Order Activity is visible
+     *
+     * @return TRUE if activity is visible, FALSE otherwise
+     */
     public static boolean isCurrentOrderVisible() {
         return VisibilityChecker.isCurrentOrderActivityVisible();
     }
 
+    /**
+     * Method for checking if Quick Messages Activity is visible
+     *
+     * @return TRUE if activity is visible, FALSE otherwise
+     */
     public static boolean isQuickMsgsVisible() {
         return VisibilityChecker.isQuickMessagesActivityVisible();
     }
@@ -213,6 +239,11 @@ public class AppState {
     // isOrdVisible (ord) {
     // }
 
+    /**
+     * Method for checking if All Orders Activity is visible
+     *
+     * @return TRUE if activity is visible, FALSE otherwise
+     */
     public static boolean isAllOrdersVisible () {
         return VisibilityChecker.isAllOrdersActivityVisible();
     }
@@ -261,6 +292,13 @@ public class AppState {
 
     // TRACKING
     // ----------------------------------------------------------------------------------------------
+
+    /**
+     * Method for checking GPS status
+     *
+     * @param context application context
+     * @return GPS status
+     */
     public static boolean isGpsOn (Context context) {
         LocationManager manager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
 
@@ -277,7 +315,13 @@ public class AppState {
 
 
     // CONNECTIVITY
-    // ----------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * This method checks if WIFI is on (can be connected or not)
+     * @param context application context
+     * @return TRUE if wifi is on, FALSE otherwise
+     */
     public static boolean isWifiOn (Context context) {
         WifiManager manager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
         if (manager.isWifiEnabled())
@@ -286,6 +330,12 @@ public class AppState {
         return false;
     }
 
+    /**
+     * This method checks if device is connected to any network via WIFI
+     *
+     * @param context application context
+     * @return
+     */
     public static boolean haWifiSignal(Context context) {
         WifiManager manager = (WifiManager) context.getSystemService(Context.WIFI_SERVICE);
 
@@ -305,6 +355,12 @@ public class AppState {
         return false;  // wi-fi is off so there is no connection
     }
 
+    /**
+     * Method for checking if GSM data is on
+     *
+     * @param context application context
+     * @return TRUE if GSM data is on, FALSE otherwise
+     */
     public static boolean isGsmDataOn(Context context) {
         TelephonyManager tmanager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
 
@@ -326,6 +382,11 @@ public class AppState {
     //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
     // }
     //----------------------------------------------------------------------------------------------
+
+    /**
+     * Method for checking if device is connected to any network
+     * @return TRUE if device is connected, FALSE otherwise
+     */
     public static boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
