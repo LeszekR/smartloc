@@ -26,6 +26,12 @@ import static org.junit.Assert.assertTrue;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
 
+/**
+ * This class contains methods for checking GPS state
+ *
+ * @author Dominik Kreński
+ * @since 05/02/2020
+ */
 @RunWith(AndroidJUnit4.class)
 public class GpsTest {
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
