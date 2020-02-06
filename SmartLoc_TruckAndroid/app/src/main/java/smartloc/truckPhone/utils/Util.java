@@ -4,9 +4,12 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.content.res.Resources;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import android.support.annotation.NonNull;
 import android.support.annotation.Nullable;
 import android.util.DisplayMetrics;
@@ -231,5 +234,32 @@ public class Util {
                 || Build.MANUFACTURER.contains("Genymotion")
                 || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
                 || "google_sdk".equals(Build.PRODUCT);
+    }
+
+    public static void openPhoneSettings(PhoneSettings settings) {
+        Main main = Main.getInstance();
+        Intent intent = new Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        switch (settings) {
+            case WIFI:
+                intent.setAction(Settings.ACTION_WIFI_SETTINGS);
+                break;
+            case MOBILE_DATA:
+                intent.setAction(Settings.ACTION_SETTINGS);
+                break;
+            case ROAMING:
+                intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);
+                break;
+            case LOCATION:
+                intent.setAction(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+                break;
+            case PERMISSIONS:
+            case NOTIFICATIONS:
+                intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                Uri uri = Uri.fromParts("package", main.getPackageName(), null);
+                intent.setData(uri);
+                break;
+        }
+
+        main.startActivity(intent);
     }
 }
