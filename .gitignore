@@ -22,4 +22,5 @@ BackupWebDeploys/
 Pliki_pomocnicze/
 Git_excluded
 **/Ikony
-
+**/crawl_output/
+aa-Zarzadzanie_projektem/.gitignore
