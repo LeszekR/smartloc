@@ -140,14 +140,6 @@ public class ProblemFixer {
     // MESSAGE EVENT
     // ----------------------------------------------------------------------------------------------
     private static void fix_MSG_NEW() {
-        /*if (!VisibilityChecker.isAppVisible()) {
-            Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
-                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            Main.getInstance().startActivity(intent);
-        } else {
-            Intent intent = new Intent(Main.getInstance(), ActvMessages.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            Main.getInstance().startActivity(intent);
-        }*/
         if (!VisibilityChecker.isAppVisible()) {
             Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
