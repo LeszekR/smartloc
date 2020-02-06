@@ -3,6 +3,7 @@ package smartloc.truckPhone.info.infoForPhoneUser.controller.problems;
 import android.content.Intent;
 
 import smartloc.truckPhone.features.messages.view.ActvMessages;
+import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.VisibilityChecker;
 
@@ -155,6 +156,14 @@ public class ProblemFixer {
     // ORDER EVENT
     // ----------------------------------------------------------------------------------------------
     private static void fix_ORDER_NEW() {
+        if (!VisibilityChecker.isAppVisible()) {
+            Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
+
+        Intent intent = new Intent(Main.getInstance(), ActvOrdersAll.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Main.getInstance().startActivity(intent);
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     ... open ActvOrdersAll;
     }
