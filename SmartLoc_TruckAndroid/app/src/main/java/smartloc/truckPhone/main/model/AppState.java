@@ -409,7 +409,7 @@ public class AppState {
 
     /**
      * Method for checking if device is connected to the network
-     * 
+     *
      * @param context application context
      * @return TRUE if there is a network connection, FALSE otherwise
      */
