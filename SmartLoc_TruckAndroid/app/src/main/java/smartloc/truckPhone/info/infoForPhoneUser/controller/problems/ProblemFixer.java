@@ -6,6 +6,7 @@ import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.main.view.ActvMain;
 
 public class ProblemFixer {
 
@@ -261,7 +262,14 @@ public class ProblemFixer {
     // ----------------------------------------------------------------------------------------------
     private static void fix_TRACKING_OFF() {
         if (!AppState.isAppVisible()) {
+            Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
 
+        if(!AppState.isMainActvVisible()) {
+            Intent intent = new Intent(Main.getInstance(), ActvMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
         }
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;
