@@ -2,9 +2,6 @@ package smartloc.truckPhone.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Dialog;
 import android.os.Bundle;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v4.app.DialogFragment;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
@@ -17,9 +14,14 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.CountryCodes;
+
+//import androidx.fragment.app.DialogFragment;;
 
 
 //==================================================================================================

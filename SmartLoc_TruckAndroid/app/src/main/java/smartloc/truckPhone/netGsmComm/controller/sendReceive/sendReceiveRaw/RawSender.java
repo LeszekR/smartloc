@@ -1,6 +1,6 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSender_Http;

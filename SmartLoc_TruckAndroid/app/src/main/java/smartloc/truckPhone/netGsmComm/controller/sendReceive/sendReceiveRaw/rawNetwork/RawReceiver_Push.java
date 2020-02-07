@@ -1,17 +1,19 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork;
 
-import android.support.annotation.NonNull;
 import android.util.Log;
+
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.iid.InstanceIdResult;
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
+
+import java.util.Map;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.debugTools.MyLog;
-
-import java.util.Map;
 
 
 //==================================================================================================

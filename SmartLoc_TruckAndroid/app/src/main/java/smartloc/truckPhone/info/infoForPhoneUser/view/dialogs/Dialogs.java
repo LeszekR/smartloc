@@ -3,7 +3,7 @@ package smartloc.truckPhone.info.infoForPhoneUser.view.dialogs;
 import android.app.Activity;
 import android.content.Intent;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 

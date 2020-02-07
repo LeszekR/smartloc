@@ -1,7 +1,7 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 
 import android.graphics.Bitmap;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.StorageMain;

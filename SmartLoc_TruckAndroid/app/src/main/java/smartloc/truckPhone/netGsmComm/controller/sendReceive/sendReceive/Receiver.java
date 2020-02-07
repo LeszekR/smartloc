@@ -1,6 +1,6 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.utils.debugTools.MyLog;

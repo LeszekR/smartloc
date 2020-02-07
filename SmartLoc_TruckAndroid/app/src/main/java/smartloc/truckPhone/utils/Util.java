@@ -7,15 +7,8 @@ import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.os.Build;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
 import android.util.DisplayMetrics;
 import android.view.View;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -23,6 +16,14 @@ import java.net.HttpURLConnection;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.features.tracking.controller.LocReadSave;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================

@@ -1,6 +1,6 @@
 package smartloc.truckPhone.features.tracking;
 
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 
 import org.junit.After;
 import org.junit.Before;

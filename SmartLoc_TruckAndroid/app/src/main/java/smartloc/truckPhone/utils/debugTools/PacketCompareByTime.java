@@ -1,9 +1,8 @@
 package smartloc.truckPhone.utils.debugTools;
 
-import android.support.annotation.NonNull;
-
 import java.util.Comparator;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 

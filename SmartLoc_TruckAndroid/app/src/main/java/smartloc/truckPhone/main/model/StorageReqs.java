@@ -1,7 +1,7 @@
 package smartloc.truckPhone.main.model;
 
 import android.content.SharedPreferences;
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 import com.google.gson.reflect.TypeToken;
 import smartloc.truckPhone.components.storageComponents.JsonEntry;
 import smartloc.truckPhone.components.storageComponents.BaseStorage;

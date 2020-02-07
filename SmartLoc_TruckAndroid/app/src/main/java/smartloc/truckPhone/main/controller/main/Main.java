@@ -1,4 +1,5 @@
 package smartloc.truckPhone.main.controller.main;
+
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
@@ -8,11 +9,15 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
+
 import com.google.android.gms.common.GoogleApiAvailability;
 import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
+
+import java.net.HttpURLConnection;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
@@ -45,7 +50,7 @@ import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
-import java.net.HttpURLConnection;
+//import androidx.annotation.NonNull;
 
 
 

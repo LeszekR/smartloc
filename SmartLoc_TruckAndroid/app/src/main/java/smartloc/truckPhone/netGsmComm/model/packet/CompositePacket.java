@@ -1,12 +1,11 @@
 package smartloc.truckPhone.netGsmComm.model.packet;
 
-import android.support.annotation.NonNull;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Main;
 
 

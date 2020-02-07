@@ -1,8 +1,8 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
 import android.graphics.Bitmap;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Main;

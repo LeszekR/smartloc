@@ -2,7 +2,7 @@ package smartloc.truckPhone.trySome;
 
 import android.app.Activity;
 import android.os.AsyncTask;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.widget.Toast;
 
 import java.io.IOException;

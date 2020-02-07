@@ -5,14 +5,14 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.support.v4.app.NotificationCompat;
 
-import smartloc.truckPhone.main.controller.main.Main;
+import androidx.core.app.NotificationCompat;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.debugTools.MyLog;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 //import smartloc.truckPhone.features.tracking.trackingService.LocationReadSave_service;
 //import smartloc.truckPhone.features.tracking.trackingService.LocationSend_service;
 

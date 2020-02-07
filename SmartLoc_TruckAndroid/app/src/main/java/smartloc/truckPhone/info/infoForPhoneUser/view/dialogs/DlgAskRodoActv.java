@@ -1,14 +1,13 @@
 package smartloc.truckPhone.info.infoForPhoneUser.view.dialogs;
 
 import android.content.Intent;
-import android.support.v4.app.FragmentActivity;
 import android.os.Bundle;
 import android.util.Log;
 import android.widget.Button;
 import android.widget.CheckBox;
 
+import androidx.fragment.app.FragmentActivity;
 import smartloc.truckPhone.R;
-
 import smartloc.truckPhone.main.controller.main.Config;
 
 

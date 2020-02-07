@@ -2,7 +2,7 @@ package smartloc.truckPhone.features.tracking.model;
 
 
 import android.content.SharedPreferences;
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.components.storageComponents.BaseStorage;
 
 import java.util.Date;

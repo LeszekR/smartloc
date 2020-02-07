@@ -1,7 +1,7 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms;
 
 import android.content.Context;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.telephony.SmsManager;
 import android.telephony.TelephonyManager;
 import smartloc.truckPhone.main.controller.main.Config;

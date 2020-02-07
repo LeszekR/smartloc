@@ -1,6 +1,6 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;

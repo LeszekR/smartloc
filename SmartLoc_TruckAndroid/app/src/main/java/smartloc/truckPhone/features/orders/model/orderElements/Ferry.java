@@ -1,6 +1,6 @@
 package smartloc.truckPhone.features.orders.model.orderElements;
 
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 
 import java.util.Date;
 

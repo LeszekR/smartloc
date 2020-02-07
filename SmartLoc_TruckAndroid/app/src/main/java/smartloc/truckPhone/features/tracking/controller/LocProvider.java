@@ -5,7 +5,7 @@ import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
-import android.support.annotation.Nullable;
+import androidx.annotation.Nullable;
 
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
