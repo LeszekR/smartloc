@@ -17,7 +17,9 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
+import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
@@ -62,6 +64,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private boolean isMainActivityForeground = false;
     private boolean isMessagesActivityForeground = false;
     private boolean isAllOrdersActivityForeground = false;
+    private boolean isCurrentOrderActivityForeground = false;
+    private boolean isQuickMessagesActivityForeground = false;
 
     //Instance
     private static Main instance;
@@ -123,17 +127,36 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
-        if (!isActivityChangingConfiguration) {
-            // Application enters foreground
-            isAppInForeground = true;
 
-            if (activity instanceof ActvMain) {
-                isMainActivityForeground = true;
-            } else if (activity instanceof ActvMessages) {
-                isMessagesActivityForeground = true;
-            } else if (activity instanceof ActvOrdersAll) {
-                isAllOrdersActivityForeground = true;
-            }
+        // TODO Dominik - verify master-development merge choice
+//<<<<<<< HEAD
+//        if (!isActivityChangingConfiguration) {
+//            // Application enters foreground
+//            isAppInForeground = true;
+//
+//            if (activity instanceof ActvMain) {
+//                isMainActivityForeground = true;
+//            } else if (activity instanceof ActvMessages) {
+//                isMessagesActivityForeground = true;
+//            } else if (activity instanceof ActvOrdersAll) {
+//                isAllOrdersActivityForeground = true;
+//            }
+//=======
+        if (++activityReferences == 1 && !isActivityChangingConfiguration) {
+            isAppInForeground = true;
+        }
+
+        if (activity instanceof ActvMain) {
+            isMainActivityForeground = true;
+        } else if (activity instanceof ActvMessages) {
+            isMessagesActivityForeground = true;
+        } else if (activity instanceof ActvOrdersAll) {
+            isAllOrdersActivityForeground = true;
+        } else if (activity instanceof ActvOrderCurrent) {
+            isCurrentOrderActivityForeground = true;
+        } else if (activity instanceof ActvMessagesQuick) {
+            isQuickMessagesActivityForeground = true;
+//>>>>>>> development
         }
     }
 
@@ -164,7 +187,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        setWaitForInput(false);
     }
 
+    // TODO Dominik - verify master-development merge choice
+//<<<<<<< HEAD
+//    public void onActivityStopped(Activity activity) {
+//=======
+    @Override
     public void onActivityStopped(Activity activity) {
+        MyLog.i(LOG_TAG, "ACTIVITY STOPPED");
+//>>>>>>> development
         isActivityChangingConfiguration = activity.isChangingConfigurations();
 
         if (!isActivityChangingConfiguration) {
@@ -172,12 +202,21 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 isAppInForeground = false;
             }
 
-            if (activity instanceof  ActvMain) {
+            // TODO Dominik - verify master-development merge choice
+//<<<<<<< HEAD
+//            if (activity instanceof  ActvMain) {
+//=======
+            if (activity instanceof ActvMain) {
+//>>>>>>> development
                 isMainActivityForeground = false;
             } else if (activity instanceof ActvMessages) {
                 isMessagesActivityForeground = false;
             } else if (activity instanceof ActvOrdersAll) {
                 isAllOrdersActivityForeground = false;
+            } else if (activity instanceof ActvOrderCurrent) {
+                isCurrentOrderActivityForeground = false;
+            } else if (activity instanceof ActvMessagesQuick) {
+                isQuickMessagesActivityForeground = false;
             }
         }
     }
@@ -494,21 +533,22 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     //============================== VISIBILITY CHECKING============================================
-    public boolean getIsAppInForeground() {
-        return isAppInForeground;
-    }
-
-    public boolean getIsMainActivityForeground() {
-        return isMainActivityForeground;
-    }
-
-    public boolean getIsMessaggesActivityForeground() {
-        return isMessagesActivityForeground;
-    }
-
-    public boolean getIsAllOrdersActivityForeground() {
-        return isAllOrdersActivityForeground;
-    }
+    // TODO Dominik - verify master-development merge choice
+//    public boolean getIsAppInForeground() {
+//        return isAppInForeground;
+//    }
+//
+//    public boolean getIsMainActivityForeground() {
+//        return isMainActivityForeground;
+//    }
+//
+//    public boolean getIsMessaggesActivityForeground() {
+//        return isMessagesActivityForeground;
+//    }
+//
+//    public boolean getIsAllOrdersActivityForeground() {
+//        return isAllOrdersActivityForeground;
+//    }
 
 
     //GETTERS
@@ -559,6 +599,31 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @NonNull
     public TrackingAutoActivator getTrackingAutoActivator() {
         return trackingAutoActivator;
+    }
+
+    //============================ VISIBILITY CHECKING =============================================
+    public boolean getIsAppInForeground() {
+        return isAppInForeground;
+    }
+
+    public boolean getIsMainActivityForeground() {
+        return isMainActivityForeground;
+    }
+
+    public boolean getIsMessagesActivityForeground() {
+        return isMessagesActivityForeground;
+    }
+
+    public boolean getIsAllOrdersActivityForeground() {
+        return isAllOrdersActivityForeground;
+    }
+
+    public boolean getIsCurrentOrderActivityForeground() {
+        return isCurrentOrderActivityForeground;
+    }
+
+    public boolean getIsQuickMessagesActivityForeground() {
+        return isQuickMessagesActivityForeground;
     }
 
 //    public void setWaitForInput(boolean wait) { waitForInput = wait; }

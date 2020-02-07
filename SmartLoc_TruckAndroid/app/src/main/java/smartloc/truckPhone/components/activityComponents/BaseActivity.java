@@ -68,6 +68,12 @@ public abstract class BaseActivity
         currentActivity = null;
     }
 
+    @Override
+    protected void onStop() {
+        super.onStop();
+        Main.getInstance().onActivityStopped(this);
+    }
+
 
     // ActivityCompat.OnRequestPermissionsResultCallback
     //==============================================================================================
