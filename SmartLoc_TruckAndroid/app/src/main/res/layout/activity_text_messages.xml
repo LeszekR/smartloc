@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<android.support.constraint.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/activity_messages"
@@ -38,7 +38,7 @@
         app:layout_constraintVertical_chainStyle="spread" />
 
 
-    <android.support.constraint.ConstraintLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/text_msgs_edit_layout"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -96,7 +96,7 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@+id/text_msgs_edit_text_new"
             app:srcCompat="@android:drawable/ic_menu_send" />
-    </android.support.constraint.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 
     <Button
         android:id="@+id/text_msgs_but_quick_msgs"
@@ -142,4 +142,4 @@
         app:layout_constraintStart_toEndOf="@+id/text_msgs_but_photo_new"
         app:layout_constraintTop_toTopOf="@+id/text_msgs_but_photo_new" />
 
-</android.support.constraint.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
