@@ -404,13 +404,15 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // RODO
         if (!appState.isRodoAccepted()) {
             TrackingOnOff.disableTracking();
-            ((BaseActivity) activity).startRodoActivity();
+            if (activity != null)
+                ((BaseActivity) activity).startRodoActivity();
             return true;
         }
 
         // PHONE NO
         if (storageReqs.getPhoneNo() == null) {
-            askForPhoneNo((ActvMain) activity);
+            if (activity != null)
+                askForPhoneNo((ActvMain) activity);
             return true;
         }
 
@@ -420,7 +422,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 TrackingOnOff.enableTracking();
             else {
                 TrackingOnOff.disableTracking();
-                Dialogs.askTurnOnGps(activity);
+                if (activity != null)
+                    Dialogs.askTurnOnGps(activity);
             }
         }
 

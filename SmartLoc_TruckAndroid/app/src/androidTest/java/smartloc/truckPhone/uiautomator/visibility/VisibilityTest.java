@@ -12,7 +12,6 @@ import org.junit.runner.RunWith;
 
 import java.lang.reflect.Field;
 
-import androidx.test.InstrumentationRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.rule.GrantPermissionRule;
 import androidx.test.uiautomator.By;
@@ -25,6 +24,7 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.TestUtil;
 import smartloc.truckPhone.utils.VisibilityChecker;
 
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
@@ -49,7 +49,7 @@ public class VisibilityTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = InstrumentationRegistry.getInstrumentation().getTargetContext()
+        SharedPreferences preferences = getInstrumentation().getTargetContext()
                 .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", false).apply();
@@ -57,7 +57,7 @@ public class VisibilityTest {
         preferences.edit().putString("phoneNumber", "536969171").apply();
 
         // Initialize UiDevice instance
-        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
 
         // Wait for the launcher
@@ -65,7 +65,7 @@ public class VisibilityTest {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
         // Launch the application
-        Context context = InstrumentationRegistry.getInstrumentation().getContext();
+        Context context = getInstrumentation().getContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);

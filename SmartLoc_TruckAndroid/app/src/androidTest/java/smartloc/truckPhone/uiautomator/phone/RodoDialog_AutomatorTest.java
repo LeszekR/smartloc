@@ -13,7 +13,6 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
-import androidx.test.InstrumentationRegistry;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.SdkSuppress;
 import androidx.test.rule.GrantPermissionRule;
@@ -26,6 +25,7 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.truckPhone.utils.TestUtil;
 
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
 
@@ -67,14 +67,14 @@ public class RodoDialog_AutomatorTest {
     //==============================================================================================
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = InstrumentationRegistry.getInstrumentation().getTargetContext()
+        SharedPreferences preferences = getInstrumentation().getTargetContext()
                 .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", true).apply();
         preferences.edit().putBoolean("rodoAgreement", false).apply();
 
         // Initialize UiDevice instance
-        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device = UiDevice.getInstance(getInstrumentation());
 
         // Start application from Home screen
         device.pressHome();
@@ -84,7 +84,7 @@ public class RodoDialog_AutomatorTest {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
         // Launch the application
-        Context context = InstrumentationRegistry.getInstrumentation().getContext();
+        Context context = getInstrumentation().getContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
