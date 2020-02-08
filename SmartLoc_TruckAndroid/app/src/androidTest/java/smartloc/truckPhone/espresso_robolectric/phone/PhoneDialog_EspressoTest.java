@@ -1,4 +1,4 @@
-package smartloc.truckPhone.espresso.phone;
+package smartloc.truckPhone.espresso_robolectric.phone;
 
 import android.Manifest;
 import android.content.Context;

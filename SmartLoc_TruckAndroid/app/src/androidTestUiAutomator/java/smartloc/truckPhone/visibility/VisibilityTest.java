@@ -1,18 +1,9 @@
-package uiautoTest.visibility;
+package smartloc.truckPhone.uiAutomator.visibility;
 
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import androidx.test.InstrumentationRegistry;
-import androidx.test.rule.GrantPermissionRule;
-import androidx.test.runner.AndroidJUnit4;
-import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiObjectNotFoundException;
-import androidx.test.uiautomator.UiSelector;
-import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -21,6 +12,15 @@ import org.junit.runner.RunWith;
 
 import java.lang.reflect.Field;
 
+import androidx.test.InstrumentationRegistry;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.rule.GrantPermissionRule;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.TestUtil;
 import smartloc.truckPhone.utils.VisibilityChecker;

@@ -1,22 +1,10 @@
-package uiautoTest.phone;
+package smartloc.truckPhone.uiAutomator.phone;
 
 import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.RemoteException;
-import androidx.test.InstrumentationRegistry;
-import androidx.test.filters.SdkSuppress;
-import androidx.test.rule.GrantPermissionRule;
-import androidx.test.runner.AndroidJUnit4;
-import androidx.test.uiautomator.By;
-import androidx.test.uiautomator.UiDevice;
-import androidx.test.uiautomator.UiObject;
-import androidx.test.uiautomator.UiObject2;
-import androidx.test.uiautomator.UiObjectNotFoundException;
-import androidx.test.uiautomator.UiScrollable;
-import androidx.test.uiautomator.UiSelector;
-import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
@@ -25,8 +13,21 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
+import androidx.test.InstrumentationRegistry;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.rule.GrantPermissionRule;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
+import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.TestUtil;
 
+import static org.hamcrest.Matchers.comparesEqualTo;
 import static org.hamcrest.Matchers.hasSize;
 import static org.junit.Assert.assertThat;
 
@@ -43,12 +44,11 @@ import static org.junit.Assert.assertThat;
  */
 @RunWith(AndroidJUnit4.class)
 @SdkSuppress(minSdkVersion = 15)
-public class RodoDialog_AutomatorTest {
+public class DlgAskRodo_Actv_AutomatorTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
     private static final String PREFERENCES_NAME = "smartloc.truckPhone";
     private static final String APP_NAME = "SmartLoc";
-    private static final String PHONE_NUMBER = "536171969";
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
@@ -76,8 +76,6 @@ public class RodoDialog_AutomatorTest {
 
         // Initialize UiDevice instance
         device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
-
-        // Start application from Home screen
         device.pressHome();
 
         // Wait for the launcher
@@ -92,51 +90,74 @@ public class RodoDialog_AutomatorTest {
 
         // Wait for activity to appear
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
-
-        // Find and click RODO next state_list_button_main
-        try {
-            UiObject positiveButton;
-            positiveButton = device.findObject(new UiSelector()
-                    .resourceId("smartloc.truckPhone:id/rodo_ok_button")
-                    .className("android.widget.Button"));
-            positiveButton.click();
-        } catch (UiObjectNotFoundException ex) {
-            System.out.print(ex.getStackTrace());
-        }
     }
 
 
     // TESTS
     //==============================================================================================
     @Test
-    public void shouldShowRodoMustBeGrantedDialog() {
+    public void shouldShowRodoActivity() {
+
+        Context context = InstrumentationRegistry.getTargetContext();
         List<UiObject2> objectList;
 
-        // Check if RODO DIALOG is displayed
+        // Check if RODO ACTIVITY is displayed
         // ..........................................................................
-        objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));
+        objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
         assertThat(objectList, hasSize(1));
         objectList.clear();
     }
 
     //----------------------------------------------------------------------------------------------
     @Test
-    public void shouldInstantiateOnlyOneRodoMustBeDialog() {
+    public void shouldInstantiateOnlyOneRodoActivityFromRecent() {
+
+        Context context = InstrumentationRegistry.getTargetContext();
 
         List<UiObject2> objectList;
 
         try {
-            // After pause in app => there should be only one instance of RODO DIALOG
+            // With app started from Recent Apps => there should be only one instance of RodoDialog
             // ..........................................................................
-            // Simulate unexpected situation
+            device.pressRecentApps();
+            device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+            TestUtil.findAppInRecentApps(device, APP_NAME).click();
+            device.wait(Until.hasObject(By.res(PACKAGE_NAME)), LAUNCH_TIMEOUT);
+
+            // Check if there is only one instance of DlgAskRodoActv class
+            objectList = device.findObjects(By.text(context.getString(R.string.rodo_text_view_text)));
+            assertThat(objectList, hasSize(1));
+
+        } catch (RemoteException ex) {
+            System.out.print(ex.getStackTrace());
+        } catch (UiObjectNotFoundException ex) {
+            System.out.print(ex.getStackTrace());
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Test
+    public void shouldInstantiateOnlyOneRodoActivityFromHome() {
+
+        Context context = InstrumentationRegistry.getTargetContext();
+
+        List<UiObject2> objectList;
+
+        try {
+            // RODO ACTIVITY should be displayed after the app comes back from backgound
+            // ..........................................................................
+            // Simulate random situation when activity goes into background
             device.pressHome();
 
-            // return to the app
+            // Start application from Recent Apps
             TestUtil.returnToApplication(device, APP_NAME, TestUtil.waitTime(LAUNCH_TIMEOUT));
             device.wait(Until.hasObject(By.res(PACKAGE_NAME)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+            UiObject rodoTextView = device.findObject(new UiSelector().resourceId("com.android.systemui:id/rodo_text_view"));
+            rodoTextView.waitForExists(LAUNCH_TIMEOUT);
 
-            // Check if there is only one instance of RodoNotificationDialog class
-            objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_text_view"));
+            // check if there is only one instance of RodoDialog
+//            objectList = device.findObjects(By.text(context.getString(R.string.rodo_dialog_title)));
+            objectList = device.findObjects(By.res("com.android.systemui:id/rodo_text_view"));
             assertThat(objectList, hasSize(1));
             objectList.clear();
 
@@ -148,31 +169,29 @@ public class RodoDialog_AutomatorTest {
     }
 
     //----------------------------------------------------------------------------------------------
-//    // ###################################################################################
-//    // This seems impossible to test since this action kills the app - UIAutomator cannot
-//    // cope with this situation.
-//    //
-//    @Test
-//    public void shouldExitOnRodoMustBeDialogQuitButton() {
-//
-//        List<UiObject2> objectList;
-//
-//        try {
-//            // With "Quit SmartLoc" button clicked => the app should exit
-//            // ..........................................................................
-//            // Find RodoNotificationDialog's Back state_list_button_main
-//            device.findObject(new UiSelector()
-//                    .resourceId("smartloc.truckPhone:id/dialog_positive_button"))
-//                    .click();
-//
-//            // Check if RODO dialog_window is displayed
-//            objectList = device.findObjects(By.res("smartloc.truckPhone:id/rodo_text_view"));
-//            assertThat(objectList, hasSize(0));
-//            objectList.clear();
-//
-//        } catch (UiObjectNotFoundException ex) {
-//            System.out.print(ex.getStackTrace());
-//        }
-//    }
-//    // ###################################################################################
+    @Test
+    public void shouldSaveRodoAccepted() {
+        Context context = InstrumentationRegistry.getTargetContext();
+
+        try {
+            // Accept RODO
+            device.findObject(new UiSelector()
+                    .text(context.getString(R.string.rodo_check_box_text))
+                    .className("android.widget.CheckBox"))
+                    .click();
+            device.findObject(new UiSelector()
+                    .text(context.getString(R.string.rodo_ok_button_text))
+                    .className("android.widget.Button"))
+                    .click();
+            device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
+
+            // Check if RODO is accepted in shared preferences
+            SharedPreferences preferences = context.getSharedPreferences("smartloc.truckPhone", Context.MODE_PRIVATE);
+            Boolean rodoAccepted = preferences.getBoolean("rodoAgreement", false);
+            assertThat(rodoAccepted, comparesEqualTo(true));
+
+        } catch (UiObjectNotFoundException ex) {
+            System.out.print(ex.getStackTrace());
+        }
+    }
 }

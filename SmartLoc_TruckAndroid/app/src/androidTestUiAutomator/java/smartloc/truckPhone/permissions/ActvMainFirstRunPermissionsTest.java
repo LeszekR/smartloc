@@ -1,18 +1,9 @@
-package uiautoTest.permissions;
+package smartloc.truckPhone.permissions;
 
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.RemoteException;
-import androidx.test.InstrumentationRegistry;
-import androidx.test.filters.SdkSuppress;
-//import androidx.test.uiautomator.By;
-//import androidx.test.uiautomator.UiDevice;
-//import androidx.test.uiautomator.UiObject;
-//import androidx.test.uiautomator.UiObject2;
-//import androidx.test.uiautomator.UiObjectNotFoundException;
-//import androidx.test.uiautomator.UiSelector;
-//import androidx.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Test;
@@ -20,12 +11,21 @@ import org.junit.runner.RunWith;
 
 import java.util.List;
 
+import androidx.test.InstrumentationRegistry;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.TestUtil;
+
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.hasSize;
-
-import androidx.test.internal.runner.junit4.AndroidJUnit4ClassRunner;
-import smartloc.truckPhone.R;
-//import smartloc.truckPhone.utils.TestUtil;
 
 
 //==================================================================================================

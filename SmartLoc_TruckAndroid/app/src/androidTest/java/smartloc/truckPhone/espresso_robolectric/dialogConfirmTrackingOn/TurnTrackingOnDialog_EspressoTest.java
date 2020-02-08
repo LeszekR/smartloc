@@ -1,16 +1,17 @@
-package smartloc.truckPhone.espresso.dialogConfirmTrackingOn;
+package smartloc.truckPhone.espresso_robolectric.dialogConfirmTrackingOn;
 
 import android.Manifest;
 import android.content.Context;
 import android.content.SharedPreferences;
 
+import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.rule.ActivityTestRule;
 import androidx.test.rule.GrantPermissionRule;
-import androidx.test.runner.AndroidJUnit4;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.view.ActvMain;
 
@@ -24,6 +25,7 @@ import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentat
 
 
 //==================================================================================================
+
 /**
  * This class contains methods that are used for testing user interaction with DlgAskPhoneFrag
  *
@@ -63,20 +65,26 @@ public class TurnTrackingOnDialog_EspressoTest {
             editor.putLong("trackingAutoActivatorDate", trackingDelay);
             editor.putBoolean("tracking", false);
             editor.apply();
-
-            onView(withId(R.id.button_tracking)).perform(click());
         }
     };
+
+    @Before
+    public void setUp() {
+        onView(withId(R.id.button_tracking)).perform(click());
+    }
 
 
     // TESTS
     //==============================================================================================
-    @Test public void shouldShowConfirmTrackingOnDialog() {
+    @Test
+    public void shouldShowConfirmTrackingOnDialog() {
         onView(withId(R.id.dialog_positive_button))
                 .check(matches(isDisplayed()));
     }
+
     //----------------------------------------------------------------------------------------------
-    @Test public void shouldOnCancelCloseDialog() {
+    @Test
+    public void shouldOnCancelCloseDialog() {
         onView(withId(R.id.dialog_negative_button))
                 .perform(click())
                 .check(doesNotExist());

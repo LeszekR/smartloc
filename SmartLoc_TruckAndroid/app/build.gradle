@@ -1,3 +1,7 @@
+import com.android.ddmlib.AndroidDebugBridge
+import com.android.ddmlib.IDevice
+import com.android.ddmlib.NullOutputReceiver
+
 /*
 The module-level build.gradle file, located in each project/module/ directory, allows you to
 configure build settings for the specific module it is located in.
@@ -50,10 +54,13 @@ android {
             // shrink the code
             minifyEnabled false
 
-            // set to 'false' not to use Proguard but "experimental code shrinker that's built into
-            // the Android plugin for Gradle. This shrinker supports Instant Run, unlike ProGuard."
-            // source: https://developer.android.com/studio/build/shrink-code
-            useProguard false
+//            // set to 'false' not to use Proguard but "experimental code shrinker that's built into
+//            // the Android plugin for Gradle. This shrinker supports Instant Run, unlike ProGuard."
+//            // source: https://developer.android.com/studio/build/shrink-code
+              //useProguard false
+                // Commented out due to Gradle sync issue:
+                // INFO: DSL element 'useProguard' is obsolete and will be removed soon. Use 'android.enableR8' in gradle.properties to switch between R8 and Proguard.
+
 //            ext.enableCrashlytics = false
 
             // allow caching (?) and thus speed up the build
@@ -119,7 +126,7 @@ android {
             // the defaultConfig block instead. You still need to create this flavor.
             // Otherwise, all variants use the "dev" flavor configurations.
         }
-        uiautoTest {
+        uiAutomator {
             dimension "stage"
             versionNameSuffix "-uiauto"
             minSdkVersion 18
@@ -156,6 +163,7 @@ android {
     // Room exported schemas
     sourceSets {
         androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
+        androidTestUiAutomator.assets.srcDirs += files("$projectDir/schemas".toString())
     }
     dataBinding {
         enabled = true
@@ -400,7 +408,9 @@ dependencies {
     androidTestImplementation 'org.mockito:mockito-core:3.2.4'
     androidTestImplementation 'com.azimolabs.conditionwatcher:conditionwatcher:0.2'
 
-    uiautoTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
+    androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
+
+    uiAutomatorImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
 
 
 
@@ -432,5 +442,20 @@ dependencies {
 //    androidTestImplementation "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 }
 
+IDevice.metaClass.setZeroScale {
+    delegate.executeShellCommand("settings put global ${it}_scale 0", NullOutputReceiver.receiver, 1, TimeUnit.SECONDS)
+}
+
+task('connectedDisableAnimations') {
+    AndroidDebugBridge.initIfNeeded(false)
+    def bridge = AndroidDebugBridge.createBridge(android.adbExecutable.path, false)
+    doLast {
+        bridge.devices.each {
+            it.setZeroScale 'window_animation'
+            it.setZeroScale 'transition_animation'
+            it.setZeroScale 'animator_duration'
+        }
+    }
+}
 // =================================================================================================
 apply plugin: 'com.google.gms.google-services'
