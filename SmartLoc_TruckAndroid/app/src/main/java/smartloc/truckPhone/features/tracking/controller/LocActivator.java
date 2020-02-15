@@ -21,10 +21,10 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * Starts and stops tracking locations and updates TrackingButton accordingly.
  */
 //==================================================================================================
-public class TrackingOnOff {
+public class LocActivator {
 
     //Constants
-    private static final String LOG_TAG = "TrackingOnOff";
+    private static final String LOG_TAG = "LocActivator";
     private static final int NOTIFICATION_ID = 1;
 
 
@@ -34,7 +34,8 @@ public class TrackingOnOff {
         MyLog.i(LOG_TAG, "Starting tracking.");
 
         // activate receiving fresh locations and keeping last one available
-        Main.getInstance().getLocTracker().start();
+        // TODO implement properly
+//        Main.getInstance().getLocTracker().start();
 
         // Save current decision of the user for future launches
         Main.getInstance().getStorageTrack().setTrackingEnabled(true);
@@ -50,11 +51,13 @@ public class TrackingOnOff {
     public static void disableTracking() {
         MyLog.i(LOG_TAG, "Stopping tracking.");
 
-        // stop receiving fresh locations
-        Main.getInstance().getLocTracker().stop();
+        // stopTracking receiving fresh locations
+        // TODO uncomment and / or fix after proper implementation of LocActivator and LocTracker
+//        Main.getInstance().getLocTracker().stopLocProvider();
 
         // activate recording receiving fresh locations
-        Main.getInstance().getStorageTrack().setTrackingEnabled(false);
+        // TODO implement properly
+//        Main.getInstance().getStorageTrack().setTrackingEnabled(false);
 
         // if ActvMain is on top now then update tracking button
         updateTrackingButton();

@@ -53,7 +53,7 @@ public class LocReadSave {
 
 //    //----------------------------------------------------------------------------------------------
 //    public static Position getLocationForTracking() {
-//        Location location = getLocation();
+//        Location location = getLastGoodLocation();
 //
 //        if (location != null)
 //            return new Position(location, true);
@@ -86,7 +86,7 @@ public class LocReadSave {
         if (!M.getAppState().isTrackingOn())
             return null;
 
-        return M.getLocTracker().getLocation();
+        return M.getLocTracker().getLastLocation();
     }
 }
 

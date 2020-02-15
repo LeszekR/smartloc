@@ -20,6 +20,8 @@ import java.util.Locale;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.components.exceptions.EProdException;
+import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -28,6 +30,8 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 //==================================================================================================
 public class Util {
+
+    private static final String TAG = "Util";
 
 //    // ENUM
 //    //==============================================================================================
@@ -141,18 +145,33 @@ public class Util {
         return isSameDay(date, yesterday);
     }
 
+    public static long timeToLong(Date date) {
+        // TODO implement it
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+    }
+
+    public static Date longToTime(long lDate) {
+        // TODO implement it
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+    }
+
+    public static long longCurrTime () {
+        // TODO implement it PROPERLY
+        return Calendar.getInstance().getTimeInMillis() / 1000;
+    }
+
     //    //----------------------------------------------------------------------------------------------
 //    public static void exitOld() {
 //        LocReadSave.saveCurrentLocation();
-//        TrackingOnOff.disableTracking();
-//        android.os.Process.killProcess(android.os.Process.myPid());
+//        LocActivator.disableTracking();
+//        android.os.Process.killProcess(apndroid.os.Process.myPid());
 //        System.exitWithLocationSave(1);
 //    }
 
     //----------------------------------------------------------------------------------------------
     public static void exitWithLocationSave(Activity activity) {
         LocReadSave.saveCurrentLocation();
-//        TrackingOnOff.disableTracking();
+//        LocActivator.disableTracking();
         activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
@@ -168,7 +187,7 @@ public class Util {
 //                try {
 //            return Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
 //        } catch (Settings.SettingNotFoundException e) {
-//            MyLog.e(LOG_TAG, "Could not determine if gps is on: " + exceptionToString(e));
+//            MyLog.e(LOG_TAG, "Could not determine if locProviderGps is on: " + exceptionToString(e));
 //            return false;
 //        }
 //    }
@@ -176,7 +195,7 @@ public class Util {
     //----------------------------------------------------------------------------------------------
 
     /**
-     * Method that is responsible for creating various kinds of dialogs describing network errors.
+     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
      *
      * @param activity   Activity on which dialog_window will be displayed
      * @param statusCode HTTP status code

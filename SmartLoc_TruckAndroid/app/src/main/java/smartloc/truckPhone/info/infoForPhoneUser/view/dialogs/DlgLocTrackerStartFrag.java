@@ -16,7 +16,7 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
-import smartloc.truckPhone.features.tracking.controller.TrackingOnOff;
+import smartloc.truckPhone.features.tracking.controller.LocActivator;
 
 public class DlgLocTrackerStartFrag extends DialogFragment {
 
@@ -65,7 +65,7 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
 
             LocReadSave.saveCurrentLocation();
 
-            TrackingOnOff.disableTracking();
+            LocActivator.disableTracking();
 
             int hours = hoursPicker.getValue();
             int minutes = minutesPicker.getValue();

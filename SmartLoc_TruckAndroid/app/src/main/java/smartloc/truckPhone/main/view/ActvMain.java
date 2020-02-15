@@ -23,7 +23,7 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 
-import smartloc.truckPhone.features.tracking.controller.TrackingOnOff;
+import smartloc.truckPhone.features.tracking.controller.LocActivator;
 
 
 //==================================================================================================
@@ -189,7 +189,7 @@ public class ActvMain extends BaseActivity {
                     getResources().getString(R.string.button_yes));
             msgBox.setPositiveButtonListener(v -> {
                         Main.getInstance().getTrackingAutoActivator().disable();
-                        TrackingOnOff.enableTracking();
+                        LocActivator.enableTracking();
                         msgBox.dismiss();
                     }
             );

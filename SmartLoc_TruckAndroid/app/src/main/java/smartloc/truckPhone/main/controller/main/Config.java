@@ -22,6 +22,8 @@ public class Config {
 
     // APP'S PARAMS
     //==============================================================================================
+    public static final String MAIN_TAG = "SMARTLOC";
+
 
     // SERVER ADDRESS
     // ........................................................................
@@ -52,6 +54,11 @@ public class Config {
 
     // TIME INTERVALS FOR UPDATE OF EVERYTHING
     // ........................................................................
+    /** Seconds between location reads by Location Provider */
+    public static final int TRACKING_FAST_INTERVAL = 1;
+    public static final int TRACKING_SLOW_INTERVAL = 900;
+
+
     /** Częstotliwość wywoływania Main.triggerUpdateOfEverything()
      * Ta metoda wywołuje update() na wszystkich obiektach cyklicznie wykonujących jakieś
      * procedury - żądanie hasła, odczyt pozycji, wysłanie pakietów, itd. */

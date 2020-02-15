@@ -76,8 +76,8 @@ public enum Problems {
 
     SIGNAL_LOST(
             null,
-            "SmartLoc needs network but there is no signal here where you are now.",
-            "No gsm signal. To restore it move where your phone detects gsm network."),
+            "SmartLoc needs locProviderNet but there is no signal here where you are now.",
+            "No gsm signal. To restore it move where your phone detects gsm locProviderNet."),
 
     CONN_TIMEOUT(
             null,
@@ -129,8 +129,8 @@ public enum Problems {
 
     NETWORK_OFF(
             "Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.",
-            "SmartLoc needs network. Tap here to turn it on.",
-            "Access to network is needed but it is off. Tap here to turn it on."),
+            "SmartLoc needs locProviderNet. Tap here to turn it on.",
+            "Access to locProviderNet is needed but it is off. Tap here to turn it on."),
 
 
     // GOOGLE

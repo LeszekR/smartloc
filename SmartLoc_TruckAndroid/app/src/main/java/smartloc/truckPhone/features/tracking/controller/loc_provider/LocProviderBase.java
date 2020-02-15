@@ -1,12 +1,16 @@
-package smartloc.truckPhone.features.tracking.controller;
+package smartloc.truckPhone.features.tracking.controller.loc_provider;
 
 import android.content.Context;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
 import android.os.Bundle;
-import androidx.annotation.Nullable;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import lombok.Getter;
+import smartloc.truckPhone.features.tracking.controller.LocTaskRunner;
+import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -16,33 +20,45 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
  * Retrieves location from Android and stores it for later use by {@link LocTracker}.
  */
 //==================================================================================================
-class LocProvider implements LocationListener {
+class LocProviderBase implements LocationListener {
 
-    private LocationManager locationManager;
     private Context context;
-    private String provider;
+    private LocTaskRunner locTaskRunner;
+    private LocationManager locationManager;
+    private Permissions permissions;
+    private String providerType;
 
+    @Getter
     private boolean isRunning = false;
-    @Nullable private Location lastLocation = null;
-//    private long lastTimeMs = 0;
+    @Getter
+    private int lastInterval = -1;
+    @Nullable
+    private Location lastLocation = null;
+
+    //    private long lastTimeMs = 0;
 
     // TODO: wyrzucić po testach **************************
     private Location testLoc;
     // TODO: wyrzucić po testach **************************
 
 
-    //----------------------------------------------------------------------------------------------
-    enum ProviderType {
-        NETWORK_LOCATOR, GPS_LOCATOR
-    }
-
-
     // CONSTRUCTOR
     //==============================================================================================
-    LocProvider(Context context, ProviderType type) {
+    LocProviderBase(
+            @NonNull Context context,
+            @NonNull Permissions permissions,
+            @NonNull LocTaskRunner locTaskRunner,
+            @NonNull LocationManager locationManager,
+            @NonNull String providerType) {
+
         this.context = context;
-        locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
-        provider = (type == ProviderType.NETWORK_LOCATOR) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
+        this.permissions = permissions;
+        this.locTaskRunner = locTaskRunner;
+        this.locationManager = locationManager;
+        this.providerType = providerType;
+
+//        locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
+//        provider = (providerType == ProviderType.NETWORK_LOCATOR) ? LocationManager.NETWORK_PROVIDER : LocationManager.GPS_PROVIDER;
 
         // TODO: wyrzucić po testach **************************
         testLoc = new Location("nikt");
@@ -55,12 +71,14 @@ class LocProvider implements LocationListener {
 
     // PUBLIC
     //==============================================================================================
-    public void start() {
+    public void startTracking(int interval) {
+        lastInterval = interval;
+
         if (!isRunning && checkPermission()) {
 
             locationManager.requestLocationUpdates(
-                    provider,
-                    Config.LOCATION_READSAVE_INTERVAL_MS,
+                    providerType,
+                    interval,
                     Config.MIN_DISTANCE_CHANGE_M,
                     this);
 
@@ -69,11 +87,18 @@ class LocProvider implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void stop() {
-        if (checkPermission() && isRunning) {
+    public void stopTracking() {
+//        if (checkPermission() && isRunning) {
+        if (isRunning) {
             locationManager.removeUpdates(this);
             isRunning = false;
         }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void restartTracking (int interval) {
+        stopTracking();
+        startTracking(interval);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -110,22 +135,23 @@ class LocProvider implements LocationListener {
 //        return lastLocation != null
 //                && timeSinceLastRead < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
 //                && timeSinceLastRead <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
-        return lastLocation != null
-                && System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
+        boolean isFreshEnough = System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
+        return lastLocation != null && isFreshEnough;
     }
 
 
     // LOCATION LISTENER
     //==============================================================================================
     /** Android interface intended to implement app reaction to the phone location change. <p>
-     * It keeps {@link LocProvider#lastLocation} constantly updated to the newest
+     * It keeps {@link LocProviderBase#lastLocation} constantly updated to the newest
      * location calculated by Android. */
     @Override
     public void onLocationChanged(Location location) {
         lastLocation = location;
+        locTaskRunner.runAllFreshLocTasks(location);
     }
 
-    //----------------------------------------------------------------------------------------------
+    //Y----------------------------------------------------------------------------------------------
     @Override
     public void onStatusChanged(String s, int i, Bundle bundle) {}
     @Override
@@ -137,18 +163,6 @@ class LocProvider implements LocationListener {
     // PRIVATE
     //==============================================================================================
     private boolean checkPermission() {
-        return Permissions.checkLocationPermissions(context);
-//        int accessFineLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
-//        boolean accessFineGranted = accessFineLoc == PackageManager.PERMISSION_GRANTED;
-//
-//        int accessCoarseLoc = ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
-//        boolean accessCoarseGranted = accessCoarseLoc == PackageManager.PERMISSION_GRANTED;
-//
-//        return accessFineGranted || accessCoarseGranted;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean isGpsOn() {
-        return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
+        return permissions.checkLocationPermissions(context);
     }
 }

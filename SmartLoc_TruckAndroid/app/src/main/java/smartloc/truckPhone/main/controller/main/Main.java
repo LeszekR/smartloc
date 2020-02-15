@@ -17,23 +17,31 @@ import com.google.firebase.messaging.FirebaseMessaging;
 
 import java.net.HttpURLConnection;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.components.exceptions.EProdException;
+import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.model.StorageOrders;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
+import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
-import smartloc.truckPhone.features.tracking.controller.TrackingOnOff;
 import smartloc.truckPhone.features.tracking.model.StorageTrack;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.main.controller.dagger.AppGraph;
+import smartloc.truckPhone.main.controller.dagger.DaggerAppGraph;
+import smartloc.truckPhone.main.controller.dagger.MainModule;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
@@ -58,7 +66,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 public class Main extends Application implements Application.ActivityLifecycleCallbacks {
 
     //Constants
-    private static final String LOG_TAG = "Main";
+    private static final String TAG = "=MainApplication=";
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
@@ -72,14 +80,38 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private boolean isCurrentOrderActivityForeground = false;
     private boolean isQuickMessagesActivityForeground = false;
 
-    //Instance
+//    // TODO make test of it!
+//    /**
+//     * <tt>Service</tt> of this <tt>Class</tt> will be automatically started by <tt>RestartBroadcastReceiver</tt>
+//     * in case it receives one of OS-sent intents:
+//     * <p>"android.intent.action.BOOT_COMPLETED"
+//     * <p>"android.intent.action.QUICKBOOT_POWERON"
+//     * <p>"android.intent.action.MY_PACKAGE_REPLACED"
+//     */
+//    public static final Class DEFAULT_SERVICE_CLASS = MainServiceLocal.class;
+//
+//    private static final Class serviceClass = MainServiceLocal.class;
+
+    public
+    AppGraph appGraph;
+
     private static Main instance;
+
+    @Inject
+    public Main() {}
+
+
+    // APP START
+    //==============================================================================================
+    public static Main getInstance(){
+        return instance;
+    }
 
     //Data
     @NonNull
     private Sender sender = new Sender();
-    @NonNull
-    private Scheduler scheduler = new Scheduler();
+//    @NonNull
+//    private Scheduler scheduler = new Scheduler();
     @NonNull
     private Receiver receiver = new Receiver();
     @NonNull
@@ -92,6 +124,16 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private LocReadSave locationRecorder = new LocReadSave();
 
     // late-created
+    // DAGGER
+    // .............................................................................................
+    @Inject @Setter
+    protected AppState appState;
+    @Inject @Setter
+    protected LocTracker locTracker;
+
+
+    // TO BE MOVED TO DAGGER
+    // .............................................................................................
     private boolean waitForUserPermissions = false;
     private boolean permissionsGranted;
     private boolean waitForInput = false;
@@ -104,9 +146,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private StorageReqs storageReqs;
     private StorageSend storageSend;
 
-    private AppState appState;
-    private LocTracker locTracker;
-
     // TODO move everything related to dialogs to "dialogs" package
     private DlgNotificationFragment dialogFragment;
     private DlgAskPhoneFrag dlgAskPhoneFrag;
@@ -117,10 +156,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Override
     public void onCreate() {
         super.onCreate();
-        registerActivityLifecycleCallbacks(this);
+        DaggerAppGraph.builder().mainModule(new MainModule(this)).build().inject(this);
+
+        // TODO remove when Dagger is introduced everywhere and Main.getInstance() is redundant
         instance = this;
+
+        registerActivityLifecycleCallbacks(this);
         init();
-        MyLog.i(LOG_TAG, "Application instance created.");
+        MyLog.i(TAG, "Application instance created.");
     }
 
 
@@ -132,21 +175,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
-
-        // TODO Dominik - verify master-development merge choice
-//<<<<<<< HEAD
-//        if (!isActivityChangingConfiguration) {
-//            // Application enters foreground
-//            isAppInForeground = true;
-//
-//            if (activity instanceof ActvMain) {
-//                isMainActivityForeground = true;
-//            } else if (activity instanceof ActvMessages) {
-//                isMessagesActivityForeground = true;
-//            } else if (activity instanceof ActvOrdersAll) {
-//                isAllOrdersActivityForeground = true;
-//            }
-//=======
         if (++activityReferences == 1 && !isActivityChangingConfiguration) {
             isAppInForeground = true;
         }
@@ -198,7 +226,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //=======
     @Override
     public void onActivityStopped(Activity activity) {
-        MyLog.i(LOG_TAG, "ACTIVITY STOPPED");
+        MyLog.i(TAG, "ACTIVITY STOPPED");
 //>>>>>>> development
         isActivityChangingConfiguration = activity.isChangingConfigurations();
 
@@ -246,16 +274,16 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         storageMain = new StorageMain(sharedPrefs);
         storageMsgs = new StorageMsgs(sharedPrefs);
         storageOrders = new StorageOrders(sharedPrefs);
-        storageTrack = new StorageTrack(sharedPrefs);
+//        storageTrack = new StorageTrack(sharedPrefs);
         storageReqs = new StorageReqs(sharedPrefs);
         storageSend = new StorageSend(sharedPrefs);
 
-        appState = new AppState();
-        locTracker = new LocTracker(this);
+//        appState = new AppState();
+//        locTracker = new LocTracker(this);
 
         // debug init
         DebugSettings.doDebugInit();
-        MyLog.v(LOG_TAG, "Initializing.");
+        MyLog.v(TAG, "Initializing.");
 
         // Start the loop of regular sending data, requests, turning on activityComponents, etc.
         // - everything that will be done in regular intervals set in time-interval variables
@@ -321,7 +349,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 try {
                     triggerUpdateOfEverything();
                 } catch (Exception e) {
-                    MyLog.e(LOG_TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
+                    MyLog.e(TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
                 } finally {
                     updateHandler.postDelayed(this, Config.UPDATE_INTERVAL_MS);
                 }
@@ -346,11 +374,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
      */
     private void triggerUpdateOfEverything() {
 
-//        // Permisssions and gps can be switched off by the user while SmartLoc is active but in background.
+//        // Permisssions and locProviderGps can be switched off by the user while SmartLoc is active but in background.
 //        // Therefore they have to be checked regularly here, not only in BaseActivity.onResume().
 //        // If the user switched any of them off - here they will be prompted to switch back on.
 //        // (RODO, phone No and Google services can not but for the sake of code clarity they are
-//        // checked together with permissions and gps in one function. Resuliting verhead is negligible
+//        // checked together with permissions and locProviderGps in one function. Resuliting verhead is negligible
 //        // since only simple values have to be read from shared preferences to check those.)
 //        if (waitPermisRodoPhoneGoogle())
 //            return;
@@ -358,9 +386,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // locTracker may be stopped if the user withdrew permissions.
         // If so - here it is started when the permissions are granted again.
         // Starts tracker of the geographic position of the telephone - it will  record positions
-        // if the user clicks "start tracking", until the user clicks "stop tracking"
+        // if the user clicks "startTracking tracking", until the user clicks "stopTracking tracking"
         if (appState.isTrackingOn() && !locTracker.isRunning())
-            locTracker.start();
+//            locTracker.start();
 
         // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc
         // for <code>LocTracker</code>.
@@ -397,13 +425,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // we will assume the last state of permissions as valid for the time being.
         // (checkAndAskPermissions() called above runs on separate thread.)
         if (!permissionsGranted) {
-            TrackingOnOff.disableTracking();
+            LocActivator.disableTracking();
             return true;
         }
 
         // RODO
         if (!appState.isRodoAccepted()) {
-            TrackingOnOff.disableTracking();
+            LocActivator.disableTracking();
             if (activity != null)
                 ((BaseActivity) activity).startRodoActivity();
             return true;
@@ -418,10 +446,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // PHONE GPS -> TRACKING
         if (appState.isTrackingOn()) {
-            if (Main.getInstance().getLocTracker().isGpsOn())
-                TrackingOnOff.enableTracking();
+            if (appState.isGpsOn())
+//            if (Main.getInstance().getLocTracker().isGpsOn())
+                LocActivator.enableTracking();
             else {
-                TrackingOnOff.disableTracking();
+                LocActivator.disableTracking();
                 if (activity != null)
                     Dialogs.askTurnOnGps(activity);
             }
@@ -561,10 +590,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //GETTERS
     //==============================================================================================
-    public static Main getInstance() {
-        return instance;
-    }
-
     public StorageMain getStorageMain() {
         return storageMain;
     }
@@ -582,7 +607,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     @NonNull
     public Scheduler getScheduler() {
-        return scheduler;
+        // TODO implement it
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+//        return scheduler;
     }
 
     @NonNull

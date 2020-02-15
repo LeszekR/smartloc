@@ -9,19 +9,27 @@ import android.os.Build;
 import java.util.LinkedList;
 import java.util.List;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.AppState;
 
 
 //==================================================================================================
+@Singleton
 public class Permissions {
+
+    protected AppState appState;
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    private Permissions() {
+    @Inject
+    public Permissions(AppState appState) {
+        this.appState = appState;
     }
 
 
@@ -61,15 +69,15 @@ public class Permissions {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean checkLocationPermissions(Context context) {
+    public boolean checkLocationPermissions(Context context) {
 
         // ANDROID VERSION LOWER THAN 6 - read in arePermissionsBuildGuaranteed()
         if (arePermissionsBuildGuaranteed())
             return true;
 
 
-        // If GPS is off we will need network to provide our location
-        if (!Main.getInstance().getLocTracker().isGpsOn()) {
+        // If GPS is off we will need locProviderNet to provide our location
+        if (!appState.isGpsOn()) {
             String[] NETWORK_PERMISSIONS_ARRAY = {
                     Manifest.permission.INTERNET,
                     Manifest.permission.ACCESS_NETWORK_STATE

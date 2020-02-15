@@ -78,7 +78,7 @@ public class DebugSettings {
         setConf("MyInstanceIDService", false);
         setConf("TextMessage", false);
         setConf("TextMessageUtility", false);
-        setConf("TrackingOnOff", false);
+        setConf("LocActivator", false);
         setConf("Util", false);
 
         setConf("COMPRESSOR", true);

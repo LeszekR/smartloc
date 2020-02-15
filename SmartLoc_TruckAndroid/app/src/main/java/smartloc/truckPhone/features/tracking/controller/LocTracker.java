@@ -1,17 +1,26 @@
 package smartloc.truckPhone.features.tracking.controller;
 
-import android.content.Context;
 import android.location.Location;
+
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProvider;
+import smartloc.truckPhone.features.tracking.model.Position;
+import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 /**
- * Keeps the last locations received by its objects gps and network of class {@link LocProvider}.
+ * Keeps the last locations received by its objects locProviderGps and locProviderNet of class <code>LocProviderBase</code>}.
  * <p>
  * Returns the best location it has access to at given moment by trying to get it:<br>
- * 1. from gps,<br>
- * 2. if not possible then from network<br>
+ * 1. from locProviderGps,<br>
+ * 2. if not possible then from locProviderNet<br>
  * 3. (not implemented since seems conterproductive to the app's goal: there is possibility to do this:
  * if reading current location is not permitted at the moment then it might return the last
  * known location from those sources.)<br>
@@ -19,7 +28,7 @@ import androidx.annotation.Nullable;
  * <p>
  * =================================================================================================
  * MECHANIZM REJESTROWANIA POZYCJI:<br>
- * 1. metoda Main.init()-> LocTracker.start() uruchamia
+ * 1. metoda Main.init()-> LocTracker.startTracking() uruchamia
  * serwis Android, który cyklicznie wywołuje callback LocationTrackerProvider.onLocationChanged()
  * <br><br>
  * 2. ten callback wykonuje czynności gdy upłynie wymagany okres od ostatniego odczytu pozycji
@@ -38,77 +47,82 @@ import androidx.annotation.Nullable;
 //==================================================================================================
 public class LocTracker {
 
-    private boolean isRunning;
+    private final String LOG_TAG = "LocTracker";
 
-    private LocProvider gps;
-    private LocProvider network;
+    private boolean isRunning = false;
+
+    private Main main;
+    private AppState appState;
+    private LocTaskRunner locTaskRunner;
+    private LocProvider locProvider;
+    private Scheduler scheduler;
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    public LocTracker(@NonNull Context context) {
-        gps = new LocProvider(context, LocProvider.ProviderType.GPS_LOCATOR);
-        network = new LocProvider(context, LocProvider.ProviderType.NETWORK_LOCATOR);
-        isRunning = false;
+    @Inject
+    public LocTracker(@NonNull Main main,
+                      @NonNull AppState appState,
+                      @NonNull LocTaskRunner locTaskRunner,
+                      @NonNull LocProvider locProvider,
+                      @NonNull Scheduler scheduler) {
+
+        this.main = main;
+        this.appState = appState;
+        this.locTaskRunner = locTaskRunner;
+        this.locProvider = locProvider;
+        this.scheduler = scheduler;
     }
 
 
     // PUBLIC (LOCATION TRACKER implementation)
     //==============================================================================================
-    public void start() {
-        if (!isRunning) {
-            gps.start();
-            network.start();
-            isRunning = true;
+//    public void start() {
+//        if (!isRunning) {
+//            //    Config.LOCATION_READSAVE_INTERVAL_MS
+////            locProvider.startLocating();
+//            isRunning = true;
+//        }
+//    }
+
+    //----------------------------------------------------------------------------------------------
+    private void setSavePositionInterval () {
+        int interval = appState.isFastTracking() ?
+                Config.TRACKING_FAST_INTERVAL :
+                Config.TRACKING_SLOW_INTERVAL;
+        locTaskRunner.setTaskInterval(LocTaskRunner.LocTrackerTasks.SAVE_POSITION, interval);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void savePosition (Location location) {
+        if (location != null) {
+            Position position = new Position(location, true);
+            scheduler.savePosition(position);
+
+            MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
         }
     }
 
     //----------------------------------------------------------------------------------------------
-    public void stop() {
-        if (isRunning) {
-            gps.stop();
-            network.stop();
-            isRunning = false;
-        }
+    private void startLocProvider(int interval) {
+        locProvider.startLocating(interval);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void stopLocProvider() {
+        locProvider.stopLocating();
     }
 
     //----------------------------------------------------------------------------------------------
     @Nullable
-    public Location getLocation() {
-        Location location = gps.getLocation();
-        if (location != null)
-            return location;
-        return network.getLocation();
+    public Location getLastLocation() {
+        return locProvider.getLastGoodLocation();
     }
-
-//    //----------------------------------------------------------------------------------------------
-//    @Nullable
-//    public Location getPossiblyStaleLocation() {
-//        Location location = gps.getPossiblyStaleLocation();
-//        if (location != null)
-//            return location;
-//        return network.getPossiblyStaleLocation();
-//    }
-//
-//    //----------------------------------------------------------------------------------------------
-//    public boolean hasLocation() {
-//        return gps.hasLocation() || network.hasLocation();
-//    }
-//
-//    //----------------------------------------------------------------------------------------------
-//    public boolean hasPossiblyStaleLocation() {
-//        return gps.hasPossiblyStaleLocation() || network.hasPossiblyStaleLocation();
-//    }
 
 
     // GETTERS
     //==============================================================================================
     public boolean isRunning() {
         return isRunning;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean isGpsOn() {
-        return gps.isGpsOn();
     }
 }

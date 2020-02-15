@@ -1,0 +1,262 @@
+package smartloc.truckPhone.components.model;
+
+import android.content.SharedPreferences;
+
+import java.util.Set;
+
+import smartloc.truckPhone.main.controller.main.Main;
+
+import static android.content.Context.MODE_PRIVATE;
+
+
+/**
+ * Provider of write and read acces to the app's private {@link SharedPreferences}.
+ */
+public class StorageBase {
+
+    private final int defaultIntOnEmpty = -1;
+    private final long defaultLongOnEmpty = -1;
+    private final float defaultFloatOnEmpty = (float) -1.0;
+    private final boolean defaultBoolOnEmpty = false;
+    private final String defaultStringOnEmpty = null;
+    private final Set<String> defaultStringSetOnEmpty = null;
+
+    private SharedPreferences storage;
+
+
+    // DAGGER
+    // =============================================================================================
+    public StorageBase(Main main, String sharedPrefsId) {
+//        Context main = Main.getInstance();
+//        String prefsId = main.getString(R.string.SHARED_PREFS_PULSE_MONITOR);
+//        storage = main.getSharedPreferences(prefsId, MODE_PRIVATE);
+        storage = main.getSharedPreferences(sharedPrefsId, MODE_PRIVATE);
+    }
+
+    // String
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Writes <code>String </code>to app's private <code>SharedPreferences</code> synchronously -
+     * will block main thread. Therefore use only where synchronous write is necessary.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data value to be stored in {@link StorageBase} (app's private <code>SharedPreferences</code>).
+     */
+    public void stringCommit(Enum key, String data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putString(key.name(), data);
+        editor.commit();
+    }
+
+    /**
+     * Writes to app's public <code>SharedPreferences</code> asynchronously.
+     * <p>Do not use for passing data or settings between Android objects like <code>Service</code>
+     * or <code>Activity</code> which are to be used by following instructions passed with Android background
+     * process (like <code>Intent</code>, <code>startService</code>, <code>unbindServie</code>, etc),
+     * since they are asynchronous and it will end up in
+     * race conditions.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void stringApply(Enum key, String data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putString(key.name(), data);
+        editor.apply();
+    }
+
+    public String readString(Enum key) {
+        return storage.getString(key.name(), defaultStringOnEmpty);
+    }
+
+
+    // boolean
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
+     * will block main thread. Therefore use only where synchronous write is necessary.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void boolCommit(Enum key, boolean data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putBoolean(key.name(), data);
+        editor.commit();
+    }
+
+    /**
+     * Writes to app's public <code>SharedPreferences</code> asynchronously.
+     * <p>Do not use for passing data or settings between Android objects like <code>Service</code>
+     * or <code>Activity</code> which are to be used by following instructions passed with Android background
+     * process (like <code>Intent</code>, <code>startService</code>, <code>unbindServie</code>, etc),
+     * since they are asynchronous and it will end up in
+     * race conditions.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void boolApply(Enum key, boolean data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putBoolean(key.name(), data);
+        editor.apply();
+    }
+
+    public boolean readBool(Enum key) {
+        return storage.getBoolean(key.name(), defaultBoolOnEmpty);
+    }
+
+
+    // int
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
+     * will block main thread. Therefore use only where synchronous write is necessary.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data alue to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void intCommit(Enum key, int data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putInt(key.name(), data);
+        editor.commit();
+    }
+
+    /**
+     * Writes to app's public <code>SharedPreferences</code> asynchronously.
+     * <p>Do not use for passing data or settings between Android objects like <code>Service</code>
+     * or <code>Activity</code> which are to be used by following instructions passed with Android background
+     * process (like <code>Intent</code>, <code>startService</code>, <code>unbindServie</code>, etc),
+     * since they are asynchronous and it will end up in
+     * race conditions.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void intApply(Enum key, int data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putInt(key.name(), data);
+        editor.apply();
+    }
+
+    public int readInt(Enum key) {
+        return storage.getInt(key.name(), defaultIntOnEmpty);
+    }
+
+
+    // long
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
+     * will block main thread. Therefore use only where synchronous write is necessary.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void longCommit(Enum key, long data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putLong(key.name(), data);
+        editor.commit();
+    }
+
+    /**
+     * Writes to app's public <code>SharedPreferences</code> asynchronously.
+     * <p>Do not use for passing data or settings between Android objects like <code>Service</code>
+     * or <code>Activity</code> which are to be used by following instructions passed with Android background
+     * process (like <code>Intent</code>, <code>startService</code>, <code>unbindServie</code>, etc),
+     * since they are asynchronous and it will end up in
+     * race conditions.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void longApply(Enum key, long data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putLong(key.name(), data);
+        editor.apply();
+    }
+
+    public long readLong(Enum key) {
+        return storage.getLong(key.name(), defaultLongOnEmpty);
+    }
+
+
+    // float
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
+     * will block main thread. Therefore use only where synchronous write is necessary.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void floatCommit(Enum key, float data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putFloat(key.name(), data);
+        editor.commit();
+    }
+
+    /**
+     * Writes to app's public <code>SharedPreferences</code> asynchronously.
+     * <p>Do not use for passing data or settings between Android objects like <code>Service</code>
+     * or <code>Activity</code> which are to be used by following instructions passed with Android background
+     * process (like <code>Intent</code>, <code>startService</code>, <code>unbindServie</code>, etc),
+     * since they are asynchronous and it will end up in
+     * race conditions.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void floatApply(Enum key, float data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putFloat(key.name(), data);
+        editor.apply();
+    }
+
+    public float readFloat(Enum key) {
+        return storage.getFloat(key.name(), defaultFloatOnEmpty);
+    }
+
+
+    // StringSet
+    // ---------------------------------------------------------------------------------------------
+
+    /**
+     * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
+     * will block main thread. Therefore use only where synchronous write is necessary.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void stringSetCommit(Enum key, Set<String> data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putStringSet(key.name(), data);
+        editor.commit();
+    }
+
+    /**
+     * Writes to app's public <code>SharedPreferences</code> asynchronously.
+     * <p>Do not use for passing data or settings between Android objects like <code>Service</code>
+     * or <code>Activity</code> which are to be used by following instructions passed with Android background
+     * process (like <code>Intent</code>, <code>startService</code>, <code>unbindServie</code>, etc),
+     * since they are asynchronous and it will end up in
+     * race conditions.
+     *
+     * @param key  key of the value in {@link StorageBase}
+     * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     */
+    public void stringSetApply(Enum key, Set<String> data) {
+        SharedPreferences.Editor editor = storage.edit();
+        editor.putStringSet(key.name(), data);
+        editor.apply();
+    }
+
+    public Set<String> readStringSet(Enum key) {
+        return storage.getStringSet(key.name(), defaultStringSetOnEmpty);
+    }
+}

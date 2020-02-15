@@ -1,6 +1,12 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 
 import android.graphics.Bitmap;
+
+import java.util.List;
+import java.util.Set;
+
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -10,11 +16,13 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSender_Sms;
 import smartloc.truckPhone.netGsmComm.model.StorageSend;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.*;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmTextMessageReception;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmTextMessageView;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessage;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessageWithImage;
 import smartloc.truckPhone.utils.debugTools.MyLog;
-
-import java.util.List;
-import java.util.Set;
 
 
 /**
@@ -28,6 +36,12 @@ public class Scheduler {
 
     //Constants
     private static final String LOG_TAG = "Scheduler";
+
+
+    // CONSTRUCTOR
+    //==============================================================================================
+    @Inject
+    protected Scheduler() {}
 
 
     // PUBLIC

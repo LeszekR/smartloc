@@ -44,7 +44,7 @@ public class Sender {
     //----------------------------------------------------------------------------------------------
     /**
      * Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
-     * First will try to send them via network, if that fails - via sms.
+     * First will try to send them via locProviderNet, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
 
@@ -78,7 +78,7 @@ public class Sender {
 
 
         // ---SMS---
-        // Sending via network will have removed all successfully sent packets,
+        // Sending via locProviderNet will have removed all successfully sent packets,
         // hence we need to get new packetsToSend and check if there are any left.
         // See : RawSender_Http.handleAsyncHttpRequestResponse()
         packetsToSend = Main.getInstance().getStorageSend().getPacketsToSend();
