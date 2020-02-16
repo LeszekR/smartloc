@@ -14,6 +14,7 @@ public class LoopTask {
     @Nullable public Long timeNextRun;
     @Nullable public Integer nReps;
     public boolean storeTime;
-    public boolean checkSuccess;
-    @NonNull public Runnable taskToRun;
+    public boolean selfSetNextRun;
+    public boolean runOnceAndRemove;
+    @NonNull public Runnable callback;
 }

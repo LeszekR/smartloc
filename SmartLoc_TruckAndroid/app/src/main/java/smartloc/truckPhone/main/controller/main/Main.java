@@ -40,7 +40,6 @@ import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.dagger.AppGraph;
-import smartloc.truckPhone.main.controller.dagger.DaggerAppGraph;
 import smartloc.truckPhone.main.controller.dagger.MainModule;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
@@ -271,7 +270,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // instantiate late-created components
         sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
-        storageMain = new StorageMain(sharedPrefs);
+//        storageMain = new StorageMain(sharedPrefs);
         storageMsgs = new StorageMsgs(sharedPrefs);
         storageOrders = new StorageOrders(sharedPrefs);
 //        storageTrack = new StorageTrack(sharedPrefs);

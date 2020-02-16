@@ -1,18 +1,54 @@
 package smartloc.truckPhone.main.model;
 
-import android.content.SharedPreferences;
-import smartloc.truckPhone.components.storageComponents.BaseStorage;
+import javax.inject.Inject;
+
+import smartloc.truckPhone.components.model.StorageBase;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.controller.main.MainTaskRunner;
 
 
 //==================================================================================================
-public class StorageMain extends BaseStorage {
+public class StorageMain extends StorageBase {
+
+    private static final String TAG = "StorageMain";
+
+    private enum SKeys {
+    }
+
+    // CONSTRUCTOR
+    //==============================================================================================
+    @Inject
+    public StorageMain(Main main) {
+        super(main, "STORAGE_MAIN");
+    }
+
+
+    // WRITE, READ
+    //==============================================================================================
+    public void setTimeAutostartTracking(Long time) {
+        longApply(MainTaskRunner.ETasks.AUTOSTART_TRACKING, time);
+    }
+    public Long getTimeAutostartTracking () {
+        return readLong(MainTaskRunner.ETasks.AUTOSTART_TRACKING);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void setTimeSlowDownTracking(Long time) {
+        longApply(MainTaskRunner.ETasks.SLOW_DOWN_TRACKING, time);
+    }
+    public Long getTimeSlowDownTracking () {
+        return readLong(MainTaskRunner.ETasks.SLOW_DOWN_TRACKING);
+    }
+
+
+
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    public StorageMain(SharedPreferences sharedPrefs) {
-        super(sharedPrefs);
-    }
+//    public StorageMain(SharedPreferences sharedPrefs) {
+//        super(sharedPrefs);
+//    }
 
 
     // PUBLIC

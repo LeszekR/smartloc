@@ -1,10 +1,10 @@
 package smartloc.truckPhone.components.taskRunner;
 
 import java.util.ArrayList;
-import java.util.Objects;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import lombok.Getter;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.model.StorageBase;
@@ -15,6 +15,7 @@ public abstract class TaskRunner {
 
     private static final String TAG = "TaskRunner";
 
+    @Getter
     private ArrayList<LoopTask> tasks = new ArrayList<>();
     private int loopInterval;
     private StorageBase storage;
@@ -22,6 +23,7 @@ public abstract class TaskRunner {
 
     // ABSTRACT
     // =============================================================================================
+
     /**
      * Here all tasks must be created by calling <tt>addNewTask</tt> for each.
      */
@@ -39,7 +41,6 @@ public abstract class TaskRunner {
     public TaskRunner(StorageBase storage) {
         this.storage = storage;
         createTasks();
-        initTaskRunTimes();
     }
 
 
@@ -48,20 +49,20 @@ public abstract class TaskRunner {
     public void addNewTask(
             @NonNull Enum id,
             int interval,
-            boolean isActive,
-            @NonNull Long timeNextRun,
-            @NonNull Integer nReps,
+            boolean active,
+            Integer nReps,
             boolean storeTime,
-            boolean checkSuccess,
+            boolean selfSetNextRun,
+            boolean runOnceAndRemove,
             @NonNull Runnable callback) {
 
-        LoopTask task = new LoopTask(
-                id, interval, isActive, timeNextRun, nReps, storeTime, checkSuccess, callback);
+        long timeNextRun = readTaskTime(id);
 
-        tasks.add(task);
-
-        if (storeTime)
-            storeTaskTime(task, timeNextRun);
+        tasks.add(new LoopTask(
+                id, interval,
+                active, timeNextRun, nReps,
+                storeTime, selfSetNextRun, runOnceAndRemove,
+                callback));
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -70,14 +71,15 @@ public abstract class TaskRunner {
     }
 
     // ----------------------------------------------------------------------------------------------
-    public int enableTask(@NonNull Enum id, @NonNull LoopTaskEnableParams params) {
+    public int enableTask(@NonNull Enum id, @Nullable LoopTaskParams params) {
+        if (params == null)
+            params = new LoopTaskParams();
+
         LoopTask task = getTask(id);
 
         if (task.active && !params.forceRestart)
             return loopInterval;
 
-        // TODO verify removal of the terenary - seems wrong since if runOnStart task is run immediately
-//        long tNext = Util.getCurrentTimestamp() + (params.runOnStart ? 0 : task.interval);
         long tNext = Util.getCurrentTimestamp() + task.interval;
 
         task.active = true;
@@ -88,7 +90,7 @@ public abstract class TaskRunner {
             storeTaskTime(task, tNext);
 
         if (params.runOnStart)
-            task.taskToRun.run();
+            task.callback.run();
 
         return adjustInterval();
     }
@@ -98,10 +100,10 @@ public abstract class TaskRunner {
         LoopTask task = getTask(id);
 
         task.active = false;
-        task.timeNextRun = null;
-
-        if (task.storeTime)
-            storeTaskTime(task, null);
+//        task.timeNextRun = null;
+//
+//        if (task.storeTime)
+//            storeTaskTime(task, null);
 
         return adjustInterval();
     }
@@ -109,6 +111,29 @@ public abstract class TaskRunner {
 
     // RUN TASK TOOLS
     // =============================================================================================
+    public void runAllTasks() {
+        ArrayList<LoopTask> runList = getRunList();
+        for (LoopTask task : runList)
+            task.callback.run();
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    private ArrayList<LoopTask> getRunList() {
+
+        ArrayList<LoopTask> runList = new ArrayList<>();
+        ArrayList<LoopTask> removeList = new ArrayList<>();
+
+        synchronized (this) {
+            for (LoopTask task : tasks) {
+                runList.add(task);
+                if (task.runOnceAndRemove) removeList.add(task);
+            }
+            tasks.removeAll(removeList);
+        }
+        return runList;
+    }
+
+    // ----------------------------------------------------------------------------------------------
     protected int adjustInterval() {
         int minInterv = Integer.MAX_VALUE;
 
@@ -144,19 +169,19 @@ public abstract class TaskRunner {
         if (task.nReps != null && task.nReps <= 0)
             return false;
 
-        if (Objects.requireNonNull(task).timeNextRun > timeNow)
+        if (task.timeNextRun > timeNow)
             return false;
 
         // task like sendNow should try repeatedly, others, e.g. - REMINDERS will only succeed
         // if app is visible, if not then TASK_RUNNER should keep nReps and tNext unchanged,
         // otherwise after one failure REMINDERS will not show when it becomes possible
         //
-        // Tasks that do checkSuccess must be deactivated manually or have nReps or will run forever
+        // Tasks that do selfSetNextRun must be deactivated manually or have nReps or will run forever
         // E.g. REMINDERS must call setTaskNextRun() in its onStart()
         // TODO make sure REMINDERS call mainTaskRunner.setTaskNextRun() in its onStart()
-        if (!task.checkSuccess)
+        if (!task.selfSetNextRun)
             setTaskNextRun(task, timeNow);
-        
+
         return true;
     }
 
@@ -184,18 +209,17 @@ public abstract class TaskRunner {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private void storeTaskTime(@NonNull LoopTask task, @Nullable Long timeNextRun) {
-        storage.longApply(getTaskStorageId(task), timeNextRun);
+    private void storeTaskTime(@NonNull LoopTask task, long timeNextRun) {
+        storage.longApply(getTaskStorageId(task.id), timeNextRun);
     }
 
     // ---------------------------------------------------------------------------------------------
-    private void initTaskRunTimes() {
-        for (LoopTask task : tasks)
-            task.timeNextRun = storage.readLong(getTaskStorageId(task));
+    private long readTaskTime(@NonNull Enum id) {
+        return storage.readLong(getTaskStorageId(id));
     }
 
     // ---------------------------------------------------------------------------------------------
-    private String getTaskStorageId(@NonNull LoopTask task) {
-        return task.id + "_timeNextRun";
+    private String getTaskStorageId(@NonNull Enum id) {
+        return id.name() + "_timeNextRun";
     }
 }

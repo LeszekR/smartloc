@@ -24,6 +24,7 @@ class LocProviderBase implements LocationListener {
 
     private Context context;
     private LocTaskRunner locTaskRunner;
+//    private LocTracker locTracker;
     private LocationManager locationManager;
     private Permissions permissions;
     private String providerType;
@@ -47,12 +48,14 @@ class LocProviderBase implements LocationListener {
     LocProviderBase(
             @NonNull Context context,
             @NonNull Permissions permissions,
+//            @NonNull LocTracker locTracker,
             @NonNull LocTaskRunner locTaskRunner,
             @NonNull LocationManager locationManager,
             @NonNull String providerType) {
 
         this.context = context;
         this.permissions = permissions;
+//        this.locTracker= locTracker;
         this.locTaskRunner = locTaskRunner;
         this.locationManager = locationManager;
         this.providerType = providerType;
@@ -135,7 +138,9 @@ class LocProviderBase implements LocationListener {
 //        return lastLocation != null
 //                && timeSinceLastRead < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
 //                && timeSinceLastRead <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
-        boolean isFreshEnough = System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
+        assert lastLocation != null;
+        boolean isFreshEnough =
+                System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
         return lastLocation != null && isFreshEnough;
     }
 
