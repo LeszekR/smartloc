@@ -90,7 +90,7 @@ android {
                 output.versionCodeOverride = minutesSinceEpoch;
                 output.versionNameOverride = minutesSinceEpoch + "-" + variant.flavorName;
             }
-//            if (variant.buildType.name == "release") {
+//            if (variant.buildType.id == "release") {
 //                variant.mergedFlavor.versionCode = minutesSinceEpoch;
 //                variant.mergedFlavor.versionName = minutesSinceEpoch + "-" + variant.flavorName;
 //            }
@@ -228,8 +228,8 @@ android {
 //            // Sets JVM argument(s) for the test JVM(s).
 //            jvmArgs '-XX:MaxPermSize=256m'
 //
-//            // You can also check the task name to apply options to only the tests you specify.
-//            if (it.name == 'testDebugUnitTest') {
+//            // You can also check the task id to apply options to only the tests you specify.
+//            if (it.id == 'testDebugUnitTest') {
 //                systemProperty 'debug', 'true'
 //            }
 //        }

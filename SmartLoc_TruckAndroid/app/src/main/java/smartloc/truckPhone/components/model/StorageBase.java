@@ -183,7 +183,7 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void longApply(Enum key, long data) {
+    public void longApply(@NonNull Enum key, long data) {
         longApply(key.name(), data);
     }
     public void longApply(@NonNull String key, long data) {

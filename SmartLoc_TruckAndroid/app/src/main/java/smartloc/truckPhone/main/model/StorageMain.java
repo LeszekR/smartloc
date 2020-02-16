@@ -43,11 +43,11 @@ public class StorageMain extends BaseStorage {
     //     THIS.taskTimes.put(geofencing, 0);
     // }
 
-    // getTaskTime (taskName) {
-    //     return THIS.taskTimes[taskName];
+    // getTaskTime (id) {
+    //     return THIS.taskTimes[id];
     // }
 
-    // setTaskTime (taskName, tNext) {
-    //     THIS.taskTimes[taskName] = tNext;
+    // setTaskTime (id, tNext) {
+    //     THIS.taskTimes[id] = tNext;
     // }
 }

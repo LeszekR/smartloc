@@ -28,12 +28,12 @@ public class TestUtil {
 
     //----------------------------------------------------------------------------------------------
     /**
-     * Method for finding application by its name in Recent Apps. Useful when simulating unexpected
+     * Method for finding application by its id in Recent Apps. Useful when simulating unexpected
      * situation that causes activity go into background.
      * @author Dominik Kreński
      * @since 2019-02-22
      * @param device test device instance
-     * @param appName name of the application that should be finded
+     * @param appName id of the application that should be finded
      * @return element found in Recent Apps
      * @throws UiObjectNotFoundException
      */
@@ -92,7 +92,7 @@ public class TestUtil {
      * @author Dominik Kreński
      * @since 2019-02-22
      * @param device test device instance
-     * @param appName name of the application
+     * @param appName id of the application
      * @param launchTime time to wait for UI element to appear
      * @throws UiObjectNotFoundException
      * @throws RemoteException

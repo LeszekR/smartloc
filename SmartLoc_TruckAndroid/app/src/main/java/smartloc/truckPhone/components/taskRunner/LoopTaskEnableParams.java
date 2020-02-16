@@ -1,27 +1,27 @@
 package smartloc.truckPhone.components.taskRunner;
 
-public final class LoopTaskParams {
+public final class LoopTaskEnableParams {
 
     public boolean runOnStart = true;
     public Integer nReps = null;
     public boolean forceRestart = false;
 
 
-//    public static LoopTaskParams build() {
-//        return new LoopTaskParams();
+//    public static LoopTaskEnableParams build() {
+//        return new LoopTaskEnableParams();
 //    }
     
-    public LoopTaskParams withRunOnStart (boolean runOnStart) {
+    public LoopTaskEnableParams withRunOnStart (boolean runOnStart) {
         this.runOnStart = runOnStart;
         return this;
     }
 
-    public LoopTaskParams withNReps (int nReps) {
+    public LoopTaskEnableParams withNReps (int nReps) {
         this.nReps = nReps;
         return this;
     }
 
-    public LoopTaskParams withForceRestart (boolean forceRestart) {
+    public LoopTaskEnableParams withForceRestart (boolean forceRestart) {
         this.forceRestart = forceRestart;
         return this;
     }

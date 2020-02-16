@@ -6,14 +6,14 @@ import lombok.NonNull;
 
 @NonNull
 @AllArgsConstructor
-public abstract class LoopTask {
+public class LoopTask {
 
-    public String taskName;
+    @NonNull public Enum id;
     public int interval;
-    public boolean isActive;
-    public long timeNextRun;
+    public boolean active;
+    @Nullable public Long timeNextRun;
     @Nullable public Integer nReps;
     public boolean storeTime;
-
-    public abstract void runTask();
+    public boolean checkSuccess;
+    @NonNull public Runnable taskToRun;
 }

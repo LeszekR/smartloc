@@ -95,10 +95,15 @@ public class LocTracker {
 
     //----------------------------------------------------------------------------------------------
     private void setSavePositionInterval () {
+
         int interval = appState.isFastTracking() ?
                 Config.TRACKING_FAST_INTERVAL :
                 Config.TRACKING_SLOW_INTERVAL;
-        locTaskRunner.setTaskInterval(LocTaskRunner.LocTrackerTasks.SAVE_POSITION, interval);
+
+        int newInterval = locTaskRunner.setTaskInterval(LocTaskRunner.ETasks.SAVE_POSITION, interval);
+
+        if (locProvider.getLastInterval() != newInterval)
+            locProvider.changeLocatingInterval(newInterval);
     }
 
     //----------------------------------------------------------------------------------------------

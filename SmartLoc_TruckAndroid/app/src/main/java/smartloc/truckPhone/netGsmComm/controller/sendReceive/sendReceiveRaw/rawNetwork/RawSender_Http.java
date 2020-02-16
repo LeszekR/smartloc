@@ -380,12 +380,12 @@ public class RawSender_Http {
 
     //----------------------------------------------------------------------------------------------
     private void printContentDisposition(String fieldName, Writer writer) throws IOException {
-        writer.write("Content-Disposition: form-data; name=\"" + fieldName + "\"\r\n");
+        writer.write("Content-Disposition: form-data; id=\"" + fieldName + "\"\r\n");
     }
 
     //----------------------------------------------------------------------------------------------
     private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
-        writer.write("Content-Disposition: form-data; name=\"" +
+        writer.write("Content-Disposition: form-data; id=\"" +
                 fieldName + "\";filename=\"" +
                 filename + "\"\r\n");
     }

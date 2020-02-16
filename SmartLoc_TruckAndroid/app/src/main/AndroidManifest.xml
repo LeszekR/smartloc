@@ -92,21 +92,21 @@
             </intent-filter>
         </service>
 
-        <!-- <service android:name=".tracking.trackingService.LocationReadSave_service"/> -->
-        <!-- <receiver android:name=".tracking.trackingService.LocationReadSave_receiver"> -->
+        <!-- <service android:id=".tracking.trackingService.LocationReadSave_service"/> -->
+        <!-- <receiver android:id=".tracking.trackingService.LocationReadSave_receiver"> -->
         <!-- <intent-filter> -->
-        <!-- <action android:name="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" /> -->
+        <!-- <action android:id="smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM" /> -->
         <!-- </intent-filter> -->
         <!-- </receiver> -->
 
-        <!-- <service android:name=".tracking.trackingService.LocationSend_service"/> -->
-        <!-- <receiver android:name=".tracking.trackingService.LocationSend_receiver"> -->
+        <!-- <service android:id=".tracking.trackingService.LocationSend_service"/> -->
+        <!-- <receiver android:id=".tracking.trackingService.LocationSend_receiver"> -->
         <!-- <intent-filter> -->
-        <!-- <action android:name="LOCATION_SEND_RECEIVER"/> -->
+        <!-- <action android:id="LOCATION_SEND_RECEIVER"/> -->
         <!-- </intent-filter> -->
         <!-- </receiver> -->
 
-        <!-- <service android:name=".tracking.MonitorLocations_service" /> -->
+        <!-- <service android:id=".tracking.MonitorLocations_service" /> -->
 
 
         <!--OTHER-->

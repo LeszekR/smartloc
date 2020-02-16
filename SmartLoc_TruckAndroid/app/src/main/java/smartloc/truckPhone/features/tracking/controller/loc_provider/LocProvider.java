@@ -7,6 +7,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import lombok.Getter;
 import smartloc.truckPhone.main.model.AppState;
 
 @Singleton
@@ -16,6 +17,7 @@ public class LocProvider {
     private LocProviderGps locProviderGps;
     private LocProviderNet locProviderNet;
 
+    @Getter
     private int lastInterval = -1;
 
 

@@ -10,7 +10,7 @@ import smartloc.truckPhone.components.taskRunner.TaskRunner;
 @Singleton
 public class LocTaskRunner extends TaskRunner {
 
-    public enum LocTrackerTasks {
+    public enum ETasks {
         SAVE_POSITION
     }
 

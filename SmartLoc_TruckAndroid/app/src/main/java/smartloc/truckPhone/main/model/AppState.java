@@ -81,8 +81,8 @@ public class AppState {
 
 
     // ----------------------------------------------------------------------------------------------
-    // private checkRequirement (name) {
-    //     switch (name)
+    // private checkRequirement (id) {
+    //     switch (id)
     //         return ... result of the requirement checking method;
     // }
 
@@ -94,7 +94,7 @@ public class AppState {
 
     // REQUIREMENTS
     // ----------------------------------------------------------------------------------------------
-    // apstHasPermission (name) {
+    // apstHasPermission (id) {
     //     ... return ANDROID.andrHasPermission (type) ... (is implemented);
     // }
 

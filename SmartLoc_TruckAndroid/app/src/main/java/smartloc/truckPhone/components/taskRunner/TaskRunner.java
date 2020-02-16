@@ -1,6 +1,7 @@
 package smartloc.truckPhone.components.taskRunner;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -9,154 +10,192 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.utils.Util;
 
+// TODO test the whole class after implementing as LocTaskRunner or / and MainTaskRunner
 public abstract class TaskRunner {
 
     private static final String TAG = "TaskRunner";
 
-    private final String NEXT_RUN_POSTFIX = "_nextRun";
     private ArrayList<LoopTask> tasks = new ArrayList<>();
     private int loopInterval;
     private StorageBase storage;
 
 
-    public TaskRunner (StorageBase storage) {
-        this.storage = storage;
-    }
-
-
     // ABSTRACT
-    // ----------------------------------------------------------------------------------------------
-
-    /** Here
-     * - all tasks must be created
-     * - each has to be added to <tt>tasks</tt>
-     * -
+    // =============================================================================================
+    /**
+     * Here all tasks must be created by calling <tt>addNewTask</tt> for each.
      */
-    protected abstract void initTasks();
-//     {
-//         override: MAIN_LOOP.initTasks_ML;
-//         override: LOC_TRACKER.initTasks_LT;
-//     }
+    protected abstract void createTasks();
 
     // protected abstract restartLoop () {
     //     override: MAIN_LOOP.restartLoop_ML;
     //     override: LOC_TRACKER.restartLoop_LT;
     // }
 
-    protected void addTask(@NonNull LoopTask task) {
+
+    // CONSTRUCTOR, INIT
+    // =============================================================================================
+    // Do NOT inject dependencies here - DI will be done in implementing classes
+    public TaskRunner(StorageBase storage) {
+        this.storage = storage;
+        createTasks();
+        initTaskRunTimes();
+    }
+
+
+    // CREATE, DELETE, ENABLE, DISABLE TASKS
+    // =============================================================================================
+    public void addNewTask(
+            @NonNull Enum id,
+            int interval,
+            boolean isActive,
+            @NonNull Long timeNextRun,
+            @NonNull Integer nReps,
+            boolean storeTime,
+            boolean checkSuccess,
+            @NonNull Runnable callback) {
+
+        LoopTask task = new LoopTask(
+                id, interval, isActive, timeNextRun, nReps, storeTime, checkSuccess, callback);
+
         tasks.add(task);
-        storage.longApply(task.taskName + NEXT_RUN_POSTFIX, task.timeNextRun);
+
+        if (storeTime)
+            storeTaskTime(task, timeNextRun);
     }
 
-
-    // SUBTITLE
     // ----------------------------------------------------------------------------------------------
-    protected int initTasksIntervalLoop() {
-        initTasks();
-        return adjustInterval();
+    public void deleteTask(@NonNull Enum id) {
+        tasks.remove(getTask(id));
     }
 
-
-    // SUBTITLE
     // ----------------------------------------------------------------------------------------------
-    protected int adjustInterval() {
-        int minInterv = Integer.MAX_VALUE;
+    public int enableTask(@NonNull Enum id, @NonNull LoopTaskEnableParams params) {
+        LoopTask task = getTask(id);
 
-//        // TODO remove after proper implementation of adjustInterval
-//        minInterv = Config.LOCATION_READSAVE_INTERVAL_MS;
-
-        for (LoopTask loopTask : tasks) {
-            if (!loopTask.isActive)
-                continue;
-            if (loopTask.interval < minInterv)
-                minInterv = loopTask.interval;
-        }
-        if (minInterv != loopInterval)
-            loopInterval = minInterv;
-
-        // TODO remove the following line (came from project) - at time of implementation seems redundant
-        // MAIN_LOOP.memCheckReqsInterval_ML(miniterv);
-
-        //restartLoop;
-        return loopInterval;
-    }
-
-
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
-    private LoopTask getTask(String taskName) {
-        for (LoopTask loopTask : tasks)
-            if (loopTask.taskName.equals(taskName))
-                return loopTask;
-        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "taskName: " + taskName, TAG);
-    }
-
-
-    //     public int enableTask (String taskName, runOnStart = true, nReps = null, forceRestart = false) {
-    public int enableTask(String taskName, LoopTaskParams params) {
-        LoopTask task = getTask(taskName);
-
-        if (task.isActive && !params.forceRestart)
+        if (task.active && !params.forceRestart)
             return loopInterval;
 
-        long tNext = Util.getCurrentTimestamp() + (params.runOnStart ? 0 : task.interval);
+        // TODO verify removal of the terenary - seems wrong since if runOnStart task is run immediately
+//        long tNext = Util.getCurrentTimestamp() + (params.runOnStart ? 0 : task.interval);
+        long tNext = Util.getCurrentTimestamp() + task.interval;
 
-        task.isActive = true;
+        task.active = true;
         task.nReps = params.nReps;
         task.timeNextRun = tNext;
 
         if (task.storeTime)
-            storage.setTaskTime(taskName, tNext);
+            storeTaskTime(task, tNext);
 
-        //        if runOnStart
-//        run tasks[ taskName].callback;
-//        THIS.adjustInterval;
+        if (params.runOnStart)
+            task.taskToRun.run();
+
+        return adjustInterval();
     }
 
-    // disableTask (name) {
-    //     tasks[name].isActive = false;
-    //     tasks[name].timeNextRun = null;
-    //     if tasks[i].storeTime
-    //         STORAGE.setTaskTime (task[i].taskName, null);
-    //     THIS.adjustInterval;
-    // }
+    // ---------------------------------------------------------------------------------------------
+    public int disableTask(@NonNull Enum id) {
+        LoopTask task = getTask(id);
 
-    // addNewTask (name, interval, isisActive, timeNextRun, nReps, storeTime, runTask(){…} ) {
-    //     tasks.put (new LOOP_TASK (name, interval, isisActive, timeNextRun, nReps, storeTime, runTask(){…} ));
-    // }
+        task.active = false;
+        task.timeNextRun = null;
 
-    // deleteTask (name) {
-    //     tasks.remove(task);
-    // }
+        if (task.storeTime)
+            storeTaskTime(task, null);
 
-
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
-    // setNextRun (task, timeNow) {
-    //     var tNext = timeNow + task.interval;
-    //     task.nextTime =  tNext;
-    //     if task.storeTime
-    //         STORAGE.setTaskTime (task.taskName, tNext);
-    //     if task.nReps != null
-    //         task.nReps =- 1;
-    // }
-
-    // protected shouldRunTask (task, timeNow) {
-    //     if task.nReps != null  & task.nReps > 0     // OLD_VERSION - WHY <> 2?  :  if task.nReps != null  & task.nReps <> 2
-    //         return false;
-    //     if task.nextTime > timeNow
-    //         return false;
-    //     if not task.shouldCheckSuccess    // task like sendNow should try rhytmically, others, e.g. - REMINDERS will only succeed if app is visible, if not then TASK_RUNNER should keep nReps and tNext unchanged, otherwise after one failure REMINDERS will not show when it becames possible
-    //         THIS.setNextRun (task, timeNow);
-    //     return true;
-    // }
-
-
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
-    public void setTaskInterval(Enum task, int interval) {
-        // TODO implement properly - now only stub here for LocTracker to use
+        return adjustInterval();
     }
 
 
+    // RUN TASK TOOLS
+    // =============================================================================================
+    protected int adjustInterval() {
+        int minInterv = Integer.MAX_VALUE;
+
+        for (LoopTask task : tasks) {
+            if (!task.active)
+                continue;
+            if (task.interval < minInterv)
+                minInterv = task.interval;
+        }
+        if (minInterv != loopInterval)
+            loopInterval = minInterv;
+
+        // TODO remove the following line (came from project) - at the time of implementation it seems redundant
+        // MAIN_LOOP.memCheckReqsInterval_ML(miniterv);
+
+        return loopInterval;
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    public void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
+        long tNext = timeNow + task.interval;
+        task.timeNextRun = tNext;
+
+        if (task.storeTime)
+            storeTaskTime(task, tNext);
+
+        if (task.nReps != null)
+            task.nReps = -1;
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    public boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
+        if (task.nReps != null && task.nReps <= 0)
+            return false;
+
+        if (Objects.requireNonNull(task).timeNextRun > timeNow)
+            return false;
+
+        // task like sendNow should try repeatedly, others, e.g. - REMINDERS will only succeed
+        // if app is visible, if not then TASK_RUNNER should keep nReps and tNext unchanged,
+        // otherwise after one failure REMINDERS will not show when it becomes possible
+        //
+        // Tasks that do checkSuccess must be deactivated manually or have nReps or will run forever
+        // E.g. REMINDERS must call setTaskNextRun() in its onStart()
+        // TODO make sure REMINDERS call mainTaskRunner.setTaskNextRun() in its onStart()
+        if (!task.checkSuccess)
+            setTaskNextRun(task, timeNow);
+        
+        return true;
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    public int setTaskInterval(@NonNull Enum id, int interval) {
+        LoopTask task = getTask(id);
+
+        task.interval = interval;
+
+        if (task.storeTime)
+            storeTaskTime(task, Util.getCurrentTimestamp() + interval);
+
+        return adjustInterval();
+    }
+
+
+    // PRIVATE
+    // =============================================================================================
+    private LoopTask getTask(@NonNull Enum id) {
+        for (LoopTask task : tasks)
+            if (task.id.equals(id))
+                return task;
+
+        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void storeTaskTime(@NonNull LoopTask task, @Nullable Long timeNextRun) {
+        storage.longApply(getTaskStorageId(task), timeNextRun);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void initTaskRunTimes() {
+        for (LoopTask task : tasks)
+            task.timeNextRun = storage.readLong(getTaskStorageId(task));
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private String getTaskStorageId(@NonNull LoopTask task) {
+        return task.id + "_timeNextRun";
+    }
 }
