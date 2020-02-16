@@ -4,6 +4,7 @@ import android.content.SharedPreferences;
 
 import java.util.Set;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Main;
 
 import static android.content.Context.MODE_PRIVATE;
@@ -119,9 +120,12 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data alue to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void intCommit(Enum key, int data) {
+    public void intCommit(@NonNull Enum key, int data) {
+        intCommit(key.name(), data);
+    }
+    public void intCommit(@NonNull String key, int data) {
         SharedPreferences.Editor editor = storage.edit();
-        editor.putInt(key.name(), data);
+        editor.putInt(key, data);
         editor.commit();
     }
 
@@ -136,15 +140,19 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void intApply(Enum key, int data) {
+    public void intApply(@NonNull Enum key, int data) {
+        intApply(key.name(), data);
+    }
+    public void intApply(@NonNull  String key, int data) {
         SharedPreferences.Editor editor = storage.edit();
-        editor.putInt(key.name(), data);
+        editor.putInt(key, data);
         editor.apply();
     }
 
-    public int readInt(Enum key) {
-        return storage.getInt(key.name(), defaultIntOnEmpty);
+    public int readInt(@NonNull Enum key) {
+        return readInt(key.name());
     }
+    public int readInt(@NonNull String key) {return storage.getInt(key, defaultIntOnEmpty);}
 
 
     // long
@@ -157,9 +165,10 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void longCommit(Enum key, long data) {
+    public void longCommit(@NonNull Enum key, long data) {longCommit(key.name(), data);}
+    public void longCommit(@NonNull String key, long data) {
         SharedPreferences.Editor editor = storage.edit();
-        editor.putLong(key.name(), data);
+        editor.putLong(key, data);
         editor.commit();
     }
 
@@ -175,14 +184,18 @@ public class StorageBase {
      * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
     public void longApply(Enum key, long data) {
+        longApply(key.name(), data);
+    }
+    public void longApply(@NonNull String key, long data) {
         SharedPreferences.Editor editor = storage.edit();
-        editor.putLong(key.name(), data);
+        editor.putLong(key, data);
         editor.apply();
     }
 
     public long readLong(Enum key) {
-        return storage.getLong(key.name(), defaultLongOnEmpty);
+        return readLong(key.name());
     }
+    public long readLong(String key) {return storage.getLong(key, defaultLongOnEmpty);}
 
 
     // float

@@ -85,6 +85,14 @@ public class LocTracker {
 //        }
 //    }
 
+//    public void startStop (boolean canTrack) {
+//        if (canTrack) {
+//            setSavePositionInterval();
+//            int interval = locTaskRunner.ad
+//        }
+//    }
+
+
     //----------------------------------------------------------------------------------------------
     private void setSavePositionInterval () {
         int interval = appState.isFastTracking() ?

@@ -1,79 +1,128 @@
 package smartloc.truckPhone.components.taskRunner;
 
-import smartloc.truckPhone.main.controller.main.Config;
+import java.util.ArrayList;
 
-public class TaskRunner {
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import smartloc.truckPhone.components.exceptions.EProdException;
+import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.components.model.StorageBase;
+import smartloc.truckPhone.utils.Util;
+
+public abstract class TaskRunner {
+
+    private static final String TAG = "TaskRunner";
+
+    private final String NEXT_RUN_POSTFIX = "_nextRun";
+    private ArrayList<LoopTask> tasks = new ArrayList<>();
+    private int loopInterval;
+    private StorageBase storage;
 
 
-    // SUBTITLE
+    public TaskRunner (StorageBase storage) {
+        this.storage = storage;
+    }
+
+
+    // ABSTRACT
     // ----------------------------------------------------------------------------------------------
-    // protected abstract initTasks () {
-    //     override: MAIN_LOOP.initTasks_ML;
-    //     override: LOC_TRACKER.initTasks_LT;
-    // }
+
+    /** Here
+     * - all tasks must be created
+     * - each has to be added to <tt>tasks</tt>
+     * -
+     */
+    protected abstract void initTasks();
+//     {
+//         override: MAIN_LOOP.initTasks_ML;
+//         override: LOC_TRACKER.initTasks_LT;
+//     }
 
     // protected abstract restartLoop () {
     //     override: MAIN_LOOP.restartLoop_ML;
     //     override: LOC_TRACKER.restartLoop_LT;
     // }
 
-
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
-    // protected initTasksIntervalLoop () {
-    //     THIS.initTasks;
-    //     THIS.adjustInterval;
-    // }
+    protected void addTask(@NonNull LoopTask task) {
+        tasks.add(task);
+        storage.longApply(task.taskName + NEXT_RUN_POSTFIX, task.timeNextRun);
+    }
 
 
     // SUBTITLE
     // ----------------------------------------------------------------------------------------------
-     protected int adjustInterval () {
-         int minInterval = 0;
-         // TODO remove after proper implementation of adjustInterval
-        minInterval = Config.LOCATION_READSAVE_INTERVAL_MS;
-
-    //     for tsk in tasks.filter(ts -> ts.isActive);
-    //     if tsk.interval < minInterv
-    //         minInterv = tsk.interval;
-    //     if minInterv != loopInterval
-    //         loopInterval = minInterv;
-    //     MAIN_LOOP.memCheckReqsInterval_ML (miniterv);
-    //     THIS.restartLoop;
-         return minInterval;
-     }
+    protected int initTasksIntervalLoop() {
+        initTasks();
+        return adjustInterval();
+    }
 
 
     // SUBTITLE
     // ----------------------------------------------------------------------------------------------
-    // enableTask (name, runOnStart = true, nReps = null, forceRestart = false) {
-    //     if tasks[name].active = true && not forceRestart
-    //         return;
-    //     tasks[name].active = true;
-    //     if nReps != null
-    //         tasks[name].nReps = nReps;
-    //     if runOnStart
-    //         tNext = now();
-    //     else
-    //         tNext = now() + tasks[name].interval;
-    //     tasks[name].timeNextRun = tNext;
-    //     if tasks[name].shouldStoreTime
-    //         STORAGE.setTaskTime (name, tNext);
-    //     if runOnStart
-    //         run tasks[name].callback;
-    //     THIS.adjustInterval;
-    // }
+    protected int adjustInterval() {
+        int minInterv = Integer.MAX_VALUE;
+
+//        // TODO remove after proper implementation of adjustInterval
+//        minInterv = Config.LOCATION_READSAVE_INTERVAL_MS;
+
+        for (LoopTask loopTask : tasks) {
+            if (!loopTask.isActive)
+                continue;
+            if (loopTask.interval < minInterv)
+                minInterv = loopTask.interval;
+        }
+        if (minInterv != loopInterval)
+            loopInterval = minInterv;
+
+        // TODO remove the following line (came from project) - at time of implementation seems redundant
+        // MAIN_LOOP.memCheckReqsInterval_ML(miniterv);
+
+        //restartLoop;
+        return loopInterval;
+    }
+
+
+    // SUBTITLE
+    // ----------------------------------------------------------------------------------------------
+    private LoopTask getTask(String taskName) {
+        for (LoopTask loopTask : tasks)
+            if (loopTask.taskName.equals(taskName))
+                return loopTask;
+        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "taskName: " + taskName, TAG);
+    }
+
+
+    //     public int enableTask (String taskName, runOnStart = true, nReps = null, forceRestart = false) {
+    public int enableTask(String taskName, LoopTaskParams params) {
+        LoopTask task = getTask(taskName);
+
+        if (task.isActive && !params.forceRestart)
+            return loopInterval;
+
+        long tNext = Util.getCurrentTimestamp() + (params.runOnStart ? 0 : task.interval);
+
+        task.isActive = true;
+        task.nReps = params.nReps;
+        task.timeNextRun = tNext;
+
+        if (task.storeTime)
+            storage.setTaskTime(taskName, tNext);
+
+        //        if runOnStart
+//        run tasks[ taskName].callback;
+//        THIS.adjustInterval;
+    }
 
     // disableTask (name) {
-    //     tasks[name].active = false;
+    //     tasks[name].isActive = false;
     //     tasks[name].timeNextRun = null;
-    //     if tasks[i].shouldStoreTime
+    //     if tasks[i].storeTime
     //         STORAGE.setTaskTime (task[i].taskName, null);
     //     THIS.adjustInterval;
     // }
 
-    // addNewTask (name, interval, isActive, timeNextRun, nReps, shouldStoreTime, runTask(){…} ) {
-    //     tasks.put (new LOOP_TASK (name, interval, isActive, timeNextRun, nReps, shouldStoreTime, runTask(){…} ));
+    // addNewTask (name, interval, isisActive, timeNextRun, nReps, storeTime, runTask(){…} ) {
+    //     tasks.put (new LOOP_TASK (name, interval, isisActive, timeNextRun, nReps, storeTime, runTask(){…} ));
     // }
 
     // deleteTask (name) {
@@ -86,7 +135,7 @@ public class TaskRunner {
     // setNextRun (task, timeNow) {
     //     var tNext = timeNow + task.interval;
     //     task.nextTime =  tNext;
-    //     if task.shouldStoreTime
+    //     if task.storeTime
     //         STORAGE.setTaskTime (task.taskName, tNext);
     //     if task.nReps != null
     //         task.nReps =- 1;
@@ -106,7 +155,7 @@ public class TaskRunner {
     // SUBTITLE
     // ----------------------------------------------------------------------------------------------
     public void setTaskInterval(Enum task, int interval) {
-         // TODO implement properly - now only stub here for LocTracker to use
+        // TODO implement properly - now only stub here for LocTracker to use
     }
 
 
