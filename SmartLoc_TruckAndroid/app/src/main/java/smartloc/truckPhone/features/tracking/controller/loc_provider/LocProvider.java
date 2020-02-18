@@ -64,7 +64,7 @@ public class LocProvider {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void changeLocatingInterval (int interval) {
+    public void adaptLocatingInterval(int interval) {
         if (lastInterval == interval)
             return;
         stopLocating();

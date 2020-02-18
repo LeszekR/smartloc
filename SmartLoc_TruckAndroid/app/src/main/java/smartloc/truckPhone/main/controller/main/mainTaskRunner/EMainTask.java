@@ -1,0 +1,22 @@
+package smartloc.truckPhone.main.controller.main.mainTaskRunner;
+
+public enum EMainTask {
+    CHECK_REQUIREMENTS,
+    SLOW_DOWN_CHECK_REQS,
+
+    CHECK_SERVER,
+    AUTHENTICATION,
+
+    CHECK_TRACKING,
+    START_STOP_TRACKING,
+    AUTOSTART_TRACKING,
+    SLOW_DOWN_TRACKING,
+
+    TRY_SEND_NOW,
+    TRY_SEND_ROUTE_VIA_NETWORK,
+    CHECK_OLD_PACKETS,
+    SEND_OLD_PACKETS_NOW,
+
+    REMINDER,
+    DELETE_OLD_MSGS
+}

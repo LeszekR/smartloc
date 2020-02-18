@@ -5,7 +5,8 @@ import android.location.LocationManager;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.features.tracking.controller.LocTaskRunner;
+import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
+import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 
@@ -17,8 +18,14 @@ public class LocProviderNet extends LocProviderBase {
             Main main,
             Permissions permissions,
             LocTaskRunner locTaskRunner,
-            LocationManager locationManager) {
+            LocationManager locationManager,
+            EventTaskRunner eventTaskRunner) {
 
-        super(main, permissions, locTaskRunner, locationManager, LocationManager.NETWORK_PROVIDER);
+        super(
+                main,
+                permissions,
+                locTaskRunner,
+                locationManager,
+                eventTaskRunner,LocationManager.NETWORK_PROVIDER);
     }
 }

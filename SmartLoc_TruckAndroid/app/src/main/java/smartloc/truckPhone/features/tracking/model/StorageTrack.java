@@ -4,6 +4,7 @@ package smartloc.truckPhone.features.tracking.model;
 import java.util.Date;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.components.exceptions.EProdException;
@@ -12,6 +13,7 @@ import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.main.controller.main.Main;
 
 //==================================================================================================
+@Singleton
 public class StorageTrack extends StorageBase { //} BaseStorage {
 
     private static final String TAG = "StorageTrack";

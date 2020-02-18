@@ -5,24 +5,24 @@ import lombok.NoArgsConstructor;
 
 @NoArgsConstructor
 @AllArgsConstructor
-public final class LoopTaskParams {
+public final class TaskParams {
 
     public boolean runOnStart = false;
     public Integer nReps = null;
     public boolean forceRestart = false;
 
 
-//    public LoopTaskParams withRunOnStart (boolean runOnStart) {
+//    public TaskParams withRunOnStart (boolean runOnStart) {
 //        this.runOnStart = runOnStart;
 //        return this;
 //    }
 //
-//    public LoopTaskParams withNReps (int nReps) {
+//    public TaskParams withNReps (int nReps) {
 //        this.nReps = nReps;
 //        return this;
 //    }
 //
-//    public LoopTaskParams withForceRestart (boolean forceRestart) {
+//    public TaskParams withForceRestart (boolean forceRestart) {
 //        this.forceRestart = forceRestart;
 //        return this;
 //    }

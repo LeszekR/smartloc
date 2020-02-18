@@ -71,9 +71,20 @@ public abstract class TaskRunner {
     }
 
     // ----------------------------------------------------------------------------------------------
-    public int enableTask(@NonNull Enum id, @Nullable LoopTaskParams params) {
+    public int enableOneRunTask(@NonNull Enum id) {
+        TaskParams params = new TaskParams(false, 1, false);
+        return enableTask(id, params);
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    public int enableTask(@NonNull Enum id, @Nullable TaskParams params) {
+        // defaults:
+        // - runOnStart = false;
+        // - nReps = null;
+        // - forceRestart = false;
         if (params == null)
-            params = new LoopTaskParams();
+            params = new TaskParams();
+
 
         LoopTask task = getTask(id);
 
@@ -111,7 +122,12 @@ public abstract class TaskRunner {
 
     // RUN TASK TOOLS
     // =============================================================================================
-    public void runAllTasks() {
+    protected void runTask(@NonNull Enum id) {
+        getTask(id).callback.run();
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    protected void runAllTasks() {
         ArrayList<LoopTask> runList = getRunList();
         for (LoopTask task : runList)
             task.callback.run();
@@ -134,7 +150,7 @@ public abstract class TaskRunner {
     }
 
     // ----------------------------------------------------------------------------------------------
-    protected int adjustInterval() {
+    public int adjustInterval() {
         int minInterv = Integer.MAX_VALUE;
 
         for (LoopTask task : tasks) {
@@ -195,6 +211,14 @@ public abstract class TaskRunner {
             storeTaskTime(task, Util.getCurrentTimestamp() + interval);
 
         return adjustInterval();
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    public boolean hasActiveTask() {
+        for (LoopTask task : tasks)
+            if (task.active)
+                return true;
+        return false;
     }
 
 

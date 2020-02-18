@@ -7,18 +7,26 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.components.problemList.ProblemArr;
+import smartloc.truckPhone.components.taskRunner.TaskParams;
+import smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask;
+import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProvider;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.features.tracking.model.StorageTrack;
+import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.controller.main.MainTaskRunner;
+import smartloc.truckPhone.main.controller.main.mainTaskRunner.EMainTask;
+import smartloc.truckPhone.main.controller.main.mainTaskRunner.MainTaskRunner;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
-import static smartloc.truckPhone.main.controller.main.MainTaskRunner.ETasks.SLOW_DOWN_TRACKING;
+import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.SAVE_POSITION;
 
 
 /**
@@ -59,6 +67,7 @@ public class LocTracker {
 
     private Main main;
     private AppState appState;
+    private Info info;
     private LocTaskRunner locTaskRunner;
     private LocProvider locProvider;
     private Scheduler scheduler;
@@ -66,6 +75,8 @@ public class LocTracker {
 
     @Setter
     private MainTaskRunner mainTaskRunner;
+    @Setter
+    private EventReport eventReport;
 
 
     // CONSTRUCTOR
@@ -73,6 +84,7 @@ public class LocTracker {
     @Inject
     public LocTracker(@NonNull Main main,
                       @NonNull AppState appState,
+                      @NonNull Info info,
                       @NonNull LocTaskRunner locTaskRunner,
                       @NonNull LocProvider locProvider,
                       @NonNull Scheduler scheduler,
@@ -80,6 +92,7 @@ public class LocTracker {
 
         this.main = main;
         this.appState = appState;
+        this.info = info;
         this.locTaskRunner = locTaskRunner;
         this.locProvider = locProvider;
         this.scheduler = scheduler;
@@ -102,15 +115,106 @@ public class LocTracker {
 //        }
 //    }
 
-//    public void startStop (boolean canTrack) {
+    //    public void startStop (boolean canTrack) {
 //        if (canTrack) {
 //            setSavePositionInterval();
 //            int interval = locTaskRunner.ad
 //        }
 //    }
 
+
+    // SUBTITLE
+    // ----------------------------------------------------------------------------------------------
+//    public void enableLocTask(LocTaskRunner.ELocTask id, TaskParams params) {
+//        int interval = locTaskRunner.enableTask(id, params);
+//        adaptLocProviderInterval(interval);
+//    }
+//
+//    // ----------------------------------------------------------------------------------------------
+    public void runTaskWithFreshLoc(ELocTask id) {
+
+        Location location = getLastLocation();
+
+        // We have fresh location
+        if (location != null) {
+            locTaskRunner.runTaskWithLocation(id, location);
+            return;
+        }
+
+        ProblemArr problems = appState.checkForTracking();
+        String title = main.getString(R.string.info_title_tracking);
+        info.askTrackingUpdateStatus(title, problems, false);
+
+        // No fresh location but we can get one
+        if (problems == null) {
+            int interval = locTaskRunner.enableOneRunTask(id);
+            adaptLocProviderInterval(interval);
+            return;
+        }
+
+        // No fresh location and we can't get one at the moment
+        locTaskRunner.runTaskWithLocation(id, null);
+    }
+
+//    // ----------------------------------------------------------------------------------------------
+//    public void runAllTasksWithFreshLoc() {
+//
+//
+//        ProblemArr problems = appState.checkForTracking();
+//        info.askTrackingUpdateStatus("SmartLoc needs to get your location but it can't because of the following problems:", problems, false);
+//
+//        if (problems != null)
+//            runbl.run(null)    // runbl MUST implement case for null location;
+//        else
+//            THIS.addNewTask(runbl);
+//        if taskList.length > 3
+//        return;
+//        if not isBusy
+//        THIS.speedFast(true);
+//    }
+
+
+    // SUBTITLE
+    // ----------------------------------------------------------------------------------------------
+    // singlePositionRequest () {
+    //     THIS.runAllTasksWithFreshLoc (run -> ...;
+    //     if location = null
+    //     if APP_ST.checkForSender = null
+    //         EVENT_RAPORT.sendEventPosition = locating unavailable;
+    //     else
+    //         ...make packet: position;
+    //     SCHEDULER.schedSendNow (packet);
+    // }
+
+
     //----------------------------------------------------------------------------------------------
-    /** Sequence:
+    public void startStop(boolean canTrack) {
+        if (canTrack) {
+            int interval = setSavePositionInterval();
+            startLocProvider(interval);
+        } else
+            stopLocProvider();
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void speedUpTracking(long fastTrackDuration) {
+        long extension = Math.min(fastTrackDuration, Config.TRACK_FAST_MAX_DURATION);
+        long endTime = Util.getCurrentTimestamp() + extension;
+        storageTrack.setTimeFastTracking(endTime);
+
+        TaskParams params = new TaskParams(true, null, false);
+        int interval = locTaskRunner.enableTask(SAVE_POSITION, params);
+        adaptLocProviderInterval(interval);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void adaptLocProviderInterval(int newInterval) {
+        locProvider.adaptLocatingInterval(newInterval);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    /**
+     * Sequence:
      * <p> 1. Calls <tt>setSavePositionInterval</tt> (see its docs)
      * <p> 2. If tracking is fast then enables <tt>MainTaskRunner's</tt> task <tt>SLOW_DOWN_TRACKING</tt>
      * which will automatically slow down tracking to interval as in <tt>Config.TRACKING_SLOW_INTERVAL</tt>
@@ -120,37 +224,14 @@ public class LocTracker {
         setSavePositionInterval();
 
         if (appState.isFastTracking())
-            mainTaskRunner.enableTask(SLOW_DOWN_TRACKING, null);
+            mainTaskRunner.enableTask(EMainTask.SLOW_DOWN_TRACKING, null);
         else
-            mainTaskRunner.disableTask(SLOW_DOWN_TRACKING);
+            mainTaskRunner.disableTask(EMainTask.SLOW_DOWN_TRACKING);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void startStop (boolean canTrack){
-        if (canTrack) {
-            int interval = setSavePositionInterval();
-            startLocProvider(interval);
-        }
-        else
-            stopLocProvider();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public void speedUpTracking (long fastTrackDuration) {
-        long extension = Math.min(fastTrackDuration, Config.TRACK_FAST_MAX_DURATION);
-        long endTime = Util.getCurrentTimestamp() + extension;
-        storageTrack.setTimeFastTracking(endTime);
-        setLocSaveInterval();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public void setLocProviderInterval(int newInterval) {
-        locProvider.changeLocatingInterval(newInterval);
-    }
-
-    //----------------------------------------------------------------------------------------------
-
-    /** Sequence:
+    /**
+     * Sequence:
      * <p> 1. Checks with AppState if tracking should be fast or slow now
      * <p> 2. Accordingly sets <tt>LocTaskRunner</tt> task <tt>SAVE_POSITION</tt> interval (the
      * interval will only be adjusted if is different now), what also makes <tt>LocTaskRunner</tt>
@@ -159,17 +240,19 @@ public class LocTracker {
      * <p> 4. Makes <tt>LocProvider</tt> adjust its interval (if it is different, otherwise
      * <tt>LocProvider</tt> does nothing)
      * <p> 5. Returns the new interval
+     *
      * @return new <tt>LocTaskRunner</tt> interval
      */
     private int setSavePositionInterval() {
 
+        // TODO adjust - 1 min for geofencing, 5s for immediate one-run tasks
         int interval = appState.isFastTracking() ?
                 Config.TRACKING_FAST_INTERVAL :
                 Config.TRACKING_SLOW_INTERVAL;
 
-        int newInterval = locTaskRunner.setTaskInterval(LocTaskRunner.ETasks.SAVE_POSITION, interval);
+        int newInterval = locTaskRunner.setTaskInterval(SAVE_POSITION, interval);
 
-        locProvider.changeLocatingInterval(newInterval);
+        locProvider.adaptLocatingInterval(newInterval);
 
         return newInterval;
     }
@@ -182,6 +265,12 @@ public class LocTracker {
 
             MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
         }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void speedFast(boolean speedUp) {
+        storageTrack.setWaitingForFreshLoc(speedUp);
+        setLocSaveInterval();
     }
 
     //----------------------------------------------------------------------------------------------

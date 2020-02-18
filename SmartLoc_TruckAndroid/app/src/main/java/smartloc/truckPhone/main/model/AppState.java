@@ -14,15 +14,22 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.truckPhone.components.exceptions.EProdException;
+import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.features.tracking.model.StorageTrack;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
+@Singleton
 public class AppState {
+
+    private final String TAG = getClass().getSimpleName();
 
     private LocationManager locationManager;
     private StorageTrack storageTrack;
@@ -53,9 +60,10 @@ public class AppState {
     //     return THIS.checkForFeature (serverReqs[];
     // }
 
-    // checkForTracking () {
-    //     return THIS.checkForFeature (trackingReqs[]);
-    // }
+     public ProblemArr checkForTracking () {
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+//         return THIS.checkForFeature (trackingReqs[]);
+     }
 
     // checkForSending () {
     //     return THIS.checkForFeature (sendingReqs[]);

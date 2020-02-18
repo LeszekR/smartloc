@@ -11,7 +11,7 @@ public class LoopTask {
     @NonNull public Enum id;
     public int interval;
     public boolean active;
-    @Nullable public Long timeNextRun;
+    public long timeNextRun;
     @Nullable public Integer nReps;
     public boolean storeTime;
     public boolean selfSetNextRun;

@@ -9,7 +9,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
-import smartloc.truckPhone.features.tracking.controller.LocTaskRunner;
+import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
+import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
@@ -23,10 +24,11 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 class LocProviderBase implements LocationListener {
 
     private Context context;
-    private LocTaskRunner locTaskRunner;
-//    private LocTracker locTracker;
-    private LocationManager locationManager;
     private Permissions permissions;
+    private LocTaskRunner locTaskRunner;
+    private LocationManager locationManager;
+    private EventTaskRunner eventTaskRunner;
+
     private String providerType;
 
     @Getter
@@ -48,9 +50,9 @@ class LocProviderBase implements LocationListener {
     LocProviderBase(
             @NonNull Context context,
             @NonNull Permissions permissions,
-//            @NonNull LocTracker locTracker,
             @NonNull LocTaskRunner locTaskRunner,
             @NonNull LocationManager locationManager,
+            @NonNull EventTaskRunner eventTaskRunner,
             @NonNull String providerType) {
 
         this.context = context;
@@ -58,6 +60,7 @@ class LocProviderBase implements LocationListener {
 //        this.locTracker= locTracker;
         this.locTaskRunner = locTaskRunner;
         this.locationManager = locationManager;
+        this.eventTaskRunner = eventTaskRunner;
         this.providerType = providerType;
 
 //        locationManager = (LocationManager) context.getSystemService(Context.LOCATION_SERVICE);
@@ -154,6 +157,7 @@ class LocProviderBase implements LocationListener {
     public void onLocationChanged(Location location) {
         lastLocation = location;
         locTaskRunner.runAllFreshLocTasks(location);
+        eventTaskRunner.runAllFreshLocTasks(location);
     }
 
     //Y----------------------------------------------------------------------------------------------

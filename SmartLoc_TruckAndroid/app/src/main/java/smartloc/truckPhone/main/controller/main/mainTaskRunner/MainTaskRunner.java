@@ -1,13 +1,16 @@
-package smartloc.truckPhone.main.controller.main;
+package smartloc.truckPhone.main.controller.main.mainTaskRunner;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
+import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.StorageMain;
 
+@Singleton
 public class MainTaskRunner extends TaskRunner {
 
     private final String TAG = "MainTaskRunner";
@@ -24,104 +27,87 @@ public class MainTaskRunner extends TaskRunner {
 
         super(storage);
         this.locTracker = locTracker;
+
+        // This creates circular dependency.
+        // Yet it makes it possible for LocTracker to disable task SLOW_DOWN_TRACKING.
+        locTracker.setMainTaskRunner(this);
     }
 
 
     // TASKS
     // =============================================================================================
-    public enum ETasks {
-        CHECK_REQUIREMENTS,
-        SLOW_DOWN_CHECK_REQS,
-
-        CHECK_SERVER,
-        AUTHENTICATION,
-
-        CHECK_TRACKING,
-        START_STOP_TRACKING,
-        AUTOSTART_TRACKING,
-        SLOW_DOWN_TRACKING,
-
-        TRY_SEND_NOW,
-        TRY_SEND_ROUTE_VIA_NETWORK,
-        CHECK_OLD_PACKETS,
-        SEND_OLD_PACKETS_NOW,
-
-        REMINDER,
-        DELETE_OLD_MSGS
-    }
-
     @Override
     protected void createTasks() {
         addNewTask(
-                ETasks.SLOW_DOWN_CHECK_REQS,
+                EMainTask.SLOW_DOWN_CHECK_REQS,
                 Config.SLOW_DOWN_TRACKING_INTERVAL,
                 false, null, false, true, false,
                 this::slowDownCheckReqs);
 
         addNewTask(
-                ETasks.AUTHENTICATION,
+                EMainTask.AUTHENTICATION,
                 Config.AUTHENTICATION_INTERVAL,
                 false, null, false, false, false,
                 this::authentication);
 
         addNewTask(
-                ETasks.START_STOP_TRACKING,
+                EMainTask.START_STOP_TRACKING,
                 Config.START_STOP_TRACKING_INTERVAL,
                 true, null, false, false, false,
                 this::startStopTracking);
 
 
         addNewTask(
-                ETasks.AUTOSTART_TRACKING,
+                EMainTask.AUTOSTART_TRACKING,
                 Config.AUTOSTART_TRACKING_INTERVAL,
                 true, null, true, false, false,
                 this::autostartTracking);
 
         addNewTask(
-                ETasks.SLOW_DOWN_TRACKING,
+                EMainTask.SLOW_DOWN_TRACKING,
                 Config.SLOW_DOWN_TRACKING_INTERVAL,
                 false, null, true, false, false,
                 this::slowDownTracking);
 
         addNewTask(
-                ETasks.TRY_SEND_NOW,
+                EMainTask.TRY_SEND_NOW,
                 Config.TRY_SEND_NOW_INTERVAL,
                 true, null, false, false, false,
                 this::trySendNow);
 
         addNewTask(
-                ETasks.TRY_SEND_ROUTE_VIA_NETWORK,
+                EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 Config.TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL,
                 true, null, true, false, false,
                 this::trySendRouteViaNetwork);
 
         addNewTask(
-                ETasks.CHECK_OLD_PACKETS,
+                EMainTask.CHECK_OLD_PACKETS,
                 Config.CHECK_OLD_PACKETS_INTERVAL,
                 true, null, false, false, false,
                 this::checkOldPackets);
 
         addNewTask(
-                ETasks.SEND_OLD_PACKETS_NOW,
+                EMainTask.SEND_OLD_PACKETS_NOW,
                 Config.SEND_OLD_PACKETS_NOW_INTERVAL,
                 false, null, true, false, false,
                 this::sendOldPacketsNow);
 
         addNewTask(
-                ETasks.REMINDER,
+                EMainTask.REMINDER,
                 Config.REMINDER_INTERVAL,
                 false, null, true, false, false,
                 this::reminder);
 
         addNewTask(
-                ETasks.DELETE_OLD_MSGS,
+                EMainTask.DELETE_OLD_MSGS,
                 Config.DELETE_OLD_MSGS_INTERVAL,
                 true, null, true, false, false,
                 this::deleteOldMsgs);
     }
 
 
-    // PRIVATE CALLBACKS
+    // CALLBACKS
     // =============================================================================================
     private void slowDownCheckReqs() {
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
