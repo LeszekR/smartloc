@@ -178,7 +178,7 @@ public abstract class TaskRunner {
         if (task.nReps != null)
             task.nReps--;
 
-        if (task.nReps < 0)
+        if (task.nReps != null && task.nReps < 0)
             throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO, task.nReps.toString(), TAG);
     }
 

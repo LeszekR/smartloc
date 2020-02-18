@@ -1,34 +1,43 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSendMethod;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSender_Http;
-
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
+import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
 /**
  * Sends recorded messages and locations to the server.
  */
 //==================================================================================================
+@Singleton
 public class Sender {
 
     private static final String LOG_TAG = "Sender";
 
-    //Data
     @NonNull
     private RawSender rawSender = new RawSender();
     private int msUntilTrySend;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public Sender() {}
 
 
     // PUBLIC

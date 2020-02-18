@@ -10,7 +10,6 @@ import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskParams;
-import smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask;
 import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProvider;
 import smartloc.truckPhone.features.tracking.model.Position;
@@ -26,6 +25,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Schedul
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
+import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.RELEASE_PACKETS_WITH_POSITION;
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.SAVE_POSITION;
 
 
@@ -144,25 +144,25 @@ public class LocTracker {
      * with <tt>Location = null</tt>.
      * @param id Id of task which calls other <tt>TaskRunner.runAllTasks()</tt>
      */
-    public void runTaskWithFreshLoc(ELocTask id) {
+    public void runTaskWithFreshLoc() {
 
         // We have fresh location
         Location location = getLastLocation();
         if (location != null) {
-            locTaskRunner.runTaskWithLocation(id, location);
+            locTaskRunner.runTaskWithLocation(RELEASE_PACKETS_WITH_POSITION, location);
             return;
         }
 
         // No fresh location but we can get one
         ProblemArr problems = checkTrackingProblems();
         if (problems == null) {
-            int interval = locTaskRunner.enableOneRunTask(id);
+            int interval = locTaskRunner.enableTask(RELEASE_PACKETS_WITH_POSITION, null);
             adaptLocProviderInterval(interval);
             return;
         }
 
         // No fresh location and we can't get one at the moment
-        locTaskRunner.runTaskWithLocation(id, null);
+        locTaskRunner.runTaskWithLocation(RELEASE_PACKETS_WITH_POSITION, null);
     }
 
     // ---------------------------------------------------------------------------------------------

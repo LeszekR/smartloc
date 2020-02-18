@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
@@ -32,6 +33,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * {@link Sender} will try to send them immediately or later, depending on requirement.
  */
 //==================================================================================================
+@Singleton
 public class Scheduler {
 
     //Constants
@@ -150,7 +152,7 @@ public class Scheduler {
      * @param packet               {@link Packet} to be scheduled (and maybe sent right away)
      * @param tryToSendImmediately if true - Sheduler will call {@link Sender} will try to send immediately
      */
-    private void schedule(@NonNull Packet packet, boolean tryToSendImmediately) {
+    public void schedule(@NonNull Packet packet, boolean tryToSendImmediately) {
 
         Main M = Main.getInstance();
         RawSender rawSender = M.getSender().getRawSender();

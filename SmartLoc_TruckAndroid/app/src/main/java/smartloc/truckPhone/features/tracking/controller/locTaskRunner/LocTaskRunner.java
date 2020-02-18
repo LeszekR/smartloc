@@ -8,21 +8,16 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
-import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
 import smartloc.truckPhone.features.tracking.LocUtil;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.model.StorageTrack;
 import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.SchedulerPositionedWaitingRoom;
 
-import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.TASKS_EVENT_REPORT;
-import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.TASKS_MESSAGES;
-import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.TASKS_RECEIVER;
+import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.RELEASE_PACKETS_WITH_POSITION;
 
 @Singleton
 public class LocTaskRunner extends TaskRunner {
@@ -31,9 +26,10 @@ public class LocTaskRunner extends TaskRunner {
 
     private Scheduler scheduler;
     private LocUtil locUtil;
+    private SchedulerPositionedWaitingRoom waitingRoom;
     private EventTaskRunner eventTaskRunner;
-    private MessagesTaskRunner messagesTaskRunner;
-    private ReceiverTaskRunner receiverTaskRunner;
+//    private MessagesTaskRunner messagesTaskRunner;
+//    private ReceiverTaskRunner receiverTaskRunner;
 
     @Setter
     private LocTracker locTracker;
@@ -49,16 +45,18 @@ public class LocTaskRunner extends TaskRunner {
             @NonNull StorageTrack storageTrack,
             @NonNull Scheduler scheduler,
             @NonNull LocUtil locUtil,
-            @NonNull EventTaskRunner eventTaskRunner,
-            @NonNull MessagesTaskRunner messagesTaskRunner,
-            @NonNull ReceiverTaskRunner receiverTaskRunner) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+//            @NonNull EventTaskRunner eventTaskRunner,
+//            @NonNull MessagesTaskRunner messagesTaskRunner,
+//            @NonNull ReceiverTaskRunner receiverTaskRunner) {
 
         super(storageTrack);
         this.scheduler = scheduler;
-        this.eventTaskRunner = eventTaskRunner;
-        this.messagesTaskRunner = messagesTaskRunner;
-        this.receiverTaskRunner = receiverTaskRunner;
         this.locUtil = locUtil;
+        this.waitingRoom = waitingRoom;
+//        this.eventTaskRunner = eventTaskRunner;
+//        this.messagesTaskRunner = messagesTaskRunner;
+//        this.receiverTaskRunner = receiverTaskRunner;
     }
 
 
@@ -72,11 +70,17 @@ public class LocTaskRunner extends TaskRunner {
                 true, null, true, false, false,
                 this::saveNewPosition);
 
-        addFreshLocationTask(TASKS_EVENT_REPORT, this::eventReportTasksRun);
+        addNewTask(
+                ELocTask.RELEASE_PACKETS_WITH_POSITION,
+                Config.TRACKING_FAST_INTERVAL,
+                false, null, false, true, false,
+                this::releaseWaitingPackets);
 
-        addFreshLocationTask(ELocTask.TASKS_MESSAGES, this::messagesTasksRun);
-
-        addFreshLocationTask(ELocTask.TASKS_RECEIVER, this::receiverTasksRun);
+//        addFreshLocationTask(TASKS_EVENT_REPORT, this::eventReportTasksRun);
+//
+//        addFreshLocationTask(ELocTask.TASKS_MESSAGES, this::messagesTasksRun);
+//
+//        addFreshLocationTask(ELocTask.TASKS_RECEIVER, this::receiverTasksRun);
     }
 
 
@@ -110,19 +114,26 @@ public class LocTaskRunner extends TaskRunner {
 
     // ----------------------------------------------------------------------------------------------
     private boolean disableInactiveTasks() {
-        boolean eventActive = eventTaskRunner.hasActiveTask();
-        if (!eventActive)
-            disableTask(TASKS_EVENT_REPORT);
 
-        boolean messagesActive = messagesTaskRunner.hasActiveTask();
-        if (!messagesActive)
-            disableTask(TASKS_MESSAGES);
+        boolean waitingRoomEmpty = waitingRoom.isEmpty();
+        if (waitingRoomEmpty)
+            disableTask(RELEASE_PACKETS_WITH_POSITION);
 
-        boolean receiverActive = receiverTaskRunner.hasActiveTask();
-        if (!receiverActive)
-            disableTask(TASKS_RECEIVER);
+//        boolean eventActive = eventTaskRunner.hasActiveTask();
+//        if (!eventActive)
+//            disableTask(TASKS_EVENT_REPORT);
+//
+//        boolean messagesActive = messagesTaskRunner.hasActiveTask();
+//        if (!messagesActive)
+//            disableTask(TASKS_MESSAGES);
+//
+//        boolean receiverActive = receiverTaskRunner.hasActiveTask();
+//        if (!receiverActive)
+//            disableTask(TASKS_RECEIVER);
+//
+//        return eventActive || messagesActive || receiverActive;
 
-        return eventActive || messagesActive || receiverActive;
+        return waitingRoomEmpty;
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -155,15 +166,19 @@ public class LocTaskRunner extends TaskRunner {
         scheduler.savePosition(locUtil.getPosition(location));
     }
 
-    private void eventReportTasksRun() {
-        eventTaskRunner.runAllFreshLocTasks(location);
+    private void releaseWaitingPackets() {
+        waitingRoom.scheduleAllPackets(location);
     }
 
-    private void messagesTasksRun() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "messagesTasksRun", TAG);
-    }
-
-    private void receiverTasksRun() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "receiverTasksRun", TAG);
-    }
+//    private void eventReportTasksRun() {
+//        eventTaskRunner.runAllFreshLocTasks(location);
+//    }
+//
+//    private void messagesTasksRun() {
+//        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "messagesTasksRun", TAG);
+//    }
+//
+//    private void receiverTasksRun() {
+//        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "receiverTasksRun", TAG);
+//    }
 }

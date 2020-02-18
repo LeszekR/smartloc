@@ -21,6 +21,8 @@ import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.StorageMain;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.SchedulerPositioned;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.SchedulerPositionedWaitingRoom;
 
 
 @Singleton
@@ -36,6 +38,8 @@ public interface AppGraph {
     Info info();
 
     Scheduler scheduler();
+    SchedulerPositioned schedulerPositioned();
+    SchedulerPositionedWaitingRoom schedulerPositionWaitingRoom();
 
     EventReport eventReport();
     EventTaskRunner eventTaskRunner();
