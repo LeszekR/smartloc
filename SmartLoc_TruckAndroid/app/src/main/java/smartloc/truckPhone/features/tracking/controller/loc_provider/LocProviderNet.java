@@ -26,6 +26,6 @@ public class LocProviderNet extends LocProviderBase {
                 permissions,
                 locTaskRunner,
                 locationManager,
-                eventTaskRunner,LocationManager.NETWORK_PROVIDER);
+                LocationManager.NETWORK_PROVIDER);
     }
 }

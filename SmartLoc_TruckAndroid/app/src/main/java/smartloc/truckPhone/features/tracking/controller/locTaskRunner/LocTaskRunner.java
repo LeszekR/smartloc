@@ -5,15 +5,17 @@ import android.location.Location;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
-import smartloc.truckPhone.features.tracking.controller.LocTracker;
-import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
 import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
 import smartloc.truckPhone.features.tracking.LocUtil;
+import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.model.StorageTrack;
+import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
@@ -44,12 +46,12 @@ public class LocTaskRunner extends TaskRunner {
     // =============================================================================================
     @Inject
     public LocTaskRunner(
-            StorageTrack storageTrack,
-            Scheduler scheduler,
-            LocUtil locUtil,
-            EventTaskRunner eventTaskRunner,
-            MessagesTaskRunner messagesTaskRunner,
-            ReceiverTaskRunner receiverTaskRunner) {
+            @NonNull StorageTrack storageTrack,
+            @NonNull Scheduler scheduler,
+            @NonNull LocUtil locUtil,
+            @NonNull EventTaskRunner eventTaskRunner,
+            @NonNull MessagesTaskRunner messagesTaskRunner,
+            @NonNull ReceiverTaskRunner receiverTaskRunner) {
 
         super(storageTrack);
         this.scheduler = scheduler;
@@ -95,53 +97,43 @@ public class LocTaskRunner extends TaskRunner {
     // short interval) and calling all new runOnceAndRemove tasks that were waiting for
     // synchronized to be unlocked in the preceding call.
     //
-    public void runAllFreshLocTasks(Location location) {
+    public void runAllFreshLocTasks(@Nullable Location location) {
         this.location = location;
         runAllTasks();
-        disableInactiveTasks();
-        locTracker.adaptLocProviderInterval(adjustInterval());
+
+        boolean freshLocTasksActive = disableInactiveTasks();
+        if (freshLocTasksActive) return;
+
+        int interval = adjustInterval();
+        locTracker.adaptLocProviderInterval(interval);
     }
 
     // ----------------------------------------------------------------------------------------------
-    private void disableInactiveTasks() {
-        if (!eventTaskRunner.hasActiveTask())
+    private boolean disableInactiveTasks() {
+        boolean eventActive = eventTaskRunner.hasActiveTask();
+        if (!eventActive)
             disableTask(TASKS_EVENT_REPORT);
 
-        if (!messagesTaskRunner.hasActiveTask())
+        boolean messagesActive = messagesTaskRunner.hasActiveTask();
+        if (!messagesActive)
             disableTask(TASKS_MESSAGES);
 
-        if (!receiverTaskRunner.hasActiveTask())
+        boolean receiverActive = receiverTaskRunner.hasActiveTask();
+        if (!receiverActive)
             disableTask(TASKS_RECEIVER);
+
+        return eventActive || messagesActive || receiverActive;
     }
 
     // ----------------------------------------------------------------------------------------------
-    @Override
-    public int adjustInterval() {
-        int interval = super.adjustInterval();
 
-        if (eventTaskRunner.hasActiveTask())
-            interval = Math.min(interval, eventTaskRunner.adjustInterval());
-
-        if (messagesTaskRunner.hasActiveTask())
-            interval = Math.min(interval, messagesTaskRunner.adjustInterval());
-
-        if (receiverTaskRunner.hasActiveTask())
-            interval = Math.min(interval, receiverTaskRunner.adjustInterval());
-
-        return interval;
-    }
-
-//    // ----------------------------------------------------------------------------------------------
-//    @Override
-//    public int enableTask(Enum id, TaskParams params) {
-//        assert id.getClass().equals(EEventTaskTask.class);
-//        int interval = super.enableTask(id, params);
-//        locTracker.adaptLocProviderInterval(interval);
-//        return interval;
-//    }
-
-    // ----------------------------------------------------------------------------------------------
-    public void runTaskWithLocation(Enum id, Location location) {
+    /** Runs task directly.
+     * <p>To be used when last <tt>Location</tt> is fresh enough - then use it here - or when it is
+     * impossible to get fresh one - then run the task with <tt>location = null</tt>.
+     * @param id <tt>LoopTask</tt> id
+     * @param location <tt>Location</tt> to be used by the <tt>LoopTask</tt>
+     */
+    public void runTaskWithLocation(@NonNull Enum id, @Nullable Location location) {
         this.location = location;
         runTask(id);
     }
@@ -149,7 +141,8 @@ public class LocTaskRunner extends TaskRunner {
 
     // PRIVATE
     // =============================================================================================
-    private void addFreshLocationTask(ELocTask id, Runnable callback) {
+    /** Just simplifies adding tasks here */
+    private void addFreshLocationTask(@NonNull ELocTask id, @NonNull Runnable callback) {
         addNewTask(id, Config.TRACKING_FAST_INTERVAL,
                 false, null, false, false, false,
                 callback);

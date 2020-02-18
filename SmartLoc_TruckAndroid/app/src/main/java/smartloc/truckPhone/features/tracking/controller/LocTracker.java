@@ -99,8 +99,8 @@ public class LocTracker {
         this.storageTrack = storageTrack;
 
         // This creates circular dependency.
-        // Yet it delivers necessary feedback line for locTaskRunner to adjust locProvider's interval
-        // according to locTaskRunner's tasks shortest interval.
+        // Yet it delivers necessary feedback for locTaskRunner to adjust locProvider's interval
+        // to locTaskRunner's tasks shortest interval.
         locTaskRunner.setLocTracker(this);
     }
 
@@ -129,23 +129,32 @@ public class LocTracker {
 //        int interval = locTaskRunner.enableTask(id, params);
 //        adaptLocProviderInterval(interval);
 //    }
-//
-//    // ----------------------------------------------------------------------------------------------
+
+    // ----------------------------------------------------------------------------------------------
+
+    /** Runs task immediately.
+     * <p><br>If has fresh enough <tt>Location</tt> - then runs the <tt>LocTask callback</tt> using this
+     * location.
+     * <p><br>If has no fresh <tt>Location</tt> but can get one now - enables task-group that will call the
+     * destination <tt>TaskRunner</tt> which contains task waiting for fresh location, and speeds up
+     * <tt>LocProvider</tt> to get the new location as soon as possible. The moment it is delivered
+     * by the <tt>LocProvider</tt> calls <tt>runAllTasks</tt> firing the waiting <tt>LoopTask
+     * callback</tt>.
+     * <p><br>If Getting fresh location is impossible now - calls the <tt>LoopTask callback</tt>
+     * with <tt>Location = null</tt>.
+     * @param id Id of task which calls other <tt>TaskRunner.runAllTasks()</tt>
+     */
     public void runTaskWithFreshLoc(ELocTask id) {
 
-        Location location = getLastLocation();
-
         // We have fresh location
+        Location location = getLastLocation();
         if (location != null) {
             locTaskRunner.runTaskWithLocation(id, location);
             return;
         }
 
-        ProblemArr problems = appState.checkForTracking();
-        String title = main.getString(R.string.info_title_tracking);
-        info.askTrackingUpdateStatus(title, problems, false);
-
         // No fresh location but we can get one
+        ProblemArr problems = checkTrackingProblems();
         if (problems == null) {
             int interval = locTaskRunner.enableOneRunTask(id);
             adaptLocProviderInterval(interval);
@@ -156,22 +165,19 @@ public class LocTracker {
         locTaskRunner.runTaskWithLocation(id, null);
     }
 
-//    // ----------------------------------------------------------------------------------------------
-//    public void runAllTasksWithFreshLoc() {
-//
-//
-//        ProblemArr problems = appState.checkForTracking();
-//        info.askTrackingUpdateStatus("SmartLoc needs to get your location but it can't because of the following problems:", problems, false);
-//
-//        if (problems != null)
-//            runbl.run(null)    // runbl MUST implement case for null location;
-//        else
-//            THIS.addNewTask(runbl);
-//        if taskList.length > 3
-//        return;
-//        if not isBusy
-//        THIS.speedFast(true);
-//    }
+    // ---------------------------------------------------------------------------------------------
+    /** Checks if there are any problems preventing <tt>LocTracker</tt> from receiving new locations.
+     * <p>In case there are problems - informs the user about them through <tt>Info</tt> object.
+     * <p>In case there are no problems - instructs <tt>Info</tt> to remove possible information to
+     * the user if any is showing  at the moment.
+     * @return <tt>ArrayList</tt> with detected <tt>Problems</tt> array
+     */
+    private ProblemArr checkTrackingProblems() {
+        ProblemArr problems = appState.checkForTracking();
+        String title = main.getString(R.string.info_title_tracking);
+        info.askTrackingUpdateStatus(title, problems, false);
+        return problems;
+    }
 
 
     // SUBTITLE

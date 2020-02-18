@@ -26,7 +26,6 @@ public class LocProviderGps extends LocProviderBase {
                 permissions,
                 locTaskRunner,
                 locationManager,
-                eventTaskRunner,
                 LocationManager.GPS_PROVIDER);
     }
 }

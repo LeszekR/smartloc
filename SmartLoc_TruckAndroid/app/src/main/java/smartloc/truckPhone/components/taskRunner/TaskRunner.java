@@ -23,22 +23,16 @@ public abstract class TaskRunner {
 
     // ABSTRACT
     // =============================================================================================
-
     /**
      * Here all tasks must be created by calling <tt>addNewTask</tt> for each.
      */
     protected abstract void createTasks();
 
-    // protected abstract restartLoop () {
-    //     override: MAIN_LOOP.restartLoop_ML;
-    //     override: LOC_TRACKER.restartLoop_LT;
-    // }
-
 
     // CONSTRUCTOR, INIT
     // =============================================================================================
     // Do NOT inject dependencies here - DI will be done in implementing classes
-    public TaskRunner(StorageBase storage) {
+    public TaskRunner(@NonNull StorageBase storage) {
         this.storage = storage;
         createTasks();
     }
@@ -50,7 +44,7 @@ public abstract class TaskRunner {
             @NonNull Enum id,
             int interval,
             boolean active,
-            Integer nReps,
+            @Nullable Integer nReps,
             boolean storeTime,
             boolean selfSetNextRun,
             boolean runOnceAndRemove,
@@ -139,8 +133,11 @@ public abstract class TaskRunner {
         ArrayList<LoopTask> runList = new ArrayList<>();
         ArrayList<LoopTask> removeList = new ArrayList<>();
 
+        long timeNow = Util.getCurrentTimestamp();
+
         synchronized (this) {
             for (LoopTask task : tasks) {
+                if (!shouldRunTask(task, timeNow)) continue;
                 runList.add(task);
                 if (task.runOnceAndRemove) removeList.add(task);
             }
@@ -155,6 +152,8 @@ public abstract class TaskRunner {
 
         for (LoopTask task : tasks) {
             if (!task.active)
+                continue;
+            if (taskRepsFinished(task))
                 continue;
             if (task.interval < minInterv)
                 minInterv = task.interval;
@@ -177,12 +176,18 @@ public abstract class TaskRunner {
             storeTaskTime(task, tNext);
 
         if (task.nReps != null)
-            task.nReps = -1;
+            task.nReps--;
+
+        if (task.nReps < 0)
+            throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO, task.nReps.toString(), TAG);
     }
 
     // ----------------------------------------------------------------------------------------------
     public boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
-        if (task.nReps != null && task.nReps <= 0)
+        if (!task.active)
+            return false;
+
+        if (taskRepsFinished(task))
             return false;
 
         if (task.timeNextRun > timeNow)
@@ -207,6 +212,7 @@ public abstract class TaskRunner {
 
         task.interval = interval;
 
+        // TODO make nextTimeRun independent from TimeZone
         if (task.storeTime)
             storeTaskTime(task, Util.getCurrentTimestamp() + interval);
 
@@ -216,7 +222,7 @@ public abstract class TaskRunner {
     // ----------------------------------------------------------------------------------------------
     public boolean hasActiveTask() {
         for (LoopTask task : tasks)
-            if (task.active)
+            if (task.active && !taskRepsFinished(task))
                 return true;
         return false;
     }
@@ -230,6 +236,11 @@ public abstract class TaskRunner {
                 return task;
 
         throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
+    }
+
+    // ----------------------------------------------------------------------------------------------
+    private boolean taskRepsFinished(@NonNull LoopTask task) {
+        return task.nReps != null && task.nReps <= 0;
     }
 
     // ---------------------------------------------------------------------------------------------

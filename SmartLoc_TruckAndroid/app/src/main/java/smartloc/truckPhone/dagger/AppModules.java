@@ -1,4 +1,4 @@
-package smartloc.truckPhone.main.controller.dagger;
+package smartloc.truckPhone.dagger;
 
 
 import android.content.Context;
