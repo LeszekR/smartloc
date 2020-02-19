@@ -7,10 +7,10 @@ import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.main.controller.main.Main;
 
 @Singleton
-public class StorageMessages extends StorageBase {
+public class MessagesStorage extends StorageBase {
 
     @Inject
-    public StorageMessages(Main main) {
+    public MessagesStorage(Main main) {
         super(main, "STORAGE_MESSAGES");
     }
 }

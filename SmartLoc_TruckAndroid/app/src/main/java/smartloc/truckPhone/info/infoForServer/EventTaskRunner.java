@@ -9,7 +9,7 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.main.model.MainStorage;
 
 public class EventTaskRunner extends TaskRunner {
 
@@ -21,7 +21,7 @@ public class EventTaskRunner extends TaskRunner {
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public EventTaskRunner(StorageMain storage) {
+    public EventTaskRunner(MainStorage storage) {
         super(storage);
     }
 

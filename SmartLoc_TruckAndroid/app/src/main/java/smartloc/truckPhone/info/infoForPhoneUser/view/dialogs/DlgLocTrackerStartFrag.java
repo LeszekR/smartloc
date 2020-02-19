@@ -2,21 +2,28 @@ package smartloc.truckPhone.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.Context;
 import android.os.Bundle;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import androidx.fragment.app.DialogFragment;;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.NumberPicker;
 
+import java.util.Objects;
+
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.DialogFragment;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
-import smartloc.truckPhone.features.tracking.controller.LocActivator;
+import smartloc.truckPhone.main.controller.main.Main;
+
+;
 
 public class DlgLocTrackerStartFrag extends DialogFragment {
 
@@ -30,6 +37,16 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
     private Button okButton;
 
     private Activity activity;
+
+    @Inject
+    private LocReadSave locReadSave;
+
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        ((Main) Objects.requireNonNull(getActivity()).getApplicationContext()).appGraph.inject(this);
+    }
+
 
     @Nullable
     @Override
@@ -63,7 +80,7 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
             final TrackingAutoActivator trackingAutoActivator = Main.getInstance().getTrackingAutoActivator();
             trackingAutoActivator.disable();
 
-            LocReadSave.saveCurrentLocation();
+            locReadSave.saveCurrentLocation();
 
             LocActivator.disableTracking();
 

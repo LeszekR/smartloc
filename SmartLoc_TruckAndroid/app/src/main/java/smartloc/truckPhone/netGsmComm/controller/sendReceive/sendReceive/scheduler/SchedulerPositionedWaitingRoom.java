@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
+package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler;
 
 import android.location.Location;
 
@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
@@ -25,7 +26,7 @@ public class SchedulerPositionedWaitingRoom {
 
     private final String TAG = getClass().getSimpleName();
 
-    private Scheduler scheduler;
+    private SchedulerOutbox scheduler;
     private Sender sender;
     private LinkedBlockingQueue<Packet> queue = new LinkedBlockingQueue<>();
 
@@ -34,10 +35,10 @@ public class SchedulerPositionedWaitingRoom {
     // =============================================================================================
     @Inject
     public SchedulerPositionedWaitingRoom(
-            Scheduler scheduler,
+            SchedulerOutbox schedulerOutbox,
             Sender sender) {
 
-        this.scheduler = scheduler;
+        this.scheduler = schedulerOutbox;
         this.sender = sender;
     }
 

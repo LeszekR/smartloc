@@ -100,7 +100,7 @@ var activeTableTab = "activeTableTab";
 <li>java.lang.Object</li>
 <li>
 <ul class="inheritance">
-<li>smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler</li>
+<li>smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedulerOutbox.SchedulerOutbox</li>
 </ul>
 </li>
 </ul>
@@ -111,7 +111,7 @@ var activeTableTab = "activeTableTab";
 <br>
 <pre>public class <span class="typeNameLabel">Scheduler</span>
 extends java.lang.Object</pre>
-<div class="block">Schedules (records) every new location and message in <a href="../../../../../smartloc/truckPhone/storageMain/PersistentData.html" title="class in smartloc.truckPhone.main.model.storageMain"><code>PersistentData</code></a>, to be retrieved
+<div class="block">Schedules (records) every new location and message in <a href="../../../../../smartloc/truckPhone/mainStorage/PersistentData.html" title="class in smartloc.truckPhone.main.model.mainStorage"><code>PersistentData</code></a>, to be retrieved
  later and sent to the server by <a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Sender.html" title="class in smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive"><code>Sender</code></a>.
  <p>
  <a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Sender.html" title="class in smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive"><code>Sender</code></a> will try to send them immediately or later, depending on requirement.</div>
@@ -156,15 +156,15 @@ extends java.lang.Object</pre>
 </tr>
 <tr id="i1" class="rowColor">
 <td class="colFirst"><code>void</code></td>
-<td class="colLast"><code><span class="memberNameLink"><a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Scheduler.html#schedConfirmedTextMessageReception-int-">schedConfirmedTextMessageReception</a></span>(int&nbsp;textMessageID)</code>&nbsp;</td>
+<td class="colLast"><code><span class="memberNameLink"><a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Scheduler.html#scheduleConfirmedTextMessageReception-int-">scheduleConfirmedTextMessageReception</a></span>(int&nbsp;textMessageID)</code>&nbsp;</td>
 </tr>
 <tr id="i2" class="altColor">
 <td class="colFirst"><code>void</code></td>
-<td class="colLast"><code><span class="memberNameLink"><a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Scheduler.html#schedConfirmedTextMessageView-int-">schedConfirmedTextMessageView</a></span>(int&nbsp;textMessageID)</code>&nbsp;</td>
+<td class="colLast"><code><span class="memberNameLink"><a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Scheduler.html#scheduleConfirmedTextMessageView-int-">scheduleConfirmedTextMessageView</a></span>(int&nbsp;textMessageID)</code>&nbsp;</td>
 </tr>
 <tr id="i3" class="rowColor">
 <td class="colFirst"><code>void</code></td>
-<td class="colLast"><code><span class="memberNameLink"><a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Scheduler.html#schedPasswordRequest-java.lang.String-">schedPasswordRequest</a></span>(java.lang.String&nbsp;firebaseId)</code>&nbsp;</td>
+<td class="colLast"><code><span class="memberNameLink"><a href="../../../../../smartloc/truckPhone/communication/sendReceive/sendReceive/Scheduler.html#schedulePasswordRequest-java.lang.String-">schedulePasswordRequest</a></span>(java.lang.String&nbsp;firebaseId)</code>&nbsp;</td>
 </tr>
 <tr id="i4" class="altColor">
 <td class="colFirst"><code>void</code></td>
@@ -250,31 +250,31 @@ extends java.lang.Object</pre>
                                 int&nbsp;textMessageID)</pre>
 </li>
 </ul>
-<a name="schedPasswordRequest-java.lang.String-">
+<a name="schedulePasswordRequest-java.lang.String-">
 <!--   -->
 </a>
 <ul class="blockList">
 <li class="blockList">
-<h4>schedPasswordRequest</h4>
-<pre>public&nbsp;void&nbsp;schedPasswordRequest(java.lang.String&nbsp;firebaseId)</pre>
+<h4>schedulePasswordRequest</h4>
+<pre>public&nbsp;void&nbsp;schedulePasswordRequest(java.lang.String&nbsp;firebaseId)</pre>
 </li>
 </ul>
-<a name="schedConfirmedTextMessageReception-int-">
+<a name="scheduleConfirmedTextMessageReception-int-">
 <!--   -->
 </a>
 <ul class="blockList">
 <li class="blockList">
-<h4>schedConfirmedTextMessageReception</h4>
-<pre>public&nbsp;void&nbsp;schedConfirmedTextMessageReception(int&nbsp;textMessageID)</pre>
+<h4>scheduleConfirmedTextMessageReception</h4>
+<pre>public&nbsp;void&nbsp;scheduleConfirmedTextMessageReception(int&nbsp;textMessageID)</pre>
 </li>
 </ul>
-<a name="schedConfirmedTextMessageView-int-">
+<a name="scheduleConfirmedTextMessageView-int-">
 <!--   -->
 </a>
 <ul class="blockList">
 <li class="blockList">
-<h4>schedConfirmedTextMessageView</h4>
-<pre>public&nbsp;void&nbsp;schedConfirmedTextMessageView(int&nbsp;textMessageID)</pre>
+<h4>scheduleConfirmedTextMessageView</h4>
+<pre>public&nbsp;void&nbsp;scheduleConfirmedTextMessageView(int&nbsp;textMessageID)</pre>
 </li>
 </ul>
 <a name="tryMergeWithExistingPacket-smartloc.truckPhone.netGsmComm.model.packet.Packet-">

@@ -7,7 +7,7 @@ import android.util.Pair;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
@@ -109,7 +109,7 @@ public class RawSender_Http {
         MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
         Main M = Main.getInstance();
-        StorageMain storageMain = M.getStorageMain();
+        MainStorage mainStorage = M.getMainStorage();
         List<Packet> sentPackets = sentCompositePacket.getPackets();
 
 
@@ -132,7 +132,7 @@ public class RawSender_Http {
         if (statusCode != HttpURLConnection.HTTP_OK) {
 
             // merge packets which failed to be sent back with new ones that were added
-            // to StorageMain while they waited for their http response
+            // to MainStorage while they waited for their http response
             for (Packet packet : sentPackets)
                 M.getScheduler().tryMergeWithExistingPacket(packet);
 
@@ -142,7 +142,7 @@ public class RawSender_Http {
 
         // Succesful transmission to server
         else {
-            // remove successfully sent packets from packets to send waiting in storageMain
+            // remove successfully sent packets from packets to send waiting in mainStorage
             Set<Packet> packetsToSend = M.getStorageSend().getPacketsToSend();
             packetsToSend.removeAll(sentPackets);
             M.getStorageSend().setPacketsToSend(packetsToSend);

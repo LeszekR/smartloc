@@ -10,7 +10,7 @@ import smartloc.truckPhone.features.tracking.model.Position;
 //==================================================================================================
 /**
  * <br>
- * Enables sorting packets held in StorageMain by time.
+ * Enables sorting packets held in MainStorage by time.
  * <br><br>
  * Created by Leszek on 2017-10-11.
  */

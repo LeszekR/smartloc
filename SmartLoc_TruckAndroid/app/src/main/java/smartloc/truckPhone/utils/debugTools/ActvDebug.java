@@ -3,10 +3,19 @@ package smartloc.truckPhone.utils.debugTools;
 import android.content.Intent;
 import android.location.Location;
 import android.os.Bundle;
-import androidx.annotation.Nullable;
 import android.view.View;
 import android.widget.Toast;
+
 import com.google.firebase.iid.FirebaseInstanceId;
+
+import java.io.IOException;
+import java.util.HashSet;
+import java.util.Set;
+
+import javax.inject.Inject;
+
+import androidx.annotation.Nullable;
+import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.StorageMsgs;
@@ -16,23 +25,24 @@ import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.StorageReqs;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
 import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.Util;
-
-import java.io.IOException;
-import java.util.HashSet;
-import java.util.Set;
 
 
 //==================================================================================================
 public class ActvDebug extends BaseActivity {
 
-    //Constants
     private static final String LOG_TAG = "ActvDebug";
 
+    @Inject  @Setter
+    private SchedulerMailbox schedulerMailbox;
+    @Inject  @Setter
+    private LocReadSave locReadSave;
 
+    
     // BASE ACTIVITY
     //==============================================================================================
     @Override
@@ -43,6 +53,7 @@ public class ActvDebug extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvDebug created.");
@@ -68,37 +79,37 @@ public class ActvDebug extends BaseActivity {
             return;
         }
 
-        LocReadSave.saveCurrentLocation();
+        locReadSave.saveCurrentLocation();
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendFakeRouteOnClick(View view) {
-        Scheduler scheduler = Main.getInstance().getScheduler();
+        SchedulerOutbox schedulerOutbox = Main.getInstance().getScheduler();
 
         Location location = new Location("debug_loc");
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
-        scheduler.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
-        scheduler.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
-        scheduler.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(Util.getCurrentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
-        scheduler.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(new Position(location, false));
     }
 
     //----------------------------------------------------------------------------------------------

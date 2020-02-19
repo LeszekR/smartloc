@@ -3,14 +3,14 @@ package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 import javax.inject.Inject;
 
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
-import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.main.model.MainStorage;
 
 public class ReceiverTaskRunner extends TaskRunner {
 
     private final String Tag = getClass().getSimpleName();
 
     @Inject
-    public ReceiverTaskRunner(StorageMain storage) {
+    public ReceiverTaskRunner(MainStorage storage) {
         super(storage);
     }
 

@@ -81,7 +81,7 @@ public class AuthenticationChecker {
             }
 
             //Temporary solution for testing purposes
-            //Main.getInstance().getScheduler().schedPasswordRequest(firebaseId);
+            //Main.getInstance().getScheduler().schedulePasswordRequest(firebaseId);
             MyLog.d(LOG_TAG, "Sent password request.");
         }
     }

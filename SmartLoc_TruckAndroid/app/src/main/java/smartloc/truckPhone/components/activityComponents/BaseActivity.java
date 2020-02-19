@@ -6,10 +6,13 @@ import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.util.Log;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
+import lombok.Setter;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -20,6 +23,9 @@ import smartloc.truckPhone.utils.Util;
 public abstract class BaseActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
+
+    @Inject  @Setter
+    private Util util;
 
     //Working vars
     @Nullable
@@ -38,6 +44,7 @@ public abstract class BaseActivity
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
@@ -147,7 +154,7 @@ public abstract class BaseActivity
                 } else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    this.finish();
-                    Util.exitWithLocationSave(this);
+                    util.exitWithLocationSave(this);
                 }
             }
         }

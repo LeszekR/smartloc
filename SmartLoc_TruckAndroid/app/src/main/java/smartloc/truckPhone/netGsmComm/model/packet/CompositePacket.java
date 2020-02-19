@@ -12,9 +12,8 @@ import smartloc.truckPhone.main.controller.main.Main;
 //==================================================================================================
 public class CompositePacket {
 
-    //Data
     private final static String LOG_TAG = "COMPOSITE";
-    private List<smartloc.truckPhone.netGsmComm.model.packet.Packet> packets;
+    private List<Packet> packets;
 
 
     // Constructor

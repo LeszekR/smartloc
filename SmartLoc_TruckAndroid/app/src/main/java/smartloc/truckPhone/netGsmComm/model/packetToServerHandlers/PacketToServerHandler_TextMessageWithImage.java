@@ -1,6 +1,9 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
 import android.graphics.Bitmap;
+
+import java.io.ByteArrayOutputStream;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
@@ -9,8 +12,6 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
-
-import java.io.ByteArrayOutputStream;
 
 
 //==================================================================================================

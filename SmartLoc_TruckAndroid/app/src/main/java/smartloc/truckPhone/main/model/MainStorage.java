@@ -10,9 +10,9 @@ import smartloc.truckPhone.main.controller.main.mainTaskRunner.EMainTask;
 
 //==================================================================================================
 @Singleton
-public class StorageMain extends StorageBase {
+public class MainStorage extends StorageBase {
 
-    private static final String TAG = "StorageMain";
+    private static final String TAG = "MainStorage";
 
     private enum SKeys {
     }
@@ -20,7 +20,7 @@ public class StorageMain extends StorageBase {
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public StorageMain(Main main) {
+    public MainStorage(Main main) {
         super(main, "STORAGE_MAIN");
     }
 
@@ -48,7 +48,7 @@ public class StorageMain extends StorageBase {
 
     // CONSTRUCTOR
     //==============================================================================================
-//    public StorageMain(SharedPreferences sharedPrefs) {
+//    public MainStorage(SharedPreferences sharedPrefs) {
 //        super(sharedPrefs);
 //    }
 

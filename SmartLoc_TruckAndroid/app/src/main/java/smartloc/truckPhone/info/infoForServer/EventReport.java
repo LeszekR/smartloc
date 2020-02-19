@@ -6,14 +6,15 @@ import java.util.Observer;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 @Singleton
 public class EventReport implements Observer {
 
     private LocTracker locTracker;
-    private EventTaskRunner eventTaskRunner;
+    private SchedulerPositioned schedulerPositioned;
 
 
     // CONSTRUCTOR
@@ -21,10 +22,10 @@ public class EventReport implements Observer {
     @Inject
     public EventReport (
             LocTracker locTracker,
-            EventTaskRunner eventTaskRunner) {
+            SchedulerPositioned schedulerPositioned) {
 
         this.locTracker = locTracker;
-        this.eventTaskRunner = eventTaskRunner;
+        this.schedulerPositioned = schedulerPositioned;
 
 
         // This creates circular dependency.
@@ -41,7 +42,7 @@ public class EventReport implements Observer {
 
     // ----------------------------------------------------------------------------------------------
     public void sendEventPosition (EEventTask id) {
-        eventTaskRunner.enableOneRunTask(EEventTask.TRACKING_OFF);
-        locTracker.runTaskWithFreshLoc(ELocTask.TASKS_EVENT_REPORT);
+        Packet packet = ...
+        schedulerPositioned.scheduleWithPosition(packet);
     }
 }

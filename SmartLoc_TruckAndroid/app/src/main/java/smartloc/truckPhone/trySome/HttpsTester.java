@@ -56,7 +56,7 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
 //        String tx = connectWiki();
 //        return tx;
 
-        Main.getInstance().getScheduler().schedPasswordRequest("mock_HttpTester_firebase");
+        Main.getInstance().getScheduler().schedulePasswordRequest("mock_HttpTester_firebase");
         Sender authCkeck = new Sender();
         authCkeck.trySendScheduledPackets();
         return null;

@@ -20,7 +20,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.problemList.ProblemArr;
-import smartloc.truckPhone.features.tracking.model.StorageTrack;
+import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.VisibilityChecker;
@@ -32,15 +32,15 @@ public class AppState {
     private final String TAG = getClass().getSimpleName();
 
     private LocationManager locationManager;
-    private StorageTrack storageTrack;
+    private LocStorage locStorage;
 
     @Inject
     public AppState(
             @NonNull LocationManager locationManager,
-            @NonNull StorageTrack storageTrack) {
+            @NonNull LocStorage locStorage) {
 
         this.locationManager = locationManager;
-        this.storageTrack = storageTrack;
+        this.locStorage = locStorage;
     }
 
 
@@ -107,7 +107,7 @@ public class AppState {
     // }
 
     // isDontAskAgain (permission) {
-    //     return StorageMain.getDontAskAgain (permission);
+    //     return MainStorage.getDontAskAgain (permission);
     // }
 
     // anyDontAskAgain () {
@@ -136,15 +136,15 @@ public class AppState {
     }
 
     // hasPhoneNo () {
-    //     return StorageMain.getPhoneNo != null;
+    //     return MainStorage.getPhoneNo != null;
     // }
 
     // hasFirebase () {
-    //     return StorageMain.getFirebaseId != null;
+    //     return MainStorage.getFirebaseId != null;
     // }
 
     // hasPassword () {
-    //     return StorageMain.getPassword != null;
+    //     return MainStorage.getPassword != null;
     // }
 
 
@@ -164,7 +164,7 @@ public class AppState {
     // }
 
     // shouldShowReminder () {
-    //     return StorageMain.getTimeForReminder != null& StorageMain.getTimeForReminder <= now();
+    //     return MainStorage.getTimeForReminder != null& MainStorage.getTimeForReminder <= now();
     // }
 
 
@@ -176,11 +176,11 @@ public class AppState {
     // }
 
     // isServerLongOut () {
-    //     return StorageMain.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
+    //     return MainStorage.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
     // }
 
     // setLastServerProblems (problems) {
-    //     // ... keep var with latest list of server conn  problems - to keep MAIN_SERVICE.checkRequirements from calling INFO.showServerStatus when this list has not changed. Do NOT keep it in StorageMain - this has to be a var to be revised in every LOOP or ACTIVITY.onStart cycle (times when server was lost or moved to sms_only are independentyly kept in StorageMain);
+    //     // ... keep var with latest list of server conn  problems - to keep MAIN_SERVICE.checkRequirements from calling INFO.showServerStatus when this list has not changed. Do NOT keep it in MainStorage - this has to be a var to be revised in every LOOP or ACTIVITY.onStart cycle (times when server was lost or moved to sms_only are independentyly kept in MainStorage);
     // }
 
     // getLastServerProblems () {
@@ -243,19 +243,19 @@ public class AppState {
     // }
 
     // isOrderUnderWay () {
-    //     return now() fits in StorageMain.getOrdersTimeSpan;
+    //     return now() fits in MainStorage.getOrdersTimeSpan;
     // }
 
     // hasOrdBeenRead (ord) {
-    //     return StorageMain.getOrderHasBeenRead (ord);
+    //     return MainStorage.getOrderHasBeenRead (ord);
     // }
 
     // hasGeofencAny () {
-    //     return StorageMain.getGeofencingAll != empty;
+    //     return MainStorage.getGeofencingAll != empty;
     // }
 
     // hasGeofencPoint (geof) {
-    //     return StorageMain.getGeofencingAll.contains(geof);
+    //     return MainStorage.getGeofencingAll.contains(geof);
     // }
 
 
@@ -266,13 +266,13 @@ public class AppState {
     }
 
     public boolean isTrackingOn() {
-        return storageTrack.getTrackingEnabled();
+        return locStorage.getTrackingEnabled();
     }
 
     public boolean isFastTracking() {
-        return storageTrack.getTimeFastTracking() > Util.longCurrTime()
-                || storageTrack.getGeofencClose()
-                || storageTrack.getWaitingForFreshLoc();
+        return locStorage.getTimeFastTracking() > Util.longCurrTime()
+                || locStorage.getGeofencClose()
+                || locStorage.getWaitingForFreshLoc();
     }
 
 
@@ -346,10 +346,10 @@ public class AppState {
     // PACKETS
     // ----------------------------------------------------------------------------------------------
     // hasPacketsToSend () {
-    //     ... return true if there is min 1 packet to send in StorageMain;
+    //     ... return true if there is min 1 packet to send in MainStorage;
     // }
 
     // shouldSendNowAll () {
-    //     return StorageMain.getSendNowMode = all;
+    //     return MainStorage.getSendNowMode = all;
     // }
 }

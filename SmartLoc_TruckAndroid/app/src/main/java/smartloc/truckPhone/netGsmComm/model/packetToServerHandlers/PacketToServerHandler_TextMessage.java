@@ -1,10 +1,10 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
+import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 
 
 //==================================================================================================

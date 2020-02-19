@@ -13,7 +13,7 @@ smartloc.truckPhone.info.infoForUser.view.dialogs
 smartloc.truckPhone.main
 orders
 orders.entries
-smartloc.truckPhone.main.model.storageMain
+smartloc.truckPhone.main.model.mainStorage
 textMessage
 smartloc.truckPhone.features.tracking
 smartloc.truckPhone.utils

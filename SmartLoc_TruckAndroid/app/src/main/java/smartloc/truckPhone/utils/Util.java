@@ -17,6 +17,8 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
@@ -39,9 +41,13 @@ public class Util {
 //        WAN, LAN, EMULATOR
 //    }
 
+    private LocReadSave locReadSave;
+
     // CONSTRUCTOR
     //==============================================================================================
-    private Util() {
+    @Inject
+    public Util(LocReadSave locReadSave) {
+        this.locReadSave = locReadSave;
     }
 
 
@@ -169,8 +175,8 @@ public class Util {
 //    }
 
     //----------------------------------------------------------------------------------------------
-    public static void exitWithLocationSave(Activity activity) {
-        LocReadSave.saveCurrentLocation();
+    public void exitWithLocationSave(Activity activity) {
+        locReadSave.saveCurrentLocation();
 //        LocActivator.disableTracking();
         activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());

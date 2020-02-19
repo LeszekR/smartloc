@@ -1,10 +1,9 @@
 package smartloc.truckPhone.features.messages.model;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import java.util.Date;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 

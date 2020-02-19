@@ -35,7 +35,7 @@ import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
-import smartloc.truckPhone.features.tracking.model.StorageTrack;
+import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
@@ -45,11 +45,11 @@ import smartloc.truckPhone.dagger.MainModule;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.main.model.StorageReqs;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
 import smartloc.truckPhone.netGsmComm.model.StorageSend;
@@ -111,7 +111,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @NonNull
     private Sender sender = new Sender();
 //    @NonNull
-//    private Scheduler scheduler = new Scheduler();
+//    private SchedulerOutbox scheduler = new SchedulerOutbox();
     @NonNull
     private Receiver receiver = new Receiver();
     @NonNull
@@ -130,6 +130,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     protected AppState appState;
     @Inject @Setter
     protected LocTracker locTracker;
+    @Inject @Setter
+    protected Util util;
 
 
     // TO BE MOVED TO DAGGER
@@ -139,10 +141,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private boolean waitForInput = false;
 
     private SharedPreferences sharedPrefs;
-    private StorageMain storageMain;
+    private MainStorage mainStorage;
     private StorageMsgs storageMsgs;
     private StorageOrders storageOrders;
-    private StorageTrack storageTrack;
+    private LocStorage locStorage;
     private StorageReqs storageReqs;
     private StorageSend storageSend;
 
@@ -271,10 +273,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // instantiate late-created components
         sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
-//        storageMain = new StorageMain(sharedPrefs);
+//        mainStorage = new MainStorage(sharedPrefs);
         storageMsgs = new StorageMsgs(sharedPrefs);
         storageOrders = new StorageOrders(sharedPrefs);
-//        storageTrack = new StorageTrack(sharedPrefs);
+//        locStorage = new LocStorage(sharedPrefs);
         storageReqs = new StorageReqs(sharedPrefs);
         storageSend = new StorageSend(sharedPrefs);
 
@@ -304,13 +306,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //            boolean unauthorized = statusCode != HttpURLConnection.HTTP_UNAUTHORIZED;
 //            boolean unauthorized = (statusCode == HttpURLConnection.HTTP_UNAUTHORIZED);
 //
-//            String persistentPassword = storageMain.getPassword();
+//            String persistentPassword = mainStorage.getPassword();
 //            String lastUsedPassword = lastNetworkRequestStatus.getUsedPassword();
 //            boolean samePassword = Util.stringsSame(persistentPassword, lastUsedPassword);
 //
 //            if (unauthorized || samePassword) {
 //                // set password to null because it's invalid
-//                storageMain.setPassword(null);
+//                mainStorage.setPassword(null);
 
             DlgNotificationFragment networkErrorDialog = Util.createNetworkErrorDialog(
                     activity, statusCode, lastNetworkRequestStatus.getResponse());
@@ -403,7 +405,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // First however checks if enough time passed from the last try.
         authenticationChecker.update();
 
-        // If there are any packets waiting for sending in StorageMain - tries to send them all.
+        // If there are any packets waiting for sending in MainStorage - tries to send them all.
         // First however checks if enough time passed from the last try.
         sender.update();
     }
@@ -590,14 +592,14 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //GETTERS
     //==============================================================================================
-    public StorageMain getStorageMain() {
-        return storageMain;
+    public MainStorage getMainStorage() {
+        return mainStorage;
     }
     public StorageMsgs getStorageMsgs() {
         return storageMsgs;
     }
     public StorageOrders getStorageOrders() {return storageOrders;}
-    public StorageTrack getStorageTrack() {return storageTrack;}
+    public LocStorage getLocStorage() {return locStorage;}
     public StorageReqs getStorageReqs() {return storageReqs;}
     public StorageSend getStorageSend() {return storageSend;}
 
@@ -606,7 +608,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
     @NonNull
-    public Scheduler getScheduler() {
+    public SchedulerOutbox getScheduler() {
         // TODO implement it
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
 //        return scheduler;

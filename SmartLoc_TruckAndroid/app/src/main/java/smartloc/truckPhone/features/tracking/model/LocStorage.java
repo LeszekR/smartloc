@@ -14,9 +14,9 @@ import smartloc.truckPhone.main.controller.main.Main;
 
 //==================================================================================================
 @Singleton
-public class StorageTrack extends StorageBase { //} BaseStorage {
+public class LocStorage extends StorageBase { //} BaseStorage {
 
-    private static final String TAG = "StorageTrack";
+    private static final String TAG = "LocStorage";
 
     private enum SKeys {
         TRACKING_AUTO_ACTIVATOR_DATE,
@@ -28,7 +28,7 @@ public class StorageTrack extends StorageBase { //} BaseStorage {
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public StorageTrack(Main main) {
+    public LocStorage(Main main) {
         super(main, "STORAGE_TRACKING");
     }
 

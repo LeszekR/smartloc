@@ -2,7 +2,7 @@ package smartloc.truckPhone.features.tracking.controller;
 
 import java.util.Date;
 
-import smartloc.truckPhone.features.tracking.model.StorageTrack;
+import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.main.controller.main.Main;
 
 
@@ -15,7 +15,7 @@ import smartloc.truckPhone.main.controller.main.Main;
 //==================================================================================================
 public class TrackingAutoActivator {
 
-    StorageTrack storageTrack;
+    LocStorage locStorage;
 
 
 
@@ -27,7 +27,7 @@ public class TrackingAutoActivator {
         // TODO rebuild / remove class with new implementation
         if  (true) return;
 
-        Date activateDate = Main.getInstance().getStorageTrack().getTrackingAutoActivatorDate();
+        Date activateDate = Main.getInstance().getLocStorage().getTrackingAutoActivatorDate();
 
         if( activateDate != null ) {
 
@@ -58,7 +58,7 @@ public class TrackingAutoActivator {
                 + minutes * 1000 * 60
                 + hours * 1000 * 60 * 60);
 
-        Main.getInstance().getStorageTrack().setTrackingAutoActivatorDate(activateDate);
+        Main.getInstance().getLocStorage().setTrackingAutoActivatorDate(activateDate);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -66,6 +66,6 @@ public class TrackingAutoActivator {
      * Disables this TrackingAutoActivator while the user chooses new tracking auto-startTracking time.
      */
     public void disable() {
-        Main.getInstance().getStorageTrack().setTrackingAutoActivatorDate(null);
+        Main.getInstance().getLocStorage().setTrackingAutoActivatorDate(null);
     }
 }

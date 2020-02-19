@@ -12,8 +12,4 @@ public abstract class PacketToServerHandler {
     // PUBLIC
     //==============================================================================================
     public abstract boolean tryAbsorb(Packet packet, Packet otherPacket);
-
-    public void sendEventPosition() {
-
-    }
 }

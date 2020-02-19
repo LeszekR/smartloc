@@ -12,8 +12,8 @@ import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskParams;
 import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProvider;
+import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.Position;
-import smartloc.truckPhone.features.tracking.model.StorageTrack;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Config;
@@ -21,7 +21,7 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainTaskRunner.EMainTask;
 import smartloc.truckPhone.main.controller.main.mainTaskRunner.MainTaskRunner;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -54,7 +54,7 @@ import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELo
  * 3. pozycja zapamiętana w ten sposób:<br>
  * - w LocationTrackerProvider'ze - jest odczytywana przez inne metody, które
  * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję<br>
- * - w scheduler'ze - jest umieszczana w array z pozycjami i innymi wiadomościami
+ * - w schedulerMailbox'ze - jest umieszczana w array z pozycjami i innymi wiadomościami
  * do wysłania (Packet'ami) a następnie wysyłana do serwera przez sender.update()
  * <br><br>
  */
@@ -70,8 +70,8 @@ public class LocTracker {
     private Info info;
     private LocTaskRunner locTaskRunner;
     private LocProvider locProvider;
-    private Scheduler scheduler;
-    private StorageTrack storageTrack;
+    private SchedulerMailbox schedulerMailbox;
+    private LocStorage locStorage;
 
     @Setter
     private MainTaskRunner mainTaskRunner;
@@ -87,16 +87,16 @@ public class LocTracker {
                       @NonNull Info info,
                       @NonNull LocTaskRunner locTaskRunner,
                       @NonNull LocProvider locProvider,
-                      @NonNull Scheduler scheduler,
-                      @NonNull StorageTrack storageTrack) {
+                      @NonNull SchedulerMailbox schedulerMailbox,
+                      @NonNull LocStorage locStorage) {
 
         this.main = main;
         this.appState = appState;
         this.info = info;
         this.locTaskRunner = locTaskRunner;
         this.locProvider = locProvider;
-        this.scheduler = scheduler;
-        this.storageTrack = storageTrack;
+        this.schedulerMailbox = schedulerMailbox;
+        this.locStorage = locStorage;
 
         // This creates circular dependency.
         // Yet it delivers necessary feedback for locTaskRunner to adjust locProvider's interval
@@ -142,7 +142,6 @@ public class LocTracker {
      * callback</tt>.
      * <p><br>If Getting fresh location is impossible now - calls the <tt>LoopTask callback</tt>
      * with <tt>Location = null</tt>.
-     * @param id Id of task which calls other <tt>TaskRunner.runAllTasks()</tt>
      */
     public void runTaskWithFreshLoc() {
 
@@ -206,7 +205,7 @@ public class LocTracker {
     public void speedUpTracking(long fastTrackDuration) {
         long extension = Math.min(fastTrackDuration, Config.TRACK_FAST_MAX_DURATION);
         long endTime = Util.getCurrentTimestamp() + extension;
-        storageTrack.setTimeFastTracking(endTime);
+        locStorage.setTimeFastTracking(endTime);
 
         TaskParams params = new TaskParams(true, null, false);
         int interval = locTaskRunner.enableTask(SAVE_POSITION, params);
@@ -267,7 +266,7 @@ public class LocTracker {
     private void savePosition(Location location) {
         if (location != null) {
             Position position = new Position(location, true);
-            scheduler.savePosition(position);
+            schedulerMailbox.savePosition(position);
 
             MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
         }
@@ -275,7 +274,7 @@ public class LocTracker {
 
     //----------------------------------------------------------------------------------------------
     private void speedFast(boolean speedUp) {
-        storageTrack.setWaitingForFreshLoc(speedUp);
+        locStorage.setWaitingForFreshLoc(speedUp);
         setLocSaveInterval();
     }
 

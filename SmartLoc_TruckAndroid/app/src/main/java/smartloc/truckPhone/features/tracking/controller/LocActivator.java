@@ -38,7 +38,7 @@ public class LocActivator {
 //        Main.getInstance().getLocTracker().start();
 
         // Save current decision of the user for future launches
-        Main.getInstance().getStorageTrack().setTrackingEnabled(true);
+        Main.getInstance().getLocStorage().setTrackingEnabled(true);
 
         // if ActvMain is on top now then update tracking button
         updateTrackingButton();
@@ -57,7 +57,7 @@ public class LocActivator {
 
         // activate recording receiving fresh locations
         // TODO implement properly
-//        Main.getInstance().getStorageTrack().setTrackingEnabled(false);
+//        Main.getInstance().getLocStorage().setTrackingEnabled(false);
 
         // if ActvMain is on top now then update tracking button
         updateTrackingButton();

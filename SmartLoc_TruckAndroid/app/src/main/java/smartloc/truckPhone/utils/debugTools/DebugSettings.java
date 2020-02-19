@@ -86,7 +86,7 @@ public class DebugSettings {
         setConf("PacketHandler_TO", false);
         setConf("PacketHandler_FROM", false);
 
-        setConf("Scheduler", true);
+        setConf("SchedulerOutbox", true);
 
         setConf("Sender", true);
         setConf("RawSender", true);

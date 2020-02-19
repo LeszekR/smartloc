@@ -34,7 +34,7 @@ import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Scheduler;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -112,7 +112,7 @@ public class ActvMessages extends ActvWebView {
         super.rebuildWebView(useAnimation);
 
         Main main = Main.getInstance();
-        Scheduler sender = main.getScheduler();
+        SchedulerOutbox sender = main.getScheduler();
         StorageMsgs storageMsgs = main.getStorageMsgs();
 
         // send view confirmation
@@ -120,7 +120,7 @@ public class ActvMessages extends ActvWebView {
         Set<TextMessage> messages = storageMsgs.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                sender.schedConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                sender.scheduleConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }

@@ -8,7 +8,7 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.model.StorageMain;
+import smartloc.truckPhone.main.model.MainStorage;
 
 @Singleton
 public class MainTaskRunner extends TaskRunner {
@@ -22,7 +22,7 @@ public class MainTaskRunner extends TaskRunner {
     // =============================================================================================
     @Inject
     public MainTaskRunner(
-            StorageMain storage,
+            MainStorage storage,
             LocTracker locTracker) {
 
         super(storage);

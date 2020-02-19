@@ -2,12 +2,15 @@ package smartloc.truckPhone.features.tracking.controller;
 
 import android.location.Location;
 
+import javax.inject.Inject;
+
 import smartloc.truckPhone.features.tracking.model.Position;
-import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.utils.debugTools.MyLog;
+import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 /**
@@ -21,6 +24,16 @@ public class LocReadSave {
     private static final String LOG_TAG = "LocationReadSave_REC";
 
     private int msToLocationReadSave;
+
+    private SchedulerMailbox schedulerMailbox;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public LocReadSave(SchedulerMailbox schedulerMailbox) {
+        this.schedulerMailbox = schedulerMailbox;
+    }
 
 
     // PUBLIC
@@ -39,13 +52,13 @@ public class LocReadSave {
      * 1. appended to locations previously recorded there
      * 2. and later still - sent in one packet to SmartLoc server by {@link .tracking.LocationMonitorService.LocationSendService}.
      */
-    public static void saveCurrentLocation() {
+    public void saveCurrentLocation() {
         Location location = getLocation();
 
         // We only schedule existing proper locations, if location is null we schedule nothing
         if (location != null) {
             Position position = new Position(location, true);
-            Main.getInstance().getScheduler().savePosition(position);
+            schedulerMailbox.savePosition(position);
 
             MyLog.d(LOG_TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
         }
