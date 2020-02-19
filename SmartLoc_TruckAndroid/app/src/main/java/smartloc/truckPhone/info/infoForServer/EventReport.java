@@ -8,8 +8,8 @@ import javax.inject.Singleton;
 
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
+//==================================================================================================
 @Singleton
 public class EventReport implements Observer {
 
@@ -42,7 +42,8 @@ public class EventReport implements Observer {
 
     // ----------------------------------------------------------------------------------------------
     public void sendEventPosition (EEventTask id) {
-        Packet packet = ...
-        schedulerPositioned.scheduleWithPosition(packet);
+        // TODO TU PRZERWALEM
+//        Packet packet = ...
+//        schedulerPositioned.scheduleWithPosition(packet);
     }
 }

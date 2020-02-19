@@ -9,6 +9,7 @@ import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRun
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 
+//==================================================================================================
 @Singleton
 public class LocProviderNet extends LocProviderBase {
 

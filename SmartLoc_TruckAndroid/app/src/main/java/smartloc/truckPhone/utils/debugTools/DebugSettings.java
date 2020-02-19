@@ -11,7 +11,7 @@ import java.util.Set;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
-import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.model.orderElements.Entry;
 import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
 import smartloc.truckPhone.features.orders.model.orderElements.Loading;
@@ -112,7 +112,7 @@ public class DebugSettings {
 
     //----------------------------------------------------------------------------------------------
     private static void clearPacketsToSend() {
-        Main.getInstance().getStorageSend().setPacketsToSend(new HashSet<Packet>());
+        Main.getInstance().getSendStorage().setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------
@@ -149,9 +149,9 @@ public class DebugSettings {
 
     //----------------------------------------------------------------------------------------------
     private static void addExampleOrder() {
-        StorageOrders storageOrders = Main.getInstance().getStorageOrders();
+        OrdersStorage ordersStorage = Main.getInstance().getOrdersStorage();
 
-        Set<Order> orders = new HashSet<>();//storageOrders.getOrders();
+        Set<Order> orders = new HashSet<>();//ordersStorage.getOrders();
 
         if (!orders.isEmpty())
             return;
@@ -271,6 +271,6 @@ public class DebugSettings {
 
         orders.add(order1);
         orders.add(order2);
-        storageOrders.setOrders(orders);
+        ordersStorage.setOrders(orders);
     }
 }

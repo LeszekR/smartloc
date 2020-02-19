@@ -1,8 +1,12 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork;
 
 import android.os.AsyncTask;
-import androidx.annotation.Nullable;
 import android.util.Pair;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
@@ -10,9 +14,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
-
-import java.util.HashMap;
-import java.util.Map;
 
 
 //==================================================================================================
@@ -53,7 +54,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
         // password, if we have one
         // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
-        String password = M.getStorageReqs().getPassword();
+        String password = M.getReqsStorage().getPassword();
         usedPassword = password;
         if (password != null)
             params.put(Config.PASSWORD_KEY, password);

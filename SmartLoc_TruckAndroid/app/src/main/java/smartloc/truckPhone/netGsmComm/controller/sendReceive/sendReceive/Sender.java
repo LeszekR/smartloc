@@ -10,12 +10,14 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSendMethod;
+import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.ERawSendMethod;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSender_Http;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
@@ -29,15 +31,37 @@ public class Sender {
 
     private static final String LOG_TAG = "Sender";
 
-    @NonNull
-    private RawSender rawSender = new RawSender();
+    private AppState appState;
+    private RawSender rawSender;
+    private RawSenderHttp rawSenderHttp;
+    private RawSenderSms rawSenderSms;
+    private SendStorage sendStorage;
+    private ReqsStorage reqsStorage;
+    private AuthenticationChecker authenticationChecker;
+
     private int msUntilTrySend;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public Sender() {}
+    public Sender(
+            @NonNull AppState appState,
+            @NonNull RawSender rawSender,
+            @NonNull RawSenderHttp rawSenderHttp,
+            @NonNull RawSenderSms rawSenderSms,
+            @NonNull SendStorage sendStorage,
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull AuthenticationChecker authenticationChecker) {
+
+        this.appState = appState;
+        this.rawSender = rawSender;
+        this.rawSenderHttp = rawSenderHttp;
+        this.rawSenderSms = rawSenderSms;
+        this.sendStorage = sendStorage;
+        this.reqsStorage = reqsStorage;
+        this.authenticationChecker = authenticationChecker;
+    }
 
 
     // PUBLIC
@@ -57,28 +81,28 @@ public class Sender {
      */
     public void trySendScheduledPackets() {
 
-        Set<Packet> packetsToSend = Main.getInstance().getStorageSend().getPacketsToSend();
+        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 
         // If password request is pending - there is no use trying to sent anything else -
         // only send the request.
-        Packet passwordRequestPacket = AuthenticationChecker.passwordRequestPacketQueued();
+        Packet passwordRequestPacket = authenticationChecker.passwordRequestPacketQueued();
         if (passwordRequestPacket != null) {
             Set<Packet> packets = new HashSet<Packet>();
             packets.add(passwordRequestPacket);
-            SendPackets(packets, false);
+            sendPackets(packets, false);
         }
 
         // If password has been successfully received from server - try send everything else.
-        if (Main.getInstance().getStorageReqs().getPassword() != null)
-            SendPackets(packetsToSend, true);
+        if (reqsStorage.getPassword() != null)
+            sendPackets(packetsToSend, true);
     }
 
 
     // PRIVATE
     //==============================================================================================
-    private void SendPackets(@NonNull Set<Packet> packetsToSend, boolean trySmsToo) {
+    private void sendPackets(@NonNull Set<Packet> packetsToSend, boolean trySmsToo) {
 
         // ---HTTP---
         // Before sending via http check if the app has its authentication password - it is necessary
@@ -89,8 +113,8 @@ public class Sender {
         // ---SMS---
         // Sending via locProviderNet will have removed all successfully sent packets,
         // hence we need to get new packetsToSend and check if there are any left.
-        // See : RawSender_Http.handleAsyncHttpRequestResponse()
-        packetsToSend = Main.getInstance().getStorageSend().getPacketsToSend();
+        // See : RawSenderHttp.handleAsyncHttpRequestResponse()
+        packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 
@@ -104,16 +128,13 @@ public class Sender {
     //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_network(@NonNull Set<Packet> packetsToSend) {
 
-        if (!AppState.isNetworkConnected())
+        if (!appState.isNetworkConnected())
             return;
 
-        RawSender_Http httpRawSender = rawSender.getHttpRawSender();
-
-
-        // leave only those which are not being sent by the http sender right now
+        // leave only those which are not being sent by the http schedulerMailbox right now
         List<Packet> allPacketsNotBeingSent = new ArrayList<>();
         for (Packet packet : packetsToSend)
-            if (!httpRawSender.isBeingSent(packet))
+            if (!rawSenderHttp.isBeingSent(packet))
                 allPacketsNotBeingSent.add(packet);
 
         if (allPacketsNotBeingSent.isEmpty())
@@ -128,13 +149,13 @@ public class Sender {
         List<CompositePacket> compositePackets = mergeIntoCompositePackets(allPacketsNotBeingSent);
 
         for (CompositePacket compositePacket : compositePackets)
-            rawSender.trySend(compositePacket, RawSendMethod.NETWORK);
+            rawSender.trySend(compositePacket, ERawSendMethod.NETWORK);
     }
 
     //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_sms(@NonNull Set<Packet> packetsToSend) {
 
-        if (!rawSender.getSmsRawSender().canSendSmsNow())
+        if (!rawSenderSms.canSendSmsNow())
             return;
 
         List<Packet> packetsToSendAllowedForSms = new ArrayList<>();
@@ -149,7 +170,7 @@ public class Sender {
         List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsToSendAllowedForSms);
 
         for (CompositePacket compositePacket : compositePackets)
-            rawSender.trySend(compositePacket, RawSendMethod.SMS);
+            rawSender.trySend(compositePacket, ERawSendMethod.SMS);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -180,7 +201,7 @@ public class Sender {
     private List<CompositePacket> mergeIntoCompositePackets(List<Packet> packets) {
 
         List<CompositePacket> compositePackets = new ArrayList<>();
-        List<Packet> locations = new ArrayList<>();
+//        List<Packet> locations = new ArrayList<>();
         List<Packet> remainingPackets = new ArrayList<>();
 
         for (Packet packet : packets) {

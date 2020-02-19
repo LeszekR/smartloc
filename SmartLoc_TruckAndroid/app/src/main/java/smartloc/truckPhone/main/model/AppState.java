@@ -115,7 +115,7 @@ public class AppState {
     // }
 
     public boolean isRodoAccepted() {
-        return Main.getInstance().getStorageReqs().getRodoAccepted();
+        return Main.getInstance().getReqsStorage().getRodoAccepted();
     }
 
     // isGoogleInstalled () {
@@ -127,7 +127,7 @@ public class AppState {
     // }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isGooglePlayServicesAvailable() {
+    public boolean isGooglePlayServicesAvailable() {
         if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
 

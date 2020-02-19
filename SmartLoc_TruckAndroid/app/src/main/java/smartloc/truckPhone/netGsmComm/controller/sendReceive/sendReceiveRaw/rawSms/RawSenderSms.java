@@ -1,29 +1,51 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms;
 
 import android.content.Context;
-import androidx.annotation.NonNull;
 import android.telephony.SmsManager;
 import android.telephony.TelephonyManager;
+
+import java.util.Set;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.netGsmComm.model.StorageSend;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
-import java.util.Set;
-
 //import static smartloc.truckPhone.netGsmComm.controller.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
-public class RawSender_Sms {
+@Singleton
+public class RawSenderSms {
 
     private static final String LOG_TAG = "RawSender_SMS";
 
-    //----------------------------------------------------------------------------------------------
+    private SendStorage sendStorage;
+    private Util util;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public RawSenderSms (
+            @NonNull SendStorage sendStorage,
+            @NonNull Util util) {
+
+        this.sendStorage = sendStorage;
+        this.util = util;
+    }
+
+
+    // PUBLIC
+    // =============================================================================================
     public void trySend(@NonNull CompositePacket compositePacket) {
 //        MyLog.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet via sms: ");
@@ -39,13 +61,12 @@ public class RawSender_Sms {
 
             // we assume that it always succeeds if there was no exception,
             // so we can remove these packets from the packets to send
-            StorageSend storageSend = Main.getInstance().getStorageSend();
-            Set<Packet> packetsToSend = storageSend.getPacketsToSend();
+            Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
             packetsToSend.removeAll(compositePacket.getPackets());
-            storageSend.setPacketsToSend(packetsToSend);
+            sendStorage.setPacketsToSend(packetsToSend);
         }
         catch(Exception e) {
-            MyLog.e(LOG_TAG, "Could not send sms: " + Util.exceptionToString(e));
+            MyLog.e(LOG_TAG, "Could not send sms: " + util.exceptionToString(e));
         }
     }
 

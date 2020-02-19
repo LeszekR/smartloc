@@ -1,24 +1,16 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork;
 
 import android.net.Uri;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import android.util.Pair;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.MainStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.utils.BinaryDataWrapper;
-import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
-import smartloc.truckPhone.utils.debugTools.MyLog;
 
-import javax.net.ssl.HttpsURLConnection;
-import javax.net.ssl.SSLContext;
-import javax.net.ssl.TrustManagerFactory;
-import java.io.*;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.io.OutputStreamWriter;
+import java.io.Writer;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.security.KeyManagementException;
@@ -33,20 +25,65 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+import javax.net.ssl.HttpsURLConnection;
+import javax.net.ssl.SSLContext;
+import javax.net.ssl.TrustManagerFactory;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
+import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.utils.BinaryDataWrapper;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.debugTools.MyLog;
+
 
 //==================================================================================================
-public class RawSender_Http {
+@Singleton
+public class RawSenderHttp {
 
     private static final String LOG_TAG = "RawSender_HTTP";
 
-    //Working vars
+    private ReqsStorage reqsStorage;
+    private SendStorage sendStorage;
+    private RawReceiver rawReceiver;
+    private SchedulerOutbox schedulerOutbox;
+    private Util util;
+
+
     @NonNull
     public List<Packet> packetsBeingSent = new ArrayList<>();
 
-    //Constants
-    //private static final String SERVER_URL = "http://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
     private static final String BOUNDARY_PREFIX = "--";
     private static final String BOUNDARY_NAME = "*****";
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public RawSenderHttp(
+            @NonNull SendStorage sendStorage,
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull RawReceiver rawReceiver,
+            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull Util util) {
+
+        this.sendStorage = sendStorage;
+        this.reqsStorage = reqsStorage;
+        this.rawReceiver = rawReceiver;
+        this.schedulerOutbox = schedulerOutbox;
+        this.util = util;
+    }
 
 
     // PUBLIC
@@ -60,7 +97,7 @@ public class RawSender_Http {
         try {
             new AsyncHttpRequest(compositePacket).execute();
         } catch (Exception e) {
-            MyLog.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
+            MyLog.e(LOG_TAG, "Could not create an async http request: " + util.exceptionToString(e));
             packetsBeingSent.removeAll(compositePacket.getPackets());
         }
     }
@@ -91,7 +128,7 @@ public class RawSender_Http {
 
         // connection failed
         catch (Exception e) {
-            MyLog.e(LOG_TAG, "Could not send HTTP request: " + Util.exceptionToString(e));
+            MyLog.e(LOG_TAG, "Could not send HTTP request: " + util.exceptionToString(e));
             return null;    // TODO connection will not be closed in "finally" - perhaps remove this "return"?
         } finally {
             if (conn != null)
@@ -108,13 +145,11 @@ public class RawSender_Http {
 
         MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
-        Main M = Main.getInstance();
-        MainStorage mainStorage = M.getMainStorage();
         List<Packet> sentPackets = sentCompositePacket.getPackets();
 
 
         // remove packets sent just now from packets still remaining to be sent
-        // in this instance of RawSender_Http
+        // in this instance of RawSenderHttp
         packetsBeingSent.removeAll(sentPackets);
 
 
@@ -123,9 +158,9 @@ public class RawSender_Http {
         // - and it has not changed (it could've changed asynchronously in the meantime)
         // Setting password to null will trigger authenticationChecker.update in Main.triggerUpdateOfEverything()
         boolean unauthorized = statusCode == HttpURLConnection.HTTP_UNAUTHORIZED;
-        boolean passwordSame = Util.stringsSame(M.getStorageReqs().getPassword(), usedPassword);
+        boolean passwordSame = util.stringsSame(reqsStorage.getPassword(), usedPassword);
         if (unauthorized && passwordSame)
-            M.getStorageReqs().setPassword(null);
+            reqsStorage.setPassword(null);
 
 
         // Server rejected the message
@@ -134,24 +169,24 @@ public class RawSender_Http {
             // merge packets which failed to be sent back with new ones that were added
             // to MainStorage while they waited for their http response
             for (Packet packet : sentPackets)
-                M.getScheduler().tryMergeWithExistingPacket(packet);
+                schedulerOutbox.tryMergeWithExistingPacket(packet);
 
             // record error-response for the user to see it
-            M.getStorageReqs().setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
+            reqsStorage.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
         }
 
         // Succesful transmission to server
         else {
             // remove successfully sent packets from packets to send waiting in mainStorage
-            Set<Packet> packetsToSend = M.getStorageSend().getPacketsToSend();
+            Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
             packetsToSend.removeAll(sentPackets);
-            M.getStorageSend().setPacketsToSend(packetsToSend);
+            sendStorage.setPacketsToSend(packetsToSend);
 
             // handle message if any
             if (response != null) {
                 response = response.trim(); // for some reason it ends with a newline
                 if (!response.isEmpty())
-                    M.getReceiver().getRawReceiver().received(response);
+                    rawReceiver.received(response);
             }
         }
     }
@@ -169,7 +204,7 @@ public class RawSender_Http {
         HttpsURLConnection urlConnection;
 
         // DEBUG on emulator - we set self-signed apache cert as trusted
-        if (Util.isEmulator()) {
+        if (util.isEmulator()) {
             String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);
@@ -266,7 +301,7 @@ public class RawSender_Http {
                 if (os != null)
                     os.close();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "Could not close oubput stream while sending HTTP request: " + Util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "Could not close oubput stream while sending HTTP request: " + util.exceptionToString(e));
                 return false;
             }
         }
@@ -284,11 +319,11 @@ public class RawSender_Http {
             try {
                 inputStream = conn.getInputStream();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "Could not get input stream from HTTP reseponse: " + Util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "Could not get input stream from HTTP reseponse: " + util.exceptionToString(e));
                 try {
                     inputStream = conn.getErrorStream();
                 } catch (Exception e2) {
-                    MyLog.e(LOG_TAG, "Could not get error stream from HTTP reseponse: " + Util.exceptionToString(e));
+                    MyLog.e(LOG_TAG, "Could not get error stream from HTTP reseponse: " + util.exceptionToString(e));
                     inputStream = null;
                 }
             }
@@ -313,7 +348,7 @@ public class RawSender_Http {
                 if (reader != null)
                     reader.close();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "could not close input stream while sending HTTP request: " + Util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "could not close input stream while sending HTTP request: " + util.exceptionToString(e));
                 return null;
             }
         }

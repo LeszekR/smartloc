@@ -1,27 +1,53 @@
 package smartloc.truckPhone.main.controller.requirements;
 
+import java.util.Set;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiver_Push;
-import smartloc.truckPhone.netGsmComm.model.StorageSend;
+import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
-import java.util.Set;
-
 
 //==================================================================================================
+@Singleton
 public class AuthenticationChecker {
 
-    //Data
     private int msUntilCheckPassword;
 
-    //Constants
     private static final String LOG_TAG = "AuthenticationChecker";
-// private static final int CHECK_PASSWORD_INTERVAL_MS = 1000;
+
+    private AppState appState;
+    private Util util;
+    private RawReceiverPush rawReceiverPush;
+    private SendStorage sendStorage;
+    private ReqsStorage reqsStorage;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public AuthenticationChecker(
+            @NonNull AppState appState,
+            @NonNull Util util,
+            @NonNull RawReceiverPush rawReceiverPush,
+            @NonNull SendStorage sendStorage,
+            @NonNull ReqsStorage reqsStorage) {
+
+        this.appState = appState;
+        this.rawReceiverPush = rawReceiverPush;
+        this.util = util;
+        this.sendStorage = sendStorage;
+        this.reqsStorage = reqsStorage;
+    }
 
 
     // PUBLIC
@@ -36,10 +62,9 @@ public class AuthenticationChecker {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static Packet passwordRequestPacketQueued() {
+    public Packet passwordRequestPacketQueued() {
 
-        StorageSend storageSend = Main.getInstance().getStorageSend();
-        Set<Packet> packetsToSend = storageSend.getPacketsToSend();
+        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE)
@@ -60,20 +85,20 @@ public class AuthenticationChecker {
 //        if (!Main.getInstance().getLocTracker().hasLocation())
 //            return;
 
-        if (Main.getInstance().getStorageReqs().getPassword() == null) {
+        if (reqsStorage.getPassword() == null) {
 
             if (passwordRequestPacketQueued() != null)
                 return;
 
-            if (!AppState.isGooglePlayServicesAvailable()) {
+            if (!appState.isGooglePlayServicesAvailable()) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because google play services are not available.");
                 return;
             }
 
-            if (Util.getPhoneNumber() == null)
+            if (util.getPhoneNumber() == null)
                 return;
 
-            String firebaseId = RawReceiver_Push.getCurrentFirebaseInstanceId();
+            String firebaseId = rawReceiverPush.getCurrentFirebaseInstanceId();
 
             if (firebaseId == null) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because it's null.");

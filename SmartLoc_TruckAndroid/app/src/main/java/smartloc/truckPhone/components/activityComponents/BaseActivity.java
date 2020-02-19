@@ -147,7 +147,7 @@ public abstract class BaseActivity
         if (requestCode == Config.RODO_AGREEMENT_REQUEST_CODE) {
             if (data != null) {
                 boolean isRodoAccepted = data.getBooleanExtra(Config.RODO_RESPONSE, false);
-                Main.getInstance().getStorageReqs().setRodoAccepted(isRodoAccepted);
+                Main.getInstance().getReqsStorage().setRodoAccepted(isRodoAccepted);
 
                 if (isRodoAccepted) {
                     Log.d(LOG_TAG, "Rodo zaakceptowane");

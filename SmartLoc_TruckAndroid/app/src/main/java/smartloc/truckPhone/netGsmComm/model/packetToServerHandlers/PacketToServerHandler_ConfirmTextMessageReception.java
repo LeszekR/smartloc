@@ -23,7 +23,7 @@ public class PacketToServerHandler_ConfirmTextMessageReception extends PacketToS
 
         return new Packet(
                 PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
-                Main.getInstance().getStorageSend().takeNextInternalPacketID(),
+                Main.getInstance().getSendStorage().takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude(),

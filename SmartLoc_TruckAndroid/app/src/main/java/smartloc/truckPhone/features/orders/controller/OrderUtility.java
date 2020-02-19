@@ -11,7 +11,7 @@ public class OrderUtility {
 
     //----------------------------------------------------------------------------------------------
     public static boolean orderExists(int revision) {
-        Set<Order> orders = Main.getInstance().getStorageOrders().getOrders();
+        Set<Order> orders = Main.getInstance().getOrdersStorage().getOrders();
 
         for (Order order : orders) {
             if (order.getRevision() == revision)
@@ -23,7 +23,7 @@ public class OrderUtility {
 
     //----------------------------------------------------------------------------------------------
     public static Order findCurrentOrder() {
-        Set<Order> orders = Main.getInstance().getStorageOrders().getOrders();
+        Set<Order> orders = Main.getInstance().getOrdersStorage().getOrders();
 
         for (Order order : orders) {
             if (order.getOrderStatus() == OrderStatus.CURRENT)
@@ -34,7 +34,7 @@ public class OrderUtility {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean currentOrderReadOrNoCurrentOrder() {
+    public boolean currentOrderReadOrNoCurrentOrder() {
         Order currentOrder = findCurrentOrder();
         return currentOrder == null || currentOrder.wasRead();
     }

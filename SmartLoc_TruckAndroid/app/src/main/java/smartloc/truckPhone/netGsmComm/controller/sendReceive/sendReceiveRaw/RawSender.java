@@ -1,9 +1,12 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw;
 
-import androidx.annotation.NonNull;
+import javax.inject.Inject;
+import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSender_Http;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -11,15 +14,25 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * Sends messages to SmartLoc server.
  */
 //==================================================================================================
+@Singleton
 public class RawSender {
 
     private static final String LOG_TAG = "RawSender";
 
-    //Data
-    @NonNull
-    private RawSender_Http http = new RawSender_Http();
-    @NonNull
-    private smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSender_Sms sms = new smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSender_Sms();
+    private RawSenderHttp rawSenderHttp;
+    private RawSenderSms rawSenderSms;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public RawSender(
+            @NonNull RawSenderHttp rawSenderHttp,
+            @NonNull RawSenderSms rawSenderSms) {
+
+        this.rawSenderHttp = rawSenderHttp;
+        this.rawSenderSms = rawSenderSms;
+    }
 
 
     // PUBLIC
@@ -27,21 +40,21 @@ public class RawSender {
     /**
      * Sends messages to SmartLoc server.
      */
-    public void trySend(@NonNull CompositePacket compositePacket, @NonNull RawSendMethod method) {
+    public void trySend(@NonNull CompositePacket compositePacket, @NonNull ERawSendMethod method) {
 //        MyLog.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet to server");
 
         switch (method) {
             case NETWORK:
-                http.trySend(compositePacket);
+                rawSenderHttp.trySend(compositePacket);
                 break;
 
             case SMS:
-                sms.trySend(compositePacket);
+                rawSenderSms.trySend(compositePacket);
                 break;
 
             default:
-                throw new RuntimeException("Unhandled RawSendMethod: " + method);
+                throw new RuntimeException("Unhandled ERawSendMethod: " + method);
         }
     }
 
@@ -49,11 +62,11 @@ public class RawSender {
     //Getters
     //==============================================================================================
     @NonNull
-    public RawSender_Http getHttpRawSender() {
-        return http;
+    public RawSenderHttp getHttpRawSender() {
+        return rawSenderHttp;
     }
     @NonNull
-    public smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSender_Sms getSmsRawSender() {
-        return sms;
+    public RawSenderSms getSmsRawSender() {
+        return rawSenderSms;
     }
 }

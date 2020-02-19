@@ -24,30 +24,38 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
+import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
-import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 //==================================================================================================
 public class ActvMessages extends ActvWebView {
 
-    //Constants
-    private static final String LOG_TAG = "ActvMessages";
+    private static final String TAG = "ActvMessages";
+
     private static final int TAKE_PHOTO_REQUEST_CODE = 0;
     private static final int PICK_IMAGE_REQUEST_CODE = 1;
     private static final int PHOTO_SIZE_LIMIT = 1024 * 1024; // 1MB
     private Uri imageUri;
 
+
+    @Inject @Setter protected Main main;
+    @Inject @Setter protected SchedulerMailbox schedulerMailbox;
+    @Inject @Setter protected MessagesStorage messagesStorage;
+    @Inject @Setter protected TextMessageUtility textMessageUtility;
 
 
     // WEB VIEW ACTIVITY IMPLEMENTATION
@@ -72,7 +80,7 @@ public class ActvMessages extends ActvWebView {
         sb.append("<body>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            List<TextMessage> messages = new ArrayList<>(Main.getInstance().getStorageMsgs().getTextMessages());
+            List<TextMessage> messages = new ArrayList<>(messagesStorage.getTextMessages());
             Collections.sort(messages);
 
             Date previousMessageDate = null;
@@ -83,7 +91,7 @@ public class ActvMessages extends ActvWebView {
                 if (previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate))
                     appendDate(sb, sent);
 
-                // don't show sender if it's us
+                // don't show schedulerMailbox if it's us
                 String sender = message.isFromServer() ? message.getSender() : null;
 
                 // show tick if the server has received our message
@@ -111,22 +119,18 @@ public class ActvMessages extends ActvWebView {
     protected void rebuildWebView(final boolean useAnimation) {
         super.rebuildWebView(useAnimation);
 
-        Main main = Main.getInstance();
-        SchedulerOutbox sender = main.getScheduler();
-        StorageMsgs storageMsgs = main.getStorageMsgs();
-
         // send view confirmation
         boolean changedAnything = false;
-        Set<TextMessage> messages = storageMsgs.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                sender.scheduleConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                schedulerMailbox.scheduleConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
         }
         if (changedAnything)
-            storageMsgs.setTextMessages(messages);
+            messagesStorage.setTextMessages(messages);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -140,9 +144,10 @@ public class ActvMessages extends ActvWebView {
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
-        MyLog.v(LOG_TAG, "ActvMessages created.");
+        MyLog.v(TAG, "ActvMessages created.");
     }
 
     //----------------------------------------------------------------------------------------------
@@ -165,7 +170,7 @@ public class ActvMessages extends ActvWebView {
                     source = data.getData();
                 } catch (IOException e) {
                     e.printStackTrace();
-                    MyLog.e(LOG_TAG, "IO error: " + e.getMessage());
+                    MyLog.e(TAG, "IO error: " + e.getMessage());
                     Toast.makeText(
                             this,
                             "Something is broken. Cannot get selected image.",
@@ -180,7 +185,7 @@ public class ActvMessages extends ActvWebView {
                 bitmap = rotatePhoto(bitmap, source);
             }
             bitmap = resizePhoto(bitmap);
-            TextMessageUtility.sendAndRegister("", bitmap);
+            textMessageUtility.sendAndRegister("", bitmap);
         }
     }
 
@@ -194,7 +199,7 @@ public class ActvMessages extends ActvWebView {
         String text = editText.getText().toString();
 
         if (!text.isEmpty()) {
-            TextMessageUtility.sendAndRegister(text);
+            textMessageUtility.sendAndRegister(text);
             editText.setText("");
         }
     }
@@ -215,7 +220,7 @@ public class ActvMessages extends ActvWebView {
         try {
             photo = this.createTemporaryFile("picture", ".jpg");
         } catch (IOException e) {
-            MyLog.e(LOG_TAG, "Error while saving file: " + e.getMessage());
+            MyLog.e(TAG, "Error while saving file: " + e.getMessage());
             Toast.makeText(
                     this,
                     "Something is broken. Cannot take image shot.",
@@ -308,7 +313,7 @@ public class ActvMessages extends ActvWebView {
             // space
             sb.append("<div style='height: 5px;'></div>");
 
-            // sender or tick
+            // schedulerMailbox or tick
             if (sender != null || tickCount > 0) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {
@@ -342,7 +347,7 @@ public class ActvMessages extends ActvWebView {
         try {
             bitmap = android.provider.MediaStore.Images.Media.getBitmap(contentResolver, imageUri);
         } catch (IOException e) {
-            MyLog.e(LOG_TAG, "IO error: " + e.getMessage());
+            MyLog.e(TAG, "IO error: " + e.getMessage());
             Toast.makeText(
                     this,
                     "Something is broken. Cannot get image.",

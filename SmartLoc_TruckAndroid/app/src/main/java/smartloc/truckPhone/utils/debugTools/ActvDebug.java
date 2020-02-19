@@ -18,15 +18,18 @@ import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.StorageReqs;
+import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.Util;
@@ -37,12 +40,18 @@ public class ActvDebug extends BaseActivity {
 
     private static final String LOG_TAG = "ActvDebug";
 
-    @Inject  @Setter
-    private SchedulerMailbox schedulerMailbox;
-    @Inject  @Setter
-    private LocReadSave locReadSave;
+    @Inject  @Setter protected AppState appState;
+    @Inject  @Setter protected Util util;
+    @Inject  @Setter protected SchedulerMailbox schedulerMailbox;
+    @Inject  @Setter protected LocReadSave locReadSave;
+    @Inject  @Setter protected ReqsStorage reqsStorage;
+    @Inject  @Setter protected MessagesStorage messagesStorage;
+    @Inject  @Setter protected SendStorage sendStorage;
+    @Inject  @Setter protected OrdersStorage ordersStorage;
+    @Inject  @Setter protected SchedulerOutbox schedulerOutbox;
 
-    
+
+
     // BASE ACTIVITY
     //==============================================================================================
     @Override
@@ -63,7 +72,7 @@ public class ActvDebug extends BaseActivity {
     // PUBLIC
     //==============================================================================================
     public void buttonClearRodoOnClick(View view) {
-        Main.getInstance().getStorageReqs().setRodoAccepted(false);
+        reqsStorage.setRodoAccepted(false);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -74,7 +83,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendCurrentPositionOnClick(View view) {
-        if( !Main.getInstance().getAppState().isTrackingOn() ) {
+        if( !appState.isTrackingOn() ) {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
             return;
         }
@@ -84,8 +93,6 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSendFakeRouteOnClick(View view) {
-        SchedulerOutbox schedulerOutbox = Main.getInstance().getScheduler();
-
         Location location = new Location("debug_loc");
 
         location.setTime(Util.getCurrentTimestamp());
@@ -114,50 +121,45 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonRemoveAllTextMessagesOnClick(View view) {
-        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
-
-        Set<TextMessage> messages = storageMsgs.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
         messages.clear();
-        storageMsgs.setTextMessages(messages);
+        messagesStorage.setTextMessages(messages);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearPasswordOnClick(View view) {
-        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
-        StorageReqs storageReqs = Main.getInstance().getStorageReqs();
-
-        storageReqs.setPassword(null);
-        storageMsgs.setNextTextMessageID(-1);
+        reqsStorage.setPassword(null);
+        messagesStorage.setNextTextMessageID(-1);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearOrdersOnClick(View view) {
-        Main.getInstance().getStorageOrders().setOrders(new HashSet<Order>());
+        ordersStorage.setOrders(new HashSet<Order>());
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearTextMessagesOnClick(View view) {
-        Main.getInstance().getStorageMsgs().setTextMessages(new HashSet<TextMessage>());
+        messagesStorage.setTextMessages(new HashSet<TextMessage>());
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearQueuedPacketsToSendOnClick(View view) {
-        Main.getInstance().getStorageSend().setPacketsToSend(new HashSet<Packet>());
+        sendStorage.setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearPhoneNumberOnClick(View view) {
-        Main.getInstance().getStorageReqs().setPhoneNo(null);
+        reqsStorage.setPhoneNo(null);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
-        Main.getInstance().getStorageMsgs().setNextTextMessageID(0);
+        messagesStorage.setNextTextMessageID(0);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowPasswordOnClick(View view) {
-        String password = Main.getInstance().getStorageReqs().getPassword();
+        String password = reqsStorage.getPassword();
 
         if( password == null )
             password = "null";
@@ -177,21 +179,21 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowNextMessageIDOnClick(View view) {
-        int nextMessageID = Main.getInstance().getStorageMsgs().peekAtNextTextMessageID();
+        int nextMessageID = messagesStorage.peekAtNextTextMessageID();
 
         Toast.makeText(this, String.valueOf(nextMessageID), Toast.LENGTH_SHORT).show();
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowPhoneNumberOnClick(View view) {
-        String phoneNumber = Util.getPhoneNumber();
+        String phoneNumber = util.getPhoneNumber();
 
         Toast.makeText(this, phoneNumber, Toast.LENGTH_SHORT).show();
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonSetPasswordToAbcOnClick(View view) {
-        Main.getInstance().getStorageReqs().setPassword("abc");
+        reqsStorage.setPassword("abc");
     }
 
     //----------------------------------------------------------------------------------------------
@@ -214,19 +216,19 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Position position = LocReadSave.getLocationForMessage();
+        Position position = locReadSave.getLocationForMessage();
         showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
-        Position position = LocReadSave.getLocationForMessage();
+        Position position = locReadSave.getLocationForMessage();
         showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowQueuedPacketsToSendOnClick(View view) {
-        Set<Packet> packetsToSend = Main.getInstance().getStorageSend().getPacketsToSend();
+        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
         StringBuilder sb = new StringBuilder();
         int index = 0;
@@ -246,15 +248,13 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
-        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
-
-        Set<TextMessage> messages = storageMsgs.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() )
                 message.setViewConfirmationSentToServer(false);
         }
 
-        storageMsgs.setTextMessages(messages);
+        messagesStorage.setTextMessages(messages);
     }
 
 

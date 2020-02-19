@@ -43,7 +43,7 @@ public class ActvOrdersAll extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Set<Order> orders = Main.getInstance().getStorageOrders().getOrders();
+            Set<Order> orders = Main.getInstance().getOrdersStorage().getOrders();
 
             if (!orders.isEmpty()) {
                 for (Order order : orders) {

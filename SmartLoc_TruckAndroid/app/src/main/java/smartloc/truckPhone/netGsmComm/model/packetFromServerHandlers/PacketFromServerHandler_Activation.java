@@ -1,10 +1,9 @@
 package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.features.messages.model.StorageMsgs;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.StorageReqs;
+import smartloc.truckPhone.main.model.ReqsStorage;
 
 import java.util.List;
 import java.util.Set;
@@ -26,11 +25,11 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
     //==============================================================================================
     private void received(String password, @NonNull String lastMessageID) {
 
-        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
-        StorageReqs storageReqs = Main.getInstance().getStorageReqs();
+        StorageMsgs storageMsgs = Main.getInstance().getMessagesStorage();
+        ReqsStorage reqsStorage = Main.getInstance().getReqsStorage();
 
-        storageReqs.setPassword(password);
-        storageReqs.setEverHadPassword(true);
+        reqsStorage.setPassword(password);
+        reqsStorage.setEverHadPassword(true);
 
         int lastMessageIDInt = Integer.valueOf(lastMessageID);
         // also look at all text messages, e.g. if we queued a new text message before this packet arrived

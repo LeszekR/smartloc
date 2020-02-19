@@ -5,7 +5,7 @@ import androidx.annotation.NonNull;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.truckPhone.features.messages.model.StorageMsgs;
+
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
@@ -40,7 +40,7 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
         if (TextMessageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
-        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
+        StorageMsgs storageMsgs = Main.getInstance().getMessagesStorage();
         Set<TextMessage> messages = storageMsgs.getTextMessages();
 
         TextMessage newMessage = new TextMessage(text, true);

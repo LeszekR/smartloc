@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.truckPhone.features.messages.model.StorageMsgs;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
@@ -34,7 +33,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageReception extends Packe
     //==============================================================================================
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
 
-        StorageMsgs storageMsgs = Main.getInstance().getStorageMsgs();
+        StorageMsgs storageMsgs = Main.getInstance().getMessagesStorage();
         Set<TextMessage> messages = storageMsgs.getTextMessages();
         boolean changedAnything = false;
 

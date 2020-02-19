@@ -3,6 +3,7 @@ package smartloc.truckPhone.features.tracking.controller;
 import android.location.Location;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -55,10 +56,11 @@ import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELo
  * - w LocationTrackerProvider'ze - jest odczytywana przez inne metody, które
  * potrzebują dostać aktualną pozycję - np metoda wysyłająca wiadomość, pobiera tu pozycję<br>
  * - w schedulerMailbox'ze - jest umieszczana w array z pozycjami i innymi wiadomościami
- * do wysłania (Packet'ami) a następnie wysyłana do serwera przez sender.update()
+ * do wysłania (Packet'ami) a następnie wysyłana do serwera przez schedulerMailbox.update()
  * <br><br>
  */
 //==================================================================================================
+@Singleton
 public class LocTracker {
 
     private final String TAG = "LocTracker";

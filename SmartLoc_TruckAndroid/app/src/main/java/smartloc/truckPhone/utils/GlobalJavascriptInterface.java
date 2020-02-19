@@ -5,23 +5,45 @@ import android.widget.Toast;
 
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.features.orders.model.StorageOrders;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
-import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
 
 
 //==================================================================================================
+@Singleton
 public class GlobalJavascriptInterface {
 
-    //Constants
     public static final String NAME_IN_JAVASCRIPT = "Android";
+
+    private OrderUtility orderUtility;
+    private TextMessageUtility textMessageUtility;
+    private Util util;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public GlobalJavascriptInterface (
+            @NonNull OrderUtility orderUtility,
+            @NonNull TextMessageUtility textMessageUtility,
+            @NonNull Util util) {
+
+        this.orderUtility = orderUtility;
+        this.textMessageUtility = textMessageUtility;
+        this.util = util;
+    }
 
 
     // PUBLIC
@@ -30,7 +52,7 @@ public class GlobalJavascriptInterface {
     public void copyLocation(float latitude, float longitude) {
         BaseActivity activity = BaseActivity.getCurrentActivity();
 
-        if( !OrderUtility.currentOrderReadOrNoCurrentOrder() ) {
+        if( !orderUtility.currentOrderReadOrNoCurrentOrder() ) {
             if( activity != null ) {
                 DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
@@ -49,7 +71,7 @@ public class GlobalJavascriptInterface {
             return;
         }
 
-        Util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
+        util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
 
         if( activity != null )
             Toast.makeText(activity, Util.translate(R.string.coordinates_copied), Toast.LENGTH_SHORT).show();
@@ -58,15 +80,15 @@ public class GlobalJavascriptInterface {
     //----------------------------------------------------------------------------------------------
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        StorageOrders storageOrders = Main.getInstance().getStorageOrders();
-        Set<Order> orders = storageOrders.getOrders();
+        OrdersStorage ordersStorage = Main.getInstance().getOrdersStorage();
+        Set<Order> orders = ordersStorage.getOrders();
 
         for(Order order : orders) {
             if( order.getOrderID().equals(orderID) ) {
                 order.setRead(true);
-                storageOrders.setOrders(orders);
+                ordersStorage.setOrders(orders);
 
-                TextMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
+                textMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
 
                 ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 

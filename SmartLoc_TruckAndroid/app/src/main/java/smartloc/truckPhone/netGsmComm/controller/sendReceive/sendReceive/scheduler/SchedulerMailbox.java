@@ -3,6 +3,7 @@ package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedu
 import android.graphics.Bitmap;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
@@ -14,6 +15,7 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServe
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessage;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessageWithImage;
 
+@Singleton
 public class SchedulerMailbox {
 
 

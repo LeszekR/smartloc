@@ -18,6 +18,7 @@ import java.util.Date;
 import java.util.Locale;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -31,6 +32,7 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
+@Singleton
 public class Util {
 
     private static final String TAG = "Util";
@@ -62,11 +64,11 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     @Nullable
-    public static String getPhoneNumber() {
+    public String getPhoneNumber() {
         if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
 
-        return Main.getInstance().getStorageReqs().getPhoneNo();
+        return Main.getInstance().getReqsStorage().getPhoneNo();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -93,7 +95,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static String exceptionToString(@Nullable Exception e) {
+    public String exceptionToString(@Nullable Exception e) {
         if (e == null)
             return "null";
 
@@ -120,7 +122,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void copyToClipboard(String text) {
+    public void copyToClipboard(String text) {
         ClipboardManager clipboard = (ClipboardManager) Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
@@ -248,7 +250,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isEmulator() {
+    public boolean isEmulator() {
         return Build.FINGERPRINT.startsWith("generic")
                 || Build.FINGERPRINT.startsWith("unknown")
                 || Build.MODEL.contains("google_sdk")

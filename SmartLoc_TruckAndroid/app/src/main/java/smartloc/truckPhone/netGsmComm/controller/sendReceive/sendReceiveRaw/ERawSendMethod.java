@@ -1,6 +1,6 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw;
 
-public enum RawSendMethod {
+public enum ERawSendMethod {
     NETWORK,
     SMS
 }

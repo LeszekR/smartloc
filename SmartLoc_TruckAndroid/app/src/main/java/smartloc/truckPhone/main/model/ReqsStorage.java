@@ -1,35 +1,46 @@
 package smartloc.truckPhone.main.model;
 
-import android.content.SharedPreferences;
-import androidx.annotation.Nullable;
 import com.google.gson.reflect.TypeToken;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.Nullable;
+import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.components.storageComponents.JsonEntry;
-import smartloc.truckPhone.components.storageComponents.BaseStorage;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
 
 
 //==================================================================================================
-public class StorageReqs extends BaseStorage {
+@Singleton
+public class ReqsStorage extends StorageBase {
 
     private static final String LAST_NETWORK_REQUEST_STATUS = "lastNetworkRequestStatus";
 
-    //    private static final String FIRST_RUN = "firstRun";
-    private static final String FIRST_TIME_ASKING_PERMISSIONS = "firstTimeAskingPermissions";
-    private static final String RODO_AGREEMENT = "rodoAgreement";
-    private static final String PHONE_NUMBER = "phoneNumber";
-    private static final String FIREBASE_ID = "firebaseInstanceId";
-    private static final String PASSWORD = "password";
-    private static final String EVER_HAD_PASSWORD = "everHadPassword";
+    private enum EReqsStorage {
+        FIRST_TIME_ASKING_PERMISSIONS,
+        RODO_AGREEMENT,
+        PHONE_NUMBER,
+        FIREBASE_ID,
+        PASSWORD,
+        EVER_HAD_PASSWORD
+    }
 
     private JsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
 
+
     // CONSTRUCTOR
     //==============================================================================================
-    public StorageReqs(SharedPreferences sharedPrefs) {
-        super(sharedPrefs);
+    @Inject
+    public ReqsStorage(Main main) {
+        super(main, "REQS_STORAGE");
 
         lastNetworkRequestStatusData = new JsonEntry<>(
-                LAST_NETWORK_REQUEST_STATUS, sharedPrefs, null, new TypeToken<LastNetworkRequestStatus>() {}.getType());
+                LAST_NETWORK_REQUEST_STATUS, 
+                getSharedPreferences(),
+                null, 
+                new TypeToken<LastNetworkRequestStatus>() {}.getType());
     }
 
     // PUBLIC
@@ -63,28 +74,24 @@ public class StorageReqs extends BaseStorage {
 
 
     // REQUIREMENTS
-    // ----------------------------------------------------------------------------------------------
-
-    // **********************************************************************************************
-    // TODO replace or remove OLD VERSION ***********************************************************
-    //----------------------------------------------------------------------------------------------
+    // =============================================================================================
     public boolean isFirsTimeAskingPermissions() {
-        return sharedPrefs.getBoolean(FIRST_TIME_ASKING_PERMISSIONS, true);
+        return readBool(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, true);
     }
 
     //----------------------------------------------------------------------------------------------
     public void setFirstTimeAskingPermissions(boolean value) {
-        sharedPrefs.edit().putBoolean(FIRST_TIME_ASKING_PERMISSIONS, value).apply();
+        boolApply(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, value);
     }
 
-    //----------------------------------------------------------------------------------------------
+    //---------------------------------------------------------------------------------------------
     public boolean hasEverHadPassword() {
-        return sharedPrefs.getBoolean(EVER_HAD_PASSWORD, false);
+        return readBool(EReqsStorage.EVER_HAD_PASSWORD, false);
     }
 
     //----------------------------------------------------------------------------------------------
     public void setEverHadPassword(boolean value) {
-        sharedPrefs.edit().putBoolean(EVER_HAD_PASSWORD, value).apply();
+        boolApply(EReqsStorage.EVER_HAD_PASSWORD, value);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -93,37 +100,42 @@ public class StorageReqs extends BaseStorage {
     // **********************************************************************************************
 
 
+    //----------------------------------------------------------------------------------------------
     public void setFirebaseId(String id) {
-        sharedPrefs.edit().putString(FIREBASE_ID, id).apply();
+        stringApply(EReqsStorage.FIREBASE_ID, id);
     }
 
     public String getFirebaseId() {
-        return sharedPrefs.getString(FIREBASE_ID, null);
+        return readString(EReqsStorage.FIREBASE_ID);
+//        return sharedPrefs.getString(FIREBASE_ID, null);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void setPassword(String password) {
-        sharedPrefs.edit().putString(PASSWORD, password).apply();
+        stringApply(EReqsStorage.PASSWORD, password);
     }
 
     @Nullable
     public String getPassword() {
-        return sharedPrefs.getString(PASSWORD, null);
+        return readString(EReqsStorage.PASSWORD);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void setPhoneNo(String phoneNumber) {
-        sharedPrefs.edit().putString(PHONE_NUMBER, phoneNumber).apply();
+        stringApply(EReqsStorage.PHONE_NUMBER, phoneNumber);
     }
 
     @Nullable
     public String getPhoneNo() {
-        return sharedPrefs.getString(PHONE_NUMBER, null);
+        return readString(EReqsStorage.PHONE_NUMBER);
     }
 
+    //----------------------------------------------------------------------------------------------
     public void setRodoAccepted(boolean accept) {
-        sharedPrefs.edit().putBoolean(RODO_AGREEMENT, accept).apply();
+        boolApply(EReqsStorage.RODO_AGREEMENT, accept);
     }
 
     public boolean getRodoAccepted() {
-        return sharedPrefs.getBoolean(RODO_AGREEMENT, false);
+        return readBool(EReqsStorage.RODO_AGREEMENT, false);
     }
 }

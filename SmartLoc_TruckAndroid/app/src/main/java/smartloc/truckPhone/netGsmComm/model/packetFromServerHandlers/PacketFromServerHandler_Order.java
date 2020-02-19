@@ -11,7 +11,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
@@ -260,8 +260,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         //Add
         {
-            StorageOrders storageOrders = Main.getInstance().getStorageOrders();
-            Set<Order> orders = storageOrders.getOrders();
+            OrdersStorage ordersStorage = Main.getInstance().getOrdersStorage();
+            Set<Order> orders = ordersStorage.getOrders();
 
             Order newOrder = new Order(revision,
                     orderID,
@@ -273,7 +273,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     entries);
 
             orders.add(newOrder);
-            storageOrders.setOrders(orders);
+            ordersStorage.setOrders(orders);
 
             ActvWebView.rebuildWebViewInCurrentActivity(ActvOrdersAll.class);
             ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);

@@ -25,7 +25,7 @@ public class CompositePacket {
             if (packetString.isEmpty())
                 continue;
 
-            int internalPacketID = Main.getInstance().getStorageSend().takeNextInternalPacketID();
+            int internalPacketID = Main.getInstance().getSendStorage().takeNextInternalPacketID();
             packets.add(new Packet(packetString, internalPacketID, fromServer));
         }
     }

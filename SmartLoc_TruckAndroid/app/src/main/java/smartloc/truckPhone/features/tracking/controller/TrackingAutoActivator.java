@@ -2,21 +2,34 @@ package smartloc.truckPhone.features.tracking.controller;
 
 import java.util.Date;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
-import smartloc.truckPhone.main.controller.main.Main;
 
 
 /**
- * The user can disable tracking. It is done with the use of {@link smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.TurnOnTrackingTimeDialog}.
- * In that dialog_window the user must set period of time after which the tracking will startTracking automatically
- * again.
+ * The user can disable tracking. It is done with the use of
+ * {@link smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag}.
+ * In that dialog_window the user must set period of time after which the tracking will
+ * startTracking automatically again.
+ * <br><br>
  * This class does the auto-startTracking of tracking.
  */
 //==================================================================================================
+@Singleton
 public class TrackingAutoActivator {
 
-    LocStorage locStorage;
+    private LocStorage locStorage;
 
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public TrackingAutoActivator (@NonNull LocStorage locStorage) {
+        this.locStorage = locStorage;
+    }
 
 
     // PUBLIC
@@ -27,7 +40,7 @@ public class TrackingAutoActivator {
         // TODO rebuild / remove class with new implementation
         if  (true) return;
 
-        Date activateDate = Main.getInstance().getLocStorage().getTrackingAutoActivatorDate();
+        Date activateDate = locStorage.getTrackingAutoActivatorDate();
 
         if( activateDate != null ) {
 
@@ -58,7 +71,7 @@ public class TrackingAutoActivator {
                 + minutes * 1000 * 60
                 + hours * 1000 * 60 * 60);
 
-        Main.getInstance().getLocStorage().setTrackingAutoActivatorDate(activateDate);
+        locStorage.setTrackingAutoActivatorDate(activateDate);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -66,6 +79,6 @@ public class TrackingAutoActivator {
      * Disables this TrackingAutoActivator while the user chooses new tracking auto-startTracking time.
      */
     public void disable() {
-        Main.getInstance().getLocStorage().setTrackingAutoActivatorDate(null);
+        locStorage.setTrackingAutoActivatorDate(null);
     }
 }

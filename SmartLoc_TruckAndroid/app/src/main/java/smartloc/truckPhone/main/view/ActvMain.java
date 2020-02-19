@@ -7,23 +7,26 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 
+import javax.inject.Inject;
+
+import lombok.Setter;
+import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.drivingStyle.view.ActvDrivingStyle;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
-import smartloc.truckPhone.utils.debugTools.ActvDebug;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
-import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
-import smartloc.truckPhone.main.controller.language.LanguageCodes;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.debugTools.MyLog;
-import smartloc.truckPhone.utils.Util;
-
+import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.main.controller.language.LanguageCodes;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.ActvDebug;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
@@ -41,11 +44,17 @@ public class ActvMain extends BaseActivity {
         return R.layout.activity_main;
     }
 
+    @Inject @Setter AppState appState;
+    @Inject @Setter Util util;
+    @Inject @Setter TextMessageUIUtility textMessageUIUtility;
+
+
 
     // ACTIVITY LIFE CYCLE
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         addDebugButton();
         MyLog.v(LOG_TAG, "ActvMain created.");
@@ -104,7 +113,7 @@ public class ActvMain extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
-        TextMessageUIUtility.tryStartTextMessagesActivity(this);
+        textMessageUIUtility.tryStartTextMessagesActivity(this);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -139,7 +148,7 @@ public class ActvMain extends BaseActivity {
         exitDialog.setPositiveButtonListener(v -> {
 //            LocReadSave.saveCurrentLocation();
 //            this.finish();
-            Util.exitWithLocationSave(this);
+            util.exitWithLocationSave(this);
         });
 
         exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);
@@ -151,7 +160,7 @@ public class ActvMain extends BaseActivity {
     public void updateTrackingButton() {
         final Button trackingButton = findViewById(R.id.button_tracking);
 
-        if (Main.getInstance().getAppState().isTrackingOn()) {
+        if (appState.isTrackingOn()) {
             trackingButton.setText(R.string.button_tracking_disable);
             trackingButton.getBackground().setColorFilter(Color.argb(255, 220, 255, 220), PorterDuff.Mode.MULTIPLY);
         } else {
@@ -174,7 +183,7 @@ public class ActvMain extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     private void toggleTracking() {
-        if (Main.getInstance().getAppState().isTrackingOn()) {
+        if (appState.isTrackingOn()) {
             trackingDialogFragment = new DlgLocTrackerStartFrag();
             trackingDialogFragment.setCancelable(false);
             trackingDialogFragment.setActivity(this);

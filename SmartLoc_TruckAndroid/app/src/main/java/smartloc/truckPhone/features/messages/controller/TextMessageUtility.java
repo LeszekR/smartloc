@@ -7,26 +7,53 @@ import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 //==================================================================================================
+@Singleton
 public class TextMessageUtility {
 
-    //Constants
-    private static final String LOG_TAG = "TextMessageUtility";
+    private final String TAG = "TextMessageUtility";
+
+    // TODO finish migration to Dagger
+    private SchedulerMailbox schedulerMailbox;
+    private MessagesStorage messagesStorage;
+    private ReqsStorage reqsStorage;
+    private Util util;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public TextMessageUtility(
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull MessagesStorage messagesStorage,
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull Util util) {
+
+        this.schedulerMailbox = schedulerMailbox;
+        this.messagesStorage = messagesStorage;
+        this.reqsStorage = reqsStorage;
+        this.util = util;
+    }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean textMessageExistsSentFromServer(int textMessageID) {
-        Set<TextMessage> messages = Main.getInstance().getStorageMsgs().getTextMessages();
+    public boolean textMessageExistsSentFromServer(int textMessageID) {
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
 
         for (TextMessage message : messages) {
             if (message.getTextMessageIDAssignedByServer() == textMessageID)
@@ -37,8 +64,8 @@ public class TextMessageUtility {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean textMessageExistsSentToServer(int textMessageID) {
-        Set<TextMessage> messages = Main.getInstance().getStorageMsgs().getTextMessages();
+    public boolean textMessageExistsSentToServer(int textMessageID) {
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
 
         for (TextMessage message : messages) {
             if (message.getTextMessageIDAssignedByMe() == textMessageID)
@@ -49,51 +76,50 @@ public class TextMessageUtility {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void sendAndRegister(String message) {
+    public void sendAndRegister(String message) {
         sendAndRegister(message, null);
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void sendAndRegister(String message, @Nullable Bitmap photo) {
-        Main M = Main.getInstance();
+    public void sendAndRegister(String message, @Nullable Bitmap photo) {
 
-        int textMessageID = M.getStorageMsgs().takeNextTextMessageID();
+        int textMessageID = messagesStorage.takeNextTextMessageID();
         BaseActivity currentActivity = BaseActivity.getCurrentActivity();
 
         if (textMessageID < 0) {
             if (currentActivity != null)
                 Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
 
-            MyLog.i(LOG_TAG, "Can't send text message because next textMessageID is unknown.");
+            MyLog.i(TAG, "Can't send text message because next textMessageID is unknown.");
             return;
         }
 
-        if (M.getStorageReqs().getPassword() == null) {
+        if (reqsStorage.getPassword() == null) {
             if (currentActivity != null) {
                 Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
             }
 
-            MyLog.i(LOG_TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
+            MyLog.i(TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");
             return;
         }
 
-        M.getScheduler().scheduleTextMessage(message, photo, textMessageID);
-        saveMessageInStorage(message, photo, M, textMessageID);
+        schedulerMailbox.scheduleTextMessage(message, photo, textMessageID);
+        saveMessageInStorage(message, photo, textMessageID);
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void saveMessageInStorage(String message, @Nullable Bitmap photo, Main m, int textMessageID) {
+    private void saveMessageInStorage(String message, @Nullable Bitmap photo, int textMessageID) {
         TextMessage newMessage = createTextMessageEntry(message, photo, textMessageID);
-        Set<TextMessage> messages = m.getStorageMsgs().getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
         messages.add(newMessage);
-        m.getStorageMsgs().setTextMessages(messages);
+        messagesStorage.setTextMessages(messages);
     }
 
     //----------------------------------------------------------------------------------------------
-    private static TextMessage createTextMessageEntry(String message, @Nullable Bitmap photo, int textMessageID) {
+    private TextMessage createTextMessageEntry(String message, @Nullable Bitmap photo, int textMessageID) {
         TextMessage newMessage = new TextMessage(message, false);
-        newMessage.setSender(Util.getPhoneNumber());
+        newMessage.setSender(util.getPhoneNumber());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
         if (photo != null) newMessage.setPhoto(photoToBase64(photo));
@@ -101,7 +127,7 @@ public class TextMessageUtility {
     }
 
     //----------------------------------------------------------------------------------------------
-    private static String photoToBase64(@NonNull Bitmap photo) {
+    private String photoToBase64(@NonNull Bitmap photo) {
         String photoString;
         String base64Photo;
         ByteArrayOutputStream byteOS = new ByteArrayOutputStream();

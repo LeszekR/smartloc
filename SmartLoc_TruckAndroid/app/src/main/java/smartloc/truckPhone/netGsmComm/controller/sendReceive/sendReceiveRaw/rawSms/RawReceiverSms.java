@@ -4,25 +4,37 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import androidx.annotation.NonNull;
 import android.telephony.SmsMessage;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 //import static smartloc.truckPhone.netGsmComm.controller.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
 //==================================================================================================
-public class RawReceiver_Sms extends BroadcastReceiver {
+public class RawReceiverSms extends BroadcastReceiver {
 
     private static final String LOG_TAG = "RawReceiver_SMS";
 
     private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
+    
+    private RawReceiver rawReceiver;
 
 
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public RawReceiverSms(@NonNull RawReceiver rawReceiver) {
+        this.rawReceiver = rawReceiver;
+    }
+    
+    
     // BROADCAST RECEIVER
     //==============================================================================================
     @Override
@@ -56,8 +68,7 @@ public class RawReceiver_Sms extends BroadcastReceiver {
 
                 MyLog.v(LOG_TAG, "Received packet via sms: " + message.toString());
 
-                Main.getInstance().getReceiver().getRawReceiver()
-                        .received(message.toString());
+                rawReceiver.received(message.toString());
             }
         }
     }

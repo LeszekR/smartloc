@@ -18,17 +18,16 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import java.net.HttpURLConnection;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
-import smartloc.truckPhone.features.messages.model.StorageMsgs;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
-import smartloc.truckPhone.features.orders.model.StorageOrders;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
@@ -46,13 +45,12 @@ import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
-import smartloc.truckPhone.main.model.StorageReqs;
+import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
-import smartloc.truckPhone.netGsmComm.model.StorageSend;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -63,6 +61,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
+@Singleton
 public class Main extends Application implements Application.ActivityLifecycleCallbacks {
 
     //Constants
@@ -107,31 +106,24 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         return instance;
     }
 
-    //Data
-    @NonNull
-    private Sender sender = new Sender();
-//    @NonNull
-//    private SchedulerOutbox scheduler = new SchedulerOutbox();
-    @NonNull
-    private Receiver receiver = new Receiver();
-    @NonNull
-    private GlobalJavascriptInterface javascriptInterface = new GlobalJavascriptInterface();
-    @NonNull
-    private AuthenticationChecker authenticationChecker = new AuthenticationChecker();
-    @NonNull
-    private TrackingAutoActivator trackingAutoActivator = new TrackingAutoActivator();
-    @NonNull
-    private LocReadSave locationRecorder = new LocReadSave();
+    @Inject @Setter protected Sender sender;
+    @Inject @Setter protected Receiver receiver;
+    @Inject @Setter protected GlobalJavascriptInterface javascriptInterface;
+    @Inject @Setter protected AuthenticationChecker authenticationChecker;
+    @Inject @Setter protected TrackingAutoActivator trackingAutoActivator;
+    @Inject @Setter protected LocReadSave locationRecorder;
 
     // late-created
-    // DAGGER
     // .............................................................................................
-    @Inject @Setter
-    protected AppState appState;
-    @Inject @Setter
-    protected LocTracker locTracker;
-    @Inject @Setter
-    protected Util util;
+    @Inject @Setter protected AppState appState;
+    @Inject @Setter protected LocTracker locTracker;
+    @Inject @Setter protected Util util;
+    @Inject @Setter protected MainStorage mainStorage;
+    @Inject @Setter protected ReqsStorage reqsStorage;
+    @Inject @Setter protected SendStorage sendStorage;
+    @Inject @Setter protected MessagesStorage messagesStorage;
+    @Inject @Setter protected LocStorage locStorage;
+    @Inject @Setter protected OrdersStorage ordersStorage;
 
 
     // TO BE MOVED TO DAGGER
@@ -141,12 +133,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private boolean waitForInput = false;
 
     private SharedPreferences sharedPrefs;
-    private MainStorage mainStorage;
-    private StorageMsgs storageMsgs;
-    private StorageOrders storageOrders;
-    private LocStorage locStorage;
-    private StorageReqs storageReqs;
-    private StorageSend storageSend;
 
     // TODO move everything related to dialogs to "dialogs" package
     private DlgNotificationFragment dialogFragment;
@@ -274,13 +260,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
 //        mainStorage = new MainStorage(sharedPrefs);
-        storageMsgs = new StorageMsgs(sharedPrefs);
-        storageOrders = new StorageOrders(sharedPrefs);
+//        messagesStorage = new StorageMsgs(sharedPrefs);
+//        ordersStorage = new OrdersStorage(sharedPrefs);
 //        locStorage = new LocStorage(sharedPrefs);
-        storageReqs = new StorageReqs(sharedPrefs);
-        storageSend = new StorageSend(sharedPrefs);
+//        reqsStorage = new ReqsStorage(sharedPrefs);
+//        sendStorage = new SendStorage(sharedPrefs);
 
-//        appState = new AppState();
+//        appState = new appState();
 //        locTracker = new LocTracker(this);
 
         // debug init
@@ -295,7 +281,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     private void showLastNetworkError(Activity activity) {
-        LastNetworkRequestStatus lastNetworkRequestStatus = storageReqs.getLastNetworkRequestStatus();
+        LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
 
         if (lastNetworkRequestStatus != null && lastNetworkRequestStatus.getStatusCode() != HttpURLConnection.HTTP_OK) {
 
@@ -320,7 +306,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
             networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
                     "NETWORK_ERROR_DIALOG");
 //            }
-            storageReqs.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
+            reqsStorage.setLastNetworkRequestStatus(null); // Assume now everything will be =button_ok
         }
     }
 
@@ -351,7 +337,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 try {
                     triggerUpdateOfEverything();
                 } catch (Exception e) {
-                    MyLog.e(TAG, "Unhandled exception in triggerUpdateOfEverything(): " + Util.exceptionToString(e));
+                    MyLog.e(TAG, "Unhandled exception in triggerUpdateOfEverything(): " + util.exceptionToString(e));
                 } finally {
                     updateHandler.postDelayed(this, Config.UPDATE_INTERVAL_MS);
                 }
@@ -440,7 +426,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
 
         // PHONE NO
-        if (storageReqs.getPhoneNo() == null) {
+        if (reqsStorage.getPhoneNo() == null) {
             if (activity != null)
                 askForPhoneNo((ActvMain) activity);
             return true;
@@ -459,7 +445,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
 
         // FIREBASE
-        if (!AppState.isGooglePlayServicesAvailable())
+        if (!appState.isGooglePlayServicesAvailable())
             ensureGooglePlayServicesAvailable(activity);
 
 
@@ -478,7 +464,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // .............................................................
         if (permissionsGranted) {
             baseActivity.setDontAskAgainChecked(false);
-            storageReqs.setFirstTimeAskingPermissions(true);
+            reqsStorage.setFirstTimeAskingPermissions(true);
             return;
         }
 
@@ -490,8 +476,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // FIRST RUN and not all PERMISSIONS accepted
         // .............................................................
-        if (storageReqs.isFirsTimeAskingPermissions()) {
-            storageReqs.setFirstTimeAskingPermissions(false);
+        if (reqsStorage.isFirsTimeAskingPermissions()) {
+            reqsStorage.setFirstTimeAskingPermissions(false);
             Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
         }
 
@@ -508,7 +494,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 dialogFragment.dismiss();
             });
-            dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
+            dialogFragment.setNegativeButtonListener(v -> util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -530,7 +516,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
             });
-            dialogFragment.setNegativeButtonListener(v -> Util.exitWithLocationSave(dialogFragment.getDialogActivity()));
+            dialogFragment.setNegativeButtonListener(v -> util.exitWithLocationSave(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -556,7 +542,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                         if (task.isSuccessful())
                             tryInitEverythingWhichDependsOnGooglePlayServices();
                         else
-                            Util.exitWithLocationSave(activity);
+                            util.exitWithLocationSave(activity);
                     }
                 });
     }
@@ -564,7 +550,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     //----------------------------------------------------------------------------------------------
     private void tryInitEverythingWhichDependsOnGooglePlayServices() {
 
-        if (!AppState.isGooglePlayServicesAvailable())
+        if (!appState.isGooglePlayServicesAvailable())
             return;
 
         // init firebase
@@ -592,51 +578,40 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //GETTERS
     //==============================================================================================
-    public MainStorage getMainStorage() {
-        return mainStorage;
-    }
-    public StorageMsgs getStorageMsgs() {
-        return storageMsgs;
-    }
-    public StorageOrders getStorageOrders() {return storageOrders;}
-    public LocStorage getLocStorage() {return locStorage;}
-    public StorageReqs getStorageReqs() {return storageReqs;}
-    public StorageSend getStorageSend() {return storageSend;}
-
-    public AppState getAppState() {
-        return appState;
-    }
-
-    @NonNull
-    public SchedulerOutbox getScheduler() {
-        // TODO implement it
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-//        return scheduler;
-    }
-
-    @NonNull
-    public Sender getSender() {
-        return sender;
-    }
-
-    @NonNull
-    public Receiver getReceiver() {
-        return receiver;
-    }
-
-    public LocTracker getLocTracker() {
-        return locTracker;
-    }
-
-    @NonNull
-    public GlobalJavascriptInterface getJavascriptInterface() {
-        return javascriptInterface;
-    }
-
-    @NonNull
-    public TrackingAutoActivator getTrackingAutoActivator() {
-        return trackingAutoActivator;
-    }
+//    public MainStorage getMainStorage() {
+//        return mainStorage;
+//    }
+//    public StorageMsgs getMessagesStorage() {
+//        return messagesStorage;
+//    }
+//    public OrdersStorage getOrdersStorage() {return ordersStorage;}
+//    public LocStorage getLocStorage() {return locStorage;}
+//    public ReqsStorage getReqsStorage() {return reqsStorage;}
+//    public SendStorage getSendStorage() {return sendStorage;}
+//
+//    @NonNull
+//    public Sender getSender() {
+//        return schedulerMailbox;
+//    }
+//
+//    @NonNull
+//    public Receiver getReceiver() {
+//        return receiver;
+//    }
+//
+//    public LocTracker getLocTracker() {
+//        return locTracker;
+//    }
+//
+//    @NonNull
+//    public GlobalJavascriptInterface getJavascriptInterface() {
+//        return javascriptInterface;
+//    }
+//
+//    @NonNull
+//    public TrackingAutoActivator getTrackingAutoActivator() {
+//        return trackingAutoActivator;
+//    }
 
     //============================ VISIBILITY CHECKING =============================================
     public boolean getIsAppInForeground() {

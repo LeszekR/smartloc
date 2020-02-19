@@ -86,7 +86,7 @@
         <!--SERVICES-->
         <!--=====================================================================================-->
 
-        <service android:name=".netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiver_Push">
+        <service android:name=".netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
@@ -113,7 +113,7 @@
         <!--=====================================================================================-->
 
         <receiver
-            android:name=".netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiver_Sms"
+            android:name=".netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms"
             android:enabled="true">
             <intent-filter android:priority="2147483647">
                 <action android:name="android.provider.Telephony.SMS_RECEIVED" />

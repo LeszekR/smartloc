@@ -19,6 +19,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.RELEASE_PACKETS_WITH_POSITION;
 
+//==================================================================================================
 @Singleton
 public class LocTaskRunner extends TaskRunner {
 

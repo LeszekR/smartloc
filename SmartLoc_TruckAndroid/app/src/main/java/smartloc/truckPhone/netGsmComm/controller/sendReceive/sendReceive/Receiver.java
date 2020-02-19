@@ -1,23 +1,34 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 
-import androidx.annotation.NonNull;
+import javax.inject.Inject;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
-import smartloc.truckPhone.utils.debugTools.MyLog;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
 public class Receiver {
 
-    //Constants
     private static final String LOG_TAG = "Receiver";
 
-    //Data
-    @NonNull
-    private RawReceiver rawReceiver = new RawReceiver();
+    private RawReceiver rawReceiver;
+    private Util util;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public Receiver(
+            @NonNull RawReceiver rawReceiver,
+            @NonNull Util util) {
+
+        this.rawReceiver = rawReceiver;
+        this.util = util;
+    }
 
 
     // PUBLIC
@@ -33,9 +44,8 @@ public class Receiver {
     private void received(@NonNull Packet packet) {
         try {
             packet.getPacketTypeFromServer().getHandler().received(packet.getVars());
-        }
-        catch (Exception e) {
-            MyLog.e(LOG_TAG, "Could not parse received packet: " + Util.exceptionToString(e));
+        } catch (Exception e) {
+            MyLog.e(LOG_TAG, "Could not parse received packet: " + util.exceptionToString(e));
         }
     }
 

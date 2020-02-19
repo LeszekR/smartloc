@@ -7,13 +7,11 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSender_Http;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSender_Sms;
-import smartloc.truckPhone.netGsmComm.model.StorageSend;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -31,22 +29,32 @@ public class SchedulerOutbox {
     //Constants
     private static final String LOG_TAG = "SchedulerOutbox";
 
+    private Sender sender;
+    private RawSenderHttp rawSenderHttp;
+    private SendStorage sendStorage;
+
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    protected SchedulerOutbox() {}
+    protected SchedulerOutbox(
+            @NonNull Sender sender,
+            @NonNull RawSenderHttp rawSenderHttp,
+            @NonNull SendStorage sendStorage) {
+
+        this.sender = sender;
+        this.rawSenderHttp = rawSenderHttp;
+        this.sendStorage = sendStorage;
+    }
 
 
     // PUBLIC
     //==============================================================================================
     public boolean tryMergeWithExistingPacket(@NonNull Packet packet) {
 
-        Main main = Main.getInstance();
-        StorageSend storageSend = main.getStorageSend();
-        RawSender_Http httpRawSender = main.getSender().getRawSender().getHttpRawSender();
-        List<Packet> packetsBeingSent = httpRawSender.packetsBeingSent;
-        Set<Packet> packetsToSend = storageSend.getPacketsToSend();
+
+        List<Packet> packetsBeingSent = rawSenderHttp.packetsBeingSent;
+        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
 
         for (Packet packetToSend : packetsToSend) {
@@ -74,7 +82,7 @@ public class SchedulerOutbox {
                 if (packet != null)
                     packet.setAbsorbedByAnotherPacket(true);
 
-                storageSend.setPacketsToSend(packetsToSend); // set again, because packetsToSend have changed
+                sendStorage.setPacketsToSend(packetsToSend); // set again, because packetsToSend have changed
                 return true;
             }
         }
@@ -84,6 +92,7 @@ public class SchedulerOutbox {
 
     // PRIVATE
     //==============================================================================================
+
     /**
      * Schedules (records) every new location and message in {@link MainStorage}, to be retrieved
      * later and sent to the server by {@link Sender}.
@@ -95,7 +104,7 @@ public class SchedulerOutbox {
      * all waiting positions (stored together in the one packet) and compress them in a single
      * string trimmed from all redundant characters in orders to reduce transfer.
      * <p>(It may happen that during scheduling a new message or position the packet holding all
-     * previously gathered msgs of this type is being sent by {@link RawSender_Http} or {@link RawSender_Sms}.
+     * previously gathered msgs of this type is being sent by {@link RawSenderHttp} or {@link RawSenderSms}.
      * In such a case new packet will be created and stored in {@link MainStorage}to be merged with
      * the one being sent immediately if the sending fails and the busy packet returns to queue.)</p>
      * {@link Sender} will try to send them immediately or later, depending on requirement.
@@ -105,16 +114,12 @@ public class SchedulerOutbox {
      */
     public void schedule(@NonNull Packet packet, boolean tryToSendImmediately) {
 
-        Main M = Main.getInstance();
-        RawSender rawSender = M.getSender().getRawSender();
-
-        if (rawSender.getHttpRawSender().packetsBeingSent.contains(packet)) {
+        if (rawSenderHttp.packetsBeingSent.contains(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
             return;
         }
 
-        StorageSend storageSend = M.getStorageSend();
-        Set<Packet> packetsToSend = storageSend.getPacketsToSend();
+        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
         if (packetsToSend.contains(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule the same packet twice.");
@@ -132,10 +137,10 @@ public class SchedulerOutbox {
                     + ", lat: " + packet.getVars().get(2));
 
             packetsToSend.add(packet);
-            storageSend.setPacketsToSend(packetsToSend);
+            sendStorage.setPacketsToSend(packetsToSend);
         }
 
         if (tryToSendImmediately)
-            M.getSender().trySendScheduledPackets();
+            sender.trySendScheduledPackets();
     }
 }

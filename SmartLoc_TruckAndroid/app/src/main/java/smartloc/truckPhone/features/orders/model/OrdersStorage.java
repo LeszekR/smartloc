@@ -1,15 +1,20 @@
 package smartloc.truckPhone.features.orders.model;
 
-import android.content.SharedPreferences;
 import com.google.gson.reflect.TypeToken;
-import smartloc.truckPhone.components.storageComponents.JsonEntry;
-import smartloc.truckPhone.components.storageComponents.BaseStorage;
 
 import java.util.HashSet;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import smartloc.truckPhone.components.model.StorageBase;
+import smartloc.truckPhone.components.storageComponents.JsonEntry;
+import smartloc.truckPhone.main.controller.main.Main;
+
 //==================================================================================================
-public class StorageOrders extends BaseStorage {
+@Singleton
+public class OrdersStorage extends StorageBase {
 
     private static final String ORDERS = "orders";
 
@@ -18,11 +23,15 @@ public class StorageOrders extends BaseStorage {
 
     // CONSTRUCTOR
     //==============================================================================================
-    public StorageOrders(SharedPreferences sharedPrefs) {
-        super(sharedPrefs);
+    @Inject
+    public OrdersStorage(Main main) {
+        super(main, "ORDERS_STORAGE");
 
         ordersData = new JsonEntry<Set<Order>>(
-                ORDERS, sharedPrefs, new HashSet<Order>(), new TypeToken<Set<Order>>() {}.getType());
+                ORDERS,
+                getSharedPreferences(),
+                new HashSet<Order>(),
+                new TypeToken<Set<Order>>() {}.getType());
 
     }
 

@@ -3,10 +3,12 @@ package smartloc.truckPhone.features.tracking.controller;
 import android.location.Location;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
@@ -17,6 +19,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * Reads the last known location from {@link LocTracker} and records it in SharedPreferences.
  */
 //==================================================================================================
+@Singleton
 //public class LocationReadSave_receiver extends BroadcastReceiver {
 public class LocReadSave {
 
@@ -25,13 +28,21 @@ public class LocReadSave {
 
     private int msToLocationReadSave;
 
+    private AppState appState;
+    private LocTracker locTracker;
     private SchedulerMailbox schedulerMailbox;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public LocReadSave(SchedulerMailbox schedulerMailbox) {
+    public LocReadSave(
+            @NonNull AppState appState,
+            @NonNull LocTracker locTracker,
+            @NonNull SchedulerMailbox schedulerMailbox) {
+
+        this.appState = appState;
+        this.locTracker = locTracker;
         this.schedulerMailbox = schedulerMailbox;
     }
 
@@ -47,6 +58,7 @@ public class LocReadSave {
     }
 
     //----------------------------------------------------------------------------------------------
+
     /**
      * Records freshly received location for it to be later:
      * 1. appended to locations previously recorded there
@@ -75,7 +87,7 @@ public class LocReadSave {
 //    }
 
     //----------------------------------------------------------------------------------------------
-    public static Position getLocationForMessage() {
+    public Position getLocationForMessage() {
         Location location = getLocation();
 
         if (location != null)
@@ -91,15 +103,13 @@ public class LocReadSave {
 
     // PRIVATE
     //==============================================================================================
-    private static Location getLocation() {
-
-        Main M = Main.getInstance();
+    private Location getLocation() {
 
         // null if disabled, even if we could get the position
-        if (!M.getAppState().isTrackingOn())
+        if (!appState.isTrackingOn())
             return null;
 
-        return M.getLocTracker().getLastLocation();
+        return locTracker.getLastLocation();
     }
 }
 
