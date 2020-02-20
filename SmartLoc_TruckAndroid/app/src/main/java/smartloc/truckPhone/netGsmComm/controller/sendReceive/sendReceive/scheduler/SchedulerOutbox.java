@@ -80,7 +80,7 @@ public class SchedulerOutbox {
             // successfully merged!
             if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet)) {
                 if (packet != null)
-                    packet.setAbsorbedByAnotherPacket(true);
+                    packet.setAbsorbedByOtherPacket(true);
 
                 sendStorage.setPacketsToSend(packetsToSend); // set again, because packetsToSend have changed
                 return true;
@@ -126,7 +126,7 @@ public class SchedulerOutbox {
             return;
         }
 
-        packet.setTimestampWhenFirstScheduledToSend(System.currentTimeMillis());
+        packet.setTimestampWhenFirstScheduled(System.currentTimeMillis());
 
 
         // if couldn't merge with any existing packet, add as a new one

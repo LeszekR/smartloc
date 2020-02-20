@@ -1,8 +1,5 @@
 package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -11,26 +8,52 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
-import smartloc.truckPhone.features.orders.model.OrdersStorage;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.features.orders.model.OrderStatus;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
-import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.components.mutableTypes.MutableBoolean;
 import smartloc.truckPhone.components.mutableTypes.MutableFloat;
-import smartloc.truckPhone.utils.debugTools.MyLog;
-import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.features.orders.model.OrderStatus;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
+import smartloc.truckPhone.features.orders.model.orderElements.BorderCustoms;
+import smartloc.truckPhone.features.orders.model.orderElements.Entry;
+import smartloc.truckPhone.features.orders.model.orderElements.Ferry;
+import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
+import smartloc.truckPhone.features.orders.model.orderElements.Loading;
+import smartloc.truckPhone.features.orders.model.orderElements.Unloading;
+import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
-import smartloc.truckPhone.features.orders.model.orderElements.*;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 /**
  * Records new transport orders in SharedPreferences. Triggers presenting it on screen.
  */
 //==================================================================================================
+@Singleton
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
+
+    private OrdersStorage ordersStorage;
+    private Util util;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketFromServerHandler_Order (
+            @NonNull OrdersStorage ordersStorage,
+            @NonNull Util util) {
+
+        this.ordersStorage = ordersStorage;
+        this.util = util;
+    }
+
 
 
     // PACKET FROM SERVER HANDLER
@@ -260,7 +283,6 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         //Add
         {
-            OrdersStorage ordersStorage = Main.getInstance().getOrdersStorage();
             Set<Order> orders = ordersStorage.getOrders();
 
             Order newOrder = new Order(revision,
@@ -303,7 +325,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
                 return dateFormat.parse(str);
             } catch (ParseException e2) {
-                MyLog.e(LOG_TAG, "Could not parse date: " + Util.exceptionToString(e2));
+                MyLog.e(LOG_TAG, "Could not parse date: " + util.exceptionToString(e2));
                 return null;
             }
         }

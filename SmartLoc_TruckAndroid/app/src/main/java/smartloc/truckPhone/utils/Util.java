@@ -38,15 +38,10 @@ public class Util {
 
     private final String TAG = "Util";
 
-//    // ENUM
-//    //==============================================================================================
-//    enum ENM_ServerAddr {
-//        WAN, LAN, EMULATOR
-//    }
-
     private Main main;
     private LocReadSave locReadSave;
     private ReqsStorage reqsStorage;
+    private DebugSettings debugSettings;
 
     // CONSTRUCTOR
     //==============================================================================================
@@ -54,10 +49,13 @@ public class Util {
     public Util(
             @NonNull Main main,
             @NonNull LocReadSave locReadSave,
-            @NonNull ReqsStorage reqsStorage) {
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull DebugSettings debugSettings) {
 
+        this.main = main;
         this.locReadSave = locReadSave;
         this.reqsStorage = reqsStorage;
+        this.debugSettings = debugSettings;
     }
 
 
@@ -73,8 +71,8 @@ public class Util {
     //----------------------------------------------------------------------------------------------
     @Nullable
     public String getPhoneNumber() {
-        if (DebugSettings.USE_FAKE_PHONE_NUMBER)
-            return DebugSettings.FAKE_PHONE_NUMBER;
+        if (debugSettings.USE_FAKE_PHONE_NUMBER)
+            return debugSettings.FAKE_PHONE_NUMBER;
 
         return reqsStorage.getPhoneNo();
     }

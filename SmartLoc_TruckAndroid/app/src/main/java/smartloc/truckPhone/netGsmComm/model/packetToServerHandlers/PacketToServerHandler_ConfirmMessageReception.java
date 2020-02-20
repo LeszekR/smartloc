@@ -1,29 +1,45 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
-import androidx.annotation.NonNull;
-
 import java.util.List;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
 
 
 //==================================================================================================
-public class PacketToServerHandler_ConfirmTextMessageReception extends PacketToServerHandler {
+public class PacketToServerHandler_ConfirmMessageReception extends PacketToServerHandler {
+
+    private SendStorage sendStorage;
+    private LocReadSave locReadSave;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketToServerHandler_ConfirmMessageReception(
+            @NonNull SendStorage sendStorage,
+            @NonNull LocReadSave locReadSave) {
+
+        this.sendStorage = sendStorage;
+        this.locReadSave = locReadSave;
+    }
 
 
     // PUBLIC
     //==============================================================================================
-    public static Packet build(int textMessageID) {
+    public Packet build(int textMessageID) {
 
-        Position position = LocReadSave.getLocationForMessage();
+        Position position = locReadSave.getLocationForMessage();
 
         return new Packet(
                 PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_RECEPTION,
-                Main.getInstance().getSendStorage().takeNextInternalPacketID(),
+                sendStorage.takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude(),

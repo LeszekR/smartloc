@@ -1,28 +1,44 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
-import androidx.annotation.NonNull;
-
 import java.util.List;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 
 
 //==================================================================================================
-public class PacketToServerHandler_ConfirmTextMessageView extends PacketToServerHandler {
+public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHandler {
+
+    private SendStorage sendStorage;
+    private LocReadSave locReadSave;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketToServerHandler_ConfirmMessageView(
+            @NonNull SendStorage sendStorage,
+            @NonNull LocReadSave locReadSave) {
+
+        this.sendStorage = sendStorage;
+        this.locReadSave = locReadSave;
+    }
 
 
     // PUBLIC
     //==============================================================================================
-    public static Packet build(int textMessageID) {
-        Position position = LocReadSave.getLocationForMessage();
+    public Packet build(int textMessageID) {
+        Position position = locReadSave.getLocationForMessage();
 
         return new Packet(
                 PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
-                Main.getInstance().getSendStorage().takeNextInternalPacketID(),
+                sendStorage.takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude(),

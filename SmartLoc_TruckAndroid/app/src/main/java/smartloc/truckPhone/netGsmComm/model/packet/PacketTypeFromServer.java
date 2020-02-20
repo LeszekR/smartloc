@@ -10,10 +10,10 @@ public enum PacketTypeFromServer {
 
     UNKNOWN('?', new PacketFromServerHandler_Unknown()),
     ACTIVATION('a', new PacketFromServerHandler_Activation()),
-    TEXT_MESSAGE('w', new PacketFromServerHandler_TextMessage()),
+    TEXT_MESSAGE('w', new PacketFromServerHandler_Message()),
     SPECIFIC_REQUEST('k', new PacketFromServerHandler_SpecificRequest()),
-    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', new PacketFromServerHandler_ConfirmedTextMessageReception()),
-    CONFIRMED_TEXT_MESSAGE_VIEW('c', new PacketFromServerHandler_ConfirmedTextMessageView()),
+    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', new PacketFromServerHandler_ConfirmedMessageReception()),
+    CONFIRMED_TEXT_MESSAGE_VIEW('c', new PacketFromServerHandler_ConfirmedMessageView()),
     TEXT_MESSAGE_PART('s', new PacketFromServerHandler_TextMessagePart()),
     MISSING_SMS_PARTS_REQUEST('b', new PacketFromServerHandler_MissingSMSPartsRequest()),
     ORDER('z', new PacketFromServerHandler_Order());

@@ -1,23 +1,44 @@
 package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
 
-import androidx.annotation.NonNull;
-
 import java.util.List;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
 
-import smartloc.truckPhone.main.controller.main.Main;
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
+import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
-import smartloc.truckPhone.features.messages.model.TextMessage;
-import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 
 
 /**
  * Records new text message in SharedPreferences. Triggers presenting it on screen.
  */
 //==================================================================================================
-public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler {
+@Singleton
+public class PacketFromServerHandler_Message extends PacketFromServerHandler {
+
+    private MessagesStorage messagesStorage;
+    private TextMessageUtility textMessageUtility;
+    private SchedulerMailbox schedulerMailbox;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketFromServerHandler_Message(
+            @NonNull MessagesStorage messagesStorage,
+            @NonNull TextMessageUtility textMessageUtility,
+            @NonNull SchedulerMailbox schedulerMailbox) {
+
+        this.messagesStorage = messagesStorage;
+        this.textMessageUtility = textMessageUtility;
+        this.schedulerMailbox = schedulerMailbox;
+    }
 
 
     // PACKET FROM SERVER HANDLER
@@ -35,13 +56,12 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
     private void received(int textMessageID, long timestamp, String sender, String text) {
 
         // send confirmation (even if we already have this text message, in case the server still thinks we didn't get it for some reason)
-        Main.getInstance().getScheduler().scheduleConfirmedTextMessageReception(textMessageID);
+        schedulerMailbox.scheduleConfirmedTextMessageReception(textMessageID);
 
-        if (TextMessageUtility.textMessageExistsSentFromServer(textMessageID))
+        if (textMessageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
-        StorageMsgs storageMsgs = Main.getInstance().getMessagesStorage();
-        Set<TextMessage> messages = storageMsgs.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
 
         TextMessage newMessage = new TextMessage(text, true);
         newMessage.setSender(sender);
@@ -50,7 +70,7 @@ public class PacketFromServerHandler_TextMessage extends PacketFromServerHandler
         newMessage.setReceivedTimestampSeconds(System.currentTimeMillis() / 1000);
 
         messages.add(newMessage);
-        storageMsgs.setTextMessages(messages);
+        messagesStorage.setTextMessages(messages);
 
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }

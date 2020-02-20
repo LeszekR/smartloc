@@ -187,7 +187,7 @@ public class Sender {
 
         for (Packet packet : packetsToSend) {
             if (packet.getPacketTypeToServer().getCanBeSentViaSms())
-                if (timeNow - packet.getTimeWhenFirstScheduledToSend() >= Config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
+                if (timeNow - packet.getTimestampWhenFirstScheduled() >= Config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
                     return true;
         }
         return false;

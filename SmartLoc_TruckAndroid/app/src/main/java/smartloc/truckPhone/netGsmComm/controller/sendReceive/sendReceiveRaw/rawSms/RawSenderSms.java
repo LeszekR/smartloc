@@ -28,19 +28,25 @@ public class RawSenderSms {
 
     private static final String LOG_TAG = "RawSender_SMS";
 
+    private Main main;
     private SendStorage sendStorage;
     private Util util;
+    private DebugSettings debugSettings;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public RawSenderSms (
+    public RawSenderSms(
+            @NonNull Main main,
             @NonNull SendStorage sendStorage,
-            @NonNull Util util) {
+            @NonNull Util util,
+            @NonNull DebugSettings debugSettings) {
 
+        this.main = main;
         this.sendStorage = sendStorage;
         this.util = util;
+        this.debugSettings = debugSettings;
     }
 
 
@@ -50,7 +56,7 @@ public class RawSenderSms {
 //        MyLog.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet via sms: ");
 
-        if( !DebugSettings.USE_SMS ) {
+        if (!debugSettings.USE_SMS) {
             MyLog.v(LOG_TAG, "Not sending because sms functionality disabled via debug settings.");
             return;
         }
@@ -64,8 +70,7 @@ public class RawSenderSms {
             Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
             packetsToSend.removeAll(compositePacket.getPackets());
             sendStorage.setPacketsToSend(packetsToSend);
-        }
-        catch(Exception e) {
+        } catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not send sms: " + util.exceptionToString(e));
         }
     }
@@ -73,13 +78,13 @@ public class RawSenderSms {
     //----------------------------------------------------------------------------------------------
     public boolean canSendSmsNow() {
 
-        if( !DebugSettings.USE_SMS )
+        if (!debugSettings.USE_SMS)
             return false;
 
-        TelephonyManager manager = (TelephonyManager)Main.getInstance().getSystemService(Context.TELEPHONY_SERVICE);
+        TelephonyManager manager = (TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE);
 
         // can't send sms at all
-        if ( manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE )
+        if (manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE)
             return false;
 
         int simState = manager.getSimState();

@@ -119,7 +119,7 @@ public class TextMessageUtility {
     //----------------------------------------------------------------------------------------------
     private TextMessage createTextMessageEntry(String message, @Nullable Bitmap photo, int textMessageID) {
         TextMessage newMessage = new TextMessage(message, false);
-        newMessage.setSender(util.getPhoneNumber());
+        newMessage.setSender(reqsStorage.getPhoneNo());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
         if (photo != null) newMessage.setPhoto(photoToBase64(photo));

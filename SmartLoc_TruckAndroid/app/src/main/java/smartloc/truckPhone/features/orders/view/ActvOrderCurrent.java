@@ -83,7 +83,7 @@ public class ActvOrderCurrent extends ActvWebView {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).appGraph.inject(this);
+        ((Main)getApplicationContext()).getAppGraph().inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvOrderCurrent created.");

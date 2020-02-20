@@ -46,7 +46,18 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Activation;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Order;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_SpecificRequest;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.ActvDebug;
@@ -55,6 +66,9 @@ import smartloc.truckPhone.utils.debugTools.ActvDebug;
 @Singleton
 @Component (modules = {AppModules.class, MainModule.class})
 public interface AppGraph {
+
+    // TODO create @Provides @Singleton methods for ALL SINGLETONS in Module classes !
+    // https://guides.codepath.com/android/Dependency-Injection-with-Dagger-2
 
     Main main();
     MainStorage mainStorage();
@@ -80,7 +94,19 @@ public interface AppGraph {
     RawSenderHttp rawSenderHttp();
     RawSenderSms rawSenderSms();
 
+    PacketToServerHandler_PositionReport packetToServerHandler_PositionReport();
+    PacketToServerHandler_Activate packetToServerHandler_Activate();
+    PacketToServerHandler_Message packetToServerHandler_Message();
+    PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage();
+    PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception();
+    PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView();
+
     PacketFromServerHandler_SpecificRequest packetFromServerHandler_SpecificRequest();
+    PacketFromServerHandler_Activation packetFromServerHandler_Activation();
+    PacketFromServerHandler_Message packetFromServerHandler_Message();
+    PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception();
+    PacketFromServerHandler_ConfirmedMessageView packetFromServerHandler_ConfirmedMessageView();
+    PacketFromServerHandler_Order packetFromServerHandler_Order();
 
     EventReport eventReport();
     EventTaskRunner eventTaskRunner();

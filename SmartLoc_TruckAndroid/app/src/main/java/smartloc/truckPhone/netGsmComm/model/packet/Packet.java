@@ -1,13 +1,14 @@
 package smartloc.truckPhone.netGsmComm.model.packet;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import lombok.Getter;
+import lombok.Setter;
 import smartloc.truckPhone.netGsmComm.controller.compression.Compressor;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
@@ -15,18 +16,17 @@ import smartloc.truckPhone.utils.BinaryDataWrapper;
 //==================================================================================================
 public class Packet {
 
-    //Data: type, ids, packet management info
-    private int internalPacketID = -1;
-    private boolean fromServer;
-    private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
-    private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
-    private long timestampWhenFirstScheduledToSend;
-    private boolean absorbedByAnotherPacket;
+    @Getter private int internalPacketID = -1;
+    @Getter private boolean fromServer;
+    @Getter private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
+    @Getter private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
+    @Getter @Setter private long timestampWhenFirstScheduled;
+    @Getter @Setter private boolean absorbedByOtherPacket;
 
-    // Data: payload
-    private List<String> vars;
-    @Nullable
-    private BinaryDataWrapper binaryData;
+    // Payload
+    @Getter private List<String> vars;
+    @Nullable @Setter @Getter private BinaryDataWrapper binaryData;
+
 
 
     // Constructors
@@ -144,7 +144,6 @@ public class Packet {
 
     // Private
     //==============================================================================================
-    @Nullable
     private static String sanitize(@Nullable String string) {
         if (string == null)
             return "";
@@ -153,47 +152,5 @@ public class Packet {
         string = string.replace(PacketFormat.PACKET_SEPARATOR, '.');
 
         return string;
-    }
-
-
-    //Getters
-    //==============================================================================================
-    public boolean isFromServer() {
-        return fromServer;
-    }
-    public int getInternalPacketID() {
-        return internalPacketID;
-    }
-    @Nullable
-    public BinaryDataWrapper getBinaryData() {
-        return binaryData;
-    }
-    public PacketTypeFromServer getPacketTypeFromServer() {
-        return packetTypeFromServer;
-    }
-    public PacketTypeToServer getPacketTypeToServer() {
-        return packetTypeToServer;
-    }
-    public List<String> getVars() {
-        return vars;
-    }
-    public long getTimeWhenFirstScheduledToSend() {
-        return timestampWhenFirstScheduledToSend;
-    }
-    public boolean getAbsorbedByAnotherPacket() {
-        return absorbedByAnotherPacket;
-    }
-
-
-    //Setters
-    //==============================================================================================
-    public void setTimestampWhenFirstScheduledToSend(long timestampWhenFirstScheduledToSend) {
-        this.timestampWhenFirstScheduledToSend = timestampWhenFirstScheduledToSend;
-    }
-    public void setAbsorbedByAnotherPacket(boolean absorbedByAnotherPacket) {
-        this.absorbedByAnotherPacket = absorbedByAnotherPacket;
-    }
-    public void setBinaryData(BinaryDataWrapper data) {
-        binaryData = data;
     }
 }

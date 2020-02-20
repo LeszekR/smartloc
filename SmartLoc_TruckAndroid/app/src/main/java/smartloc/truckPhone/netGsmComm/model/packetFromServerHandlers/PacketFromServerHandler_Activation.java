@@ -1,16 +1,35 @@
 package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
 
-import androidx.annotation.NonNull;
-import smartloc.truckPhone.features.messages.model.TextMessage;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.ReqsStorage;
-
 import java.util.List;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
+import smartloc.truckPhone.features.messages.model.TextMessage;
+import smartloc.truckPhone.main.model.ReqsStorage;
+
 
 //==================================================================================================
+@Singleton
 public class PacketFromServerHandler_Activation extends PacketFromServerHandler {
+
+    private MessagesStorage messagesStorage;
+    private ReqsStorage reqsStorage;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketFromServerHandler_Activation (
+            @NonNull MessagesStorage messagesStorage,
+            @NonNull ReqsStorage reqsStorage) {
+
+        this.messagesStorage = messagesStorage;
+        this.reqsStorage = reqsStorage;
+    }
 
 
     // PACKET FROM SERVER HANDLER
@@ -25,20 +44,17 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
     //==============================================================================================
     private void received(String password, @NonNull String lastMessageID) {
 
-        StorageMsgs storageMsgs = Main.getInstance().getMessagesStorage();
-        ReqsStorage reqsStorage = Main.getInstance().getReqsStorage();
-
         reqsStorage.setPassword(password);
         reqsStorage.setEverHadPassword(true);
 
         int lastMessageIDInt = Integer.valueOf(lastMessageID);
         // also look at all text messages, e.g. if we queued a new text message before this packet arrived
-        Set<TextMessage> textMessages = storageMsgs.getTextMessages();
+        Set<TextMessage> textMessages = messagesStorage.getTextMessages();
         for (TextMessage textMessage : textMessages) {
             if (!textMessage.isFromServer())
                 lastMessageIDInt = Math.max(lastMessageIDInt, textMessage.getTextMessageIDAssignedByMe());
         }
 
-        storageMsgs.setNextTextMessageID(lastMessageIDInt + 1);
+        messagesStorage.setNextTextMessageID(lastMessageIDInt + 1);
     }
 }

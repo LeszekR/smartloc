@@ -1,18 +1,35 @@
 package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
 
-import androidx.annotation.NonNull;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
 
-import smartloc.truckPhone.main.controller.main.Main;
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.features.messages.model.MessagesStorage;
+import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
-import smartloc.truckPhone.features.messages.model.TextMessage;
 
-public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFromServerHandler {
+//==================================================================================================
+@Singleton
+public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServerHandler {
+
+    private MessagesStorage messagesStorage;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketFromServerHandler_ConfirmedMessageView(
+            @NonNull MessagesStorage messagesStorage) {
+
+        this.messagesStorage = messagesStorage;
+    }
+
+
     @Override
     public void received(@NonNull List<String> vars) {
         List<Integer> textMessageIDs = new ArrayList<>();
@@ -25,8 +42,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFrom
     }
 
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
-        StorageMsgs storageMsgs = Main.getInstance().getMessagesStorage();
-        Set<TextMessage> messages = storageMsgs.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getTextMessages();
         boolean changedAnything = false;
 
         for (TextMessage message : messages) {
@@ -37,7 +53,7 @@ public class PacketFromServerHandler_ConfirmedTextMessageView extends PacketFrom
         }
 
         if( changedAnything ) {
-            storageMsgs.setTextMessages(messages);
+            messagesStorage.setTextMessages(messages);
             ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
         }
     }

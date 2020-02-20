@@ -62,7 +62,7 @@ public class ActvDebug extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main) getApplicationContext()).appGraph.inject(this);
+        ((Main) getApplicationContext()).getAppGraph().inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvDebug created.");
@@ -95,25 +95,25 @@ public class ActvDebug extends BaseActivity {
     public void buttonSendFakeRouteOnClick(View view) {
         Location location = new Location("debug_loc");
 
-        location.setTime(Util.getCurrentTimestamp());
+        location.setTime(util.getCurrentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
         schedulerMailbox.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(Util.getCurrentTimestamp());
+        location.setTime(util.getCurrentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
         schedulerMailbox.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(Util.getCurrentTimestamp());
+        location.setTime(util.getCurrentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
         schedulerMailbox.savePosition(new Position(location, false));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(Util.getCurrentTimestamp());
+        location.setTime(util.getCurrentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
         schedulerMailbox.savePosition(new Position(location, false));
@@ -186,7 +186,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowPhoneNumberOnClick(View view) {
-        String phoneNumber = util.getPhoneNumber();
+        String phoneNumber = reqsStorage.getPhoneNo();
 
         Toast.makeText(this, phoneNumber, Toast.LENGTH_SHORT).show();
     }

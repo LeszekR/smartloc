@@ -13,7 +13,6 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -26,7 +25,6 @@ public class AuthenticationChecker {
     private static final String LOG_TAG = "AuthenticationChecker";
 
     private AppState appState;
-    private Util util;
     private RawReceiverPush rawReceiverPush;
     private SendStorage sendStorage;
     private ReqsStorage reqsStorage;
@@ -37,14 +35,12 @@ public class AuthenticationChecker {
     @Inject
     public AuthenticationChecker(
             @NonNull AppState appState,
-            @NonNull Util util,
             @NonNull RawReceiverPush rawReceiverPush,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage) {
 
         this.appState = appState;
         this.rawReceiverPush = rawReceiverPush;
-        this.util = util;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
     }
@@ -95,7 +91,7 @@ public class AuthenticationChecker {
                 return;
             }
 
-            if (util.getPhoneNumber() == null)
+            if (reqsStorage.getPhoneNo() == null)
                 return;
 
             String firebaseId = rawReceiverPush.getCurrentFirebaseInstanceId();

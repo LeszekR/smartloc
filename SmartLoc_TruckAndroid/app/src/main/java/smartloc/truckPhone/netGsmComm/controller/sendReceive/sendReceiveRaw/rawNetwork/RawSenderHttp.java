@@ -54,11 +54,13 @@ public class RawSenderHttp {
 
     private static final String LOG_TAG = "RawSender_HTTP";
 
+    private Main main;
     private ReqsStorage reqsStorage;
     private SendStorage sendStorage;
     private RawReceiver rawReceiver;
     private SchedulerOutbox schedulerOutbox;
     private Util util;
+    private DebugSettings debugSettings;
 
 
     @NonNull
@@ -72,17 +74,21 @@ public class RawSenderHttp {
     // =============================================================================================
     @Inject
     public RawSenderHttp(
+            @NonNull Main main,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
             @NonNull RawReceiver rawReceiver,
             @NonNull SchedulerOutbox schedulerOutbox,
-            @NonNull Util util) {
+            @NonNull Util util,
+            @NonNull DebugSettings debugSettings) {
 
+        this.main = main;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
         this.rawReceiver = rawReceiver;
         this.schedulerOutbox = schedulerOutbox;
         this.util = util;
+        this.debugSettings = debugSettings;
     }
 
 
@@ -212,8 +218,8 @@ public class RawSenderHttp {
             urlConnection.setConnectTimeout(45000);
         }
         // DEBUG real device in LAN - we set self-signed apache cert as trusted
-        else if (DebugSettings.USE_LAN_SERVER) {
-            String serverAddress = Config.SERVER_URL.replace("***", DebugSettings.SERVER_LAN_IP);
+        else if (debugSettings.USE_LAN_SERVER) {
+            String serverAddress = Config.SERVER_URL.replace("***", debugSettings.SERVER_LAN_IP);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);
             urlConnection.setReadTimeout(10000);
@@ -238,8 +244,8 @@ public class RawSenderHttp {
         // Load CAs from an InputStream
         // (CA could be from a resource or ByteArrayInputStream or ...)
         CertificateFactory cf = CertificateFactory.getInstance("X.509");
-        InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.smartloc_for_emulator);
-//        InputStream caInput = Main.getInstance().getResources().openRawResource(R.raw.readme_ssl_cert_needed_here);
+        InputStream caInput = main.getResources().openRawResource(R.raw.smartloc_for_emulator);
+//        InputStream caInput = main.getResources().openRawResource(R.raw.readme_ssl_cert_needed_here);
         Certificate ca;
         try {
             ca = cf.generateCertificate(caInput);

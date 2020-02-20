@@ -21,6 +21,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
@@ -91,20 +92,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //
 //    private static final Class serviceClass = MainServiceLocal.class;
 
-    public
-    AppGraph appGraph;
+    @Getter
+    private AppGraph appGraph;
 
-    private static Main instance;
-
-    @Inject
-    public Main() {}
-
-
-    // APP START
-    //==============================================================================================
-    public static Main getInstance(){
-        return instance;
-    }
 
     @Inject protected Sender sender;
     @Inject protected Receiver receiver;
@@ -117,6 +107,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     // .............................................................................................
     @Inject protected AppState appState;
     @Inject protected LocTracker locTracker;
+    @Inject protected LocActivator locActivator;
     @Inject protected Util util;
     @Inject protected MainStorage mainStorage;
     @Inject protected ReqsStorage reqsStorage;
@@ -124,20 +115,30 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected MessagesStorage messagesStorage;
     @Inject protected LocStorage locStorage;
     @Inject protected OrdersStorage ordersStorage;
+    @Inject DebugSettings debugSettings;
 
 
-    // TO BE MOVED TO DAGGER
     // .............................................................................................
     private boolean waitForUserPermissions = false;
     private boolean permissionsGranted;
     private boolean waitForInput = false;
 
-    private SharedPreferences sharedPrefs;
-
     // TODO move everything related to dialogs to "dialogs" package
     private DlgNotificationFragment dialogFragment;
     private DlgAskPhoneFrag dlgAskPhoneFrag;
 
+
+
+
+    // APP START
+    //==============================================================================================
+    @Inject
+    public Main() {}
+
+    private static Main instance;
+    public static Main getInstance(){
+        return instance;
+    }
 
     // APP START
     //==============================================================================================
@@ -270,7 +271,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        locTracker = new LocTracker(this);
 
         // debug init
-        DebugSettings.doDebugInit();
+        debugSettings.doDebugInit();
         MyLog.v(TAG, "Initializing.");
 
         // Start the loop of regular sending data, requests, turning on activityComponents, etc.
@@ -300,7 +301,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //                // set password to null because it's invalid
 //                mainStorage.setPassword(null);
 
-            DlgNotificationFragment networkErrorDialog = Util.createNetworkErrorDialog(
+            DlgNotificationFragment networkErrorDialog = util.createNetworkErrorDialog(
                     activity, statusCode, lastNetworkRequestStatus.getResponse());
             networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
             networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
@@ -413,13 +414,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // we will assume the last state of permissions as valid for the time being.
         // (checkAndAskPermissions() called above runs on separate thread.)
         if (!permissionsGranted) {
-            LocActivator.disableTracking();
+            locActivator.disableTracking();
             return true;
         }
 
         // RODO
         if (!appState.isRodoAccepted()) {
-            LocActivator.disableTracking();
+            locActivator.disableTracking();
             if (activity != null)
                 ((BaseActivity) activity).startRodoActivity();
             return true;
@@ -436,9 +437,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         if (appState.isTrackingOn()) {
             if (appState.isGpsOn())
 //            if (Main.getInstance().getLocTracker().isGpsOn())
-                LocActivator.enableTracking();
+                locActivator.enableTracking();
             else {
-                LocActivator.disableTracking();
+                locActivator.disableTracking();
                 if (activity != null)
                     Dialogs.askTurnOnGps(activity);
             }

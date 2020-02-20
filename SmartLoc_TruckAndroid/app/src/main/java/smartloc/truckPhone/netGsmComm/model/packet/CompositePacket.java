@@ -5,8 +5,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 
 
 //==================================================================================================
@@ -14,6 +16,9 @@ public class CompositePacket {
 
     private final static String LOG_TAG = "COMPOSITE";
     private List<Packet> packets;
+    
+    @Inject
+    protected SendStorage sendStorage;
 
 
     // Constructor
@@ -25,7 +30,7 @@ public class CompositePacket {
             if (packetString.isEmpty())
                 continue;
 
-            int internalPacketID = Main.getInstance().getSendStorage().takeNextInternalPacketID();
+            int internalPacketID = sendStorage.takeNextInternalPacketID();
             packets.add(new Packet(packetString, internalPacketID, fromServer));
         }
     }

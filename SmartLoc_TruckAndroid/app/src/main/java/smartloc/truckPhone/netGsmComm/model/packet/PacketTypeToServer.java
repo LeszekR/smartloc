@@ -3,13 +3,13 @@ package smartloc.truckPhone.netGsmComm.model.packet;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmTextMessageReception;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmTextMessageView;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_SmsMissingPartsRequest;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessage;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessagePart;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_TextMessageWithImage;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Unknown;
 
 //==================================================================================================
@@ -18,13 +18,13 @@ public enum PacketTypeToServer {
     // Enum values
     UNKNOWN('?', false, false, new PacketToServerHandler_Unknown()),
     ACTIVATE('a', true, true, new PacketToServerHandler_Activate()),
-    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false, new PacketToServerHandler_ConfirmTextMessageReception()),
-    CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false, new PacketToServerHandler_ConfirmTextMessageView()),
+    CONFIRMED_TEXT_MESSAGE_RECEPTION('o', true, false, new PacketToServerHandler_ConfirmMessageReception()),
+    CONFIRMED_TEXT_MESSAGE_VIEW('c', true, false, new PacketToServerHandler_ConfirmMessageView()),
     MISSING_SMS_PARTS_REQUEST('b', true, false, new PacketToServerHandler_SmsMissingPartsRequest()),
     REPORT_POSITION('p', false, false, new PacketToServerHandler_PositionReport()),
-    TEXT_MESSAGE('w', true, false, new PacketToServerHandler_TextMessage()),
+    TEXT_MESSAGE('w', true, false, new PacketToServerHandler_Message()),
     TEXT_MESSAGE_PART('s', true, false, new PacketToServerHandler_TextMessagePart()),
-    TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_TextMessageWithImage());
+    TEXT_MESSAGE_WITH_IMAGE('w', false, true, new PacketToServerHandler_MessageWithImage());
 
 
     //Data

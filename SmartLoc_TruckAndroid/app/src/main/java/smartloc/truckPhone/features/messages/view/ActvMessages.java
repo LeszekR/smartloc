@@ -144,7 +144,7 @@ public class ActvMessages extends ActvWebView {
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).appGraph.inject(this);
+        ((Main)getApplicationContext()).getAppGraph().inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(TAG, "ActvMessages created.");

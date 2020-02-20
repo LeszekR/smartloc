@@ -6,13 +6,15 @@ import android.util.Pair;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.inject.Inject;
+
 import androidx.annotation.Nullable;
+import lombok.Setter;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -21,15 +23,19 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     private static final String LOG_TAG = "AsyncHttpRequest";
 
-    //Data
     private final CompositePacket compositePacket;
     @Nullable
     private String usedPassword;
 
-    //Result
     @Nullable
     private String response;
     private int statusCode = -1;
+
+    @Inject @Setter
+    protected ReqsStorage reqsStorage;
+    @Inject @Setter
+    protected RawSenderHttp rawSenderHttp;
+
 
 
     // CONSTRUCTOR
@@ -45,16 +51,15 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Override
     protected String doInBackground(Void... methodParams) {
 
-        Main M = Main.getInstance();
         Map<String, String> params = new HashMap<>();
 
 
         // phone number
-        params.put(Config.PHONE_NUMBER_KEY, Util.getPhoneNumber());
+        params.put(Config.PHONE_NUMBER_KEY, reqsStorage.getPhoneNo());
 
         // password, if we have one
         // TODO : Sprawdzić czy obsłużono przypadek braku hasła tutaj. Jesli nie - obsłuzyć.
-        String password = M.getReqsStorage().getPassword();
+        String password = reqsStorage.getPassword();
         usedPassword = password;
         if (password != null)
             params.put(Config.PASSWORD_KEY, password);
@@ -74,10 +79,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         }
 
         // send request to the server
-        Pair<String, Integer> result = M
-                                           .getSender()
-                                           .getRawSender()
-                                           .getHttpRawSender().rawHttpRequest(params, data);
+        Pair<String, Integer> result = rawSenderHttp.rawHttpRequest(params, data);
 
         // process the response
         if (result != null) {
@@ -95,10 +97,10 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onPostExecute(String unused) {
-        Main.getInstance()
-            .getSender()
-            .getRawSender()
-            .getHttpRawSender()
-            .handleAsyncHttpRequestResponse(response, statusCode, usedPassword, compositePacket);
+        rawSenderHttp.handleAsyncHttpRequestResponse(
+                response,
+                statusCode,
+                usedPassword,
+                compositePacket);
     }
 }

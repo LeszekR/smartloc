@@ -8,6 +8,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
@@ -16,43 +18,63 @@ import smartloc.truckPhone.features.orders.model.orderElements.Entry;
 import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
 import smartloc.truckPhone.features.orders.model.orderElements.Loading;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
 //==================================================================================================
 public class DebugSettings {
 
-    public static final boolean USE_LAN_SERVER = false;
-    public static final boolean USE_FAKE_PHONE_NUMBER = false;
-    public static final boolean USE_FAKE_LOCATIONS = false;
-    public static final boolean USE_SMS = false;
-    public static final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
-    public static final boolean ADD_DEBUG_BUTTON = true;
+    public final boolean USE_LAN_SERVER = false;
+    public final boolean USE_FAKE_PHONE_NUMBER = false;
+    public final boolean USE_FAKE_LOCATIONS = false;
+    public final boolean USE_SMS = false;
+    public final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
+    public final boolean ADD_DEBUG_BUTTON = true;
 
-    public static final String SERVER_LAN_IP = Config.SERVER_IP_LAN_LR;
-    public static final String FAKE_PHONE_NUMBER = "607572007";
+    public final String SERVER_LAN_IP = Config.SERVER_IP_LAN_LR;
+    public final String FAKE_PHONE_NUMBER = "607572007";
 
     @NonNull
     public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
 
+    private SendStorage sendStorage;
+    private OrdersStorage ordersStorage;
+    private RawSenderHttp rawSenderHttp;
+
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public DebugSettings(
+            @NonNull SendStorage sendStorage,
+            @NonNull OrdersStorage ordersStorage,
+            @NonNull RawSenderHttp rawSenderHttp) {
+
+        this.sendStorage = sendStorage;
+        this.ordersStorage = ordersStorage;
+        this.rawSenderHttp = rawSenderHttp;
+    }
+
 
     // PUBLIC
     //==============================================================================================
-    public static void doDebugInit() {
+    public void doDebugInit() {
         setDebugConf();
         clearPacketsToSend();
         //addExampleOrder();
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void doDebugLateInit() {
+    public void doDebugLateInit() {
     }
 
 
     // PRIVATE
     //==============================================================================================
-    private static void setDebugConf() {
+    private void setDebugConf() {
 
         setConf("CHECK", true);
 
@@ -106,22 +128,22 @@ public class DebugSettings {
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void setConf(@NonNull String key, boolean value) {
+    private void setConf(@NonNull String key, boolean value) {
         debugConf.put(key, Boolean.valueOf(value));
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void clearPacketsToSend() {
-        Main.getInstance().getSendStorage().setPacketsToSend(new HashSet<Packet>());
+    private void clearPacketsToSend() {
+        sendStorage.setPacketsToSend(new HashSet<Packet>());
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
+    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
         logAllPacketsInList(new ArrayList<Packet>(packets), sort);
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
+    private void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
         if (sort) Collections.sort(packets, new PacketCompareByTime());
         List<String> vars;
 
@@ -138,18 +160,14 @@ public class DebugSettings {
             else
                 logText = " other - type: " + Character.valueOf(symbol).toString();
 
-            beingSent = Main.getInstance()
-                        .getSender()
-                        .getRawSender()
-                        .getHttpRawSender().getPacketsBeingSent().contains(packet) ? " (busy) " : " (FREE) ";
+            beingSent = rawSenderHttp.getPacketsBeingSent().contains(packet) ? " (busy) " : " (FREE) ";
             MyLog.d("CHECK", "------------ ID: " + packet.hashCode() + beingSent + logText);
         }
         MyLog.d("CHECK", "------------------------------------------------------------");
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void addExampleOrder() {
-        OrdersStorage ordersStorage = Main.getInstance().getOrdersStorage();
+    private void addExampleOrder() {
 
         Set<Order> orders = new HashSet<>();//ordersStorage.getOrders();
 
