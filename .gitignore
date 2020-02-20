@@ -24,3 +24,4 @@ Git_excluded
 **/Ikony
 **/crawl_output/
 aa-Zarzadzanie_projektem/.gitignore
+**/docs/
