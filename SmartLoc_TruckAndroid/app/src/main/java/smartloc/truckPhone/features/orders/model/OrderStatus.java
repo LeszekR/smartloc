@@ -1,5 +1,8 @@
 package smartloc.truckPhone.features.orders.model;
 
+import javax.inject.Inject;
+
+import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.Util;
 
@@ -9,16 +12,19 @@ public enum OrderStatus {
     CLOSED,
     FOR_LATER;
 
+    @Inject @Setter
+    protected Util util;
+
     public String translated() {
         switch (this) {
             case CURRENT:
-                return Util.translate(R.string.Status_Current);
+                return util.translate(R.string.Status_Current);
             case CLOSED:
-                return Util.translate(R.string.Status_Closed);
+                return util.translate(R.string.Status_Closed);
             case FOR_LATER:
-                return Util.translate(R.string.Status_ForLater);
+                return util.translate(R.string.Status_ForLater);
             default:
-                return Util.translate(R.string.Status_Unknown);
+                return util.translate(R.string.Status_Unknown);
         }
     }
 

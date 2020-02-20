@@ -28,6 +28,7 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
@@ -35,7 +36,7 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 @Singleton
 public class Util {
 
-    private static final String TAG = "Util";
+    private final String TAG = "Util";
 
 //    // ENUM
 //    //==============================================================================================
@@ -43,23 +44,30 @@ public class Util {
 //        WAN, LAN, EMULATOR
 //    }
 
+    private Main main;
     private LocReadSave locReadSave;
+    private ReqsStorage reqsStorage;
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public Util(LocReadSave locReadSave) {
+    public Util(
+            @NonNull Main main,
+            @NonNull LocReadSave locReadSave,
+            @NonNull ReqsStorage reqsStorage) {
+
         this.locReadSave = locReadSave;
+        this.reqsStorage = reqsStorage;
     }
 
 
     // CONSTANTS
     //==============================================================================================
-    private static final String LOG_TAG = "Util";
+    private final String LOG_TAG = "Util";
 
     //----------------------------------------------------------------------------------------------
-    public static String translate(int id) {
-        return Main.getInstance().getString(id);
+    public String translate(int id) {
+        return main.getString(id);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -68,13 +76,13 @@ public class Util {
         if (DebugSettings.USE_FAKE_PHONE_NUMBER)
             return DebugSettings.FAKE_PHONE_NUMBER;
 
-        return Main.getInstance().getReqsStorage().getPhoneNo();
+        return reqsStorage.getPhoneNo();
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void setLocale(String lang) {
+    public void setLocale(String lang) {
         Locale newLocale = new Locale(lang);
-        Resources res = Main.getInstance().getResources();
+        Resources res = main.getResources();
         DisplayMetrics dm = res.getDisplayMetrics();
         Configuration conf = res.getConfiguration();
         conf.locale = newLocale;
@@ -82,13 +90,12 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static String getLocale() {
-        Main main = Main.getInstance();
+    public String getLocale() {
         return main.getResources().getConfiguration().locale.getLanguage();
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
+    public void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
         View vg = activity.findViewById(mainViewId);
         vg.invalidate();
         activity.setContentView(activityLayoutId);
@@ -106,7 +113,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static String latitudeToString(float latitude) {
+    public String latitudeToString(float latitude) {
         if (latitude >= 0f)
             return latitude + " °N";
         else
@@ -114,7 +121,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static String longitudeToString(float longitude) {
+    public String longitudeToString(float longitude) {
         if (longitude >= 0f)
             return longitude + " °E";
         else
@@ -123,13 +130,13 @@ public class Util {
 
     //----------------------------------------------------------------------------------------------
     public void copyToClipboard(String text) {
-        ClipboardManager clipboard = (ClipboardManager) Main.getInstance().getSystemService(Context.CLIPBOARD_SERVICE);
+        ClipboardManager clipboard = (ClipboardManager) main.getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isSameDay(Date date1, Date date2) {
+    public boolean isSameDay(Date date1, Date date2) {
         Calendar cal1 = Calendar.getInstance();
         cal1.setTime(date1);
 
@@ -141,35 +148,35 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isToday(Date date) {
+    public boolean isToday(Date date) {
         return isSameDay(date, new Date());
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isYesterday(Date date) {
+    public boolean isYesterday(Date date) {
         Date yesterday = new Date();
         yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
 
         return isSameDay(date, yesterday);
     }
 
-    public static long timeToLong(Date date) {
+    public long timeToLong(Date date) {
         // TODO implement it
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 
-    public static Date longToTime(long lDate) {
+    public Date longToTime(long lDate) {
         // TODO implement it
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 
-    public static long longCurrTime () {
+    public long longCurrTime () {
         // TODO implement it PROPERLY
         return Calendar.getInstance().getTimeInMillis() / 1000;
     }
 
     //    //----------------------------------------------------------------------------------------------
-//    public static void exitOld() {
+//    public void exitOld() {
 //        LocReadSave.saveCurrentLocation();
 //        LocActivator.disableTracking();
 //        android.os.Process.killProcess(apndroid.os.Process.myPid());
@@ -186,14 +193,14 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static long getCurrentTimestamp() {
+    public long getCurrentTimestamp() {
         return System.currentTimeMillis() / 1000;
     }
 
     //    //----------------------------------------------------------------------------------------------
-//    public static boolean isGpsOn() {
+//    public boolean isGpsOn() {
 //                try {
-//            return Settings.Secure.getInt(Main.getInstance().getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
+//            return Settings.Secure.getInt(main.getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
 //        } catch (Settings.SettingNotFoundException e) {
 //            MyLog.e(LOG_TAG, "Could not determine if locProviderGps is on: " + exceptionToString(e));
 //            return false;
@@ -212,7 +219,7 @@ public class Util {
      * @author Dominik Kreński
      * @since 2019-02-15
      */
-    public static DlgNotificationFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
+    public DlgNotificationFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
 
         Resources res = activity.getResources();
         String message = "";
@@ -245,7 +252,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean stringsSame(@Nullable String a, @Nullable String b) {
+    public boolean stringsSame(@Nullable String a, @Nullable String b) {
         return (a == null) ? (b == null) : a.equals(b);
     }
 

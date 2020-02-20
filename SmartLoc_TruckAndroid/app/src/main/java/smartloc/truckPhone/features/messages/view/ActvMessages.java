@@ -29,7 +29,6 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
@@ -52,10 +51,11 @@ public class ActvMessages extends ActvWebView {
     private Uri imageUri;
 
 
-    @Inject @Setter protected Main main;
-    @Inject @Setter protected SchedulerMailbox schedulerMailbox;
-    @Inject @Setter protected MessagesStorage messagesStorage;
-    @Inject @Setter protected TextMessageUtility textMessageUtility;
+    @Inject protected Main main;
+    @Inject protected Util util;
+    @Inject protected SchedulerMailbox schedulerMailbox;
+    @Inject protected MessagesStorage messagesStorage;
+    @Inject protected TextMessageUtility textMessageUtility;
 
 
     // WEB VIEW ACTIVITY IMPLEMENTATION
@@ -88,7 +88,7 @@ public class ActvMessages extends ActvWebView {
             for (TextMessage message : messages) {
                 Date sent = message.getSentDate();
 
-                if (previousMessageDate == null || !Util.isSameDay(sent, previousMessageDate))
+                if (previousMessageDate == null || !util.isSameDay(sent, previousMessageDate))
                     appendDate(sb, sent);
 
                 // don't show schedulerMailbox if it's us
@@ -241,7 +241,7 @@ public class ActvMessages extends ActvWebView {
         intent.setType("image/*");
         intent.setAction(Intent.ACTION_GET_CONTENT);
 
-        startActivityForResult(Intent.createChooser(intent, Util.translate(R.string.select_picture)),
+        startActivityForResult(Intent.createChooser(intent, util.translate(R.string.select_picture)),
                 PICK_IMAGE_REQUEST_CODE);
     }
 
@@ -251,10 +251,10 @@ public class ActvMessages extends ActvWebView {
     //==============================================================================================
     private void appendDate(@NonNull StringBuilder sb, Date date) {
         String text;
-        if (Util.isToday(date))
-            text = Util.translate(R.string.today);
-        else if (Util.isYesterday(date))
-            text = Util.translate(R.string.yesterday);
+        if (util.isToday(date))
+            text = util.translate(R.string.today);
+        else if (util.isYesterday(date))
+            text = util.translate(R.string.yesterday);
         else
             text = new SimpleDateFormat("d MMM").format(date);
 

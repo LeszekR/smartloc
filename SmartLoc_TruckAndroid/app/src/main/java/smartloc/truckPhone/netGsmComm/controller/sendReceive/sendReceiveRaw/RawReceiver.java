@@ -3,7 +3,7 @@ package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -11,15 +11,17 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 //==================================================================================================
 public class RawReceiver {
 
-    //Constants
     private static final String LOG_TAG = "RawReceiver";
 
+    private Receiver receiver;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public RawReceiver () {}
+    public RawReceiver (@NonNull Receiver receiver) {
+        this.receiver = receiver;
+    }
 
 
     // PUBLIC
@@ -28,6 +30,6 @@ public class RawReceiver {
         MyLog.v(LOG_TAG, "Received message from server: " + message);
 
         CompositePacket compositePacket = new CompositePacket(message, true);
-        Main.getInstance().getReceiver().received(compositePacket);
+        receiver.received(compositePacket);
     }
 }

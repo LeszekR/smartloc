@@ -88,7 +88,7 @@ public class TextMessageUtility {
 
         if (textMessageID < 0) {
             if (currentActivity != null)
-                Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
+                Toast.makeText(currentActivity, util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
 
             MyLog.i(TAG, "Can't send text message because next textMessageID is unknown.");
             return;
@@ -96,7 +96,7 @@ public class TextMessageUtility {
 
         if (reqsStorage.getPassword() == null) {
             if (currentActivity != null) {
-                Toast.makeText(currentActivity, Util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
+                Toast.makeText(currentActivity, util.translate(R.string.cant_send_text_message_because_not_auth), Toast.LENGTH_SHORT).show();
             }
 
             MyLog.i(TAG, "Not sending text message because we don't have a password, so our next text message ID could be outdated anyway.");

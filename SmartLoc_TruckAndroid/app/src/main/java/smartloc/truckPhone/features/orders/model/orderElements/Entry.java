@@ -1,17 +1,25 @@
 package smartloc.truckPhone.features.orders.model.orderElements;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-
 import java.util.List;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.utils.Util;
 
 public abstract class Entry {
+
     protected abstract int getLabelId();
 
+    @Inject @Setter
+    protected Util util;
+
+
+    // =============================================================================================
     @Nullable
     String getFirstSectionExtraInfo() {
         return null;
@@ -23,11 +31,11 @@ public abstract class Entry {
         //Title
         sb.append("<div style='background-color: #eaeaea; border-bottom: 1px solid gray; padding: 10px;'>");
         {
-            sb.append(Util.translate(getLabelId()));
+            sb.append(util.translate(getLabelId()));
 
             if (number >= 0) {
                 sb.append(' ');
-                sb.append(Util.translate(R.string.entry_number));
+                sb.append(util.translate(R.string.entry_number));
                 sb.append(' ');
                 sb.append(number);
             }

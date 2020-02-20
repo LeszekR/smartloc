@@ -1,20 +1,35 @@
 package smartloc.truckPhone.features.orders.controller;
 
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.Util;
-
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.R;
+import smartloc.truckPhone.utils.Util;
+
 public class OrderUIUtility {
-    public static String formatDate(Date date, boolean hasExactTime) {
+    
+    private Util util;
+    
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public OrderUIUtility(@NonNull Util util) {
+        this.util = util;
+    }
+
+
+    // =============================================================================================
+    public String formatDate(Date date, boolean hasExactTime) {
         if (hasExactTime)
             return new SimpleDateFormat("d MMM HH:mm").format(date);
         else
             return new SimpleDateFormat("d MMM").format(date);
     }
 
-    public static void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
+    public void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
         sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
         {
             sb.append("<table style='width: 100%; text-align: center;'>");
@@ -25,9 +40,9 @@ public class OrderUIUtility {
                     sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");
                     {
                         if( hidden )
-                            sb.append(Util.translate(R.string.latitude));
+                            sb.append(util.translate(R.string.latitude));
                         else
-                            sb.append(Util.latitudeToString(latitude));
+                            sb.append(util.latitudeToString(latitude));
                     }
                     sb.append("</td>");
 
@@ -35,9 +50,9 @@ public class OrderUIUtility {
                     sb.append("<td>");
                     {
                         if( hidden )
-                            sb.append(Util.translate(R.string.longitude));
+                            sb.append(util.translate(R.string.longitude));
                         else
-                            sb.append(Util.longitudeToString(longitude));
+                            sb.append(util.longitudeToString(longitude));
                     }
                     sb.append("</td>");
                 }

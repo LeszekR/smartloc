@@ -17,18 +17,23 @@ public class TextMessageUIUtility {
 
 
     private OrderUtility orderUtility;
+    private Util util;
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public TextMessageUIUtility(@NonNull OrderUtility orderUtility) {
+    public TextMessageUIUtility(
+            @NonNull OrderUtility orderUtility,
+            @NonNull Util util) {
+
         this.orderUtility = orderUtility;
+        this.util = util;
     }
 
     //----------------------------------------------------------------------------------------------
     public void tryStartTextMessagesActivity(@NonNull Activity activity) {
         if( !orderUtility.currentOrderReadOrNoCurrentOrder() ) {
-            Toast.makeText(activity, Util.translate(R.string.cant_open_messages_because_order_not_read), Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, util.translate(R.string.cant_open_messages_because_order_not_read), Toast.LENGTH_SHORT).show();
             return;
         }
         activity.startActivity(new Intent(activity, ActvMessages.class));

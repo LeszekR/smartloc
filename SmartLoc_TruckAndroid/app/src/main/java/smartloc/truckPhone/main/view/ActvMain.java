@@ -9,7 +9,6 @@ import android.widget.Button;
 
 import javax.inject.Inject;
 
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.drivingStyle.view.ActvDrivingStyle;
@@ -18,6 +17,7 @@ import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
+import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.language.LanguageCodes;
@@ -44,9 +44,10 @@ public class ActvMain extends BaseActivity {
         return R.layout.activity_main;
     }
 
-    @Inject @Setter AppState appState;
-    @Inject @Setter Util util;
-    @Inject @Setter TextMessageUIUtility textMessageUIUtility;
+    @Inject AppState appState;
+    @Inject Util util;
+    @Inject TextMessageUIUtility textMessageUIUtility;
+    @Inject TrackingAutoActivator trackingAutoActivator;
 
 
 
@@ -173,11 +174,11 @@ public class ActvMain extends BaseActivity {
     // PRIVATE
     //==============================================================================================
     private void setLocale(String lang) {
-        if (Util.getLocale().equals(lang))
+        if (util.getLocale().equals(lang))
             return;
 
-        Util.setLocale(lang);
-        Util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
+        util.setLocale(lang);
+        util.refreshActivity(this, R.id.main_content, R.layout.activity_main);
         updateTrackingButton();
     }
 
@@ -197,7 +198,7 @@ public class ActvMain extends BaseActivity {
                     getResources().getString(R.string.button_no),
                     getResources().getString(R.string.button_yes));
             msgBox.setPositiveButtonListener(v -> {
-                        Main.getInstance().getTrackingAutoActivator().disable();
+                        trackingAutoActivator.disable();
                         LocActivator.enableTracking();
                         msgBox.dismiss();
                     }

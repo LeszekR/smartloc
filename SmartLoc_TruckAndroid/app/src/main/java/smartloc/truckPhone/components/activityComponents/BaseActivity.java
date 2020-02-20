@@ -16,6 +16,7 @@ import lombok.Setter;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -24,8 +25,9 @@ public abstract class BaseActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
 
-    @Inject  @Setter
-    private Util util;
+    @Inject @Setter protected Main main;
+    @Inject @Setter protected Util util;
+    @Inject @Setter protected ReqsStorage reqsStorage;
 
     //Working vars
     @Nullable
@@ -48,14 +50,14 @@ public abstract class BaseActivity
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());
-        Main.getInstance().onActivityCreated(this, savedInstanceState);
+        main.onActivityCreated(this, savedInstanceState);
     }
 
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onStart() {
         super.onStart();
-        Main.getInstance().onActivityStarted(this);
+        main.onActivityStarted(this);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -63,21 +65,21 @@ public abstract class BaseActivity
     protected void onResume() {
         super.onResume();
         currentActivity = this;
-        Main.getInstance().onActivityResumed(this);
+        main.onActivityResumed(this);
     }
 
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onPause() {
         super.onPause();
-        Main.getInstance().onActivityPaused(this);
+        main.onActivityPaused(this);
         currentActivity = null;
     }
 
     @Override
     protected void onStop() {
         super.onStop();
-        Main.getInstance().onActivityStopped(this);
+        main.onActivityStopped(this);
     }
 
 
@@ -104,7 +106,7 @@ public abstract class BaseActivity
             }
 
             // Release lock preventing opening more than one permissions dialog in Main.checkPermissions(..)
-//            Main.getInstance().setWaitForPermissions(false);
+//            main.setWaitForPermissions(false);
         }
 
 
@@ -147,7 +149,7 @@ public abstract class BaseActivity
         if (requestCode == Config.RODO_AGREEMENT_REQUEST_CODE) {
             if (data != null) {
                 boolean isRodoAccepted = data.getBooleanExtra(Config.RODO_RESPONSE, false);
-                Main.getInstance().getReqsStorage().setRodoAccepted(isRodoAccepted);
+                reqsStorage.setRodoAccepted(isRodoAccepted);
 
                 if (isRodoAccepted) {
                     Log.d(LOG_TAG, "Rodo zaakceptowane");

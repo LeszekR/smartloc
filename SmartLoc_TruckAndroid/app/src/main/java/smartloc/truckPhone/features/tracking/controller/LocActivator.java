@@ -6,9 +6,13 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.utils.Util;
@@ -23,14 +27,32 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 //==================================================================================================
 public class LocActivator {
 
-    //Constants
-    private static final String LOG_TAG = "LocActivator";
-    private static final int NOTIFICATION_ID = 1;
+    private final String LOG_TAG = "LocActivator";
+    private final int NOTIFICATION_ID = 1;
+
+    private Main context;
+    private LocStorage locStorage;
+    private Util util;
+    
+    
+    
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public LocActivator(
+            @NonNull Main main,
+            @NonNull LocStorage locStorage,
+            @NonNull Util util) {
+        
+        this.context = main;
+        this.locStorage = locStorage;
+        this.util = util;
+    }
 
 
     // PUBLIC
     //==============================================================================================
-    public static void enableTracking() {
+    public void enableTracking() {
         MyLog.i(LOG_TAG, "Starting tracking.");
 
         // activate receiving fresh locations and keeping last one available
@@ -38,7 +60,7 @@ public class LocActivator {
 //        Main.getInstance().getLocTracker().start();
 
         // Save current decision of the user for future launches
-        Main.getInstance().getLocStorage().setTrackingEnabled(true);
+        locStorage.setTrackingEnabled(true);
 
         // if ActvMain is on top now then update tracking button
         updateTrackingButton();
@@ -48,7 +70,7 @@ public class LocActivator {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void disableTracking() {
+    public void disableTracking() {
         MyLog.i(LOG_TAG, "Stopping tracking.");
 
         // stopTracking receiving fresh locations
@@ -57,13 +79,12 @@ public class LocActivator {
 
         // activate recording receiving fresh locations
         // TODO implement properly
-//        Main.getInstance().getLocStorage().setTrackingEnabled(false);
+//        locStorage.setTrackingEnabled(false);
 
         // if ActvMain is on top now then update tracking button
         updateTrackingButton();
 
         // remove status bar icon
-        Context context = Main.getInstance();
         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE)).cancel(NOTIFICATION_ID);
     }
 
@@ -71,11 +92,11 @@ public class LocActivator {
     // PRIVATE
     //==============================================================================================
     // Adds status bar icon
-    private static void addTrackingStatusBarIcon() {
-        Context context = Main.getInstance();
+    private void addTrackingStatusBarIcon() {
+        
         NotificationCompat.Builder mBuilder = new NotificationCompat.Builder(context)
                 .setSmallIcon(android.R.drawable.stat_notify_sync_noanim)
-                .setContentTitle(Util.translate(R.string.app_name));
+                .setContentTitle(util.translate(R.string.app_name));
         Intent resultIntent = new Intent(context, context.getClass());
         PendingIntent resultPendingIntent = PendingIntent.getActivity(
                 context,
@@ -90,7 +111,7 @@ public class LocActivator {
     }
 
     //----------------------------------------------------------------------------------------------
-    private static void updateTrackingButton() {
+    private void updateTrackingButton() {
         BaseActivity currentActivity = BaseActivity.getCurrentActivity();
         if (currentActivity instanceof ActvMain)
             ((ActvMain)currentActivity).updateTrackingButton();

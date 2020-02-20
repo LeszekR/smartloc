@@ -3,7 +3,6 @@ package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.Util;
@@ -15,7 +14,6 @@ public class Receiver {
 
     private static final String LOG_TAG = "Receiver";
 
-    private RawReceiver rawReceiver;
     private Util util;
 
 
@@ -23,10 +21,8 @@ public class Receiver {
     // =============================================================================================
     @Inject
     public Receiver(
-            @NonNull RawReceiver rawReceiver,
             @NonNull Util util) {
 
-        this.rawReceiver = rawReceiver;
         this.util = util;
     }
 
@@ -47,13 +43,5 @@ public class Receiver {
         } catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not parse received packet: " + util.exceptionToString(e));
         }
-    }
-
-
-    // GETTERS
-    //==============================================================================================
-    @NonNull
-    public RawReceiver getRawReceiver() {
-        return rawReceiver;
     }
 }

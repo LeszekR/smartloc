@@ -1,25 +1,31 @@
 package smartloc.truckPhone.features.orders.model.orderElements;
 
-import androidx.annotation.NonNull;
-
 import java.util.Date;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
+import smartloc.truckPhone.features.orders.model.Order;
 
 public class Ferry extends Entry {
-    //Data
+    
     private String port;
     private String targetPort;
     private String shipowner;
     private Date departureDate;
+    
+    @Inject @Setter
+    protected OrderUIUtility orderUIUtility;
 
-    public Ferry(String port,
-                     String targetPort,
-                     String shipowner,
-                     Date departureDate) {
+    public Ferry(
+                String port,
+                String targetPort,
+                String shipowner,
+                Date departureDate) {
+
         this.port = port;
         this.targetPort = targetPort;
         this.shipowner = shipowner;
@@ -49,14 +55,14 @@ public class Ferry extends Entry {
 
         sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
         {
-            sb.append(Util.translate(R.string.ferry_from)).append(": ").append(port);
+            sb.append(util.translate(R.string.ferry_from)).append(": ").append(port);
 
             sb.append("<br/>");
-            sb.append(Util.translate(R.string.ferry_to)).append(": ").append(targetPort);
+            sb.append(util.translate(R.string.ferry_to)).append(": ").append(targetPort);
 
             if( shipowner != null && shipowner.length() > 0 ) {
                 sb.append("<br/>");
-                sb.append(Util.translate(R.string.shipowner)).append(": ").append(shipowner);
+                sb.append(util.translate(R.string.shipowner)).append(": ").append(shipowner);
             }
         }
         sb.append("</div>");
@@ -73,6 +79,6 @@ public class Ferry extends Entry {
         if( departureDate == null )
             return "";
 
-        return "<br/>" + OrderUIUtility.formatDate(departureDate, true);
+        return "<br/>" + orderUIUtility.formatDate(departureDate, true);
     }
 }

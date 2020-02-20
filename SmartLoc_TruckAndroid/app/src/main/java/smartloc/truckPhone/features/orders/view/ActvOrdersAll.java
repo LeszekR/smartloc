@@ -2,25 +2,37 @@ package smartloc.truckPhone.features.orders.view;
 
 import android.content.Intent;
 import android.os.Bundle;
-import androidx.annotation.NonNull;
 import android.view.View;
 
 import java.util.Set;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.utils.debugTools.MyLog;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
 public class ActvOrdersAll extends ActvWebView {
-    //Constants
+
     private static final String LOG_TAG = "ActvOrdersAll";
+    
+    @Inject @Setter
+    protected OrdersStorage ordersStorage;
+    @Inject @Setter
+    protected TextMessageUIUtility textMessageUIUtility;
+    @Inject @Setter
+    protected Util util;
+
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -43,7 +55,7 @@ public class ActvOrdersAll extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Set<Order> orders = Main.getInstance().getOrdersStorage().getOrders();
+            Set<Order> orders = ordersStorage.getOrders();
 
             if (!orders.isEmpty()) {
                 for (Order order : orders) {
@@ -51,7 +63,7 @@ public class ActvOrdersAll extends ActvWebView {
                 }
             } else {
                 sb.append("<div style='text-align: center; color: gray; padding-top: 30px;'>");
-                sb.append(Util.translate(R.string.no_orders));
+                sb.append(util.translate(R.string.no_orders));
                 sb.append("</div>");
             }
         }
@@ -64,6 +76,7 @@ public class ActvOrdersAll extends ActvWebView {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvOrdersAll created.");
@@ -71,7 +84,7 @@ public class ActvOrdersAll extends ActvWebView {
 
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
-        TextMessageUIUtility.tryStartTextMessagesActivity(this);
+        textMessageUIUtility.tryStartTextMessagesActivity(this);
     }
 
     //----------------------------------------------------------------------------------------------

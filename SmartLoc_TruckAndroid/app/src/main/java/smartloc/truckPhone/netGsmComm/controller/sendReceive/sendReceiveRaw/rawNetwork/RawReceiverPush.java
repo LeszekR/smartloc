@@ -54,15 +54,13 @@ public class RawReceiverPush extends FirebaseMessagingService {
     public String getCurrentFirebaseInstanceId() {
         FirebaseInstanceId.getInstance().getInstanceId()
                 .addOnCompleteListener((Task<InstanceIdResult> task) -> {
-                    if (!task.isSuccessful()) {
+                    if (!task.isSuccessful())
                         Log.d(LOG_TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
-                    }
 
                     String token = task.getResult().getToken();
 
-                    if ((reqsStorage.getFirebaseId() != token) && token != null) {
+                    if (token != null && !reqsStorage.getFirebaseId().equals(token))
                         reqsStorage.setFirebaseId(token);
-                    }
                 });
         return reqsStorage.getFirebaseId();
     }

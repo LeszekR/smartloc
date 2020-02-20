@@ -8,9 +8,13 @@ import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
 import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
 import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
+import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
+import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
+import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.LocUtil;
+import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
@@ -89,13 +93,15 @@ public interface AppGraph {
     LocReadSave locReadSave();
     LocUtil locUtil();
     TrackingAutoActivator trackingAutoActivator();
+    LocActivator locActivator();
 
     MessagesTaskRunner messagesTaskRunner();
-    MessagesStorage messagesStorage();  // TODO move here everyth from StorageMsgs
+    MessagesStorage messagesStorage();
     TextMessageUtility textMessageUtility();
     TextMessageUIUtility textMessageUIUtility();
 
     OrderUtility orderUtility();
+    OrderUIUtility orderUIUtility();
     OrdersStorage storageOrders();
 
     Receiver receiver();
@@ -105,6 +111,8 @@ public interface AppGraph {
 
     void inject(Main main);
     void inject(BaseActivity baseActivity);
+    void inject(ActvOrderCurrent actvOrderCurrent);
+    void inject(ActvOrdersAll actvOrdersAll);
     void inject(ActvDebug actvDebug);
     void inject(DlgLocTrackerStartFrag dlgLocTrackerStartFrag);
 }

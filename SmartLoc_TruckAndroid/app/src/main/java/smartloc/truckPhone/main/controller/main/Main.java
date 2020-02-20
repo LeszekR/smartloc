@@ -106,24 +106,24 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         return instance;
     }
 
-    @Inject @Setter protected Sender sender;
-    @Inject @Setter protected Receiver receiver;
-    @Inject @Setter protected GlobalJavascriptInterface javascriptInterface;
-    @Inject @Setter protected AuthenticationChecker authenticationChecker;
-    @Inject @Setter protected TrackingAutoActivator trackingAutoActivator;
-    @Inject @Setter protected LocReadSave locationRecorder;
+    @Inject protected Sender sender;
+    @Inject protected Receiver receiver;
+    @Inject protected GlobalJavascriptInterface javascriptInterface;
+    @Inject protected AuthenticationChecker authenticationChecker;
+    @Inject protected TrackingAutoActivator trackingAutoActivator;
+    @Inject protected LocReadSave locationRecorder;
 
     // late-created
     // .............................................................................................
-    @Inject @Setter protected AppState appState;
-    @Inject @Setter protected LocTracker locTracker;
-    @Inject @Setter protected Util util;
-    @Inject @Setter protected MainStorage mainStorage;
-    @Inject @Setter protected ReqsStorage reqsStorage;
-    @Inject @Setter protected SendStorage sendStorage;
-    @Inject @Setter protected MessagesStorage messagesStorage;
-    @Inject @Setter protected LocStorage locStorage;
-    @Inject @Setter protected OrdersStorage ordersStorage;
+    @Inject protected AppState appState;
+    @Inject protected LocTracker locTracker;
+    @Inject protected Util util;
+    @Inject protected MainStorage mainStorage;
+    @Inject protected ReqsStorage reqsStorage;
+    @Inject protected SendStorage sendStorage;
+    @Inject protected MessagesStorage messagesStorage;
+    @Inject protected LocStorage locStorage;
+    @Inject protected OrdersStorage ordersStorage;
 
 
     // TO BE MOVED TO DAGGER

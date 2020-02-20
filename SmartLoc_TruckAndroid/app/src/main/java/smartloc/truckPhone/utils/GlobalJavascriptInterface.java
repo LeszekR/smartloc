@@ -18,7 +18,6 @@ import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.main.controller.main.Main;
 
 
 //==================================================================================================
@@ -29,6 +28,7 @@ public class GlobalJavascriptInterface {
 
     private OrderUtility orderUtility;
     private TextMessageUtility textMessageUtility;
+    private OrdersStorage ordersStorage;
     private Util util;
 
 
@@ -38,10 +38,12 @@ public class GlobalJavascriptInterface {
     public GlobalJavascriptInterface (
             @NonNull OrderUtility orderUtility,
             @NonNull TextMessageUtility textMessageUtility,
+            @NonNull OrdersStorage ordersStorage,
             @NonNull Util util) {
 
         this.orderUtility = orderUtility;
         this.textMessageUtility = textMessageUtility;
+        this.ordersStorage = ordersStorage;
         this.util = util;
     }
 
@@ -71,16 +73,15 @@ public class GlobalJavascriptInterface {
             return;
         }
 
-        util.copyToClipboard(Util.latitudeToString(latitude) + ' ' + Util.longitudeToString(longitude));
+        util.copyToClipboard(util.latitudeToString(latitude) + ' ' + util.longitudeToString(longitude));
 
         if( activity != null )
-            Toast.makeText(activity, Util.translate(R.string.coordinates_copied), Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, util.translate(R.string.coordinates_copied), Toast.LENGTH_SHORT).show();
     }
 
     //----------------------------------------------------------------------------------------------
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        OrdersStorage ordersStorage = Main.getInstance().getOrdersStorage();
         Set<Order> orders = ordersStorage.getOrders();
 
         for(Order order : orders) {
@@ -88,7 +89,7 @@ public class GlobalJavascriptInterface {
                 order.setRead(true);
                 ordersStorage.setOrders(orders);
 
-                textMessageUtility.sendAndRegister(Util.translate(R.string.i_have_read_order_text_message));
+                textMessageUtility.sendAndRegister(util.translate(R.string.i_have_read_order_text_message));
 
                 ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 

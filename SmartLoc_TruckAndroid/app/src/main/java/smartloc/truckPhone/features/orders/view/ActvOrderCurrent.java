@@ -2,23 +2,34 @@ package smartloc.truckPhone.features.orders.view;
 
 import android.content.Intent;
 import android.os.Bundle;
-import androidx.annotation.NonNull;
 import android.view.View;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
-import smartloc.truckPhone.features.orders.model.Order;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
-import smartloc.truckPhone.utils.debugTools.MyLog;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
+import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.model.Order;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.view.ActvMain;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
 public class ActvOrderCurrent extends ActvWebView {
-    //Constants
+
     private static final String LOG_TAG = "ActvOrderCurrent";
+
+    @Inject @Setter
+    protected Util util;
+    @Inject @Setter
+    protected TextMessageUIUtility textMessageUIUtility;
+    @Inject @Setter
+    protected OrderUtility orderUtility;
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -41,7 +52,7 @@ public class ActvOrderCurrent extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Order currentOrder = OrderUtility.findCurrentOrder();
+            Order currentOrder = orderUtility.findCurrentOrder();
 
             if (currentOrder != null) {
                 currentOrder.addToInterface(sb, false);
@@ -52,14 +63,14 @@ public class ActvOrderCurrent extends ActvWebView {
                         sb.append("<state_list_button_main onClick=\"Android.setOrderAsRead('");
                         sb.append(currentOrder.getOrderID());
                         sb.append("');\" style='width: 100%; height: 50px;'>");
-                        sb.append(Util.translate(R.string.i_have_read_order));
+                        sb.append(util.translate(R.string.i_have_read_order));
                         sb.append("</state_list_button_main>");
                     }
                     sb.append("</div>");
                 }
             } else {
                 sb.append("<div style='text-align: center; color: gray; padding-top: 30px;'>");
-                sb.append(Util.translate(R.string.no_current_order));
+                sb.append(util.translate(R.string.no_current_order));
                 sb.append("</div>");
             }
         }
@@ -72,6 +83,7 @@ public class ActvOrderCurrent extends ActvWebView {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvOrderCurrent created.");
@@ -84,7 +96,7 @@ public class ActvOrderCurrent extends ActvWebView {
 
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
-        TextMessageUIUtility.tryStartTextMessagesActivity(this);
+        textMessageUIUtility.tryStartTextMessagesActivity(this);
     }
 
     //----------------------------------------------------------------------------------------------
