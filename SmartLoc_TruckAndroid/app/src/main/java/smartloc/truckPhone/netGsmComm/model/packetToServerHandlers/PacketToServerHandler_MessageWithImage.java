@@ -13,7 +13,7 @@ import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
@@ -44,7 +44,7 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
         Position position = locReadSave.getLocationForMessage();
 
         Packet packet = new Packet(
-                PacketTypeToServer.TEXT_MESSAGE_WITH_IMAGE,
+                EPacketTypeToServer.MESSAGE_WITH_IMAGE,
                 sendStorage.takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
                 position.getTime(),

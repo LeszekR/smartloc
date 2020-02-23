@@ -13,6 +13,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -32,6 +33,7 @@ public class SchedulerOutbox {
     private Sender sender;
     private RawSenderHttp rawSenderHttp;
     private SendStorage sendStorage;
+    private PacketToServerHandlers packetToServerHandlers;
 
 
     // CONSTRUCTOR
@@ -40,18 +42,19 @@ public class SchedulerOutbox {
     protected SchedulerOutbox(
             @NonNull Sender sender,
             @NonNull RawSenderHttp rawSenderHttp,
-            @NonNull SendStorage sendStorage) {
+            @NonNull SendStorage sendStorage,
+            @NonNull PacketToServerHandlers packetToServerHandlers) {
 
         this.sender = sender;
         this.rawSenderHttp = rawSenderHttp;
         this.sendStorage = sendStorage;
+        this.packetToServerHandlers = packetToServerHandlers;
     }
 
 
     // PUBLIC
     //==============================================================================================
     public boolean tryMergeWithExistingPacket(@NonNull Packet packet) {
-
 
         List<Packet> packetsBeingSent = rawSenderHttp.packetsBeingSent;
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
@@ -64,11 +67,12 @@ public class SchedulerOutbox {
                 continue;
 
             // this packet has to be sent separately from others
-            if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
+            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
+//            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
                 continue;
 
             // we can't merge it with packets of different type
-            if (packetToSend.getPacketTypeToServer() != packet.getPacketTypeToServer())
+            if (packetToSend.getEPacketTypeToServer() != packet.getEPacketTypeToServer())
                 continue;
 
             // if this packet is already being sent, then we can't modify it
@@ -78,10 +82,10 @@ public class SchedulerOutbox {
             }
 
             // successfully merged!
-            if (packetToSend.getPacketTypeToServer().getHandler().tryAbsorb(packetToSend, packet)) {
-                if (packet != null)
-                    packet.setAbsorbedByOtherPacket(true);
-
+            if (packetToServerHandlers.get(packetToSend.getEPacketTypeToServer()).tryAbsorb(packetToSend, packet)) {
+//                if (packet != null)
+//                    packet.setAbsorbedByOtherPacket(true);
+                packet.setAbsorbedByOtherPacket(true);
                 sendStorage.setPacketsToSend(packetsToSend); // set again, because packetsToSend have changed
                 return true;
             }

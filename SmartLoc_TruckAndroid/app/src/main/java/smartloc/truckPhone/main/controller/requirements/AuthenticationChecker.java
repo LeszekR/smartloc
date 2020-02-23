@@ -12,7 +12,7 @@ import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -63,7 +63,7 @@ public class AuthenticationChecker {
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
         for (Packet packet : packetsToSend) {
-            if (packet.getPacketTypeToServer() == PacketTypeToServer.ACTIVATE)
+            if (packet.getEPacketTypeToServer() == EPacketTypeToServer.ACTIVATE)
                 return packet;
         }
 

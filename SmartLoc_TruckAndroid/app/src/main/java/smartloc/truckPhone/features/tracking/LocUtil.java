@@ -5,6 +5,7 @@ import android.location.Location;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckPhone.utils.Util;
@@ -13,15 +14,25 @@ import smartloc.truckPhone.utils.Util;
 @Singleton
 public class LocUtil {
 
-    @Inject
-    public LocUtil() {}
 
+    private Util util;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public LocUtil(@NonNull Util util) {
+        this.util = util;
+    }
+
+
+    // =============================================================================================
     public Position getPosition(Location location) {
         if (location != null)
             return new Position(location, false);
         else {
             // We have no position therefore we only record time
-            String time = CompressorTools.shortenTimestampStr(String.valueOf(Util.getCurrentTimestamp()));
+            String time = CompressorTools.shortenTimestampStr(String.valueOf(util.getCurrentTimestamp()));
             return new Position(time, "", "");
         }
     }

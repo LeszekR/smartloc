@@ -4,15 +4,19 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.utils.Util;
 
+// =================================================================================================
+@Singleton
 public class OrderUIUtility {
     
     private Util util;
-    
+
+
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
@@ -29,6 +33,8 @@ public class OrderUIUtility {
             return new SimpleDateFormat("d MMM").format(date);
     }
 
+
+    // ---------------------------------------------------------------------------------------------
     public void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
         sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
         {

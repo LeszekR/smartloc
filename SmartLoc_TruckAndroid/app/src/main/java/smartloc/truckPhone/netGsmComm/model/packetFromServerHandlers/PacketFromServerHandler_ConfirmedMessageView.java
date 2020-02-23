@@ -30,6 +30,8 @@ public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServ
     }
 
 
+    // PACKET FROM SERVER HANDLER
+    //==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
         List<Integer> textMessageIDs = new ArrayList<>();
@@ -41,6 +43,8 @@ public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServ
         received(Long.valueOf(vars.get(0)), textMessageIDs);
     }
 
+
+    //==============================================================================================
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
         Set<TextMessage> messages = messagesStorage.getTextMessages();
         boolean changedAnything = false;

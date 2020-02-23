@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.telephony.SmsMessage;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
@@ -14,10 +15,9 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawR
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
-//import static smartloc.truckPhone.netGsmComm.controller.sendReceive.raw.RawSender.SERVER_PHONE;
-
 
 //==================================================================================================
+@Singleton
 public class RawReceiverSms extends BroadcastReceiver {
 
     private static final String LOG_TAG = "RawReceiver_SMS";
@@ -25,13 +25,19 @@ public class RawReceiverSms extends BroadcastReceiver {
     private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
     
     private RawReceiver rawReceiver;
+    private DebugSettings debugSettings;
 
 
     // CONSTRUCTOR
     // =============================================================================================
+    // TODO - THIS CONSTRUCTOR WILL NOT WORK! It is manifest-declared - DI will not work there - fix it!
     @Inject
-    public RawReceiverSms(@NonNull RawReceiver rawReceiver) {
+    public RawReceiverSms(
+            @NonNull RawReceiver rawReceiver,
+            @NonNull DebugSettings debugSettings) {
+
         this.rawReceiver = rawReceiver;
+        this.debugSettings = debugSettings;
     }
     
     
@@ -40,7 +46,7 @@ public class RawReceiverSms extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, @NonNull Intent intent) {
 
-        if( !DebugSettings.USE_SMS )
+        if( !debugSettings.USE_SMS )
             return;
 
         if (intent.getAction().equals(SMS_RECEIVED)) {

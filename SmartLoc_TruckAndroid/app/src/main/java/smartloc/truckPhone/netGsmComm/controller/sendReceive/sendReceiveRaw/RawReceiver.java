@@ -1,6 +1,7 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
@@ -9,6 +10,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
+@Singleton
 public class RawReceiver {
 
     private static final String LOG_TAG = "RawReceiver";

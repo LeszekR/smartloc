@@ -10,6 +10,8 @@ import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
 import smartloc.truckPhone.netGsmComm.controller.compression.Compressor;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlers;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
@@ -18,8 +20,8 @@ public class Packet {
 
     @Getter private int internalPacketID = -1;
     @Getter private boolean fromServer;
-    @Getter private PacketTypeFromServer packetTypeFromServer = PacketTypeFromServer.UNKNOWN;
-    @Getter private PacketTypeToServer packetTypeToServer = PacketTypeToServer.UNKNOWN;
+    @Getter private EPacketTypeFromServer ePacketTypeFromServer = EPacketTypeFromServer.UNKNOWN;
+    @Getter private EPacketTypeToServer ePacketTypeToServer = EPacketTypeToServer.UNKNOWN;
     @Getter @Setter private long timestampWhenFirstScheduled;
     @Getter @Setter private boolean absorbedByOtherPacket;
 
@@ -42,9 +44,9 @@ public class Packet {
             char firstChar = sendableString.charAt(0);
 
             if (fromServer)
-                packetTypeFromServer = PacketTypeFromServer.ofSymbol(firstChar);
+                ePacketTypeFromServer = PacketFromServerHandlers.ofSymbol(firstChar);
             else
-                packetTypeToServer = PacketTypeToServer.ofSymbol(firstChar);
+                ePacketTypeToServer = PacketToServerHandlers.ofSymbol(firstChar);
 
             Collections.addAll(vars,
                     sendableString
@@ -54,8 +56,8 @@ public class Packet {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, List<String> vars) {
-        this.packetTypeFromServer = packetTypeFromServer;
+    public Packet(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, List<String> vars) {
+        this.ePacketTypeFromServer = ePacketTypeFromServer;
         this.internalPacketID = internalPacketID;
         this.vars = vars;
         fromServer = true;
@@ -63,11 +65,11 @@ public class Packet {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet(PacketTypeFromServer packetTypeFromServer, int internalPacketID, String... vars) {
+    public Packet(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, String... vars) {
         List<String> varsList = new ArrayList<>();
         Collections.addAll(varsList, vars);
 
-        this.packetTypeFromServer = packetTypeFromServer;
+        this.ePacketTypeFromServer = ePacketTypeFromServer;
         this.internalPacketID = internalPacketID;
         this.vars = varsList;
         fromServer = true;
@@ -75,8 +77,8 @@ public class Packet {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, List<String> vars) {
-        this.packetTypeToServer = packetTypeToServer;
+    public Packet(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, List<String> vars) {
+        this.ePacketTypeToServer = ePacketTypeToServer;
         this.internalPacketID = internalPacketID;
         this.vars = vars;
         fromServer = false;
@@ -84,11 +86,11 @@ public class Packet {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet(PacketTypeToServer packetTypeToServer, int internalPacketID, String... vars) {
+    public Packet(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, String... vars) {
         List<String> varsList = new ArrayList<>();
         Collections.addAll(varsList, vars);
 
-        this.packetTypeToServer = packetTypeToServer;
+        this.ePacketTypeToServer = ePacketTypeToServer;
         this.internalPacketID = internalPacketID;
         this.vars = varsList;
         fromServer = false;
@@ -102,7 +104,7 @@ public class Packet {
     public String toSendableString() {
         StringBuilder sb = new StringBuilder();
 
-        char symbol = fromServer ? packetTypeFromServer.getSymbol() : packetTypeToServer.getSymbol();
+        char symbol = fromServer ? ePacketTypeFromServer.getSymbol() : ePacketTypeToServer.getSymbol();
 
         sb.append(symbol);
 

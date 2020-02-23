@@ -12,7 +12,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
-import lombok.Setter;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -25,9 +24,9 @@ public abstract class BaseActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
 
-    @Inject @Setter protected Main main;
-    @Inject @Setter protected Util util;
-    @Inject @Setter protected ReqsStorage reqsStorage;
+    @Inject protected Main main;
+    @Inject protected Util util;
+    @Inject protected ReqsStorage reqsStorage;
 
     //Working vars
     @Nullable
@@ -46,7 +45,7 @@ public abstract class BaseActivity
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).getAppGraph().inject(this);
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
         setContentView(getLayoutID());

@@ -30,7 +30,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
@@ -41,6 +41,7 @@ import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 //==================================================================================================
+// TODO - add Dagger scope annotation here and to its dependencies
 public class ActvMessages extends ActvWebView {
 
     private static final String TAG = "ActvMessages";
@@ -55,7 +56,7 @@ public class ActvMessages extends ActvWebView {
     @Inject protected Util util;
     @Inject protected SchedulerMailbox schedulerMailbox;
     @Inject protected MessagesStorage messagesStorage;
-    @Inject protected TextMessageUtility textMessageUtility;
+    @Inject protected MessageUtility messageUtility;
 
 
     // WEB VIEW ACTIVITY IMPLEMENTATION
@@ -124,7 +125,7 @@ public class ActvMessages extends ActvWebView {
         Set<TextMessage> messages = messagesStorage.getTextMessages();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                schedulerMailbox.scheduleConfirmedTextMessageView(message.getTextMessageIDAssignedByServer());
+                schedulerMailbox.scheduleConfirmedMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
@@ -144,7 +145,7 @@ public class ActvMessages extends ActvWebView {
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).getAppGraph().inject(this);
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(TAG, "ActvMessages created.");
@@ -185,7 +186,7 @@ public class ActvMessages extends ActvWebView {
                 bitmap = rotatePhoto(bitmap, source);
             }
             bitmap = resizePhoto(bitmap);
-            textMessageUtility.sendAndRegister("", bitmap);
+            messageUtility.sendAndRegister("", bitmap);
         }
     }
 
@@ -199,7 +200,7 @@ public class ActvMessages extends ActvWebView {
         String text = editText.getText().toString();
 
         if (!text.isEmpty()) {
-            textMessageUtility.sendAndRegister(text);
+            messageUtility.sendAndRegister(text);
             editText.setText("");
         }
     }

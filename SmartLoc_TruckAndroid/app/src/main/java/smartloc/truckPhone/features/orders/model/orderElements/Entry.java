@@ -15,7 +15,7 @@ public abstract class Entry {
 
     protected abstract int getLabelId();
 
-    @Inject @Setter
+    @Inject
     protected Util util;
 
 

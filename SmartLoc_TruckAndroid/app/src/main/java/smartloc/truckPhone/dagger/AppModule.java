@@ -10,7 +10,7 @@ import dagger.Provides;
 import smartloc.truckPhone.main.controller.main.Main;
 
 @Module
-class AppModules {
+class AppModule {
 
     @Provides
     LocationManager locationManager(@NonNull Main main) {

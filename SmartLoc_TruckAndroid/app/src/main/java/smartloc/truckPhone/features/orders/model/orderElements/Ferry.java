@@ -17,7 +17,7 @@ public class Ferry extends Entry {
     private String shipowner;
     private Date departureDate;
     
-    @Inject @Setter
+    @Inject
     protected OrderUIUtility orderUIUtility;
 
     public Ferry(

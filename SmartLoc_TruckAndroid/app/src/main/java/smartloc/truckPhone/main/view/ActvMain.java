@@ -12,7 +12,7 @@ import javax.inject.Inject;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.drivingStyle.view.ActvDrivingStyle;
-import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
@@ -46,7 +46,8 @@ public class ActvMain extends BaseActivity {
 
     @Inject AppState appState;
     @Inject Util util;
-    @Inject TextMessageUIUtility textMessageUIUtility;
+    @Inject
+    MessageUIUtility messageUIUtility;
     @Inject TrackingAutoActivator trackingAutoActivator;
 
 
@@ -55,7 +56,7 @@ public class ActvMain extends BaseActivity {
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).getAppGraph().inject(this);
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
         addDebugButton();
         MyLog.v(LOG_TAG, "ActvMain created.");
@@ -114,7 +115,7 @@ public class ActvMain extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
-        textMessageUIUtility.tryStartTextMessagesActivity(this);
+        messageUIUtility.tryStartTextMessagesActivity(this);
     }
 
     //----------------------------------------------------------------------------------------------

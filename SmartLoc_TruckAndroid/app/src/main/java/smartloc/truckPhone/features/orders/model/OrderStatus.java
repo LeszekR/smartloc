@@ -12,7 +12,7 @@ public enum OrderStatus {
     CLOSED,
     FOR_LATER;
 
-    @Inject @Setter
+    @Inject
     protected Util util;
 
     public String translated() {

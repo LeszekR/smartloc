@@ -7,6 +7,7 @@ import android.content.Context;
 import android.content.Intent;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
@@ -25,6 +26,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * Starts and stops tracking locations and updates TrackingButton accordingly.
  */
 //==================================================================================================
+@Singleton
 public class LocActivator {
 
     private final String LOG_TAG = "LocActivator";

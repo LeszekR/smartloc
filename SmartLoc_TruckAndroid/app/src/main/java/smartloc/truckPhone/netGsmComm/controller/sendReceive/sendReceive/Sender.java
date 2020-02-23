@@ -160,7 +160,7 @@ public class Sender {
 
         List<Packet> packetsToSendAllowedForSms = new ArrayList<>();
         for (Packet packet : packetsToSend)
-            if (packet.getPacketTypeToServer().getCanBeSentViaSms())
+            if (packet.getEPacketTypeToServer().getCanBeSentViaSms())
                 packetsToSendAllowedForSms.add(packet);
 
         if (packetsToSendAllowedForSms.isEmpty())
@@ -186,7 +186,7 @@ public class Sender {
         long timeNow = System.currentTimeMillis();
 
         for (Packet packet : packetsToSend) {
-            if (packet.getPacketTypeToServer().getCanBeSentViaSms())
+            if (packet.getEPacketTypeToServer().getCanBeSentViaSms())
                 if (timeNow - packet.getTimestampWhenFirstScheduled() >= Config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
                     return true;
         }
@@ -207,7 +207,7 @@ public class Sender {
         for (Packet packet : packets) {
 
             // ... first, get all the packets which have to be sent individually
-            if (packet.getPacketTypeToServer().getHasToBeSentIndividually())
+            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
                 compositePackets.add(new CompositePacket(packet));
 
                 // ... then, merge the rest into one single composite packet

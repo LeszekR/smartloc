@@ -7,9 +7,8 @@ import android.view.View;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
-import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.features.messages.controller.TextMessageUIUtility;
+import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
 import smartloc.truckPhone.features.orders.model.Order;
@@ -20,15 +19,16 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
+// TODO - add Dagger scope annotation here and to its dependencies
 public class ActvOrderCurrent extends ActvWebView {
 
     private static final String LOG_TAG = "ActvOrderCurrent";
 
-    @Inject @Setter
+    @Inject
     protected Util util;
-    @Inject @Setter
-    protected TextMessageUIUtility textMessageUIUtility;
-    @Inject @Setter
+    @Inject
+    protected MessageUIUtility messageUIUtility;
+    @Inject
     protected OrderUtility orderUtility;
 
     //----------------------------------------------------------------------------------------------
@@ -83,7 +83,7 @@ public class ActvOrderCurrent extends ActvWebView {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main)getApplicationContext()).getAppGraph().inject(this);
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvOrderCurrent created.");
@@ -96,7 +96,7 @@ public class ActvOrderCurrent extends ActvWebView {
 
     //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
-        textMessageUIUtility.tryStartTextMessagesActivity(this);
+        messageUIUtility.tryStartTextMessagesActivity(this);
     }
 
     //----------------------------------------------------------------------------------------------

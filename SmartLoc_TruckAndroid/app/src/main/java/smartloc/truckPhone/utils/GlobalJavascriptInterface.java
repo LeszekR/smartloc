@@ -11,7 +11,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
@@ -27,7 +27,7 @@ public class GlobalJavascriptInterface {
     public static final String NAME_IN_JAVASCRIPT = "Android";
 
     private OrderUtility orderUtility;
-    private TextMessageUtility textMessageUtility;
+    private MessageUtility messageUtility;
     private OrdersStorage ordersStorage;
     private Util util;
 
@@ -37,12 +37,12 @@ public class GlobalJavascriptInterface {
     @Inject
     public GlobalJavascriptInterface (
             @NonNull OrderUtility orderUtility,
-            @NonNull TextMessageUtility textMessageUtility,
+            @NonNull MessageUtility messageUtility,
             @NonNull OrdersStorage ordersStorage,
             @NonNull Util util) {
 
         this.orderUtility = orderUtility;
-        this.textMessageUtility = textMessageUtility;
+        this.messageUtility = messageUtility;
         this.ordersStorage = ordersStorage;
         this.util = util;
     }
@@ -89,7 +89,7 @@ public class GlobalJavascriptInterface {
                 order.setRead(true);
                 ordersStorage.setOrders(orders);
 
-                textMessageUtility.sendAndRegister(util.translate(R.string.i_have_read_order_text_message));
+                messageUtility.sendAndRegister(util.translate(R.string.i_have_read_order_text_message));
 
                 ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 

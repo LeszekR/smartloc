@@ -9,7 +9,7 @@ public abstract class PacketToServerHandler {
     protected static final String LOG_TAG = "PacketHandler_TO";
 
 
-    // PUBLIC
+    // ABSTRACT
     //==============================================================================================
     public abstract boolean tryAbsorb(Packet packet, Packet otherPacket);
 }

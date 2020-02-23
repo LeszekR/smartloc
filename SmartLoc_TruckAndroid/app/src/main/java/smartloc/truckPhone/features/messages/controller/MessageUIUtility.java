@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.widget.Toast;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
@@ -13,7 +14,8 @@ import smartloc.truckPhone.features.orders.controller.OrderUtility;
 import smartloc.truckPhone.utils.Util;
 
 //==================================================================================================
-public class TextMessageUIUtility {
+@Singleton
+public class MessageUIUtility {
 
 
     private OrderUtility orderUtility;
@@ -22,7 +24,7 @@ public class TextMessageUIUtility {
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public TextMessageUIUtility(
+    public MessageUIUtility(
             @NonNull OrderUtility orderUtility,
             @NonNull Util util) {
 

@@ -17,9 +17,12 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
+// =================================================================================================
 /**
- * Keeps queue with <tt>Packets</tt> waiting for fresh <tt>Position</tt> and schedules them for
- * sending the moment new position comes from <tt>LocProvider</tt> implementation.
+ * Keeps queue with <tt>Packets</tt> waiting for fresh <tt>Position</tt>.
+ * <br>
+ * The moment new <tt>Position</tt> comes from implementation of <tt>LocProvider</tt> -
+ * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>Sender</tt> to send them immediately.
  */
 @Singleton
 public class SchedulerPositionedWaitingRoom {
@@ -58,8 +61,8 @@ public class SchedulerPositionedWaitingRoom {
     /**
      * 1. Adds <tt>Position</tt> to each of waiting <tt>Packets</tt>.
      * <br>
-     * 2. Each consecutive <tt>Position</tt> gets incrementally bigger timestamp to keep in the
-     * system original order of the <tt>Packets</tt>.
+     * 2. Each consecutive <tt>Packet</tt> int the queue gets incrementally bigger timestamp to
+     * keep in the system original order the <tt>Packets</tt> were scheduled in.
      * <br>
      * 3. Schedules every <tt>Packet</tt> for sending.
      * <br>

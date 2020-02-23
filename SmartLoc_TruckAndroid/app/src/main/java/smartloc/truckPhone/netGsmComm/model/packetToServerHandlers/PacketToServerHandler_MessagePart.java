@@ -1,10 +1,21 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
 //==================================================================================================
-public class PacketToServerHandler_TextMessagePart extends PacketToServerHandler {
+@Singleton
+public class PacketToServerHandler_MessagePart extends PacketToServerHandler {
+
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PacketToServerHandler_MessagePart() {}
 
 
     // PACKET TO SERVER HANDLER

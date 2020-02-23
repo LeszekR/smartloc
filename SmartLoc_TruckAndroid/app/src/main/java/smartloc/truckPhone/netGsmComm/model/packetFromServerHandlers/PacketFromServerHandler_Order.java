@@ -40,6 +40,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
     private OrdersStorage ordersStorage;
+    private OrderUtility orderUtility;
     private Util util;
 
 
@@ -48,9 +49,11 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
     @Inject
     public PacketFromServerHandler_Order (
             @NonNull OrdersStorage ordersStorage,
+            @NonNull OrderUtility orderUtility,
             @NonNull Util util) {
 
         this.ordersStorage = ordersStorage;
+        this.orderUtility = orderUtility;
         this.util = util;
     }
 
@@ -66,7 +69,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         int revision = Integer.valueOf(vars.get(0));
 
-        if (OrderUtility.orderExists(revision))
+        if (orderUtility.orderExists(revision))
             return; // just don't do anything if we already have it
 
         String orderID = vars.get(1);

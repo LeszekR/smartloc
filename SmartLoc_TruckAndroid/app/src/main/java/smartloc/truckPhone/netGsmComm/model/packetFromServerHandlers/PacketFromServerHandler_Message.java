@@ -7,7 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
@@ -23,7 +23,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 
     private MessagesStorage messagesStorage;
-    private TextMessageUtility textMessageUtility;
+    private MessageUtility messageUtility;
     private SchedulerMailbox schedulerMailbox;
 
 
@@ -32,11 +32,11 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     @Inject
     public PacketFromServerHandler_Message(
             @NonNull MessagesStorage messagesStorage,
-            @NonNull TextMessageUtility textMessageUtility,
+            @NonNull MessageUtility messageUtility,
             @NonNull SchedulerMailbox schedulerMailbox) {
 
         this.messagesStorage = messagesStorage;
-        this.textMessageUtility = textMessageUtility;
+        this.messageUtility = messageUtility;
         this.schedulerMailbox = schedulerMailbox;
     }
 
@@ -56,9 +56,9 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     private void received(int textMessageID, long timestamp, String sender, String text) {
 
         // send confirmation (even if we already have this text message, in case the server still thinks we didn't get it for some reason)
-        schedulerMailbox.scheduleConfirmedTextMessageReception(textMessageID);
+        schedulerMailbox.scheduleConfirmedMessageReception(textMessageID);
 
-        if (textMessageUtility.textMessageExistsSentFromServer(textMessageID))
+        if (messageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
         Set<TextMessage> messages = messagesStorage.getTextMessages();

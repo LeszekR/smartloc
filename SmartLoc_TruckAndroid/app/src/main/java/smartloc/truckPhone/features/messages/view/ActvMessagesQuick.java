@@ -7,7 +7,7 @@ import android.view.View;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.features.messages.controller.TextMessageUtility;
+import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 
@@ -63,7 +63,7 @@ public class ActvMessagesQuick extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     private void sendAndGoBack(int str) {
-        TextMessageUtility.sendAndRegister(Util.translate(str));
+        MessageUtility.sendAndRegister(Util.translate(str));
         finish();
     }
 }

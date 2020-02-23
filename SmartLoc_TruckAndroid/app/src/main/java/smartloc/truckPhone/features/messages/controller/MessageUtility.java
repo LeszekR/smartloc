@@ -25,9 +25,9 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 
 //==================================================================================================
 @Singleton
-public class TextMessageUtility {
+public class MessageUtility {
 
-    private final String TAG = "TextMessageUtility";
+    private final String TAG = "MessageUtility";
 
     // TODO finish migration to Dagger
     private SchedulerMailbox schedulerMailbox;
@@ -39,7 +39,7 @@ public class TextMessageUtility {
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public TextMessageUtility(
+    public MessageUtility(
             @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull MessagesStorage messagesStorage,
             @NonNull ReqsStorage reqsStorage,
@@ -103,7 +103,7 @@ public class TextMessageUtility {
             return;
         }
 
-        schedulerMailbox.scheduleTextMessage(message, photo, textMessageID);
+        schedulerMailbox.scheduleMessage(message, photo, textMessageID);
         saveMessageInStorage(message, photo, textMessageID);
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }

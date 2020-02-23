@@ -3,16 +3,18 @@ package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 import java.util.List;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 
 
 //==================================================================================================
+@Singleton
 public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHandler {
 
     private SendStorage sendStorage;
@@ -37,7 +39,7 @@ public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHand
         Position position = locReadSave.getLocationForMessage();
 
         return new Packet(
-                PacketTypeToServer.CONFIRMED_TEXT_MESSAGE_VIEW,
+                EPacketTypeToServer.CONFIRMED_MESSAGE_VIEW,
                 sendStorage.takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),

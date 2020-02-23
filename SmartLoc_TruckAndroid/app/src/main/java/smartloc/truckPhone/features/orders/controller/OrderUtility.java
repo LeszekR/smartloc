@@ -2,16 +2,33 @@ package smartloc.truckPhone.features.orders.controller;
 
 import java.util.Set;
 
-import smartloc.truckPhone.main.controller.main.Main;
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
+import smartloc.truckPhone.features.orders.model.OrdersStorage;
+
 
 //==================================================================================================
+@Singleton
 public class OrderUtility {
+    
+    private OrdersStorage ordersStorage;
+    
+    
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public OrderUtility(@NonNull OrdersStorage ordersStorage) {
+        this.ordersStorage = ordersStorage;
+    }
 
-    //----------------------------------------------------------------------------------------------
-    public static boolean orderExists(int revision) {
-        Set<Order> orders = Main.getInstance().getOrdersStorage().getOrders();
+
+    // =============================================================================================
+    public boolean orderExists(int revision) {
+        Set<Order> orders = ordersStorage.getOrders();
 
         for (Order order : orders) {
             if (order.getRevision() == revision)
@@ -22,8 +39,8 @@ public class OrderUtility {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static Order findCurrentOrder() {
-        Set<Order> orders = Main.getInstance().getOrdersStorage().getOrders();
+    public Order findCurrentOrder() {
+        Set<Order> orders = ordersStorage.getOrders();
 
         for (Order order : orders) {
             if (order.getOrderStatus() == OrderStatus.CURRENT)

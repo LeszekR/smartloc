@@ -15,7 +15,6 @@ import java.util.Set;
 import javax.inject.Inject;
 
 import androidx.annotation.Nullable;
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
@@ -40,15 +39,15 @@ public class ActvDebug extends BaseActivity {
 
     private static final String LOG_TAG = "ActvDebug";
 
-    @Inject  @Setter protected AppState appState;
-    @Inject  @Setter protected Util util;
-    @Inject  @Setter protected SchedulerMailbox schedulerMailbox;
-    @Inject  @Setter protected LocReadSave locReadSave;
-    @Inject  @Setter protected ReqsStorage reqsStorage;
-    @Inject  @Setter protected MessagesStorage messagesStorage;
-    @Inject  @Setter protected SendStorage sendStorage;
-    @Inject  @Setter protected OrdersStorage ordersStorage;
-    @Inject  @Setter protected SchedulerOutbox schedulerOutbox;
+    @Inject protected AppState appState;
+    @Inject protected Util util;
+    @Inject protected SchedulerMailbox schedulerMailbox;
+    @Inject protected LocReadSave locReadSave;
+    @Inject protected ReqsStorage reqsStorage;
+    @Inject protected MessagesStorage messagesStorage;
+    @Inject protected SendStorage sendStorage;
+    @Inject protected OrdersStorage ordersStorage;
+    @Inject protected SchedulerOutbox schedulerOutbox;
 
 
 
@@ -62,7 +61,7 @@ public class ActvDebug extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ((Main) getApplicationContext()).getAppGraph().inject(this);
+        ((Main) getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvDebug created.");

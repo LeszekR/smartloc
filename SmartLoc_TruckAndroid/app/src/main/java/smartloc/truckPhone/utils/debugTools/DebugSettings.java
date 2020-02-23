@@ -99,7 +99,7 @@ public class DebugSettings {
         setConf("AuthenticationChecker", false);
         setConf("MyInstanceIDService", false);
         setConf("TextMessage", false);
-        setConf("TextMessageUtility", false);
+        setConf("MessageUtility", false);
         setConf("LocActivator", false);
         setConf("Util", false);
 
@@ -152,7 +152,7 @@ public class DebugSettings {
         String logText, beingSent;
         char symbol;
         for (Packet packet : packets) {
-            symbol = packet.getPacketTypeToServer().getSymbol();
+            symbol = packet.getEPacketTypeToServer().getSymbol();
             if (symbol == 'p') {
                 vars = packet.getVars();
                 logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);

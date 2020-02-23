@@ -17,7 +17,6 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocReadSave;
@@ -39,17 +38,17 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
 
     private Activity activity;
 
-    @Inject @Setter
-    protected LocReadSave locReadSave;
-    @Inject @Setter
-    protected LocActivator locActivator;
-    @Inject @Setter
-    protected TrackingAutoActivator trackingAutoActivator;
+    @Inject protected LocReadSave locReadSave;
+    @Inject protected LocActivator locActivator;
+    @Inject protected TrackingAutoActivator trackingAutoActivator;
 
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
-        ((Main) Objects.requireNonNull(getActivity()).getApplicationContext()).appGraph.inject(this);
+        ((Main) Objects.requireNonNull(getActivity())
+                .getApplicationContext())
+                .appGraph
+                .inject(this);
     }
 
 

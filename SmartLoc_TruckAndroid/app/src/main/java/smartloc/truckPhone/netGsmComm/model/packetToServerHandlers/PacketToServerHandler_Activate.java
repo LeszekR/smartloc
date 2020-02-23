@@ -8,7 +8,7 @@ import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 
 
 //==================================================================================================
@@ -37,7 +37,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
         Position position = locReadSave.getLocationForMessage();
 
         return new Packet(
-                PacketTypeToServer.ACTIVATE,
+                EPacketTypeToServer.ACTIVATE,
                 sendStorage.takeNextInternalPacketID(),
                 position.getTime(),
                 position.getLongitude(),

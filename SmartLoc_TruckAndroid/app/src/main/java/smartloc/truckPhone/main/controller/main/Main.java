@@ -92,8 +92,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //
 //    private static final Class serviceClass = MainServiceLocal.class;
 
-    @Getter
-    private AppGraph appGraph;
+    public AppGraph appGraph;
 
 
     @Inject protected Sender sender;

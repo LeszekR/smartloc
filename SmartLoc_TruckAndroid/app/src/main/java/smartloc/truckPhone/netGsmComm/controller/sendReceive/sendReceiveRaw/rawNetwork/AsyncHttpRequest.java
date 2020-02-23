@@ -9,7 +9,6 @@ import java.util.Map;
 import javax.inject.Inject;
 
 import androidx.annotation.Nullable;
-import lombok.Setter;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
@@ -31,9 +30,9 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     private String response;
     private int statusCode = -1;
 
-    @Inject @Setter
+    @Inject
     protected ReqsStorage reqsStorage;
-    @Inject @Setter
+    @Inject
     protected RawSenderHttp rawSenderHttp;
 
 

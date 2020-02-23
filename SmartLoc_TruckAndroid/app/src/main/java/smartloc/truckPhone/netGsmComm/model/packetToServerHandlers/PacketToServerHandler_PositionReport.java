@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -32,7 +32,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     //==============================================================================================
     public Packet build(String timestamp, String longitude, String latitude) {
         return new Packet(
-                PacketTypeToServer.REPORT_POSITION,
+                EPacketTypeToServer.POSITION_REPORT,
                 sendStorage.takeNextInternalPacketID(),
                 timestamp,
                 longitude,
@@ -53,7 +53,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
         }
 
         return new Packet(
-                PacketTypeToServer.REPORT_POSITION,
+                EPacketTypeToServer.POSITION_REPORT,
                 sendStorage.takeNextInternalPacketID(),
                 timeAndCoords);
     }
