@@ -2,8 +2,13 @@ package smartloc.truckPhone.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.provider.Settings;
+
+import java.net.HttpURLConnection;
+
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 
@@ -26,4 +31,49 @@ public class Dialogs {
         });
         fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
     }
+
+    //----------------------------------------------------------------------------------------------
+    /**
+     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
+     *
+     * @param activity   Activity on which dialog_window will be displayed
+     * @param statusCode HTTP status code
+     * @param response   Response from the server
+     * @return New instance of DlgNotificationFragment
+     * @author Dominik Kreński
+     * @since 2019-02-15
+     */
+    public DlgNotificationFragment createNetworkErrorDialog(
+            @NonNull Activity activity, int statusCode, @Nullable String response) {
+
+        Resources res = activity.getResources();
+        String message = "";
+        String title = "";
+
+        title = res.getString(R.string.error_title_network_default_err);
+
+        message = res.getString(R.string.error_label_http_code) + ":   " + statusCode;
+        message += "\n\n" + res.getString(R.string.error_label_response_text) + ":   ";
+
+        switch (statusCode) {
+            case HttpURLConnection.HTTP_UNAUTHORIZED:
+                message += activity.getResources().getString(R.string.error_title_authentication);
+                break;
+            case HttpURLConnection.HTTP_BAD_REQUEST:
+                message += activity.getResources().getString(R.string.error_msg_authentication);
+                break;
+            case -1:
+                message += activity.getResources().getString(R.string.error_msg_network_server_unreachable);
+                break;
+            default:
+                message += activity.getResources().getString(R.string.error_msg_network_default);
+        }
+        if (response != null)
+            message += res.getString(R.string.error_label_msg_from_server) + ":   " + response;
+
+        DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
+        fragment.setCancelable(false);
+        return fragment;
+    }
+
 }

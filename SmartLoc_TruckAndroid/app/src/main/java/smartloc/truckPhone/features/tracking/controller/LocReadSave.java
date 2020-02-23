@@ -23,7 +23,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 //public class LocationReadSave_receiver extends BroadcastReceiver {
 public class LocReadSave {
 
-    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM";
+//    public static final String ACTION_PULSE_SERVER_ALARM = "smartloc.truckPhone.ACTION_PULSE_SERVER_ALARM";
     private static final String LOG_TAG = "LocationReadSave_REC";
 
     private int msToLocationReadSave;
@@ -31,6 +31,7 @@ public class LocReadSave {
     private AppState appState;
     private LocTracker locTracker;
     private SchedulerMailbox schedulerMailbox;
+    private Util util;
 
 
     // CONSTRUCTOR
@@ -39,11 +40,13 @@ public class LocReadSave {
     public LocReadSave(
             @NonNull AppState appState,
             @NonNull LocTracker locTracker,
-            @NonNull SchedulerMailbox schedulerMailbox) {
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull Util util) {
 
         this.appState = appState;
         this.locTracker = locTracker;
         this.schedulerMailbox = schedulerMailbox;
+        this.util = util;
     }
 
 
@@ -95,7 +98,7 @@ public class LocReadSave {
         else {
             // TODO Zagwarantować osobną metodą natychmiastowe pobranie pozycji, jesli akutalna == null
             // We have no position therefore we only record time
-            String time = CompressorTools.shortenTimestampStr(String.valueOf(Util.getCurrentTimestamp()));
+            String time = CompressorTools.shortenTimestampStr(String.valueOf(util.getCurrentTimestamp()));
             return new Position(time, "", "");
         }
     }

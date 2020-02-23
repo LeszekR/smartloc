@@ -10,7 +10,6 @@ import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.components.storageComponents.JsonEntry;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -29,6 +28,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     private JsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
+
 
 
     // CONSTRUCTOR
@@ -128,8 +128,8 @@ public class ReqsStorage extends StorageBase {
 
     @Nullable
     public String getPhoneNo() {
-        if (DebugSettings.USE_FAKE_PHONE_NUMBER)
-            return DebugSettings.FAKE_PHONE_NUMBER;
+//        if (debugSettings.USE_FAKE_PHONE_NUMBER)
+//            return debugSettings.FAKE_PHONE_NUMBER;
         return readString(EReqsStorage.PHONE_NUMBER);
     }
 

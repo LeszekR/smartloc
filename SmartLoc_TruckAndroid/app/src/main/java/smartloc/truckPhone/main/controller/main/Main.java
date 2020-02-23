@@ -107,6 +107,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected AppState appState;
     @Inject protected LocTracker locTracker;
     @Inject protected LocActivator locActivator;
+    @Inject protected LocReadSave locReadSave;
     @Inject protected Util util;
     @Inject protected MainStorage mainStorage;
     @Inject protected ReqsStorage reqsStorage;
@@ -114,7 +115,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected MessagesStorage messagesStorage;
     @Inject protected LocStorage locStorage;
     @Inject protected OrdersStorage ordersStorage;
-    @Inject DebugSettings debugSettings;
+    @Inject protected DebugSettings debugSettings;
+    @Inject Dialogs dialogs;
 
 
     // .............................................................................................
@@ -300,7 +302,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //                // set password to null because it's invalid
 //                mainStorage.setPassword(null);
 
-            DlgNotificationFragment networkErrorDialog = util.createNetworkErrorDialog(
+            DlgNotificationFragment networkErrorDialog = dialogs.createNetworkErrorDialog(
                     activity, statusCode, lastNetworkRequestStatus.getResponse());
             networkErrorDialog.setPositiveButtonListener(v -> networkErrorDialog.dismiss());
             networkErrorDialog.show(((BaseActivity) activity).getSupportFragmentManager(),
@@ -494,7 +496,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
                 dialogFragment.dismiss();
             });
-            dialogFragment.setNegativeButtonListener(v -> util.exitWithLocationSave(dialogFragment.getDialogActivity()));
+            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -516,7 +518,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(intent);
             });
-            dialogFragment.setNegativeButtonListener(v -> util.exitWithLocationSave(dialogFragment.getDialogActivity()));
+            dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getDialogActivity()));
 
             dialogFragment.setCancelable(false);
             dialogFragment.show(baseActivity.getSupportFragmentManager(), DIALOG_TAG);
@@ -542,7 +544,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                         if (task.isSuccessful())
                             tryInitEverythingWhichDependsOnGooglePlayServices();
                         else
-                            util.exitWithLocationSave(activity);
+                            exitWithLocationSave(activity);
                     }
                 });
     }
@@ -555,6 +557,17 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         // init firebase
         FirebaseMessaging.getInstance().subscribeToTopic("deliveries");
+    }
+
+
+
+    //----------------------------------------------------------------------------------------------
+    public void exitWithLocationSave(Activity activity) {
+        locReadSave.saveCurrentLocation();
+//        LocActivator.disableTracking();
+        activity.finish();
+//        android.os.Process.killProcess(android.os.Process.myPid());
+        System.exit(1);
     }
 
     //============================== VISIBILITY CHECKING============================================

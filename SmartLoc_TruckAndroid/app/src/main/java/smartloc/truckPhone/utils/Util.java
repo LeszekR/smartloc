@@ -12,7 +12,6 @@ import android.view.View;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.net.HttpURLConnection;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -22,14 +21,9 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.model.ReqsStorage;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 //==================================================================================================
@@ -39,23 +33,23 @@ public class Util {
     private final String TAG = "Util";
 
     private Main main;
-    private LocReadSave locReadSave;
-    private ReqsStorage reqsStorage;
-    private DebugSettings debugSettings;
+//    private LocReadSave locReadSave;
+//    private ReqsStorage reqsStorage;
+//    private DebugSettings debugSettings;
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
     public Util(
-            @NonNull Main main,
-            @NonNull LocReadSave locReadSave,
-            @NonNull ReqsStorage reqsStorage,
-            @NonNull DebugSettings debugSettings) {
+            @NonNull Main main) {
+//            @NonNull LocReadSave locReadSave,
+//            @NonNull ReqsStorage reqsStorage,
+//            @NonNull DebugSettings debugSettings) {
 
         this.main = main;
-        this.locReadSave = locReadSave;
-        this.reqsStorage = reqsStorage;
-        this.debugSettings = debugSettings;
+//        this.locReadSave = locReadSave;
+//        this.reqsStorage = reqsStorage;
+//        this.debugSettings = debugSettings;
     }
 
 
@@ -66,15 +60,6 @@ public class Util {
     //----------------------------------------------------------------------------------------------
     public String translate(int id) {
         return main.getString(id);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    @Nullable
-    public String getPhoneNumber() {
-        if (debugSettings.USE_FAKE_PHONE_NUMBER)
-            return debugSettings.FAKE_PHONE_NUMBER;
-
-        return reqsStorage.getPhoneNo();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -182,15 +167,6 @@ public class Util {
 //    }
 
     //----------------------------------------------------------------------------------------------
-    public void exitWithLocationSave(Activity activity) {
-        locReadSave.saveCurrentLocation();
-//        LocActivator.disableTracking();
-        activity.finish();
-//        android.os.Process.killProcess(android.os.Process.myPid());
-        System.exit(1);
-    }
-
-    //----------------------------------------------------------------------------------------------
     public long getCurrentTimestamp() {
         return System.currentTimeMillis() / 1000;
     }
@@ -205,49 +181,6 @@ public class Util {
 //        }
 //    }
 
-    //----------------------------------------------------------------------------------------------
-
-    /**
-     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
-     *
-     * @param activity   Activity on which dialog_window will be displayed
-     * @param statusCode HTTP status code
-     * @param response   Response from the server
-     * @return New instance of DlgNotificationFragment
-     * @author Dominik Kreński
-     * @since 2019-02-15
-     */
-    public DlgNotificationFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
-
-        Resources res = activity.getResources();
-        String message = "";
-        String title = "";
-
-        title = res.getString(R.string.error_title_network_default_err);
-
-        message = res.getString(R.string.error_label_http_code) + ":   " + statusCode;
-        message += "\n\n" + res.getString(R.string.error_label_response_text) + ":   ";
-
-        switch (statusCode) {
-            case HttpURLConnection.HTTP_UNAUTHORIZED:
-                message += activity.getResources().getString(R.string.error_title_authentication);
-                break;
-            case HttpURLConnection.HTTP_BAD_REQUEST:
-                message += activity.getResources().getString(R.string.error_msg_authentication);
-                break;
-            case -1:
-                message += activity.getResources().getString(R.string.error_msg_network_server_unreachable);
-                break;
-            default:
-                message += activity.getResources().getString(R.string.error_msg_network_default);
-        }
-        if (response != null)
-            message += res.getString(R.string.error_label_msg_from_server) + ":   " + response;
-
-        DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
-        fragment.setCancelable(false);
-        return fragment;
-    }
 
     //----------------------------------------------------------------------------------------------
     public boolean stringsSame(@Nullable String a, @Nullable String b) {
@@ -265,4 +198,67 @@ public class Util {
                 || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
                 || "google_sdk".equals(Build.PRODUCT);
     }
+
+//    //----------------------------------------------------------------------------------------------
+//
+//    /**
+//     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
+//     *
+//     * @param activity   Activity on which dialog_window will be displayed
+//     * @param statusCode HTTP status code
+//     * @param response   Response from the server
+//     * @return New instance of DlgNotificationFragment
+//     * @author Dominik Kreński
+//     * @since 2019-02-15
+//     */
+//    public DlgNotificationFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
+//
+//        Resources res = activity.getResources();
+//        String message = "";
+//        String title = "";
+//
+//        title = res.getString(R.string.error_title_network_default_err);
+//
+//        message = res.getString(R.string.error_label_http_code) + ":   " + statusCode;
+//        message += "\n\n" + res.getString(R.string.error_label_response_text) + ":   ";
+//
+//        switch (statusCode) {
+//            case HttpURLConnection.HTTP_UNAUTHORIZED:
+//                message += activity.getResources().getString(R.string.error_title_authentication);
+//                break;
+//            case HttpURLConnection.HTTP_BAD_REQUEST:
+//                message += activity.getResources().getString(R.string.error_msg_authentication);
+//                break;
+//            case -1:
+//                message += activity.getResources().getString(R.string.error_msg_network_server_unreachable);
+//                break;
+//            default:
+//                message += activity.getResources().getString(R.string.error_msg_network_default);
+//        }
+//        if (response != null)
+//            message += res.getString(R.string.error_label_msg_from_server) + ":   " + response;
+//
+//        DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
+//        fragment.setCancelable(false);
+//        return fragment;
+//    }
+//
+//
+//    //----------------------------------------------------------------------------------------------
+//    public void exitWithLocationSave(Activity activity) {
+//        locReadSave.saveCurrentLocation();
+////        LocActivator.disableTracking();
+//        activity.finish();
+////        android.os.Process.killProcess(android.os.Process.myPid());
+//        System.exit(1);
+//    }
+
+//    //----------------------------------------------------------------------------------------------
+//    @Nullable
+//    public String getPhoneNumber() {
+//        if (debugSettings.USE_FAKE_PHONE_NUMBER)
+//            return debugSettings.FAKE_PHONE_NUMBER;
+//
+//        return reqsStorage.getPhoneNo();
+//    }
 }

@@ -13,6 +13,8 @@ import android.telephony.TelephonyManager;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
+import java.util.Set;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -22,6 +24,9 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -33,14 +38,38 @@ public class AppState {
 
     private LocationManager locationManager;
     private LocStorage locStorage;
+    private SendStorage sendStorage;
+    private ReqsStorage reqsStorage;
+    private Util util;
+    private DebugSettings debugSettings;
 
     @Inject
     public AppState(
             @NonNull LocationManager locationManager,
-            @NonNull LocStorage locStorage) {
+            @NonNull LocStorage locStorage,
+            @NonNull SendStorage sendStorage,
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull Util util,
+            @NonNull DebugSettings debugSettings) {
 
         this.locationManager = locationManager;
         this.locStorage = locStorage;
+        this.sendStorage = sendStorage;
+        this.reqsStorage = reqsStorage;
+        this.util = util;
+        this.debugSettings = debugSettings;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public Packet passwordRequestPacketQueued() {
+
+        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+
+        for (Packet packet : packetsToSend) {
+            if (packet.getEPacketTypeToServer() == EPacketTypeToServer.ACTIVATE)
+                return packet;
+        }
+        return null;
     }
 
 
@@ -115,7 +144,7 @@ public class AppState {
     // }
 
     public boolean isRodoAccepted() {
-        return Main.getInstance().getReqsStorage().getRodoAccepted();
+        return reqsStorage.getRodoAccepted();
     }
 
     // isGoogleInstalled () {
@@ -128,7 +157,7 @@ public class AppState {
 
     //----------------------------------------------------------------------------------------------
     public boolean isGooglePlayServicesAvailable() {
-        if (DebugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
+        if (debugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
@@ -270,7 +299,7 @@ public class AppState {
     }
 
     public boolean isFastTracking() {
-        return locStorage.getTimeFastTracking() > Util.longCurrTime()
+        return locStorage.getTimeFastTracking() > util.longCurrTime()
                 || locStorage.getGeofencClose()
                 || locStorage.getWaitingForFreshLoc();
     }

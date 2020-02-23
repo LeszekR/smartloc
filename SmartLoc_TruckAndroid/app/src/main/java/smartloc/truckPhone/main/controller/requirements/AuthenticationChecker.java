@@ -1,7 +1,5 @@
 package smartloc.truckPhone.main.controller.requirements;
 
-import java.util.Set;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -11,8 +9,6 @@ import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -56,19 +52,19 @@ public class AuthenticationChecker {
             msUntilCheckPassword = Config.CHECK_PASSWORD_INTERVAL_MS;
         }
     }
-
-    //----------------------------------------------------------------------------------------------
-    public Packet passwordRequestPacketQueued() {
-
-        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
-
-        for (Packet packet : packetsToSend) {
-            if (packet.getEPacketTypeToServer() == EPacketTypeToServer.ACTIVATE)
-                return packet;
-        }
-
-        return null;
-    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    public Packet passwordRequestPacketQueued() {
+//
+//        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+//
+//        for (Packet packet : packetsToSend) {
+//            if (packet.getEPacketTypeToServer() == EPacketTypeToServer.ACTIVATE)
+//                return packet;
+//        }
+//
+//        return null;
+//    }
 
 
     // PRIVATE
@@ -83,7 +79,7 @@ public class AuthenticationChecker {
 
         if (reqsStorage.getPassword() == null) {
 
-            if (passwordRequestPacketQueued() != null)
+            if (appState.passwordRequestPacketQueued() != null)
                 return;
 
             if (!appState.isGooglePlayServicesAvailable()) {

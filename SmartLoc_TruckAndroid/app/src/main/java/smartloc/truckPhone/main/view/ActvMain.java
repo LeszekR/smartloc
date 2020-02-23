@@ -45,10 +45,11 @@ public class ActvMain extends BaseActivity {
     }
 
     @Inject AppState appState;
-    @Inject Util util;
-    @Inject
-    MessageUIUtility messageUIUtility;
+    @Inject LocActivator locActivator;
     @Inject TrackingAutoActivator trackingAutoActivator;
+    @Inject MessageUIUtility messageUIUtility;
+    @Inject Util util;
+    @Inject DebugSettings debugSettings;
 
 
 
@@ -150,7 +151,7 @@ public class ActvMain extends BaseActivity {
         exitDialog.setPositiveButtonListener(v -> {
 //            LocReadSave.saveCurrentLocation();
 //            this.finish();
-            util.exitWithLocationSave(this);
+            main.exitWithLocationSave(this);
         });
 
         exitDialog.show(getSupportFragmentManager(), EXIT_DIALOG_TAG);
@@ -200,7 +201,7 @@ public class ActvMain extends BaseActivity {
                     getResources().getString(R.string.button_yes));
             msgBox.setPositiveButtonListener(v -> {
                         trackingAutoActivator.disable();
-                        LocActivator.enableTracking();
+                        locActivator.enableTracking();
                         msgBox.dismiss();
                     }
             );
@@ -211,7 +212,7 @@ public class ActvMain extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     private void addDebugButton() {
-        if (!DebugSettings.ADD_DEBUG_BUTTON)
+        if (!debugSettings.ADD_DEBUG_BUTTON)
             return;
 
         final ActvMain activity = this;

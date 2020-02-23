@@ -155,7 +155,8 @@ public abstract class BaseActivity
                 } else {
                     Log.d(LOG_TAG, "Rodo niezaakceptowane");
 //                    this.finish();
-                    util.exitWithLocationSave(this);
+                    main.exitWithLocationSave(this);
+//                    util.exitWithLocationSave(this);
                 }
             }
         }

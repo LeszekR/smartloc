@@ -82,7 +82,7 @@ public interface AppGraph {
 
     GlobalJavascriptInterface javascriptInterface();
 
-    SchedulerMailbox schedulerInbox();
+    SchedulerMailbox schedulerMailbox();
     SchedulerOutbox schedulerOutbox();
     SchedulerPositioned schedulerPositioned();
     SchedulerPositionedWaitingRoom schedulerPositionWaitingRoom();

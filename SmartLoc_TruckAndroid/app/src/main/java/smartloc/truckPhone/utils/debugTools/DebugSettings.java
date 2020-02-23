@@ -1,7 +1,6 @@
 package smartloc.truckPhone.utils.debugTools;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -18,7 +17,6 @@ import smartloc.truckPhone.features.orders.model.orderElements.Entry;
 import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
 import smartloc.truckPhone.features.orders.model.orderElements.Loading;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
@@ -41,7 +39,7 @@ public class DebugSettings {
 
     private SendStorage sendStorage;
     private OrdersStorage ordersStorage;
-    private RawSenderHttp rawSenderHttp;
+//    private RawSenderHttp rawSenderHttp;
 
 
 
@@ -50,12 +48,12 @@ public class DebugSettings {
     @Inject
     public DebugSettings(
             @NonNull SendStorage sendStorage,
-            @NonNull OrdersStorage ordersStorage,
-            @NonNull RawSenderHttp rawSenderHttp) {
+            @NonNull OrdersStorage ordersStorage) {
+//            @NonNull RawSenderHttp rawSenderHttp) {
 
         this.sendStorage = sendStorage;
         this.ordersStorage = ordersStorage;
-        this.rawSenderHttp = rawSenderHttp;
+//        this.rawSenderHttp = rawSenderHttp;
     }
 
 
@@ -137,34 +135,34 @@ public class DebugSettings {
         sendStorage.setPacketsToSend(new HashSet<Packet>());
     }
 
-    //----------------------------------------------------------------------------------------------
-    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
-        logAllPacketsInList(new ArrayList<Packet>(packets), sort);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
-        if (sort) Collections.sort(packets, new PacketCompareByTime());
-        List<String> vars;
-
-        MyLog.d("CHECK", "PACKETS TO SEND contain now:--------------------------------");
-
-        String logText, beingSent;
-        char symbol;
-        for (Packet packet : packets) {
-            symbol = packet.getEPacketTypeToServer().getSymbol();
-            if (symbol == 'p') {
-                vars = packet.getVars();
-                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
-            }
-            else
-                logText = " other - type: " + Character.valueOf(symbol).toString();
-
-            beingSent = rawSenderHttp.getPacketsBeingSent().contains(packet) ? " (busy) " : " (FREE) ";
-            MyLog.d("CHECK", "------------ ID: " + packet.hashCode() + beingSent + logText);
-        }
-        MyLog.d("CHECK", "------------------------------------------------------------");
-    }
+//    //----------------------------------------------------------------------------------------------
+//    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
+//        logAllPacketsInList(new ArrayList<Packet>(packets), sort);
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    private void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
+//        if (sort) Collections.sort(packets, new PacketCompareByTime());
+//        List<String> vars;
+//
+//        MyLog.d("CHECK", "PACKETS TO SEND contain now:--------------------------------");
+//
+//        String logText, beingSent;
+//        char symbol;
+//        for (Packet packet : packets) {
+//            symbol = packet.getEPacketTypeToServer().getSymbol();
+//            if (symbol == 'p') {
+//                vars = packet.getVars();
+//                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
+//            }
+//            else
+//                logText = " other - type: " + Character.valueOf(symbol).toString();
+//
+//            beingSent = rawSenderHttp.getPacketsBeingSent().contains(packet) ? " (busy) " : " (FREE) ";
+//            MyLog.d("CHECK", "------------ ID: " + packet.hashCode() + beingSent + logText);
+//        }
+//        MyLog.d("CHECK", "------------------------------------------------------------");
+//    }
 
     //----------------------------------------------------------------------------------------------
     private void addExampleOrder() {

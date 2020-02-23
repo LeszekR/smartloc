@@ -10,7 +10,6 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.ERawSendMethod;
@@ -37,7 +36,7 @@ public class Sender {
     private RawSenderSms rawSenderSms;
     private SendStorage sendStorage;
     private ReqsStorage reqsStorage;
-    private AuthenticationChecker authenticationChecker;
+//    private AuthenticationChecker authenticationChecker;
 
     private int msUntilTrySend;
 
@@ -51,8 +50,8 @@ public class Sender {
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull RawSenderSms rawSenderSms,
             @NonNull SendStorage sendStorage,
-            @NonNull ReqsStorage reqsStorage,
-            @NonNull AuthenticationChecker authenticationChecker) {
+            @NonNull ReqsStorage reqsStorage) {
+//            @NonNull AuthenticationChecker authenticationChecker) {
 
         this.appState = appState;
         this.rawSender = rawSender;
@@ -60,7 +59,7 @@ public class Sender {
         this.rawSenderSms = rawSenderSms;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
-        this.authenticationChecker = authenticationChecker;
+//        this.authenticationChecker = authenticationChecker;
     }
 
 
@@ -87,7 +86,7 @@ public class Sender {
 
         // If password request is pending - there is no use trying to sent anything else -
         // only send the request.
-        Packet passwordRequestPacket = authenticationChecker.passwordRequestPacketQueued();
+        Packet passwordRequestPacket = appState.passwordRequestPacketQueued();
         if (passwordRequestPacket != null) {
             Set<Packet> packets = new HashSet<Packet>();
             packets.add(passwordRequestPacket);
