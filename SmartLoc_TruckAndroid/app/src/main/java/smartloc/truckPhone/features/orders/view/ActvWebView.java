@@ -2,7 +2,6 @@ package smartloc.truckPhone.features.orders.view;
 
 import android.graphics.Color;
 import android.os.Bundle;
-import androidx.annotation.NonNull;
 import android.view.View;
 import android.view.animation.Animation;
 import android.view.animation.AnimationUtils;
@@ -10,10 +9,12 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.R;
 
 
 //==================================================================================================
@@ -22,6 +23,8 @@ public abstract class ActvWebView extends BaseActivity {
     //Data
     private static Animation fadeInAnimation;
     private String previousWebViewContents;
+
+    @Inject GlobalJavascriptInterface globalJavascriptInterface;
 
 
     // ABSTRACT
@@ -51,7 +54,7 @@ public abstract class ActvWebView extends BaseActivity {
         super.onCreate(savedInstanceState);
 
         if (fadeInAnimation == null)
-            fadeInAnimation = AnimationUtils.loadAnimation(Main.getInstance(), R.anim.fade_in);
+            fadeInAnimation = AnimationUtils.loadAnimation(main, R.anim.fade_in);
 
         doWebViewInit();
     }
@@ -125,9 +128,12 @@ public abstract class ActvWebView extends BaseActivity {
         });
 
         WebSettings settings = webView.getSettings();
+        // TODO solve XSS vulnerabilities
         settings.setJavaScriptEnabled(true);
 
-        webView.addJavascriptInterface(Main.getInstance().getJavascriptInterface(),
+        // TODO - what is it for? If needed - solve : it will not work in minSdk < 17
+        webView.addJavascriptInterface(
+                globalJavascriptInterface,
                 GlobalJavascriptInterface.NAME_IN_JAVASCRIPT);
 
         rebuildWebView(true);

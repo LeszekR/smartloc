@@ -37,6 +37,8 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
@@ -56,12 +58,15 @@ public class RawSenderHttp {
     private Main main;
     private ReqsStorage reqsStorage;
     private SendStorage sendStorage;
-    private HttpFeedbackBox httpFeedbackBox;
-//    private RawReceiver rawReceiver;
-//    private SchedulerOutbox schedulerOutbox;
     private PacketUtil packetUtil;
     private Util util;
     private DebugSettings debugSettings;
+
+    // Circular dependencies necessary in send-receive feedback-loop flow (returning unsent
+    // packets to SchedulerOutbox on failure, calling Receiver on success)
+    private SchedulerOutbox schedulerOutbox;
+    private RawReceiver rawReceiver;
+    //    private HttpFeedbackBox httpFeedbackBox;
 
 
     @NonNull
@@ -78,22 +83,20 @@ public class RawSenderHttp {
             @NonNull Main main,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
-            @NonNull HttpFeedbackBox httpFeedbackBox,
-//            @NonNull RawReceiver rawReceiver,
-//            @NonNull SchedulerOutbox schedulerOutbox,
             @NonNull PacketUtil packetUtil,
             @NonNull Util util,
-            @NonNull DebugSettings debugSettings) {
+            @NonNull DebugSettings debugSettings,
+            @NonNull HttpFeedbackBox httpFeedbackBox) {
 
         this.main = main;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
-        this.httpFeedbackBox = httpFeedbackBox;
-//        this.rawReceiver = rawReceiver;
-//        this.schedulerOutbox = schedulerOutbox;
         this.packetUtil = packetUtil;
         this.util = util;
         this.debugSettings = debugSettings;
+
+        this.rawReceiver = httpFeedbackBox.getRawReceiver();
+        this.schedulerOutbox = httpFeedbackBox.getSchedulerOutbox();
     }
 
 
@@ -184,7 +187,7 @@ public class RawSenderHttp {
             // merge packets which failed to be sent back with new ones that were added
             // to MainStorage while they waited for their http response
             for (Packet packet : sentPackets)
-                httpFeedbackBox.getSchedulerOutbox().tryMergeWithExistingPacket(packet);
+                schedulerOutbox.tryMergeWithExistingPacket(packet);
 
             // record error-response for the user to see it
             reqsStorage.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
@@ -201,7 +204,7 @@ public class RawSenderHttp {
             if (response != null) {
                 response = response.trim(); // for some reason it ends with a newline
                 if (!response.isEmpty())
-                    httpFeedbackBox.getRawReceiver().received(response);
+                    rawReceiver.received(response);
             }
         }
     }

@@ -36,26 +36,32 @@ public class AppState {
 
     private final String TAG = getClass().getSimpleName();
 
+    private Main main;
     private LocationManager locationManager;
     private LocStorage locStorage;
     private SendStorage sendStorage;
     private ReqsStorage reqsStorage;
+    private VisibilityChecker visibilityChecker;
     private Util util;
     private DebugSettings debugSettings;
 
     @Inject
     public AppState(
+            @NonNull Main main,
             @NonNull LocationManager locationManager,
             @NonNull LocStorage locStorage,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
+            @NonNull VisibilityChecker visibilityChecker,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 
+        this.main = main;
         this.locationManager = locationManager;
         this.locStorage = locStorage;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
+        this.visibilityChecker = visibilityChecker;
         this.util = util;
         this.debugSettings = debugSettings;
     }
@@ -161,7 +167,8 @@ public class AppState {
             return true;
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        return googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS;
+        return googleApiAvailability.isGooglePlayServicesAvailable(
+                main) == ConnectionResult.SUCCESS;
     }
 
     // hasPhoneNo () {
@@ -228,19 +235,19 @@ public class AppState {
     // WHAT IS VISIBLE ON TOP
     // ----------------------------------------------------------------------------------------------
     public boolean isAppVisible() {
-        return VisibilityChecker.isAppVisible();
+        return visibilityChecker.isAppVisible();
     }
 
     public boolean isMainActvVisible() {
-        return VisibilityChecker.isMainActivityVisible();
+        return visibilityChecker.isMainActivityVisible();
     }
 
     public boolean isMsgsVisible() {
-        return VisibilityChecker.isMessagesActivityVisible();
+        return visibilityChecker.isMessagesActivityVisible();
     }
 
     public boolean isAllOrdersVisible() {
-        return VisibilityChecker.isAllOrdersActivityVisible();
+        return visibilityChecker.isAllOrdersActivityVisible();
     }
 
     // isOrdVisible (ord) {
@@ -365,8 +372,8 @@ public class AppState {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static boolean isNetworkConnected() {
-        ConnectivityManager connMan = (ConnectivityManager) Main.getInstance().getSystemService(Context.CONNECTIVITY_SERVICE);
+    public boolean isNetworkConnected() {
+        ConnectivityManager connMan = (ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
     }

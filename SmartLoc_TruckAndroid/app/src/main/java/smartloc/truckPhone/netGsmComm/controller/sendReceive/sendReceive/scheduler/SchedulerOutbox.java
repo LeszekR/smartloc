@@ -9,6 +9,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
@@ -43,12 +44,15 @@ public class SchedulerOutbox {
             @NonNull Sender sender,
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull SendStorage sendStorage,
-            @NonNull PacketToServerHandlers packetToServerHandlers) {
+            @NonNull PacketToServerHandlers packetToServerHandlers,
+            @NonNull HttpFeedbackBox httpFeedbackBox) {
 
         this.sender = sender;
         this.rawSenderHttp = rawSenderHttp;
         this.sendStorage = sendStorage;
         this.packetToServerHandlers = packetToServerHandlers;
+
+        httpFeedbackBox.setSchedulerOutbox(this);
     }
 
 

@@ -1,6 +1,7 @@
 package smartloc.truckPhone.info.infoForPhoneUser.view.dialogs;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -14,11 +15,16 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Spinner;
 
+import java.util.Objects;
+
+import javax.inject.Inject;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.utils.CountryCodes;
 
 //import androidx.fragment.app.DialogFragment;;
@@ -31,10 +37,22 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
     private static String PHONE_NUMBER = "";
     private static int COUNTRY_POSITION = -1;
 
-    Spinner spinner;
-    EditText editText;
-    Button button;
-    CountryCodes countryCodes;
+    private Spinner spinner;
+    private EditText editText;
+    private Button button;
+    private CountryCodes countryCodes;
+
+    @Inject ReqsStorage reqsStorage;
+
+    //==============================================================================================
+    @Override
+    public void onAttach(Context context) {
+        super.onAttach(context);
+        ((Main) Objects.requireNonNull(getActivity())
+                .getApplicationContext())
+                .appGraph
+                .inject(this);
+    }
 
 
     // OVERRIDES
@@ -79,11 +97,11 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
             String countryCode = countryCodes.getPhoneNumber(spinner.getSelectedItem().toString());
 
             // after this Main in its update loop will soon request password for the phone
-            Main.getInstance().getReqsStorage().setPhoneNo(countryCode + PHONE_NUMBER);
+            reqsStorage.setPhoneNo(countryCode + PHONE_NUMBER);
 //            Main.getInstance().setWaitForInput(false);
 
             dismiss();
-            Log.d(LOG_TAG, Main.getInstance().getReqsStorage().getPhoneNo());
+            Log.d(LOG_TAG, reqsStorage.getPhoneNo());
         });
 
         return view;

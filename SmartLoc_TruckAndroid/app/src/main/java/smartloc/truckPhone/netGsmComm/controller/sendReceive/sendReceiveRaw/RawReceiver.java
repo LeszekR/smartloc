@@ -5,6 +5,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -21,8 +22,12 @@ public class RawReceiver {
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public RawReceiver (@NonNull Receiver receiver) {
+    public RawReceiver (
+            @NonNull Receiver receiver,
+            @NonNull HttpFeedbackBox httpFeedbackBox) {
+
         this.receiver = receiver;
+        httpFeedbackBox.setRawReceiver(this);
     }
 
 

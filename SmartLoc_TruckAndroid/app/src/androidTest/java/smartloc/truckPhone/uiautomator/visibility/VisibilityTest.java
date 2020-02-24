@@ -39,6 +39,7 @@ public class VisibilityTest {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
+    private VisibilityChecker visibilityChecker;
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -72,253 +73,255 @@ public class VisibilityTest {
 
         // Wait for activity to appear
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
+
+        visibilityChecker = DaggerAppGraph.visibilityChecker();
     }
 
     @Test
-    public void mainActivityVisibilityTest() {
-        try {
+    public void mainActivityVisibilityTest() throws UiObjectNotFoundException {
+//        try {
 
             // Get private property activityReferences via Reflection
-            Field activityReferences = Main.class.getDeclaredField("activityReferences");
-            activityReferences.setAccessible(true);
+            // Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            // activityReferences.setAccessible(true);
 
             // Check if MainActivity has been started
             UiObject currentOrderButton = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/button_current_order"));
             assertNotNull(currentOrderButton); // check if MainActivity is launched properly
 
             // check if application is visible
-            assertTrue(VisibilityChecker.isAppVisible());
+            assertTrue(visibilityChecker.isAppVisible());
 
             //================== CHECK IF MAIN ACTIVITY IS VISIBLE =================================
-            assertTrue(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
             //======================================================================================
 
             //====== GO TO CURRENT ORDER ACTIVITY AND CHECK IF MAIN ACTIVITY IS NOT VISIBLE ========
             goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //=========================== RETURN TO MAIN ACTIVITY ==================================
             returnToMainActivity();
 
-            assertTrue(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //========================== GO TO ALL ORDERS ACTIVITY =================================
             goToActivity("smartloc.truckPhone:id/button_all_orders", "smartloc.truckPhone:id/but_quick_messages");
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //============================ RETURN TO MAIN ACTIVITY =================================
             returnToMainActivity();
 
-            assertTrue(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //========================= GO TO MESSAGES ACTIVITY ===================================
             goToActivity("smartloc.truckPhone:id/button_messages_main", "smartloc.truckPhone:id/text_msgs_but_photo_new");
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //=========================== RETURN TO MAIN ACTIVITY ==================================
             returnToMainActivity();
 
-            assertTrue(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //====================== GO TO QUICK MESSAGES ACTIVITY =================================
             goToActivity("smartloc.truckPhone:id/button_quick_messages_main", "smartloc.truckPhone:id/quick_msgs_but_loading_arrived");
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //======================== RETURN TO MAIN ACTIVITY =====================================
             returnToMainActivity();
 
-            assertTrue(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //=========== SET MAIN ACTIVITY IN BACKGROUND BY PRESSING HOME BUTTON ==================
             pressHomeButton();
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertFalse(VisibilityChecker.isAppVisible());
-            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
-        }
-        catch (IllegalAccessException ex) {
-            System.out.println(ex.getMessage());
-        }
-        catch (NoSuchFieldException ex) {
-            System.out.println(ex.getMessage());
-        }
-        catch (UiObjectNotFoundException ex) {
-            System.out.println(ex.getMessage());
-        }
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertFalse(visibilityChecker.isAppVisible());
+            assertEquals(0, visibilityChecker.getActivityReferences());
+//        }
+//        catch (IllegalAccessException ex) {
+//            System.out.println(ex.getMessage());
+//        }
+//        catch (NoSuchFieldException ex) {
+//            System.out.println(ex.getMessage());
+//        }
+//        catch (UiObjectNotFoundException ex) {
+//            System.out.println(ex.getMessage());
+//        }
     }
 
     @Test
-    public void currentOrderActivityVisibilityTest() {
-        try {
-            Field activityReferences = Main.class.getDeclaredField("activityReferences");
-            activityReferences.setAccessible(true);
+    public void currentOrderActivityVisibilityTest() throws UiObjectNotFoundException {
+//        try {
+            // Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            // activityReferences.setAccessible(true);
 
             //============================= GO TO CURRENT ORDER ACTIVITY ===========================
             goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
 
-            assertTrue(VisibilityChecker.isCurrentOrderActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isCurrentOrderActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //======================== RETURN TO MAIN ACTIVITY =====================================
             returnToMainActivity();
 
-            assertFalse(VisibilityChecker.isCurrentOrderActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isCurrentOrderActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //========RETURN TO CURRENT ORDER ACTIVITY AND PRESS HOME BUTTON =======================
             goToActivity("smartloc.truckPhone:id/button_current_order", "smartloc.truckPhone:id/curr_order_title");
 
             pressHomeButton();
 
-            assertFalse(VisibilityChecker.isCurrentOrderActivityVisible());
-            assertFalse(VisibilityChecker.isAppVisible());
-            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isCurrentOrderActivityVisible());
+            assertFalse(visibilityChecker.isAppVisible());
+            assertEquals(0, visibilityChecker.getActivityReferences());
 
-        } catch (NoSuchFieldException ex) {
-            System.out.println(ex.getMessage());
-        } catch (IllegalAccessException ex) {
-            System.out.println(ex.getMessage());
-        } catch (UiObjectNotFoundException ex) {
-            System.out.println(ex.getMessage());
-        }
+//        } catch (NoSuchFieldException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (IllegalAccessException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (UiObjectNotFoundException ex) {
+//            System.out.println(ex.getMessage());
+//        }
     }
 
     @Test
-    public void allOrdersActivityVisibilityTest() {
-        try {
-            Field activityReferences = Main.class.getDeclaredField("activityReferences");
-            activityReferences.setAccessible(true);
+    public void allOrdersActivityVisibilityTest() throws UiObjectNotFoundException {
+//        try {
+            // Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            // activityReferences.setAccessible(true);
 
             //========================= GO TO ALL ORDERS ACTIVITY ==================================
             goToActivity("smartloc.truckPhone:id/button_all_orders", "smartloc.truckPhone:id/but_quick_messages");
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isAllOrdersActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isAllOrdersActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //================ RETURN TO MAIN ACTIVITY =============================================
             returnToMainActivity();
 
-            assertFalse(VisibilityChecker.isAllOrdersActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isAllOrdersActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //===================== RETURN TO ALL ORDERS ACTIVITY ==================================
             goToActivity("smartloc.truckPhone:id/button_all_orders", "smartloc.truckPhone:id/but_quick_messages");
 
             pressHomeButton();
 
-            assertFalse(VisibilityChecker.isAllOrdersActivityVisible());
-            assertFalse(VisibilityChecker.isAppVisible());
-            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isAllOrdersActivityVisible());
+            assertFalse(visibilityChecker.isAppVisible());
+            assertEquals(0, visibilityChecker.getActivityReferences());
 
-        } catch (NoSuchFieldException ex) {
-            System.out.println(ex.getMessage());
-        } catch (IllegalAccessException ex) {
-            System.out.println(ex.getMessage());
-        } catch (UiObjectNotFoundException ex) {
-            System.out.println(ex.getMessage());
-        }
+//        } catch (NoSuchFieldException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (IllegalAccessException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (UiObjectNotFoundException ex) {
+//            System.out.println(ex.getMessage());
+//        }
     }
 
     @Test
-    public void messagesActivityVisibilityTest() {
-        try {
-            Field activityReferences = Main.class.getDeclaredField("activityReferences");
-            activityReferences.setAccessible(true);
+    public void messagesActivityVisibilityTest() throws UiObjectNotFoundException {
+//        try {
+            // Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            // activityReferences.setAccessible(true);
 
             goToActivity("smartloc.truckPhone:id/button_messages_main", "smartloc.truckPhone:id/text_msgs_but_photo_new");
 
-            assertFalse(VisibilityChecker.isMainActivityVisible());
-            assertTrue(VisibilityChecker.isMessagesActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMainActivityVisible());
+            assertTrue(visibilityChecker.isMessagesActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //================= RETURN TO MAIN ACTIVITY ============================================
             returnToMainActivity();
-            assertFalse(VisibilityChecker.isMessagesActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMessagesActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //================== RETURN TO MESSAGES ACTIVITY =======================================
             goToActivity("smartloc.truckPhone:id/button_messages_main", "smartloc.truckPhone:id/text_msgs_but_photo_new");
 
             pressHomeButton();
 
-            assertFalse(VisibilityChecker.isMessagesActivityVisible());
-            assertFalse(VisibilityChecker.isAppVisible());
-            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isMessagesActivityVisible());
+            assertFalse(visibilityChecker.isAppVisible());
+            assertEquals(0, visibilityChecker.getActivityReferences());
 
-        } catch (NoSuchFieldException ex) {
-            System.out.println(ex.getMessage());
-        } catch (IllegalAccessException ex) {
-            System.out.println(ex.getMessage());
-        } catch (UiObjectNotFoundException ex) {
-            System.out.println(ex.getMessage());
-        }
+//        } catch (NoSuchFieldException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (IllegalAccessException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (UiObjectNotFoundException ex) {
+//            System.out.println(ex.getMessage());
+//        }
     }
 
     @Test
-    public void quickMessagesVisibilityTest() {
-        try {
-            Field activityReferences = Main.class.getDeclaredField("activityReferences");
-            activityReferences.setAccessible(true);
+    public void quickMessagesVisibilityTest() throws UiObjectNotFoundException {
+//        try {
+            // Field activityReferences = Main.class.getDeclaredField("activityReferences");
+            // activityReferences.setAccessible(true);
 
             //============== GO TO QUICK MESSAGES ACTIVITY =========================================
             goToActivity("smartloc.truckPhone:id/button_quick_messages_main", "smartloc.truckPhone:id/quick_msgs_but_loading_arrived");
 
-            assertTrue(VisibilityChecker.isQuickMessagesActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
-            assertEquals(1, (int) activityReferences.get(Main.getInstance()));
+            assertTrue(visibilityChecker.isQuickMessagesActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
+            assertEquals(1, visibilityChecker.getActivityReferences());
 
             //=================== RETURN TO MAIN ACTIVITY ==========================================
             returnToMainActivity();
 
-            assertFalse(VisibilityChecker.isQuickMessagesActivityVisible());
-            assertTrue(VisibilityChecker.isAppVisible());
+            assertFalse(visibilityChecker.isQuickMessagesActivityVisible());
+            assertTrue(visibilityChecker.isAppVisible());
 
             //================= RETURN TO QUICK MESSAGES ACTIVITY ==================================
             goToActivity("smartloc.truckPhone:id/button_quick_messages_main", "smartloc.truckPhone:id/quick_msgs_but_loading_arrived");
 
             pressHomeButton();
 
-            assertFalse(VisibilityChecker.isQuickMessagesActivityVisible());
-            assertFalse(VisibilityChecker.isAppVisible());
-            assertEquals(0, (int) activityReferences.get(Main.getInstance()));
+            assertFalse(visibilityChecker.isQuickMessagesActivityVisible());
+            assertFalse(visibilityChecker.isAppVisible());
+            assertEquals(0, visibilityChecker.getActivityReferences());
 
-        } catch (NoSuchFieldException ex) {
-            System.out.println(ex.getMessage());
-        } catch (IllegalAccessException ex) {
-            System.out.println(ex.getMessage());
-        } catch (UiObjectNotFoundException ex) {
-            System.out.println(ex.getMessage());
-        }
+//        } catch (NoSuchFieldException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (IllegalAccessException ex) {
+//            System.out.println(ex.getMessage());
+//        } catch (UiObjectNotFoundException ex) {
+//            System.out.println(ex.getMessage());
+//        }
     }
 
     private void goToActivity(String startBtnResource, String targetObjectResource) throws UiObjectNotFoundException {

@@ -22,6 +22,7 @@ import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProvider
 import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProviderNet;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
@@ -32,7 +33,6 @@ import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.main.model.ReqsStorage;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
@@ -43,6 +43,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.AsyncHttpRequest;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
@@ -66,6 +67,7 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServe
 import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.ActvDebug;
 
 
@@ -81,6 +83,7 @@ public interface AppGraph {
     Permissions permissions();
     AuthenticationChecker authenticationChecker();
     AppState appState();
+    VisibilityChecker visibilityChecker();
     Info info();
     Util util();
     HttpsTester httpsTester();
@@ -153,4 +156,5 @@ public interface AppGraph {
     void inject(ActvOrdersAll actvOrdersAll);
     void inject(ActvDebug actvDebug);
     void inject(DlgLocTrackerStartFrag dlgLocTrackerStartFrag);
+    void inject(DlgAskPhoneFrag dlgAskPhoneFrag);
 }

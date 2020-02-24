@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
-import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -21,8 +20,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import lombok.Getter;
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
@@ -53,6 +50,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -69,15 +67,15 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
-    // Internal variables to track application and activity visibility
-    private int activityReferences = 0;
-    private boolean isActivityChangingConfiguration = false;
-    private boolean isAppInForeground = false;
-    private boolean isMainActivityForeground = false;
-    private boolean isMessagesActivityForeground = false;
-    private boolean isAllOrdersActivityForeground = false;
-    private boolean isCurrentOrderActivityForeground = false;
-    private boolean isQuickMessagesActivityForeground = false;
+//    // Internal variables to track application and activity visibility
+//    private int activityReferences = 0;
+//    private boolean isActivityChangingConfiguration = false;
+//    private boolean isAppInForeground = false;
+//    private boolean isMainActivityForeground = false;
+//    private boolean isMessagesActivityForeground = false;
+//    private boolean isAllOrdersActivityForeground = false;
+//    private boolean isCurrentOrderActivityForeground = false;
+//    private boolean isQuickMessagesActivityForeground = false;
 
 //    // TODO make test of it!
 //    /**
@@ -103,17 +101,18 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     // late-created
     // .............................................................................................
     @Inject protected AppState appState;
-    @Inject protected LocTracker locTracker;
-    @Inject protected LocActivator locActivator;
-    @Inject protected Util util;
     @Inject protected MainStorage mainStorage;
     @Inject protected ReqsStorage reqsStorage;
     @Inject protected SendStorage sendStorage;
-    @Inject protected MessagesStorage messagesStorage;
     @Inject protected LocStorage locStorage;
     @Inject protected OrdersStorage ordersStorage;
+    @Inject protected MessagesStorage messagesStorage;
+    @Inject protected LocTracker locTracker;
+    @Inject protected LocActivator locActivator;
+    @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;
     @Inject Dialogs dialogs;
+    @Inject VisibilityChecker visibilityChecker;
 
 
     // .............................................................................................
@@ -162,22 +161,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
-        if (++activityReferences == 1 && !isActivityChangingConfiguration) {
-            isAppInForeground = true;
-        }
-
-        if (activity instanceof ActvMain) {
-            isMainActivityForeground = true;
-        } else if (activity instanceof ActvMessages) {
-            isMessagesActivityForeground = true;
-        } else if (activity instanceof ActvOrdersAll) {
-            isAllOrdersActivityForeground = true;
-        } else if (activity instanceof ActvOrderCurrent) {
-            isCurrentOrderActivityForeground = true;
-        } else if (activity instanceof ActvMessagesQuick) {
-            isQuickMessagesActivityForeground = true;
-//>>>>>>> development
-        }
+        visibilityChecker.startVisibility(activity);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -207,38 +191,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        setWaitForInput(false);
     }
 
-    // TODO Dominik - verify master-development merge choice
-//<<<<<<< HEAD
-//    public void onActivityStopped(Activity activity) {
-//=======
     @Override
     public void onActivityStopped(Activity activity) {
         MyLog.i(TAG, "ACTIVITY STOPPED");
-//>>>>>>> development
-        isActivityChangingConfiguration = activity.isChangingConfigurations();
-
-        if (!isActivityChangingConfiguration) {
-            if (--activityReferences == 0) {
-                isAppInForeground = false;
-            }
-
-            // TODO Dominik - verify master-development merge choice
-//<<<<<<< HEAD
-//            if (activity instanceof  ActvMain) {
-//=======
-            if (activity instanceof ActvMain) {
-//>>>>>>> development
-                isMainActivityForeground = false;
-            } else if (activity instanceof ActvMessages) {
-                isMessagesActivityForeground = false;
-            } else if (activity instanceof ActvOrdersAll) {
-                isAllOrdersActivityForeground = false;
-            } else if (activity instanceof ActvOrderCurrent) {
-                isCurrentOrderActivityForeground = false;
-            } else if (activity instanceof ActvMessagesQuick) {
-                isQuickMessagesActivityForeground = false;
-            }
-        }
+        visibilityChecker.stopVisibility(activity);
     }
 
     @Override
@@ -256,7 +212,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private void init() {
 
         // instantiate late-created components
-        sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
+//        sharedPrefs = getSharedPreferences(SHARED_PREFERENCES_NAME, Context.MODE_PRIVATE);
 
 //        mainStorage = new MainStorage(sharedPrefs);
 //        messagesStorage = new StorageMsgs(sharedPrefs);
@@ -557,7 +513,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
 
-
     //----------------------------------------------------------------------------------------------
     public void exitWithLocationSave(Activity activity) {
         locReadSave.saveCurrentLocation();
@@ -565,87 +520,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
         System.exit(1);
-    }
-
-    //============================== VISIBILITY CHECKING============================================
-    // TODO Dominik - verify master-development merge choice
-//    public boolean getIsAppInForeground() {
-//        return isAppInForeground;
-//    }
-//
-//    public boolean getIsMainActivityForeground() {
-//        return isMainActivityForeground;
-//    }
-//
-//    public boolean getIsMessaggesActivityForeground() {
-//        return isMessagesActivityForeground;
-//    }
-//
-//    public boolean getIsAllOrdersActivityForeground() {
-//        return isAllOrdersActivityForeground;
-//    }
-
-
-    //GETTERS
-    //==============================================================================================
-//    public MainStorage getMainStorage() {
-//        return mainStorage;
-//    }
-//    public StorageMsgs getMessagesStorage() {
-//        return messagesStorage;
-//    }
-//    public OrdersStorage getOrdersStorage() {return ordersStorage;}
-//    public LocStorage getLocStorage() {return locStorage;}
-//    public ReqsStorage getReqsStorage() {return reqsStorage;}
-//    public SendStorage getSendStorage() {return sendStorage;}
-//
-//    @NonNull
-//    public Sender getSender() {
-//        return schedulerMailbox;
-//    }
-//
-//    @NonNull
-//    public Receiver getReceiver() {
-//        return receiver;
-//    }
-//
-//    public LocTracker getLocTracker() {
-//        return locTracker;
-//    }
-//
-//    @NonNull
-//    public GlobalJavascriptInterface getJavascriptInterface() {
-//        return javascriptInterface;
-//    }
-//
-//    @NonNull
-//    public TrackingAutoActivator getTrackingAutoActivator() {
-//        return trackingAutoActivator;
-//    }
-
-    //============================ VISIBILITY CHECKING =============================================
-    public boolean getIsAppInForeground() {
-        return isAppInForeground;
-    }
-
-    public boolean getIsMainActivityForeground() {
-        return isMainActivityForeground;
-    }
-
-    public boolean getIsMessagesActivityForeground() {
-        return isMessagesActivityForeground;
-    }
-
-    public boolean getIsAllOrdersActivityForeground() {
-        return isAllOrdersActivityForeground;
-    }
-
-    public boolean getIsCurrentOrderActivityForeground() {
-        return isCurrentOrderActivityForeground;
-    }
-
-    public boolean getIsQuickMessagesActivityForeground() {
-        return isQuickMessagesActivityForeground;
     }
 
 //    public void setWaitForInput(boolean wait) { waitForInput = wait; }
