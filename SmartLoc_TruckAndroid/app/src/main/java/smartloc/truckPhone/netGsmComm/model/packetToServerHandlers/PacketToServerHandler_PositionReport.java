@@ -10,28 +10,34 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
 @Singleton
 public class PacketToServerHandler_PositionReport extends PacketToServerHandler {
-    
+
     private SendStorage sendStorage;
+    private PacketFactory packetFactory;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketToServerHandler_PositionReport(@NonNull SendStorage sendStorage) {
+    public PacketToServerHandler_PositionReport(
+            @NonNull SendStorage sendStorage,
+            @NonNull PacketFactory packetFactory) {
+
         this.sendStorage = sendStorage;
+        this.packetFactory = packetFactory;
     }
 
 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     public Packet build(String timestamp, String longitude, String latitude) {
-        return new Packet(
+        return packetFactory.get(
                 EPacketTypeToServer.POSITION_REPORT,
                 sendStorage.takeNextInternalPacketID(),
                 timestamp,
@@ -52,7 +58,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
             timeAndCoords.addAll(packet.getVars());
         }
 
-        return new Packet(
+        return packetFactory.get(
                 EPacketTypeToServer.POSITION_REPORT,
                 sendStorage.takeNextInternalPacketID(),
                 timeAndCoords);

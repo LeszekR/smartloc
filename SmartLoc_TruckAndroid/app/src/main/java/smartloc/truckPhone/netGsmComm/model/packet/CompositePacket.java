@@ -7,7 +7,7 @@ import java.util.regex.Pattern;
 
 import javax.inject.Inject;
 
-import androidx.annotation.NonNull;
+import lombok.Getter;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 
 
@@ -15,10 +15,10 @@ import smartloc.truckPhone.netGsmComm.model.SendStorage;
 public class CompositePacket {
 
     private final static String LOG_TAG = "COMPOSITE";
-    private List<Packet> packets;
+    @Getter private List<Packet> packets;
     
-    @Inject
-    protected SendStorage sendStorage;
+    @Inject protected SendStorage sendStorage;
+    @Inject protected PacketFactory packetFactory;
 
 
     // Constructor
@@ -31,7 +31,7 @@ public class CompositePacket {
                 continue;
 
             int internalPacketID = sendStorage.takeNextInternalPacketID();
-            packets.add(new Packet(packetString, internalPacketID, fromServer));
+            packets.add(packetFactory.get(packetString, internalPacketID, fromServer));
         }
     }
 
@@ -49,27 +49,27 @@ public class CompositePacket {
 
     // Public
     //==============================================================================================
-    /**
-     * <p>Turns all packets of this <code>CompositePacket</code> into one string separating them
-     * with <code>PACKET_SEPARATOR</code> from {@link PacketFormat}.
-     */
-    @NonNull
-    public String toSendableString() {
+//    /**
+//     * <p>Turns all packets of this <code>CompositePacket</code> into one string separating them
+//     * with <code>PACKET_SEPARATOR</code> from {@link PacketFormat}.
+//     */
+//    @NonNull
+//    public String toSendableString() {
+//
+//        StringBuilder sb = new StringBuilder();
+//
+//        for (Packet packet : packets) {
+//            sb.append(PacketFormat.PACKET_SEPARATOR);
+//            sb.append(packet.toSendableString());
+//        }
+//
+//        return sb.toString().substring(1);
+//    }
+//
 
-        StringBuilder sb = new StringBuilder();
-
-        for (Packet packet : packets) {
-            sb.append(PacketFormat.PACKET_SEPARATOR);
-            sb.append(packet.toSendableString());
-        }
-
-        return sb.toString().substring(1);
-    }
-
-
-    //Getters
-    //==============================================================================================
-    public List<Packet> getPackets() {
-        return packets;
-    }
+//    //Getters
+//    //==============================================================================================
+//    public List<Packet> getPackets() {
+//        return packets;
+//    }
 }

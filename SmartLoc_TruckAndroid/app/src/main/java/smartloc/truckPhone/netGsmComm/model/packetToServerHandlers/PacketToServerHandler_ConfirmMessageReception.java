@@ -6,11 +6,10 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
-import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
 
 
 //==================================================================================================
@@ -18,7 +17,7 @@ import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 public class PacketToServerHandler_ConfirmMessageReception extends PacketToServerHandler {
 
     private SendStorage sendStorage;
-    private LocReadSave locReadSave;
+    private PacketFactory packetFactory;
 
 
     // CONSTRUCTOR
@@ -26,25 +25,19 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     @Inject
     public PacketToServerHandler_ConfirmMessageReception(
             @NonNull SendStorage sendStorage,
-            @NonNull LocReadSave locReadSave) {
+            @NonNull PacketFactory packetFactory) {
 
         this.sendStorage = sendStorage;
-        this.locReadSave = locReadSave;
+        this.packetFactory = packetFactory;
     }
 
 
     // PUBLIC
     //==============================================================================================
     public Packet build(int textMessageID) {
-
-        Position position = locReadSave.getLocationForMessage();
-
-        return new Packet(
+        return packetFactory.get(
                 EPacketTypeToServer.CONFIRMED_MESSAGE_RECEPTION,
                 sendStorage.takeNextInternalPacketID(),
-                position.getTime(),
-                position.getLongitude(),
-                position.getLatitude(),
                 String.valueOf(textMessageID));
     }
 

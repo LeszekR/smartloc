@@ -27,9 +27,9 @@ public class LocUtil {
 
 
     // =============================================================================================
-    public Position getPosition(Location location) {
+    public Position getPosition(Location location, boolean fullTimestamp) {
         if (location != null)
-            return new Position(location, false);
+            return new Position(location, fullTimestamp);
         else {
             // We have no position therefore we only record time
             String time = CompressorTools.shortenTimestampStr(String.valueOf(util.getCurrentTimestamp()));

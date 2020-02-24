@@ -61,7 +61,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
         if (messageUtility.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
 
         TextMessage newMessage = new TextMessage(text, true);
         newMessage.setSender(sender);
@@ -70,7 +70,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
         newMessage.setReceivedTimestampSeconds(System.currentTimeMillis() / 1000);
 
         messages.add(newMessage);
-        messagesStorage.setTextMessages(messages);
+        messagesStorage.setMessageSet(messages);
 
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }

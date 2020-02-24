@@ -9,11 +9,10 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
-import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
@@ -22,7 +21,7 @@ import smartloc.truckPhone.utils.BinaryDataWrapper;
 public class PacketToServerHandler_MessageWithImage extends PacketToServerHandler {
 
     private SendStorage sendStorage;
-    private LocReadSave locReadSave;
+    private PacketFactory packetFactory;
 
 
     // CONSTRUCTOR
@@ -30,10 +29,10 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     @Inject
     public PacketToServerHandler_MessageWithImage(
             @NonNull SendStorage sendStorage,
-            @NonNull LocReadSave locReadSave) {
+            @NonNull PacketFactory packetFactory) {
 
         this.sendStorage = sendStorage;
-        this.locReadSave = locReadSave;
+        this.packetFactory = packetFactory;
     }
 
 
@@ -41,15 +40,10 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     //==============================================================================================
     @NonNull
     public Packet build(String text, @Nullable Bitmap photo, int textMessageID) {
-        Position position = locReadSave.getLocationForMessage();
-
-        Packet packet = new Packet(
+        Packet packet = packetFactory.get(
                 EPacketTypeToServer.MESSAGE_WITH_IMAGE,
                 sendStorage.takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
-                position.getTime(),
-                position.getLongitude(),
-                position.getLatitude(),
                 text);
 
         if (photo != null) {

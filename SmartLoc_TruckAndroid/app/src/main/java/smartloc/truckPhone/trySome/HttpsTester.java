@@ -1,8 +1,6 @@
 package smartloc.truckPhone.trySome;
 
-import android.app.Activity;
 import android.os.AsyncTask;
-import androidx.annotation.NonNull;
 import android.widget.Toast;
 
 import java.io.IOException;
@@ -12,27 +10,40 @@ import java.io.Reader;
 import java.io.UnsupportedEncodingException;
 import java.net.URL;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
 import javax.net.ssl.HttpsURLConnection;
 
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.utils.debugTools.MyLog;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
+@Singleton
 public class HttpsTester extends AsyncTask<Void, Void, String> {
 
     private static final String LOG_TAG = "HttpTester";
 
-    Activity context;
+    private Main context;
+    private SchedulerMailbox schedulerMailbox;
+    private Util util;
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    public HttpsTester(Activity context) {
+    @Inject
+    public HttpsTester(
+            @NonNull Main context,
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull Util util) {
+
         this.context = context;
+        this.schedulerMailbox = schedulerMailbox;
+        this.util = util;
     }
 
 
@@ -56,9 +67,9 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
 //        String tx = connectWiki();
 //        return tx;
 
-        Main.getInstance().getScheduler().schedulePasswordRequest("mock_HttpTester_firebase");
-        Sender authCkeck = new Sender();
-        authCkeck.trySendScheduledPackets();
+        schedulerMailbox.schedulePasswordRequest("mock_HttpTester_firebase");
+//        Sender authCkeck = new Sender();
+//        authCkeck.trySendScheduledPackets();
         return null;
     }
 
@@ -97,7 +108,7 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
                 result = readStream(stream, 100);
             }
         } catch (IOException e) {
-            MyLog.e(LOG_TAG, "Could not create an async http request: " + Util.exceptionToString(e));
+            MyLog.e(LOG_TAG, "Could not create an async http request: " + util.exceptionToString(e));
             return "Błąd połączenia";
         }
         return result;

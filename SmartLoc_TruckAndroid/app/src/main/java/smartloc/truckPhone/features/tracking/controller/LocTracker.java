@@ -74,6 +74,7 @@ public class LocTracker {
     private LocProvider locProvider;
     private SchedulerMailbox schedulerMailbox;
     private LocStorage locStorage;
+    private Util util;
 
     @Setter
     private MainTaskRunner mainTaskRunner;
@@ -90,7 +91,8 @@ public class LocTracker {
                       @NonNull LocTaskRunner locTaskRunner,
                       @NonNull LocProvider locProvider,
                       @NonNull SchedulerMailbox schedulerMailbox,
-                      @NonNull LocStorage locStorage) {
+                      @NonNull LocStorage locStorage,
+                      @NonNull Util util) {
 
         this.main = main;
         this.appState = appState;
@@ -99,6 +101,7 @@ public class LocTracker {
         this.locProvider = locProvider;
         this.schedulerMailbox = schedulerMailbox;
         this.locStorage = locStorage;
+        this.util = util;
 
         // This creates circular dependency.
         // Yet it delivers necessary feedback for locTaskRunner to adjust locProvider's interval
@@ -206,7 +209,7 @@ public class LocTracker {
     //----------------------------------------------------------------------------------------------
     public void speedUpTracking(long fastTrackDuration) {
         long extension = Math.min(fastTrackDuration, Config.TRACK_FAST_MAX_DURATION);
-        long endTime = Util.getCurrentTimestamp() + extension;
+        long endTime = util.getCurrentTimestamp() + extension;
         locStorage.setTimeFastTracking(endTime);
 
         TaskParams params = new TaskParams(true, null, false);

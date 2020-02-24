@@ -4,9 +4,9 @@ import javax.inject.Singleton;
 
 import dagger.Component;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
 import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.controller.MessageUtility;
+import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
@@ -15,7 +15,6 @@ import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.LocUtil;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
 import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
@@ -33,6 +32,7 @@ import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
@@ -42,10 +42,13 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.AsyncHttpRequest;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Activation;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
@@ -60,6 +63,7 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServe
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
+import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.ActvDebug;
@@ -79,6 +83,7 @@ public interface AppGraph {
     AppState appState();
     Info info();
     Util util();
+    HttpsTester httpsTester();
 
     GlobalJavascriptInterface javascriptInterface();
 
@@ -92,6 +97,9 @@ public interface AppGraph {
     RawSender rawSender();
     RawSenderHttp rawSenderHttp();
     RawSenderSms rawSenderSms();
+
+    PacketUtil packetUtil();
+    PacketFactory packetFactory();
 
     PacketToServerHandlers packetToServerHandlers();
     PacketToServerHandler_PositionReport packetToServerHandler_PositionReport();
@@ -117,7 +125,7 @@ public interface AppGraph {
     LocTaskRunner locTaskRunner();
     LocProviderGps locProviderGps();
     LocProviderNet locProviderNet();
-    LocReadSave locReadSave();
+//    LocReadSave locReadSave();
     LocUtil locUtil();
     LocActivator locActivator();
     TrackingAutoActivator trackingAutoActivator();
@@ -130,6 +138,9 @@ public interface AppGraph {
     OrdersStorage storageOrders();
     OrderUtility orderUtility();
     OrderUIUtility orderUIUtility();
+
+    AsyncHttpRequest asyncHttpRequest();
+    HttpFeedbackBox httpFeedbackBox();
 
     Receiver receiver();
     RawReceiver rawReceiver();

@@ -48,7 +48,7 @@ public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFro
     //==============================================================================================
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
 
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
         boolean changedAnything = false;
 
         for (TextMessage message : messages) {
@@ -59,7 +59,7 @@ public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFro
         }
 
         if( changedAnything ) {
-            messagesStorage.setTextMessages(messages);
+            messagesStorage.setMessageSet(messages);
             ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
         }
     }

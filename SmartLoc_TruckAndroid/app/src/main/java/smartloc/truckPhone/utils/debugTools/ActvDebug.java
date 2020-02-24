@@ -13,8 +13,10 @@ import java.util.HashSet;
 import java.util.Set;
 
 import javax.inject.Inject;
+import javax.inject.Singleton;
 
 import androidx.annotation.Nullable;
+import dagger.Lazy;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
@@ -30,16 +32,19 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
+@Singleton
 public class ActvDebug extends BaseActivity {
 
     private static final String LOG_TAG = "ActvDebug";
 
     @Inject protected AppState appState;
+    @Inject protected PacketUtil packetUtil;
     @Inject protected Util util;
     @Inject protected SchedulerMailbox schedulerMailbox;
     @Inject protected LocReadSave locReadSave;
@@ -48,7 +53,8 @@ public class ActvDebug extends BaseActivity {
     @Inject protected SendStorage sendStorage;
     @Inject protected OrdersStorage ordersStorage;
     @Inject protected SchedulerOutbox schedulerOutbox;
-
+    // TODO create Dagger Module providing Lazy<HttpsTester>
+    @Inject Lazy<HttpsTester> httpsTesterLazy;
 
 
     // BASE ACTIVITY
@@ -77,7 +83,7 @@ public class ActvDebug extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     public void buttonHttpsTestOnClick(View view) {
         Toast.makeText(this, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
-        new HttpsTester(this).execute();
+        httpsTesterLazy.get().execute();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -120,15 +126,15 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonRemoveAllTextMessagesOnClick(View view) {
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
         messages.clear();
-        messagesStorage.setTextMessages(messages);
+        messagesStorage.setMessageSet(messages);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearPasswordOnClick(View view) {
         reqsStorage.setPassword(null);
-        messagesStorage.setNextTextMessageID(-1);
+        messagesStorage.setNextMessageID(-1);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -138,7 +144,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonClearTextMessagesOnClick(View view) {
-        messagesStorage.setTextMessages(new HashSet<TextMessage>());
+        messagesStorage.setMessageSet(new HashSet<TextMessage>());
     }
 
     //----------------------------------------------------------------------------------------------
@@ -153,7 +159,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
-        messagesStorage.setNextTextMessageID(0);
+        messagesStorage.setNextMessageID(0);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -178,7 +184,7 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowNextMessageIDOnClick(View view) {
-        int nextMessageID = messagesStorage.peekAtNextTextMessageID();
+        int nextMessageID = messagesStorage.peekNextMessageID();
 
         Toast.makeText(this, String.valueOf(nextMessageID), Toast.LENGTH_SHORT).show();
     }
@@ -237,7 +243,7 @@ public class ActvDebug extends BaseActivity {
 
             sb.append(String.valueOf(index + 1));
             sb.append(") ");
-            sb.append(packet.toSendableString());
+            sb.append(packetUtil.toSendableString(packet));
 
             index++;
         }
@@ -247,13 +253,13 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
             if (message.isFromServer() )
                 message.setViewConfirmationSentToServer(false);
         }
 
-        messagesStorage.setTextMessages(messages);
+        messagesStorage.setMessageSet(messages);
     }
 
 

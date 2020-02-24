@@ -8,39 +8,44 @@ import java.util.Map;
 
 import javax.inject.Inject;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import lombok.Setter;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 //==================================================================================================
-class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
+public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     private static final String LOG_TAG = "AsyncHttpRequest";
 
-    private final CompositePacket compositePacket;
-    @Nullable
-    private String usedPassword;
-
-    @Nullable
-    private String response;
+    @Nullable private String usedPassword;
+    @Nullable private String response;
     private int statusCode = -1;
 
-    @Inject
-    protected ReqsStorage reqsStorage;
-    @Inject
-    protected RawSenderHttp rawSenderHttp;
 
+    @Setter private CompositePacket compositePacket;
+    @Setter protected RawSenderHttp rawSenderHttp;
+
+    private ReqsStorage reqsStorage;
+    private PacketUtil packetUtil;
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    AsyncHttpRequest(CompositePacket compositePacket) {
-        this.compositePacket = compositePacket;
+    @Inject
+    AsyncHttpRequest(
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull PacketUtil packetUtil) {
+
+        this.reqsStorage = reqsStorage;
+        this.packetUtil = packetUtil;
     }
 
 
@@ -64,7 +69,7 @@ class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
             params.put(Config.PASSWORD_KEY, password);
 
         // payload - packets we want to send to the server
-        params.put(Config.COMPOSITE_PACKET_KEY, compositePacket.toSendableString());
+        params.put(Config.COMPOSITE_PACKET_KEY, packetUtil.toSendableString(compositePacket));
 
         // picture, if found it in a packet - but only one per one transmission
         BinaryDataWrapper data = null;

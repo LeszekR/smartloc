@@ -3,12 +3,12 @@ package smartloc.truckPhone.features.messages.model;
 import java.util.Date;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
+// TODO clean this class - leave only data, move methods to other singleton class
 public class TextMessage implements Comparable<TextMessage> {
+
     //Data
     private int textMessageID = -1; // not unique! because could be either assigned by us or by the server
     private String message;
@@ -54,14 +54,14 @@ public class TextMessage implements Comparable<TextMessage> {
         return sender;
     }
 
-    @Nullable
-    public String getPhoto() {
-        return Main.getInstance().getMessagesStorage().getTextMessagePhoto(this);
-    }
-
-    public void setPhoto(@NonNull String photo) {
-        Main.getInstance().getMessagesStorage().setTextMessagePhoto(this, photo);
-    }
+//    @Nullable
+//    public String getPhoto() {
+//        return Main.getInstance().getMessagesStorage().getTextMessagePhoto(this);
+//    }
+//
+//    public void setPhoto(@NonNull String photo) {
+//        Main.getInstance().getMessagesStorage().setTextMessagePhoto(this, photo);
+//    }
 
     public long getSentTimestampSeconds() {
         return sentTimestampSeconds;

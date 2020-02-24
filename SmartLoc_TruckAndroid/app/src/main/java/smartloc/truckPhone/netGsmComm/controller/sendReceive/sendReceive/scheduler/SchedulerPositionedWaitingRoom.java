@@ -11,18 +11,18 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 
 
 // =================================================================================================
 /**
- * Keeps queue with <tt>Packets</tt> waiting for fresh <tt>Position</tt>.
+ * Holds queue with <tt>Packets</tt> waiting for fresh <tt>Position</tt>.
  * <br>
- * The moment new <tt>Position</tt> comes from implementation of <tt>LocProvider</tt> -
- * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>Sender</tt> to send them immediately.
+ * The moment new <tt>Location</tt> comes from implementation of <tt>LocProvider</tt> -
+ * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>Scheduler</tt> to schedule them all for
+ * immediate sending to server.
  */
 @Singleton
 public class SchedulerPositionedWaitingRoom {
@@ -31,6 +31,7 @@ public class SchedulerPositionedWaitingRoom {
 
     private SchedulerOutbox scheduler;
     private Sender sender;
+    private PacketUtil packetUtil;
     private LinkedBlockingQueue<Packet> queue = new LinkedBlockingQueue<>();
 
 
@@ -38,11 +39,13 @@ public class SchedulerPositionedWaitingRoom {
     // =============================================================================================
     @Inject
     public SchedulerPositionedWaitingRoom(
-            SchedulerOutbox schedulerOutbox,
-            Sender sender) {
+            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull Sender sender,
+            @NonNull PacketUtil packetUtil) {
 
         this.scheduler = schedulerOutbox;
         this.sender = sender;
+        this.packetUtil = packetUtil;
     }
 
 
@@ -92,32 +95,13 @@ public class SchedulerPositionedWaitingRoom {
 
             while (iterator.hasNext()) {
                 packet = iterator.next();
-                setPosition(packet, location, increment);
-                increment++;
-                scheduler.schedule(packet, false);
+                packetUtil.setPositionInPacket(packet, location, increment++);
+                scheduler.schedule(packet, false);  // don't send here yet - you will at the end here
             }
             releaseQueue.clear();
         }
 
         // TODO should sending Packets with Positions be sent to other thread ?
         sender.trySendScheduledPackets();
-    }
-
-
-    // PRIVATE
-    // =============================================================================================
-    /**
-     * Adds new <tt>Position</tt> to each <tt>Packet</tt>,
-     * <br>Makes each <tt>Position.timestamp</tt> incrementally bigger for each packet to keep
-     * in the system the order of their arrival.
-     * @param packet <tt>Packet</tt> waiting for new <tt>Position</tt>
-     * @param location freshly received <tt>Location</tt>
-     * @param increment small addition to <tt>Packet's timestamp</tt> that keeps it in order with others
-     */
-    private void setPosition(@NonNull Packet packet, @Nullable Location location, int increment) {
-        // makes Position.timestamp incrementally bigger for each packet to keep the order of their arrival in the system
-        // adds the position to each packet
-        // TODO implement setPosition to enable release of Packetes waiting for Position
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "setPosition", TAG);
     }
 }

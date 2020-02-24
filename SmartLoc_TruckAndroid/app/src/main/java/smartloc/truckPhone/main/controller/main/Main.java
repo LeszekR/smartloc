@@ -32,7 +32,6 @@ import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
@@ -100,14 +99,12 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected GlobalJavascriptInterface javascriptInterface;
     @Inject protected AuthenticationChecker authenticationChecker;
     @Inject protected TrackingAutoActivator trackingAutoActivator;
-    @Inject protected LocReadSave locationRecorder;
 
     // late-created
     // .............................................................................................
     @Inject protected AppState appState;
     @Inject protected LocTracker locTracker;
     @Inject protected LocActivator locActivator;
-    @Inject protected LocReadSave locReadSave;
     @Inject protected Util util;
     @Inject protected MainStorage mainStorage;
     @Inject protected ReqsStorage reqsStorage;
@@ -380,10 +377,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         if (appState.isTrackingOn() && !locTracker.isRunning())
 //            locTracker.start();
 
-        // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc
-        // for <code>LocTracker</code>.
-        if (locTracker.isRunning())
-            locationRecorder.update();
+//        // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc
+//        // for <code>LocTracker</code>.
+//        if (locTracker.isRunning())
+//            locationRecorder.update();
 
         // Checks if the period of tracking  to remain inactive has passed (period chosen by the user),
         // if yes - activates tracking.

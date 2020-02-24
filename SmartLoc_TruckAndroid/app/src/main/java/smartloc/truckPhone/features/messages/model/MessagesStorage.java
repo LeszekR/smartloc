@@ -21,10 +21,10 @@ import smartloc.truckPhone.main.controller.main.Main;
 public class MessagesStorage extends StorageBase {
 
     private static final String TEXT_MESSAGES = "messages";
-    private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
+    private static final String TEXT_MESSAGES_PHOTOS = "messagePhotoMap";
 
-    private JsonEntry<Set<TextMessage>> textMessagesData;
-    private JsonEntry<Map<Integer, String>> textMessagesPhotos;
+    private JsonEntry<Set<TextMessage>> messagesSet;
+    private JsonEntry<Map<Integer, String>> messagePhotoMap;
 
     private enum EMsgsStorage {
         NEXT_TEXT_MESSAGE_ID
@@ -37,13 +37,13 @@ public class MessagesStorage extends StorageBase {
     public MessagesStorage(Main main) {
         super(main, "STORAGE_MESSAGES");
 
-        textMessagesData = new JsonEntry<Set<TextMessage>>(
+        messagesSet = new JsonEntry<Set<TextMessage>>(
                 TEXT_MESSAGES,
                 getSharedPreferences(),
                 new HashSet<TextMessage>(),
                 new TypeToken<Set<TextMessage>>() {}.getType());
 
-        textMessagesPhotos = new JsonEntry<Map<Integer, String>>(
+        messagePhotoMap = new JsonEntry<Map<Integer, String>>(
                 TEXT_MESSAGES_PHOTOS,
                 getSharedPreferences(),
                 new HashMap<Integer, String>(),
@@ -72,7 +72,7 @@ public class MessagesStorage extends StorageBase {
     // TODO replace or remove with new app flow ************************************************
     //----------------------------------------------------------------------------------------------
     public int takeNextTextMessageID() {
-        int ID = peekAtNextTextMessageID();
+        int ID = peekNextMessageID();
 
         // increment only if this was a valid ID (not -1)
         if (ID >= 0)
@@ -83,38 +83,38 @@ public class MessagesStorage extends StorageBase {
     }
 
     //----------------------------------------------------------------------------------------------
-    public int peekAtNextTextMessageID() {
+    public int peekNextMessageID() {
         return readInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, -1);
 //        return sharedPrefs.getInt(NEXT_TEXT_MESSAGE_ID, -1);
     }
 
     //----------------------------------------------------------------------------------------------
-    public void setNextTextMessageID(int ID) {
+    public void setNextMessageID(int ID) {
         intApply(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID);
 //        sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
     }
 
     //----------------------------------------------------------------------------------------------
-    public Set<TextMessage> getTextMessages() {
-        return textMessagesData.get();
+    public Set<TextMessage> getMessagesSet() {
+        return messagesSet.get();
     }
 
     //----------------------------------------------------------------------------------------------
-    public void setTextMessages(Set<TextMessage> messages) {
-        textMessagesData.set(messages);
+    public void setMessageSet(Set<TextMessage> messages) {
+        messagesSet.set(messages);
     }
 
     //----------------------------------------------------------------------------------------------
     @Nullable
-    public String getTextMessagePhoto(@NonNull TextMessage message) {
-        return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
+    public String getPhotoForMessage(@NonNull TextMessage message) {
+        return messagePhotoMap.get().get(message.getUniqueTextMessageId());
     }
 
     //----------------------------------------------------------------------------------------------
-    public void setTextMessagePhoto(@NonNull TextMessage message, @NonNull String photo) {
-        Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
+    public void setPhotoForMessage(@NonNull TextMessage message, @NonNull String photo) {
+        Map<Integer, String> textMessagesPhotosMap = messagePhotoMap.get();
         textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);
-        textMessagesPhotos.set(textMessagesPhotosMap);
+        messagePhotoMap.set(textMessagesPhotosMap);
     }
     // **********************************************************************************************
 }

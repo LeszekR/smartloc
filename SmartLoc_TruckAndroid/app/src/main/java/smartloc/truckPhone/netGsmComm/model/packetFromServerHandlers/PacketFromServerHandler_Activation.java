@@ -49,12 +49,12 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
 
         int lastMessageIDInt = Integer.valueOf(lastMessageID);
         // also look at all text messages, e.g. if we queued a new text message before this packet arrived
-        Set<TextMessage> textMessages = messagesStorage.getTextMessages();
+        Set<TextMessage> textMessages = messagesStorage.getMessagesSet();
         for (TextMessage textMessage : textMessages) {
             if (!textMessage.isFromServer())
                 lastMessageIDInt = Math.max(lastMessageIDInt, textMessage.getTextMessageIDAssignedByMe());
         }
 
-        messagesStorage.setNextTextMessageID(lastMessageIDInt + 1);
+        messagesStorage.setNextMessageID(lastMessageIDInt + 1);
     }
 }

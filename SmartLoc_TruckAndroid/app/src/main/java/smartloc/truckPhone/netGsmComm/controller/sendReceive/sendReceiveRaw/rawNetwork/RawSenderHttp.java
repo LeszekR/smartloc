@@ -37,11 +37,10 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.ReqsStorage;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -57,8 +56,10 @@ public class RawSenderHttp {
     private Main main;
     private ReqsStorage reqsStorage;
     private SendStorage sendStorage;
-    private RawReceiver rawReceiver;
-    private SchedulerOutbox schedulerOutbox;
+    private HttpFeedbackBox httpFeedbackBox;
+//    private RawReceiver rawReceiver;
+//    private SchedulerOutbox schedulerOutbox;
+    private PacketUtil packetUtil;
     private Util util;
     private DebugSettings debugSettings;
 
@@ -77,16 +78,20 @@ public class RawSenderHttp {
             @NonNull Main main,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
-            @NonNull RawReceiver rawReceiver,
-            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull HttpFeedbackBox httpFeedbackBox,
+//            @NonNull RawReceiver rawReceiver,
+//            @NonNull SchedulerOutbox schedulerOutbox,
+            @NonNull PacketUtil packetUtil,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 
         this.main = main;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
-        this.rawReceiver = rawReceiver;
-        this.schedulerOutbox = schedulerOutbox;
+        this.httpFeedbackBox = httpFeedbackBox;
+//        this.rawReceiver = rawReceiver;
+//        this.schedulerOutbox = schedulerOutbox;
+        this.packetUtil = packetUtil;
         this.util = util;
         this.debugSettings = debugSettings;
     }
@@ -96,12 +101,16 @@ public class RawSenderHttp {
     //==============================================================================================
     public void trySend(@NonNull CompositePacket compositePacket) {
 
-        MyLog.d(LOG_TAG, "SENDING: " + compositePacket.toSendableString());
+        MyLog.d(LOG_TAG, "SENDING: " + packetUtil.toSendableString(compositePacket));
 
         packetsBeingSent.addAll(compositePacket.getPackets());
 
         try {
-            new AsyncHttpRequest(compositePacket).execute();
+            AsyncHttpRequest asyncHttpRequest = main.appGraph.asyncHttpRequest();
+            asyncHttpRequest.setRawSenderHttp(this);
+            asyncHttpRequest.setCompositePacket(compositePacket);
+            asyncHttpRequest.execute();
+//            new AsyncHttpRequest(compositePacket).execute();
         } catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not create an async http request: " + util.exceptionToString(e));
             packetsBeingSent.removeAll(compositePacket.getPackets());
@@ -175,7 +184,7 @@ public class RawSenderHttp {
             // merge packets which failed to be sent back with new ones that were added
             // to MainStorage while they waited for their http response
             for (Packet packet : sentPackets)
-                schedulerOutbox.tryMergeWithExistingPacket(packet);
+                httpFeedbackBox.getSchedulerOutbox().tryMergeWithExistingPacket(packet);
 
             // record error-response for the user to see it
             reqsStorage.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
@@ -192,7 +201,7 @@ public class RawSenderHttp {
             if (response != null) {
                 response = response.trim(); // for some reason it ends with a newline
                 if (!response.isEmpty())
-                    rawReceiver.received(response);
+                    httpFeedbackBox.getRawReceiver().received(response);
             }
         }
     }
@@ -433,8 +442,7 @@ public class RawSenderHttp {
 
 
     // ********************************************
-    //TODO - usunąć po testach
-    // FOR TESTING ONLY
+    //TODO - usunąć po testach - FOR TESTING ONLY
     //==============================================================================================
     @NonNull
     public List<Packet> getPacketsBeingSent() {

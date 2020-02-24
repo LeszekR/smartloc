@@ -53,7 +53,7 @@ public class MessageUtility {
 
     //----------------------------------------------------------------------------------------------
     public boolean textMessageExistsSentFromServer(int textMessageID) {
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
 
         for (TextMessage message : messages) {
             if (message.getTextMessageIDAssignedByServer() == textMessageID)
@@ -65,7 +65,7 @@ public class MessageUtility {
 
     //----------------------------------------------------------------------------------------------
     public boolean textMessageExistsSentToServer(int textMessageID) {
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
 
         for (TextMessage message : messages) {
             if (message.getTextMessageIDAssignedByMe() == textMessageID)
@@ -111,9 +111,9 @@ public class MessageUtility {
     //----------------------------------------------------------------------------------------------
     private void saveMessageInStorage(String message, @Nullable Bitmap photo, int textMessageID) {
         TextMessage newMessage = createTextMessageEntry(message, photo, textMessageID);
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
         messages.add(newMessage);
-        messagesStorage.setTextMessages(messages);
+        messagesStorage.setMessageSet(messages);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -122,9 +122,16 @@ public class MessageUtility {
         newMessage.setSender(reqsStorage.getPhoneNo());
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
-        if (photo != null) newMessage.setPhoto(photoToBase64(photo));
+        if (photo != null)
+            messagesStorage.setPhotoForMessage(newMessage, photoToBase64(photo));
+//            setPhoto(newMessage, photoToBase64(photo));
         return newMessage;
     }
+//
+//    //----------------------------------------------------------------------------------------------
+//    public void setPhoto(@NonNull TextMessage textMessage, @NonNull String photo) {
+//        messagesStorage.setPhotoForMessage(textMessage, photo);
+//    }
 
     //----------------------------------------------------------------------------------------------
     private String photoToBase64(@NonNull Bitmap photo) {
@@ -136,5 +143,11 @@ public class MessageUtility {
         base64Photo = Base64.encodeToString(data, Base64.DEFAULT);
         photoString = "data:image/jpeg;base64," + base64Photo;
         return photoString;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Nullable
+    public String getPhoto(TextMessage message) {
+        return messagesStorage.getPhotoForMessage(message);
     }
 }

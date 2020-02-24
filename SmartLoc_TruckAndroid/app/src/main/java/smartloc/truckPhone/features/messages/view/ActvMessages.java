@@ -81,7 +81,7 @@ public class ActvMessages extends ActvWebView {
         sb.append("<body>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            List<TextMessage> messages = new ArrayList<>(messagesStorage.getTextMessages());
+            List<TextMessage> messages = new ArrayList<>(messagesStorage.getMessagesSet());
             Collections.sort(messages);
 
             Date previousMessageDate = null;
@@ -104,7 +104,13 @@ public class ActvMessages extends ActvWebView {
                         tickCount++;
                 }
 
-                appendMessage(sb, message.getMessage(), message.getPhoto(), sender, message.isFromServer(), sent, tickCount);
+                appendMessage(sb,
+                        message.getMessage(),
+                        messageUtility.getPhoto(message),
+                        sender,
+                        message.isFromServer(),
+                        sent,
+                        tickCount);
 
                 previousMessageDate = sent;
             }
@@ -122,7 +128,7 @@ public class ActvMessages extends ActvWebView {
 
         // send view confirmation
         boolean changedAnything = false;
-        Set<TextMessage> messages = messagesStorage.getTextMessages();
+        Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
                 schedulerMailbox.scheduleConfirmedMessageView(message.getTextMessageIDAssignedByServer());
@@ -131,7 +137,7 @@ public class ActvMessages extends ActvWebView {
             }
         }
         if (changedAnything)
-            messagesStorage.setTextMessages(messages);
+            messagesStorage.setMessageSet(messages);
     }
 
     //----------------------------------------------------------------------------------------------
