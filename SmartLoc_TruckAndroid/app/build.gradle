@@ -57,9 +57,9 @@ android {
 //            // set to 'false' not to use Proguard but "experimental code shrinker that's built into
 //            // the Android plugin for Gradle. This shrinker supports Instant Run, unlike ProGuard."
 //            // source: https://developer.android.com/studio/build/shrink-code
-              //useProguard false
-                // Commented out due to Gradle sync issue:
-                // INFO: DSL element 'useProguard' is obsolete and will be removed soon. Use 'android.enableR8' in gradle.properties to switch between R8 and Proguard.
+            //useProguard false
+            // Commented out due to Gradle sync issue:
+            // INFO: DSL element 'useProguard' is obsolete and will be removed soon. Use 'android.enableR8' in gradle.properties to switch between R8 and Proguard.
 
 //            ext.enableCrashlytics = false
 
@@ -235,6 +235,7 @@ android {
 //        }
 //   }
     buildToolsVersion '28.0.3'
+    viewBinding.enabled = true
 }
 
 // =================================================================================================
@@ -317,7 +318,6 @@ dependencies {
     testImplementation "androidx.room:room-testing:$room_version"
 
 
-
     // ..LIVE DATA..................................................................................
     def lifecycle_version = "2.2.0"
     def savedstate_version = "2.2.0"
@@ -361,7 +361,6 @@ dependencies {
 //    implementation "com.google.dagger:dagger-android-support:2.11" // if you use the support libraries
 
 
-
     // UNIT TESTS ..................................................................................
     // Core library
     implementation 'com.google.android.material:material:1.1.0'
@@ -374,7 +373,6 @@ dependencies {
     testImplementation 'org.robolectric:robolectric:4.3.1'
     testImplementation 'junit:junit:4.13'
     testImplementation 'org.mockito:mockito-core:3.2.4'
-
 
 
     // INSTRUMENTED TESTS ..........................................................................
@@ -412,11 +410,6 @@ dependencies {
     androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
 
     uiAutomatorImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
-
-
-
-
-
 
 
 //    // -----------------------------------------------------------

@@ -5,10 +5,12 @@ import android.location.Location;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.model.Position;
+import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.MainStorage;
 
@@ -20,12 +22,18 @@ public class EventTaskRunner extends TaskRunner {
 
     private Position position;
 
+    private PositionFactory positionFactory;
+
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public EventTaskRunner(MainStorage storage) {
+    public EventTaskRunner(
+            @NonNull MainStorage storage,
+            @NonNull PositionFactory positionFactory) {
+
         super(storage);
+        this.positionFactory = positionFactory;
     }
 
 
@@ -54,7 +62,7 @@ public class EventTaskRunner extends TaskRunner {
     // RUN
     // =============================================================================================
     public void runAllFreshLocTasks(Location location) {
-        position = new Position(location, true);
+        position = positionFactory.getFull(location);
         runAllTasks();
     }
 

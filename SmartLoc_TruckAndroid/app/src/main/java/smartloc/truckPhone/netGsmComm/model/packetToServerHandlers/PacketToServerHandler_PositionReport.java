@@ -36,6 +36,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
+    @NonNull
     public Packet build(String timestamp, String longitude, String latitude) {
         return packetFactory.get(
                 EPacketTypeToServer.POSITION_REPORT,
@@ -46,6 +47,14 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     }
 
     //----------------------------------------------------------------------------------------------
+    public Packet buildEmpty() {
+        return packetFactory.get(
+                EPacketTypeToServer.POSITION_REPORT,
+                sendStorage.takeNextInternalPacketID());
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @NonNull
     public Packet build(List<Packet> packets) {
 
         List<String> timeAndCoords = new ArrayList<>();

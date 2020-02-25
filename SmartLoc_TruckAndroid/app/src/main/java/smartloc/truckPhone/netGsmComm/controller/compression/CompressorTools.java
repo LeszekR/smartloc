@@ -1,9 +1,12 @@
 package smartloc.truckPhone.netGsmComm.controller.compression;
 
-import androidx.annotation.NonNull;
-
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 
 
 /**
@@ -15,16 +18,14 @@ import java.util.regex.Pattern;
  * @since 16-09-2017
  */
 //==================================================================================================
+@Singleton
 public class CompressorTools {
 
 
     // CONSTRUCTOR
     //==============================================================================================
-    /**
-     * Bezparametrowy konstruktor prywatny mający na celu uniemożliwienie
-     * przypadkowego utworzenia instancji klasy CompressorTools
-     */
-    private CompressorTools() {}
+    @Inject
+    public CompressorTools() {}
 
 
     // PUBLIC
@@ -35,7 +36,7 @@ public class CompressorTools {
      * @param timestamp czas sytemowy
      * @return String przetworzony czas
      */
-    public static String shortenTimestampStr(String timestamp) {
+    public String shortenTimestampStr(String timestamp) {
 
         StringBuilder sb = new StringBuilder();
 
@@ -56,7 +57,7 @@ public class CompressorTools {
      * @param coordinate współrzędna geograficzna
      * @return String przetworzona współrzędna geograficzna
      */
-    public static String prepareCoordinate(String coordinate) {
+    public String prepareCoordinate(String coordinate) {
 
         StringBuilder sb = new StringBuilder();
         String[] stringArray = coordinate.split("\\.");
@@ -92,7 +93,7 @@ public class CompressorTools {
      * @param number2 czas do skompresowania
      * @return String skompresowany czas
      */
-    private static String compress(@NonNull String number1, String number2) {
+    private String compress(@NonNull String number1, String number2) {
 
         char character1 = '\0';
         char character2 = '\0';
@@ -119,7 +120,7 @@ public class CompressorTools {
      * @param timestamp2 czas do skompresowania
      * @return String skompresowany czas
      */
-    public static String compressTimestamp(@NonNull String timestamp1, @NonNull String timestamp2) {
+    public String compressTimestamp(@NonNull String timestamp1, @NonNull String timestamp2) {
         return compress(timestamp1, timestamp2);
     }
 
@@ -131,7 +132,7 @@ public class CompressorTools {
      * @param coord długość lub szerokość geograficzna
      * @return String skompresowane współrzędne geograficzne
      */
-    public static String compressFirstCoord(String coord) {
+    public String compressFirstCoord(String coord) {
 
         StringBuilder sb = new StringBuilder();
         String[] coordArray = coord.split("\\.");
@@ -155,7 +156,7 @@ public class CompressorTools {
      * @param coordinate2 pozycja do skompresowania
      * @return String skompresowana pozycja
      */
-    public static String compressNextCoord(String coordinate1, String coordinate2) {
+    public String compressNextCoord(String coordinate1, String coordinate2) {
 
         StringBuilder sb = new StringBuilder();
         char character1 = coordinate1.charAt(0);
@@ -209,7 +210,7 @@ public class CompressorTools {
      * @return String skompresowana pozycja
      */
     @NonNull
-    public static String secondCompression(String value, int defaultLength) {
+    public String secondCompression(String value, int defaultLength) {
         final int exclamationMark = 255;
         final int minusAndExclamationMark = 254;
         final int plusAndExclamationMark = 253;
@@ -291,7 +292,7 @@ public class CompressorTools {
      * <li>false - znak nie jest liczbą</li>
      * </ul>
      */
-    private static boolean isNumeric(String value) {
+    private boolean isNumeric(String value) {
         Pattern pattern = Pattern.compile("\\d");
         Matcher matcher = pattern.matcher(value);
 

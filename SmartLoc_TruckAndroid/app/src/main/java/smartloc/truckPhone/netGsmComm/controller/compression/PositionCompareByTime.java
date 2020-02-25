@@ -1,9 +1,11 @@
 package smartloc.truckPhone.netGsmComm.controller.compression;
 
-import androidx.annotation.NonNull;
-
 import java.util.Comparator;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 
 
@@ -12,9 +14,17 @@ import smartloc.truckPhone.features.tracking.model.Position;
  * <br>
  * Enables sorting packets held in MainStorage by time.
  * <br><br>
- * Created by Leszek on 2017-10-11.
+ * Created by Leszek Rudnicki on 2017-10-11.
  */
+@Singleton
 public class PositionCompareByTime implements Comparator<Position> {
+
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PositionCompareByTime () {}
 
 
     // COMPARATOR

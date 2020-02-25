@@ -77,7 +77,7 @@ public class PacketToServerHandlers {
 
     // ---------------------------------------------------------------------------------------------
     @NonNull
-    public static EPacketTypeToServer ofSymbol(char symbol) {
+    public EPacketTypeToServer ofSymbol(char symbol) {
         for (EPacketTypeToServer packetType : EPacketTypeToServer.values()) {
             if (packetType.getSymbol() == symbol)
                 return packetType;

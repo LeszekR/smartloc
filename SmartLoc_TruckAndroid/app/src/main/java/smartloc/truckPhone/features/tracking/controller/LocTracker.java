@@ -12,9 +12,10 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskParams;
 import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
-import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProvider;
+import smartloc.truckPhone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.Position;
+import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Config;
@@ -74,6 +75,7 @@ public class LocTracker {
     private LocProvider locProvider;
     private SchedulerMailbox schedulerMailbox;
     private LocStorage locStorage;
+    private PositionFactory positionFactory;
     private Util util;
 
     @Setter
@@ -92,6 +94,7 @@ public class LocTracker {
                       @NonNull LocProvider locProvider,
                       @NonNull SchedulerMailbox schedulerMailbox,
                       @NonNull LocStorage locStorage,
+                      @NonNull PositionFactory positionFactory,
                       @NonNull Util util) {
 
         this.main = main;
@@ -101,6 +104,7 @@ public class LocTracker {
         this.locProvider = locProvider;
         this.schedulerMailbox = schedulerMailbox;
         this.locStorage = locStorage;
+        this.positionFactory = positionFactory;
         this.util = util;
 
         // This creates circular dependency.
@@ -270,7 +274,7 @@ public class LocTracker {
     //----------------------------------------------------------------------------------------------
     private void savePosition(Location location) {
         if (location != null) {
-            Position position = new Position(location, true);
+            Position position = positionFactory.getShort(location);
             schedulerMailbox.savePosition(position);
 
             MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());

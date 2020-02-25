@@ -98,7 +98,7 @@ public class TurnTrackingOnDialog_EspressoTest {
 //    }
 
     // TODO - tests
-    //    With
+    // With
     //-	tracking is off
     //-	click turn tracking on
     //-	sharedPreferences time to turn tracking back onset to 5 hours 15 min

@@ -21,15 +21,16 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
+import smartloc.truckPhone.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
+import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.model.Position;
+import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
@@ -44,15 +45,16 @@ public class ActvDebug extends BaseActivity {
     private static final String LOG_TAG = "ActvDebug";
 
     @Inject protected AppState appState;
-    @Inject protected PacketUtil packetUtil;
-    @Inject protected Util util;
-    @Inject protected SchedulerMailbox schedulerMailbox;
-    @Inject protected LocReadSave locReadSave;
     @Inject protected ReqsStorage reqsStorage;
-    @Inject protected MessagesStorage messagesStorage;
     @Inject protected SendStorage sendStorage;
     @Inject protected OrdersStorage ordersStorage;
-    @Inject protected SchedulerOutbox schedulerOutbox;
+    @Inject protected MessagesStorage messagesStorage;
+    @Inject protected PacketUtil packetUtil;
+    @Inject protected SchedulerMailbox schedulerMailbox;
+    @Inject protected LocTracker locTracker;
+    @Inject protected PositionFactory positionFactory;
+    @Inject protected ServerCommandExecutor serverCommandExecutor;
+    @Inject protected Util util;
     // TODO create Dagger Module providing Lazy<HttpsTester>
     @Inject Lazy<HttpsTester> httpsTesterLazy;
 
@@ -92,8 +94,7 @@ public class ActvDebug extends BaseActivity {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
             return;
         }
-
-        locReadSave.saveCurrentLocation();
+        serverCommandExecutor.singlePositionRequest();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -103,25 +104,25 @@ public class ActvDebug extends BaseActivity {
         location.setTime(util.getCurrentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
-        schedulerMailbox.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(util.getCurrentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
-        schedulerMailbox.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(util.getCurrentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
-        schedulerMailbox.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
         location.setTime(util.getCurrentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
-        schedulerMailbox.savePosition(new Position(location, false));
+        schedulerMailbox.savePosition(positionFactory.getShort(location));
     }
 
     //----------------------------------------------------------------------------------------------
@@ -221,13 +222,13 @@ public class ActvDebug extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
-        Position position = locReadSave.getLocationForMessage();
+        Position position = positionFactory.getShort(locTracker.getLastLocation());
         showLocation(position);
     }
 
     //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
-        Position position = locReadSave.getLocationForMessage();
+        Position position = positionFactory.getFull(locTracker.getLastLocation());
         showLocation(position);
     }
 

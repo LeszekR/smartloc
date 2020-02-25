@@ -8,6 +8,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.model.MainStorage;
+import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
@@ -108,7 +109,7 @@ public class SchedulerOutbox {
      * in {@link MainStorage} and if it finds another packet of the type - merges them into one,
      * containing multiple messages. With positions in particular this results in just one <b>'p'</b> packet
      * (packet with positions) waiting to be sent to server. That makes it possible for the
-     * {@link smartloc.truckPhone.netGsmComm.controller.compression.Compressor} to sort by time
+     * {@link PositionsCompressor} to sort by time
      * all waiting positions (stored together in the one packet) and compress them in a single
      * string trimmed from all redundant characters in orders to reduce transfer.
      * <p>(It may happen that during scheduling a new message or position the packet holding all

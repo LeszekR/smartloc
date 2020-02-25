@@ -8,19 +8,20 @@ import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
+import smartloc.truckPhone.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
 import smartloc.truckPhone.features.orders.controller.OrderUtility;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
-import smartloc.truckPhone.features.tracking.LocUtil;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
+import smartloc.truckPhone.features.tracking.controller.locProvider.LocProviderGps;
+import smartloc.truckPhone.features.tracking.controller.locProvider.LocProviderNet;
 import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
-import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProviderGps;
-import smartloc.truckPhone.features.tracking.controller.loc_provider.LocProviderNet;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
+import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
@@ -33,6 +34,9 @@ import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.main.model.ReqsStorage;
+import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
+import smartloc.truckPhone.netGsmComm.controller.compression.PositionCompareByTime;
+import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
@@ -48,6 +52,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
+import smartloc.truckPhone.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Activation;
@@ -103,6 +108,7 @@ public interface AppGraph {
 
     PacketUtil packetUtil();
     PacketFactory packetFactory();
+    CompositePacketFactory compositePacketFactory();
 
     PacketToServerHandlers packetToServerHandlers();
     PacketToServerHandler_PositionReport packetToServerHandler_PositionReport();
@@ -129,9 +135,14 @@ public interface AppGraph {
     LocProviderGps locProviderGps();
     LocProviderNet locProviderNet();
 //    LocReadSave locReadSave();
-    LocUtil locUtil();
+//    LocUtil locUtil();
     LocActivator locActivator();
     TrackingAutoActivator trackingAutoActivator();
+
+    PositionFactory positionFactory();
+    PositionsCompressor positionsCompressor();
+    PositionCompareByTime positionCompareByTime();
+    CompressorTools compressorTools();
 
     MessagesTaskRunner messagesTaskRunner();
     MessagesStorage messagesStorage();
@@ -149,6 +160,8 @@ public interface AppGraph {
     RawReceiver rawReceiver();
     RawReceiverSms rawReceiverSms();
     ReceiverTaskRunner receiverTaskRunner();
+
+    ServerCommandExecutor serverCommandExecutor();
 
     void inject(Main main);
     void inject(BaseActivity baseActivity);

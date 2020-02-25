@@ -14,8 +14,8 @@ import androidx.annotation.Nullable;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.features.tracking.model.Position;
-import smartloc.truckPhone.netGsmComm.controller.compression.Compressor;
-import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.features.tracking.model.PositionFactory;
+import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
 
 
 // =================================================================================================
@@ -26,14 +26,19 @@ public class PacketUtil {
 
     private final String TAG = getClass().getSimpleName();
 
-    private Util util;
+    private PositionFactory positionFactory;
+    private PositionsCompressor positionsCompressor;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketUtil(@NonNull Util util) {
-        this.util = util;
+    public PacketUtil(
+            @NonNull PositionFactory positionFactory,
+            @NonNull PositionsCompressor positionsCompressor) {
+
+        this.positionFactory = positionFactory;
+        this.positionsCompressor = positionsCompressor;
     }
 
 
@@ -55,51 +60,14 @@ public class PacketUtil {
      *                  0 with each packet receiving fresh position
      */
     public void setPositionInPacket(@NonNull Packet packet, @Nullable Location location, long increment) {
-        Position position = new Position(location, true);
+
+        boolean fullTimestamp = packet.getEPacketTypeToServer().isFullTimestamp();
+        Position position = positionFactory.makePosition(location, fullTimestamp);
+
         if (hasId(packet))
             setPositionWhenHasId(packet, position, increment);
         else
             setPositionWhenNoId(packet, position, increment);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    /**
-     * The packets MUST be of type with NO packet-id.
-     * @param packet
-     * @param position
-     * @param increment
-     */
-    public void setPositionWhenNoId(@NonNull Packet packet, @Nullable Position position, long increment) {
-        List<String> oldVars = packet.getVars();
-        if (oldVars.size() > 1)
-            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
-
-        List<String> newVars = new ArrayList<>();
-        addPositionToVars(newVars, position, increment);
-        newVars.add(oldVars.get(0));
-        packet.setVars(newVars);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    /**
-     * The packets MUST be of type WITH packet-id.
-     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
-     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
-     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
-     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
-     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
-     *                  0 with each packet receiving fresh position
-     */
-    public void setPositionWhenHasId(@NonNull Packet packet, @Nullable Position position, long increment) {
-        List<String> oldVars = packet.getVars();
-        if (oldVars.size() > 2)
-            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
-
-        List<String> newVars = new ArrayList<>();
-        newVars.add(oldVars.get(0));
-        addPositionToVars(newVars, position, increment);
-        newVars.add(oldVars.get(1));
-        packet.setVars(newVars);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -116,7 +84,7 @@ public class PacketUtil {
 
         // packet with positions - COMPRESSION of positions
         if (symbol == 'p')
-            Compressor.compressPositionPackets(packet, sb);
+            positionsCompressor.compressPositionPackets(packet, sb);
 
 
         // all non-positions packets
@@ -157,17 +125,53 @@ public class PacketUtil {
 
     // PRIVATE
     // =============================================================================================
-    private void addPositionToVars(List<String> newVars, Position position, long increment) {
-        if (position == null) {
-            newVars.add(Long.toString(util.getCurrentTimestamp() + increment));
-            newVars.add("");
-            newVars.add("");
+    /**
+     * The packets MUST be of type with NO packet-id.
+     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
+     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
+     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
+     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
+     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
+     *                  0 with each packet receiving fresh position
+     */
+    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position, long increment) {
+        List<String> oldVars = packet.getVars();
+        if (oldVars.size() > 1)
+            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 
-        }else {
-            newVars.add(position.getTime());
-            newVars.add(position.getLongitude());
-            newVars.add(position.getLatitude());
-        }
+        List<String> newVars = new ArrayList<>();
+        addPositionToVars(newVars, position, increment);
+        newVars.add(oldVars.get(0));
+        packet.setVars(newVars);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    /**
+     * The packets MUST be of type WITH packet-id.
+     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
+     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
+     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
+     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
+     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
+     *                  0 with each packet receiving fresh position
+     */
+    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position, long increment) {
+        List<String> oldVars = packet.getVars();
+        if (oldVars.size() > 2)
+            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+
+        List<String> newVars = new ArrayList<>();
+        newVars.add(oldVars.get(0));
+        addPositionToVars(newVars, position, increment);
+        newVars.add(oldVars.get(1));
+        packet.setVars(newVars);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    private void addPositionToVars(List<String> newVars, Position position, long increment) {
+        newVars.add(position.getTime());
+        newVars.add(position.getLongitude());
+        newVars.add(position.getLatitude());
     }
 
     //----------------------------------------------------------------------------------------------

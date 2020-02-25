@@ -8,6 +8,9 @@ import java.util.regex.Pattern;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.components.exceptions.EProdException;
+import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlers;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
 
@@ -17,84 +20,101 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServe
 public class PacketFactory {
 
 
+    private final String TAG = getClass().getSimpleName();
+
+    private PacketFromServerHandlers packetFromServerHandlers;
+    private PacketToServerHandlers packetToServerHandlers;
+
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketFactory (){}
+    public PacketFactory(
+            @NonNull PacketFromServerHandlers packetFromServerHandlers,
+            @NonNull PacketToServerHandlers packetToServerHandlers) {
+
+        this.packetFromServerHandlers = packetFromServerHandlers;
+        this.packetToServerHandlers = packetToServerHandlers;
+    }
 
 
     // PUBLIC
     // =============================================================================================
-    public Packet get(String sendableString, int internalPacketID, boolean fromServer) {
-        Packet packet = new Packet();
+    public Packet get(@NonNull String sendableString, int internalPacketID, boolean fromServer) {
 
-        packet.setInternalPacketID(internalPacketID);
-        packet.setFromServer(fromServer);
+        if (sendableString.isEmpty())
+            throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
 
-        if (sendableString.length() > 0) {
-            char firstChar = sendableString.charAt(0);
+        char firstChar = sendableString.charAt(0);
 
-            if (fromServer)
-                packet.setEPacketTypeFromServer(PacketFromServerHandlers.ofSymbol(firstChar));
-            else
-                packet.setEPacketTypeToServer(PacketToServerHandlers.ofSymbol(firstChar));
+        Packet packet = new Packet(
+                internalPacketID,
+                fromServer,
+                fromServer ? packetFromServerHandlers.ofSymbol(firstChar) : null,
+                fromServer ? null : packetToServerHandlers.ofSymbol(firstChar));
 
-            List<String> vars = packet.getVars();
-            Collections.addAll(vars,
-                    sendableString
-                            .substring(1)
-                            .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
-            packet.setVars(vars);
-        }
+        // payload
+        List<String> vars = new ArrayList<>();
+        Collections.addAll(vars,
+                sendableString
+                        .substring(1)
+                        .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
+        packet.setVars(vars);
+
         return packet;
     }
 
     //----------------------------------------------------------------------------------------------
     public Packet get(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, List<String> vars) {
-        Packet packet = new Packet();
-        packet.setEPacketTypeFromServer(ePacketTypeFromServer);
-        packet.setInternalPacketID(internalPacketID);
+        Packet packet = new Packet(
+                internalPacketID,
+                true,
+                ePacketTypeFromServer,
+                null);
         packet.setVars(vars);
-        packet.setFromServer(true);
         return packet;
     }
 
     //----------------------------------------------------------------------------------------------
     public Packet get(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, String... vars) {
-        Packet packet = new Packet();
-
-        List<String> varsList = new ArrayList<>();
-        Collections.addAll(varsList, vars);
-
-        packet.setEPacketTypeFromServer(ePacketTypeFromServer);
-        packet.setInternalPacketID(internalPacketID);
-        packet.setVars(varsList);
-        packet.setFromServer(true);
+        Packet packet = new Packet(
+                internalPacketID,
+                true,
+                ePacketTypeFromServer,
+                null);
+        addVars(packet, vars);
         return packet;
     }
 
     //----------------------------------------------------------------------------------------------
     public Packet get(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, List<String> vars) {
-        Packet packet = new Packet();
-
-        packet.setEPacketTypeToServer(ePacketTypeToServer);
-        packet.setInternalPacketID(internalPacketID);
+        Packet packet = new Packet(
+                internalPacketID,
+                false,
+                null,
+                ePacketTypeToServer);
         packet.setVars(vars);
-        packet.setFromServer(false);
         return packet;
     }
 
     //----------------------------------------------------------------------------------------------
     public Packet get(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, String... vars) {
-        Packet packet = new Packet();
-
-        List<String> varsList = new ArrayList<>();
-        Collections.addAll(varsList, vars);
-
-        packet.setEPacketTypeToServer(ePacketTypeToServer);
-        packet.setInternalPacketID(internalPacketID);
-        packet.setVars(varsList);
-        packet.setFromServer(false);
+        Packet packet = new Packet(
+                internalPacketID,
+                false,
+                null,
+                ePacketTypeToServer);
+        addVars(packet, vars);
         return packet;
+    }
+
+
+    // PRIVATE
+    // =============================================================================================
+    private void addVars(Packet packet, String[] vars) {
+        if (vars != null) {
+            List<String> varsList = new ArrayList<>();
+            Collections.addAll(varsList, vars);
+            packet.setVars(varsList);
+        }
     }
 }

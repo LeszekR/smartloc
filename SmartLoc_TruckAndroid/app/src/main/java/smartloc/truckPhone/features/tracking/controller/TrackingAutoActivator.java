@@ -22,13 +22,18 @@ import smartloc.truckPhone.features.tracking.model.LocStorage;
 public class TrackingAutoActivator {
 
     private LocStorage locStorage;
+    private LocActivator locActivator;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public TrackingAutoActivator (@NonNull LocStorage locStorage) {
+    public TrackingAutoActivator (
+            @NonNull LocStorage locStorage,
+            @NonNull LocActivator locActivator) {
+
         this.locStorage = locStorage;
+        this.locActivator = locActivator;
     }
 
 
@@ -47,7 +52,7 @@ public class TrackingAutoActivator {
             Date now = new Date();
 
             if( activateDate.before(now) ) {
-                LocActivator.enableTracking();
+                locActivator.enableTracking();
                 this.disable();
 //
 //                // update tracking state_list_button_main

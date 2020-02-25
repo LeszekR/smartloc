@@ -64,7 +64,15 @@ public class SchedulerMailbox {
     // INBOX
     // =============================================================================================
     public void savePosition(@NonNull Position position) {
+        Packet packet = packetToServerHandler_PositionReport.build(
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude());
+        schedulerOutbox.schedule(packet, false);
+    }
 
+    //----------------------------------------------------------------------------------------------
+    public void singlePositionRequest(@NonNull Position position) {
         Packet packet = packetToServerHandler_PositionReport.build(
                 position.getTime(),
                 position.getLongitude(),
@@ -100,6 +108,12 @@ public class SchedulerMailbox {
     //----------------------------------------------------------------------------------------------
     public void scheduleConfirmedMessageView(int textMessageID) {
         Packet packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
+        schedulerPositioned.scheduleWithPosition(packet);
+    }
+
+    //----------------------------------------------------------------------------------------------
+    public void scheduleSinglePositionReport() {
+        Packet packet = packetToServerHandler_PositionReport.buildEmpty();
         schedulerPositioned.scheduleWithPosition(packet);
     }
 }

@@ -3,37 +3,32 @@ package smartloc.truckPhone.netGsmComm.model.packet;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.regex.Pattern;
-
-import javax.inject.Inject;
 
 import lombok.Getter;
-import smartloc.truckPhone.netGsmComm.model.SendStorage;
 
 
 //==================================================================================================
 public class CompositePacket {
 
-    private final static String LOG_TAG = "COMPOSITE";
     @Getter private List<Packet> packets;
     
-    @Inject protected SendStorage sendStorage;
-    @Inject protected PacketFactory packetFactory;
-
-
-    // Constructor
-    //==============================================================================================
-    public CompositePacket(String sendableString, boolean fromServer) {
-        packets = new ArrayList<>();
-
-        for (String packetString : sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1)) {
-            if (packetString.isEmpty())
-                continue;
-
-            int internalPacketID = sendStorage.takeNextInternalPacketID();
-            packets.add(packetFactory.get(packetString, internalPacketID, fromServer));
-        }
-    }
+//    @Inject protected SendStorage sendStorage;
+//    @Inject protected PacketFactory packetFactory;
+//
+//
+//    // Constructor
+//    //==============================================================================================
+//    public CompositePacket(String sendableString, boolean fromServer) {
+//        packets = new ArrayList<>();
+//
+//        for (String packetString : sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1)) {
+//            if (packetString.isEmpty())
+//                continue;
+//
+//            int internalPacketID = sendStorage.takeNextInternalPacketID();
+//            packets.add(packetFactory.get(packetString, internalPacketID, fromServer));
+//        }
+//    }
 
     //----------------------------------------------------------------------------------------------
     public CompositePacket(List<Packet> packets) {

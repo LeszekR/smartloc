@@ -1,88 +1,14 @@
 package smartloc.truckPhone.features.tracking.model;
 
-import android.location.Location;
-
-import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 
 
 //==================================================================================================
-public class Position {
+@AllArgsConstructor
+public final class Position {
 
-    private final String time;
-    private final String longitude;
-    private final String latitude;
-
-
-    // Constructor
-    //==============================================================================================
-    public Position(Location location, boolean fullTimestamp) {
-
-        longitude = CompressorTools.prepareCoordinate(String.valueOf(location.getLongitude()));
-        latitude = CompressorTools.prepareCoordinate(String.valueOf(location.getLatitude()));
-
-        // Time-string in its full length has to be preserved for positions compressor to sort the packets.
-        // For packets other than series of positions the time-string should be shortened right away.
-        //
-        String timeStr = String.valueOf(location.getTime());
-        if (fullTimestamp)
-            time = timeStr;   // full-length string with timestamp of the location
-        else
-            time = CompressorTools.shortenTimestampStr(timeStr);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public Position(String time, String longitude, String latitude) {
-        this.time = time;
-        this.longitude = longitude;
-        this.latitude = latitude;
-    }
-//
-//    //----------------------------------------------------------------------------------------------
-//    public Position(Packet packet) {
-//        List<String> vars = packet.getVars();
-//        this.time = vars.get(0);
-//        this.longitude = vars.get(1);
-//        this.latitude = vars.get(2);
-//    }
-
-
-//    // Object methods override
-//    //==============================================================================================
-//    @Override
-//    public boolean equals(Object o) {
-//        if (this == o)
-//            return true;
-//        if (o == null || getClass() != o.getClass())
-//            return false;
-//
-//        Position that = (Position) o;
-//
-//        return time == that.time;
-//
-//    }
-//
-//    //----------------------------------------------------------------------------------------------
-//    @Override
-//    public int hashCode() {
-//        return (int) (time ^ (time >>> 32));
-//    }
-//
-//    //----------------------------------------------------------------------------------------------
-//    @Override
-//    public int compareTo(@NonNull Object o) {
-//        return ((Long) time).compareTo(((Position) o).time);
-//    }
-//
-
-    // Getters
-    //==============================================================================================
-    public String getLongitude() {
-        return longitude;
-    }
-    public String getLatitude() {
-        return latitude;
-    }
-    public String getTime() {
-        return time;
-    }
+    @Getter private String time;
+    @Getter private String longitude;
+    @Getter private String latitude;
 }

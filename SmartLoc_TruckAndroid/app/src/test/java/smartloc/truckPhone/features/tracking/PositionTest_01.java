@@ -1,13 +1,14 @@
 package smartloc.truckPhone.features.tracking;
 
-import androidx.annotation.Nullable;
-
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
+
+import androidx.annotation.Nullable;
 import smartloc.truckPhone.features.tracking.model.Position;
 
-import static org.junit.Assert.*;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertSame;
 
 
 public class PositionTest_01 {

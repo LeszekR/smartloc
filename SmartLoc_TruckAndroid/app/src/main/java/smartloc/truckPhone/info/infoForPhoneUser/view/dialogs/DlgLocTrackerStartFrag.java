@@ -19,11 +19,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.DialogFragment;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
 import smartloc.truckPhone.main.controller.main.Main;
 
-;
 
 public class DlgLocTrackerStartFrag extends DialogFragment {
 

@@ -9,10 +9,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
-import smartloc.truckPhone.features.tracking.LocUtil;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
-import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
+import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -26,11 +25,8 @@ public class LocTaskRunner extends TaskRunner {
     private final String TAG = "LocTaskRunner";
 
     private SchedulerMailbox schedulerMailbox;
-    private LocUtil locUtil;
+    private PositionFactory positionFactory;
     private SchedulerPositionedWaitingRoom waitingRoom;
-    private EventTaskRunner eventTaskRunner;
-//    private MessagesTaskRunner messagesTaskRunner;
-//    private ReceiverTaskRunner receiverTaskRunner;
 
     @Setter
     private LocTracker locTracker;
@@ -45,19 +41,13 @@ public class LocTaskRunner extends TaskRunner {
     public LocTaskRunner(
             @NonNull LocStorage locStorage,
             @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull LocUtil locUtil,
+            @NonNull PositionFactory positionFactory,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
-//            @NonNull EventTaskRunner eventTaskRunner,
-//            @NonNull MessagesTaskRunner messagesTaskRunner,
-//            @NonNull ReceiverTaskRunner receiverTaskRunner) {
 
         super(locStorage);
         this.schedulerMailbox = schedulerMailbox;
-        this.locUtil = locUtil;
+        this.positionFactory = positionFactory;
         this.waitingRoom = waitingRoom;
-//        this.eventTaskRunner = eventTaskRunner;
-//        this.messagesTaskRunner = messagesTaskRunner;
-//        this.receiverTaskRunner = receiverTaskRunner;
     }
 
 
@@ -164,7 +154,7 @@ public class LocTaskRunner extends TaskRunner {
     // CALLBACKS
     // =============================================================================================
     private void saveNewPosition() {
-        schedulerMailbox.savePosition(locUtil.getPosition(location));
+        schedulerMailbox.savePosition(positionFactory.getShort(location));
     }
 
     private void releaseWaitingPackets() {

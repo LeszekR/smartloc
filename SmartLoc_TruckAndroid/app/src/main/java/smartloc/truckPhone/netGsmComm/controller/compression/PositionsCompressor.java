@@ -1,14 +1,16 @@
 package smartloc.truckPhone.netGsmComm.controller.compression;
 
-import androidx.annotation.NonNull;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
+import androidx.annotation.NonNull;
+import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
-import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -30,14 +32,29 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * @version 1.0
  * @since 16-09-2017
  */
-public class Compressor {
+@Singleton
+public class PositionsCompressor {
 
-    private final static String LOG_TAG = "COMPRESSOR";
+    private final String LOG_TAG = "COMPRESSOR";
+    
+    private CompressorTools compressorTools;
+    private PositionCompareByTime positionCompareByTime;
 
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public PositionsCompressor(
+            @NonNull CompressorTools compressorTools,
+            @NonNull PositionCompareByTime positionCompareByTime) {
+
+        this.compressorTools = compressorTools;
+        this.positionCompareByTime = positionCompareByTime;
+    }
 
     // PUBLIC
     //==============================================================================================
-    public static String compressPositionPackets(Packet packet, @NonNull StringBuilder sb) {
+    public String compressPositionPackets(Packet packet, @NonNull StringBuilder sb) {
 
         String time1, lng1, lat1;
         String time2, lng2, lat2;
@@ -52,7 +69,7 @@ public class Compressor {
 
 
         // sorting the list by time
-        Collections.sort(positions, new PositionCompareByTime());
+        Collections.sort(positions, positionCompareByTime);
 
 
         // ... first position ..................................................
@@ -61,15 +78,15 @@ public class Compressor {
         MyLog.d(LOG_TAG, "FIRST time: " + position.getTime() + ", lon: " + position.getLongitude() + ", lat: " + position.getLatitude());
 
         // the timestamp of tracking position has been left in its full length in MainStorage (for sorting).
-        time1 = CompressorTools.shortenTimestampStr(position.getTime());
+        time1 = compressorTools.shortenTimestampStr(position.getTime());
         lng1 = position.getLongitude();
         lat1 = position.getLatitude();
 
         sb.append(time1);
         sb.append(PacketFormat.VARIABLE_SEPARATOR);
-        sb.append(CompressorTools.compressFirstCoord(lng1));
+        sb.append(compressorTools.compressFirstCoord(lng1));
         sb.append(PacketFormat.VARIABLE_SEPARATOR);
-        sb.append(CompressorTools.compressFirstCoord(lat1));
+        sb.append(compressorTools.compressFirstCoord(lat1));
 
 
         // ... all the rest of the positions ...................................
@@ -79,16 +96,16 @@ public class Compressor {
 
             MyLog.d(LOG_TAG, "NEXT  time: " + position.getTime() + ", lon: " + position.getLongitude() + ", lat: " + position.getLatitude());
 
-            time2 = CompressorTools.shortenTimestampStr(position.getTime());
+            time2 = compressorTools.shortenTimestampStr(position.getTime());
             lng2 = position.getLongitude();
             lat2 = position.getLatitude();
 
             sb.append(PacketFormat.VARIABLE_SEPARATOR);
-            sb.append(CompressorTools.compressTimestamp(time1, time2));
+            sb.append(compressorTools.compressTimestamp(time1, time2));
             sb.append(PacketFormat.VARIABLE_SEPARATOR);
-            sb.append(CompressorTools.compressNextCoord(lng1, lng2));
+            sb.append(compressorTools.compressNextCoord(lng1, lng2));
             sb.append(PacketFormat.VARIABLE_SEPARATOR);
-            sb.append(CompressorTools.compressNextCoord(lat1, lat2));
+            sb.append(compressorTools.compressNextCoord(lat1, lat2));
 
             time1 = time2;
             lng1 = lng2;

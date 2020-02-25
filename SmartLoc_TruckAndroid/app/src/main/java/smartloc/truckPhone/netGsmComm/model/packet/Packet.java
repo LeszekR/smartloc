@@ -12,19 +12,49 @@ import smartloc.truckPhone.utils.BinaryDataWrapper;
 //==================================================================================================
 public class Packet {
 
+    @Getter private int internalPacketID = -1;
+    @Getter private boolean fromServer;
+    @Getter private EPacketTypeFromServer ePacketTypeFromServer = EPacketTypeFromServer.UNKNOWN;
+    @Getter private EPacketTypeToServer ePacketTypeToServer = EPacketTypeToServer.UNKNOWN;
 
-    private final String TAG = getClass().getSimpleName();
-
-    @Setter @Getter private int internalPacketID = -1;
-    @Setter @Getter private boolean fromServer;
-    @Setter @Getter private EPacketTypeFromServer ePacketTypeFromServer = EPacketTypeFromServer.UNKNOWN;
-    @Setter @Getter private EPacketTypeToServer ePacketTypeToServer = EPacketTypeToServer.UNKNOWN;
     @Setter @Getter private long timestampWhenFirstScheduled;
     @Setter @Getter private boolean absorbedByOtherPacket;
 
     // Payload
     @Setter @Getter private List<String> vars = new ArrayList<>();
     @Nullable @Setter @Getter private BinaryDataWrapper binaryData = null;
+
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    public Packet(
+            int internalPacketID,
+            boolean fromServer,
+            @Nullable EPacketTypeFromServer typeFromServer,
+            @Nullable EPacketTypeToServer typeToServer) {
+
+        this.internalPacketID = internalPacketID;
+        this.fromServer = fromServer;
+        if (typeFromServer != null) this.ePacketTypeFromServer = typeFromServer;
+        if (typeToServer != null) this.ePacketTypeToServer = typeToServer;
+    }
+
+
+    // Object methods override
+    //==============================================================================================
+    @Override
+    public boolean equals(Object other) {
+        if (!(other instanceof Packet))
+            return false;
+
+        return internalPacketID == ((Packet) other).internalPacketID;
+    }
+
+    //----------------------------------------------------------------------------------------------
+    @Override
+    public int hashCode() {
+        return internalPacketID;
+    }
 
 
     // Constructors
@@ -132,23 +162,6 @@ public class Packet {
 //        }
 //        return sb.toString();
 //    }
-
-
-    // Object methods override
-    //==============================================================================================
-    @Override
-    public boolean equals(Object other) {
-        if (!(other instanceof Packet))
-            return false;
-
-        return internalPacketID == ((Packet) other).internalPacketID;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    @Override
-    public int hashCode() {
-        return internalPacketID;
-    }
 
 
     // Private

@@ -18,6 +18,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
+import smartloc.truckPhone.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
@@ -36,6 +37,7 @@ public class Sender {
     private RawSenderSms rawSenderSms;
     private SendStorage sendStorage;
     private ReqsStorage reqsStorage;
+    private CompositePacketFactory compositePacketFactory;
 //    private AuthenticationChecker authenticationChecker;
 
     private int msUntilTrySend;
@@ -50,7 +52,8 @@ public class Sender {
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull RawSenderSms rawSenderSms,
             @NonNull SendStorage sendStorage,
-            @NonNull ReqsStorage reqsStorage) {
+            @NonNull ReqsStorage reqsStorage,
+            @NonNull CompositePacketFactory compositePacketFactory) {
 //            @NonNull AuthenticationChecker authenticationChecker) {
 
         this.appState = appState;
@@ -59,6 +62,7 @@ public class Sender {
         this.rawSenderSms = rawSenderSms;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
+        this.compositePacketFactory = compositePacketFactory;
 //        this.authenticationChecker = authenticationChecker;
     }
 
@@ -159,7 +163,7 @@ public class Sender {
 
         List<Packet> packetsToSendAllowedForSms = new ArrayList<>();
         for (Packet packet : packetsToSend)
-            if (packet.getEPacketTypeToServer().getCanBeSentViaSms())
+            if (packet.getEPacketTypeToServer().isCanBeSentViaSms())
                 packetsToSendAllowedForSms.add(packet);
 
         if (packetsToSendAllowedForSms.isEmpty())
@@ -185,7 +189,7 @@ public class Sender {
         long timeNow = System.currentTimeMillis();
 
         for (Packet packet : packetsToSend) {
-            if (packet.getEPacketTypeToServer().getCanBeSentViaSms())
+            if (packet.getEPacketTypeToServer().isCanBeSentViaSms())
                 if (timeNow - packet.getTimestampWhenFirstScheduled() >= Config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
                     return true;
         }
@@ -206,8 +210,8 @@ public class Sender {
         for (Packet packet : packets) {
 
             // ... first, get all the packets which have to be sent individually
-            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
-                compositePackets.add(new CompositePacket(packet));
+            if (packet.getEPacketTypeToServer().isHasToBeSentIndividually())
+                compositePackets.add(compositePacketFactory.get(packet));
 
                 // ... then, merge the rest into one single composite packet
             else
@@ -216,7 +220,7 @@ public class Sender {
 
 
         if (!remainingPackets.isEmpty())
-            compositePackets.add(new CompositePacket(remainingPackets));
+            compositePackets.add(compositePacketFactory.get(remainingPackets));
 
         return compositePackets;
     }

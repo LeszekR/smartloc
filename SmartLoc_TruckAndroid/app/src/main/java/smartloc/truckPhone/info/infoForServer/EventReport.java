@@ -13,7 +13,6 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 @Singleton
 public class EventReport implements Observer {
 
-    private LocTracker locTracker;
     private SchedulerPositioned schedulerPositioned;
 
 
@@ -21,10 +20,9 @@ public class EventReport implements Observer {
     //==============================================================================================
     @Inject
     public EventReport (
-            LocTracker locTracker,
-            SchedulerPositioned schedulerPositioned) {
+            SchedulerPositioned schedulerPositioned,
+            LocTracker locTracker) {
 
-        this.locTracker = locTracker;
         this.schedulerPositioned = schedulerPositioned;
 
 
