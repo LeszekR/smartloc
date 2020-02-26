@@ -14,7 +14,7 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawN
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -34,7 +34,7 @@ public class SchedulerOutbox {
     private Sender sender;
     private RawSenderHttp rawSenderHttp;
     private SendStorage sendStorage;
-    private PacketToServerHandlers packetToServerHandlers;
+    private PacketToServerBox packetToServerBox;
 
 
     // CONSTRUCTOR
@@ -44,12 +44,12 @@ public class SchedulerOutbox {
             @NonNull Sender sender,
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull SendStorage sendStorage,
-            @NonNull PacketToServerHandlers packetToServerHandlers) {
+            @NonNull PacketToServerBox packetToServerBox) {
 
         this.sender = sender;
         this.rawSenderHttp = rawSenderHttp;
         this.sendStorage = sendStorage;
-        this.packetToServerHandlers = packetToServerHandlers;
+        this.packetToServerBox = packetToServerBox;
 
         // This creates circular dependency.
         // It is necessary for RawSenderHttp on sending failure to return unsent packets to
@@ -88,7 +88,7 @@ public class SchedulerOutbox {
             }
 
             // successfully merged!
-            if (packetToServerHandlers.get(packetToSend.getEPacketTypeToServer()).tryAbsorb(packetToSend, packet)) {
+            if (packetToServerBox.get(packetToSend).tryAbsorb(packetToSend, packet)) {
 //                if (packet != null)
 //                    packet.setAbsorbedByOtherPacket(true);
                 packet.setAbsorbedByOtherPacket(true);
@@ -124,7 +124,7 @@ public class SchedulerOutbox {
      */
     public void schedule(@NonNull Packet packet, boolean tryToSendImmediately) {
 
-        if (rawSenderHttp.packetsBeingSent.contains(packet)) {
+        if (rawSenderHttp.isSendingNow(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
             return;
         }

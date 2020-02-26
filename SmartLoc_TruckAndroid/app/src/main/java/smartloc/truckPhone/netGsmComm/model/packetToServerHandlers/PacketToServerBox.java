@@ -1,20 +1,40 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.regex.Pattern;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Activate;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageReception;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageView;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_EventReport;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Message;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_MessagePart;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_MessageWithImage;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Unknown;
 
 
 // =================================================================================================
 @Singleton
-public class PacketToServerHandlers {
+public class PacketToServerBox {
 
 
     private final String TAG = getClass().getSimpleName();
+
+    private SendStorage sendStorage;
 
     private PacketToServerHandler_Activate packetToServerHandler_Activate;
     private PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
@@ -30,17 +50,19 @@ public class PacketToServerHandlers {
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketToServerHandlers(
+    public PacketToServerBox(
+            @NonNull SendStorage sendStorage,
             @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
             @NonNull PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception,
             @NonNull PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView,
-            @NonNull  PacketToServerHandler_EventReport packetToServerHandler_EventReport,
+            @NonNull PacketToServerHandler_EventReport packetToServerHandler_EventReport,
             @NonNull PacketToServerHandler_Message packetToServerHandler_Message,
             @NonNull PacketToServerHandler_MessagePart packetToServerHandler_MessagePart,
             @NonNull PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage,
             @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport,
             @NonNull PacketToServerHandler_Unknown packetToServerHandler_Unknown) {
 
+        this.sendStorage = sendStorage;
         this.packetToServerHandler_Activate = packetToServerHandler_Activate;
         this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
         this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
@@ -55,8 +77,8 @@ public class PacketToServerHandlers {
 
     // PUBLIC
     // =============================================================================================
-    public PacketToServerHandler get(EPacketTypeToServer typeToServer) {
-        switch (typeToServer) {
+    public PacketToServerHandler get(Packet packet) {
+        switch (packet.getEPacketTypeToServer()) {
             case ACTIVATE:
                 return packetToServerHandler_Activate;
             case CONFIRMED_MESSAGE_RECEPTION:
@@ -81,8 +103,35 @@ public class PacketToServerHandlers {
     }
 
     // ---------------------------------------------------------------------------------------------
+    public Packet get(@NonNull String sendableString) {
+
+        if (sendableString.isEmpty())
+            throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
+
+        char firstChar = sendableString.charAt(0);
+
+        Packet packet = new Packet(
+                sendStorage.takeNextInternalPacketID(),
+                false,
+                null,
+                ofSymbol(firstChar));
+
+        // payload
+        List<String> vars = new ArrayList<>();
+        Collections.addAll(vars,
+                sendableString
+                        .substring(1)
+                        .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
+        packet.setVars(vars);
+
+        return packet;
+    }
+
+
+    // PRIVATE
+    // =============================================================================================
     @NonNull
-    public EPacketTypeToServer ofSymbol(char symbol) {
+    private EPacketTypeToServer ofSymbol(char symbol) {
         for (EPacketTypeToServer packetType : EPacketTypeToServer.values()) {
             if (packetType.getSymbol() == symbol)
                 return packetType;

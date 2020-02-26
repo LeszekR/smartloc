@@ -7,11 +7,22 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeFromServer;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Activation;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_MessagePart;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_MissingSMSPartsRequest;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Order;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_SpecificRequest;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Unknown;
 
 
 // =================================================================================================
 @Singleton
-public class PacketFromServerHandlers {
+public class PacketFromServerBox {
 
 
     private final String TAG = getClass().getSimpleName();
@@ -30,7 +41,7 @@ public class PacketFromServerHandlers {
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketFromServerHandlers(
+    public PacketFromServerBox(
             @NonNull PacketFromServerHandler_Activation packetFromServerHandler_activation,
             @NonNull PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception,
             @NonNull PacketFromServerHandler_ConfirmedMessageView packetFromServerHandler_ConfirmedMessageView,
@@ -55,8 +66,8 @@ public class PacketFromServerHandlers {
 
     // PUBLIC
     // =============================================================================================
-    public PacketFromServerHandler get(EPacketTypeFromServer typeFromServer) {
-        switch (typeFromServer) {
+    public PacketFromServerHandler get(Packet packet) {
+        switch (packet.getEPacketTypeFromServer()) {
             case ACTIVATION:
                 return packetFromServerHandler_Activation;
             case CONFIRMED_MESSAGE_RECEPTION:

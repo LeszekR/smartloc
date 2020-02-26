@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
 
 import java.util.List;
 import java.util.Set;
@@ -8,12 +8,11 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import lombok.Setter;
-import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 
 
 /**
@@ -24,19 +23,16 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 
     private MessagesStorage messagesStorage;
-    private MessageUtility messageUtility;
-    @Setter private SchedulerMailbox schedulerMailbox;
+    @Setter private SchedulerPositioned schedulerPositioned;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
     public PacketFromServerHandler_Message(
-            @NonNull MessagesStorage messagesStorage,
-            @NonNull MessageUtility messageUtility) {
+            @NonNull MessagesStorage messagesStorage) {
 
         this.messagesStorage = messagesStorage;
-        this.messageUtility = messageUtility;
     }
 
 
@@ -59,9 +55,9 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     private void received(int textMessageID, long timestamp, String sender, String text) {
 
         // send confirmation (even if we already have this text message, in case the server still thinks we didn't get it for some reason)
-        schedulerMailbox.scheduleConfirmedMessageReception(textMessageID);
+        schedulerPositioned.scheduleConfirmedMessageReception(textMessageID);
 
-        if (messageUtility.textMessageExistsSentFromServer(textMessageID))
+        if (messagesStorage.textMessageExistsSentFromServer(textMessageID))
             return; // just don't do anything if we already have it
 
         Set<TextMessage> messages = messagesStorage.getMessagesSet();

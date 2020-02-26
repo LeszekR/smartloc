@@ -171,7 +171,7 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
-    public boolean isEmulator() {
+    public static boolean isEmulator() {
         return Build.FINGERPRINT.startsWith("generic")
                 || Build.FINGERPRINT.startsWith("unknown")
                 || Build.MODEL.contains("google_sdk")

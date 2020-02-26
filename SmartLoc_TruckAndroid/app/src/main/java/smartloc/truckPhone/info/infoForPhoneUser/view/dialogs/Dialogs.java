@@ -7,14 +7,28 @@ import android.provider.Settings;
 
 import java.net.HttpURLConnection;
 
+import javax.inject.Inject;
+import javax.inject.Singleton;
+
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 
+
+// =================================================================================================
+@Singleton
 public class Dialogs {
 
-    //----------------------------------------------------------------------------------------------
+
+    // CONSTRUCTOR
+    // =============================================================================================
+    @Inject
+    public Dialogs() {}
+
+
+    // PUBLIC
+    // =============================================================================================
     public static void askTurnOnGps(@NonNull Activity activity) {
         DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
                 activity.getResources().getString(R.string.turn_on_gps_title),
@@ -75,5 +89,4 @@ public class Dialogs {
         fragment.setCancelable(false);
         return fragment;
     }
-
 }

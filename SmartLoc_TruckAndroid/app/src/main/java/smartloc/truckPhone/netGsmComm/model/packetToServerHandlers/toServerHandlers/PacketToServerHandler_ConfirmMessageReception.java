@@ -1,22 +1,20 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
 //==================================================================================================
 @Singleton
 public class PacketToServerHandler_ConfirmMessageReception extends PacketToServerHandler {
 
-    private SendStorage sendStorage;
-    private PacketFactory packetFactory;
+    private PacketToServerFactory packetToServerFactory;
     private PacketUtil packetUtil;
 
 
@@ -24,12 +22,10 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     // =============================================================================================
     @Inject
     public PacketToServerHandler_ConfirmMessageReception(
-            @NonNull SendStorage sendStorage,
-            @NonNull PacketFactory packetFactory,
+            @NonNull PacketToServerFactory packetToServerFactory,
             @NonNull PacketUtil packetUtil) {
 
-        this.sendStorage = sendStorage;
-        this.packetFactory = packetFactory;
+        this.packetToServerFactory = packetToServerFactory;
         this.packetUtil = packetUtil;
     }
 
@@ -37,9 +33,8 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     // PUBLIC
     //==============================================================================================
     public Packet build(int textMessageID) {
-        return packetFactory.get(
+        return packetToServerFactory.get(
                 EPacketTypeToServer.CONFIRMED_MESSAGE_RECEPTION,
-                sendStorage.takeNextInternalPacketID(),
                 String.valueOf(textMessageID));
     }
 
@@ -49,20 +44,5 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     @Override
     public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
         return packetUtil.absorbOneStringPacket(packet, otherPacket);
-
-//        List<String> vars = packet.getVars();
-//        List<String> otherPacketVars = otherPacket.getVars();
-//
-//        if (!vars.get(0).equals(otherPacketVars.get(0)) // timestamp
-//                || !vars.get(1).equals(otherPacketVars.get(1)) // longitude
-//                || !vars.get(2).equals(otherPacketVars.get(2))) { // latitude
-//            return false;
-//        }
-//
-//        for (int i = 3; i < otherPacketVars.size(); i++) {
-//            vars.add(otherPacketVars.get(i)); // message IDs
-//        }
-//
-//        return true;
     }
 }

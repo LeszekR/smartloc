@@ -4,6 +4,7 @@ package smartloc.truckPhone.netGsmComm.model.packet;
 import android.location.Location;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import javax.inject.Inject;
@@ -123,6 +124,16 @@ public class PacketUtil {
 
         return sb.toString().substring(1);
     }
+
+    // ---------------------------------------------------------------------------------------------
+    public void addVars(Packet packet, String[] vars) {
+        if (vars != null) {
+            List<String> varsList = new ArrayList<>();
+            Collections.addAll(varsList, vars);
+            packet.setVars(varsList);
+        }
+    }
+
 
     // ---------------------------------------------------------------------------------------------
 

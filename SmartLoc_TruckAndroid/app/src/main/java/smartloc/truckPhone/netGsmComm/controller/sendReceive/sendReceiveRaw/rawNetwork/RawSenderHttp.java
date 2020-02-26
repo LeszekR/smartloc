@@ -127,6 +127,12 @@ public class RawSenderHttp {
     }
 
 
+    // ---------------------------------------------------------------------------------------------
+    public boolean isSendingNow(Packet packet) {
+        return packetsBeingSent.contains(packet);
+    }
+
+
     // HTTP REQUEST AND RESPONSE
     //==============================================================================================
     @Nullable
@@ -223,7 +229,7 @@ public class RawSenderHttp {
         HttpsURLConnection urlConnection;
 
         // DEBUG on emulator - we set self-signed apache cert as trusted
-        if (util.isEmulator()) {
+        if (Util.isEmulator()) {
             String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);

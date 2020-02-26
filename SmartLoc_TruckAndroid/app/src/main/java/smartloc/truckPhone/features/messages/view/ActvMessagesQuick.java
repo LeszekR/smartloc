@@ -4,8 +4,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
+import javax.inject.Inject;
+
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
 import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.utils.debugTools.MyLog;
@@ -14,8 +17,12 @@ import smartloc.truckPhone.utils.Util;
 
 //==================================================================================================
 public class ActvMessagesQuick extends BaseActivity {
+
     //Constants
     private static final String LOG_TAG = "ActvMessagesQuick";
+
+    @Inject MessageUtility messageUtility;
+    @Inject Util util;
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -26,6 +33,7 @@ public class ActvMessagesQuick extends BaseActivity {
     //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         MyLog.v(LOG_TAG, "ActvMessagesQuick created.");
@@ -63,7 +71,7 @@ public class ActvMessagesQuick extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     private void sendAndGoBack(int str) {
-        MessageUtility.sendAndRegister(Util.translate(str));
+        messageUtility.sendAndRegister(util.translate(str));
         finish();
     }
 }

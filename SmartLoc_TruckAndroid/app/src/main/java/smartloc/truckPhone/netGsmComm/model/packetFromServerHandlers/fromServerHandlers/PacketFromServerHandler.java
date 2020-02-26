@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
 
 import java.util.List;
 

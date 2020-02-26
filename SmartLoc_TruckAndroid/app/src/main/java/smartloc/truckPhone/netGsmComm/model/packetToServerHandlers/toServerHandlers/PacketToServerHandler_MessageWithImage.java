@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import android.graphics.Bitmap;
 
@@ -9,10 +9,9 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
@@ -20,19 +19,16 @@ import smartloc.truckPhone.utils.BinaryDataWrapper;
 @Singleton
 public class PacketToServerHandler_MessageWithImage extends PacketToServerHandler {
 
-    private SendStorage sendStorage;
-    private PacketFactory packetFactory;
+    private PacketToServerFactory packetToServerFactory;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
     public PacketToServerHandler_MessageWithImage(
-            @NonNull SendStorage sendStorage,
-            @NonNull PacketFactory packetFactory) {
+            @NonNull PacketToServerFactory packetToServerFactory) {
 
-        this.sendStorage = sendStorage;
-        this.packetFactory = packetFactory;
+        this.packetToServerFactory = packetToServerFactory;
     }
 
 
@@ -40,9 +36,8 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     //==============================================================================================
     @NonNull
     public Packet build(String text, @Nullable Bitmap photo, int textMessageID) {
-        Packet packet = packetFactory.get(
+        Packet packet = packetToServerFactory.get(
                 EPacketTypeToServer.MESSAGE_WITH_IMAGE,
-                sendStorage.takeNextInternalPacketID(),
                 String.valueOf(textMessageID),
                 text);
 

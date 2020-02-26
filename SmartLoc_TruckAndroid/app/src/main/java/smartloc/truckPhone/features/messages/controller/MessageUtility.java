@@ -19,7 +19,7 @@ import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.main.model.ReqsStorage;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -30,9 +30,9 @@ public class MessageUtility {
     private final String TAG = "MessageUtility";
 
     // TODO finish migration to Dagger
-    private SchedulerMailbox schedulerMailbox;
     private MessagesStorage messagesStorage;
     private ReqsStorage reqsStorage;
+    private SchedulerPositioned schedulerPositioned;
     private Util util;
 
 
@@ -40,28 +40,17 @@ public class MessageUtility {
     // =============================================================================================
     @Inject
     public MessageUtility(
-            @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull MessagesStorage messagesStorage,
             @NonNull ReqsStorage reqsStorage,
+            @NonNull SchedulerPositioned schedulerPositioned,
             @NonNull Util util) {
 
-        this.schedulerMailbox = schedulerMailbox;
         this.messagesStorage = messagesStorage;
         this.reqsStorage = reqsStorage;
+        this.schedulerPositioned = schedulerPositioned;
         this.util = util;
     }
 
-    //----------------------------------------------------------------------------------------------
-    public boolean textMessageExistsSentFromServer(int textMessageID) {
-        Set<TextMessage> messages = messagesStorage.getMessagesSet();
-
-        for (TextMessage message : messages) {
-            if (message.getTextMessageIDAssignedByServer() == textMessageID)
-                return true;
-        }
-
-        return false;
-    }
 
     //----------------------------------------------------------------------------------------------
     public boolean textMessageExistsSentToServer(int textMessageID) {
@@ -103,7 +92,7 @@ public class MessageUtility {
             return;
         }
 
-        schedulerMailbox.scheduleMessage(message, photo, textMessageID);
+        schedulerPositioned.scheduleMessage(message, photo, textMessageID);
         saveMessageInStorage(message, photo, textMessageID);
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }

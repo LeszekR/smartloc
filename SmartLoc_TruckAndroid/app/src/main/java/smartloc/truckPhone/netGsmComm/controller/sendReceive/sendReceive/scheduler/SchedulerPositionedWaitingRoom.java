@@ -29,7 +29,7 @@ public class SchedulerPositionedWaitingRoom {
 
     private final String TAG = getClass().getSimpleName();
 
-    private SchedulerOutbox scheduler;
+    private SchedulerOutbox schedulerOutbox;
     private Sender sender;
     private PacketUtil packetUtil;
     private LinkedBlockingQueue<Packet> queue = new LinkedBlockingQueue<>();
@@ -43,7 +43,7 @@ public class SchedulerPositionedWaitingRoom {
             @NonNull Sender sender,
             @NonNull PacketUtil packetUtil) {
 
-        this.scheduler = schedulerOutbox;
+        this.schedulerOutbox = schedulerOutbox;
         this.sender = sender;
         this.packetUtil = packetUtil;
 
@@ -102,7 +102,7 @@ public class SchedulerPositionedWaitingRoom {
             while (iterator.hasNext()) {
                 packet = iterator.next();
                 packetUtil.setPositionInPacket(packet, location, increment++);
-                scheduler.schedule(packet, false);  // don't send here yet - you will at the end here
+                schedulerOutbox.schedule(packet, false);  // don't send here yet - you will at the end here
             }
             releaseQueue.clear();
         }

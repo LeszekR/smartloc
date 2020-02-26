@@ -1,29 +1,41 @@
 package smartloc.truckPhone.features.orders.model.orderElements;
 
-import androidx.annotation.NonNull;
-
 import java.util.Date;
 
-import smartloc.truckPhone.features.orders.model.Order;
+import javax.inject.Inject;
+
+import androidx.annotation.NonNull;
+import lombok.Getter;
+import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
+import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
 
+
+// =================================================================================================
 public abstract class EntryWithAddress extends Entry {
+
     //Data
-    private Date startDate;
-    private boolean startHasExactTime;
-    private Date endDate;
-    private boolean endHasExactTime;
-    private String company;
-    private String city;
-    private String code1;
-    private String code2;
-    private String street;
-    private String houseNumber;
-    private String apartmentNumber;
-    private boolean hasLocation;
-    private float latitude;
-    private float longitude;
+    @Getter private Date startDate;
+    @Getter private boolean startHasExactTime;
+    @Getter private Date endDate;
+    @Getter private boolean endHasExactTime;
+    @Getter private String company;
+    @Getter private String city;
+    @Getter private String code1;
+    @Getter private String code2;
+    @Getter private String street;
+    @Getter private String houseNumber;
+    @Getter private String apartmentNumber;
+    @Getter private boolean hasLocation;
+    @Getter private float latitude;
+    @Getter private float longitude;
+
+    // TODO replace this mock with true, tested implementation - for now this is only a patch to get
+    //  DaggerAppGraph created
+    @Inject
+    protected OrderUIUtility orderUIUtility;
+
 
     public EntryWithAddress(Date startDate,
                             boolean startHasExactTime,
@@ -39,6 +51,7 @@ public abstract class EntryWithAddress extends Entry {
                             boolean hasLocation,
                             float latitude,
                             float longitude) {
+
         this.startDate = startDate;
         this.startHasExactTime = startHasExactTime;
         this.endDate = endDate;
@@ -55,73 +68,16 @@ public abstract class EntryWithAddress extends Entry {
         this.longitude = longitude;
     }
 
-    //Getters
-    public Date getStartDate() {
-        return startDate;
-    }
 
-    public boolean getStartHasExactTime() {
-        return startHasExactTime;
-    }
-
-    public Date getEndDate() {
-        return endDate;
-    }
-
-    public boolean getEndHasExactTime() {
-        return endHasExactTime;
-    }
-
-    public String getCompany() {
-        return company;
-    }
-
-    public String getCity() {
-        return city;
-    }
-
-    public String getCode1() {
-        return code1;
-    }
-
-    public String getCode2() {
-        return code2;
-    }
-
-    public String getStreet() {
-        return street;
-    }
-
-    public String getHouseNumber() {
-        return houseNumber;
-    }
-
-    public String getApartmentNumber() {
-        return apartmentNumber;
-    }
-
-    public boolean getHasLocation() {
-        return hasLocation;
-    }
-
-    public float getLatitude() {
-        return latitude;
-    }
-
-    public float getLongitude() {
-        return longitude;
-    }
-
+    // =============================================================================================
     @Override
     public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         super.addToInterface(sb, compact, order);
 
-        if( !compact ) {
-            //Company
+        //Company
+        if (!compact) {
             sb.append("<div style='border-bottom: 1px solid gray; padding: 10px;'>");
-            {
-                sb.append(company);
-            }
+            sb.append(company);
             sb.append("</div>");
         }
 
@@ -130,7 +86,7 @@ public abstract class EntryWithAddress extends Entry {
         {
             //Code
             sb.append(code1);
-            if( code2 != null && code2.length() > 0 ) {
+            if (code2 != null && code2.length() > 0) {
                 sb.append('-');
                 sb.append(code2);
             }
@@ -139,7 +95,7 @@ public abstract class EntryWithAddress extends Entry {
             sb.append("<br/>");
             sb.append(city);
 
-            if( !compact ) {
+            if (!compact) {
                 //Street
                 sb.append("<br/>");
                 sb.append(street);
@@ -151,33 +107,72 @@ public abstract class EntryWithAddress extends Entry {
                 }
 
                 //Latitude/longitude
-                if( hasLocation ) {
+                if (hasLocation) {
                     boolean hidden = order.getOrderStatus() == OrderStatus.CURRENT && !order.wasRead();
                     sb.append("<br/>");
-                    OrderUIUtility.addLatLongBox(sb, latitude, longitude, hidden);
+                    addLatLongBox(sb, latitude, longitude, hidden);
                 }
             }
         }
         sb.append("</div>");
     }
 
+
+    // ---------------------------------------------------------------------------------------------
     @Override
     protected String getFirstSectionExtraInfo() {
-        if( startDate == null && endDate == null )
+        if (startDate == null && endDate == null)
             return "";
 
         String str = "<br/>";
 
-        if( startDate != null )
-            str += OrderUIUtility.formatDate(startDate, startHasExactTime);
+        if (startDate != null)
+            str += orderUIUtility.formatDate(startDate, startHasExactTime);
 
-        if( endDate != null ) {
-            if( startDate != null )
+        if (endDate != null) {
+            if (startDate != null)
                 str += " - ";
 
-            str += OrderUIUtility.formatDate(endDate, endHasExactTime);
+            str += orderUIUtility.formatDate(endDate, endHasExactTime);
         }
 
         return str;
     }
+
+    // ---------------------------------------------------------------------------------------------
+    // TODO replace with proper Fragment - ?
+    public void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
+        sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
+        {
+            sb.append("<table style='width: 100%; text-align: center;'>");
+            {
+                sb.append("<tr onClick=\"Android.copyLocation(").append(latitude).append(", ").append(longitude).append(");\">");
+                {
+                    //Latitude
+                    sb.append("<td style='width: 50%; border-right: 1px solid gray;'>");
+                    {
+                        if (hidden)
+                            sb.append(util.translate(R.string.latitude));
+                        else
+                            sb.append(util.latitudeToString(latitude));
+                    }
+                    sb.append("</td>");
+
+                    //Longitude
+                    sb.append("<td>");
+                    {
+                        if (hidden)
+                            sb.append(util.translate(R.string.longitude));
+                        else
+                            sb.append(util.longitudeToString(longitude));
+                    }
+                    sb.append("</td>");
+                }
+                sb.append("</tr>");
+            }
+            sb.append("</table>");
+        }
+        sb.append("</div>");
+    }
+
 }

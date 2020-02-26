@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -8,14 +8,13 @@ import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 //==================================================================================================
 @Singleton
-public class PacketToServerHandler_MessagePart extends PacketToServerHandler {
-
+public class PacketToServerHandler_Unknown extends PacketToServerHandler {
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketToServerHandler_MessagePart() {}
+    public PacketToServerHandler_Unknown() {}
 
 
     // PACKET TO SERVER HANDLER

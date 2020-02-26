@@ -6,7 +6,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlers;
+import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -17,7 +17,7 @@ public class Receiver {
 
     private static final String LOG_TAG = "Receiver";
 
-    private PacketFromServerHandlers packetFromServerHandlers;
+    private PacketFromServerBox packetFromServerBox;
     private Util util;
 
 
@@ -25,10 +25,10 @@ public class Receiver {
     // =============================================================================================
     @Inject
     public Receiver(
-            @NonNull PacketFromServerHandlers packetFromServerHandlers,
+            @NonNull PacketFromServerBox packetFromServerBox,
             @NonNull Util util) {
 
-        this.packetFromServerHandlers = packetFromServerHandlers;
+        this.packetFromServerBox = packetFromServerBox;
         this.util = util;
     }
 
@@ -45,7 +45,7 @@ public class Receiver {
     //==============================================================================================
     private void received(@NonNull Packet packet) {
         try {
-            packetFromServerHandlers.get(packet.getEPacketTypeFromServer()).received(packet.getVars());
+            packetFromServerBox.get(packet).received(packet.getVars());
         } catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not parse received packet: " + util.exceptionToString(e));
         }

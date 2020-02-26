@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packet;
+package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,38 +12,41 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlers;
-import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeFromServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 
 
 // =================================================================================================
 @Singleton
-public class PacketFactory {
+public class PacketFromServerFactory {
 
 
     private final String TAG = getClass().getSimpleName();
 
     private SendStorage sendStorage;
-    private PacketFromServerHandlers packetFromServerHandlers;
-    private PacketToServerHandlers packetToServerHandlers;
+    private PacketFromServerBox packetFromServerBox;
+    private PacketUtil packetUtil;
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketFactory(
+    public PacketFromServerFactory(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketFromServerHandlers packetFromServerHandlers,
-            @NonNull PacketToServerHandlers packetToServerHandlers) {
+            @NonNull PacketFromServerBox packetFromServerBox,
+            @NonNull PacketUtil packetUtil) {
 
         this.sendStorage = sendStorage;
-        this.packetFromServerHandlers = packetFromServerHandlers;
-        this.packetToServerHandlers = packetToServerHandlers;
+        this.packetFromServerBox = packetFromServerBox;
+        this.packetUtil = packetUtil;
     }
 
 
     // PUBLIC
     // =============================================================================================
-    public Packet get(@NonNull String sendableString, boolean fromServer) {
+    public Packet get(@NonNull String sendableString) {
 
         if (sendableString.isEmpty())
             throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
@@ -52,9 +55,9 @@ public class PacketFactory {
 
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
-                fromServer,
-                fromServer ? packetFromServerHandlers.ofSymbol(firstChar) : null,
-                fromServer ? null : packetToServerHandlers.ofSymbol(firstChar));
+                true,
+                packetFromServerBox.ofSymbol(firstChar),
+                null);
 
         // payload
         List<String> vars = new ArrayList<>();
@@ -85,7 +88,7 @@ public class PacketFactory {
                 true,
                 ePacketTypeFromServer,
                 null);
-        addVars(packet, vars);
+        packetUtil.addVars(packet, vars);
         return packet;
     }
 
@@ -98,27 +101,5 @@ public class PacketFactory {
                 ePacketTypeToServer);
         packet.setVars(vars);
         return packet;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeToServer ePacketTypeToServer, String... vars) {
-        Packet packet = new Packet(
-                sendStorage.takeNextInternalPacketID(),
-                false,
-                null,
-                ePacketTypeToServer);
-        addVars(packet, vars);
-        return packet;
-    }
-
-
-    // PRIVATE
-    // =============================================================================================
-    private void addVars(Packet packet, String[] vars) {
-        if (vars != null) {
-            List<String> varsList = new ArrayList<>();
-            Collections.addAll(varsList, vars);
-            packet.setVars(varsList);
-        }
     }
 }

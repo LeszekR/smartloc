@@ -1,41 +1,36 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
 //==================================================================================================
 @Singleton
 public class PacketToServerHandler_Activate extends PacketToServerHandler {
 
-    private SendStorage sendStorage;
-    private PacketFactory packetFactory;
+    private PacketToServerFactory packetToServerFactory;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
     public PacketToServerHandler_Activate(
-            @NonNull SendStorage sendStorage,
-            @NonNull PacketFactory packetFactory) {
+            @NonNull PacketToServerFactory packetToServerFactory) {
 
-        this.sendStorage = sendStorage;
-        this.packetFactory = packetFactory;
+        this.packetToServerFactory = packetToServerFactory;
     }
 
     // PUBLIC
     //==============================================================================================
     public Packet build(String firebaseId) {
 
-        return packetFactory.get(
+        return packetToServerFactory.get(
                 EPacketTypeToServer.ACTIVATE,
-                sendStorage.takeNextInternalPacketID(),
                 firebaseId);
     }
 

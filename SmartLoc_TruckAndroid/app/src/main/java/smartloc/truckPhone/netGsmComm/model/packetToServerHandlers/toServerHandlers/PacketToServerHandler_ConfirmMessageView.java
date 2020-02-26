@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -6,47 +6,43 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
 //==================================================================================================
 @Singleton
-public class PacketToServerHandler_EventReport extends PacketToServerHandler {
+public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHandler {
 
-    private PacketFactory packetFactory;
+    private PacketToServerFactory packetToServerFactory;
     private PacketUtil packetUtil;
 
 
-    // CONSTRUCTOR
+        // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketToServerHandler_EventReport(
-            @NonNull PacketFactory packetFactory,
+    public PacketToServerHandler_ConfirmMessageView(
+            @NonNull PacketToServerFactory packetToServerFactory,
             @NonNull PacketUtil packetUtil) {
 
-        this.packetFactory = packetFactory;
+        this.packetToServerFactory = packetToServerFactory;
         this.packetUtil = packetUtil;
     }
 
 
     // PUBLIC
     //==============================================================================================
-    public Packet build(String eventSymbol) {
-        return packetFactory.get(EPacketTypeToServer.EVENT_REPORT, eventSymbol);
-    }
-    
-    // ---------------------------------------------------------------------------------------------
-    public Packet build(String eventSymbol, String id) {
-        return packetFactory.get(EPacketTypeToServer.EVENT_REPORT, eventSymbol, id);
+    public Packet build(int textMessageID) {
+        return packetToServerFactory.get(
+                EPacketTypeToServer.CONFIRMED_MESSAGE_VIEW,
+                String.valueOf(textMessageID));
     }
 
 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
         return packetUtil.absorbOneStringPacket(packet, otherPacket);
     }
-
 }

@@ -10,8 +10,6 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import java.lang.reflect.Field;
-
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.rule.GrantPermissionRule;
 import androidx.test.uiautomator.By;
@@ -74,7 +72,7 @@ public class VisibilityTest {
         // Wait for activity to appear
         device.wait(Until.hasObject(By.pkg(PACKAGE_NAME).depth(0)), TestUtil.waitTime(LAUNCH_TIMEOUT));
 
-        visibilityChecker = DaggerAppGraph.visibilityChecker();
+        visibilityChecker = ((Main)getInstrumentation().getTargetContext()).appGraph.visibilityChecker();
     }
 
     @Test

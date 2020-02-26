@@ -36,7 +36,7 @@ import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -54,7 +54,7 @@ public class ActvMessages extends ActvWebView {
 
     @Inject protected Main main;
     @Inject protected Util util;
-    @Inject protected SchedulerMailbox schedulerMailbox;
+    @Inject protected SchedulerPositioned schedulerPositioned;
     @Inject protected MessagesStorage messagesStorage;
     @Inject protected MessageUtility messageUtility;
 
@@ -92,7 +92,7 @@ public class ActvMessages extends ActvWebView {
                 if (previousMessageDate == null || !util.isSameDay(sent, previousMessageDate))
                     appendDate(sb, sent);
 
-                // don't show schedulerMailbox if it's us
+                // don't show schedulerPositioned if it's us
                 String sender = message.isFromServer() ? message.getSender() : null;
 
                 // show tick if the server has received our message
@@ -131,7 +131,7 @@ public class ActvMessages extends ActvWebView {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
             if (message.isFromServer() && !message.getViewConfirmationSentToServer()) {
-                schedulerMailbox.scheduleConfirmedMessageView(message.getTextMessageIDAssignedByServer());
+                schedulerPositioned.scheduleConfirmedMessageView(message.getTextMessageIDAssignedByServer());
                 message.setViewConfirmationSentToServer(true);
                 changedAnything = true;
             }
@@ -320,7 +320,7 @@ public class ActvMessages extends ActvWebView {
             // space
             sb.append("<div style='height: 5px;'></div>");
 
-            // schedulerMailbox or tick
+            // schedulerPositioned or tick
             if (sender != null || tickCount > 0) {
                 sb.append("<div style='font-size: 12px; color: #a0a0a0; float: left;'>");
                 {

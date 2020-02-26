@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 

@@ -9,26 +9,23 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.SendStorage;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 
 
 // =================================================================================================
 @Singleton
 public class CompositePacketFactory {
 
-    private SendStorage sendStorage;
-    private PacketFactory packetFactory;
+    private PacketToServerBox packetToServerBox;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public CompositePacketFactory (
-            @NonNull SendStorage sendStorage,
-            @NonNull PacketFactory packetFactory) {
+    public CompositePacketFactory(
+            @NonNull PacketToServerBox packetToServerBox) {
 
-        this.sendStorage = sendStorage;
-        this.packetFactory = packetFactory;
+        this.packetToServerBox = packetToServerBox;
     }
 
 
@@ -43,15 +40,14 @@ public class CompositePacketFactory {
             if (packetString.isEmpty())
                 continue;
 
-            int internalPacketID = sendStorage.takeNextInternalPacketID();
-            packets.add(packetFactory.get(packetString, internalPacketID, fromServer));
+            packets.add(packetToServerBox.get(packetString));
         }
         return new CompositePacket(packets);
     }
 
     //----------------------------------------------------------------------------------------------
     public CompositePacket get(List<Packet> packets) {
-        return new CompositePacket( packets);
+        return new CompositePacket(packets);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -60,6 +56,4 @@ public class CompositePacketFactory {
         Collections.addAll(packets, packetsArgs);
         return new CompositePacket(packets);
     }
-
-
 }

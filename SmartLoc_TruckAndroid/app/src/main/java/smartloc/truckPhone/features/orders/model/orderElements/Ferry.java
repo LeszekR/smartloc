@@ -5,7 +5,6 @@ import java.util.Date;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
 import smartloc.truckPhone.features.orders.model.Order;
@@ -16,7 +15,9 @@ public class Ferry extends Entry {
     private String targetPort;
     private String shipowner;
     private Date departureDate;
-    
+
+    // TODO replace this mock with true, tested implementation - for now this is only a patch to get
+    //  DaggerAppGraph created
     @Inject
     protected OrderUIUtility orderUIUtility;
 

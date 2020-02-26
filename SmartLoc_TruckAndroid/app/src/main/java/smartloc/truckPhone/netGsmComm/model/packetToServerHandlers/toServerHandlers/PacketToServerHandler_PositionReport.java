@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,9 +9,9 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
-import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
+import smartloc.truckPhone.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
@@ -20,7 +20,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 public class PacketToServerHandler_PositionReport extends PacketToServerHandler {
 
     private SendStorage sendStorage;
-    private PacketFactory packetFactory;
+    private PacketToServerFactory packetFactory;
 
 
     // CONSTRUCTOR
@@ -28,7 +28,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     @Inject
     public PacketToServerHandler_PositionReport(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketFactory packetFactory) {
+            @NonNull PacketToServerFactory packetFactory) {
 
         this.sendStorage = sendStorage;
         this.packetFactory = packetFactory;

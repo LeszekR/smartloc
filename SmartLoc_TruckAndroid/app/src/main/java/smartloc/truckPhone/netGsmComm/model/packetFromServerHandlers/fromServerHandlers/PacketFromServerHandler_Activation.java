@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
 
 import java.util.List;
 import java.util.Set;
@@ -47,7 +47,7 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
         reqsStorage.setPassword(password);
         reqsStorage.setEverHadPassword(true);
 
-        int lastMessageIDInt = Integer.valueOf(lastMessageID);
+        int lastMessageIDInt = Integer.parseInt(lastMessageID);
         // also look at all text messages, e.g. if we queued a new text message before this packet arrived
         Set<TextMessage> textMessages = messagesStorage.getMessagesSet();
         for (TextMessage textMessage : textMessages) {

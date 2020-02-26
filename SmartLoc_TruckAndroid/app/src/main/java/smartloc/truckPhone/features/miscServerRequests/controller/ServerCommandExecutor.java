@@ -4,14 +4,14 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import lombok.Setter;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 
 // =================================================================================================
 @Singleton
 public class ServerCommandExecutor {
 
     @Setter
-    private SchedulerMailbox schedulerMailbox;
+    private SchedulerPositioned schedulerPositioned;
 
 
     // CONSTRUCTOR
@@ -21,6 +21,6 @@ public class ServerCommandExecutor {
 
     //----------------------------------------------------------------------------------------------
     public void singlePositionRequest() {
-        schedulerMailbox.scheduleSinglePositionReport();
+        schedulerPositioned.scheduleSinglePositionReport();
     }
 }

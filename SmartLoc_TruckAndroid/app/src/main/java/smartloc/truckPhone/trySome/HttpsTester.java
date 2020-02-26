@@ -17,7 +17,7 @@ import javax.net.ssl.HttpsURLConnection;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
@@ -29,7 +29,8 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
     private static final String LOG_TAG = "HttpTester";
 
     private Main context;
-    private SchedulerMailbox schedulerMailbox;
+    private AppState appState;
+    private SchedulerPositioned schedulerPositioned;
     private Util util;
 
 
@@ -38,11 +39,13 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
     @Inject
     public HttpsTester(
             @NonNull Main context,
-            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull AppState appState,
+            @NonNull SchedulerPositioned schedulerPositioned,
             @NonNull Util util) {
 
         this.context = context;
-        this.schedulerMailbox = schedulerMailbox;
+        this.appState = appState;
+        this.schedulerPositioned = schedulerPositioned;
         this.util = util;
     }
 
@@ -51,7 +54,7 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
     //==============================================================================================
     @Override
     protected void onPreExecute() {
-        if (!AppState.isNetworkConnected()) {
+        if (!appState.isNetworkConnected()) {
             // If no connectivity, cancel task and update Callback with null data.
             Toast.makeText(context, "Brak sieci - nie mogę wykonać połączenia", Toast.LENGTH_SHORT).show();
             cancel(true);
@@ -67,7 +70,7 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
 //        String tx = connectWiki();
 //        return tx;
 
-        schedulerMailbox.schedulePasswordRequest("mock_HttpTester_firebase");
+        schedulerPositioned.schedulePasswordRequest("mock_HttpTester_firebase");
 //        Sender authCkeck = new Sender();
 //        authCkeck.trySendScheduledPackets();
         return null;

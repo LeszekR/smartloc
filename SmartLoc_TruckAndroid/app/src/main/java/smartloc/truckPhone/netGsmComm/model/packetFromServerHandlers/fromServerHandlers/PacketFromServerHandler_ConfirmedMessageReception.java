@@ -1,4 +1,4 @@
-package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers;
+package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +13,10 @@ import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 
+
 //==================================================================================================
 @Singleton
-public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServerHandler {
+public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFromServerHandler {
 
     private MessagesStorage messagesStorage;
 
@@ -23,7 +24,7 @@ public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServ
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public PacketFromServerHandler_ConfirmedMessageView(
+    public PacketFromServerHandler_ConfirmedMessageReception(
             @NonNull MessagesStorage messagesStorage) {
 
         this.messagesStorage = messagesStorage;
@@ -36,22 +37,23 @@ public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServ
     public void received(@NonNull List<String> vars) {
         List<Integer> textMessageIDs = new ArrayList<>();
 
-        for( int i = 1; i < vars.size(); i++ ) {
+        for( int i = 1; i < vars.size(); i++ )
             textMessageIDs.add(Integer.valueOf(vars.get(i)));
-        }
 
-        received(Long.valueOf(vars.get(0)), textMessageIDs);
+        received(Long.parseLong(vars.get(0)), textMessageIDs);
     }
 
 
+    // PRIVATE
     //==============================================================================================
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
+
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         boolean changedAnything = false;
 
         for (TextMessage message : messages) {
             if (!message.isFromServer() && textMessageIDs.contains(message.getTextMessageIDAssignedByMe()) ) {
-                message.setViewedTimestampSeconds(timestamp);
+                message.setReceivedTimestampSeconds(timestamp);
                 changedAnything = true;
             }
         }

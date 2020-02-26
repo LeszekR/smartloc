@@ -2,7 +2,6 @@ package smartloc.truckPhone.main.controller.main;
 
 import android.app.Activity;
 import android.app.Application;
-import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -24,12 +23,11 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckPhone.dagger.AppGraph;
+import smartloc.truckPhone.dagger.DaggerAppGraph;
+import smartloc.truckPhone.dagger.MainModule;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
-import smartloc.truckPhone.features.messages.view.ActvMessages;
-import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
-import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
-import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
@@ -37,9 +35,6 @@ import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.dagger.AppGraph;
-import smartloc.truckPhone.dagger.DaggerAppGraph;
-import smartloc.truckPhone.dagger.MainModule;
 import smartloc.truckPhone.info.infoForServer.EEventReport;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
@@ -137,20 +132,21 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject
     public Main() {}
 
-    private static Main instance;
-    public static Main getInstance(){
-        return instance;
-    }
+//    private static Main instance;
+//    public static Main getInstance(){
+//        return instance;
+//    }
 
     // APP START
     //==============================================================================================
     @Override
     public void onCreate() {
         super.onCreate();
-        DaggerAppGraph.builder().mainModule(new MainModule(this)).build().inject(this);
+        appGraph = DaggerAppGraph.builder().mainModule(new MainModule(this)).build();
+        appGraph.inject(this);
 
         // TODO remove when Dagger is introduced everywhere and Main.getInstance() is redundant
-        instance = this;
+//        instance = this;
 
         registerActivityLifecycleCallbacks(this);
         init();

@@ -6,25 +6,32 @@ import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.utils.Util;
 
-public abstract class Entry {
 
-    protected abstract int getLabelId();
+// =================================================================================================
+public abstract class Entry {
 
     @Inject
     protected Util util;
 
 
+    // ABSTRACT
+    // =============================================================================================
+    protected abstract int getLabelId();
+
+
+    // PUBLIC
     // =============================================================================================
     @Nullable
     String getFirstSectionExtraInfo() {
         return null;
     }
 
+
+    // ---------------------------------------------------------------------------------------------
     public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         int number = getNumberToShow(order);
 
@@ -47,6 +54,7 @@ public abstract class Entry {
         sb.append("</div>");
     }
 
+    // ---------------------------------------------------------------------------------------------
     private int getNumberToShow(Order order) {
         List<Entry> entries = order.getEntries();
 

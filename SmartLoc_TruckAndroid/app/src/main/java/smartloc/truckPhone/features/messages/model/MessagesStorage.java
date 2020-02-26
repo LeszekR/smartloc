@@ -53,6 +53,13 @@ public class MessagesStorage extends StorageBase {
 
     // PUBLIC
     //==============================================================================================
+    public boolean textMessageExistsSentFromServer(int textMessageID) {
+        for (TextMessage message : messagesSet.get())
+            if (message.getTextMessageIDAssignedByServer() == textMessageID)
+                return true;
+        return false;
+    }
+
     // addMsgToConversation (id) {
     // }
 
