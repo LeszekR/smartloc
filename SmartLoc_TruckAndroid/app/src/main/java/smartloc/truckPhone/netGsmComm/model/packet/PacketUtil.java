@@ -16,6 +16,7 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 
 
 // =================================================================================================
@@ -26,6 +27,7 @@ public class PacketUtil {
 
     private final String TAG = getClass().getSimpleName();
 
+    private SendStorage sendStorage;
     private PositionFactory positionFactory;
     private PositionsCompressor positionsCompressor;
 
@@ -34,9 +36,11 @@ public class PacketUtil {
     // =============================================================================================
     @Inject
     public PacketUtil(
+            @NonNull SendStorage sendStorage,
             @NonNull PositionFactory positionFactory,
             @NonNull PositionsCompressor positionsCompressor) {
 
+        this.sendStorage = sendStorage;
         this.positionFactory = positionFactory;
         this.positionsCompressor = positionsCompressor;
     }
@@ -120,7 +124,44 @@ public class PacketUtil {
         return sb.toString().substring(1);
     }
 
+    // ---------------------------------------------------------------------------------------------
 
+    /**
+     * Absorbs payload of <tt>Packet</tt> containing just one string into another packet of the same
+     * type. The destination <tt>Packet</tt> now contains
+     * <ul>
+     *     <li>packet id-symbol</li>
+     *     <li>original <tt>Position's</tt> timestamp-longitude-lattitude-payload</li>
+     *     <li>separator <tt>char</tt> '^' between combined packets</li>
+     *     <li>absorbed <tt>Position's</tt> timestamp-longitude-lattitude-payload</li>
+     * </ul>
+     * Such absorption can be performed multiple times leading to creation of a single <tt>Packet</tt>
+     * containing aggregated positions-with-payloads of many packets of the same type.
+     *
+     * @param packet
+     * @param otherPacket
+     * @return
+     */
+    public boolean absorbOneStringPacket(Packet packet, Packet otherPacket) {
+        List<String> vars = packet.getVars();
+        List<String> otherPacketVars = otherPacket.getVars();
+
+        if (!vars.get(0).equals(otherPacketVars.get(0)) // timestamp
+                || !vars.get(1).equals(otherPacketVars.get(1)) // longitude
+                || !vars.get(2).equals(otherPacketVars.get(2))) { // latitude
+            return false;
+        }
+
+        for (int i = 3; i < otherPacketVars.size(); i++) {
+            vars.add(otherPacketVars.get(i)); // payload and
+        }
+
+        // TODO make sure this line is correct - was absent in original code in PacketToServer_Handler...S
+        //  from where the whole method has been moved here
+        sendStorage.getPacketsToSend().remove(otherPacket);
+
+        return true;
+    }
 
 
     // PRIVATE

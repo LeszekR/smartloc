@@ -3,12 +3,14 @@ package smartloc.truckPhone.main.controller.main.mainTaskRunner;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.MainStorage;
+import smartloc.truckPhone.utils.Util;
 
 @Singleton
 public class MainTaskRunner extends TaskRunner {
@@ -22,10 +24,11 @@ public class MainTaskRunner extends TaskRunner {
     // =============================================================================================
     @Inject
     public MainTaskRunner(
-            MainStorage storage,
-            LocTracker locTracker) {
+            @NonNull MainStorage storage,
+            @NonNull LocTracker locTracker,
+            @NonNull Util util) {
 
-        super(storage);
+        super(storage, util);
         this.locTracker = locTracker;
 
         // This creates circular dependency.

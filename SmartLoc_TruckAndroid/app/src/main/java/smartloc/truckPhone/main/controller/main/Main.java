@@ -22,6 +22,8 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
@@ -38,6 +40,8 @@ import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFra
 import smartloc.truckPhone.dagger.AppGraph;
 import smartloc.truckPhone.dagger.DaggerAppGraph;
 import smartloc.truckPhone.dagger.MainModule;
+import smartloc.truckPhone.info.infoForServer.EEventReport;
+import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
@@ -109,6 +113,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected MessagesStorage messagesStorage;
     @Inject protected LocTracker locTracker;
     @Inject protected LocActivator locActivator;
+    @Inject protected EventReport eventReport;
     @Inject protected Util util;
     @Inject protected DebugSettings debugSettings;
     @Inject Dialogs dialogs;
@@ -515,10 +520,16 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     //----------------------------------------------------------------------------------------------
     public void exitWithLocationSave(Activity activity) {
-        locReadSave.saveCurrentLocation();
+        eventReport.sendEventPosition(EEventReport.APP_STOP);
+
 //        LocActivator.disableTracking();
         activity.finish();
 //        android.os.Process.killProcess(android.os.Process.myPid());
+
+        // Give EventReport a chance to get location and report app-kill.
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting(Config.INTERV_CHECK_REQS_FAST * 2);
+        waitingThread.threadJoin();
+
         System.exit(1);
     }
 

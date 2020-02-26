@@ -20,9 +20,13 @@ import androidx.fragment.app.DialogFragment;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
+import smartloc.truckPhone.info.infoForServer.EEventReport;
+import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Main;
 
 
+
+// =================================================================================================
 public class DlgLocTrackerStartFrag extends DialogFragment {
 
     public static final String LOG_TAG = "TIME_DIALOG";
@@ -36,10 +40,13 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
 
     private Activity activity;
 
-    @Inject protected LocReadSave locReadSave;
+    @Inject protected EventReport eventReport;
     @Inject protected LocActivator locActivator;
     @Inject protected TrackingAutoActivator trackingAutoActivator;
 
+
+
+    // =============================================================================================
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);
@@ -50,6 +57,7 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
     }
 
 
+    // ---------------------------------------------------------------------------------------------
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -81,7 +89,7 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
 
             trackingAutoActivator.disable();
 
-            locReadSave.saveCurrentLocation();
+            eventReport.sendEventPosition(EEventReport.TRACKING_ON);
 
             locActivator.disableTracking();
 

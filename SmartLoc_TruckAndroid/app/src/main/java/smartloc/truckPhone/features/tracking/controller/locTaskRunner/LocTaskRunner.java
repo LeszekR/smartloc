@@ -11,12 +11,16 @@ import lombok.Setter;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
+import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
+import smartloc.truckPhone.utils.Util;
+import smartloc.truckPhone.utils.debugTools.MyLog;
 
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.RELEASE_PACKETS_WITH_POSITION;
+
 
 //==================================================================================================
 @Singleton
@@ -42,9 +46,10 @@ public class LocTaskRunner extends TaskRunner {
             @NonNull LocStorage locStorage,
             @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull PositionFactory positionFactory,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Util util) {
 
-        super(locStorage);
+        super(locStorage, util);
         this.schedulerMailbox = schedulerMailbox;
         this.positionFactory = positionFactory;
         this.waitingRoom = waitingRoom;
@@ -62,36 +67,31 @@ public class LocTaskRunner extends TaskRunner {
                 this::saveNewPosition);
 
         addNewTask(
-                ELocTask.RELEASE_PACKETS_WITH_POSITION,
+                RELEASE_PACKETS_WITH_POSITION,
                 Config.TRACKING_FAST_INTERVAL,
                 false, null, false, true, false,
                 this::releaseWaitingPackets);
-
-//        addFreshLocationTask(TASKS_EVENT_REPORT, this::eventReportTasksRun);
-//
-//        addFreshLocationTask(ELocTask.TASKS_MESSAGES, this::messagesTasksRun);
-//
-//        addFreshLocationTask(ELocTask.TASKS_RECEIVER, this::receiverTasksRun);
     }
 
 
     // RUN TASKS
     // =============================================================================================
-    // A "runOnceAndRemove" task is one to be run immediately - e.g. singlePositionRequest.
-    //
-    // If no new runOnceAndRemove tasks were added while runAllTasks() was being performed then
-    // this LocTaskRunner's loop speed will be only defined by permanent tasks.
-    //
-    // But if other thread waited to add new runOnceAndRemove tasks while TaskRunner.getRunList()
-    // was running, (it is synchronized) then:
-    // 1. They are added by now and are waiting to be run.
-    // 2. If any of the new runOnceAndRemove tasks are to be performed immediately the
-    // interval returned here will remain short.
-    // 3. LocTracker will get this short interval and will NOT restore slow tracking.
-    // 4. This will result in calling the runallFreshLocTasks immediately (namely - after
-    // short interval) and calling all new runOnceAndRemove tasks that were waiting for
-    // synchronized to be unlocked in the preceding call.
-    //
+    /** A "runOnce-and-remove" <tt>LoopTask</tt> is one which is waiting to be run immediately -
+     * e.g. singlePositionRequest.
+    * <br><br>
+    * If no new runOnce-and-remove tasks were added while <tt>runAllTasks</tt> was being performed then
+    * this <tt>LocTaskRunner's</tt> loop speed will be only defined by permanent tasks.
+    * <br><br>
+    * But if other thread waited to add new runOnce-and-remove tasks while <tt>TaskRunner.getRunList()</tt>
+    * was running, (it is synchronized) then:
+    * <br>1. They are added by now and are waiting to be run.
+    * <br>2. If any of the new runOnce-and-remove tasks are to be performed immediately the
+    * interval returned here will remain short.
+    * <br>3. <tt>LocTracker</tt> will get this short interval and will NOT restore slow tracking.
+    * <br>4. This will result in calling the <tt>runAllFreshLocTasks</tt> immediately (after
+    * short interval defined in <tt>Config</tt>) and calling all new runOnce-and-remove tasks that were waiting for
+    * synchronized block to be unlocked in the preceding call.
+    */
     public void runAllFreshLocTasks(@Nullable Location location) {
         this.location = location;
         runAllTasks();
@@ -129,10 +129,16 @@ public class LocTaskRunner extends TaskRunner {
 
     // ----------------------------------------------------------------------------------------------
 
-    /** Runs task directly.
-     * <p>To be used when last <tt>Location</tt> is fresh enough - then use it here - or when it is
-     * impossible to get fresh one - then run the task with <tt>location = null</tt>.
-     * @param id <tt>LoopTask</tt> id
+    /**
+     * Runs immediately single <tt>LoopTask</tt> that is waiting for fresh <tt>Location</tt>.
+     * <br><br>
+     * To be used when:
+     * <ul>
+     *     <li>last <tt>Location</tt> is fresh enough - run now the task with this <tt>Location</tt></li>
+     *     <li>it is impossible to get fresh <tt>Location</tt> - run now the task with <tt>Location = null</tt></li>
+     * </ul>
+     *
+     * @param id       <tt>LoopTask</tt> id
      * @param location <tt>Location</tt> to be used by the <tt>LoopTask</tt>
      */
     public void runTaskWithLocation(@NonNull Enum id, @Nullable Location location) {
@@ -143,7 +149,9 @@ public class LocTaskRunner extends TaskRunner {
 
     // PRIVATE
     // =============================================================================================
-    /** Just simplifies adding tasks here */
+    /**
+     * Just simplifies adding tasks here
+     */
     private void addFreshLocationTask(@NonNull ELocTask id, @NonNull Runnable callback) {
         addNewTask(id, Config.TRACKING_FAST_INTERVAL,
                 false, null, false, false, false,
@@ -153,23 +161,27 @@ public class LocTaskRunner extends TaskRunner {
 
     // CALLBACKS
     // =============================================================================================
+    /**
+     * Called in <tt>runAllFreshLocTasks</tt>.
+     * <br><br>
+     * Once called <tt>runAllFreshLocTasks</tt> will take care of adjusting the <tt>LocTracker'S</tt> location-read
+     * interval to shortest interval of all active <tt>LocTaskS</tt> in <tt>LocTaskRunner</tt>.
+     */
     private void saveNewPosition() {
         schedulerMailbox.savePosition(positionFactory.getShort(location));
+
+        Position position = positionFactory.getShort(location);
+        MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
     }
 
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * Called in <tt>runAllFreshLocTasks</tt>.
+     * <br><br>
+     * Once called <tt>runAllFreshLocTasks</tt> will take care of adjusting the <tt>LocTracker'S</tt> location-read
+     * interval to shortest interval of all active <tt>LocTaskS</tt> in <tt>LocTaskRunner</tt>.
+     */
     private void releaseWaitingPackets() {
         waitingRoom.scheduleAllPackets(location);
     }
-
-//    private void eventReportTasksRun() {
-//        eventTaskRunner.runAllFreshLocTasks(location);
-//    }
-//
-//    private void messagesTasksRun() {
-//        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "messagesTasksRun", TAG);
-//    }
-//
-//    private void receiverTasksRun() {
-//        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "receiverTasksRun", TAG);
-//    }
 }

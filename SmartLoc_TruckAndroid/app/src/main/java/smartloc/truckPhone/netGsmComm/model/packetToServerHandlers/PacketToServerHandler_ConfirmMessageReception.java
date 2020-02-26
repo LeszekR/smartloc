@@ -1,7 +1,5 @@
 package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers;
 
-import java.util.List;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -10,6 +8,7 @@ import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketFactory;
+import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 
 
 //==================================================================================================
@@ -18,6 +17,7 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
 
     private SendStorage sendStorage;
     private PacketFactory packetFactory;
+    private PacketUtil packetUtil;
 
 
     // CONSTRUCTOR
@@ -25,10 +25,12 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     @Inject
     public PacketToServerHandler_ConfirmMessageReception(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketFactory packetFactory) {
+            @NonNull PacketFactory packetFactory,
+            @NonNull PacketUtil packetUtil) {
 
         this.sendStorage = sendStorage;
         this.packetFactory = packetFactory;
+        this.packetUtil = packetUtil;
     }
 
 
@@ -46,19 +48,21 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     //==============================================================================================
     @Override
     public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
-        List<String> vars = packet.getVars();
-        List<String> otherPacketVars = otherPacket.getVars();
+        return packetUtil.absorbOneStringPacket(packet, otherPacket);
 
-        if (!vars.get(0).equals(otherPacketVars.get(0)) // timestamp
-                || !vars.get(1).equals(otherPacketVars.get(1)) // longitude
-                || !vars.get(2).equals(otherPacketVars.get(2))) { // latitude
-            return false;
-        }
-
-        for (int i = 3; i < otherPacketVars.size(); i++) {
-            vars.add(otherPacketVars.get(i)); // message IDs
-        }
-
-        return true;
+//        List<String> vars = packet.getVars();
+//        List<String> otherPacketVars = otherPacket.getVars();
+//
+//        if (!vars.get(0).equals(otherPacketVars.get(0)) // timestamp
+//                || !vars.get(1).equals(otherPacketVars.get(1)) // longitude
+//                || !vars.get(2).equals(otherPacketVars.get(2))) { // latitude
+//            return false;
+//        }
+//
+//        for (int i = 3; i < otherPacketVars.size(); i++) {
+//            vars.add(otherPacketVars.get(i)); // message IDs
+//        }
+//
+//        return true;
     }
 }

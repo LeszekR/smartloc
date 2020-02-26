@@ -7,6 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Setter;
 import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
@@ -24,7 +25,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 
     private MessagesStorage messagesStorage;
     private MessageUtility messageUtility;
-    private SchedulerMailbox schedulerMailbox;
+    @Setter private SchedulerMailbox schedulerMailbox;
 
 
     // CONSTRUCTOR
@@ -32,12 +33,10 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     @Inject
     public PacketFromServerHandler_Message(
             @NonNull MessagesStorage messagesStorage,
-            @NonNull MessageUtility messageUtility,
-            @NonNull SchedulerMailbox schedulerMailbox) {
+            @NonNull MessageUtility messageUtility) {
 
         this.messagesStorage = messagesStorage;
         this.messageUtility = messageUtility;
-        this.schedulerMailbox = schedulerMailbox;
     }
 
 
@@ -45,7 +44,11 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     //==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
-        received(Integer.valueOf(vars.get(0)), Long.valueOf(vars.get(1)), vars.get(2), vars.get(3));
+        received(
+                Integer.parseInt(vars.get(0)),
+                Long.parseLong(vars.get(1)),
+                vars.get(2),
+                vars.get(3));
     }
 
 

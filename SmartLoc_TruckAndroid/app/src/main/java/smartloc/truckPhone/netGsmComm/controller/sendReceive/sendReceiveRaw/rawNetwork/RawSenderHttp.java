@@ -33,6 +33,7 @@ import javax.net.ssl.TrustManagerFactory;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -64,8 +65,8 @@ public class RawSenderHttp {
 
     // Circular dependencies necessary in send-receive feedback-loop flow (returning unsent
     // packets to SchedulerOutbox on failure, calling Receiver on success)
-    private SchedulerOutbox schedulerOutbox;
-    private RawReceiver rawReceiver;
+    @Setter private SchedulerOutbox schedulerOutbox;
+    @Setter private RawReceiver rawReceiver;
     //    private HttpFeedbackBox httpFeedbackBox;
 
 
@@ -85,8 +86,8 @@ public class RawSenderHttp {
             @NonNull ReqsStorage reqsStorage,
             @NonNull PacketUtil packetUtil,
             @NonNull Util util,
-            @NonNull DebugSettings debugSettings,
-            @NonNull HttpFeedbackBox httpFeedbackBox) {
+            @NonNull DebugSettings debugSettings) {
+//            @NonNull HttpFeedbackBox httpFeedbackBox) {
 
         this.main = main;
         this.sendStorage = sendStorage;
@@ -95,8 +96,8 @@ public class RawSenderHttp {
         this.util = util;
         this.debugSettings = debugSettings;
 
-        this.rawReceiver = httpFeedbackBox.getRawReceiver();
-        this.schedulerOutbox = httpFeedbackBox.getSchedulerOutbox();
+//        this.rawReceiver = httpFeedbackBox.getRawReceiver();
+//        this.schedulerOutbox = httpFeedbackBox.getSchedulerOutbox();
     }
 
 

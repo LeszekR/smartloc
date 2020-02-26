@@ -5,15 +5,16 @@ import lombok.Getter;
 //==================================================================================================
 public enum EPacketTypeToServer {
 
-    UNKNOWN('?', false, false, true),
     ACTIVATE('a', true, true, true),
     CONFIRMED_MESSAGE_RECEPTION('o', true, false, true),
     CONFIRMED_MESSAGE_VIEW('c', true, false, true),
-    SMS_MISSING_PARTS_REQUEST('b', true, false, true),
-    POSITION_REPORT('p', false, false, false),
+    EVENT_REPORT('e', true, false, true),  // TODO add this symbol to SmartlocProject.xls/wiadomosci
     MESSAGE('w', true, false, true),
     MESSAGE_PART('s', true, false, true),
-    MESSAGE_WITH_IMAGE('w', false, true, true);
+    MESSAGE_WITH_IMAGE('w', false, true, true),
+    POSITION_REPORT('p', false, false, false),
+    SMS_MISSING_PARTS_REQUEST('b', true, false, true),
+    UNKNOWN('?', false, false, true);
 
 
     @Getter private char symbol;

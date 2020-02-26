@@ -18,7 +18,7 @@ import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 
 // =================================================================================================
 /**
- * Holds queue with <tt>Packets</tt> waiting for fresh <tt>Position</tt>.
+ * Holds queue with <tt>Packets</tt> waiting for fresh <tt>Location</tt>.
  * <br>
  * The moment new <tt>Location</tt> comes from implementation of <tt>LocProvider</tt> -
  * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>Scheduler</tt> to schedule them all for
@@ -46,6 +46,12 @@ public class SchedulerPositionedWaitingRoom {
         this.scheduler = schedulerOutbox;
         this.sender = sender;
         this.packetUtil = packetUtil;
+
+        // TODO
+        //  1. Add storage for packets waiting for position.
+        //  2. Restore them at app restart in case app stopped before location came here.
+        //  3. Probably some of the waiting packets should still be sent and some may be discarded -
+        //  define that too.
     }
 
 
@@ -73,7 +79,7 @@ public class SchedulerPositionedWaitingRoom {
      * that arrived asynchronously while previous ones were being processed.
      * <br>
      * 5. Sends all packets immediately with <tt>Sender</tt>.
-     * @param location new <tt>Location</tt> from <tt>LocProvider</tt> implementation.
+     * @param location fresh <tt>Location</tt> just arrived from <tt>LocProvider</tt> implementation.
      */
     public void scheduleAllPackets(@Nullable Location location) {
 
@@ -101,7 +107,7 @@ public class SchedulerPositionedWaitingRoom {
             releaseQueue.clear();
         }
 
-        // TODO should sending Packets with Positions be sent to other thread ?
+        // TODO move sending Packets with Positions to other thread ?
         sender.trySendScheduledPackets();
     }
 }

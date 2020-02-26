@@ -10,6 +10,8 @@ import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.utils.Util;
 
+
+// =================================================================================================
 // TODO test the whole class after implementing as LocTaskRunner or / and MainTaskRunner
 public abstract class TaskRunner {
 
@@ -19,6 +21,7 @@ public abstract class TaskRunner {
     private ArrayList<LoopTask> tasks = new ArrayList<>();
     private int loopInterval;
     private StorageBase storage;
+    private Util util;
 
 
     // ABSTRACT
@@ -32,8 +35,12 @@ public abstract class TaskRunner {
     // CONSTRUCTOR, INIT
     // =============================================================================================
     // Do NOT inject dependencies here - DI will be done in implementing classes
-    public TaskRunner(@NonNull StorageBase storage) {
+    public TaskRunner(
+            @NonNull StorageBase storage,
+            @NonNull Util util) {
+
         this.storage = storage;
+        this.util = util;
         createTasks();
     }
 
@@ -85,7 +92,7 @@ public abstract class TaskRunner {
         if (task.active && !params.forceRestart)
             return loopInterval;
 
-        long tNext = Util.getCurrentTimestamp() + task.interval;
+        long tNext = util.getCurrentTimestamp() + task.interval;
 
         task.active = true;
         task.nReps = params.nReps;
@@ -133,7 +140,7 @@ public abstract class TaskRunner {
         ArrayList<LoopTask> runList = new ArrayList<>();
         ArrayList<LoopTask> removeList = new ArrayList<>();
 
-        long timeNow = Util.getCurrentTimestamp();
+        long timeNow = util.getCurrentTimestamp();
 
         synchronized (this) {
             for (LoopTask task : tasks) {
@@ -214,7 +221,7 @@ public abstract class TaskRunner {
 
         // TODO make nextTimeRun independent from TimeZone
         if (task.storeTime)
-            storeTaskTime(task, Util.getCurrentTimestamp() + interval);
+            storeTaskTime(task, util.getCurrentTimestamp() + interval);
 
         return adjustInterval();
     }

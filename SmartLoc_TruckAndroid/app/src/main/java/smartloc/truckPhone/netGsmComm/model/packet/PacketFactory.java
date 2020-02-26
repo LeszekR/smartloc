@@ -11,6 +11,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlers;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerHandlers;
 
@@ -22,6 +23,7 @@ public class PacketFactory {
 
     private final String TAG = getClass().getSimpleName();
 
+    private SendStorage sendStorage;
     private PacketFromServerHandlers packetFromServerHandlers;
     private PacketToServerHandlers packetToServerHandlers;
 
@@ -29,9 +31,11 @@ public class PacketFactory {
     // =============================================================================================
     @Inject
     public PacketFactory(
+            @NonNull SendStorage sendStorage,
             @NonNull PacketFromServerHandlers packetFromServerHandlers,
             @NonNull PacketToServerHandlers packetToServerHandlers) {
 
+        this.sendStorage = sendStorage;
         this.packetFromServerHandlers = packetFromServerHandlers;
         this.packetToServerHandlers = packetToServerHandlers;
     }
@@ -39,7 +43,7 @@ public class PacketFactory {
 
     // PUBLIC
     // =============================================================================================
-    public Packet get(@NonNull String sendableString, int internalPacketID, boolean fromServer) {
+    public Packet get(@NonNull String sendableString, boolean fromServer) {
 
         if (sendableString.isEmpty())
             throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
@@ -47,7 +51,7 @@ public class PacketFactory {
         char firstChar = sendableString.charAt(0);
 
         Packet packet = new Packet(
-                internalPacketID,
+                sendStorage.takeNextInternalPacketID(),
                 fromServer,
                 fromServer ? packetFromServerHandlers.ofSymbol(firstChar) : null,
                 fromServer ? null : packetToServerHandlers.ofSymbol(firstChar));
@@ -64,9 +68,9 @@ public class PacketFactory {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, List<String> vars) {
+    public Packet get(EPacketTypeFromServer ePacketTypeFromServer, List<String> vars) {
         Packet packet = new Packet(
-                internalPacketID,
+                sendStorage.takeNextInternalPacketID(),
                 true,
                 ePacketTypeFromServer,
                 null);
@@ -75,9 +79,9 @@ public class PacketFactory {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, String... vars) {
+    public Packet get(EPacketTypeFromServer ePacketTypeFromServer, String... vars) {
         Packet packet = new Packet(
-                internalPacketID,
+                sendStorage.takeNextInternalPacketID(),
                 true,
                 ePacketTypeFromServer,
                 null);
@@ -86,9 +90,9 @@ public class PacketFactory {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, List<String> vars) {
+    public Packet get(EPacketTypeToServer ePacketTypeToServer, List<String> vars) {
         Packet packet = new Packet(
-                internalPacketID,
+                sendStorage.takeNextInternalPacketID(),
                 false,
                 null,
                 ePacketTypeToServer);
@@ -97,9 +101,9 @@ public class PacketFactory {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, String... vars) {
+    public Packet get(EPacketTypeToServer ePacketTypeToServer, String... vars) {
         Packet packet = new Packet(
-                internalPacketID,
+                sendStorage.takeNextInternalPacketID(),
                 false,
                 null,
                 ePacketTypeToServer);

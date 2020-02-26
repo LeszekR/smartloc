@@ -47,7 +47,6 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.AsyncHttpRequest;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
@@ -134,8 +133,6 @@ public interface AppGraph {
     LocTaskRunner locTaskRunner();
     LocProviderGps locProviderGps();
     LocProviderNet locProviderNet();
-//    LocReadSave locReadSave();
-//    LocUtil locUtil();
     LocActivator locActivator();
     TrackingAutoActivator trackingAutoActivator();
 
@@ -154,7 +151,6 @@ public interface AppGraph {
     OrderUIUtility orderUIUtility();
 
     AsyncHttpRequest asyncHttpRequest();
-    HttpFeedbackBox httpFeedbackBox();
 
     Receiver receiver();
     RawReceiver rawReceiver();

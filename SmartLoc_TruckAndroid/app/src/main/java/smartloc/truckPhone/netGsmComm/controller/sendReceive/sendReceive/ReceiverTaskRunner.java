@@ -6,20 +6,22 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.main.model.MainStorage;
+import smartloc.truckPhone.utils.Util;
 
 
 //==================================================================================================
 @Singleton
 public class ReceiverTaskRunner extends TaskRunner {
 
-    private final String Tag = getClass().getSimpleName();
-
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public ReceiverTaskRunner(@NonNull MainStorage storage) {
-        super(storage);
+    public ReceiverTaskRunner(
+            @NonNull MainStorage storage,
+            @NonNull Util util) {
+
+        super(storage, util);
     }
 
 

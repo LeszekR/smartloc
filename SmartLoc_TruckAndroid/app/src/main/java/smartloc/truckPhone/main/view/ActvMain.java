@@ -149,8 +149,6 @@ public class ActvMain extends BaseActivity {
         exitDialog.setNegativeButtonListener(v -> exitDialog.dismiss());
 
         exitDialog.setPositiveButtonListener(v -> {
-//            LocReadSave.saveCurrentLocation();
-//            this.finish();
             main.exitWithLocationSave(this);
         });
 

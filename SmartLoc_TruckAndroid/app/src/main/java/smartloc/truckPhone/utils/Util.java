@@ -33,23 +33,14 @@ public class Util {
     private final String TAG = "Util";
 
     private Main main;
-//    private LocReadSave locReadSave;
-//    private ReqsStorage reqsStorage;
-//    private DebugSettings debugSettings;
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
     public Util(
             @NonNull Main main) {
-//            @NonNull LocReadSave locReadSave,
-//            @NonNull ReqsStorage reqsStorage,
-//            @NonNull DebugSettings debugSettings) {
 
         this.main = main;
-//        this.locReadSave = locReadSave;
-//        this.reqsStorage = reqsStorage;
-//        this.debugSettings = debugSettings;
     }
 
 
@@ -157,14 +148,6 @@ public class Util {
         // TODO implement it PROPERLY
         return Calendar.getInstance().getTimeInMillis() / 1000;
     }
-
-    //    //----------------------------------------------------------------------------------------------
-//    public void exitOld() {
-//        LocReadSave.saveCurrentLocation();
-//        LocActivator.disableTracking();
-//        android.os.Process.killProcess(apndroid.os.Process.myPid());
-//        System.exitWithLocationSave(1);
-//    }
 
     //----------------------------------------------------------------------------------------------
     public long getCurrentTimestamp() {

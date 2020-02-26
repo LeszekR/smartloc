@@ -10,7 +10,6 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
@@ -45,15 +44,17 @@ public class SchedulerOutbox {
             @NonNull Sender sender,
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull SendStorage sendStorage,
-            @NonNull PacketToServerHandlers packetToServerHandlers,
-            @NonNull HttpFeedbackBox httpFeedbackBox) {
+            @NonNull PacketToServerHandlers packetToServerHandlers) {
 
         this.sender = sender;
         this.rawSenderHttp = rawSenderHttp;
         this.sendStorage = sendStorage;
         this.packetToServerHandlers = packetToServerHandlers;
 
-        httpFeedbackBox.setSchedulerOutbox(this);
+        // This creates circular dependency.
+        // It is necessary for RawSenderHttp on sending failure to return unsent packets to
+        // SchedulerOutbox to be scheduled for sending again.
+        rawSenderHttp.setSchedulerOutbox(this);
     }
 
 
@@ -72,7 +73,7 @@ public class SchedulerOutbox {
                 continue;
 
             // this packet has to be sent separately from others
-            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
+            if (packet.getEPacketTypeToServer().isHasToBeSentIndividually())
 //            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
                 continue;
 

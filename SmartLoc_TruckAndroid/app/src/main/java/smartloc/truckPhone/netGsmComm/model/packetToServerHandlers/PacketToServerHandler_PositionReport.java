@@ -7,6 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
@@ -37,20 +38,17 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @NonNull
-    public Packet build(String timestamp, String longitude, String latitude) {
+    public Packet build(@NonNull Position position) {
         return packetFactory.get(
                 EPacketTypeToServer.POSITION_REPORT,
-                sendStorage.takeNextInternalPacketID(),
-                timestamp,
-                longitude,
-                latitude);
+                position.getTime(),
+                position.getLongitude(),
+                position.getLatitude());
     }
 
     //----------------------------------------------------------------------------------------------
     public Packet buildEmpty() {
-        return packetFactory.get(
-                EPacketTypeToServer.POSITION_REPORT,
-                sendStorage.takeNextInternalPacketID());
+        return packetFactory.get(EPacketTypeToServer.POSITION_REPORT);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -67,10 +65,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
             timeAndCoords.addAll(packet.getVars());
         }
 
-        return packetFactory.get(
-                EPacketTypeToServer.POSITION_REPORT,
-                sendStorage.takeNextInternalPacketID(),
-                timeAndCoords);
+        return packetFactory.get(EPacketTypeToServer.POSITION_REPORT, timeAndCoords);
     }
 
     // PACKET TO SERVER HANDLER

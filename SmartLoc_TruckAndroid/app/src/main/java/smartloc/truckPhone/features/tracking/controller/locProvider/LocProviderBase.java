@@ -26,15 +26,13 @@ class LocProviderBase implements LocationListener {
     private Permissions permissions;
     private LocTaskRunner locTaskRunner;
     private LocationManager locationManager;
+    private DebugSettings debugSettings;
 
     private String providerType;
 
-    @Getter
-    private boolean isRunning = false;
-    @Getter
-    private int lastInterval = -1;
-    @Nullable
-    private Location lastLocation = null;
+    @Getter private boolean isRunning = false;
+    @Getter private int lastInterval = -1;
+    @Nullable private Location lastLocation = null;
 
     //    private long lastTimeMs = 0;
 
@@ -50,13 +48,15 @@ class LocProviderBase implements LocationListener {
             @NonNull Permissions permissions,
             @NonNull LocTaskRunner locTaskRunner,
             @NonNull LocationManager locationManager,
-            @NonNull String providerType) {
+            @NonNull String providerType,
+            @NonNull DebugSettings debugSettings) {
 
         this.context = context;
         this.permissions = permissions;
         this.locTaskRunner = locTaskRunner;
         this.locationManager = locationManager;
         this.providerType = providerType;
+        this.debugSettings = debugSettings;
 
         // TODO: wyrzucić po testach **************************
         testLoc = new Location("nikt");
@@ -94,7 +94,7 @@ class LocProviderBase implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void restartTracking (int interval) {
+    public void restartTracking(int interval) {
         stopTracking();
         startTracking(interval);
     }
@@ -104,7 +104,7 @@ class LocProviderBase implements LocationListener {
     public Location getLocation() {
 
         // TODO: wyrzucić po testach **************************
-        if (DebugSettings.USE_FAKE_LOCATIONS) {
+        if (debugSettings.USE_FAKE_LOCATIONS) {
 //            lastTimeMs = System.currentTimeMillis();
             long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
 
@@ -142,22 +142,30 @@ class LocProviderBase implements LocationListener {
 
     // LOCATION LISTENER
     //==============================================================================================
-    /** Android interface intended to implement app reaction to the phone location change. <p>
+
+    /**
+     * Android interface intended to implement app reaction to the phone location change. <p>
      * It keeps {@link LocProviderBase#lastLocation} constantly updated to the newest
-     * location calculated by Android. */
+     * location calculated by Android.
+     */
     @Override
     public void onLocationChanged(Location location) {
         lastLocation = location;
         locTaskRunner.runAllFreshLocTasks(location);
     }
 
-    //Y----------------------------------------------------------------------------------------------
+    //----------------------------------------------------------------------------------------------
     @Override
-    public void onStatusChanged(String s, int i, Bundle bundle) {}
+    public void onStatusChanged(String s, int i, Bundle bundle) {
+    }
+
     @Override
-    public void onProviderEnabled(String s) {}
+    public void onProviderEnabled(String s) {
+    }
+
     @Override
-    public void onProviderDisabled(String s) {}
+    public void onProviderDisabled(String s) {
+    }
 
 
     // PRIVATE

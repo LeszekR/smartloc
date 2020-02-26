@@ -11,7 +11,23 @@ public enum EProdException implements IException {
     PACKET_ALREADY_HAS_POSITION("Illegal attempt to set Position on Packet that already has position"),
     PACKET_STRING_EMPTY("Empty string in packet - unrecognizable packet type"),
     LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),
-    LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps");
+    LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps"),
+
+    // TODO remove all redundant values - but only after full implementation of self-restart-service
+    SERVICE_MULTI_INSTANCES("MULTIPLE INSTANCES OF SERVICE FOUND"),
+    INTENT_WITH_NO_EXTRAS("INTENT HAS NO EXTRAS"),
+    SERVICE_HAS_NOT_STARTED("Service has not started"),
+    INTENT_EXTRA_IS_NULL("BAD INTENT EXTRA - key exists but extra does not"),
+    CLASS_NONEXISTENT("CLASS DOES NOT EXIST"),
+    VERSION_NOT_HANDLED("THIS ANDROID VERSION IS NOT HANDLED"),
+    RESTART_INTENT_NULL("NULL RESTART INTENT to RestartBroadcastReceiver"),
+    RESTART_INTENT_ACTION_NULL("NO ACTION IN INTENT to RestartBroadcastReceiver"),
+    RESTART_INTENT_ACTION_BAD("BAD RESTART INTENT to RestartBroadcastReceiver"),
+    RESTART_EXTRAS_MISSING("MISSING EXTRAS in intent to RestartBroadcastReceiver"),
+    RESTART_CLASS_MISSING("MISSING RESTART SERVICE CLASS in intent to RestartBroadcastReceiver"),
+    RESTART_CLASS_NONEXISTENT("NON-EXISTENT RESTART SERVICE CLASS in intent to RestartJobService"),
+    RESTART_REGISTER_RECEIVER_FAIL("FAILED TO REGISTER RESTART RECEIVER in RestartJobService");
+
 
 
     public final String message;

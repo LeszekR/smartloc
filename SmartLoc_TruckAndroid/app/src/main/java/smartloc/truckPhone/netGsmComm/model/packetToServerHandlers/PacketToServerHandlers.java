@@ -19,8 +19,9 @@ public class PacketToServerHandlers {
     private PacketToServerHandler_Activate packetToServerHandler_Activate;
     private PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
     private PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
+    private PacketToServerHandler_EventReport packetToServerHandler_EventReport;
     private PacketToServerHandler_Message packetToServerHandler_Message;
-    private PacketToServerHandler_MessagePart packetToServerHandler_messagePart;
+    private PacketToServerHandler_MessagePart packetToServerHandler_MessagePart;
     private PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
     private PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
     private PacketToServerHandler_Unknown packetToServerHandler_Unknown;
@@ -33,8 +34,9 @@ public class PacketToServerHandlers {
             @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
             @NonNull PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception,
             @NonNull PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView,
+            @NonNull  PacketToServerHandler_EventReport packetToServerHandler_EventReport,
             @NonNull PacketToServerHandler_Message packetToServerHandler_Message,
-            @NonNull PacketToServerHandler_MessagePart packetToServerHandler_messagePart,
+            @NonNull PacketToServerHandler_MessagePart packetToServerHandler_MessagePart,
             @NonNull PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage,
             @NonNull PacketToServerHandler_PositionReport packetToServerHandler_PositionReport,
             @NonNull PacketToServerHandler_Unknown packetToServerHandler_Unknown) {
@@ -42,8 +44,9 @@ public class PacketToServerHandlers {
         this.packetToServerHandler_Activate = packetToServerHandler_Activate;
         this.packetToServerHandler_ConfirmMessageReception = packetToServerHandler_ConfirmMessageReception;
         this.packetToServerHandler_ConfirmMessageView = packetToServerHandler_ConfirmMessageView;
+        this.packetToServerHandler_EventReport = packetToServerHandler_EventReport;
         this.packetToServerHandler_Message = packetToServerHandler_Message;
-        this.packetToServerHandler_messagePart = packetToServerHandler_messagePart;
+        this.packetToServerHandler_MessagePart = packetToServerHandler_MessagePart;
         this.packetToServerHandler_MessageWithImage = packetToServerHandler_MessageWithImage;
         this.packetToServerHandler_PositionReport = packetToServerHandler_PositionReport;
         this.packetToServerHandler_Unknown = packetToServerHandler_Unknown;
@@ -60,10 +63,12 @@ public class PacketToServerHandlers {
                 return packetToServerHandler_ConfirmMessageReception;
             case CONFIRMED_MESSAGE_VIEW:
                 return packetToServerHandler_ConfirmMessageView;
+            case EVENT_REPORT:
+                return packetToServerHandler_EventReport;
             case MESSAGE:
                 return packetToServerHandler_Message;
             case MESSAGE_PART:
-                return packetToServerHandler_messagePart;
+                return packetToServerHandler_MessagePart;
             case MESSAGE_WITH_IMAGE:
                 return packetToServerHandler_MessageWithImage;
             case POSITION_REPORT:

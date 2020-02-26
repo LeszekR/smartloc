@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.HttpFeedbackBox;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.truckPhone.utils.debugTools.MyLog;
@@ -27,11 +27,14 @@ public class RawReceiver {
     public RawReceiver (
             @NonNull Receiver receiver,
             @NonNull CompositePacketFactory compositePacketFactory,
-            @NonNull HttpFeedbackBox httpFeedbackBox) {
+            @NonNull RawSenderHttp rawSenderHttp) {
 
         this.receiver = receiver;
         this.compositePacketFactory = compositePacketFactory;
-        httpFeedbackBox.setRawReceiver(this);
+
+        // This creates circular dependency.
+        // It is necessary for RawSenderHttp to call RawReceiver.received() on sending success.
+        rawSenderHttp.setRawReceiver(this);
     }
 
 

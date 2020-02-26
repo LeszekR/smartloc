@@ -11,11 +11,9 @@ import lombok.Setter;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskParams;
-import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.controller.locProvider.LocProvider;
+import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
-import smartloc.truckPhone.features.tracking.model.Position;
-import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Config;
@@ -23,16 +21,15 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainTaskRunner.EMainTask;
 import smartloc.truckPhone.main.controller.main.mainTaskRunner.MainTaskRunner;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.utils.Util;
-import smartloc.truckPhone.utils.debugTools.MyLog;
 
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.RELEASE_PACKETS_WITH_POSITION;
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.SAVE_POSITION;
 
 
 /**
- * Keeps the last locations received by its objects locProviderGps and locProviderNet of class <code>LocProviderBase</code>}.
+ * Keeps the last locations received by its objects locProviderGps and locProviderNet of class
+ * <code>LocProviderBase</code>}.
  * <p>
  * Returns the best location it has access to at given moment by trying to get it:<br>
  * 1. from locProviderGps,<br>
@@ -73,9 +70,7 @@ public class LocTracker {
     private Info info;
     private LocTaskRunner locTaskRunner;
     private LocProvider locProvider;
-    private SchedulerMailbox schedulerMailbox;
     private LocStorage locStorage;
-    private PositionFactory positionFactory;
     private Util util;
 
     @Setter
@@ -92,9 +87,7 @@ public class LocTracker {
                       @NonNull Info info,
                       @NonNull LocTaskRunner locTaskRunner,
                       @NonNull LocProvider locProvider,
-                      @NonNull SchedulerMailbox schedulerMailbox,
                       @NonNull LocStorage locStorage,
-                      @NonNull PositionFactory positionFactory,
                       @NonNull Util util) {
 
         this.main = main;
@@ -102,9 +95,7 @@ public class LocTracker {
         this.info = info;
         this.locTaskRunner = locTaskRunner;
         this.locProvider = locProvider;
-        this.schedulerMailbox = schedulerMailbox;
         this.locStorage = locStorage;
-        this.positionFactory = positionFactory;
         this.util = util;
 
         // This creates circular dependency.
@@ -144,13 +135,16 @@ public class LocTracker {
     /** Runs task immediately.
      * <p><br>If has fresh enough <tt>Location</tt> - then runs the <tt>LocTask callback</tt> using this
      * location.
-     * <p><br>If has no fresh <tt>Location</tt> but can get one now - enables task-group that will call the
-     * destination <tt>TaskRunner</tt> which contains task waiting for fresh location, and speeds up
-     * <tt>LocProvider</tt> to get the new location as soon as possible. The moment it is delivered
-     * by the <tt>LocProvider</tt> calls <tt>runAllTasks</tt> firing the waiting <tt>LoopTask
-     * callback</tt>.
      * <p><br>If Getting fresh location is impossible now - calls the <tt>LoopTask callback</tt>
      * with <tt>Location = null</tt>.
+     * <p><br>If has no fresh <tt>Location</tt> but can get one now:
+     * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
+     * task
+     * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
+     * <br>3. the moment fresh <tt>Location</tt>> is delivered by the <tt>LocProvider</tt> it calls
+     * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION callback</tt>
+     * => which will set <tt>Location</tt> in every task in <tt>SchedulerPositionedWaitingRoom</tt>
+     * waiting for fresh location and try send them all immediately
      */
     public void runTaskWithFreshLoc() {
 
@@ -176,8 +170,8 @@ public class LocTracker {
     // ---------------------------------------------------------------------------------------------
     /** Checks if there are any problems preventing <tt>LocTracker</tt> from receiving new locations.
      * <p>In case there are problems - informs the user about them through <tt>Info</tt> object.
-     * <p>In case there are no problems - instructs <tt>Info</tt> to remove possible information to
-     * the user if any is showing  at the moment.
+     * <p>In case there are no problems - instructs <tt>Info</tt> to remove any previously shown
+     * information to the user about problems with tracking if such one exists.
      * @return <tt>ArrayList</tt> with detected <tt>Problems</tt> array
      */
     private ProblemArr checkTrackingProblems() {
@@ -190,15 +184,9 @@ public class LocTracker {
 
     // SUBTITLE
     // ----------------------------------------------------------------------------------------------
-    // singlePositionRequest () {
-    //     THIS.runAllTasksWithFreshLoc (run -> ...;
-    //     if location = null
-    //     if APP_ST.checkForSender = null
-    //         EVENT_RAPORT.sendEventPosition = locating unavailable;
-    //     else
-    //         ...make packet: position;
-    //     SCHEDULER.schedSendNow (packet);
-    // }
+//     public void singlePositionRequest () {
+//        schedulerMailbox.scheduleSinglePositionReport();
+//     }
 
 
     //----------------------------------------------------------------------------------------------
@@ -259,7 +247,10 @@ public class LocTracker {
      */
     private int setSavePositionInterval() {
 
-        // TODO adjust - 1 min for geofencing, 5s for immediate one-run tasks
+        // TODO add speeds to Config and here
+        //  - 1 min for geofencing,
+        //  - 5s for immediate one-run tasks
+        //  - 15 min for regular route-recording
         int interval = appState.isFastTracking() ?
                 Config.TRACKING_FAST_INTERVAL :
                 Config.TRACKING_SLOW_INTERVAL;
@@ -271,15 +262,15 @@ public class LocTracker {
         return newInterval;
     }
 
-    //----------------------------------------------------------------------------------------------
-    private void savePosition(Location location) {
-        if (location != null) {
-            Position position = positionFactory.getShort(location);
-            schedulerMailbox.savePosition(position);
-
-            MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
-        }
-    }
+//    //----------------------------------------------------------------------------------------------
+//    private void savePosition(Location location) {
+//        if (location != null) {
+//            Position position = positionFactory.getShort(location);
+//            schedulerMailbox.savePosition(position);
+//
+//            MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
+//        }
+//    }
 
     //----------------------------------------------------------------------------------------------
     private void speedFast(boolean speedUp) {

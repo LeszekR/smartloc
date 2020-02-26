@@ -1,47 +1,40 @@
 package smartloc.truckPhone.info.infoForServer;
 
-import java.util.Observable;
-import java.util.Observer;
-
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 
 //==================================================================================================
 @Singleton
-public class EventReport implements Observer {
+public class EventReport {
 
-    private SchedulerPositioned schedulerPositioned;
+    private SchedulerMailbox schedulerMailbox;
 
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public EventReport (
-            SchedulerPositioned schedulerPositioned,
-            LocTracker locTracker) {
+    public EventReport(
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull LocTracker locTracker) {
 
-        this.schedulerPositioned = schedulerPositioned;
-
+        this.schedulerMailbox = schedulerMailbox;
 
         // This creates circular dependency.
-        // Yet it makes it possible for LocTracker to report its switching off.
+        // It is necessary for LocTracker to report its switching off.
         locTracker.setEventReport(this);
     }
 
     // ----------------------------------------------------------------------------------------------
-    // TODO decide whether keep separate update() and sendEventPosition() or just update()
-    @Override
-    public void update(Observable o, Object arg) {
-        sendEventPosition((EEventTask) arg);
+    public void sendEventPosition(EEventReport report) {
+        schedulerMailbox.scheduleEventReport(report);
     }
 
     // ----------------------------------------------------------------------------------------------
-    public void sendEventPosition (EEventTask id) {
-        // TODO TU PRZERWALEM
-//        Packet packet = ...
-//        schedulerPositioned.scheduleWithPosition(packet);
+    public void sendEventPositionId(EEventReport report, long id) {
+        schedulerMailbox.scheduleEventReportId(report, id);
     }
 }

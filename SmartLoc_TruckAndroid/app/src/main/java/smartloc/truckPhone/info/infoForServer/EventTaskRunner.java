@@ -13,6 +13,7 @@ import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.MainStorage;
+import smartloc.truckPhone.utils.Util;
 
 //==================================================================================================
 @Singleton
@@ -30,9 +31,10 @@ public class EventTaskRunner extends TaskRunner {
     @Inject
     public EventTaskRunner(
             @NonNull MainStorage storage,
-            @NonNull PositionFactory positionFactory) {
+            @NonNull PositionFactory positionFactory,
+            @NonNull Util util) {
 
-        super(storage);
+        super(storage, util);
         this.positionFactory = positionFactory;
     }
 
@@ -41,21 +43,21 @@ public class EventTaskRunner extends TaskRunner {
     // =============================================================================================
     @Override
     protected void createTasks() {
-        addEventReportTask(EEventTask.APP_START, this::appStart);
-        addEventReportTask(EEventTask.APP_STOP, this::appStop);
-        addEventReportTask(EEventTask.GEOFENC_IN, this::geofencIn);
-        addEventReportTask(EEventTask.GEOFENC_RECEIVED, this::geofencReceived);
-        addEventReportTask(EEventTask.LOCATING_OFF, this::locatingOff);
-        addEventReportTask(EEventTask.LOCATING_ON, this::locatingOn);
-        addEventReportTask(EEventTask.LOCATING_UNAVAILABLE, this::locatingUnavailable);
-        addEventReportTask(EEventTask.MESSAGE_READ, this::messageRead);
-        addEventReportTask(EEventTask.MESSAGE_RECEIVED, this::messageReceived);
-        addEventReportTask(EEventTask.ORDER_READ, this::orderRead);
-        addEventReportTask(EEventTask.ORDER_RECEIVED, this::orderReceived);
-        addEventReportTask(EEventTask.RODO_ACCEPT, this::rodoAccept);
-        addEventReportTask(EEventTask.RODO_DENY, this::rodoDeny);
-        addEventReportTask(EEventTask.TRACKING_ON, this::trackingOn);
-        addEventReportTask(EEventTask.TRACKING_OFF, this::trackingOff);
+        addEventReportTask(EEventReport.APP_START, this::appStart);
+        addEventReportTask(EEventReport.APP_STOP, this::appStop);
+        addEventReportTask(EEventReport.GEOFENC_IN, this::geofencIn);
+        addEventReportTask(EEventReport.GEOFENC_RECEIVED, this::geofencReceived);
+        addEventReportTask(EEventReport.LOCATING_OFF, this::locatingOff);
+        addEventReportTask(EEventReport.LOCATING_ON, this::locatingOn);
+        addEventReportTask(EEventReport.LOCATING_UNAVAILABLE, this::locatingUnavailable);
+        addEventReportTask(EEventReport.MESSAGE_READ, this::messageRead);
+        addEventReportTask(EEventReport.MESSAGE_RECEIVED, this::messageReceived);
+        addEventReportTask(EEventReport.ORDER_READ, this::orderRead);
+        addEventReportTask(EEventReport.ORDER_RECEIVED, this::orderReceived);
+        addEventReportTask(EEventReport.RODO_ACCEPT, this::rodoAccept);
+        addEventReportTask(EEventReport.RODO_DENY, this::rodoDeny);
+        addEventReportTask(EEventReport.TRACKING_ON, this::trackingOn);
+        addEventReportTask(EEventReport.TRACKING_OFF, this::trackingOff);
     }
 
 
@@ -69,7 +71,7 @@ public class EventTaskRunner extends TaskRunner {
 
     // PRIVATE
     // =============================================================================================
-    private void addEventReportTask(EEventTask id, Runnable callback) {
+    private void addEventReportTask(EEventReport id, Runnable callback) {
         addNewTask(id, Config.TRACKING_FAST_INTERVAL,
                 true, null, false, false, false,
                 callback);
