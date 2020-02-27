@@ -1,6 +1,9 @@
 package smartloc.truckPhone.main.model;
 
+import android.Manifest;
 import android.content.Context;
+import android.location.LocationManager;
+import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -8,6 +11,12 @@ import android.net.wifi.WifiInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
 import android.provider.Settings;
+import android.telephony.TelephonyManager;
+
+import android.net.wifi.WifiInfo;
+import android.net.wifi.WifiManager;
+import android.os.Build;
+import android.support.v4.content.ContextCompat;
 import android.telephony.TelephonyManager;
 
 import com.google.android.gms.common.ConnectionResult;
@@ -136,13 +145,32 @@ public class AppState {
 
 
     // REQUIREMENTS
-    // ----------------------------------------------------------------------------------------------
-    // apstHasPermission (id) {
-    //     ... return ANDROID.andrHasPermission (type) ... (is implemented);
-    // }
+    // ---------------------------------------------------------------------------------------------
 
-    // isDontAskAgain (permission) {
-    //     return MainStorage.getDontAskAgain (permission);
+    /**
+     * Method for checking if application has required permission
+     *
+     * @param permission permission name if form Manifest.permission.PERMISSION_NAME
+     * @param context application context
+     * @return TRUE if given permission is granted, FALSE otherwise
+     */
+    public static boolean apstHasPermission (String permission, Context context) {
+        int result = -1;
+
+        if (Build.VERSION.SDK_INT < 23) {
+            result = ContextCompat.checkSelfPermission(context, permission);
+        } else {
+            result = context.checkSelfPermission(permission);
+        }
+
+        if (result == PackageManager.PERMISSION_GRANTED)
+            return true;
+
+        return false;
+    }
+
+    //public static boolean isDontAskAgain (String permission, Context context) {
+    //     return StorageMain.getDontAskAgain (permission);
     // }
 
     // anyDontAskAgain () {
@@ -153,13 +181,23 @@ public class AppState {
         return reqsStorage.getRodoAccepted();
     }
 
-    // isGoogleInstalled () {
-    //     ... return (... GoogleServices is installed ? true : false);
-    // }
+    public static boolean isGoogleInstalled () {
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SERVICE_MISSING) {
+            return false;
+        }
 
-    // isGoogleOn () {
-    //     ... return (... GoogleServices is on ? true : false);
-    // }
+        return true;
+    }
+
+    public static boolean isGoogleOn () {
+        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
+        if (googleApiAvailability.isGooglePlayServicesAvailable(Main.getInstance()) == ConnectionResult.SUCCESS) {
+            return true;
+        }
+
+        return false;
+    }
 
     //----------------------------------------------------------------------------------------------
     public boolean isGooglePlayServicesAvailable() {
@@ -246,12 +284,20 @@ public class AppState {
         return visibilityChecker.isMessagesActivityVisible();
     }
 
+    public boolean isQuickMsgsVisible() {
+        return visibilityChecker.isQuickMessagesActivityVisible();
+    }
+
     public boolean isAllOrdersVisible() {
         return visibilityChecker.isAllOrdersActivityVisible();
     }
 
+    public boolean isCurrentOrderVisible() {
+        return visibilityChecker.isCurrentOrderActivityVisible();
+    }
     // isOrdVisible (ord) {
     // }
+
 
     // isWholeOrdVisible () {
     //     ... say whether the whole model fits on the screen (no part is invisible);
@@ -363,9 +409,13 @@ public class AppState {
         return isGsmDataOn(context) && hasGsmSignal(context);
     }
 
-    // isNetAvailable () {
-    //     return THIS.apstHasPermission (locProviderNet) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
-    // }
+    public static boolean isNetAvailable (Context context) {
+        if (apstHasPermission(Manifest.permission.INTERNET, context) && haWifiSignal(context) && hasGsmSignal(context))
+            return true;
+
+        return false;
+    }
+
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)

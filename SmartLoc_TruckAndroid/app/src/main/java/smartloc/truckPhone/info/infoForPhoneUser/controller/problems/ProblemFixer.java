@@ -1,5 +1,13 @@
 package smartloc.truckPhone.info.infoForPhoneUser.controller.problems;
 
+import android.content.Intent;
+
+import smartloc.truckPhone.features.messages.view.ActvMessages;
+import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.main.view.ActvMain;
+
 public class ProblemFixer {
 
     public static void fix(Problems problem) {
@@ -134,6 +142,16 @@ public class ProblemFixer {
     // MESSAGE EVENT
     // ----------------------------------------------------------------------------------------------
     private static void fix_MSG_NEW() {
+        if (!AppState.isAppVisible()) {
+            Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
+
+        if (!AppState.isMsgsVisible()) {
+            Intent intent = new Intent(Main.getInstance(), ActvMessages.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     ... open MessagesActivity;
     }
@@ -141,6 +159,16 @@ public class ProblemFixer {
     // ORDER EVENT
     // ----------------------------------------------------------------------------------------------
     private static void fix_ORDER_NEW() {
+        if (!AppState.isAppVisible()) {
+            Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
+
+        if (!AppState.isAllOrdersVisible()) {
+            Intent intent = new Intent(Main.getInstance(), ActvOrdersAll.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     ... open ActvOrdersAll;
     }
@@ -233,6 +261,16 @@ public class ProblemFixer {
     // TRACKING
     // ----------------------------------------------------------------------------------------------
     private static void fix_TRACKING_OFF() {
+        if (!AppState.isAppVisible()) {
+            Intent intent = Main.getInstance().getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
+
+        if(!AppState.isMainActvVisible()) {
+            Intent intent = new Intent(Main.getInstance(), ActvMain.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            Main.getInstance().startActivity(intent);
+        }
         //     ... if not APP_ST.isAppVisible  => open app
         //     ... show MainActivity;
     }
