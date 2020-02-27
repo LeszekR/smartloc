@@ -36,7 +36,7 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     //==============================================================================================
     @NonNull
     public Packet build(String text, @Nullable Bitmap photo, int textMessageID) {
-        Packet packet = packetToServerFactory.get(
+        Packet packet = packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.MESSAGE_WITH_IMAGE,
                 String.valueOf(textMessageID),
                 text);

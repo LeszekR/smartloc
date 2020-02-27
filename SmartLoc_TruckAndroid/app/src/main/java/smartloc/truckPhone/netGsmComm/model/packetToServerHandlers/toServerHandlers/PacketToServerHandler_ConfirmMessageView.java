@@ -33,7 +33,7 @@ public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHand
     // PUBLIC
     //==============================================================================================
     public Packet build(int textMessageID) {
-        return packetToServerFactory.get(
+        return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.CONFIRMED_MESSAGE_VIEW,
                 String.valueOf(textMessageID));
     }

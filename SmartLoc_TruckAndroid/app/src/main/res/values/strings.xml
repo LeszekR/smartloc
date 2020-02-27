@@ -146,6 +146,7 @@
     <string name="phone_country_code_label">Country:</string>
     <string name="phone_number_label">Phone number:</string>
     <string name="info_title_tracking">SmartLoc needs to get your location but it can\'t because of the following problems:</string>
+    <string name="ask_track_text_single_position">Server requests fresh position, but location is unavailable - please fix those problems</string>
 
     <!-- COUNTRY CODES -->
     <string-array name="country_codes">

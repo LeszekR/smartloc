@@ -13,7 +13,6 @@ public class ServerCommandExecutor {
     @Setter
     private SchedulerPositioned schedulerPositioned;
 
-
     // CONSTRUCTOR
     // =============================================================================================
     @Inject

@@ -133,18 +133,18 @@ public class LocTracker {
     // ----------------------------------------------------------------------------------------------
 
     /** Runs task immediately.
-     * <p><br>If has fresh enough <tt>Location</tt> - then runs the <tt>LocTask callback</tt> using this
+     * <p><br>If has fresh enough <tt>Location</tt> - then runs the <tt>LoopTask.callback</tt> using this
      * location.
-     * <p><br>If Getting fresh location is impossible now - calls the <tt>LoopTask callback</tt>
+     * <p><br>If getting fresh location is impossible now - calls the <tt>LoopTask.callback</tt>
      * with <tt>Location = null</tt>.
      * <p><br>If has no fresh <tt>Location</tt> but can get one now:
      * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
      * task
      * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
-     * <br>3. the moment fresh <tt>Location</tt>> is delivered by the <tt>LocProvider</tt> it calls
-     * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION callback</tt>
-     * => which will set <tt>Location</tt> in every task in <tt>SchedulerPositionedWaitingRoom</tt>
-     * waiting for fresh location and try send them all immediately
+     * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocProvider</tt> it calls
+     * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
+     * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>
+     * for fresh location and then call <tt>Sender</tt> to try and them all immediately.
      */
     public void runTaskWithFreshLoc() {
 
@@ -164,6 +164,8 @@ public class LocTracker {
         }
 
         // No fresh location and we can't get one at the moment
+        // TODO first wait 5 min (set it in Config) for the user to enable tracking. Only when this
+        //  timeout expires and still locating is unavailable - run the task with null location
         locTaskRunner.runTaskWithLocation(RELEASE_PACKETS_WITH_POSITION, null);
     }
 
@@ -247,7 +249,7 @@ public class LocTracker {
      */
     private int setSavePositionInterval() {
 
-        // TODO add speeds to Config and here
+        // TODO add speeds to Config and here:
         //  - 1 min for geofencing,
         //  - 5s for immediate one-run tasks
         //  - 15 min for regular route-recording

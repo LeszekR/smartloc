@@ -147,9 +147,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         appGraph = DaggerAppGraph.builder().mainModule(new MainModule(this)).build();
         appGraph.inject(this);
 
-        // TODO remove when Dagger is introduced everywhere and Main.getInstance() is redundant
-//        instance = this;
-
         registerActivityLifecycleCallbacks(this);
         init();
         MyLog.i(TAG, "Application instance created.");

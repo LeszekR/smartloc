@@ -12,6 +12,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 
@@ -70,15 +71,14 @@ public class SchedulerPositionedWaitingRoom {
     /**
      * 1. Adds <tt>Position</tt> to each of waiting <tt>Packets</tt>.
      * <br>
-     * 2. Each consecutive <tt>Packet</tt> int the queue gets incrementally bigger timestamp to
-     * keep in the system original order the <tt>Packets</tt> were scheduled in.
+     * 2. Schedules every <tt>Packet</tt> for sending. (With exception: in case <tt>Location</tt> is
+     * <tt>null</tt> all <tt>singlePositionRequest PacketS</tt> will be removed - sending them makes no sense.
+     * In such situation <tt>LocTracker</tt> will have scheduled <tt>EventReport.LOCATING_UNAVAILABLE</tt>.)
      * <br>
-     * 3. Schedules every <tt>Packet</tt> for sending.
-     * <br>
-     * 4. Repeats steps 1-3 until <tt>queue</tt> is empty what guarantees scheduling all <tt>Packets</tt>
+     * 3. Repeats steps 1-2 until <tt>queue</tt> is empty what guarantees scheduling all <tt>Packets</tt>
      * that arrived asynchronously while previous ones were being processed.
      * <br>
-     * 5. Sends all packets immediately with <tt>Sender</tt>.
+     * 4. Sends all packets immediately with <tt>Sender</tt>.
      * @param location fresh <tt>Location</tt> just arrived from <tt>LocProvider</tt> implementation.
      */
     public void scheduleAllPackets(@Nullable Location location) {
@@ -88,8 +88,6 @@ public class SchedulerPositionedWaitingRoom {
 
         LinkedBlockingQueue<Packet> releaseQueue = new LinkedBlockingQueue<>();
         Iterator<Packet> iterator;
-        Packet packet;
-        int increment = 0;
 
         while (!queue.isEmpty()) {
 
@@ -100,14 +98,47 @@ public class SchedulerPositionedWaitingRoom {
             iterator = releaseQueue.iterator();
 
             while (iterator.hasNext()) {
-                packet = iterator.next();
-                packetUtil.setPositionInPacket(packet, location); //, increment++);
-                schedulerOutbox.schedule(packet, false);  // don't send here yet - you will at the end here
+                schedulePacket(location, iterator.next());
             }
+
             releaseQueue.clear();
         }
 
         // TODO move sending Packets with Positions to other thread ?
         sender.trySendScheduledPackets();
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void schedulePacket(@Nullable Location location, Packet packet) {
+
+        if (location != null)
+            packetUtil.setPositionInPacket(packet, location);
+        else if (isPositionRequest(packet))
+            return;
+
+        // If location is null then packet will be sent with no coords and timestamp of its creation.
+        // Don't send here yet - you will at the end here
+        schedulerOutbox.schedule(packet, false);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private boolean isPositionRequest(Packet packet) {
+        return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
+     * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
+     * <br>In such situation <tt>LocTracker</tt> will have scheduled <tt>EventReport.LOCATING_UNAVAILABLE</tt>
+     * informing the office that getting fresh location is impossible at the moment.
+     * @param packet
+     * @param location
+     * @return
+     */
+    private boolean dropIfLocationNull(Packet packet, Location location) {
+        if (!packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT))
+            return false;
+        return location == null;
     }
 }

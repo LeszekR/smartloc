@@ -27,6 +27,7 @@ public class Info {
     //     …. TODO - list of subscribers;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // showNewMsg () {
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
@@ -38,6 +39,7 @@ public class Info {
     //         THIS.updateButtonMsgs;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // hideNewMsg () {
     //     ICONS.decrLaunchNewMsgsNo;
     //     NOTIFICATIONS.clearNotification (MSG_NEW)
@@ -45,8 +47,8 @@ public class Info {
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // ORDERS
+    // =============================================================================================
     // showNewOrder () {
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
@@ -58,23 +60,26 @@ public class Info {
     //         THIS.updateButtonOrder;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // hideNewOrder () {
     //     ICONS.decrLaunchNewMsgsNo;
     //     NOTIFICATIONS.clearNotification (ORDER_NEW)
     //     THIS.updateButtonOrder;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // noCurrentOrder () {
     //     DIALOGS.dlgInfoZeroCurrOrders;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // noCopyFromUreadOrder () {
     //     DIALOGS.dlgCantCopyFromUnreadOrd;
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // SERVER STATUS
+    // =============================================================================================
     // showServerStatus (problems[]) {
     //     if APP_ST.isAppVisible
     //         MAIN_ACTV.updateServerConnButt (problems);
@@ -93,28 +98,30 @@ public class Info {
     //     THIS.showServerBad (SERVER_OUT);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // private showServerBad (type) {
     //     REMINDERS.enableReminders (types[]);
     //     if not APP_ST.isAppVisible
     //         NOTIFICATIONS.showNotification (type)
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // private hideServerBad (type) {
     //     REMINDERS.disableReminders (types[]);
     //     NOTIFICATIONS.clearNotification (type)
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // SENDER
+    // =============================================================================================
     // askEnableSender (problems[], forceDialog) {
     //     if APP_ST.shouldShowDialog (Enum.dialogType.Sender_DLG, forceDialog)
     //         DIALOGS.askEnableSender (problems[]);
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // GOOGLE
+    // =============================================================================================
     // askGoogle (problem) {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskGetGoogle (problem);
@@ -123,14 +130,15 @@ public class Info {
     //     REMINDERS.enableReminders (problems[]);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // clearAskGoogle (problem) {
     //     REMINDERS.disableReminders (problems[]);
     //     NOTIFICATIONS.clearNotification (problem)
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // RODO
+    // =============================================================================================
     // infAskRodo () {
     //     if APP_ST.isAppVisible
     //         bool hasPhone = APP_ST.hasPhoneNo;
@@ -139,6 +147,7 @@ public class Info {
     //         NOTIFICATIONS.showNotification (DATA_WIPED)
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // askPhone () {
     //     if APP_ST.isAppVisible
     //         bool hasPhone = APP_ST.hasPhoneNo;
@@ -147,12 +156,13 @@ public class Info {
     //         NOTIFICATIONS.showNotification (DATA_WIPED)
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // clearAskRodoPhone () {
     //     NOTIFICATIONS.clearNotification (DATA_WIPED)
     // }
 
 
-    // SUBTITLE
+    // TRACKING
     // ----------------------------------------------------------------------------------------------
      public void askTrackingUpdateStatus (String txt, ProblemArr problems, boolean buttStop) {
          throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
@@ -181,17 +191,19 @@ public class Info {
     //         ... THIS.updateButtonTracking  ...;
      }
 
+    // ---------------------------------------------------------------------------------------------
     // askLocTrackerStart () {
     //     DIALOGS.dlgLocTrackerStart;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // askLocTrackerStop () {
     //     DIALOGS.dlgLocTrackerStop;
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // NETWORK
+    // =============================================================================================
     // askEnableNetwork () {
     //     if APP_ST.isAppVisible& APP_ST.shouldShowDialog (Enum.dialogType.Network_DLG, true)
     //         DIALOGS.dlgAskEnableNetwork;
@@ -206,21 +218,22 @@ public class Info {
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // CAMERA
+    // =============================================================================================
     // askEnableCamera () {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskEnableCamera;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // askEnableFiles () {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskEnableFiles;
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // PERMISSIONS
+    // =============================================================================================
     // askPermissionsAll () {
     //     if APP_ST.isAppVisible
     //         … DIALOGS   PERMISSIONS … show what needed;
@@ -229,18 +242,20 @@ public class Info {
     //     REMINDERS.enableReminders (PERMISSIONS_OFF);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // clearAskPermissionsAll () {
     //     NOTIFICATIONS.clearNotification (PERMISSIONS_OFF)
     //     REMINDERS.disableReminders (PERMISSIONS_OFF);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // infAskPermission (Enum.PROBLEMS permission) {
     //     DIALOGS.dlgAskPermission (permission);
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // AUTHENTICATION
+    // =============================================================================================
     // askAuthentication (problems[], hasFirebase) {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskEnableAuth (problems[], hasFirebase);
@@ -253,6 +268,7 @@ public class Info {
     //     REMINDERS.enableReminders (FIREBASE_MISSING);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // clearAskAuthentication (clearPassInfo) {
     //     NOTIFICATIONS.clearNotification (PASSWORD_MISSING)
     //     REMINDERS.disableReminders (PASSWORD_MISSING);
@@ -261,9 +277,7 @@ public class Info {
     //     REMINDERS.disableReminders (FIREBASE_MISSING);
     // }
 
-
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------
     // showWaitForAuth (hasFireb, hasPass) {
     //     if APP_ST.isAuthStatusShowing
     //         ... dismiss DIALOGS.dlgInfoAuthStatus    // or instead of dismiss-show - just refresh it to new state following hasFireb and hasPass;
@@ -272,8 +286,8 @@ public class Info {
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // BUTTONS
+    // =============================================================================================
     // updateButtonTracking (status) {
     //     status = GREEN;
     //         MAIN_ACTV.showTrackingEnabledIcon;
@@ -286,6 +300,7 @@ public class Info {
     //     MAIN_ACTV.setButtonColor (tracking, RED);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // updateButtonMsgs () {
     //     if APP_ST.hasNewMsg
     //         MAIN_ACTV.showMsgNewIcon;
@@ -295,6 +310,7 @@ public class Info {
     //     MAIN_ACTV.setButtonColor (messages, GREEN);
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // updateButtonOrder () {
     //     if APP_ST.hasNewOrder
     //         MAIN_ACTV.showOrderNewIcon;
@@ -305,13 +321,14 @@ public class Info {
     // }
 
 
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // REMINDERS
+    // =============================================================================================
     // checkShowReminder () {
     //     if APP_ST.shouldShowReminder
     //         ANDROID.onStart_REMINDERS;
     // }
 
+    // ---------------------------------------------------------------------------------------------
     // infAskDoNotExit () {
     //     DIALOGS.dlgAskDoNotExit;
     // }

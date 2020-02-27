@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeFromServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketFromServer;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
@@ -71,22 +71,22 @@ public class PacketFromServerFactory {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeFromServer ePacketTypeFromServer, List<String> vars) {
+    public Packet get(EPacketFromServer ePacketFromServer, List<String> vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
                 true,
-                ePacketTypeFromServer,
+                ePacketFromServer,
                 null);
         packet.setVars(vars);
         return packet;
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeFromServer ePacketTypeFromServer, String... vars) {
+    public Packet get(EPacketFromServer ePacketFromServer, String... vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
                 true,
-                ePacketTypeFromServer,
+                ePacketFromServer,
                 null);
         packetUtil.addVars(packet, vars);
         return packet;

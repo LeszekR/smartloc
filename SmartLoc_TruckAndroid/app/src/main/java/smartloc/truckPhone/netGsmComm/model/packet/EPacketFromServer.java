@@ -1,7 +1,7 @@
 package smartloc.truckPhone.netGsmComm.model.packet;
 
 //==================================================================================================
-public enum EPacketTypeFromServer {
+public enum EPacketFromServer {
 
     ACTIVATION('a'),
     CONFIRMED_MESSAGE_RECEPTION('o'),
@@ -29,7 +29,7 @@ public enum EPacketTypeFromServer {
 
     // PUBLIC
     //==============================================================================================
-    EPacketTypeFromServer(char symbol) {
+    EPacketFromServer(char symbol) {
         this.symbol = symbol;
     }
 //    EPacketTypeFromServer(char symbol, PacketFromServerHandler handler) {

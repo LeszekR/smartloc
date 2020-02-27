@@ -29,7 +29,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
     //==============================================================================================
     public Packet build(String firebaseId) {
 
-        return packetToServerFactory.get(
+        return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.ACTIVATE,
                 firebaseId);
     }

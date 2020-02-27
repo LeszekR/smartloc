@@ -33,12 +33,17 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
     // PUBLIC
     //==============================================================================================
     public Packet build(String eventSymbol) {
-        return packetToServerFactory.get(EPacketToServer.EVENT_REPORT, eventSymbol);
+        return packetToServerFactory.getWithEmptyCoords(
+                EPacketToServer.EVENT_REPORT,
+                eventSymbol);
     }
     
     // ---------------------------------------------------------------------------------------------
     public Packet build(String eventSymbol, String id) {
-        return packetToServerFactory.get(EPacketToServer.EVENT_REPORT, eventSymbol, id);
+        return packetToServerFactory.getWithEmptyCoords(
+                EPacketToServer.EVENT_REPORT,
+                eventSymbol,
+                id);
     }
 
 

@@ -33,7 +33,7 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
     // PUBLIC
     //==============================================================================================
     public Packet build(int textMessageID) {
-        return packetToServerFactory.get(
+        return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.CONFIRMED_MESSAGE_RECEPTION,
                 String.valueOf(textMessageID));
     }

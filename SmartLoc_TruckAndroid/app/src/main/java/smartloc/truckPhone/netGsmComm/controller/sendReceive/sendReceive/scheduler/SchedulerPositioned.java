@@ -51,8 +51,8 @@ public class SchedulerPositioned {
     // =============================================================================================
     @Inject
     public SchedulerPositioned(
-            LocTracker locTracker,
-            SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull LocTracker locTracker,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
 
             @NonNull PacketToServerHandler_Activate packetToServerHandler_Activate,
             @NonNull PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception,

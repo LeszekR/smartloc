@@ -130,22 +130,19 @@ public class SchedulerOutbox {
         }
 
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
-
         if (packetsToSend.contains(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule the same packet twice.");
             return;
         }
 
         packet.setTimestampWhenFirstScheduled(System.currentTimeMillis());
-
+        boolean absorbed = tryMergeWithExistingPacket(packet);
 
         // if couldn't merge with any existing packet, add as a new one
-        if (!tryMergeWithExistingPacket(packet)) {
-
+        if (!absorbed) {
             MyLog.d(LOG_TAG, "SAVING-> time: " + packet.getVars().get(0)
                     + ", lng: " + packet.getVars().get(1)
                     + ", lat: " + packet.getVars().get(2));
-
             packetsToSend.add(packet);
             sendStorage.setPacketsToSend(packetsToSend);
         }

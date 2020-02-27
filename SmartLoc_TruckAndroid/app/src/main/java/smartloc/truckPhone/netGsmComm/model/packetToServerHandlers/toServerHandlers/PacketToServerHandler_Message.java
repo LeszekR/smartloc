@@ -29,7 +29,7 @@ public class PacketToServerHandler_Message extends PacketToServerHandler {
     // PUBLIC
     //==============================================================================================
     public Packet build(String text, int textMessageID) {
-        return packetToServerFactory.get(
+        return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.MESSAGE,
                 String.valueOf(textMessageID),
                 text);

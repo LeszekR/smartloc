@@ -12,8 +12,6 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
@@ -69,10 +67,15 @@ public class PacketUtil {
         boolean fullTimestamp = packet.getEPacketToServer().isFullTimestamp();
         Position position = positionFactory.makePosition(location, fullTimestamp);
 
-        if (hasId(packet))
-            setPositionWhenHasId(packet, position); //, increment);
-        else
-            setPositionWhenNoId(packet, position); //, increment);
+        List<String> vars = packet.getVars();
+        // TODO remove the following line if it's better to replace time of scheduling with time of
+        //  finally received position. Time of position allows for slightly more frequent absorption
+        //  of packets (they must have identical position for that and all Packets waiting in
+        //  SchedulerPositionedWaitingRoom receive the same location). Time of scheduling preserves
+        //  true sequence of scheduled events and messages.
+        vars.set(0, position.getTime());
+        vars.set(1, position.getLongitude());
+        vars.set(2, position.getLatitude());
     }
 
     //----------------------------------------------------------------------------------------------
@@ -82,7 +85,7 @@ public class PacketUtil {
 
         char symbol =
                 packet.isFromServer() ?
-                        packet.getEPacketTypeFromServer().getSymbol() :
+                        packet.getEPacketFromServer().getSymbol() :
                         packet.getEPacketToServer().getSymbol();
 
         sb.append(symbol);
@@ -134,9 +137,7 @@ public class PacketUtil {
         }
     }
 
-
     // ---------------------------------------------------------------------------------------------
-
     /**
      * Absorbs payload of <tt>Packet</tt> containing just one string into another packet of the same
      * type. The destination <tt>Packet</tt> now contains
@@ -180,48 +181,6 @@ public class PacketUtil {
                 || !vars.get(2).equals(otherPacketVars.get(2)); // latitude
     }
 
-    // ---------------------------------------------------------------------------------------------
-    /**
-     * The packets MUST be of type with NO packet-id.
-     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
-     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
-     */
-    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position) { //}, long increment) {
-        List<String> oldVars = packet.getVars();
-        if (oldVars.size() > 1)
-            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
-
-        List<String> newVars = new ArrayList<>();
-        addPositionToVars(newVars, position); //, increment);
-        newVars.add(oldVars.get(0));
-        packet.setVars(newVars);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    /**
-     * The packets MUST be of type WITH packet-id.
-     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
-     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
-     */
-    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position) { //, long increment) {
-        List<String> oldVars = packet.getVars();
-        if (oldVars.size() > 2)
-            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
-
-        List<String> newVars = new ArrayList<>();
-        newVars.add(oldVars.get(0));
-        addPositionToVars(newVars, position); //, increment);
-        newVars.add(oldVars.get(1));
-        packet.setVars(newVars);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void addPositionToVars(List<String> newVars, Position position) {
-        newVars.add(position.getTime());
-        newVars.add(position.getLongitude());
-        newVars.add(position.getLatitude());
-    }
-
     //----------------------------------------------------------------------------------------------
     private static String sanitize(@Nullable String string) {
         if (string == null)
@@ -233,10 +192,57 @@ public class PacketUtil {
         return string;
     }
 
-    //----------------------------------------------------------------------------------------------
-    private boolean hasId(@NonNull Packet packet) {
-        if (packet.getVars().size() > 2)
-            throw MException.get(EProdException.PACKET_ID_UNRECOGNIZABLE, TAG);
-        return packet.getVars().size() == 2;
-    }
+//    // ---------------------------------------------------------------------------------------------
+//    /**
+//     * The packets MUST be of type with NO packet-id.
+//     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
+//     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
+//     */
+//    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position) { //}, long increment) {
+////        List<String> oldVars = packet.getVars();
+////        if (oldVars.size() > 1)
+////            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+////
+////        List<String> newVars = new ArrayList<>();
+////        addPositionToVars(newVars, position); //, increment);
+////        newVars.add(oldVars.get(0));
+////        packet.setVars(newVars);
+////
+//        List<String> vars = packet.getVars();
+//        vars.set(1, position.getTime());
+//        vars.set(2, position.getLongitude());
+//        vars.set(3, position.getLatitude());
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    /**
+//     * The packets MUST be of type WITH packet-id.
+//     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
+//     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
+//     */
+//    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position) { //, long increment) {
+//        List<String> oldVars = packet.getVars();
+//        if (oldVars.size() > 2)
+//            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+//
+//        List<String> newVars = new ArrayList<>();
+//        newVars.add(oldVars.get(0));
+//        addPositionToVars(newVars, position); //, increment);
+//        newVars.add(oldVars.get(1));
+//        packet.setVars(newVars);
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    private void addPositionToVars(List<String> newVars, Position position) {
+//        newVars.add(position.getTime());
+//        newVars.add(position.getLongitude());
+//        newVars.add(position.getLatitude());
+//    }
+//
+//    //----------------------------------------------------------------------------------------------
+//    private boolean hasId(@NonNull Packet packet) {
+//        if (packet.getVars().size() > 2)
+//            throw MException.get(EProdException.PACKET_ID_UNRECOGNIZABLE, TAG);
+//        return packet.getVars().size() == 2;
+//    }
 }
