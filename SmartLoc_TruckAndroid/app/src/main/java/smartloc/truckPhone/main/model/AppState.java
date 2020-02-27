@@ -301,6 +301,13 @@ public class AppState {
         return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
 
+    // TODO - this method came from "dominik" branch - incorporate or remove it
+    public boolean checkIfGpsIsWorking() {
+        return ((LocationManager)main
+                .getSystemService(Context.LOCATION_SERVICE))
+                .isProviderEnabled(LocationManager.GPS_PROVIDER);
+    }
+
     public boolean isTrackingOn() {
         return locStorage.getTrackingEnabled();
     }
@@ -336,10 +343,8 @@ public class AppState {
             WifiInfo info = manager.getConnectionInfo();
             // theoretically info may be null
             if (info != null) {
-                if (info.getNetworkId() == -1)
-                    return false;  // wi-fi is on, but no connection
-                else
-                    return true;  // wi-fi is on and connection is established
+                // wi-fi is on and connection is established
+                return info.getNetworkId() != -1;  // wi-fi is on, but no connection
             }
             return false; // in case if WifiInfo cannot be obtained
         }

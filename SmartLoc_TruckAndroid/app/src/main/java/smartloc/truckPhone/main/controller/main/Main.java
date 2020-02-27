@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Application;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.provider.Settings;
@@ -20,6 +21,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
+import smartloc.truckPhone.activities.ExitActivity;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingThread;
 import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingUtils;
@@ -387,7 +389,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
 
         // CHECK IF GPS IS TURNED OFF
-        if (!Util.checkIfGpsIsWorking((BaseActivity)activity)) {
+        if (!appState.checkIfGpsIsWorking()) {
             gpsDialog = NotificationDialogFragment.newInstance(
                     getResources().getString(R.string.gps_dialog_title),
                     getResources().getString(R.string.gps_text_view_text),
@@ -546,19 +548,25 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     //----------------------------------------------------------------------------------------------
     public void exitWithLocationSave(Activity activity) {
         eventReport.sendEventPosition(EEventReport.APP_STOP);
-
-//        LocActivator.disableTracking();
-        activity.finish();
-//        android.os.Process.killProcess(android.os.Process.myPid());
+        locActivator.disableTracking();
 
         // Give EventReport a chance to get location and report app-kill.
         WaitingThread waitingThread = WaitingUtils.justStartWaiting(Config.INTERV_CHECK_REQS_FAST * 2);
         waitingThread.threadJoin();
 
+//        activity.finish();
+//        android.os.Process.killProcess(android.os.Process.myPid());
+        //============= Added by Dominik on 05/07/2019 ==========================
+        if (Build.VERSION.SDK_INT >= 21) {
+            activity.finishAndRemoveTask();
+        } else if (Build.VERSION.SDK_INT >= 16) {
+            activity.finishAffinity();
+        } else {
+            ExitActivity.exit(activity);
+        }
+        //=======================================================================
+
+        // TODO - remove System.exit(1) ?
         System.exit(1);
     }
-
-//    public void setWaitForInput(boolean wait) { waitForInput = wait; }
-//
-//    public void setWaitForPermissions(boolean wait) { waitForUserPermissions = wait; }
 }

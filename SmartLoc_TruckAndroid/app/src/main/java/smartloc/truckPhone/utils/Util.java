@@ -9,7 +9,6 @@ import android.content.res.Resources;
 import android.os.Build;
 import android.util.DisplayMetrics;
 import android.view.View;
-import android.widget.Toast;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -145,30 +144,7 @@ public class Util {
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 
-    //----------------------------------------------------------------------------------------------
-    public static void exitWithLocationSave(@NonNull Activity activity) {
-        LocationReadSave.saveCurrentLocation();
-//        TrackingOnOff.disableTracking();
-        //==================================================
-        // Commented out by Dominik
-        //activity.finish();
-        //==================================================
-//        android.os.Process.killProcess(android.os.Process.myPid());
-
-        //=================================================
-        // Commented out by Dominik
-        //System.exit(1);
-        //=================================================
-
-        //============= Added by Dominik on 05/07/2019 ==========================
-        if (Build.VERSION.SDK_INT >= 21) {
-            activity.finishAndRemoveTask();
-        } else if (Build.VERSION.SDK_INT >= 16 && Build.VERSION.SDK_INT < 21) {
-            activity.finishAffinity();
-        } else {
-            ExitActivity.exit(activity);
-        }
-        //=======================================================================
+        //----------------------------------------------------------------------------------------------
     public long longCurrTime () {
         // TODO implement it PROPERLY
         return Calendar.getInstance().getTimeInMillis() / 1000;
@@ -205,18 +181,5 @@ public class Util {
                 || Build.MANUFACTURER.contains("Genymotion")
                 || (Build.BRAND.startsWith("generic") && Build.DEVICE.startsWith("generic"))
                 || "google_sdk".equals(Build.PRODUCT);
-    }
-
-    public static boolean checkIfGpsIsWorking(@NonNull Context context) {
-        LocationManager locationManager = (LocationManager)context.getSystemService(context.LOCATION_SERVICE);
-
-        boolean flag = false;
-
-        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER))
-            flag = true;
-
-
-        return flag;
-
     }
 }
