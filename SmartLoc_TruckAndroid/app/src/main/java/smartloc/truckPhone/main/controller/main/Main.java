@@ -77,7 +77,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //    private boolean isAllOrdersActivityForeground = false;
 //    private boolean isCurrentOrderActivityForeground = false;
 //    private boolean isQuickMessagesActivityForeground = false;
-    private static final String GPS_DIALOG_TAG = "gps_dialog_fragment";
 
 //    // TODO make test of it!
 //    /**
@@ -126,7 +125,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     // TODO move everything related to dialogs to "dialogs" package
     private DlgNotificationFragment dialogFragment;
     private DlgAskPhoneFrag dlgAskPhoneFrag;
-
+    private DlgNotificationFragment gpsDialog;
 
 
 
@@ -364,7 +363,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     //==============================================================================================
     private boolean waitPermisRodoPhoneGoogle() {
 
-        Activity activity = BaseActivity.getCurrentActivity();
+        BaseActivity activity = BaseActivity.getCurrentActivity();
 
         // PERMISSIONS
         // If Android hasn't killed all our activityComponents to reclaim resources - check permissions.
@@ -384,30 +383,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         if (!appState.isRodoAccepted()) {
             locActivator.disableTracking();
             if (activity != null)
-                ((BaseActivity) activity).startRodoActivity();
+                activity.startRodoActivity();
             return true;
         }
 
         // CHECK IF GPS IS TURNED OFF
         if (!appState.checkIfGpsIsWorking()) {
-            gpsDialog = NotificationDialogFragment.newInstance(
-                    getResources().getString(R.string.gps_dialog_title),
-                    getResources().getString(R.string.gps_text_view_text),
-                    null,
-                    getResources().getString(R.string.gps_ok_button_text)
-            );
-
-            gpsDialog.setPositiveButtonListener(v -> {
-                gpsDialog.dismiss();
-
-                Intent gpsIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
-                gpsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                startActivity(gpsIntent);
-            });
-
-            gpsDialog.setCancelable(false);
-
-            gpsDialog.show(((BaseActivity) activity).getSupportFragmentManager(), GPS_DIALOG_TAG);
+            gpsDialog = dialogs.makeGpsDialog(activity);
 
             return true;
         }

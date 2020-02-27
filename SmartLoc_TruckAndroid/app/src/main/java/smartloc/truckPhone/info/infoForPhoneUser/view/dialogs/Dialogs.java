@@ -14,17 +14,26 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.main.controller.main.Main;
 
 
 // =================================================================================================
 @Singleton
 public class Dialogs {
 
+    private static final String GPS_DIALOG_TAG = "gps_dialog_fragment";
+
+    private Main main;
+
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public Dialogs() {}
+    public Dialogs(
+            @NonNull Main main) {
+
+        this.main = main;
+    }
 
 
     // PUBLIC
@@ -89,4 +98,29 @@ public class Dialogs {
         fragment.setCancelable(false);
         return fragment;
     }
+
+    // ---------------------------------------------------------------------------------------------
+    public DlgNotificationFragment makeGpsDialog(@NonNull BaseActivity activity) {
+        DlgNotificationFragment gpsDialog = DlgNotificationFragment.newInstance(
+                main.getResources().getString(R.string.gps_dialog_title),
+                main.getResources().getString(R.string.gps_text_view_text),
+                null,
+                main.getResources().getString(R.string.gps_ok_button_text)
+        );
+
+        gpsDialog.setPositiveButtonListener(v -> {
+            gpsDialog.dismiss();
+
+            Intent gpsIntent = new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
+            gpsIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            main.startActivity(gpsIntent);
+        });
+
+        gpsDialog.setCancelable(false);
+
+        gpsDialog.show(activity.getSupportFragmentManager(), GPS_DIALOG_TAG);
+
+        return gpsDialog;
+    }
+
 }
