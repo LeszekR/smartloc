@@ -50,7 +50,6 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawR
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.AsyncHttpRequest;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawReceiverSms;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacketFactory;
@@ -75,6 +74,7 @@ import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.VisibilityChecker;
 import smartloc.truckPhone.utils.debugTools.ActvDebug;
+import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 @Singleton
@@ -93,6 +93,7 @@ public interface AppGraph {
     Info info();
     Util util();
     HttpsTester httpsTester();
+    DebugSettings debugSettings();
 
     GlobalJavascriptInterface javascriptInterface();
 
@@ -156,7 +157,7 @@ public interface AppGraph {
 
     Receiver receiver();
     RawReceiver rawReceiver();
-    RawReceiverSms rawReceiverSms();
+//    RawReceiverSms rawReceiverSms();
     ReceiverTaskRunner receiverTaskRunner();
 
     ServerCommandExecutor serverCommandExecutor();

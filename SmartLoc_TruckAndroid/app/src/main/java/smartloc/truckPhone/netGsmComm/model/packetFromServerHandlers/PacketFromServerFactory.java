@@ -13,7 +13,7 @@ import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeFromServer;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
@@ -93,12 +93,12 @@ public class PacketFromServerFactory {
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeToServer ePacketTypeToServer, List<String> vars) {
+    public Packet get(EPacketToServer ePacketToServer, List<String> vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
                 false,
                 null,
-                ePacketTypeToServer);
+                ePacketToServer);
         packet.setVars(vars);
         return packet;
     }

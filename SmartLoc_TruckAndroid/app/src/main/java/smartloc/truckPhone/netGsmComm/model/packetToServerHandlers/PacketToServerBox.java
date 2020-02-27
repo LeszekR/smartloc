@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler;
@@ -78,7 +78,7 @@ public class PacketToServerBox {
     // PUBLIC
     // =============================================================================================
     public PacketToServerHandler get(Packet packet) {
-        switch (packet.getEPacketTypeToServer()) {
+        switch (packet.getEPacketToServer()) {
             case ACTIVATE:
                 return packetToServerHandler_Activate;
             case CONFIRMED_MESSAGE_RECEPTION:
@@ -131,11 +131,11 @@ public class PacketToServerBox {
     // PRIVATE
     // =============================================================================================
     @NonNull
-    private EPacketTypeToServer ofSymbol(char symbol) {
-        for (EPacketTypeToServer packetType : EPacketTypeToServer.values()) {
+    private EPacketToServer ofSymbol(char symbol) {
+        for (EPacketToServer packetType : EPacketToServer.values()) {
             if (packetType.getSymbol() == symbol)
                 return packetType;
         }
-        return EPacketTypeToServer.UNKNOWN;
+        return EPacketToServer.UNKNOWN;
     }
 }

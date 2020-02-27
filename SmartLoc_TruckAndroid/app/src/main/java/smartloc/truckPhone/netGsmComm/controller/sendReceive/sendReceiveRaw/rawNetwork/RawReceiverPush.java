@@ -9,6 +9,7 @@ import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
+import java.util.Objects;
 
 import javax.inject.Inject;
 
@@ -45,10 +46,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
     //==============================================================================================
     @Override
     public void onNewToken(String token) {
-        Log.d(TAG, "New Instance ID token: " + token);
-        reqsStorage.setFirebaseId(token);
-        Log.d(TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + reqsStorage.getFirebaseId());
-        // TODO add sending new firebaseId to server here
+        setNewFirebaseId(token);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -64,7 +62,8 @@ public class RawReceiverPush extends FirebaseMessagingService {
             if (messageData.containsKey(Config.COMPOSITE_PACKET_KEY)) {
                 String messageString = messageData.get(Config.COMPOSITE_PACKET_KEY);
                 MyLog.v(TAG, "Received push message: " + messageString);
-                rawReceiver.received(messageString);
+                if (messageString != null)
+                    rawReceiver.received(messageString);
             } else
                 MyLog.d(TAG, "Push message doesn't contain key " + Config.COMPOSITE_PACKET_KEY);
         } else
@@ -76,17 +75,69 @@ public class RawReceiverPush extends FirebaseMessagingService {
 
     //----------------------------------------------------------------------------------------------
     public String getCurrentFirebaseInstanceId() {
-        FirebaseInstanceId.getInstance().getInstanceId()
-                .addOnCompleteListener((Task<InstanceIdResult> task) -> {
-                    if (!task.isSuccessful())
-                        Log.d(TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
+        // TODO this is async? move it to proper place - possibly MainTaskRunner checkReqs?
+        requestFirebaseIdFromGoogle();
 
-                    String token = task.getResult().getToken();
-
-                    if (token != null && !reqsStorage.getFirebaseId().equals(token))
-                        // TODO add sending new firebaseId to server here
-                        reqsStorage.setFirebaseId(token);
-                });
+        // TODO move it from here directly to AuthenticationChecker
         return reqsStorage.getFirebaseId();
+    }
+
+
+    // PRIVATE
+    //==============================================================================================
+    private void requestFirebaseIdFromGoogle() {
+        FirebaseInstanceId
+                .getInstance()
+                .getInstanceId()
+                .addOnCompleteListener(this::firebaseListener);
+//                .addOnCompleteListener((Task<InstanceIdResult> task) -> {
+//                    if (!task.isSuccessful())
+//                        Log.d(TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
+//                    firebaseIdReceived(task);
+//                });
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void firebaseListener(Task<InstanceIdResult> task) {
+        if (!task.isSuccessful())
+            Log.d(TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
+        firebaseIdReceived(task);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void firebaseIdReceived(Task<InstanceIdResult> task) {
+        String newToken = getNewToken(task);
+        String oldToken = reqsStorage.getFirebaseId();
+
+        if (isFirebaseIdNew(newToken, oldToken))
+            setNewFirebaseId(newToken);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private String getNewToken(Task<InstanceIdResult> task) {
+        String newToken = null;
+        try {
+            newToken = Objects.requireNonNull(task.getResult()).getToken();
+        } catch (Exception e) {
+            // no op
+        }
+        return newToken;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private boolean isFirebaseIdNew(String newToken, String oldToken) {
+        if (newToken == null)
+            return false;
+        if (oldToken == null)
+            return true;
+        return oldToken.equals(newToken);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void setNewFirebaseId(String token) {
+        Log.d(TAG, "New Instance ID token: " + token);
+        // TODO add sending new firebaseId to server here
+        reqsStorage.setFirebaseId(token);
+        Log.d(TAG, "FIREBASE INSTANCE ID FROM SHARED PREFERENCES: " + reqsStorage.getFirebaseId());
     }
 }

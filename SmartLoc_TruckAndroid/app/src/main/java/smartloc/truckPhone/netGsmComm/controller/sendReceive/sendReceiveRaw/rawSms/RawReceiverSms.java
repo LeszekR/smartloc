@@ -6,11 +6,11 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.SmsMessage;
 
-import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
@@ -23,59 +23,72 @@ public class RawReceiverSms extends BroadcastReceiver {
     private static final String LOG_TAG = "RawReceiver_SMS";
 
     private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
-    
+
     private RawReceiver rawReceiver;
     private DebugSettings debugSettings;
 
 
-    // CONSTRUCTOR
-    // =============================================================================================
-    // TODO - THIS CONSTRUCTOR WILL NOT WORK! It is manifest-declared - DI will not work there - fix it!
-    @Inject
-    public RawReceiverSms(
-            @NonNull RawReceiver rawReceiver,
-            @NonNull DebugSettings debugSettings) {
+//    // CONSTRUCTOR
+//    // =============================================================================================
+//    // TODO - THIS CONSTRUCTOR WILL NOT WORK! It is manifest-declared - DI will not work there - fix it!
+//    @Inject
+//    public RawReceiverSms(
+//            @NonNull RawReceiver rawReceiver,
+//            @NonNull DebugSettings debugSettings) {
+//
+//        this.rawReceiver = rawReceiver;
+//        this.debugSettings = debugSettings;
+//
+//    }
 
-        this.rawReceiver = rawReceiver;
-        this.debugSettings = debugSettings;
-    }
-    
-    
+
     // BROADCAST RECEIVER
     //==============================================================================================
     @Override
     public void onReceive(Context context, @NonNull Intent intent) {
 
-        if( !debugSettings.USE_SMS )
+        this.rawReceiver = ((Main) context).appGraph.rawReceiver();
+        this.debugSettings = ((Main) context).appGraph.debugSettings();
+
+        if (!debugSettings.USE_SMS)
             return;
 
-        if (intent.getAction().equals(SMS_RECEIVED)) {
-            Bundle bundle = intent.getExtras();
+        String action = intent.getAction();
+        if (action == null)
+            return;
 
-            if (bundle != null) {
+        if (!intent.getAction().equals(SMS_RECEIVED))
+            return;
 
-                // Get message objects.
-                Object[] pdus = (Object[]) bundle.get("pdus");
+        Bundle bundle = intent.getExtras();
+        if (bundle == null)
+            return;
 
-                if (pdus == null || pdus.length == 0 )
-                    return;
+        receiveSms(bundle);
+    }
 
-                SmsMessage sms = SmsMessage.createFromPdu((byte[]) pdus[0]);
-                if( !Config.SERVER_PHONE.equals(sms.getOriginatingAddress()) )
-                    return;
+    // ---------------------------------------------------------------------------------------------
+    private void receiveSms(Bundle bundle) {
+        // Get message objects.
+        Object[] pdus = (Object[]) bundle.get("pdus");
 
-                abortBroadcast(); // Do not show message to user.
+        if (pdus == null || pdus.length == 0)
+            return;
 
-                // Merge multiple messages.
-                StringBuilder message = new StringBuilder();
-                for (Object pdu : pdus) {
-                    message.append(SmsMessage.createFromPdu((byte[]) pdu).getMessageBody());
-                }
+        SmsMessage sms = SmsMessage.createFromPdu((byte[]) pdus[0]);
+        if (!Config.SERVER_PHONE.equals(sms.getOriginatingAddress()))
+            return;
 
-                MyLog.v(LOG_TAG, "Received packet via sms: " + message.toString());
+        abortBroadcast(); // Do not show message to user.
 
-                rawReceiver.received(message.toString());
-            }
+        // Merge multiple messages.
+        StringBuilder message = new StringBuilder();
+        for (Object pdu : pdus) {
+            message.append(SmsMessage.createFromPdu((byte[]) pdu).getMessageBody());
         }
+
+        MyLog.v(LOG_TAG, "Received packet via sms: " + message.toString());
+
+        rawReceiver.received(message.toString());
     }
 }

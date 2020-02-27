@@ -101,7 +101,7 @@ public class SchedulerPositionedWaitingRoom {
 
             while (iterator.hasNext()) {
                 packet = iterator.next();
-                packetUtil.setPositionInPacket(packet, location, increment++);
+                packetUtil.setPositionInPacket(packet, location); //, increment++);
                 schedulerOutbox.schedule(packet, false);  // don't send here yet - you will at the end here
             }
             releaseQueue.clear();

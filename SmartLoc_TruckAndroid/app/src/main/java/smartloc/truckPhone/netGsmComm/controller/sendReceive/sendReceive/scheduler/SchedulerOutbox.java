@@ -73,12 +73,12 @@ public class SchedulerOutbox {
                 continue;
 
             // this packet has to be sent separately from others
-            if (packet.getEPacketTypeToServer().isHasToBeSentIndividually())
+            if (packet.getEPacketToServer().isHasToBeSentIndividually())
 //            if (packet.getEPacketTypeToServer().getHasToBeSentIndividually())
                 continue;
 
             // we can't merge it with packets of different type
-            if (packetToSend.getEPacketTypeToServer() != packet.getEPacketTypeToServer())
+            if (packetToSend.getEPacketToServer() != packet.getEPacketToServer())
                 continue;
 
             // if this packet is already being sent, then we can't modify it

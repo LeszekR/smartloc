@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
@@ -37,7 +37,7 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     @NonNull
     public Packet build(String text, @Nullable Bitmap photo, int textMessageID) {
         Packet packet = packetToServerFactory.get(
-                EPacketTypeToServer.MESSAGE_WITH_IMAGE,
+                EPacketToServer.MESSAGE_WITH_IMAGE,
                 String.valueOf(textMessageID),
                 text);
 

@@ -133,7 +133,9 @@ class LocProviderBase implements LocationListener {
 //        return lastLocation != null
 //                && timeSinceLastRead < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
 //                && timeSinceLastRead <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
-        assert lastLocation != null;
+        if (lastLocation == null)
+            return false;
+
         boolean isFreshEnough =
                 System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
         return lastLocation != null && isFreshEnough;

@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
@@ -34,7 +34,7 @@ public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHand
     //==============================================================================================
     public Packet build(int textMessageID) {
         return packetToServerFactory.get(
-                EPacketTypeToServer.CONFIRMED_MESSAGE_VIEW,
+                EPacketToServer.CONFIRMED_MESSAGE_VIEW,
                 String.valueOf(textMessageID));
     }
 

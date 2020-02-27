@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
@@ -30,7 +30,7 @@ public class PacketToServerHandler_Message extends PacketToServerHandler {
     //==============================================================================================
     public Packet build(String text, int textMessageID) {
         return packetToServerFactory.get(
-                EPacketTypeToServer.MESSAGE,
+                EPacketToServer.MESSAGE,
                 String.valueOf(textMessageID),
                 text);
     }

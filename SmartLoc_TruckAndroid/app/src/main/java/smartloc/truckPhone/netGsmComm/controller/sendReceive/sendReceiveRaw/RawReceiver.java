@@ -33,7 +33,7 @@ public class RawReceiver {
         this.compositePacketFactory = compositePacketFactory;
 
         // This creates circular dependency.
-        // It is necessary for RawSenderHttp to call RawReceiver.received() on sending success.
+        // It enables RawSenderHttp to call RawReceiver.received() on sending success.
         rawSenderHttp.setRawReceiver(this);
     }
 

@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
@@ -30,7 +30,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
     public Packet build(String firebaseId) {
 
         return packetToServerFactory.get(
-                EPacketTypeToServer.ACTIVATE,
+                EPacketToServer.ACTIVATE,
                 firebaseId);
     }
 

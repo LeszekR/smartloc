@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.truckPhone.utils.debugTools.MyLog;
@@ -40,7 +40,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     @NonNull
     public Packet build(@NonNull Position position) {
         return packetFactory.get(
-                EPacketTypeToServer.POSITION_REPORT,
+                EPacketToServer.POSITION_REPORT,
                 position.getTime(),
                 position.getLongitude(),
                 position.getLatitude());
@@ -48,7 +48,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
 
     //----------------------------------------------------------------------------------------------
     public Packet buildEmpty() {
-        return packetFactory.get(EPacketTypeToServer.POSITION_REPORT);
+        return packetFactory.get(EPacketToServer.POSITION_REPORT);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -65,7 +65,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
             timeAndCoords.addAll(packet.getVars());
         }
 
-        return packetFactory.get(EPacketTypeToServer.POSITION_REPORT, timeAndCoords);
+        return packetFactory.get(EPacketToServer.POSITION_REPORT, timeAndCoords);
     }
 
     // PACKET TO SERVER HANDLER

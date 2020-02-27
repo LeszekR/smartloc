@@ -7,7 +7,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 
@@ -21,6 +21,7 @@ public class PacketToServerFactory {
 
     private SendStorage sendStorage;
     private PacketUtil packetUtil;
+
 
     // CONSTRUCTOR
     // =============================================================================================
@@ -36,23 +37,23 @@ public class PacketToServerFactory {
 
     // PUBLIC
     // =============================================================================================
-    public Packet get(EPacketTypeToServer ePacketTypeToServer, List<String> vars) {
+    public Packet get(EPacketToServer ePacketToServer, List<String> vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
                 false,
                 null,
-                ePacketTypeToServer);
+                ePacketToServer);
         packet.setVars(vars);
         return packet;
     }
 
     //----------------------------------------------------------------------------------------------
-    public Packet get(EPacketTypeToServer ePacketTypeToServer, String... vars) {
+    public Packet get(EPacketToServer ePacketToServer, String... vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
                 false,
                 null,
-                ePacketTypeToServer);
+                ePacketToServer);
         packetUtil.addVars(packet, vars);
         return packet;
     }

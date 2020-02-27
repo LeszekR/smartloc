@@ -31,7 +31,7 @@ public class CompositePacketFactory {
 
     // PUBLIC
     //==============================================================================================
-    public CompositePacket get(String sendableString, boolean fromServer) {
+    public CompositePacket get(@NonNull String sendableString, boolean fromServer) {
 
         List<Packet> packets = new ArrayList<>();
         String[] packetArr = sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1);

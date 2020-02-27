@@ -15,7 +15,7 @@ public class Packet {
     @Getter private int internalPacketID = -1;
     @Getter private boolean fromServer;
     @Getter private EPacketTypeFromServer ePacketTypeFromServer = EPacketTypeFromServer.UNKNOWN;
-    @Getter private EPacketTypeToServer ePacketTypeToServer = EPacketTypeToServer.UNKNOWN;
+    @Getter private EPacketToServer ePacketToServer = EPacketToServer.UNKNOWN;
 
     @Setter @Getter private long timestampWhenFirstScheduled;
     @Setter @Getter private boolean absorbedByOtherPacket;
@@ -31,12 +31,12 @@ public class Packet {
             int internalPacketID,
             boolean fromServer,
             @Nullable EPacketTypeFromServer typeFromServer,
-            @Nullable EPacketTypeToServer typeToServer) {
+            @Nullable EPacketToServer typeToServer) {
 
         this.internalPacketID = internalPacketID;
         this.fromServer = fromServer;
         if (typeFromServer != null) this.ePacketTypeFromServer = typeFromServer;
-        if (typeToServer != null) this.ePacketTypeToServer = typeToServer;
+        if (typeToServer != null) this.ePacketToServer = typeToServer;
     }
 
 

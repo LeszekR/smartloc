@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
@@ -33,12 +33,12 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
     // PUBLIC
     //==============================================================================================
     public Packet build(String eventSymbol) {
-        return packetToServerFactory.get(EPacketTypeToServer.EVENT_REPORT, eventSymbol);
+        return packetToServerFactory.get(EPacketToServer.EVENT_REPORT, eventSymbol);
     }
     
     // ---------------------------------------------------------------------------------------------
     public Packet build(String eventSymbol, String id) {
-        return packetToServerFactory.get(EPacketTypeToServer.EVENT_REPORT, eventSymbol, id);
+        return packetToServerFactory.get(EPacketToServer.EVENT_REPORT, eventSymbol, id);
     }
 
 
@@ -48,5 +48,4 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
     public boolean tryAbsorb(Packet packet, Packet otherPacket) {
         return packetUtil.absorbOneStringPacket(packet, otherPacket);
     }
-
 }

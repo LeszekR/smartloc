@@ -59,20 +59,20 @@ public class PacketUtil {
      * be used in <tt>SchedulerMailbox</tt>.
      * @param location <tt>Location</tt> received from <tt>LocProvider</tt> implementation
      * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
-     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
-     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
-     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
-     *                  0 with each packet receiving fresh position
+//     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
+//     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
+//     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
+//     *                  0 with each packet receiving fresh position
      */
-    public void setPositionInPacket(@NonNull Packet packet, @Nullable Location location, long increment) {
+    public void setPositionInPacket(@NonNull Packet packet, @Nullable Location location) { //}, long increment) {
 
-        boolean fullTimestamp = packet.getEPacketTypeToServer().isFullTimestamp();
+        boolean fullTimestamp = packet.getEPacketToServer().isFullTimestamp();
         Position position = positionFactory.makePosition(location, fullTimestamp);
 
         if (hasId(packet))
-            setPositionWhenHasId(packet, position, increment);
+            setPositionWhenHasId(packet, position); //, increment);
         else
-            setPositionWhenNoId(packet, position, increment);
+            setPositionWhenNoId(packet, position); //, increment);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -83,7 +83,7 @@ public class PacketUtil {
         char symbol =
                 packet.isFromServer() ?
                         packet.getEPacketTypeFromServer().getSymbol() :
-                        packet.getEPacketTypeToServer().getSymbol();
+                        packet.getEPacketToServer().getSymbol();
 
         sb.append(symbol);
 
@@ -149,23 +149,20 @@ public class PacketUtil {
      * Such absorption can be performed multiple times leading to creation of a single <tt>Packet</tt>
      * containing aggregated positions-with-payloads of many packets of the same type.
      *
-     * @param packet
-     * @param otherPacket
-     * @return
+     * @param packet <tt>Packet</tt> into which we will try to absorb otherPacket
+     * @param otherPacket <tt>Packet</tt> to be absorbed
+     * @return <tt>true</tt> - <tt>otherPacket</tt> has been absorbed, <tt>false</tt> - <tt>otherPacket</tt>
+     * has not been absorbed
      */
-    public boolean absorbOneStringPacket(Packet packet, Packet otherPacket) {
+    public boolean absorbOneStringPacket(@NonNull Packet packet, @NonNull Packet otherPacket) {
         List<String> vars = packet.getVars();
         List<String> otherPacketVars = otherPacket.getVars();
 
-        if (!vars.get(0).equals(otherPacketVars.get(0)) // timestamp
-                || !vars.get(1).equals(otherPacketVars.get(1)) // longitude
-                || !vars.get(2).equals(otherPacketVars.get(2))) { // latitude
+        if (haveDifferentPositions(vars, otherPacketVars))
             return false;
-        }
 
-        for (int i = 3; i < otherPacketVars.size(); i++) {
-            vars.add(otherPacketVars.get(i)); // payload and
-        }
+        for (int i = 3; i < otherPacketVars.size(); i++)
+            vars.add(otherPacketVars.get(i)); // payload
 
         // TODO make sure this line is correct - was absent in original code in PacketToServer_Handler...S
         //  from where the whole method has been moved here
@@ -177,22 +174,25 @@ public class PacketUtil {
 
     // PRIVATE
     // =============================================================================================
+    private boolean haveDifferentPositions(List<String> vars, List<String> otherPacketVars) {
+        return !vars.get(0).equals(otherPacketVars.get(0)) // timestamp
+                || !vars.get(1).equals(otherPacketVars.get(1)) // longitude
+                || !vars.get(2).equals(otherPacketVars.get(2)); // latitude
+    }
+
+    // ---------------------------------------------------------------------------------------------
     /**
      * The packets MUST be of type with NO packet-id.
      * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
      * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
-     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
-     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
-     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
-     *                  0 with each packet receiving fresh position
      */
-    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position, long increment) {
+    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position) { //}, long increment) {
         List<String> oldVars = packet.getVars();
         if (oldVars.size() > 1)
             throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 
         List<String> newVars = new ArrayList<>();
-        addPositionToVars(newVars, position, increment);
+        addPositionToVars(newVars, position); //, increment);
         newVars.add(oldVars.get(0));
         packet.setVars(newVars);
     }
@@ -202,25 +202,21 @@ public class PacketUtil {
      * The packets MUST be of type WITH packet-id.
      * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
      * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
-     * @param increment small number adding seconds to consecutive <tt>PositionS</tt> in order to
-     *                  keep original order of <tt>PacketS</tt> being sent in the system - it must
-     *                  be provided by <tt>SchedulerPositiondeWaitingRoom</tt> by incrementation from
-     *                  0 with each packet receiving fresh position
      */
-    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position, long increment) {
+    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position) { //, long increment) {
         List<String> oldVars = packet.getVars();
         if (oldVars.size() > 2)
             throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 
         List<String> newVars = new ArrayList<>();
         newVars.add(oldVars.get(0));
-        addPositionToVars(newVars, position, increment);
+        addPositionToVars(newVars, position); //, increment);
         newVars.add(oldVars.get(1));
         packet.setVars(newVars);
     }
 
     //----------------------------------------------------------------------------------------------
-    private void addPositionToVars(List<String> newVars, Position position, long increment) {
+    private void addPositionToVars(List<String> newVars, Position position) {
         newVars.add(position.getTime());
         newVars.add(position.getLongitude());
         newVars.add(position.getLatitude());

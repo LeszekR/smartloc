@@ -3,7 +3,7 @@ package smartloc.truckPhone.netGsmComm.model.packet;
 import lombok.Getter;
 
 //==================================================================================================
-public enum EPacketTypeToServer {
+public enum EPacketToServer {
 
     ACTIVATE('a', true, true, true),
     CONFIRMED_MESSAGE_RECEPTION('o', true, false, true),
@@ -25,7 +25,7 @@ public enum EPacketTypeToServer {
 
     // Constructor
     //==============================================================================================
-    EPacketTypeToServer(
+    EPacketToServer(
             char symbol,
             boolean canBeSentViaSms,
             boolean hasToBeSentIndividually,

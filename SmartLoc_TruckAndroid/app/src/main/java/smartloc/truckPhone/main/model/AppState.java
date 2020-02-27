@@ -25,7 +25,7 @@ import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
-import smartloc.truckPhone.netGsmComm.model.packet.EPacketTypeToServer;
+import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.VisibilityChecker;
@@ -72,7 +72,7 @@ public class AppState {
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
         for (Packet packet : packetsToSend) {
-            if (packet.getEPacketTypeToServer() == EPacketTypeToServer.ACTIVATE)
+            if (packet.getEPacketToServer() == EPacketToServer.ACTIVATE)
                 return packet;
         }
         return null;
