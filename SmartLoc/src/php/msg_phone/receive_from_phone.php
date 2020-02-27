@@ -137,6 +137,12 @@ function msgFromPhone($phoneData, $messages, $replyMethod, $pic = '') {
             case "b":
                 // TODO ==> UZUPEŁNIĆ: odpowiedź na żądanie dosłania części sms
                 break;
+
+
+            // EventReport 
+            case "e":
+                // TODO ==> UZUPEŁNIĆ: zapisać w db, pokazać w UI
+                break;
         }
     }
 
