@@ -263,8 +263,8 @@ public class RawSenderHttp {
         // Load CAs from an InputStream
         // (CA could be from a resource or ByteArrayInputStream or ...)
         CertificateFactory cf = CertificateFactory.getInstance("X.509");
-        InputStream caInput = main.getResources().openRawResource(R.raw.smartloc_for_emulator);
-//        InputStream caInput = main.getResources().openRawResource(R.raw.readme_ssl_cert_needed_here);
+        //InputStream caInput = main.getResources().openRawResource(R.raw.smartloc_for_emulator);
+        InputStream caInput = main.getResources().openRawResource(R.raw.readme_ssl_cert_needed_here);
         Certificate ca;
         try {
             ca = cf.generateCertificate(caInput);

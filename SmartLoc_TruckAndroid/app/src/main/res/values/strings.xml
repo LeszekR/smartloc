@@ -50,6 +50,11 @@
     <string name="rodo_refused_message">RODO permissions have not been accepted. Please close SmartLoc.</string>
     <string name="buton_back_to_rodo">Back to RODO</string>
 
+    <!-- GPS SECTION -->
+    <string name="gps_dialog_title">GPS</string>
+    <string name="gps_text_view_text">GPS is not working. You must turn it on in order to use this application</string>
+    <string name="gps_ok_button_text">Enable GPS</string>
+
     <!--DIALOG TURN ON TRACKING-->
     <string name="dialog_tracking_on_title">Turn on tracking</string>
     <string name="dialog_tracking_on_prompt">Do you want to turn on tracking?</string>

@@ -9,6 +9,7 @@ import android.content.res.Resources;
 import android.os.Build;
 import android.util.DisplayMetrics;
 import android.view.View;
+import android.widget.Toast;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
@@ -144,6 +145,30 @@ public class Util {
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 
+    //----------------------------------------------------------------------------------------------
+    public static void exitWithLocationSave(@NonNull Activity activity) {
+        LocationReadSave.saveCurrentLocation();
+//        TrackingOnOff.disableTracking();
+        //==================================================
+        // Commented out by Dominik
+        //activity.finish();
+        //==================================================
+//        android.os.Process.killProcess(android.os.Process.myPid());
+
+        //=================================================
+        // Commented out by Dominik
+        //System.exit(1);
+        //=================================================
+
+        //============= Added by Dominik on 05/07/2019 ==========================
+        if (Build.VERSION.SDK_INT >= 21) {
+            activity.finishAndRemoveTask();
+        } else if (Build.VERSION.SDK_INT >= 16 && Build.VERSION.SDK_INT < 21) {
+            activity.finishAffinity();
+        } else {
+            ExitActivity.exit(activity);
+        }
+        //=======================================================================
     public long longCurrTime () {
         // TODO implement it PROPERLY
         return Calendar.getInstance().getTimeInMillis() / 1000;
@@ -182,66 +207,16 @@ public class Util {
                 || "google_sdk".equals(Build.PRODUCT);
     }
 
-//    //----------------------------------------------------------------------------------------------
-//
-//    /**
-//     * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
-//     *
-//     * @param activity   Activity on which dialog_window will be displayed
-//     * @param statusCode HTTP status code
-//     * @param response   Response from the server
-//     * @return New instance of DlgNotificationFragment
-//     * @author Dominik Kreński
-//     * @since 2019-02-15
-//     */
-//    public DlgNotificationFragment createNetworkErrorDialog(@NonNull Activity activity, int statusCode, @Nullable String response) {
-//
-//        Resources res = activity.getResources();
-//        String message = "";
-//        String title = "";
-//
-//        title = res.getString(R.string.error_title_network_default_err);
-//
-//        message = res.getString(R.string.error_label_http_code) + ":   " + statusCode;
-//        message += "\n\n" + res.getString(R.string.error_label_response_text) + ":   ";
-//
-//        switch (statusCode) {
-//            case HttpURLConnection.HTTP_UNAUTHORIZED:
-//                message += activity.getResources().getString(R.string.error_title_authentication);
-//                break;
-//            case HttpURLConnection.HTTP_BAD_REQUEST:
-//                message += activity.getResources().getString(R.string.error_msg_authentication);
-//                break;
-//            case -1:
-//                message += activity.getResources().getString(R.string.error_msg_network_server_unreachable);
-//                break;
-//            default:
-//                message += activity.getResources().getString(R.string.error_msg_network_default);
-//        }
-//        if (response != null)
-//            message += res.getString(R.string.error_label_msg_from_server) + ":   " + response;
-//
-//        DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(title, message, null, activity.getResources().getString(R.string.button_ok));
-//        fragment.setCancelable(false);
-//        return fragment;
-//    }
-//
-//
-//    //----------------------------------------------------------------------------------------------
-//    public void exitWithLocationSave(Activity activity) {
-//        locReadSave.saveCurrentLocation();
-////        LocActivator.disableTracking();
-//        activity.finish();
-////        android.os.Process.killProcess(android.os.Process.myPid());
-//        System.exit(1);
-//    }
+    public static boolean checkIfGpsIsWorking(@NonNull Context context) {
+        LocationManager locationManager = (LocationManager)context.getSystemService(context.LOCATION_SERVICE);
 
-//    //----------------------------------------------------------------------------------------------
-//    @Nullable
-//    public String getPhoneNumber() {
-//        if (debugSettings.USE_FAKE_PHONE_NUMBER)
-//            return debugSettings.FAKE_PHONE_NUMBER;
-//
-//        return reqsStorage.getPhoneNo();
-//    }
+        boolean flag = false;
+
+        if (locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER))
+            flag = true;
+
+
+        return flag;
+
+    }
 }

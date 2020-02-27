@@ -111,6 +111,11 @@
     <string name="button_loading_arrived">Jestem na załadunku</string>
     <string name="button_unloading_arrived">Jestem na rozładunku</string>
 
+    <!-- GPS SECTION -->
+    <string name="gps_dialog_title">GPS</string>
+    <string name="gps_text_view_text">GPS nie jest włączony. Należy go uruchomić, aby móc poprawnie korzystać z aplikacji</string>
+    <string name="gps_ok_button_text">Włącz GPS</string>
+
     <!-- PERMISSIONS NOTIFICATION DIALOG SECTION -->
     <string name="permissions_explanation_dialog_title">UWAGA</string>
     <string name="permissions_explanation_dialog_message">Aby używać aplikacji muszą zostać przyznane
