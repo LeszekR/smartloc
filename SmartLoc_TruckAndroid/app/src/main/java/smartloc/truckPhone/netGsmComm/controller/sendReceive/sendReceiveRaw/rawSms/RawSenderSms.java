@@ -1,6 +1,5 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms;
 
-import android.content.Context;
 import android.telephony.SmsManager;
 import android.telephony.TelephonyManager;
 
@@ -11,7 +10,6 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
@@ -29,8 +27,8 @@ public class RawSenderSms {
 
     private static final String LOG_TAG = "RawSender_SMS";
 
-    private Main main;
     private SendStorage sendStorage;
+    private TelephonyManager telephonyManager;
     private PacketUtil packetUtil;
     private Util util;
     private DebugSettings debugSettings;
@@ -40,14 +38,14 @@ public class RawSenderSms {
     // =============================================================================================
     @Inject
     public RawSenderSms(
-            @NonNull Main main,
             @NonNull SendStorage sendStorage,
+            @NonNull TelephonyManager telephonyManager,
             @NonNull PacketUtil packetUtil,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 
-        this.main = main;
         this.sendStorage = sendStorage;
+        this.telephonyManager = telephonyManager;
         this.packetUtil = packetUtil;
         this.util = util;
         this.debugSettings = debugSettings;
@@ -91,13 +89,11 @@ public class RawSenderSms {
         if (!debugSettings.USE_SMS)
             return false;
 
-        TelephonyManager manager = (TelephonyManager) main.getSystemService(Context.TELEPHONY_SERVICE);
-
         // can't send sms at all
-        if (manager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE)
+        if (telephonyManager.getPhoneType() == TelephonyManager.PHONE_TYPE_NONE)
             return false;
 
-        int simState = manager.getSimState();
+        int simState = telephonyManager.getSimState();
 
         // sim not ready
         return simState == TelephonyManager.SIM_STATE_READY;

@@ -10,19 +10,11 @@ import android.content.res.Resources;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
 import android.util.DisplayMetrics;
 import android.view.View;
-import smartloc.truckPhone.R;
-import smartloc.truckPhone.features.tracking.controller.LocReadSave;
-import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
-import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.net.HttpURLConnection;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
@@ -194,30 +186,32 @@ public class Util {
                 || "google_sdk".equals(Build.PRODUCT);
     }
 
-    public static void openPhoneSettings(PhoneSettings settings) {
-        Main main = Main.getInstance();
+    // ---------------------------------------------------------------------------------------------
+    public void openPhoneSettings(PhoneSettings settings) {
         Intent intent = new Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         switch (settings) {
-            case WIFI:
-                intent.setAction(Settings.ACTION_WIFI_SETTINGS);
-                break;
-            case MOBILE_DATA:
-                intent.setAction(Settings.ACTION_SETTINGS);
-                break;
-            case ROAMING:
-                intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);
-                break;
             case LOCATION:
                 intent.setAction(Settings.ACTION_LOCATION_SOURCE_SETTINGS);
                 break;
-            case PERMISSIONS:
             case NOTIFICATIONS:
                 intent.setAction(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
                 Uri uri = Uri.fromParts("package", main.getPackageName(), null);
                 intent.setData(uri);
                 break;
+            case MOBILE_DATA:
+                intent.setAction(Settings.ACTION_SETTINGS);
+                break;
+            case PERMISSIONS:
+                throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+            case ROAMING:
+                intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);
+                break;
+            case WIFI:
+                intent.setAction(Settings.ACTION_WIFI_SETTINGS);
+                break;
+            default:
+                throw MException.get(EProdException.UNKNOWN_PERMISSION_REQUIREMENT, TAG);
         }
-
         main.startActivity(intent);
     }
 }

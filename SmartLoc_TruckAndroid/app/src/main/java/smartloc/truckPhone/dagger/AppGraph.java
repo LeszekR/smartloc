@@ -3,6 +3,7 @@ package smartloc.truckPhone.dagger;
 import javax.inject.Singleton;
 
 import dagger.Component;
+import smartloc.truckPhone.components.problemList.ActvProblemList;
 import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
@@ -24,6 +25,7 @@ import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRun
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
+import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.truckPhone.info.infoForServer.EventReport;
@@ -96,6 +98,8 @@ public interface AppGraph {
     DebugSettings debugSettings();
 
     GlobalJavascriptInterface javascriptInterface();
+
+    ProblemFixer problemFixer();
 
     SchedulerMailbox schedulerMailbox();
     SchedulerOutbox schedulerOutbox();
@@ -171,4 +175,5 @@ public interface AppGraph {
     void inject(ActvDebug actvDebug);
     void inject(DlgLocTrackerStartFrag dlgLocTrackerStartFrag);
     void inject(DlgAskPhoneFrag dlgAskPhoneFrag);
+    void inject(ActvProblemList actvProblemList);
 }

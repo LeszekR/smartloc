@@ -5,6 +5,7 @@ public enum EProdException implements IException {
 
 
     NOT_IMPLEMENTED_METHOD ("Method not implemented yet"),
+    UNKNOWN_PERMISSION_REQUIREMENT ("Permission is not supported by the app - should it? be"),
     PACKET_TYPE_UNKNOWN("Packet type unknown"),
     PACKET_TYPE_ERROR("Packet type missing"),
     PACKET_ID_UNRECOGNIZABLE("Packet's vars count more than 2 - impossible to check if has ID"),

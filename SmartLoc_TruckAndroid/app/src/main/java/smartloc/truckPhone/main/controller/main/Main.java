@@ -388,9 +388,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
 
         // CHECK IF GPS IS TURNED OFF
-        if (!appState.checkIfGpsIsWorking()) {
+        if (!appState.isGpsOn()) {
             gpsDialog = dialogs.makeGpsDialog(activity);
-
             return true;
         }
 
