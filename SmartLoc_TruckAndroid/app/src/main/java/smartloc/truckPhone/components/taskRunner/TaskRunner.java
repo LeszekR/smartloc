@@ -190,6 +190,23 @@ public abstract class TaskRunner {
     }
 
     // ----------------------------------------------------------------------------------------------
+    /**
+     * See {@link LoopTask} <br><br>
+     * Here <tt>LoopTask.sefSetNextRun</tt> is checked.
+     * <br><br>
+     * <tt>LoopTaskS</tt> like <tt>EMainTask.TRY_SEND_NOW</tt> should try repeatedly, others, e.g. -
+     * <tt>Reminders</tt> will only succeed if app is visible, if not then <tt>TaskRunner</tt> should
+     * keep <tt.nReps and <tt>tNext</tt> unchanged, otherwise after one failure task like
+     * <tt>Reminders</tt> will not show when it becomes possible.
+     * Those must have <tt>selfSetNextRun = true</tt>.
+     * <br><br>
+     * <tt>LoopTaskS</tt> that have <tt>selfSetNextRun = true</tt> must be deactivated manually or have non-null
+     * <tt>nReps</tt> or they will run forever (e.g. <tt>Reminders</tt> must call <tt>setTaskNextRun()</tt>
+     * in its <tt>onStart()</tt> callback).
+     * @param task <tt>LoopTask</tt> in question
+     * @param timeNow current time of this call to <tt>runAllTasks</tt>
+     * @return <tt>true</tt>: task should run, <tt>false</tt>: should not
+     */
     public boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
         if (!task.active)
             return false;

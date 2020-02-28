@@ -64,7 +64,6 @@ public class SendStorage extends StorageBase {
         return packetsToSendData.get();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setPacketsToSend(Set<Packet> packets) {
         packetsToSendData.set(packets);
     }

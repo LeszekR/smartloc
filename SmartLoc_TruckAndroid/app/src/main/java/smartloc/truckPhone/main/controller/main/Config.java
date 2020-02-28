@@ -83,6 +83,7 @@ public class Config {
 
     public static final int CHECK_TRACKING_INTERVAL = 60;
     public static final int START_STOP_TRACKING_INTERVAL = 60;
+    public static final int CHECK_LOCATING_RESTORED = 15;
     public static final int AUTOSTART_TRACKING_INTERVAL = 60;
     public static final int SLOW_DOWN_TRACKING_INTERVAL = 60;
 
@@ -97,8 +98,9 @@ public class Config {
 
     // MISC
     // ........................................................................
-    public static final int TRACK_FAST_MAX_DURATION = 3600;
-    public static final int TRACK_DELAY_WHEN_MUST_CHECK = 4 * 3600;
+    public static final long TRACK_FAST_MAX_DURATION = 3600;
+    public static final long TRACK_DELAY_WHEN_MUST_CHECK = 4 * 3600;
+    public static final long TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION = 5 * 3600;
 
     // TODO properly define 19:00 hrs time for TIME_DEL_OLD_MSGS
     //public static final LocalDateTime TIME_DEL_OLD_MSGS		= 19:00 hrs;

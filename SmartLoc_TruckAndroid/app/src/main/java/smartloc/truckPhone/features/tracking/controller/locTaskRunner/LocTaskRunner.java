@@ -182,6 +182,11 @@ public class LocTaskRunner extends TaskRunner {
      * interval to shortest interval of all active <tt>LocTaskS</tt> in <tt>LocTaskRunner</tt>.
      */
     private void releaseWaitingPackets() {
+        // The following line must NOT be moved to LocTracker since this method
+        // is called asynchronously as callback to onLocationChanged from LocProvider.
+        // We can stop waiting for location only after releasing packets, what happens here and
+        // is not controlled by LocTracker.
+        locTracker.waitForLocation(false);
         waitingRoom.scheduleAllPackets(location);
     }
 }

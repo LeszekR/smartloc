@@ -59,6 +59,11 @@ public class MainTaskRunner extends TaskRunner {
                 true, null, false, false, false,
                 this::startStopTracking);
 
+        addNewTask(
+                EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
+                Config.CHECK_LOCATING_RESTORED,
+                false, null, true, false, false,
+                this::releasePacketsIfLocatingRestored);
 
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
@@ -122,6 +127,10 @@ public class MainTaskRunner extends TaskRunner {
 
     private void startStopTracking() {
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "startStopTracking", TAG);
+    }
+
+    private void releasePacketsIfLocatingRestored() {
+        locTracker.runTaskWithFreshLoc();
     }
 
     private void autostartTracking() {

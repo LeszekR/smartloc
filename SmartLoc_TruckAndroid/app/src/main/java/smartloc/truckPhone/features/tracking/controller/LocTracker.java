@@ -25,6 +25,7 @@ import smartloc.truckPhone.utils.Util;
 
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.RELEASE_PACKETS_WITH_POSITION;
 import static smartloc.truckPhone.features.tracking.controller.locTaskRunner.ELocTask.SAVE_POSITION;
+import static smartloc.truckPhone.main.controller.main.mainTaskRunner.EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED;
 
 
 /**
@@ -131,13 +132,11 @@ public class LocTracker {
 //    }
 
     // ----------------------------------------------------------------------------------------------
-
     /** Runs task immediately.
      * <p><br>If has fresh enough <tt>Location</tt> - then runs the <tt>LoopTask.callback</tt> using this
      * location.
-     * <p><br>If getting fresh location is impossible now - calls the <tt>LoopTask.callback</tt>
-     * with <tt>Location = null</tt>.
-     * <p><br>If has no fresh <tt>Location</tt> but can get one now:
+     * <p><br>
+     *     If has no fresh <tt>Location</tt> but can get one now:
      * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
      * task
      * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
@@ -145,28 +144,91 @@ public class LocTracker {
      * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
      * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>
      * for fresh location and then call <tt>Sender</tt> to try and them all immediately.
+     * <p><br>
+     *     If this is not the first call and timeout of waiting for fresh location expired
+     * (the timeout is set in <tt>{@link Config}.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION</tt>)
+     * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
+     * with <tt>Location = null</tt>.
+     * <p><br>
+     * If timeout has not run yet - does nothing (will be called again by <tt>{@link MainTaskRunner}</tt>).
+     * <p><br>
+     * Finally if it is the first call and previous conditions were not fulfilled - activates
+     * waiting for fresh location by setting timeout in <tt>{@link LocStorage}</tt> and activating
+     * <tt>{@link MainTaskRunner}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
      */
     public void runTaskWithFreshLoc() {
 
-        // We have fresh location
+        // We have fresh location.
         Location location = getLastLocation();
         if (location != null) {
             locTaskRunner.runTaskWithLocation(RELEASE_PACKETS_WITH_POSITION, location);
             return;
         }
 
-        // No fresh location but we can get one
+        // No fresh location but we can get one.
+        // We activate waiting for location in case when before location is (asynchronously)
+        // provided it became blocked by some problem (like switch-off or whatever). This way
+        // we guarantee attempts to run tasks will continue.
         ProblemArr problems = checkTrackingProblems();
         if (problems == null) {
+            waitForLocation(true);
             int interval = locTaskRunner.enableTask(RELEASE_PACKETS_WITH_POSITION, null);
             adaptLocProviderInterval(interval);
             return;
         }
 
-        // No fresh location and we can't get one at the moment
-        // TODO first wait 5 min (set it in Config) for the user to enable tracking. Only when this
-        //  timeout expires and still locating is unavailable - run the task with null location
-        locTaskRunner.runTaskWithLocation(RELEASE_PACKETS_WITH_POSITION, null);
+        // No fresh location and we can't get one at the moment.
+        // We have waited 5 min, and problems are not fixed - we run tasks with null location.
+        if (waitForLocationExpired()) {
+            locTaskRunner.runTaskWithLocation(RELEASE_PACKETS_WITH_POSITION, null);
+            return;
+        }
+
+        // No fresh location and we can't get one at the moment.
+        // We are waiting for location.
+        if (locStorage.getTimeoutWaitFreshLoc() > 0)
+            return;
+
+        // No fresh location and we can't get one at the moment.
+        // We start waiting 5 min (or whatever is set in Config) for the user to enable tracking.
+        // Only when this timeout expires and still locating is unavailable - we will run the task
+        // with null location (look above).
+        waitForLocation(true);
+    }
+
+
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * Makes app wait for the user to fix problems with getting fresh location.
+     * <br><br>
+     * This gives <tt>PacketS</tt> waiting for being sent with fresh <tt>Position</tt>
+     * the chance to receive it whenever for some reason <tt>LocTracker</tt> does not have fresh one
+     * and can not receive one at the moment.
+     * <br><br>
+     * Waiting time is set in <tt>{@link Config}.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION</tt>.
+     * It should be in the region of 5 min.
+     * <br><br>
+     * The waiting will be terminated by symmetric call from <tt>{@link LocTaskRunner}.releaseWaitingPackets{}</tt>.
+     * @param wait <tt>true</tt>: start waiting | <tt>false</tt>: stop waiting
+     */
+    public void waitForLocation(boolean wait){
+        if (wait) {
+            locStorage.setTimeoutWaitFreshLoc(
+                    util.getCurrentTimestamp() + Config.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION);
+            mainTaskRunner.enableTask(
+                    RELEASE_PACKETS_IF_LOCATING_RESTORED,
+                    new TaskParams(false, null, false));
+
+        } else {
+            locStorage.setTimeoutWaitFreshLoc(-1);
+            mainTaskRunner.disableTask(RELEASE_PACKETS_IF_LOCATING_RESTORED);
+            adaptLocProviderInterval(locTaskRunner.adjustInterval());
+        }
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private boolean waitForLocationExpired() {
+        return util.getCurrentTimestamp() > locStorage.getTimeoutWaitFreshLoc();
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -276,7 +338,7 @@ public class LocTracker {
 
     //----------------------------------------------------------------------------------------------
     private void speedFast(boolean speedUp) {
-        locStorage.setWaitingForFreshLoc(speedUp);
+        locStorage.setLocatingFreqFast(speedUp);
         setLocSaveInterval();
     }
 
