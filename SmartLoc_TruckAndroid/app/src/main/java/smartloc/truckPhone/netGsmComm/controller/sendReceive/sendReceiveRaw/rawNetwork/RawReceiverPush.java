@@ -75,7 +75,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
 
     //----------------------------------------------------------------------------------------------
     public String getCurrentFirebaseInstanceId() {
-        // TODO this is async? move it to proper place - possibly MainTaskRunner checkReqs?
+        // TODO this is async? move it to proper place - possibly MainLoop checkReqs?
         requestFirebaseIdFromGoogle();
 
         // TODO move it from here directly to AuthenticationChecker

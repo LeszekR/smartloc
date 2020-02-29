@@ -1,4 +1,4 @@
-package smartloc.truckPhone.main.controller.main.mainTaskRunner;
+package smartloc.truckPhone.main.controller.main.mainLoop;
 
 public enum EMainTask {
     CHECK_REQUIREMENTS,

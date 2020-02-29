@@ -334,7 +334,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // If so - here it is started when the permissions are granted again.
         // Starts tracker of the geographic position of the telephone - it will  record positions
         // if the user clicks "startTracking tracking", until the user clicks "stopTracking tracking"
-        if (appState.isTrackingOn() && !locTracker.isRunning())
+//        if (appState.isTrackingOn() && !locTracker.isRunning())
 //            locTracker.start();
 
 //        // GPS_LOCATOR tracking and recording of subsequent positions is described in javadoc

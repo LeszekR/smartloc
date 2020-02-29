@@ -7,18 +7,21 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import lombok.Getter;
+import smartloc.truckPhone.components.problemList.ProblemArr;
+import smartloc.truckPhone.components.taskRunner.TaskRunnerEngine;
+import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.utils.Util;
 
+
+// ================================================================================================
 @Singleton
-public class LocProvider {
+public class LocProvider extends TaskRunnerEngine<Location> {
 
     private AppState appState;
     private LocProviderGps locProviderGps;
     private LocProviderNet locProviderNet;
-
-    @Getter
-    private int lastInterval = -1;
+    private Util util;
 
 
     // CONSTRUCTOR
@@ -27,17 +30,25 @@ public class LocProvider {
     public LocProvider(
             @NonNull AppState appState,
             @NonNull LocProviderGps locProviderGps,
-            @NonNull LocProviderNet locProviderNet) {
+            @NonNull LocProviderNet locProviderNet,
+            @NonNull Util util) {
 
         this.appState = appState;
         this.locProviderGps = locProviderGps;
         this.locProviderNet = locProviderNet;
+        this.util = util;
+
+        // Circular dependencies
+        // For LocProviderGps and LocProviderNet to call runLocTrackerTasks(location) callback here
+        this.locProviderGps.setLocProvider(this);
+        this.locProviderNet.setLocProvider(this);
     }
 
-
-    //----------------------------------------------------------------------------------------------
-    public void startLocating(int interval) {
-        if (appState.isGpsOn()){
+    // TASK_RUNNER_ENGINE
+    // ============================================================================================
+    @Override
+    public void startLoop(ProblemArr problems, int interval) {
+        if (appState.isGpsOn()) {
             if (locProviderNet.isRunning())
                 locProviderNet.stopTracking();
 
@@ -45,8 +56,7 @@ public class LocProvider {
                 locProviderGps.startTracking(interval);
             else if (locProviderGps.getLastInterval() != interval)
                 locProviderGps.restartTracking(interval);
-        }
-        else {
+        } else {
             if (locProviderGps.isRunning())
                 locProviderGps.stopTracking();
 
@@ -58,25 +68,41 @@ public class LocProvider {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void stopLocating() {
+    @Override
+    public void stopLoop() {
         locProviderGps.stopTracking();
         locProviderNet.stopTracking();
     }
 
     //----------------------------------------------------------------------------------------------
-    public void adaptLocatingInterval(int interval) {
-        if (lastInterval == interval)
-            return;
-        stopLocating();
-        startLocating(interval);
-    }
-
-    //----------------------------------------------------------------------------------------------
     @Nullable
     public Location getLastGoodLocation() {
-        Location location = locProviderGps.getLocation();
-        if (location != null)
+        Location location;
+
+        location = locProviderGps.getLocation();
+        if (isLocationGood(location))
             return location;
-        return locProviderNet.getLocation();
+
+        location = locProviderNet.getLocation();
+        if (isLocationGood(location))
+            return location;
+
+        return null;
+    }
+
+
+    // FORWARD CALL FROM LOC_MANAGER -> THROUGH LOC_PROVIDER -> TO LOC_TRACKER
+    // ============================================================================================
+    void runLocTrackerTasks(Location location) {
+        runListenerTasks(location);
+    }
+
+
+    // PRIVATE
+    // ============================================================================================
+    private boolean isLocationGood(@Nullable Location location) {
+        if (location == null)
+            return false;
+        return (util.getCurrentTimestamp() - location.getTime()) < Config.MAX_AGE_LAST_LOC;
     }
 }

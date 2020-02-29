@@ -1,4 +1,4 @@
-package smartloc.truckPhone.features.tracking.controller.locTaskRunner;
+package smartloc.truckPhone.features.tracking.controller;
 
 public enum ELocTask {
     SAVE_POSITION,

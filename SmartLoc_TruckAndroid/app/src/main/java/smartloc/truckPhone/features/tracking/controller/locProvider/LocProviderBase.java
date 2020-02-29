@@ -9,8 +9,8 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
+import lombok.Setter;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
-import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -24,9 +24,10 @@ class LocProviderBase implements LocationListener {
 
     private Context context;
     private Permissions permissions;
-    private LocTaskRunner locTaskRunner;
     private LocationManager locationManager;
     private DebugSettings debugSettings;
+
+    @Setter private LocProvider locProvider;
 
     private String providerType;
 
@@ -34,11 +35,9 @@ class LocProviderBase implements LocationListener {
     @Getter private int lastInterval = -1;
     @Nullable private Location lastLocation = null;
 
-    //    private long lastTimeMs = 0;
 
-    // TODO: wyrzucić po testach **************************
+    // TODO: wyrzucić po testach
     private Location testLoc;
-    // TODO: wyrzucić po testach **************************
 
 
     // CONSTRUCTOR
@@ -46,24 +45,17 @@ class LocProviderBase implements LocationListener {
     LocProviderBase(
             @NonNull Context context,
             @NonNull Permissions permissions,
-            @NonNull LocTaskRunner locTaskRunner,
             @NonNull LocationManager locationManager,
             @NonNull String providerType,
             @NonNull DebugSettings debugSettings) {
 
         this.context = context;
         this.permissions = permissions;
-        this.locTaskRunner = locTaskRunner;
         this.locationManager = locationManager;
         this.providerType = providerType;
         this.debugSettings = debugSettings;
 
-        // TODO: wyrzucić po testach **************************
-        testLoc = new Location("nikt");
-        testLoc.setTime(System.currentTimeMillis() / 1000);
-        testLoc.setLongitude(18.589007);
-        testLoc.setLatitude(54.403768);
-        // TODO: wyrzucić po testach **************************
+        if (debugSettings.USE_FAKE_LOCATIONS) makeFakeLocation();
     }
 
 
@@ -85,16 +77,16 @@ class LocProviderBase implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
-    public void stopTracking() {
-//        if (checkPermission() && isRunning) {
-        if (isRunning) {
-            locationManager.removeUpdates(this);
-            isRunning = false;
-        }
+    void stopTracking() {
+        if (!isRunning)
+            return;
+
+        locationManager.removeUpdates(this);
+        isRunning = false;
     }
 
     //----------------------------------------------------------------------------------------------
-    public void restartTracking(int interval) {
+    void restartTracking(int interval) {
         stopTracking();
         startTracking(interval);
     }
@@ -102,49 +94,13 @@ class LocProviderBase implements LocationListener {
     //----------------------------------------------------------------------------------------------
     @Nullable
     public Location getLocation() {
-
-        // TODO: wyrzucić po testach **************************
-        if (debugSettings.USE_FAKE_LOCATIONS) {
-//            lastTimeMs = System.currentTimeMillis();
-            long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
-
-            double newLat = testLoc.getLatitude();
-            newLat += -0.01 + (0.5 - Math.random()) / 30 * ((Math.random() > 0.3 ? 1 : -1));
-
-            double newLng = testLoc.getLongitude();
-            newLng += -0.06 + (0.5 - Math.random()) / 30;
-
-            testLoc.setTime(newTime);
-            testLoc.setLongitude(newLng);
-            testLoc.setLatitude(newLat);
-            lastLocation = testLoc;
-        }
-        // TODO: wyrzucić po testach **************************
-
-        if (hasLocation())
-            return lastLocation;
-
-        return null;
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public boolean hasLocation() {
-//        long timeSinceLastRead = System.currentTimeMillis() - lastTimeMs;
-//        return lastLocation != null
-//                && timeSinceLastRead < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
-//                && timeSinceLastRead <= 5 * Config.LOCATION_READSAVE_INTERVAL_MS;
-        if (lastLocation == null)
-            return false;
-
-        boolean isFreshEnough =
-                System.currentTimeMillis() - lastLocation.getTime() < Config.MAX_WAIT_FOR_NEW_LOCATION_MS;
-        return lastLocation != null && isFreshEnough;
+        if (debugSettings.USE_FAKE_LOCATIONS) setFakeLocation();
+        return lastLocation;
     }
 
 
     // LOCATION LISTENER
     //==============================================================================================
-
     /**
      * Android interface intended to implement app reaction to the phone location change. <p>
      * It keeps {@link LocProviderBase#lastLocation} constantly updated to the newest
@@ -153,26 +109,46 @@ class LocProviderBase implements LocationListener {
     @Override
     public void onLocationChanged(Location location) {
         lastLocation = location;
-        locTaskRunner.runAllFreshLocTasks(location);
+        assert locProvider != null;
+        locProvider.runLocTrackerTasks(location);
     }
-
-    //----------------------------------------------------------------------------------------------
-    @Override
-    public void onStatusChanged(String s, int i, Bundle bundle) {
-    }
-
-    @Override
-    public void onProviderEnabled(String s) {
-    }
-
-    @Override
-    public void onProviderDisabled(String s) {
-    }
+    @Override public void onStatusChanged(String s, int i, Bundle bundle) {}
+    @Override public void onProviderEnabled(String s) {}
+    @Override public void onProviderDisabled(String s) {}
 
 
     // PRIVATE
     //==============================================================================================
     private boolean checkPermission() {
         return permissions.checkLocationPermissions(context);
+    }
+
+
+    // FOR MANUAL TESTS ONLY
+    //==============================================================================================
+    // TODO: wyrzucić po testach
+    private void makeFakeLocation() {
+        testLoc = new Location("nikt");
+        testLoc.setTime(System.currentTimeMillis() / 1000);
+        testLoc.setLongitude(18.589007);
+        testLoc.setLatitude(54.403768);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    // TODO: wyrzucić po testach
+    private void setFakeLocation() {
+        //            lastTimeMs = System.currentTimeMillis();
+        long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
+
+        double newLat = testLoc.getLatitude();
+        newLat += -0.01 + (0.5 - Math.random()) / 30 * ((Math.random() > 0.3 ? 1 : -1));
+
+        double newLng = testLoc.getLongitude();
+        newLng += -0.06 + (0.5 - Math.random()) / 30;
+
+        testLoc.setTime(newTime);
+        testLoc.setLongitude(newLng);
+        testLoc.setLatitude(newLat);
+        lastLocation = testLoc;
     }
 }

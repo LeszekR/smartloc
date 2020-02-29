@@ -19,9 +19,9 @@ import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
+import smartloc.truckPhone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckPhone.features.tracking.controller.locProvider.LocProviderGps;
 import smartloc.truckPhone.features.tracking.controller.locProvider.LocProviderNet;
-import smartloc.truckPhone.features.tracking.controller.locTaskRunner.LocTaskRunner;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
@@ -31,7 +31,8 @@ import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStart
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.controller.main.mainTaskRunner.MainTaskRunner;
+import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
+import smartloc.truckPhone.main.controller.main.mainLoop.MainLoopTimer;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
@@ -85,7 +86,8 @@ public interface AppGraph {
 
     Main main();
     MainStorage mainStorage();
-    MainTaskRunner mainTaskRunner();
+    MainLoop mainLoop();
+    MainLoopTimer mainLoopTimer();
 
     ReqsStorage reqsStorage();
     Permissions permissions();
@@ -137,7 +139,7 @@ public interface AppGraph {
 
     LocTracker locTracker();
     LocStorage locStorage();
-    LocTaskRunner locTaskRunner();
+    LocProvider locProvider();
     LocProviderGps locProviderGps();
     LocProviderNet locProviderNet();
     LocActivator locActivator();

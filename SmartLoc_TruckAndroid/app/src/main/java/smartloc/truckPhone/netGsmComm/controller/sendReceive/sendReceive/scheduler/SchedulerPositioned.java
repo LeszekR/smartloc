@@ -15,7 +15,7 @@ import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.info.infoForServer.EEventReport;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.controller.main.mainTaskRunner.MainTaskRunner;
+import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
@@ -54,11 +54,12 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandl
  * with <tt>Location = null</tt>.
  * <p><br>
  * If timeout has not run yet - does nothing (<tt>runTaskWithFreshLoc()</tt> will be called again by
- * <tt>{@link MainTaskRunner}</tt>).
+ * <tt>{@link MainLoop}</tt>).
  * <p><br>
- * Finally if it is the first call and the above conditions were not fulfilled - activates
+ * Finally if it is the first call and the above
+ * conditions were not fulfilled - activates
  * waiting for fresh location by setting timeout in <tt>{@link LocStorage}</tt> and activating
- * <tt>{@link MainTaskRunner}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
+ * <tt>{@link MainLoop}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
  * <br><br>
  * Clients: <tt>{@link Messages}</tt>, <tt>{@link EventReport}</tt>, <tt>{@link Receiver}</tt>.
  */

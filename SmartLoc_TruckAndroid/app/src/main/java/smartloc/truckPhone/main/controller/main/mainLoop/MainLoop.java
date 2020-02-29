@@ -1,4 +1,4 @@
-package smartloc.truckPhone.main.controller.main.mainTaskRunner;
+package smartloc.truckPhone.main.controller.main.mainLoop;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -6,34 +6,39 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.components.exceptions.EProdException;
 import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.utils.Util;
 
+
+// =================================================================================================
 @Singleton
-public class MainTaskRunner extends TaskRunner {
+public class MainLoop extends TaskRunner<Void> {
 
-    private final String TAG = "MainTaskRunner";
+    private final String TAG = "MainLoop";
 
+    private MainLoopTimer mainLoopTimer;
     private LocTracker locTracker;
 
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public MainTaskRunner(
-            @NonNull MainStorage storage,
+    public MainLoop(
+            @NonNull MainStorage mainStorage,
+            @NonNull MainLoopTimer mainLoopTimer,
             @NonNull LocTracker locTracker,
             @NonNull Util util) {
 
-        super(storage, util);
+        super(mainStorage, mainLoopTimer, util);
         this.locTracker = locTracker;
 
         // This creates circular dependency.
         // Yet it makes it possible for LocTracker to disable task SLOW_DOWN_TRACKING.
-        locTracker.setMainTaskRunner(this);
+        locTracker.setMainLoop(this);
     }
 
 
@@ -112,6 +117,24 @@ public class MainTaskRunner extends TaskRunner {
                 Config.DELETE_OLD_MSGS_INTERVAL,
                 true, null, true, false, false,
                 this::deleteOldMsgs);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Override
+    protected void disableInactiveTasks() {
+        // TODO when all is implemented - check for tasks that do not deactivate automatically and do it here
+        // no-op
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * <tt>{@link MainLoopTimer}</tt> is .... (timer?) - does depend on any factors to run.
+     *
+     * @return <tt>null</tt>
+     */
+    @Override
+    protected ProblemArr checkProblems() {
+        return null;
     }
 
 

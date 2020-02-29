@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 
 import smartloc.truckPhone.components.model.StorageBase;
 import smartloc.truckPhone.main.controller.main.Main;
-import smartloc.truckPhone.main.controller.main.mainTaskRunner.EMainTask;
+import smartloc.truckPhone.main.controller.main.mainLoop.EMainTask;
 
 
 //==================================================================================================
