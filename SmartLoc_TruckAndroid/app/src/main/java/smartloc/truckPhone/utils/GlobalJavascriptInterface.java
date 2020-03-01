@@ -11,8 +11,8 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.features.messages.controller.MessageUtility;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.messages.controller.Messages;
+import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
@@ -26,8 +26,8 @@ public class GlobalJavascriptInterface {
 
     public static final String NAME_IN_JAVASCRIPT = "Android";
 
-    private OrderUtility orderUtility;
-    private MessageUtility messageUtility;
+    private Orders orders;
+    private Messages messages;
     private OrdersStorage ordersStorage;
     private Util util;
 
@@ -36,13 +36,13 @@ public class GlobalJavascriptInterface {
     // =============================================================================================
     @Inject
     public GlobalJavascriptInterface (
-            @NonNull OrderUtility orderUtility,
-            @NonNull MessageUtility messageUtility,
+            @NonNull Orders orders,
+            @NonNull Messages messages,
             @NonNull OrdersStorage ordersStorage,
             @NonNull Util util) {
 
-        this.orderUtility = orderUtility;
-        this.messageUtility = messageUtility;
+        this.orders = orders;
+        this.messages = messages;
         this.ordersStorage = ordersStorage;
         this.util = util;
     }
@@ -54,7 +54,7 @@ public class GlobalJavascriptInterface {
     public void copyLocation(float latitude, float longitude) {
         BaseActivity activity = BaseActivity.getCurrentActivity();
 
-        if( !orderUtility.currentOrderReadOrNoCurrentOrder() ) {
+        if( !orders.currentOrderReadOrNoCurrentOrder() ) {
             if( activity != null ) {
                 DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
                         activity.getResources().getString(R.string.dialog_read_order_before_copying_coordinates_title),
@@ -89,7 +89,7 @@ public class GlobalJavascriptInterface {
                 order.setRead(true);
                 ordersStorage.setOrders(orders);
 
-                messageUtility.sendAndRegister(util.translate(R.string.i_have_read_order_text_message));
+                messages.sendAndRegister(util.translate(R.string.i_have_read_order_text_message));
 
                 ActvWebView.rebuildWebViewInCurrentActivity(ActvOrderCurrent.class);
 

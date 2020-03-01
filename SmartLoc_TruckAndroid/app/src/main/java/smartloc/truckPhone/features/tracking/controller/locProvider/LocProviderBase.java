@@ -62,18 +62,19 @@ class LocProviderBase implements LocationListener {
     // PUBLIC
     //==============================================================================================
     public void startTracking(int interval) {
+        // TODO see if this check can be removed once AppState.checkForTracking() is fully implemented
+        if (!checkPermission())
+            return;
+
         lastInterval = interval;
 
-        if (!isRunning && checkPermission()) {
+        locationManager.requestLocationUpdates(
+                providerType,
+                interval,
+                Config.MIN_DISTANCE_CHANGE_M,
+                this);
 
-            locationManager.requestLocationUpdates(
-                    providerType,
-                    interval,
-                    Config.MIN_DISTANCE_CHANGE_M,
-                    this);
-
-            isRunning = true;
-        }
+        isRunning = true;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -112,14 +113,21 @@ class LocProviderBase implements LocationListener {
         assert locProvider != null;
         locProvider.runLocTrackerTasks(location);
     }
-    @Override public void onStatusChanged(String s, int i, Bundle bundle) {}
-    @Override public void onProviderEnabled(String s) {}
-    @Override public void onProviderDisabled(String s) {}
+
+    @Override
+    public void onStatusChanged(String s, int i, Bundle bundle) { }
+    @Override
+    public void onProviderEnabled(String s) {}
+    @Override
+    public void onProviderDisabled(String s) {}
 
 
     // PRIVATE
     //==============================================================================================
     private boolean checkPermission() {
+        // TODO when implementation of AppState and Permissions is finished then verify and adjust
+        //  or maybe even remove this call to make it as small as necessary for compiler to
+        //  accept in startTracking()
         return permissions.checkLocationPermissions(context);
     }
 

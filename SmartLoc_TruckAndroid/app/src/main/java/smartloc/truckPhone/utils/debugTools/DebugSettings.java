@@ -97,7 +97,7 @@ public class DebugSettings {
         setConf("AuthenticationChecker", false);
         setConf("MyInstanceIDService", false);
         setConf("TextMessage", false);
-        setConf("MessageUtility", false);
+        setConf("Messages", false);
         setConf("LocActivator", false);
         setConf("Util", false);
 

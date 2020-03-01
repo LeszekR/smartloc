@@ -151,7 +151,11 @@ public class LocStorage extends StorageBase { //} BaseStorage {
         return packetsWaitingSet.get();
     }
     // ---------------------------------------------------------------------------------------------
-    public void setPacketsWaitingForPosition(Set<Packet> packets) {
+    public void clearPacketsWaitingForPosition() {
+        setPacketsWaitingForPosition(new HashSet<>());
+    }
+    // ---------------------------------------------------------------------------------------------
+    private void setPacketsWaitingForPosition(Set<Packet> packets) {
         packetsWaitingSet.set(packets);
     }
 }

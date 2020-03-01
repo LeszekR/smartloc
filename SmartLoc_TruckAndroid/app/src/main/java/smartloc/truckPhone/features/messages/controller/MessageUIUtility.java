@@ -10,31 +10,31 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.utils.Util;
 
 //==================================================================================================
 @Singleton
 public class MessageUIUtility {
 
-
-    private OrderUtility orderUtility;
+    private Orders orders;
     private Util util;
+
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
     public MessageUIUtility(
-            @NonNull OrderUtility orderUtility,
+            @NonNull Orders orders,
             @NonNull Util util) {
 
-        this.orderUtility = orderUtility;
+        this.orders = orders;
         this.util = util;
     }
 
     //----------------------------------------------------------------------------------------------
     public void tryStartTextMessagesActivity(@NonNull Activity activity) {
-        if( !orderUtility.currentOrderReadOrNoCurrentOrder() ) {
+        if( !orders.currentOrderReadOrNoCurrentOrder() ) {
             Toast.makeText(activity, util.translate(R.string.cant_open_messages_because_order_not_read), Toast.LENGTH_SHORT).show();
             return;
         }

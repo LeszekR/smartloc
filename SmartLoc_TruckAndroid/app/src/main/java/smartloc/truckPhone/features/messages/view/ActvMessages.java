@@ -30,7 +30,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.features.messages.controller.MessageUtility;
+import smartloc.truckPhone.features.messages.controller.Messages;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
@@ -56,7 +56,7 @@ public class ActvMessages extends ActvWebView {
     @Inject protected Util util;
     @Inject protected SchedulerPositioned schedulerPositioned;
     @Inject protected MessagesStorage messagesStorage;
-    @Inject protected MessageUtility messageUtility;
+    @Inject protected Messages messages;
 
 
     // WEB VIEW ACTIVITY IMPLEMENTATION
@@ -106,7 +106,7 @@ public class ActvMessages extends ActvWebView {
 
                 appendMessage(sb,
                         message.getMessage(),
-                        messageUtility.getPhoto(message),
+                        this.messages.getPhoto(message),
                         sender,
                         message.isFromServer(),
                         sent,
@@ -192,7 +192,7 @@ public class ActvMessages extends ActvWebView {
                 bitmap = rotatePhoto(bitmap, source);
             }
             bitmap = resizePhoto(bitmap);
-            messageUtility.sendAndRegister("", bitmap);
+            messages.sendAndRegister("", bitmap);
         }
     }
 
@@ -206,7 +206,7 @@ public class ActvMessages extends ActvWebView {
         String text = editText.getText().toString();
 
         if (!text.isEmpty()) {
-            messageUtility.sendAndRegister(text);
+            messages.sendAndRegister(text);
             editText.setText("");
         }
     }

@@ -4,15 +4,16 @@ package smartloc.truckPhone.components.exceptions;
 public enum EProdException implements IException {
 
 
+    BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
+    LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),
+    LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps"),
     NOT_IMPLEMENTED_METHOD ("Method not implemented yet"),
-    UNKNOWN_PERMISSION_REQUIREMENT ("Permission is not supported by the app - should it? be"),
     PACKET_TYPE_UNKNOWN("Packet type unknown"),
     PACKET_TYPE_ERROR("Packet type missing"),
     PACKET_ID_UNRECOGNIZABLE("Packet's vars count more than 2 - impossible to check if has ID"),
     PACKET_ALREADY_HAS_POSITION("Illegal attempt to set Position on Packet that already has position"),
     PACKET_STRING_EMPTY("Empty string in packet - unrecognizable packet type"),
-    LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),
-    LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps"),
+    UNKNOWN_PERMISSION_REQUIREMENT ("Permission is not supported by the app - should it? be"),
 
     // TODO remove all redundant values - but only after full implementation of self-restart-service
     SERVICE_MULTI_INSTANCES("MULTIPLE INSTANCES OF SERVICE FOUND"),

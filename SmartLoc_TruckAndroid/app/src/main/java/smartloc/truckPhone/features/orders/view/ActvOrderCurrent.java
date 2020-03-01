@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
@@ -29,7 +29,7 @@ public class ActvOrderCurrent extends ActvWebView {
     @Inject
     protected MessageUIUtility messageUIUtility;
     @Inject
-    protected OrderUtility orderUtility;
+    protected Orders orders;
 
     //----------------------------------------------------------------------------------------------
     @Override
@@ -52,7 +52,7 @@ public class ActvOrderCurrent extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Order currentOrder = orderUtility.findCurrentOrder();
+            Order currentOrder = orders.findCurrentOrder();
 
             if (currentOrder != null) {
                 currentOrder.addToInterface(sb, false);

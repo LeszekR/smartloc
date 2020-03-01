@@ -49,79 +49,79 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
                 Config.SLOW_DOWN_TRACKING_INTERVAL,
-                false, null, false, true, false,
+                false, null, false, true,
                 this::slowDownCheckReqs);
 
         addNewTask(
                 EMainTask.AUTHENTICATION,
                 Config.AUTHENTICATION_INTERVAL,
-                false, null, false, false, false,
+                false, null, false, false,
                 this::authentication);
 
         addNewTask(
                 EMainTask.START_STOP_TRACKING,
                 Config.START_STOP_TRACKING_INTERVAL,
-                true, null, false, false, false,
+                true, null, false, false,
                 this::startStopTracking);
 
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
                 Config.CHECK_LOCATING_RESTORED,
-                false, null, true, false, false,
+                false, null, true, false,
                 this::releasePacketsIfLocatingRestored);
 
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
                 Config.AUTOSTART_TRACKING_INTERVAL,
-                true, null, true, false, false,
+                true, null, true, false,
                 this::autostartTracking);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_TRACKING,
                 Config.SLOW_DOWN_TRACKING_INTERVAL,
-                false, null, true, false, false,
+                false, null, true, false,
                 this::slowDownTracking);
 
         addNewTask(
                 EMainTask.TRY_SEND_NOW,
                 Config.TRY_SEND_NOW_INTERVAL,
-                true, null, false, false, false,
+                true, null, false, false,
                 this::trySendNow);
 
         addNewTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 Config.TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL,
-                true, null, true, false, false,
+                true, null, true, false,
                 this::trySendRouteViaNetwork);
 
         addNewTask(
                 EMainTask.CHECK_OLD_PACKETS,
                 Config.CHECK_OLD_PACKETS_INTERVAL,
-                true, null, false, false, false,
+                true, null, false, false,
                 this::checkOldPackets);
 
         addNewTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 Config.SEND_OLD_PACKETS_NOW_INTERVAL,
-                false, null, true, false, false,
+                false, null, true, false,
                 this::sendOldPacketsNow);
 
         addNewTask(
                 EMainTask.REMINDER,
                 Config.REMINDER_INTERVAL,
-                false, null, true, false, false,
+                false, null, true, false,
                 this::reminder);
 
         addNewTask(
                 EMainTask.DELETE_OLD_MSGS,
                 Config.DELETE_OLD_MSGS_INTERVAL,
-                true, null, true, false, false,
+                true, null, true, false,
                 this::deleteOldMsgs);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Override
-    protected void disableInactiveTasks() {
+    protected void disableFinishedTasks() {
         // TODO when all is implemented - check for tasks that do not deactivate automatically and do it here
         // no-op
     }

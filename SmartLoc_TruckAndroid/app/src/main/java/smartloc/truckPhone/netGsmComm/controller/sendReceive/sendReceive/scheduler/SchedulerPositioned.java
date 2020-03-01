@@ -49,7 +49,7 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHandl
  * for fresh location and then call <tt>Sender</tt> to try and them all immediately.
  * <p><br>
  *     If this is not the first call and timeout of waiting for fresh location expired
- * (the timeout is set in <tt>{@link Config}.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION</tt>)
+ * (the timeout is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION}</tt>)
  * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
  * with <tt>Location = null</tt>.
  * <p><br>
@@ -123,12 +123,6 @@ public class SchedulerPositioned {
         Packet packet = packetToServerHandler_EventReport.build(
                 report.getSymbol(),
                 Long.toString(id));
-        scheduleWithPosition(packet);
-    }
-
-    //----------------------------------------------------------------------------------------------
-    public void scheduleMessage(@NonNull String text, int textMessageID) {
-        Packet packet = packetToServerHandler_Message.build(text, textMessageID);
         scheduleWithPosition(packet);
     }
 

@@ -8,9 +8,9 @@ import javax.inject.Inject;
 
 import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.features.messages.controller.Messages;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;
-import smartloc.truckPhone.features.messages.controller.MessageUtility;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 
@@ -21,7 +21,8 @@ public class ActvMessagesQuick extends BaseActivity {
     //Constants
     private static final String LOG_TAG = "ActvMessagesQuick";
 
-    @Inject MessageUtility messageUtility;
+    @Inject
+    Messages messages;
     @Inject Util util;
 
     //----------------------------------------------------------------------------------------------
@@ -71,7 +72,7 @@ public class ActvMessagesQuick extends BaseActivity {
 
     //----------------------------------------------------------------------------------------------
     private void sendAndGoBack(int str) {
-        messageUtility.sendAndRegister(util.translate(str));
+        messages.sendAndRegister(util.translate(str));
         finish();
     }
 }

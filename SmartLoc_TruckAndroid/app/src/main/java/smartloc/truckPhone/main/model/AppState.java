@@ -22,11 +22,11 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
+import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
@@ -48,6 +48,7 @@ public class AppState {
     private SendStorage sendStorage;
     private ReqsStorage reqsStorage;
     private VisibilityChecker visibilityChecker;
+    private Permissions permissions;
     private Util util;
     private DebugSettings debugSettings;
 
@@ -63,6 +64,7 @@ public class AppState {
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
             @NonNull VisibilityChecker visibilityChecker,
+            @NonNull Permissions permissions,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 
@@ -73,6 +75,7 @@ public class AppState {
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
         this.visibilityChecker = visibilityChecker;
+        this.permissions = permissions;
         this.util = util;
         this.debugSettings = debugSettings;
     }
@@ -108,7 +111,13 @@ public class AppState {
     
     // ---------------------------------------------------------------------------------------------
     public ProblemArr checkForTracking () {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+//        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+
+        ProblemArr problems = new ProblemArr();
+        if (!permissions.checkLocationPermissions(main))
+            problems.add(Problems.PERMISSIONS_OFF);
+
+        return problems;
 //         return THIS.checkForFeature (trackingReqs[]);
      }
 
@@ -384,7 +393,7 @@ public class AppState {
 
     // ---------------------------------------------------------------------------------------------
     public boolean isFastTracking() {
-        return locStorage.getTimeFastTracking() > util.longCurrTime()
+        return locStorage.getTimeFastTracking() > util.getCurrentTimestamp()
                 || locStorage.getGeofencClose()
                 || locStorage.getWaitingForFreshLoc();
     }

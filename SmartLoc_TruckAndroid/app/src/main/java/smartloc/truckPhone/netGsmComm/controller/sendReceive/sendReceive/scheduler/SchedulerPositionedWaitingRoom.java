@@ -2,7 +2,6 @@ package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedu
 
 import android.location.Location;
 
-import java.util.HashSet;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
 
@@ -92,7 +91,7 @@ public class SchedulerPositionedWaitingRoom {
 
             synchronized (new AtomicBoolean()) {
                 packets = locStorage.getPacketsWaitingForPosition();
-                locStorage.setPacketsWaitingForPosition(new HashSet<>());
+                locStorage.clearPacketsWaitingForPosition();
             }
 
             if (packets.isEmpty())
@@ -118,7 +117,8 @@ public class SchedulerPositionedWaitingRoom {
             return;
 
         // If location is null then packet will be sent with no coords and timestamp of its creation.
-        // Don't send here yet - you will at the end here
+        // Don't send Packets to the server here yet - you will at the end of scheduleAllPackets,
+        // that is why tryToSendImmediately=false here.
         schedulerOutbox.schedule(packet, false);
     }
 

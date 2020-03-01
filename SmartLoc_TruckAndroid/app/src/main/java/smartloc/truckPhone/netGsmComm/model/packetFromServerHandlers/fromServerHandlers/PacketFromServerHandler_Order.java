@@ -15,7 +15,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.components.mutableTypes.MutableBoolean;
 import smartloc.truckPhone.components.mutableTypes.MutableFloat;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
@@ -40,7 +40,7 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
     private OrdersStorage ordersStorage;
-    private OrderUtility orderUtility;
+    private Orders orders;
     private Util util;
 
 
@@ -49,11 +49,11 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
     @Inject
     public PacketFromServerHandler_Order (
             @NonNull OrdersStorage ordersStorage,
-            @NonNull OrderUtility orderUtility,
+            @NonNull Orders orders,
             @NonNull Util util) {
 
         this.ordersStorage = ordersStorage;
-        this.orderUtility = orderUtility;
+        this.orders = orders;
         this.util = util;
     }
 
@@ -69,7 +69,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         int revision = Integer.valueOf(vars.get(0));
 
-        if (orderUtility.orderExists(revision))
+        if (orders.orderExists(revision))
             return; // just don't do anything if we already have it
 
         String orderID = vars.get(1);

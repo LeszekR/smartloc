@@ -1,5 +1,7 @@
 package smartloc.truckPhone.info.infoForPhoneUser.controller.problems;
 
+import lombok.Getter;
+
 public enum Problems {
 
     // MESSAGE EVENT
@@ -161,22 +163,7 @@ public enum Problems {
 
     // Params
     //==============================================================================================
-    private String dialogTxt;
-    private String notifTxt;
-    private String problemListTxt;
-
-
-    // Getters
-    //==============================================================================================
-    public String getDialogTxt() {
-        return dialogTxt;
-    }
-
-    public String getNotifTxt() {
-        return notifTxt;
-    }
-
-    public String getProblemListTxt() {
-        return problemListTxt;
-    }
+    @Getter private String dialogTxt;
+    @Getter private String notifTxt;
+    @Getter private String problemListTxt;
 }

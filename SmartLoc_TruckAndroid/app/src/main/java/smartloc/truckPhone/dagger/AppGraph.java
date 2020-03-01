@@ -5,14 +5,13 @@ import javax.inject.Singleton;
 import dagger.Component;
 import smartloc.truckPhone.components.problemList.ActvProblemList;
 import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
-import smartloc.truckPhone.features.messages.controller.MessageUtility;
-import smartloc.truckPhone.features.messages.controller.MessagesTaskRunner;
+import smartloc.truckPhone.features.messages.controller.Messages;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;
 import smartloc.truckPhone.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.truckPhone.features.orders.controller.OrderUIUtility;
-import smartloc.truckPhone.features.orders.controller.OrderUtility;
+import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.view.ActvOrderCurrent;
 import smartloc.truckPhone.features.orders.view.ActvOrdersAll;
@@ -29,7 +28,6 @@ import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.ProblemFixe
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.truckPhone.info.infoForServer.EventReport;
-import smartloc.truckPhone.info.infoForServer.EventTaskRunner;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckPhone.main.controller.main.mainLoop.MainLoopTimer;
@@ -43,7 +41,6 @@ import smartloc.truckPhone.netGsmComm.controller.compression.CompressorTools;
 import smartloc.truckPhone.netGsmComm.controller.compression.PositionCompareByTime;
 import smartloc.truckPhone.netGsmComm.controller.compression.PositionsCompressor;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.ReceiverTaskRunner;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
@@ -135,7 +132,7 @@ public interface AppGraph {
     PacketFromServerHandler_Order packetFromServerHandler_Order();
 
     EventReport eventReport();
-    EventTaskRunner eventTaskRunner();
+//    EventTaskRunner eventTaskRunner();
 
     LocTracker locTracker();
     LocStorage locStorage();
@@ -150,13 +147,12 @@ public interface AppGraph {
     PositionCompareByTime positionCompareByTime();
     CompressorTools compressorTools();
 
-    MessagesTaskRunner messagesTaskRunner();
     MessagesStorage messagesStorage();
-    MessageUtility messageUtility();
+    Messages messages();
     MessageUIUtility messageUIUtility();
 
     OrdersStorage storageOrders();
-    OrderUtility orderUtility();
+    Orders orders();
     OrderUIUtility orderUIUtility();
 
     AsyncHttpRequest asyncHttpRequest();
@@ -164,7 +160,6 @@ public interface AppGraph {
     Receiver receiver();
     RawReceiver rawReceiver();
 //    RawReceiverSms rawReceiverSms();
-    ReceiverTaskRunner receiverTaskRunner();
 
     ServerCommandExecutor serverCommandExecutor();
 

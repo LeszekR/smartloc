@@ -7,10 +7,11 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.truckPhone.components.exceptions.EProdException;
+import smartloc.truckPhone.components.exceptions.MException;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -18,22 +19,23 @@ import smartloc.truckPhone.utils.Util;
 @Singleton
 public class LocProvider extends TaskRunnerEngine<Location> {
 
-    private AppState appState;
+    private final String TAG = getClass().getSimpleName();
+
     private LocProviderGps locProviderGps;
     private LocProviderNet locProviderNet;
     private Util util;
+
+    // LocTracker is TaskRunnerListener here - it is set via parent class setter in LocTracker constructor
 
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
     public LocProvider(
-            @NonNull AppState appState,
             @NonNull LocProviderGps locProviderGps,
             @NonNull LocProviderNet locProviderNet,
             @NonNull Util util) {
 
-        this.appState = appState;
         this.locProviderGps = locProviderGps;
         this.locProviderNet = locProviderNet;
         this.util = util;
@@ -48,17 +50,17 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     // ============================================================================================
     @Override
     public void startLoop(ProblemArr problems, int interval) {
-        if (appState.isGpsOn()) {
-            if (locProviderNet.isRunning())
-                locProviderNet.stopTracking();
+
+        if (isGPSLocatingAvailable(problems)) {
+            locProviderNet.stopTracking();
 
             if (!locProviderGps.isRunning())
                 locProviderGps.startTracking(interval);
             else if (locProviderGps.getLastInterval() != interval)
                 locProviderGps.restartTracking(interval);
-        } else {
-            if (locProviderGps.isRunning())
-                locProviderGps.stopTracking();
+
+        } else if (isNETLocatingAvailable(problems)) {
+            locProviderGps.stopTracking();
 
             if (!locProviderNet.isRunning())
                 locProviderNet.startTracking(interval);
@@ -104,5 +106,17 @@ public class LocProvider extends TaskRunnerEngine<Location> {
         if (location == null)
             return false;
         return (util.getCurrentTimestamp() - location.getTime()) < Config.MAX_AGE_LAST_LOC;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private boolean isGPSLocatingAvailable(ProblemArr problems) {
+        // TODO implement gpsLocatingAvailable
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "gpsLocatingAvailable", TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private boolean isNETLocatingAvailable(ProblemArr problems) {
+        // TODO implement netLocatingAvailable
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "netLocatingAvailable", TAG);
     }
 }

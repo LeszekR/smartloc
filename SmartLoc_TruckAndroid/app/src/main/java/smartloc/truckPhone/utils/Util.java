@@ -154,6 +154,10 @@ public class Util {
     }
 
     //----------------------------------------------------------------------------------------------
+
+    /**
+     * @return current timestamp without time zone - in seconds
+     */
     public long getCurrentTimestamp() {
         return System.currentTimeMillis() / 1000;
     }
