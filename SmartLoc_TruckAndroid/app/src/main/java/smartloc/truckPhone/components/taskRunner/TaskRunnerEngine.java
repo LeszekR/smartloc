@@ -1,5 +1,10 @@
 package smartloc.truckPhone.components.taskRunner;
 
+import android.location.Location;
+import android.location.LocationManager;
+
+import java.util.Timer;
+
 import lombok.Setter;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.features.tracking.controller.locProvider.LocProvider;
@@ -7,10 +12,30 @@ import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
 
 
 // =================================================================================================
+/**
+ * Timer for <tt>{@link TaskRunner}</tt> whose purpose is to call <tt>runListenerTasks()</tt> at regular
+ * intervals - that will call the <tt>TaskRunner.runAllTaks()</tt> which will run its
+ * <tt>{@link LoopTask}s</tt>.
+ * <br><br>Implementation must contain instance of class capable of timing regular calls:
+ * <ul>
+ *     <li>For <tt>TaskRunners</tt> parametrised with <tt>{@link Void}</tt> it does not supply
+            any value but calls <tt>runListenerTasks(null)</tt>.
+ *          <br>Example: <tt>{@link Timer}</tt>.</li>
+ *     <li>For <tt>TaskRunners</tt> parametrised with some data-carrying type (e.g. <tt>{@link Location}</tt>)
+ *          it must supply the value, e.g.: <tt>runListenerTasks(location)</tt>.
+ *  *       <br>Example: <tt>{@link LocationManager}</tt>.</li>
+ * </ul>
+ * <br>IMPORTANT:
+ * <br>The <tt>TasRunnerEngine's</tt> native method triggering regular calls to <tt>runListenerTasks</tt>
+ * must guarantee calling it also at start (without delay) to guarantee immediate run of all
+ * <tt>TaskRunner's</tt> tasks whose <tt>timeNextRun</tt> has expired.
+ * <br><br>
+ * @param <T> must be exactly the same as in this <tt>TaskRunnerEngine</tt> parent <tt>{@link TaskRunner}</tt>.
+ */
 public abstract class TaskRunnerEngine<T> {
 
     @Setter
-    private TaskRunnerListener<T> listener = null;
+    private TaskRunner<T> listener = null;
 
 
     // ABSTRACT

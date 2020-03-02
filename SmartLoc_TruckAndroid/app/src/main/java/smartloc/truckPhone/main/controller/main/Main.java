@@ -102,6 +102,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     // late-created
     // .............................................................................................
     @Inject protected AppState appState;
+    @Inject protected Permissions permissions;
     @Inject protected MainStorage mainStorage;
     @Inject protected ReqsStorage reqsStorage;
     @Inject protected SendStorage sendStorage;
@@ -422,7 +423,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private void checkAndAskPermissions(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
-        permissionsGranted = Permissions.checkIfAllPermissionsAreGranted(activity);
+        permissionsGranted = permissions.checkIfAllPermissionsAreGranted();
 
 
         // PERMISSIONS accepted

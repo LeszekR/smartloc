@@ -12,24 +12,28 @@ import java.util.List;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import smartloc.truckPhone.main.controller.main.Config;
-import smartloc.truckPhone.main.model.AppState;
+import smartloc.truckPhone.main.controller.main.Main;
 
 
 //==================================================================================================
+// TODO remove all "static"s here
 @Singleton
 public class Permissions {
 
-    protected AppState appState;
+    private Main main;
 
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public Permissions(AppState appState) {
-        this.appState = appState;
+    public Permissions(
+            @NonNull Main main) {
+
+        this.main = main;
     }
 
 
@@ -54,7 +58,7 @@ public class Permissions {
 
     // PUBLIC
     //==============================================================================================
-    public static boolean checkIfAllPermissionsAreGranted(Context context) {
+    public boolean checkIfAllPermissionsAreGranted() {
 
         // ANDROID VERSION LOWER THAN 6 - read in arePermissionsBuildGuaranteed()
         if (arePermissionsBuildGuaranteed())
@@ -62,45 +66,38 @@ public class Permissions {
 
         // Android version 6 and higher
         for (String permission : APP_PERMISSIONS_ARRAY)
-                if (!hasPermission(context, permission))
+            if (!hasPermission(permission))
                 return false;
 
         return true;
     }
 
     //----------------------------------------------------------------------------------------------
-    public boolean checkLocationPermissions(Context context) {
-
-        // ANDROID VERSION LOWER THAN 6 - read in arePermissionsBuildGuaranteed()
-        if (arePermissionsBuildGuaranteed())
-            return true;
-
-
-        // If GPS is off we will need locProviderNet to provide our location
-        if (!appState.isGpsOn()) {
-            String[] NETWORK_PERMISSIONS_ARRAY = {
-                    Manifest.permission.INTERNET,
-                    Manifest.permission.ACCESS_NETWORK_STATE
-            };
-            if (checkMultiplePermissions(context, NETWORK_PERMISSIONS_ARRAY))
-                return false;
-        }
-
-        // Check location access permissions
-        return hasLocationPermission(context);
+    public boolean hasNetLocationPermission() {
+        String[] LOCATION_NET = {
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+        };
+        return checkMultiplePermissions(LOCATION_NET);
     }
 
     //----------------------------------------------------------------------------------------------
-    private static boolean hasLocationPermission(Context context) {
-        boolean fine = hasPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
-        boolean coarse = hasPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
-        return fine || coarse;
+    // TODO make sure GPS needs both or just one - and correct this method accordingly
+    public boolean hasGpsPermission() {
+        String[] LOCATION_GPS = {
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION
+        };
+        return checkMultiplePermissions(LOCATION_GPS);
+//        boolean fine = hasPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
+//        boolean coarse = hasPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
+//        return fine || coarse;
     }
 
     //----------------------------------------------------------------------------------------------
-    private static boolean checkMultiplePermissions(Context context, String[] permissionsArr) {
+    private boolean checkMultiplePermissions(String[] permissionsArr) {
         for (String permission : permissionsArr)
-            if (!hasPermission(context, permission))
+            if (!hasPermission(permission))
                 return true;
         return false;
     }
@@ -118,9 +115,9 @@ public class Permissions {
     }
 
     //----------------------------------------------------------------------------------------------
-        public static void grantPermissions(Activity activity, List<String> permissions) {
+    public static void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissions) {
         ActivityCompat.requestPermissions(activity,
-                permissions.toArray(new String[permissions.size()]),
+                permissions.toArray(new String[0]),
                 Config.PERMISSIONS_REQUEST_CODE
         );
     }
@@ -128,8 +125,8 @@ public class Permissions {
 
     // PRIVATE
     //==============================================================================================
-    private static boolean hasPermission(Context context, String permisId) {
-        return ContextCompat.checkSelfPermission(context, permisId) == PackageManager.PERMISSION_GRANTED;
+    private boolean hasPermission(String permisId) {
+        return ContextCompat.checkSelfPermission(main, permisId) == PackageManager.PERMISSION_GRANTED;
     }
 
     //----------------------------------------------------------------------------------------------

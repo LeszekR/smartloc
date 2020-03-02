@@ -68,6 +68,7 @@ public class Config {
     /**
      * Seconds between location reads by Location Provider
      */
+    public static final int INSTANT_RUN_ONCE_INTERVAL = 1;    // runs once TaskRunner's timeNextRun-expired tasks
     public static final int TRACKING_FAST_INTERVAL = 1;     // immediate location read - e.g. event_report
     public static final int TRACKING_MEDIUM_INTERVAL = 60;  // e.g. geofencing
     public static final int TRACKING_SLOW_INTERVAL = 900;   // default - location save

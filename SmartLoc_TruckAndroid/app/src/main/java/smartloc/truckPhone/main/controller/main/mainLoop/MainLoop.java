@@ -42,7 +42,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    // TASKS
+    // TASK RUNNER
     // =============================================================================================
     @Override
     protected void createTasks() {
@@ -121,9 +121,14 @@ public class MainLoop extends TaskRunner<Void> {
 
     // ---------------------------------------------------------------------------------------------
     @Override
+    protected void enableUnfinishedTasks() {
+        // TODO when all is implemented - check for tasks that do not activate automatically and do it here
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Override
     protected void disableFinishedTasks() {
         // TODO when all is implemented - check for tasks that do not deactivate automatically and do it here
-        // no-op
     }
 
     // ---------------------------------------------------------------------------------------------

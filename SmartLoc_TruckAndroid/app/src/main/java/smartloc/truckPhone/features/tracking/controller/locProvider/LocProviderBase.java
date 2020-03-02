@@ -1,6 +1,5 @@
 package smartloc.truckPhone.features.tracking.controller.locProvider;
 
-import android.content.Context;
 import android.location.Location;
 import android.location.LocationListener;
 import android.location.LocationManager;
@@ -10,20 +9,24 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
+import smartloc.truckPhone.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 
 /**
- * Retrieves location from Android and stores it for later use by {@link LocTracker}.
+ * Retrieves location from Android and passes it immediately to {@link LocTracker} via
+ * <tt>{@link LocProvider}</tt> in its <tt>{@link TaskRunnerEngine#runListenerTasks}</tt>.
+ * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
  */
 //==================================================================================================
-class LocProviderBase implements LocationListener {
+abstract class LocProviderBase implements LocationListener {
 
-    private Context context;
-    private Permissions permissions;
+    protected Main main;
+    protected Permissions permissions;
     private LocationManager locationManager;
     private DebugSettings debugSettings;
 
@@ -40,16 +43,24 @@ class LocProviderBase implements LocationListener {
     private Location testLoc;
 
 
+    // ABSTRACT
+    //==============================================================================================
+    /** This method with name "checkPermission" is required by compiler to accept call to
+     * LocationManager.requestLocationUpdates()
+     */
+    protected abstract boolean checkPermission();
+
+
     // CONSTRUCTOR
     //==============================================================================================
     LocProviderBase(
-            @NonNull Context context,
+            @NonNull Main main,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull String providerType,
             @NonNull DebugSettings debugSettings) {
 
-        this.context = context;
+        this.main = main;
         this.permissions = permissions;
         this.locationManager = locationManager;
         this.providerType = providerType;
@@ -120,16 +131,6 @@ class LocProviderBase implements LocationListener {
     public void onProviderEnabled(String s) {}
     @Override
     public void onProviderDisabled(String s) {}
-
-
-    // PRIVATE
-    //==============================================================================================
-    private boolean checkPermission() {
-        // TODO when implementation of AppState and Permissions is finished then verify and adjust
-        //  or maybe even remove this call to make it as small as necessary for compiler to
-        //  accept in startTracking()
-        return permissions.checkLocationPermissions(context);
-    }
 
 
     // FOR MANUAL TESTS ONLY

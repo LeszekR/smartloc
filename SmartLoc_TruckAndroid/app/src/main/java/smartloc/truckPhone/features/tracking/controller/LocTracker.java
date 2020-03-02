@@ -12,7 +12,6 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.components.problemList.ProblemArr;
 import smartloc.truckPhone.components.taskRunner.TaskParams;
 import smartloc.truckPhone.components.taskRunner.TaskRunner;
-import smartloc.truckPhone.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckPhone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.Position;
@@ -30,7 +29,6 @@ import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 import static smartloc.truckPhone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_POSITION;
-import static smartloc.truckPhone.features.tracking.controller.ELocTask.RUN_ALL_ON_START;
 import static smartloc.truckPhone.features.tracking.controller.ELocTask.SAVE_POSITION;
 import static smartloc.truckPhone.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED;
 
@@ -123,12 +121,6 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected void createTasks() {
         addNewTask(
-                ELocTask.RUN_ALL_ON_START,
-                Config.TRACKING_FAST_INTERVAL,
-                true, 1, false, false,
-                this::runAllOnStart);
-
-        addNewTask(
                 ELocTask.SAVE_POSITION,
                 Config.TRACKING_SLOW_INTERVAL,
                 true, null, true, false,
@@ -145,14 +137,14 @@ public class LocTracker extends TaskRunner<Location> {
     @Override
     protected void enableUnfinishedTasks() {
         if (!waitingRoom.isEmpty())
-            enableTask(RELEASE_PACKETS_WITH_POSITION, null, null);
+            setTaskActive(RELEASE_PACKETS_WITH_POSITION, true);
     }
 
-    // ----------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------
     @Override
     protected void disableFinishedTasks() {
         if (waitingRoom.isEmpty())
-            disableTask(RELEASE_PACKETS_WITH_POSITION);
+            setTaskActive(RELEASE_PACKETS_WITH_POSITION, false);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -206,7 +198,7 @@ public class LocTracker extends TaskRunner<Location> {
         // we guarantee attempts to run tasks will continue.
         if (checkProblems() == null) {
             waitForLocation(true);
-            enableTask(RELEASE_PACKETS_WITH_POSITION, null, null);
+            enableTaskAndAdjust(RELEASE_PACKETS_WITH_POSITION, null, null);
             return;
         }
 
@@ -249,14 +241,14 @@ public class LocTracker extends TaskRunner<Location> {
             long timeout = util.getCurrentTimestamp() + Config.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION;
 
             locStorage.setTimeoutWaitFreshLoc(timeout);
-            mainLoop.enableTask(
+            mainLoop.enableTaskAndAdjust(
                     RELEASE_PACKETS_IF_LOCATING_RESTORED,
                     new TaskParams(false, null, false),
                     null);
 
         } else {
             locStorage.setTimeoutWaitFreshLoc(-1);
-            mainLoop.disableTask(
+            mainLoop.disableTaskAndAdjust(
                     RELEASE_PACKETS_IF_LOCATING_RESTORED);
         }
     }
@@ -282,7 +274,6 @@ public class LocTracker extends TaskRunner<Location> {
     private void runAllNow() {
         TaskParams params = new TaskParams();
         params.nReps = 1;
-        enableTask(RUN_ALL_ON_START, params, null);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -292,8 +283,8 @@ public class LocTracker extends TaskRunner<Location> {
         locStorage.setTimeFastTracking(endTime);
 
         TaskParams params = new TaskParams(false, null, true);
-        enableTask(SAVE_POSITION, params, null);
-        setTaskInterval(SAVE_POSITION, Config.TRACKING_MEDIUM_INTERVAL);
+        enableTaskAndAdjust(SAVE_POSITION, params, null);
+        setTaskIntervalAndAdjust(SAVE_POSITION, Config.TRACKING_MEDIUM_INTERVAL);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -308,9 +299,9 @@ public class LocTracker extends TaskRunner<Location> {
         setSavePositionInterval();
 
         if (appState.isFastTracking())
-            mainLoop.enableTask(EMainTask.SLOW_DOWN_TRACKING, null, null);
+            mainLoop.enableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING, null, null);
         else
-            mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
+            mainLoop.disableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -337,7 +328,7 @@ public class LocTracker extends TaskRunner<Location> {
                 Config.TRACKING_FAST_INTERVAL :
                 Config.TRACKING_SLOW_INTERVAL;
 
-        setTaskInterval(SAVE_POSITION, interval);
+        setTaskIntervalAndAdjust(SAVE_POSITION, interval);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -362,22 +353,6 @@ public class LocTracker extends TaskRunner<Location> {
 
     // CALLBACKS
     // =============================================================================================
-    /**
-     * This callback will only run once on <tt>LocTracker</tt> start since its <tt>nReps = 1</tt>.
-     * <br><br>Its purpose is to set <tt>LocTracker's interval</tt> to fast at the start, to make it
-     * run all tasks whose <tt>timeNextRun</tt> is due without waiting for their <tt>interval</tt>
-     * to expire. Immediately after that this task <tt>nReps</tt> will be 0, so it will be
-     * disabled until next restart of <tt>LocTracker</tt>.
-     * <br><br>This is only necessary in <tt>{@link TaskRunner}</tt> implementations whose <tt>T</tt>
-     * is not <tt>Void</tt> - which means their callbacks need to get fresh data, and the data
-     * is provided asynchronously by their <tt>{@link TaskRunnerEngine}s</tt>. Others can simply
-     * call <tt>{@link TaskRunner#runAllTasks}</tt> at the start to achieve the same effect.
-     */
-    private void runAllOnStart() {
-        // no-op
-    }
-
-    // ---------------------------------------------------------------------------------------------
     /**
      * Called in <tt>runAllFreshLocTasks</tt>.
      * <br><br>
