@@ -113,6 +113,8 @@ public class AppState {
     public ProblemArr checkForTracking () {
 //        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
 
+        // TODO here we must check also if tracking is enabled
+
         ProblemArr problems = new ProblemArr();
         if (!permissions.hasGpsPermission() && !permissions.hasNetLocationPermission())
             problems.add(Problems.PERMISSIONS_OFF);

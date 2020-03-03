@@ -198,7 +198,7 @@ public class LocTracker extends TaskRunner<Location> {
         // we guarantee attempts to run tasks will continue.
         if (checkProblems() == null) {
             waitForLocation(true);
-            enableTaskAndAdjust(RELEASE_PACKETS_WITH_POSITION, null, null);
+            enableTaskAndAdjust(RELEASE_PACKETS_WITH_POSITION, null);
             return;
         }
 
@@ -243,8 +243,7 @@ public class LocTracker extends TaskRunner<Location> {
             locStorage.setTimeoutWaitFreshLoc(timeout);
             mainLoop.enableTaskAndAdjust(
                     RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                    new TaskParams(false, null, false),
-                    null);
+                    new TaskParams(false, null, false));
 
         } else {
             locStorage.setTimeoutWaitFreshLoc(-1);
@@ -265,15 +264,8 @@ public class LocTracker extends TaskRunner<Location> {
         if (canTrack) {
             setSavePositionInterval();
             startTaskLoop();
-            runAllNow();
         } else
             stopTaskLoop();
-    }
-
-    //----------------------------------------------------------------------------------------------
-    private void runAllNow() {
-        TaskParams params = new TaskParams();
-        params.nReps = 1;
     }
 
     //----------------------------------------------------------------------------------------------
@@ -282,9 +274,8 @@ public class LocTracker extends TaskRunner<Location> {
         long endTime = util.getCurrentTimestamp() + extension;
         locStorage.setTimeFastTracking(endTime);
 
-        TaskParams params = new TaskParams(false, null, true);
-        enableTaskAndAdjust(SAVE_POSITION, params, null);
-        setTaskIntervalAndAdjust(SAVE_POSITION, Config.TRACKING_MEDIUM_INTERVAL);
+        setTaskInterval(SAVE_POSITION, Config.TRACKING_MEDIUM_INTERVAL);
+        enableTaskAndAdjust(SAVE_POSITION, new TaskParams(true, null, true));
     }
 
     //----------------------------------------------------------------------------------------------
@@ -299,7 +290,7 @@ public class LocTracker extends TaskRunner<Location> {
         setSavePositionInterval();
 
         if (appState.isFastTracking())
-            mainLoop.enableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING, null, null);
+            mainLoop.enableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING, null);
         else
             mainLoop.disableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING);
     }
@@ -328,7 +319,7 @@ public class LocTracker extends TaskRunner<Location> {
                 Config.TRACKING_FAST_INTERVAL :
                 Config.TRACKING_SLOW_INTERVAL;
 
-        setTaskIntervalAndAdjust(SAVE_POSITION, interval);
+        setTaskInterval(SAVE_POSITION, interval);
     }
 
     //----------------------------------------------------------------------------------------------
