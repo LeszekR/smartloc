@@ -7,11 +7,11 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
-import smartloc.truckPhone.components.problemList.ProblemArr;
-import smartloc.truckPhone.components.taskRunner.TaskRunnerEngine;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.globals.components.problemList.ProblemArr;
+import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -21,6 +21,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
     private final String TAG = getClass().getSimpleName();
 
+    private Config config;
     private LocProviderGps locProviderGps;
     private LocProviderNet locProviderNet;
     private Util util;
@@ -32,10 +33,12 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     //==============================================================================================
     @Inject
     public LocProvider(
+            @NonNull Config config,
             @NonNull LocProviderGps locProviderGps,
             @NonNull LocProviderNet locProviderNet,
             @NonNull Util util) {
 
+        this.config = config;
         this.locProviderGps = locProviderGps;
         this.locProviderNet = locProviderNet;
         this.util = util;
@@ -105,7 +108,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private boolean isLocationGood(@Nullable Location location) {
         if (location == null)
             return false;
-        return (util.getCurrentTimestamp() - location.getTime()) < Config.MAX_AGE_LAST_LOC;
+        return (util.getCurrentTimestamp() - location.getTime()) < config.MAX_AGE_LAST_LOC;
     }
 
     // ---------------------------------------------------------------------------------------------

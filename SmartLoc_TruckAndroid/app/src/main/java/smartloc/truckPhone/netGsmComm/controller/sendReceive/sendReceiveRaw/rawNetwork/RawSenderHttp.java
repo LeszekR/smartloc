@@ -35,7 +35,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
@@ -57,6 +57,7 @@ public class RawSenderHttp {
     private static final String LOG_TAG = "RawSender_HTTP";
 
     private Main main;
+    private Config config;
     private ReqsStorage reqsStorage;
     private SendStorage sendStorage;
     private PacketUtil packetUtil;
@@ -82,6 +83,7 @@ public class RawSenderHttp {
     @Inject
     public RawSenderHttp(
             @NonNull Main main,
+            @NonNull Config config,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
             @NonNull PacketUtil packetUtil,
@@ -89,6 +91,7 @@ public class RawSenderHttp {
             @NonNull DebugSettings debugSettings) {
 //            @NonNull HttpFeedbackBox httpFeedbackBox) {
 
+        this.config = config;
         this.main = main;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
@@ -230,7 +233,7 @@ public class RawSenderHttp {
 
         // DEBUG on emulator - we set self-signed apache cert as trusted
         if (Util.isEmulator()) {
-            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_EMULATOR);
+            String serverAddress = config.SERVER_URL.replace("***", config.SERVER_IP_EMULATOR);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);
             urlConnection.setReadTimeout(30000);
@@ -238,7 +241,7 @@ public class RawSenderHttp {
         }
         // DEBUG real device in LAN - we set self-signed apache cert as trusted
         else if (debugSettings.USE_LAN_SERVER) {
-            String serverAddress = Config.SERVER_URL.replace("***", debugSettings.SERVER_LAN_IP);
+            String serverAddress = config.SERVER_URL.replace("***", debugSettings.SERVER_LAN_IP);
             URL url = new URL(serverAddress);
             urlConnection = makeURLConnWithLocalSelfSignedCA(url);
             urlConnection.setReadTimeout(10000);
@@ -246,7 +249,7 @@ public class RawSenderHttp {
         }
         // PRODUCTION version - CA cert must be publicly valid
         else {
-            String serverAddress = Config.SERVER_URL.replace("***", Config.SERVER_IP_WEB);
+            String serverAddress = config.SERVER_URL.replace("***", config.SERVER_IP_WEB);
             URL url = new URL(serverAddress);
             urlConnection = (HttpsURLConnection) url.openConnection();
             urlConnection.setReadTimeout(10000);

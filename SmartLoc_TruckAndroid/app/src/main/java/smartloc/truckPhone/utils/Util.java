@@ -24,8 +24,8 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.main.controller.main.Main;
 
 

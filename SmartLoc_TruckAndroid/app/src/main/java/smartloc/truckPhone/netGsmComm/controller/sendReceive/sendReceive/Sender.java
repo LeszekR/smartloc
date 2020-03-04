@@ -9,7 +9,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.ERawSendMethod;
@@ -31,6 +31,7 @@ public class Sender {
 
     private static final String LOG_TAG = "Sender";
 
+    private Config config;
     private AppState appState;
     private RawSender rawSender;
     private RawSenderHttp rawSenderHttp;
@@ -47,6 +48,7 @@ public class Sender {
     // =============================================================================================
     @Inject
     public Sender(
+            @NonNull Config config,
             @NonNull AppState appState,
             @NonNull RawSender rawSender,
             @NonNull RawSenderHttp rawSenderHttp,
@@ -56,6 +58,7 @@ public class Sender {
             @NonNull CompositePacketFactory compositePacketFactory) {
 //            @NonNull AuthenticationChecker authenticationChecker) {
 
+        this.config = config;
         this.appState = appState;
         this.rawSender = rawSender;
         this.rawSenderHttp = rawSenderHttp;
@@ -70,10 +73,10 @@ public class Sender {
     // PUBLIC
     //==============================================================================================
     public void update() {
-        msUntilTrySend -= Config.UPDATE_INTERVAL_MS;
+        msUntilTrySend -= config.UPDATE_INTERVAL_MS;
         if (msUntilTrySend <= 0) {
             trySendScheduledPackets();
-            msUntilTrySend = Config.TRY_SEND_INTERVAL_MS;
+            msUntilTrySend = config.TRY_SEND_INTERVAL_MS;
         }
     }
 
@@ -190,7 +193,7 @@ public class Sender {
 
         for (Packet packet : packetsToSend) {
             if (packet.getEPacketToServer().isCanBeSentViaSms())
-                if (timeNow - packet.getTimestampWhenFirstScheduled() >= Config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
+                if (timeNow - packet.getTimestampWhenFirstScheduled() >= config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
                     return true;
         }
         return false;

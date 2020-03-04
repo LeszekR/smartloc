@@ -1,7 +1,7 @@
 package smartloc.truckPhone.features.geofencing.model;
 
 import android.content.SharedPreferences;
-import smartloc.truckPhone.components.storageComponents.BaseStorage;
+import smartloc.truckPhone.globals.components.storageComponents.BaseStorage;
 
 //==================================================================================================
 public class StorageGeof extends BaseStorage {

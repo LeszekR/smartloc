@@ -11,13 +11,13 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.model.StorageBase;
-import smartloc.truckPhone.components.storageComponents.JsonEntry;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.globals.components.model.StorageBase;
+import smartloc.truckPhone.globals.components.storageComponents.JsonEntry;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
-import static smartloc.truckPhone.components.exceptions.MException.get;
+import static smartloc.truckPhone.exceptions.MException.get;
 
 //==================================================================================================
 @Singleton

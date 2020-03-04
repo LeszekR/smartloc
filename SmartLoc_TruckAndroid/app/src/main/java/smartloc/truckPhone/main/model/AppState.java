@@ -22,7 +22,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
-import smartloc.truckPhone.components.problemList.ProblemArr;
+import smartloc.truckPhone.globals.components.problemList.ProblemArr;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.truckPhone.main.controller.main.Main;

@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
@@ -20,6 +20,7 @@ public class AuthenticationChecker {
 
     private static final String LOG_TAG = "AuthenticationChecker";
 
+    private Config config;
     private AppState appState;
     private RawReceiverPush rawReceiverPush;
     private SendStorage sendStorage;
@@ -30,11 +31,13 @@ public class AuthenticationChecker {
     // =============================================================================================
     @Inject
     public AuthenticationChecker(
+            @NonNull Config config,
             @NonNull AppState appState,
             @NonNull RawReceiverPush rawReceiverPush,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage) {
 
+        this.config = config;
         this.appState = appState;
         this.rawReceiverPush = rawReceiverPush;
         this.sendStorage = sendStorage;
@@ -45,11 +48,11 @@ public class AuthenticationChecker {
     // PUBLIC
     //==============================================================================================
     public void update() {
-        msUntilCheckPassword -= Config.UPDATE_INTERVAL_MS;
+        msUntilCheckPassword -= config.UPDATE_INTERVAL_MS;
 
         if (msUntilCheckPassword <= 0) {
             checkPassword();
-            msUntilCheckPassword = Config.CHECK_PASSWORD_INTERVAL_MS;
+            msUntilCheckPassword = config.CHECK_PASSWORD_INTERVAL_MS;
         }
     }
 //

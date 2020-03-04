@@ -3,9 +3,9 @@ package smartloc.truckPhone.info.infoForPhoneUser.controller;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
-import smartloc.truckPhone.components.problemList.ProblemArr;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.globals.components.problemList.ProblemArr;
 
 @Singleton
 public class Info {

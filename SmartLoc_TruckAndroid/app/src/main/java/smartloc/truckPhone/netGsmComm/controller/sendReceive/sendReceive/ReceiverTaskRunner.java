@@ -4,7 +4,7 @@
 //import javax.inject.Singleton;
 //
 //import androidx.annotation.NonNull;
-//import smartloc.truckPhone.components.taskRunner.TaskRunner;
+//import smartloc.truckPhone.globals.components.taskRunner.TaskRunner;
 //import smartloc.truckPhone.main.model.MainStorage;
 //import smartloc.truckPhone.utils.Util;
 //

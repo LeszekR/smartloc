@@ -14,10 +14,11 @@ import java.util.Objects;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Config;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.utils.debugTools.MyLog;
+
+import static smartloc.truckPhone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
 
 
 //==================================================================================================
@@ -59,13 +60,13 @@ public class RawReceiverPush extends FirebaseMessagingService {
             Map<String, String> messageData = remoteMessage.getData();
             MyLog.d(TAG, "Push message data payload: " + messageData);
 
-            if (messageData.containsKey(Config.COMPOSITE_PACKET_KEY)) {
-                String messageString = messageData.get(Config.COMPOSITE_PACKET_KEY);
+            if (messageData.containsKey(COMPOSITE_PACKET_KEY)) {
+                String messageString = messageData.get(COMPOSITE_PACKET_KEY);
                 MyLog.v(TAG, "Received push message: " + messageString);
                 if (messageString != null)
                     rawReceiver.received(messageString);
             } else
-                MyLog.d(TAG, "Push message doesn't contain key " + Config.COMPOSITE_PACKET_KEY);
+                MyLog.d(TAG, "Push message doesn't contain key " + COMPOSITE_PACKET_KEY);
         } else
             MyLog.d(TAG, "Push message is empty.");
 

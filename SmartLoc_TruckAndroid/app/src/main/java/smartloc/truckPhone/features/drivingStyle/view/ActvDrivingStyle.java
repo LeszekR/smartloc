@@ -3,7 +3,7 @@ package smartloc.truckPhone.features.drivingStyle.view;
 import android.os.Bundle;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 

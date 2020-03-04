@@ -13,8 +13,8 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.mutableTypes.MutableBoolean;
-import smartloc.truckPhone.components.mutableTypes.MutableFloat;
+import smartloc.truckPhone.globals.components.mutableTypes.MutableBoolean;
+import smartloc.truckPhone.globals.components.mutableTypes.MutableFloat;
 import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.features.orders.model.Order;
 import smartloc.truckPhone.features.orders.model.OrderStatus;

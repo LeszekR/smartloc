@@ -83,7 +83,7 @@
             android:name=".utils.debugTools.ActvLog"
             android:configChanges="orientation|screenSize" />
 
-        <activity android:name=".activities.ExitActivity"
+        <activity android:name=".main.view.ExitActivity"
             android:configChanges="orientation|screenSize" />
 
 

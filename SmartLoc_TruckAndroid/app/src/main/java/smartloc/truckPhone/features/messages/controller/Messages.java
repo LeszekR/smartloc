@@ -13,7 +13,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;

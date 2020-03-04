@@ -12,7 +12,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.view.ActvMain;

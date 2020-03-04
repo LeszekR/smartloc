@@ -6,9 +6,15 @@ import android.util.Log;
 import android.widget.Button;
 import android.widget.CheckBox;
 
+import javax.inject.Inject;
+
 import androidx.fragment.app.FragmentActivity;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
+import smartloc.truckPhone.main.controller.main.Main;
+
+import static smartloc.truckPhone.globals.configuration.StringConstants.RODO_AGREEMENT_REQUEST_CODE;
+import static smartloc.truckPhone.globals.configuration.StringConstants.RODO_RESPONSE;
 
 
 //==================================================================================================
@@ -20,11 +26,14 @@ public class DlgAskRodoActv extends FragmentActivity {
     private CheckBox checkBox;
     private Button buttonOk;
 
+    @Inject protected Config config;
+
 
     // ACTIVITY CALLBACKS
     //==============================================================================================
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ((Main)getApplicationContext()).appGraph.inject(this);
         super.onCreate(savedInstanceState);
 
         Log.d(LOG_TAG, "ON_CREATE()");
@@ -99,7 +108,7 @@ public class DlgAskRodoActv extends FragmentActivity {
     //----------------------------------------------------------------------------------------------
     private void sendResponse(boolean isRodoAccepted) {
         Intent intent = new Intent();
-        intent.putExtra(Config.RODO_RESPONSE, isRodoAccepted);
-        setResult(Config.RODO_AGREEMENT_REQUEST_CODE, intent);
+        intent.putExtra(RODO_RESPONSE, isRodoAccepted);
+        setResult(RODO_AGREEMENT_REQUEST_CODE, intent);
     }
 }

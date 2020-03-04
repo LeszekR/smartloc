@@ -21,13 +21,13 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.activities.ExitActivity;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingThread;
-import smartloc.truckPhone.components.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckPhone.dagger.AppGraph;
-import smartloc.truckPhone.dagger.DaggerAppGraph;
-import smartloc.truckPhone.dagger.MainModule;
+import smartloc.truckPhone.main.view.ExitActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckPhone.globals.components.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckPhone.globals.dagger.AppGraph;
+import smartloc.truckPhone.globals.dagger.DaggerAppGraph;
+import smartloc.truckPhone.globals.dagger.MainModule;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
@@ -39,6 +39,7 @@ import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.info.infoForServer.EEventReport;
 import smartloc.truckPhone.info.infoForServer.EventReport;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
@@ -101,6 +102,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     // late-created
     // .............................................................................................
+    @Inject protected Config config;
     @Inject protected AppState appState;
     @Inject protected Permissions permissions;
     @Inject protected MainStorage mainStorage;
@@ -299,13 +301,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 } catch (Exception e) {
                     MyLog.e(TAG, "Unhandled exception in triggerUpdateOfEverything(): " + util.exceptionToString(e));
                 } finally {
-                    updateHandler.postDelayed(this, Config.UPDATE_INTERVAL_MS);
+                    updateHandler.postDelayed(this, config.UPDATE_INTERVAL_MS);
                 }
             }
             // *********************************************
 
 
-        }, Config.UPDATE_INTERVAL_MS);
+        }, config.UPDATE_INTERVAL_MS);
     }
 
     //----------------------------------------------------------------------------------------------
@@ -444,7 +446,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // .............................................................
         if (reqsStorage.isFirsTimeAskingPermissions()) {
             reqsStorage.setFirstTimeAskingPermissions(false);
-            Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
+            permissions.grantPermissions(activity, permissions.getUngrantedPermissions(activity));
         }
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
@@ -457,7 +459,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
             dialogFragment.setPositiveButtonListener(v -> {
-                Permissions.grantPermissions(activity, Permissions.getUngrantedPermissions(activity));
+                permissions.grantPermissions(activity, permissions.getUngrantedPermissions(activity));
                 dialogFragment.dismiss();
             });
             dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getDialogActivity()));
@@ -530,7 +532,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         locActivator.disableTracking();
 
         // Give EventReport a chance to get location and report app-kill.
-        WaitingThread waitingThread = WaitingUtils.justStartWaiting(Config.INTERV_CHECK_REQS_FAST * 2);
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting(config.INTERV_CHECK_REQS_FAST * 2);
         waitingThread.threadJoin();
 
 //        activity.finish();

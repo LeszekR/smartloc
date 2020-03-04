@@ -16,7 +16,7 @@ import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.orders.model.orderElements.Entry;
 import smartloc.truckPhone.features.orders.model.orderElements.FinalCustoms;
 import smartloc.truckPhone.features.orders.model.orderElements.Loading;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
@@ -31,12 +31,13 @@ public class DebugSettings {
     public final boolean SKIP_GOOGLE_PLAY_SERVICES_CHECK = false;
     public final boolean ADD_DEBUG_BUTTON = true;
 
-    public final String SERVER_LAN_IP = Config.SERVER_IP_LAN_LR;
+    public final String SERVER_LAN_IP;
     public final String FAKE_PHONE_NUMBER = "607572007";
 
     @NonNull
     public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
 
+    private Config config;
     private SendStorage sendStorage;
     private OrdersStorage ordersStorage;
 //    private RawSenderHttp rawSenderHttp;
@@ -47,13 +48,17 @@ public class DebugSettings {
     // =============================================================================================
     @Inject
     public DebugSettings(
+            @NonNull Config config,
             @NonNull SendStorage sendStorage,
             @NonNull OrdersStorage ordersStorage) {
 //            @NonNull RawSenderHttp rawSenderHttp) {
 
+        this.config = config;
         this.sendStorage = sendStorage;
         this.ordersStorage = ordersStorage;
 //        this.rawSenderHttp = rawSenderHttp;
+
+        SERVER_LAN_IP = config.SERVER_IP_LAN_LR;
     }
 
 

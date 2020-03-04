@@ -13,7 +13,7 @@ import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 
 

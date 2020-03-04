@@ -9,9 +9,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
-import smartloc.truckPhone.components.taskRunner.TaskRunnerEngine;
+import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -26,6 +26,7 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 abstract class LocProviderBase implements LocationListener {
 
     protected Main main;
+    protected Config config;
     protected Permissions permissions;
     private LocationManager locationManager;
     private DebugSettings debugSettings;
@@ -55,12 +56,14 @@ abstract class LocProviderBase implements LocationListener {
     //==============================================================================================
     LocProviderBase(
             @NonNull Main main,
+            @NonNull Config config,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull String providerType,
             @NonNull DebugSettings debugSettings) {
 
         this.main = main;
+        this.config = config;
         this.permissions = permissions;
         this.locationManager = locationManager;
         this.providerType = providerType;
@@ -82,7 +85,7 @@ abstract class LocProviderBase implements LocationListener {
         locationManager.requestLocationUpdates(
                 providerType,
                 interval,
-                Config.MIN_DISTANCE_CHANGE_M,
+                config.MIN_DISTANCE_CHANGE_M,
                 this);
 
         isRunning = true;

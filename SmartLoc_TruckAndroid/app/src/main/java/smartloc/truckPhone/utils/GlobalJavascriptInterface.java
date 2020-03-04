@@ -10,7 +10,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.messages.controller.Messages;
 import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.features.orders.model.Order;

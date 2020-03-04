@@ -9,8 +9,8 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;

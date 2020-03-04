@@ -4,8 +4,8 @@
 //import androidx.annotation.NonNull;
 //import androidx.annotation.Nullable;
 //import com.google.gson.reflect.TypeToken;
-//import smartloc.truckPhone.components.storageComponents.JsonEntry;
-//import smartloc.truckPhone.components.storageComponents.BaseStorage;
+//import smartloc.truckPhone.globals.components.storageComponents.JsonEntry;
+//import smartloc.truckPhone.globals.components.storageComponents.BaseStorage;
 //
 //import java.util.HashMap;
 //import java.util.HashSet;

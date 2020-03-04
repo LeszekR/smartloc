@@ -10,7 +10,7 @@ import android.widget.Button;
 import javax.inject.Inject;
 
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.features.drivingStyle.view.ActvDrivingStyle;
 import smartloc.truckPhone.features.messages.controller.MessageUIUtility;
 import smartloc.truckPhone.features.messages.view.ActvMessagesQuick;

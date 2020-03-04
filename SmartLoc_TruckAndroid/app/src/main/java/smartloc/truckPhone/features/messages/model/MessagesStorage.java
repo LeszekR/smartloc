@@ -12,8 +12,8 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.components.model.StorageBase;
-import smartloc.truckPhone.components.storageComponents.JsonEntry;
+import smartloc.truckPhone.globals.components.model.StorageBase;
+import smartloc.truckPhone.globals.components.storageComponents.JsonEntry;
 import smartloc.truckPhone.main.controller.main.Main;
 
 //==================================================================================================

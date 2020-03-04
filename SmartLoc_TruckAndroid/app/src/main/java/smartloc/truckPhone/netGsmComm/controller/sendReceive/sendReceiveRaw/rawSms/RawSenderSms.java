@@ -9,7 +9,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.CompositePacket;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
@@ -27,6 +27,7 @@ public class RawSenderSms {
 
     private static final String LOG_TAG = "RawSender_SMS";
 
+    private Config config;
     private SendStorage sendStorage;
     private TelephonyManager telephonyManager;
     private PacketUtil packetUtil;
@@ -38,12 +39,14 @@ public class RawSenderSms {
     // =============================================================================================
     @Inject
     public RawSenderSms(
+            @NonNull Config config,
             @NonNull SendStorage sendStorage,
             @NonNull TelephonyManager telephonyManager,
             @NonNull PacketUtil packetUtil,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 
+        this.config = config;
         this.sendStorage = sendStorage;
         this.telephonyManager = telephonyManager;
         this.packetUtil = packetUtil;
@@ -66,7 +69,7 @@ public class RawSenderSms {
         try {
             SmsManager smsManager = SmsManager.getDefault();
             smsManager.sendTextMessage(
-                    Config.SERVER_PHONE,
+                    config.SERVER_PHONE,
                     null,
                     packetUtil.toSendableString(compositePacket),
                     null,

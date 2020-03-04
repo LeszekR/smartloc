@@ -4,12 +4,12 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.components.exceptions.EProdException;
-import smartloc.truckPhone.components.exceptions.MException;
-import smartloc.truckPhone.components.problemList.ProblemArr;
-import smartloc.truckPhone.components.taskRunner.TaskRunner;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.globals.components.problemList.ProblemArr;
+import smartloc.truckPhone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.utils.Util;
 
@@ -20,7 +20,6 @@ public class MainLoop extends TaskRunner<Void> {
 
     private final String TAG = "MainLoop";
 
-    private MainLoopTimer mainLoopTimer;
     private LocTracker locTracker;
 
 
@@ -28,12 +27,13 @@ public class MainLoop extends TaskRunner<Void> {
     // =============================================================================================
     @Inject
     public MainLoop(
+            @NonNull Config config,
             @NonNull MainStorage mainStorage,
             @NonNull MainLoopTimer mainLoopTimer,
             @NonNull LocTracker locTracker,
             @NonNull Util util) {
 
-        super(mainStorage, mainLoopTimer, util);
+        super(config, mainStorage, mainLoopTimer, util);
         this.locTracker = locTracker;
 
         // This creates circular dependency.
@@ -48,73 +48,73 @@ public class MainLoop extends TaskRunner<Void> {
     protected void createTasks() {
         addNewTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
-                Config.SLOW_DOWN_TRACKING_INTERVAL,
+                config.SLOW_DOWN_TRACKING_INTERVAL,
                 false, null, false, true,
                 this::slowDownCheckReqs);
 
         addNewTask(
                 EMainTask.AUTHENTICATION,
-                Config.AUTHENTICATION_INTERVAL,
+                config.AUTHENTICATION_INTERVAL,
                 false, null, false, false,
                 this::authentication);
 
         addNewTask(
                 EMainTask.START_STOP_TRACKING,
-                Config.START_STOP_TRACKING_INTERVAL,
+                config.START_STOP_TRACKING_INTERVAL,
                 true, null, false, false,
                 this::startStopTracking);
 
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                Config.CHECK_LOCATING_RESTORED,
+                config.CHECK_LOCATING_RESTORED,
                 false, null, true, false,
                 this::releasePacketsIfLocatingRestored);
 
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
-                Config.AUTOSTART_TRACKING_INTERVAL,
+                config.AUTOSTART_TRACKING_INTERVAL,
                 true, null, true, false,
                 this::autostartTracking);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_TRACKING,
-                Config.SLOW_DOWN_TRACKING_INTERVAL,
+                config.SLOW_DOWN_TRACKING_INTERVAL,
                 false, null, true, false,
                 this::slowDownTracking);
 
         addNewTask(
                 EMainTask.TRY_SEND_NOW,
-                Config.TRY_SEND_NOW_INTERVAL,
+                config.TRY_SEND_NOW_INTERVAL,
                 true, null, false, false,
                 this::trySendNow);
 
         addNewTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
-                Config.TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL,
+                config.TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL,
                 true, null, true, false,
                 this::trySendRouteViaNetwork);
 
         addNewTask(
                 EMainTask.CHECK_OLD_PACKETS,
-                Config.CHECK_OLD_PACKETS_INTERVAL,
+                config.CHECK_OLD_PACKETS_INTERVAL,
                 true, null, false, false,
                 this::checkOldPackets);
 
         addNewTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
-                Config.SEND_OLD_PACKETS_NOW_INTERVAL,
+                config.SEND_OLD_PACKETS_NOW_INTERVAL,
                 false, null, true, false,
                 this::sendOldPacketsNow);
 
         addNewTask(
                 EMainTask.REMINDER,
-                Config.REMINDER_INTERVAL,
+                config.REMINDER_INTERVAL,
                 false, null, true, false,
                 this::reminder);
 
         addNewTask(
                 EMainTask.DELETE_OLD_MSGS,
-                Config.DELETE_OLD_MSGS_INTERVAL,
+                config.DELETE_OLD_MSGS_INTERVAL,
                 true, null, true, false,
                 this::deleteOldMsgs);
     }

@@ -9,16 +9,16 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.components.problemList.ProblemArr;
-import smartloc.truckPhone.components.taskRunner.TaskParams;
-import smartloc.truckPhone.components.taskRunner.TaskRunner;
+import smartloc.truckPhone.globals.components.problemList.ProblemArr;
+import smartloc.truckPhone.globals.components.taskRunner.TaskParams;
+import smartloc.truckPhone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.features.tracking.controller.locProvider.LocProvider;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForServer.EventReport;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
@@ -82,25 +82,29 @@ public class LocTracker extends TaskRunner<Location> {
     private Util util;
 
     @Setter private MainLoop mainLoop;
-    @Setter private EventReport eventReport;
+    @Setter
+    private EventReport eventReport;
 
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
-    public LocTracker(@NonNull Main main,
-                      @NonNull AppState appState,
-                      @NonNull Info info,
-                      @NonNull LocStorage locStorage,
-                      @NonNull LocProvider locProvider,
-                      @NonNull PositionFactory positionFactory,
-                      @NonNull SchedulerMailbox schedulerMailbox,
-                      @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-                      @NonNull Util util) {
+    public LocTracker(
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull AppState appState,
+            @NonNull Info info,
+            @NonNull LocStorage locStorage,
+            @NonNull LocProvider locProvider,
+            @NonNull PositionFactory positionFactory,
+            @NonNull SchedulerMailbox schedulerMailbox,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Util util) {
 
-        super(locStorage, locProvider, util);
+        super(config, locStorage, locProvider, util);
 
         this.main = main;
+        this.config = config;
         this.appState = appState;
         this.info = info;
         this.locProvider = locProvider;
@@ -122,13 +126,13 @@ public class LocTracker extends TaskRunner<Location> {
     protected void createTasks() {
         addNewTask(
                 ELocTask.SAVE_POSITION,
-                Config.TRACKING_SLOW_INTERVAL,
+                config.TRACKING_SLOW_INTERVAL,
                 true, null, true, false,
                 this::saveNewPosition);
 
         addNewTask(
                 ELocTask.RELEASE_PACKETS_WITH_POSITION,
-                Config.TRACKING_FAST_INTERVAL,
+                config.TRACKING_FAST_INTERVAL,
                 false, null, false, false,
                 this::releaseWaitingPackets);
     }
@@ -238,7 +242,7 @@ public class LocTracker extends TaskRunner<Location> {
     private void waitForLocation(boolean wait){
 
         if (wait) {
-            long timeout = util.getCurrentTimestamp() + Config.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION;
+            long timeout = util.getCurrentTimestamp() + config.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION;
 
             locStorage.setTimeoutWaitFreshLoc(timeout);
             mainLoop.enableTaskAndAdjust(
@@ -270,11 +274,11 @@ public class LocTracker extends TaskRunner<Location> {
 
     //----------------------------------------------------------------------------------------------
     public void speedUpTracking(long fastTrackDuration) {
-        long extension = Math.min(fastTrackDuration, Config.TRACK_FAST_MAX_DURATION);
+        long extension = Math.min(fastTrackDuration, config.TRACK_FAST_MAX_DURATION);
         long endTime = util.getCurrentTimestamp() + extension;
         locStorage.setTimeFastTracking(endTime);
 
-        setTaskInterval(SAVE_POSITION, Config.TRACKING_MEDIUM_INTERVAL);
+        setTaskInterval(SAVE_POSITION, config.TRACKING_MEDIUM_INTERVAL);
         enableTaskAndAdjust(SAVE_POSITION, new TaskParams(true, null, true));
     }
 
@@ -283,8 +287,8 @@ public class LocTracker extends TaskRunner<Location> {
      * Sequence:
      * <p> 1. Calls <tt>setSavePositionInterval</tt> (see its docs)
      * <p> 2. If tracking is fast then enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt>
-     * which will automatically slow down tracking to interval as in <tt>Config.TRACKING_SLOW_INTERVAL</tt>
-     * after time of <tt>Config.TRACK_FAST_MAX_DURATION</tt> or shorter.
+     * which will automatically slow down tracking to interval as in <tt>config.TRACKING_SLOW_INTERVAL</tt>
+     * after time of <tt>config.TRACK_FAST_MAX_DURATION</tt> or shorter.
      */
     public void setLocSaveInterval() {
         setSavePositionInterval();
@@ -316,8 +320,8 @@ public class LocTracker extends TaskRunner<Location> {
         //  - 5s for immediate one-run tasks
         //  - 15 min for regular route-recording
         int interval = appState.isFastTracking() ?
-                Config.TRACKING_FAST_INTERVAL :
-                Config.TRACKING_SLOW_INTERVAL;
+                config.TRACKING_FAST_INTERVAL :
+                config.TRACKING_SLOW_INTERVAL;
 
         setTaskInterval(SAVE_POSITION, interval);
     }

@@ -3,7 +3,7 @@ package smartloc.truckPhone.main.model;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.components.model.StorageBase;
+import smartloc.truckPhone.globals.components.model.StorageBase;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainLoop.EMainTask;
 

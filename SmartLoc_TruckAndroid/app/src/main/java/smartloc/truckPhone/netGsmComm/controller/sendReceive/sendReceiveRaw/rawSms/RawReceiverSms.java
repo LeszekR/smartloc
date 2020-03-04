@@ -9,7 +9,7 @@ import android.telephony.SmsMessage;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -24,6 +24,7 @@ public class RawReceiverSms extends BroadcastReceiver {
 
     private static final String SMS_RECEIVED = "android.provider.Telephony.SMS_RECEIVED";
 
+    private Config config;
     private RawReceiver rawReceiver;
     private DebugSettings debugSettings;
 
@@ -33,9 +34,11 @@ public class RawReceiverSms extends BroadcastReceiver {
 //    // TODO - THIS CONSTRUCTOR WILL NOT WORK! It is manifest-declared - DI will not work there - fix it!
 //    @Inject
 //    public RawReceiverSms(
+//            @NonNull Config config,
 //            @NonNull RawReceiver rawReceiver,
 //            @NonNull DebugSettings debugSettings) {
 //
+//        this.config = config;
 //        this.rawReceiver = rawReceiver;
 //        this.debugSettings = debugSettings;
 //
@@ -76,7 +79,7 @@ public class RawReceiverSms extends BroadcastReceiver {
             return;
 
         SmsMessage sms = SmsMessage.createFromPdu((byte[]) pdus[0]);
-        if (!Config.SERVER_PHONE.equals(sms.getOriginatingAddress()))
+        if (!config.SERVER_PHONE.equals(sms.getOriginatingAddress()))
             return;
 
         abortBroadcast(); // Do not show message to user.

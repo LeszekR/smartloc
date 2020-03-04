@@ -8,8 +8,8 @@ import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.components.model.StorageBase;
-import smartloc.truckPhone.components.storageComponents.JsonEntry;
+import smartloc.truckPhone.globals.components.model.StorageBase;
+import smartloc.truckPhone.globals.components.storageComponents.JsonEntry;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 

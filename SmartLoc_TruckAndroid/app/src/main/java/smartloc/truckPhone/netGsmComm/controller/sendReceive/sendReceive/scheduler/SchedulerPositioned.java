@@ -14,7 +14,7 @@ import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.Position;
 import smartloc.truckPhone.info.infoForServer.EEventReport;
 import smartloc.truckPhone.info.infoForServer.EventReport;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;

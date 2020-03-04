@@ -6,6 +6,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
@@ -17,12 +18,14 @@ public class LocProviderNet extends LocProviderBase {
     @Inject
     LocProviderNet(
             @NonNull Main main,
+            @NonNull Config config,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
 
         super(
                 main,
+                config,
                 permissions,
                 locationManager,
                 LocationManager.NETWORK_PROVIDER,

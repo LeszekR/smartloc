@@ -15,8 +15,10 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import smartloc.truckPhone.main.controller.main.Config;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.main.Main;
+
+import static smartloc.truckPhone.globals.configuration.StringConstants.PERMISSIONS_REQUEST_CODE;
 
 
 //==================================================================================================
@@ -25,21 +27,24 @@ import smartloc.truckPhone.main.controller.main.Main;
 public class Permissions {
 
     private Main main;
+    private Config config;
 
 
     // CONSTRUCTOR
     //==============================================================================================
     @Inject
     public Permissions(
-            @NonNull Main main) {
+            @NonNull Main main,
+            @NonNull Config config) {
 
         this.main = main;
+        this.config = config;
     }
 
 
     // NECESSARY PERMISSIONS LIST
     //==============================================================================================
-    private static final String[] APP_PERMISSIONS_ARRAY = {
+    private final String[] APP_PERMISSIONS_ARRAY = {
             Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.READ_EXTERNAL_STORAGE,
@@ -103,7 +108,7 @@ public class Permissions {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static List<String> getUngrantedPermissions(Context context) {
+    public List<String> getUngrantedPermissions(Context context) {
 
         List<String> permissions = new LinkedList<>();
 
@@ -115,10 +120,10 @@ public class Permissions {
     }
 
     //----------------------------------------------------------------------------------------------
-    public static void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissions) {
+    public void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissions) {
         ActivityCompat.requestPermissions(activity,
                 permissions.toArray(new String[0]),
-                Config.PERMISSIONS_REQUEST_CODE
+                PERMISSIONS_REQUEST_CODE
         );
     }
 
@@ -140,7 +145,7 @@ public class Permissions {
      * source:
      * https://developer.android.com/training/permissions/usage-notes
      */
-    private static boolean arePermissionsBuildGuaranteed() {
+    private boolean arePermissionsBuildGuaranteed() {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.M;
     }
 
