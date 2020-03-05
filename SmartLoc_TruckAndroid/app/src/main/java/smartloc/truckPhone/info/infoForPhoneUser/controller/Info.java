@@ -165,6 +165,11 @@ public class Info {
     // TRACKING
     // ----------------------------------------------------------------------------------------------
      public void askTrackingUpdateStatus (String txt, ProblemArr problems, boolean buttStop) {
+         // TODO - if:
+         //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
+         //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
+         //  - tracking is on but problems stop it - ask user to solve the problems
+         //  (follow "track_status" sheet in SmartLoc_project_01.xls)
          throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
     //     APP_ST.setLastTrackProblems (problems);
     //     APP_ST.isTrackingOn;

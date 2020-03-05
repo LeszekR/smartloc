@@ -62,8 +62,8 @@ public class Config {
      * Seconds between location reads by Location Provider
      */
     public final int INSTANT_RUN_ONCE_INTERVAL = 1;    // runs once TaskRunner's timeNextRun-expired tasks
-    public final int TRACKING_FAST_INTERVAL = 1;     // immediate location read - e.g. event_report
-    public final int TRACKING_MEDIUM_INTERVAL = 60;  // e.g. geofencing
+    public final int TRACKING_IMMEDIATE_INTERVAL = 1;     // immediate location read - e.g. event_report
+    public final int TRACKING_FAST_INTERVAL = 60;  // e.g. geofencing
     public final int TRACKING_SLOW_INTERVAL = 900;   // default - location save
 
 
@@ -76,7 +76,7 @@ public class Config {
     public final int AUTHENTICATION_INTERVAL = 5;
 
     public final int CHECK_TRACKING_INTERVAL = 60;
-    public final int START_STOP_TRACKING_INTERVAL = 60;
+    public final int TRY_START_TRACKING_INTERVAL = 60;
     public final int CHECK_LOCATING_RESTORED = 15;
     public final int AUTOSTART_TRACKING_INTERVAL = 60;
     public final int SLOW_DOWN_TRACKING_INTERVAL = 60;

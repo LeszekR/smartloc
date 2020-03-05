@@ -1,4 +1,4 @@
-package smartloc.truckPhone.globals.components.taskRunner.methodTests;
+package smartloc.truckPhone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -9,8 +9,10 @@ import org.junit.runners.MethodSorters;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
+
+// =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunner_StartStopTaskTest {
+public class TaskRunnerFunc_selfSetNextRun_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -23,16 +25,15 @@ public class TaskRunner_StartStopTaskTest {
     }
 
 
-    // START STOP TASK LOOP()
-    // =============================================================================================
+    // SELFSETNEXTRUN + NREPS TASKS KEEP RUNNING AFTER FAILURE
+    // ============================================================================================
     @Test
-    public void c14_startTaskLoop__startsTaskRunnerEngine() {
+    public void c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
     @Test
-    public void c15_stopTaskLoop__stopsTaskRunnerEngine() {
+    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

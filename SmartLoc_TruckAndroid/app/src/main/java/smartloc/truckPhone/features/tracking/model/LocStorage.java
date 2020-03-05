@@ -10,6 +10,7 @@ import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.truckPhone.exceptions.EProdException;
 import smartloc.truckPhone.globals.components.model.StorageBase;
@@ -111,11 +112,11 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
     // TRACKING
     //----------------------------------------------------------------------------------------------
-    public void setTimeFastTracking(Long mTime) {
-        longApply(ELocStorage.TIMEOUT_FAST_TRACKING, mTime);
+    public void setTimeEndFastTracking(@NonNull Long endTime) {
+        longApply(ELocStorage.TIMEOUT_FAST_TRACKING, endTime);
     }
 
-    public long getTimeFastTracking() {
+    public long getTimeEndFastTracking() {
         return readLong(ELocStorage.TIMEOUT_FAST_TRACKING);
     }
 

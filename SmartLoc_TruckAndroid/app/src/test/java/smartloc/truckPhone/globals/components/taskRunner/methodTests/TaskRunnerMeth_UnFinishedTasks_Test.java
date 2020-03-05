@@ -10,9 +10,10 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunner_CheckProblemsTest {
+public class TaskRunnerMeth_UnFinishedTasks_Test {
 
     private final String TAG = getClass().getSimpleName();
+
 
     @Before
     public void setUp() throws Exception {
@@ -23,30 +24,29 @@ public class TaskRunner_CheckProblemsTest {
     }
 
 
-    // CHECK PROBLEMS
+
+    // ENABLE-DISABLE UNFINISHED TASKS
     // =============================================================================================
     @Test
-    public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
-        // check each problem from LocTracker checklist
+    public void l14_enableUnfinishedTasks_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
+    public void l16_enableUnfinishedTasks_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
-        // check each problem from MainLoop checklist
+    public void l20_disableFinishedTasks_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
+    public void l21_disableFinishedTasks_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

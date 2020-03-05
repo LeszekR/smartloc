@@ -10,7 +10,7 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunner_RunTasksTest {
+public class TaskRunnerMeth_RunTasks_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -73,5 +73,12 @@ public class TaskRunner_RunTasksTest {
     @Test
     public void j09_runAllTasks__ifTaskHasSaveTime__nextTimeRun_isSavedInStorage() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void j10_runAllTasks__runsTasks_inOrderOfAddingTasks() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+
     }
 }

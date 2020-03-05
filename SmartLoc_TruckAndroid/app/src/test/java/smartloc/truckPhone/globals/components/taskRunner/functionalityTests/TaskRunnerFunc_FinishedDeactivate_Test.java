@@ -1,4 +1,4 @@
-package smartloc.truckPhone.globals.components.taskRunner.methodTests;
+package smartloc.truckPhone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -9,11 +9,12 @@ import org.junit.runners.MethodSorters;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
+
+// =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunner_CreateSetTasksTest {
+public class TaskRunnerFunc_FinishedDeactivate_Test {
 
     private final String TAG = getClass().getSimpleName();
-
 
     @Before
     public void setUp() throws Exception {
@@ -24,23 +25,20 @@ public class TaskRunner_CreateSetTasksTest {
     }
 
 
-
-    // CONSTRUCTOR
-    // =============================================================================================
+    // FINISHED TASK AUTO-DEACTIVATES
+    // ============================================================================================
     @Test
-    public void a01_whenTaskRunnerIsCreated__restoresTimeNextRun_ofEachTaskWithStoreTime() {
+    public void c18_whenNRepsReachZero__taskDeactivates_andIntervalIsAdjusted() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
     @Test
-    public void a03_createTasks() {
+    public void c19_withTasksDependentOnExternalDataFinished__RELEASE_PACKETS_WAITING_deactivates_andIntervalIsAdjusted() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
     @Test
-    public void a05_addNewTask() {
+    public void c20_selfSetNextRunTask__deacitivatesItself_andIntervalIsAdjusted() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

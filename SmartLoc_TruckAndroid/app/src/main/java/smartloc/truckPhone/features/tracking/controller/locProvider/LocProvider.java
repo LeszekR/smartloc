@@ -111,6 +111,13 @@ public class LocProvider extends TaskRunnerEngine<Location> {
         return (util.getCurrentTimestamp() - location.getTime()) < config.MAX_AGE_LAST_LOC;
     }
 
+
+    // IS LOCATING POSSIBLE
+    // =============================================================================================
+    public boolean isLocatingAvailable(ProblemArr problems) {
+        return isGPSLocatingAvailable(problems) || isNETLocatingAvailable(problems);
+    }
+
     // ---------------------------------------------------------------------------------------------
     private boolean isGPSLocatingAvailable(ProblemArr problems) {
         // TODO implement gpsLocatingAvailable

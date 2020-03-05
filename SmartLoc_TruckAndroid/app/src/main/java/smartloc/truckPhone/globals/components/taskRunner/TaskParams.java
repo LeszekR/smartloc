@@ -1,4 +1,4 @@
-package smartloc.truckPhone.globals.components.taskRunner;
+ package smartloc.truckPhone.globals.components.taskRunner;
 
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
@@ -18,7 +18,22 @@ public final class TaskParams {
      */
     public boolean runOnStart = false;
 
+    /**
+     * If not <tt>null</tt> will set <tt>{@link LoopTask}.nReps</tt>
+     * <br><br>Will only work if either:
+     * <br>- <tt>forceRestart = true</tt></li>
+     * <br>- or {@link LoopTask} to set is not active.</li>
+     */
     public Integer nReps = null;
 
+    /**
+     * If <tt>true</tt> will make
+     * <ul>
+     *     <li><tt>{@link TaskRunner}</tt> restart the <tt>{@link LoopTask}</tt> no matter whether
+     *      it was already active or not,</li>
+     *     <li><tt>runOnStart</tt> and <tt>nReps</tt> take their effect (they will not work with
+     *     <tt>forceRestart = false).</tt></li>
+     * </ul>
+     */
     public boolean forceRestart = false;
 }

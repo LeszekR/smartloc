@@ -1,4 +1,4 @@
-package smartloc.truckPhone.globals.components.taskRunner.methodTests;
+package smartloc.truckPhone.globals.components.taskRunner.functionalityTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -9,8 +9,10 @@ import org.junit.runners.MethodSorters;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
+
+// =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunner_SetTaskParamsTest {
+public class TaskRunnerFunc_SetTaskParams_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -22,24 +24,21 @@ public class TaskRunner_SetTaskParamsTest {
     public void tearDown() throws Exception {
     }
 
-    // SET TASK INTERVAL()
-    // =============================================================================================
+
+    // SET TASK PARAMS
+    // ============================================================================================
     @Test
-    public void g16_setTaskInterval__changesLoopTaskInterval_andAdjustsInterval() {
+    public void c15_whenSetTaskInteval__taskIntervalIsChanged() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-
-    // SET TASK ACTIVE
-    // =============================================================================================
     @Test
-    public void o40_setTaskActive__whenTaskRunnerRunning__inactiveTask_startsRunning() {
+    public void c16_activateTask__doesNotCallAdjustInterval() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
     @Test
-    public void o41_setTaskActive__whenTaskRunnerRunning__activeTask_keepsRunning() {
+    public void c17_activateTask__makesTaskActive() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

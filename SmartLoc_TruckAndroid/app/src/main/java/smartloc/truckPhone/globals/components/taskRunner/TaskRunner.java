@@ -7,12 +7,12 @@ import androidx.annotation.Nullable;
 import io.reactivex.Scheduler;
 import smartloc.truckPhone.exceptions.EProdException;
 import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.globals.components.model.StorageBase;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
-import smartloc.truckPhone.features.tracking.controller.LocTracker;
+import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
-import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckPhone.utils.Util;
@@ -53,44 +53,56 @@ public abstract class TaskRunner<T> {
     protected abstract void createTasks();
 
     /**
-     * Here implementations must run their specific checks on <tt>{@link LoopTask}s</tt> that should
+     *      Necessary to properly adjust <tt>interval</tt> if given implementation runs any non-permament
+     * <tt>LoopTasks</tt> that do not automatically disable (check out Example below).
+     * <br>
+     *     Here such implementations must run their specific checks on <tt>{@link LoopTask}s</tt> that should
      * be active depending on some special conditions.
-     * They should call <tt>{@link TaskRunner#setTaskActive}(taskId, true)</tt> on each one that is
+     *     They should call <tt>{@link TaskRunner#setTaskActive}(taskId, true)</tt> on each one that is
      * not finished and should be enabled.
-     * <br><br>IMPORTANT:
+     * <br><br>
+     *     IMPORTANT:
      * <br>Do NOT call <tt>TaskRunner.enableTaskAndAdjust()</tt> to activate such task since this
      * will result in circular call error, because <tt>enableUnfinishedTasks</tt> is called
      * in <tt>adjustInterval()</tt>.
-     * <br><br>Necessary to:
+     * <br><br>
+     *     Necessary to:
      * <ul>
      *     <li>on app restart enable <tt>{@link LoopTask}s</tt> that depend on conditions other
      *     than their <tt>LoopTask's</tt> parameters,</li>
      *     <li>properly adjust <tt>interval</tt> if given implementation runs <tt>LoopTasks</tt>
      *     that do not automatically enable while they are added to <tt>tasks</tt> array.</li>
      * </ul>
-     * <br>Example:<br><tt>{@link LocTracker}<tt> - must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt>
+     * <br>
+     *     Leave unimplemented if redundant for given implementation.
+     * <br><br>
+     *     Example:<br><tt>{@link LocTracker}<tt> - must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt>
      * is not empty - and if so then must enable  </tt>RELEASE_PACKETS_WITH_POSITION</tt>  task.
      * This can happen if the app was killed while some <tt>Packets</tt> were waiting for fresh
      * <tt>Location</tt>.
-     * <br><br>Leave unimplemented if redundant for given implementation.
      */
     protected abstract void enableUnfinishedTasks();
 
     /**
-     * Here implementations must run their specific checks to establish which <tt>{@link LoopTask}s</tt>
+     *      Necessary to properly adjust <tt>interval</tt> if given implementation runs any non-permament
+     * <tt>LoopTasks</tt> that do not automatically disable (check out Example below).
+     * <br>
+     *     Here such implementations must run their specific checks to establish which <tt>{@link LoopTask}s</tt>
      * are finished and should be deactivated and call <tt>{@link TaskRunner#setTaskActive}(taskId, false)</tt>
      * on each.
-     * <br>Necessary to properly adjust <tt>interval</tt> if given implementation runs any non-permament
-     * <tt>LoopTasks</tt> that do not automatically disable.
-     * <br><br>IMPORTANT:
-     * <br>Do NOT call <tt>TaskRunner.disableTaskAndAdjust()</tt> since this will result in circular
-     * call error, because <tt>enableUnfinishedTasks</tt> is called in <tt>adjustInterval()</tt>.
-     * <br><br>Example:<br> <tt>{@link LocTracker}'s<tt>  </tt>RELEASE_PACKETS_WITH_POSITION</tt>  task -
+     * <br><br>
+     *     IMPORTANT:
+     * <br>Do NOT call <tt>TaskRunner.disableTaskAndAdjust()</tt> instead since this will result in
+     * circular-call error, because <tt>enableUnfinishedTasks()</tt> is called in <tt>adjustInterval()</tt>
+     * which is called in <tt>disableTaskAndAdjust()</tt>.
+     * <br><br>
+     *     Leave unimplemented if redundant for given implementation.
+     * <br><br>
+     *     Example:<br> <tt>{@link LocTracker}'s<tt>  </tt>RELEASE_PACKETS_WITH_POSITION</tt>  task -
      * must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt> is empty - and if so
      * then must disable the task. This happens every time <tt>Packets</tt> were scheduled to get
      * <tt>Position</tt>, received the <tt>Position</tt> and were moved to <tt>{@link Scheduler}</tt>
      * ready to be sent.
-     * <br><br>Leave unimplemented if redundant for given implementation.
      */
     protected abstract void disableFinishedTasks();
 
@@ -142,11 +154,11 @@ public abstract class TaskRunner<T> {
 
     // RUN, STOP
     // =============================================================================================
-    public void startTaskLoop() {
+    public void startTaskLoop(ProblemArr problems) {
         enableUnfinishedTasks();
 
         // this also starts TaskRunnerEngine
-        adjustInterval(true);
+        adjustInterval(true, problems);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -177,14 +189,14 @@ public abstract class TaskRunner<T> {
 
     // ---------------------------------------------------------------------------------------------
     /**
-     * Default <tt>{@link TaskParams}</tt> if <tt>null</tt> is passed here:
+     * Default <tt>{@link TaskParams}</tt> if <tt>params = null</tt> is passed here:
      * <ul>
      * <li><tt></tt>runOnStart = false</li>
      * <li><tt>nReps = null</tt></li>
      * <li><tt>forceRestart = false</tt></li>
      * </ul>
      * @param id     <tt>{@link LoopTask}</tt> id
-     * @param params <tt>LoopTask</tt> enable params
+     * @param params <tt>{@link TaskParams}</tt> enable params
      */
     public synchronized void enableTaskAndAdjust(@NonNull Enum id, @Nullable TaskParams params) {
         if (params == null)
@@ -204,7 +216,7 @@ public abstract class TaskRunner<T> {
         else
             setTaskTime(task, util.getCurrentTimestamp() + task.interval);
 
-        adjustInterval(false);
+        adjustInterval(false, null);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -225,7 +237,7 @@ public abstract class TaskRunner<T> {
     // ---------------------------------------------------------------------------------------------
     public synchronized void disableTaskAndAdjust(@NonNull Enum id) {
         getTask(id).active = false;
-        adjustInterval(false);
+        adjustInterval(false, null);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -280,10 +292,10 @@ public abstract class TaskRunner<T> {
 
         ArrayList<LoopTask> tasksReadyToRun = getRunList();
 
-        for (LoopTask task : tasksReadyToRun)
-            task.callback.run();
+        for (LoopTask loopTask : tasksReadyToRun)
+            loopTask.callback.run();
 
-        adjustInterval(false);
+        adjustInterval(false, null);
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -350,7 +362,7 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private void adjustInterval(boolean forceRestart) {
+    private void adjustInterval(boolean forceRestart, @Nullable ProblemArr problems) {
         disableFinishedTasks();
 
         int minInterval = getMinInterval();
@@ -359,7 +371,7 @@ public abstract class TaskRunner<T> {
             return;
 
         loopInterval = minInterval;
-        ProblemArr problems = checkProblems();
+        if (problems == null ) problems = checkProblems();
         engine.restartLoop(problems, minInterval);
     }
 

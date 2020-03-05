@@ -1,0 +1,54 @@
+package smartloc.truckPhone.globals.components.taskRunner.functionalityTests;
+
+import org.junit.After;
+import org.junit.Before;
+import org.junit.FixMethodOrder;
+import org.junit.Test;
+import org.junit.runners.MethodSorters;
+
+import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.unitTestTools.EUnitTestException;
+
+
+// =================================================================================================
+@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class TaskRunnerFunc_AdjustRestart_Test {
+
+    private final String TAG = getClass().getSimpleName();
+
+    @Before
+    public void setUp() throws Exception {
+    }
+
+    @After
+    public void tearDown() throws Exception {
+    }
+
+
+    // SAVE RESOURCES - ONLY ADJUST INTERVAL WHEN NECESSARY, ONLY RESTART WHEN NECESSARY
+    // ============================================================================================
+    @Test
+    public void c21_whenNewIntervalSame__adjustInterval__doesNothing() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void c22_whenEnable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void c23_whenDisable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void c24_whenIntervalUnchanged__thenAdjustIntervalDoesntCallRestart() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void c25_intervalIsDefinedOnlyBy_active_andGreaterThanZeroNReps_tasks() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+}

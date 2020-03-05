@@ -10,10 +10,9 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunner_AdjustIntervalTest {
+public class TaskRunnerMeth_SetTaskNextRun_Test {
 
     private final String TAG = getClass().getSimpleName();
-
 
     @Before
     public void setUp() throws Exception {
@@ -24,33 +23,21 @@ public class TaskRunner_AdjustIntervalTest {
     }
 
 
-    // ADJUSTINTERVAL()
     // =============================================================================================
     @Test
-    public void l10_adjustInterval__callsDisableFinishedTasks() {
+    public void o45_taskWithSelfSetNextRun__whenDoesntSetTaskNetRun__doesntChange_NReps_norTimeNext() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void k11_adjustInterval__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
-        // takes to calculation tasks which are active
-        // ignores tasks which are not active
-        // takes to calculation tasks which have no nReps
-        // takes to calculation tasks which have nReps and nReps > 0
-        // ignores tasks which have nReps and nReps  = 0
+    public void o46_taskWithSelfSetNextRun__whenSetsTaskNextRun__changes_NReps_andTimeNext_andEventuallyStops() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void k12_adjustInterval__ifNewIntervalDifferent_andNoProblemsPreventingRun__callsEngineRestart_withNullProblems() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void k13_adjustInterval__ifNewIntervalDifferent_andHasProblemsPreventingRun__callsEngineRestart_withThoseProblems() {
+    public void o47_taskWithoutSelfSetNextRun_andNRepsOne__stopsAfterRun() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

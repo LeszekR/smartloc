@@ -395,7 +395,7 @@ public class AppState {
 
     // ---------------------------------------------------------------------------------------------
     public boolean isFastTracking() {
-        return locStorage.getTimeFastTracking() > util.getCurrentTimestamp()
+        return locStorage.getTimeEndFastTracking() > util.getCurrentTimestamp()
                 || locStorage.getGeofencClose()
                 || locStorage.getWaitingForFreshLoc();
     }
