@@ -1,4 +1,4 @@
-package smartloc.truckPhone.features.tracking;
+package smartloc.truckPhone.features.tracking.modelTest;
 
 import org.junit.After;
 import org.junit.Before;

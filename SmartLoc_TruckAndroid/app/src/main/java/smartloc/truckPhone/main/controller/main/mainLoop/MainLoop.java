@@ -140,7 +140,7 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                config.CHECK_LOCATING_RESTORED,
+                config.CHECK_LOCATING_RESTORED_INTERVAL,
                 false, null, true, false,
                 this::releasePacketsIfLocatingRestored);
 

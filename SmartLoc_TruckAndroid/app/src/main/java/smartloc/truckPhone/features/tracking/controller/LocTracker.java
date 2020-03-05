@@ -150,6 +150,41 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
+    // TASK CALLBACKS
+    // =============================================================================================
+
+    // SAVE POSTION
+    // ---------------------------------------------------------------------------------------------
+    private void saveNewPosition() {
+        schedulerMailbox.savePosition(positionFactory.getShort(input));
+
+        Position position = positionFactory.getShort(input);
+        MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
+    }
+
+
+    // RELEASE PACKETS WAITING FOR FRESH LOCATION
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * Called in <tt>runAllFreshLocTasks</tt>.
+     * <br><br>
+     * When this callback finished then <tt>runAllFreshLocTasks</tt> will take care of adjusting
+     * the <tt>LocTracker'S</tt> location-read interval to shortest interval of all its active
+     * <tt>LocTask</tt>s.
+     * <br><br>
+     * Makes <tt>{@link SchedulerPositionedWaitingRoom}</tt> release all <tt>{@link Packet}s</tt>
+     * waiting for <tt>{@link Position}</tt> with currently best obtainable <tt>Location</tt> .
+     */
+    private void releaseWaitingPackets() {
+        // The following line must NOT be moved to LocTracker since this method
+        // is called asynchronously as callback to onLocationChanged from LocProvider.
+        // We can stop waiting for location only after releasing packets, what happens here and
+        // is not controlled by LocTracker.
+        waitForLocation(false);
+        waitingRoom.scheduleAllPackets(input);
+    }
+
+
     // RUN TASK IMMEDIATELY WITH FRESH LOCATION - GET THE LOCATION IF NECESSARY
     // =============================================================================================
     /** Runs task immediately with either fresh of <tt>null Position</tt> according to the following:
@@ -171,7 +206,7 @@ public class LocTracker extends TaskRunner<Location> {
      * to try and them all immediately.
      * <p><br>
      *     If this is not the first call and timeout of waiting for fresh location expired
-     * (the timeout is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION}</tt>)
+     * (the timeout is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>)
      * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
      * with <tt>Location = null</tt>.
      * <p><br>
@@ -185,6 +220,15 @@ public class LocTracker extends TaskRunner<Location> {
 
         // The user turned tracking off
         if (!appState.isTrackingOn()) {
+
+            // Fresh Position request is pending in SchedulerPositionedWaitingRoom
+            if (shouldAskForTracking()) {
+                checkProblems();
+                waitForLocation(true);
+                enableTaskAndAdjust(RELEASE_PACKETS_WITH_POSITION, null);
+                return;
+            }
+            // No fresh Position request is pending
             runTask(RELEASE_PACKETS_WITH_POSITION, null);
             return;
         }
@@ -197,8 +241,8 @@ public class LocTracker extends TaskRunner<Location> {
         }
 
         // No fresh location but we can get one.
-        // We activate waiting for location in case when before location is (asynchronously)
-        // provided it became blocked by some problem (like switch-off or whatever). This way
+        // We activate waitForLocation for cases when before location is provided (asynchronously)
+        // it became blocked by some problem (like switch-off or whatever). This way
         // we guarantee attempts to run tasks will continue.
         if (locProvider.isLocatingAvailable(checkProblems())) {
             waitForLocation(true);
@@ -208,7 +252,7 @@ public class LocTracker extends TaskRunner<Location> {
 
         // No fresh location and we can't get one at the moment.
         // We have waited 5 min, and problems are not fixed - we run tasks with null location.
-        if (waitForLocationExpired()) {
+        if (waitingForLocationIsOver()) {
             runTask(RELEASE_PACKETS_WITH_POSITION, null);
             return;
         }
@@ -234,7 +278,7 @@ public class LocTracker extends TaskRunner<Location> {
      * the chance to receive it whenever for some reason <tt>LocTracker</tt> does not have fresh one
      * and can not receive one at the moment.
      * <br><br>
-     * Waiting time is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION}</tt>.
+     * Waiting time is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>.
      * It should be in the region of 5 min.
      * <br><br>
      * @param wait <tt>true</tt>: start waiting | <tt>false</tt>: stop waiting
@@ -242,7 +286,7 @@ public class LocTracker extends TaskRunner<Location> {
     private void waitForLocation(boolean wait){
 
         if (wait) {
-            long timeout = util.getCurrentTimestamp() + config.TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION;
+            long timeout = util.getCurrentTimestamp() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
 
             locStorage.setTimeoutWaitFreshLoc(timeout);
             mainLoop.enableTaskAndAdjust(
@@ -257,7 +301,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private boolean waitForLocationExpired() {
+    private boolean waitingForLocationIsOver() {
         return util.getCurrentTimestamp() > locStorage.getTimeoutWaitFreshLoc();
     }
 
@@ -300,37 +344,9 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // CALLBACKS
-    // =============================================================================================
-
-    // SAVE POSTION
-    // ---------------------------------------------------------------------------------------------
-    private void saveNewPosition() {
-        schedulerMailbox.savePosition(positionFactory.getShort(input));
-
-        Position position = positionFactory.getShort(input);
-        MyLog.d(TAG, "NEW LOCATION: time: " + position.getTime() + ", lat: " + position.getLatitude() + ", lng: " + position.getLongitude());
-    }
-
-
-    // RELEASE PACKETS WAITING FOR FRESH LOCATION
-    // ---------------------------------------------------------------------------------------------
-    /**
-     * Called in <tt>runAllFreshLocTasks</tt>.
-     * <br><br>
-     * When this callback finished then <tt>runAllFreshLocTasks</tt> will take care of adjusting
-     * the <tt>LocTracker'S</tt> location-read interval to shortest interval of all its active
-     * <tt>LocTask</tt>s.
-     * <br><br>
-     * Makes <tt>{@link SchedulerPositionedWaitingRoom}</tt> release all <tt>{@link Packet}s</tt>
-     * waiting for <tt>{@link Position}</tt> with currently best obtainable <tt>Location</tt> .
-     */
-    private void releaseWaitingPackets() {
-        // The following line must NOT be moved to LocTracker since this method
-        // is called asynchronously as callback to onLocationChanged from LocProvider.
-        // We can stop waiting for location only after releasing packets, what happens here and
-        // is not controlled by LocTracker.
-        waitForLocation(false);
-        waitingRoom.scheduleAllPackets(input);
+    // PRIVATE
+    // ============================================================================================
+    private boolean shouldAskForTracking() {
+        return appState.hasFreshLocationRequest();
     }
 }

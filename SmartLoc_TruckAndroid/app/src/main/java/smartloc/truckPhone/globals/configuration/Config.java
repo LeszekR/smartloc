@@ -33,43 +33,23 @@ public class Config {
     public final String SERVER_IP_LAN_LR = "192.168.0.18";
     public final String SERVER_IP_LAN_OFFICE = "192.168.2.254";
 
-    /**
-     * Adres serwera
-     */
 //    public final String SERVER_URL = "https://" + Config.SERVER_IP_WEB + "/php/msg_phone/phone_http.php";
     public final String SERVER_URL = "https://***/php/msg_phone/phone_http.php";
 
-    /**
-     * Numer telefonu serwera
-     */
     public final String SERVER_PHONE = "123456789";
 
 
-    // TRACKING PARAMS
-    // ........................................................................
-    /**
-     * Uaktualnienie pozycji po przebyciu danego dystansu (w metrach)
-     */
-    // TODO: odkomentować po testach
-    public final int MIN_DISTANCE_CHANGE_M = 10;
-    // TODO: usunąc po testach
-//    public final int MIN_DISTANCE_CHANGE_M = 0;
 
-
-    // TIME INTERVALS FOR UPDATE OF EVERYTHING
+    // TASK RUNNER
     // ........................................................................
-    /**
-     * Seconds between location reads by Location Provider
-     */
     public final int INSTANT_RUN_ONCE_INTERVAL = 1;    // runs once TaskRunner's timeNextRun-expired tasks
-    public final int TRACKING_IMMEDIATE_INTERVAL = 1;     // immediate location read - e.g. event_report
-    public final int TRACKING_FAST_INTERVAL = 60;  // e.g. geofencing
-    public final int TRACKING_SLOW_INTERVAL = 900;   // default - location save
 
 
     // MAIN_TASK_RUNNER INTERVALS
     // ........................................................................
     public final int CHECK_REQUIREMENTS_INTERVAL = 60;
+    // TODO to millisecs are to work - modify all intervals use in the app
+    public final int CHECK_REQUIREMENTS_FAST_INTERVAL = 100;  // milliseconds!
     public final int SLOW_DOWN_CHECK_REQS_INTERVAL = 120;
 
     public final int CHECK_SERVER_INTERVAL = 60;
@@ -77,7 +57,7 @@ public class Config {
 
     public final int CHECK_TRACKING_INTERVAL = 60;
     public final int TRY_START_TRACKING_INTERVAL = 60;
-    public final int CHECK_LOCATING_RESTORED = 15;
+    public final int CHECK_LOCATING_RESTORED_INTERVAL = 15;
     public final int AUTOSTART_TRACKING_INTERVAL = 60;
     public final int SLOW_DOWN_TRACKING_INTERVAL = 60;
 
@@ -90,20 +70,25 @@ public class Config {
     public final int DELETE_OLD_MSGS_INTERVAL = 3600;
 
 
-    // MISC
+    // TRACKING
     // ........................................................................
-    public final long TRACK_FAST_MAX_DURATION = 3600;
-    public final long TRACK_DELAY_WHEN_MUST_CHECK = 4 * 3600;
-    public final long TRACK_WAIT_FOR_FRESH_LOC_MAX_DURATION = 5 * 3600;
+    public final int TRACKING_IMMEDIATE_INTERVAL = 2;       // immediate location read - e.g. event_report
+    public final int TRACKING_FAST_INTERVAL = 60;           // e.g. geofencing
+    public final int TRACKING_SLOW_INTERVAL = 900;          // default - location save
+
+    public final long TRACK_FAST_MAX_DURATION = 3600;                   // 1 hr
+    public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * 60;   // 5 min
+    public final int MAX_AGE_LAST_LOC = 5 * 60;
+
+    // TODO: odkomentować po testach
+    public final int MIN_DISTANCE_CHANGE_M = 10;
+    // TODO: usunąc po testach
+//    public final int MIN_DISTANCE_CHANGE_M = 0;
+
 
     // TODO properly define 19:00 hrs time for TIME_DEL_OLD_MSGS
     //public final LocalDateTime TIME_DEL_OLD_MSGS		= 19:00 hrs;
 
-    public final int INTERV_CHECK_REQS_NORM = 60;
-    public final int INTERV_CHECK_REQS_FAST = 100;  // milliseconds!
-    public final int TIME_SLOW_DOWN_CHECK_REQS = 120;
-
-    public final int MAX_AGE_LAST_LOC = 5 * 60;
 
 
     /**
