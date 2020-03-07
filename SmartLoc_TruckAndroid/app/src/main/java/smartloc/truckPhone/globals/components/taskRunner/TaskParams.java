@@ -19,10 +19,14 @@ public final class TaskParams {
     public boolean runOnStart = false;
 
     /**
-     * If not <tt>null</tt> will set <tt>{@link LoopTask}.nReps</tt>
-     * <br><br>Will only work if either:
+     *     Allowed only for <tt>{@link LoopTask}s</tt> with non-null <tt>nReps</tt>.
+     * <br>If used on <tt>LoopTask</tt> with <tt>nReps=null</tt> will throw exception.
+     * <br><br>
+     *     If not <tt>null</tt> will set <tt>LoopTask.nReps</tt>
+     * <br><br>
+     *     Will only work if either:
      * <br>- <tt>forceRestart = true</tt></li>
-     * <br>- or {@link LoopTask} to set is not active.</li>
+     * <br>- or <tt>LoopTask</tt> to set is not active at this moment.</li>
      */
     public Integer nReps = null;
 

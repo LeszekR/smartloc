@@ -10,7 +10,7 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_EnableDisableTask_Test {
+public class TaskRunnerMeth_runTask_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -22,23 +22,16 @@ public class TaskRunnerMeth_EnableDisableTask_Test {
     public void tearDown() throws Exception {
     }
 
-
-    // ENABLE DISABLE TASKS
-    // ============================================================================================
+    // RUNTASK()
+    // =============================================================================================
     @Test
-    public void c01_notActiveTask__whenEnabled__startsRunning() {
+    public void h02_runTask__whenVoid__runsSingleTask() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void c02_activeTask__whenDisabled__stopsRunning() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void c03_activeTask__whenEnabled__doesntCallAdjustInterval() {
+    public void h03_runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

@@ -76,7 +76,7 @@ public class LoopTask {
      * in its <tt>onStart()</tt> callback).
      */
     // TODO make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
-    public boolean selfSetNextRun;
+    public ILoopTaskSuccessChecker nextRunSetter;
 
     //    public boolean runOnceAndRemove;
 

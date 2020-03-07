@@ -18,7 +18,6 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskParams;
 import smartloc.truckPhone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
-import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainLoop.EMainTask;
 import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
@@ -71,8 +70,6 @@ public class LocTracker extends TaskRunner<Location> {
     private Util util;
 
     @Setter private MainLoop mainLoop;
-    @Setter
-    private EventReport eventReport;
 
 
     // CONSTRUCTOR
@@ -116,28 +113,16 @@ public class LocTracker extends TaskRunner<Location> {
         addNewTask(
                 ELocTask.SAVE_POSITION,
                 config.TRACKING_SLOW_INTERVAL,
-                true, null, true, false,
+                true, null, true,
+                null,
                 this::saveNewPosition);
 
         addNewTask(
                 ELocTask.RELEASE_PACKETS_WITH_POSITION,
                 config.TRACKING_IMMEDIATE_INTERVAL,
-                false, null, false, false,
+                false, null, false,
+                waitingRoom,
                 this::releaseWaitingPackets);
-    }
-
-    // ----------------------------------------------------------------------------------------------
-    @Override
-    protected void enableUnfinishedTasks() {
-        if (!waitingRoom.isEmpty())
-            setTaskActive(RELEASE_PACKETS_WITH_POSITION, true);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Override
-    protected void disableFinishedTasks() {
-        if (waitingRoom.isEmpty())
-            setTaskActive(RELEASE_PACKETS_WITH_POSITION, false);
     }
 
     // ---------------------------------------------------------------------------------------------

@@ -6,12 +6,16 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.exceptions.EProdException;
 import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
 import smartloc.truckPhone.globals.components.taskRunner.TaskRunner;
 import smartloc.truckPhone.globals.configuration.Config;
+import smartloc.truckPhone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -23,6 +27,11 @@ public class MainLoop extends TaskRunner<Void> {
 
     private AppState appState;
     private LocTracker locTracker;
+    private LocActivator locActivator;
+    private Reminders reminders;
+    private SchedulerPositionedWaitingRoom waitingRoom;
+    private Sender sender;
+
 
     private ProblemArr reqsProblems = null;
     private ProblemArr serverProblems = null;
@@ -37,17 +46,35 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull AppState appState,
             @NonNull MainStorage mainStorage,
             @NonNull MainLoopTimer mainLoopTimer,
+            @NonNull Util util,
             @NonNull LocTracker locTracker,
-            @NonNull Util util) {
+            @NonNull LocActivator locActivator,
+            @NonNull Reminders reminders,
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
+            @NonNull Sender sender) {
 
         super(config, mainStorage, mainLoopTimer, util);
 
         this.appState = appState;
         this.locTracker = locTracker;
+        this.locActivator = locActivator;
+        this.reminders = reminders;
+        this.waitingRoom = waitingRoom;
+        this.sender = sender;
 
-        // This creates circular dependency.
-        // Yet it makes it possible for LocTracker to disable task SLOW_DOWN_TRACKING.
+        setCircularDependencies(locTracker, locActivator);
+
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void setCircularDependencies(@NonNull LocTracker locTracker, @NonNull LocActivator locActivator) {
+        // For LocTracker to disable task SLOW_DOWN_TRACKING.
         locTracker.setMainLoop(this);
+
+        // For LocActivator to start MainLoop counting time to activating LocTracker again.
+        // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
+        // one class for better code clarity for now.
+        locActivator.setMainLoop(this);
     }
 
 
@@ -62,18 +89,6 @@ public class MainLoop extends TaskRunner<Void> {
         return null;
     }
 
-    // ---------------------------------------------------------------------------------------------
-    @Override
-    protected void enableUnfinishedTasks() {
-        // TODO when all is implemented - check for tasks that do not activate automatically and do it here
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Override
-    protected void disableFinishedTasks() {
-        // TODO when all is implemented - check for tasks that do not deactivate automatically and do it here
-    }
-
 
     // ---------------------------------------------------------------------------------------------
     @Override
@@ -84,13 +99,15 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_REQUIREMENTS,
                 config.CHECK_REQUIREMENTS_INTERVAL,
-                true, null, false, false,
+                true, null, false,
+                null,
                 this::checkRequirements);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
                 config.SLOW_DOWN_CHECK_REQS_INTERVAL,
-                false, null, false, false,
+                false, null, false,
+                null,
                 this::slowDownCheckReqs);
 
 
@@ -99,13 +116,15 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_SERVER,
                 config.CHECK_SERVER_INTERVAL,
-                true, null, false, false,
+                true, null, false,
+                null,
                 this::checkServer);
 
         addNewTask(
                 EMainTask.AUTHENTICATION,
                 config.AUTHENTICATION_INTERVAL,
-                false, null, false, false,
+                false, null, false,
+                null,
                 this::authentication);
 
 
@@ -114,25 +133,29 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_TRACKING,
                 config.CHECK_TRACKING_INTERVAL,
-                true, null, false, false,
+                true, null, false,
+                null,
                 this::checkTracking);
 
         addNewTask(
                 EMainTask.TRY_START_TRACKING,
                 config.TRY_START_TRACKING_INTERVAL,
-                true, null, false, false,
+                true, null, false,
+                null,
                 this::tryStartTracking);
 
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
                 config.AUTOSTART_TRACKING_INTERVAL,
-                true, null, true, false,
+                true, null, true,
+                null,
                 this::autostartTracking);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_TRACKING,
                 config.SLOW_DOWN_TRACKING_INTERVAL,
-                false, null, true, false,
+                false, null, true,
+                null,
                 this::slowDownTracking);
 
 
@@ -141,7 +164,8 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
                 config.CHECK_LOCATING_RESTORED_INTERVAL,
-                false, null, true, false,
+                false, null, true,
+                waitingRoom,
                 this::releasePacketsIfLocatingRestored);
 
 
@@ -150,25 +174,28 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.TRY_SEND_NOW,
                 config.TRY_SEND_NOW_INTERVAL,
-                true, null, false, false,
+                true, null, false,
+                null,
                 this::trySendNow);
 
         addNewTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 config.TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL,
-                true, null, true, true,
+                true, null, true,
+                null,
                 this::trySendRouteViaNetwork);
 
         addNewTask(
                 EMainTask.CHECK_OLD_PACKETS,
                 config.CHECK_OLD_PACKETS_INTERVAL,
-                true, null, true, false,
+                true, null, true, null,
                 this::checkOldPackets);
 
         addNewTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.SEND_OLD_PACKETS_NOW_INTERVAL,
-                true, null, true, true,
+                true, null, true,
+                sender,
                 this::sendOldPacketsNow);
 
 
@@ -177,13 +204,15 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.REMINDER,
                 config.REMINDER_INTERVAL,
-                false, null, true, true,
+                false, null, true,
+                reminders,
                 this::reminder);
 
         addNewTask(
                 EMainTask.DELETE_OLD_MSGS,
                 config.DELETE_OLD_MSGS_INTERVAL,
-                true, null, true, false,
+                true, null, true,
+                null,
                 this::deleteOldMsgs);
     }
 

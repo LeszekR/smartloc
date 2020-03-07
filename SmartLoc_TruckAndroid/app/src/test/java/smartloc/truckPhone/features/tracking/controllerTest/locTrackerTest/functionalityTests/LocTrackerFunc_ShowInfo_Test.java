@@ -1,4 +1,4 @@
-package smartloc.truckPhone.features.tracking.controllerTest.functionalityTests;
+package smartloc.truckPhone.features.tracking.controllerTest.locTrackerTest.functionalityTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -12,7 +12,7 @@ import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 // =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerFunc_SavePositions_Test {
+public class LocTrackerFunc_ShowInfo_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -25,24 +25,22 @@ public class LocTrackerFunc_SavePositions_Test {
     }
 
 
-    // SAVIG POSITIONS
+    // SHOWING TRACKING INFO
     // ============================================================================================
     @Test
-    public void d02_withTrackingPossible__savesPositionAtRegularInterval() {
+    public void d02_onTrackingBecameUnavailable__runAllTasksShowsReminders_withTitleTrackingIsImpossible_andProblemsThatWereFound() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // SPEED UP TRACKING
-    // ============================================================================================
     @Test
-    public void f04_speedUpTracking__makesPositionSaveFast() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
     // ---------------------------------------------------------------------------------------------
-    @Test
-    public void f06_speedUpTracking__slowsDown_afterTimeout() {
+    public void d04_onTrackingBecameUnavailable_andAppNotVisible__runAllTasksShowsNotification() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
+    @Test
+    // ---------------------------------------------------------------------------------------------
+    public void d06_onTrackingBecameUnavailable_andMainAcrivityOnTop__runAllTasksChangesTrackingButton() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
 }

@@ -4,7 +4,6 @@ import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import io.reactivex.Scheduler;
 import smartloc.truckPhone.exceptions.EProdException;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
@@ -14,7 +13,6 @@ import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckPhone.utils.Util;
 
 
@@ -33,14 +31,15 @@ public abstract class TaskRunner<T> {
 
     private enum EBaseTask {INSTANT_RUN_ONCE}
 
-    /** For implementations whose callbacks need input data.
+    /**
+     * For implementations whose callbacks need input data.
      * <br><br>Is set every time <tt>runAllTasks</tt> or <tt>runTask</tt> is called,
      * by <tt>{@link TaskRunnerEngine}</tt>, (here: <tt>engine</tt>) in <tt>runListenerTasks()</tt>.
      * <br><br>Is set immediately before running sinlge task or all tasks who will then
      * get their input data from it.
      * <br><br>(Before setting its type is checked - if it is not  <tt>T</tt>  then <tt>Exception</tt> is thrown.)
      * <br><br>Exaple: <tt>Location</tt> for <tt>{@link LocTracker}</tt>.
-      */
+     */
     protected T input;
 
 
@@ -52,59 +51,6 @@ public abstract class TaskRunner<T> {
      */
     protected abstract void createTasks();
 
-    /**
-     *      Necessary to properly adjust <tt>interval</tt> if given implementation runs any non-permament
-     * <tt>LoopTasks</tt> that do not automatically disable (check out Example below).
-     * <br>
-     *     Here such implementations must run their specific checks on <tt>{@link LoopTask}s</tt> that should
-     * be active depending on some special conditions.
-     *     They should call <tt>{@link TaskRunner#setTaskActive}(taskId, true)</tt> on each one that is
-     * not finished and should be enabled.
-     * <br><br>
-     *     IMPORTANT:
-     * <br>Do NOT call <tt>TaskRunner.enableTaskAndAdjust()</tt> to activate such task since this
-     * will result in circular call error, because <tt>enableUnfinishedTasks</tt> is called
-     * in <tt>adjustInterval()</tt>.
-     * <br><br>
-     *     Necessary to:
-     * <ul>
-     *     <li>on app restart enable <tt>{@link LoopTask}s</tt> that depend on conditions other
-     *     than their <tt>LoopTask's</tt> parameters,</li>
-     *     <li>properly adjust <tt>interval</tt> if given implementation runs <tt>LoopTasks</tt>
-     *     that do not automatically enable while they are added to <tt>tasks</tt> array.</li>
-     * </ul>
-     * <br>
-     *     Leave unimplemented if redundant for given implementation.
-     * <br><br>
-     *     Example:<br><tt>{@link LocTracker}<tt> - must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt>
-     * is not empty - and if so then must enable  </tt>RELEASE_PACKETS_WITH_POSITION</tt>  task.
-     * This can happen if the app was killed while some <tt>Packets</tt> were waiting for fresh
-     * <tt>Location</tt>.
-     */
-    protected abstract void enableUnfinishedTasks();
-
-    /**
-     *      Necessary to properly adjust <tt>interval</tt> if given implementation runs any non-permament
-     * <tt>LoopTasks</tt> that do not automatically disable (check out Example below).
-     * <br>
-     *     Here such implementations must run their specific checks to establish which <tt>{@link LoopTask}s</tt>
-     * are finished and should be deactivated and call <tt>{@link TaskRunner#setTaskActive}(taskId, false)</tt>
-     * on each.
-     * <br><br>
-     *     IMPORTANT:
-     * <br>Do NOT call <tt>TaskRunner.disableTaskAndAdjust()</tt> instead since this will result in
-     * circular-call error, because <tt>enableUnfinishedTasks()</tt> is called in <tt>adjustInterval()</tt>
-     * which is called in <tt>disableTaskAndAdjust()</tt>.
-     * <br><br>
-     *     Leave unimplemented if redundant for given implementation.
-     * <br><br>
-     *     Example:<br> <tt>{@link LocTracker}'s<tt>  </tt>RELEASE_PACKETS_WITH_POSITION</tt>  task -
-     * must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt> is empty - and if so
-     * then must disable the task. This happens every time <tt>Packets</tt> were scheduled to get
-     * <tt>Position</tt>, received the <tt>Position</tt> and were moved to <tt>{@link Scheduler}</tt>
-     * ready to be sent.
-     */
-    protected abstract void disableFinishedTasks();
 
     /**
      * If given implementation of <tt>TaskRunner</tt> can only run its <tt>{@link TaskRunnerEngine}</tt>
@@ -147,7 +93,7 @@ public abstract class TaskRunner<T> {
         addNewTask(
                 EBaseTask.INSTANT_RUN_ONCE,
                 config.INSTANT_RUN_ONCE_INTERVAL,
-                true, null, false, false,
+                true, null, false, null,
                 this::runAllOnStart);
     }
 
@@ -155,8 +101,6 @@ public abstract class TaskRunner<T> {
     // RUN, STOP
     // =============================================================================================
     public void startTaskLoop(ProblemArr problems) {
-        enableUnfinishedTasks();
-
         // this also starts TaskRunnerEngine
         adjustInterval(true, problems);
     }
@@ -175,7 +119,7 @@ public abstract class TaskRunner<T> {
             boolean active,
             @Nullable Integer nReps,
             boolean storeTime,
-            boolean selfSetNextRun,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NonNull Runnable callback) {
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
@@ -183,11 +127,12 @@ public abstract class TaskRunner<T> {
         tasks.add(new LoopTask(
                 id, interval,
                 active, timeNextRun, nReps,
-                storeTime, selfSetNextRun,
+                storeTime, nextRunSetter,
                 callback));
     }
 
     // ---------------------------------------------------------------------------------------------
+
     /**
      * Default <tt>{@link TaskParams}</tt> if <tt>params = null</tt> is passed here:
      * <ul>
@@ -195,6 +140,7 @@ public abstract class TaskRunner<T> {
      * <li><tt>nReps = null</tt></li>
      * <li><tt>forceRestart = false</tt></li>
      * </ul>
+     *
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskParams}</tt> enable params
      */
@@ -209,7 +155,7 @@ public abstract class TaskRunner<T> {
             return;
 
         task.active = true;
-        task.nReps = params.nReps;
+        setNReps(task, params);
 
         if (params.runOnStart)
             instantRunTask(task);
@@ -217,6 +163,13 @@ public abstract class TaskRunner<T> {
             setTaskTime(task, util.getCurrentTimestamp() + task.interval);
 
         adjustInterval(false, null);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void setNReps(@NonNull LoopTask task, @NonNull TaskParams params) {
+        if (task.nReps == null && params.nReps != null)
+            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL , TAG);
+        task.nReps = params.nReps;
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -241,32 +194,19 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public void setTaskInterval(@NonNull Enum id, int interval) {
+    protected void setTaskInterval(@NonNull Enum id, int interval) {
         getTask(id).interval = interval;
     }
 
     // ---------------------------------------------------------------------------------------------
-    protected void setTaskActive(Enum id, boolean active) {
+    private void setTaskActive(Enum id, boolean active) {
         getTask(id).active = active;
     }
-
-//    // ----------------------------------------------------------------------------------------------
-//    public void enableOneRunTask(@NonNull Enum id, T input) {
-//        TaskParams params = new TaskParams(false, 1, false);
-//        enableTaskAndAdjust(id, params, input);
-//    }
-//
-//    // ----------------------------------------------------------------------------------------------
-//    public void setTaskTimeNext(@NonNull Enum id, int interval) {
-//        LoopTask task = getTask(id);
-//        task.interval = interval;
-//        setTaskTime(task, util.getCurrentTimestamp() + interval);
-//        adjustInterval();
-//    }
 
 
     // RUN ONE TASK
     // =============================================================================================
+
     /**
      * Runs immediately single <tt>LoopTask</tt> that is waiting for fresh <tt>input</tt>.
      * <br><br>
@@ -311,7 +251,7 @@ public abstract class TaskRunner<T> {
                 if (!shouldRunTask(task, timeNow))
                     continue;
 
-                if (!task.selfSetNextRun)
+                if (task.nextRunSetter == null)
                     setTaskNextRun(task, timeNow);
 
                 runList.add(task);
@@ -340,7 +280,7 @@ public abstract class TaskRunner<T> {
     }
 
     // ----------------------------------------------------------------------------------------------
-    public void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
+    private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
         if (task.nReps != null) {
             task.nReps--;
             task.active = (task.nReps > 0);    // adjustInterval() will be called after all tasks have run
@@ -363,16 +303,23 @@ public abstract class TaskRunner<T> {
 
     // ---------------------------------------------------------------------------------------------
     private void adjustInterval(boolean forceRestart, @Nullable ProblemArr problems) {
-        disableFinishedTasks();
+        setSuccessDependantTasks();
 
         int minInterval = getMinInterval();
 
-        if (minInterval == loopInterval && ! forceRestart)
+        if (minInterval == loopInterval && !forceRestart)
             return;
 
         loopInterval = minInterval;
-        if (problems == null ) problems = checkProblems();
+        if (problems == null) problems = checkProblems();
         engine.restartLoop(problems, minInterval);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private void setSuccessDependantTasks() {
+        for (LoopTask task : tasks)
+            if (task.nextRunSetter != null)
+                setTaskActive(task.id, task.nextRunSetter.shouldRun(task.id));
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -427,11 +374,12 @@ public abstract class TaskRunner<T> {
         String inputClass = input == null ? "Void" : input.getClass().getSimpleName();
         throw MException.get(EProdException.BAD_INPUT_FOR_TASK_RUNNER,
                 "Required input: " + this.input.getClass().getSimpleName() +
-                " => received input: " + inputClass,
+                        " => received input: " + inputClass,
                 TAG);
     }
 
     // ----------------------------------------------------------------------------------------------
+
     /**
      * This callback will always only run once since its only action is to set itself inactive.
      * <br><br>Its purpose is to force <tt>adjustInterval</tt> to set <tt>TaskRunner's interval</tt>
@@ -446,7 +394,7 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private boolean isVoidInputType(){
+    private boolean isVoidInputType() {
         return this.input instanceof Void;
     }
 

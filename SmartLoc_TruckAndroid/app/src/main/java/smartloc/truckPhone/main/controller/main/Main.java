@@ -400,17 +400,17 @@ public class Main extends Application implements Application.ActivityLifecycleCa
             return true;
         }
 
-        // PHONE GPS -> TRACKING
-        if (appState.isTrackingOn()) {
-            if (appState.isGpsOn())
-//            if (Main.getInstance().getLocTracker().isGpsOn())
-                locActivator.enableTracking();
-            else {
-                locActivator.disableTracking();
-                if (activity != null)
-                    Dialogs.askTurnOnGps(activity);
-            }
-        }
+//        // PHONE GPS -> TRACKING
+//        if (appState.isTrackingOn()) {
+//            if (appState.isGpsOn())
+////            if (Main.getInstance().getLocTracker().isGpsOn())
+//                locActivator.enableTracking();
+//            else {
+//                locActivator.disableTracking();
+//                if (activity != null)
+//                    Dialogs.askTurnOnGps(activity);
+//            }
+//        }
 
         // FIREBASE
         if (!appState.isGooglePlayServicesAvailable())
@@ -532,7 +532,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         locActivator.disableTracking();
 
         // Give EventReport a chance to get location and report app-kill.
-        WaitingThread waitingThread = WaitingUtils.justStartWaiting(config.CHECK_REQUIREMENTS_FAST_INTERVAL * 2);
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.CHECK_REQUIREMENTS_FAST_INTERVAL * 2));
         waitingThread.threadJoin();
 
 //        activity.finish();

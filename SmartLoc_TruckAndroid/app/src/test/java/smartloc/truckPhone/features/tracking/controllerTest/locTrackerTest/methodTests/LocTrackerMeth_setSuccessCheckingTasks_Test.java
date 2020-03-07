@@ -1,6 +1,5 @@
-package smartloc.truckPhone.globals.components.taskRunner.methodTests;
+package smartloc.truckPhone.features.tracking.controllerTest.locTrackerTest.methodTests;
 
-import org.junit.After;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -9,8 +8,10 @@ import org.junit.runners.MethodSorters;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
+
+// =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_RunTasks_Test {
+public class LocTrackerMeth_setSuccessCheckingTasks_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -18,67 +19,55 @@ public class TaskRunnerMeth_RunTasks_Test {
     public void setUp() throws Exception {
     }
 
-    @After
-    public void tearDown() throws Exception {
+
+    // CHECK PACKETS WAITING FOR POSITION ON START
+    // ============================================================================================
+    @Test
+    public void d02_with_hasPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__doesntDeactivateIt() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // RUNTASK()
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void d04_with_noPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__deactivatesIt() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void f06_with_hasPacketsWaitingPosition_andLocTrackerIsStarted__RELEASEPACKETSWAITING_isActivated() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void f08_with_noPacketsWaitingPosition_andLocTrackerIsStarted__RELEASEPACKETSWAITING_isNOTActivated() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+
+    // CHECK PACKETS WAITING FOR POSITION IN adjustInterval
     // =============================================================================================
     @Test
-    public void h02_runTask__whenVoid__runsSingleTask() {
+    public void l14_adjustInterval_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void h03_runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // RUNALLTASKS()
-    // =============================================================================================
-    @Test
-    public void j04_runAllTasks__whenVoid__runsAllTasks() {
+    public void l15_adjustInterval_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void j05_runAllTasks__whenNotVoid__runsAllTasks_withReceivedInputValue() {
+    public void l16_adjustInterval_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void j06_runAllTasks__runsOnlyTasks_thatQualifyForRunning_andSkipsAllTheRest() {
-        // should skip tasks that are not active
-        // should skip tasks that have nReps and nReps==0
-        // should skip all tasks that have timeNextruns and it is not due yet
+    public void l21_adjustInterval_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void j07_runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void j08_runAllTasks__whenTaskHasNReps_andGotDownToZeroReps__theTaskIsDisabled_andIntervalIsAdjusted() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void j09_runAllTasks__ifTaskHasSaveTime__nextTimeRun_isSavedInStorage() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void j10_runAllTasks__runsTasks_inOrderOfAddingTasks() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-
     }
 }

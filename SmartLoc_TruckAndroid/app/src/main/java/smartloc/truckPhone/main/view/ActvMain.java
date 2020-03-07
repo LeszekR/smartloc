@@ -199,7 +199,7 @@ public class ActvMain extends BaseActivity {
                     getResources().getString(R.string.button_yes));
             msgBox.setPositiveButtonListener(v -> {
                         trackingAutoActivator.disable();
-                        locActivator.enableTracking();
+                        locActivator.enableTracking(null);
                         msgBox.dismiss();
                     }
             );

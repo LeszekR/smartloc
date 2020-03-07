@@ -9,6 +9,9 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.truckPhone.exceptions.EProdException;
+import smartloc.truckPhone.exceptions.MException;
+import smartloc.truckPhone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.ReqsStorage;
@@ -27,9 +30,9 @@ import smartloc.truckPhone.netGsmComm.model.packet.Packet;
  */
 //==================================================================================================
 @Singleton
-public class Sender {
+public class Sender implements ILoopTaskSuccessChecker {
 
-    private static final String LOG_TAG = "Sender";
+    private static final String TAG = "Sender";
 
     private Config config;
     private AppState appState;
@@ -67,6 +70,15 @@ public class Sender {
         this.reqsStorage = reqsStorage;
         this.compositePacketFactory = compositePacketFactory;
 //        this.authenticationChecker = authenticationChecker;
+    }
+
+    
+    // ILocTaskSuccessDependent
+    // ============================================================================================
+    @Override
+    public boolean shouldRun(Enum id) {
+        // TODO return true if SEND_OLC_PACKETS was successfull - all old packets have been sent
+        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 
 
@@ -147,10 +159,10 @@ public class Sender {
             return;
 
 //        // TODO usunąć logi po testach
-//        MyLog.d(LOG_TAG, "******************************");
+//        MyLog.d(TAG, "******************************");
 //        DebugSettings.logAllPacketsInList(packetsToSend, true);
 //        DebugSettings.logAllPacketsInList(allPacketsNotBeingSent, true);
-//        MyLog.d(LOG_TAG, "******************************");
+//        MyLog.d(TAG, "******************************");
 
         List<CompositePacket> compositePackets = mergeIntoCompositePackets(allPacketsNotBeingSent);
 

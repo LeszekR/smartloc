@@ -13,6 +13,7 @@ import androidx.annotation.Nullable;
 import io.reactivex.Scheduler;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.Position;
+import smartloc.truckPhone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.model.packet.EPacketToServer;
@@ -29,7 +30,7 @@ import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
  * immediate sending to server.
  */
 @Singleton
-public class SchedulerPositionedWaitingRoom {
+public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -52,6 +53,13 @@ public class SchedulerPositionedWaitingRoom {
         this.schedulerOutbox = schedulerOutbox;
         this.sender = sender;
         this.packetUtil = packetUtil;
+    }
+
+
+    // ILoopTaskSuccessChecker
+    // ============================================================================================
+    public boolean shouldRun(Enum id) {
+        return !locStorage.getPacketsWaitingForPosition().isEmpty();
     }
 
 

@@ -10,9 +10,10 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_CheckProblems_Test {
+public class TaskRunnerMeth_Constructor_Test {
 
     private final String TAG = getClass().getSimpleName();
+
 
     @Before
     public void setUp() throws Exception {
@@ -23,30 +24,28 @@ public class TaskRunnerMeth_CheckProblems_Test {
     }
 
 
-    // CHECK PROBLEMS
+    // CONSTRUCTOR
     // =============================================================================================
     @Test
-    public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
-        // check each problem from LocTracker checklist
+    public void b02_whenTaskRunnerIsCreated__forEachStoreTimeTask_restoresTimeNextRun() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
+    public void b04_whenTaskRunnerIsCreated__forEachNoStoreTimeTask_setsTimeMinus1() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
-        // check each problem from MainLoop checklist
+    public void a03_createTasks() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
+    public void a05_addNewTask() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

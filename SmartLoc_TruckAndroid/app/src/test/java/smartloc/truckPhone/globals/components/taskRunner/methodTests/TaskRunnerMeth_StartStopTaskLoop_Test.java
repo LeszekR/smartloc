@@ -10,10 +10,9 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_UnFinishedTasks_Test {
+public class TaskRunnerMeth_StartStopTaskLoop_Test {
 
     private final String TAG = getClass().getSimpleName();
-
 
     @Before
     public void setUp() throws Exception {
@@ -24,29 +23,16 @@ public class TaskRunnerMeth_UnFinishedTasks_Test {
     }
 
 
-
-    // ENABLE-DISABLE UNFINISHED TASKS
+    // START STOP TASK LOOP()
     // =============================================================================================
     @Test
-    public void l14_enableUnfinishedTasks_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
+    public void c14_startTaskLoop__startsTaskRunnerEngine() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void l16_enableUnfinishedTasks_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void l20_disableFinishedTasks_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void l21_disableFinishedTasks_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {
+    public void c15_stopTaskLoop__stopsTaskRunnerEngine() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

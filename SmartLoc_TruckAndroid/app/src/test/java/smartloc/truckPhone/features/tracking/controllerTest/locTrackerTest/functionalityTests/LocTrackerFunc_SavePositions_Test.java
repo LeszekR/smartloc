@@ -1,4 +1,4 @@
-package smartloc.truckPhone.features.tracking.controllerTest.methodTests;
+package smartloc.truckPhone.features.tracking.controllerTest.locTrackerTest.functionalityTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -12,7 +12,7 @@ import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 // =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerMeth_StartStopSpeed_Test {
+public class LocTrackerFunc_SavePositions_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -24,36 +24,25 @@ public class LocTrackerMeth_StartStopSpeed_Test {
     public void tearDown() throws Exception {
     }
 
-    // SPEEDUPTRACKING()
+
+    // SAVIG POSITIONS
     // ============================================================================================
     @Test
-    public void d02_speedUpTracking__speedsUpSavingPosition() {
+    public void d02_withTrackingPossible__savesPositionAtRegularInterval() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // SLOWDOWNTRACKING()
+    // SPEED UP TRACKING
     // ============================================================================================
     @Test
-    public void f04_slowDownTracking__slowsDownSavingPosition() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    // STARTTASKLOOP() - STOPTASKLOOP()
-    // ============================================================================================
-    @Test
-    public void h06_stopTaskLoop__stopsBothLocProviders() {
+    public void f04_speedUpTracking__makesPositionSaveFast() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void h08_startTaskLoop__whenGPSAvailable__startsLocProviderGPS() {
+    public void f06_speedUpTracking__slowsDown_afterTimeout() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
-    @Test
-    public void h10_startLoop__whenGPSUnavailable__startsLocProviderNET() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
 }

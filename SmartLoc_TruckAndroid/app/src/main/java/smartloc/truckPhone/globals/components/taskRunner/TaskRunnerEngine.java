@@ -26,7 +26,7 @@ import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
  *  *       <br>Example: <tt>{@link LocationManager}</tt>.</li>
  * </ul>
  * <br>IMPORTANT:
- * <br>The <tt>TasRunnerEngine's</tt> native method triggering regular calls to <tt>runListenerTasks</tt>
+ * <br>The <tt>TaskRunnerEngine's</tt> native method triggering regular calls to <tt>runListenerTasks</tt>
  * must guarantee calling it also at start (without delay) to guarantee immediate run of all
  * <tt>TaskRunner's</tt> tasks whose <tt>timeNextRun</tt> has expired.
  * <br><br>

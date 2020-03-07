@@ -25,7 +25,7 @@ public class EventReport {
 
         // This creates circular dependency.
         // It is necessary for LocTracker to report its switching off.
-        locTracker.setEventReport(this);
+//        locTracker.setEventReport(this);
     }
 
     // ----------------------------------------------------------------------------------------------

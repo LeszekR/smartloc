@@ -28,25 +28,25 @@ public class TaskRunnerFunc_RunDueTasksOnStart_Test {
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
     // ============================================================================================
     @Test
-    public void c28_whenTasrRunnerCreated__tasksWithoutSaveTime_runImmediately() {
-//        when created TaskRunner then all tasks with no saveTime run
-//        when created TaskRunner then all tasks with saveTime run if time due
+    public void c28_whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
+//        when created TaskRunner then all tasks with no storeTime run
+//        when created TaskRunner then all tasks with storeTime run if time due
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c29_whenTaskRunnerCreated__saveTimeTasks_dontRunUnlessDue() {
+    public void c29_whenTaskRunnerCreated__storeTimeTasks_dontRunUnlessDue() {
 //        when stopped and started TaskRunner then only tasks with timeNextRun expired run   others dont
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c30_whenStopAndStart__TasksWithoutSaveTime_dontRunUnlessDue() {
+    public void c30_whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c31_whenStopAndStart__saveTimeTasks_dontRunUnlessDue() {
+    public void c31_whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

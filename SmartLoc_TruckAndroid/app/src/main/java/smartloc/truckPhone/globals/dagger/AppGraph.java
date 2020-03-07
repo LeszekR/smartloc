@@ -25,6 +25,7 @@ import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.features.tracking.model.PositionFactory;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.ProblemFixer;
+import smartloc.truckPhone.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
@@ -94,10 +95,12 @@ public interface AppGraph {
     AuthenticationChecker authenticationChecker();
     AppState appState();
     VisibilityChecker visibilityChecker();
-    Info info();
     Util util();
     HttpsTester httpsTester();
     DebugSettings debugSettings();
+
+    Info info();
+    Reminders reminders();
 
     GlobalJavascriptInterface javascriptInterface();
 

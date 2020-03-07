@@ -49,7 +49,7 @@ public class Config {
     // ........................................................................
     public final int CHECK_REQUIREMENTS_INTERVAL = 60;
     // TODO to millisecs are to work - modify all intervals use in the app
-    public final int CHECK_REQUIREMENTS_FAST_INTERVAL = 100;  // milliseconds!
+    public final double CHECK_REQUIREMENTS_FAST_INTERVAL = 0.5;  // milliseconds!
     public final int SLOW_DOWN_CHECK_REQS_INTERVAL = 120;
 
     public final int CHECK_SERVER_INTERVAL = 60;

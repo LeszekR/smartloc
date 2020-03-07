@@ -52,7 +52,7 @@ public class TrackingAutoActivator {
             Date now = new Date();
 
             if( activateDate.before(now) ) {
-                locActivator.enableTracking();
+                locActivator.enableTracking(null);
                 this.disable();
 //
 //                // update tracking state_list_button_main

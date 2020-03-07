@@ -1,4 +1,4 @@
-package smartloc.truckPhone.features.tracking.controllerTest.functionalityTests;
+package smartloc.truckPhone.features.tracking.controllerTest.locTrackerTest.methodTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -12,7 +12,7 @@ import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 // =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerFunc_ShowInfo_Test {
+public class LocTrackerMeth_StartStopSpeed_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -24,23 +24,36 @@ public class LocTrackerFunc_ShowInfo_Test {
     public void tearDown() throws Exception {
     }
 
-
-    // SHOWING TRACKING INFO
+    // SPEEDUPTRACKING()
     // ============================================================================================
     @Test
-    public void d02_onTrackingBecameUnavailable__runAllTasksShowsReminders_withTitleTrackingIsImpossible_andProblemsThatWereFound() {
+    public void d02_speedUpTracking__speedsUpSavingPosition() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
+    // SLOWDOWNTRACKING()
+    // ============================================================================================
     @Test
-    // ---------------------------------------------------------------------------------------------
-    public void d04_onTrackingBecameUnavailable_andAppNotVisible__runAllTasksShowsNotification() {
+    public void f04_slowDownTracking__slowsDownSavingPosition() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
+    // STARTTASKLOOP() - STOPTASKLOOP()
+    // ============================================================================================
     @Test
+    public void h06_stopTaskLoop__stopsBothLocProviders() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
     // ---------------------------------------------------------------------------------------------
-    public void d06_onTrackingBecameUnavailable_andMainAcrivityOnTop__runAllTasksChangesTrackingButton() {
+    @Test
+    public void h08_startTaskLoop__whenGPSAvailable__startsLocProviderGPS() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void h10_startLoop__whenGPSUnavailable__startsLocProviderNET() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

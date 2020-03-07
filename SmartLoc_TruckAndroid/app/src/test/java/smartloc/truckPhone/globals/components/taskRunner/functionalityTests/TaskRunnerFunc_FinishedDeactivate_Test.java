@@ -33,7 +33,7 @@ public class TaskRunnerFunc_FinishedDeactivate_Test {
     }
 
     @Test
-    public void c19_withTasksDependentOnExternalDataFinished__RELEASE_PACKETS_WAITING_deactivates_andIntervalIsAdjusted() {
+    public void c19_withTask_RELEASE_PACKETS_WAITING_finished__taskTDactivates_andIntervalIsAdjusted() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 

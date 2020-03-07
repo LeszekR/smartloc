@@ -7,6 +7,7 @@ public enum EProdException implements IException {
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
     LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),
     LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps"),
+    LOOP_TASK_NREPS_NULL ("This task has nReps=null - cannot set nReps from TaskParams"),
     NOT_IMPLEMENTED_METHOD ("Method not implemented yet"),
     PACKET_TYPE_UNKNOWN("Packet type unknown"),
     PACKET_TYPE_ERROR("Packet type missing"),
