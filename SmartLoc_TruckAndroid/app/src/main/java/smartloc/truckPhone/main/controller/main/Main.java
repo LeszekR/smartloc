@@ -532,7 +532,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         locActivator.disableTracking();
 
         // Give EventReport a chance to get location and report app-kill.
-        WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.CHECK_REQUIREMENTS_FAST_INTERVAL * 2));
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting((int) (config.INTERVAL_CHECK_REQUIREMENTS_FAST * 2));
         waitingThread.threadJoin();
 
 //        activity.finish();

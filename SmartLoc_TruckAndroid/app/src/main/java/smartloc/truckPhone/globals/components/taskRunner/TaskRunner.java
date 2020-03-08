@@ -13,7 +13,6 @@ import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.Info;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.truckPhone.main.model.AppState;
-import smartloc.truckPhone.utils.Util;
 
 
 // =================================================================================================
@@ -22,12 +21,11 @@ public abstract class TaskRunner<T> {
     private static final String TAG = "TaskRunner";
 
     private ArrayList<LoopTask> tasks = new ArrayList<>();
-    private int loopInterval;
+    private long loopInterval;
 
     protected Config config;
     private TaskRunnerEngine<T> engine;
     private StorageBase storage;
-    private Util util;
 
     private enum EBaseTask {INSTANT_RUN_ONCE}
 
@@ -77,13 +75,11 @@ public abstract class TaskRunner<T> {
     public TaskRunner(
             @NonNull Config config,
             @NonNull StorageBase storage,
-            @NonNull TaskRunnerEngine<T> engine,
-            @NonNull Util util) {
+            @NonNull TaskRunnerEngine<T> engine) {
 
         this.config = config;
         this.engine = engine;
         this.storage = storage;
-        this.util = util;
 
         createTasks();
 
@@ -92,7 +88,7 @@ public abstract class TaskRunner<T> {
         // are long so they do not guarantee immediate run.
         addNewTask(
                 EBaseTask.INSTANT_RUN_ONCE,
-                config.INSTANT_RUN_ONCE_INTERVAL,
+                config.INTERVAL_INSTANT_RUN_ONCE,
                 true, null, false, null,
                 this::runAllOnStart);
     }
@@ -102,7 +98,7 @@ public abstract class TaskRunner<T> {
     // =============================================================================================
     public void startTaskLoop(ProblemArr problems) {
         // this also starts TaskRunnerEngine
-        adjustInterval(true, problems);
+        adjustEngineSpeed_ifShould(true, problems);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -115,7 +111,7 @@ public abstract class TaskRunner<T> {
     // =============================================================================================
     protected void addNewTask(
             @NonNull Enum id,
-            int interval,
+            long interval,
             boolean active,
             @Nullable Integer nReps,
             boolean storeTime,
@@ -144,7 +140,7 @@ public abstract class TaskRunner<T> {
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskParams}</tt> enable params
      */
-    public synchronized void enableTaskAndAdjust(@NonNull Enum id, @Nullable TaskParams params) {
+    public synchronized void enableTask(@NonNull Enum id, @Nullable TaskParams params) {
         if (params == null)
             params = new TaskParams();
 
@@ -160,9 +156,9 @@ public abstract class TaskRunner<T> {
         if (params.runOnStart)
             instantRunTask(task);
         else
-            setTaskTime(task, util.getCurrentTimestamp() + task.interval);
+            setTaskTime(task, timeMillisNow() + task.interval);
 
-        adjustInterval(false, null);
+        adjustEngineSpeed_ifShould(false, null);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -176,25 +172,26 @@ public abstract class TaskRunner<T> {
     private void instantRunTask(@NonNull LoopTask task) {
         if (isVoidInputType()) {
             runTask(task.id, null);
-            setTaskTime(task, util.getCurrentTimestamp() + task.interval);
+            setTaskTime(task, timeMillisNow() + task.interval);
         } else {
             activateInstantRun(true);
             setTaskTime(task, -1);
         }
     }
 
+    // ---------------------------------------------------------------------------------------------
     private void activateInstantRun(boolean active) {
         setTaskActive(EBaseTask.INSTANT_RUN_ONCE, active);
     }
 
     // ---------------------------------------------------------------------------------------------
-    public synchronized void disableTaskAndAdjust(@NonNull Enum id) {
+    public synchronized void disableTask(@NonNull Enum id) {
         getTask(id).active = false;
-        adjustInterval(false, null);
+        adjustEngineSpeed_ifShould(false, null);
     }
 
     // ---------------------------------------------------------------------------------------------
-    protected void setTaskInterval(@NonNull Enum id, int interval) {
+    protected void setTaskInterval(@NonNull Enum id, long interval) {
         getTask(id).interval = interval;
     }
 
@@ -235,7 +232,7 @@ public abstract class TaskRunner<T> {
         for (LoopTask loopTask : tasksReadyToRun)
             loopTask.callback.run();
 
-        adjustInterval(false, null);
+        adjustEngineSpeed_ifShould(false, null);
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -243,7 +240,7 @@ public abstract class TaskRunner<T> {
 
         ArrayList<LoopTask> runList = new ArrayList<>();
 
-        long timeNow = util.getCurrentTimestamp();
+        long timeNow = timeMillisNow();
 
         synchronized (this) {
             for (LoopTask task : tasks) {
@@ -265,13 +262,27 @@ public abstract class TaskRunner<T> {
         if (!task.active)
             return false;
 
-        if (task.timeNextRun > timeNow)
+        if (notDueYet(task, timeNow))
             return false;
 
         if (taskRepsFinished(task))
             return false;
 
         return true;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
+     * <tt>{@link Config#INTERVAL_MARGIN}</tt> ms to make sure that <tt>runAllTasks()</tt> runs the
+     * task even when slightly imprecise time is returned by the OS (computer clock does not
+     * guarantee full precision).
+     * @param task <tt>LoopTask</tt> being checked if should run now
+     * @param timeNow time of current call to <tt>runAllTasks()</tt>
+     * @return
+     */
+    private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
+        return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -283,7 +294,7 @@ public abstract class TaskRunner<T> {
     private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
         if (task.nReps != null) {
             task.nReps--;
-            task.active = (task.nReps > 0);    // adjustInterval() will be called after all tasks have run
+            task.active = (task.nReps > 0);    // adjustEngineSpeed_ifShould() will be called after all tasks have run
             throwIfRepsLessZero(task);
         }
         if (task.active)
@@ -302,16 +313,17 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private void adjustInterval(boolean forceRestart, @Nullable ProblemArr problems) {
+    private void adjustEngineSpeed_ifShould(boolean forceRestart, @Nullable ProblemArr problems) {
         setSuccessDependantTasks();
 
-        int minInterval = getMinInterval();
-
+        long minInterval = getMinInterval(timeMillisNow());
         if (minInterval == loopInterval && !forceRestart)
             return;
-
         loopInterval = minInterval;
-        if (problems == null) problems = checkProblems();
+
+        if (problems == null)
+            problems = checkProblems();
+
         engine.restartLoop(problems, minInterval);
     }
 
@@ -323,18 +335,39 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private int getMinInterval() {
-        int minInterval = Integer.MAX_VALUE;
+    private long getMinInterval(long timeNow) {
+        long minInterval = Long.MAX_VALUE;
 
         for (LoopTask task : tasks) {
+
             if (!task.active)
                 continue;
             if (taskRepsFinished(task))
                 continue;
+
             if (task.interval < minInterval)
                 minInterval = task.interval;
+
+            long timeLeft = timeToNextRun(task, timeNow);
+            if (timeLeft < minInterval)
+                minInterval = timeLeft;
         }
         return minInterval;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    /**
+     * Returned time must be doable for <tt>{@link TaskRunnerEngine}</tt> so in case it is less
+     * than zero or less than assumed shortest possible interval - we return the shortest possible
+     * one.
+     * @param task <tt>LoopTask</tt> being checked
+     * @param timeNow current time of this adjust interval call
+     * @return interval for <tt>TaskRunnerEngine</tt>
+     */
+    private long timeToNextRun(@NonNull LoopTask task, long timeNow) {
+        return Math.max(
+                task.timeNextRun - timeNow,
+                config.INTERVAL_INSTANT_RUN_ONCE);
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -382,8 +415,8 @@ public abstract class TaskRunner<T> {
 
     /**
      * This callback will always only run once since its only action is to set itself inactive.
-     * <br><br>Its purpose is to force <tt>adjustInterval</tt> to set <tt>TaskRunner's interval</tt>
-     * to minimum in <tt>enableTaskAndAdjust</tt>, and thus make it <tt>runAllTasks</tt> immediately.
+     * <br><br>Its purpose is to force <tt>adjustEngineSpeed_ifShould</tt> to set <tt>TaskRunner's interval</tt>
+     * to minimum in <tt>enableTask</tt>, and thus make it <tt>runAllTasks</tt> immediately.
      * <br><br>
      * This is necessary when some other <tt>{@link LoopTask}</tt> gets enabled and has
      * <tt>runOnStart=true</tt> but its <tt>interval</tt> and current <tt>TaskRunner's interval</tt>
@@ -404,5 +437,10 @@ public abstract class TaskRunner<T> {
         if (task.nReps < 0)
             throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO,
                     "task: " + task.id.name() + ", nReps: " + task.nReps.toString(), TAG);
+    }
+    
+    // ---------------------------------------------------------------------------------------------
+    protected long timeMillisNow() {
+        return System.currentTimeMillis();
     }
 }

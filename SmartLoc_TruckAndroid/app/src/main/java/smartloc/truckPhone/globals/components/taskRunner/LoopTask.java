@@ -31,7 +31,7 @@ public class LoopTask {
     @NonNull public Enum id;
 
     /** Interval between subsequent runs of this <tt>LoopTask</tt> - in seconds */
-    public int interval;
+    public long interval;
 
     public boolean active;
 

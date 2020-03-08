@@ -19,7 +19,7 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
- * <tt>{@link LocProvider}</tt> in its <tt>{@link TaskRunnerEngine#runListenerTasks}</tt>.
+ * <tt>{@link LocProvider}</tt> in its <tt>{@link TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
  * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
  */
 //==================================================================================================
@@ -36,7 +36,7 @@ abstract class LocProviderBase implements LocationListener {
     private String providerType;
 
     @Getter private boolean isRunning = false;
-    @Getter private int lastInterval = -1;
+    @Getter private long lastInterval = -1;
     @Nullable private Location lastLocation = null;
 
 
@@ -75,7 +75,7 @@ abstract class LocProviderBase implements LocationListener {
 
     // PUBLIC
     //==============================================================================================
-    public void startTracking(int interval) {
+    public void startTracking(long interval) {
         // TODO see if this check can be removed once AppState.checkForTracking() is fully implemented
         if (!checkPermission())
             return;
@@ -101,7 +101,7 @@ abstract class LocProviderBase implements LocationListener {
     }
 
     //----------------------------------------------------------------------------------------------
-    void restartTracking(int interval) {
+    void restartTracking(long interval) {
         stopTracking();
         startTracking(interval);
     }

@@ -28,7 +28,7 @@ public class TaskRunnerFunc_AdjustRestart_Test {
     // SAVE RESOURCES - ONLY ADJUST INTERVAL WHEN NECESSARY, ONLY RESTART WHEN NECESSARY
     // ============================================================================================
     @Test
-    public void c20_whenNewIntervalSame__adjustInterval__intervalIsNotChanged() {
+    public void c20_whenNewIntervalSame__adjustEngineSpeed_ifShould__intervalIsNotChanged() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
@@ -43,7 +43,7 @@ public class TaskRunnerFunc_AdjustRestart_Test {
     }
 
     @Test
-    public void c24_whenIntervalUnchanged__thenAdjustIntervalDoesntCallRestart() {
+    public void c24_whenIntervalUnchanged__thenadjustEngineSpeed_ifShouldDoesntCallRestart() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 

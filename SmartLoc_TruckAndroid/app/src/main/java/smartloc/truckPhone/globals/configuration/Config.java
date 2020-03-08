@@ -24,9 +24,6 @@ public class Config {
 
     // SERVER ADDRESS
     // ........................................................................
-    /**
-     * Adres IP serwera
-     */
 //    public final String SERVER_IP_WEB = "31.179.162.230";
     public final String SERVER_IP_WEB = "smartloc.pl";
     public final String SERVER_IP_EMULATOR = "10.0.2.2";
@@ -42,43 +39,43 @@ public class Config {
 
     // TASK RUNNER
     // ........................................................................
-    public final int INSTANT_RUN_ONCE_INTERVAL = 1;    // runs once TaskRunner's timeNextRun-expired tasks
+    public final long INTERVAL_MARGIN = 20;
+    public final long INTERVAL_INSTANT_RUN_ONCE = 1000;    // runs once TaskRunner's timeNextRun-expired tasks
 
 
     // MAIN_TASK_RUNNER INTERVALS
     // ........................................................................
-    public final int CHECK_REQUIREMENTS_INTERVAL = 60;
-    // TODO to millisecs are to work - modify all intervals use in the app
-    public final double CHECK_REQUIREMENTS_FAST_INTERVAL = 0.5;  // milliseconds!
-    public final int SLOW_DOWN_CHECK_REQS_INTERVAL = 120;
+    public final long INTERVAL_CHECK_REQUIREMENTS = 60 * 1000;
+    public final long INTERVAL_CHECK_REQUIREMENTS_FAST = 500;
+    public final long INTERVAL_SLOW_DOWN_CHECK_REQS = 120 * 1000;
 
-    public final int CHECK_SERVER_INTERVAL = 60;
-    public final int AUTHENTICATION_INTERVAL = 5;
+    public final long INTERVAL_CHECK_SERVER = 60 * 1000;
+    public final long INTERVAL_AUTHENTICATION = 5 * 1000;
 
-    public final int CHECK_TRACKING_INTERVAL = 60;
-    public final int TRY_START_TRACKING_INTERVAL = 60;
-    public final int CHECK_LOCATING_RESTORED_INTERVAL = 15;
-    public final int AUTOSTART_TRACKING_INTERVAL = 60;
-    public final int SLOW_DOWN_TRACKING_INTERVAL = 60;
+    public final long INTERVAL_CHECK_TRACKING = 60 * 1000;
+    public final long INTERVAL_TRY_START_TRACKING = 60 * 1000;
+    public final long INTERVAL_CHECK_LOCATING_RESTORED = 15 * 1000;
+    public final long INTERVAL_AUTOSTART_TRACKING = 60 * 1000;
+    public final long INTERVAL_SLOW_DOWN_TRACKING = 60 * 1000;
 
-    public final int TRY_SEND_NOW_INTERVAL = 60;
-    public final int TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL = 3600;
-    public final int CHECK_OLD_PACKETS_INTERVAL = 3600;
-    public final int SEND_OLD_PACKETS_NOW_INTERVAL = 600;
+    public final long INTERVAL_TRY_SEND_NOW = 60 * 1000;
+    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = 3600 * 1000;
+    public final long INTERVAL_CHECK_OLD_PACKETS = 3600 * 1000;
+    public final long INTERVAL_SEND_OLD_PACKETS_NOW = 600 * 1000;
 
-    public final int REMINDER_INTERVAL = 3600;
-    public final int DELETE_OLD_MSGS_INTERVAL = 3600;
+    public final long INTERVAL_REMINDER = 3600 * 1000;
+    public final long INTERVAL_DELETE_OLD_MSGS = 3600 * 1000;
 
 
     // TRACKING
     // ........................................................................
-    public final int TRACKING_IMMEDIATE_INTERVAL = 2;       // immediate location read - e.g. event_report
-    public final int TRACKING_FAST_INTERVAL = 60;           // e.g. geofencing
-    public final int TRACKING_SLOW_INTERVAL = 900;          // default - location save
+    public final long INTERVAL_TRACKING_IMMEDIATE = 2 * 1000;       // immediate location read - e.g. event_report
+    public final long INTERVAL_TRACKING_FAST = 60 * 1000;           // e.g. geofencing
+    public final long INTERVAL_TRACKING_SLOW = 900 * 1000;          // default - location save
 
-    public final long TRACK_FAST_MAX_DURATION = 3600;                   // 1 hr
-    public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * 60;   // 5 min
-    public final int MAX_AGE_LAST_LOC = 5 * 60;
+    public final long TRACK_FAST_MAX_DURATION = 3600;               // 1 hr
+    public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * 60;    // 5 min
+    public final long MAX_AGE_LAST_LOC = 5 * 60 * 1000;
 
     // TODO: odkomentować po testach
     public final int MIN_DISTANCE_CHANGE_M = 10;
@@ -104,14 +101,6 @@ public class Config {
     // TODO: przestawić po testach na wersję produkcyjną
 //    public final int TRY_SEND_INTERVAL_MS = 1000 * 60;
     public final int TRY_SEND_INTERVAL_MS = 1000 * 15;
-
-    /**
-     * Minimalny czas pomiędzy odczytami kolejnych pozycji (w milisekundach)
-     */
-    // TODO: przestawić po testach na wersję produkcyjną
-//    public final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 60 * 10;    // 10 min
-//    public final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 5;
-    public final int LOCATION_READSAVE_INTERVAL_MS = 1000 * 30;
 
     /**
      * Max time for which last location is still regarded valid. After it passess

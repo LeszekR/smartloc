@@ -28,12 +28,12 @@ public class TaskRunnerFunc_SetTaskParams_Test {
     // SET TASK PARAMS
     // ============================================================================================
     @Test
-    public void c15_whenSetTaskInteval__taskIntervalIsChanged() {
+    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c16_activateTask__doesNotCallAdjustInterval() {
+    public void c16_activateTask__doesNotCalladjustEngineSpeed_ifShould() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 

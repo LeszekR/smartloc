@@ -99,7 +99,7 @@ public class LocActivator {
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
         TaskParams params = new TaskParams(false, 1, false);
-        mainLoop.enableTaskAndAdjust(EMainTask.AUTOSTART_TRACKING, params);
+        mainLoop.enableTask(EMainTask.AUTOSTART_TRACKING, params);
 
         // TODO add INFO - askTrackingUpdateStatus()? - other - clean-up info about tracking problems?
 //        // if ActvMain is on top now then update tracking button

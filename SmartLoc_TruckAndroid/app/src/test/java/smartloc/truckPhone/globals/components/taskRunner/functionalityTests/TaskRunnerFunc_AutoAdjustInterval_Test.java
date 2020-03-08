@@ -12,7 +12,7 @@ import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 // =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_AutoAdjustInterval_Test {
+public class TaskRunnerFunc_AutoadjustEngineSpeed_ifShould_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -28,12 +28,12 @@ public class TaskRunnerFunc_AutoAdjustInterval_Test {
     // INTERVAL ADJUSTS AUTOMATICALLY
     // ============================================================================================
     @Test
-    public void c26_whenNRepsTask_GetsDownToZero__adjustIntervalIsCalled() {
+    public void c26_whenNRepsTask_GetsDownToZero__adjustEngineSpeed_ifShouldIsCalled() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c27_whenSelfSetNextRunTask_turnsItselfOff__adjustIntervalIsCalled() {
+    public void c27_whenSelfSetNextRunTask_turnsItselfOff__adjustEngineSpeed_ifShouldIsCalled() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

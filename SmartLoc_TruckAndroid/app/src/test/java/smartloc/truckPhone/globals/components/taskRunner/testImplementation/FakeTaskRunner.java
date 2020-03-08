@@ -45,19 +45,19 @@ class FakeTaskRunner extends TaskRunner {
     protected void createTasks() {
 //        addNewTask(
 //                ETestTask.FAKE_HALF_SECOND,
-//                config.CHECK_REQUIREMENTS_FAST_INTERVAL,
+//                config.INTERVAL_CHECK_REQUIREMENTS_FAST,
 //                false, null, false,  false,
 //                this::incrHalfSecCount);
 //
 //        addNewTask(
 //                ETestTask.FAKE_TWO_SECOND,
-//                config.TRACKING_IMMEDIATE_INTERVAL,
+//                config.INTERVAL_TRACKING_IMMEDIATE,
 //                false, null, false,  false,
 //                this::incrTwoSecCount);
 //
 //        addNewTask(
 //                ETestTask.FAKE_FIFTEEN_MIN_STORETIME,
-//                config.TRACKING_SLOW_INTERVAL,
+//                config.INTERVAL_TRACKING_SLOW,
 //                , , ,  ,
 //                this::);
 //

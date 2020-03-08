@@ -26,7 +26,7 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
     // TASK_RUNNER_ENGINE
     // =============================================================================================
     @Override
-    public void startLoop(ProblemArr problems, int interval) {
+    public void startLoop(ProblemArr problems, long interval) {
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
     }
 

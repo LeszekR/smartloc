@@ -16,7 +16,6 @@ import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckPhone.utils.Util;
 
 
 // =================================================================================================
@@ -46,14 +45,13 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull AppState appState,
             @NonNull MainStorage mainStorage,
             @NonNull MainLoopTimer mainLoopTimer,
-            @NonNull Util util,
             @NonNull LocTracker locTracker,
             @NonNull LocActivator locActivator,
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender) {
 
-        super(config, mainStorage, mainLoopTimer, util);
+        super(config, mainStorage, mainLoopTimer);
 
         this.appState = appState;
         this.locTracker = locTracker;
@@ -98,14 +96,14 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.CHECK_REQUIREMENTS,
-                config.CHECK_REQUIREMENTS_INTERVAL,
+                config.INTERVAL_CHECK_REQUIREMENTS,
                 true, null, false,
                 null,
                 this::checkRequirements);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
-                config.SLOW_DOWN_CHECK_REQS_INTERVAL,
+                config.INTERVAL_SLOW_DOWN_CHECK_REQS,
                 false, null, false,
                 null,
                 this::slowDownCheckReqs);
@@ -115,14 +113,14 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.CHECK_SERVER,
-                config.CHECK_SERVER_INTERVAL,
+                config.INTERVAL_CHECK_SERVER,
                 true, null, false,
                 null,
                 this::checkServer);
 
         addNewTask(
                 EMainTask.AUTHENTICATION,
-                config.AUTHENTICATION_INTERVAL,
+                config.INTERVAL_AUTHENTICATION,
                 false, null, false,
                 null,
                 this::authentication);
@@ -132,28 +130,28 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.CHECK_TRACKING,
-                config.CHECK_TRACKING_INTERVAL,
+                config.INTERVAL_CHECK_TRACKING,
                 true, null, false,
                 null,
                 this::checkTracking);
 
         addNewTask(
                 EMainTask.TRY_START_TRACKING,
-                config.TRY_START_TRACKING_INTERVAL,
+                config.INTERVAL_TRY_START_TRACKING,
                 true, null, false,
                 null,
                 this::tryStartTracking);
 
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
-                config.AUTOSTART_TRACKING_INTERVAL,
+                config.INTERVAL_AUTOSTART_TRACKING,
                 true, null, true,
                 null,
                 this::autostartTracking);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_TRACKING,
-                config.SLOW_DOWN_TRACKING_INTERVAL,
+                config.INTERVAL_SLOW_DOWN_TRACKING,
                 false, null, true,
                 null,
                 this::slowDownTracking);
@@ -163,7 +161,7 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                config.CHECK_LOCATING_RESTORED_INTERVAL,
+                config.INTERVAL_CHECK_LOCATING_RESTORED,
                 false, null, true,
                 waitingRoom,
                 this::releasePacketsIfLocatingRestored);
@@ -173,27 +171,27 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.TRY_SEND_NOW,
-                config.TRY_SEND_NOW_INTERVAL,
+                config.INTERVAL_TRY_SEND_NOW,
                 true, null, false,
                 null,
                 this::trySendNow);
 
         addNewTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
-                config.TRY_SEND_ROUTE_VIA_NETWORK_INTERVAL,
+                config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
                 true, null, true,
                 null,
                 this::trySendRouteViaNetwork);
 
         addNewTask(
                 EMainTask.CHECK_OLD_PACKETS,
-                config.CHECK_OLD_PACKETS_INTERVAL,
+                config.INTERVAL_CHECK_OLD_PACKETS,
                 true, null, true, null,
                 this::checkOldPackets);
 
         addNewTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
-                config.SEND_OLD_PACKETS_NOW_INTERVAL,
+                config.INTERVAL_SEND_OLD_PACKETS_NOW,
                 true, null, true,
                 sender,
                 this::sendOldPacketsNow);
@@ -203,14 +201,14 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addNewTask(
                 EMainTask.REMINDER,
-                config.REMINDER_INTERVAL,
+                config.INTERVAL_REMINDER,
                 false, null, true,
                 reminders,
                 this::reminder);
 
         addNewTask(
                 EMainTask.DELETE_OLD_MSGS,
-                config.DELETE_OLD_MSGS_INTERVAL,
+                config.INTERVAL_DELETE_OLD_MSGS,
                 true, null, true,
                 null,
                 this::deleteOldMsgs);

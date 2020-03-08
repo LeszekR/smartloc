@@ -9,8 +9,9 @@ import org.junit.runners.MethodSorters;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
+// =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_adjustInterval_Test {
+public class TaskRunnerMeth_adjustEngineSpeed_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -24,7 +25,7 @@ public class TaskRunnerMeth_adjustInterval_Test {
     }
 
 
-    // ADJUSTINTERVAL()
+    // adjustEngineSpeed_ifShould()
     // =============================================================================================
     @Test
     public void k10__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
@@ -38,7 +39,7 @@ public class TaskRunnerMeth_adjustInterval_Test {
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void k11_adjustInterval__ifNewIntervalSameAsOld__doesNothing() {
+    public void k11_adjustEngineSpeed_ifShould__ifNewIntervalSameAsOld__doesNothing() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
@@ -58,7 +59,7 @@ public class TaskRunnerMeth_adjustInterval_Test {
     // ENABLE-DISABLE TASKS DEPENDANT ON SUCCESS
     // =============================================================================================
     @Test
-    public void h30_adjustInterval__callsSetSuccessDependantTasks() {
+    public void h30_adjustEngineSpeed_ifShould__callsSetSuccessDependantTasks() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
@@ -70,13 +71,13 @@ public class TaskRunnerMeth_adjustInterval_Test {
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void h34_whenSuccesDependantTask_active_andShouldRun__doesntDisableTheTask_andDoesntAdjustInterval() {
+    public void h34_whenSuccesDependantTask_active_andShouldRun__doesntDisableTheTask_andDoesntadjustEngineSpeed_ifShould() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
-    public void h36_whenSuccesDependantTask_notActive_andFinished__doesntEnableTheTask_andDoesntAdjustInterval() {
+    public void h36_whenSuccesDependantTask_notActive_andFinished__doesntEnableTheTask_andDoesntadjustEngineSpeed_ifShould() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
@@ -85,4 +86,23 @@ public class TaskRunnerMeth_adjustInterval_Test {
     public void h38_whenSuccesDependantTask_active_andFinished__disablesTheTask_andAdjustsInterval() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void h44_with_taskTimeNextRun_closerThanMinInterval__adjustsSpeed_toRunAtTheTaskTimeNextRun() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void h46_with_engineSpeedAdjustedToClosestNextRun__afterRun_adjustsSpeed_toMinInterval() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @Test
+    public void h48_with_taskTimeNextRunExpired__engineInterval_isNotLessThan_INTERVAL_MARGIN() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
 }

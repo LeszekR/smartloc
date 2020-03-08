@@ -19,9 +19,9 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
  * <tt>Exception</tt> will be thrown at runtime.
  * <br><br>
  * IMPORTANT:
- * <br>Do NOT call <tt>TaskRunner.enableTaskAndAdjust()</tt> to activate such task since this
+ * <br>Do NOT call <tt>TaskRunner.enableTask()</tt> to activate such task since this
  * will result in circular call error, because <tt>enableUnfinishedTasks</tt> is called
- * in <tt>adjustInterval()</tt>.
+ * in <tt>adjustEngineSpeed_ifShould()</tt>.
  * <br><br>
  * Necessary to:
  * <ul>

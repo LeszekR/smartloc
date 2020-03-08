@@ -12,7 +12,6 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
 import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckPhone.globals.configuration.Config;
-import smartloc.truckPhone.utils.Util;
 
 
 // ================================================================================================
@@ -24,7 +23,6 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private Config config;
     private LocProviderGps locProviderGps;
     private LocProviderNet locProviderNet;
-    private Util util;
 
     // LocTracker is TaskRunnerListener here - it is set via parent class setter in LocTracker constructor
 
@@ -35,13 +33,11 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     public LocProvider(
             @NonNull Config config,
             @NonNull LocProviderGps locProviderGps,
-            @NonNull LocProviderNet locProviderNet,
-            @NonNull Util util) {
+            @NonNull LocProviderNet locProviderNet) {
 
         this.config = config;
         this.locProviderGps = locProviderGps;
         this.locProviderNet = locProviderNet;
-        this.util = util;
 
         // Circular dependencies
         // For LocProviderGps and LocProviderNet to call runLocTrackerTasks(location) callback here
@@ -52,7 +48,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     // TASK_RUNNER_ENGINE
     // ============================================================================================
     @Override
-    public void startLoop(ProblemArr problems, int interval) {
+    public void startLoop(ProblemArr problems, long interval) {
 
         if (isGPSLocatingAvailable(problems)) {
             locProviderNet.stopTracking();
@@ -108,7 +104,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private boolean isLocationGood(@Nullable Location location) {
         if (location == null)
             return false;
-        return (util.getCurrentTimestamp() - location.getTime()) < config.MAX_AGE_LAST_LOC;
+        return (System.currentTimeMillis() - location.getTime()) < config.MAX_AGE_LAST_LOC;
     }
 
 

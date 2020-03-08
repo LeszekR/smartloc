@@ -40,7 +40,7 @@ public abstract class TaskRunnerEngine<T> {
 
     // ABSTRACT
     // =============================================================================================
-    public abstract void startLoop(ProblemArr problems, int interval);
+    public abstract void startLoop(ProblemArr problems, long interval);
     public abstract void stopLoop();
 
 
@@ -56,7 +56,7 @@ public abstract class TaskRunnerEngine<T> {
      * @param problems
      * @param interval frequency with wich to call parent <tt>{@link TaskRunner#runAllTasks(T)}</tt>
      */
-    void restartLoop(ProblemArr problems, int interval) {
+    void restartLoop(ProblemArr problems, long interval) {
         stopLoop();
         startLoop(problems, interval);
     }

@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
 /**
- * Parameters for <tt>{@link LoopTask}</tt> enabling in <tt>{@link TaskRunner#enableTaskAndAdjust}</tt>.
+ * Parameters for <tt>{@link LoopTask}</tt> enabling in <tt>{@link TaskRunner#enableTask}</tt>.
  */
 @NoArgsConstructor
 @AllArgsConstructor

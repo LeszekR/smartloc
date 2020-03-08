@@ -162,6 +162,7 @@ public class Util {
         return System.currentTimeMillis() / 1000;
     }
 
+
     //    //----------------------------------------------------------------------------------------------
 //    public boolean isGpsOn() {
 //                try {

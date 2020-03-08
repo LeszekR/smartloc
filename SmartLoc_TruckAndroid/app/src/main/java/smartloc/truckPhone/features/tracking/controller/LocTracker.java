@@ -26,7 +26,6 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
-import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 import static smartloc.truckPhone.features.tracking.controller.ELocTask.RELEASE_PACKETS_WITH_POSITION;
@@ -67,7 +66,6 @@ public class LocTracker extends TaskRunner<Location> {
     private PositionFactory positionFactory;
     private SchedulerMailbox schedulerMailbox;
     private SchedulerPositionedWaitingRoom waitingRoom;
-    private Util util;
 
     @Setter private MainLoop mainLoop;
 
@@ -84,10 +82,9 @@ public class LocTracker extends TaskRunner<Location> {
             @NonNull LocProvider locProvider,
             @NonNull PositionFactory positionFactory,
             @NonNull SchedulerMailbox schedulerMailbox,
-            @NonNull SchedulerPositionedWaitingRoom waitingRoom,
-            @NonNull Util util) {
+            @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
-        super(config, locStorage, locProvider, util);
+        super(config, locStorage, locProvider);
 
         this.main = main;
         this.config = config;
@@ -98,7 +95,6 @@ public class LocTracker extends TaskRunner<Location> {
         this.schedulerMailbox = schedulerMailbox;
         this.positionFactory = positionFactory;
         this.waitingRoom = waitingRoom;
-        this.util = util;
 
         // Circular dependency
         // For LocProvider to call runAllTasks(location) callback here
@@ -112,14 +108,14 @@ public class LocTracker extends TaskRunner<Location> {
     protected void createTasks() {
         addNewTask(
                 ELocTask.SAVE_POSITION,
-                config.TRACKING_SLOW_INTERVAL,
+                config.INTERVAL_TRACKING_SLOW,
                 true, null, true,
                 null,
                 this::saveNewPosition);
 
         addNewTask(
                 ELocTask.RELEASE_PACKETS_WITH_POSITION,
-                config.TRACKING_IMMEDIATE_INTERVAL,
+                config.INTERVAL_TRACKING_IMMEDIATE,
                 false, null, false,
                 waitingRoom,
                 this::releaseWaitingPackets);
@@ -210,7 +206,7 @@ public class LocTracker extends TaskRunner<Location> {
             if (shouldAskForTracking()) {
                 checkProblems();
                 waitForLocation(true);
-                enableTaskAndAdjust(RELEASE_PACKETS_WITH_POSITION, null);
+                enableTask(RELEASE_PACKETS_WITH_POSITION, null);
                 return;
             }
             // No fresh Position request is pending
@@ -231,7 +227,7 @@ public class LocTracker extends TaskRunner<Location> {
         // we guarantee attempts to run tasks will continue.
         if (locProvider.isLocatingAvailable(checkProblems())) {
             waitForLocation(true);
-            enableTaskAndAdjust(RELEASE_PACKETS_WITH_POSITION, null);
+            enableTask(RELEASE_PACKETS_WITH_POSITION, null);
             return;
         }
 
@@ -271,23 +267,23 @@ public class LocTracker extends TaskRunner<Location> {
     private void waitForLocation(boolean wait){
 
         if (wait) {
-            long timeout = util.getCurrentTimestamp() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
+            long timeout = timeMillisNow() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
 
             locStorage.setTimeoutWaitFreshLoc(timeout);
-            mainLoop.enableTaskAndAdjust(
+            mainLoop.enableTask(
                     RELEASE_PACKETS_IF_LOCATING_RESTORED,
                     new TaskParams(false, null, false));
 
         } else {
             locStorage.setTimeoutWaitFreshLoc(-1);
-            mainLoop.disableTaskAndAdjust(
+            mainLoop.disableTask(
                     RELEASE_PACKETS_IF_LOCATING_RESTORED);
         }
     }
 
     // ---------------------------------------------------------------------------------------------
     private boolean waitingForLocationIsOver() {
-        return util.getCurrentTimestamp() > locStorage.getTimeoutWaitFreshLoc();
+        return timeMillisNow() > locStorage.getTimeoutWaitFreshLoc();
     }
 
     //----------------------------------------------------------------------------------------------
@@ -301,31 +297,31 @@ public class LocTracker extends TaskRunner<Location> {
     // =============================================================================================
     /**
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
-     * automatically slow down tracking to <tt>{@link Config#TRACKING_SLOW_INTERVAL}</tt>
+     * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
      * after shorter of times:
      * <br>  - <tt>fastTrackDuration</tt>
      * <br>  - <tt>{@link Config#TRACK_FAST_MAX_DURATION}</tt>
-     * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#TRACKING_FAST_INTERVAL}</tt>
+     * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
      * <br><br>3. Adjusts <tt>loopInterval</tt>
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {
         long extension = Math.min(fastTrackDuration, config.TRACK_FAST_MAX_DURATION);
-        long endTime = util.getCurrentTimestamp() + extension;
+        long endTime = timeMillisNow() + extension;
         locStorage.setTimeEndFastTracking(endTime);
 
-        mainLoop.enableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING, null);
+        mainLoop.enableTask(EMainTask.SLOW_DOWN_TRACKING, null);
 
-        setTaskInterval(SAVE_POSITION, config.TRACKING_FAST_INTERVAL);
-        enableTaskAndAdjust(SAVE_POSITION, new TaskParams(true, null, true));
+        setTaskInterval(SAVE_POSITION, config.INTERVAL_TRACKING_FAST);
+        enableTask(SAVE_POSITION, new TaskParams(true, null, true));
     }
 
     //----------------------------------------------------------------------------------------------
     public void slowDownTracking() {
-        setTaskInterval(SAVE_POSITION, config.TRACKING_SLOW_INTERVAL);
-        enableTaskAndAdjust(SAVE_POSITION, new TaskParams(false, null, true));
+        setTaskInterval(SAVE_POSITION, config.INTERVAL_TRACKING_SLOW);
+        enableTask(SAVE_POSITION, new TaskParams(false, null, true));
 
-        mainLoop.disableTaskAndAdjust(EMainTask.SLOW_DOWN_TRACKING);
+        mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
     }
 
 
