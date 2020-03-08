@@ -97,14 +97,14 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_REQUIREMENTS,
                 config.INTERVAL_CHECK_REQUIREMENTS,
-                true, null, false,
+                true, false,
                 null,
                 this::checkRequirements);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
                 config.INTERVAL_SLOW_DOWN_CHECK_REQS,
-                false, null, false,
+                false, false,
                 null,
                 this::slowDownCheckReqs);
 
@@ -114,14 +114,14 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_SERVER,
                 config.INTERVAL_CHECK_SERVER,
-                true, null, false,
+                true, false,
                 null,
                 this::checkServer);
 
         addNewTask(
                 EMainTask.AUTHENTICATION,
                 config.INTERVAL_AUTHENTICATION,
-                false, null, false,
+                false, false,
                 null,
                 this::authentication);
 
@@ -131,28 +131,28 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_TRACKING,
                 config.INTERVAL_CHECK_TRACKING,
-                true, null, false,
+                true, false,
                 null,
                 this::checkTracking);
 
         addNewTask(
                 EMainTask.TRY_START_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
-                true, null, false,
+                true, false,
                 null,
                 this::tryStartTracking);
 
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
-                true, null, true,
+                true, true,
                 null,
                 this::autostartTracking);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_TRACKING,
                 config.INTERVAL_SLOW_DOWN_TRACKING,
-                false, null, true,
+                false, true,
                 null,
                 this::slowDownTracking);
 
@@ -162,7 +162,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
                 config.INTERVAL_CHECK_LOCATING_RESTORED,
-                false, null, true,
+                false, true,
                 waitingRoom,
                 this::releasePacketsIfLocatingRestored);
 
@@ -172,27 +172,28 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.TRY_SEND_NOW,
                 config.INTERVAL_TRY_SEND_NOW,
-                true, null, false,
+                true, false,
                 null,
                 this::trySendNow);
 
         addNewTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
-                true, null, true,
+                true, true,
                 null,
                 this::trySendRouteViaNetwork);
 
         addNewTask(
                 EMainTask.CHECK_OLD_PACKETS,
                 config.INTERVAL_CHECK_OLD_PACKETS,
-                true, null, true, null,
+                true, true,
+                null,
                 this::checkOldPackets);
 
         addNewTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
-                true, null, true,
+                true, true,
                 sender,
                 this::sendOldPacketsNow);
 
@@ -202,14 +203,14 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.REMINDER,
                 config.INTERVAL_REMINDER,
-                false, null, true,
+                false, true,
                 reminders,
                 this::reminder);
 
         addNewTask(
                 EMainTask.DELETE_OLD_MSGS,
                 config.INTERVAL_DELETE_OLD_MSGS,
-                true, null, true,
+                true, true,
                 null,
                 this::deleteOldMsgs);
     }

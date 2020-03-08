@@ -16,7 +16,7 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
 import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
-import smartloc.truckPhone.globals.components.taskRunner.TaskParams;
+import smartloc.truckPhone.globals.components.taskRunner.TaskEnableParams;
 import smartloc.truckPhone.info.infoForServer.EEventReport;
 import smartloc.truckPhone.info.infoForServer.EventReport;
 import smartloc.truckPhone.main.controller.main.Main;
@@ -98,7 +98,7 @@ public class LocActivator {
         locTracker.stopTaskLoop();
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
-        TaskParams params = new TaskParams(false, 1, false);
+        TaskEnableParams params = new TaskEnableParams(false, 1, false);
         mainLoop.enableTask(EMainTask.AUTOSTART_TRACKING, params);
 
         // TODO add INFO - askTrackingUpdateStatus()? - other - clean-up info about tracking problems?

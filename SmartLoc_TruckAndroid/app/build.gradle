@@ -348,6 +348,10 @@ dependencies {
     def lombok_version = '1.18.12'
     compileOnly "org.projectlombok:lombok:$lombok_version"
     annotationProcessor "org.projectlombok:lombok:$lombok_version"
+    testCompileOnly "org.projectlombok:lombok:$lombok_version"
+    testAnnotationProcessor "org.projectlombok:lombok:$lombok_version"
+    androidTestCompileOnly "org.projectlombok:lombok:$lombok_version"
+    androidTestAnnotationProcessor "org.projectlombok:lombok:$lombok_version"
 
 
     // ..DAGGER 2...................................................................................

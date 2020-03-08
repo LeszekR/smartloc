@@ -24,8 +24,6 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private LocProviderGps locProviderGps;
     private LocProviderNet locProviderNet;
 
-    // LocTracker is TaskRunnerListener here - it is set via parent class setter in LocTracker constructor
-
 
     // CONSTRUCTOR
     //==============================================================================================

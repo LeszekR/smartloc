@@ -53,7 +53,7 @@ public class LoopTask {
      * that the task will not be run earlier than planned but will be run immediately
      * after restart if its planned <tt>timeNextRun</tt> expired.
      */
-    public boolean storeTime;
+    public final boolean storeTime;
 
     /**
      * Some <tt>LoopTaskS</tt> should try and run repeatedly, no matter whether conditions necessary for
@@ -76,7 +76,7 @@ public class LoopTask {
      * in its <tt>onStart()</tt> callback).
      */
     // TODO make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
-    public ILoopTaskSuccessChecker nextRunSetter;
+    @Nullable public final ILoopTaskSuccessChecker nextRunSetter;
 
     //    public boolean runOnceAndRemove;
 
@@ -89,5 +89,5 @@ public class LoopTask {
      * by itself. (This could be simplified with <tt>Java.callables</tt> but is impossible on old
      * versions of Android with low Java versions. Therefore we stick to old solution here.)
      */
-    @NonNull public Runnable callback;
+    @NonNull public final Runnable callback;
 }

@@ -1,9 +1,11 @@
 package smartloc.truckPhone.globals.components.taskRunner;
 
+import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import smartloc.truckPhone.exceptions.EProdException;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
@@ -19,6 +21,7 @@ import smartloc.truckPhone.main.model.AppState;
 public abstract class TaskRunner<T> {
 
     private static final String TAG = "TaskRunner";
+    private boolean isVoidInputType;
 
     private ArrayList<LoopTask> tasks = new ArrayList<>();
     private long loopInterval;
@@ -77,6 +80,8 @@ public abstract class TaskRunner<T> {
             @NonNull StorageBase storage,
             @NonNull TaskRunnerEngine<T> engine) {
 
+        setIsVoidInputType();
+        
         this.config = config;
         this.engine = engine;
         this.storage = storage;
@@ -89,7 +94,8 @@ public abstract class TaskRunner<T> {
         addNewTask(
                 EBaseTask.INSTANT_RUN_ONCE,
                 config.INTERVAL_INSTANT_RUN_ONCE,
-                true, null, false, null,
+                true, false,
+                null,
                 this::runAllOnStart);
     }
 
@@ -113,7 +119,6 @@ public abstract class TaskRunner<T> {
             @NonNull Enum id,
             long interval,
             boolean active,
-            @Nullable Integer nReps,
             boolean storeTime,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NonNull Runnable callback) {
@@ -122,7 +127,8 @@ public abstract class TaskRunner<T> {
 
         tasks.add(new LoopTask(
                 id, interval,
-                active, timeNextRun, nReps,
+                active, timeNextRun,
+                null,
                 storeTime, nextRunSetter,
                 callback));
     }
@@ -130,7 +136,7 @@ public abstract class TaskRunner<T> {
     // ---------------------------------------------------------------------------------------------
 
     /**
-     * Default <tt>{@link TaskParams}</tt> if <tt>params = null</tt> is passed here:
+     * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
      * <ul>
      * <li><tt></tt>runOnStart = false</li>
      * <li><tt>nReps = null</tt></li>
@@ -138,11 +144,11 @@ public abstract class TaskRunner<T> {
      * </ul>
      *
      * @param id     <tt>{@link LoopTask}</tt> id
-     * @param params <tt>{@link TaskParams}</tt> enable params
+     * @param params <tt>{@link TaskEnableParams}</tt> enable params
      */
-    public synchronized void enableTask(@NonNull Enum id, @Nullable TaskParams params) {
+    public synchronized void enableTask(@NonNull Enum id, @Nullable TaskEnableParams params) {
         if (params == null)
-            params = new TaskParams();
+            params = new TaskEnableParams();
 
 
         LoopTask task = getTask(id);
@@ -162,15 +168,15 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private void setNReps(@NonNull LoopTask task, @NonNull TaskParams params) {
+    private void setNReps(@NonNull LoopTask task, @NonNull TaskEnableParams params) {
         if (task.nReps == null && params.nReps != null)
-            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL , TAG);
+            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
         task.nReps = params.nReps;
     }
 
     // ---------------------------------------------------------------------------------------------
     private void instantRunTask(@NonNull LoopTask task) {
-        if (isVoidInputType()) {
+        if (isVoidInputType) {
             runTask(task.id, null);
             setTaskTime(task, timeMillisNow() + task.interval);
         } else {
@@ -216,7 +222,8 @@ public abstract class TaskRunner<T> {
      * @param id    <tt>LoopTask</tt> id
      * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
      */
-    protected void runTask(@NonNull Enum id, T input) {
+    @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
+    public void runTask(@NonNull Enum id, T input) {
         setInput(input);
         getTask(id).callback.run();
     }
@@ -272,12 +279,14 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
+
     /**
      * We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
      * <tt>{@link Config#INTERVAL_MARGIN}</tt> ms to make sure that <tt>runAllTasks()</tt> runs the
      * task even when slightly imprecise time is returned by the OS (computer clock does not
      * guarantee full precision).
-     * @param task <tt>LoopTask</tt> being checked if should run now
+     *
+     * @param task    <tt>LoopTask</tt> being checked if should run now
      * @param timeNow time of current call to <tt>runAllTasks()</tt>
      * @return
      */
@@ -356,11 +365,13 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
+
     /**
      * Returned time must be doable for <tt>{@link TaskRunnerEngine}</tt> so in case it is less
      * than zero or less than assumed shortest possible interval - we return the shortest possible
      * one.
-     * @param task <tt>LoopTask</tt> being checked
+     *
+     * @param task    <tt>LoopTask</tt> being checked
      * @param timeNow current time of this adjust interval call
      * @return interval for <tt>TaskRunnerEngine</tt>
      */
@@ -388,7 +399,7 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private String getTaskStorageId(@NonNull Enum id) {
+    private static String getTaskStorageId(@NonNull Enum id) {
         return id.name() + "_timeNextRun";
     }
 
@@ -400,11 +411,11 @@ public abstract class TaskRunner<T> {
 
     // ---------------------------------------------------------------------------------------------
     private void checkInputValid(@Nullable T input) {
-        if (isVoidInputType() == (input == null))
+        if (isVoidInputType == (input == null))
             return;
 
         // Exception
-        String inputClass = input == null ? "Void" : input.getClass().getSimpleName();
+        String inputClass = (input == null) ? "Void" : input.getClass().getSimpleName();
         throw MException.get(EProdException.BAD_INPUT_FOR_TASK_RUNNER,
                 "Required input: " + this.input.getClass().getSimpleName() +
                         " => received input: " + inputClass,
@@ -427,8 +438,13 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private boolean isVoidInputType() {
-        return this.input instanceof Void;
+    private void setIsVoidInputType() {
+        Class<T> type = 
+                (Class<T>) ((ParameterizedType) getClass()
+                .getGenericSuperclass())
+                .getActualTypeArguments()[0];
+
+        isVoidInputType = type.equals(Void.class);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -438,9 +454,29 @@ public abstract class TaskRunner<T> {
             throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO,
                     "task: " + task.id.name() + ", nReps: " + task.nReps.toString(), TAG);
     }
-    
+
     // ---------------------------------------------------------------------------------------------
     protected long timeMillisNow() {
         return System.currentTimeMillis();
+    }
+
+
+    // FOR TESTS ONLY
+    // =============================================================================================
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    public static void setTaskTimeNext(Enum id, StorageBase storage, long timeNext) {
+        storage.longCommit(getTaskStorageId(id), timeNext);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    public ArrayList<LoopTask> getTaskArr() {
+        return tasks;
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    public LoopTask getOneTask(Enum id) {
+        return getTask(id);
     }
 }

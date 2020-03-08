@@ -1,4 +1,4 @@
-package smartloc.truckPhone.globals.components.taskRunner.functionalityTests;
+package smartloc.truckPhone.globals.components.taskRunner.methodTests;
 
 import org.junit.After;
 import org.junit.Before;
@@ -9,10 +9,8 @@ import org.junit.runners.MethodSorters;
 import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
-
-// =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_SetTaskParams_Test {
+public class TaskRunnerMeth_SetTaskEnableParams_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -24,21 +22,24 @@ public class TaskRunnerFunc_SetTaskParams_Test {
     public void tearDown() throws Exception {
     }
 
-
-    // SET TASK PARAMS
-    // ============================================================================================
+    // SET TASK INTERVAL()
+    // =============================================================================================
     @Test
-    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {
+    public void g16_setTaskInterval__changesLoopTaskInterval_andAdjustsInterval() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
+
+    // SET TASK ACTIVE
+    // =============================================================================================
     @Test
-    public void c16_activateTask__doesNotCalladjustEngineSpeed_ifShould() {
+    public void o40_setTaskActive__whenTaskRunnerRunning__inactiveTask_startsRunning() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
+    // ---------------------------------------------------------------------------------------------
     @Test
-    public void c17_activateTask__makesTaskActive() {
+    public void o41_setTaskActive__whenTaskRunnerRunning__activeTask_keepsRunning() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

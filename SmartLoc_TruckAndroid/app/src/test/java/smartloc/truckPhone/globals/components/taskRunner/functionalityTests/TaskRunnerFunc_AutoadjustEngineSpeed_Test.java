@@ -12,7 +12,7 @@ import smartloc.truckPhone.unitTestTools.EUnitTestException;
 
 // =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_AutoadjustEngineSpeed_ifShould_Test {
+public class TaskRunnerFunc_AutoadjustEngineSpeed_Test {
 
     private final String TAG = getClass().getSimpleName();
 

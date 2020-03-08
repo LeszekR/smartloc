@@ -8,7 +8,7 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor
 @AllArgsConstructor
-public final class TaskParams {
+public final class TaskEnableParams {
 
     /**
      * Will only guarantee that <tt>{@link LoopTask}</tt> is run immediately if also

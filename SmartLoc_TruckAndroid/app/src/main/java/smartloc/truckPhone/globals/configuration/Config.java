@@ -69,7 +69,7 @@ public class Config {
 
     // TRACKING
     // ........................................................................
-    public final long INTERVAL_TRACKING_IMMEDIATE = 2 * 1000;       // immediate location read - e.g. event_report
+    public final long INTERVAL_TRACKING_IMMEDIATE = 1000;       // immediate location read - e.g. event_report
     public final long INTERVAL_TRACKING_FAST = 60 * 1000;           // e.g. geofencing
     public final long INTERVAL_TRACKING_SLOW = 900 * 1000;          // default - location save
 
