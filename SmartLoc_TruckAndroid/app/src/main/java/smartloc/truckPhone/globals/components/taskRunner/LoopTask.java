@@ -11,14 +11,15 @@ import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
 
 // ================================================================================================
 /**
- * Class controlling calls to task which has to be performed repeatedly either forever or n-times.
+ * Class controlling calls to task that has to be performed repeatedly either forever or n-times.
  * <br>It is run by {@link TaskRunner}.
  * <br><br>
- * <tt>LoopTaskS</tt> like <tt>EMainTask.TRY_SEND_NOW</tt> should try without any conditions, others,
- * e.g. - <tt>Reminders</tt> will only succeed if the app is visible. If not then <tt>TaskRunner</tt>
- * should keep <tt.nReps and <tt>tNext</tt> unchanged, otherwise after one failure task like
- * <tt>Reminders</tt> will not show when it becomes possible.
- * Those must have <tt>selfSetNextRun = true</tt>.
+ * <tt>LoopTasks</tt> like <tt>{@link EMainTask#TRY_SEND_NOW}</tt> should try without any conditions.
+ * <br>Others, e.g. - <tt>{@link Reminders}</tt> will only succeed if the app is visible. If not
+ * then <tt>TaskRunner</tt> should keep <tt.nReps and <tt>tNext</tt> unchanged, otherwise after one
+ * failure task like <tt>Reminders</tt> will not show when it becomes possible.
+ * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
+ * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.
  * <br><br>
  * <tt>LoopTaskS</tt> that have <tt>selfSetNextRun = true</tt> must be deactivated manually or have non-null
  * <tt>nReps</tt> or they will run forever (e.g. <tt>Reminders</tt> must call <tt>setTaskNextRun()</tt>

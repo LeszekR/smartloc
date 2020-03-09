@@ -18,6 +18,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     private FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
 
 
+    // =============================================================================================
     public FakeTaskRunnerInput(
             @NonNull FakeConfig config,
             @NonNull StorageBase storage,
@@ -31,58 +32,60 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
     }
 
+    // ---------------------------------------------------------------------------------------------
     @Override
     protected void createTasks() {
         addNewTask(
-                EFakeTask.INPUT_time_1_NREPS,
+                EFakeTask.INPUT_1_NREPS,
                 ((FakeConfig)config).UNIT_1_INTERVAL,
                 true, false,
                 null,
-                this::INPUT_time_1_NREPS_callback);
+                this::INPUT_1_NREPS_callback);
 
         addNewTask(
-                EFakeTask.INPUT_time_1_RUNSETTER,
+                EFakeTask.INPUT_1_RUNSETTER,
                 ((FakeConfig)config).UNIT_1_INTERVAL,
                 false, false,
                 fakeTaskOwnerWithSuccess,
-                this::INPUT_time_1_RUNSETTER_callback);
+                this::INPUT_1_RUNSETTER_callback);
 
         addNewTask(
-                EFakeTask.INPUT_time_2,
+                EFakeTask.INPUT_2,
                 ((FakeConfig)config).UNIT_2_INTERVAL,
                 false, false,
                 null,
-                this::INPUT_time_2_callback);
+                this::INPUT_2_callback);
 
         addNewTask(
-                EFakeTask.INPUT_time_3_STORETIME_RUNSETTER,
+                EFakeTask.INPUT_3_STORETIME_RUNSETTER,
                 ((FakeConfig)config).UNIT_3_INTERVAL,
                 true, true,
                 fakeTaskOwnerWithSuccess,
-                this::INPUT_time_3_STORETIME_RUNSETTER_callback);
+                this::INPUT_3_STORETIME_RUNSETTER_callback);
 
     }
 
+    // ---------------------------------------------------------------------------------------------
     @Override
     protected ProblemArr checkProblems() {
         return problems;
     }
 
 
-    // ============================================================================================
-    public void INPUT_time_1_NREPS_callback() {
-        fakeTaskOwner.INPUT_time_1_NREPS_action(input);
+    // =============================================================================================
+    public void INPUT_1_NREPS_callback() {
+        fakeTaskOwner.INPUT_1_NREPS_action(input);
     }
 
-    public void INPUT_time_1_RUNSETTER_callback() {
-        fakeTaskOwnerWithSuccess.INPUT_time_1_RUNSETTER_action(input);
+    public void INPUT_1_RUNSETTER_callback() {
+        fakeTaskOwnerWithSuccess.INPUT_1_RUNSETTER_action(input);
     }
 
-    public void INPUT_time_2_callback() {
-        fakeTaskOwner.INPUT_time_2_action(input);
+    public void INPUT_2_callback() {
+        fakeTaskOwner.INPUT_2_action(input);
     }
 
-    public void INPUT_time_3_STORETIME_RUNSETTER_callback() {
-        fakeTaskOwnerWithSuccess.INPUT_time_3_STORETIME_RUNSETTER_action(input);
+    public void INPUT_3_STORETIME_RUNSETTER_callback() {
+        fakeTaskOwnerWithSuccess.INPUT_3_STORETIME_RUNSETTER_action(input);
     }
 }

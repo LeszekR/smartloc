@@ -18,6 +18,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     private FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
 
 
+    // ============================================================================================
     public FakeTaskRunnerVoid(
             @NonNull FakeConfig config,
             @NonNull StorageBase storage,
@@ -31,31 +32,33 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
     }
 
+    // ---------------------------------------------------------------------------------------------
     @Override
     protected void createTasks() {
         addNewTask(
-                EFakeTask.VOID_time_1,
+                EFakeTask.VOID_1,
                 ((FakeConfig) config).UNIT_1_INTERVAL,
                 true, false,
                 null,
-                this::VOID_time_1_callback);
+                this::VOID_1_callback);
 
         addNewTask(
-                EFakeTask.VOID_time_3_NREPS_STORETIME,
+                EFakeTask.VOID_3_NREPS_STORETIME,
                 ((FakeConfig) config).UNIT_3_INTERVAL,
                 true, true,
                 null,
-                this::VOID_time_3_NREPS_STORETIME_callback);
+                this::VOID_3_NREPS_STORETIME_callback);
 
         addNewTask(
-                EFakeTask.VOID_time_4_NREPS_STORETIME_RUNSETTER,
+                EFakeTask.VOID_4_NREPS_STORETIME_RUNSETTER,
                 ((FakeConfig) config).UNIT_4_INTERVAL,
                 true, true,
                 fakeTaskOwnerWithSuccess,
-                this::VOID_time_4_NREPS_STORETIME_RUNSETTER_callback);
+                this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
 
     }
 
+    // ---------------------------------------------------------------------------------------------
     @Override
     protected ProblemArr checkProblems() {
         return problems;
@@ -63,15 +66,15 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
 
     // ============================================================================================
-    public void VOID_time_1_callback() {
-        fakeTaskOwner.VOID_time_1_action();
+    public void VOID_1_callback() {
+        fakeTaskOwner.VOID_1_action();
     }
 
-    public void VOID_time_3_NREPS_STORETIME_callback() {
-        fakeTaskOwner.VOID_time_3_NREPS_STORETIME_action();
+    public void VOID_3_NREPS_STORETIME_callback() {
+        fakeTaskOwner.VOID_3_NREPS_STORETIME_action();
     }
 
-    public void VOID_time_4_NREPS_STORETIME_RUNSETTER_callback() {
-        fakeTaskOwnerWithSuccess.VOID_time_4_NREPS_STORETIME_RUNSETTER_action();
+    public void VOID_4_NREPS_STORETIME_RUNSETTER_callback() {
+        fakeTaskOwnerWithSuccess.VOID_4_NREPS_STORETIME_RUNSETTER_action();
     }
 }

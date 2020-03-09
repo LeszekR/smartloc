@@ -10,7 +10,7 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 // =================================================================================================
 public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
 
-    private Timer timer = new Timer();
+    private Timer timer;
 
     private FakeTaskRunnerEngineInput thisEngine = this;
 
@@ -24,12 +24,14 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
     // =============================================================================================
     @Override
     public void startLoop(ProblemArr problems, long interval) {
+        timer = new Timer(true);
         timer.schedule(timerTask, 0, interval);
     }
 
     // ---------------------------------------------------------------------------------------------
     @Override
     public void stopLoop() {
+        if (timer == null) return;
         timer.cancel();
     }
 }

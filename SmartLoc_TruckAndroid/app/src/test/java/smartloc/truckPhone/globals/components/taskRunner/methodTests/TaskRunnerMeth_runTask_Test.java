@@ -17,46 +17,44 @@ import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.truckPhone.globals.components.model.StorageBase;
-import smartloc.truckPhone.globals.components.taskRunner.testImplementation.BuildTestRunner;
 import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
+import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
+import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
 import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.truckPhone.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
-import smartloc.truckPhone.main.controller.main.Main;
 
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static smartloc.truckPhone.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_time_3_STORETIME_RUNSETTER;
-import static smartloc.truckPhone.globals.components.taskRunner.testImplementation.EFakeTask.VOID_time_1;
+import static smartloc.truckPhone.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_3_STORETIME_RUNSETTER;
+import static smartloc.truckPhone.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1;
 
 // =================================================================================================
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runTask_Test {
 
-    private Main main = ApplicationProvider.getApplicationContext();
-    private FakeConfig fConfig = new FakeConfig();
+    private FakeConfig fConfig;
     private StorageBase fStorage;
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
 
-    @Spy
-    private FakeTaskOwner taskOwner;
-    @Mock
-    private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
-    @Captor
-    private ArgumentCaptor<Integer> captor;
+    @Mock private FakeTaskRunnerEngineVoid engineVoid;
+    @Mock private FakeTaskRunnerEngineInput engineInput;
+    @Spy private FakeTaskOwner taskOwner;
+    @Spy private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
+    @Captor private ArgumentCaptor<Integer> captor;
 
-    @Rule
-    public MockitoRule mockitoRule = MockitoJUnit.rule();
+    @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
 
     // =============================================================================================
     @Before
     public void setUp() throws Exception {
-        fStorage = BuildTestRunner.createFakeStorage(main);
+        fConfig = new FakeConfig();
+        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -71,22 +69,20 @@ public class TaskRunnerMeth_runTask_Test {
     // =============================================================================================
     @Test
     public void h02_runTask__whenVoid__runsSingleTask() {
-        runnerVoid = BuildTestRunner.getVoid(fConfig, fStorage, taskOwner, taskOwnerWithSuccess);
-        runnerVoid.runTask(VOID_time_1, null);
-        verify(taskOwner, times(1)).VOID_time_1_action();
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerVoid.runTask(VOID_1, null);
+        verify(taskOwner, times(1)).VOID_1_action();
     }
 
     // ---------------------------------------------------------------------------------------------
     @Test
     public void h03_runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
-        runnerInput = BuildTestRunner.getInput(fConfig, fStorage, taskOwner, taskOwnerWithSuccess);
+        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
 
         Integer input = 3;
-        runnerInput.runTask(INPUT_time_3_STORETIME_RUNSETTER, input);
+        runnerInput.runTask(INPUT_3_STORETIME_RUNSETTER, input);
 
-        verify(taskOwnerWithSuccess, times(1))
-                .INPUT_time_3_STORETIME_RUNSETTER_action(captor.capture());
-
+        verify(taskOwnerWithSuccess, times(1)).INPUT_3_STORETIME_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
     }
 }

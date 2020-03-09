@@ -29,7 +29,15 @@ public abstract class TaskRunner<T> {
     protected Config config;
     private TaskRunnerEngine<T> engine;
     private StorageBase storage;
+    
 
+    /**
+     * Special task which will trigger immediate call to <tt>runAllTasks</tt> when some other task
+     * gets enabled and has <tt>runOnStart=true</tt> but both the task's <tt>interval</tt> and
+     * TaskRunner's current <tt>loopInterval</tt> are long so they do not guarantee immediate run.
+     * <br><br>This special task <tt>Enum</tt> is <tt>private</tt> on purpose - it is only enabled
+     * and disabled by internal calls from within <tt>TaskRunner</tt>.
+     */
     private enum EBaseTask {INSTANT_RUN_ONCE}
 
     /**
@@ -39,7 +47,7 @@ public abstract class TaskRunner<T> {
      * <br><br>Is set immediately before running sinlge task or all tasks who will then
      * get their input data from it.
      * <br><br>(Before setting its type is checked - if it is not  <tt>T</tt>  then <tt>Exception</tt> is thrown.)
-     * <br><br>Exaple: <tt>Location</tt> for <tt>{@link LocTracker}</tt>.
+     * <br><br>Example:<br><tt>Location</tt> for <tt>{@link LocTracker}</tt>.
      */
     protected T input;
 
@@ -48,7 +56,7 @@ public abstract class TaskRunner<T> {
     // =============================================================================================
 
     /**
-     * Here all <tt>{@link LoopTask}-s</tt> must be created.
+     * Here all <tt>{@link LoopTask}s</tt> must be created.
      */
     protected abstract void createTasks();
 
@@ -86,17 +94,21 @@ public abstract class TaskRunner<T> {
         this.engine = engine;
         this.storage = storage;
 
-        createTasks();
+        engine.setListener(this);
 
         // Special task which will trigger immediate call to runAllTasks when some other task gets
         // enabled and has runOnStart=true but both its interval and current TaskRunner's interval
         // are long so they do not guarantee immediate run.
+        // This special task is private on purpose - it is only enabled and disabled by internal
+        // calls from within TaskRunner.
         addNewTask(
                 EBaseTask.INSTANT_RUN_ONCE,
                 config.INTERVAL_INSTANT_RUN_ONCE,
                 true, false,
                 null,
                 this::runAllOnStart);
+
+        createTasks();
     }
 
 
