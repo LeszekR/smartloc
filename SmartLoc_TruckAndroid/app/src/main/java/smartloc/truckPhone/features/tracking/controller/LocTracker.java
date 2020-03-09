@@ -109,14 +109,14 @@ public class LocTracker extends TaskRunner<Location> {
         addNewTask(
                 ELocTask.SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
-                true, true,
+                true, true, null,
                 null,
                 this::saveNewPosition);
 
         addNewTask(
                 ELocTask.RELEASE_PACKETS_WITH_POSITION,
                 config.INTERVAL_TRACKING_IMMEDIATE,
-                false, false,
+                false, false, null,
                 waitingRoom,
                 this::releaseWaitingPackets);
     }

@@ -38,21 +38,21 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addNewTask(
                 EFakeTask.VOID_1,
                 ((FakeConfig) config).UNIT_1_INTERVAL,
-                true, false,
+                true, false, null,
                 null,
                 this::VOID_1_callback);
 
         addNewTask(
                 EFakeTask.VOID_3_NREPS_STORETIME,
                 ((FakeConfig) config).UNIT_3_INTERVAL,
-                true, true,
+                true, true, 0,
                 null,
                 this::VOID_3_NREPS_STORETIME_callback);
 
         addNewTask(
                 EFakeTask.VOID_4_NREPS_STORETIME_RUNSETTER,
                 ((FakeConfig) config).UNIT_4_INTERVAL,
-                true, true,
+                true, true, 0,
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
 

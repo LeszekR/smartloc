@@ -10,6 +10,7 @@ import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
 
 
 // ================================================================================================
+
 /**
  * Class controlling calls to task that has to be performed repeatedly either forever or n-times.
  * <br>It is run by {@link TaskRunner}.
@@ -29,23 +30,20 @@ import smartloc.truckPhone.main.controller.main.mainLoop.MainLoop;
 @AllArgsConstructor
 public class LoopTask {
 
-    @NonNull public Enum id;
+//    public LoopTask(
+//            Enum id, boolean storeTime,
+//            ILoopTaskSuccessChecker nextRunSetter, Runnable callback,
+//            long interval,
+//            boolean active, long timeNextRun,
+//            Integer nReps){
+//
+//    }
 
-    /** Interval between subsequent runs of this <tt>LoopTask</tt> - in seconds */
-    public long interval;
 
-    public boolean active;
-
-    /**
-     * Time when this task should called again - in seconds from epoch.
-     * <br><br>Should only be used together with <tt>storeTime == true</tt>.
-     */
-    public long timeNextRun;
-
-    /**
-     * Number of repetitions after which this task should be disabled by its parent  <tt>{@link TaskRunner}</tt>.
-     */
-    @Nullable public Integer nReps;
+    // TASK IDENTITY - IMMUTABLE FIELDS
+    // =============================================================================================
+    @NonNull
+    public final Enum id;
 
     /**
      * If <tt>true</tt> - then at every run of this <tt>LoopTask</tt> its <tt>timeNextRun</tt> will
@@ -77,9 +75,8 @@ public class LoopTask {
      * in its <tt>onStart()</tt> callback).
      */
     // TODO make sure REMINDERS call mainLoop.setTaskNextRun() in its onStart()
-    @Nullable public final ILoopTaskSuccessChecker nextRunSetter;
-
-    //    public boolean runOnceAndRemove;
+    @Nullable
+    public final ILoopTaskSuccessChecker nextRunSetter;
 
     /**
      * <tt>Runnable</tt> which will be run when this <tt>LoopTask</tt> is active.
@@ -90,5 +87,28 @@ public class LoopTask {
      * by itself. (This could be simplified with <tt>Java.callables</tt> but is impossible on old
      * versions of Android with low Java versions. Therefore we stick to old solution here.)
      */
-    @NonNull public final Runnable callback;
+    @NonNull
+    public final Runnable callback;
+
+
+    // DYNAMIC TASK CURRENT STATUS - MUTABLE
+    // =============================================================================================
+    public boolean active;
+
+    /**
+     * Interval between subsequent runs of this <tt>LoopTask</tt> - in seconds
+     */
+    public long interval;
+
+    /**
+     * Time when this task should called again - in seconds from epoch.
+     * <br><br>Should only be used together with <tt>storeTime == true</tt>.
+     */
+    public long timeNextRun;
+
+    /**
+     * Number of repetitions after which this task should be disabled by its parent  <tt>{@link TaskRunner}</tt>.
+     */
+    @Nullable
+    public Integer nReps;
 }

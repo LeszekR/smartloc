@@ -104,7 +104,7 @@ public abstract class TaskRunner<T> {
         addNewTask(
                 EBaseTask.INSTANT_RUN_ONCE,
                 config.INTERVAL_INSTANT_RUN_ONCE,
-                true, false,
+                true, false, 0,
                 null,
                 this::runAllOnStart);
 
@@ -116,7 +116,7 @@ public abstract class TaskRunner<T> {
     // =============================================================================================
     public void startTaskLoop(ProblemArr problems) {
         // this also starts TaskRunnerEngine
-        adjustEngineSpeed_ifShould(true, problems);
+        adjustEngineSpeedIfShould(true, problems);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -132,17 +132,15 @@ public abstract class TaskRunner<T> {
             long interval,
             boolean active,
             boolean storeTime,
+            @Nullable Integer nReps,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NonNull Runnable callback) {
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
 
         tasks.add(new LoopTask(
-                id, interval,
-                active, timeNextRun,
-                null,
-                storeTime, nextRunSetter,
-                callback));
+                id, storeTime, nextRunSetter, callback,
+                active, interval, timeNextRun, null));
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -176,7 +174,7 @@ public abstract class TaskRunner<T> {
         else
             setTaskTime(task, timeMillisNow() + task.interval);
 
-        adjustEngineSpeed_ifShould(false, null);
+        adjustEngineSpeedIfShould(false, null);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -205,7 +203,7 @@ public abstract class TaskRunner<T> {
     // ---------------------------------------------------------------------------------------------
     public synchronized void disableTask(@NonNull Enum id) {
         getTask(id).active = false;
-        adjustEngineSpeed_ifShould(false, null);
+        adjustEngineSpeedIfShould(false, null);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -251,7 +249,7 @@ public abstract class TaskRunner<T> {
         for (LoopTask loopTask : tasksReadyToRun)
             loopTask.callback.run();
 
-        adjustEngineSpeed_ifShould(false, null);
+        adjustEngineSpeedIfShould(false, null);
     }
 
     // ----------------------------------------------------------------------------------------------
@@ -334,7 +332,7 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    private void adjustEngineSpeed_ifShould(boolean forceRestart, @Nullable ProblemArr problems) {
+    private void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems) {
         setSuccessDependantTasks();
 
         long minInterval = getMinInterval(timeMillisNow());

@@ -38,28 +38,28 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addNewTask(
                 EFakeTask.INPUT_1_NREPS,
                 ((FakeConfig)config).UNIT_1_INTERVAL,
-                true, false,
+                true, false, 0,
                 null,
                 this::INPUT_1_NREPS_callback);
 
         addNewTask(
                 EFakeTask.INPUT_1_RUNSETTER,
                 ((FakeConfig)config).UNIT_1_INTERVAL,
-                false, false,
+                false, false, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_1_RUNSETTER_callback);
 
         addNewTask(
                 EFakeTask.INPUT_2,
                 ((FakeConfig)config).UNIT_2_INTERVAL,
-                false, false,
+                false, false, null,
                 null,
                 this::INPUT_2_callback);
 
         addNewTask(
                 EFakeTask.INPUT_3_STORETIME_RUNSETTER,
                 ((FakeConfig)config).UNIT_3_INTERVAL,
-                true, true,
+                true, true, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_3_STORETIME_RUNSETTER_callback);
 
