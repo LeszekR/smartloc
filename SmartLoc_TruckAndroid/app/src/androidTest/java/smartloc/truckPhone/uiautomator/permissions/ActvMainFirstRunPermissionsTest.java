@@ -31,7 +31,7 @@ import static org.hamcrest.Matchers.hasSize;
 
 //==================================================================================================
 @RunWith(AndroidJUnit4ClassRunner.class)
-@SdkSuppress(minSdkVersion = 15)
+@SdkSuppress(minSdkVersion = 18)
 public class ActvMainFirstRunPermissionsTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
@@ -41,13 +41,14 @@ public class ActvMainFirstRunPermissionsTest {
 
     private UiDevice device;
 
+    Context context = getInstrumentation().getContext();
+
 
     // SET APP STATE
     //==============================================================================================
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = getInstrumentation().getTargetContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", true).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();

@@ -31,7 +31,7 @@ public abstract class Entry {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         int number = getNumberToShow(order);
 
@@ -54,7 +54,7 @@ public abstract class Entry {
         sb.append("</div>");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private int getNumberToShow(Order order) {
         List<Entry> entries = order.getEntries();
 

@@ -37,7 +37,7 @@ public class StorageBase {
     }
 
     // String
-    // ---------------------------------------------------------------------------------------------
+
 
     /**
      * Writes <code>String </code>to app's private <code>SharedPreferences</code> synchronously -
@@ -75,7 +75,7 @@ public class StorageBase {
 
 
     // boolean
-    // ---------------------------------------------------------------------------------------------
+
 
     /**
      * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
@@ -117,7 +117,7 @@ public class StorageBase {
 
 
     // int
-    // ---------------------------------------------------------------------------------------------
+
 
     /**
      * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
@@ -170,7 +170,7 @@ public class StorageBase {
 
 
     // long
-    // ---------------------------------------------------------------------------------------------
+
 
     /**
      * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
@@ -213,7 +213,7 @@ public class StorageBase {
 
 
     // float
-    // ---------------------------------------------------------------------------------------------
+
 
     /**
      * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -
@@ -251,7 +251,7 @@ public class StorageBase {
 
 
     // StringSet
-    // ---------------------------------------------------------------------------------------------
+
 
     /**
      * Writes <code>String </code>to app's public <code>SharedPreferences</code> synchronously -

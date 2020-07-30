@@ -32,7 +32,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     protected void createTasks() {
         addNewTask(
@@ -65,7 +65,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     protected ProblemArr checkProblems() {
         return problems;

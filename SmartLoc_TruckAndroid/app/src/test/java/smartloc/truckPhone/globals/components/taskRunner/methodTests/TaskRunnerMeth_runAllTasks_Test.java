@@ -80,7 +80,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @After
     public void tearDown() throws Exception {
         runnerVoid = null;
@@ -103,7 +103,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         verify(taskOwner, times(1)).VOID_1_action();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j05_runAllTasks__whenNotVoid__runsAllTasks_withReceivedInputValue() {
         input_1_nReps.active = true;
@@ -124,7 +124,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         assertEquals(input, captor.getValue());
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j06_runAllTasks__runsOnlyTasks_thatQualifyForRunning_andSkipsAllTheRest() {
         int count_1 = 0;
@@ -232,31 +232,31 @@ public class TaskRunnerMeth_runAllTasks_Test {
         verify(taskOwnerWithSuccess, times(count_4)).VOID_4_NREPS_STORETIME_RUNSETTER_action();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j07_runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j08_runAllTasks__whenTaskHasNReps_andGotDownToZeroReps__theTaskIsDisabled_andIntervalIsAdjusted() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j09_runAllTasks__ifTaskHasStoreTime__nextTimeRun_isSavedInStorage() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j10_runAllTasks__runsTasks_inOrderOfAddingTasks() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void j12_for_impreciseTimer__with_taskDue_10MsAfterNow__runsTheTask() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");

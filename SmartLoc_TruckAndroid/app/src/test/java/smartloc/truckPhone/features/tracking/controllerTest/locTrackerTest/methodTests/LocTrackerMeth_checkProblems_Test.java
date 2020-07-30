@@ -31,20 +31,20 @@ public class LocTrackerMeth_checkProblems_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void n32_checkProblems_forLocTracker__whenNoProblems__returnsEmptyList() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void n34_checkProblems_forMainLoop__whenProblemsExist__returnsTheProblems() {
         // check each problem from MainLoop checklist
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void n36_checkProblems_forMainLoop__whenNoProblems__returnsEmptyList() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

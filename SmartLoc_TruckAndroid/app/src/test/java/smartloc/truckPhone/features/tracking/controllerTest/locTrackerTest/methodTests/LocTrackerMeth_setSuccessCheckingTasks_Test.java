@@ -27,19 +27,19 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void d04_with_noPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__deactivatesIt() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void f06_with_hasPacketsWaitingPosition_andLocTrackerIsStarted__RELEASEPACKETSWAITING_isActivated() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void f08_with_noPacketsWaitingPosition_andLocTrackerIsStarted__RELEASEPACKETSWAITING_isNOTActivated() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -53,19 +53,19 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void l15_adjustEngineSpeed_ifShould_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void l16_adjustEngineSpeed_ifShould_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void l21_adjustEngineSpeed_ifShould_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

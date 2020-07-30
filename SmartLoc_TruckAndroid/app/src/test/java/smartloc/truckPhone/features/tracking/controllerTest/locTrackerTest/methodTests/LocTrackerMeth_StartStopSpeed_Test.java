@@ -45,13 +45,13 @@ public class LocTrackerMeth_StartStopSpeed_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void h08_startTaskLoop__whenGPSAvailable__startsLocProviderGPS() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void h10_startLoop__whenGPSUnavailable__startsLocProviderNET() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

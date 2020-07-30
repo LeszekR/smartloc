@@ -114,7 +114,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     private void schedulePacket(@NonNull Packet packet, @Nullable Location location) {
 
         if (location != null)
@@ -130,7 +130,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         schedulerOutbox.schedule(packet, false);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to
      * server <tt>sinlgePositionRequest</tt>.

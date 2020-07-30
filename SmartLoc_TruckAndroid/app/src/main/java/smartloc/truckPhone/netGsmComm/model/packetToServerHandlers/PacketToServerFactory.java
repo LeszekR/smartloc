@@ -64,7 +64,7 @@ public class PacketToServerFactory {
         return packet;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * <tt>PacketS</tt> with empty coordinates but with timestamp of their creation are put in
      * <tt>SchedulerPositionedWaitingRoom</tt>.

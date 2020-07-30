@@ -18,7 +18,7 @@ public class UtilsCheckService {
     private static final String TAG = "UtilsCheckService";
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public static boolean inRunningServices(@NonNull Context context, @NonNull Class serviceClass, boolean expected,
                                             int delay, int interval, int maxRunTime) throws Exception {
         TestDelayedRunner testDelayedRunner = new TestDelayedRunner() {
@@ -37,7 +37,7 @@ public class UtilsCheckService {
         return false;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceCreated(Class serviceClass, boolean expected,
 //                                    int delay, int interval, int maxRunTime) throws Exception {
@@ -60,7 +60,7 @@ public class UtilsCheckService {
 //    }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceStarted(Class serviceClass, boolean expected,
 //                                    int delay, int interval, int maxRunTime) throws Exception {
@@ -70,7 +70,7 @@ public class UtilsCheckService {
 //        return testDelayedRunner.runTest(expected, delay, interval, maxRunTime);
 //    }
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceStarted(Class serviceClass) {
 //        if (Utils.sameClass(serviceClass, MainServiceRemote.class))
@@ -83,7 +83,7 @@ public class UtilsCheckService {
 //    }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public int countServiceInstances(@NonNull Context context, @NonNull Class serviceClass) {
         Intent serviceIntent = new Intent(serviceClass.getName());
         List<ResolveInfo> matches = context.getPackageManager().queryIntentServices(serviceIntent, 0);

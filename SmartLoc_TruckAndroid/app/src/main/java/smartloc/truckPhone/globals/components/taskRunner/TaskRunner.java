@@ -22,6 +22,7 @@ public abstract class TaskRunner<T> {
 
     private static final String TAG = "TaskRunner";
     private boolean isVoidInputType;
+    protected boolean isInputNullable;
 
     private ArrayList<LoopTask> tasks = new ArrayList<>();
     private long loopInterval;
@@ -29,7 +30,7 @@ public abstract class TaskRunner<T> {
     protected Config config;
     private TaskRunnerEngine<T> engine;
     private StorageBase storage;
-    
+
 
     /**
      * Special task which will trigger immediate call to <tt>runAllTasks</tt> when some other task
@@ -89,7 +90,7 @@ public abstract class TaskRunner<T> {
             @NonNull TaskRunnerEngine<T> engine) {
 
         setIsVoidInputType();
-        
+
         this.config = config;
         this.engine = engine;
         this.storage = storage;
@@ -119,7 +120,7 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(true, problems);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public void stopTaskLoop() {
         engine.stopLoop();
     }
@@ -143,7 +144,6 @@ public abstract class TaskRunner<T> {
                 active, interval, timeNextRun, null));
     }
 
-    // ---------------------------------------------------------------------------------------------
 
     /**
      * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
@@ -177,14 +177,14 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(false, null);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void setNReps(@NonNull LoopTask task, @NonNull TaskEnableParams params) {
         if (task.nReps == null && params.nReps != null)
             throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
         task.nReps = params.nReps;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void instantRunTask(@NonNull LoopTask task) {
         if (isVoidInputType) {
             runTask(task.id, null);
@@ -195,23 +195,23 @@ public abstract class TaskRunner<T> {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void activateInstantRun(boolean active) {
         setTaskActive(EBaseTask.INSTANT_RUN_ONCE, active);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public synchronized void disableTask(@NonNull Enum id) {
         getTask(id).active = false;
         adjustEngineSpeedIfShould(false, null);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     protected void setTaskInterval(@NonNull Enum id, long interval) {
         getTask(id).interval = interval;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void setTaskActive(Enum id, boolean active) {
         getTask(id).active = active;
     }
@@ -252,7 +252,7 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(false, null);
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     private ArrayList<LoopTask> getRunList() {
 
         ArrayList<LoopTask> runList = new ArrayList<>();
@@ -274,7 +274,7 @@ public abstract class TaskRunner<T> {
         return runList;
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     private boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
         if (!task.active)
             return false;
@@ -288,7 +288,6 @@ public abstract class TaskRunner<T> {
         return true;
     }
 
-    // ---------------------------------------------------------------------------------------------
 
     /**
      * We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
@@ -304,12 +303,12 @@ public abstract class TaskRunner<T> {
         return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     private boolean taskRepsFinished(@NonNull LoopTask task) {
         return task.nReps != null && task.nReps <= 0;
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
         if (task.nReps != null) {
             task.nReps--;
@@ -331,7 +330,7 @@ public abstract class TaskRunner<T> {
         throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems) {
         setSuccessDependantTasks();
 
@@ -346,14 +345,14 @@ public abstract class TaskRunner<T> {
         engine.restartLoop(problems, minInterval);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void setSuccessDependantTasks() {
         for (LoopTask task : tasks)
             if (task.nextRunSetter != null)
                 setTaskActive(task.id, task.nextRunSetter.shouldRun(task.id));
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private long getMinInterval(long timeNow) {
         long minInterval = Long.MAX_VALUE;
 
@@ -374,7 +373,6 @@ public abstract class TaskRunner<T> {
         return minInterval;
     }
 
-    // ---------------------------------------------------------------------------------------------
 
     /**
      * Returned time must be doable for <tt>{@link TaskRunnerEngine}</tt> so in case it is less
@@ -391,48 +389,47 @@ public abstract class TaskRunner<T> {
                 config.INTERVAL_INSTANT_RUN_ONCE);
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     // TODO make nextTimeRun independent from TimeZone
     private void setTaskTime(LoopTask task, long timeNextRun) {
         task.timeNextRun = timeNextRun;
         if (task.storeTime) storeTaskTime(task, timeNextRun);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void storeTaskTime(@NonNull LoopTask task, long timeNextRun) {
         storage.longCommit(getTaskStorageId(task.id), timeNextRun);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private long readTaskTime(@NonNull Enum id) {
         return storage.readLong(getTaskStorageId(id));
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private static String getTaskStorageId(@NonNull Enum id) {
         return id.name() + "_timeNextRun";
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void setInput(T input) {
         checkInputValid(input);
         this.input = input;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void checkInputValid(@Nullable T input) {
-        if (isVoidInputType == (input == null))
+        if ((isVoidInputType || isInputNullable) == (input == null))
             return;
 
         // Exception
         String inputClass = (input == null) ? "Void" : input.getClass().getSimpleName();
         throw MException.get(EProdException.BAD_INPUT_FOR_TASK_RUNNER,
-                "Required input: " + this.input.getClass().getSimpleName() +
-                        " => received input: " + inputClass,
+                "Implementation.class: " + this.getClass().getSimpleName() +
+                ", input required: " + getInputClassName() + " => received: " + inputClass,
                 TAG);
     }
 
-    // ----------------------------------------------------------------------------------------------
 
     /**
      * This callback will always only run once since its only action is to set itself inactive.
@@ -447,17 +444,23 @@ public abstract class TaskRunner<T> {
         activateInstantRun(false);
     }
 
-    // ---------------------------------------------------------------------------------------------
-    private void setIsVoidInputType() {
-        Class<T> type = 
-                (Class<T>) ((ParameterizedType) getClass()
-                .getGenericSuperclass())
-                .getActualTypeArguments()[0];
 
+    private void setIsVoidInputType() {
+        Class<T> type = getParameterClass();
         isVoidInputType = type.equals(Void.class);
     }
 
-    // ---------------------------------------------------------------------------------------------
+    private String getInputClassName() {
+        return getParameterClass().getSimpleName();
+    }
+
+    private Class<T> getParameterClass() {
+        return (Class<T>) ((ParameterizedType) getClass()
+                .getGenericSuperclass())
+                .getActualTypeArguments()[0];
+    }
+
+
     private void throwIfRepsLessZero(@NonNull LoopTask task) {
         assert task.nReps != null;
         if (task.nReps < 0)
@@ -465,10 +468,24 @@ public abstract class TaskRunner<T> {
                     "task: " + task.id.name() + ", nReps: " + task.nReps.toString(), TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     protected long timeMillisNow() {
         return System.currentTimeMillis();
     }
+
+//    // source:
+//    //https://www.javacodegeeks.com/2013/12/advanced-java-generics-retreiving-generic-type-arguments.html
+//    private Class<?> findSuperClassParameterType(Object instance, Class<?> classOfInterest, int parameterIndex) {
+//        Class<?> subClass = instance.getClass();
+//        while (subClass != classOfInterest) {
+//            // instance.getClass() is no subclass of classOfInterest or instance is a direct instance of classOfInterest
+//            subClass = subClass.getSuperclass();
+//            if (subClass == null) throw new IllegalArgumentException();
+//        }
+//        ParameterizedType parameterizedType = (ParameterizedType) subClass.getGenericSuperclass();
+//        assert parameterizedType != null;
+//        return (Class<?>) parameterizedType.getActualTypeArguments()[parameterIndex];
+//    }
 
 
     // FOR TESTS ONLY
@@ -478,13 +495,13 @@ public abstract class TaskRunner<T> {
         storage.longCommit(getTaskStorageId(id), timeNext);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
     public ArrayList<LoopTask> getTaskArr() {
         return tasks;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
     public LoopTask getOneTask(Enum id) {
         return getTask(id);

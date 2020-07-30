@@ -44,7 +44,7 @@ public abstract class WaitingThread extends Thread {
     public abstract boolean task();
 
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO docs
     @Override
     public void start() {
@@ -52,7 +52,7 @@ public abstract class WaitingThread extends Thread {
         super.start();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * Calls <code>Thread.join()</code> allowing test-thread to resume further execution.
      *
@@ -86,7 +86,7 @@ public abstract class WaitingThread extends Thread {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * Allows to use this class as waiting tool only when no other calls are to be made between
      * <code>start()</code> and <code>threadJoin()</code>.
@@ -102,14 +102,14 @@ public abstract class WaitingThread extends Thread {
         return threadJoin();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO docs
     public void stopRun() {
         Utils.logNamePid(TAG, "[" + threadId + "]       ### THREAD-KILL ###");
         keepRunning = false;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO docs
     public void setThrowOnFail(boolean throwOnFail) {
         this.throwOnFail = throwOnFail;
@@ -122,7 +122,7 @@ public abstract class WaitingThread extends Thread {
         super();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * @param delay time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
      *              first call to its <code>task()</code>
@@ -132,7 +132,7 @@ public abstract class WaitingThread extends Thread {
         this.delay = delay;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * @param delay   time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
      *                first call to its <code>task()</code>
@@ -145,7 +145,7 @@ public abstract class WaitingThread extends Thread {
         this.timeout = timeout;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * @param delay    time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
      *                 first call to its <code>task()</code>
@@ -159,7 +159,7 @@ public abstract class WaitingThread extends Thread {
         this.interval = interval;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * Repeatedly calls <code>task()</code> until either
      * <ul>
@@ -192,7 +192,7 @@ public abstract class WaitingThread extends Thread {
         Utils.logNamePid(TAG, "[" + threadId + "] ==> " + logResult + " *** THREAD-JOIN ***");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void doSleep(int waitTime) {
         try {
             sleep(waitTime);

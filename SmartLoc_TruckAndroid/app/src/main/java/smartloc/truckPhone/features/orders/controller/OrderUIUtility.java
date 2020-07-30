@@ -33,7 +33,7 @@ public class OrderUIUtility {
     }
 
 
-//    // ---------------------------------------------------------------------------------------------
+//
 //    public void addLatLongBox(StringBuilder sb, float latitude, float longitude, boolean hidden) {
 //        sb.append("<div style='background-color: lightgray; border: 1px solid gray; margin: 10px;'>");
 //        {

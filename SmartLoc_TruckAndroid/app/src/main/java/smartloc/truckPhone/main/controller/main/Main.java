@@ -21,31 +21,31 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
-import smartloc.truckPhone.main.view.ExitActivity;
-import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.globals.components.test_helpers.waiting_counters.WaitingThread;
-import smartloc.truckPhone.globals.components.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.truckPhone.globals.dagger.AppGraph;
-import smartloc.truckPhone.globals.dagger.DaggerAppGraph;
-import smartloc.truckPhone.globals.dagger.MainModule;
 import smartloc.truckPhone.features.messages.model.MessagesStorage;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.features.tracking.controller.TrackingAutoActivator;
 import smartloc.truckPhone.features.tracking.model.LocStorage;
+import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
+import smartloc.truckPhone.globals.components.test_helpers.waiting_counters.WaitingThread;
+import smartloc.truckPhone.globals.components.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.truckPhone.globals.configuration.Config;
+import smartloc.truckPhone.globals.dagger.AppGraph;
+import smartloc.truckPhone.globals.dagger.DaggerAppGraph;
+import smartloc.truckPhone.globals.dagger.MainModule;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.Dialogs;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.truckPhone.info.infoForServer.EEventReport;
 import smartloc.truckPhone.info.infoForServer.EventReport;
-import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.controller.requirements.AuthenticationChecker;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.main.model.MainStorage;
 import smartloc.truckPhone.main.model.ReqsStorage;
 import smartloc.truckPhone.main.view.ActvMain;
+import smartloc.truckPhone.main.view.ExitActivity;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
@@ -93,7 +93,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public AppGraph appGraph;
 
-
     @Inject protected Sender sender;
     @Inject protected Receiver receiver;
     @Inject protected GlobalJavascriptInterface javascriptInterface;
@@ -118,6 +117,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject protected DebugSettings debugSettings;
     @Inject Dialogs dialogs;
     @Inject VisibilityChecker visibilityChecker;
+
 
 
     // .............................................................................................
@@ -149,6 +149,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         super.onCreate();
         appGraph = DaggerAppGraph.builder().mainModule(new MainModule(this)).build();
         appGraph.inject(this);
+
+        locTracker.setMainLoop(appGraph.mainLoop());
+        locActivator.setMainLoop(appGraph.mainLoop());
 
         registerActivityLifecycleCallbacks(this);
         init();

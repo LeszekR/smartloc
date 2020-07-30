@@ -130,7 +130,7 @@ public class RawSenderHttp {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isSendingNow(Packet packet) {
         return packetsBeingSent.contains(packet);
     }

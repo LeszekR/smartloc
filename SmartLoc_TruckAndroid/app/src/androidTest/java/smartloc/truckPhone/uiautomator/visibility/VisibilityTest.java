@@ -11,6 +11,7 @@ import org.junit.Test;
 import org.junit.runner.RunWith;
 
 import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
 import androidx.test.rule.GrantPermissionRule;
 import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
@@ -29,6 +30,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 @RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion = 18)
 public class VisibilityTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
@@ -39,6 +41,8 @@ public class VisibilityTest {
     private UiDevice device;
     private VisibilityChecker visibilityChecker;
 
+    Context context = getInstrumentation().getContext();
+
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
             Manifest.permission.ACCESS_NETWORK_STATE, Manifest.permission.ACCESS_FINE_LOCATION,
@@ -48,8 +52,7 @@ public class VisibilityTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = getInstrumentation().getTargetContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", false).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();

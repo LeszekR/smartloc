@@ -146,7 +146,7 @@ abstract class LocProviderBase implements LocationListener {
         testLoc.setLatitude(54.403768);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     // TODO: wyrzucić po testach
     private void setFakeLocation() {
         //            lastTimeMs = System.currentTimeMillis();

@@ -38,7 +38,7 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
                 eventSymbol);
     }
     
-    // ---------------------------------------------------------------------------------------------
+
     public Packet build(String eventSymbol, String id) {
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.EVENT_REPORT,

@@ -38,18 +38,18 @@ public class ProblemFixer {
         switch (problem) {
 
             // MESSAGE EVENT
-            // ----------------------------------------------------------------------------------------------
+
             case MSG_NEW:
                 fix_MSG_NEW();
                 break;
             // ORDER EVENT
-            // ----------------------------------------------------------------------------------------------
+
             case ORDER_NEW:
                 fix_ORDER_NEW();
                 break;
 
             // PERMISSIONS
-            // ----------------------------------------------------------------------------------------------
+
             case PERMISSIONS_OFF:
                 fix_PERMISSIONS_OFF();
                 break;
@@ -61,7 +61,7 @@ public class ProblemFixer {
                 break;
 
             // APP PERSISTENT DATA STATE
-            // ----------------------------------------------------------------------------------------------
+
             case DATA_WIPED:
                 fix_DATA_WIPED();
                 break;
@@ -79,7 +79,7 @@ public class ProblemFixer {
                 break;
 
             // SERVER AND CONNECTIVITY
-            // ----------------------------------------------------------------------------------------------
+
             case SERVER_OUT:
                 fix_SERVER_OUT();
                 break;
@@ -114,7 +114,7 @@ public class ProblemFixer {
                 break;
 
             // TRACKING
-            // ----------------------------------------------------------------------------------------------
+
             case TRACKING_OFF:
                 fix_TRACKING_OFF();
                 break;
@@ -129,7 +129,7 @@ public class ProblemFixer {
                 break;
 
             // GOOGLE
-            // ----------------------------------------------------------------------------------------------
+
             case GOOGLE_MISSING:
                 fix_GOOGLE_MISSING();
                 break;
@@ -141,7 +141,7 @@ public class ProblemFixer {
 
 
     // MESSAGE EVENT
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_MSG_NEW() {
         if (!appState.isAppVisible()) {
             Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
@@ -158,7 +158,7 @@ public class ProblemFixer {
     }
 
     // ORDER EVENT
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_ORDER_NEW() {
         if (!appState.isAppVisible()) {
             Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
@@ -176,7 +176,7 @@ public class ProblemFixer {
 
 
     // PERMISSIONS
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_PERMISSIONS_OFF() {
         //     PERMISSIONS.grantPermissions (null);
     }
@@ -191,7 +191,7 @@ public class ProblemFixer {
 
 
     // APP PERSISTENT DATA STATE
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_DATA_WIPED() {
         //     // BaseActv.onResume will open rodo and phone dialogs
         //     ... if not APP_ST.isAppVisible
@@ -218,7 +218,7 @@ public class ProblemFixer {
 
 
     // SERVER AND CONNECTIVITY
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_SERVER_OUT() {
         //     ... if not APP_ST.isAppVisible  => ... open app
         //     Problems problems[] = APP_ST.checkForServer;
@@ -260,7 +260,7 @@ public class ProblemFixer {
 
 
     // TRACKING
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_TRACKING_OFF() {
         if (!appState.isAppVisible()) {
             Intent intent = main.getPackageManager().getLaunchIntentForPackage("smartloc.truckPhone")
@@ -290,7 +290,7 @@ public class ProblemFixer {
 
 
     // GOOGLE
-    // ----------------------------------------------------------------------------------------------
+
     private void fix_GOOGLE_MISSING() {
         //     ... go to GooglePlay ...
         //     ... if possible - open GooglePlay on GoogleServices / install;

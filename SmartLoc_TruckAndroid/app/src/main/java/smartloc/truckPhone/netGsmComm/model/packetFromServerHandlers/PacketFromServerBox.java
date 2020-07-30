@@ -91,7 +91,7 @@ public class PacketFromServerBox {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @NonNull
     public EPacketFromServer ofSymbol(char symbol) {
         for (EPacketFromServer packetType : EPacketFromServer.values()) {

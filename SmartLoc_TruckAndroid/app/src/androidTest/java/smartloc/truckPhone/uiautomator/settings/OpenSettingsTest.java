@@ -4,24 +4,26 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.support.test.InstrumentationRegistry;
-import android.support.test.rule.GrantPermissionRule;
-import android.support.test.runner.AndroidJUnit4;
-import android.support.test.uiautomator.By;
-import android.support.test.uiautomator.UiDevice;
-import android.support.test.uiautomator.UiObject;
-import android.support.test.uiautomator.UiSelector;
-import android.support.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import static org.junit.Assert.assertNotNull;
-
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.rule.GrantPermissionRule;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
+import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.utils.PhoneSettings;
 import smartloc.truckPhone.utils.Util;
+
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertNotNull;
 
 /**
  * This class contains methods that test opening various device settings
@@ -30,6 +32,7 @@ import smartloc.truckPhone.utils.Util;
  * @since 06/02/2020
  */
 @RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion = 18)
 public class OpenSettingsTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
@@ -37,6 +40,10 @@ public class OpenSettingsTest {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
+
+    Context context = getInstrumentation().getContext();
+//    AppState appState = ((Main) context).appGraph.appState();
+    Util util = ((Main) context).appGraph.util();
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -47,15 +54,14 @@ public class OpenSettingsTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = InstrumentationRegistry.getInstrumentation().getTargetContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", false).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();
         preferences.edit().putString("phoneNumber", "536969171").apply();
 
         // Initialize UiDevice instance
-        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
 
         // Wait for the launcher
@@ -63,7 +69,7 @@ public class OpenSettingsTest {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
         // Launch the application
-        Context context = InstrumentationRegistry.getInstrumentation().getContext();
+        Context context = getInstrumentation().getContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
@@ -72,7 +78,7 @@ public class OpenSettingsTest {
 
     @Test
     public void wifiSettingsTest() {
-        Util.openPhoneSettings(PhoneSettings.WIFI);
+        util.openPhoneSettings(PhoneSettings.WIFI);
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
@@ -82,7 +88,7 @@ public class OpenSettingsTest {
 
     @Test
     public void mobileSettingsTest() {
-        Util.openPhoneSettings(PhoneSettings.MOBILE_DATA);
+        util.openPhoneSettings(PhoneSettings.MOBILE_DATA);
         device.wait(Until.hasObject(By.res("com.android.settings:id/icon")), LAUNCH_TIMEOUT);
 
         UiObject icon = device.findObject(new UiSelector().resourceId("com.android.settings:id/icon"));
@@ -92,7 +98,7 @@ public class OpenSettingsTest {
 
     @Test
     public void roamingSettingsTest() {
-        Util.openPhoneSettings(PhoneSettings.ROAMING);
+        util.openPhoneSettings(PhoneSettings.ROAMING);
         device.wait(Until.hasObject(By.res("android:id/checkbox")), LAUNCH_TIMEOUT);
 
         UiObject checkbox = device.findObject(new UiSelector().resourceId("android:id/checkbox"));
@@ -102,7 +108,7 @@ public class OpenSettingsTest {
 
     @Test
     public void locationSettingsTest() {
-        Util.openPhoneSettings(PhoneSettings.LOCATION);
+        util.openPhoneSettings(PhoneSettings.LOCATION);
         device.wait(Until.hasObject(By.clazz("android.widget.Switch")), LAUNCH_TIMEOUT);
 
         UiObject button = device.findObject(new UiSelector().className("android.widget.Switch"));
@@ -112,7 +118,7 @@ public class OpenSettingsTest {
 
     @Test
     public void appPermissionsSettingsTest() {
-        Util.openPhoneSettings(PhoneSettings.PERMISSIONS);
+        util.openPhoneSettings(PhoneSettings.PERMISSIONS);
         device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));
@@ -122,7 +128,7 @@ public class OpenSettingsTest {
 
     @Test
     public void appNotificationsSettingsTest() {
-        Util.openPhoneSettings(PhoneSettings.NOTIFICATIONS);
+        util.openPhoneSettings(PhoneSettings.NOTIFICATIONS);
         device.wait(Until.hasObject(By.text("SmartLoc")), LAUNCH_TIMEOUT);
 
         UiObject text = device.findObject(new UiSelector().text("SmartLoc"));

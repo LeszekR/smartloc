@@ -38,12 +38,12 @@ public class PositionFactory {
         return makePosition(location, true);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public Position getShort(@Nullable Location location) {
         return makePosition(location, false);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public Position makePosition(@Nullable Location location, boolean fullTimestamp) {
         String time, longitude = "", latitude = "";
 

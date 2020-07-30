@@ -98,14 +98,14 @@ public class RawReceiverPush extends FirebaseMessagingService {
 //                });
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void firebaseListener(Task<InstanceIdResult> task) {
         if (!task.isSuccessful())
             Log.d(TAG, "Error while getting FIREBASE INSTANCE ID: " + task.getException());
         firebaseIdReceived(task);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void firebaseIdReceived(Task<InstanceIdResult> task) {
         String newToken = getNewToken(task);
         String oldToken = reqsStorage.getFirebaseId();
@@ -114,7 +114,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
             setNewFirebaseId(newToken);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private String getNewToken(Task<InstanceIdResult> task) {
         String newToken = null;
         try {
@@ -125,7 +125,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
         return newToken;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private boolean isFirebaseIdNew(String newToken, String oldToken) {
         if (newToken == null)
             return false;
@@ -134,7 +134,7 @@ public class RawReceiverPush extends FirebaseMessagingService {
         return oldToken.equals(newToken);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void setNewFirebaseId(String token) {
         Log.d(TAG, "New Instance ID token: " + token);
         // TODO add sending new firebaseId to server here

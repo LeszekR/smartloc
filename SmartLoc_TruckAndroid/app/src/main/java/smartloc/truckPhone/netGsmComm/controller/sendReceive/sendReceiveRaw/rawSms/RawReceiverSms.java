@@ -70,7 +70,7 @@ public class RawReceiverSms extends BroadcastReceiver {
         receiveSms(bundle);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private void receiveSms(Bundle bundle) {
         // Get message objects.
         Object[] pdus = (Object[]) bundle.get("pdus");

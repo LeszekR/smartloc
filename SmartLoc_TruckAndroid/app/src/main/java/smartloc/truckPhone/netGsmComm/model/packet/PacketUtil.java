@@ -128,7 +128,7 @@ public class PacketUtil {
         return sb.toString().substring(1);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public void addVars(Packet packet, String[] vars) {
         if (vars != null) {
             List<String> varsList = new ArrayList<>();
@@ -137,7 +137,7 @@ public class PacketUtil {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     /**
      * Absorbs payload of <tt>Packet</tt> containing just one string into another packet of the same
      * type. The destination <tt>Packet</tt> now contains
@@ -192,7 +192,7 @@ public class PacketUtil {
         return string;
     }
 
-//    // ---------------------------------------------------------------------------------------------
+//
 //    /**
 //     * The packets MUST be of type with NO packet-id.
 //     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one

@@ -47,7 +47,7 @@ public class Utils {
 //        }
 //    }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static boolean sameClass(Object A, Object B) {
         return getCanonicalClassName(A).equals(getCanonicalClassName(B));
     }
@@ -111,49 +111,49 @@ public class Utils {
         logNamePid(context, msg);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void logNamePid(String TAG, String msg) {
         Log.d(makeNamePid(TAG), msg);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void logNamePid(Context context, String msg) {
         Log.d(makeNamePid(context), msg);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void logNamePid(Context context, String TAG, String method) {
         Log.d(makeNamePid(context), TAG + ": " + method);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void logNamePid(Context context, String TAG, String method, String msg) {
         Log.d(makeNamePid(context), TAG + ": " + method + "_" + msg);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void toastNamePid(Context context, String msg) {
         msg = msg + " : " + makeNamePid(context);
         showToast(context, msg);
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void toastNamePid(Context context, int resourceId) {
         toastNamePid(context, context.getResources().getString(resourceId));
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void showToast(Context context, String msg) {
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void showToast(Context context, int resourceId) {
         showToast(context, context.getResources().getString(resourceId));
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @NonNull
     private static String makeNamePid(Context context) {
         return getNameAndPid(context.getClass().getSimpleName());
@@ -195,7 +195,7 @@ public class Utils {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static double round(double value, int places) {
         if (places < 0) throw new IllegalArgumentException();
 

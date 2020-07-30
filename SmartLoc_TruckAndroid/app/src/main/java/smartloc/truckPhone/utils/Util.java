@@ -191,7 +191,7 @@ public class Util {
                 || "google_sdk".equals(Build.PRODUCT);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public void openPhoneSettings(PhoneSettings settings) {
         Intent intent = new Intent().addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         switch (settings) {

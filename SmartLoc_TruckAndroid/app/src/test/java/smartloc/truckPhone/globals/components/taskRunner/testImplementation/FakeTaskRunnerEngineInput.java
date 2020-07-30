@@ -28,7 +28,7 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
         timer.schedule(timerTask, 0, interval);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     public void stopLoop() {
         if (timer == null) return;

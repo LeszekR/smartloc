@@ -4,28 +4,32 @@ import android.Manifest;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
-import android.support.test.InstrumentationRegistry;
-import android.support.test.rule.GrantPermissionRule;
-import android.support.test.runner.AndroidJUnit4;
-import android.support.test.uiautomator.By;
-import android.support.test.uiautomator.UiDevice;
-import android.support.test.uiautomator.UiObject;
-import android.support.test.uiautomator.UiObjectNotFoundException;
-import android.support.test.uiautomator.UiSelector;
-import android.support.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import static org.junit.Assert.assertNotNull;
-
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.rule.GrantPermissionRule;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.UiSelector;
+import androidx.test.uiautomator.Until;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.truckPhone.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.truckPhone.main.controller.main.Main;
+import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.utils.TestUtil;
 
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertNotNull;
+
 @RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion = 18)
 public class FixTrackingOffTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
@@ -34,6 +38,10 @@ public class FixTrackingOffTest {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
+
+    Context context = getInstrumentation().getContext();
+    AppState appState = ((Main) context).appGraph.appState();
+    ProblemFixer  problemFixer = ((Main) context).appGraph.problemFixer();
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -44,15 +52,14 @@ public class FixTrackingOffTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = InstrumentationRegistry.getInstrumentation().getTargetContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", false).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();
         preferences.edit().putString("phoneNumber", "536969171").apply();
 
         // Initialize UiDevice instance
-        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
 
         // Wait for the launcher
@@ -60,7 +67,7 @@ public class FixTrackingOffTest {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
         // Launch the application
-        Context context = InstrumentationRegistry.getInstrumentation().getContext();
+        Context context = getInstrumentation().getContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
@@ -79,7 +86,7 @@ public class FixTrackingOffTest {
             device.pressHome();
             device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), LAUNCH_TIMEOUT);
 
-            ProblemFixer.fix(Problems.TRACKING_OFF);
+            problemFixer.fix(Problems.TRACKING_OFF);
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
 
             UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/button_tracking"));
@@ -99,7 +106,7 @@ public class FixTrackingOffTest {
             button.click();
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/curr_order_title")), LAUNCH_TIMEOUT);
 
-            ProblemFixer.fix(Problems.TRACKING_OFF);
+            problemFixer.fix(Problems.TRACKING_OFF);
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
 
             UiObject object = device.findObject(new UiSelector().resourceId("smartloc.truckPhone:id/button_tracking"));

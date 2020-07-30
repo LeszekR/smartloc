@@ -76,7 +76,7 @@ public class OrdersStorage extends StorageBase {
     //     return orders_found within date limits;
     // }
 
-    // ----------------------------------------------------------------------------------------------
+
     // getCurrentOrders () {
     //     orders[] = THIS.getOrdersAll (now, 1 year back);
     //     currOrders [] = … pick only current ones …;

@@ -99,7 +99,7 @@ public class Dialogs {
         return fragment;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public DlgNotificationFragment makeGpsDialog(@NonNull BaseActivity activity) {
         DlgNotificationFragment gpsDialog = DlgNotificationFragment.newInstance(
                 main.getResources().getString(R.string.gps_dialog_title),

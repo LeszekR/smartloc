@@ -120,7 +120,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
         return readLong(ELocStorage.TIMEOUT_FAST_TRACKING);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public void setLocatingFreqFast(boolean wait) {
         boolApply(ELocStorage.FAST_LOCATING_FREQUENCY, wait);
     }
@@ -129,7 +129,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
         return readBool(ELocStorage.FAST_LOCATING_FREQUENCY);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public void setTimeoutWaitFreshLoc(long time) {
         longApply(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
     }
@@ -147,15 +147,15 @@ public class LocStorage extends StorageBase { //} BaseStorage {
         packetSet.add(packet);
         setPacketsWaitingForPosition(packetSet);
     }
-    // ---------------------------------------------------------------------------------------------
+
     public synchronized Set<Packet> getPacketsWaitingForPosition() {
         return packetsWaitingSet.get();
     }
-    // ---------------------------------------------------------------------------------------------
+
     public void clearPacketsWaitingForPosition() {
         setPacketsWaitingForPosition(new HashSet<>());
     }
-    // ---------------------------------------------------------------------------------------------
+
     private void setPacketsWaitingForPosition(Set<Packet> packets) {
         packetsWaitingSet.set(packets);
     }

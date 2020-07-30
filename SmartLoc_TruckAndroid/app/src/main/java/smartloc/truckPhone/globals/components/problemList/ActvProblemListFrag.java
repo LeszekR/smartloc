@@ -7,7 +7,7 @@ public class ActvProblemListFrag {
     private IProblemFix iProblemFix;
     private Problems myProblem;
 
-    // ----------------------------------------------------------------------------------------------
+
     // onCreate (Enum.PROBLEMS problem) {
     //     iProblemFix = ...ActvProblemList ... (the parent activity)
     //     myProblem = problem;

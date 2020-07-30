@@ -27,7 +27,7 @@ public class ActvProblemList extends BaseActivity implements IProblemFix {
         super.onCreate(savedInstancState);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     protected int getLayoutID() {
 //        return R.layout......;

@@ -7,7 +7,6 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 
-//==================================================================================================
 @Singleton
 public class EventReport {
 
@@ -28,12 +27,12 @@ public class EventReport {
 //        locTracker.setEventReport(this);
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     public void sendEventPosition(EEventReport report) {
         schedulerPositioned.scheduleEventReport(report);
     }
 
-    // ----------------------------------------------------------------------------------------------
+
     public void sendEventPositionId(EEventReport report, long id) {
         schedulerPositioned.scheduleEventReportId(report, id);
     }

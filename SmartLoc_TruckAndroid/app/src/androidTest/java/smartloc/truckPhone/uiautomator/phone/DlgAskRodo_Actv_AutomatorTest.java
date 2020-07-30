@@ -44,7 +44,7 @@ import static org.junit.Assert.assertThat;
  * @since 2019-02-20
  */
 @RunWith(AndroidJUnit4.class)
-@SdkSuppress(minSdkVersion = 15)
+@SdkSuppress(minSdkVersion = 18)
 public class DlgAskRodo_Actv_AutomatorTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
@@ -53,6 +53,8 @@ public class DlgAskRodo_Actv_AutomatorTest {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
+
+    Context context = getInstrumentation().getContext();
 
 
     // RULES
@@ -69,8 +71,7 @@ public class DlgAskRodo_Actv_AutomatorTest {
     //==============================================================================================
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = getInstrumentation().getTargetContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", true).apply();
         preferences.edit().putBoolean("rodoAgreement", false).apply();

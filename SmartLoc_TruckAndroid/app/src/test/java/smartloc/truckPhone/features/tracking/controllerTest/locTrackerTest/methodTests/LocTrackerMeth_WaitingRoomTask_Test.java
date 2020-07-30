@@ -32,7 +32,7 @@ public class LocTrackerMeth_WaitingRoomTask_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void d04_with_noPacketsWaitingPosition_RELEASE_PACKETS_WAITING_isActive__deactivatesIt() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -46,7 +46,7 @@ public class LocTrackerMeth_WaitingRoomTask_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void f08_with_noPacketsWaitingForPosition_andLocTrackerIsStarted__RELEASE_PACKETS_WAITING_isNOTActivated() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

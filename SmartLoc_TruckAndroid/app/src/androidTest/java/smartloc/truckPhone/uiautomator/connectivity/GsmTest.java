@@ -5,30 +5,32 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.provider.Settings;
-import android.support.test.InstrumentationRegistry;
-import android.support.test.rule.GrantPermissionRule;
-import android.support.test.runner.AndroidJUnit4;
-import android.support.test.uiautomator.By;
-import android.support.test.uiautomator.UiDevice;
-import android.support.test.uiautomator.UiObject2;
-import android.support.test.uiautomator.UiObjectNotFoundException;
-import android.support.test.uiautomator.Until;
 
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
-
 import java.util.List;
 
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.filters.SdkSuppress;
+import androidx.test.rule.GrantPermissionRule;
+import androidx.test.uiautomator.By;
+import androidx.test.uiautomator.UiDevice;
+import androidx.test.uiautomator.UiObject2;
+import androidx.test.uiautomator.UiObjectNotFoundException;
+import androidx.test.uiautomator.Until;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
 import smartloc.truckPhone.utils.TestUtil;
 
+import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
+
 @RunWith(AndroidJUnit4.class)
+@SdkSuppress(minSdkVersion = 18)
 public class GsmTest {
 
     private static final String PACKAGE_NAME = "smartloc.truckPhone";
@@ -36,6 +38,9 @@ public class GsmTest {
     private static final int LAUNCH_TIMEOUT = 5000;
 
     private UiDevice device;
+
+    Context context = getInstrumentation().getContext();
+    AppState appState = ((Main) context).appGraph.appState();
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -46,15 +51,14 @@ public class GsmTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = InstrumentationRegistry.getInstrumentation().getTargetContext()
-                .getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", false).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();
         preferences.edit().putString("phoneNumber", "536969171").apply();
 
         // Initialize UiDevice instance
-        device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        device = UiDevice.getInstance(getInstrumentation());
         device.pressHome();
 
         // Wait for the launcher
@@ -62,7 +66,7 @@ public class GsmTest {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
         // Launch the application
-        Context context = InstrumentationRegistry.getInstrumentation().getContext();
+        Context context = getInstrumentation().getContext();
         Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
@@ -75,7 +79,7 @@ public class GsmTest {
     public void gsmOffTest() {
         try {
             gsmSwitch(State.OFF);
-            assertFalse(AppState.isGsmDataOn(Main.getInstance()));
+            assertFalse(appState.isGpsOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -85,7 +89,7 @@ public class GsmTest {
     public void gsmOnTest() {
         try {
             gsmSwitch(State.ON);
-            assertTrue(AppState.isGsmDataOn(Main.getInstance()));
+            assertTrue(appState.isGpsOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -93,7 +97,7 @@ public class GsmTest {
 
     private void gsmSwitch(State state) throws UiObjectNotFoundException {
         Intent intent = new Intent(Settings.ACTION_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        Main.getInstance().startActivity(intent);
+        context.startActivity(intent);
         device.wait(Until.hasObject(By.res("com.android.settings:id/switchWidget")), LAUNCH_TIMEOUT);
         List<UiObject2> listSwitch = device.findObjects(By.res("com.android.settings:id/switchWidget"));
 

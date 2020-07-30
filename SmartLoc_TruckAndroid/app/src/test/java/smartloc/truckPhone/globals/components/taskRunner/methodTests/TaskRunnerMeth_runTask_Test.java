@@ -57,7 +57,7 @@ public class TaskRunnerMeth_runTask_Test {
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @After
     public void tearDown() throws Exception {
         runnerVoid = null;
@@ -74,7 +74,7 @@ public class TaskRunnerMeth_runTask_Test {
         verify(taskOwner, times(1)).VOID_1_action();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void h03_runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);

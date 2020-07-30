@@ -16,7 +16,7 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 
     private final String TAG = getClass().getSimpleName();
 
-    private Timer timer = new Timer();
+    private Timer timer;
 
     private MainLoopTimer loopTimer = this;
 
@@ -38,12 +38,13 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
     // =============================================================================================
     @Override
     public void startLoop(ProblemArr problems, long interval) {
+        timer = new Timer();
         timer.schedule(timerTask, 0, interval);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     public void stopLoop() {
-        timer.cancel();
+        if (timer != null) timer.cancel();
     }
 }

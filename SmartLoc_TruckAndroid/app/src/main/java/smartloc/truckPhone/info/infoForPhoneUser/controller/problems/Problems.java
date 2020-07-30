@@ -5,21 +5,21 @@ import lombok.Getter;
 public enum Problems {
 
     // MESSAGE EVENT
-    // ----------------------------------------------------------------------------------------------
+
     MSG_NEW(
             null,
             "SmartLoc has new message",
             "You have a new message"),
 
     // ORDER EVENT
-    // ----------------------------------------------------------------------------------------------
+
     ORDER_NEW(
             null,
             "SmartLoc has new or updated order",
             "You have new or updated order"),
 
     // PERMISSIONS
-    // ----------------------------------------------------------------------------------------------
+
     PERMISSIONS_OFF(
             "SmartLoc needs permissions. Tap here to grant them.",
             "SmartLoc needs permissions. Tap here to grant them.",
@@ -37,7 +37,7 @@ public enum Problems {
 
 
     // APP PERSISTENT DATA STATE
-    // ----------------------------------------------------------------------------------------------
+
     DATA_WIPED(
             null,
             "SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.",
@@ -65,7 +65,7 @@ public enum Problems {
 
 
     // SERVER AND CONNECTIVITY
-    // ----------------------------------------------------------------------------------------------
+
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
             "SmartLoc server is out, you may have pending messages. Tap here to fix it.",
@@ -113,7 +113,7 @@ public enum Problems {
 
 
     // TRACKING
-    // ----------------------------------------------------------------------------------------------
+
     TRACKING_OFF(
             "During order drive you should keep tracking on. It is off at the moment. Tap here to turn it on.",
             "SmartLoc transport order is under way. Tap here to turn on tracking.",
@@ -136,7 +136,7 @@ public enum Problems {
 
 
     // GOOGLE
-    // ----------------------------------------------------------------------------------------------
+
     GOOGLE_MISSING(
             "SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.",
             "SmartLoc needs Google Services. Please install it.",

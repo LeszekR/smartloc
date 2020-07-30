@@ -67,7 +67,8 @@ public class LocTracker extends TaskRunner<Location> {
     private SchedulerMailbox schedulerMailbox;
     private SchedulerPositionedWaitingRoom waitingRoom;
 
-    @Setter private MainLoop mainLoop;
+    @Setter
+    private MainLoop mainLoop;
 
 
     // CONSTRUCTOR
@@ -96,6 +97,8 @@ public class LocTracker extends TaskRunner<Location> {
         this.positionFactory = positionFactory;
         this.waitingRoom = waitingRoom;
 
+        isInputNullable = true;
+
         // Circular dependency
         // For LocProvider to call runAllTasks(location) callback here
         locProvider.setListener(this);
@@ -121,7 +124,7 @@ public class LocTracker extends TaskRunner<Location> {
                 this::releaseWaitingPackets);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     protected ProblemArr checkProblems() {
         ProblemArr problems = appState.checkForTracking();
@@ -135,7 +138,6 @@ public class LocTracker extends TaskRunner<Location> {
     // =============================================================================================
 
     // SAVE POSTION
-    // ---------------------------------------------------------------------------------------------
     private void saveNewPosition() {
         schedulerMailbox.savePosition(positionFactory.getShort(input));
 
@@ -145,7 +147,6 @@ public class LocTracker extends TaskRunner<Location> {
 
 
     // RELEASE PACKETS WAITING FOR FRESH LOCATION
-    // ---------------------------------------------------------------------------------------------
     /**
      * Called in <tt>runAllFreshLocTasks</tt>.
      * <br><br>
@@ -168,16 +169,18 @@ public class LocTracker extends TaskRunner<Location> {
 
     // RUN TASK IMMEDIATELY WITH FRESH LOCATION - GET THE LOCATION IF NECESSARY
     // =============================================================================================
-    /** Runs task immediately with either fresh of <tt>null Position</tt> according to the following:
+
+    /**
+     * Runs task immediately with either fresh of <tt>null Position</tt> according to the following:
      * <p><br>
-     *     If the user turned tracking off - then runs the <tt>LoopTask.callback</tt> using null
+     * If the user turned tracking off - then runs the <tt>LoopTask.callback</tt> using null
      * location.
      * <p><br>
-     *     Else if has fresh enough <tt>Location</tt> - then runs the <tt>LoopTask.callback</tt> using this
+     * Else if has fresh enough <tt>Location</tt> - then runs the <tt>LoopTask.callback</tt> using this
      * location - <tt>Location</tt> is considered fresh when its <tt>timestamp</tt> is no older than
      * <tt>{@link Config#MAX_AGE_LAST_LOC}</tt>.
      * <p><br>
-     *     Else if has no fresh <tt>Location</tt> but can get one now:
+     * Else if has no fresh <tt>Location</tt> but can get one now:
      * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt> task,
      * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
      * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>{@link LocProvider}</tt> calls
@@ -186,14 +189,14 @@ public class LocTracker extends TaskRunner<Location> {
      * <tt>{@link SchedulerPositionedWaitingRoom}</tt> for fresh location and then call <tt>{@link Sender}</tt>
      * to try and them all immediately.
      * <p><br>
-     *     If this is not the first call and timeout of waiting for fresh location expired
+     * If this is not the first call and timeout of waiting for fresh location expired
      * (the timeout is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>)
      * and getting fresh location is still impossible - calls the <tt>LoopTask.callback</tt>
      * with <tt>Location = null</tt>.
      * <p><br>
-     *     Else if timeout has not run yet - does nothing (will be called again by <tt>{@link MainLoop}</tt>).
+     * Else if timeout has not run yet - does nothing (will be called again by <tt>{@link MainLoop}</tt>).
      * <p><br>
-     *     Finally if it is the first call and previous conditions were not fulfilled - activates
+     * Finally if it is the first call and previous conditions were not fulfilled - activates
      * waiting for fresh location by setting timeout in <tt>{@link LocStorage}</tt> and activating
      * <tt>{@link MainLoop}.RELEASE_PACKETS_IF_LOCATING_RESTORED</tt> task.
      */
@@ -251,7 +254,6 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
     /**
      * Makes app wait for the user to fix problems with getting fresh location.
      * <br><br>
@@ -262,9 +264,10 @@ public class LocTracker extends TaskRunner<Location> {
      * Waiting time is set in <tt>{@link Config#TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT}</tt>.
      * It should be in the region of 5 min.
      * <br><br>
+     *
      * @param wait <tt>true</tt>: start waiting | <tt>false</tt>: stop waiting
      */
-    private void waitForLocation(boolean wait){
+    private void waitForLocation(boolean wait) {
 
         if (wait) {
             long timeout = timeMillisNow() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
@@ -281,12 +284,12 @@ public class LocTracker extends TaskRunner<Location> {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private boolean waitingForLocationIsOver() {
         return timeMillisNow() > locStorage.getTimeoutWaitFreshLoc();
     }
 
-    //----------------------------------------------------------------------------------------------
+
     @Nullable
     public Location getLastLocation() {
         return locProvider.getLastGoodLocation();
@@ -295,6 +298,7 @@ public class LocTracker extends TaskRunner<Location> {
 
     // SPEED-UP, SLOW-DOWN TRACKING
     // =============================================================================================
+
     /**
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
      * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
@@ -303,6 +307,7 @@ public class LocTracker extends TaskRunner<Location> {
      * <br>  - <tt>{@link Config#TRACK_FAST_MAX_DURATION}</tt>
      * <br><br> 2. Sets <tt>SAVE_POSITION</tt> task interval to <tt>{@link Config#INTERVAL_TRACKING_FAST}</tt>
      * <br><br>3. Adjusts <tt>loopInterval</tt>
+     *
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {
@@ -316,7 +321,7 @@ public class LocTracker extends TaskRunner<Location> {
         enableTask(SAVE_POSITION, new TaskEnableParams(true, null, true));
     }
 
-    //----------------------------------------------------------------------------------------------
+
     public void slowDownTracking() {
         setTaskInterval(SAVE_POSITION, config.INTERVAL_TRACKING_SLOW);
         enableTask(SAVE_POSITION, new TaskEnableParams(false, null, true));

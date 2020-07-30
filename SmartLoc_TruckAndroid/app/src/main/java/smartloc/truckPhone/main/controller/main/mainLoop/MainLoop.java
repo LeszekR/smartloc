@@ -60,20 +60,20 @@ public class MainLoop extends TaskRunner<Void> {
         this.waitingRoom = waitingRoom;
         this.sender = sender;
 
-        setCircularDependencies(locTracker, locActivator);
+//        setCircularDependencies(locTracker, locActivator);
 
     }
 
-    // ---------------------------------------------------------------------------------------------
-    private void setCircularDependencies(@NonNull LocTracker locTracker, @NonNull LocActivator locActivator) {
-        // For LocTracker to disable task SLOW_DOWN_TRACKING.
-        locTracker.setMainLoop(this);
-
-        // For LocActivator to start MainLoop counting time to activating LocTracker again.
-        // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
-        // one class for better code clarity for now.
-        locActivator.setMainLoop(this);
-    }
+//
+//    private void setCircularDependencies(@NonNull LocTracker locTracker, @NonNull LocActivator locActivator) {
+//        // For LocTracker to disable task SLOW_DOWN_TRACKING.
+//        locTracker.setMainLoop(this);
+//
+//        // For LocActivator to start MainLoop counting time to activating LocTracker again.
+//        // Could be avoided by separating LocActivator with LocDeactivator - left both actions in
+//        // one class for better code clarity for now.
+//        locActivator.setMainLoop(this);
+//    }
 
 
     // TASK RUNNER
@@ -88,7 +88,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     protected void createTasks() {
 

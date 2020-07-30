@@ -180,7 +180,7 @@ public class SchedulerPositioned {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     private void scheduleWithPosition(Packet packet) {
         waitingRoom.addPacket(packet);
         locTracker.runTaskWithFreshLoc();

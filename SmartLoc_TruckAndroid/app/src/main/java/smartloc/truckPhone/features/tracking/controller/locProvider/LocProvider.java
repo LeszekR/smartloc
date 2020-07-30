@@ -112,13 +112,13 @@ public class LocProvider extends TaskRunnerEngine<Location> {
         return isGPSLocatingAvailable(problems) || isNETLocatingAvailable(problems);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private boolean isGPSLocatingAvailable(ProblemArr problems) {
         // TODO implement gpsLocatingAvailable
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "gpsLocatingAvailable", TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     private boolean isNETLocatingAvailable(ProblemArr problems) {
         // TODO implement netLocatingAvailable
         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "netLocatingAvailable", TAG);

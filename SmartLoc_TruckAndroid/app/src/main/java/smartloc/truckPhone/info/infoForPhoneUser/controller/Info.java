@@ -27,7 +27,7 @@ public class Info {
     //     …. TODO - list of subscribers;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // showNewMsg () {
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
@@ -39,7 +39,7 @@ public class Info {
     //         THIS.updateButtonMsgs;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // hideNewMsg () {
     //     ICONS.decrLaunchNewMsgsNo;
     //     NOTIFICATIONS.clearNotification (MSG_NEW)
@@ -60,19 +60,19 @@ public class Info {
     //         THIS.updateButtonOrder;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // hideNewOrder () {
     //     ICONS.decrLaunchNewMsgsNo;
     //     NOTIFICATIONS.clearNotification (ORDER_NEW)
     //     THIS.updateButtonOrder;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // noCurrentOrder () {
     //     DIALOGS.dlgInfoZeroCurrOrders;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // noCopyFromUreadOrder () {
     //     DIALOGS.dlgCantCopyFromUnreadOrd;
     // }
@@ -98,14 +98,14 @@ public class Info {
     //     THIS.showServerBad (SERVER_OUT);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // private showServerBad (type) {
     //     REMINDERS.enableReminders (types[]);
     //     if not APP_ST.isAppVisible
     //         NOTIFICATIONS.showNotification (type)
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // private hideServerBad (type) {
     //     REMINDERS.disableReminders (types[]);
     //     NOTIFICATIONS.clearNotification (type)
@@ -130,7 +130,7 @@ public class Info {
     //     REMINDERS.enableReminders (problems[]);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // clearAskGoogle (problem) {
     //     REMINDERS.disableReminders (problems[]);
     //     NOTIFICATIONS.clearNotification (problem)
@@ -147,7 +147,7 @@ public class Info {
     //         NOTIFICATIONS.showNotification (DATA_WIPED)
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // askPhone () {
     //     if APP_ST.isAppVisible
     //         bool hasPhone = APP_ST.hasPhoneNo;
@@ -156,14 +156,14 @@ public class Info {
     //         NOTIFICATIONS.showNotification (DATA_WIPED)
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // clearAskRodoPhone () {
     //     NOTIFICATIONS.clearNotification (DATA_WIPED)
     // }
 
 
     // TRACKING
-    // ----------------------------------------------------------------------------------------------
+
      public void askTrackingUpdateStatus (String txt, ProblemArr problems, boolean buttStop) {
          // TODO - if:
          //  - tracking is off while should be on (order under way) - ask user for turning on and solving problems.
@@ -196,12 +196,12 @@ public class Info {
     //         ... THIS.updateButtonTracking  ...;
      }
 
-    // ---------------------------------------------------------------------------------------------
+
     // askLocTrackerStart () {
     //     DIALOGS.dlgLocTrackerStart;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // askLocTrackerStop () {
     //     DIALOGS.dlgLocTrackerStop;
     // }
@@ -230,7 +230,7 @@ public class Info {
     //         DIALOGS.dlgAskEnableCamera;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // askEnableFiles () {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskEnableFiles;
@@ -247,13 +247,13 @@ public class Info {
     //     REMINDERS.enableReminders (PERMISSIONS_OFF);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // clearAskPermissionsAll () {
     //     NOTIFICATIONS.clearNotification (PERMISSIONS_OFF)
     //     REMINDERS.disableReminders (PERMISSIONS_OFF);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // infAskPermission (Enum.PROBLEMS permission) {
     //     DIALOGS.dlgAskPermission (permission);
     // }
@@ -273,7 +273,7 @@ public class Info {
     //     REMINDERS.enableReminders (FIREBASE_MISSING);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // clearAskAuthentication (clearPassInfo) {
     //     NOTIFICATIONS.clearNotification (PASSWORD_MISSING)
     //     REMINDERS.disableReminders (PASSWORD_MISSING);
@@ -282,7 +282,7 @@ public class Info {
     //     REMINDERS.disableReminders (FIREBASE_MISSING);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // showWaitForAuth (hasFireb, hasPass) {
     //     if APP_ST.isAuthStatusShowing
     //         ... dismiss DIALOGS.dlgInfoAuthStatus    // or instead of dismiss-show - just refresh it to new state following hasFireb and hasPass;
@@ -305,7 +305,7 @@ public class Info {
     //     MAIN_ACTV.setButtonColor (tracking, RED);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // updateButtonMsgs () {
     //     if APP_ST.hasNewMsg
     //         MAIN_ACTV.showMsgNewIcon;
@@ -315,7 +315,7 @@ public class Info {
     //     MAIN_ACTV.setButtonColor (messages, GREEN);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // updateButtonOrder () {
     //     if APP_ST.hasNewOrder
     //         MAIN_ACTV.showOrderNewIcon;
@@ -333,7 +333,7 @@ public class Info {
     //         ANDROID.onStart_REMINDERS;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // infAskDoNotExit () {
     //     DIALOGS.dlgAskDoNotExit;
     // }

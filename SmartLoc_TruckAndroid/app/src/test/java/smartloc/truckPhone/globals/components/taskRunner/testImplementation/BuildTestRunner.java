@@ -7,7 +7,7 @@ import smartloc.truckPhone.main.controller.main.Main;
 public class BuildTestRunner {
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public static StorageBase createFakeStorage(Main main) {
         return new StorageBase(main, "TEST_STORAGE");
     }

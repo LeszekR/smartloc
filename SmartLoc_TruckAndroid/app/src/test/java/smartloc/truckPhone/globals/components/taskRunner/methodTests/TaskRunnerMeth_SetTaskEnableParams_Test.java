@@ -37,7 +37,7 @@ public class TaskRunnerMeth_SetTaskEnableParams_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void o41_setTaskActive__whenTaskRunnerRunning__activeTask_keepsRunning() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

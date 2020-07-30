@@ -59,7 +59,7 @@ public class TaskRunnerMeth_Constructor_Test {
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @After
     public void tearDown() throws Exception {
         runnerVoid = null;
@@ -78,13 +78,13 @@ public class TaskRunnerMeth_Constructor_Test {
         assertEquals(5, runnerInput.getTaskArr().size());
     }
 
-//    // ---------------------------------------------------------------------------------------------
+//
 //    @Test
 //    public void a05_addNewTask() {
 //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
 //    }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void b02_whenTaskRunnerIsCreated__forEachStoreTimeTask_restoresTimeNextRun() {
         long expected_3 = 555;
@@ -102,7 +102,7 @@ public class TaskRunnerMeth_Constructor_Test {
         assertEquals(expected_4, actual_4);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void b04_whenTaskRunnerIsCreated__forEachNoStoreTimeTask_setsTimeMinus1() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);

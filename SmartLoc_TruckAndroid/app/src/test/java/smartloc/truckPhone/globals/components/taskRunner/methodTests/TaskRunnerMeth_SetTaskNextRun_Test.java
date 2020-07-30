@@ -29,13 +29,13 @@ public class TaskRunnerMeth_SetTaskNextRun_Test {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void o46_taskWithSelfSetNextRun__whenSetsTaskNextRun__changes_NReps_andTimeNext_andEventuallyStops() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Test
     public void o47_taskWithoutSelfSetNextRun_andNRepsOne__stopsAfterRun() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

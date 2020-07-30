@@ -44,7 +44,7 @@ public class FakeTaskRunnerEngineVoid extends TaskRunnerEngine<Void> {
         timer.schedule(timerTask, 0, interval);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     @Override
     public void stopLoop() {
         if (timer == null) return;

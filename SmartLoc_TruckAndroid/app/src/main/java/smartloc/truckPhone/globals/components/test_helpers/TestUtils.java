@@ -66,7 +66,7 @@ public class TestUtils {
         };
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void logTestPrep() {
         Utils.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
         Utils.threadSleep(10);
@@ -94,7 +94,7 @@ public class TestUtils {
     }
 
 
-    // ---------------------------------------------------------------------------------------------
+
     public static void testWait(int delay) {
         new WaitingThread(delay, 10) {
             public boolean task() {
@@ -143,7 +143,7 @@ public class TestUtils {
         waitingThread.stopRun();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public static double calcHeightPart(int maxTries, int i) {
         double startHalf = 0.5;
 

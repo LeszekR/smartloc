@@ -111,7 +111,7 @@ public class AppState {
     //     return THIS.checkForFeature (serverReqs[];
     //
 
-    // ---------------------------------------------------------------------------------------------
+
     public ProblemArr checkForTracking() {
 //        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
 
@@ -140,7 +140,7 @@ public class AppState {
     //     return THIS.checkForFeature (photoReqs[]);
     // }
 
-    // ----------------------------------------------------------------------------------------------
+
     // private checkForFeature (requirements[]) {
     //     var problems[] = empty;
     //     for each in requirements[];
@@ -149,13 +149,13 @@ public class AppState {
     //     return problems;
     // }
 
-    // ----------------------------------------------------------------------------------------------
+
     // private checkRequirement (id) {
     //     switch (id)
     //         return ... result of the requirement checking method;
     // }
 
-    // ----------------------------------------------------------------------------------------------
+
     // isCheckReqsFast () {
     //     return MAIN_SERVICE.getCheckReqsInterval < CONFIG.INTERV_CHECK_REQS_NORM;
     // }
@@ -196,7 +196,7 @@ public class AppState {
     //     ... return true if THIS.isDontAskAgain (p) = true for any p in permissions;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isRodoAccepted() {
         return reqsStorage.getRodoAccepted();
     }
@@ -209,7 +209,7 @@ public class AppState {
                         != ConnectionResult.SERVICE_MISSING;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isGoogleOn() {
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         if (googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS) {
@@ -229,17 +229,17 @@ public class AppState {
                 main) == ConnectionResult.SUCCESS;
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     // hasPhoneNo () {
     //     return MainStorage.getPhoneNo != null;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // hasFirebase () {
     //     return MainStorage.getFirebaseId != null;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // hasPassword () {
     //     return MainStorage.getPassword != null;
     // }
@@ -260,7 +260,7 @@ public class AppState {
     //     return false;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // shouldShowReminder () {
     //     return MainStorage.getTimeForReminder != null& MainStorage.getTimeForReminder <= now();
     // }
@@ -273,21 +273,21 @@ public class AppState {
     //     return THIS.defServerStatus (problems);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // isServerLongOut () {
     //     return MainStorage.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // setLastServerProblems (problems) {
     //     // ... keep var with latest list of server conn  problems - to keep MAIN_SERVICE.checkRequirements from calling INFO.showServerStatus when this list has not changed. Do NOT keep it in MainStorage - this has to be a var to be revised in every LOOP or ACTIVITY.onStart cycle (times when server was lost or moved to sms_only are independentyly kept in MainStorage);
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // getLastServerProblems () {
     // }
 
-    // ---------------------------------------------------------------------------------------------
+
     // defServerStatus (problems[]) {
     //     if (... all checkpoints WWW good ...)
     //         return Enum.SERV_STATUS.HTTP_OK;
@@ -391,19 +391,19 @@ public class AppState {
         return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isTrackingOn() {
         return locStorage.getTrackingEnabled();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isFastTracking() {
         return locStorage.getTimeEndFastTracking() > util.getCurrentTimestamp()
                 || locStorage.getGeofencClose()
                 || locStorage.getWaitingForFreshLoc();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean hasFreshLocationRequest() {
         for (Packet packet : locStorage.getPacketsWaitingForPosition())
             if (packet.getEPacketToServer().equals(POSITION_REPORT))
@@ -419,7 +419,7 @@ public class AppState {
         return manager.isWifiEnabled();
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isGsmDataOn(Context context) {
         if (Build.VERSION.SDK_INT >= 26) {
             return telephonyManager.isDataEnabled();
@@ -429,7 +429,7 @@ public class AppState {
         }
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean hasWifiSignal(Context context) {
         WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService((Context.WIFI_SERVICE));
 
@@ -446,18 +446,18 @@ public class AppState {
         return false; // wi-fi is off so there is no connection
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean hasGsmSignal(Context context) {
         return (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
                 && (telephonyManager.getDataState() == TelephonyManager.DATA_CONNECTED);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isGsmDataAvailable(Context context) {
         return isGsmDataOn(context) && hasGsmSignal(context);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isNetAvailable(Context context) {
         return
                 apstHasPermission(Manifest.permission.INTERNET, context)
@@ -465,7 +465,7 @@ public class AppState {
                         && hasGsmSignal(context);
     }
 
-    // ---------------------------------------------------------------------------------------------
+
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
