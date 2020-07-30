@@ -31,19 +31,16 @@ public class ActvOrderCurrent extends ActvWebView {
     @Inject
     protected Orders orders;
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_current_order;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.curr_order_web_view;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     @Override
     protected String getWebViewContents() {
@@ -80,7 +77,6 @@ public class ActvOrderCurrent extends ActvWebView {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ((Main)getApplicationContext()).appGraph.inject(this);
@@ -94,17 +90,14 @@ public class ActvOrderCurrent extends ActvWebView {
         super.onStart();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         messageUIUtility.tryStartTextMessagesActivity(this);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonQuickMessagesOnClick(View view) {
         startActivity(new Intent(this, ActvMessagesQuick.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonHome(View view) {
         startActivity(new Intent(this, ActvMain.class));
     }

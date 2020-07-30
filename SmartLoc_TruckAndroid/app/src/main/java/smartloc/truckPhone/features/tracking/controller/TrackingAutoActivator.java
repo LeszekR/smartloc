@@ -63,7 +63,6 @@ public class TrackingAutoActivator {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Records the period of time after which the tracking will automatically startTracking again.
      * @param hours
@@ -79,7 +78,6 @@ public class TrackingAutoActivator {
         locStorage.setTrackingAutoActivatorDate(activateDate);
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Disables this TrackingAutoActivator while the user chooses new tracking auto-startTracking time.
      */

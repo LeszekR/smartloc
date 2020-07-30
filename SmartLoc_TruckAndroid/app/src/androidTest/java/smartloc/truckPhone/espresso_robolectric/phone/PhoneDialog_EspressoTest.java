@@ -54,7 +54,6 @@ public class PhoneDialog_EspressoTest {
             Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
             Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
-    //----------------------------------------------------------------------------------------------
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
 
@@ -79,7 +78,6 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_number_title))
                 .check(matches(isDisplayed()));
     }
-    //----------------------------------------------------------------------------------------------
     @Test public void shouldExcludeWrongCharactersFromPhoneNo() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
@@ -89,7 +87,6 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_number_edit_text))
                 .check(matches(withText(CORRECT_NUMBER)));
     }
-    //----------------------------------------------------------------------------------------------
     @Test public void shouldAcceptCorrectPhoneNo() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
@@ -102,7 +99,6 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_positive_button))
                 .check(matches(isEnabled()));
     }
-    //----------------------------------------------------------------------------------------------
     @Test public void checkIfButtonIsDisabledWhenTooShortNumberWasTyped() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())
@@ -112,7 +108,6 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_positive_button))
                 .check(matches(not(isEnabled())));
     }
-    //----------------------------------------------------------------------------------------------
     @Test public void checkIfButtonIsEnabledWhenCorrectNumberWasTyped() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())

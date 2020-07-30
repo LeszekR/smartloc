@@ -110,7 +110,6 @@ public class DlgAskRodo_Actv_AutomatorTest {
         objectList.clear();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void shouldInstantiateOnlyOneRodoActivityFromRecent() {
 
@@ -137,7 +136,6 @@ public class DlgAskRodo_Actv_AutomatorTest {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void shouldInstantiateOnlyOneRodoActivityFromHome() {
 
@@ -170,7 +168,6 @@ public class DlgAskRodo_Actv_AutomatorTest {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void shouldSaveRodoAccepted() {
         Context context = InstrumentationRegistry.getTargetContext();

@@ -119,7 +119,6 @@ public class RodoDialog_AutomatorTest {
         objectList.clear();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void shouldInstantiateOnlyOneRodoMustBeDialog() {
 
@@ -147,8 +146,7 @@ public class RodoDialog_AutomatorTest {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
-//    // ###################################################################################
+    //    // ###################################################################################
 //    // This seems impossible to test since this action kills the app - UIAutomator cannot
 //    // cope with this situation.
 //    //

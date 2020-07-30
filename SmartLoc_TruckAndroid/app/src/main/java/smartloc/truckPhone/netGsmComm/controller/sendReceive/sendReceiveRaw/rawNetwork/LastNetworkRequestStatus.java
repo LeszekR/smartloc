@@ -8,7 +8,6 @@ public class LastNetworkRequestStatus {
     private String response;
     private String usedPassword;
 
-    //----------------------------------------------------------------------------------------------
     public LastNetworkRequestStatus(int statusCode, String response, String usedPassword) {
         this.statusCode = statusCode;
         this.response = response;
@@ -16,7 +15,6 @@ public class LastNetworkRequestStatus {
     }
 
     //Getters
-    //----------------------------------------------------------------------------------------------
     public int getStatusCode() {
         return statusCode;
     }

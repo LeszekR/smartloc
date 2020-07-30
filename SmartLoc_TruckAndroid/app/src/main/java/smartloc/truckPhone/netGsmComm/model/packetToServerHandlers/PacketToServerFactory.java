@@ -53,7 +53,6 @@ public class PacketToServerFactory {
         return packet;
     }
 
-    //----------------------------------------------------------------------------------------------
     public Packet get(EPacketToServer ePacketToServer, String... vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),

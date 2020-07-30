@@ -86,7 +86,6 @@ public class RawSenderSms {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean canSendSmsNow() {
 
         if (!debugSettings.USE_SMS)

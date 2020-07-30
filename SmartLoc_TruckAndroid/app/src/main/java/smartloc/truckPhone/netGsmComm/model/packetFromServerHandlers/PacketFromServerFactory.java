@@ -70,7 +70,6 @@ public class PacketFromServerFactory {
         return packet;
     }
 
-    //----------------------------------------------------------------------------------------------
     public Packet get(EPacketFromServer ePacketFromServer, List<String> vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
@@ -81,7 +80,6 @@ public class PacketFromServerFactory {
         return packet;
     }
 
-    //----------------------------------------------------------------------------------------------
     public Packet get(EPacketFromServer ePacketFromServer, String... vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),
@@ -92,7 +90,6 @@ public class PacketFromServerFactory {
         return packet;
     }
 
-    //----------------------------------------------------------------------------------------------
     public Packet get(EPacketToServer ePacketToServer, List<String> vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),

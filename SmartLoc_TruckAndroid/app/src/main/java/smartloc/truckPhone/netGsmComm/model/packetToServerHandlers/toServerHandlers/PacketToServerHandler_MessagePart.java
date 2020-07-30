@@ -4,8 +4,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.exceptions.EProdException;
-import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
@@ -30,7 +28,9 @@ public class PacketToServerHandler_MessagePart extends PacketToServerHandler {
     // PUBLIC
     //==============================================================================================
     public Packet build(String text, int textMessageID) {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, this.getClass().getSimpleName());
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, this.getClass().getSimpleName());
+        // TODO remove temp stub!
+        return null;
 //        return packetToServerFactory.get(
 //                EPacketTypeToServer.MESSAGE_PART,
 //                String.valueOf(textMessageID),

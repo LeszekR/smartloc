@@ -30,12 +30,10 @@ public class CompositePacket {
 //        }
 //    }
 
-    //----------------------------------------------------------------------------------------------
     public CompositePacket(List<Packet> packets) {
         this.packets = packets;
     }
 
-    //----------------------------------------------------------------------------------------------
     public CompositePacket(Packet... packetsArgs) {
         packets = new ArrayList<>();
         Collections.addAll(packets, packetsArgs);

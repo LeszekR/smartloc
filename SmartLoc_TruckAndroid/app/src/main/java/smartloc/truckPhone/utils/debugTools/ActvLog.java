@@ -26,26 +26,22 @@ public class ActvLog extends ActvWebView {
         return R.layout.dbg_log;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.web_view_log;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected boolean scrollToBottomInitially() {
         return true;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         MyLog.v(LOG_TAG, "ActvLog created.");
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     @Override
     protected String getWebViewContents() {

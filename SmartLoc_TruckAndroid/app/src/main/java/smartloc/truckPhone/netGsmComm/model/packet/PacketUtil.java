@@ -78,7 +78,6 @@ public class PacketUtil {
         vars.set(2, position.getLatitude());
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public String toSendableString(Packet packet) {
         StringBuilder sb = new StringBuilder();
@@ -110,7 +109,6 @@ public class PacketUtil {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * <p>Turns all packets of this <code>CompositePacket</code> into one string separating them
      * with <code>PACKET_SEPARATOR</code> from {@link PacketFormat}.
@@ -181,7 +179,6 @@ public class PacketUtil {
                 || !vars.get(2).equals(otherPacketVars.get(2)); // latitude
     }
 
-    //----------------------------------------------------------------------------------------------
     private static String sanitize(@Nullable String string) {
         if (string == null)
             return "";
@@ -214,8 +211,7 @@ public class PacketUtil {
 //        vars.set(3, position.getLatitude());
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    /**
+//    //    /**
 //     * The packets MUST be of type WITH packet-id.
 //     * @param packet <tt>Packet</tt> without <tt>Position</tt> waiting to be filled with one
 //     * @param position <tt>Position</tt> received from <tt>LocProvider</tt> implementation
@@ -232,15 +228,13 @@ public class PacketUtil {
 //        packet.setVars(newVars);
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    private void addPositionToVars(List<String> newVars, Position position) {
+//    //    private void addPositionToVars(List<String> newVars, Position position) {
 //        newVars.add(position.getTime());
 //        newVars.add(position.getLongitude());
 //        newVars.add(position.getLatitude());
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    private boolean hasId(@NonNull Packet packet) {
+//    //    private boolean hasId(@NonNull Packet packet) {
 //        if (packet.getVars().size() > 2)
 //            throw MException.get(EProdException.PACKET_ID_UNRECOGNIZABLE, TAG);
 //        return packet.getVars().size() == 2;

@@ -118,7 +118,6 @@ public class SchedulerPositioned {
         scheduleWithPosition(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void scheduleEventReportId(@NonNull EEventReport report, long id) {
         Packet packet = packetToServerHandler_EventReport.build(
                 report.getSymbol(),
@@ -126,31 +125,26 @@ public class SchedulerPositioned {
         scheduleWithPosition(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
         Packet packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
         scheduleWithPosition(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void schedulePasswordRequest(@NonNull String firebaseId) {
         Packet packet = packetToServerHandler_Activate.build(firebaseId);
         scheduleWithPosition(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void scheduleConfirmedMessageReception(int textMessageID) {
         Packet packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void scheduleConfirmedMessageView(int textMessageID) {
         Packet packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void scheduleSinglePositionReport() {
         Packet packet = packetToServerHandler_PositionReport.buildEmpty();
         scheduleWithPosition(packet);

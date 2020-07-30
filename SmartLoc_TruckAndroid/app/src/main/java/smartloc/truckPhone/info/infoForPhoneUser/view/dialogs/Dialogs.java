@@ -55,7 +55,6 @@ public class Dialogs {
         fragment.show(((BaseActivity) activity).getSupportFragmentManager(), "GPS_FRAGMENT");
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Method that is responsible for creating various kinds of dialogs describing locProviderNet errors.
      *

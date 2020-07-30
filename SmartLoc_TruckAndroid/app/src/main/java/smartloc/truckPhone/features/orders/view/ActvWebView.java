@@ -59,7 +59,6 @@ public abstract class ActvWebView extends BaseActivity {
         doWebViewInit();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onResume() {
         super.onResume();
@@ -67,7 +66,6 @@ public abstract class ActvWebView extends BaseActivity {
         rebuildWebView(true);
     }
 
-    //----------------------------------------------------------------------------------------------
     protected void rebuildWebView(final boolean useAnimation) {
         //TODO: HACK
         this.runOnUiThread(new Runnable() {

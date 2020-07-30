@@ -7,8 +7,6 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.truckPhone.exceptions.EProdException;
-import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
 import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.truckPhone.globals.configuration.Config;
@@ -66,14 +64,12 @@ public class LocProvider extends TaskRunnerEngine<Location> {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void stopLoop() {
         locProviderGps.stopTracking();
         locProviderNet.stopTracking();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Nullable
     public Location getLastGoodLocation() {
         Location location;
@@ -115,12 +111,16 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
     private boolean isGPSLocatingAvailable(ProblemArr problems) {
         // TODO implement gpsLocatingAvailable
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "gpsLocatingAvailable", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "gpsLocatingAvailable", TAG);
+        // TODO remove temp stub!
+        return false;
     }
 
 
     private boolean isNETLocatingAvailable(ProblemArr problems) {
         // TODO implement netLocatingAvailable
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "netLocatingAvailable", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "netLocatingAvailable", TAG);
+        // TODO remove temp stub!
+        return false;
     }
 }

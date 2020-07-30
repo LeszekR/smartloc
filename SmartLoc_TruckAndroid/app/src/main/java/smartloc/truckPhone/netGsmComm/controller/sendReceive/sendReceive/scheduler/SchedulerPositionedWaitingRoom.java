@@ -69,12 +69,10 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         locStorage.addPacketToWaitingRoom(packet);
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isEmpty() {
         return locStorage.getPacketsWaitingForPosition().isEmpty();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * 1. Adds <tt>Position</tt> to each of waiting <tt>Packets</tt>.
      * <br>

@@ -46,12 +46,10 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
                 position.getLatitude());
     }
 
-    //----------------------------------------------------------------------------------------------
     public Packet buildEmpty() {
         return packetFactory.get(EPacketToServer.POSITION_REPORT);
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     public Packet build(List<Packet> packets) {
 

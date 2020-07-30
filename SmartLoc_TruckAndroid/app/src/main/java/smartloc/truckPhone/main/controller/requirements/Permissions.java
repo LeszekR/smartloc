@@ -77,7 +77,6 @@ public class Permissions {
         return true;
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean hasNetLocationPermission() {
         String[] LOCATION_NET = {
                 Manifest.permission.ACCESS_FINE_LOCATION,
@@ -86,7 +85,6 @@ public class Permissions {
         return checkMultiplePermissions(LOCATION_NET);
     }
 
-    //----------------------------------------------------------------------------------------------
     // TODO make sure GPS needs both or just one - and correct this method accordingly
     public boolean hasGpsPermission() {
         String[] LOCATION_GPS = {
@@ -99,7 +97,6 @@ public class Permissions {
 //        return fine || coarse;
     }
 
-    //----------------------------------------------------------------------------------------------
     private boolean checkMultiplePermissions(String[] permissionsArr) {
         for (String permission : permissionsArr)
             if (!hasPermission(permission))
@@ -107,7 +104,6 @@ public class Permissions {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public List<String> getUngrantedPermissions(Context context) {
 
         List<String> permissions = new LinkedList<>();
@@ -119,7 +115,6 @@ public class Permissions {
         return permissions;
     }
 
-    //----------------------------------------------------------------------------------------------
     public void grantPermissions(@NonNull Activity activity, @NonNull List<String> permissions) {
         ActivityCompat.requestPermissions(activity,
                 permissions.toArray(new String[0]),
@@ -133,8 +128,6 @@ public class Permissions {
     private boolean hasPermission(String permisId) {
         return ContextCompat.checkSelfPermission(main, permisId) == PackageManager.PERMISSION_GRANTED;
     }
-
-    //----------------------------------------------------------------------------------------------
 
     /**
      * ANDROID VERSION LOWER THAN 6

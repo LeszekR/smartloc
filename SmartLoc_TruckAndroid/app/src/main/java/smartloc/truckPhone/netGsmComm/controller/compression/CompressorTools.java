@@ -49,7 +49,6 @@ public class CompressorTools {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Przygotowanie współrzędnej geograficznej do dalszej obróbki
      * (współrzędna będzie posiadać 4 cyfry po przecinku)
@@ -85,7 +84,6 @@ public class CompressorTools {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Funkcja pomocnicza wykorzystywana przy kompresji czasu
      *
@@ -112,7 +110,6 @@ public class CompressorTools {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Kompresja czasu systemowego
      *
@@ -124,7 +121,6 @@ public class CompressorTools {
         return compress(timestamp1, timestamp2);
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Kompresja współrzędnych geograficznych początkowej pozycji pojazdu (usunięcie kropki
      * dziesiętnej)
@@ -143,7 +139,6 @@ public class CompressorTools {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Kompresja współrzędnych geograficznych kolejnych pozycji
      * <ul>
@@ -202,7 +197,6 @@ public class CompressorTools {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Drugi stopień kompresji. Zamiana wartości na ich odpowiednick w systemie o podstawie 240
      *

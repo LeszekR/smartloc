@@ -107,7 +107,6 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
         return view;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
@@ -122,7 +121,6 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
         setButtonTextColor();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onDestroyView() {
         Log.d(LOG_TAG, "ON_DESTROY_VIEW()");
@@ -135,7 +133,6 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
         super.onDestroyView();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
         Log.d(LOG_TAG, "ON_ITEM_SELECTED()");
@@ -143,7 +140,6 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
         COUNTRY_POSITION = position;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onNothingSelected(AdapterView<?> parent) {
         Log.d(LOG_TAG, "ON_NOTHING_SELECTED");
@@ -157,7 +153,6 @@ public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnIte
         return PHONE_NUMBER.matches(pattern);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void setButtonTextColor() {
         if (isPhoneValid()) {
             button.setEnabled(true);

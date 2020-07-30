@@ -335,7 +335,6 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
     }
 
 
-    //----------------------------------------------------------------------------------------------
     private boolean tryReadLocation(@Nullable String longitudeStr, @Nullable String latitudeStr, @NonNull MutableFloat longitude, @NonNull MutableFloat latitude) {
         if( longitudeStr == null
                 || longitudeStr.length() == 0

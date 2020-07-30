@@ -32,7 +32,6 @@ public class MessageUIUtility {
         this.util = util;
     }
 
-    //----------------------------------------------------------------------------------------------
     public void tryStartTextMessagesActivity(@NonNull Activity activity) {
         if( !orders.currentOrderReadOrNoCurrentOrder() ) {
             Toast.makeText(activity, util.translate(R.string.cant_open_messages_because_order_not_read), Toast.LENGTH_SHORT).show();

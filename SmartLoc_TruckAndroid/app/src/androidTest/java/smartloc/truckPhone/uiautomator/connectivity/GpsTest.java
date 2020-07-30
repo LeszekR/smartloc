@@ -11,6 +11,9 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import java.util.Objects;
+
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.SdkSuppress;
 import androidx.test.rule.GrantPermissionRule;
@@ -20,9 +23,6 @@ import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.truckPhone.globals.dagger.AppGraph;
-import smartloc.truckPhone.globals.dagger.DaggerAppGraph;
-import smartloc.truckPhone.globals.dagger.MainModule;
 import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.model.AppState;
 
@@ -45,10 +45,8 @@ public class GpsTest {
 
     private UiDevice device;
 
-    Context context = getInstrumentation().getContext();
-//    AppState appState = ((Main) context).appGraph.appState();
-    AppGraph appGraph = DaggerAppGraph.builder().mainModule(new MainModule(new Main())).build();
-    AppState appState = appGraph.appState();
+    private Context context;
+    private AppState appState;
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -59,8 +57,10 @@ public class GpsTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
-        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
+        context = ApplicationProvider.getApplicationContext();
+        appState = ((Main)context).appGraph.appState();
 
+        SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
         preferences.edit().putBoolean("firstRun", false).apply();
         preferences.edit().putBoolean("rodoAgreement", true).apply();
         preferences.edit().putString("phoneNumber", "536969171").apply();
@@ -74,11 +74,11 @@ public class GpsTest {
         device.wait(Until.hasObject(By.pkg(launcherPackage).depth(0)), LAUNCH_TIMEOUT);
 
         // Launch the application
-        Context context = getInstrumentation().getContext();
-        Intent intent = context.getPackageManager().getLaunchIntentForPackage(PACKAGE_NAME)
+        Intent intent = Objects.requireNonNull(context
+                .getPackageManager()
+                .getLaunchIntentForPackage(PACKAGE_NAME))
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         context.startActivity(intent);
-
     }
 
     @Test

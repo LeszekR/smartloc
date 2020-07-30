@@ -51,12 +51,10 @@ public class Util {
     //==============================================================================================
     private final String LOG_TAG = "Util";
 
-    //----------------------------------------------------------------------------------------------
     public String translate(int id) {
         return main.getString(id);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setLocale(String lang) {
         Locale newLocale = new Locale(lang);
         Resources res = main.getResources();
@@ -66,19 +64,16 @@ public class Util {
         res.updateConfiguration(conf, dm);
     }
 
-    //----------------------------------------------------------------------------------------------
     public String getLocale() {
         return main.getResources().getConfiguration().locale.getLanguage();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void refreshActivity(Activity activity, int mainViewId, int activityLayoutId) {
         View vg = activity.findViewById(mainViewId);
         vg.invalidate();
         activity.setContentView(activityLayoutId);
     }
 
-    //----------------------------------------------------------------------------------------------
     public String exceptionToString(@Nullable Exception e) {
         if (e == null)
             return "null";
@@ -89,7 +84,6 @@ public class Util {
         return e.getMessage() + "\n" + sw.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     public String latitudeToString(float latitude) {
         if (latitude >= 0f)
             return latitude + " °N";
@@ -97,7 +91,6 @@ public class Util {
             return (-latitude) + " °S";
     }
 
-    //----------------------------------------------------------------------------------------------
     public String longitudeToString(float longitude) {
         if (longitude >= 0f)
             return longitude + " °E";
@@ -105,14 +98,12 @@ public class Util {
             return (-longitude) + " °W";
     }
 
-    //----------------------------------------------------------------------------------------------
     public void copyToClipboard(String text) {
         ClipboardManager clipboard = (ClipboardManager) main.getSystemService(Context.CLIPBOARD_SERVICE);
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isSameDay(Date date1, Date date2) {
         Calendar cal1 = Calendar.getInstance();
         cal1.setTime(date1);
@@ -124,12 +115,10 @@ public class Util {
                 && cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR);
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isToday(Date date) {
         return isSameDay(date, new Date());
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isYesterday(Date date) {
         Date yesterday = new Date();
         yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
@@ -137,23 +126,19 @@ public class Util {
         return isSameDay(date, yesterday);
     }
 
-    public long timeToLong(Date date) {
-        // TODO implement it
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-    }
+//    public long timeToLong(Date date) {
+//        return date.getTime();
+//    }
+//
+//    public Date longToTime(long lDate) {
+//        // TODO implement it
+//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+//    }
 
-    public Date longToTime(long lDate) {
-        // TODO implement it
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-    }
-
-        //----------------------------------------------------------------------------------------------
-    public long longCurrTime () {
+        public long longCurrTime () {
         // TODO implement it PROPERLY
         return Calendar.getInstance().getTimeInMillis() / 1000;
     }
-
-    //----------------------------------------------------------------------------------------------
 
     /**
      * @return current timestamp without time zone - in seconds
@@ -163,8 +148,7 @@ public class Util {
     }
 
 
-    //    //----------------------------------------------------------------------------------------------
-//    public boolean isGpsOn() {
+    //    //    public boolean isGpsOn() {
 //                try {
 //            return Settings.Secure.getInt(main.getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
 //        } catch (Settings.SettingNotFoundException e) {
@@ -174,12 +158,10 @@ public class Util {
 //    }
 
 
-    //----------------------------------------------------------------------------------------------
     public boolean stringsSame(@Nullable String a, @Nullable String b) {
         return (a == null) ? (b == null) : a.equals(b);
     }
 
-    //----------------------------------------------------------------------------------------------
     public static boolean isEmulator() {
         return Build.FINGERPRINT.startsWith("generic")
                 || Build.FINGERPRINT.startsWith("unknown")
@@ -207,7 +189,8 @@ public class Util {
                 intent.setAction(Settings.ACTION_SETTINGS);
                 break;
             case PERMISSIONS:
-                throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+                // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+                break;
             case ROAMING:
                 intent.setAction(Settings.ACTION_DATA_ROAMING_SETTINGS);
                 break;

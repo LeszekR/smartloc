@@ -4,8 +4,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.exceptions.EProdException;
-import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.features.tracking.controller.LocActivator;
 import smartloc.truckPhone.features.tracking.controller.LocTracker;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
@@ -225,14 +223,14 @@ public class MainLoop extends TaskRunner<Void> {
     private void checkRequirements() {
         // TODO: set ProblemArr reqsProblems = ...
         // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkRequirements", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkRequirements", TAG);
     }
 
     private void slowDownCheckReqs() {
         // reqsProblems ...
         // TODO only check problems still not checked in checkRequirements
 //        serverProblems = ...
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
     }
 
 
@@ -241,11 +239,11 @@ public class MainLoop extends TaskRunner<Void> {
     private void checkServer() {
         // TODO: set ProblemArr serverProblems = ...
         //  only check problems still not checked in checkRequirements
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
     }
 
     private void authentication() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
     }
 
 
@@ -256,7 +254,7 @@ public class MainLoop extends TaskRunner<Void> {
         // serverProblems ...
         // TODO only check problems still not checked in checkRequirements, checkServer
 //        trackProblems = ...
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
 
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task CHECK_TRACKING
@@ -266,7 +264,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     private void autostartTracking() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
     }
 
     private void slowDownTracking() {
@@ -285,29 +283,29 @@ public class MainLoop extends TaskRunner<Void> {
     // SENDING
     // ...........................................................................
     private void trySendNow() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
 
     private void trySendRouteViaNetwork() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
 
     private void checkOldPackets() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
     }
 
     private void sendOldPacketsNow() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 
 
     // REMINDERS
     // ...........................................................................
     private void reminder() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "reminder", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "reminder", TAG);
     }
 
     private void deleteOldMsgs() {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
     }
 }

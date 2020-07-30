@@ -70,7 +70,6 @@ public class DebugSettings {
         //addExampleOrder();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void doDebugLateInit() {
     }
 
@@ -130,23 +129,19 @@ public class DebugSettings {
         setConf("LocationSend_SERV", true);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void setConf(@NonNull String key, boolean value) {
         debugConf.put(key, Boolean.valueOf(value));
     }
 
-    //----------------------------------------------------------------------------------------------
     private void clearPacketsToSend() {
         sendStorage.setPacketsToSend(new HashSet<Packet>());
     }
 
-//    //----------------------------------------------------------------------------------------------
-//    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
+//    //    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
 //        logAllPacketsInList(new ArrayList<Packet>(packets), sort);
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    private void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
+//    //    private void logAllPacketsInList(@NonNull List<Packet> packets, boolean sort) {
 //        if (sort) Collections.sort(packets, new PacketCompareByTime());
 //        List<String> vars;
 //
@@ -169,7 +164,6 @@ public class DebugSettings {
 //        MyLog.d("CHECK", "------------------------------------------------------------");
 //    }
 
-    //----------------------------------------------------------------------------------------------
     private void addExampleOrder() {
 
         Set<Order> orders = new HashSet<>();//ordersStorage.getOrders();

@@ -32,7 +32,6 @@ public class ServerCommandExecutor {
         schedulerPositioned.scheduleSinglePositionReport();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void speedUpTracking(long fastTrackingDuration) {
         locTracker.speedUpTracking(fastTrackingDuration);
     }

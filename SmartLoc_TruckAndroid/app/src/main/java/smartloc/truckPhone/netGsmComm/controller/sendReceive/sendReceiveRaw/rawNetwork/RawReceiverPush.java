@@ -50,7 +50,6 @@ public class RawReceiverPush extends FirebaseMessagingService {
         setNewFirebaseId(token);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
 
@@ -74,7 +73,6 @@ public class RawReceiverPush extends FirebaseMessagingService {
             MyLog.d(TAG, "Push message notification body: " + remoteMessage.getNotification().getBody());
     }
 
-    //----------------------------------------------------------------------------------------------
     public String getCurrentFirebaseInstanceId() {
         // TODO this is async? move it to proper place - possibly MainLoop checkReqs?
         requestFirebaseIdFromGoogle();

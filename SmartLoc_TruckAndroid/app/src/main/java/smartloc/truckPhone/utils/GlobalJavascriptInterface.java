@@ -79,7 +79,6 @@ public class GlobalJavascriptInterface {
             Toast.makeText(activity, util.translate(R.string.coordinates_copied), Toast.LENGTH_SHORT).show();
     }
 
-    //----------------------------------------------------------------------------------------------
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
         Set<Order> orders = ordersStorage.getOrders();

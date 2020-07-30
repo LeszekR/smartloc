@@ -113,7 +113,7 @@ public class AppState {
 
 
     public ProblemArr checkForTracking() {
-//        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
 
         // TODO here we must check also if tracking is enabled
 
@@ -125,17 +125,14 @@ public class AppState {
 //         return THIS.checkForFeature (trackingReqs[]);
     }
 
-    //----------------------------------------------------------------------------------------------
     // checkForSending () {
     //     return THIS.checkForFeature (sendingReqs[]);
     // }
 
-    //----------------------------------------------------------------------------------------------
     // checkForAuth () {
     //     return THIS.checkForFeature (authReqs[]);
     // }
 
-    //----------------------------------------------------------------------------------------------
     // checkForCamera () {
     //     return THIS.checkForFeature (photoReqs[]);
     // }
@@ -186,12 +183,10 @@ public class AppState {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     //public boolean isDontAskAgain (String permission, Context context) {
     //     return StorageMain.getDontAskAgain (permission);
     // }
 
-    //----------------------------------------------------------------------------------------------
     // anyDontAskAgain () {
     //     ... return true if THIS.isDontAskAgain (p) = true for any p in permissions;
     // }
@@ -201,7 +196,6 @@ public class AppState {
         return reqsStorage.getRodoAccepted();
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isGoogleInstalled() {
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
         return
@@ -219,7 +213,6 @@ public class AppState {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isGooglePlayServicesAvailable() {
         if (debugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
@@ -304,52 +297,42 @@ public class AppState {
         return visibilityChecker.isAppVisible();
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isMainActvVisible() {
         return visibilityChecker.isMainActivityVisible();
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isMsgsVisible() {
         return visibilityChecker.isMessagesActivityVisible();
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isQuickMsgsVisible() {
         return visibilityChecker.isQuickMessagesActivityVisible();
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isAllOrdersVisible() {
         return visibilityChecker.isAllOrdersActivityVisible();
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isCurrentOrderVisible() {
         return visibilityChecker.isCurrentOrderActivityVisible();
     }
 
-    //----------------------------------------------------------------------------------------------
     // isOrdVisible (ord) {
     // }
 
 
-    //----------------------------------------------------------------------------------------------
     // isWholeOrdVisible () {
     //     ... say whether the whole model fits on the screen (no part is invisible);
     // }
 
-    //----------------------------------------------------------------------------------------------
     // hasStatusIcon (type) {
     //     ... return ANDROID.andrHasStatusIcon (type) ...;
     // }
 
-    //----------------------------------------------------------------------------------------------
     // hasNotification (type) {
     //     ... return ANDROID.andrHasNotification (type) ...;
     // }
 
-    //----------------------------------------------------------------------------------------------
     // isAuthStatusShowing () {
     //     ... is dialog dlgInfoAuthStatus visible;
     // }
@@ -360,26 +343,21 @@ public class AppState {
     // hasNewOrder () {
     // }
 
-    //----------------------------------------------------------------------------------------------
     // hasNewMsg () {
     // }
 
-    //----------------------------------------------------------------------------------------------
     // isOrderUnderWay () {
     //     return now() fits in MainStorage.getOrdersTimeSpan;
     // }
 
-    //----------------------------------------------------------------------------------------------
     // hasOrdBeenRead (ord) {
     //     return MainStorage.getOrderHasBeenRead (ord);
     // }
 
-    //----------------------------------------------------------------------------------------------
     // hasGeofencAny () {
     //     return MainStorage.getGeofencingAll != empty;
     // }
 
-    //----------------------------------------------------------------------------------------------
     // hasGeofencPoint (geof) {
     //     return MainStorage.getGeofencingAll.contains(geof);
     // }
@@ -476,7 +454,6 @@ public class AppState {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isNetworkConnected() {
         ConnectivityManager connMan = (ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE);
         NetworkInfo netInfo = connMan.getActiveNetworkInfo();
@@ -490,7 +467,6 @@ public class AppState {
     //     ... return true if there is min 1 packet to send in MainStorage;
     // }
 
-    //----------------------------------------------------------------------------------------------
     // shouldSendNowAll () {
     //     return MainStorage.getSendNowMode = all;
     // }

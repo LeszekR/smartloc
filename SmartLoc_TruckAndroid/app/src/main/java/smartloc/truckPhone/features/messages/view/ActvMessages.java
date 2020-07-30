@@ -66,13 +66,11 @@ public class ActvMessages extends ActvWebView {
         return R.layout.activity_text_messages;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.text_msgs_web_view;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     @Override
     protected String getWebViewContents() {
@@ -121,7 +119,6 @@ public class ActvMessages extends ActvWebView {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void rebuildWebView(final boolean useAnimation) {
         super.rebuildWebView(useAnimation);
@@ -140,7 +137,6 @@ public class ActvMessages extends ActvWebView {
             messagesStorage.setMessageSet(messages);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected boolean scrollToBottomInitially() {
         return true;
@@ -157,7 +153,6 @@ public class ActvMessages extends ActvWebView {
         MyLog.v(TAG, "ActvMessages created.");
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @NonNull Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -211,17 +206,14 @@ public class ActvMessages extends ActvWebView {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonHome(View view) {
         startActivity(new Intent(this, ActvMain.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonQuickMessagesOnClick(View view) {
         startActivity(new Intent(this, ActvMessagesQuick.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonNewPhotoOnClick(View view) {
         File photo;
         try {
@@ -242,7 +234,6 @@ public class ActvMessages extends ActvWebView {
         startActivityForResult(cameraIntent, TAKE_PHOTO_REQUEST_CODE);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonPhotoFromGalleryOnClick(View view) {
         Intent intent = new Intent();
         intent.setType("image/*");
@@ -272,7 +263,6 @@ public class ActvMessages extends ActvWebView {
         sb.append("</div>");
     }
 
-    //----------------------------------------------------------------------------------------------
     private File createTemporaryFile(String part, String ext) throws IOException {
         File tempDir = new File(
                 Environment.getExternalStorageDirectory().getAbsolutePath()
@@ -284,7 +274,6 @@ public class ActvMessages extends ActvWebView {
         return File.createTempFile(part, ext, tempDir);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void appendMessage(StringBuilder sb, String message, @Nullable String photo, @Nullable String sender, boolean alignLeft, Date date, int tickCount) {
         sb.append("<div style='margin-bottom: 10px; float: ");
         {
@@ -346,7 +335,6 @@ public class ActvMessages extends ActvWebView {
         sb.append("<div style='clear: both;'></div>");
     }
 
-    //----------------------------------------------------------------------------------------------
     private Bitmap grabImage() {
         this.getContentResolver().notifyChange(imageUri, null);
         ContentResolver contentResolver = this.getContentResolver();
@@ -366,7 +354,6 @@ public class ActvMessages extends ActvWebView {
         return bitmap;
     }
 
-    //----------------------------------------------------------------------------------------------
     private int getOrientation(Uri imageSource) {
         String[] orientationColumn = {MediaStore.Images.Media.ORIENTATION};
         Cursor cur = managedQuery(imageSource, orientationColumn, null, null, null);
@@ -381,7 +368,6 @@ public class ActvMessages extends ActvWebView {
         return ExifInterface.ORIENTATION_UNDEFINED;
     }
 
-    //----------------------------------------------------------------------------------------------
     private Bitmap rotatePhoto(@NonNull Bitmap bitmap, Uri imageSource) {
         int orientation = getOrientation(imageSource);
 
@@ -408,7 +394,6 @@ public class ActvMessages extends ActvWebView {
         return Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
     }
 
-    //----------------------------------------------------------------------------------------------
     private static Bitmap resizePhoto(Bitmap photo) {
         float width = photo.getWidth();
         float height = photo.getHeight();

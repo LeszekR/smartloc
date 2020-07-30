@@ -56,8 +56,7 @@ public class AuthenticationChecker {
         }
     }
 //
-//    //----------------------------------------------------------------------------------------------
-//    public Packet passwordRequestPacketQueued() {
+//    //    public Packet passwordRequestPacketQueued() {
 //
 //        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 //

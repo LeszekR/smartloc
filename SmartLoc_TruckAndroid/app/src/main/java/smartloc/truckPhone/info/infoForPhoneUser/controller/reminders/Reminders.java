@@ -3,8 +3,6 @@ package smartloc.truckPhone.info.infoForPhoneUser.controller.reminders;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.exceptions.EProdException;
-import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 
 
@@ -26,6 +24,8 @@ public class Reminders implements ILoopTaskSuccessChecker {
     // =============================================================================================
     @Override
     public boolean shouldRun(Enum id) {
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO remove temp stub!
+        return false;
     }
 }

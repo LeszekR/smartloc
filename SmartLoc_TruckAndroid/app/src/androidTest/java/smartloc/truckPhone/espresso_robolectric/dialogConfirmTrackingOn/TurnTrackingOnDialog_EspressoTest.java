@@ -48,7 +48,6 @@ public class TurnTrackingOnDialog_EspressoTest {
             Manifest.permission.READ_SMS, Manifest.permission.SEND_SMS, Manifest.permission.CAMERA,
             Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE);
 
-    //----------------------------------------------------------------------------------------------
     @Rule
     public ActivityTestRule<ActvMain> activityTestRule = new ActivityTestRule<ActvMain>(ActvMain.class, false, true) {
 
@@ -82,15 +81,13 @@ public class TurnTrackingOnDialog_EspressoTest {
                 .check(matches(isDisplayed()));
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void shouldOnCancelCloseDialog() {
         onView(withId(R.id.dialog_negative_button))
                 .perform(click())
                 .check(doesNotExist());
     }
-    //----------------------------------------------------------------------------------------------
-//    @Test public void shouldLeaveAutoActivateTimeUnchanged() {
+    //    @Test public void shouldLeaveAutoActivateTimeUnchanged() {
 //        onView(withId(R.id.dialog_negative_button))
 //                .perform(click());
 //        //TODO finish tests of the dialog

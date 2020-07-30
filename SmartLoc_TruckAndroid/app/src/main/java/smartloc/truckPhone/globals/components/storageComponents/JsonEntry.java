@@ -61,7 +61,6 @@ public class JsonEntry<T> {
         return cachedData;
     }
 
-    //----------------------------------------------------------------------------------------------
     public void set(T data) {
         String json = gson.toJson(data, typeTokenType);
 

@@ -117,7 +117,6 @@ public class PhoneNoDialog_AutomatorTest {
         objectList.clear();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void phoneDialogCountryCodePickerReturnsCorrectCode() {
         List<UiObject2> objectList;
@@ -159,7 +158,6 @@ public class PhoneNoDialog_AutomatorTest {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void phoneDialogShouldBeJustOneInstance() {
         List<UiObject2> objectList;
@@ -192,7 +190,6 @@ public class PhoneNoDialog_AutomatorTest {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void phoneDialogEditedTextIsPreserved() {
         List<UiObject2> objectList;
@@ -222,7 +219,6 @@ public class PhoneNoDialog_AutomatorTest {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Test
     public void phoneDialogClosesAndPhoneIsSaved() {
         List<UiObject2> objectList;

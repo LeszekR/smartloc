@@ -9,8 +9,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.truckPhone.exceptions.EProdException;
-import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.truckPhone.globals.configuration.Config;
 import smartloc.truckPhone.main.model.AppState;
@@ -78,7 +76,9 @@ public class Sender implements ILoopTaskSuccessChecker {
     @Override
     public boolean shouldRun(Enum id) {
         // TODO return true if SEND_OLC_PACKETS was successfull - all old packets have been sent
-        throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO remove temp stub!
+        return false;
     }
 
 
@@ -92,7 +92,6 @@ public class Sender implements ILoopTaskSuccessChecker {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Tries to send all packets recorded in SharedPreferences, which ar not yet being sent.
      * First will try to send them via locProviderNet, if that fails - via sms.
@@ -143,7 +142,6 @@ public class Sender implements ILoopTaskSuccessChecker {
         trySendScheduledPackets_sms(packetsToSend);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_network(@NonNull Set<Packet> packetsToSend) {
 
         if (!appState.isNetworkConnected())
@@ -170,7 +168,6 @@ public class Sender implements ILoopTaskSuccessChecker {
             rawSender.trySend(compositePacket, ERawSendMethod.NETWORK);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void trySendScheduledPackets_sms(@NonNull Set<Packet> packetsToSend) {
 
         if (!rawSenderSms.canSendSmsNow())
@@ -191,7 +188,6 @@ public class Sender implements ILoopTaskSuccessChecker {
             rawSender.trySend(compositePacket, ERawSendMethod.SMS);
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Checks if there's at least 1 packet which can be sent via sms
      * and which we first tried to send a long enough time ago.
@@ -211,7 +207,6 @@ public class Sender implements ILoopTaskSuccessChecker {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     // note that normally we could just merge them into a single CompositePacket which would be trivial,
     // however some packets have to be sent individually like the authorization packet
     //

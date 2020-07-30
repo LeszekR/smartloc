@@ -63,14 +63,12 @@ public class ActvMain extends BaseActivity {
         MyLog.v(LOG_TAG, "ActvMain created.");
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onStart() {
         super.onStart();
         updateTrackingButton();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onPause() {
         if (trackingDialogFragment != null) {
@@ -87,17 +85,14 @@ public class ActvMain extends BaseActivity {
         setLocale(LanguageCodes.POLISH);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonEnOnClick(View view) {
         setLocale(LanguageCodes.ENGLISH);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonFrOnClick(View view) {
         setLocale(LanguageCodes.FRENCH);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonDeOnClick(View view) {
         setLocale(LanguageCodes.GERMAN);
     }
@@ -109,32 +104,26 @@ public class ActvMain extends BaseActivity {
         startActivity(new Intent(this, ActvOrderCurrent.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonAllOrdersOnClick(View view) {
         startActivity(new Intent(this, ActvOrdersAll.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         messageUIUtility.tryStartTextMessagesActivity(this);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonQuickMessagesOnClick(View view) {
         startActivity(new Intent(this, ActvMessagesQuick.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonDrivingStyleOnClick(View view) {
         startActivity(new Intent(this, ActvDrivingStyle.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonTrackingOnClick(View view) {
         toggleTracking();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonExitOnClick(View view) {
 
         DlgNotificationFragment exitDialog = DlgNotificationFragment.newInstance(
@@ -182,7 +171,6 @@ public class ActvMain extends BaseActivity {
         updateTrackingButton();
     }
 
-    //----------------------------------------------------------------------------------------------
     private void toggleTracking() {
         if (appState.isTrackingOn()) {
             trackingDialogFragment = new DlgLocTrackerStartFrag();
@@ -208,7 +196,6 @@ public class ActvMain extends BaseActivity {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     private void addDebugButton() {
         if (!debugSettings.ADD_DEBUG_BUTTON)
             return;

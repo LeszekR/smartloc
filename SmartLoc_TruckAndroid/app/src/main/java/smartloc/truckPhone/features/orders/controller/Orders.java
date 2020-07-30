@@ -38,7 +38,6 @@ public class Orders {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public Order findCurrentOrder() {
         Set<Order> orders = ordersStorage.getOrders();
 
@@ -50,7 +49,6 @@ public class Orders {
         return null;
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean currentOrderReadOrNoCurrentOrder() {
         Order currentOrder = findCurrentOrder();
         return currentOrder == null || currentOrder.wasRead();

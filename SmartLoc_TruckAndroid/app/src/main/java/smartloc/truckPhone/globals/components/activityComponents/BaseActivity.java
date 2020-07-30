@@ -57,14 +57,12 @@ public abstract class BaseActivity
         main.onActivityCreated(this, savedInstanceState);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onStart() {
         super.onStart();
         main.onActivityStarted(this);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onResume() {
         super.onResume();
@@ -72,7 +70,6 @@ public abstract class BaseActivity
         main.onActivityResumed(this);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onPause() {
         super.onPause();
@@ -189,33 +186,27 @@ public abstract class BaseActivity
     }
 
 
-    //----------------------------------------------------------------------------------------------
     public void setDontAskAgainChecked(boolean value) {
         dontAskAgainChecked = value;
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isDontAskAgainChecked() {
         return dontAskAgainChecked;
     }
 
 
-//    //----------------------------------------------------------------------------------------------
-//    public void setReturnFromCallback(boolean returnFromCallback) {
+//    //    public void setReturnFromCallback(boolean returnFromCallback) {
 //        this.returnFromCallback = returnFromCallback;
 //    }
-//    //----------------------------------------------------------------------------------------------
-//    public boolean isReturnFromCallback() {
+//    //    public boolean isReturnFromCallback() {
 //        return returnFromCallback;
 //    }
 //
 //
-//    //----------------------------------------------------------------------------------------------
-//    public void setReturnFromSettings(boolean value) {
+//    //    public void setReturnFromSettings(boolean value) {
 //        returnFromSettings = value;
 //    }
-//    //----------------------------------------------------------------------------------------------
-//    public boolean isReturnFromSettings() {
+//    //    public boolean isReturnFromSettings() {
 //        return returnFromSettings;
 //    }
 }

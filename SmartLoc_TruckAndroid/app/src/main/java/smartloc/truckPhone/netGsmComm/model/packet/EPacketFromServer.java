@@ -37,8 +37,7 @@ public enum EPacketFromServer {
 //        this.handler = handler;
 //    }
 
-//    //----------------------------------------------------------------------------------------------
-//    @NonNull
+//    //    @NonNull
 //    public static EPacketTypeFromServer ofSymbol(char symbol) {
 //        for (EPacketTypeFromServer packetType : EPacketTypeFromServer.values()) {
 //            if (packetType.getSymbol() == symbol)

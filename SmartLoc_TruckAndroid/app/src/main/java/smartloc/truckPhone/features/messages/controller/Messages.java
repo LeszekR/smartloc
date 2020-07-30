@@ -64,12 +64,10 @@ public class Messages {
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     public void sendAndRegister(String message) {
         sendAndRegister(message, null);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void sendAndRegister(String message, @Nullable Bitmap photo) {
 
         int textMessageID = messagesStorage.takeNextTextMessageID();
@@ -97,7 +95,6 @@ public class Messages {
         ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Nullable
     public String getPhoto(TextMessage message) {
         return messagesStorage.getPhotoForMessage(message);
@@ -113,7 +110,6 @@ public class Messages {
         messagesStorage.setMessageSet(messages);
     }
 
-    //----------------------------------------------------------------------------------------------
     private TextMessage createTextMessageEntry(String message, @Nullable Bitmap photo, int textMessageID) {
         TextMessage newMessage = new TextMessage(message, false);
         newMessage.setSender(reqsStorage.getPhoneNo());
@@ -124,7 +120,6 @@ public class Messages {
         return newMessage;
     }
 
-    //----------------------------------------------------------------------------------------------
     private String photoToBase64(@NonNull Bitmap photo) {
         String photoString;
         String base64Photo;

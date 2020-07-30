@@ -64,7 +64,6 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected String doInBackground(Void... params) {
 //        String tx = connectWiki();
@@ -76,7 +75,6 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
         return null;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onPostExecute(String result) {
         Toast.makeText(context, result, Toast.LENGTH_LONG).show();
@@ -116,8 +114,6 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
         }
         return result;
     }
-
-    //----------------------------------------------------------------------------------------------
 
     /**
      * Converts the contents of an InputStream to a String.

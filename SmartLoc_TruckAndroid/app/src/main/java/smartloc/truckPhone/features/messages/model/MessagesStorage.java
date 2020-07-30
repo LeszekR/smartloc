@@ -77,7 +77,6 @@ public class MessagesStorage extends StorageBase {
 
     // **********************************************************************************************
     // TODO replace or remove with new app flow ************************************************
-    //----------------------------------------------------------------------------------------------
     public int takeNextTextMessageID() {
         int ID = peekNextMessageID();
 
@@ -89,35 +88,29 @@ public class MessagesStorage extends StorageBase {
         return ID;
     }
 
-    //----------------------------------------------------------------------------------------------
     public int peekNextMessageID() {
         return readInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, -1);
 //        return sharedPrefs.getInt(NEXT_TEXT_MESSAGE_ID, -1);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setNextMessageID(int ID) {
         intApply(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID);
 //        sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
     }
 
-    //----------------------------------------------------------------------------------------------
     public Set<TextMessage> getMessagesSet() {
         return messagesSet.get();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setMessageSet(Set<TextMessage> messages) {
         messagesSet.set(messages);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Nullable
     public String getPhotoForMessage(@NonNull TextMessage message) {
         return messagePhotoMap.get().get(message.getUniqueTextMessageId());
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setPhotoForMessage(@NonNull TextMessage message, @NonNull String photo) {
         Map<Integer, String> textMessagesPhotosMap = messagePhotoMap.get();
         textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);

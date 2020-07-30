@@ -55,8 +55,7 @@
 ////
 ////    // **********************************************************************************************
 ////    // TODO replace or remove with new app flow ************************************************
-////    //----------------------------------------------------------------------------------------------
-////    public int takeNextTextMessageID() {
+////    ////    public int takeNextTextMessageID() {
 ////        int ID = peekNextMessageID();
 ////
 ////        // increment only if this was a valid ID (not -1)
@@ -66,34 +65,28 @@
 ////        return ID;
 ////    }
 ////
-////    //----------------------------------------------------------------------------------------------
-////    public int peekNextMessageID() {
+////    ////    public int peekNextMessageID() {
 ////        return sharedPrefs.getInt(NEXT_TEXT_MESSAGE_ID, -1);
 ////    }
 ////
-////    //----------------------------------------------------------------------------------------------
-////    public void setNextMessageID(int ID) {
+////    ////    public void setNextMessageID(int ID) {
 ////        sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
 ////    }
 ////
-////    //----------------------------------------------------------------------------------------------
-////    public Set<TextMessage> getMessagesSet() {
+////    ////    public Set<TextMessage> getMessagesSet() {
 ////        return textMessagesData.get();
 ////    }
 ////
-////    //----------------------------------------------------------------------------------------------
-////    public void setMessageSet(Set<TextMessage> messages) {
+////    ////    public void setMessageSet(Set<TextMessage> messages) {
 ////        textMessagesData.set(messages);
 ////    }
 ////
-////    //----------------------------------------------------------------------------------------------
-////    @Nullable
+////    ////    @Nullable
 ////    public String getPhotoForMessage(@NonNull TextMessage message) {
 ////        return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
 ////    }
 ////
-////    //----------------------------------------------------------------------------------------------
-////    public void setPhotoForMessage(@NonNull TextMessage message, @NonNull String photo) {
+////    ////    public void setPhotoForMessage(@NonNull TextMessage message, @NonNull String photo) {
 ////        Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
 ////        textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);
 ////        textMessagesPhotos.set(textMessagesPhotosMap);

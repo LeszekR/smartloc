@@ -62,13 +62,11 @@ public class DlgAskRodoActv extends FragmentActivity {
         });
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onStop() {
         super.onStop();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onBackPressed() {
         Log.d(LOG_TAG, "ON_BACK_PRESSED()");
@@ -105,7 +103,6 @@ public class DlgAskRodoActv extends FragmentActivity {
         return fragment;
     }
 
-    //----------------------------------------------------------------------------------------------
     private void sendResponse(boolean isRodoAccepted) {
         Intent intent = new Intent();
         intent.putExtra(RODO_RESPONSE, isRodoAccepted);

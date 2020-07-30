@@ -34,19 +34,16 @@ public class ActvOrdersAll extends ActvWebView {
     protected Util util;
 
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_all_orders;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getWebViewId() {
         return R.id.all_orders_web_view;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     @Override
     protected String getWebViewContents() {
@@ -73,7 +70,6 @@ public class ActvOrdersAll extends ActvWebView {
         return sb.toString();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ((Main)getApplicationContext()).appGraph.inject(this);
@@ -82,17 +78,14 @@ public class ActvOrdersAll extends ActvWebView {
         MyLog.v(LOG_TAG, "ActvOrdersAll created.");
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonMessagesOnClick(View view) {
         messageUIUtility.tryStartTextMessagesActivity(this);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonQuickMessagesOnClick(View view) {
         startActivity(new Intent(this, ActvMessagesQuick.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonHome(View view) {
         startActivity(new Intent(this, ActvMain.class));
     }

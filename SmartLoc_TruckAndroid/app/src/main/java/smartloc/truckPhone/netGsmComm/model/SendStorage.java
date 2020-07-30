@@ -45,13 +45,11 @@ public class SendStorage extends StorageBase {
     //==============================================================================================
     // **********************************************************************************************
     // TODO replace or remove OLD VERSION ***********************************************************
-    //----------------------------------------------------------------------------------------------
     private int peekAtNextInternalPacketID() {
         return readInt(ESendStorage.NEXT_INTERNAL_PACKET_ID, 0);
 //        return sharedPrefs.getInt(NEXT_INTERNAL_PACKET_ID, 0);
     }
 
-    //----------------------------------------------------------------------------------------------
     public int takeNextInternalPacketID() {
         int ID = peekAtNextInternalPacketID();
         intApply(ESendStorage.NEXT_INTERNAL_PACKET_ID, ID + 1);
@@ -59,7 +57,6 @@ public class SendStorage extends StorageBase {
         return ID;
     }
 
-    //----------------------------------------------------------------------------------------------
     public Set<Packet> getPacketsToSend() {
         return packetsToSendData.get();
     }

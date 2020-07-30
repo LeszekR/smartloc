@@ -3,8 +3,6 @@ package smartloc.truckPhone.info.infoForPhoneUser.controller;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.truckPhone.exceptions.EProdException;
-import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.globals.components.problemList.ProblemArr;
 
 @Singleton
@@ -170,7 +168,7 @@ public class Info {
          //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
          //  - tracking is on but problems stop it - ask user to solve the problems
          //  (follow "track_status" sheet in SmartLoc_project_01.xls)
-         throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
     //     APP_ST.setLastTrackProblems (problems);
     //     APP_ST.isTrackingOn;
     //     APP_ST.isOrderUnderWay;

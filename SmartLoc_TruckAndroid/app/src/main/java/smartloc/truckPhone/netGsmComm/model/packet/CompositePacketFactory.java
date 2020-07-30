@@ -45,12 +45,10 @@ public class CompositePacketFactory {
         return new CompositePacket(packets);
     }
 
-    //----------------------------------------------------------------------------------------------
     public CompositePacket get(List<Packet> packets) {
         return new CompositePacket(packets);
     }
 
-    //----------------------------------------------------------------------------------------------
     public CompositePacket get(Packet... packetsArgs) {
         List<Packet> packets = new ArrayList<>();
         Collections.addAll(packets, packetsArgs);

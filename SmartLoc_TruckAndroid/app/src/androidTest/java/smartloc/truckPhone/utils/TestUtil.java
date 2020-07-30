@@ -26,7 +26,6 @@ public class TestUtil {
 
     private TestUtil() {}
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Method for finding application by its id in Recent Apps. Useful when simulating unexpected
      * situation that causes activity go into background.
@@ -66,7 +65,6 @@ public class TestUtil {
         return app;
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Method for opening Permissions activity
      * @author Dominik Kreński
@@ -86,7 +84,6 @@ public class TestUtil {
         return perm;
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * Method that allows returning to the application from Recent Apps
      * @author Dominik Kreński
@@ -103,7 +100,6 @@ public class TestUtil {
         findAppInRecentApps(device, appName).click();
     }
 
-    //----------------------------------------------------------------------------------------------
     public static UiObject findButtonByResourceId(UiDevice device, String resourceId) throws UiObjectNotFoundException {
         UiObject button = device.findObject(new UiSelector()
                 .resourceId(resourceId)
@@ -115,7 +111,6 @@ public class TestUtil {
         return button;
     }
 
-    //----------------------------------------------------------------------------------------------
     public static int waitTime (int waitTimeUnit) {
         return Util.isEmulator() ? waitTimeUnit * 3 : waitTimeUnit;
     }

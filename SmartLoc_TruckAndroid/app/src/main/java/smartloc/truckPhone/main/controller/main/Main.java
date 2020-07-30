@@ -165,12 +165,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        waitPermisRodoPhoneGoogle();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void onActivityStarted(Activity activity) {
         visibilityChecker.startVisibility(activity);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void onActivityResumed(Activity activity) {
 
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
@@ -183,7 +181,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         showLastNetworkError(activity);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void onActivityPaused(Activity activity) {
         if (dialogFragment != null) {
             dialogFragment.dismiss();
@@ -244,7 +241,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         startUpdateTimerLoop();
     }
 
-    //----------------------------------------------------------------------------------------------
     private void showLastNetworkError(Activity activity) {
         LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
 
@@ -312,8 +308,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
         }, config.UPDATE_INTERVAL_MS);
     }
-
-    //----------------------------------------------------------------------------------------------
 
     /**
      * Tries to send all pending requests, do all periodically repeated jobs and turn on all
@@ -424,7 +418,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         return false;
     }
 
-    //----------------------------------------------------------------------------------------------
     private void checkAndAskPermissions(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
@@ -494,14 +487,12 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     private void askForPhoneNo(ActvMain activity) {
         dlgAskPhoneFrag = new DlgAskPhoneFrag();
         dlgAskPhoneFrag.setCancelable(false);
         dlgAskPhoneFrag.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 
-    //----------------------------------------------------------------------------------------------
     private void ensureGooglePlayServicesAvailable(Activity activity) {
 
         GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
@@ -518,7 +509,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                 });
     }
 
-    //----------------------------------------------------------------------------------------------
     private void tryInitEverythingWhichDependsOnGooglePlayServices() {
 
         if (!appState.isGooglePlayServicesAvailable())
@@ -529,7 +519,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     }
 
 
-    //----------------------------------------------------------------------------------------------
     public void exitWithLocationSave(Activity activity) {
         eventReport.sendEventPosition(EEventReport.APP_STOP);
         locActivator.disableTracking();

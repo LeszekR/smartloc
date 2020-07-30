@@ -89,7 +89,6 @@ public class DlgNotificationFragment extends DialogFragment {
         return builder.create();
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public void onDestroyView() {
         Log.d(LOG_TAG, "ON_DESTROY_VIEW()");

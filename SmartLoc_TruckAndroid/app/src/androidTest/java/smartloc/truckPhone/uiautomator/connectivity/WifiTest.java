@@ -11,6 +11,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.filters.SdkSuppress;
 import androidx.test.rule.GrantPermissionRule;
@@ -44,8 +45,9 @@ public class WifiTest {
 
     private UiDevice device;
 
-    Context context = getInstrumentation().getContext();
-    AppState appState = ((Main) context).appGraph.appState();
+    private Context context;
+    private AppState appState;
+
 
     @Rule
     public GrantPermissionRule runtimePermissionsRule = GrantPermissionRule.grant(Manifest.permission.INTERNET,
@@ -56,6 +58,9 @@ public class WifiTest {
 
     @Before
     public void startMainActivityFromHomeScreen() {
+        context = ApplicationProvider.getApplicationContext();
+        appState = ((Main)context).appGraph.appState();
+
         SharedPreferences preferences = context.getSharedPreferences(PREFERENCES_NAME, Context.MODE_PRIVATE);
 
         preferences.edit().putBoolean("firstRun", false).apply();

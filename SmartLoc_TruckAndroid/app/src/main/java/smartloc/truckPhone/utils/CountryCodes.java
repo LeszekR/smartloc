@@ -64,12 +64,10 @@ public final class CountryCodes {
         phoneNumbers.put("XK", "383");
     }
 
-    //----------------------------------------------------------------------------------------------
     public static CountryCodes getInstance() {
         return Holder.INSTANCE;
     }
 
-    //----------------------------------------------------------------------------------------------
     public String getPhoneNumber(String countryCode) {
         return phoneNumbers.get(countryCode);
     }

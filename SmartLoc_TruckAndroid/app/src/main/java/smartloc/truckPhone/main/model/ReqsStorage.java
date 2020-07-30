@@ -50,12 +50,10 @@ public class ReqsStorage extends StorageBase {
     // SERVER CONNECTION
 
     // TODO replace or remove OLD VERSION ***********************************************************
-    //----------------------------------------------------------------------------------------------
     public LastNetworkRequestStatus getLastNetworkRequestStatus() {
         return lastNetworkRequestStatusData.get();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setLastNetworkRequestStatus(LastNetworkRequestStatus lastNetworkRequestStatus) {
         lastNetworkRequestStatusData.set(lastNetworkRequestStatus);
     }
@@ -80,7 +78,6 @@ public class ReqsStorage extends StorageBase {
         return readBool(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, true);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setFirstTimeAskingPermissions(boolean value) {
         boolApply(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, value);
     }
@@ -90,18 +87,15 @@ public class ReqsStorage extends StorageBase {
         return readBool(EReqsStorage.EVER_HAD_PASSWORD, false);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setEverHadPassword(boolean value) {
         boolApply(EReqsStorage.EVER_HAD_PASSWORD, value);
     }
 
-    //----------------------------------------------------------------------------------------------
     // getDontAskAgain (permission) {
     // }
     // **********************************************************************************************
 
 
-    //----------------------------------------------------------------------------------------------
     public void setFirebaseId(String id) {
         stringApply(EReqsStorage.FIREBASE_ID, id);
     }
@@ -111,7 +105,6 @@ public class ReqsStorage extends StorageBase {
 //        return sharedPrefs.getString(FIREBASE_ID, null);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setPassword(String password) {
         stringApply(EReqsStorage.PASSWORD, password);
     }
@@ -121,7 +114,6 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PASSWORD);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setPhoneNo(String phoneNumber) {
         stringApply(EReqsStorage.PHONE_NUMBER, phoneNumber);
     }
@@ -133,7 +125,6 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PHONE_NUMBER);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setRodoAccepted(boolean accept) {
         boolApply(EReqsStorage.RODO_AGREEMENT, accept);
     }

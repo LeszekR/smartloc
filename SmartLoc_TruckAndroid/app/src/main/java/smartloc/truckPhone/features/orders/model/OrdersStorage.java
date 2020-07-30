@@ -39,12 +39,10 @@ public class OrdersStorage extends StorageBase {
     // PUBLIC
     //==============================================================================================
     // TODO replace or remove OLD VERSION ***********************************************************
-    //----------------------------------------------------------------------------------------------
     public Set<Order> getOrders() {
         return ordersData.get();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setOrders(Set<Order> orders) {
         ordersData.set(orders);
     }

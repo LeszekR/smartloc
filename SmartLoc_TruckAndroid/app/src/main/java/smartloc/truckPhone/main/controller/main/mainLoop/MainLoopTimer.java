@@ -11,8 +11,8 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 
 
 // =================================================================================================
- @Singleton
- public class MainLoopTimer extends TaskRunnerEngine<Void> {
+@Singleton
+public class MainLoopTimer extends TaskRunnerEngine<Void> {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -20,18 +20,12 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
 
     private MainLoopTimer loopTimer = this;
 
-    private TimerTask timerTask = new TimerTask() {
-        @Override
-        public void run() {
-            loopTimer.runListenerTasks(null);
-        }
-    };
-
 
     // CONSTRUCTOR
     // =============================================================================================
     @Inject
-    public MainLoopTimer() {}
+    public MainLoopTimer() {
+    }
 
 
     // TASK_RUNNER_ENGINE
@@ -39,12 +33,22 @@ import smartloc.truckPhone.globals.components.taskRunner.TaskRunnerEngine;
     @Override
     public void startLoop(ProblemArr problems, long interval) {
         timer = new Timer();
-        timer.schedule(timerTask, 0, interval);
+        timer.schedule(makeTimerTask(), 0, interval);
     }
 
 
     @Override
     public void stopLoop() {
         if (timer != null) timer.cancel();
+    }
+
+
+    private TimerTask makeTimerTask() {
+        return new TimerTask() {
+            @Override
+            public void run() {
+                loopTimer.runListenerTasks(null);
+            }
+        };
     }
 }

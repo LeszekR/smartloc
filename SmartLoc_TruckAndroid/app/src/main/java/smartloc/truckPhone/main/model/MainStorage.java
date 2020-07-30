@@ -34,7 +34,6 @@ public class MainStorage extends StorageBase {
         return readLong(EMainTask.AUTOSTART_TRACKING);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setTimeSlowDownTracking(Long time) {
         longApply(EMainTask.SLOW_DOWN_TRACKING, time);
     }
@@ -57,12 +56,10 @@ public class MainStorage extends StorageBase {
     //==============================================================================================
     // **********************************************************************************************
     // TODO replace or remove with new app flow ************************************************
-//    //----------------------------------------------------------------------------------------------
-//    public boolean isFirstRun() {
+//    //    public boolean isFirstRun() {
 //        return sharedPreferences.getBoolean(FIRST_RUN, true);
 //    }
-//    //----------------------------------------------------------------------------------------------
-//    public void setFirstRun(boolean value) {
+//    //    public void setFirstRun(boolean value) {
 //        sharedPreferences.edit().putBoolean(FIRST_RUN, value).apply();
 //    }
     // **********************************************************************************************

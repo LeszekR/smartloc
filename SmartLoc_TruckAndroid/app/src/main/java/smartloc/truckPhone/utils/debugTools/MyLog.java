@@ -23,25 +23,21 @@ public final class MyLog {
             Log.d(logTag, text);
     }
 
-    //----------------------------------------------------------------------------------------------
     public static void i(String logTag, String text) {
         if (check(logTag))
             Log.i(logTag, text);
     }
 
-    //----------------------------------------------------------------------------------------------
     public static void v(String logTag, String text) {
         if (check(logTag))
             Log.v(logTag, text);
     }
 
-    //----------------------------------------------------------------------------------------------
     public static void e(String logTag, String text) {
         if (check(logTag) || debugConf.get("AllErrors"))
             Log.e(logTag, text);
     }
 
-    //----------------------------------------------------------------------------------------------
     public static void e(String logTag, String text, Exception e) {
         if (check(logTag) || debugConf.get("AllErrors"))
             Log.e(logTag, text, e);

@@ -91,7 +91,6 @@ abstract class LocProviderBase implements LocationListener {
         isRunning = true;
     }
 
-    //----------------------------------------------------------------------------------------------
     void stopTracking() {
         if (!isRunning)
             return;
@@ -100,13 +99,11 @@ abstract class LocProviderBase implements LocationListener {
         isRunning = false;
     }
 
-    //----------------------------------------------------------------------------------------------
     void restartTracking(long interval) {
         stopTracking();
         startTracking(interval);
     }
 
-    //----------------------------------------------------------------------------------------------
     @Nullable
     public Location getLocation() {
         if (debugSettings.USE_FAKE_LOCATIONS) setFakeLocation();

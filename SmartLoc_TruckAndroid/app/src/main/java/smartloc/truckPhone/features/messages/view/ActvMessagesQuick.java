@@ -25,13 +25,11 @@ public class ActvMessagesQuick extends BaseActivity {
     Messages messages;
     @Inject Util util;
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected int getLayoutID() {
         return R.layout.activity_quick_messages;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ((Main)getApplicationContext()).appGraph.inject(this);
@@ -40,37 +38,30 @@ public class ActvMessagesQuick extends BaseActivity {
         MyLog.v(LOG_TAG, "ActvMessagesQuick created.");
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonHome(View view) {
         startActivity(new Intent(this, ActvMain.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonLoadingInProgressOnClick(View view) {
         sendAndGoBack(R.string.button_loading_in_progress);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonLoadingCompletedOnClick(View view) {
         sendAndGoBack(R.string.button_loading_completed);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonUnloadingInProgressOnClick(View view) {
         sendAndGoBack(R.string.button_unloading_in_progress);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonUnloadingNotCompletedOnClick(View view) {
         sendAndGoBack(R.string.button_unloading_not_completed);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonContactMeNowOnClick(View view) {
         sendAndGoBack(R.string.button_contact_me_now);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void sendAndGoBack(int str) {
         messages.sendAndRegister(util.translate(str));
         finish();

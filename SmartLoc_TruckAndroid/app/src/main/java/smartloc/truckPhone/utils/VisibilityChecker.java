@@ -52,7 +52,6 @@ public class VisibilityChecker {
             isQuickMessagesActivityVisible = true;
     }
 
-    //----------------------------------------------------------------------------------------------
     public void stopVisibility(Activity activity) {
         isActivityChangingConfiguration = activity.isChangingConfigurations();
 

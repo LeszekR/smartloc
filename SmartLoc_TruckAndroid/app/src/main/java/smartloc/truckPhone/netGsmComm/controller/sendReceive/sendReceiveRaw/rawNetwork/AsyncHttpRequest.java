@@ -101,7 +101,6 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
         return null;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onPostExecute(String unused) {
         rawSenderHttp.handleAsyncHttpRequestResponse(

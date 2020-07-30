@@ -124,7 +124,6 @@ public class RawSenderHttp {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     public boolean isBeingSent(Packet packet) {
         return packetsBeingSent.contains(packet);
     }
@@ -164,7 +163,6 @@ public class RawSenderHttp {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     void handleAsyncHttpRequestResponse(
             @Nullable String response,
             int statusCode,
@@ -219,8 +217,7 @@ public class RawSenderHttp {
         }
     }
 
-//    //----------------------------------------------------------------------------------------------
-//    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
+//    //    Pair<String, Integer> rawHttpRequest(Map<String, String> params) {
 //        return rawHttpRequest(params, null);
 //    }
 
@@ -258,7 +255,6 @@ public class RawSenderHttp {
         return urlConnection;
     }
 
-    //----------------------------------------------------------------------------------------------
     @NonNull
     private HttpsURLConnection makeURLConnWithLocalSelfSignedCA(URL url)
             throws CertificateException, IOException, KeyStoreException, NoSuchAlgorithmException, KeyManagementException {
@@ -297,7 +293,6 @@ public class RawSenderHttp {
         return urlConnection;
     }
 
-    //----------------------------------------------------------------------------------------------
     private boolean trySetPayload(
             Map<String, String> params,
             @Nullable BinaryDataWrapper file,
@@ -337,7 +332,6 @@ public class RawSenderHttp {
         return true;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Nullable
     private Pair<String, Integer> retrieveResponse(HttpsURLConnection conn) throws IOException {
         BufferedReader reader = null;
@@ -382,7 +376,6 @@ public class RawSenderHttp {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     private void setUrlEncodedParameters(
             @Nullable Map<String, String> params,
             OutputStream os)
@@ -401,7 +394,6 @@ public class RawSenderHttp {
         writer.flush();
     }
 
-    //----------------------------------------------------------------------------------------------
     private void setMultipartFormAndDataRequest(
             @Nullable Map<String, String> params,
             @Nullable BinaryDataWrapper file,
@@ -436,17 +428,14 @@ public class RawSenderHttp {
         writer.flush();
     }
 
-    //----------------------------------------------------------------------------------------------
     private void printBoundary(boolean isFinal, Writer writer) throws IOException {
         writer.write(BOUNDARY_PREFIX + BOUNDARY_NAME + (isFinal ? BOUNDARY_PREFIX : "") + "\r\n");
     }
 
-    //----------------------------------------------------------------------------------------------
     private void printContentDisposition(String fieldName, Writer writer) throws IOException {
         writer.write("Content-Disposition: form-data; id=\"" + fieldName + "\"\r\n");
     }
 
-    //----------------------------------------------------------------------------------------------
     private void printContentDisposition(String fieldName, String filename, Writer writer) throws IOException {
         writer.write("Content-Disposition: form-data; id=\"" +
                 fieldName + "\";filename=\"" +

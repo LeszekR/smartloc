@@ -50,7 +50,6 @@ public class Packet {
         return internalPacketID == ((Packet) other).internalPacketID;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     public int hashCode() {
         return internalPacketID;
@@ -79,16 +78,14 @@ public class Packet {
 //        }
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    public Packet(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, List<String> vars) {
+//    //    public Packet(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, List<String> vars) {
 //        this.ePacketTypeFromServer = ePacketTypeFromServer;
 //        this.internalPacketID = internalPacketID;
 //        this.vars = vars;
 //        fromServer = true;
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    public Packet(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, String... vars) {
+//    //    public Packet(EPacketTypeFromServer ePacketTypeFromServer, int internalPacketID, String... vars) {
 //        List<String> varsList = new ArrayList<>();
 //        Collections.addAll(varsList, vars);
 //
@@ -98,16 +95,14 @@ public class Packet {
 //        fromServer = true;
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    public Packet(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, List<String> vars) {
+//    //    public Packet(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, List<String> vars) {
 //        this.ePacketTypeToServer = ePacketTypeToServer;
 //        this.internalPacketID = internalPacketID;
 //        this.vars = vars;
 //        fromServer = false;
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    public Packet(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, String... vars) {
+//    //    public Packet(EPacketTypeToServer ePacketTypeToServer, int internalPacketID, String... vars) {
 //        List<String> varsList = new ArrayList<>();
 //        Collections.addAll(varsList, vars);
 //
@@ -125,8 +120,7 @@ public class Packet {
 //        vars = newVars;
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    public void setPositionWhenHasId(Position position) {
+//    //    public void setPositionWhenHasId(Position position) {
 //        if (vars.size() > 2)
 //            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 //        List<String> newVars = new ArrayList<>();
@@ -136,8 +130,7 @@ public class Packet {
 //        vars = newVars;
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    @NonNull
+//    //    @NonNull
 //    public String toSendableString() {
 //        StringBuilder sb = new StringBuilder();
 //
@@ -172,8 +165,7 @@ public class Packet {
 //        newVars.add(position.getLatitude());
 //    }
 //
-//    //----------------------------------------------------------------------------------------------
-//    private static String sanitize(@Nullable String string) {
+//    //    private static String sanitize(@Nullable String string) {
 //        if (string == null)
 //            return "";
 //

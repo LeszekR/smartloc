@@ -90,7 +90,6 @@ public class LocActivator {
 //        addTrackingStatusBarIcon();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void disableTracking() {
         MyLog.i(LOG_TAG, "Stopping tracking.");
 
@@ -131,7 +130,6 @@ public class LocActivator {
         mNotifyMgr.notify(NOTIFICATION_ID, notification);
     }
 
-    //----------------------------------------------------------------------------------------------
     private void updateTrackingButton() {
         BaseActivity currentActivity = BaseActivity.getCurrentActivity();
         if (currentActivity instanceof ActvMain)

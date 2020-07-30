@@ -72,7 +72,6 @@ public class RodoDialog_EspressoTest {
                 .check(matches(isNotChecked()));
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if DlgNotificationFragment instance is displayed
      * on the screen when "Next" state_list_button_main is clicked and checkbox is not checked.
@@ -87,7 +86,6 @@ public class RodoDialog_EspressoTest {
                 .check(matches(isDisplayed()));
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if DlgNotificationFragment instance disappears
      * when "Back" state_list_button_main is clicked.
@@ -105,7 +103,6 @@ public class RodoDialog_EspressoTest {
                .check(doesNotExist());
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if NotificationDialogInstance is destroyed
      * when "Quit" state_list_button_main is clicked.
@@ -122,7 +119,6 @@ public class RodoDialog_EspressoTest {
         assertTrue(activityTestRule.getActivity().isDestroyed());
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if DlgAskRodoActv is destroyed when checkbox is checked
      * and "Next" state_list_button_main is clicked.
@@ -139,7 +135,6 @@ public class RodoDialog_EspressoTest {
         assertTrue(activityTestRule.getActivity().isDestroyed());
     }
 
-    //----------------------------------------------------------------------------------------------
     /**
      * This method is used for checking if DlgAskRodoActv is destroyed when system back state_list_button_main
      * is pressed.

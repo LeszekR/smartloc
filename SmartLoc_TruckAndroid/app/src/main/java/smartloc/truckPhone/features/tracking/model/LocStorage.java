@@ -59,7 +59,6 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
     // **********************************************************************************************
     // TODO replace or remove with new app flow ************************************************
-    //----------------------------------------------------------------------------------------------
     @Nullable
     public Date getTrackingAutoActivatorDate() {
 //        long value = sharedPrefs.getLong(TRACKING_AUTO_ACTIVATOR_DATE, Long.MIN_VALUE);
@@ -67,7 +66,6 @@ public class LocStorage extends StorageBase { //} BaseStorage {
         return value != Long.MIN_VALUE ? new Date(value) : null;
     }
 
-    //----------------------------------------------------------------------------------------------
     public void setTrackingAutoActivatorDate(@Nullable Date date) {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
 //        sharedPrefs.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
@@ -75,7 +73,6 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     }
     // **********************************************************************************************
 
-    //----------------------------------------------------------------------------------------------
     public void setTrackingEnabled(boolean enable) {
         boolApply(ELocStorage.TRACKING_ENABLED, enable);
     }
@@ -89,8 +86,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     //==============================================================================================
 
     // GEOFENCING
-    //----------------------------------------------------------------------------------------------
-//    public void addGeofencing (int geof)
+    //    public void addGeofencing (int geof)
 
 //    public void updGeofencing (int geof)
 
@@ -111,7 +107,6 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
 
     // TRACKING
-    //----------------------------------------------------------------------------------------------
     public void setTimeEndFastTracking(@NonNull Long endTime) {
         longApply(ELocStorage.TIMEOUT_FAST_TRACKING, endTime);
     }

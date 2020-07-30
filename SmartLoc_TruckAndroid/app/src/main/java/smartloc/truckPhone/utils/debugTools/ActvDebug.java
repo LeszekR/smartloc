@@ -66,7 +66,6 @@ public class ActvDebug extends BaseActivity {
         return R.layout.dbg_debug_buttons;
     }
 
-    //----------------------------------------------------------------------------------------------
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ((Main) getApplicationContext()).appGraph.inject(this);
@@ -82,13 +81,11 @@ public class ActvDebug extends BaseActivity {
         reqsStorage.setRodoAccepted(false);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonHttpsTestOnClick(View view) {
         Toast.makeText(this, "Testuję HTTPS", Toast.LENGTH_SHORT).show();
         httpsTesterLazy.get().execute();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonSendCurrentPositionOnClick(View view) {
         if( !appState.isTrackingOn() ) {
             Toast.makeText(this, "Tracking disabled!", Toast.LENGTH_SHORT).show();
@@ -97,7 +94,6 @@ public class ActvDebug extends BaseActivity {
         serverCommandExecutor.singlePositionRequest();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonSendFakeRouteOnClick(View view) {
         Location location = new Location("debug_loc");
 
@@ -125,45 +121,37 @@ public class ActvDebug extends BaseActivity {
         schedulerMailbox.savePosition(positionFactory.getShort(location));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonRemoveAllTextMessagesOnClick(View view) {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         messages.clear();
         messagesStorage.setMessageSet(messages);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonClearPasswordOnClick(View view) {
         reqsStorage.setPassword(null);
         messagesStorage.setNextMessageID(-1);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonClearOrdersOnClick(View view) {
         ordersStorage.setOrders(new HashSet<Order>());
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonClearTextMessagesOnClick(View view) {
         messagesStorage.setMessageSet(new HashSet<TextMessage>());
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonClearQueuedPacketsToSendOnClick(View view) {
         sendStorage.setPacketsToSend(new HashSet<Packet>());
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonClearPhoneNumberOnClick(View view) {
         reqsStorage.setPhoneNo(null);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonSetNextTextMessageIDTo0OnClick(View view) {
         messagesStorage.setNextMessageID(0);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowPasswordOnClick(View view) {
         String password = reqsStorage.getPassword();
 
@@ -173,7 +161,6 @@ public class ActvDebug extends BaseActivity {
         Toast.makeText(this, password, Toast.LENGTH_SHORT).show();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowFirebaseIDOnClick(View view) {
         String firebaseID = FirebaseInstanceId.getInstance().getToken();
 
@@ -183,31 +170,26 @@ public class ActvDebug extends BaseActivity {
         Toast.makeText(this, firebaseID, Toast.LENGTH_SHORT).show();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowNextMessageIDOnClick(View view) {
         int nextMessageID = messagesStorage.peekNextMessageID();
 
         Toast.makeText(this, String.valueOf(nextMessageID), Toast.LENGTH_SHORT).show();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowPhoneNumberOnClick(View view) {
         String phoneNumber = reqsStorage.getPhoneNo();
 
         Toast.makeText(this, phoneNumber, Toast.LENGTH_SHORT).show();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonSetPasswordToAbcOnClick(View view) {
         reqsStorage.setPassword("abc");
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowLogOnClick(View view) {
         startActivity(new Intent(this, ActvLog.class));
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonClearLogOnClick(View view) {
         try {
             new ProcessBuilder()
@@ -220,19 +202,16 @@ public class ActvDebug extends BaseActivity {
         }
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowLocationWeCanSendNowOnClick(View view) {
         Position position = positionFactory.getShort(locTracker.getLastLocation());
         showLocation(position);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowLocationOnClick(View view) {
         Position position = positionFactory.getFull(locTracker.getLastLocation());
         showLocation(position);
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonShowQueuedPacketsToSendOnClick(View view) {
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 
@@ -252,7 +231,6 @@ public class ActvDebug extends BaseActivity {
         Toast.makeText(this, sb.toString(), Toast.LENGTH_SHORT).show();
     }
 
-    //----------------------------------------------------------------------------------------------
     public void buttonResendTextMessageViewConfirmationsOnClick(View view) {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         for (TextMessage message : messages) {
