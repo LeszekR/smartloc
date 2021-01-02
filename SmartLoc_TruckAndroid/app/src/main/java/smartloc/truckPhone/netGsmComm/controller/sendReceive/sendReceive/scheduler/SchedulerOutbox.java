@@ -24,7 +24,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
  * <p>
  * {@link Sender} will try to send them immediately or later, depending on requirement.
  */
-//==================================================================================================
 @Singleton
 public class SchedulerOutbox {
 

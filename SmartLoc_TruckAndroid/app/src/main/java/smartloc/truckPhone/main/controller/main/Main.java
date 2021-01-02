@@ -60,7 +60,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
 
-//==================================================================================================
 @Singleton
 public class Main extends Application implements Application.ActivityLifecycleCallbacks {
 

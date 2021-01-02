@@ -3,7 +3,6 @@ package smartloc.truckPhone.netGsmComm.model.packetFromServerHandlers.fromServer
 import java.util.List;
 
 
-//==================================================================================================
 public abstract class PacketFromServerHandler {
 
     protected static final String LOG_TAG = "PacketHandler_FROM";

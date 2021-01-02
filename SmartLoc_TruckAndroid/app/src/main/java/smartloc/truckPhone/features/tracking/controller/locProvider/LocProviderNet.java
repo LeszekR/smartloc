@@ -11,7 +11,6 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.requirements.Permissions;
 import smartloc.truckPhone.utils.debugTools.DebugSettings;
 
-//==================================================================================================
 @Singleton
 public class LocProviderNet extends LocProviderBase {
 

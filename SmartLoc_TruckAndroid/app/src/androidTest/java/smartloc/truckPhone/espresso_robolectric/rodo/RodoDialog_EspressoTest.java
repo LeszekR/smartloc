@@ -25,7 +25,6 @@ import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentat
 import static org.junit.Assert.assertTrue;
 
 
-//==================================================================================================
 /**
  * This class contains methods that are used for testing user interaction with DlgAskRodoActv.
  *

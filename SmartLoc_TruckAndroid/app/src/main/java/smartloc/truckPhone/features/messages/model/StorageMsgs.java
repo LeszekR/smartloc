@@ -12,8 +12,7 @@
 //import java.util.Map;
 //import java.util.Set;
 //
-////==================================================================================================
-//public class StorageMsgs extends BaseStorage {
+////public class StorageMsgs extends BaseStorage {
 ////
 ////    private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
 ////    private static final String TEXT_MESSAGES = "messages";

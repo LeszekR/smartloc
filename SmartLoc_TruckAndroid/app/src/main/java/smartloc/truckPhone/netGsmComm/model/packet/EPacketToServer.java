@@ -2,7 +2,6 @@ package smartloc.truckPhone.netGsmComm.model.packet;
 
 import lombok.Getter;
 
-//==================================================================================================
 public enum EPacketToServer {
 
     ACTIVATE('a', true, true, true),

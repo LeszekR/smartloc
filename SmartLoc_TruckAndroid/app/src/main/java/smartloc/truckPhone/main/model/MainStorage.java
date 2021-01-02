@@ -8,7 +8,6 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.main.controller.main.mainLoop.EMainTask;
 
 
-//==================================================================================================
 @Singleton
 public class MainStorage extends StorageBase {
 

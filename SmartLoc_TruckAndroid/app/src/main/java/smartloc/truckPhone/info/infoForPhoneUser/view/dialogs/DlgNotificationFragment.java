@@ -14,7 +14,6 @@ import androidx.fragment.app.DialogFragment;
 import smartloc.truckPhone.R;
 
 
-//==================================================================================================
 public class DlgNotificationFragment extends DialogFragment {
 
     private static final String LOG_TAG = "NOTIFICATION_DIALOG";

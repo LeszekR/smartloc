@@ -13,7 +13,6 @@ import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.controller.Orders;
 import smartloc.truckPhone.utils.Util;
 
-//==================================================================================================
 @Singleton
 public class MessageUIUtility {
 

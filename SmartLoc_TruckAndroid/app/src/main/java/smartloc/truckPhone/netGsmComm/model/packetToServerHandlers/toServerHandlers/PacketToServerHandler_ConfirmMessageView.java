@@ -10,7 +10,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
-//==================================================================================================
 @Singleton
 public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHandler {
 

@@ -13,7 +13,6 @@ import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.features.messages.view.ActvMessages;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 
-//==================================================================================================
 @Singleton
 public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServerHandler {
 

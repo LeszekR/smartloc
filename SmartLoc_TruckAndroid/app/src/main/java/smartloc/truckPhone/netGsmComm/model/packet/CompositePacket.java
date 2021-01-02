@@ -7,7 +7,6 @@ import java.util.List;
 import lombok.Getter;
 
 
-//==================================================================================================
 public class CompositePacket {
 
     @Getter private List<Packet> packets;

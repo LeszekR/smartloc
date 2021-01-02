@@ -21,14 +21,13 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 import static smartloc.truckPhone.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
 
 
-//==================================================================================================
 public class RawReceiverPush extends FirebaseMessagingService {
 
     //Constants
     private static final String TAG = "RawReceiver_PUSH";
 
-    private ReqsStorage reqsStorage;
-    private RawReceiver rawReceiver;
+    private final ReqsStorage reqsStorage;
+    private final RawReceiver rawReceiver;
 
 
     // CONSTRUCTOR

@@ -4,7 +4,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 
-//==================================================================================================
 /**
  * Klasa konfiguracyjna aplikacji Smartloc.
  * <br></be><br>All constants here are non-static to make it mockable for tests.

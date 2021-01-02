@@ -8,7 +8,6 @@ import javax.inject.Singleton;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class PacketFromServerHandler_Unknown extends PacketFromServerHandler {
 

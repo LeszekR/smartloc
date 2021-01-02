@@ -1,6 +1,5 @@
 package smartloc.truckPhone.netGsmComm.model.packet;
 
-//==================================================================================================
 public enum EPacketFromServer {
 
     ACTIVATION('a'),

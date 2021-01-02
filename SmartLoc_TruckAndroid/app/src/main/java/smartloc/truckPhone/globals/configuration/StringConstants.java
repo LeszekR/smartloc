@@ -1,7 +1,5 @@
 package smartloc.truckPhone.globals.configuration;
 
-//==================================================================================================
-
 /**
  * String constants of the app. Static, need never to be replaced for tests.
  */

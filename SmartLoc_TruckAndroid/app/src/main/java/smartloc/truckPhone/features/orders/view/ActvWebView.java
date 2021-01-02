@@ -17,7 +17,6 @@ import smartloc.truckPhone.globals.components.activityComponents.BaseActivity;
 import smartloc.truckPhone.utils.GlobalJavascriptInterface;
 
 
-//==================================================================================================
 public abstract class ActvWebView extends BaseActivity {
 
     //Data

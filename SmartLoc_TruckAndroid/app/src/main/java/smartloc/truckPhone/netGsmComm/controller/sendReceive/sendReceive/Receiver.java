@@ -11,7 +11,6 @@ import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class Receiver {
 

@@ -11,7 +11,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class RawReceiver {
 

@@ -18,7 +18,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.withText;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
 
-//==================================================================================================
 /**
  * This class contains method for checking if dialog_window with info about refusing RODO
  * is not displayed.

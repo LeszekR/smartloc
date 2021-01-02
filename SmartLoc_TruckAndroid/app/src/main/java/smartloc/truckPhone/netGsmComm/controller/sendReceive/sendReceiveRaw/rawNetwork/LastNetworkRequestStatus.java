@@ -1,6 +1,5 @@
 package smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork;
 
-//==================================================================================================
 public class LastNetworkRequestStatus {
 
     //Data

@@ -29,7 +29,6 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 public class ActvMain extends BaseActivity {
 
     //Constants

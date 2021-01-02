@@ -22,7 +22,6 @@ import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class HttpsTester extends AsyncTask<Void, Void, String> {
 

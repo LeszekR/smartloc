@@ -18,7 +18,6 @@ import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceive.schedul
 /**
  * Records new text message in SharedPreferences. Triggers presenting it on screen.
  */
-//==================================================================================================
 @Singleton
 public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 

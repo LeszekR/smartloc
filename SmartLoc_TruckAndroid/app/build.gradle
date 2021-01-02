@@ -1,3 +1,4 @@
+// commented out 21-01-02
 import com.android.ddmlib.AndroidDebugBridge
 import com.android.ddmlib.IDevice
 import com.android.ddmlib.NullOutputReceiver
@@ -87,8 +88,8 @@ android {
         // changes those properties to something dynamic.
         applicationVariants.all { variant ->
             variant.outputs.each { output ->
-                output.versionCodeOverride = minutesSinceEpoch;
-                output.versionNameOverride = minutesSinceEpoch + "-" + variant.flavorName;
+                output.versionCodeOverride = minutesSinceEpoch
+                output.versionNameOverride = minutesSinceEpoch + "-" + variant.flavorName
             }
 //            if (variant.buildType.id == "release") {
 //                variant.mergedFlavor.versionCode = minutesSinceEpoch;
@@ -108,7 +109,7 @@ android {
             dimension 'stage'
             versionNameSuffix "-dev"
 //            applicationIdSuffix '.dev'
-            minSdkVersion 14
+            minSdkVersion 15
             resConfigs 'pl', 'en', 'hdpi'
 //            // To avoid using legacy multidex when building from the command line,
 //            // set minSdkVersion to 21 or higher. When using Android Studio 2.3 or higher,
@@ -120,7 +121,7 @@ android {
         prod {
             dimension 'stage'
             versionNameSuffix "-prod"
-            minSdkVersion 14
+            minSdkVersion 15
             // If you've configured the defaultConfig block for the release version of
             // your app, you can leave this block empty and Gradle uses configurations in
             // the defaultConfig block instead. You still need to create this flavor.
@@ -165,9 +166,13 @@ android {
         androidTest.assets.srcDirs += files("$projectDir/schemas".toString())
         androidTestUiAutomator.assets.srcDirs += files("$projectDir/schemas".toString())
     }
-    dataBinding {
-        enabled = true
+
+    // https://stackoverflow.com/questions/59390492/dsl-element-android-databinding-enabled-is-obsolete-and-has-been-replaced-with
+    buildFeatures {
+        dataBinding true
+        viewBinding true
     }
+
     // finish lint regardless of errors
     lintOptions {
         abortOnError false
@@ -234,8 +239,7 @@ android {
 //            }
 //        }
 //   }
-    buildToolsVersion '28.0.3'
-    viewBinding.enabled = true
+//    buildToolsVersion '28.0.3'
 }
 
 // =================================================================================================
@@ -302,7 +306,7 @@ dependencies {
 
 
     // ..ROOM.......................................................................................
-    def room_version = "2.2.3"
+    def room_version = '2.2.6'
 
     implementation "androidx.room:room-runtime:$room_version"
     annotationProcessor "androidx.room:room-compiler:$room_version"
@@ -345,12 +349,15 @@ dependencies {
 
 
     // ..LOMBOK.....................................................................................
-    def lombok_version = '1.18.12'
+//    def lombok_version = '1.16.18'
+    def lombok_version = '1.18.16'
+//    annotationProcessor "org.projectlombok:lombok:1.18.12"
+//    testAnnotationProcessor "org.projectlombok:lombok:1.18.12"
+//    androidTestAnnotationProcessor "org.projectlombok:lombok:1.18.12"
+    //noinspection AnnotationProcessorOnCompilePath
     compileOnly "org.projectlombok:lombok:$lombok_version"
-    annotationProcessor "org.projectlombok:lombok:$lombok_version"
-    testCompileOnly "org.projectlombok:lombok:$lombok_version"
+    annotationProcessor "org.projectlombok:lombok:1.18.16"
     testAnnotationProcessor "org.projectlombok:lombok:$lombok_version"
-    androidTestCompileOnly "org.projectlombok:lombok:$lombok_version"
     androidTestAnnotationProcessor "org.projectlombok:lombok:$lombok_version"
 
 
@@ -441,20 +448,10 @@ dependencies {
 //    androidTestImplementation "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 }
 
+// commented out 21-01-02
 IDevice.metaClass.setZeroScale {
     delegate.executeShellCommand("settings put global ${it}_scale 0", NullOutputReceiver.receiver, 1, TimeUnit.SECONDS)
 }
 
-task('connectedDisableAnimations') {
-    AndroidDebugBridge.initIfNeeded(false)
-    def bridge = AndroidDebugBridge.createBridge(android.adbExecutable.path, false)
-    doLast {
-        bridge.devices.each {
-            it.setZeroScale 'window_animation'
-            it.setZeroScale 'transition_animation'
-            it.setZeroScale 'animator_duration'
-        }
-    }
-}
 // =================================================================================================
 apply plugin: 'com.google.gms.google-services'

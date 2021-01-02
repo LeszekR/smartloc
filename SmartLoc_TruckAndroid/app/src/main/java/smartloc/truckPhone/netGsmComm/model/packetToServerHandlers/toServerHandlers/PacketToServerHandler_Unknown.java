@@ -6,7 +6,6 @@ import javax.inject.Singleton;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
-//==================================================================================================
 @Singleton
 public class PacketToServerHandler_Unknown extends PacketToServerHandler {
 

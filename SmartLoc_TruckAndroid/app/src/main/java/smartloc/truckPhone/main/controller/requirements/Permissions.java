@@ -21,7 +21,6 @@ import smartloc.truckPhone.main.controller.main.Main;
 import static smartloc.truckPhone.globals.configuration.StringConstants.PERMISSIONS_REQUEST_CODE;
 
 
-//==================================================================================================
 // TODO remove all "static"s here
 @Singleton
 public class Permissions {

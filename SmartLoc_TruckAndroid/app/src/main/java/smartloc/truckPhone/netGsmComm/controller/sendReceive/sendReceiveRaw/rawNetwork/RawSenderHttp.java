@@ -50,7 +50,6 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class RawSenderHttp {
 

@@ -33,7 +33,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 /**
  * Starts and stops tracking locations and updates TrackingButton accordingly.
  */
-//==================================================================================================
 @Singleton
 public class LocActivator {
 

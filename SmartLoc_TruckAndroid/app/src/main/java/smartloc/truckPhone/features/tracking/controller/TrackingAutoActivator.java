@@ -17,7 +17,6 @@ import smartloc.truckPhone.features.tracking.model.LocStorage;
  * <br><br>
  * This class does the auto-startTracking of tracking.
  */
-//==================================================================================================
 @Singleton
 public class TrackingAutoActivator {
 

@@ -9,7 +9,6 @@ import java.lang.reflect.Type;
 
 import smartloc.truckPhone.features.orders.model.orderElements.Entry;
 
-//==================================================================================================
 public class JsonEntry<T> {
 
     //Data

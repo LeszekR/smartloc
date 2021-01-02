@@ -14,7 +14,6 @@ import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 
 
-//==================================================================================================
 /**
  * This class contains utility methods that are used by different tests (Espresso and UiAutomator)
  *

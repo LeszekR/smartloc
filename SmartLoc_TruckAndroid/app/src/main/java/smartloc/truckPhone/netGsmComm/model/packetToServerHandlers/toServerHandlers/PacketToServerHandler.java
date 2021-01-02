@@ -3,7 +3,6 @@ package smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.toServerHand
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
-//==================================================================================================
 public abstract class PacketToServerHandler {
 
     protected static final String LOG_TAG = "PacketHandler_TO";

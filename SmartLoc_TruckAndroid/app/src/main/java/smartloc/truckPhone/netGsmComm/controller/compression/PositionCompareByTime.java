@@ -9,7 +9,6 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.features.tracking.model.Position;
 
 
-//==================================================================================================
 /**
  * <br>
  * Enables sorting packets held in MainStorage by time.

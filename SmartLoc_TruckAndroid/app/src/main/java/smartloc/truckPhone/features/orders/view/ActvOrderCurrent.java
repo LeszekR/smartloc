@@ -18,7 +18,6 @@ import smartloc.truckPhone.utils.Util;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 // TODO - add Dagger scope annotation here and to its dependencies
 public class ActvOrderCurrent extends ActvWebView {
 

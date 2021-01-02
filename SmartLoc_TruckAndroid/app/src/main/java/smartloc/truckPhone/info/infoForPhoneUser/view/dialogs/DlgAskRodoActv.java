@@ -17,7 +17,6 @@ import static smartloc.truckPhone.globals.configuration.StringConstants.RODO_AGR
 import static smartloc.truckPhone.globals.configuration.StringConstants.RODO_RESPONSE;
 
 
-//==================================================================================================
 public class DlgAskRodoActv extends FragmentActivity {
 
     private static final String DIALOG_TAG = "RODO_NOTIFICATION_TAG";

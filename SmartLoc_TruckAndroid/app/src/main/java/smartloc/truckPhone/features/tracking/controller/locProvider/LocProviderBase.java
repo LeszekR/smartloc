@@ -22,7 +22,6 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
  * <tt>{@link LocProvider}</tt> in its <tt>{@link TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
  * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
  */
-//==================================================================================================
 abstract class LocProviderBase implements LocationListener {
 
     protected Main main;

@@ -23,7 +23,6 @@ import static smartloc.truckPhone.globals.configuration.StringConstants.PASSWORD
 import static smartloc.truckPhone.globals.configuration.StringConstants.PHONE_NUMBER_KEY;
 
 
-//==================================================================================================
 public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
     private static final String LOG_TAG = "AsyncHttpRequest";

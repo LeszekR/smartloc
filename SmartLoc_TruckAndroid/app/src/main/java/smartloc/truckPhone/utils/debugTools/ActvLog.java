@@ -12,7 +12,6 @@ import smartloc.truckPhone.R;
 import smartloc.truckPhone.features.orders.view.ActvWebView;
 
 
-//==================================================================================================
 public class ActvLog extends ActvWebView {
 
     //Constants

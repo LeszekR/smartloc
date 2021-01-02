@@ -24,8 +24,6 @@ import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
 
-//==================================================================================================
-
 /**
  * This class contains methods that are used for testing user interaction with DlgAskPhoneFrag
  *

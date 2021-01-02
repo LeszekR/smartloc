@@ -29,7 +29,6 @@ import smartloc.truckPhone.exceptions.MException;
 import smartloc.truckPhone.main.controller.main.Main;
 
 
-//==================================================================================================
 @Singleton
 public class Util {
 

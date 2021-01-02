@@ -1,7 +1,6 @@
 package smartloc.truckPhone.espresso_robolectric.rodo;
 
 
-//==================================================================================================
 import android.content.Context;
 import android.content.SharedPreferences;
 

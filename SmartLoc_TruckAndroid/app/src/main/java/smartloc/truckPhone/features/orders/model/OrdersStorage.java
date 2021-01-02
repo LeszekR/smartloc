@@ -12,7 +12,6 @@ import smartloc.truckPhone.globals.components.model.StorageBase;
 import smartloc.truckPhone.globals.components.storageComponents.JsonEntry;
 import smartloc.truckPhone.main.controller.main.Main;
 
-//==================================================================================================
 @Singleton
 public class OrdersStorage extends StorageBase {
 

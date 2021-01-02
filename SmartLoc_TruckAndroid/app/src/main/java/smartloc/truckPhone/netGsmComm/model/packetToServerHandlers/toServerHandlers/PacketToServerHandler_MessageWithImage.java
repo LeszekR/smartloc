@@ -15,7 +15,6 @@ import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServe
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
-//==================================================================================================
 @Singleton
 public class PacketToServerHandler_MessageWithImage extends PacketToServerHandler {
 

@@ -30,7 +30,6 @@ import smartloc.truckPhone.utils.CountryCodes;
 //import androidx.fragment.app.DialogFragment;;
 
 
-//==================================================================================================
 public class DlgAskPhoneFrag extends DialogFragment implements AdapterView.OnItemSelectedListener {
 
     private static final String LOG_TAG = "PHONE_DIALOG";

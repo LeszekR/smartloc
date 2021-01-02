@@ -9,7 +9,6 @@ import lombok.Setter;
 import smartloc.truckPhone.utils.BinaryDataWrapper;
 
 
-//==================================================================================================
 public class Packet {
 
     @Getter private int internalPacketID = -1;

@@ -11,7 +11,6 @@ import smartloc.truckPhone.features.orders.model.OrderStatus;
 import smartloc.truckPhone.features.orders.model.OrdersStorage;
 
 
-//==================================================================================================
 @Singleton
 public class Orders {
     

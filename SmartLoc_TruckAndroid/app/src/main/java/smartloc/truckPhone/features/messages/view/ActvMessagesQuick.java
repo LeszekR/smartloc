@@ -15,7 +15,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 import smartloc.truckPhone.utils.Util;
 
 
-//==================================================================================================
 public class ActvMessagesQuick extends BaseActivity {
 
     //Constants

@@ -28,8 +28,6 @@ import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentat
 import static org.hamcrest.Matchers.not;
 
 
-//==================================================================================================
-
 /**
  * This class contains methods that are used for testing user interaction with DlgAskPhoneFrag
  *

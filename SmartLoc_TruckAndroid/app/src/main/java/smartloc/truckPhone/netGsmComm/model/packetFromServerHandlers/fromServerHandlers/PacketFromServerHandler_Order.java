@@ -35,7 +35,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 /**
  * Records new transport orders in SharedPreferences. Triggers presenting it on screen.
  */
-//==================================================================================================
 @Singleton
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 

@@ -10,7 +10,6 @@ import smartloc.truckPhone.features.miscServerRequests.controller.ServerCommandE
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHandler {
 

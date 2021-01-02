@@ -14,8 +14,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.PacketFormat;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
-
 /**
  * Compressor of series of positions.
  * <br><br>

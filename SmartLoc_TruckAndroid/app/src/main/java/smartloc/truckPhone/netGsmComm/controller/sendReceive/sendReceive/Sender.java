@@ -26,7 +26,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 /**
  * Sends recorded messages and locations to the server.
  */
-//==================================================================================================
 @Singleton
 public class Sender implements ILoopTaskSuccessChecker {
 

@@ -12,7 +12,6 @@ import smartloc.truckPhone.features.messages.model.TextMessage;
 import smartloc.truckPhone.main.model.ReqsStorage;
 
 
-//==================================================================================================
 @Singleton
 public class PacketFromServerHandler_Activation extends PacketFromServerHandler {
 

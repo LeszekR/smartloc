@@ -20,7 +20,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 import static smartloc.truckPhone.exceptions.MException.get;
 
-//==================================================================================================
 @Singleton
 public class LocStorage extends StorageBase { //} BaseStorage {
 

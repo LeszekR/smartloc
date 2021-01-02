@@ -20,7 +20,6 @@ import smartloc.truckPhone.features.orders.view.ActvWebView;
 import smartloc.truckPhone.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 
 
-//==================================================================================================
 @Singleton
 public class GlobalJavascriptInterface {
 

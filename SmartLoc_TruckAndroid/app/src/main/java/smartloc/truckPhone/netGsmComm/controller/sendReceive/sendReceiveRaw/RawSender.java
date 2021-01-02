@@ -13,7 +13,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 /**
  * Sends messages to SmartLoc server.
  */
-//==================================================================================================
 @Singleton
 public class RawSender {
 

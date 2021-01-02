@@ -9,8 +9,7 @@
 //import smartloc.truckPhone.utils.Util;
 //
 //
-////==================================================================================================
-//@Singleton
+////@Singleton
 //public class ReceiverTaskRunner extends TaskRunner {
 //
 //

@@ -17,7 +17,6 @@ import androidx.annotation.NonNull;
  * @version 1.0
  * @since 16-09-2017
  */
-//==================================================================================================
 @Singleton
 public class CompressorTools {
 

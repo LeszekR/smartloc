@@ -21,7 +21,6 @@ import smartloc.truckPhone.utils.debugTools.MyLog;
 //import static smartloc.truckPhone.netGsmComm.controller.sendReceive.raw.RawSender.SERVER_PHONE;
 
 
-//==================================================================================================
 @Singleton
 public class RawSenderSms {
 

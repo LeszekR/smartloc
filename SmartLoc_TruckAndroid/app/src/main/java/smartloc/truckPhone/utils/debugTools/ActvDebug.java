@@ -38,7 +38,6 @@ import smartloc.truckPhone.trySome.HttpsTester;
 import smartloc.truckPhone.utils.Util;
 
 
-//==================================================================================================
 @Singleton
 public class ActvDebug extends BaseActivity {
 

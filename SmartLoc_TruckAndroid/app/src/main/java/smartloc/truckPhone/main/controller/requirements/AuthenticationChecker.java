@@ -12,7 +12,6 @@ import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.utils.debugTools.MyLog;
 
 
-//==================================================================================================
 @Singleton
 public class AuthenticationChecker {
 

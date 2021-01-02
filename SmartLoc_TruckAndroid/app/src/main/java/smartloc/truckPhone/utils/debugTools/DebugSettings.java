@@ -21,7 +21,6 @@ import smartloc.truckPhone.netGsmComm.model.SendStorage;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
-//==================================================================================================
 public class DebugSettings {
 
     public final boolean USE_LAN_SERVER = false;

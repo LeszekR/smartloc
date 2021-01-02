@@ -52,20 +52,19 @@ import static smartloc.truckPhone.main.controller.main.mainLoop.EMainTask.RELEAS
  * do wysłania (Packet'ami) a następnie wysyłana do serwera przez schedulerMailbox.update()
  * <br><br>
  */
-//==================================================================================================
 @Singleton
 public class LocTracker extends TaskRunner<Location> {
 
     private final String TAG = "LocTracker";
 
-    private Main main;
-    private AppState appState;
-    private Info info;
-    private LocStorage locStorage;
-    private LocProvider locProvider;
-    private PositionFactory positionFactory;
-    private SchedulerMailbox schedulerMailbox;
-    private SchedulerPositionedWaitingRoom waitingRoom;
+    private final Main main;
+    private final AppState appState;
+    private final Info info;
+    private final LocStorage locStorage;
+    private final LocProvider locProvider;
+    private final PositionFactory positionFactory;
+    private final SchedulerMailbox schedulerMailbox;
+    private final SchedulerPositionedWaitingRoom waitingRoom;
 
     @Setter
     private MainLoop mainLoop;

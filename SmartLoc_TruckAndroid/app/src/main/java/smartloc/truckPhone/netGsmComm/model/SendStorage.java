@@ -14,7 +14,6 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
-//==================================================================================================
 @Singleton
 public class SendStorage extends StorageBase {
 

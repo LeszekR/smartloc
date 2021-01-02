@@ -12,7 +12,6 @@ import smartloc.truckPhone.main.controller.main.Main;
 import smartloc.truckPhone.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
 
 
-//==================================================================================================
 @Singleton
 public class ReqsStorage extends StorageBase {
 

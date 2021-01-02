@@ -9,7 +9,6 @@ import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
-//==================================================================================================
 @Singleton
 public class PacketToServerHandler_Activate extends PacketToServerHandler {
 

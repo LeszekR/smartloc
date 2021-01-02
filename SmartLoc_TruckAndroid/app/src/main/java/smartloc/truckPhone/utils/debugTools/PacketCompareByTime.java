@@ -6,7 +6,6 @@ import androidx.annotation.NonNull;
 import smartloc.truckPhone.netGsmComm.model.packet.Packet;
 
 
-//==================================================================================================
 /**
  * <br>
  * Enables sorting packets held in MainStorage by time.

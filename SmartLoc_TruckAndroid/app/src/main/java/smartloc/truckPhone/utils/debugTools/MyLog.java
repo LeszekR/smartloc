@@ -7,7 +7,6 @@ import smartloc.truckPhone.utils.debugTools.DebugSettings;
 import static smartloc.truckPhone.utils.debugTools.DebugSettings.debugConf;
 
 
-//==================================================================================================
 /**
  * Logs the message if loging of the logTag is enabled in {@link DebugSettings}
  *

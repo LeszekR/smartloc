@@ -23,7 +23,6 @@ import static smartloc.truckPhone.globals.configuration.StringConstants.RODO_AGR
 import static smartloc.truckPhone.globals.configuration.StringConstants.RODO_RESPONSE;
 
 
-//==================================================================================================
 public abstract class BaseActivity
         extends AppCompatActivity
         implements ActivityCompat.OnRequestPermissionsResultCallback {
