@@ -14,8 +14,8 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     @Getter
     public ProblemArr problems;
 
-    private FakeTaskOwner fakeTaskOwner;
-    private FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
+    private final FakeTaskOwner fakeTaskOwner;
+    private final FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
 
 
     // ============================================================================================

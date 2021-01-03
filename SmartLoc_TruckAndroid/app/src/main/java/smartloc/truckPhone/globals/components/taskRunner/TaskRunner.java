@@ -24,12 +24,12 @@ public abstract class TaskRunner<T> {
     private boolean isVoidInputType;
     protected boolean isInputNullable;
 
-    private ArrayList<LoopTask> tasks = new ArrayList<>();
+    private final ArrayList<LoopTask> tasks = new ArrayList<>();
     private long loopInterval;
 
     protected Config config;
-    private TaskRunnerEngine<T> engine;
-    private StorageBase storage;
+    private final TaskRunnerEngine<T> engine;
+    private final StorageBase storage;
 
 
     /**
@@ -297,7 +297,7 @@ public abstract class TaskRunner<T> {
      *
      * @param task    <tt>LoopTask</tt> being checked if should run now
      * @param timeNow time of current call to <tt>runAllTasks()</tt>
-     * @return
+     * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
         return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
