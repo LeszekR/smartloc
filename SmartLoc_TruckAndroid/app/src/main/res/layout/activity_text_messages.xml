@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/activity_background"
     android:paddingTop="@dimen/offset_small_1"
-    tools:context=".features.messages.view.ActvMessages">
+    tools:context="smartloc.features.messages.view.ActvMessages">
 
     <LinearLayout
         android:id="@+id/text_msgs_but_home"

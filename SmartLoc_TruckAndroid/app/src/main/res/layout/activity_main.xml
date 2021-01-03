@@ -8,7 +8,7 @@
     android:background="@color/common_google_signin_btn_text_dark_focused"
     android:fitsSystemWindows="true"
     android:paddingTop="@dimen/offset_small_1"
-    tools:context="smartloc.truckPhone.main.view.ActvMain">
+    tools:context="smartloc.truckPhone.smartloc.main.view.ActvMain">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/main_bar_langs"

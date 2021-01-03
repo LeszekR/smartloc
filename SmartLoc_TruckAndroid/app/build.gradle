@@ -1,7 +1,5 @@
-import com.android.ddmlib.AndroidDebugBridge
 import com.android.ddmlib.IDevice
 import com.android.ddmlib.NullOutputReceiver
-
 /*
 The module-level build.gradle file, located in each project/module/ directory, allows you to
 configure build settings for the specific module it is located in.
@@ -18,6 +16,7 @@ int minutesSinceEpoch = System.currentTimeMillis() / MILLIS_IN_MINUTE
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
     defaultConfig {
+//        applicationId "smartloc"
         applicationId "smartloc.truckPhone"
         minSdkVersion 15
         // The targetSdkVersion attribute does not prevent your app from being installed on
