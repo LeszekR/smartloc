@@ -1,1 +1,3 @@
+include ':zarzur-exception'
+include ':zarzur-async-test'
 include ':app'

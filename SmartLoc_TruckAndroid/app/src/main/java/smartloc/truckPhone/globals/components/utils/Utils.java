@@ -104,7 +104,7 @@ public class Utils {
 
     // LOG, TOAST
     // =============================================================================================
-    public static final String MY_PULSE = "MY_PULSE";
+    public static final String SMARTLOC = "SMARTLOC";
 
     public static void logToastNamePid(Context context, String msg) {
         toastNamePid(context, msg);
@@ -180,7 +180,7 @@ public class Utils {
         }
         fullTime = String.valueOf(System.currentTimeMillis());
         time = fullTime.substring(fullTime.length() - 5);
-        return MY_PULSE + " " + time + "-" + pid + "[" + threadId + "]: " + name;
+        return SMARTLOC + " " + time + "-" + pid + "[" + threadId + "]: " + name;
     }
 
 
