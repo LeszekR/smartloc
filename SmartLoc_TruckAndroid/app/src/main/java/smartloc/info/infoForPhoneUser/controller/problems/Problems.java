@@ -163,7 +163,7 @@ public enum Problems {
 
     // Params
     //==============================================================================================
-    @Getter private String dialogTxt;
-    @Getter private String notifTxt;
-    @Getter private String problemListTxt;
+    @Getter private final String dialogTxt;
+    @Getter private final String notifTxt;
+    @Getter private final String problemListTxt;
 }

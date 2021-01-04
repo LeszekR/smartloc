@@ -39,12 +39,12 @@ public class LocActivator {
     private final String LOG_TAG = "LocActivator";
     private final int NOTIFICATION_ID = 1;
 
-    private Main main;
-    private AppState appState;
-    private LocTracker locTracker;
-    private EventReport eventReport;
-    private LocStorage locStorage;
-    private Util util;
+    private final Main main;
+    private final AppState appState;
+    private final LocTracker locTracker;
+    private final EventReport eventReport;
+    private final LocStorage locStorage;
+    private final Util util;
 
     @Setter private MainLoop mainLoop;
 

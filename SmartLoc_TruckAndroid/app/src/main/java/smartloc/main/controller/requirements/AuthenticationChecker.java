@@ -19,11 +19,11 @@ public class AuthenticationChecker {
 
     private static final String LOG_TAG = "AuthenticationChecker";
 
-    private Config config;
-    private AppState appState;
-    private RawReceiverPush rawReceiverPush;
-    private SendStorage sendStorage;
-    private ReqsStorage reqsStorage;
+    private final Config config;
+    private final AppState appState;
+    private final RawReceiverPush rawReceiverPush;
+    private final SendStorage sendStorage;
+    private final ReqsStorage reqsStorage;
 
 
     // CONSTRUCTOR

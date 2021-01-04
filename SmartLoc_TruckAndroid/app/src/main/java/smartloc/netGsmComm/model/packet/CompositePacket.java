@@ -9,7 +9,7 @@ import lombok.Getter;
 
 public class CompositePacket {
 
-    @Getter private List<Packet> packets;
+    @Getter private final List<Packet> packets;
     
 //    @Inject protected SendStorage sendStorage;
 //    @Inject protected PacketFactory packetFactory;

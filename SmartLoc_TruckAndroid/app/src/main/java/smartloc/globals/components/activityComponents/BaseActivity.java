@@ -37,9 +37,9 @@ public abstract class BaseActivity
     private static final String LOG_TAG = "BaseActivity";
     private static final String DIALOG_TAG = "notification_dialog";
 
-    private boolean returnFromCallback = false;
+    private final boolean returnFromCallback = false;
     private boolean dontAskAgainChecked = false;
-    private boolean returnFromSettings = false;
+    private final boolean returnFromSettings = false;
 
 
     // AppCompatActivity

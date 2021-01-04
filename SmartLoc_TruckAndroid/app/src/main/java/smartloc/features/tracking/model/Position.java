@@ -7,7 +7,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public final class Position {
 
-    @Getter private String time;
-    @Getter private String longitude;
-    @Getter private String latitude;
+    @Getter private final String time;
+    @Getter private final String longitude;
+    @Getter private final String latitude;
 }

@@ -7,8 +7,8 @@ class LockCounter {
 
     @Getter
     private int counter = 1;
-    private EWaiter waiter;
-    private StringBuilder sb = new StringBuilder();
+    private final EWaiter waiter;
+    private final StringBuilder sb = new StringBuilder();
 
     LockCounter(EWaiter waiter) {
         this.waiter = waiter;

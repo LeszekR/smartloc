@@ -15,8 +15,8 @@ import smartloc.main.model.ReqsStorage;
 @Singleton
 public class PacketFromServerHandler_Activation extends PacketFromServerHandler {
 
-    private MessagesStorage messagesStorage;
-    private ReqsStorage reqsStorage;
+    private final MessagesStorage messagesStorage;
+    private final ReqsStorage reqsStorage;
 
 
     // CONSTRUCTOR

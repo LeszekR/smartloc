@@ -27,15 +27,15 @@ public class PacketFromServerBox {
 
     private final String TAG = getClass().getSimpleName();
 
-    private PacketFromServerHandler_Activation packetFromServerHandler_Activation;
-    private PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception;
-    private PacketFromServerHandler_ConfirmedMessageView packetFromServerHandler_ConfirmedMessageView;
-    private PacketFromServerHandler_Message packetFromServerHandler_Message;
-    private PacketFromServerHandler_MessagePart packetFromServerHandler_MessagePart;
-    private PacketFromServerHandler_MissingSMSPartsRequest packetFromServerHandler_MissingSMSPartsRequest;
-    private PacketFromServerHandler_Order packetFromServerHandler_Order;
-    private PacketFromServerHandler_SpecificRequest packetFromServerHandler_SpecificRequest;
-    private PacketFromServerHandler_Unknown packetFromServerHandler_Unknown;
+    private final PacketFromServerHandler_Activation packetFromServerHandler_Activation;
+    private final PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception;
+    private final PacketFromServerHandler_ConfirmedMessageView packetFromServerHandler_ConfirmedMessageView;
+    private final PacketFromServerHandler_Message packetFromServerHandler_Message;
+    private final PacketFromServerHandler_MessagePart packetFromServerHandler_MessagePart;
+    private final PacketFromServerHandler_MissingSMSPartsRequest packetFromServerHandler_MissingSMSPartsRequest;
+    private final PacketFromServerHandler_Order packetFromServerHandler_Order;
+    private final PacketFromServerHandler_SpecificRequest packetFromServerHandler_SpecificRequest;
+    private final PacketFromServerHandler_Unknown packetFromServerHandler_Unknown;
     
 
     // CONSTRUCTOR

@@ -21,7 +21,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
 @Singleton
 public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 
-    private MessagesStorage messagesStorage;
+    private final MessagesStorage messagesStorage;
     @Setter private SchedulerPositioned schedulerPositioned;
 
 

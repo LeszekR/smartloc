@@ -12,9 +12,9 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
 
     private Timer timer;
 
-    private FakeTaskRunnerEngineInput thisEngine = this;
+    private final FakeTaskRunnerEngineInput thisEngine = this;
 
-    private TimerTask timerTask = new TimerTask() {
+    private final TimerTask timerTask = new TimerTask() {
         @Override
         public void run() {
             thisEngine.runListenerTasks(1);

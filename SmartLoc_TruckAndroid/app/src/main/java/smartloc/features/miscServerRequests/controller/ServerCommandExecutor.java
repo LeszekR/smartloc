@@ -15,7 +15,7 @@ public class ServerCommandExecutor {
     @Setter
     private SchedulerPositioned schedulerPositioned;
 
-    private LocTracker locTracker;
+    private final LocTracker locTracker;
 
 
     // CONSTRUCTOR

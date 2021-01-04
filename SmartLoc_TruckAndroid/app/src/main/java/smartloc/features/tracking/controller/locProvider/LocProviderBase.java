@@ -27,12 +27,12 @@ abstract class LocProviderBase implements LocationListener {
     protected Main main;
     protected Config config;
     protected Permissions permissions;
-    private LocationManager locationManager;
-    private DebugSettings debugSettings;
+    private final LocationManager locationManager;
+    private final DebugSettings debugSettings;
 
     @Setter private LocProvider locProvider;
 
-    private String providerType;
+    private final String providerType;
 
     @Getter private boolean isRunning = false;
     @Getter private long lastInterval = -1;

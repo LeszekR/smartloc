@@ -17,7 +17,7 @@ public abstract class TestDelayedRunner extends Thread {
 
     private int timeLeft;
     private boolean result;
-    private Timer timer = new Timer();
+    private final Timer timer = new Timer();
 
     /**
      * Testing task passed from the calling method. The method must return <code>boolean</code>.

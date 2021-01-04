@@ -11,10 +11,10 @@ import smartloc.truckPhone.R;
 
 public class Ferry extends Entry {
     
-    private String port;
-    private String targetPort;
-    private String shipowner;
-    private Date departureDate;
+    private final String port;
+    private final String targetPort;
+    private final String shipowner;
+    private final Date departureDate;
 
     // TODO replace this mock with true, tested implementation - for now this is only a patch to get
     //  DaggerAppGraph created

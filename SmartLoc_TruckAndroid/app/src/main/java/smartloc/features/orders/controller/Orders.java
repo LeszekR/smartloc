@@ -14,7 +14,7 @@ import smartloc.features.orders.model.OrdersStorage;
 @Singleton
 public class Orders {
     
-    private OrdersStorage ordersStorage;
+    private final OrdersStorage ordersStorage;
     
     
     // CONSTRUCTOR

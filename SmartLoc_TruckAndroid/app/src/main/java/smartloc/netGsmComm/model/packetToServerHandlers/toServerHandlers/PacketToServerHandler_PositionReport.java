@@ -18,8 +18,8 @@ import smartloc.utils.debugTools.MyLog;
 @Singleton
 public class PacketToServerHandler_PositionReport extends PacketToServerHandler {
 
-    private SendStorage sendStorage;
-    private PacketToServerFactory packetFactory;
+    private final SendStorage sendStorage;
+    private final PacketToServerFactory packetFactory;
 
 
     // CONSTRUCTOR

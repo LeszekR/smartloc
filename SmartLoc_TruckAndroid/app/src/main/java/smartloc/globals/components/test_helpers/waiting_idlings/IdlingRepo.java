@@ -17,7 +17,7 @@ public class IdlingRepo {
     // The Idling Resource which will be null in production.
     @Nullable
     @Getter(AccessLevel.PRIVATE)
-    private HashMap<IdlingEnum, IdlingEspressoResrc> idlingMap = new HashMap<>();
+    private final HashMap<IdlingEnum, IdlingEspressoResrc> idlingMap = new HashMap<>();
 
     private static IdlingRepo instance;
 

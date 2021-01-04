@@ -18,8 +18,8 @@ public class RawSender {
 
     private static final String LOG_TAG = "RawSender";
 
-    private RawSenderHttp rawSenderHttp;
-    private RawSenderSms rawSenderSms;
+    private final RawSenderHttp rawSenderHttp;
+    private final RawSenderSms rawSenderSms;
 
 
     // CONSTRUCTOR

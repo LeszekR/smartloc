@@ -36,7 +36,7 @@ public class ActvProblemList extends BaseActivity implements IProblemFix {
 
     //     resource must have scrollable view of reminder fragments - problem list can be long;
 
-    public void onStart(String txt, Problems problems[]) {
+    public void onStart(String txt, ProblemArr problems) {
         // onStart_PROBLEM_LIST_ACTV (txt, Enum.PROBLEMS problems[]) {
         //     // (follow sheet "problem_list" here);
         //     … show txt as prompt in the window;

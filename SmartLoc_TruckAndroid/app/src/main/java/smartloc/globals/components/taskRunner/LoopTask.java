@@ -9,8 +9,6 @@ import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 
 
-// ================================================================================================
-
 /**
  * Class controlling calls to task that has to be performed repeatedly either forever or n-times.
  * <br>It is run by {@link TaskRunner}.
@@ -29,15 +27,6 @@ import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 @NonNull
 @AllArgsConstructor
 public class LoopTask {
-
-//    public LoopTask(
-//            Enum id, boolean storeTime,
-//            ILoopTaskSuccessChecker nextRunSetter, Runnable callback,
-//            long interval,
-//            boolean active, long timeNextRun,
-//            Integer nReps){
-//
-//    }
 
 
     // TASK IDENTITY - IMMUTABLE FIELDS
@@ -65,12 +54,12 @@ public class LoopTask {
      * <br><tt>Reminders</tt> can only succeed if the app is visible - if not then
      * <tt>TaskRunner</tt> should keep this tasks's <tt>nReps</tt> and <tt>tNext</tt> unchanged.
      * Otherwise if its first attempt fails it will deactivate and will not show when it finally
-     * becomes possible - result: will not show at all. Whereas with <tt>selfSetNextRun = true</tt>,
+     * becomes possible - result: will not show at all. Whereas with <tt>selfSetNextRun=true</tt>,
      * if running it is impossible (app is not visible) it will have its <tt>nReps</tt>
      * and <tt>timeNextRun</tt> left unchanged, what will qualify it to be run at each next loop
      * of <tt>{@link MainLoop}</tt> until it finally succeeds.
      * <br><br>
-     * <tt>LoopTaskS</tt> that have <tt>selfSetNextRun = true</tt> must be deactivated manually or have non-null
+     * <tt>LoopTasks</tt> that have <tt>selfSetNextRun=true</tt> must be deactivated manually or have non-null
      * <tt>nReps</tt> or they will run forever (e.g. <tt>Reminders</tt> must call <tt>setTaskNextRun()</tt>
      * in its <tt>onStart()</tt> callback).
      */
@@ -101,8 +90,8 @@ public class LoopTask {
     public long interval;
 
     /**
-     * Time when this task should called again - in seconds from epoch.
-     * <br><br>Should only be used together with <tt>storeTime == true</tt>.
+     * Time when this task should run called again - in seconds from epoch.
+     * <br><br>Should only be used together with <tt>storeTime=true</tt>.
      */
     public long timeNextRun;
 

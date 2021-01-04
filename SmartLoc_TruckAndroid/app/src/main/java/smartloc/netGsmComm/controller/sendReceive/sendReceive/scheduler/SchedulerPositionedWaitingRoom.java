@@ -34,10 +34,10 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     private final String TAG = getClass().getSimpleName();
 
-    private LocStorage locStorage;
-    private SchedulerOutbox schedulerOutbox;
-    private Sender sender;
-    private PacketUtil packetUtil;
+    private final LocStorage locStorage;
+    private final SchedulerOutbox schedulerOutbox;
+    private final Sender sender;
+    private final PacketUtil packetUtil;
 
 
     // CONSTRUCTOR

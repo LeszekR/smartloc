@@ -38,9 +38,9 @@ import smartloc.utils.debugTools.MyLog;
 @Singleton
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
-    private OrdersStorage ordersStorage;
-    private Orders orders;
-    private Util util;
+    private final OrdersStorage ordersStorage;
+    private final Orders orders;
+    private final Util util;
 
 
     // CONSTRUCTOR

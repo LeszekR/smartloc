@@ -26,9 +26,9 @@ public class PacketUtil {
 
     private final String TAG = getClass().getSimpleName();
 
-    private SendStorage sendStorage;
-    private PositionFactory positionFactory;
-    private PositionsCompressor positionsCompressor;
+    private final SendStorage sendStorage;
+    private final PositionFactory positionFactory;
+    private final PositionsCompressor positionsCompressor;
 
 
     // CONSTRUCTOR

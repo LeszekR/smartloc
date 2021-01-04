@@ -17,8 +17,8 @@ import smartloc.main.view.ActvMain;
 @Singleton
 public class ProblemFixer {
 
-    private Main main;
-    private AppState appState;
+    private final Main main;
+    private final AppState appState;
 
 
     // CONSTRUCTOR

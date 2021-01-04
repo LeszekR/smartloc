@@ -22,9 +22,9 @@ public class PacketToServerFactory {
 
     private final String TAG = getClass().getSimpleName();
 
-    private SendStorage sendStorage;
-    private PacketUtil packetUtil;
-    private Util util;
+    private final SendStorage sendStorage;
+    private final PacketUtil packetUtil;
+    private final Util util;
 
 
     // CONSTRUCTOR

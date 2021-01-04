@@ -26,12 +26,12 @@ public class RawSenderSms {
 
     private static final String LOG_TAG = "RawSender_SMS";
 
-    private Config config;
-    private SendStorage sendStorage;
-    private TelephonyManager telephonyManager;
-    private PacketUtil packetUtil;
-    private Util util;
-    private DebugSettings debugSettings;
+    private final Config config;
+    private final SendStorage sendStorage;
+    private final TelephonyManager telephonyManager;
+    private final PacketUtil packetUtil;
+    private final Util util;
+    private final DebugSettings debugSettings;
 
 
     // CONSTRUCTOR

@@ -16,8 +16,8 @@ public class RawReceiver {
 
     private static final String LOG_TAG = "RawReceiver";
 
-    private Receiver receiver;
-    private CompositePacketFactory compositePacketFactory;
+    private final Receiver receiver;
+    private final CompositePacketFactory compositePacketFactory;
 
 
     // CONSTRUCTOR

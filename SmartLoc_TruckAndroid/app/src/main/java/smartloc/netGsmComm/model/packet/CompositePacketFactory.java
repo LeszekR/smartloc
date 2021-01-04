@@ -16,7 +16,7 @@ import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 @Singleton
 public class CompositePacketFactory {
 
-    private PacketToServerBox packetToServerBox;
+    private final PacketToServerBox packetToServerBox;
 
 
     // CONSTRUCTOR

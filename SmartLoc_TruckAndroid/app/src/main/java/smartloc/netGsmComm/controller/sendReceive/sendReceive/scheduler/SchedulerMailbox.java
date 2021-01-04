@@ -16,8 +16,8 @@ public class SchedulerMailbox {
 
     private final String TAG = getClass().getSimpleName();
 
-    private SchedulerOutbox schedulerOutbox;
-    private PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
+    private final SchedulerOutbox schedulerOutbox;
+    private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
 
 
     // CONSTRUCTOR

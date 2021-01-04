@@ -10,7 +10,6 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 
 
-// =================================================================================================
 @Singleton
 public class MainLoopTimer extends TaskRunnerEngine<Void> {
 
@@ -18,11 +17,9 @@ public class MainLoopTimer extends TaskRunnerEngine<Void> {
 
     private Timer timer;
 
-    private MainLoopTimer loopTimer = this;
+    private final MainLoopTimer loopTimer = this;
 
 
-    // CONSTRUCTOR
-    // =============================================================================================
     @Inject
     public MainLoopTimer() {
     }
@@ -36,12 +33,10 @@ public class MainLoopTimer extends TaskRunnerEngine<Void> {
         timer.schedule(makeTimerTask(), 0, interval);
     }
 
-
     @Override
     public void stopLoop() {
         if (timer != null) timer.cancel();
     }
-
 
     private TimerTask makeTimerTask() {
         return new TimerTask() {

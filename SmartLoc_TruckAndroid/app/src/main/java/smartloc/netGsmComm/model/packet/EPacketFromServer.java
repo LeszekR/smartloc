@@ -23,7 +23,7 @@ public enum EPacketFromServer {
 //    ORDER('z', new PacketFromServerHandler_Order());
 //
     //Data
-    private char symbol;
+    private final char symbol;
 //    private PacketFromServerHandler handler;
 
     // PUBLIC

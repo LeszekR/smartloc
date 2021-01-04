@@ -12,11 +12,11 @@ import smartloc.features.orders.model.orderElements.Entry;
 public class JsonEntry<T> {
 
     //Data
-    private Gson gson;
-    private String key;
-    private SharedPreferences sharedPreferences;
-    private Type typeTokenType;
-    private T defaultValue;
+    private final Gson gson;
+    private final String key;
+    private final SharedPreferences sharedPreferences;
+    private final Type typeTokenType;
+    private final T defaultValue;
     private T cachedData;
     private boolean hasCachedData;
 

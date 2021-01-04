@@ -55,13 +55,13 @@ public class RawSenderHttp {
 
     private static final String LOG_TAG = "RawSender_HTTP";
 
-    private Main main;
-    private Config config;
-    private ReqsStorage reqsStorage;
-    private SendStorage sendStorage;
-    private PacketUtil packetUtil;
-    private Util util;
-    private DebugSettings debugSettings;
+    private final Main main;
+    private final Config config;
+    private final ReqsStorage reqsStorage;
+    private final SendStorage sendStorage;
+    private final PacketUtil packetUtil;
+    private final Util util;
+    private final DebugSettings debugSettings;
 
     // Circular dependencies necessary in send-receive feedback-loop flow (returning unsent
     // packets to SchedulerOutbox on failure, calling Receiver on success)

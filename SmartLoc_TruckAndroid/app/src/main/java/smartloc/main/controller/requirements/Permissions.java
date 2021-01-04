@@ -25,8 +25,8 @@ import static smartloc.globals.configuration.StringConstants.PERMISSIONS_REQUEST
 @Singleton
 public class Permissions {
 
-    private Main main;
-    private Config config;
+    private final Main main;
+    private final Config config;
 
 
     // CONSTRUCTOR

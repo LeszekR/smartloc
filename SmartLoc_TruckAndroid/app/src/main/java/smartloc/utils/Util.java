@@ -34,7 +34,7 @@ public class Util {
 
     private final String TAG = "Util";
 
-    private Main main;
+    private final Main main;
 
     // CONSTRUCTOR
     //==============================================================================================

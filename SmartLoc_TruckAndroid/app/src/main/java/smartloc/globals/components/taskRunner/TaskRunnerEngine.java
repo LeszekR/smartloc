@@ -13,9 +13,10 @@ import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 
 // =================================================================================================
 /**
- * Timer for <tt>{@link TaskRunner}</tt> whose purpose is to call <tt>runListenerTasks()</tt> at regular
- * intervals - that will call the <tt>TaskRunner.runAllTaks()</tt> which will run its
- * <tt>{@link LoopTask}s</tt>.
+ * Timer for <tt>{@link TaskRunner}</tt> whose purpose is to call its <tt>runListenerTasks()</tt> at
+ * regular intervals.
+ * <br><tt>TaskRunnerEngine.runListenerTasks()</tt> calls its <tt>TaskRunner.runAllTaks()</tt>
+ * which runs its <tt>{@link LoopTask}s</tt>.
  * <br><br>Implementation must contain instance of class capable of timing regular calls:
  * <ul>
  *     <li>For <tt>TaskRunners</tt> parametrised with <tt>{@link Void}</tt> it does not supply
@@ -48,12 +49,12 @@ public abstract class TaskRunnerEngine<T> {
     // =============================================================================================
 
     /**
-     * <tt>{@link ProblemArr} problems</tt> must be passed to <tt>startLoop</tt> and <tt>restartLoop</tt>
-     * for the implementaion to decide wheteher to start or not since implementation may have its
-     * own options for different sets of <tt>{@link Problems}</tt>.
+     * <tt>{@link ProblemArr}</tt> of identified <tt>{@link Problems}</tt> must be passed to both
+     * <tt>startLoop()</tt> and <tt>restartLoop()</tt> for the implementation to decide wheteher to start
+     * or not since implementation may have its own options for different sets of <tt>{@link Problems}</tt>.
      * <br><br>(Exaple:  <tt>{@link LocProvider}</tt> with two sources of <tt>Location</tt>
      * to be used depending on <tt>problems</tt> contents.)
-     * @param problems
+     * @param problems <tt>ArrayList</tt> of {@link Problems}
      * @param interval frequency with wich to call parent <tt>{@link TaskRunner#runAllTasks(T)}</tt>
      */
     void restartLoop(ProblemArr problems, long interval) {

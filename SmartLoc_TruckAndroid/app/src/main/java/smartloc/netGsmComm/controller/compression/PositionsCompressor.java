@@ -35,8 +35,8 @@ public class PositionsCompressor {
 
     private final String LOG_TAG = "COMPRESSOR";
     
-    private CompressorTools compressorTools;
-    private PositionCompareByTime positionCompareByTime;
+    private final CompressorTools compressorTools;
+    private final PositionCompareByTime positionCompareByTime;
 
 
     // CONSTRUCTOR

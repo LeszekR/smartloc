@@ -13,7 +13,7 @@ public class BinaryDataWrapper {
     @Getter
     private byte[] data;
     @Getter
-    private String filename;
+    private final String filename;
 
     public BinaryDataWrapper(String name, String filename, byte[] data) {
         this.name = name;

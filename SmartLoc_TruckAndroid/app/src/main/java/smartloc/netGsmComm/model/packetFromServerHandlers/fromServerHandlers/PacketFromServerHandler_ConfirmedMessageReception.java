@@ -17,7 +17,7 @@ import smartloc.features.orders.view.ActvWebView;
 @Singleton
 public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFromServerHandler {
 
-    private MessagesStorage messagesStorage;
+    private final MessagesStorage messagesStorage;
 
 
     // CONSTRUCTOR

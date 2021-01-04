@@ -12,7 +12,7 @@ import smartloc.utils.BinaryDataWrapper;
 public class Packet {
 
     @Getter private int internalPacketID = -1;
-    @Getter private boolean fromServer;
+    @Getter private final boolean fromServer;
     @Getter private EPacketFromServer ePacketFromServer = EPacketFromServer.UNKNOWN;
     @Getter private EPacketToServer ePacketToServer = EPacketToServer.UNKNOWN;
 

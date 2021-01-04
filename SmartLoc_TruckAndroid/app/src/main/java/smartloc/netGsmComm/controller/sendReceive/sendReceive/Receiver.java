@@ -16,8 +16,8 @@ public class Receiver {
 
     private static final String LOG_TAG = "Receiver";
 
-    private PacketFromServerBox packetFromServerBox;
-    private Util util;
+    private final PacketFromServerBox packetFromServerBox;
+    private final Util util;
 
 
     // CONSTRUCTOR

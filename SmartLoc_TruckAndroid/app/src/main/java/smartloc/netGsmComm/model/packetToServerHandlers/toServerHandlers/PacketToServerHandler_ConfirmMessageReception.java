@@ -13,8 +13,8 @@ import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 @Singleton
 public class PacketToServerHandler_ConfirmMessageReception extends PacketToServerHandler {
 
-    private PacketToServerFactory packetToServerFactory;
-    private PacketUtil packetUtil;
+    private final PacketToServerFactory packetToServerFactory;
+    private final PacketUtil packetUtil;
 
 
     // CONSTRUCTOR

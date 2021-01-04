@@ -16,20 +16,20 @@ import smartloc.truckPhone.R;
 public abstract class EntryWithAddress extends Entry {
 
     //Data
-    @Getter private Date startDate;
-    @Getter private boolean startHasExactTime;
-    @Getter private Date endDate;
-    @Getter private boolean endHasExactTime;
-    @Getter private String company;
-    @Getter private String city;
-    @Getter private String code1;
-    @Getter private String code2;
-    @Getter private String street;
-    @Getter private String houseNumber;
-    @Getter private String apartmentNumber;
-    @Getter private boolean hasLocation;
-    @Getter private float latitude;
-    @Getter private float longitude;
+    @Getter private final Date startDate;
+    @Getter private final boolean startHasExactTime;
+    @Getter private final Date endDate;
+    @Getter private final boolean endHasExactTime;
+    @Getter private final String company;
+    @Getter private final String city;
+    @Getter private final String code1;
+    @Getter private final String code2;
+    @Getter private final String street;
+    @Getter private final String houseNumber;
+    @Getter private final String apartmentNumber;
+    @Getter private final boolean hasLocation;
+    @Getter private final float latitude;
+    @Getter private final float longitude;
 
     // TODO replace this mock with true, tested implementation - for now this is only a patch to get
     //  DaggerAppGraph created

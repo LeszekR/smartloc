@@ -27,10 +27,10 @@ public class HttpsTester extends AsyncTask<Void, Void, String> {
 
     private static final String LOG_TAG = "HttpTester";
 
-    private Main context;
-    private AppState appState;
-    private SchedulerPositioned schedulerPositioned;
-    private Util util;
+    private final Main context;
+    private final AppState appState;
+    private final SchedulerPositioned schedulerPositioned;
+    private final Util util;
 
 
     // CONSTRUCTOR

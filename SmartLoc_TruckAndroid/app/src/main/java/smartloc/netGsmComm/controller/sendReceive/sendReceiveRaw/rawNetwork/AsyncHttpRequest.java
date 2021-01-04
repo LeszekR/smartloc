@@ -35,8 +35,8 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Setter private CompositePacket compositePacket;
     @Setter protected RawSenderHttp rawSenderHttp;
 
-    private ReqsStorage reqsStorage;
-    private PacketUtil packetUtil;
+    private final ReqsStorage reqsStorage;
+    private final PacketUtil packetUtil;
 
 
     // CONSTRUCTOR

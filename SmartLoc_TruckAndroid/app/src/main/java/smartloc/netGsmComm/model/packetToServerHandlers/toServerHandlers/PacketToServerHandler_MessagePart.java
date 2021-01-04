@@ -11,7 +11,7 @@ import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 @Singleton
 public class PacketToServerHandler_MessagePart extends PacketToServerHandler {
 
-    private PacketToServerFactory packetToServerFactory;
+    private final PacketToServerFactory packetToServerFactory;
 
 
     // CONSTRUCTOR

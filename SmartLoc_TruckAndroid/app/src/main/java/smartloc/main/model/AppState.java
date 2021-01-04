@@ -43,16 +43,16 @@ public class AppState {
 
     private final String TAG = getClass().getSimpleName();
 
-    private Main main;
-    private LocationManager locationManager;
-    private TelephonyManager telephonyManager;
-    private LocStorage locStorage;
-    private SendStorage sendStorage;
-    private ReqsStorage reqsStorage;
-    private VisibilityChecker visibilityChecker;
-    private Permissions permissions;
-    private Util util;
-    private DebugSettings debugSettings;
+    private final Main main;
+    private final LocationManager locationManager;
+    private final TelephonyManager telephonyManager;
+    private final LocStorage locStorage;
+    private final SendStorage sendStorage;
+    private final ReqsStorage reqsStorage;
+    private final VisibilityChecker visibilityChecker;
+    private final Permissions permissions;
+    private final Util util;
+    private final DebugSettings debugSettings;
 
 
     // CONSTRUCTOR

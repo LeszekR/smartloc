@@ -34,17 +34,17 @@ public class PacketToServerBox {
 
     private final String TAG = getClass().getSimpleName();
 
-    private SendStorage sendStorage;
+    private final SendStorage sendStorage;
 
-    private PacketToServerHandler_Activate packetToServerHandler_Activate;
-    private PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
-    private PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
-    private PacketToServerHandler_EventReport packetToServerHandler_EventReport;
-    private PacketToServerHandler_Message packetToServerHandler_Message;
-    private PacketToServerHandler_MessagePart packetToServerHandler_MessagePart;
-    private PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
-    private PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
-    private PacketToServerHandler_Unknown packetToServerHandler_Unknown;
+    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
+    private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
+    private final PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
+    private final PacketToServerHandler_EventReport packetToServerHandler_EventReport;
+    private final PacketToServerHandler_Message packetToServerHandler_Message;
+    private final PacketToServerHandler_MessagePart packetToServerHandler_MessagePart;
+    private final PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
+    private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
+    private final PacketToServerHandler_Unknown packetToServerHandler_Unknown;
 
 
     // CONSTRUCTOR

@@ -34,9 +34,9 @@ public class IdlingEspressoResrc implements IdlingResource {
     @Nullable private volatile ResourceCallback mCallback;
 
     // Idleness is controlled with this boolean.
-    private AtomicBoolean mIsIdleNow = new AtomicBoolean(true);
+    private final AtomicBoolean mIsIdleNow = new AtomicBoolean(true);
 
-    private IdlingEnum idlingEnum;
+    private final IdlingEnum idlingEnum;
 
     public IdlingEspressoResrc(IdlingEnum idlingEnum) {
         this.idlingEnum = idlingEnum;

@@ -120,9 +120,9 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
 
     // .............................................................................................
-    private boolean waitForUserPermissions = false;
+    private final boolean waitForUserPermissions = false;
     private boolean permissionsGranted;
-    private boolean waitForInput = false;
+    private final boolean waitForInput = false;
 
     // TODO move everything related to dialogs to "dialogs" package
     private DlgNotificationFragment dialogFragment;

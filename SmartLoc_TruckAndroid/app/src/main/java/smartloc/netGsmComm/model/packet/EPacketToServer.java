@@ -16,10 +16,10 @@ public enum EPacketToServer {
     UNKNOWN('?', false, false, true);
 
 
-    @Getter private char symbol;
-    @Getter private boolean canBeSentViaSms;
-    @Getter private boolean hasToBeSentIndividually;
-    @Getter private boolean fullTimestamp;
+    @Getter private final char symbol;
+    @Getter private final boolean canBeSentViaSms;
+    @Getter private final boolean hasToBeSentIndividually;
+    @Getter private final boolean fullTimestamp;
 
 
     // Constructor

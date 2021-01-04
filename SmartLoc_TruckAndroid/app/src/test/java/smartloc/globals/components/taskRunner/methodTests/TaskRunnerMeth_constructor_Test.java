@@ -35,7 +35,7 @@ import static smartloc.globals.components.taskRunner.testImplementation.EFakeTas
 // =================================================================================================
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_Constructor_Test {
+public class TaskRunnerMeth_constructor_Test {
 
 
     private FakeConfig fConfig;

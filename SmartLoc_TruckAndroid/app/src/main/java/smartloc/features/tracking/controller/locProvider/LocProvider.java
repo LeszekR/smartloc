@@ -12,19 +12,16 @@ import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.globals.configuration.Config;
 
 
-// ================================================================================================
 @Singleton
 public class LocProvider extends TaskRunnerEngine<Location> {
 
     private final String TAG = getClass().getSimpleName();
 
-    private Config config;
-    private LocProviderGps locProviderGps;
-    private LocProviderNet locProviderNet;
+    private final Config config;
+    private final LocProviderGps locProviderGps;
+    private final LocProviderNet locProviderNet;
 
 
-    // CONSTRUCTOR
-    //==============================================================================================
     @Inject
     public LocProvider(
             @NonNull Config config,

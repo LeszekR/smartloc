@@ -23,7 +23,7 @@ public enum EEventReport {
     TRACKING_ON("tb");
 
     @Getter
-    private String symbol;
+    private final String symbol;
 
     EEventReport(String symbol) {
         this.symbol = symbol;

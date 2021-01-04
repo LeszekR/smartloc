@@ -24,7 +24,7 @@ public class StorageBase {
     private final Set<String> defaultStringSetOnEmpty = null;
 
     @Getter // TODO remove getter whon JsonEntry does not need it anymore
-    private SharedPreferences sharedPreferences;
+    private final SharedPreferences sharedPreferences;
 
 
     // DAGGER

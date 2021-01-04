@@ -18,7 +18,7 @@ import smartloc.utils.BinaryDataWrapper;
 @Singleton
 public class PacketToServerHandler_MessageWithImage extends PacketToServerHandler {
 
-    private PacketToServerFactory packetToServerFactory;
+    private final PacketToServerFactory packetToServerFactory;
 
 
     // CONSTRUCTOR

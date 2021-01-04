@@ -22,17 +22,17 @@ public class MainLoop extends TaskRunner<Void> {
 
     private final String TAG = "MainLoop";
 
-    private AppState appState;
-    private LocTracker locTracker;
-    private LocActivator locActivator;
-    private Reminders reminders;
-    private SchedulerPositionedWaitingRoom waitingRoom;
-    private Sender sender;
+    private final AppState appState;
+    private final LocTracker locTracker;
+    private final LocActivator locActivator;
+    private final Reminders reminders;
+    private final SchedulerPositionedWaitingRoom waitingRoom;
+    private final Sender sender;
 
 
-    private ProblemArr reqsProblems = null;
-    private ProblemArr serverProblems = null;
-    private ProblemArr trackProblems = null;
+    private final ProblemArr reqsProblems = null;
+    private final ProblemArr serverProblems = null;
+    private final ProblemArr trackProblems = null;
 
 
     // CONSTRUCTOR

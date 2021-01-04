@@ -68,15 +68,15 @@ public class SchedulerPositioned {
 
     private final String TAG = getClass().getSimpleName();
 
-    private LocTracker locTracker;
-    private SchedulerPositionedWaitingRoom waitingRoom;
-    private PacketToServerHandler_Activate packetToServerHandler_Activate;
-    private PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
-    private PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
-    private PacketToServerHandler_EventReport packetToServerHandler_EventReport;
-    private PacketToServerHandler_Message packetToServerHandler_Message;
-    private PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
-    private PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
+    private final LocTracker locTracker;
+    private final SchedulerPositionedWaitingRoom waitingRoom;
+    private final PacketToServerHandler_Activate packetToServerHandler_Activate;
+    private final PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception;
+    private final PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView;
+    private final PacketToServerHandler_EventReport packetToServerHandler_EventReport;
+    private final PacketToServerHandler_Message packetToServerHandler_Message;
+    private final PacketToServerHandler_MessageWithImage packetToServerHandler_MessageWithImage;
+    private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
 
 
     // CONSTRUCTOR

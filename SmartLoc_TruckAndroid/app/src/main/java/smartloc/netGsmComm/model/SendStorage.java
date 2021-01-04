@@ -23,7 +23,7 @@ public class SendStorage extends StorageBase {
         NEXT_INTERNAL_PACKET_ID
     }
 
-    private JsonEntry<Set<Packet>> packetsToSendData;
+    private final JsonEntry<Set<Packet>> packetsToSendData;
 
 
     // CONSTRUCTOR

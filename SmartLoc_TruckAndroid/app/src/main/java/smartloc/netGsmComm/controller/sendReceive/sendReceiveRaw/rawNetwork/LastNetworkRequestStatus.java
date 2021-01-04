@@ -3,9 +3,9 @@ package smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork;
 public class LastNetworkRequestStatus {
 
     //Data
-    private int statusCode;
-    private String response;
-    private String usedPassword;
+    private final int statusCode;
+    private final String response;
+    private final String usedPassword;
 
     public LastNetworkRequestStatus(int statusCode, String response, String usedPassword) {
         this.statusCode = statusCode;

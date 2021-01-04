@@ -26,9 +26,9 @@ public class PacketFromServerFactory {
 
     private final String TAG = getClass().getSimpleName();
 
-    private SendStorage sendStorage;
-    private PacketFromServerBox packetFromServerBox;
-    private PacketUtil packetUtil;
+    private final SendStorage sendStorage;
+    private final PacketFromServerBox packetFromServerBox;
+    private final PacketUtil packetUtil;
 
     // CONSTRUCTOR
     // =============================================================================================

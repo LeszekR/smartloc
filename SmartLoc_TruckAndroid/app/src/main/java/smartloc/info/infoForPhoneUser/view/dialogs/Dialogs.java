@@ -23,7 +23,7 @@ public class Dialogs {
 
     private static final String GPS_DIALOG_TAG = "gps_dialog_fragment";
 
-    private Main main;
+    private final Main main;
 
 
     // CONSTRUCTOR

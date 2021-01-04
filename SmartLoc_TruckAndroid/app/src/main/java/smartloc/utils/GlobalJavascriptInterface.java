@@ -25,10 +25,10 @@ public class GlobalJavascriptInterface {
 
     public static final String NAME_IN_JAVASCRIPT = "Android";
 
-    private Orders orders;
-    private Messages messages;
-    private OrdersStorage ordersStorage;
-    private Util util;
+    private final Orders orders;
+    private final Messages messages;
+    private final OrdersStorage ordersStorage;
+    private final Util util;
 
 
     // CONSTRUCTOR

@@ -22,8 +22,8 @@ public class MessagesStorage extends StorageBase {
     private static final String TEXT_MESSAGES = "messages";
     private static final String TEXT_MESSAGES_PHOTOS = "messagePhotoMap";
 
-    private JsonEntry<Set<TextMessage>> messagesSet;
-    private JsonEntry<Map<Integer, String>> messagePhotoMap;
+    private final JsonEntry<Set<TextMessage>> messagesSet;
+    private final JsonEntry<Map<Integer, String>> messagePhotoMap;
 
     private enum EMsgsStorage {
         NEXT_TEXT_MESSAGE_ID

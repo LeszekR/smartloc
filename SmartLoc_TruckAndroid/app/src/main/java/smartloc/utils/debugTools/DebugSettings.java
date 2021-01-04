@@ -36,9 +36,9 @@ public class DebugSettings {
     @NonNull
     public static HashMap<String, Boolean> debugConf = new HashMap<String, Boolean>();
 
-    private Config config;
-    private SendStorage sendStorage;
-    private OrdersStorage ordersStorage;
+    private final Config config;
+    private final SendStorage sendStorage;
+    private final OrdersStorage ordersStorage;
 //    private RawSenderHttp rawSenderHttp;
 
 

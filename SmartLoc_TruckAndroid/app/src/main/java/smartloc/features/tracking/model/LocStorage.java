@@ -36,7 +36,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
         TRACKING_ENABLED,
     }
 
-    private volatile JsonEntry<Set<Packet>> packetsWaitingSet;
+    private final JsonEntry<Set<Packet>> packetsWaitingSet;
 
 
     // CONSTRUCTOR

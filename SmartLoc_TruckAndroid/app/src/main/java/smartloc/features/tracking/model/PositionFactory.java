@@ -16,8 +16,8 @@ import smartloc.utils.Util;
 public class PositionFactory {
 
 
-    private CompressorTools compressorTools;
-    private Util util;
+    private final CompressorTools compressorTools;
+    private final Util util;
 
 
     // CONSTRUCTOR

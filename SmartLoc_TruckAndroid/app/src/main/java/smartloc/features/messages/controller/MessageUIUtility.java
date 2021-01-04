@@ -16,8 +16,8 @@ import smartloc.utils.Util;
 @Singleton
 public class MessageUIUtility {
 
-    private Orders orders;
-    private Util util;
+    private final Orders orders;
+    private final Util util;
 
 
     // CONSTRUCTOR

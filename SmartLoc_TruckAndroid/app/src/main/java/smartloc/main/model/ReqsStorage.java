@@ -26,7 +26,7 @@ public class ReqsStorage extends StorageBase {
         EVER_HAD_PASSWORD
     }
 
-    private JsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
+    private final JsonEntry<LastNetworkRequestStatus> lastNetworkRequestStatusData;
 
 
 

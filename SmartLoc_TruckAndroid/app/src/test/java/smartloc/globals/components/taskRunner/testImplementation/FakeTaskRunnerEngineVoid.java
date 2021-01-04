@@ -16,9 +16,9 @@ public class FakeTaskRunnerEngineVoid extends TaskRunnerEngine<Void> {
 
     private Timer timer;
 
-    private FakeTaskRunnerEngineVoid thisEngine = this;
+    private final FakeTaskRunnerEngineVoid thisEngine = this;
 
-    private TimerTask timerTask = new TimerTask() {
+    private final TimerTask timerTask = new TimerTask() {
         @Override
         public void run() {
             Utils.logNamePid(TAG,"TIMER RUNS");

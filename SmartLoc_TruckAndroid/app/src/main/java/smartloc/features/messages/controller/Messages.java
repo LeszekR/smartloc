@@ -28,10 +28,10 @@ public class Messages {
 
     private final String TAG = getClass().getSimpleName();
 
-    private MessagesStorage messagesStorage;
-    private ReqsStorage reqsStorage;
-    private SchedulerPositioned schedulerPositioned;
-    private Util util;
+    private final MessagesStorage messagesStorage;
+    private final ReqsStorage reqsStorage;
+    private final SchedulerPositioned schedulerPositioned;
+    private final Util util;
 
 
     // CONSTRUCTOR

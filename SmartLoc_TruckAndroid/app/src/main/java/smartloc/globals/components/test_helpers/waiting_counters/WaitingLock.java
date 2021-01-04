@@ -17,7 +17,7 @@ public class WaitingLock {
     @Getter
     private static boolean active = false;
     @Getter
-    private StringBuilder sb = new StringBuilder();
+    private final StringBuilder sb = new StringBuilder();
 
     @Getter
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)

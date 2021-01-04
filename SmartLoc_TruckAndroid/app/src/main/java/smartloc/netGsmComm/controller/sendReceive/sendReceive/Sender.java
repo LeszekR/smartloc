@@ -31,14 +31,14 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     private static final String TAG = "Sender";
 
-    private Config config;
-    private AppState appState;
-    private RawSender rawSender;
-    private RawSenderHttp rawSenderHttp;
-    private RawSenderSms rawSenderSms;
-    private SendStorage sendStorage;
-    private ReqsStorage reqsStorage;
-    private CompositePacketFactory compositePacketFactory;
+    private final Config config;
+    private final AppState appState;
+    private final RawSender rawSender;
+    private final RawSenderHttp rawSenderHttp;
+    private final RawSenderSms rawSenderSms;
+    private final SendStorage sendStorage;
+    private final ReqsStorage reqsStorage;
+    private final CompositePacketFactory compositePacketFactory;
 //    private AuthenticationChecker authenticationChecker;
 
     private int msUntilTrySend;

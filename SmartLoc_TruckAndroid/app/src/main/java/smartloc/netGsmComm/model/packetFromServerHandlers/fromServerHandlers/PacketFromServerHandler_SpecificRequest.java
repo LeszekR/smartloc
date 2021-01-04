@@ -13,7 +13,7 @@ import smartloc.utils.debugTools.MyLog;
 @Singleton
 public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHandler {
 
-    private ServerCommandExecutor serverCommandExecutor;
+    private final ServerCommandExecutor serverCommandExecutor;
 
 
     // CONSTRUCTOR

@@ -13,7 +13,7 @@ import smartloc.utils.Util;
 @Singleton
 public class OrderUIUtility {
     
-    private Util util;
+    private final Util util;
 
 
     // CONSTRUCTOR

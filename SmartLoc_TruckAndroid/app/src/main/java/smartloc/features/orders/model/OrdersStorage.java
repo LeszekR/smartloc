@@ -17,7 +17,7 @@ public class OrdersStorage extends StorageBase {
 
     private static final String ORDERS = "orders";
 
-    private JsonEntry<Set<Order>> ordersData;
+    private final JsonEntry<Set<Order>> ordersData;
 
 
     // CONSTRUCTOR

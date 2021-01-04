@@ -7,18 +7,16 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 
-// =================================================================================================
 public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
 
     @Getter
     public ProblemArr problems;
 
-    private FakeTaskOwner fakeTaskOwner;
-    private FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
+    private final FakeTaskOwner fakeTaskOwner;
+    private final FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
 
 
-    // =============================================================================================
     public FakeTaskRunnerInput(
             @NonNull FakeConfig config,
             @NonNull StorageBase storage,

@@ -10,7 +10,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
 @Singleton
 public class EventReport {
 
-    private SchedulerPositioned schedulerPositioned;
+    private final SchedulerPositioned schedulerPositioned;
 
 
     // CONSTRUCTOR

@@ -30,10 +30,10 @@ public class SchedulerOutbox {
     //Constants
     private static final String LOG_TAG = "SchedulerOutbox";
 
-    private Sender sender;
-    private RawSenderHttp rawSenderHttp;
-    private SendStorage sendStorage;
-    private PacketToServerBox packetToServerBox;
+    private final Sender sender;
+    private final RawSenderHttp rawSenderHttp;
+    private final SendStorage sendStorage;
+    private final PacketToServerBox packetToServerBox;
 
 
     // CONSTRUCTOR

@@ -6,7 +6,7 @@ import java.util.Map;
 
 public final class CountryCodes {
 
-    private Map<String, String> phoneNumbers;
+    private final Map<String, String> phoneNumbers;
 
     private CountryCodes() {
         phoneNumbers = new HashMap<>();

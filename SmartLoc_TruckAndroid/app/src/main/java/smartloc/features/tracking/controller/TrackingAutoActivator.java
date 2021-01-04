@@ -21,8 +21,8 @@ import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 @Singleton
 public class TrackingAutoActivator {
 
-    private LocStorage locStorage;
-    private LocActivator locActivator;
+    private final LocStorage locStorage;
+    private final LocActivator locActivator;
 
 
     // CONSTRUCTOR
