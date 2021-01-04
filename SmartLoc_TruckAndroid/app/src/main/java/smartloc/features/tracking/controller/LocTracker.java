@@ -308,8 +308,9 @@ public class LocTracker extends TaskRunner<Location> {
      * @param fastTrackDuration time in s for which server asked for tracking to keep fast frequency
      */
     public void speedUpTracking(long fastTrackDuration) {
+        // TODO check units!!  ms mixed with s ?? with min??
         long extension = Math.min(fastTrackDuration, config.TRACK_FAST_MAX_DURATION);
-        long endTime = timeMillisNow() + extension;
+        long endTime = timeMillisNow() + extension; // TODO? extension * 1000 ? ... * 3600000 ?
         locStorage.setTimeEndFastTracking(endTime);
 
         mainLoop.enableTask(EMainTask.SLOW_DOWN_TRACKING, null);

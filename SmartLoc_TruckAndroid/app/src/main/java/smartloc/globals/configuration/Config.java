@@ -38,8 +38,8 @@ public class Config {
 
     // TASK RUNNER
     // ........................................................................
-    public final long INTERVAL_MARGIN = 20;
-    public final long INTERVAL_INSTANT_RUN_ONCE = 1000;    // runs once TaskRunner's timeNextRun-expired tasks
+    public final long INTERVAL_MARGIN = 30;
+    public long INTERVAL_INSTANT_RUN_ONCE = 1000;    // runs once TaskRunner's timeNextRun-expired tasks
 
 
     // MAIN_TASK_RUNNER INTERVALS

@@ -7,9 +7,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 
-// =================================================================================================
 public class FakeTaskRunnerVoid extends TaskRunner<Void> {
-
 
     @Getter
     public ProblemArr problems;
@@ -18,7 +16,6 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     private final FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess;
 
 
-    // ============================================================================================
     public FakeTaskRunnerVoid(
             @NonNull FakeConfig config,
             @NonNull StorageBase storage,
@@ -45,14 +42,14 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addNewTask(
                 EFakeTask.VOID_3_NREPS_STORETIME,
                 ((FakeConfig) config).UNIT_3_INTERVAL,
-                true, true, 0,
+                true, true, null,
                 null,
                 this::VOID_3_NREPS_STORETIME_callback);
 
         addNewTask(
                 EFakeTask.VOID_4_NREPS_STORETIME_RUNSETTER,
                 ((FakeConfig) config).UNIT_4_INTERVAL,
-                true, true, 0,
+                true, true, null,
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
 

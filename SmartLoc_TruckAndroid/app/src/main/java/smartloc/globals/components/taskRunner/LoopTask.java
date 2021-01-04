@@ -20,7 +20,7 @@ import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
  * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
  * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.
  * <br><br>
- * <tt>LoopTaskS</tt> that have <tt>selfSetNextRun = true</tt> must be deactivated manually or have non-null
+ * <tt>LoopTaskS</tt> that have <tt>selfSetNextRun=true</tt> must be deactivated manually or have non-null
  * <tt>nReps</tt> or they will run forever (e.g. <tt>Reminders</tt> must call <tt>setTaskNextRun()</tt>
  * in its <tt>onStart()</tt> callback).
  */

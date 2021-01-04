@@ -7,16 +7,18 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
 
 // TODO correct the docs moved here from TaskRunner
 /**
- * Necessary to properly adjust <tt>interval</tt> if given implementation runs any non-permament
- * <tt>LoopTasks</tt> that do not automatically disable (check out Example below).
+ * Necessary to properly adjust <tt>interval</tt> if given {@link TaskRunner} implementation runs
+ * any non-permament {@link LoopTask}s that do not automatically disable (check out Example below).
  * <br>
- * Here such implementations must run their specific checks on <tt>{@link LoopTask}s</tt> that should
- * be active depending on some special conditions.
- * They should call <tt>{@link TaskRunner#setTaskActive}(taskId, true)</tt> on each one that is
- * not finished and should be enabled.
- * <br><br>
+ * Such implementation must run specific checks on <tt>{@link LoopTask}s</tt> that only should
+ * be active if some special conditions are satisfied.
+ * <br>
  * Each such <tt>LoopTask</tt> must implement <tt>{@link ILoopTaskSuccessChecker}</tt> or
  * <tt>Exception</tt> will be thrown at runtime.
+ * <br>
+ * <tt>TaskRunner</tt> implementation should call <tt>{@link TaskRunner#setTaskActive}(taskId, true)</tt>
+ * on each <tt>LoopTask</tt> whose {@link ILoopTaskSuccessChecker#shouldRun(Enum)} returns <tt>true</tt>,
+ * what means that this <tt>LoopTask</tt> is not finished and should be enabled.
  * <br><br>
  * IMPORTANT:
  * <br>Do NOT call <tt>TaskRunner.enableTask()</tt> to activate such task since this

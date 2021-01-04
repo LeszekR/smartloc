@@ -19,14 +19,15 @@ import androidx.test.core.app.ApplicationProvider;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.taskRunner.LoopTask;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
+import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
+import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
+import smartloc.globals.components.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.unitTestTools.EUnitTestException;
 
 import static org.junit.Assert.assertEquals;
@@ -34,7 +35,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 
-// =================================================================================================
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runAllTasks_Test {
@@ -83,6 +83,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
     @After
     public void tearDown() throws Exception {
+        fStorage = null;
         runnerVoid = null;
         runnerInput = null;
     }
@@ -138,6 +139,15 @@ public class TaskRunnerMeth_runAllTasks_Test {
         void_1.active = false;
         void_3_nReps_storeTime.active = true;
         void_4_nReps_storeTime_runSetter.active = false;
+
+        void_1.timeNextRun = 0;
+        void_3_nReps_storeTime.timeNextRun = 0;
+        void_4_nReps_storeTime_runSetter.timeNextRun = 0;
+
+        void_1.nReps = 3;
+        void_3_nReps_storeTime.nReps = 3;
+        void_4_nReps_storeTime_runSetter.nReps = 3;
+        
         count_1 += 0;
         count_3 += 1;
         count_4 += 0;
@@ -150,6 +160,15 @@ public class TaskRunnerMeth_runAllTasks_Test {
         void_1.active = true;
         void_3_nReps_storeTime.active = true;
         void_4_nReps_storeTime_runSetter.active = false;
+
+        void_1.timeNextRun = 0;
+        void_3_nReps_storeTime.timeNextRun = 0;
+        void_4_nReps_storeTime_runSetter.timeNextRun = 0;
+
+        void_1.nReps = 3;
+        void_3_nReps_storeTime.nReps = 3;
+        void_4_nReps_storeTime_runSetter.nReps = 3;
+
         count_1 += 1;
         count_3 += 1;
         count_4 += 0;
@@ -159,7 +178,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         verify(taskOwnerWithSuccess, times(count_4)).VOID_4_NREPS_STORETIME_RUNSETTER_action();
 
 
-        // should skip tasks that have nReps and nReps==0
+        // should skip tasks that have nReps!=null and nReps==0
         // ....................................................................
 
         // go 1
@@ -167,6 +186,11 @@ public class TaskRunnerMeth_runAllTasks_Test {
         void_3_nReps_storeTime.active = true;
         void_4_nReps_storeTime_runSetter.active = true;
 
+        void_1.timeNextRun = 0;
+        void_3_nReps_storeTime.timeNextRun = 0;
+        void_4_nReps_storeTime_runSetter.timeNextRun = 0;
+
+        void_1.nReps = null;
         void_3_nReps_storeTime.nReps = 0;
         void_4_nReps_storeTime_runSetter.nReps = 1;
 
@@ -180,6 +204,10 @@ public class TaskRunnerMeth_runAllTasks_Test {
         verify(taskOwnerWithSuccess, times(count_4)).VOID_4_NREPS_STORETIME_RUNSETTER_action();
 
         // go 2
+        void_1.timeNextRun = 0;
+        void_3_nReps_storeTime.timeNextRun = 0;
+        void_4_nReps_storeTime_runSetter.timeNextRun = 0;
+
         void_3_nReps_storeTime.nReps = 0;
         void_4_nReps_storeTime_runSetter.nReps = 0;
 
@@ -199,6 +227,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         void_1.active = true;
         void_3_nReps_storeTime.active = true;
         void_4_nReps_storeTime_runSetter.active = true;
+        
         void_3_nReps_storeTime.nReps = 2;
         void_4_nReps_storeTime_runSetter.nReps = 2;
 
@@ -236,7 +265,43 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
     @Test
     public void j07_runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");
+        int count_1 = 0;
+        int count_3 = 0;
+        int count_4 = 0;
+
+        void_1.active = true;
+        void_3_nReps_storeTime.active = true;
+        void_4_nReps_storeTime_runSetter.active = true;
+
+        void_1.nReps = null;
+        void_3_nReps_storeTime.nReps = null;
+        void_4_nReps_storeTime_runSetter.nReps = null;
+
+        // go 1
+        void_1.timeNextRun = 0;
+        void_3_nReps_storeTime.timeNextRun = 0;
+        void_4_nReps_storeTime_runSetter.timeNextRun = 0;
+
+        long interval = fConfig.UNIT_2_INTERVAL;   // multiply if test fails due to task notDueYet
+        int waitMs = (int) (interval * 1.1);
+        void_1.interval = interval;
+        void_3_nReps_storeTime.interval = interval * 3;
+        void_4_nReps_storeTime_runSetter.interval = interval * 1000;
+
+        runnerVoid.runAllTasks(null);
+        WaitingUtils.justBlockAndWait(waitMs);
+        runnerVoid.runAllTasks(null);
+        WaitingUtils.justBlockAndWait(waitMs);
+        runnerVoid.runAllTasks(null);
+        WaitingUtils.justBlockAndWait(waitMs);
+        runnerVoid.runAllTasks(null);
+
+        count_1 += 4;
+        count_3 += 2;
+        count_4 += 1;
+        verify(taskOwner, times(count_1)).VOID_1_action();
+        verify(taskOwner, times(count_3)).VOID_3_NREPS_STORETIME_action();
+        verify(taskOwnerWithSuccess, times(count_4)).VOID_4_NREPS_STORETIME_RUNSETTER_action();
     }
 
 

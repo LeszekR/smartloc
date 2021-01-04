@@ -10,11 +10,11 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.tracking.controller.LocTracker;
 import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.configuration.Config;
-import smartloc.main.model.AppState;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.configuration.Config;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.main.model.AppState;
 
 
 // =================================================================================================
@@ -139,9 +139,13 @@ public abstract class TaskRunner<T> {
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
 
+        // TODO make sure passing nReps is correct! - originally was null here - changed 21.01.04
         tasks.add(new LoopTask(
                 id, storeTime, nextRunSetter, callback,
-                active, interval, timeNextRun, null));
+                active, interval, timeNextRun, nReps));
+//        tasks.add(new LoopTask(
+//                id, storeTime, nextRunSetter, callback,
+//                active, interval, timeNextRun, null));
     }
 
 
@@ -276,6 +280,21 @@ public abstract class TaskRunner<T> {
 
 
     private boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
+//        // TODO remove logging after test fix - ready to remove, leaving just in case, delete at will
+//        if (!task.active) {
+//            if (task.id.toString().equals("VOID_3_NREPS_STORETIME")) System.out.println(String.format("\tNOT ACTIVE: %s", task.id));
+//            return false;
+//        }
+//
+//        if (notDueYet(task, timeNow)) {
+//            if (task.id.toString().equals("VOID_3_NREPS_STORETIME")) System.out.println(String.format("\tNOT DUE: %s", task.id));
+//            return false;
+//        }
+//
+//        if (taskRepsFinished(task)) {
+//            if (task.id.toString().equals("VOID_3_NREPS_STORETIME")) System.out.println(String.format("\tREPS FINISHED: %s", task.id));
+//            return false;
+//        }
         if (!task.active)
             return false;
 
@@ -300,6 +319,9 @@ public abstract class TaskRunner<T> {
      * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
+//        System.out.println(String.format(
+//                "timeNextRun: %d, interval: %d, config,INT_MARG: %d,task: %s",
+//                task.timeNextRun, task.interval, config.INTERVAL_MARGIN,task.id));
         return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 

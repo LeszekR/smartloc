@@ -7,8 +7,8 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 
-public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
+public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     @Getter
     public ProblemArr problems;
@@ -36,7 +36,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addNewTask(
                 EFakeTask.INPUT_1_NREPS,
                 ((FakeConfig)config).UNIT_1_INTERVAL,
-                true, false, 0,
+                true, false, null,
                 null,
                 this::INPUT_1_NREPS_callback);
 
@@ -60,7 +60,6 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 true, true, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_3_STORETIME_RUNSETTER_callback);
-
     }
 
 

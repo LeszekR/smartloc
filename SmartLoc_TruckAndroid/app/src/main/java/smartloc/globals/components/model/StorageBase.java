@@ -12,7 +12,7 @@ import static android.content.Context.MODE_PRIVATE;
 
 
 /**
- * Provider of write and read acces to the app's private {@link SharedPreferences}.
+ * Provider of write and read access to the app's private {@link SharedPreferences}.
  */
 public class StorageBase {
 
@@ -61,7 +61,7 @@ public class StorageBase {
      * race conditions.
      *
      * @param key  key of the value in {@link StorageBase}
-     * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
+     * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
     public void stringApply(Enum key, String data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();

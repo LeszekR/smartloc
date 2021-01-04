@@ -5,7 +5,7 @@ import java.util.HashMap;
 import lombok.Getter;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 
-// =================================================================================================
+
 public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
     @Override

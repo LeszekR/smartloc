@@ -29,10 +29,9 @@ public abstract class WaitingThread extends Thread {
     private boolean keepRunning = true;
 
 
-
-
     // API
     // =============================================================================================
+
     /**
      * Testing task that will tell us whether the expected condition has been satisfied.
      * <p>Her must be put the method built to deliver the <code>actual</code> result for test assertion.
@@ -40,7 +39,6 @@ public abstract class WaitingThread extends Thread {
      * @return Result of supplied external method which checks the desired condition in application.
      */
     public abstract boolean task();
-
 
 
     // TODO docs
@@ -124,9 +122,19 @@ public abstract class WaitingThread extends Thread {
     /**
      * @param delay time in milliseconds by which <code>{@link WaitingThread}</code> will delay its
      *              first call to its <code>task()</code>
+     *              <br><br>
+     *              COMMENT:
+     *              <br>stackoverflow.com/questions/11498585/how-to-suspend-a-java-thread-for-a-small-period-of-time-like-100-nanoseconds
+     *              <br>
+     *              The granularity of sleeps is generally bound by the thread scheduler's interrupt period.
+     *              In Linux, this interrupt period is generally 1ms in recent kernels.
+     *              In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds.
+     *              <br><br>
+     *              LR: experimentally established minimum on LR's laptop = 50 ms
      */
     public WaitingThread(int delay) {
         super();
+        checkMsMinimum("delay", delay, true);
         this.delay = delay;
     }
 
@@ -140,6 +148,7 @@ public abstract class WaitingThread extends Thread {
      */
     public WaitingThread(int delay, int timeout) {
         this(delay);
+        checkMsMinimum("timeout", timeout, false);
         this.timeout = timeout;
     }
 
@@ -154,6 +163,7 @@ public abstract class WaitingThread extends Thread {
      */
     public WaitingThread(int delay, int timeout, int interval) {
         this(delay, timeout);
+        checkMsMinimum("interval", interval, false);
         this.interval = interval;
     }
 
@@ -197,5 +207,12 @@ public abstract class WaitingThread extends Thread {
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+    }
+
+    private void checkMsMinimum(String paramName, int waitMs, boolean zeroIsOk) {
+        if (!(waitMs == 0 && zeroIsOk) && waitMs < 50)
+            throw new RuntimeException(
+                    "WaitingThread " + paramName + " must be over 50 ms, or Thread.sleep() may fail " +
+                            "on delay smaller than system sleep granularity.");
     }
 }
