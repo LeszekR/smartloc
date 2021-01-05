@@ -129,7 +129,7 @@ public abstract class TaskRunner<T> {
     // CREATE, DELETE, ENABLE, DISABLE TASKS
     // =============================================================================================
     protected void addNewTask(
-            @NonNull Enum id,
+            @NonNull Enum<?> id,
             long interval,
             boolean active,
             boolean storeTime,
@@ -319,9 +319,11 @@ public abstract class TaskRunner<T> {
      * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
+//        int div = 10000;
 //        System.out.println(String.format(
-//                "timeNextRun: %d, interval: %d, config,INT_MARG: %d,task: %s",
-//                task.timeNextRun, task.interval, config.INTERVAL_MARGIN,task.id));
+//                "time: %d, INT_MARG: %d  |  timeNextRun: %d, interval: %d, task: %s",
+//                System.currentTimeMillis() % div, config.INTERVAL_MARGIN,
+//                task.timeNextRun % div, task.interval, config.INTERVAL_MARGIN, task.id));
         return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 
@@ -448,7 +450,7 @@ public abstract class TaskRunner<T> {
         String inputClass = (input == null) ? "Void" : input.getClass().getSimpleName();
         throw MException.get(EProdException.BAD_INPUT_FOR_TASK_RUNNER,
                 "Implementation.class: " + this.getClass().getSimpleName() +
-                ", input required: " + getInputClassName() + " => received: " + inputClass,
+                        ", input required: " + getInputClassName() + " => received: " + inputClass,
                 TAG);
     }
 
@@ -517,12 +519,10 @@ public abstract class TaskRunner<T> {
         storage.longCommit(getTaskStorageId(id), timeNext);
     }
 
-
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
     public ArrayList<LoopTask> getTaskArr() {
         return tasks;
     }
-
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
     public LoopTask getOneTask(Enum id) {

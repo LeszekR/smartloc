@@ -15,25 +15,25 @@ public class MException {
 
     // CONSTRUCTORS
     // =============================================================================================
-    public static RuntimeException get(@NotNull Enum iException, String throwerTAG) {
+    public static RuntimeException get(@NotNull Enum<?> iException, String throwerTAG) {
         String msg = makeMsg(iException, throwerTAG);
         Log.e(TAG, msg);
         return new RuntimeException(msg);
     }
 
-    public static RuntimeException get(@NotNull Enum iException, String extraMsg, String throwerTAG) {
+    public static RuntimeException get(@NotNull Enum<?> iException, String extraMsg, String throwerTAG) {
         String msg = makeMsg(iException, extraMsg, throwerTAG);
         Log.e(TAG, msg);
         return new RuntimeException(msg);
     }
 
-    public static RuntimeException get(@NotNull Enum iException, Throwable cause, String throwerTAG) {
+    public static RuntimeException get(@NotNull Enum<?> iException, Throwable cause, String throwerTAG) {
         String msg = makeMsg(iException, cause, throwerTAG);
         Log.e(TAG, msg);
         return new RuntimeException(msg);
     }
 
-    public static RuntimeException get(@NotNull Enum iException, String extraMsg, Throwable cause, String throwerTAG) {
+    public static RuntimeException get(@NotNull Enum<?> iException, String extraMsg, Throwable cause, String throwerTAG) {
         String msg = makeMsg(iException, getMsgAndStackTrace(cause), throwerTAG);
         Log.e(TAG, msg);
         return new RuntimeException(msg);
@@ -43,29 +43,22 @@ public class MException {
     // PRIVATE
     // =============================================================================================
     @NonNull
-    private static String makeMsg(@NotNull Enum iException, String throwerTAG) {
+    private static String makeMsg(@NotNull Enum<?> iException, String throwerTAG) {
         return makeTagMsg(throwerTAG,
                 getMsg(iException));
     }
 
     @NonNull
-    private static String makeMsg(@NotNull Enum iException, String extraMsg, String throwerTAG) {
+    private static String makeMsg(@NotNull Enum<?> iException, String extraMsg, String throwerTAG) {
         return makeTagMsg(throwerTAG,
                 getMsgWithExtra(iException, extraMsg));
     }
 
     @NonNull
-    private static String makeMsg(@NotNull Enum iException, Throwable cause, String throwerTAG) {
+    private static String makeMsg(@NotNull Enum<?> iException, Throwable cause, String throwerTAG) {
         return makeTagMsg(throwerTAG,
                 getMsgAndStackTrace(cause));
     }
-
-    @NonNull
-    private static String makeMsg(@NotNull Enum iException, String extraMsg, Throwable cause, String throwerTAG) {
-        return makeTagMsg(throwerTAG,
-                getMsgWithExtra(iException, extraMsg) + "\n" + getMsgAndStackTrace(cause));
-    }
-
 
     @NonNull
     private static String makeTagMsg(String throwerTAG, String msg) {
@@ -73,14 +66,14 @@ public class MException {
     }
 
     @NonNull
-    private static String getMsgWithExtra(Enum iException, String extraMsg) {
-        return getMsg(iException) + " => " + extraMsg;
+    private static String getMsg(Enum<?> iException) {
+        IException iExcept = (IException)iException;
+        return iException.name() + " (" + iExcept.getMessage() + ")";
     }
 
     @NonNull
-    private static String getMsg(Enum iException) {
-        IException iExcept = (IException)iException;
-        return iException.name() + " (" + iExcept.getMessage() + ")";
+    private static String getMsgWithExtra(Enum<?> iException, String extraMsg) {
+        return getMsg(iException) + " => " + extraMsg;
     }
 
     @NonNull

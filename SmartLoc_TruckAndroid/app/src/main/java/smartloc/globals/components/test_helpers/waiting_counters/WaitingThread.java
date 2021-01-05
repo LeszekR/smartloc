@@ -1,5 +1,7 @@
 package smartloc.globals.components.test_helpers.waiting_counters;
 
+import java.util.Locale;
+
 import smartloc.exceptions.MException;
 import smartloc.globals.components.utils.Utils;
 
@@ -148,8 +150,8 @@ public abstract class WaitingThread extends Thread {
      */
     public WaitingThread(int delay, int timeout) {
         this(delay);
-        checkMsMinimum("timeout", timeout, false);
         this.timeout = timeout;
+        checkIntervalFitsTimeout(timeout, interval);
     }
 
 
@@ -162,9 +164,11 @@ public abstract class WaitingThread extends Thread {
      * @param interval interval in milliseconds between repeating the call to <code>task()</code>
      */
     public WaitingThread(int delay, int timeout, int interval) {
-        this(delay, timeout);
-        checkMsMinimum("interval", interval, false);
+        this(delay);
+        this.timeout = timeout;
         this.interval = interval;
+        checkMsMinimum("interval", interval, false);
+        checkIntervalFitsTimeout(timeout, interval);
     }
 
 
@@ -182,13 +186,13 @@ public abstract class WaitingThread extends Thread {
         result = false;
 
         int timeLeft = timeout;
-        boolean first = true;
+
+        if (delay > 0)
+            doSleep(delay);
 
         while (timeLeft > 0 && !result && keepRunning) {
-            doSleep(first ? delay : interval);
+            doSleep(interval);
             timeLeft -= interval;
-            first = false;
-
             result = task();
         }
     }
@@ -201,9 +205,26 @@ public abstract class WaitingThread extends Thread {
     }
 
 
-    private void doSleep(int waitTime) {
+    /**
+     * source:
+     * <br>https:*stackoverflow.com/questions/11498585/how-to-suspend-a-java-thread-for-a-small-period-of-time-like-100-nanoseconds
+     * <br><br>
+     * The granularity of sleeps is generally bound by the thread scheduler's interrupt period.
+     * In Linux, this interrupt period is generally 1ms in recent kernels.
+     * In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds
+     * <br><br>
+     * Here experimentally established minimum: 50 ms. Therefore below this threshold we use
+     * busy-wait.
+     */
+    private void doSleep(int waitMs) {
         try {
-            sleep(waitTime);
+            if (waitMs >= 50)
+                sleep(waitMs);
+            else {
+                // CAREFUL! this is busy-waiting, use only when necessary
+                long startNs = System.nanoTime();
+                while (System.nanoTime() - startNs < waitMs * 1000000) ;
+            }
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
@@ -211,8 +232,16 @@ public abstract class WaitingThread extends Thread {
 
     private void checkMsMinimum(String paramName, int waitMs, boolean zeroIsOk) {
         if (!(waitMs == 0 && zeroIsOk) && waitMs < 50)
-            throw new RuntimeException(
-                    "WaitingThread " + paramName + " must be over 50 ms, or Thread.sleep() may fail " +
-                            "on delay smaller than system sleep granularity.");
+            System.out.println(String.format(Locale.getDefault(),
+                    "WARNING => %s: %d ms => WaitingThread uses BUSY-WAIT for less than 50 ms! <=",
+                    paramName, waitMs));
     }
+
+    private void checkIntervalFitsTimeout(int timeout, int interval) {
+        if (timeout < interval)
+            throw new RuntimeException(String.format(Locale.getDefault(),
+                    "WaitingThread: timeout (%d) is smaller than interval (%d).",
+                    timeout, interval));
+    }
+
 }

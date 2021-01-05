@@ -61,14 +61,18 @@ public class WaitingUtils {
         return waitForIdle(delay, timeout, interval, waiters);
     }
 
-    public static void justBlockAndWait(int waitMs) {
-        WaitingThread waitingThread = new WaitingThread(0, waitMs) {
+    public static void justBlockAndWait(int waitMs, int interval) {
+        WaitingThread waitingThread = new WaitingThread(0, waitMs, interval) {
             public boolean task() {
                 return false;
             }
         };
+//        long start = System.currentTimeMillis() % 10000;
+//        System.out.println("Start: \t" + start);
         waitingThread.start();
         waitingThread.threadJoin();
+//        long stop = System.currentTimeMillis() % 10000;
+//        System.out.println("Stop: \t" + stop + " (" + (stop - start) + ")");
     }
 
     public static WaitingThread justStartWaiting(int waitMs) {

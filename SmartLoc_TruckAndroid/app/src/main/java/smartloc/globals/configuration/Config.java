@@ -15,10 +15,8 @@ import javax.inject.Singleton;
 public class Config {
 
 
-    // CONSTRUCTOR
-    //==============================================================================================
     @Inject
-    public Config() {}
+    public Config() { }
 
 
     // SERVER ADDRESS
@@ -35,46 +33,51 @@ public class Config {
     public final String SERVER_PHONE = "123456789";
 
 
+    private final long ONE_SECOND = 1000;
+    private final long ONE_MINUTE = 60 * ONE_SECOND;
+    private final long ONE_HOUR = 60 * ONE_MINUTE;
 
+    
     // TASK RUNNER
     // ........................................................................
-    public final long INTERVAL_MARGIN = 30;
-    public long INTERVAL_INSTANT_RUN_ONCE = 1000;    // runs once TaskRunner's timeNextRun-expired tasks
+    // DO NOT MAKE FINAL - otherwise will be impossible to mock for tests
+    public /*final*/ long INTERVAL_MARGIN = 30;                   // milliseconds
+    public /*final*/ long INTERVAL_INSTANT_RUN_ONCE = ONE_SECOND;     // runs once all TaskRunner's timeNextRun-expired tasks
 
 
     // MAIN_TASK_RUNNER INTERVALS
     // ........................................................................
-    public final long INTERVAL_CHECK_REQUIREMENTS = 60 * 1000;
-    public final long INTERVAL_CHECK_REQUIREMENTS_FAST = 500;
-    public final long INTERVAL_SLOW_DOWN_CHECK_REQS = 120 * 1000;
+    public final long INTERVAL_CHECK_REQUIREMENTS = ONE_MINUTE;
+    public final long INTERVAL_CHECK_REQUIREMENTS_FAST = (int)(0.5 * ONE_SECOND);
+    public final long INTERVAL_SLOW_DOWN_CHECK_REQS = 2 * ONE_MINUTE;
 
-    public final long INTERVAL_CHECK_SERVER = 60 * 1000;
-    public final long INTERVAL_AUTHENTICATION = 5 * 1000;
+    public final long INTERVAL_CHECK_SERVER = ONE_MINUTE;
+    public final long INTERVAL_AUTHENTICATION = 5 * ONE_SECOND;
 
-    public final long INTERVAL_CHECK_TRACKING = 60 * 1000;
-    public final long INTERVAL_TRY_START_TRACKING = 60 * 1000;
-    public final long INTERVAL_CHECK_LOCATING_RESTORED = 15 * 1000;
-    public final long INTERVAL_AUTOSTART_TRACKING = 60 * 1000;
-    public final long INTERVAL_SLOW_DOWN_TRACKING = 60 * 1000;
+    public final long INTERVAL_CHECK_TRACKING = ONE_MINUTE;
+    public final long INTERVAL_TRY_START_TRACKING = ONE_MINUTE;
+    public final long INTERVAL_CHECK_LOCATING_RESTORED = 15 * ONE_SECOND;
+    public final long INTERVAL_AUTOSTART_TRACKING = ONE_MINUTE;
+    public final long INTERVAL_SLOW_DOWN_TRACKING = ONE_MINUTE;
 
-    public final long INTERVAL_TRY_SEND_NOW = 60 * 1000;
-    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = 3600 * 1000;
-    public final long INTERVAL_CHECK_OLD_PACKETS = 3600 * 1000;
-    public final long INTERVAL_SEND_OLD_PACKETS_NOW = 600 * 1000;
+    public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
+    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = ONE_HOUR;
+    public final long INTERVAL_CHECK_OLD_PACKETS = ONE_HOUR;
+    public final long INTERVAL_SEND_OLD_PACKETS_NOW = 10 * ONE_MINUTE;
 
-    public final long INTERVAL_REMINDER = 3600 * 1000;
-    public final long INTERVAL_DELETE_OLD_MSGS = 3600 * 1000;
+    public final long INTERVAL_REMINDER = ONE_HOUR;
+    public final long INTERVAL_DELETE_OLD_MSGS = ONE_HOUR;
 
 
     // TRACKING
     // ........................................................................
-    public final long INTERVAL_TRACKING_IMMEDIATE = 1000;       // immediate location read - e.g. event_report
-    public final long INTERVAL_TRACKING_FAST = 60 * 1000;           // e.g. geofencing
-    public final long INTERVAL_TRACKING_SLOW = 900 * 1000;          // default - location save
+    public final long INTERVAL_TRACKING_IMMEDIATE = ONE_SECOND;       // immediate location read - e.g. event_report
+    public final long INTERVAL_TRACKING_FAST = ONE_MINUTE;           // e.g. geofencing
+    public final long INTERVAL_TRACKING_SLOW = 15 * ONE_MINUTE;          // default - location save
 
-    public final long TRACK_FAST_MAX_DURATION = 3600;               // 1 hr
-    public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * 60;    // 5 min
-    public final long MAX_AGE_LAST_LOC = 5 * 60 * 1000;
+    public final long TRACK_FAST_MAX_DURATION = ONE_HOUR;
+    public final long TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT = 5 * ONE_MINUTE;
+    public final long MAX_AGE_LAST_LOC = 5 * ONE_MINUTE;
 
     // TODO: odkomentować po testach
     public final int MIN_DISTANCE_CHANGE_M = 10;

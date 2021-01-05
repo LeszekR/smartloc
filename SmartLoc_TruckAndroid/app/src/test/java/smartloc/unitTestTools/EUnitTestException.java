@@ -7,7 +7,6 @@ public enum EUnitTestException implements IException {
     UNIPLEMENTED_TEST("This test is not implemented yet");
 
 
-
     public final String message;
 
     EUnitTestException(String exceptionType) {
@@ -18,5 +17,4 @@ public enum EUnitTestException implements IException {
     public String getMessage() {
         return message;
     }
-
-    }
+}

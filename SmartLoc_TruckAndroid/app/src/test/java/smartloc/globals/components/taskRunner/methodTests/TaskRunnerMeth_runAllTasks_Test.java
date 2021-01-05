@@ -282,18 +282,19 @@ public class TaskRunnerMeth_runAllTasks_Test {
         void_3_nReps_storeTime.timeNextRun = 0;
         void_4_nReps_storeTime_runSetter.timeNextRun = 0;
 
-        long interval = fConfig.UNIT_2_INTERVAL;   // multiply if test fails due to task notDueYet
-        int waitMs = (int) (interval * 1.1);
+        long interval = FakeConfig.UNIT_2;
+        int timeoutMs = (int) (interval * 1.1);
+        int intervalMs = timeoutMs / 4;
         void_1.interval = interval;
         void_3_nReps_storeTime.interval = interval * 3;
         void_4_nReps_storeTime_runSetter.interval = interval * 1000;
 
         runnerVoid.runAllTasks(null);
-        WaitingUtils.justBlockAndWait(waitMs);
+        WaitingUtils.justBlockAndWait(timeoutMs, intervalMs);
         runnerVoid.runAllTasks(null);
-        WaitingUtils.justBlockAndWait(waitMs);
+        WaitingUtils.justBlockAndWait(timeoutMs, intervalMs);
         runnerVoid.runAllTasks(null);
-        WaitingUtils.justBlockAndWait(waitMs);
+        WaitingUtils.justBlockAndWait(timeoutMs, intervalMs);
         runnerVoid.runAllTasks(null);
 
         count_1 += 4;
