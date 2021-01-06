@@ -33,6 +33,6 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
     }
 
 
-    public void VOID_4_NREPS_STORETIME_RUNSETTER_action() {}
+    public void VOID_4_NREPS_3_STORETIME_RUNSETTER_action() {}
 }
 

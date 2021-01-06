@@ -382,6 +382,8 @@ dependencies {
     testImplementation 'org.robolectric:robolectric:4.3.1'
     testImplementation 'junit:junit:4.13'
     testImplementation 'org.mockito:mockito-core:3.2.4'
+    testImplementation 'org.powermock:powermock-module-junit4:2.0.7'
+    testImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
 
 
     // INSTRUMENTED TESTS ..........................................................................
@@ -415,6 +417,8 @@ dependencies {
     androidTestImplementation 'org.mockito:mockito-android:3.2.4'
     androidTestImplementation 'org.mockito:mockito-core:3.2.4'
     androidTestImplementation 'com.azimolabs.conditionwatcher:conditionwatcher:0.2'
+    androidTestImplementation 'org.powermock:powermock-module-junit4:2.0.7'
+    androidTestImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
 
     androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
 

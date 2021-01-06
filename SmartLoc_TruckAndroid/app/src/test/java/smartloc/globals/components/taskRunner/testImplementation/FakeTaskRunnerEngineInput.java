@@ -7,7 +7,6 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 
 
-// =================================================================================================
 public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
 
     private Timer timer;
@@ -21,13 +20,12 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
         }
     };
 
-    // =============================================================================================
+
     @Override
     public void startLoop(ProblemArr problems, long interval) {
         timer = new Timer(true);
         timer.schedule(timerTask, 0, interval);
     }
-
 
     @Override
     public void stopLoop() {

@@ -34,9 +34,9 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     @Override
     protected void createTasks() {
         addNewTask(
-                EFakeTask.INPUT_1_NREPS,
+                EFakeTask.INPUT_1_NREPS_2,
                 FakeConfig.UNIT_1,
-                true, false, null,
+                true, false, 2,
                 null,
                 this::INPUT_1_NREPS_callback);
 

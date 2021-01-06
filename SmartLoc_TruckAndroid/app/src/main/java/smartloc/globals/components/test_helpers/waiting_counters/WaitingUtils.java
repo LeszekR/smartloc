@@ -67,12 +67,16 @@ public class WaitingUtils {
                 return false;
             }
         };
-//        long start = System.currentTimeMillis() % 10000;
-//        System.out.println("Start: \t" + start);
+        // TODO remove after tests
+        long start = System.currentTimeMillis() % 10000;
+        System.out.println("WaitingUtils Start: " + start);
+
         waitingThread.start();
         waitingThread.threadJoin();
-//        long stop = System.currentTimeMillis() % 10000;
-//        System.out.println("Stop: \t" + stop + " (" + (stop - start) + ")");
+
+        // TODO remove after tests
+        long stop = System.currentTimeMillis() % 10000;
+        System.out.println("WaitingUtils Stop: " + stop + " (" + (stop - start) + ")");
     }
 
     public static WaitingThread justStartWaiting(int waitMs) {

@@ -2,6 +2,7 @@ package smartloc.globals.components.taskRunner;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -83,18 +84,16 @@ public abstract class TaskRunner<T> {
 
     // CONSTRUCTOR, INIT
     // =============================================================================================
-    // Do NOT inject dependencies here - DI will be done in implementing classes
     public TaskRunner(
             @NonNull Config config,
             @NonNull StorageBase storage,
             @NonNull TaskRunnerEngine<T> engine) {
 
-        setIsVoidInputType();
-
         this.config = config;
         this.engine = engine;
         this.storage = storage;
 
+        setIsVoidInputType();
         engine.setListener(this);
 
         // Special task which will trigger immediate call to runAllTasks when some other task gets
@@ -102,10 +101,12 @@ public abstract class TaskRunner<T> {
         // are long so they do not guarantee immediate run.
         // This special task is private on purpose - it is only enabled and disabled by internal
         // calls from within TaskRunner.
+        // It is initiated 'active'=false to prevent TaskRunner impl to start before directly called
+        // See comments to runAllOnStart() and activateInstantRun().
         addNewTask(
                 EBaseTask.INSTANT_RUN_ONCE,
-                config.INTERVAL_INSTANT_RUN_ONCE,
-                true, false, 0,
+                config.DELAY_INSTANT_RUN_ONCE,
+                false, false, null,
                 null,
                 this::runAllOnStart);
 
@@ -160,7 +161,7 @@ public abstract class TaskRunner<T> {
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskEnableParams}</tt> enable params
      */
-    public synchronized void enableTask(@NonNull Enum id, @Nullable TaskEnableParams params) {
+    public synchronized void enableTask(@NonNull Enum<?> id, @Nullable TaskEnableParams params) {
         if (params == null)
             params = new TaskEnableParams();
 
@@ -194,29 +195,44 @@ public abstract class TaskRunner<T> {
             runTask(task.id, null);
             setTaskTime(task, timeMillisNow() + task.interval);
         } else {
-            activateInstantRun(true);
             setTaskTime(task, -1);
+            activateInstantRun(true);
         }
     }
 
 
+    /**
+     * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
+     * @param active <ul>
+     *               <li><tt>true</tt> will shorten <tt>TaskRunner.loopInterval</tt> to nearly zero and restart it,
+     *               <li><tt>false</tt> will deactivate <tt>EBaseTask.INSTANT_RUN_ONCE</tt> until next time
+     *                  it is called to make <tt>TaskRunner</tt> run all its {@link LoopTask}s immediately.
+     *                  <br>Task deactivation will make <tt>TaskRunner.loopInterval</tt> grow to equal
+     *                  shortest of its {@link LoopTask#interval}s, that are active and have nReps <tt>null</tt>
+     *                  or non-zero.
+     *                </ul>
+     */
     private void activateInstantRun(boolean active) {
-        setTaskActive(EBaseTask.INSTANT_RUN_ONCE, active);
+        if (active)
+            enableTask(EBaseTask.INSTANT_RUN_ONCE,  null);
+        else
+            disableTask(EBaseTask.INSTANT_RUN_ONCE);
+//        setTaskActive(EBaseTask.INSTANT_RUN_ONCE, active);
     }
 
 
-    public synchronized void disableTask(@NonNull Enum id) {
+    public synchronized void disableTask(@NonNull Enum<?> id) {
         getTask(id).active = false;
         adjustEngineSpeedIfShould(false, null);
     }
 
 
-    protected void setTaskInterval(@NonNull Enum id, long interval) {
+    protected void setTaskInterval(@NonNull Enum<?> id, long interval) {
         getTask(id).interval = interval;
     }
 
 
-    private void setTaskActive(Enum id, boolean active) {
+    private void setTaskActive(Enum<?> id, boolean active) {
         getTask(id).active = active;
     }
 
@@ -237,7 +253,7 @@ public abstract class TaskRunner<T> {
      * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
      */
     @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
-    public void runTask(@NonNull Enum id, T input) {
+    public void runTask(@NonNull Enum<?> id, T input) {
         setInput(input);
         getTask(id).callback.run();
     }
@@ -264,6 +280,8 @@ public abstract class TaskRunner<T> {
         long timeNow = timeMillisNow();
 
         synchronized (this) {
+            // TODO remove log after tests
+            System.out.println("=== TaskRuner.getRunList() ==> time: " + System.currentTimeMillis() % 10000 + " =================");
             for (LoopTask task : tasks) {
 
                 if (!shouldRunTask(task, timeNow))
@@ -273,6 +291,8 @@ public abstract class TaskRunner<T> {
                     setTaskNextRun(task, timeNow);
 
                 runList.add(task);
+                // TODO remove log after tests
+                System.out.println(String.format(Locale.getDefault(), "\ttime: %d, task: %s", timeNow % 10000, task.id));
             }
         }
         return runList;
@@ -281,18 +301,19 @@ public abstract class TaskRunner<T> {
 
     private boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
 //        // TODO remove logging after test fix - ready to remove, leaving just in case, delete at will
+//        final String taskId = "INSTANT_RUN_ONCE";
 //        if (!task.active) {
-//            if (task.id.toString().equals("VOID_3_NREPS_STORETIME")) System.out.println(String.format("\tNOT ACTIVE: %s", task.id));
+//            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tNOT ACTIVE: %s", task.id));
 //            return false;
 //        }
 //
 //        if (notDueYet(task, timeNow)) {
-//            if (task.id.toString().equals("VOID_3_NREPS_STORETIME")) System.out.println(String.format("\tNOT DUE: %s", task.id));
+//            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tNOT DUE: %s", task.id));
 //            return false;
 //        }
 //
 //        if (taskRepsFinished(task)) {
-//            if (task.id.toString().equals("VOID_3_NREPS_STORETIME")) System.out.println(String.format("\tREPS FINISHED: %s", task.id));
+//            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tREPS FINISHED: %s", task.id));
 //            return false;
 //        }
         if (!task.active)
@@ -346,7 +367,7 @@ public abstract class TaskRunner<T> {
 
     // PRIVATE
     // =============================================================================================
-    private LoopTask getTask(@NonNull Enum id) {
+    private LoopTask getTask(@NonNull Enum<?> id) {
         for (LoopTask task : tasks)
             if (task.id.equals(id))
                 return task;
@@ -366,6 +387,8 @@ public abstract class TaskRunner<T> {
         if (problems == null)
             problems = checkProblems();
 
+        // TODO remove log after test
+        System.out.println("adjustEngineSpeedIfShould() interval: " + minInterval);
         engine.restartLoop(problems, minInterval);
     }
 
@@ -379,6 +402,7 @@ public abstract class TaskRunner<T> {
 
     private long getMinInterval(long timeNow) {
         long minInterval = Long.MAX_VALUE;
+        long timeLeft;
 
         for (LoopTask task : tasks) {
 
@@ -390,7 +414,7 @@ public abstract class TaskRunner<T> {
             if (task.interval < minInterval)
                 minInterval = task.interval;
 
-            long timeLeft = timeToNextRun(task, timeNow);
+            timeLeft = timeToNextRun(task, timeNow);
             if (timeLeft < minInterval)
                 minInterval = timeLeft;
         }
@@ -410,7 +434,7 @@ public abstract class TaskRunner<T> {
     private long timeToNextRun(@NonNull LoopTask task, long timeNow) {
         return Math.max(
                 task.timeNextRun - timeNow,
-                config.INTERVAL_INSTANT_RUN_ONCE);
+                config.DELAY_INSTANT_RUN_ONCE);
     }
 
 
@@ -426,12 +450,12 @@ public abstract class TaskRunner<T> {
     }
 
 
-    private long readTaskTime(@NonNull Enum id) {
+    private long readTaskTime(@NonNull Enum<?> id) {
         return storage.readLong(getTaskStorageId(id));
     }
 
 
-    private static String getTaskStorageId(@NonNull Enum id) {
+    private static String getTaskStorageId(@NonNull Enum<?> id) {
         return id.name() + "_timeNextRun";
     }
 
@@ -479,11 +503,10 @@ public abstract class TaskRunner<T> {
     }
 
     private Class<T> getParameterClass() {
-        return (Class<T>) ((ParameterizedType) getClass()
-                .getGenericSuperclass())
-                .getActualTypeArguments()[0];
+        return (Class<T>)
+                ((ParameterizedType) getClass().getGenericSuperclass())
+                        .getActualTypeArguments()[0];
     }
-
 
     private void throwIfRepsLessZero(@NonNull LoopTask task) {
         assert task.nReps != null;
@@ -491,7 +514,6 @@ public abstract class TaskRunner<T> {
             throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO,
                     "task: " + task.id.name() + ", nReps: " + task.nReps.toString(), TAG);
     }
-
 
     protected long timeMillisNow() {
         return System.currentTimeMillis();
@@ -515,7 +537,7 @@ public abstract class TaskRunner<T> {
     // FOR TESTS ONLY
     // =============================================================================================
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public static void setTaskTimeNext(Enum id, StorageBase storage, long timeNext) {
+    public static void setTaskTimeNext(Enum<?> id, StorageBase storage, long timeNext) {
         storage.longCommit(getTaskStorageId(id), timeNext);
     }
 
@@ -525,7 +547,10 @@ public abstract class TaskRunner<T> {
     }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public LoopTask getOneTask(Enum id) {
+    public LoopTask getOneTask(Enum<?> id) {
         return getTask(id);
     }
+
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    public long getLoopInterval() {return loopInterval;}
 }

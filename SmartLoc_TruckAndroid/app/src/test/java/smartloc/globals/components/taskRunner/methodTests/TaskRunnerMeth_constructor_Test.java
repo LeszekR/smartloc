@@ -25,12 +25,12 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerE
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
 
 import static org.junit.Assert.assertEquals;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS_2;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_RUNSETTER;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_2;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_3_NREPS_STORETIME;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_4_NREPS_STORETIME_RUNSETTER;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_3_NREPS_1_STORETIME;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER;
 
 // =================================================================================================
 @RunWith(RobolectricTestRunner.class)
@@ -90,13 +90,13 @@ public class TaskRunnerMeth_constructor_Test {
         long expected_3 = 555;
         long expected_4 = 666;
 
-        TaskRunner.setTaskTimeNext(VOID_3_NREPS_STORETIME, fStorage, expected_3);
-        TaskRunner.setTaskTimeNext(VOID_4_NREPS_STORETIME_RUNSETTER, fStorage, expected_4);
+        TaskRunner.setTaskTimeNext(VOID_3_NREPS_1_STORETIME, fStorage, expected_3);
+        TaskRunner.setTaskTimeNext(VOID_4_NREPS_3_STORETIME_RUNSETTER, fStorage, expected_4);
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
 
-        long actual_3 = runnerVoid.getOneTask(VOID_3_NREPS_STORETIME).timeNextRun;
-        long actual_4 = runnerVoid.getOneTask(VOID_4_NREPS_STORETIME_RUNSETTER).timeNextRun;
+        long actual_3 = runnerVoid.getOneTask(VOID_3_NREPS_1_STORETIME).timeNextRun;
+        long actual_4 = runnerVoid.getOneTask(VOID_4_NREPS_3_STORETIME_RUNSETTER).timeNextRun;
 
         assertEquals(expected_3, actual_3);
         assertEquals(expected_4, actual_4);
@@ -109,7 +109,7 @@ public class TaskRunnerMeth_constructor_Test {
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
 
         long actual_v1 = runnerVoid.getOneTask(VOID_1).timeNextRun;
-        long actual_i1 = runnerInput.getOneTask(INPUT_1_NREPS).timeNextRun;
+        long actual_i1 = runnerInput.getOneTask(INPUT_1_NREPS_2).timeNextRun;
         long actual_i2 = runnerInput.getOneTask(INPUT_1_RUNSETTER).timeNextRun;
         long actual_i3 = runnerInput.getOneTask(INPUT_2).timeNextRun;
 

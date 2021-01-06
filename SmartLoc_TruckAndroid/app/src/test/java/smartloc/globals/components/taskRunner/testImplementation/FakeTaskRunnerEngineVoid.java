@@ -1,5 +1,7 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -8,28 +10,17 @@ import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.globals.components.utils.Utils;
 
 
-// =================================================================================================
 public class FakeTaskRunnerEngineVoid extends TaskRunnerEngine<Void> {
-
 
     private final String TAG = getClass().getSimpleName();
 
     private Timer timer;
-
     private final FakeTaskRunnerEngineVoid thisEngine = this;
 
-    private final TimerTask timerTask = new TimerTask() {
-        @Override
-        public void run() {
-            Utils.logNamePid(TAG,"TIMER RUNS");
-            thisEngine.runListenerTasks(null);
-        }
-    };
 
-    // =============================================================================================
     @Override
     public void startLoop(ProblemArr problems, long interval) {
-        Utils.logNamePid(TAG,"CREATING TIMER");
+        Utils.logNamePid(TAG, "CREATING TIMER");
 
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
         // public Timer(boolean isDaemon)
@@ -40,14 +31,24 @@ public class FakeTaskRunnerEngineVoid extends TaskRunnerEngine<Void> {
         // "maintenance activities", which must be performed as long as the application is running,
         // but should not prolong the lifetime of the application.
         timer = new Timer(true);
-
-        timer.schedule(timerTask, 0, interval);
+        timer.schedule(makeTimerTask(), 0, interval);
     }
 
 
     @Override
     public void stopLoop() {
-        if (timer == null) return;
-        timer.cancel();
+        if (timer != null) timer.cancel();
     }
+
+    @NotNull
+    private TimerTask makeTimerTask() {
+        return new TimerTask() {
+            @Override
+            public void run() {
+                Utils.logNamePid(TAG, "TIMER RUNS");
+                thisEngine.runListenerTasks(null);
+            }
+        };
+    }
+
 }

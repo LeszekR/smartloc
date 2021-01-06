@@ -33,16 +33,16 @@ public class Config {
     public final String SERVER_PHONE = "123456789";
 
 
-    private final long ONE_SECOND = 1000;
-    private final long ONE_MINUTE = 60 * ONE_SECOND;
-    private final long ONE_HOUR = 60 * ONE_MINUTE;
+    private static final long ONE_SECOND = 1000;
+    private static final long ONE_MINUTE = 60 * ONE_SECOND;
+    private static final long ONE_HOUR = 60 * ONE_MINUTE;
 
     
     // TASK RUNNER
     // ........................................................................
-    // DO NOT MAKE FINAL - otherwise will be impossible to mock for tests
-    public /*final*/ long INTERVAL_MARGIN = 30;                   // milliseconds
-    public /*final*/ long INTERVAL_INSTANT_RUN_ONCE = ONE_SECOND;     // runs once all TaskRunner's timeNextRun-expired tasks
+    // DO NOT MAKE FINAL - until TestUtils.updateFinalField() starts working properly - or it will be impossible to mock for tests
+    public /*static final*/ long INTERVAL_MARGIN = 30;                       // milliseconds
+    public /*static final*/ long DELAY_INSTANT_RUN_ONCE = ONE_SECOND;     // runs once all TaskRunner's timeNextRun-expired tasks
 
 
     // MAIN_TASK_RUNNER INTERVALS

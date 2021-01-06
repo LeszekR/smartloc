@@ -3,28 +3,42 @@ package smartloc.unitTestTools;
 import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
 
 public final class TestUtils {
 
-    // THIS DOES NOT WORK - TESTED ON CONFIG - field.value remains unchanged
-    // How to update final and static final fields
-    // source:
-    // http://java-performance.info/updating-final-and-static-final-fields/
-    public static <T, U> void setFinalLong(@NotNull T object, @NotNull String fieldName, U value) {
+    /**
+     * THIS DOES NOT WORK FOR FINAL FIELDS HERE - TESTED ON CONFIG - field.value remains unchanged
+     * How to update final and static final fields
+     * source:
+     * <br><br>
+     * sources:<br>http:*java-performance.info/updating-final-and-static-final-fields/
+     * <br> https://stackoverflow.com/questions/30703149/mock-private-static-final-field-using-mockito-or-jmockit
+     * <br><br>
+     * (Should) change final field's value in object.
+     * @param object Object whose <tt>final</tt> field is to be updated
+     * @param superDepth how to set its value: <ul>
+     *                      <li>if the field is defined directly in object: 0,
+     *                      <li>if the field is defined in superclass - level of inheritance, where
+     *                          1 means direct superclass, 2 means superclass of direct superclass, etc.
+ *                      </ul>
+     * @param fieldName name of the field to be updated
+     * @param value new value for the field
+     * @param <T> class of object to be updated
+     * @param <U> class of field to be updated
+     */
+    public static <T, U> void updateFinalField(@NotNull T object, int superDepth, @NotNull String fieldName, U value) {
         try {
-            final Field field = object.getClass().getDeclaredField(fieldName);
+            final Field field = getSuperclass(object, superDepth).getDeclaredField(fieldName);
             field.setAccessible(true);
             if (!field.isAccessible())
                 throw new RuntimeException(field.getName() + " => not accessible");
 
-//            //'modifiers' - it is a field of a class called 'Field'. Make it accessible and remove
-//            //'final' modifier for our 'CONSTANT' field
-//            Field modifiersField = Field.class.getDeclaredField("modifiers");
-//            modifiersField.setAccessible(true);
-//            modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
-//
-//            if (Modifier.isFinal(field.getModifiers()))
-//                throw new RuntimeException(field.getName() + " => still final");
+            Field modifiersField = Field.class.getDeclaredField("modifiers");
+            modifiersField.setAccessible(true);
+            modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
+            if (Modifier.isFinal(field.getModifiers()))
+                throw new RuntimeException(field.getName() + " => still final");
 
             Object oldValue = null, newValue = null;
             if (value instanceof Long) {
@@ -32,7 +46,10 @@ public final class TestUtils {
                 field.setLong(object, (Long) value);
                 newValue = field.getLong(object);
             }
+            else
+                throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
+            // TODO remove after tests
             System.out.println(String.format(
                     "Class: %s, oldValue: %d, newValue: %d",
                     object.getClass().getSimpleName(), oldValue, newValue));
@@ -45,6 +62,50 @@ public final class TestUtils {
             e.printStackTrace();
             System.exit(1);
         }
+    }
+
+    public static <T extends Class<?>, U> void updateStaticFinal(@NotNull T mClass, int superDepth, @NotNull String fieldName, U value) {
+        try {
+            final Field field = mClass.getDeclaredField(fieldName);
+            field.setAccessible(true);
+            if (!field.isAccessible())
+                throw new RuntimeException(field.getName() + " => not accessible");
+
+            Field modifiersField = Field.class.getDeclaredField("modifiers");
+            modifiersField.setAccessible(true);
+            modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
+            if (Modifier.isFinal(field.getModifiers()))
+                 throw new RuntimeException(field.getName() + " => still final");
+
+            Object oldValue = null, newValue = null;
+            if (value instanceof Long) {
+                oldValue = field.getLong(mClass);
+                field.set(null, value);
+//                field.setLong(mClass, (Long) value);
+                newValue = field.getLong(mClass);
+            }
+            else
+                throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
+
+            System.out.println(String.format(
+                    "Class: %s, oldValue: %d, newValue: %d",
+                    mClass.getClass().getSimpleName(), oldValue, newValue));
+
+        } catch (NoSuchFieldException e) {
+            e.printStackTrace();
+        } catch (IllegalAccessException e) {
+            e.printStackTrace();
+        } catch (RuntimeException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    private static <T> Class<?> getSuperclass(@NotNull T object, int superDepth) {
+        Class<?> c = object.getClass();
+        for (int i = 0; i < superDepth; i++)
+            c = c.getSuperclass();
+        return c;
     }
 
 }
