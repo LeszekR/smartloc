@@ -94,7 +94,6 @@ public class TestUtils {
     }
 
 
-
     public static void testWait(int delay) {
         new WaitingThread(delay, 10) {
             public boolean task() {
@@ -155,5 +154,18 @@ public class TestUtils {
         double smallSteps = iterHalf % maxTriesHalf * singleStep;
 
         return startHalf + oddQuarter + smallSteps;
+    }
+
+    public static long getTimeMs() {
+        return System.currentTimeMillis() % 10000;
+    }
+
+    public static long getTimeNs(int precision) {
+        precision = 6 - Math.min(6, precision);
+        return (long) (System.nanoTime() % 1000000 / Math.pow(10.0, precision));
+    }
+
+    public static String getTimeMsNs() {
+        return String.valueOf(getTimeMs()) + "." + String.valueOf(getTimeNs(2));
     }
 }

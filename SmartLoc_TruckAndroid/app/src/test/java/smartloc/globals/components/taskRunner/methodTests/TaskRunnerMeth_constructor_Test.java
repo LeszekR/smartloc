@@ -32,7 +32,6 @@ import static smartloc.globals.components.taskRunner.testImplementation.EFakeTas
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_3_NREPS_1_STORETIME;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER;
 
-// =================================================================================================
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_constructor_Test {
@@ -52,7 +51,6 @@ public class TaskRunnerMeth_constructor_Test {
     public MockitoRule mockitoRule = MockitoJUnit.rule();
 
 
-    // =============================================================================================
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
@@ -67,7 +65,7 @@ public class TaskRunnerMeth_constructor_Test {
     }
 
 
-    // CONSTRUCTOR
+    // TaskRunner CONSTRUCTOR test
     // =============================================================================================
     @Test
     public void a03_createTasks() {

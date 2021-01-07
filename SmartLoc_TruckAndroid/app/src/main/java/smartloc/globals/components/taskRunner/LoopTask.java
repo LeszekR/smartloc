@@ -75,6 +75,8 @@ public class LoopTask {
      * <br><br>The <tt>callback</tt> must then get the <tt>input</tt> from its parent <tt>TaskRunner</tt>
      * by itself. (This could be simplified with <tt>Java.callables</tt> but is impossible on old
      * versions of Android with low Java versions. Therefore we stick to old solution here.)
+     * <br><br>The <tt>callback</tt> must support <tt>input=null</tt>
+     * <br><br>
      */
     @NonNull
     public final Runnable callback;

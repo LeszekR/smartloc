@@ -42,14 +42,14 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull Config config,
             @NonNull AppState appState,
             @NonNull MainStorage mainStorage,
-            @NonNull MainLoopTimer mainLoopTimer,
+            @NonNull MainLoopEngine mainLoopEngine,
             @NonNull LocTracker locTracker,
             @NonNull LocActivator locActivator,
             @NonNull Reminders reminders,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender) {
 
-        super(config, mainStorage, mainLoopTimer);
+        super(config, mainStorage, mainLoopEngine);
 
         this.appState = appState;
         this.locTracker = locTracker;
@@ -77,7 +77,7 @@ public class MainLoop extends TaskRunner<Void> {
     // TASK RUNNER
     // =============================================================================================
     /**
-     * <tt>{@link MainLoopTimer}</tt> is .... (timer?) - does depend on any factors to run.
+     * <tt>{@link MainLoopEngine}</tt> is .... (timer?) - does depend on any factors to run.
      * @return <tt>null</tt>
      */
     @Override

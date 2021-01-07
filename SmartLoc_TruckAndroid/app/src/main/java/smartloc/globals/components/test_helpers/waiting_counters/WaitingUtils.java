@@ -3,6 +3,8 @@ package smartloc.globals.components.test_helpers.waiting_counters;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import static smartloc.globals.components.test_helpers.TestUtils.getTimeMs;
+
 public class WaitingUtils {
 
     private static final String TAG = "WaitingUtils";
@@ -68,23 +70,39 @@ public class WaitingUtils {
             }
         };
         // TODO remove after tests
-        long start = System.currentTimeMillis() % 10000;
+        long start = getTimeMs();
         System.out.println("WaitingUtils Start: " + start);
 
         waitingThread.start();
         waitingThread.threadJoin();
 
         // TODO remove after tests
-        long stop = System.currentTimeMillis() % 10000;
+        long stop = getTimeMs();
         System.out.println("WaitingUtils Stop: " + stop + " (" + (stop - start) + ")");
     }
 
-    public static WaitingThread justStartWaiting(int waitMs) {
-        WaitingThread waitingThread = new WaitingThread(0, waitMs) {
+    public static WaitingThread justStartWaiting(int timeoutMs) {
+        WaitingThread waitingThread = new WaitingThread(0, timeoutMs) {
             public boolean task() {
                 return false;
             }
         };
+        // TODO remove after tests
+        System.out.println("WaitingUtils Start: " + getTimeMs() + ", (wait: " + timeoutMs + ")");
+
+        waitingThread.start();
+        return waitingThread;
+    }
+
+    public static WaitingThread justStartWaiting(int timeoutMs, int intervalMs) {
+        WaitingThread waitingThread = new WaitingThread(0, timeoutMs, intervalMs) {
+            public boolean task() {
+                return false;
+            }
+        };
+        // TODO remove after tests
+        System.out.println("WaitingUtils Start: " + getTimeMs() + ", (wait: " + timeoutMs + ", interval: " + intervalMs + ")");
+
         waitingThread.start();
         return waitingThread;
     }

@@ -5,6 +5,8 @@ import java.util.Locale;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.utils.Utils;
 
+import static smartloc.globals.components.test_helpers.TestUtils.getTimeMs;
+
 /**
  * <p>Tool for tests where test-thread must wait for other thread to finish.
  * <p>In case of Espresso tests similar result can be achieved with <code>IdlingResource</code>. Yet that requires the test to
@@ -22,8 +24,11 @@ public abstract class WaitingThread extends Thread {
 
     private final String TAG = "WaitingThread";
 
+    private final int TIMEOUT_NsMs_THRESHOLD = 50;
+    final int INTERVAL_NsMs_THRESHOLD = 100;
+
     private int delay = 0;
-    private int interval = 100;
+    private int interval = INTERVAL_NsMs_THRESHOLD;
     private int timeout = 2000;
     private boolean result;
     private boolean throwOnFail = false;
@@ -64,6 +69,8 @@ public abstract class WaitingThread extends Thread {
     public boolean threadJoin() {
         try {
             join();
+            // TODO remove after tests
+            System.out.println("WaitingThread join: " + getTimeMs());
         } catch (InterruptedException e) {
             e.printStackTrace();
             return failOrThrow();
@@ -132,7 +139,7 @@ public abstract class WaitingThread extends Thread {
      *              In Linux, this interrupt period is generally 1ms in recent kernels.
      *              In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds.
      *              <br><br>
-     *              LR: experimentally established minimum on LR's laptop = 50 ms
+     *              LR: experimentally established minimum on LR's laptop = {@link WaitingThread#TIMEOUT_NsMs_THRESHOLD} ms
      */
     public WaitingThread(int delay) {
         super();
@@ -213,12 +220,12 @@ public abstract class WaitingThread extends Thread {
      * In Linux, this interrupt period is generally 1ms in recent kernels.
      * In Windows, the scheduler's interrupt period is normally around 10 or 15 milliseconds
      * <br><br>
-     * Here experimentally established minimum: 50 ms. Therefore below this threshold we use
-     * busy-wait.
+     * Here experimentally established minimum: {@link WaitingThread#TIMEOUT_NsMs_THRESHOLD} ms.
+     * Therefore below this threshold we use busy-wait.
      */
     private void doSleep(int waitMs) {
         try {
-            if (waitMs >= 50)
+            if (waitMs >= TIMEOUT_NsMs_THRESHOLD && interval >= INTERVAL_NsMs_THRESHOLD)
                 sleep(waitMs);
             else {
                 // CAREFUL! this is busy-waiting, use only when necessary
@@ -231,17 +238,21 @@ public abstract class WaitingThread extends Thread {
     }
 
     private void checkMsMinimum(String paramName, int waitMs, boolean zeroIsOk) {
-        if (!(waitMs == 0 && zeroIsOk) && waitMs < 50)
+        if (!(waitMs == 0 && zeroIsOk) && waitMs < TIMEOUT_NsMs_THRESHOLD) {
+            interval = waitMs / 2;
             System.out.println(String.format(Locale.getDefault(),
-                    "WARNING => %s: %d ms => WaitingThread uses BUSY-WAIT for less than 50 ms! <=",
+                    "WARNING => %s: %d ms => WaitingThread uses BUSY-WAIT for less than " + TIMEOUT_NsMs_THRESHOLD + " ms! <=",
                     paramName, waitMs));
+        }
     }
 
     private void checkIntervalFitsTimeout(int timeout, int interval) {
-        if (timeout < interval)
+        if (timeout < interval) {
+            interval = timeout / 2;
             throw new RuntimeException(String.format(Locale.getDefault(),
                     "WaitingThread: timeout (%d) is smaller than interval (%d).",
                     timeout, interval));
+        }
     }
 
 }

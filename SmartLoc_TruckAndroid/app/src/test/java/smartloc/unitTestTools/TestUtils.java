@@ -107,5 +107,4 @@ public final class TestUtils {
             c = c.getSuperclass();
         return c;
     }
-
 }

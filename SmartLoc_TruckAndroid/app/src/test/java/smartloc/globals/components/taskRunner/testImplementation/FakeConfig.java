@@ -5,7 +5,7 @@ import smartloc.unitTestTools.TestUtils;
 
 public class FakeConfig extends Config {
 
-    private static final long UNIT = 10;
+    private static final long UNIT = 50;
 
     public static final long UNIT_1 = UNIT * 1;
     public static final long UNIT_2 = UNIT * 2;
@@ -21,6 +21,8 @@ public class FakeConfig extends Config {
 //    }
 
     public FakeConfig() {
+        fakeConfigPrep();
+        assert INTERVAL_MARGIN == FakeConfig.UNIT_1;
 //        INTERVAL_MARGIN = UNIT;
 //        DELAY_INSTANT_RUN_ONCE = UNIT * 2;
 //        TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT);

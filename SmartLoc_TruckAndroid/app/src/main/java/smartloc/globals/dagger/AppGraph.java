@@ -51,7 +51,7 @@ import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.globals.configuration.Config;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.main.controller.main.mainLoop.MainLoopTimer;
+import smartloc.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.netGsmComm.controller.compression.CompressorTools;
@@ -88,7 +88,7 @@ public interface AppGraph {
     Config config();
     MainStorage mainStorage();
     MainLoop mainLoop();
-    MainLoopTimer mainLoopTimer();
+    MainLoopEngine mainLoopTimer();
 
     ReqsStorage reqsStorage();
     Permissions permissions();

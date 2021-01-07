@@ -23,6 +23,7 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
 
     @Override
     public void startLoop(ProblemArr problems, long interval) {
+        System.out.println("++ FakeTaskRunnerEngineInput start, interval: " + interval + "  ++");
         timer = new Timer(true);
         timer.schedule(timerTask, 0, interval);
     }

@@ -2,53 +2,37 @@ package smartloc.globals.components.taskRunner.testImplementation;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.Timer;
 import java.util.TimerTask;
 
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.TaskRunnerEngine;
-import smartloc.globals.components.utils.Utils;
+import smartloc.main.controller.main.mainLoop.MainLoopEngine;
+
+import static smartloc.globals.components.test_helpers.TestUtils.getTimeMsNs;
 
 
-public class FakeTaskRunnerEngineVoid extends TaskRunnerEngine<Void> {
+public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
 
     private final String TAG = getClass().getSimpleName();
 
-    private Timer timer;
     private final FakeTaskRunnerEngineVoid thisEngine = this;
-
+    private long interval;
 
     @Override
     public void startLoop(ProblemArr problems, long interval) {
-        Utils.logNamePid(TAG, "CREATING TIMER");
-
-        // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
-        // public Timer(boolean isDaemon)
-        // isDaemon - true if the associated thread should run as a daemon.
-        //
-        // Creates a new timer whose associated thread may be specified to run as a daemon.
-        // A daemon thread is called for if the timer will be used to schedule repeating
-        // "maintenance activities", which must be performed as long as the application is running,
-        // but should not prolong the lifetime of the application.
-        timer = new Timer(true);
-        timer.schedule(makeTimerTask(), 0, interval);
+        System.out.println("++ FakeTaskRunnerEngineVoid start, time: " + getTimeMsNs() + ", interval: " + interval + " ++");
+        this.interval = interval;
+        super.startLoop(problems, interval);
     }
-
 
     @Override
-    public void stopLoop() {
-        if (timer != null) timer.cancel();
-    }
-
     @NotNull
-    private TimerTask makeTimerTask() {
+    protected TimerTask makeTimerTask() {
         return new TimerTask() {
             @Override
             public void run() {
-                Utils.logNamePid(TAG, "TIMER RUNS");
+                System.out.println("#### (TaskRunnerEngine.runListenerTasks(), time: " + getTimeMsNs() + ", interval: " + interval + ") ####");
                 thisEngine.runListenerTasks(null);
             }
         };
     }
-
 }
