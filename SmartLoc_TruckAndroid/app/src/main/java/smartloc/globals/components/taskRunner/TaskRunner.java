@@ -1,5 +1,7 @@
 package smartloc.globals.components.taskRunner;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
 
@@ -18,17 +20,20 @@ import smartloc.main.model.AppState;
 
 import static smartloc.globals.components.test_helpers.TestUtils.getTimeMs;
 import static smartloc.globals.components.test_helpers.TestUtils.getTimeMsNs;
+import static smartloc.globals.components.test_helpers.TestUtils.getTimeNs;
 
 
-// =================================================================================================
 public abstract class TaskRunner<T> {
+
+    public String getMyId(){return "TaskRunner @" + idTime;}
+    final long idTime = getTimeNs(6);
 
     private static final String TAG = "TaskRunner";
     private boolean isVoidInputType;
     protected boolean isInputNullable;
 
-    private final ArrayList<LoopTask> tasks = new ArrayList<>();
-    private long loopInterval;
+    protected final ArrayList<LoopTask> tasks = new ArrayList<>();
+    protected long loopInterval;
 
     protected Config config;
     private final TaskRunnerEngine<T> engine;
@@ -120,7 +125,7 @@ public abstract class TaskRunner<T> {
     // =============================================================================================
     public void startTaskLoop(ProblemArr problems) {
         // this also starts TaskRunnerEngine
-        adjustEngineSpeedIfShould(true, problems, null);
+        adjustEngineSpeedIfShould(true, problems, timeMillisNow());
     }
 
 
@@ -230,7 +235,7 @@ public abstract class TaskRunner<T> {
 
     public synchronized void disableTask(@NonNull Enum<?> id) {
         getTask(id).active = false;
-        adjustEngineSpeedIfShould(false, null, null);
+        adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
 
 
@@ -309,7 +314,7 @@ public abstract class TaskRunner<T> {
 
         synchronized (this) {
             // TODO remove log after tests
-            System.out.println("  === TaskRuner.getRunList() ==> time: " + System.currentTimeMillis() % 10000 + " =================");
+            System.out.println("  === TaskRuner.getRunList() ==> time: " + getTimeMsNs() + " =================");
             for (LoopTask task : tasks) {
 
                 if (!shouldRunTask(task, timeNow))
@@ -328,7 +333,7 @@ public abstract class TaskRunner<T> {
 
     private boolean noTasksToRun() {
         for (LoopTask task : tasks)
-            if (task.active && !taskRepsFinished(task))
+            if (task.active)
                 return false;
         return true;
     }
@@ -375,11 +380,6 @@ public abstract class TaskRunner<T> {
      * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
-//        int div = 10000;
-//        System.out.println(String.format(
-//                "time: %d, INT_MARG: %d  |  timeNextRun: %d, interval: %d, task: %s",
-//                System.currentTimeMillis() % div, config.INTERVAL_MARGIN,
-//                task.timeNextRun % div, task.interval, config.INTERVAL_MARGIN, task.id));
         return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 
@@ -392,7 +392,7 @@ public abstract class TaskRunner<T> {
     private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
         if (task.nReps != null) {
             task.nReps--;
-//            task.active = (task.nReps > 0);    // adjustEngineSpeed_ifShould() will be called after all tasks have run
+            task.active = (task.nReps > 0);    // adjustEngineSpeed_ifShould() will be called after all tasks have run
             throwIfRepsLessZero(task);
         }
         if (task.active)
@@ -402,7 +402,7 @@ public abstract class TaskRunner<T> {
 
     // PRIVATE
     // =============================================================================================
-    private LoopTask getTask(@NonNull Enum<?> id) {
+    protected LoopTask getTask(@NonNull Enum<?> id) {
         for (LoopTask task : tasks)
             if (task.id.equals(id))
                 return task;
@@ -411,7 +411,8 @@ public abstract class TaskRunner<T> {
     }
 
 
-    private void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems, @Nullable Long timeNow) {
+    @VisibleForTesting()
+    public void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
         setSuccessDependantTasks();
 
         if (noTasksToRun()) {
@@ -419,18 +420,23 @@ public abstract class TaskRunner<T> {
             return;
         }
 
-        if (timeNow == null) timeNow = timeMillisNow();
         long minInterval = getMinIntervalOfActiveTasks(timeNow);
         if (minInterval == loopInterval && !forceRestart)
             return;
 
+        // TODO remove log after test
+        System.out.println(getMyId() + " => 1. minInterval: " + minInterval + ", loopInterval: " + loopInterval);
+
         loopInterval = minInterval;
+
+        // TODO remove log after test
+        System.out.println(getMyId() + " => 2. minInterval: " + minInterval + ", loopInterval: " + loopInterval);
 
         if (problems == null)
             problems = checkProblems();
 
         // TODO remove log after test
-        System.out.println("adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval);
+        System.out.println(getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", forceRestart: " + forceRestart);
         engine.restartLoop(problems, minInterval);
     }
 
@@ -451,19 +457,18 @@ public abstract class TaskRunner<T> {
             if (taskRepsFinished(task))
                 continue;
 
+            // TODO remove log after tests
+//            System.out.println("getMinIntervalOfActiveTasks() task.interval: " + task.interval + ", minInterval: " + minInterval + ", task.id: " + task.id);
             if (task.interval < minInterval)
                 minInterval = task.interval;
 
             timeLeft = timeToNextRun(task, timeNow);
+            // TODO remove log after tests
+//            System.out.println("getMinIntervalOfActiveTasks() timeLeft: " + timeLeft + ", minInterval: " + minInterval + ", task.id: " + task.id);
             if (timeLeft < minInterval)
                 minInterval = timeLeft;
         }
 
-//        // Prevent loop restart wnenever timeNextRun of the closest task is only a little closer than
-//        // current-time plus the task's interval. This "a little" will happen every time since running
-//        // tasks takes time, after which timeNextRun of closest task will always be closer
-//        // than its regular timely run calculated runAllTasks() start
-//        return Math.min(minInterval + config.INTERVAL_MARGIN, loopInterval);
         return minInterval;
     }
 
@@ -471,6 +476,10 @@ public abstract class TaskRunner<T> {
      * Returned time must be doable for <tt>{@link TaskRunnerEngine}</tt> so in case it is less
      * than zero or less than assumed shortest possible interval - we return the shortest possible
      * one.
+     * <br>One of the reasons: {@link TaskRunnerEngine} can use {@link java.util.Timer} which will
+     * run repeatable {@link java.util.TimerTask}s with some <tt>interval</tt> in ms. <tt>Time</tt>
+     * returned here will be passed as <tt>interval</tt> to the <tt>Timer</tt>. If the <tt>interval</tt>
+     * is 0 the <tt>Timer</tt> will crash.
      *
      * @param task    <tt>LoopTask</tt> being checked
      * @param timeNow current time of this adjust interval call
@@ -496,16 +505,14 @@ public abstract class TaskRunner<T> {
         return storage.readLong(getTaskStorageId(id));
     }
 
-    private static String getTaskStorageId(@NonNull Enum<?> id) {
+    protected static String getTaskStorageId(@NonNull Enum<?> id) {
         return id.name() + "_timeNextRun";
     }
-
 
     private void setInput(T input) {
         checkInputValid(input);
         this.input = input;
     }
-
 
     private void checkInputValid(@Nullable T input) {
         if ((isVoidInputType || isInputNullable) == (input == null))
@@ -518,7 +525,6 @@ public abstract class TaskRunner<T> {
                         ", input required: " + getInputClassName() + " => received: " + inputClass,
                 TAG);
     }
-
 
     /**
      * This callback will always only run once since its only action is to set itself inactive.
@@ -573,27 +579,4 @@ public abstract class TaskRunner<T> {
 //        assert parameterizedType != null;
 //        return (Class<?>) parameterizedType.getActualTypeArguments()[parameterIndex];
 //    }
-
-
-    // FOR TESTS ONLY
-    // =============================================================================================
-    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public static void setTaskTimeNext(Enum<?> id, StorageBase storage, long timeNext) {
-        storage.longCommit(getTaskStorageId(id), timeNext);
-    }
-
-    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public ArrayList<LoopTask> getTaskArr() {
-        return tasks;
-    }
-
-    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public LoopTask getOneTask(Enum<?> id) {
-        return getTask(id);
-    }
-
-    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public long getLoopInterval() {
-        return loopInterval;
-    }
 }

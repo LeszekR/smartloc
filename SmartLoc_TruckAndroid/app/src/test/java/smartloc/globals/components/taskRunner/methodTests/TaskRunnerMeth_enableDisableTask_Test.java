@@ -26,13 +26,13 @@ public class TaskRunnerMeth_enableDisableTask_Test {
     // ENABLE DISABLE TASKS
     // ============================================================================================
     @Test
-    public void c01_notActiveTask__whenEnabled__startsRunning() {
+    public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
 
     @Test
-    public void c02_activeTask__whenDisabled__stopsRunning() {
+    public void c02_activeTask__whenDisabled__taskStopsRunning() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 

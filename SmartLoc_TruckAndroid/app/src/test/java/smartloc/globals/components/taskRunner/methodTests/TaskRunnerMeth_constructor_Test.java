@@ -15,14 +15,13 @@ import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
 import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.components.taskRunner.TaskRunner;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
+import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
+import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 
 import static org.junit.Assert.assertEquals;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS_2;
@@ -72,8 +71,8 @@ public class TaskRunnerMeth_constructor_Test {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
 
-        assertEquals(4, runnerVoid.getTaskArr().size());
-        assertEquals(5, runnerInput.getTaskArr().size());
+        assertEquals(4, runnerVoid.getTasks().size());
+        assertEquals(5, runnerInput.getTasks().size());
     }
 
 //
@@ -88,8 +87,8 @@ public class TaskRunnerMeth_constructor_Test {
         long expected_3 = 555;
         long expected_4 = 666;
 
-        TaskRunner.setTaskTimeNext(VOID_3_NREPS_1_STORETIME, fStorage, expected_3);
-        TaskRunner.setTaskTimeNext(VOID_4_NREPS_3_STORETIME_RUNSETTER, fStorage, expected_4);
+        FakeTaskRunnerVoid.setTaskTimeNext(VOID_3_NREPS_1_STORETIME, fStorage, expected_3);
+        FakeTaskRunnerVoid.setTaskTimeNext(VOID_4_NREPS_3_STORETIME_RUNSETTER, fStorage, expected_4);
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
 

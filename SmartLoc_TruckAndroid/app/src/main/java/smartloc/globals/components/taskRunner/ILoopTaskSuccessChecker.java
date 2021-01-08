@@ -42,5 +42,5 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
  */
 public interface ILoopTaskSuccessChecker {
 
-    public boolean shouldRun(Enum id);
+    public boolean shouldRun(Enum<?> id);
 }

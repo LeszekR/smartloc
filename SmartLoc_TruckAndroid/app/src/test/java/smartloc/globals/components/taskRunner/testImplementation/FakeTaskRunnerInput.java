@@ -1,14 +1,23 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
+import java.util.ArrayList;
+
 import androidx.annotation.NonNull;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 
+import static smartloc.globals.components.test_helpers.TestUtils.getTimeNs;
+
 
 public class FakeTaskRunnerInput extends TaskRunner<Integer> {
+
+    @Override
+    public String getMyId(){return "FakeTaskRunnerInput @" + idTime;}
+    final long idTime = getTimeNs(6);
 
     @Getter
     public ProblemArr problems;
@@ -69,6 +78,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     }
 
 
+    /** CALLBACKS */
     // =============================================================================================
     public void INPUT_1_NREPS_callback() {
         fakeTaskOwner.INPUT_1_NREPS_action(input);
@@ -84,5 +94,20 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     public void INPUT_3_STORETIME_RUNSETTER_callback() {
         fakeTaskOwnerWithSuccess.INPUT_3_STORETIME_RUNSETTER_action(input);
+    }
+
+
+    /** TEST TOOLS */
+    // ============================================================================================
+    public ArrayList<LoopTask> getTasks() {
+        return tasks;
+    }
+
+    public LoopTask getOneTask(Enum<?> id) {
+        return getTask(id);
+    }
+
+    public long getLoopInterval() {
+        return loopInterval;
     }
 }
