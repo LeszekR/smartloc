@@ -139,7 +139,7 @@ public abstract class TaskRunner<T> {
     }
 
     public void stopTaskLoop() {
-        // TODO remove log after tests
+        // TODO test-cleanup: remove log after tests
         System.out.println("++ TaskRunner stopTaskLoop() time; " + getTimeMsNs() + " ++");
         engine.stopLoop();
     }
@@ -158,13 +158,9 @@ public abstract class TaskRunner<T> {
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
 
-        // TODO make sure passing nReps is correct! - originally was null here - changed 21.01.04
         tasks.add(new LoopTask(
                 id, storeTime, nextRunSetter, callback,
                 active, interval, timeNextRun, nReps));
-//        tasks.add(new LoopTask(
-//                id, storeTime, nextRunSetter, callback,
-//                active, interval, timeNextRun, null));
     }
 
 
@@ -284,14 +280,14 @@ public abstract class TaskRunner<T> {
     public void runAllTasks(T input) {
         setInput(input);
 
-        // TODO remove log after tests
+        // TODO test-cleanup: remove log after tests
         System.out.println("*** TaskRuner.runAllTasks() ==> time: " + getTimeMsNs() + " ****************");
 
         long timeNow = timeMillisNow();
 
         ArrayList<LoopTask> tasksReadyToRun = getRunList_andSetNextRuns(timeNow);
 
-        // TODO remove log after tests
+        // TODO test-cleanup: remove log after tests
         System.out.println("\t----- running -> time: " + getTimeMsNs() + " -----------------");
         for (LoopTask loopTask : tasksReadyToRun)
             loopTask.callback.run();
@@ -323,18 +319,20 @@ public abstract class TaskRunner<T> {
         ArrayList<LoopTask> runList = new ArrayList<>();
 
         synchronized (this) {
-            // TODO remove log after tests
+            // TODO test-cleanup: remove log after tests
             System.out.println("  === TaskRuner.getRunList_andSetNextRuns() ==> time: " + getTimeMs() + " =================");
             for (LoopTask task : tasks) {
 
                 if (!shouldRunTask(task, timeNow))
                     continue;
 
-                if (task.nextRunSetter == null)
+                // TODO TU PRZERWAŁEM: modify nextRunSetter? - not only deactivate but also set specific time of next run?
+                //  (careful - uncomment this and tests will fail - TaskRunnerEngine will keep at DELAY_INSTANT_RUN_ONCE forever
+//                if (task.nextRunSetter == null)
                     setTaskNextRun(task, timeNow);
 
                 runList.add(task);
-//                // TODO remove log after tests
+                // TODO test-cleanup: remove log after tests
 //                System.out.println(String.format(Locale.getDefault(), "\t=> time: %d, task: %s", timeNow % 10000, task.id));
             }
         }
@@ -483,7 +481,7 @@ public abstract class TaskRunner<T> {
         long minInterval = Long.MAX_VALUE;
         long timeLeft;
 
-        // TODO remove log after tests
+        // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
 
         for (LoopTask task : tasks) {
@@ -493,13 +491,13 @@ public abstract class TaskRunner<T> {
             if (taskRepsFinished(task))
                 continue;
 
-            // TODO remove log after tests
+            // TODO test-cleanup: remove log after tests
 //            System.out.println("getMinIntervalOfActiveTasks() task.interval: " + task.interval + ", minInterval: " + minInterval + ", task.id: " + task.id);
             if (task.interval < minInterval)
                 minInterval = task.interval;
 
             timeLeft = timeToNextRun(task, timeNow);
-            // TODO remove log after tests
+            // TODO test-cleanup: remove log after tests
 //            System.out.println("getMinIntervalOfActiveTasks() timeLeft: " + timeLeft + ", minInterval: " + minInterval + ", task.id: " + task.id);
             if (timeLeft < minInterval)
                 minInterval = timeLeft;
@@ -522,7 +520,7 @@ public abstract class TaskRunner<T> {
      * @return interval for <tt>TaskRunnerEngine</tt>
      */
     private long timeToNextRun(@NonNull LoopTask task, long timeNow) {
-        // TODO remove log after tests
+        // TODO test-cleanup: remove log after tests
         System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", taks.timeNextRun: " + task.timeNextRun % 10000 + ", task: " + task.id);
 
         return Math.max(

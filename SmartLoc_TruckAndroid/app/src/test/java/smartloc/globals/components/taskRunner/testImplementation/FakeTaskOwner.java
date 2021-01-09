@@ -2,11 +2,17 @@ package smartloc.globals.components.taskRunner.testImplementation;
 
 import org.jetbrains.annotations.NotNull;
 
+import java.util.LinkedList;
+
 import javax.annotation.Nullable;
+
+import lombok.Getter;
 
 import static smartloc.globals.components.test_helpers.TestUtils.getTimeMsNs;
 
 public class FakeTaskOwner {
+
+    @Getter public static LinkedList<Enum<?>> tasksList = new LinkedList<Enum<?>>();
 
     public void VOID_1_action() {print(EFakeTask.VOID_1, null);}
     public void INPUT_1_NREPS_action(Integer input) {print(EFakeTask.INPUT_1_NREPS_2, input);}
@@ -15,6 +21,7 @@ public class FakeTaskOwner {
 
 
     public static void print(@NotNull Enum<?> taskId, @Nullable Object input) {
+        tasksList.add(taskId);
         System.out.println("\t--> time: " + getTimeMsNs() + ", input: " + (input == null ? "void" : input) + ", task: " + taskId);
     }
 }

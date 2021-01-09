@@ -80,6 +80,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
         input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
         input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
+
+        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
     }
 
 

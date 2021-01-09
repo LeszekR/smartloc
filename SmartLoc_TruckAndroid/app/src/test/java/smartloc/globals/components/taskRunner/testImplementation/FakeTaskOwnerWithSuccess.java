@@ -11,13 +11,13 @@ import static smartloc.globals.components.taskRunner.testImplementation.FakeTask
 public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
     @Override
-    public boolean shouldRun(Enum id) {
+    public boolean shouldRun(Enum<?> id) {
         return successMap.get(id);
     }
 
 
     @Getter
-    private HashMap<EFakeTask, Boolean> successMap;
+    private final HashMap<Enum<?>, Boolean> successMap = new HashMap<>();
 
     public void setTaskSuccess(EFakeTask id, boolean success){
         successMap.put(id, success);

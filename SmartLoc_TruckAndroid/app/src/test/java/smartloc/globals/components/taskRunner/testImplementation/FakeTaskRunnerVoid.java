@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
@@ -18,7 +19,10 @@ import static smartloc.globals.components.test_helpers.TestUtils.getTimeNs;
 public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
     @Override
-    public String getMyId(){ return "FakeTaskRunnerVoid @" + idTime;}
+    public String getMyId() {
+        return "FakeTaskRunnerVoid @" + idTime;
+    }
+
     final long idTime = getTimeNs(6);
 
     @Getter
@@ -37,8 +41,14 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
         super(config, storage, engine);
 
+        // Here void_4 now has been created with null ILoopSuccessChecker - here we repeat
+        // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
         this.fakeTaskOwner = fakeTaskOwner;
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
+        LoopTask instantRunTask = tasks.get(0);
+        tasks.clear();
+        tasks.add(instantRunTask);
+        createTasks();
     }
 
 
@@ -50,21 +60,18 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
                 true, false, null,
                 null,
                 this::VOID_1_callback);
-
         addNewTask(
                 EFakeTask.VOID_3_NREPS_1_STORETIME,
                 FakeConfig.UNIT_3,
                 true, true, 1,
                 null,
                 this::VOID_3_NREPS_STORETIME_callback);
-
         addNewTask(
                 EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER,
                 FakeConfig.UNIT_4,
                 true, true, 3,
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
-
     }
 
 
@@ -74,7 +81,9 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     }
 
 
-    /** CALLBACKS */
+    /**
+     * CALLBACKS
+     */
     // ============================================================================================
     public void VOID_1_callback() {
         fakeTaskOwner.VOID_1_action();
@@ -89,11 +98,17 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     }
 
 
-    /** TEST TOOLS */
+    /**
+     * TEST TOOLS
+     */
     // ============================================================================================
     @Override
-    public  void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
+    public void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
         super.adjustEngineSpeedIfShould(forceRestart, problems, timeNow);
+    }
+
+    public static String getTaskStorageId(@NonNull Enum<?> id) {
+        return TaskRunner.getTaskStorageId(id);
     }
 
     public static void setTaskTimeNext(Enum<?> id, StorageBase storage, long timeNext) {
@@ -110,5 +125,52 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
     public long getLoopInterval() {
         return loopInterval;
+    }
+
+    public LoopTask addTask(
+            @NonNull Enum<?> id,
+            long interval,
+            boolean active,
+            boolean storeTime,
+            @Nullable Integer nReps,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @NonNull Runnable callback) {
+
+        long timeNextRun = -1;
+
+        LoopTask task = new LoopTask(
+                id, storeTime, nextRunSetter, callback,
+                active, interval, timeNextRun, nReps);
+
+        tasks.add(task);
+
+        return task;
+    }
+
+    public LoopTask addVoid_1(@Nullable Integer nReps) {
+        return addTask(
+                EFakeTask.VOID_1,
+                FakeConfig.UNIT_1,
+                true, false, nReps,
+                null,
+                this::VOID_1_callback);
+    }
+
+    public LoopTask addVoid_3(@Nullable Integer nReps) {
+        return addTask(
+                EFakeTask.VOID_3_NREPS_1_STORETIME,
+                FakeConfig.UNIT_3,
+                true, true, nReps,
+                null,
+                this::VOID_3_NREPS_STORETIME_callback);
+    }
+
+    public LoopTask addVoid_4(@Nullable Integer nReps) {
+        return addTask(
+                EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER,
+                FakeConfig.UNIT_4,
+                true, true, nReps,
+                fakeTaskOwnerWithSuccess,
+                this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
     }
 }
