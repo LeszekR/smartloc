@@ -33,4 +33,9 @@ public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
         if (timer == null) return;
         timer.cancel();
     }
+
+    @Override
+    public boolean isRunning() {
+        return timer != null;
+    }
 }

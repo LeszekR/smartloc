@@ -1,8 +1,11 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
@@ -88,6 +91,11 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
     /** TEST TOOLS */
     // ============================================================================================
+    @Override
+    public  void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
+        super.adjustEngineSpeedIfShould(forceRestart, problems, timeNow);
+    }
+
     public static void setTaskTimeNext(Enum<?> id, StorageBase storage, long timeNext) {
         storage.longCommit(getTaskStorageId(id), timeNext);
     }

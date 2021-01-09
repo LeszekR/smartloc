@@ -42,7 +42,6 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     // ============================================================================================
     @Override
     public void startLoop(ProblemArr problems, long interval) {
-
         if (isGPSLocatingAvailable(problems)) {
             locProviderNet.stopTracking();
 
@@ -66,6 +65,12 @@ public class LocProvider extends TaskRunnerEngine<Location> {
         locProviderGps.stopTracking();
         locProviderNet.stopTracking();
     }
+
+    @Override
+    public  boolean isRunning() {
+        return locProviderGps.isRunning() || locProviderNet.isRunning();
+    }
+
 
     @Nullable
     public Location getLastGoodLocation() {

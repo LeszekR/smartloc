@@ -1,6 +1,7 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.TimerTask;
 
@@ -18,7 +19,7 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
     private long interval;
 
     @Override
-    public void startLoop(ProblemArr problems, long interval) {
+    public void startLoop(@Nullable ProblemArr problems, long interval) {
         System.out.println("++ FakeTaskRunnerEngineVoid start, time: " + getTimeMsNs() + ", interval: " + interval + " ++");
         this.interval = interval;
         super.startLoop(problems, interval);

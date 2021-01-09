@@ -1,7 +1,6 @@
  package smartloc.globals.components.taskRunner;
 
 import lombok.AllArgsConstructor;
-import lombok.Builder;
 import lombok.NoArgsConstructor;
 
 /**
@@ -9,7 +8,7 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor
 @AllArgsConstructor
-@Builder
+//@Builder
 public final class TaskEnableParams {
 
     /**

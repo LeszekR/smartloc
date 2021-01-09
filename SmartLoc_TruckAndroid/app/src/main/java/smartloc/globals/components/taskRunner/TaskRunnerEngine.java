@@ -43,6 +43,16 @@ public abstract class TaskRunnerEngine<T> {
     // =============================================================================================
     public abstract void startLoop(ProblemArr problems, long interval);
     public abstract void stopLoop();
+    // You must check isRunning() for the following case:
+    // -> TaskRunner has been started
+    // -> TaskRunner.loopInterval has been set at DELAY_INSTANT_RUN_ONCE
+    // -> TaskRunner has been then stopped before loopInterval could be set to other
+    // -> now some task was enabled calling enableTask() / adjustEngineSpeedIfShould(FALSE, ...)
+    // -> the task.timeNextRun was closer than now() + DELAY_INSTANT_RUN_ONCE hence loopInterval
+    // is set to DELAY_INSTANT_RUN_ONCE
+    // ... as a result minInterval==loopInterval AND the engine is NOT running so without
+    // checking if engine.isRunning() the engine will not be started
+    public abstract boolean isRunning();
 
 
     // PUBLIC

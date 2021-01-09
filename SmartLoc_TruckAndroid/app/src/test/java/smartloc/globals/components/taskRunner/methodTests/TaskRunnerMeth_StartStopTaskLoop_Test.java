@@ -23,16 +23,27 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test {
     }
 
 
-    // START STOP TASK LOOP()
+    /** START TASK LOOP() */
     // =============================================================================================
     @Test
     public void c14_startTaskLoop__startsTaskRunnerEngine() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
+    @Test
+    public void c16_withEngineHalted_andSomeTasksTimeExpired__whenStartTaskLoop__runsAllExpiredTasksImmediately() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
 
     @Test
-    public void c15_stopTaskLoop__stopsTaskRunnerEngine() {
+    public void c18_withEngineHalted_andTasksSoonDue__whenStartTaskLoop__runsTasksAtTheirNextRunTime() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+
+    /** STOP TASK LOOP() */
+    @Test
+    public void c40_stopTaskLoop__stopsTaskRunnerEngine() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

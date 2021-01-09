@@ -1,6 +1,7 @@
 package smartloc.main.controller.main.mainLoop;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Timer;
 import java.util.TimerTask;
@@ -30,7 +31,12 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     // TASK_RUNNER_ENGINE
     // =============================================================================================
     @Override
-    public void startLoop(ProblemArr problems, long interval) {
+    public void startLoop(@Nullable ProblemArr problems, long interval) {
+        if (problems != null) {
+            // TODO implement specific reaction to problems here
+            return;
+        }
+
         // https://docs.oracle.com/javase/8/docs/api/java/util/Timer.html
         // public Timer(boolean isDaemon)
         // isDaemon - true if the associated thread should run as a daemon.
@@ -45,7 +51,12 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
     @Override
     public void stopLoop() {
-        if (timer != null) timer.cancel();
+        if (isRunning()) timer.cancel();
+    }
+
+    @Override
+    public boolean isRunning() {
+        return timer != null;
     }
 
     @NotNull
