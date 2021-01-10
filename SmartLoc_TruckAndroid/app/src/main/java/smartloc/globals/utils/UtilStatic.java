@@ -1,4 +1,4 @@
-package smartloc.globals.components.utils;
+package smartloc.globals.utils;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,12 +15,12 @@ import smartloc.exceptions.MException;
 
 import static smartloc.exceptions.EProdException.INTENT_EXTRA_IS_NULL;
 
-public class Utils {
+public class UtilStatic {
 
     // All versions of Android OS:
     // https://developer.android.com/guide/topics/manifest/uses-sdk-element.html?hl=ru
 
-    private static final String TAG = "Utils";
+    private static final String TAG = "UtilStatic";
 
     public static boolean getIntentBooleanExtra(Intent intent, String key) {
         Bundle extras = intent.getExtras();
@@ -37,10 +37,10 @@ public class Utils {
     //        public static boolean singleServiceExists(Context context, Class serviceClass) {
 //        switch (countServiceInstances(context, serviceClass)) {
 //            case 0:
-//                logNamePid(context, "Utils SERVICE DOES NOT EXIST: " + serviceClass.getSimpleName());
+//                logNamePid(context, "UtilStatic SERVICE DOES NOT EXIST: " + serviceClass.getSimpleName());
 //                return false;
 //            case 1:
-//                logNamePid(context, "Utils SERVICE EXISTS: " + serviceClass.getSimpleName());
+//                logNamePid(context, "UtilStatic SERVICE EXISTS: " + serviceClass.getSimpleName());
 //                return true;
 //            default:
 //                throw MException.get(SERVICE_MULTI_INSTANCES, context.getClass().getSimpleName());
@@ -178,7 +178,7 @@ public class Utils {
         } catch (Exception e) {
             threadId = "UNKNOWN";
         }
-        fullTime = String.valueOf(System.currentTimeMillis());
+        fullTime = String.valueOf(timeNowMillis());
         time = fullTime.substring(fullTime.length() - 5);
         return MY_PULSE + " " + time + "-" + pid + "[" + threadId + "]: " + name;
     }
@@ -202,5 +202,9 @@ public class Utils {
         BigDecimal bd = new BigDecimal(Double.toString(value));
         bd = bd.setScale(places, RoundingMode.HALF_UP);
         return bd.doubleValue();
+    }
+
+    public static long timeNowMillis() {
+        return System.currentTimeMillis();
     }
 }

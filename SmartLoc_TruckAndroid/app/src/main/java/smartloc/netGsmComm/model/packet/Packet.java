@@ -6,7 +6,7 @@ import java.util.List;
 import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
-import smartloc.utils.BinaryDataWrapper;
+import smartloc.netGsmComm.model.BinaryDataWrapper;
 
 
 public class Packet {

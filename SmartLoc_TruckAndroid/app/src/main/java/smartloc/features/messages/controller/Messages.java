@@ -20,8 +20,10 @@ import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.MyLog;
+
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 
 @Singleton
 public class Messages {
@@ -113,7 +115,7 @@ public class Messages {
         TextMessage newMessage = new TextMessage(message, false);
         newMessage.setSender(reqsStorage.getPhoneNo());
         newMessage.setTextMessageID(textMessageID);
-        newMessage.setSentTimestampSeconds(System.currentTimeMillis() / 1000);
+        newMessage.setSentTimestampSeconds(timeNowMillis() / 1000);
         if (photo != null)
             messagesStorage.setPhotoForMessage(newMessage, photoToBase64(photo));
         return newMessage;

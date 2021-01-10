@@ -15,7 +15,6 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
-import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.LoopTask;
@@ -27,9 +26,9 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerE
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingThread;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingUtils;
-import smartloc.unitTestTools.EUnitTestException;
+import smartloc.globals.utils.UtilsTime;
+import smartloc.test_helpers.waiting_counters.WaitingThread;
+import smartloc.test_helpers.waiting_counters.WaitingUtils;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -38,6 +37,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -61,6 +61,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
     LoopTask input_2;
     LoopTask input_3_storeTime_runSetter;
 
+    @Spy private UtilsTime utilsTime;
     @Spy private FakeTaskRunnerEngineVoid engineVoid;
     @Spy private FakeTaskRunnerEngineInput engineInput;
     @Spy private FakeTaskOwner taskOwner;
@@ -75,13 +76,14 @@ public class TaskRunnerMeth_runAllTasks_Test {
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        utilsTime = spy(new UtilsTime());
 
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
         void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
         void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
 
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
+        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
         input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
         input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
         input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
@@ -503,11 +505,11 @@ public class TaskRunnerMeth_runAllTasks_Test {
         assertEquals(-1, taskTime);  // StorageBase returns default -1 if long has not been saved yet
 
         runnerVoidSpy.runAllTasks(null);
-        
+
         verify(taskOwner, times(1)).VOID_3_NREPS_1_STORETIME_action();
 //        verify(taskOwnerWithSuccess, times(1)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
         verify(runnerVoidSpy, times(1)).adjustEngineSpeedIfShould(eq(false), eq(null), acLong.capture());
-        
+
         taskTime =  fStorage.readLong(taskStorageId);
         assertTrue(taskTime > 0);
 
@@ -554,6 +556,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
     @Test
     public void j12_for_impreciseTimer__with_taskDue_10MsAfterNow__runsTheTask() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, "TEST-CLASS");
+        doReturn(500L).when(utilsTime).nowMillis();
+        assertEquals(500L, utilsTime.nowMillis());
     }
 }

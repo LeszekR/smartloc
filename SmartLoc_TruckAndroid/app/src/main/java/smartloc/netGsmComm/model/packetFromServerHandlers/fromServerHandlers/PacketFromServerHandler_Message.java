@@ -14,6 +14,8 @@ import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvWebView;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+
 
 /**
  * Records new text message in SharedPreferences. Triggers presenting it on screen.
@@ -65,7 +67,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
         newMessage.setSender(sender);
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(timestamp);
-        newMessage.setReceivedTimestampSeconds(System.currentTimeMillis() / 1000);
+        newMessage.setReceivedTimestampSeconds(timeNowMillis() / 1000);
 
         messages.add(newMessage);
         messagesStorage.setMessageSet(messages);

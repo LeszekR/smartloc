@@ -8,7 +8,7 @@ import java.util.TimerTask;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.main.controller.main.mainLoop.MainLoopEngine;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeMsNs;
+import static smartloc.test_helpers.TestUtils.getTimeMsNs;
 
 
 public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
@@ -17,6 +17,7 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
 
     private final FakeTaskRunnerEngineVoid thisEngine = this;
     private long interval;
+
 
     @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {

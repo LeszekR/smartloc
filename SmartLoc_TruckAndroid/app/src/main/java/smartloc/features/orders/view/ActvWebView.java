@@ -14,7 +14,7 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
-import smartloc.utils.GlobalJavascriptInterface;
+import smartloc.globals.utils.GlobalJavascriptInterface;
 
 
 public abstract class ActvWebView extends BaseActivity {

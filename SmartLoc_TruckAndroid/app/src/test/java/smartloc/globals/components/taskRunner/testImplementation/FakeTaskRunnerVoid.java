@@ -13,8 +13,9 @@ import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.globals.utils.UtilsTime;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeNs;
+import static smartloc.test_helpers.TestUtils.getTimeNs;
 
 public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
@@ -35,11 +36,12 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public FakeTaskRunnerVoid(
             @NonNull FakeConfig config,
             @NonNull StorageBase storage,
+            @NotNull UtilsTime utilsTime,
             @NonNull TaskRunnerEngine<Void> engine,
             @NonNull FakeTaskOwner fakeTaskOwner,
             @NonNull FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess) {
 
-        super(config, storage, engine);
+        super(config, storage, utilsTime, engine);
 
         // Here void_4 now has been created with null ILoopSuccessChecker - here we repeat
         // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)

@@ -3,7 +3,7 @@ package smartloc.features.orders.model;
 import javax.inject.Inject;
 
 import smartloc.truckPhone.R;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 public enum OrderStatus {
     UNKNOWN,

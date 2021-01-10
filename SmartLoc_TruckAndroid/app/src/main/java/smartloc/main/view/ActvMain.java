@@ -23,7 +23,7 @@ import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
 import smartloc.main.controller.language.LanguageCodes;
 import smartloc.main.controller.main.Main;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.ActvDebug;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;

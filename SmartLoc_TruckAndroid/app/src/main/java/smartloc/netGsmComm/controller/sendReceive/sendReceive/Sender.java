@@ -22,6 +22,8 @@ import smartloc.netGsmComm.model.packet.CompositePacket;
 import smartloc.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.netGsmComm.model.packet.Packet;
 
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+
 
 /**
  * Sends recorded messages and locations to the server.
@@ -196,7 +198,7 @@ public class Sender implements ILoopTaskSuccessChecker {
      */
     private boolean isTimeForSms(Set<Packet> packetsToSend) {
 
-        long timeNow = System.currentTimeMillis();
+        long timeNow = timeNowMillis();
 
         for (Packet packet : packetsToSend) {
             if (packet.getEPacketToServer().isCanBeSentViaSms())

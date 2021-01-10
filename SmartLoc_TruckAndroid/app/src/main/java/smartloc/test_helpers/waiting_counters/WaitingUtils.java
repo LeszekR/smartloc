@@ -1,9 +1,9 @@
-package smartloc.globals.components.test_helpers.waiting_counters;
+package smartloc.test_helpers.waiting_counters;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeMs;
+import static smartloc.test_helpers.TestUtils.getTimeMs;
 
 public class WaitingUtils {
 
@@ -12,7 +12,7 @@ public class WaitingUtils {
 
     public static synchronized void killThread(@Nullable WaitingThread waitingThread) {
         if (waitingThread == null) return;
-//        Utils.logNamePid(TAG, "killThread: [" + waitingThread.getId() + "]");
+//        UtilStatic.logNamePid(TAG, "killThread: [" + waitingThread.getId() + "]");
         waitingThread.stopRun();
     }
 

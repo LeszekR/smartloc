@@ -11,7 +11,6 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 
 
-// =================================================================================================
 /**
  * Timer for <tt>{@link TaskRunner}</tt> whose purpose is to call its <tt>runListenerTasks()</tt> at
  * regular intervals.

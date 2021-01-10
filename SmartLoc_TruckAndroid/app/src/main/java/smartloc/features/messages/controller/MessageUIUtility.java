@@ -11,7 +11,7 @@ import androidx.annotation.NonNull;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.controller.Orders;
 import smartloc.truckPhone.R;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 @Singleton
 public class MessageUIUtility {

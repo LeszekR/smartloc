@@ -2,30 +2,33 @@ package smartloc.features.tracking.controller;
 
 import android.location.Location;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
+import smartloc.features.tracking.controller.locProvider.LocProvider;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
-import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
-import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.truckPhone.R;
-import smartloc.features.tracking.controller.locProvider.LocProvider;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskEnableParams;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.model.AppState;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.MyLog;
 
 import static smartloc.main.controller.main.mainLoop.EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED;
@@ -74,6 +77,7 @@ public class LocTracker extends TaskRunner<Location> {
     public LocTracker(
             @NonNull Main main,
             @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
             @NonNull Info info,
             @NonNull LocStorage locStorage,
@@ -82,7 +86,7 @@ public class LocTracker extends TaskRunner<Location> {
             @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
-        super(config, locStorage, locProvider);
+        super(config, locStorage, utilsTime, locProvider);
 
         this.main = main;
         this.config = config;

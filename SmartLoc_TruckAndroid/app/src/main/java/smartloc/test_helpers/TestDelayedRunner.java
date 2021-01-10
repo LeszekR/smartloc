@@ -1,9 +1,9 @@
-package smartloc.globals.components.test_helpers;
+package smartloc.test_helpers;
 
 import java.util.Timer;
 import java.util.TimerTask;
 
-import smartloc.globals.components.utils.Utils;
+import smartloc.globals.utils.UtilStatic;
 
 
 /**
@@ -57,7 +57,7 @@ public abstract class TestDelayedRunner extends Thread {
 
         while (result != expected && timeLeft > 0) {
             counter++;
-            Utils.logNamePid(TAG, "test repeat: " + counter);
+            UtilStatic.logNamePid(TAG, "test repeat: " + counter);
 
             taskDelay = counter <= 1 ? delay : interval;
             timeLeft -= interval;

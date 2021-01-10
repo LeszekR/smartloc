@@ -25,7 +25,6 @@ import androidx.fragment.app.DialogFragment;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.truckPhone.R;
-import smartloc.utils.CountryCodes;
 
 //import androidx.fragment.app.DialogFragment;;
 

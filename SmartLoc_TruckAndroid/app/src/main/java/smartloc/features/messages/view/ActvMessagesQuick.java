@@ -12,7 +12,7 @@ import smartloc.features.messages.controller.Messages;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 import smartloc.utils.debugTools.MyLog;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 
 public class ActvMessagesQuick extends BaseActivity {

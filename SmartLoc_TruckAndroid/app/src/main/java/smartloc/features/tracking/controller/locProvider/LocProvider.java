@@ -11,6 +11,8 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.globals.configuration.Config;
 
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+
 
 @Singleton
 public class LocProvider extends TaskRunnerEngine<Location> {
@@ -100,7 +102,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private boolean isLocationGood(@Nullable Location location) {
         if (location == null)
             return false;
-        return (System.currentTimeMillis() - location.getTime()) < config.MAX_AGE_LAST_LOC;
+        return (timeNowMillis() - location.getTime()) < config.MAX_AGE_LAST_LOC;
     }
 
 

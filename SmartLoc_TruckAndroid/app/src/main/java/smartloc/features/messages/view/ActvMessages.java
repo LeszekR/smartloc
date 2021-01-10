@@ -37,7 +37,7 @@ import smartloc.features.messages.model.TextMessage;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.MyLog;
 
 // TODO - add Dagger scope annotation here and to its dependencies

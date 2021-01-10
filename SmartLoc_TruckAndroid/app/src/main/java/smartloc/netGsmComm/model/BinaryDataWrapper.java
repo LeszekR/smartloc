@@ -1,4 +1,4 @@
-package smartloc.utils;
+package smartloc.netGsmComm.model;
 
 
 import lombok.Getter;

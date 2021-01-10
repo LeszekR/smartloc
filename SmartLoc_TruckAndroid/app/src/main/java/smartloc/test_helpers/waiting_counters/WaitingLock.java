@@ -1,4 +1,4 @@
-package smartloc.globals.components.test_helpers.waiting_counters;
+package smartloc.test_helpers.waiting_counters;
 
 import java.util.HashMap;
 import java.util.Objects;
@@ -6,7 +6,7 @@ import java.util.Objects;
 import androidx.annotation.VisibleForTesting;
 import lombok.Getter;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.utils.Utils;
+import smartloc.globals.utils.UtilStatic;
 
 
 //
@@ -35,7 +35,7 @@ public class WaitingLock {
     }
 
     public static synchronized void activate(boolean exceptionThrown) {
-        Utils.logNamePid(TAG, "!! ACTIVATE !!");
+        UtilStatic.logNamePid(TAG, "!! ACTIVATE !!");
         if (instance == null)
             instance = new WaitingLock();
         instance.throwIfDoubleActivate();
@@ -51,7 +51,7 @@ public class WaitingLock {
     public static synchronized void deactivate(boolean exceptionThrown) {
         if (!active)
             throw MException.get(EWaitingException.WAITING_LOCK_NOT_ACTIVATED, TAG);
-        Utils.logNamePid(TAG, "!! DE-ACTIVATE !!");
+        UtilStatic.logNamePid(TAG, "!! DE-ACTIVATE !!");
         active = false;
         if (!exceptionThrown)
             instance.throwIfNotEmpty();

@@ -19,8 +19,8 @@ import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
 import smartloc.main.controller.main.Main;
-import smartloc.utils.PhoneSettings;
-import smartloc.utils.Util;
+import smartloc.globals.utils.PhoneSettings;
+import smartloc.globals.utils.Util;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 import static org.junit.Assert.assertNotNull;

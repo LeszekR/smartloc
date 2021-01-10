@@ -30,8 +30,8 @@ import smartloc.main.controller.requirements.Permissions;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.Packet;
-import smartloc.utils.Util;
-import smartloc.utils.VisibilityChecker;
+import smartloc.globals.utils.Util;
+import smartloc.globals.utils.VisibilityChecker;
 import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;

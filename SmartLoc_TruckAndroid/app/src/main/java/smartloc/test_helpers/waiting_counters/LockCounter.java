@@ -1,7 +1,7 @@
-package smartloc.globals.components.test_helpers.waiting_counters;
+package smartloc.test_helpers.waiting_counters;
 
 import lombok.Getter;
-import smartloc.globals.components.utils.Utils;
+import smartloc.globals.utils.UtilStatic;
 
 class LockCounter {
 
@@ -15,7 +15,7 @@ class LockCounter {
     }
 
     synchronized boolean isIdle() {
-        Utils.logNamePid(waiter.name(), "IDLE? : " + String.valueOf(counter == 0).toUpperCase());
+        UtilStatic.logNamePid(waiter.name(), "IDLE? : " + String.valueOf(counter == 0).toUpperCase());
         return counter == 0;
     }
 
@@ -57,6 +57,6 @@ class LockCounter {
         sb.append(counter).append(" : ");
         sb.append(waiter.name());
         sb.append("\n (").append(msg).append(")");
-        Utils.logNamePid(TAG, sb.toString());
+        UtilStatic.logNamePid(TAG, sb.toString());
     }
 }

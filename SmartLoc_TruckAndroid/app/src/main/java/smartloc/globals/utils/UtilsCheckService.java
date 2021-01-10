@@ -1,4 +1,4 @@
-package smartloc.globals.components.utils;
+package smartloc.globals.utils;
 
 import android.app.ActivityManager;
 import android.content.Context;
@@ -8,7 +8,7 @@ import android.content.pm.ResolveInfo;
 import java.util.List;
 
 import androidx.annotation.NonNull;
-import smartloc.globals.components.test_helpers.TestDelayedRunner;
+import smartloc.test_helpers.TestDelayedRunner;
 
 
 // =================================================================================================
@@ -50,13 +50,13 @@ public class UtilsCheckService {
 
     // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceCreated(Class serviceClass){
-//        if (Utils.sameClass(serviceClass, MainServiceRemote.class))
+//        if (UtilStatic.sameClass(serviceClass, MainServiceRemote.class))
 //            return MainServiceRemote.isCreated();
-//        else if (Utils.sameClass(serviceClass, MainServiceLocal.class))
+//        else if (UtilStatic.sameClass(serviceClass, MainServiceLocal.class))
 //            return MainServiceLocal.isCreated();
-////        if (Utils.sameClass(serviceClass, ServiceBaseMock.class))
+////        if (UtilStatic.sameClass(serviceClass, ServiceBaseMock.class))
 ////            return ServiceBaseMock.isCreated();
-//        throw MException.get(CLASS_NONEXISTENT, "in Utils.isServiceCreated", TAG);
+//        throw MException.get(CLASS_NONEXISTENT, "in UtilStatic.isServiceCreated", TAG);
 //    }
 
 
@@ -73,13 +73,13 @@ public class UtilsCheckService {
 
     // TODO do NOT throw away until self-restart-service is introduced. Uncomment then and use.
 //    public static boolean isServiceStarted(Class serviceClass) {
-//        if (Utils.sameClass(serviceClass, MainServiceRemote.class))
+//        if (UtilStatic.sameClass(serviceClass, MainServiceRemote.class))
 //            return MainServiceRemote.isStarted();
-//        else if (Utils.sameClass(serviceClass, MainServiceLocal.class))
+//        else if (UtilStatic.sameClass(serviceClass, MainServiceLocal.class))
 //            return MainServiceLocal.isStarted();
-////        if (Utils.sameClass(serviceClass, ServiceBaseMock.class))
+////        if (UtilStatic.sameClass(serviceClass, ServiceBaseMock.class))
 ////            return ServiceBaseMock.isStarted();
-//        throw MException.get(CLASS_NONEXISTENT, "in Utils.isServiceCreated", TAG);
+//        throw MException.get(CLASS_NONEXISTENT, "in UtilStatic.isServiceCreated", TAG);
 //    }
 
 

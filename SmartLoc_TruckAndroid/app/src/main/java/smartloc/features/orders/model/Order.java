@@ -7,7 +7,7 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import smartloc.truckPhone.R;
 import smartloc.features.orders.model.orderElements.Entry;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 public class Order {
 

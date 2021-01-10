@@ -1,9 +1,15 @@
 package smartloc.unitTestTools;
 
 import org.jetbrains.annotations.NotNull;
+import org.powermock.api.mockito.PowerMockito;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneId;
+
+import static org.mockito.Mockito.when;
 
 public final class TestUtils {
 
@@ -106,5 +112,23 @@ public final class TestUtils {
         for (int i = 0; i < superDepth; i++)
             c = c.getSuperclass();
         return c;
+    }
+
+    public static void mockTimeEpoch(String dateTime) {
+        PowerMockito.mockStatic(System.class);
+        Instant instant = Clock.fixed(Instant.parse(dateTime), ZoneId.of("UTC")).instant();
+        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
+    }
+
+    public static void mockMillis(long millis) {
+//        PowerMockito.mockStatic(Instant.class);
+//        final Instant instant = Instant.ofEpochMilli(millis);
+//        when(Instant.now().toEpochMilli()).thenReturn(instant.toEpochMilli());
+////        doReturn(instant.toEpochMilli()).when(Instant.now().toEpochMilli());
+
+        PowerMockito.mockStatic(System.class);
+        final Instant instant = Instant.ofEpochMilli(millis);
+        when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
+//        doReturn(instant.toEpochMilli()).when(timeNowMillis());
     }
 }

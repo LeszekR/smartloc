@@ -15,7 +15,10 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.main.controller.main.mainLoop.MainLoopEngine;
+
+import static org.mockito.Mockito.spy;
 
 public class TaskRunnerEngineTest {
 
@@ -25,6 +28,7 @@ public class TaskRunnerEngineTest {
     private FakeTaskRunnerVoid runnerVoid;
     private LoopTask void_1;
 
+    @Spy private UtilsTime utilsTime;
     @Spy private MainLoopEngine mainLoopEngineSpy;
     @Spy private FakeTaskOwner taskOwner;
     @Spy private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
@@ -40,7 +44,8 @@ public class TaskRunnerEngineTest {
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        utilsTime = spy(new UtilsTime());
 
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, mainLoopEngineSpy, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, mainLoopEngineSpy, taskOwner, taskOwnerWithSuccess);
     }
 }

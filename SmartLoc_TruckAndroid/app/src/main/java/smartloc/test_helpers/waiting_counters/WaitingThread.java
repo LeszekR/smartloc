@@ -1,11 +1,11 @@
-package smartloc.globals.components.test_helpers.waiting_counters;
+package smartloc.test_helpers.waiting_counters;
 
 import java.util.Locale;
 
 import smartloc.exceptions.MException;
-import smartloc.globals.components.utils.Utils;
+import smartloc.globals.utils.UtilStatic;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeMs;
+import static smartloc.test_helpers.TestUtils.getTimeMs;
 
 /**
  * <p>Tool for tests where test-thread must wait for other thread to finish.
@@ -110,7 +110,7 @@ public abstract class WaitingThread extends Thread {
 
     // TODO docs
     public void stopRun() {
-        Utils.logNamePid(TAG, "[" + threadId + "]       ### THREAD-KILL ###");
+        UtilStatic.logNamePid(TAG, "[" + threadId + "]       ### THREAD-KILL ###");
         keepRunning = false;
     }
 
@@ -208,7 +208,7 @@ public abstract class WaitingThread extends Thread {
     // PRIVATE
     // =============================================================================================
     private void logJoin(String logResult) {
-        Utils.logNamePid(TAG, "[" + threadId + "] ==> " + logResult + " *** THREAD-JOIN ***");
+        UtilStatic.logNamePid(TAG, "[" + threadId + "] ==> " + logResult + " *** THREAD-JOIN ***");
     }
 
 

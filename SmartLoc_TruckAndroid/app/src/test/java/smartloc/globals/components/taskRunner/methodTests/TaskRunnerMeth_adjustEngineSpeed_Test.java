@@ -26,12 +26,14 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerE
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingThread;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.globals.utils.UtilsTime;
+import smartloc.test_helpers.waiting_counters.WaitingThread;
+import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.unitTestTools.EUnitTestException;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.Mockito.spy;
 
 
 @RunWith(RobolectricTestRunner.class)
@@ -55,6 +57,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
     LoopTask input_2;
     LoopTask input_3_storeTime_runSetter;
 
+    @Spy private UtilsTime utilsTime;
     @Spy private FakeTaskRunnerEngineVoid engineVoid;
     @Spy private FakeTaskRunnerEngineInput engineInput;
     @Spy private FakeTaskOwner taskOwner;
@@ -69,13 +72,14 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        utilsTime = spy(new UtilsTime());
 
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
         void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
         void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
 
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
+        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
         input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
         input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
         input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);

@@ -17,7 +17,7 @@ import smartloc.globals.configuration.StringConstants;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 
 public abstract class BaseActivity

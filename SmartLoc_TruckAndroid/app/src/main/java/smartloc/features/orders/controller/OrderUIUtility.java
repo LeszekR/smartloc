@@ -7,7 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 // =================================================================================================
 @Singleton

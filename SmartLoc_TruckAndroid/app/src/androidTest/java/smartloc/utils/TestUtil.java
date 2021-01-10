@@ -12,7 +12,7 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 
 /**

@@ -1,4 +1,4 @@
-package smartloc.utils;
+package smartloc.globals.utils;
 
 /**
  * Enum that contains abbreviations for opening specific phone settings

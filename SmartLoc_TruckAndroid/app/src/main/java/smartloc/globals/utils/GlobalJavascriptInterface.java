@@ -1,4 +1,4 @@
-package smartloc.utils;
+package smartloc.globals.utils;
 
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
@@ -16,8 +16,8 @@ import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvWebView;
 import smartloc.globals.components.activityComponents.BaseActivity;
-import smartloc.truckPhone.R;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgNotificationFragment;
+import smartloc.truckPhone.R;
 
 
 @Singleton

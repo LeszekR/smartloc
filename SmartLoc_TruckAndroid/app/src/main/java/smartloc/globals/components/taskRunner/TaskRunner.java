@@ -14,13 +14,14 @@ import smartloc.features.tracking.controller.LocTracker;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.model.AppState;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeMs;
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeMsNs;
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeNs;
+import static smartloc.test_helpers.TestUtils.getTimeMs;
+import static smartloc.test_helpers.TestUtils.getTimeMsNs;
+import static smartloc.test_helpers.TestUtils.getTimeNs;
 
 
 public abstract class TaskRunner<T> {
@@ -28,19 +29,19 @@ public abstract class TaskRunner<T> {
     public String getMyId() {
         return "TaskRunner @" + idTime;
     }
-
     final long idTime = getTimeNs(6);
-
     private static final String TAG = "TaskRunner";
+
+    protected Config config;
+    private final UtilsTime utilsTime;
+    private final TaskRunnerEngine<T> engine;
+    private final StorageBase storage;
+
     private boolean isVoidInputType;
     protected boolean isInputNullable;
 
     protected final ArrayList<LoopTask> tasks = new ArrayList<>();
     protected long loopInterval;
-
-    protected Config config;
-    private final TaskRunnerEngine<T> engine;
-    private final StorageBase storage;
 
 
     /**
@@ -97,9 +98,11 @@ public abstract class TaskRunner<T> {
     public TaskRunner(
             @NotNull Config config,
             @NotNull StorageBase storage,
+            @NotNull UtilsTime utilsTime,
             @NotNull TaskRunnerEngine<T> engine) {
 
         this.config = config;
+        this.utilsTime = utilsTime;
         this.engine = engine;
         this.storage = storage;
 
@@ -600,7 +603,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected long timeMillisNow() {
-        return System.currentTimeMillis();
+        return utilsTime.nowMillis(); // timeNowMillis();
     }
 
 //    // source:

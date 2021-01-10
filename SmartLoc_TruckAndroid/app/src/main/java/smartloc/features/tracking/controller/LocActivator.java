@@ -24,7 +24,7 @@ import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.model.AppState;
 import smartloc.main.view.ActvMain;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.MyLog;
 //import smartloc.features.tracking.trackingService.LocationReadSave_service;
 //import smartloc.features.tracking.trackingService.LocationSend_service;

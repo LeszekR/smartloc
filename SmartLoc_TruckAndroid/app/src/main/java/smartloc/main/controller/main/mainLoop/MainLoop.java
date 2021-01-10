@@ -1,19 +1,22 @@
 package smartloc.main.controller.main.mainLoop;
 
+import org.jetbrains.annotations.NotNull;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
+import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.TaskRunner;
+import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.model.AppState;
 import smartloc.main.model.MainStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.TaskRunner;
-import smartloc.globals.configuration.Config;
-import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 
 
 // =================================================================================================
@@ -40,6 +43,7 @@ public class MainLoop extends TaskRunner<Void> {
     @Inject
     public MainLoop(
             @NonNull Config config,
+            @NotNull UtilsTime utilsTime,
             @NonNull AppState appState,
             @NonNull MainStorage mainStorage,
             @NonNull MainLoopEngine mainLoopEngine,
@@ -49,7 +53,7 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender) {
 
-        super(config, mainStorage, mainLoopEngine);
+        super(config, mainStorage, utilsTime, mainLoopEngine);
 
         this.appState = appState;
         this.locTracker = locTracker;
@@ -59,7 +63,6 @@ public class MainLoop extends TaskRunner<Void> {
         this.sender = sender;
 
 //        setCircularDependencies(locTracker, locActivator);
-
     }
 
 //

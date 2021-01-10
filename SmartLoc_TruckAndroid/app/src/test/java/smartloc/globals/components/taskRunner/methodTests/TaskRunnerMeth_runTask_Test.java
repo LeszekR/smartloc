@@ -24,8 +24,10 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
+import smartloc.globals.utils.UtilsTime;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_3_STORETIME_RUNSETTER;
@@ -41,6 +43,7 @@ public class TaskRunnerMeth_runTask_Test {
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
 
+    @Spy private UtilsTime utilsTime;
     @Mock private FakeTaskRunnerEngineVoid engineVoid;
     @Mock private FakeTaskRunnerEngineInput engineInput;
     @Spy private FakeTaskOwner taskOwner;
@@ -55,6 +58,7 @@ public class TaskRunnerMeth_runTask_Test {
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        utilsTime = spy(new UtilsTime());
     }
 
 
@@ -69,7 +73,7 @@ public class TaskRunnerMeth_runTask_Test {
     // =============================================================================================
     @Test
     public void h02_runTask__whenVoid__runsSingleTask() {
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         runnerVoid.runTask(VOID_1, null);
         verify(taskOwner, times(1)).VOID_1_action();
     }
@@ -77,7 +81,7 @@ public class TaskRunnerMeth_runTask_Test {
 
     @Test
     public void h03_runTask__whenNotVoid__runsSingleTask_withValuePassedHere() {
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
+        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
         Integer input = 3;
         runnerInput.runTask(INPUT_3_STORETIME_RUNSETTER, input);

@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.netGsmComm.controller.compression.CompressorTools;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 // =================================================================================================
 @Singleton

@@ -8,7 +8,7 @@ import javax.annotation.Nullable;
 
 import lombok.Getter;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeMsNs;
+import static smartloc.test_helpers.TestUtils.getTimeMsNs;
 
 public class FakeTaskOwner {
 

@@ -1,4 +1,4 @@
-package smartloc.utils;
+package smartloc.globals.utils;
 
 import android.app.Activity;
 import android.content.ClipData;
@@ -28,6 +28,8 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.main.controller.main.Main;
 
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+
 
 @Singleton
 public class Util {
@@ -36,12 +38,9 @@ public class Util {
 
     private final Main main;
 
-    // CONSTRUCTOR
-    //==============================================================================================
-    @Inject
-    public Util(
-            @NonNull Main main) {
 
+    @Inject
+    public Util(@NonNull Main main) {
         this.main = main;
     }
 
@@ -143,7 +142,7 @@ public class Util {
      * @return current timestamp without time zone - in seconds
      */
     public long getCurrentTimestamp() {
-        return System.currentTimeMillis() / 1000;
+        return timeNowMillis() / 1000;
     }
 
 

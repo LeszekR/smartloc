@@ -145,7 +145,7 @@ android {
 //        }
     }
     testOptions {
-        // Necessary for tests calling e.g. java.util.Log (like Utils.logNamePid)
+        // Necessary for tests calling e.g. java.util.Log (like UtilStatic.logNamePid)
         // This will decide whether unmocked methods from android.jar should throw exceptions or
         // return default values.
         // https://developer.android.com/training/testing/unit-testing/local-unit-tests
@@ -383,7 +383,8 @@ dependencies {
     testImplementation 'junit:junit:4.13'
     testImplementation 'org.mockito:mockito-core:3.2.4'
     testImplementation 'org.powermock:powermock-module-junit4:2.0.7'
-    testImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
+    testImplementation group: 'org.powermock', name: 'powermock-api-mockito2', version: '2.0.7'
+//    testImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
 
 
     // INSTRUMENTED TESTS ..........................................................................

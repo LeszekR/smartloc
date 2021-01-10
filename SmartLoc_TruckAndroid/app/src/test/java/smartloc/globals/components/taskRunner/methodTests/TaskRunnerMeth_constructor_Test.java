@@ -22,8 +22,10 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerE
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
+import smartloc.globals.utils.UtilsTime;
 
 import static org.junit.Assert.assertEquals;
+import static org.mockito.Mockito.spy;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS_2;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_RUNSETTER;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_2;
@@ -41,6 +43,7 @@ public class TaskRunnerMeth_constructor_Test {
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
 
+    @Spy private UtilsTime utilsTime;
     @Mock private FakeTaskRunnerEngineVoid engineVoid;
     @Mock private FakeTaskRunnerEngineInput engineInput;
     @Spy private FakeTaskOwner taskOwner;
@@ -54,6 +57,7 @@ public class TaskRunnerMeth_constructor_Test {
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        utilsTime = spy(new UtilsTime());
     }
 
 
@@ -68,8 +72,8 @@ public class TaskRunnerMeth_constructor_Test {
     // =============================================================================================
     @Test
     public void a03_createTasks() {
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
         assertEquals(4, runnerVoid.getTasks().size());
         assertEquals(5, runnerInput.getTasks().size());
@@ -90,7 +94,7 @@ public class TaskRunnerMeth_constructor_Test {
         FakeTaskRunnerVoid.setTaskTimeNext(VOID_3_NREPS_1_STORETIME, fStorage, expected_3);
         FakeTaskRunnerVoid.setTaskTimeNext(VOID_4_NREPS_3_STORETIME_RUNSETTER, fStorage, expected_4);
 
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
 
         long actual_3 = runnerVoid.getOneTask(VOID_3_NREPS_1_STORETIME).timeNextRun;
         long actual_4 = runnerVoid.getOneTask(VOID_4_NREPS_3_STORETIME_RUNSETTER).timeNextRun;
@@ -102,8 +106,8 @@ public class TaskRunnerMeth_constructor_Test {
 
     @Test
     public void b04_whenTaskRunnerIsCreated__forEachNoStoreTimeTask_setsTimeMinus1() {
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, engineVoid, taskOwner, taskOwnerWithSuccess);
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, engineInput, taskOwner, taskOwnerWithSuccess);
+        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
+        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
         long actual_v1 = runnerVoid.getOneTask(VOID_1).timeNextRun;
         long actual_i1 = runnerInput.getOneTask(INPUT_1_NREPS_2).timeNextRun;

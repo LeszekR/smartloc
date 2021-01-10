@@ -17,6 +17,8 @@ import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 import smartloc.utils.debugTools.MyLog;
 
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+
 
 /**
  * Schedules (records) every new location and message in {@link MainStorage}, to be retrieved
@@ -134,7 +136,7 @@ public class SchedulerOutbox {
             return;
         }
 
-        packet.setTimestampWhenFirstScheduled(System.currentTimeMillis());
+        packet.setTimestampWhenFirstScheduled(timeNowMillis());
         boolean absorbed = tryMergeWithExistingPacket(packet);
 
         // if couldn't merge with any existing packet, add as a new one

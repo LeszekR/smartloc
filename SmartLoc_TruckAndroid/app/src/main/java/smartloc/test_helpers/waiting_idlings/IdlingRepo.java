@@ -1,4 +1,4 @@
-package smartloc.globals.components.test_helpers.waiting_idlings;
+package smartloc.test_helpers.waiting_idlings;
 
 import java.util.HashMap;
 import java.util.Objects;
@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.AccessLevel;
 import lombok.Getter;
-import smartloc.globals.components.utils.Utils;
+import smartloc.globals.utils.UtilStatic;
 
 
 public class IdlingRepo {
@@ -41,7 +41,7 @@ public class IdlingRepo {
     }
 
     public static void setIdleState(IdlingEnum idlingEnum, boolean idleState) {
-        Utils.logNamePid(TAG, idlingEnum.name() + ": " + idleState);
+        UtilStatic.logNamePid(TAG, idlingEnum.name() + ": " + idleState);
         // will be null in production
         if (getInstance().getIdlingMap() == null) return;
         getIdlingResource(idlingEnum).setIdleState(idleState);

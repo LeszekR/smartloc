@@ -8,7 +8,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.features.orders.model.Order;
 import smartloc.truckPhone.R;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 
 // =================================================================================================

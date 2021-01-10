@@ -1,4 +1,4 @@
-package smartloc.globals.components.test_helpers.waiting_counters;
+package smartloc.test_helpers.waiting_counters;
 
 
 import smartloc.exceptions.IException;

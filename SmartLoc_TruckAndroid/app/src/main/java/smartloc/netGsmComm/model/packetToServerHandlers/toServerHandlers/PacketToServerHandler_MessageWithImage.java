@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
-import smartloc.utils.BinaryDataWrapper;
+import smartloc.netGsmComm.model.BinaryDataWrapper;
 
 
 @Singleton

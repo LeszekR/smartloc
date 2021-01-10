@@ -1,5 +1,7 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
@@ -9,8 +11,9 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.globals.utils.UtilsTime;
 
-import static smartloc.globals.components.test_helpers.TestUtils.getTimeNs;
+import static smartloc.test_helpers.TestUtils.getTimeNs;
 
 
 public class FakeTaskRunnerInput extends TaskRunner<Integer> {
@@ -29,11 +32,12 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     public FakeTaskRunnerInput(
             @NonNull FakeConfig config,
             @NonNull StorageBase storage,
+            @NotNull UtilsTime utilsTime,
             @NonNull TaskRunnerEngine<Integer> engine,
             @NonNull FakeTaskOwner fakeTaskOwner,
             @NonNull FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess) {
 
-        super(config, storage, engine);
+        super(config, storage, utilsTime, engine);
 
         this.fakeTaskOwner = fakeTaskOwner;
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;

@@ -1,4 +1,4 @@
-package smartloc.globals.components.test_helpers.waiting_idlings;
+package smartloc.test_helpers.waiting_idlings;
 /*
  * Copyright 2016, The Android Open Source Project
  *
@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import androidx.annotation.Nullable;
 import androidx.test.espresso.IdlingResource;
-import smartloc.globals.components.utils.Utils;
+import smartloc.globals.utils.UtilStatic;
 
 /**
  * A very simple implementation of {@link IdlingResource}.
@@ -52,7 +52,7 @@ public class IdlingEspressoResrc implements IdlingResource {
 
     @Override
     public boolean isIdleNow() {
-        Utils.logNamePid(getName(),"isIdleNow: " +  mIsIdleNow.get());
+        UtilStatic.logNamePid(getName(),"isIdleNow: " +  mIsIdleNow.get());
         return mIsIdleNow.get();
     }
 
@@ -66,7 +66,7 @@ public class IdlingEspressoResrc implements IdlingResource {
      * @param idle false if there are pending operations, true if idle.
      */
     public void setIdleState(boolean idle) {
-        Utils.logNamePid(getName(),"setIdleState: " + idle);
+        UtilStatic.logNamePid(getName(),"setIdleState: " + idle);
         mIsIdleNow.set(idle);
         if (idle && mCallback != null) {
             mCallback.onTransitionToIdle();

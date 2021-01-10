@@ -14,7 +14,7 @@ import smartloc.features.orders.controller.Orders;
 import smartloc.features.orders.model.Order;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.MyLog;
 
 

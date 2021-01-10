@@ -24,8 +24,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
 
 
     @Inject
-    public MainLoopEngine() {
-    }
+    public MainLoopEngine() { }
 
 
     // TASK_RUNNER_ENGINE

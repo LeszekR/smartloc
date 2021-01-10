@@ -1,4 +1,4 @@
-package smartloc.globals.components.test_helpers;
+package smartloc.test_helpers;
 
 import android.content.ComponentName;
 import android.content.Context;
@@ -7,15 +7,16 @@ import android.content.ServiceConnection;
 import android.os.IBinder;
 
 import androidx.annotation.VisibleForTesting;
-import smartloc.globals.components.utils.Utils;
-import smartloc.globals.components.test_helpers.waiting_counters.EWaiter;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingLock;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingThread;
-import smartloc.globals.components.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.globals.utils.UtilStatic;
+import smartloc.test_helpers.waiting_counters.EWaiter;
+import smartloc.test_helpers.waiting_counters.WaitingLock;
+import smartloc.test_helpers.waiting_counters.WaitingThread;
+import smartloc.test_helpers.waiting_counters.WaitingUtils;
 
-import static smartloc.globals.components.test_helpers.waiting_counters.EWaiter.MainServiceLoc_DESTROY;
-import static smartloc.globals.components.test_helpers.waiting_counters.EWaiter.MainServiceLoc_START;
-import static smartloc.globals.components.test_helpers.waiting_counters.EWaiter.MainServiceLoc_UNBIND;
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+import static smartloc.test_helpers.waiting_counters.EWaiter.MainServiceLoc_DESTROY;
+import static smartloc.test_helpers.waiting_counters.EWaiter.MainServiceLoc_START;
+import static smartloc.test_helpers.waiting_counters.EWaiter.MainServiceLoc_UNBIND;
 
 
 @VisibleForTesting
@@ -25,7 +26,7 @@ public class TestUtils {
 
 
     public static synchronized void startServiceWithIntent(Context context, Intent serviceIntent) {
-        Utils.logNamePid(TAG, "startServiceWithIntent_STARTING_SERVICE");
+        UtilStatic.logNamePid(TAG, "startServiceWithIntent_STARTING_SERVICE");
         WaitingThread waitingThread = WaitingUtils.lockAndStartWaiting(TAG, "ActivityTestRule",
                 0, 2000, 100, true,
                 MainServiceLoc_START);
@@ -68,29 +69,29 @@ public class TestUtils {
 
 
     public static void logTestPrep() {
-        Utils.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
-        Utils.threadSleep(10);
-        Utils.logNamePid(TAG, "========> TEST PREPARATION <========");
+        UtilStatic.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>");
+        UtilStatic.threadSleep(10);
+        UtilStatic.logNamePid(TAG, "========> TEST PREPARATION <========");
     }
 
     public static void logTestStart() {
-        Utils.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>");
-        Utils.logNamePid(TAG, ">>>>>>> TEST START >>>>>>>");
-        Utils.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>");
-        Utils.threadSleep(10);
+        UtilStatic.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>");
+        UtilStatic.logNamePid(TAG, ">>>>>>> TEST START >>>>>>>");
+        UtilStatic.logNamePid(TAG, ">>>>>>>>>>>>>>>>>>>>>>>>>>");
+        UtilStatic.threadSleep(10);
     }
 
     public static void logTestEnd() {
-        Utils.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<");
-        Utils.logNamePid(TAG, "<<<<<<< TEST END <<<<<<<");
-        Utils.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<");
-        Utils.threadSleep(10);
+        UtilStatic.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<");
+        UtilStatic.logNamePid(TAG, "<<<<<<< TEST END <<<<<<<");
+        UtilStatic.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<");
+        UtilStatic.threadSleep(10);
     }
 
     public static void logTestFinished() {
-        Utils.logNamePid(TAG, "=====> TEST CLEAN-UP FINISHED <=====");
-        Utils.threadSleep(10);
-        Utils.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
+        UtilStatic.logNamePid(TAG, "=====> TEST CLEAN-UP FINISHED <=====");
+        UtilStatic.threadSleep(10);
+        UtilStatic.logNamePid(TAG, "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
     }
 
 
@@ -121,7 +122,7 @@ public class TestUtils {
      */
     // TODO make test of it!!
     public static void waitIfAndroidKilledService(EWaiter waiter, int delay) {
-        Utils.logNamePid(TAG, "[[ WAIT for ANDROID SERVICE-KILL ]]");
+        UtilStatic.logNamePid(TAG, "[[ WAIT for ANDROID SERVICE-KILL ]]");
 
         // First give Android time to try and kill the service.
         // If it does then ServiceBaseResilient will call sendSelfRestartBroadcast where it will
@@ -135,7 +136,7 @@ public class TestUtils {
         waitingThread.blockAndJustWait(false);
 
         if (!WaitingLock.isNull(waiter)) {
-            Utils.logNamePid(TAG, "[[ ANDROID KILLED-SERVICE => WAITNG FOR RESTART ]]");
+            UtilStatic.logNamePid(TAG, "[[ ANDROID KILLED-SERVICE => WAITNG FOR RESTART ]]");
             WaitingUtils.waitForIdle(0, 5000, 250, waiter);
         }
 
@@ -157,7 +158,7 @@ public class TestUtils {
     }
 
     public static long getTimeMs() {
-        return System.currentTimeMillis() % 10000;
+        return timeNowMillis() % 10000;
     }
 
     public static long getTimeNs(int precision) {

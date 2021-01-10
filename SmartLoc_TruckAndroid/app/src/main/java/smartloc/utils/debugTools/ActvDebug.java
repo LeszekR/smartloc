@@ -35,7 +35,7 @@ import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.R;
 import smartloc.trySome.HttpsTester;
-import smartloc.utils.Util;
+import smartloc.globals.utils.Util;
 
 
 @Singleton

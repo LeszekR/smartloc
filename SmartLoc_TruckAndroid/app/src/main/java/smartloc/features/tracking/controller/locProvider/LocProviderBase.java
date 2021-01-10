@@ -16,6 +16,8 @@ import smartloc.main.controller.main.Main;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.utils.debugTools.DebugSettings;
 
+import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+
 
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
@@ -137,7 +139,7 @@ abstract class LocProviderBase implements LocationListener {
     // TODO: wyrzucić po testach
     private void makeFakeLocation() {
         testLoc = new Location("nikt");
-        testLoc.setTime(System.currentTimeMillis() / 1000);
+        testLoc.setTime(timeNowMillis() / 1000);
         testLoc.setLongitude(18.589007);
         testLoc.setLatitude(54.403768);
     }
@@ -145,7 +147,7 @@ abstract class LocProviderBase implements LocationListener {
 
     // TODO: wyrzucić po testach
     private void setFakeLocation() {
-        //            lastTimeMs = System.currentTimeMillis();
+        //            lastTimeMs = timeNowMillis();
         long newTime = testLoc.getTime() + (long) (Math.random() * 30 + 90);
 
         double newLat = testLoc.getLatitude();

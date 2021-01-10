@@ -15,7 +15,7 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.model.packet.CompositePacket;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketUtil;
-import smartloc.utils.BinaryDataWrapper;
+import smartloc.netGsmComm.model.BinaryDataWrapper;
 import smartloc.utils.debugTools.MyLog;
 
 import static smartloc.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
