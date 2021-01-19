@@ -20,7 +20,6 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
 
     public FakeTaskRunnerEngineVoid() {
         super();
-//        timeUnit = TimeUnit.MILLISECONDS;
     }
 
     @Override
@@ -34,19 +33,6 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
         this.interval = interval;
         super.startLoop(problems, interval);
     }
-
-//    @Override
-//    @NotNull
-//    protected Runnable makeRunnable() {
-//        return new Runnable() {
-//            @Override
-//            public void run() {
-//                long thId = Thread.currentThread().getId();
-//                System.out.println("#### [" + thId + "] (TaskRunnerEngine.runListenerTasks(), time: " + getTimeMsNs() + ", interval: " + interval + ") ####");
-//                thisEngine.runListenerTasks(null);
-//            }
-//        };
-//    }
 
     @Override
     @NotNull

@@ -1,6 +1,5 @@
 package smartloc.globals.components.taskRunner.methodTests;
 
-import org.jetbrains.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.FixMethodOrder;
@@ -31,6 +30,7 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.unitTestTools.TestUtils;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -120,17 +120,17 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         // takes to calculation all tasks which are active
         // ignores tasks which are not active
         exp = 2;
-        prepTask(false, 5, 0, 1, void_1);
-        prepTask(true, 5, 0, exp, void_3_nReps_1_storeTime);
-        prepTask(true, 5, 0, 3, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(false, 5, 0, 1, void_1);
+        TestUtils.prepTask(true, 5, 0, exp, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, 5, 0, 3, void_4_nReps_3_storeTime_runSetter);
         runnerVoid.adjustEngineSpeedIfShould(true, null, 100L);
         assertEquals(exp, runnerVoid.getLoopInterval());
 
         // takes to calculation tasks which have no nReps
         exp = 3;
-        prepTask(false, 5, 0, 1, void_1);
-        prepTask(true, null, 0, exp, void_3_nReps_1_storeTime);
-        prepTask(true, 5, 0, 4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(false, 5, 0, 1, void_1);
+        TestUtils.prepTask(true, null, 0, exp, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, 5, 0, 4, void_4_nReps_3_storeTime_runSetter);
         runnerVoid.adjustEngineSpeedIfShould(true, null, 100L);
         assertEquals(exp, runnerVoid.getLoopInterval());
 
@@ -149,9 +149,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
 
         // with - loopInterval = 2
         exp = 2;
-        prepTask(false, null, 0, 1, void_1);
-        prepTask(true, null, 0, exp, void_3_nReps_1_storeTime);
-        prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(false, null, 0, 1, void_1);
+        TestUtils.prepTask(true, null, 0, exp, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
         runnerVoid.adjustEngineSpeedIfShould(true, null, 100L);
         assertEquals(exp, runnerVoid.getLoopInterval());
         verify(engineVoid, times(1)).restartLoop(any(), anyLong());
@@ -159,9 +159,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         // when
         // - some task deactivated, other activated - but new interval same as TaskRunner.loopInterval
         // - adjustEngineSpeedIfShould with forceRestart = false
-        prepTask(true, null, 0, exp, void_1);
-        prepTask(false, null, 0, 1, void_3_nReps_1_storeTime);
-        prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(true, null, 0, exp, void_1);
+        TestUtils.prepTask(false, null, 0, 1, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
         runnerVoid.adjustEngineSpeedIfShould(false, null, 100L);
 
         // then - interval not changed, engine not restarted
@@ -186,9 +186,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         noForceRestart = false;
         nullProblems = null;
         expInterval = 2;
-        prepTask(false, null, 0, 1, void_1);
-        prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
-        prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(false, null, 0, 1, void_1);
+        TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
 
         runnerVoid.adjustEngineSpeedIfShould(noForceRestart, nullProblems, 100L);
 
@@ -216,9 +216,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         problems.add(Problems.NETWORK_OFF);
         problems.add(Problems.PASSWORD_MISSING);
         expInterval = 2;
-        prepTask(false, null, 0, 1, void_1);
-        prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
-        prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(false, null, 0, 1, void_1);
+        TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
 
         runnerVoid.adjustEngineSpeedIfShould(noForceRestart, problems, 100L);
 
@@ -246,15 +246,15 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
     @Test
     public void h32_whenSuccesDependantTask_notActive_andShouldRun__enablesTheTask_andAdjustsInterval() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
-        prepTask(true, null, 0, 3, void_1);
-        prepTask(true, null, 0, 5, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, 3, void_1);
+        TestUtils.prepTask(true, null, 0, 5, void_3_nReps_1_storeTime);
 
         // with
         long oldInterval = 3L;
         long newInterval = 2L;
         runnerVoid.setLoopInterval(oldInterval);
         final boolean notActive = false;
-        prepTask(notActive, null, 0, newInterval, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(notActive, null, 0, newInterval, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
 
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);
@@ -280,9 +280,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         assertEquals(expInterval, runnerVoid.getLoopInterval());
 
         final boolean yesActive = true;
-        prepTask(yesActive, null, 0, otherInterval, void_1);
-        prepTask(yesActive, null, 0, otherInterval, void_3_nReps_1_storeTime);
-        prepTask(yesActive, null, 0, expInterval, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(yesActive, null, 0, otherInterval, void_1);
+        TestUtils.prepTask(yesActive, null, 0, otherInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(yesActive, null, 0, expInterval, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 
@@ -307,9 +307,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
 
         final boolean yesActive = true;
         final boolean notActive = false;
-        prepTask(yesActive, null, 0, otherInterval, void_1);
-        prepTask(yesActive, null, 0, otherInterval, void_3_nReps_1_storeTime);
-        prepTask(notActive, null, 0, expInterval, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(yesActive, null, 0, otherInterval, void_1);
+        TestUtils.prepTask(yesActive, null, 0, otherInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(notActive, null, 0, expInterval, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);
 
@@ -334,9 +334,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
 
         final boolean yesActive = true;
         final boolean notActive = false;
-        prepTask(yesActive, null, 0, otherInterval, void_1);
-        prepTask(yesActive, null, 0, otherInterval, void_3_nReps_1_storeTime);
-        prepTask(yesActive, null, 0, expInterval, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(yesActive, null, 0, otherInterval, void_1);
+        TestUtils.prepTask(yesActive, null, 0, otherInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(yesActive, null, 0, expInterval, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 
@@ -410,6 +410,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         int interval = (int) void_1.interval;
 
         void_4_nReps_3_storeTime_runSetter.active = false;
+        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         // TIME CALCULATION:
         // (TaskRunner calls adjustloopInterval - this is how startLoop() works)
@@ -467,16 +468,16 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
 
         // with
-        long delayInstantRun = FakeConfig.UNIT_1 / 2;
+        long delayInstantRun = fConfig.DELAY_INSTANT_RUN_ONCE;
         long otherInterval = FakeConfig.UNIT_3;
         runnerVoid.setLoopInterval(otherInterval);
         assertEquals(otherInterval, runnerVoid.getLoopInterval());
 
         final boolean yesActive = true;
         final long timeNow = 100L;
-        prepTask(yesActive, null, timeNow - 1, otherInterval, void_1);
-        prepTask(yesActive, null, timeNow * 100, otherInterval, void_3_nReps_1_storeTime);
-        prepTask(yesActive, null, timeNow * 100, otherInterval, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(yesActive, null, timeNow - 1, otherInterval, void_1);
+        TestUtils.prepTask(yesActive, null, timeNow * 100, otherInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(yesActive, null, timeNow * 100, otherInterval, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
 
         // when
@@ -489,9 +490,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
     @Test
     public void h50_whenAllTasksDeactivate__engineStops() {
         // with
-        prepTask(true, 2, 0, FakeConfig.UNIT_2, void_1);
-        prepTask(true, 1, 0, FakeConfig.UNIT_2, void_3_nReps_1_storeTime);
-        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(true, 2, 0, FakeConfig.UNIT_2, void_1);
+        TestUtils.prepTask(true, 1, 0, FakeConfig.UNIT_2, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
 
         // when
@@ -508,7 +509,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         // (TaskRunner stops engine - no active tasks left)
         // + some margin (...stop and verify here)
         final int interval = (int) void_1.interval;
-        int timeoutMs = (int) (10 + fConfig.DELAY_INSTANT_RUN_ONCE + 10 + interval + interval * 10);
+        int timeoutMs = (int) (10 + fConfig.DELAY_INSTANT_RUN_ONCE + 10 + interval + interval * 3);
 
         WaitingThread waitingThread = WaitingUtils.justStartWaiting(timeoutMs, interval / 4);
         runnerVoid.startTaskLoop(null);
@@ -521,13 +522,5 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         verify(engineVoid, times(2)).startLoop(any(), anyLong());
         verify(engineVoid, times(3)).stopLoop();
         assertFalse(engineVoid.isRunning());
-    }
-
-    // ============================================================================================
-    private void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
-        task.active = active;
-        task.nReps = nReps;
-        task.timeNextRun = timeNextRun;
-        task.interval = interval;
     }
 }

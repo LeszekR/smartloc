@@ -29,6 +29,7 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerV
 import smartloc.globals.utils.UtilsTime;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
+import smartloc.unitTestTools.TestUtils;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -346,6 +347,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         int void1Interval = (int) void_1.interval;
         int void3Interval = (int) void_3_nReps_1_storeTime.interval;
         void_4_nReps_3_storeTime_runSetter.active = false;
+        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
 
         System.out.println("\n\t== case 1 ==============================\n");
@@ -425,9 +427,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         // - start and stop - interval only sets in enableTask or runAllTasks
         // - check its interval
         // FakeTaskRunnerVoid starts with tasks that should set the interval to void_1.interval
-        void_1.nReps = null;
-        void_1.active = true;
-        void_1.timeNextRun = 0;
+        TestUtils.prepTask(true, null, 0, void_1.interval, void_1);
         runnerVoid.startTaskLoop(null);
         runnerVoid.stopTaskLoop();
         nAdjustStart += 1;
@@ -524,7 +524,8 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
     @Test
     public void j10_runAllTasks__runsTasks_inOrderOfAddingTasks() {
-        doNothing().when(engineVoid).startLoop(any(), anyLong());
+        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+        doNothing().when(engineVoid).restartLoop(eq(null), anyLong());
         void_3_nReps_1_storeTime.nReps = null;
         void_4_nReps_3_storeTime_runSetter.nReps = null;
 

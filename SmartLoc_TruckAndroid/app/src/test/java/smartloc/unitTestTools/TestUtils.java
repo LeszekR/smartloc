@@ -1,6 +1,7 @@
 package smartloc.unitTestTools;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import org.powermock.api.mockito.PowerMockito;
 
 import java.lang.reflect.Field;
@@ -8,6 +9,8 @@ import java.lang.reflect.Modifier;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
+
+import smartloc.globals.components.taskRunner.LoopTask;
 
 import static org.mockito.Mockito.when;
 
@@ -130,5 +133,12 @@ public final class TestUtils {
         final Instant instant = Instant.ofEpochMilli(millis);
         when(System.currentTimeMillis()).thenReturn(instant.toEpochMilli());
 //        doReturn(instant.toEpochMilli()).when(timeNowMillis());
+    }
+
+    public static void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
+        task.active = active;
+        task.nReps = nReps;
+        task.timeNextRun = timeNextRun;
+        task.interval = interval;
     }
 }
