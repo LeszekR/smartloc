@@ -109,6 +109,11 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         super.adjustEngineSpeedIfShould(forceRestart, problems, timeNow);
     }
 
+    @Override
+    public void setSuccessDependantTasks() {
+        super.setSuccessDependantTasks();
+    }
+
     public static String getTaskStorageId(@NonNull Enum<?> id) {
         return TaskRunner.getTaskStorageId(id);
     }
@@ -127,6 +132,10 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
     public long getLoopInterval() {
         return loopInterval;
+    }
+
+    public void setLoopInterval(long interval){
+        loopInterval = interval;
     }
 
     public LoopTask addTask(

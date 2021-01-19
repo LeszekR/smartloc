@@ -46,8 +46,6 @@ public class Sender implements ILoopTaskSuccessChecker {
     private int msUntilTrySend;
 
 
-    // CONSTRUCTOR
-    // =============================================================================================
     @Inject
     public Sender(
             @NonNull Config config,
@@ -76,7 +74,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     // ============================================================================================
     @Override
     public boolean shouldRun(Enum id) {
-        // TODO return true if SEND_OLC_PACKETS was successfull - all old packets have been sent
+        // TODO return true if SEND_OLD_PACKETS was successfull - all old packets have been sent
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;

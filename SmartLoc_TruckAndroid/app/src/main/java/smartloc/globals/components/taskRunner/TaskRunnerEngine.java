@@ -66,7 +66,7 @@ public abstract class TaskRunnerEngine<T> {
      * @param problems <tt>ArrayList</tt> of {@link Problems}
      * @param interval frequency with wich to call parent <tt>{@link TaskRunner#runAllTasks(T)}</tt>
      */
-    void restartLoop(ProblemArr problems, long interval) {
+    protected void restartLoop(ProblemArr problems, long interval) {
         stopLoop();
         startLoop(problems, interval);
     }

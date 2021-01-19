@@ -57,8 +57,8 @@ public final class TestUtils {
 
             // TODO remove after tests
             System.out.println(String.format(
-                    "Class: %s, oldValue: %d, newValue: %d",
-                    object.getClass().getSimpleName(), oldValue, newValue));
+                    "Class: %s, oldValue: %d, newValue: %d, field: %s",
+                    object.getClass().getSimpleName(), oldValue, newValue, fieldName));
 
         } catch (NoSuchFieldException e) {
             e.printStackTrace();

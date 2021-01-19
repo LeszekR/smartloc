@@ -330,7 +330,7 @@ public abstract class TaskRunner<T> {
                     continue;
 
                 // TODO TU PRZERWAŁEM: modify nextRunSetter? - not only deactivate but also set specific time of next run?
-                //  (careful - uncomment this and tests will fail - TaskRunnerEngine will keep at DELAY_INSTANT_RUN_ONCE forever
+                //  (careful - uncomment this and tests will fail - TaskRunnerEngine will keep interval = DELAY_INSTANT_RUN_ONCE forever
 //                if (task.nextRunSetter == null)
                     setTaskNextRun(task, timeNow);
 
@@ -460,7 +460,8 @@ public abstract class TaskRunner<T> {
         engine.restartLoop(problems, minInterval);
     }
 
-    private void setSuccessDependantTasks() {
+    @VisibleForTesting
+    protected void setSuccessDependantTasks() {
         for (LoopTask task : tasks)
             if (task.nextRunSetter != null)
                 setTaskActive(task.id, task.nextRunSetter.shouldRun(task.id));
@@ -491,8 +492,10 @@ public abstract class TaskRunner<T> {
 
             if (!task.active)
                 continue;
-            if (taskRepsFinished(task))
-                continue;
+
+            // TODO restore if task with nReps = 0 should remain active (for now it should get deactivated)
+//            if (taskRepsFinished(task))
+//                continue;
 
             // TODO test-cleanup: remove log after tests
 //            System.out.println("getMinIntervalOfActiveTasks() task.interval: " + task.interval + ", minInterval: " + minInterval + ", task.id: " + task.id);
@@ -524,7 +527,7 @@ public abstract class TaskRunner<T> {
      */
     private long timeToNextRun(@NonNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", taks.timeNextRun: " + task.timeNextRun % 10000 + ", task: " + task.id);
+        System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.timeNextRun % 10000 + ", task: " + task.id);
 
         return Math.max(
                 task.timeNextRun - timeNow,

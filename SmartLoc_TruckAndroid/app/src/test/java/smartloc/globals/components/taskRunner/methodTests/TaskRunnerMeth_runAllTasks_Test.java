@@ -38,6 +38,7 @@ import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -46,6 +47,8 @@ import static org.mockito.Mockito.verify;
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runAllTasks_Test {
+
+    private final String TAG = getClass().getSimpleName();
 
     private FakeConfig fConfig;
     private StorageBase fStorage;
@@ -90,7 +93,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
 
         // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
     }
 
 
@@ -112,7 +115,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         void_4_nReps_3_storeTime_runSetter.active = true;
 
         // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         runnerVoid.runAllTasks(null);
 
@@ -303,24 +306,24 @@ public class TaskRunnerMeth_runAllTasks_Test {
         // TIME CALCULATION
         int intervalMs = 10;
         int timeoutMs = (int) (
-        // (TaskRunner calls adjustEngineSpeedIfShould(true, ...) - this is how startLoop() works)
-        // (at start interval = DELAY_INSTANT_RUN_INTERVAL)
-        // (create TimerTask  = 10)
+                // (TaskRunner calls adjustEngineSpeedIfShould(true, ...) - this is how startLoop() works)
+                // (at start interval = DELAY_INSTANT_RUN_INTERVAL)
+                // (create TimerTask  = 10)
                 10 + fConfig.DELAY_INSTANT_RUN_ONCE
-        // (=> 1:all tasks run)
-        // (TaskRunner calls adjustEngineSpeedIfShould(false, ...) - setting loopInterval to void_1)
-        // (create TimerTask  = 10)
-                + 10 + void_1.interval
-        // (=> 2:void_1 runs)
-        // (TaskRunner DOES NOT call adjustEngineSpeedIfShould(false, ...) - loopInterval remains = void_1.interval)
-                + void_1.interval
-        // (=> 3:void_1 runs)
-                + void_1.interval
-        // (=> 4:void_1 runs, 2:void_3 runs)
-                + void_1.interval
-        // (=> 5:void_1 runs)
-        // (test margin < void_1.interval ...stop and verify here)
-                + void_1.interval / 2);
+                        // (=> 1:all tasks run)
+                        // (TaskRunner calls adjustEngineSpeedIfShould(false, ...) - setting loopInterval to void_1)
+                        // (create TimerTask  = 10)
+                        + 10 + void_1.interval
+                        // (=> 2:void_1 runs)
+                        // (TaskRunner DOES NOT call adjustEngineSpeedIfShould(false, ...) - loopInterval remains = void_1.interval)
+                        + void_1.interval
+                        // (=> 3:void_1 runs)
+                        + void_1.interval
+                        // (=> 4:void_1 runs, 2:void_3 runs)
+                        + void_1.interval
+                        // (=> 5:void_1 runs)
+                        // (test margin < void_1.interval ...stop and verify here)
+                        + void_1.interval / 2);
 
         WaitingThread waitingThread = WaitingUtils.justStartWaiting(timeoutMs, intervalMs);
         runnerVoid.runAllTasks(null);
@@ -471,6 +474,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         // verify
         // - few-reps task should have only run so many times
         // - few-reps task should have nReps = 0 afterwards
+        // - few-reps task should be deactivated afterwards
         // - TaskRunner should have adjusted interval
         // - adjustEngineSpeedIfShould called 4 times
         nVoid_1 += 2;
@@ -501,7 +505,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
         LoopTask task = void_3_nReps_1_storeTime;
         task.nReps = null;
         taskStorageId = FakeTaskRunnerVoid.getTaskStorageId(task.id);
-        taskTime =  fStorage.readLong(taskStorageId);
+        taskTime = fStorage.readLong(taskStorageId);
         assertEquals(-1, taskTime);  // StorageBase returns default -1 if long has not been saved yet
 
         runnerVoidSpy.runAllTasks(null);
@@ -510,7 +514,7 @@ public class TaskRunnerMeth_runAllTasks_Test {
 //        verify(taskOwnerWithSuccess, times(1)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
         verify(runnerVoidSpy, times(1)).adjustEngineSpeedIfShould(eq(false), eq(null), acLong.capture());
 
-        taskTime =  fStorage.readLong(taskStorageId);
+        taskTime = fStorage.readLong(taskStorageId);
         assertTrue(taskTime > 0);
 
         final long expected = acLong.getValue() + task.interval;
@@ -556,7 +560,46 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
     @Test
     public void j12_for_impreciseTimer__with_taskDue_10MsAfterNow__runsTheTask() {
-        doReturn(500L).when(utilsTime).nowMillis();
-        assertEquals(500L, utilsTime.nowMillis());
+        long mockTime = 1000L;
+        doReturn(mockTime).when(utilsTime).nowMillis();
+        assertEquals(mockTime, utilsTime.nowMillis());
+
+        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+        doReturn(true).when(engineVoid).isRunning();
+
+        // 1. task.timeNextRun is MORE than Config.INTERVAL_MARGIN later than now()
+        // ...........................................................
+        System.out.println("\n\n\t==== task not due (should NOT run) =====\n");
+        void_1.timeNextRun = mockTime + fConfig.INTERVAL_MARGIN + 1;
+        assertTrue(mockTime < void_1.timeNextRun);
+        runnerVoid.runAllTasks(null);
+        verify(taskOwner, never()).VOID_1_action();
+
+
+        // 2. task.timeNextRun is more than now() - but LESS than Config.INTERVAL_MARGIN later 
+        // ...........................................................
+        System.out.println("\n\n\t==== task not due, but by less than margin (should run) =====\n");
+        void_1.timeNextRun = mockTime + fConfig.INTERVAL_MARGIN - 1;
+        assertTrue(mockTime < void_1.timeNextRun);
+        runnerVoid.runAllTasks(null);
+        verify(taskOwner, times(1)).VOID_1_action();
+
+
+        // 3. task.timeNextRun just now
+        // ...........................................................
+        System.out.println("\n\n\t==== task due exactly now (should run) =====\n");
+        void_1.timeNextRun = mockTime;
+        assertEquals(mockTime, void_1.timeNextRun);
+        runnerVoid.runAllTasks(null);
+        verify(taskOwner, times(2)).VOID_1_action();
+
+
+        // 3. task.timeNextRun already passed 
+        // ...........................................................
+        System.out.println("\n\n\t==== task timeNextRun has passed some time ago (should run) =====\n");
+        void_1.timeNextRun = mockTime - 1;
+        assertTrue(mockTime > void_1.timeNextRun);
+        runnerVoid.runAllTasks(null);
+        verify(taskOwner, times(3)).VOID_1_action();
     }
 }

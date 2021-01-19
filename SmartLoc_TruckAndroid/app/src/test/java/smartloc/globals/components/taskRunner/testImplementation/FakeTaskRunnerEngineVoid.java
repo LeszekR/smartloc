@@ -18,6 +18,15 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
     private final FakeTaskRunnerEngineVoid thisEngine = this;
     private long interval;
 
+    public FakeTaskRunnerEngineVoid() {
+        super();
+//        timeUnit = TimeUnit.MILLISECONDS;
+    }
+
+    @Override
+    public void restartLoop(ProblemArr problems, long interval){
+        super.restartLoop(problems, interval);
+    }
 
     @Override
     public void startLoop(@Nullable ProblemArr problems, long interval) {
@@ -26,13 +35,27 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
         super.startLoop(problems, interval);
     }
 
+//    @Override
+//    @NotNull
+//    protected Runnable makeRunnable() {
+//        return new Runnable() {
+//            @Override
+//            public void run() {
+//                long thId = Thread.currentThread().getId();
+//                System.out.println("#### [" + thId + "] (TaskRunnerEngine.runListenerTasks(), time: " + getTimeMsNs() + ", interval: " + interval + ") ####");
+//                thisEngine.runListenerTasks(null);
+//            }
+//        };
+//    }
+
     @Override
     @NotNull
     protected TimerTask makeTimerTask() {
         return new TimerTask() {
             @Override
             public void run() {
-                System.out.println("#### (TaskRunnerEngine.runListenerTasks(), time: " + getTimeMsNs() + ", interval: " + interval + ") ####");
+                long thId = Thread.currentThread().getId();
+                System.out.println("#### [" + thId + "] (TaskRunnerEngine.runListenerTasks(), time: " + getTimeMsNs() + ", interval: " + interval + ") ####");
                 thisEngine.runListenerTasks(null);
             }
         };

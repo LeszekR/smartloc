@@ -12,16 +12,12 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
     @Override
     public boolean shouldRun(Enum<?> id) {
-        return successMap.get(id);
+        return shouldRunMap.get(id);
     }
 
 
     @Getter
-    private final HashMap<Enum<?>, Boolean> successMap = new HashMap<>();
-
-    public void setTaskSuccess(EFakeTask id, boolean success){
-        successMap.put(id, success);
-    }
+    private final HashMap<Enum<?>, Boolean> shouldRunMap = new HashMap<>();
 
 
     // ============================================================================================
