@@ -134,6 +134,10 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         return loopInterval;
     }
 
+    public void setLoopNextTime(long timeMs) {
+        loopNextTime = timeMs;
+    }
+
     public void setLoopInterval(long interval){
         loopInterval = interval;
     }

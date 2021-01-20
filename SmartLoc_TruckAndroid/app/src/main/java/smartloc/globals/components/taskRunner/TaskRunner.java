@@ -23,7 +23,95 @@ import static smartloc.test_helpers.TestUtils.getTimeMs;
 import static smartloc.test_helpers.TestUtils.getTimeMsNs;
 import static smartloc.test_helpers.TestUtils.getTimeNs;
 
-
+/**
+ * Runs periodic and single {@link LoopTask}s.
+ * <br><br>
+ * Its method {@link TaskRunner#runAllTasks(Object)} is triggered
+ * by its {@link TaskRunnerEngine} periodically. The run-interval is adjusted to the shortest necessary
+ * for all the tasks to keep their pace set by their <tt>interval</tt>. {@link LoopTask} with longer
+ * interval will only run every few calls to <tt>runAllTasks()</tt>.
+ * <br><br>
+ * Running task just once is controlled by the {@link LoopTask#nReps} = 1. In such a case the <tt>LoopTask</tt>
+ * will be disabled in {@link TaskRunner#setTaskNextRun(LoopTask, long)}.
+ * <br>
+ * Running task immediately is controlled by the {@link TaskEnableParams#forceRestart} = TRUE.
+ * Task enabled with such params will run {@link Config#DELAY_INSTANT_RUN_ONCE}.
+ * <br><br>
+ * After each run of <tt>runAllTasks()</tt> <tt>loopInterval</tt> is adjusted in
+ * {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}. If <tt>forceRestart=true</tt>
+ * then the {@link TaskRunnerEngine} is restarted immediately with just mimimum delay of
+ * {@link Config#DELAY_INSTANT_RUN_ONCE}, and then immediately adjusted again to one of the following two:
+ * either {@link LoopTask#timeNextRun} less <tt>System.currentTimeInMillis()</tt> or
+ * {@link LoopTask#interval} depending which is shorter.
+ * <br><br>
+ * <tt>TaskRunner</tt> implementation may pass an argument to its {@link LoopTask#callback}s. It 
+ * can be <tt>null</tt> and then <tt>T</tt> must be set to <tt>Void</tt>. The {@link TaskRunnerEngine}
+ * must be parametrized with the same <tt>T</tt>. The <tt>TaskRunnerEngine</tt> implementation 
+ * must pass the argument to <tt>TaskRunner.runAllTasks(T)</tt>.
+ * <br><br>
+ * In order to minimize frequency of {@link TaskRunnerEngine} restarts <tt>TaskRunner</tt> observes the following rules:
+ * <ul>
+ *     <li> If freshly enabled {@link LoopTask} is enabled with {@link TaskEnableParams#forceRestart}=FALSE
+ *     and its <tt>timeNextRun</tt> falls BETWEEN <tt>TaskRunner.loopNextTime</tt> and
+ *     <tt>loopNextTime</tt> + <tt>loopInterval</tt> then the task will run
+ *     at the closest call to {@link TaskRunner#runAllTasks(Object)}, and then will fall into its
+ *     rythm set by its <tt>interval</tt>,</li>
+ *
+ *     <li>If freshly enabled {@link LoopTask} is enabled with {@link TaskEnableParams#forceRestart}=FALSE
+ *     and its <tt>timeNextRun</tt> falls AFTER <tt>loopNextTime</tt> + <tt>loopInterval</tt>
+ *     then the task will wait and run at the call to {@link TaskRunner#runAllTasks(Object)} which directly
+ *     precedes the <tt>LoopTask.nextTimeRun</tt> and then will fall into its
+ *     rythm set by its <tt>interval</tt>,</li>
+ *
+ *     <li> If {@link LoopTask} was just enabled with {@link TaskEnableParams#forceRestart}=TRUE
+ *     then the <tt>TaskRunnerEngine</tt> is restarted immediately (with delay = {@link Config#DELAY_INSTANT_RUN_ONCE}),
+ *     the task immediately runs, and then {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}
+ *     is called and the <tt>TaskRunnerEngine.interval</tt> is adjusted as explainded above.
+ * </ul>
+ * <br><br>
+ * Those rules lead to the following time-scenarios while enabling tasks (here are basic variations,
+ * others can be deducted based on them):
+ * <br><br>
+ * <br> LEGEND
+ * <br> t - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+ * <br> s - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+ * <br> i - engine restarts once with interval = shortest task interval
+ * <br>
+ * <br> 0 - task is enabled but does not run
+ * <br> 1 - task is enabled and runs immediately
+ * <br> 2 - task runs sooner than its interval
+ * <br>
+ * <br><br><code>
+ * <br> NO FORCE-RESTART
+ * <br> engine_____  ---\--------\--\--\--\--\--\--\-
+ * <br> interval__8  ---\--------\--------\--------\-
+ * <br> interval__2  ----------0-2--\--\--\--\--\--\-
+ * <br>
+ * <br> engine_____  ---\--------\-s--\--\--\--\--\--
+ * <br> interval: 8  ---\--------\-------2--------\--
+ * <br> interval: 2  --------------1--\--\--\--\--\--
+ * <br>
+ * <br> engine_____  --\--\--\--\--\--\--\--\--\--\--
+ * <br> interval: 8  -------0------2--------\--------
+ * <br> interval: 2  --\--\--\--\--\--\--\--\--\--\--
+ * <br>
+ * <br>
+ * <br> WITH FORCE-RESTART
+ * <br> engine_____  ---\------t-i--\--\--\--\--\--\-
+ * <br> interval: 8  ---\--------\--------\--------\-
+ * <br> interval: 2  ----------1-2--\--\--\--\--\--\-
+ * <br>
+ * <br> engine_____  ---\--------\-s--\--\--\--\--\--
+ * <br> interval: 8  ---\--------\-------2--------\--
+ * <br> interval: 2  --------------1--\--\--\--\--\--
+ * <br>
+ * <br> engine_____  --\--\-s--\--\--\--\--\--\--\--\
+ * <br> interval: 8  -------1--------\--------\-----\
+ * <br> interval: 2  --\--\-2--\--\--\--\--\--\--\--\
+ * </code>
+ * <br><br>
+ * @param <T> type of argument passed in {@link TaskRunner#runAllTasks(Object)}
+ */
 public abstract class TaskRunner<T> {
 
     public String getMyId() {
@@ -42,6 +130,7 @@ public abstract class TaskRunner<T> {
 
     protected final ArrayList<LoopTask> tasks = new ArrayList<>();
     protected long loopInterval;
+    protected long loopNextTime;
 
 
     /**
@@ -179,6 +268,9 @@ public abstract class TaskRunner<T> {
      * @param params <tt>{@link TaskEnableParams}</tt> enable params
      */
     public synchronized void enableTask(@NonNull Enum<?> id, @Nullable TaskEnableParams params) {
+        // TODO test-cleanup: remove log after tests
+        System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
+
         if (params == null)
             params = new TaskEnableParams();
 
@@ -289,6 +381,7 @@ public abstract class TaskRunner<T> {
         long timeNow = timeMillisNow();
 
         ArrayList<LoopTask> tasksReadyToRun = getRunList_andSetNextRuns(timeNow);
+        loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after tests
         System.out.println("\t----- running -> time: " + getTimeMsNs() + " -----------------");
@@ -381,7 +474,14 @@ public abstract class TaskRunner<T> {
 
 
     /**
-     * We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
+     * VERSION 1:
+     * <br>We check if <tt>task.timeNextRun</tt> falls between this and next <tt>runAllTasks()</tt>
+     * call times. If it does - we will speed-up the <tt>task</tt> call to run it now and by doing so
+     * to level its period with already running <tt>tasks</tt> periods. This will spare
+     * {@link TaskRunnerEngine#restartLoop(ProblemArr, long)} calls.
+     * <br><br>
+     * VERSION 2:
+     * <br>We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
      * <tt>{@link Config#INTERVAL_MARGIN}</tt> ms to make sure that <tt>runAllTasks()</tt> runs the
      * task even when slightly imprecise time is returned by the OS (computer clock does not
      * guarantee full precision).
@@ -391,7 +491,8 @@ public abstract class TaskRunner<T> {
      * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
-        return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
+        return task.timeNextRun > timeNow + loopInterval;
+//        return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 
 
@@ -441,7 +542,8 @@ public abstract class TaskRunner<T> {
         // is set to DELAY_INSTANT_RUN_ONCE
         // ... as a result minInterval==loopInterval AND the engine is NOT running so without
         // checking if engine.isRunning() the engine will not be started
-        if (minInterval == loopInterval && engine.isRunning() && !forceRestart)
+        if ((timeNow + minInterval) == loopNextTime && engine.isRunning() && !forceRestart)
+//        if (minInterval == loopInterval && engine.isRunning() && !forceRestart)
             return;
 
         // TODO remove log after test

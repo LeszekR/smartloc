@@ -8,7 +8,6 @@ import lombok.NoArgsConstructor;
  */
 @NoArgsConstructor
 @AllArgsConstructor
-//@Builder
 public final class TaskEnableParams {
 
     /**

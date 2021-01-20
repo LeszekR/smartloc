@@ -1,32 +1,14 @@
 package smartloc.globals.components.taskRunner.methodTests;
 
-import org.junit.After;
-import org.junit.Before;
 import org.junit.FixMethodOrder;
-import org.junit.Rule;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.MethodSorters;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
-import org.mockito.Spy;
-import org.mockito.junit.MockitoJUnit;
-import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 
-import androidx.test.core.app.ApplicationProvider;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
-import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
@@ -47,66 +29,7 @@ import static org.mockito.Mockito.verify;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_adjustEngineSpeed_Test {
-
-    private final String TAG = getClass().getSimpleName();
-
-
-    private FakeConfig fConfig;
-    private StorageBase fStorage;
-
-    private FakeTaskRunnerVoid runnerVoid;
-    private LoopTask void_1;
-    private LoopTask void_3_nReps_1_storeTime;
-    private LoopTask void_4_nReps_3_storeTime_runSetter;
-
-    private FakeTaskRunnerInput runnerInput;
-    LoopTask input_1_nReps_2;
-    LoopTask input_1_runSetter;
-    LoopTask input_2;
-    LoopTask input_3_storeTime_runSetter;
-
-    @Spy private UtilsTime utilsTime;
-    @Spy private FakeTaskRunnerEngineVoid engineVoid;
-    @Spy private FakeTaskRunnerEngineInput engineInput;
-    @Spy private FakeTaskOwner taskOwner;
-    @Spy private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
-    @Captor private ArgumentCaptor<Integer> acInteger;
-    @Captor private ArgumentCaptor<ProblemArr> acProblemArr;
-
-    @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
-
-
-    // =============================================================================================
-    @Before
-    public void setUp() throws Exception {
-        fConfig = new FakeConfig();
-        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
-        utilsTime = spy(new UtilsTime());
-
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
-        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
-        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
-        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
-
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
-        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
-        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
-        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
-
-        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
-    }
-
-
-    @After
-    public void tearDown() throws Exception {
-        fStorage = null;
-        runnerVoid = null;
-        runnerInput = null;
-    }
-
+public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
 
     /**
      * adjustEngineSpeed_ifShould()
@@ -140,34 +63,69 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test {
         // takes to calculation tasks which have nReps and nReps > 0
     }
 
+    
+
 
     @Test
-    public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
+    public void c11_ifNewIntervalSameAsOld_and_noForceRestart__doesNothing_andEngineKeepsRunning() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         doReturn(true).when(engineVoid).isRunning();
-        long exp;
+        long timeNow = 1000L;
+        long expInterval = 100;
 
         // with - loopInterval = 2
-        exp = 2;
         TestUtils.prepTask(false, null, 0, 1, void_1);
-        TestUtils.prepTask(true, null, 0, exp, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
-        runnerVoid.adjustEngineSpeedIfShould(true, null, 100L);
-        assertEquals(exp, runnerVoid.getLoopInterval());
+        TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, expInterval * 2, void_4_nReps_3_storeTime_runSetter);
+        runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
+        runnerVoid.setLoopNextTime(timeNow + expInterval);  // this is done in runAllTasks()
+        runnerVoid.adjustEngineSpeedIfShould(false, null, timeNow + expInterval);
+        assertEquals(expInterval, runnerVoid.getLoopInterval());
         verify(engineVoid, times(1)).restartLoop(any(), anyLong());
 
         // when
         // - some task deactivated, other activated - but new interval same as TaskRunner.loopInterval
         // - adjustEngineSpeedIfShould with forceRestart = false
-        TestUtils.prepTask(true, null, 0, exp, void_1);
-        TestUtils.prepTask(false, null, 0, 1, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
-        runnerVoid.adjustEngineSpeedIfShould(false, null, 100L);
+        timeNow = timeNow + expInterval / 2;  // this is done in enableTask()
+        TestUtils.prepTask(true, null, timeNow + expInterval, expInterval, void_1);
+        TestUtils.prepTask(false, null, 0, expInterval / 2, void_3_nReps_1_storeTime);
+//        TestUtils.prepTask(true, null, 0, expInterval * 2, void_4_nReps_3_storeTime_runSetter);
+        runnerVoid.adjustEngineSpeedIfShould(false, null, timeNow);
 
         // then - interval not changed, engine not restarted
-        assertEquals(exp, runnerVoid.getLoopInterval());
+        assertEquals(expInterval, runnerVoid.getLoopInterval());
         verify(engineVoid, times(1)).restartLoop(any(), anyLong());
     }
+//    @Test
+//    public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
+//        doNothing().when(engineVoid).restartLoop(any(), anyLong());
+//        doReturn(true).when(engineVoid).isRunning();
+//        long timeNow = 1000L;
+//        long expInterval = 100;
+//
+//        // with - loopInterval = 2
+//        TestUtils.prepTask(false, null, 0, 1, void_1);
+//        TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
+//        TestUtils.prepTask(true, null, 0, expInterval * 2, void_4_nReps_3_storeTime_runSetter);
+//        runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
+//        runnerVoid.setLoopNextTime(timeNow + expInterval);  // this is done in runAllTasks()
+//        runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
+//        assertEquals(expInterval, runnerVoid.getLoopInterval());
+//        verify(engineVoid, times(1)).restartLoop(any(), anyLong());
+//
+//        // when
+//        // - some task deactivated, other activated - but new interval same as TaskRunner.loopInterval
+//        // - adjustEngineSpeedIfShould with forceRestart = false
+//        timeNow = timeNow + expInterval / 2;  // this is done in enableTask()
+//        TestUtils.prepTask(true, null, timeNow + expInterval, expInterval, void_1);
+//        TestUtils.prepTask(false, null, 0, expInterval / 2, void_3_nReps_1_storeTime);
+////        TestUtils.prepTask(true, null, 0, expInterval * 2, void_4_nReps_3_storeTime_runSetter);
+//        runnerVoid.adjustEngineSpeedIfShould(false, null, timeNow);
+//
+//        // then - interval not changed, engine not restarted
+//        assertEquals(expInterval, runnerVoid.getLoopInterval());
+//        verify(engineVoid, times(1)).restartLoop(any(), anyLong());
+//    }
 
 
     @Test
