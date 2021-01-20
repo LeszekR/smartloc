@@ -275,7 +275,8 @@ public abstract class TaskRunner<T> {
             params = new TaskEnableParams();
 
         LoopTask task = getTask(id);
-        if (task.active && engine.isRunning() && !params.forceRestart)
+//        if (task.active && task.nRepsEqual(params.nReps) && engine.isRunning() && !params.forceRestart)
+        if (task.active && task.nRepsEqual(params.nReps) && engine.isRunning() && !params.runOnStart && !params.forceRestart)
             return;
 
         task.active = true;
@@ -287,7 +288,8 @@ public abstract class TaskRunner<T> {
         else
             setTaskTime(task, timeNow + task.interval);
 
-        adjustEngineSpeedIfShould(false, null, timeNow);
+        adjustEngineSpeedIfShould(params.forceRestart, null, timeNow);
+//        adjustEngineSpeedIfShould(false, null, timeNow);
     }
 
 
@@ -381,6 +383,8 @@ public abstract class TaskRunner<T> {
         long timeNow = timeMillisNow();
 
         ArrayList<LoopTask> tasksReadyToRun = getRunList_andSetNextRuns(timeNow);
+
+        // time has changed, but for now we plan with old interval
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after tests
@@ -422,7 +426,7 @@ public abstract class TaskRunner<T> {
                 if (!shouldRunTask(task, timeNow))
                     continue;
 
-                // TODO TU PRZERWAŁEM: modify nextRunSetter? - not only deactivate but also set specific time of next run?
+                // TODO modify nextRunSetter? - not only deactivate but also set specific time of next run?
                 //  (careful - uncomment this and tests will fail - TaskRunnerEngine will keep interval = DELAY_INSTANT_RUN_ONCE forever
 //                if (task.nextRunSetter == null)
                     setTaskNextRun(task, timeNow);
@@ -550,6 +554,9 @@ public abstract class TaskRunner<T> {
         long intervalBefore = loopInterval;
 
         loopInterval = minInterval;
+
+        // interval has changed, we need to adjust new next time
+        loopNextTime = timeNow + loopInterval;
 
         // TODO remove log after test
         System.out.println(getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);

@@ -102,4 +102,10 @@ public class LoopTask {
      */
     @Nullable
     public Integer nReps;
+
+    public boolean nRepsEqual(@Nullable Integer nRepsCompare) {
+        if (nReps == null)
+            return nRepsCompare == null;
+        return nReps.equals(nRepsCompare);
+    }
 }
