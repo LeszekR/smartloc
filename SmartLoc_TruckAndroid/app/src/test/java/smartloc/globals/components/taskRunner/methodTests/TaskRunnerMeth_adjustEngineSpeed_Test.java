@@ -203,8 +203,6 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
 
-        // TODO TU PRZERWAŁEM - test niestabilny
-
         System.out.println("\n\n\t== case 4 ==============================\n");
 
         // WITH RUN-ON-START
@@ -309,7 +307,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, false));
+        runnerVoid.enableTask(void_3_nReps_1_storeTime.id, new TaskEnableParams(true, null, false));
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
         runnerVoid.stopTaskLoop();
 
@@ -322,6 +320,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
     }
+
+
 //    @Test
 //    public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
 //        doNothing().when(engineVoid).restartLoop(any(), anyLong());

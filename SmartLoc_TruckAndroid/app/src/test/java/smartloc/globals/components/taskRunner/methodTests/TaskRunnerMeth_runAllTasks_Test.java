@@ -331,6 +331,8 @@ public class TaskRunnerMeth_runAllTasks_Test {
         WaitingUtils.joinWaitingThread(waitingThread);
         runnerVoid.stopTaskLoop();
 
+        // TODO TU PRZERWAŁEM - test RED
+
         verify(taskOwner, times(5)).VOID_1_action();
         verify(taskOwner, times(2)).VOID_3_NREPS_1_STORETIME_action();
         verify(taskOwnerWithSuccess, times(1)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
