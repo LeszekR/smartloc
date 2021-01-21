@@ -27,65 +27,9 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 
-//@RunWith(RobolectricTestRunner.class)
-//@FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
-    //
-//    private final String TAG = getClass().getSimpleName();
-//
-//    private FakeConfig fConfig;
-//    private StorageBase fStorage;
-//
-//    private FakeTaskRunnerVoid runnerVoid;
-//    private LoopTask void_1;
-//    private LoopTask void_3_nReps_1_storeTime;
-//    private LoopTask void_4_nReps_3_storeTime_runSetter;
-//
-//    private FakeTaskRunnerInput runnerInput;
-//    LoopTask input_1_nReps_2;
-//    LoopTask input_1_runSetter;
-//    LoopTask input_2;
-//    LoopTask input_3_storeTime_runSetter;
-//
-//    @Spy private UtilsTime utilsTime;
-//    @Spy private FakeTaskRunnerEngineVoid engineVoid;
-//    @Spy private FakeTaskRunnerEngineInput engineInput;
-//    @Spy private FakeTaskOwner taskOwner;
-//    @Spy private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
+
     @Captor private ArgumentCaptor<Integer> captor = ArgumentCaptor.forClass(Integer.class);
-//
-//    @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
-//
-//
-//    // =============================================================================================
-//    @Before
-//    public void setUp() throws Exception {
-//        fConfig = new FakeConfig();
-//        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
-//        utilsTime = spy(new UtilsTime());
-//
-//        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
-//        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
-//        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
-//        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
-//
-//        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
-//        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-//        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
-//        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
-//        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
-//
-//        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-//        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
-//    }
-//
-//
-//    @After
-//    public void tearDown() throws Exception {
-//        fStorage = null;
-//        runnerVoid = null;
-//        runnerInput = null;
-//    }
 
 
     // RUNALLTASKS()
@@ -317,8 +261,6 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         WaitingUtils.joinWaitingThread(waitingThread);
         runnerVoid.stopTaskLoop();
 
-        // TODO TU PRZERWAŁEM - test RED
-
         verify(taskOwner, times(6)).VOID_1_action();
         verify(taskOwner, times(3)).VOID_3_NREPS_1_STORETIME_action();
         verify(taskOwnerWithSuccess, times(1)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
@@ -522,6 +464,8 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         // ...........................................................
         FakeTaskOwner.getTasksList().clear();
         runnerVoid.runAllTasks(null);
+        assertFalse(engineVoid.isRunning());
+        assertFalse(engineInput.isRunning());
         assertEquals(void_1.id, FakeTaskOwner.getTasksList().poll());
         assertEquals(void_3_nReps_1_storeTime.id, FakeTaskOwner.getTasksList().poll());
         assertEquals(void_4_nReps_3_storeTime_runSetter.id, FakeTaskOwner.getTasksList().poll());

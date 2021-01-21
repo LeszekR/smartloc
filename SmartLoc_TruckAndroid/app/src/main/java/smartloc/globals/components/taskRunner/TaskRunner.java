@@ -37,8 +37,9 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * Running task immediately is controlled by the {@link TaskEnableParams#forceRestart} = TRUE.
  * Task enabled with such params will run {@link Config#DELAY_INSTANT_RUN_ONCE}.
  * <br><br>
- * After each run of <tt>runAllTasks()</tt> <tt>loopInterval</tt> is adjusted in
- * {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}. If <tt>forceRestart=true</tt>
+ * After each run of <tt>runAllTasks()</tt> - and after each {@link TaskRunner#enableTask(Enum, TaskEnableParams)},
+ * or {@link TaskRunner#disableTask(Enum)} - <tt>loopInterval</tt> is adjusted in
+ * {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}. If any task is due at this moment
  * then the {@link TaskRunnerEngine} is restarted immediately with just mimimum delay of
  * {@link Config#DELAY_INSTANT_RUN_ONCE}, and then immediately adjusted again to one of the following two:
  * either {@link LoopTask#timeNextRun} less <tt>System.currentTimeInMillis()</tt> or
@@ -63,10 +64,16 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  *     precedes the <tt>LoopTask.nextTimeRun</tt> and then will fall into its
  *     rythm set by its <tt>interval</tt>,</li>
  *
- *     <li> If {@link LoopTask} was just enabled with {@link TaskEnableParams#forceRestart}=TRUE
- *     then the <tt>TaskRunnerEngine</tt> is restarted immediately (with delay = {@link Config#DELAY_INSTANT_RUN_ONCE}),
- *     the task immediately runs, and then {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}
- *     is called and the <tt>TaskRunnerEngine.interval</tt> is adjusted as explainded above.
+ *     <li>If {@link LoopTask} enabled earlier, now active, has {@link LoopTask#interval}
+ *     longer than current {@link TaskRunner#loopInterval} then it will always run one <tt>loopInterval</tt>
+ *     early of time set by its last run time and its <tt>interval</tt>. It is the result of running
+ *     tasks taking always a chunk of time while {@link TaskRunnerEngine} (like <tt>java.util.Timer</tt>)
+ *     schedule next call to {@link TaskRunner#runAllTasks(Object)} after previous call finished. Thus
+ *     previously calculated time of next loop for the long-interval-task already after first call to <tt>runAllTasks()</tt>
+ *     becomes earlier than actual call to that <tt>TaskRunnerEngine</tt> click will happen. So during last
+ *     call to {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)} preceding
+ *     the oringinally planned call for the task its <tt>timeNextRun</tt> falls short of the
+ *     next run, so it gets called sooner,</li>
  * </ul>
  * <br><br>
  * Those rules lead to the following time-scenarios while enabling tasks (here are basic variations,
@@ -343,6 +350,9 @@ public abstract class TaskRunner<T> {
 
 
     public synchronized void disableTask(@NonNull Enum<?> id) {
+        // TODO test-cleanup: remove log after tests
+        System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+
         getTask(id).active = false;
         adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }

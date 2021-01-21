@@ -7,7 +7,7 @@ public class FakeConfig extends Config {
 
     // Do NOT go below 100 ms - timer granularity is not small enough and estimated time
     // of new TimerTask() is too unprecise - tests may fail
-    private static final long UNIT = 200;
+    private static final long UNIT = 100;
 
     public static final long UNIT_1 = UNIT;
     public static final long UNIT_2 = UNIT * 2;

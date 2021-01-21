@@ -1,34 +1,18 @@
 package smartloc.globals.components.taskRunner.functionalityTests;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.FixMethodOrder;
 import org.junit.Test;
-import org.junit.runners.MethodSorters;
 
 import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_AdjustRestart_Test {
-
-    private final String TAG = getClass().getSimpleName();
-
-    @Before
-    public void setUp() throws Exception {
-    }
-
-    @After
-    public void tearDown() throws Exception {
-    }
+public class TaskRunnerFunc_AdjustRestart_Test extends TaskRunnerFunc {
 
 
     // SAVE RESOURCES - ONLY ADJUST INTERVAL WHEN NECESSARY, ONLY RESTART WHEN NECESSARY
     // ============================================================================================
     @Test
-    public void c20_whenNewIntervalSame__adjustEngineSpeed_ifShould__intervalIsNotChanged() {
+    public void c20_whenNewIntervalSame__adjustEngineSpeed__intervalIsNotChanged() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
@@ -43,7 +27,7 @@ public class TaskRunnerFunc_AdjustRestart_Test {
     }
 
     @Test
-    public void c24_whenIntervalUnchanged__thenadjustEngineSpeed_ifShouldDoesntCallRestart() {
+    public void c24_when_IntervalUnchanged__then_adjustEngineSpeed_doesntCallRestart() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
