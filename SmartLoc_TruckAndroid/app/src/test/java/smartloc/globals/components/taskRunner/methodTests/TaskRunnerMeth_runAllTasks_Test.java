@@ -1,32 +1,14 @@
 package smartloc.globals.components.taskRunner.methodTests;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.FixMethodOrder;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.MethodSorters;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
-import org.mockito.Spy;
-import org.mockito.junit.MockitoJUnit;
-import org.mockito.junit.MockitoRule;
-import org.robolectric.RobolectricTestRunner;
 
-import androidx.test.core.app.ApplicationProvider;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.LoopTask;
-import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
-import smartloc.globals.utils.UtilsTime;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.unitTestTools.TestUtils;
@@ -45,65 +27,65 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
 
-@RunWith(RobolectricTestRunner.class)
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerMeth_runAllTasks_Test {
-
-    private final String TAG = getClass().getSimpleName();
-
-    private FakeConfig fConfig;
-    private StorageBase fStorage;
-
-    private FakeTaskRunnerVoid runnerVoid;
-    private LoopTask void_1;
-    private LoopTask void_3_nReps_1_storeTime;
-    private LoopTask void_4_nReps_3_storeTime_runSetter;
-
-    private FakeTaskRunnerInput runnerInput;
-    LoopTask input_1_nReps_2;
-    LoopTask input_1_runSetter;
-    LoopTask input_2;
-    LoopTask input_3_storeTime_runSetter;
-
-    @Spy private UtilsTime utilsTime;
-    @Spy private FakeTaskRunnerEngineVoid engineVoid;
-    @Spy private FakeTaskRunnerEngineInput engineInput;
-    @Spy private FakeTaskOwner taskOwner;
-    @Spy private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
+//@RunWith(RobolectricTestRunner.class)
+//@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
+    //
+//    private final String TAG = getClass().getSimpleName();
+//
+//    private FakeConfig fConfig;
+//    private StorageBase fStorage;
+//
+//    private FakeTaskRunnerVoid runnerVoid;
+//    private LoopTask void_1;
+//    private LoopTask void_3_nReps_1_storeTime;
+//    private LoopTask void_4_nReps_3_storeTime_runSetter;
+//
+//    private FakeTaskRunnerInput runnerInput;
+//    LoopTask input_1_nReps_2;
+//    LoopTask input_1_runSetter;
+//    LoopTask input_2;
+//    LoopTask input_3_storeTime_runSetter;
+//
+//    @Spy private UtilsTime utilsTime;
+//    @Spy private FakeTaskRunnerEngineVoid engineVoid;
+//    @Spy private FakeTaskRunnerEngineInput engineInput;
+//    @Spy private FakeTaskOwner taskOwner;
+//    @Spy private FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
     @Captor private ArgumentCaptor<Integer> captor = ArgumentCaptor.forClass(Integer.class);
-
-    @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
-
-
-    // =============================================================================================
-    @Before
-    public void setUp() throws Exception {
-        fConfig = new FakeConfig();
-        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
-        utilsTime = spy(new UtilsTime());
-
-        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
-        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
-        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
-        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
-
-        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
-        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
-        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
-        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
-
-        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
-    }
-
-
-    @After
-    public void tearDown() throws Exception {
-        fStorage = null;
-        runnerVoid = null;
-        runnerInput = null;
-    }
+//
+//    @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
+//
+//
+//    // =============================================================================================
+//    @Before
+//    public void setUp() throws Exception {
+//        fConfig = new FakeConfig();
+//        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+//        utilsTime = spy(new UtilsTime());
+//
+//        runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
+//        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
+//        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
+//        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
+//
+//        runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
+//        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
+//        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
+//        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
+//        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
+//
+//        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
+//        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+//    }
+//
+//
+//    @After
+//    public void tearDown() throws Exception {
+//        fStorage = null;
+//        runnerVoid = null;
+//        runnerInput = null;
+//    }
 
 
     // RUNALLTASKS()
@@ -291,40 +273,44 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
     @Test
     public void j07_runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
-        void_1.nReps = null;
-        void_3_nReps_1_storeTime.nReps = null;
-        void_4_nReps_3_storeTime_runSetter.nReps = null;
+        final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
+        final int timeNewTimerTask = 10;
+        final int timeRunTasks = 5;
 
-        void_1.timeNextRun = 0;
-        void_3_nReps_1_storeTime.timeNextRun = 0;
-        void_4_nReps_3_storeTime_runSetter.timeNextRun = 0;
-
-        long interval = FakeConfig.UNIT_2;
-        void_1.interval = interval;
-        void_3_nReps_1_storeTime.interval = interval * 3;
-        void_4_nReps_3_storeTime_runSetter.interval = interval * 1000;
+        final long interval = FakeConfig.UNIT_1;
+        final int intervalMs = (int) (interval / 10);
+        TestUtils.prepTask(true, null, 0, interval, void_1);
+        TestUtils.prepTask(true, null, 0, interval * 3, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(true, null, 0, interval * 1000, void_4_nReps_3_storeTime_runSetter);
 
         // TIME CALCULATION
-        int intervalMs = 10;
+        // ...........................................................
+        // engine_____  ---s--\--\--\--\--\-  -\--\--\--\-
+        // interval__1  ---\--\--\--\--\--\-  -\--\--\--\-
+        // interval__3  ---\-----2--------\-  -------\----
+        // interval_BIG ---\----------------  ------------
+
         int timeoutMs = (int) (
                 // (TaskRunner calls adjustEngineSpeedIfShould(true, ...) - this is how startLoop() works)
                 // (at start interval = DELAY_INSTANT_RUN_INTERVAL)
                 // (create TimerTask  = 10)
-                10 + fConfig.DELAY_INSTANT_RUN_ONCE
-                        // (=> 1:all tasks run)
-                        // (TaskRunner calls adjustEngineSpeedIfShould(false, ...) - setting loopInterval to void_1)
-                        // (create TimerTask  = 10)
-                        + 10 + void_1.interval
-                        // (=> 2:void_1 runs)
-                        // (TaskRunner DOES NOT call adjustEngineSpeedIfShould(false, ...) - loopInterval remains = void_1.interval)
-                        + void_1.interval
-                        // (=> 3:void_1 runs)
-                        + void_1.interval
-                        // (=> 4:void_1 runs, 2:void_3 runs)
-                        + void_1.interval
-                        // (=> 5:void_1 runs)
-                        // (test margin < void_1.interval ...stop and verify here)
-                        + void_1.interval / 2);
+                timeNewTimerTask + delayInstant + timeRunTasks
+                // (=> all tasks run)
+                // (TaskRunner calls adjustEngineSpeedIfShould(false, ...) - setting loopInterval to void_1)
+                // (create TimerTask  = 10)
+                + timeNewTimerTask + interval + timeRunTasks
+                // (=> void_1 runs)
+                + interval + timeRunTasks
+                // (=> void_1 runs, void_3 runs because restart delayed engine rythm and now it falls between timer calls)
+                + interval + timeRunTasks
+                // (=> void_1 runs)
+                + interval + timeRunTasks
+                // (=> void_1 runs)
+                + interval + timeRunTasks
+                // (=> void_1 runs, void_3 runs)
+                + interval / 2
+                // (test margin < void_1.interval ...stop and verify here)
+        );
 
         WaitingThread waitingThread = WaitingUtils.justStartWaiting(timeoutMs, intervalMs);
         runnerVoid.runAllTasks(null);
@@ -333,8 +319,8 @@ public class TaskRunnerMeth_runAllTasks_Test {
 
         // TODO TU PRZERWAŁEM - test RED
 
-        verify(taskOwner, times(5)).VOID_1_action();
-        verify(taskOwner, times(2)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(6)).VOID_1_action();
+        verify(taskOwner, times(3)).VOID_3_NREPS_1_STORETIME_action();
         verify(taskOwnerWithSuccess, times(1)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
     }
 

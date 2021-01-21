@@ -1,20 +1,33 @@
  package smartloc.globals.components.taskRunner;
 
-import lombok.AllArgsConstructor;
+import androidx.annotation.Nullable;
 import lombok.NoArgsConstructor;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
+import smartloc.main.controller.main.mainLoop.EMainTask;
+import smartloc.main.controller.main.mainLoop.MainLoop;
 
-/**
+ /**
  * Parameters for <tt>{@link LoopTask}</tt> enabling in <tt>{@link TaskRunner#enableTask}</tt>.
  */
 @NoArgsConstructor
-@AllArgsConstructor
+//@AllArgsConstructor
 public final class TaskEnableParams {
 
+    public TaskEnableParams(boolean runOnStart, @Nullable Integer nReps, boolean forceRestart) {
+        if (nReps != null && !forceRestart)
+            throw MException.get(EProdException.BAD_TASK_ENABLE_PARAMS, "TaskEnableParams");
+        this.runOnStart = runOnStart;
+        this.nReps = nReps;
+        this.forceRestart = forceRestart;
+    }
+
     /**
-     * Will only guarantee that <tt>{@link LoopTask}</tt> is run immediately if also
-     * <tt>forceRestart = true</tt>. Otherwise will be ignored and the <tt>LoopTask</tt>
-     * will only be run at next call to <tt>{@link TaskRunner#runAllTasks}</tt> whenever it happens
-     * - possibly after many minutes.
+     * Only with <tt>forceRestart=true</tt> will guarantee that <tt>{@link LoopTask}</tt> is called
+     * immediately.
+     * <br><br>Otherwise will be ignored and the <tt>LoopTask</tt> will only be called at the next
+     * call to <tt>{@link TaskRunner#runAllTasks}</tt> whenever it happens - possibly after many minutes.
+     * <br><br>
      */
     public boolean runOnStart = false;
 
@@ -27,6 +40,7 @@ public final class TaskEnableParams {
      *     Will only work if either:
      * <br>- <tt>forceRestart = true</tt></li>
      * <br>- or <tt>LoopTask</tt> to set is not active at this moment.</li>
+     * <br><br>
      */
     public Integer nReps = null;
 
@@ -37,6 +51,21 @@ public final class TaskEnableParams {
      *      it was already active or not,</li>
      *     <li><tt>runOnStart</tt> and <tt>nReps</tt> take their effect (they will not work with
      *     <tt>forceRestart = false).</tt></li>
+     * </ul>
+     * <br>
+     * EXAMPLE use-cases:
+     * <ul>
+     *    <li>example: <tt>true</tt> - for {@link EMainTask#SLOW_DOWN_CHECK_REQS} which can possibly be running
+     *    now, having been started with some nReps previously and some nReps have been used-up by now,
+     *    but we want to extend fast requirement-checking (restart it from scratch) with full nReps again,
+     *    e.g. when we receive new fast-tracking request from server, and then received it again so
+     *    we want to extend fast-tracking action,</li>
+     *    <li>example: <tt>false</tt> - for {@link EMainTask#REMINDER} which has been started already and will
+     *    show to the user every hour, and {@link MainLoop#checkRequirements()} (called every minute) finds the same set of
+     *    problems as before and tries to start <tt>Reminder</tt> - then <tt>false</tt> here will stop
+     *    <tt>Reminder</tt> from being displayed every minute leaving it to run at its own interval (1 hr);
+     *    whereas the moment <tt>checkRequirements</tt> discovers new set of problems it can pass <tt>true</tt>
+     *    here which will make Reminder display immediately with new set of problems.</li>
      * </ul>
      */
     public boolean forceRestart = false;

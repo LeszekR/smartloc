@@ -4,6 +4,8 @@ package smartloc.exceptions;
 public enum EProdException implements IException {
 
 
+    BAD_TASK_ENABLE_PARAMS ("TaskEnableParams does not allow nReps!=null when forceRestart=false"),
+
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
     LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),
     LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps"),

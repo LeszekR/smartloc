@@ -71,10 +71,10 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
 
         final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
-        final int interval1 = (int) FakeConfig.UNIT_1;
-        final int interval3 = (int) FakeConfig.UNIT_3;
         final int timeNewTimerTask = 10;
         final int timeRunTasks = 5;
+        final int interval1 = (int) FakeConfig.UNIT_1;
+        final int interval3 = (int) FakeConfig.UNIT_3;
         int timeoutMs_SMALL, timeoutMs_BIG;
         int nVoid1 = 0, nVoid3 = 0, nRestart = 0;
         WaitingThread waitingThread_SMALL, waitingThread_BIG;
@@ -205,7 +205,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
 
         System.out.println("\n\n\t== case 4 ==============================\n");
 
-        // WITH RUN-ON-START
+        // WITH RUN-ON-START & FORCE-RESTART
         // ...........................................................
         // ...........................................................
         // engine_____  ---\--------i-  -\--\--\--\--\--\-
@@ -229,7 +229,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, false));
+        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, true));
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
         runnerVoid.stopTaskLoop();
 
@@ -268,7 +268,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, false));
+        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, true));
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
         runnerVoid.stopTaskLoop();
 
@@ -307,7 +307,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
-        runnerVoid.enableTask(void_3_nReps_1_storeTime.id, new TaskEnableParams(true, null, false));
+        runnerVoid.enableTask(void_3_nReps_1_storeTime.id, new TaskEnableParams(true, null, true));
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
         runnerVoid.stopTaskLoop();
 

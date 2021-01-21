@@ -44,9 +44,9 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * either {@link LoopTask#timeNextRun} less <tt>System.currentTimeInMillis()</tt> or
  * {@link LoopTask#interval} depending which is shorter.
  * <br><br>
- * <tt>TaskRunner</tt> implementation may pass an argument to its {@link LoopTask#callback}s. It 
+ * <tt>TaskRunner</tt> implementation may pass an argument to its {@link LoopTask#callback}s. It
  * can be <tt>null</tt> and then <tt>T</tt> must be set to <tt>Void</tt>. The {@link TaskRunnerEngine}
- * must be parametrized with the same <tt>T</tt>. The <tt>TaskRunnerEngine</tt> implementation 
+ * must be parametrized with the same <tt>T</tt>. The <tt>TaskRunnerEngine</tt> implementation
  * must pass the argument to <tt>TaskRunner.runAllTasks(T)</tt>.
  * <br><br>
  * In order to minimize frequency of {@link TaskRunnerEngine} restarts <tt>TaskRunner</tt> observes the following rules:
@@ -110,6 +110,7 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * <br> interval: 2  --\--\-2--\--\--\--\--\--\--\--\
  * </code>
  * <br><br>
+ *
  * @param <T> type of argument passed in {@link TaskRunner#runAllTasks(Object)}
  */
 public abstract class TaskRunner<T> {
@@ -117,6 +118,7 @@ public abstract class TaskRunner<T> {
     public String getMyId() {
         return "TaskRunner @" + idTime;
     }
+
     final long idTime = getTimeNs(6);
     private static final String TAG = "TaskRunner";
 
@@ -219,11 +221,13 @@ public abstract class TaskRunner<T> {
 
     // RUN, STOP
     // =============================================================================================
+
     /**
      * 1. calculates loopoInterval and <br>
      * 2. starts TaskRunnerEngine with this loopInterval.
      * <br><br>
      * See also: {@link TaskRunner#getMinIntervalOfActiveTasks}
+     *
      * @param problems {@link ProblemArr} of problems preventing this <tt>TaskRunner</tt> from running
      */
     public void startTaskLoop(ProblemArr problems) {
@@ -263,6 +267,12 @@ public abstract class TaskRunner<T> {
      * <li><tt>nReps = null</tt></li>
      * <li><tt>forceRestart = false</tt></li>
      * </ul>
+     * <br><br>
+     * See also:<ul>
+     *     <li>{@link TaskEnableParams#runOnStart}</li>
+     *     <li>{@link TaskEnableParams#nReps}</li>
+     *     <li>{@link TaskEnableParams#forceRestart}</li>
+     * </ul>
      *
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskEnableParams}</tt> enable params
@@ -275,8 +285,7 @@ public abstract class TaskRunner<T> {
             params = new TaskEnableParams();
 
         LoopTask task = getTask(id);
-//        if (task.active && task.nRepsEqual(params.nReps) && engine.isRunning() && !params.forceRestart)
-        if (task.active && task.nRepsEqual(params.nReps) && engine.isRunning() && !params.runOnStart && !params.forceRestart)
+        if (task.active && engine.isRunning() && !params.forceRestart)
             return;
 
         task.active = true;
@@ -288,8 +297,7 @@ public abstract class TaskRunner<T> {
         else
             setTaskTime(task, timeNow + task.interval);
 
-        adjustEngineSpeedIfShould(params.forceRestart, null, timeNow);
-//        adjustEngineSpeedIfShould(false, null, timeNow);
+        adjustEngineSpeedIfShould(false, null, timeNow);
     }
 
 
@@ -429,7 +437,7 @@ public abstract class TaskRunner<T> {
                 // TODO modify nextRunSetter? - not only deactivate but also set specific time of next run?
                 //  (careful - uncomment this and tests will fail - TaskRunnerEngine will keep interval = DELAY_INSTANT_RUN_ONCE forever
 //                if (task.nextRunSetter == null)
-                    setTaskNextRun(task, timeNow);
+                setTaskNextRun(task, timeNow);
 
                 runList.add(task);
                 // TODO test-cleanup: remove log after tests
@@ -495,7 +503,7 @@ public abstract class TaskRunner<T> {
      * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean notDueYet(@NonNull LoopTask task, long timeNow) {
-        return task.timeNextRun > timeNow + loopInterval;
+        return task.timeNextRun >= timeNow + loopInterval;
 //        return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
 
@@ -566,6 +574,7 @@ public abstract class TaskRunner<T> {
 
         // TODO remove log after test
         System.out.println(getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", forceRestart: " + forceRestart);
+
         engine.restartLoop(problems, minInterval);
     }
 
@@ -578,6 +587,7 @@ public abstract class TaskRunner<T> {
 
     /**
      * Calculates the <tt>loopInterval</tt>.
+     *
      * @param timeNow point in time from which remaining time is calculated for the next run of
      *                each active {@link LoopTask}. <br>Possible times:
      *                <ul><li>time of start of last {@link #runAllTasks(Object)} - the same time for
@@ -586,9 +596,9 @@ public abstract class TaskRunner<T> {
      *                <tt>TaskRunner</tt> was stopped) and in {@link #disableTask(Enum)}
      *                </ul>
      * @return If any task exists whose timeNextRun has expired returns to minimum which is
-     *          {@link Config#DELAY_INSTANT_RUN_ONCE}.
-     *          <br>Otherwise returns difference between closest active {@link LoopTask#timeNextRun}
-     *          and <tt>now()</tt>.
+     * {@link Config#DELAY_INSTANT_RUN_ONCE}.
+     * <br>Otherwise returns difference between closest active {@link LoopTask#timeNextRun}
+     * and <tt>now()</tt>.
      */
     private long getMinIntervalOfActiveTasks(long timeNow) {
         long minInterval = Long.MAX_VALUE;

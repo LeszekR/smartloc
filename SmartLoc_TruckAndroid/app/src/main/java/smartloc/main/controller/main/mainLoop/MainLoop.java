@@ -126,6 +126,10 @@ public class MainLoop extends TaskRunner<Void> {
                 null,
                 this::authentication);
 
+        // TODO is it possible that checking authentication hangs indefinitely? should it be stopped
+        //  then? Or is it sufficient that it only runs when there is network and firebase token is empty?
+        //  Check, correct if should.
+
 
         // TRACKING
         // ...........................................................................
