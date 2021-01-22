@@ -5,9 +5,11 @@ import smartloc.unitTestTools.TestUtils;
 
 public class FakeConfig extends Config {
 
-    // Do NOT go below 100 ms - timer granularity is not small enough and estimated time
-    // of new TimerTask() is too unprecise - tests may fail
-    private static final long UNIT = 100;
+    // Do NOT go below 200 ms - timer granularity is not small enough and estimated time
+    // of new TimerTask() is too unprecise, and Timer, TimerTask creation, runAllTasks() - all take
+    // too big part of shorter UNIT - tests may fail not because code is bad but because with
+    // such short UNIT time margins get mixed.
+    private static final long UNIT = 200;
 
     public static final long UNIT_1 = UNIT;
     public static final long UNIT_2 = UNIT * 2;
@@ -38,6 +40,7 @@ public class FakeConfig extends Config {
     public void fakeConfigPrep() {
         TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 2);
         TestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT / 4);
+        TestUtils.updateFinalField(this, 1, "TASK_INTERVAL_MAX_EXTENSION", 0.3);
 //        Whitebox.setInternalState(this, "INTERVAL_MARGIN", UNIT);
 //        Whitebox.setInternalState(this, "DELAY_INSTANT_RUN_ONCE", UNIT);
     }

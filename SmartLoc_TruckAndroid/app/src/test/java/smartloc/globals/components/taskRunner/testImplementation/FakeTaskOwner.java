@@ -22,6 +22,6 @@ public class FakeTaskOwner {
 
     public static void print(@NotNull Enum<?> taskId, @Nullable Object input) {
         tasksList.add(taskId);
-        System.out.println("\t--> time: " + getTimeMsNs() + ", input: " + (input == null ? "void" : input) + ", task: " + taskId);
+        System.out.println("\t!!! --> time: " + getTimeMsNs() + ", input: " + (input == null ? "void" : input) + ", task: " + taskId);
     }
 }

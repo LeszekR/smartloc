@@ -43,7 +43,7 @@ public class Config {
     // DO NOT MAKE FINAL - until TestUtils.updateFinalField() starts working properly - or it will be impossible to mock for tests
     public /*static final*/ long INTERVAL_MARGIN = 200;                       // milliseconds
     public /*static final*/ long DELAY_INSTANT_RUN_ONCE = ONE_SECOND;     // runs once all TaskRunner's timeNextRun-expired tasks
-
+    public final double TASK_INTERVAL_MAX_EXTENSION = 0.10; //1.10;
 
     // MAIN_TASK_RUNNER INTERVALS
     // ........................................................................

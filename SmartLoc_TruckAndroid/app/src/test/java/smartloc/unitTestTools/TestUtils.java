@@ -55,13 +55,18 @@ public final class TestUtils {
                 field.setLong(object, (Long) value);
                 newValue = field.getLong(object);
             }
+            else if (value instanceof Double) {
+                oldValue = field.getDouble(object);
+                field.setDouble(object, (Double) value);
+                newValue = field.getDouble(object);
+            }
             else
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
             // TODO remove after tests
             System.out.println(String.format(
-                    "Class: %s, oldValue: %d, newValue: %d, field: %s",
-                    object.getClass().getSimpleName(), oldValue, newValue, fieldName));
+                    "Class: %s, oldValue: %s, newValue: %s, field: %s",
+                    object.getClass().getSimpleName(), oldValue.toString(), newValue.toString(), fieldName));
 
         } catch (NoSuchFieldException e) {
             e.printStackTrace();

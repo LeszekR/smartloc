@@ -90,9 +90,9 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         WaitingThread waitingThread_SMALL, waitingThread_BIG;
 
         // LEGEND
-        // t - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+        // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+        // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
         // c - engine restarts once with interval = time to closest task
-        // s - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
         // i - engine restarts once with interval = shortest task interval
         //
         // 0 - task is enabled but does not run
@@ -101,10 +101,15 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // x - task is disabled
 
         // ...........................................................
-        // engine_____  --s--\--\-c------i---------\-  ---
+        // engine_____  --S--\--\-c------i---------\-  ---
         // interval: 1  --\--\--\-x------------------  ---
         // interval: 3  --\-----2--------\---------\-  ---
         //              --1--2--3-4------5---------6-  ---
+        // ...........................................................
+        // engine_____  --S--\--\-ci--------\--------\-  ---
+        // interval: 1  --\--\--\-x--------------------  ---
+        // interval: 3  --\--------\--------\--------\-  ---
+        //              --1--2--3-45--------6--------7-  ---
 
         // with
         TestUtils.prepTask(true, null, 0, interval1, void_1);
@@ -112,14 +117,15 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
         // when
         timeoutMs_SMALL =
-                /* 1 */ (timeRestartEngine + timeRunTasks) * 2
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;
         timeoutMs_BIG = timeoutMs_SMALL
                 /* 4 */ + timeRestartEngine
-                /* 5 */ + (interval3 - interval1 / 2) + timeRestartEngine + timeRunTasks
+                /* 5 */ + interval1 / 2 + timeRunTasks + timeRestartEngine
                 /* 6 */ + interval3 + timeRunTasks
+                /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
         waitingThread_SMALL = WaitingUtils.justStartWaiting(timeoutMs_SMALL, interval1 / timeNewTimerTask);
@@ -297,7 +303,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
         // LEGEND
         // t - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
-        // s - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+        // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
         // i - engine restarts once with interval = shortest task interval
         //
         // 0 - task is enabled but does not run
@@ -310,9 +316,9 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         System.out.println("\n\n\t== case 1 ==============================\n");
 
         // ...........................................................
-        // engine_____  ---s--------\--\--\--\--\--\--\-
-        // interval__8  ---\--------\--------\--------\-
-        // interval__2  ----------0-2--\--\--\--\--\--\-
+        // engine_____  ---S--------\--\--\--\-  -\--\--\-
+        // interval__8  ---\--------\--------\-  -------\-
+        // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
         // with
         TestUtils.prepTask(false, null, 0, interval1, void_1);

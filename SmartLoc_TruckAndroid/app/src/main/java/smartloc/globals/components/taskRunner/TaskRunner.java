@@ -73,7 +73,10 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  *     becomes earlier than actual call to that <tt>TaskRunnerEngine</tt> click will happen. So during last
  *     call to {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)} preceding
  *     the oringinally planned call for the task its <tt>timeNextRun</tt> falls short of the
- *     next run, so it gets called sooner,</li>
+ *     next run, so it gets called sooner. For this reason you should consider settint <tt>LoopTask.interval</tt>
+ *     slightly longer (by 5-10%) than actually required to run - the excess time in <tt>interval</tt>
+ *     in most cases will make the task timeNextRun fall in the loopInterval-window which just follows the
+ *     intended point in time of the task run, what will make it run at exactly this time.</li>
  * </ul>
  * <br><br>
  * Those rules lead to the following time-scenarios while enabling tasks (here are basic variations,
@@ -665,6 +668,15 @@ public abstract class TaskRunner<T> {
 
     // TODO make nextTimeRun independent of TimeZone
     private void setTaskTime(LoopTask task, long timeNextRun) {
+        // TODO uncomment this if long-interval tasks are to run approx at time calculated with full
+        //  interval. Otherwise, when loopInterval is shorter, they will always be called one
+        //  loopInerval earlier - since they will be called once they fall into interval-window, and
+        //  since every runAllTasks() takes a chunk of time, when their time comes close their
+        //  timeNextRun is always earlier than the TaskRunnerEngine n-th tick from their last run
+        //  calculated as number the task's interval divided by loopIntervals.
+        //  BEWARE: this will break many tests, since scenarios calculated there will change (long-interval
+        //  tasks will be called later than now).
+//        timeNextRun +=  task.interval * config.TASK_INTERVAL_MAX_EXTENSION;
         if (task.storeTime) storeTaskTime(task, timeNextRun);
         task.timeNextRun = timeNextRun;
     }
