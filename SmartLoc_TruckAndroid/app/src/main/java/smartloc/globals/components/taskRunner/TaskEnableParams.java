@@ -13,7 +13,6 @@ import smartloc.main.controller.main.mainLoop.MainLoop;
  * Parameters for <tt>{@link LoopTask}</tt> enabling in <tt>{@link TaskRunner#enableTask}</tt>.
  */
 @NoArgsConstructor
-//@AllArgsConstructor
 public final class TaskEnableParams {
 
     @Contract("_, !null, false -> fail")

@@ -72,7 +72,6 @@ class TaskRunnerFunc {
     protected int nVoid1, nVoid3, nVoid4, nStartLoop;
 
 
-    // =============================================================================================
     @Before
     public void setUp() {
         fConfig = new FakeConfig();
@@ -92,8 +91,6 @@ class TaskRunnerFunc {
 
         prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
-//        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-//        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;

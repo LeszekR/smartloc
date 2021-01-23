@@ -230,7 +230,9 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nStartLoop += 1;
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
-        // tasks have NOT been run at engine start - they were not due yet
+        // tasks are NOT been run at engine start - they were not due yet
+        // - tasks with storeTime do not run unless due at engine start (here: void_1)
+        // - tasks with NO storeTime do not run unless due at engine start (here: void_3)
         joinWaitingThread(waitingThread_MID_2);
         verify(taskOwner, times(nVoid1)).VOID_1_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
@@ -260,6 +262,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
     @Test
     public void c14_taskWithNReps1__runsOnlyOnce_andDisablesItself() {
+        // Used symbols are explained at the beginning of this class
         // ...........................................................
         // engine_____  --S--------\-c--c---i--------\--
         // interval: 1  -------------0--3---------------
