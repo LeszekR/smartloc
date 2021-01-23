@@ -10,7 +10,10 @@ import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
 
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.globals.components.taskRunner.LoopTask;
+import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 
 import static org.mockito.Mockito.when;
 
@@ -141,6 +144,9 @@ public final class TestUtils {
     }
 
     public static void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
+        if(interval < FakeConfig.UNIT_1)
+            throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + task.id + ", interval: " + interval + ")", "TestUtils");
+
         task.active = active;
         task.nReps = nReps;
         task.timeNextRun = timeNextRun;

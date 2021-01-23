@@ -28,12 +28,12 @@ public class TaskRunnerFunc_runOnStart_Test {
     // RUN INSTANTLY IF RUNONSTART
     // ============================================================================================
     @Test
-    public void c07_runOnStart_withNoForceRestart__doesntRunTaskInstantly() {
+    public void c07_runOnStart_withNoTaskRestart__doesntRunTaskInstantly() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c08_runOnStart_withForceRestart__runsTaskInstantly() {
+    public void c08_runOnStart_withTaskRestart__runsTaskInstantly() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 

@@ -170,7 +170,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
     public void c12__ifNewIntervalDifferent_andNoProblemsPreventingRun__callsEngineRestart_withNullProblems() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         long expInterval;
-        final boolean noForceRestart;
+        final boolean noEngineRestart;
         final ProblemArr nullProblems;
 
         // with - loopInterval = 0, engine running
@@ -179,14 +179,14 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         doReturn(true).when(engineVoid).isRunning();
 
         // when - new loopInterval different = 2, ProblemArr = null
-        noForceRestart = false;
+        noEngineRestart = false;
         nullProblems = null;
         expInterval = 2;
         TestUtils.prepTask(false, null, 0, 1, void_1);
         TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
         TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
 
-        runnerVoid.adjustEngineSpeedIfShould(noForceRestart, nullProblems, 100L);
+        runnerVoid.adjustEngineSpeedIfShould(noEngineRestart, nullProblems, 100L);
 
         // then
         assertEquals(expInterval, runnerVoid.getLoopInterval());
@@ -198,7 +198,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
     public void c13_ifNewIntervalDifferent_andHasProblemsPreventingRun__callsEngineRestart_withThoseProblems() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         long expInterval;
-        final boolean noForceRestart;
+        final boolean noEngineRestart;
         ProblemArr problems;
 
         // with - loopInterval = 0, engine running
@@ -207,7 +207,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         doReturn(true).when(engineVoid).isRunning();
 
         // when - new loopInterval different = 2, ProblemArr = null
-        noForceRestart = false;
+        noEngineRestart = false;
         problems = new ProblemArr();
         problems.add(Problems.NETWORK_OFF);
         problems.add(Problems.PASSWORD_MISSING);
@@ -216,7 +216,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime);
         TestUtils.prepTask(true, null, 0, 3, void_4_nReps_3_storeTime_runSetter);
 
-        runnerVoid.adjustEngineSpeedIfShould(noForceRestart, problems, 100L);
+        runnerVoid.adjustEngineSpeedIfShould(noEngineRestart, problems, 100L);
 
         // then - calls restartLoop() once, passes problems to it
         assertEquals(expInterval, runnerVoid.getLoopInterval());

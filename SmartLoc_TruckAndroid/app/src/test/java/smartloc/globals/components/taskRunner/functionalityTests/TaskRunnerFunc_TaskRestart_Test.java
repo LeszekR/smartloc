@@ -12,7 +12,7 @@ import smartloc.unitTestTools.EUnitTestException;
 
 // =================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_ForceRestart_Test {
+public class TaskRunnerFunc_TaskRestart_Test {
 
     private final String TAG = getClass().getSimpleName();
 
@@ -28,17 +28,17 @@ public class TaskRunnerFunc_ForceRestart_Test {
     // FORCE RESTART
     // ============================================================================================
     @Test
-    public void c04_activeTask__whenEnabledWithNReps_andNoForceRestart__doesntChangeNReps_onlyFinishesPrevSetOfReps() {
+    public void c04_activeTask__whenEnabledWithNReps_andNoTaskRestart__doesntChangeNReps_onlyFinishesPrevSetOfReps() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c05_activeTask__whenEnabledWithNReps_andForceRestart__changesNReps() {
+    public void c05_activeTask__whenEnabledWithNReps_andTaskRestart__changesNReps() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c06_activeTask__whenEnabledWithForceRestart__restartsEngine() {
+    public void c06_activeTask__whenEnabledWithTaskRestart__restartsEngine() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

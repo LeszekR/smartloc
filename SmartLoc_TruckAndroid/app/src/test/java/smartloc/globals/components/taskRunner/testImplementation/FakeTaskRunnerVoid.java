@@ -21,7 +21,9 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
     @Override
     public String getMyId() {
-        return "FakeTaskRunnerVoid @" + idTime;
+        // toggle comment when you need to control actual object id in test
+        return "";
+//        return "FakeTaskRunnerVoid @" + idTime;
     }
 
     final long idTime = getTimeNs(6);
@@ -105,8 +107,8 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
      */
     // ============================================================================================
     @Override
-    public void adjustEngineSpeedIfShould(boolean forceRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
-        super.adjustEngineSpeedIfShould(forceRestart, problems, timeNow);
+    public void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
+        super.adjustEngineSpeedIfShould(engineRestart, problems, timeNow);
     }
 
     @Override

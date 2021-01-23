@@ -1,5 +1,7 @@
  package smartloc.globals.components.taskRunner;
 
+import org.jetbrains.annotations.Contract;
+
 import androidx.annotation.Nullable;
 import lombok.NoArgsConstructor;
 import smartloc.exceptions.EProdException;
@@ -14,16 +16,17 @@ import smartloc.main.controller.main.mainLoop.MainLoop;
 //@AllArgsConstructor
 public final class TaskEnableParams {
 
-    public TaskEnableParams(boolean runOnStart, @Nullable Integer nReps, boolean forceRestart) {
-        if (nReps != null && !forceRestart)
+    @Contract("_, !null, false -> fail")
+    public TaskEnableParams(boolean runOnStart, @Nullable Integer nReps, boolean taskRestart) {
+        if (nReps != null && !taskRestart)
             throw MException.get(EProdException.BAD_TASK_ENABLE_PARAMS, "TaskEnableParams");
         this.runOnStart = runOnStart;
         this.nReps = nReps;
-        this.forceRestart = forceRestart;
+        this.taskRestart = taskRestart;
     }
 
     /**
-     * Only with <tt>forceRestart=true</tt> will guarantee that <tt>{@link LoopTask}</tt> is called
+     * Only with <tt>taskRestart=true</tt> will guarantee that <tt>{@link LoopTask}</tt> is called
      * immediately.
      * <br><br>Otherwise will be ignored and the <tt>LoopTask</tt> will only be called at the next
      * call to <tt>{@link TaskRunner#runAllTasks}</tt> whenever it happens - possibly after many minutes.
@@ -32,13 +35,13 @@ public final class TaskEnableParams {
     public boolean runOnStart = false;
 
     /**
-     *     Allowed only for <tt>{@link LoopTask}s</tt> with non-null <tt>nReps</tt>.
+     * Allowed only for <tt>{@link LoopTask}s</tt> with non-null <tt>nReps</tt>.
      * <br>If used on <tt>LoopTask</tt> with <tt>nReps=null</tt> will throw exception.
      * <br><br>
      *     If not <tt>null</tt> will set <tt>LoopTask.nReps</tt>
      * <br><br>
      *     Will only work if either:
-     * <br>- <tt>forceRestart = true</tt></li>
+     * <br>- <tt>taskRestart = true</tt></li>
      * <br>- or <tt>LoopTask</tt> to set is not active at this moment.</li>
      * <br><br>
      */
@@ -50,7 +53,7 @@ public final class TaskEnableParams {
      *     <li><tt>{@link TaskRunner}</tt> restart the <tt>{@link LoopTask}</tt> no matter whether
      *      it was already active or not,</li>
      *     <li><tt>runOnStart</tt> and <tt>nReps</tt> take their effect (they will not work with
-     *     <tt>forceRestart = false).</tt></li>
+     *     <tt>taskRestart = false).</tt></li>
      * </ul>
      * <br>
      * EXAMPLE use-cases:
@@ -68,5 +71,5 @@ public final class TaskEnableParams {
      *    here which will make Reminder display immediately with new set of problems.</li>
      * </ul>
      */
-    public boolean forceRestart = false;
+    public boolean taskRestart = false;
 }

@@ -26,8 +26,10 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerE
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.globals.utils.UtilsTime;
+import smartloc.test_helpers.waiting_counters.WaitingThread;
 
 import static org.mockito.Mockito.spy;
+import static smartloc.unitTestTools.TestUtils.prepTask;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -60,10 +62,19 @@ class TaskRunnerFunc {
 
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
+    protected int delayInstant;
+    protected int timeNewTimerTask;
+    protected int timeRestartEngine;
+    protected int timeRunTasks;
+    protected int interval1, interval3, interval4, waitInterval;
+    protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
+    protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
+    protected int nVoid1, nVoid3, nVoid4, nStartLoop;
+
 
     // =============================================================================================
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
@@ -79,13 +90,29 @@ class TaskRunnerFunc {
         input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
         input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
 
-        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
+        taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
+//        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
+//        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+
+        delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
+        timeNewTimerTask = 10;
+        timeRestartEngine = timeNewTimerTask + delayInstant;
+        timeRunTasks = 5;
+        interval1 = (int) FakeConfig.UNIT_1;
+        interval3 = interval1 * 3;
+        interval4 = interval1 * 4;
+        waitInterval = interval1 / 10;
+
+        nVoid1 = 0;
+        nVoid3 = 0;
+        nVoid4 = 0;
+        nStartLoop = 0;
     }
 
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         fStorage = null;
         runnerVoid = null;
         runnerInput = null;
