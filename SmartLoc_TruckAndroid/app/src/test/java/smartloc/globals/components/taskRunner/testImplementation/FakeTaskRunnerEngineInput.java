@@ -1,41 +1,79 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.Timer;
 import java.util.TimerTask;
 
+import lombok.Getter;
+import lombok.Setter;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
+
+import static smartloc.test_helpers.TestUtils.getTimeMsNs;
 
 
 public class FakeTaskRunnerEngineInput extends TaskRunnerEngine<Integer> {
 
-    private Timer timer;
-
     private final FakeTaskRunnerEngineInput thisEngine = this;
+    private long interval;
 
-    private final TimerTask timerTask = new TimerTask() {
-        @Override
-        public void run() {
-            thisEngine.runListenerTasks(1);
-        }
-    };
+    private Timer timer;
+    private TimerTask timerTask;
+    @Setter @Getter private int input = 0;
 
+
+    // declaration for Mockito to create mocks
+    public FakeTaskRunnerEngineInput() {
+        super();
+    }
+
+    // declaration for Mockito to verify times()
+    @Override
+    public void restartLoop(ProblemArr problems, long interval) {
+        super.restartLoop(problems,interval);
+    }
 
     @Override
     public void startLoop(ProblemArr problems, long interval) {
-        System.out.println("++ FakeTaskRunnerEngineInput start, interval: " + interval + "  ++");
-        timer = new Timer(true);
-        timer.schedule(timerTask, 0, interval);
+        System.out.println("++ FakeTaskRunnerEngineINPUT start, interval: " + interval + "  ++");
+        this.interval = interval;
+        if (problems != null)
+            return;
+        timer = new Timer();
+        timerTask = makeTimerTask();
+        timer.schedule(timerTask, interval, interval);
     }
 
     @Override
     public void stopLoop() {
-        if (timer == null) return;
-        timer.cancel();
+        if (timer == null && timerTask == null)
+            return;
+
+        if (timer != null)
+            timer.cancel();
+
+        if (timerTask != null)
+            timerTask.cancel();
+
+        timerTask = null;
+        timer = null;
     }
 
     @Override
     public boolean isRunning() {
         return timer != null;
+    }
+
+    @NotNull
+    protected TimerTask makeTimerTask() {
+        return new TimerTask() {
+            @Override
+            public void run() {
+                long thId = Thread.currentThread().getId();
+                System.out.println("#### [" + thId + "] (TaskRunnerEngineINPUT.runListenerTasks(), time: " + getTimeMsNs() + ", interval: " + interval + ") ####");
+                thisEngine.runListenerTasks(++input);
+            }
+        };
     }
 }

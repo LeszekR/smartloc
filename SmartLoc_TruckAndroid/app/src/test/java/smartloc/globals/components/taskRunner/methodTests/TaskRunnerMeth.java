@@ -26,6 +26,7 @@ import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerE
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.globals.utils.UtilsTime;
+import smartloc.test_helpers.waiting_counters.WaitingThread;
 
 import static org.mockito.Mockito.spy;
 
@@ -61,6 +62,15 @@ class TaskRunnerMeth {
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
 
+    protected int delayInstant;
+    protected int timeNewTimerTask, timeRestartEngine, timeRunTasks;
+    protected int interval1, interval2, interval3, interval4, waitInterval;
+    protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
+    protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
+    protected int nVoid1, nVoid3, nVoid4;
+    protected int nInput1, nInput2, nInput3, nInput4;
+    protected int nStartLoop;
+
     // =============================================================================================
     @Before
     public void setUp() throws Exception {
@@ -75,12 +85,26 @@ class TaskRunnerMeth {
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
         input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
-        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
-        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
+        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_2_RUNSETTER);
+        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_3);
+        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_4_STORETIME_RUNSETTER);
 
         // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
         taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+
+        delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
+        timeNewTimerTask = 10;
+        timeRestartEngine = timeNewTimerTask + delayInstant;
+        timeRunTasks = 5;
+        interval1 = (int) FakeConfig.UNIT_1;
+        interval2 = interval1 * 2;
+        interval3 = interval1 * 3;
+        interval4 = interval1 * 4;
+        waitInterval = interval1 / 10;
+
+        nVoid1 = nVoid3 = nVoid4 = 0;
+        nInput1 = nInput2 = nInput3 = nInput4 = 0;
+        nStartLoop = 0;
     }
 
 

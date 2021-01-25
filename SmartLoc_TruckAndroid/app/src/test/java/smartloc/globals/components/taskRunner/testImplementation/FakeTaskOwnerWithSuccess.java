@@ -10,6 +10,14 @@ import static smartloc.globals.components.taskRunner.testImplementation.FakeTask
 
 public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
+    public FakeTaskOwnerWithSuccess() {
+
+        // Iniitiated with tasks disabled - enable them in tests as needed
+        shouldRunMap.put(EFakeTask.INPUT_2_RUNSETTER, false);
+        shouldRunMap.put(EFakeTask.INPUT_4_STORETIME_RUNSETTER, false);
+        shouldRunMap.put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
+    }
+
     @Override
     public boolean shouldRun(Enum<?> id) {
         return shouldRunMap.get(id);
@@ -21,8 +29,8 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
 
     // ============================================================================================
-    public void INPUT_1_RUNSETTER_action(Integer input) {print(EFakeTask.INPUT_1_RUNSETTER, input);}
-    public void INPUT_3_STORETIME_RUNSETTER_action(Integer input) { print(EFakeTask.INPUT_3_STORETIME_RUNSETTER, input); }
+    public void INPUT_1_RUNSETTER_action(Integer input) {print(EFakeTask.INPUT_2_RUNSETTER, input);}
+    public void INPUT_3_STORETIME_RUNSETTER_action(Integer input) { print(EFakeTask.INPUT_4_STORETIME_RUNSETTER, input); }
     public void VOID_4_NREPS_3_STORETIME_RUNSETTER_action() {print(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, null);}
 }
 

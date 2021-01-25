@@ -23,7 +23,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     public String getMyId() {
         // toggle comment when you need to control actual object id in test
         return "";
-//        return "FakeTaskRunnerVoid @" + idTime;
+//        return "FakeTaskRunnerVOID @" + idTime;
     }
 
     final long idTime = getTimeNs(6);
@@ -45,10 +45,11 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
         super(config, storage, utilsTime, engine);
 
-        // Here void_4 now has been created with null ILoopSuccessChecker - here we repeat
-        // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
         this.fakeTaskOwner = fakeTaskOwner;
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
+
+        // Here void_4 now has been created with null ILoopSuccessChecker - here we repeat
+        // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
         LoopTask instantRunTask = tasks.get(0);
         tasks.clear();
         tasks.add(instantRunTask);

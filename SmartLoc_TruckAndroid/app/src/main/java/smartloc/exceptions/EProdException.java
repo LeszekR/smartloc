@@ -6,6 +6,7 @@ public enum EProdException implements IException {
 
     BAD_TASK_ENABLE_PARAMS ("TaskEnableParams does not allow nReps!=null when taskRestart=false"),
     BAD_TASK_INTERVAL ("LoopTask interval must be at least = Config.DELAY_INSTANT_RUN_ONCE"),
+    NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
 
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
     LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),

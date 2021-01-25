@@ -23,7 +23,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
  * IMPORTANT:
  * <br>Do NOT call <tt>TaskRunner.enableTask()</tt> to activate such task since this
  * will result in circular call error, because <tt>enableUnfinishedTasks</tt> is called
- * in <tt>adjustEngineSpeed_ifShould()</tt>.
+ * in <tt>InputadjustEngineSpeedIfShould()</tt>.
  * <br><br>
  * Necessary to:
  * <ul>

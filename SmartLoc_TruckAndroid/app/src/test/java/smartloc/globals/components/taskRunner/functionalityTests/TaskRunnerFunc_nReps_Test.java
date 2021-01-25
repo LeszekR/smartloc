@@ -59,8 +59,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--2-3-------------4--5--6--7------------
 
         // with
-        prepTask(true, 6, 0, interval1, void_1);
-        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(true, 6, 0, interval1, void_1, fConfig);
+        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime, fConfig);
 
         // when
         timeoutMs_SHORT =
@@ -102,7 +102,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         // then
         // - after pause only remaining nReps run for each task
         // - finished nReps tasks get disabled
-        // - engine stops after last task finished
+        // - engine stops after last task finished -> when engine stops all tasks stop running
         nVoid1 += 4;
         nVoid3 += 2;
         nStartLoop += 2;
@@ -124,8 +124,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--234--5--6--7------------
 
         // with - 1 rep
-        prepTask(true, 6, 0, interval1, void_1);
-        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(true, 6, 0, interval1, void_1, fConfig);
+        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime, fConfig);
 
         // when
         timeoutMs_SHORT =
@@ -189,8 +189,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1-2--34--5--------6-----------
 
         // with - 1 rep
-        prepTask(true, 3, 0, interval3, void_1);
-        prepTask(true, 3, 0, interval4, void_3_nReps_1_storeTime);
+        prepTask(true, 3, 0, interval3, void_1, fConfig);
+        prepTask(true, 3, 0, interval4, void_3_nReps_1_storeTime, fConfig);
 
         // when
         timeoutMs_SHORT =
@@ -270,8 +270,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--------2-3--4---5--------6--
 
         // with
-        prepTask(false, 0, 0, interval1, void_1);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(false, 0, 0, interval1, void_1, fConfig);
+        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
 
         // when
         timeoutMs_SHORT =

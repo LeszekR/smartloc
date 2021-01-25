@@ -33,7 +33,7 @@ public class TaskRunnerFunc_SetTaskEnableParams_Test {
     }
 
     @Test
-    public void c16_activateTask__doesNotCalladjustEngineSpeed_ifShould() {
+    public void c16_activateTask__doesNotCallInputadjustEngineSpeedIfShould() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 

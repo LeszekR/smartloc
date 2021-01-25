@@ -46,28 +46,28 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
     }
 
 
-    // CHECK PACKETS WAITING FOR POSITION IN adjustEngineSpeed_ifShould
+    // CHECK PACKETS WAITING FOR POSITION IN InputadjustEngineSpeedIfShould
     // =============================================================================================
     @Test
-    public void l14_adjustEngineSpeed_ifShould_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
+    public void l14_InputadjustEngineSpeedIfShould_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
 
     @Test
-    public void l15_adjustEngineSpeed_ifShould_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
+    public void l15_InputadjustEngineSpeedIfShould_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
 
     @Test
-    public void l16_adjustEngineSpeed_ifShould_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
+    public void l16_InputadjustEngineSpeedIfShould_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
 
     @Test
-    public void l21_adjustEngineSpeed_ifShould_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {
+    public void l21_InputadjustEngineSpeedIfShould_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

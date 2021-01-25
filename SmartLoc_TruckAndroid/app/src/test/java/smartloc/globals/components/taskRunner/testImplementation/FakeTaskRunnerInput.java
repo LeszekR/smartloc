@@ -19,7 +19,12 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
 public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     @Override
-    public String getMyId(){return "FakeTaskRunnerInput @" + idTime;}
+    public String getMyId(){
+        // toggle comment when you need to control actual object id in test
+//        return "";
+        return "FakeTaskRunnerINPUT" /*+ " @" + idTime*/;
+    }
+
     final long idTime = getTimeNs(6);
 
     @Getter
@@ -41,6 +46,13 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
         this.fakeTaskOwner = fakeTaskOwner;
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
+
+        // Here input_2 and input_4 now have been created with null ILoopSuccessChecker - here we repeat
+        // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
+        LoopTask instantRunTask = tasks.get(0);
+        tasks.clear();
+        tasks.add(instantRunTask);
+        createTasks();
     }
 
 
@@ -49,28 +61,28 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addNewTask(
                 EFakeTask.INPUT_1_NREPS_2,
                 FakeConfig.UNIT_1,
-                true, false, 2,
+                false, false, 2,
                 null,
                 this::INPUT_1_NREPS_callback);
 
         addNewTask(
-                EFakeTask.INPUT_1_RUNSETTER,
+                EFakeTask.INPUT_2_RUNSETTER,
                 FakeConfig.UNIT_1,
                 false, false, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_1_RUNSETTER_callback);
 
         addNewTask(
-                EFakeTask.INPUT_2,
+                EFakeTask.INPUT_3,
                 FakeConfig.UNIT_2,
                 false, false, null,
                 null,
                 this::INPUT_2_callback);
 
         addNewTask(
-                EFakeTask.INPUT_3_STORETIME_RUNSETTER,
+                EFakeTask.INPUT_4_STORETIME_RUNSETTER,
                 FakeConfig.UNIT_3,
-                true, true, null,
+                false, true, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_3_STORETIME_RUNSETTER_callback);
     }
@@ -93,7 +105,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     }
 
     public void INPUT_2_callback() {
-        fakeTaskOwner.INPUT_2_action(input);
+        fakeTaskOwner.INPUT_3_action(input);
     }
 
     public void INPUT_3_STORETIME_RUNSETTER_callback() {

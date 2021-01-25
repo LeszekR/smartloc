@@ -71,7 +71,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
 
         verify(taskOwnerWithSuccess, times(1)).INPUT_3_STORETIME_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
-        verify(taskOwner, times(1)).INPUT_2_action(captor.capture());
+        verify(taskOwner, times(1)).INPUT_3_action(captor.capture());
         assertEquals(input, captor.getValue());
         verify(taskOwnerWithSuccess, times(1)).INPUT_1_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
@@ -223,9 +223,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
 
         final long interval = FakeConfig.UNIT_1;
         final int intervalMs = (int) (interval / 10);
-        TestUtils.prepTask(true, null, 0, interval, void_1);
-        TestUtils.prepTask(true, null, 0, interval * 3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(true, null, 0, interval * 1000, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(true, null, 0, interval, void_1, fConfig);
+        TestUtils.prepTask(true, null, 0, interval * 3, void_3_nReps_1_storeTime, fConfig);
+        TestUtils.prepTask(true, null, 0, interval * 1000, void_4_nReps_3_storeTime_runSetter, fConfig);
 
         // TIME CALCULATION
         // ...........................................................
@@ -357,7 +357,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         // - start and stop - interval only sets in enableTask or runAllTasks
         // - check its interval
         // FakeTaskRunnerVoid starts with tasks that should set the interval to void_1.interval
-        TestUtils.prepTask(true, null, 0, void_1.interval, void_1);
+        TestUtils.prepTask(true, null, 0, void_1.interval, void_1, fConfig);
         runnerVoid.startTaskLoop(null);
         runnerVoid.stopTaskLoop();
         nAdjustStart += 1;

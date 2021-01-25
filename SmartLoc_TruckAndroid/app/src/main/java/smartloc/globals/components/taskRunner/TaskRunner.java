@@ -329,10 +329,12 @@ public abstract class TaskRunner<T> {
             runTask(task.id, null);
             setTaskTime(task, timeMillisNow() + task.interval);
         } else {
+            // DO NOT run input-dependent task DIRECTLY - instead make it due, what will restart
+            // TaskRunnerEngine which will supply input for the task.
             setTaskTime(task, -1);
             // DO NOT run input-dependent task DIRECTLY - instead activateInstantRun() will restart
             // TaskRunnerEngine which will supply input for the task.
-            activateInstantRun(true);
+//            activateInstantRun(true);
         }
     }
 
@@ -533,7 +535,7 @@ public abstract class TaskRunner<T> {
     private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
         if (task.nReps != null) {
             task.nReps--;
-            task.active = (task.nReps > 0);    // adjustEngineSpeed_ifShould() will be called after all tasks have run
+            task.active = (task.nReps > 0);    // InputadjustEngineSpeedIfShould() will be called after all tasks have run
             throwIfRepsLessZero(task);
         }
         if (task.active)
@@ -716,7 +718,7 @@ public abstract class TaskRunner<T> {
 
     /**
      * This callback will always only run once since its only action is to set itself inactive.
-     * <br><br>Its purpose is to force <tt>adjustEngineSpeed_ifShould</tt> to set <tt>TaskRunner's interval</tt>
+     * <br><br>Its purpose is to force <tt>InputadjustEngineSpeedIfShould</tt> to set <tt>TaskRunner's interval</tt>
      * to minimum in <tt>enableTask</tt>, and thus make it <tt>runAllTasks</tt> immediately.
      * <br><br>
      * This is necessary when some other <tt>{@link LoopTask}</tt> gets enabled and has

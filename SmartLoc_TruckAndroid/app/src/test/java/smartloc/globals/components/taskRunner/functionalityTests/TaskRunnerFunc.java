@@ -47,29 +47,30 @@ class TaskRunnerFunc {
     protected LoopTask void_4_nReps_3_storeTime_runSetter;
 
     protected FakeTaskRunnerInput runnerInput;
-    LoopTask input_1_nReps_2;
-    LoopTask input_1_runSetter;
-    LoopTask input_2;
-    LoopTask input_3_storeTime_runSetter;
+    LoopTask input_1;
+    LoopTask input_2_runSetter;
+    LoopTask input_3;
+    LoopTask input_4_storeTime_runSetter;
 
     @Spy protected UtilsTime utilsTime;
     @Spy protected FakeTaskRunnerEngineVoid engineVoid;
     @Spy protected FakeTaskRunnerEngineInput engineInput;
     @Spy protected FakeTaskOwner taskOwner;
     @Spy protected FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
-    @Captor protected ArgumentCaptor<Integer> acInteger;
+    @Captor protected ArgumentCaptor<Integer> acInteger1;
+    @Captor protected ArgumentCaptor<Integer> acInteger3;
     @Captor protected ArgumentCaptor<ProblemArr> acProblemArr;
 
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
     protected int delayInstant;
-    protected int timeNewTimerTask;
-    protected int timeRestartEngine;
-    protected int timeRunTasks;
+    protected int timeNewTimerTask, timeRestartEngine, timeRunTasks;
     protected int interval1, interval3, interval4, waitInterval;
     protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
     protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
-    protected int nVoid1, nVoid3, nVoid4, nStartLoop;
+    protected int nVoid1, nVoid3, nVoid4;
+    protected int nInput1, nInput2, nInput3, nInput4;
+    protected int nStartLoop;
 
 
     @Before
@@ -84,12 +85,12 @@ class TaskRunnerFunc {
         void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
-        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
-        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
-        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_3_STORETIME_RUNSETTER);
+        input_1 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
+        input_2_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_2_RUNSETTER);
+        input_3 = runnerInput.getOneTask(EFakeTask.INPUT_3);
+        input_4_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_4_STORETIME_RUNSETTER);
 
-        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
+        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter, fConfig);
         taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
@@ -101,9 +102,8 @@ class TaskRunnerFunc {
         interval4 = interval1 * 4;
         waitInterval = interval1 / 10;
 
-        nVoid1 = 0;
-        nVoid3 = 0;
-        nVoid4 = 0;
+        nVoid1 = nVoid3 = nVoid4 = 0;
+        nInput1 = nInput2 = nInput3 = nInput4 = 0;
         nStartLoop = 0;
     }
 

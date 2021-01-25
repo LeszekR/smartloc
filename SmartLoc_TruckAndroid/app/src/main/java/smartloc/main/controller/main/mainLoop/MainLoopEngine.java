@@ -19,6 +19,7 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
     private final String TAG = getClass().getSimpleName();
 
     private Timer timer = null;
+    private TimerTask timerTask;
 
     protected final MainLoopEngine loopTimer = this;
 
@@ -45,17 +46,22 @@ public class MainLoopEngine extends TaskRunnerEngine<Void> {
         // "maintenance activities", which must be performed as long as the application is running,
         // but should not prolong the lifetime of the application.
         timer = new Timer();
-        timer.schedule(makeTimerTask(), interval, interval);
+        timerTask = makeTimerTask();
+        timer.schedule(timerTask, interval, interval);
     }
 
     @Override
     public void stopLoop() {
-        if (timer == null)
+        if (timer == null && timerTask == null)
             return;
 
-        if (isRunning())
+        if (timer != null)
             timer.cancel();
 
+        if (timerTask != null)
+            timerTask.cancel();
+
+        timerTask = null;
         timer = null;
     }
 

@@ -1,28 +1,12 @@
 package smartloc.globals.components.taskRunner.functionalityTests;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.FixMethodOrder;
 import org.junit.Test;
-import org.junit.runners.MethodSorters;
 
 import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_RunDueTasksOnStart_Test {
-
-    private final String TAG = getClass().getSimpleName();
-
-    @Before
-    public void setUp() throws Exception {
-    }
-
-    @After
-    public void tearDown() throws Exception {
-    }
-
+public class TaskRunnerFunc_RunDueTasksOnStart_Test extends TaskRunnerFunc {
 
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
     // ============================================================================================

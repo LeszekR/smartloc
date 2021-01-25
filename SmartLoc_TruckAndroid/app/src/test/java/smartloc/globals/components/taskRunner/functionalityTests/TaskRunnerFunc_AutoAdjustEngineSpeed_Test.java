@@ -40,8 +40,8 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1-23-----4--------5--  -----------
 
         // with - 1 rep
-        prepTask(true, 2, 0, interval1, void_1);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(true, 2, 0, interval1, void_1, fConfig);
+        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
 
         // when
         timeoutMs_SHORT =
@@ -85,13 +85,13 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
 
         // ...........................................................
         // IMPORTANT:
-        // This engine flow model shows "x" before the call to runAllTasks() where void_4 gets disabled.
-        // This is for test purposes only. Disabling success-dependant task is done by TaskRunner actually
-        // immediately AFTER the task is run, by checking with task's owner, whether it succeeded.
+        // This engine flow model shows "x" BEFORE the call to runAllTasks() where void_4 gets disabled.
+        // This is for test purposes only. Actualy disabling success-dependant task is done by TaskRunner
+        // immediately AFTER the task is run, by checking with task's owner whether the task succeeded.
         // It is done in adjustEngineSpeed() called immediately after running all active tasks.
         // This test does NOT actually disable the task on "x" but changes its should-run answer to
-        // "false" (in the task's owner), what results in correct behaviour of TaskRunner - the task
-        // is run one last time and disabled.
+        // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
+        // the task is run one last time and disabled.
         // ...........................................................
         // engine_____  --S--\--\--\--c------i--  ------------
         // interval: 4  --\--------2----------\--  ---------\--
@@ -99,9 +99,9 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1--2--3--4-56-------7--  ------------
 
         // with - 1 rep
-        prepTask(true, null, 0, interval4, void_1);
-        prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime);
-        prepTask(true, null, 0, interval1, void_4_nReps_3_storeTime_runSetter);
+        prepTask(true, null, 0, interval4, void_1, fConfig);
+        prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(true, null, 0, interval1, void_4_nReps_3_storeTime_runSetter, fConfig);
         taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
 
         // when

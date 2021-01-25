@@ -30,7 +30,7 @@ import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_3_STORETIME_RUNSETTER;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_4_STORETIME_RUNSETTER;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1;
 
 // =================================================================================================
@@ -84,7 +84,7 @@ public class TaskRunnerMeth_runTask_Test {
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
         Integer input = 3;
-        runnerInput.runTask(INPUT_3_STORETIME_RUNSETTER, input);
+        runnerInput.runTask(INPUT_4_STORETIME_RUNSETTER, input);
 
         verify(taskOwnerWithSuccess, times(1)).INPUT_3_STORETIME_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());

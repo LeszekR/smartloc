@@ -143,8 +143,8 @@ public final class TestUtils {
 //        doReturn(instant.toEpochMilli()).when(timeNowMillis());
     }
 
-    public static void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
-        if(interval < FakeConfig.UNIT_1)
+    public static void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task, FakeConfig fConfig) {
+        if(interval < fConfig.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + task.id + ", interval: " + interval + ")", "TestUtils");
 
         task.active = active;

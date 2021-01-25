@@ -18,10 +18,13 @@ public class FakeTaskRunnerEngineVoid extends MainLoopEngine {
     private final FakeTaskRunnerEngineVoid thisEngine = this;
     private long interval;
 
+
+    // declaration for Mockito to create mocks
     public FakeTaskRunnerEngineVoid() {
         super();
     }
 
+    // declaration for Mockito to verify times()
     @Override
     public void restartLoop(ProblemArr problems, long interval){
         super.restartLoop(problems, interval);
