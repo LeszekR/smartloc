@@ -48,6 +48,7 @@ public class Config {
 
     // MAIN_TASK_RUNNER INTERVALS
     // ........................................................................
+    public final long INTERVAL_BASE = ONE_MINUTE;
     public final long INTERVAL_CHECK_REQUIREMENTS = ONE_MINUTE;
     public final long INTERVAL_CHECK_REQUIREMENTS_FAST = (long)(0.5 * ONE_SECOND);
     public final long INTERVAL_SLOW_DOWN_CHECK_REQS = 2 * ONE_MINUTE;

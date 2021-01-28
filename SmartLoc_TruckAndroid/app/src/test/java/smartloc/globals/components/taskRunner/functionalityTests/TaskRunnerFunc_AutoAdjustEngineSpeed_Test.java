@@ -132,8 +132,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
 
         // then
         // - loopInterval is adjusted
-        // - finished nReps task gets disabled
-        // - finished nReps task stops running after nReps
+        // - finished task with nextRunSetter gets disabled after success
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval4, runnerVoid.getLoopInterval());
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);

@@ -69,8 +69,8 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  *     early of time set by its last run time and its own <tt>interval</tt>. It is the result of running
  *     tasks taking always a chunk of time and {@link TaskRunnerEngine} (like <tt>java.util.Timer</tt>)
  *     scheduling next call to {@link TaskRunner#runAllTasks(Object)} only after previous call finished. Thus
- *     previously calculated time of next loop for the long-interval-task, when <tt>TaskRunner</tt> 
- *     runs on shorter <tt>loopInterval</tt>, will fall before actual call to the click of 
+ *     previously calculated time of next loop for the long-interval-task, when <tt>TaskRunner</tt>
+ *     runs on shorter <tt>loopInterval</tt>, will fall before actual call to the click of
  *     <tt>TaskRunnerEngine</tt> planned for it at the time of its run (the click will have been delayed
  *     by time consumed by <tt>runAllTasks()</tt> between subsequent calls to the long-interval task). So during last
  *     call to {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)} preceding
@@ -256,17 +256,21 @@ public abstract class TaskRunner<T> {
 
     // CREATE, DELETE, ENABLE, DISABLE TASKS
     // =============================================================================================
+//    @Contract("_, _, _, _, !null, !null, _ -> fail")
     protected void addNewTask(
-            @NonNull Enum<?> id,
+            @NotNull Enum<?> id,
             long interval,
             boolean active,
             boolean storeTime,
             @Nullable Integer nReps,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
-            @NonNull Runnable callback) {
+            @NotNull Runnable callback) {
 
-        if(interval < config.DELAY_INSTANT_RUN_ONCE)
+        if (interval < config.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + id + ")", TAG);
+
+//        if (nReps != null && nextRunSetter != null)
+//            throw MException.get(EProdException.FORBIDDEN_TASK_NREPS_WITH_RUNSETTER, "(task: " + id + ")", TAG);
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
 
@@ -456,7 +460,7 @@ public abstract class TaskRunner<T> {
                 if (!shouldRunTask(task, timeNow))
                     continue;
 
-                setTaskNextRun(task, timeNow);
+//                setTaskNextRun(task, timeNow);
 
                 runList.add(task);
                 // TODO test-cleanup: remove log after tests
@@ -494,15 +498,72 @@ public abstract class TaskRunner<T> {
         if (!task.active)
             return false;
 
+        // We do not want to check success-dependant tasks
+        // for their success if they are not active, since it must not be TaskRunner who activates
+        // those tasks. Hence here we skip nextRunSetter-check for disabled ones. Yet setSuccessDependantTask
+        // has to modify task's nReps (if not null) what can result in disabling the task. Therefore
+        // we must check again here in case the task just got disabled.
+        if (task.nextRunSetter != null)
+            setSuccessDependantTask(task, timeNow);
+
+        // Repeat check after setting state of task-with-nextRunSetter.
+        // The reason for all this is this: some async tasks' success (e.g. sending packets over network)
+        // cannot be verified for success instantly after run - so we must perform the check
+        // before NEXT run, namely here, and if the task succeeded, and had nReps, and the nReps
+        // just finished we must disable it here to stop it running. Tasks without success-checking
+        // and with nReps get the reps decremented in each call.
+        if (!task.active)
+            return false;
+
         if (notDueYet(task, timeNow))
             return false;
 
-        if (taskRepsFinished(task))
-            return false;
+//        if (taskRepsFinished(task))
+//            return false;
+//
+//        if (task.nextRunSetter == null)
+//            setTaskNextRun(task, timeNow);
+
+        if (task.nextRunSetter == null && task.nReps != null)
+            setNRepsDependantTask(task);
+
+        if (task.active)
+            setTaskTime(task, timeNow + task.interval);
 
         return true;
     }
 
+    @VisibleForTesting
+    protected void setSuccessDependantTask(LoopTask task, long timeNow) {
+        final boolean taskSuccess = task.nextRunSetter.success(task.id);
+        final boolean successInterval = task.interval == task.successInterval;
+
+        if (task.nReps != null)
+            if (taskSuccess)
+                if (task.nReps == 0)
+                    task.active = false;
+                else
+                    task.nReps--;
+
+        if (!task.active)
+            return;
+
+        if (taskSuccess && !successInterval) {
+            setTaskInterval(task.id, task.successInterval);
+            setTaskTime(task.id, task.timeNextRun - config.INTERVAL_BASE + task.successInterval);
+
+        } else if (!taskSuccess && successInterval) {
+            setTaskInterval(task.id, config.INTERVAL_BASE);
+            setTaskTime(task.id, timeNow + config.INTERVAL_BASE);
+
+        } else if (task.active)
+            setTaskTime(task.id, timeNow + task.interval);
+    }
+
+    private void setNRepsDependantTask(@NonNull LoopTask task) {
+        task.nReps--;
+        task.active = (task.nReps > 0);
+    }
 
     /**
      * VERSION 1:
@@ -527,20 +588,21 @@ public abstract class TaskRunner<T> {
     }
 
 
-    private boolean taskRepsFinished(@NonNull LoopTask task) {
-        return task.nReps != null && task.nReps <= 0;
-    }
-
-
-    private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
-        if (task.nReps != null) {
-            task.nReps--;
-            task.active = (task.nReps > 0);    // InputadjustEngineSpeedIfShould() will be called after all tasks have run
-            throwIfRepsLessZero(task);
-        }
-        if (task.active)
-            setTaskTime(task, timeNow + task.interval);
-    }
+//    private boolean taskRepsFinished(@NonNull LoopTask task) {
+//        return task.nReps != null && task.nReps <= 0;
+//    }
+//
+//
+//    private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
+//        // setting nReps and deactivating success-dependant tasks is done in setSuccessDependantTask()
+//        if (task.nReps != null && task.nextRunSetter == null) {
+//            task.nReps--;
+//            task.active = (task.nReps > 0);
+//            throwIfRepsLessZero(task);
+//        }
+//        if (task.active)
+//            setTaskTime(task, timeNow + task.interval);
+//    }
 
 
     // PRIVATE
@@ -555,7 +617,7 @@ public abstract class TaskRunner<T> {
 
 
     protected void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
-        setSuccessDependantTasks();
+//        setSuccessDependantTask(timeNow);
 
         if (noTasksToRun()) {
             engine.stopLoop();
@@ -597,12 +659,12 @@ public abstract class TaskRunner<T> {
         engine.restartLoop(problems, minInterval);
     }
 
-    @VisibleForTesting
-    protected void setSuccessDependantTasks() {
-        for (LoopTask task : tasks)
-            if (task.nextRunSetter != null)
-                setTaskActive(task.id, task.nextRunSetter.shouldRun(task.id));
-    }
+    //    @VisibleForTesting
+//    protected void setSuccessDependantTasks(long timeNow) {
+//        for (LoopTask task : tasks)
+//            if (task.nextRunSetter != null)
+//                setTaskActive(task.id, task.nextRunSetter.success(task.id));
+//    }
 
     /**
      * Calculates the <tt>loopInterval</tt>.
@@ -670,6 +732,10 @@ public abstract class TaskRunner<T> {
         return Math.max(
                 task.timeNextRun - timeNow,
                 config.DELAY_INSTANT_RUN_ONCE);
+    }
+
+    private void setTaskTime(Enum<?> id, long timeNextRun) {
+        setTaskTime(getTask(id), timeNextRun);
     }
 
     // TODO make nextTimeRun independent of TimeZone

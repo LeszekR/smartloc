@@ -1,21 +1,25 @@
 package smartloc.globals.components.taskRunner;
 
+import org.jetbrains.annotations.NotNull;
+
 import androidx.annotation.Nullable;
-import lombok.AllArgsConstructor;
 import lombok.NonNull;
 import smartloc.features.tracking.model.LocStorage;
+import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 
 
 /**
  * Class controlling calls to task that has to be performed repeatedly either forever or n-times.
  * <br>It is run by {@link TaskRunner}.
  * <br><br>
- * <tt>LoopTasks</tt> like <tt>{@link EMainTask#TRY_SEND_NOW}</tt> should try without any conditions.
- * <br>Others, e.g. - <tt>{@link Reminders}</tt> will only succeed if the app is visible. If not
- * then <tt>TaskRunner</tt> should keep <tt.nReps and <tt>tNext</tt> unchanged, otherwise after one
+ * Some <tt>LoopTasks</tt> should try without any conditions
+ * <br>EXAMPLE: {@link EMainTask#TRY_SEND_NOW} .
+ * <br><br>
+ * Others, should try until successfully performed.
+ * <br>EXAMPLE: {@link Reminders}. It will only succeed if the app is visible. If not
+ * then <tt>TaskRunner</tt> should keep <tt>nReps</tt> and <tt>tNext</tt> unchanged, otherwise after one
  * failure task like <tt>Reminders</tt> will not show when it becomes possible.
  * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
  * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.
@@ -25,14 +29,34 @@ import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
  * in its <tt>onStart()</tt> callback).
  */
 @NonNull
-@AllArgsConstructor
 public class LoopTask {
 
+    public LoopTask(
+            @NotNull Enum<?> id,
+            boolean storeTime,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @NotNull Runnable callback,
+            boolean active,
+            long interval,
+            long timeNextRun,
+            @Nullable Integer nReps){
+
+        this.id = id;
+        this.storeTime = storeTime;
+        this.nextRunSetter = nextRunSetter;
+        this.callback = callback;
+        this.active = active;
+        this.interval = interval;
+        this.timeNextRun = timeNextRun;
+        this.nReps = nReps;
+
+        successInterval = interval;
+    }
 
     // TASK IDENTITY - IMMUTABLE FIELDS
     // =============================================================================================
     @NonNull
-    public final Enum id;
+    public final Enum<?> id;
 
     /**
      * If <tt>true</tt> - then at every run of this <tt>LoopTask</tt> its <tt>timeNextRun</tt> will
@@ -81,6 +105,28 @@ public class LoopTask {
     @NonNull
     public final Runnable callback;
 
+    /**
+     * <tt>LoopTask</tt>s with <tt>nextRunSetter</tt> can fail. {@link TaskRunner} should they
+     * try running such task frequently until the task succeeds - with interval
+     * {@link smartloc.globals.configuration.Config#INTERVAL_BASE}. Once such task succeeds its
+     * <tt>interval</tt> should be restored to its originally intended one, (<tt>successInterval</tt>)
+     * - at which such task should be run successfully.
+     * <br><br>
+     * EXAMPLES:
+     * <ul>
+     * <li>{@link EMainTask#REMINDER} : it will only succeed if the app is visible. If not
+     * then <tt>TaskRunner</tt> should keep <tt>nReps</tt> unchanged, otherwise after one
+     * failure task like <tt>Reminders</tt> will not show when it becomes possible.
+     * Those must have <tt>nextRunChecker</tt> set to <tt>{@link ILoopTaskSuccessChecker}</tt> which
+     * will return <tt>true</tt> or <tt>false</tt> when asked if this task should keep running.</li>
+     * <li>{@link EMainTask#SEND_OLD_PACKETS_NOW} : it will only succeed if network is available,
+     * if not, <tt>TaskRunner</tt> should keep trying every <tt>INTERVAL_BASE</tt>. When it succeeds
+     * the task's <tt>interval</tt> should be restored to its original one (like 24 hrs - see {@link smartloc.globals.configuration.Config}).</li>
+     * </ul>
+     * <br>
+     */
+    public final long successInterval;
+
 
     // DYNAMIC TASK CURRENT STATUS - MUTABLE
     // =============================================================================================
@@ -102,10 +148,4 @@ public class LoopTask {
      */
     @Nullable
     public Integer nReps;
-
-    public boolean nRepsEqual(@Nullable Integer nRepsCompare) {
-        if (nReps == null)
-            return nRepsCompare == null;
-        return nReps.equals(nRepsCompare);
-    }
 }

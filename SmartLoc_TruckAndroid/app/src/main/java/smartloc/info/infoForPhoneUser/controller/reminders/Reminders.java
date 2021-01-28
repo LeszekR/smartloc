@@ -17,7 +17,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
 
     @Override
-    public boolean shouldRun(Enum id) {
+    public boolean success(Enum id) {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;
