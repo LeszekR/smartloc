@@ -46,7 +46,7 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's private <code>SharedPreferences</code>).
      */
-    public void stringCommit(Enum key, String data) {
+    public void stringCommit(Enum<?> key, String data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString(key.name(), data);
         editor.commit();
@@ -63,13 +63,13 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void stringApply(Enum key, String data) {
+    public void stringApply(Enum<?> key, String data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString(key.name(), data);
         editor.apply();
     }
 
-    public String readString(Enum key) {
+    public String readString(Enum<?> key) {
         return sharedPreferences.getString(key.name(), defaultStringOnEmpty);
     }
 
@@ -84,7 +84,7 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void boolCommit(Enum key, boolean data) {
+    public void boolCommit(Enum<?> key, boolean data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putBoolean(key.name(), data);
         editor.commit();
@@ -101,17 +101,17 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void boolApply(Enum key, boolean data) {
+    public void boolApply(Enum<?> key, boolean data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putBoolean(key.name(), data);
         editor.apply();
     }
 
-    public boolean readBool(Enum key) {
+    public boolean readBool(Enum<?> key) {
         return sharedPreferences.getBoolean(key.name(), defaultBoolOnEmpty);
     }
 
-    public boolean readBool(Enum key, boolean defaultValue) {
+    public boolean readBool(Enum<?> key, boolean defaultValue) {
         return sharedPreferences.getBoolean(key.name(), defaultValue);
     }
 
@@ -206,7 +206,7 @@ public class StorageBase {
         editor.apply();
     }
 
-    public long readLong(Enum key) {
+    public long readLong(Enum<?> key) {
         return readLong(key.name());
     }
     public long readLong(String key) {return sharedPreferences.getLong(key, defaultLongOnEmpty);}
@@ -222,7 +222,7 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void floatCommit(Enum key, float data) {
+    public void floatCommit(Enum<?> key, float data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putFloat(key.name(), data);
         editor.commit();
@@ -239,13 +239,13 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void floatApply(Enum key, float data) {
+    public void floatApply(Enum<?> key, float data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putFloat(key.name(), data);
         editor.apply();
     }
 
-    public float readFloat(Enum key) {
+    public float readFloat(Enum<?> key) {
         return sharedPreferences.getFloat(key.name(), defaultFloatOnEmpty);
     }
 
@@ -260,7 +260,7 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void stringSetCommit(Enum key, Set<String> data) {
+    public void stringSetCommit(Enum<?> key, Set<String> data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putStringSet(key.name(), data);
         editor.commit();
@@ -277,13 +277,13 @@ public class StorageBase {
      * @param key  key of the value in {@link StorageBase}
      * @param data Value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
-    public void stringSetApply(Enum key, Set<String> data) {
+    public void stringSetApply(Enum<?> key, Set<String> data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putStringSet(key.name(), data);
         editor.apply();
     }
 
-    public Set<String> readStringSet(Enum key) {
+    public Set<String> readStringSet(Enum<?> key) {
         return sharedPreferences.getStringSet(key.name(), defaultStringSetOnEmpty);
     }
 }

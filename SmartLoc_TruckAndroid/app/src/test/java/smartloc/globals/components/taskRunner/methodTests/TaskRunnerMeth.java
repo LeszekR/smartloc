@@ -90,7 +90,7 @@ class TaskRunnerMeth {
         input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_4_STORETIME_RUNSETTER);
 
         // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;

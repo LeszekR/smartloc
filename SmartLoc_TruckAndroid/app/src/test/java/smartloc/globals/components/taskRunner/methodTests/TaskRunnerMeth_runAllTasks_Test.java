@@ -40,9 +40,10 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         void_1.active = true;
         void_3_nReps_1_storeTime.active = true;
         void_4_nReps_3_storeTime_runSetter.active = true;
+        void_4_nReps_3_storeTime_runSetter.nReps = null;
 
         // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         runnerVoid.runAllTasks(null);
 
@@ -59,12 +60,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         input_1_runSetter.active = true;
         input_2.active = true;
         input_3_storeTime_runSetter.active = true;
-
-        // This stops uncontrolled run of TaskRunner
-        input_1_nReps_2.nReps = 1;
-        input_1_runSetter.nReps = 1;
-        input_2.nReps = 1;
-        input_3_storeTime_runSetter.nReps = 1;
+        taskOwnerWithSuccess.getSuccessMap().put(input_3_storeTime_runSetter.id, false);
 
         Integer input = 85;
         runnerInput.runAllTasks(input);
@@ -86,6 +82,8 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         int count_1 = 0;
         int count_3 = 0;
         int count_4 = 0;
+
+        taskOwnerWithSuccess.getSuccessMap().put(input_3_storeTime_runSetter.id, false);
 
         void_1.nReps = null;
         void_3_nReps_1_storeTime.nReps = null;
@@ -277,7 +275,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         int void1Interval = (int) void_1.interval;
         int void3Interval = (int) void_3_nReps_1_storeTime.interval;
         void_4_nReps_3_storeTime_runSetter.active = false;
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
 
         System.out.println("\n\t== case 1 ==============================\n");

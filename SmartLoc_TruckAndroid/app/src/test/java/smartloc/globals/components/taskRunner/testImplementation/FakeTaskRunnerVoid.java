@@ -6,6 +6,7 @@ import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.VisibleForTesting;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
@@ -114,6 +115,12 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 //    public void setSuccessDependantTask() {
 //        super.setSuccessDependantTask();
 //    }
+
+    @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
+    public ArrayList<LoopTask> getRunList_andSetNextRuns(long timeNow) {
+        return super.getRunList_andSetNextRuns(timeNow);
+    }
+
 
     public static String getTaskStorageId(@NonNull Enum<?> id) {
         return TaskRunner.getTaskStorageId(id);

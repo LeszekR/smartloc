@@ -42,7 +42,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         prepTask(true, null, 0, interval4, void_1, fConfig);
         prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
         prepTask(true, 1, 0, interval1, void_4_nReps_3_storeTime_runSetter, fConfig);
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
 
         // when
         timeoutMs_SHORT =
@@ -61,7 +61,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_SHORT);
-        taskOwnerWithSuccess.getShouldRunMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = false");
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........

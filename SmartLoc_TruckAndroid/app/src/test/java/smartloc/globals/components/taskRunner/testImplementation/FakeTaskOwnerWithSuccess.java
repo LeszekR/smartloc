@@ -12,20 +12,20 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
     public FakeTaskOwnerWithSuccess() {
 
-        // Iniitiated with tasks disabled - enable them in tests as needed
-        shouldRunMap.put(EFakeTask.INPUT_2_RUNSETTER, false);
-        shouldRunMap.put(EFakeTask.INPUT_4_STORETIME_RUNSETTER, false);
-        shouldRunMap.put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
+        // Initiated with tasks successful - enable them in tests as needed
+        successMap.put(EFakeTask.INPUT_2_RUNSETTER, true);
+        successMap.put(EFakeTask.INPUT_4_STORETIME_RUNSETTER, true);
+        successMap.put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
     }
 
     @Override
     public boolean success(Enum<?> id) {
-        return shouldRunMap.get(id);
+        return successMap.get(id);
     }
 
 
     @Getter
-    private final HashMap<Enum<?>, Boolean> shouldRunMap = new HashMap<>();
+    private final HashMap<Enum<?>, Boolean> successMap = new HashMap<>();
 
 
     // ============================================================================================

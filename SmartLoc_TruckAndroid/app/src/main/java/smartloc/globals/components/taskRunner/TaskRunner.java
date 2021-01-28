@@ -256,7 +256,6 @@ public abstract class TaskRunner<T> {
 
     // CREATE, DELETE, ENABLE, DISABLE TASKS
     // =============================================================================================
-//    @Contract("_, _, _, _, !null, !null, _ -> fail")
     protected void addNewTask(
             @NotNull Enum<?> id,
             long interval,
@@ -268,9 +267,6 @@ public abstract class TaskRunner<T> {
 
         if (interval < config.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + id + ")", TAG);
-
-//        if (nReps != null && nextRunSetter != null)
-//            throw MException.get(EProdException.FORBIDDEN_TASK_NREPS_WITH_RUNSETTER, "(task: " + id + ")", TAG);
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
 
@@ -360,7 +356,6 @@ public abstract class TaskRunner<T> {
             enableTask(EBaseTask.INSTANT_RUN_ONCE, null);
         else
             disableTask(EBaseTask.INSTANT_RUN_ONCE);
-//        setTaskActive(EBaseTask.INSTANT_RUN_ONCE, active);
     }
 
 
@@ -375,11 +370,6 @@ public abstract class TaskRunner<T> {
 
     protected void setTaskInterval(@NonNull Enum<?> id, long interval) {
         getTask(id).interval = interval;
-    }
-
-
-    private void setTaskActive(Enum<?> id, boolean active) {
-        getTask(id).active = active;
     }
 
 
@@ -447,7 +437,7 @@ public abstract class TaskRunner<T> {
      *                of <tt>runAllTasks()</tt> start is passed as reference point.
      * @return <tt>ArrayList</tt> of {@link LoopTask}s that should run now
      */
-    private ArrayList<LoopTask> getRunList_andSetNextRuns(long timeNow) {
+    protected ArrayList<LoopTask> getRunList_andSetNextRuns(long timeNow) {
 
         ArrayList<LoopTask> runList = new ArrayList<>();
 
@@ -455,17 +445,9 @@ public abstract class TaskRunner<T> {
             // TODO test-cleanup: remove log after tests
             System.out.println("  === TaskRuner.getRunList_andSetNextRuns() ==> time: " + getTimeMs() + " =================");
 
-            for (LoopTask task : tasks) {
-
-                if (!shouldRunTask(task, timeNow))
-                    continue;
-
-//                setTaskNextRun(task, timeNow);
-
-                runList.add(task);
-                // TODO test-cleanup: remove log after tests
-//                System.out.println(String.format(Locale.getDefault(), "\t=> time: %d, task: %s", timeNow % 10000, task.id));
-            }
+            for (LoopTask task : tasks)
+                if (shouldRunTask(task, timeNow))
+                    runList.add(task);
         }
         return runList;
     }
@@ -495,34 +477,29 @@ public abstract class TaskRunner<T> {
 //            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tREPS FINISHED: %s", task.id));
 //            return false;
 //        }
+
         if (!task.active)
             return false;
 
-        // We do not want to check success-dependant tasks
-        // for their success if they are not active, since it must not be TaskRunner who activates
-        // those tasks. Hence here we skip nextRunSetter-check for disabled ones. Yet setSuccessDependantTask
-        // has to modify task's nReps (if not null) what can result in disabling the task. Therefore
-        // we must check again here in case the task just got disabled.
+        // We do not want to check success-dependant tasks for their success if they are not active,
+        // since it must not be TaskRunner who activates those tasks. Hence here we skip
+        // nextRunSetter-check for disabled ones. Yet setSuccessDependantTask has to modify task's
+        // nReps (if not null) what can result in disabling the task. Therefore we must check again
+        // here in case the task just got disabled.
         if (task.nextRunSetter != null)
             setSuccessDependantTask(task, timeNow);
 
         // Repeat check after setting state of task-with-nextRunSetter.
-        // The reason for all this is this: some async tasks' success (e.g. sending packets over network)
-        // cannot be verified for success instantly after run - so we must perform the check
-        // before NEXT run, namely here, and if the task succeeded, and had nReps, and the nReps
-        // just finished we must disable it here to stop it running. Tasks without success-checking
-        // and with nReps get the reps decremented in each call.
+        // The reason is this: some async tasks' success (e.g. sending packets over network)
+        // cannot be verified for success instantly AFTER run - so we must perform the check
+        // before NEXT run - here, and if the task succeeded, and had nReps, and the nReps
+        // just finished we must disable it here to stop it running. Meanwhile tasks without
+        // success-checking and with nReps get the reps decremented in each call.
         if (!task.active)
             return false;
 
         if (notDueYet(task, timeNow))
             return false;
-
-//        if (taskRepsFinished(task))
-//            return false;
-//
-//        if (task.nextRunSetter == null)
-//            setTaskNextRun(task, timeNow);
 
         if (task.nextRunSetter == null && task.nReps != null)
             setNRepsDependantTask(task);
@@ -530,6 +507,13 @@ public abstract class TaskRunner<T> {
         if (task.active)
             setTaskTime(task, timeNow + task.interval);
 
+        // Task with nextRunSetter=null and nReps - if this is its last run, the task has been just
+        // deactivated will be run for the last time. Its now disabled state will make it skip from
+        // the next time around.
+        // Task with nextRunSetter!=null - we cannot check if this is its last run
+        // because some of them do async work and their success will be only checked next time around
+        // as explained in comments above. Therefore they are checked above and excluded a few lines
+        // earlier in their own method.
         return true;
     }
 
@@ -540,10 +524,7 @@ public abstract class TaskRunner<T> {
 
         if (task.nReps != null)
             if (taskSuccess)
-                if (task.nReps == 0)
-                    task.active = false;
-                else
-                    task.nReps--;
+                setNRepsDependantTask(task);
 
         if (!task.active)
             return;
@@ -554,10 +535,11 @@ public abstract class TaskRunner<T> {
 
         } else if (!taskSuccess && successInterval) {
             setTaskInterval(task.id, config.INTERVAL_BASE);
-            setTaskTime(task.id, timeNow + config.INTERVAL_BASE);
+            setTaskTime(task.id, 0);
+//            setTaskTime(task.id, timeNow + config.INTERVAL_BASE);
 
-        } else if (task.active)
-            setTaskTime(task.id, timeNow + task.interval);
+        } /*else if (task.active)
+            setTaskTime(task.id, timeNow + task.interval);*/
     }
 
     private void setNRepsDependantTask(@NonNull LoopTask task) {
@@ -607,17 +589,7 @@ public abstract class TaskRunner<T> {
 
     // PRIVATE
     // =============================================================================================
-    protected LoopTask getTask(@NonNull Enum<?> id) {
-        for (LoopTask task : tasks)
-            if (task.id.equals(id))
-                return task;
-
-        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
-    }
-
-
     protected void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
-//        setSuccessDependantTask(timeNow);
 
         if (noTasksToRun()) {
             engine.stopLoop();
@@ -636,7 +608,6 @@ public abstract class TaskRunner<T> {
         // ... as a result minInterval==loopInterval AND the engine is NOT running so without
         // checking if engine.isRunning() the engine will not be started
         if ((timeNow + minInterval) == loopNextTime && engine.isRunning() && !engineRestart)
-//        if (minInterval == loopInterval && engine.isRunning() && !engineRestart)
             return;
 
         // TODO remove log after test
@@ -692,10 +663,6 @@ public abstract class TaskRunner<T> {
 
             if (!task.active)
                 continue;
-
-            // TODO restore if task with nReps = 0 should remain active (for now it should get deactivated)
-//            if (taskRepsFinished(task))
-//                continue;
 
             // TODO test-cleanup: remove log after tests
 //            System.out.println("\t(task.interval: " + task.interval + ", minInterval: " + minInterval + ", task.id: " + task.id + ")");
@@ -795,6 +762,13 @@ public abstract class TaskRunner<T> {
         activateInstantRun(false);
     }
 
+    protected LoopTask getTask(@NonNull Enum<?> id) {
+        for (LoopTask task : tasks)
+            if (task.id.equals(id))
+                return task;
+
+        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
+    }
 
     private void setIsVoidInputType() {
         Class<T> type = getParameterClass();

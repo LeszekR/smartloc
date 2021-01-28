@@ -38,6 +38,7 @@ public class FakeConfig extends Config {
     }
 
     public void fakeConfigPrep() {
+        TestUtils.updateFinalField(this, 1, "INTERVAL_BASE", UNIT);
         TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 2);
         TestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT / 4);
 //        TestUtils.updateFinalField(this, 1, "TASK_INTERVAL_MAX_EXTENSION", 0.3);

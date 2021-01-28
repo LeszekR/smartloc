@@ -302,6 +302,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     private void sendOldPacketsNow() {
+        // TODO make sure once sent Sender will return success=true regardless of any new packets added to send
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 
