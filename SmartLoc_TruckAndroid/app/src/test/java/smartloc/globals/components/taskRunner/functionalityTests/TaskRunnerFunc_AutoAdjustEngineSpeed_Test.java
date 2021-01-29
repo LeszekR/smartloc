@@ -86,23 +86,23 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // ...........................................................
         // IMPORTANT:
         // This engine flow model shows "x" BEFORE the call to runAllTasks() where void_4 gets disabled.
-        // This is for test purposes only. Actualy disabling success-dependant task is done by TaskRunner
-        // immediately AFTER the task is run, by checking with task's owner whether the task succeeded.
-        // It is done in adjustEngineSpeed() called immediately after running all active tasks.
-        // This test does NOT actually disable the task on "x" but changes its should-run answer to
+        // This is for test purposes only. Actually disabling success-dependant task is done by TaskRunner
+        // IN THE NEXT CALL to runAllTasks(), BEFORE actually running them, by checking with task's
+        // owner whether the task succeeded. It is done in shouldRunTask().
+        // Hence this test does NOT actually disable the task on "x" but changes its should-run answer to
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................
-        // engine_____  --S--\--\--\--c------i--  ------------
-        // interval: 4  --\--------2----------\--  ---------\--
-        // interval: 1  --\--\--\--\-x\----------  ------------
-        //              --1--2--3--4-56-------7--  ------------
+        // engine_____  --S--\--\--\--c--------i-  ------------
+        // interval: 4  --\--------2-----------\-  ----------\--
+        // interval: 1  --\--\--\--\-x\----------  -------------
+        //              --1--2--3--4-56--------7-  -------------
 
         // with - 1 rep
         prepTask(true, null, 0, interval4, void_1, fConfig);
         prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, null, 0, interval1, void_4_nReps_3_storeTime_runSetter, fConfig);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        prepTask(true, 1, 0, interval1, void_4_nReps_3_storeTime_runSetter, fConfig);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         // when
         timeoutMs_SHORT =
@@ -121,9 +121,9 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_SHORT);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
-        System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = false");
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         // ...........
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();

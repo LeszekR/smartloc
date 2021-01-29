@@ -117,8 +117,8 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 //    }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public ArrayList<LoopTask> getRunList_andSetNextRuns(long timeNow) {
-        return super.getRunList_andSetNextRuns(timeNow);
+    public ArrayList<LoopTask> getRunList(long timeNow) {
+        return super.getRunList(timeNow);
     }
 
 

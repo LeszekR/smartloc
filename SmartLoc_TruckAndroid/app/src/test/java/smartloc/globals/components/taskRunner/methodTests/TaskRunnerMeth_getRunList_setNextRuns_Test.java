@@ -29,21 +29,21 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         // ...........................................................
         prepTask(true, null, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 
         // with multi nReps
         // ...........................................................
         prepTask(true, 10, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 
         // with 1 nReps
         // ...........................................................
         prepTask(true, 1, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
     }
 
@@ -62,21 +62,21 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         // ...........................................................
         prepTask(true, null, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 
         // with multi nReps - TASK KEEPS RUNNING
         // ...........................................................
         prepTask(true, 10, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 
         // with 1 nReps - ONLY HERE TASK GETS DISABLED
         // ...........................................................
         prepTask(true, 1, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);
     }
 
@@ -98,7 +98,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(void4interval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(timeNow + void4interval, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -109,7 +109,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(void4interval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(timeNow + void4interval, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -120,7 +120,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(void4interval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(timeNow + void4interval, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -144,7 +144,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -155,7 +155,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -166,7 +166,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -190,7 +190,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(successInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(successInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -201,7 +201,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(successInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(successInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -212,7 +212,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
         assertTrue(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
-        runnerVoid.getRunList_andSetNextRuns(timeNow);
+        runnerVoid.getRunList(timeNow);
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);
         assertEquals(baseInterval, void_4_nReps_3_storeTime_runSetter.interval);
         assertEquals(baseInterval + timeNow, void_4_nReps_3_storeTime_runSetter.timeNextRun);
@@ -237,7 +237,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
 //        assertTrue(void_4_nReps_3_storeTime_runSetter.active);
 //
 //        // when
-//        runnerVoid.getRunList_andSetNextRuns(timeNow);
+//        runnerVoid.getRunList(timeNow);
 //
 //        // then
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.active);
@@ -264,7 +264,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
 //        taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
 //
 //        // when
-//        runnerVoid.getRunList_andSetNextRuns(timeNow);
+//        runnerVoid.getRunList(timeNow);
 //
 //        // then
 //        assertTrue(void_4_nReps_3_storeTime_runSetter.active);
@@ -289,7 +289,7 @@ public class TaskRunnerMeth_getRunList_setNextRuns_Test extends TaskRunnerMeth {
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.active);
 //
 //        // when
-//        runnerVoid.getRunList_andSetNextRuns(timeNow);
+//        runnerVoid.getRunList(timeNow);
 //
 //        // then
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.active);

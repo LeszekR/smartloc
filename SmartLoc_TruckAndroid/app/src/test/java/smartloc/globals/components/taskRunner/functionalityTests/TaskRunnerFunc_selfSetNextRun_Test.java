@@ -7,6 +7,7 @@ import smartloc.unitTestTools.EUnitTestException;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.times;
@@ -33,16 +34,16 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         // "false" in the task's test-double owner. That results in correct behaviour of TaskRunner -
         // the task is run one last time and disabled.
         // ...........................................................
-        // engine_____  --S--\--\--\--c------i--  ------------
-        // interval: 4  --\--------2----------\--  ---------\--
-        // interval: 1  --\--\--\--\-x\----------  ------------
-        //              --1--2--3--4-56-------7--  ------------
+        // engine_____  --S--\--\--\--c-----i-----------\-
+        // interval: 4  --\--------2--------2-----------\-
+        // success?: 3  --\--\--\--\-x\-----\-------------
+        //              --1--2--3--4-5--6---7-8-----------
 
         // with - 1 rep
         prepTask(true, null, 0, interval4, void_1, fConfig);
         prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, 1, 0, interval1, void_4_nReps_3_storeTime_runSetter, fConfig);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        prepTask(true, 2, 0, interval3, void_4_nReps_3_storeTime_runSetter, fConfig);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         // when
         timeoutMs_SHORT =
@@ -51,19 +52,31 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 + timeRunTasks
                 /* 5 */ + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_SHORT
-                /* 6 */ + interval1 / 2 + timeRunTasks
-                /* 7 */ + timeRestartEngine + (interval4 - interval1) + timeRunTasks
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 6 */ + interval1 / 2 + interval1 / 2;
+        timeoutMs_MID_2 = timeoutMs_MID
+                /* 7 */ + interval1 / 2 + interval1 + timeRunTasks + timeRestartEngine
+                /* 8 */ + interval1 / 2;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 8 */ + interval4 - interval1 / 2 + timeRunTasks
                 /* test */ + interval1 / 2;
 
         waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, interval1 / 10);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, interval1 / 10);
+        waitingThread_MID_2 = justStartWaiting(timeoutMs_MID_2, interval1 / 10);
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, interval1 / 10);
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_SHORT);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = false");
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
+        // ...........
+        // Task with nextRunSetter should have its timeNextRun set to approx. its interval less INTERVAL_BASE.
+        // This should have caused TaskRunner.loopInterval to be set to this timeNextRun for next run.
+        joinWaitingThread(waitingThread_MID);
+        assertTrue(runnerVoid.getLoopInterval() > fConfig.INTERVAL_BASE);  // small loopInterval
+        assertTrue(runnerVoid.getLoopInterval() <= interval3 - fConfig.INTERVAL_BASE);  // small loopInterval
         // ...........
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
@@ -76,7 +89,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval4, runnerVoid.getLoopInterval());
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);
-        nVoid1 += 3;
+        nVoid1 += 4;
         nVoid4 += 5;
         nStartLoop += 4;
         verify(taskOwner, times(nVoid1)).VOID_1_action();
