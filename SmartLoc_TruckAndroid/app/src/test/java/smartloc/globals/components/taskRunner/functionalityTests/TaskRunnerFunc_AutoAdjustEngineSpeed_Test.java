@@ -40,8 +40,8 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1-23-----4--------5--  -----------
 
         // with - 1 rep
-        prepTask(true, 2, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, 2, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -99,9 +99,9 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1--2--3--4-56--------7-  -------------
 
         // with - 1 rep
-        prepTask(true, null, 0, interval4, void_1, fConfig);
-        prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, 1, 0, interval1, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, true, null, 0, interval4, void_1);
+        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 1, 0, interval1, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         // when

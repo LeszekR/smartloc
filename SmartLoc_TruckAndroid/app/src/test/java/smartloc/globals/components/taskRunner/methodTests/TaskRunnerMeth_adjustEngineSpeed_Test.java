@@ -37,17 +37,17 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
 
         // takes to calculation all tasks which are active
         // ignores tasks which are not active
-        prepTask(false, 5, timeNow + interval1, interval1, void_1, fConfig);
-        prepTask(true, 5, timeNow + exp, exp, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, 5, timeNow + interval3, interval3, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, false, 5, timeNow + interval1, interval1, void_1);
+        prepTask(fConfig, true, 5, timeNow + exp, exp, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 5, timeNow + interval3, interval3, void_4_nReps_3_storeTime_runSetter);
         runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
         assertEquals(exp, runnerVoid.getLoopInterval());
 
         // takes to calculation tasks which have no nReps
         // and sets interval to nReps=null task because it is shortest here
-        prepTask(false, 5, timeNow + interval1, interval1, void_1, fConfig);
-        prepTask(true, null, timeNow + exp, exp, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, 5, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, false, 5, timeNow + interval1, interval1, void_1);
+        prepTask(fConfig, true, null, timeNow + exp, exp, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 5, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter);
         runnerVoid.adjustEngineSpeedIfShould(true, null, timeNow);
         assertEquals(exp, runnerVoid.getLoopInterval());
 
@@ -60,7 +60,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
 
     @Test
     public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
-        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
 
         final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
@@ -90,8 +90,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         // interval__1  --------01--\-  -\--\--\--\--\--\-
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(false, null, 0, interval1, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, false, null, 0, interval1, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SMALL = timeNewTimerTask + delayInstant + timeRunTasks
@@ -128,8 +128,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         // interval__3  --------0------2----  -\--\--\--\-
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SMALL = timeNewTimerTask + delayInstant + timeRunTasks
@@ -176,9 +176,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         noEngineRestart = false;
         nullProblems = null;
         expInterval = interval3;
-        prepTask(false, null, timeNow + interval1, interval1, void_1, fConfig);
-        prepTask(true, null, timeNow + expInterval, expInterval, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, null, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, false, null, timeNow + interval1, interval1, void_1);
+        prepTask(fConfig, true, null, timeNow + expInterval, expInterval, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter);
 
         runnerVoid.adjustEngineSpeedIfShould(noEngineRestart, nullProblems, timeNow);
 
@@ -207,9 +207,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         problems.add(Problems.NETWORK_OFF);
         problems.add(Problems.PASSWORD_MISSING);
         expInterval = interval3;
-        prepTask(false, null, timeNow + interval1, interval1, void_1, fConfig);
-        prepTask(true, null, timeNow + expInterval, expInterval, void_3_nReps_1_storeTime, fConfig);
-        prepTask(true, null, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, false, null, timeNow + interval1, interval1, void_1);
+        prepTask(fConfig, true, null, timeNow + expInterval, expInterval, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, timeNow + interval4, interval4, void_4_nReps_3_storeTime_runSetter);
 //        expInterval = 2;
 //        TestUtils.prepTask(false, null, 0, 1, void_1, fConfig);
 //        TestUtils.prepTask(true, null, 0, expInterval, void_3_nReps_1_storeTime, fConfig);
@@ -364,9 +364,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
 
         final boolean yesActive = true;
         final long timeNow = 100L;
-        prepTask(yesActive, null, timeNow - 1, otherInterval, void_1, fConfig);
-        prepTask(yesActive, null, timeNow * 100, otherInterval, void_3_nReps_1_storeTime, fConfig);
-        prepTask(yesActive, null, timeNow * 100, otherInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, yesActive, null, timeNow - 1, otherInterval, void_1);
+        prepTask(fConfig, yesActive, null, timeNow * 100, otherInterval, void_3_nReps_1_storeTime);
+        prepTask(fConfig, yesActive, null, timeNow * 100, otherInterval, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
 
         // when
@@ -379,9 +379,9 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
     @Test
     public void h50_whenAllTasksDeactivate__engineStops() {
         // with
-        prepTask(true, 2, 0, FakeConfig.UNIT_2, void_1, fConfig);
-        prepTask(true, 1, 0, FakeConfig.UNIT_2, void_3_nReps_1_storeTime, fConfig);
-        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, true, 2, 0, FakeConfig.UNIT_2, void_1);
+        prepTask(fConfig, true, 1, 0, FakeConfig.UNIT_2, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
 
         // when

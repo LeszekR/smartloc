@@ -32,7 +32,7 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * interval will only run every few calls to <tt>runAllTasks()</tt>.
  * <br><br>
  * Running task just once is controlled by the {@link LoopTask#nReps} = 1. In such a case the <tt>LoopTask</tt>
- * will be disabled in {@link TaskRunner#setTasksNrepsIntervalTime(long)}.
+ * will be disabled in {@link TaskRunner#setTasksNrepsIntervalTime(ArrayList, long)}.
  * <br>
  * Running task immediately is controlled by the {@link TaskEnableParams#taskRestart} = TRUE.
  * Task enabled with such params will run after {@link Config#DELAY_INSTANT_RUN_ONCE} ms.
@@ -63,6 +63,17 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  *     then the task will wait and run at the call to {@link TaskRunner#runAllTasks(Object)} which directly
  *     precedes the <tt>LoopTask.nextTimeRun</tt> and then will fall into its
  *     rythm set by its <tt>interval</tt>,</li>
+ *
+ *     <li>To qualify <tt>LoopTask</tt> for current {@link TaskRunner#runAllTasks(Object)} <tt>TaskRunner</tt>
+ *     checks if the task is due now. This is done in {@link TaskRunner#isDue(LoopTask, long)}
+ *     where <tt>TaskRunner</tt> attempts to accommodate for clock imprecision by adding
+ *     {@link Config#INTERVAL_MARGIN} to current {@link System#currentTimeMillis()}. Unless the
+ *     time difference caused by the clock is bigger than <tt>Config.INTERVAL_MARGIN</tt> this will
+ *     prevent skipping a task as not due while only computer's clock or {@link TaskRunnerEngine}
+ *     (like <tt>java.utilTimer</tt>) runs a little early (and Java docs state openly that <tt>Timers</tt>
+ *     do not guarantee exact time, neither do computer processors). It may be important when
+ *     <tt>TaskRunner.loopInterval</tt> is long (like 1 hr), when delaying a task so much should not happen.
+ *     </li>
  *
  *     <li>If {@link LoopTask} enabled earlier, now active, has {@link LoopTask#interval}
  *     longer than current {@link TaskRunner#loopInterval} then it will always run one <tt>loopInterval</tt>
@@ -268,7 +279,7 @@ public abstract class TaskRunner<T> {
             @NotNull Runnable callback) {
 
         if (interval < config.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + id + ")", TAG);
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")", TAG);
 
         long timeNextRun = storeTime ? readTaskTime(id) : -1;
 
@@ -463,7 +474,7 @@ public abstract class TaskRunner<T> {
 
 
 //    private boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
-////        // TODO remove logging after test fix - ready to remove, leaving just in case, delete at will
+////        // TODO test-cleanup: remove logging after test fix - ready to remove, leaving just in case, delete at will
 ////        final String taskId = "INSTANT_RUN_ONCE";
 ////        if (!task.active) {
 ////            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tNOT ACTIVE: %s", task.id));
@@ -520,31 +531,44 @@ public abstract class TaskRunner<T> {
 
     @VisibleForTesting
     protected void setSuccessDependantTask(LoopTask task, long timeNow) {
-        final boolean taskSuccess = task.nextRunSetter.success(task.id);
-        final boolean successInterval = task.interval == task.successInterval;
+        final boolean isTaskSuccess = task.nextRunSetter.success(task.id);
+        final boolean isSuccessInterval = task.interval == task.successInterval;
+
+        // TODO test-cleanup: remove log after test
+//        System.out.println("\t^^ setSuccessDependantTask 0: interval: " + task.interval + ", successInterval: " + task.successInterval + ", task: " + task.id);
+//        System.out.println("\t^^ setSuccessDependantTask 1: isTaskSuccess: " + isTaskSuccess + ", isSuccessInterval: " + isSuccessInterval + ", task: " + task.id);
 
         if (task.nReps != null)
-            if (taskSuccess)
+            if (isTaskSuccess)
                 setNRepsDependantTask(task);
+
+        // TODO test-cleanup: remove log after test
+//        if (!task.active) System.out.println("\t^^ setSuccessDependantTask 2: task got DISABLED, task: " + task.id);
 
         if (!task.active)
             return;
 
-        if (taskSuccess && !successInterval) {
+        if (isTaskSuccess && !isSuccessInterval) {
             setTaskInterval(task.id, task.successInterval);
-//            setTaskTime(task.id, timeNow + task.successInterval);
-//            setTaskTime(task.id, task.timeNextRun - config.INTERVAL_BASE + task.successInterval);
+//            setTaskTime(task.id, timeNow + task.isSuccessInterval);
+//            setTaskTime(task.id, task.timeNextRun - config.INTERVAL_BASE + task.isSuccessInterval);
+            // TODO test-cleanup: remove log after test
+//            System.out.println("\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
 
-        } else if (!taskSuccess && successInterval) {
-            setTaskInterval(task.id, config.INTERVAL_BASE);
+        } else if (!isTaskSuccess && isSuccessInterval) {
+            setTaskInterval(task.id,config.INTERVAL_BASE);
 //            setTaskTime(task.id, 0);
 //            setTaskTime(task.id, timeNow + config.INTERVAL_BASE);
+            // TODO test-cleanup: remove log after test
+//            System.out.println("\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }
     }
 
     private void setNRepsDependantTask(@NotNull LoopTask task) {
         task.nReps--;
         task.active = (task.nReps > 0);
+
+        // TODO test-cleanup: remove log after test
         System.out.println("\t @@ " + task.id + " nReps: " + task.nReps);
     }
 
@@ -566,6 +590,9 @@ public abstract class TaskRunner<T> {
      * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
      */
     private boolean isDue(@NonNull LoopTask task, long timeNow) {
+        // TODO test-cleanup: remove log after tests
+        System.out.println("isDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.timeNextRun % 100000 + ", task: " + task.id);
+
         return task.timeNextRun < timeNow + loopInterval + config.INTERVAL_MARGIN;
 //        return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
@@ -611,7 +638,7 @@ public abstract class TaskRunner<T> {
         if ((timeNow + minInterval) == loopNextTime && engine.isRunning() && !engineRestart)
             return;
 
-        // TODO remove log after test
+        // TODO test-cleanup: remove log after test
         long intervalBefore = loopInterval;
 
         loopInterval = minInterval;
@@ -619,13 +646,13 @@ public abstract class TaskRunner<T> {
         // interval has changed, we need to adjust new next time
         loopNextTime = timeNow + loopInterval;
 
-        // TODO remove log after test
+        // TODO test-cleanup: remove log after test
         System.out.println(getMyId() + " => adjustEngineSpeedIfShould().minInterval: " + minInterval + ", loopInterval before/after: " + intervalBefore + "/" + loopInterval);
 
         if (problems == null)
             problems = checkProblems();
 
-        // TODO remove log after test
+        // TODO test-cleanup: remove log after test
         System.out.println(getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
 
         engine.restartLoop(problems, minInterval);
@@ -634,9 +661,6 @@ public abstract class TaskRunner<T> {
     @VisibleForTesting
     protected void setTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
         for (LoopTask task : tasksReadyToRun) {
-
-//            if (!isDue(task, timeNow))
-//                continue;
 
             if (task.nextRunSetter != null)
                 setSuccessDependantTask(task, timeNow);
@@ -668,7 +692,7 @@ public abstract class TaskRunner<T> {
         long timeLeft;
 
         // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
+//        System.out.println(getMyId() + " => getMinIntervalOfActiveTasks: timeNow: " + timeNow % 10000);
 
         for (LoopTask task : tasks) {
 
@@ -727,6 +751,12 @@ public abstract class TaskRunner<T> {
         //  BEWARE: this will break many tests, since scenarios calculated there will change (long-interval
         //  tasks will be called later than now).
 //        timeNextRun +=  task.interval * config.TASK_INTERVAL_MAX_EXTENSION;
+
+        // TODO store also those - to guarantee rhythmical action regardless of Android killing
+        //  the app, and the app getting badk up immediately
+        //  - timeNextRun for ALL tasks
+        //  - interval for nextRunSetter tasks
+        //  - nReps
         if (task.storeTime) storeTaskTime(task, timeNextRun);
         task.timeNextRun = timeNextRun;
     }

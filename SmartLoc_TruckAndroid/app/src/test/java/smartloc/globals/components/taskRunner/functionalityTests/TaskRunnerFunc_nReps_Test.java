@@ -59,8 +59,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--2-3-------------4--5--6--7------------
 
         // with
-        prepTask(true, 6, 0, interval1, void_1, fConfig);
-        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, 6, 0, interval1, void_1);
+        prepTask(fConfig, true, 3, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -118,24 +118,24 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - SHORT PAUSE (TASKS GET CALLED EARLY)
         // ...........................................................
-        // engine_____  --S--\xS--i--\--y____________
+        // engine_____  --S--\xT--i--\--y____________
         // interval: 1  --\--\-2--\--\--3------------
         // interval: 3  --\-------2-----3------------
         //              --1--234--5--6--7------------
 
         // with - 1 rep
-        prepTask(true, 6, 0, interval1, void_1, fConfig);
-        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, 6, 0, interval1, void_1);
+        prepTask(fConfig, true, 3, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
                 /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
                 /* 2 */ + interval1 + timeRunTasks
-                /* 3 */ + interval1 / 2;
-        timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + interval1 / 4; /* stop task loop */
         timeoutMs_LONG = timeoutMs_MID
-                /* 4 */ + timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 4 */ + timeRestartEngine + timeRunTasks + timeRestartEngine /* start task loop */
                 /* 5 */ + interval1 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -189,8 +189,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1-2--34--5--------6-----------
 
         // with - 1 rep
-        prepTask(true, 3, 0, interval3, void_1, fConfig);
-        prepTask(true, 3, 0, interval4, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, 3, 0, interval3, void_1);
+        prepTask(fConfig, true, 3, 0, interval4, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -270,8 +270,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--------2-3--4---5--------6--
 
         // with
-        prepTask(false, 0, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, 0, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =

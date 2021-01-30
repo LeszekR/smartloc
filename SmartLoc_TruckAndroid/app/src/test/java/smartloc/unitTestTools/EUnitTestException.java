@@ -4,6 +4,7 @@ import smartloc.exceptions.IException;
 
 public enum EUnitTestException implements IException {
 
+    BAD_TASK_INTERVAL_FOR_SUCCESS("LoopTask with nextRunSetter interval must be equal to its primary interval"),
     UNIPLEMENTED_TEST("This test is not implemented yet");
 
 

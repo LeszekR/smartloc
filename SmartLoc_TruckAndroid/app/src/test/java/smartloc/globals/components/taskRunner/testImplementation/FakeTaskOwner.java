@@ -14,14 +14,32 @@ public class FakeTaskOwner {
 
     @Getter public static LinkedList<Enum<?>> tasksList = new LinkedList<Enum<?>>();
 
-    public void VOID_1_action() {print(EFakeTask.VOID_1, null);}
-    public void INPUT_1_NREPS_action(Integer input) {print(EFakeTask.INPUT_1_NREPS_2, input);}
-    public void INPUT_3_action(Integer input) {print(EFakeTask.INPUT_3, input);}
-    public void VOID_3_NREPS_1_STORETIME_action() {print(EFakeTask.VOID_3_NREPS_1_STORETIME, null);}
+    public void VOID_1_action() {
+        print(EFakeTask.VOID_1, null);
+    }
+
+    public void INPUT_1_NREPS_action(Integer input) {
+        print(EFakeTask.INPUT_1_NREPS_2, input);
+    }
+
+    public void INPUT_3_action(Integer input) {
+        print(EFakeTask.INPUT_3, input);
+    }
+
+    public void VOID_3_NREPS_1_STORETIME_action() {
+        print(EFakeTask.VOID_3_NREPS_1_STORETIME, null);
+    }
 
 
     public static void print(@NotNull Enum<?> taskId, @Nullable Object input) {
         tasksList.add(taskId);
         System.out.println("\t!!! --> time: " + getTimeMsNs() + ", input value: " + (input == null ? "void" : input) + ", task  : " + taskId);
+    }
+
+    public static void printTaskList() {
+        System.out.println("---- FakeTaskOwner.taskList: ------------------------------");
+        for (Enum<?> id : tasksList)
+            System.out.println("\t" + id);
+        System.out.println("-----------------------------------------------------------");
     }
 }

@@ -38,8 +38,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     @Test
     public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         // with
-        prepTask(false, null, 0, FakeConfig.UNIT_3, void_1, fConfig);
-        prepTask(true, null, 0, FakeConfig.UNIT_3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, null, 0, FakeConfig.UNIT_3, void_1);
+        prepTask(fConfig, true, null, 0, FakeConfig.UNIT_3, void_3_nReps_1_storeTime);
 
         // when
         // ...........................................................
@@ -98,8 +98,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--------6--------7-  ---
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -151,8 +151,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--6--7-  --------6-  ---
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -188,23 +188,23 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     @Test
     public void c04_activeTask__whenEnabled_withTaskRestart__adjustsEngineSpeed() {
 
-        // WITH RUN-ON-START & FORCE-RESTART
+        // WITH RUN-ON-START & TASK-RESTART
         // ...........................................................
-        // engine_____  --s--\--\-i--\--\--\-  -\--\--\--
+        // engine_____  --S--\--\-i--\--\--\-  -\--\--\--
         // interval: 1  --\--\--\-1--\--\--\-  -\--\--\--
         // interval: 3  --\-----2-------\----  -2-----2--
         //              --1--2--3-45-6--7--8-  ----------
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
                 /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
-                /* 4 */ + interval1 / 2;
+                /* 4 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
                 /* 5 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID
@@ -254,8 +254,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
         // with
-        prepTask(false, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -299,8 +299,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------0--1--\--\--\--\-
 
         // with
-        prepTask(false, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -345,8 +345,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -384,8 +384,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
         // with
-        prepTask(false, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -431,8 +431,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------1--\--\-  -\--\--\--
 
         // with
-        prepTask(false, null, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, null, 0, interval1, void_1);
+        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -479,8 +479,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 
         // with
-        prepTask(true, null, 0, interval1, void_1, fConfig);
-        prepTask(false, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, null, 0, interval1, void_1);
+        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks

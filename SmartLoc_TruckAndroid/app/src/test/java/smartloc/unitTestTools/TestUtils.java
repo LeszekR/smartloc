@@ -143,9 +143,12 @@ public final class TestUtils {
 //        doReturn(instant.toEpochMilli()).when(timeNowMillis());
     }
 
-    public static void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task, FakeConfig fConfig) {
+    public static void prepTask(FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
         if(interval < fConfig.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + task.id + ", interval: " + interval + ")", "TestUtils");
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ")", "TestUtils");
+
+        if(task.nextRunSetter != null && interval != task.successInterval)
+            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ")", "TestUtils");
 
         task.active = active;
         task.nReps = nReps;

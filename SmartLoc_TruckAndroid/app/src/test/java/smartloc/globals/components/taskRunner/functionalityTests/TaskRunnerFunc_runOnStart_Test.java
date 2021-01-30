@@ -56,8 +56,8 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         // x - task is disabled
 
         // with
-        prepTask(false, null, 0, interval1, input_1, fConfig);
-        prepTask(true, null, 0, interval3, input_3, fConfig);
+        prepTask(fConfig, false, null, 0, interval1, input_1);
+        prepTask(fConfig, true, null, 0, interval3, input_3);
 
         // when
         // ...........................................................
@@ -75,7 +75,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         timeoutMs_LONG = timeoutMs_MID
                 /* 4 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
                 /* 5 */ + interval1 + timeRunTasks
-                /* test */ + interval1 / 2;
+                /* test */ + interval1 / 4;
 
         waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
         waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
