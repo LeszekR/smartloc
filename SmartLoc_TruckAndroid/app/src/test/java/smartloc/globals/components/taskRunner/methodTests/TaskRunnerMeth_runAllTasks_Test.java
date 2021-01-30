@@ -90,9 +90,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         // ....................................................................
 
         // go 1
-        TestUtils.prepTask(fConfig, false, null, 0, interval1, void_1);
-        TestUtils.prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(fConfig, false, null, 0, interval4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(fConfig, false, null, 0, void_1);
+        TestUtils.prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(fConfig, false, null, 0, void_4_nReps_3_storeTime_runSetter);
         count_1 += 0;
         count_3 += 1;
         count_4 += 0;
@@ -102,9 +102,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         verify(taskOwnerWithSuccess, times(count_4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
 
         // go 2
-        TestUtils.prepTask(fConfig, true, null, 0, interval1, void_1);
-        TestUtils.prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(fConfig, false, null, 0, interval4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(fConfig, true, null, 0, void_1);
+        TestUtils.prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(fConfig, false, null, 0, void_4_nReps_3_storeTime_runSetter);
         count_1 += 1;
         count_3 += 1;
         count_4 += 0;
@@ -164,9 +164,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         long timeExpired = timeDue - fConfig.INTERVAL_MARGIN * 10;
 
         // go 1
-        TestUtils.prepTask(fConfig, true, null, timeDue, interval1, void_1);
-        TestUtils.prepTask(fConfig, true, 2, timeExpired, interval3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(fConfig, true, 2, timeNotDue, interval4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(fConfig, true, null, timeDue, void_1);
+        TestUtils.prepTask(fConfig, true, 2, timeExpired, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(fConfig, true, 2, timeNotDue, void_4_nReps_3_storeTime_runSetter);
         count_1 += 1;
         count_3 += 1;
         count_4 += 0;
@@ -176,9 +176,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         verify(taskOwnerWithSuccess, times(count_4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
 
         // go 2
-        TestUtils.prepTask(fConfig, true, null, timeNotDue, interval1, void_1);
-        TestUtils.prepTask(fConfig, true, 2, timeDue, interval3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(fConfig, true, 2, timeNotDue, interval4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(fConfig, true, null, timeNotDue, void_1);
+        TestUtils.prepTask(fConfig, true, 2, timeDue, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(fConfig, true, 2, timeNotDue, void_4_nReps_3_storeTime_runSetter);
         count_1 += 0;
         count_3 += 1;
         count_4 += 0;
@@ -191,9 +191,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
 
     @Test
     public void j07_runAllTasks__runsTasksAtDifferent_individuallySet_intervals() {
-        TestUtils.prepTask(fConfig, true, null, 0, interval1, void_1);
-        TestUtils.prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(fConfig, true, null, 0, interval4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(fConfig, true, null, 0, void_1);
+        TestUtils.prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(fConfig, true, null, 0, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
 
         // TIME CALCULATION
@@ -326,7 +326,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         // - start and stop - interval only sets in enableTask or runAllTasks
         // - check its interval
         // FakeTaskRunnerVoid starts with tasks that should set the interval to void_1.interval
-        TestUtils.prepTask(fConfig, true, null, 0, void_1.interval, void_1);
+        TestUtils.prepTask(fConfig, true, null, 0, void_1);
         runnerVoid.startTaskLoop(null);
         runnerVoid.stopTaskLoop();
         nAdjustStart += 1;
@@ -432,9 +432,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         // go 1
         System.out.println("\n\n==== go 1 ============\n");
         // ...........................................................
-        TestUtils.prepTask(fConfig, true, null, 0, interval1, void_1);
-        TestUtils.prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
-        TestUtils.prepTask(fConfig, true, null, 0, interval4, void_4_nReps_3_storeTime_runSetter);
+        TestUtils.prepTask(fConfig, true, null, 0, void_1);
+        TestUtils.prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        TestUtils.prepTask(fConfig, true, null, 0, void_4_nReps_3_storeTime_runSetter);
 
         FakeTaskOwner.getTasksList().clear();
 

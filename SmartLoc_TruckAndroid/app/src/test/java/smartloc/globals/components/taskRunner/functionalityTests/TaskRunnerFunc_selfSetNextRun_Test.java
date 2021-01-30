@@ -2,9 +2,6 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.exceptions.MException;
-import smartloc.unitTestTools.EUnitTestException;
-
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -15,6 +12,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
 public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
@@ -57,9 +55,9 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         //              --1--2--3--4-5--6------7-8-----------
 
         // with - 1 rep
-        prepTask(fConfig, true, null, 0, interval4, void_1);
-        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
-        prepTask(fConfig, true, 2, 0, interval4, void_4_nReps_3_storeTime_runSetter);
+        prepTaskWithInterval(fConfig, true, null, 0, interval4, void_1);
+        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 2, 0, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         // when
@@ -115,15 +113,16 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         assertEquals(interval4, runnerVoid.getLoopInterval());
         assertFalse(void_4_nReps_3_storeTime_runSetter.active);
         nVoid1 += 1;
-//        nVoid4 += 5;
-//        nStartLoop += 4;
+        // nVoid4: task Void_4 stopped before, nVoid4 has not changed
+        // nStartLoop: engine was not restarted since
         verify(taskOwner, times(nVoid1)).VOID_1_action();
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
-    @Test
-    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
+    /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} ()} */
+//    @Test
+//    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
 }

@@ -13,6 +13,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
 public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
@@ -56,8 +57,8 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         // x - task is disabled
 
         // with
-        prepTask(fConfig, false, null, 0, interval1, input_1);
-        prepTask(fConfig, true, null, 0, interval3, input_3);
+        prepTask(fConfig, false, null, 0, input_1);
+        prepTaskWithInterval(fConfig, true, null, 0, interval3, input_3);
 
         // when
         // ...........................................................

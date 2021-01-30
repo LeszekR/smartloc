@@ -3,7 +3,6 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 import org.junit.Test;
 
 import smartloc.globals.components.taskRunner.TaskEnableParams;
-import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -15,6 +14,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
 public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
@@ -38,8 +38,9 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     @Test
     public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         // with
-        prepTask(fConfig, false, null, 0, FakeConfig.UNIT_3, void_1);
-        prepTask(fConfig, true, null, 0, FakeConfig.UNIT_3, void_3_nReps_1_storeTime);
+        void_1.interval = interval3;
+        prepTaskWithInterval(fConfig, false, null, 0, interval3, void_1);
+        prepTaskWithInterval(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
         // ...........................................................
@@ -98,8 +99,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--------6--------7-  ---
 
         // with
-        prepTask(fConfig, true, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -151,8 +152,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--6--7-  --------6-  ---
 
         // with
-        prepTask(fConfig, true, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -196,8 +197,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45-6--7--8-  ----------
 
         // with
-        prepTask(fConfig, true, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -254,8 +255,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
         // with
-        prepTask(fConfig, false, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -299,8 +300,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------0--1--\--\--\--\-
 
         // with
-        prepTask(fConfig, false, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -345,8 +346,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
         // with
-        prepTask(fConfig, true, null, 0, interval1, void_1);
-        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -384,8 +385,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
         // with
-        prepTask(fConfig, false, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -431,8 +432,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------1--\--\-  -\--\--\--
 
         // with
-        prepTask(fConfig, false, null, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, null, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -479,8 +480,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 
         // with
-        prepTask(fConfig, true, null, 0, interval1, void_1);
-        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks

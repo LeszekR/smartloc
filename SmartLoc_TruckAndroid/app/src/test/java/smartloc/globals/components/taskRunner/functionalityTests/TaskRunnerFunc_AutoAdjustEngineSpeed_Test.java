@@ -11,6 +11,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
 public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
@@ -40,8 +41,8 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1-23-----4--------5--  -----------
 
         // with - 1 rep
-        prepTask(fConfig, true, 2, 0, interval1, void_1);
-        prepTask(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 2, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -95,13 +96,14 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // ...........................................................
         // engine_____  --S--\--\--\--c--------i-  ------------
         // interval: 4  --\--------2-----------\-  ----------\--
-        // interval: 1  --\--\--\--\-x\----------  -------------
+        // success?: 4  --\--\--\--\-x\----------  -------------
         //              --1--2--3--4-56--------7-  -------------
 
         // with - 1 rep
-        prepTask(fConfig, true, null, 0, interval4, void_1);
-        prepTask(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
-        prepTask(fConfig, true, 1, 0, interval1, void_4_nReps_3_storeTime_runSetter);
+        void_1.interval = interval4;
+        prepTaskWithInterval(fConfig, true, null, 0, interval4, void_1);
+        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 1, 0, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
 
         // when
