@@ -112,13 +112,15 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         super.adjustEngineSpeedIfShould(engineRestart, problems, timeNow);
     }
 
-//    public void setSuccessDependantTask() {
-//        super.setSuccessDependantTask();
-//    }
+    @Override
+    public void setTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
+        super.setTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
+    }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
-    public ArrayList<LoopTask> getRunList_andSetNextRuns(long timeNow) {
-        return super.getRunList_andSetNextRuns(timeNow);
+    @Override
+    public ArrayList<LoopTask> getRunList(long timeNow) {
+        return super.getRunList(timeNow);
     }
 
 
@@ -150,30 +152,37 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         loopInterval = interval;
     }
 
-    public void addVoid_1(@Nullable Integer nReps) {
+    public void addVoid_1(boolean active, @Nullable Integer nReps, long timeNextRun) {
         addNewTask(
                 EFakeTask.VOID_1,
                 FakeConfig.UNIT_1,
-                true, false, nReps,
+                active, false, nReps,
                 null,
                 this::VOID_1_callback);
+        LoopTask task =  tasks.get(tasks.size() - 1);
+        task.timeNextRun = timeNextRun;
     }
 
-    public void addVoid_3(@Nullable Integer nReps) {
+    public void addVoid_3(boolean active, @Nullable Integer nReps, long timeNextRun) {
         addNewTask(
                 EFakeTask.VOID_3_NREPS_1_STORETIME,
                 FakeConfig.UNIT_3,
-                true, true, nReps,
+                active, true, nReps,
                 null,
                 this::VOID_3_NREPS_STORETIME_callback);
+        LoopTask task =  tasks.get(tasks.size() - 1);
+        task.timeNextRun = timeNextRun;
     }
 
-    public void addVoid_4(@Nullable Integer nReps) {
+    public void addVoid_4(boolean active, @Nullable Integer nReps, long timeNextRun) {
         addNewTask(
                 EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER,
                 FakeConfig.UNIT_4,
-                true, true, nReps,
+                active, true, nReps,
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
+        LoopTask task =  tasks.get(tasks.size() - 1);
+        task.timeNextRun = timeNextRun;
     }
+
 }

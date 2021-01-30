@@ -2,9 +2,7 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.exceptions.MException;
 import smartloc.globals.components.taskRunner.TaskEnableParams;
-import smartloc.unitTestTools.EUnitTestException;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -15,6 +13,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
 public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
@@ -59,8 +58,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--2-3-------------4--5--6--7------------
 
         // with
-        prepTask(true, 6, 0, interval1, void_1, fConfig);
-        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, 6, 0, void_1);
+        prepTask(fConfig, true, 3, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -118,24 +117,24 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - SHORT PAUSE (TASKS GET CALLED EARLY)
         // ...........................................................
-        // engine_____  --S--\xS--i--\--y____________
+        // engine_____  --S--\xT--i--\--y____________
         // interval: 1  --\--\-2--\--\--3------------
         // interval: 3  --\-------2-----3------------
         //              --1--234--5--6--7------------
 
         // with - 1 rep
-        prepTask(true, 6, 0, interval1, void_1, fConfig);
-        prepTask(true, 3, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, true, 6, 0, void_1);
+        prepTask(fConfig, true, 3, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
                 /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
                 /* 2 */ + interval1 + timeRunTasks
-                /* 3 */ + interval1 / 2;
-        timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + interval1 / 4; /* stop task loop */
         timeoutMs_LONG = timeoutMs_MID
-                /* 4 */ + timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 4 */ + timeRestartEngine + timeRunTasks + timeRestartEngine /* start task loop */
                 /* 5 */ + interval1 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -189,8 +188,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1-2--34--5--------6-----------
 
         // with - 1 rep
-        prepTask(true, 3, 0, interval3, void_1, fConfig);
-        prepTask(true, 3, 0, interval4, void_3_nReps_1_storeTime, fConfig);
+        prepTaskWithInterval(fConfig, true, 3, 0, interval3, void_1);
+        prepTaskWithInterval(fConfig, true, 3, 0, interval4, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -255,12 +254,6 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
     }
 
     @Test
-    public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun_() {
-        // TODO implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    @Test
     public void c14_taskWithNReps1__runsOnlyOnce_andDisablesItself() {
         // Used symbols are explained at the beginning of this class
         // ...........................................................
@@ -270,8 +263,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--------2-3--4---5--------6--
 
         // with
-        prepTask(false, 0, 0, interval1, void_1, fConfig);
-        prepTask(true, null, 0, interval3, void_3_nReps_1_storeTime, fConfig);
+        prepTask(fConfig, false, 0, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 
         // when
         timeoutMs_SHORT =
@@ -310,4 +303,18 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         assertFalse(void_1.active);
         assertTrue(void_3_nReps_1_storeTime.active);
     }
+
+    // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
+    // ============================================================================================
+    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
+//    @Test
+//    public void c30_whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
+
+    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
+//    @Test
+//    public void c31_whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
 }

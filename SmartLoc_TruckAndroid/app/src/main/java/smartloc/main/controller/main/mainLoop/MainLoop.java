@@ -290,10 +290,20 @@ public class MainLoop extends TaskRunner<Void> {
     // SENDING
     // ...........................................................................
     private void trySendNow() {
+        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+        //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
+        //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
+        //  (ILoopTaskSuccessChecker) MainLoop.success() = true, what will disable this task. Then
+        //  when http response returns with failure the task may be already disabled.
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
 
     private void trySendRouteViaNetwork() {
+        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+        //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
+        //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
+        //  (ILoopTaskSuccessChecker) MainLoop.success() = true, what will disable this task. Then
+        //  when http response returns with failure the task may be already disabled.
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
 
@@ -302,6 +312,11 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     private void sendOldPacketsNow() {
+        // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
+        //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
+        //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
+        //  (ILoopTaskSuccessChecker) MainLoop.success() = true, what will disable this task. Then
+        //  when http response returns with failure the task may be already disabled.
         // TODO make sure once sent Sender will return success=true regardless of any new packets added to send
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }

@@ -26,7 +26,9 @@ public class FakeConfig extends Config {
 
     public FakeConfig() {
         fakeConfigPrep();
-        assert INTERVAL_MARGIN == UNIT / 2;
+        assert INTERVAL_MARGIN == UNIT / 8;
+        assert INTERVAL_BASE == UNIT;
+        assert DELAY_INSTANT_RUN_ONCE == UNIT / 4;
 //        INTERVAL_MARGIN = UNIT;
 //        DELAY_INSTANT_RUN_ONCE = UNIT * 2;
 //        TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT);
@@ -39,7 +41,7 @@ public class FakeConfig extends Config {
 
     public void fakeConfigPrep() {
         TestUtils.updateFinalField(this, 1, "INTERVAL_BASE", UNIT);
-        TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 2);
+        TestUtils.updateFinalField(this, 1, "INTERVAL_MARGIN", UNIT / 8);
         TestUtils.updateFinalField(this, 1, "DELAY_INSTANT_RUN_ONCE", UNIT / 4);
 //        TestUtils.updateFinalField(this, 1, "TASK_INTERVAL_MAX_EXTENSION", 0.3);
 //        Whitebox.setInternalState(this, "INTERVAL_MARGIN", UNIT);

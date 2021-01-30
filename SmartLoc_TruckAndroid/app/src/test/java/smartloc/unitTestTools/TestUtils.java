@@ -28,16 +28,17 @@ public final class TestUtils {
      * <br> https://stackoverflow.com/questions/30703149/mock-private-static-final-field-using-mockito-or-jmockit
      * <br><br>
      * (Should) change final field's value in object.
-     * @param object Object whose <tt>final</tt> field is to be updated
+     *
+     * @param object     Object whose <tt>final</tt> field is to be updated
      * @param superDepth how to set its value: <ul>
-     *                      <li>if the field is defined directly in object: 0,
-     *                      <li>if the field is defined in superclass - level of inheritance, where
-     *                          1 means direct superclass, 2 means superclass of direct superclass, etc.
- *                      </ul>
-     * @param fieldName name of the field to be updated
-     * @param value new value for the field
-     * @param <T> class of object to be updated
-     * @param <U> class of field to be updated
+     *                   <li>if the field is defined directly in object: 0,
+     *                   <li>if the field is defined in superclass - level of inheritance, where
+     *                   1 means direct superclass, 2 means superclass of direct superclass, etc.
+     *                   </ul>
+     * @param fieldName  name of the field to be updated
+     * @param value      new value for the field
+     * @param <T>        class of object to be updated
+     * @param <U>        class of field to be updated
      */
     public static <T, U> void updateFinalField(@NotNull T object, int superDepth, @NotNull String fieldName, U value) {
         try {
@@ -57,13 +58,11 @@ public final class TestUtils {
                 oldValue = field.getLong(object);
                 field.setLong(object, (Long) value);
                 newValue = field.getLong(object);
-            }
-            else if (value instanceof Double) {
+            } else if (value instanceof Double) {
                 oldValue = field.getDouble(object);
                 field.setDouble(object, (Double) value);
                 newValue = field.getDouble(object);
-            }
-            else
+            } else
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
             // TODO remove after tests
@@ -92,7 +91,7 @@ public final class TestUtils {
             modifiersField.setAccessible(true);
             modifiersField.setInt(field, field.getModifiers() & ~Modifier.FINAL);
             if (Modifier.isFinal(field.getModifiers()))
-                 throw new RuntimeException(field.getName() + " => still final");
+                throw new RuntimeException(field.getName() + " => still final");
 
             Object oldValue = null, newValue = null;
             if (value instanceof Long) {
@@ -100,8 +99,7 @@ public final class TestUtils {
                 field.set(null, value);
 //                field.setLong(mClass, (Long) value);
                 newValue = field.getLong(mClass);
-            }
-            else
+            } else
                 throw new RuntimeException("You must add case in updateFinalField() for value-type: " + value.getClass().getSimpleName());
 
             System.out.println(String.format(
@@ -143,13 +141,25 @@ public final class TestUtils {
 //        doReturn(instant.toEpochMilli()).when(timeNowMillis());
     }
 
-    public static void prepTask(boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task, FakeConfig fConfig) {
-        if(interval < fConfig.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL, "(task: " + task.id + ", interval: " + interval + ")", "TestUtils");
+    public static void prepTask(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, LoopTask task) {
+        prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.interval, task);
+    }
+
+    public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
+        if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "TestUtils");
+
+        if (task.nextRunSetter != null && interval != task.successInterval)
+            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "TestUtils");
 
         task.active = active;
         task.nReps = nReps;
         task.timeNextRun = timeNextRun;
         task.interval = interval;
     }
+
+    public static void restoreTaskSuccessInterval(LoopTask task) {
+        task.interval = task.successInterval;
+    }
+
 }

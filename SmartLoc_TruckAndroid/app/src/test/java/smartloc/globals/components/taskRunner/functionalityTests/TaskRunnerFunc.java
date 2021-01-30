@@ -90,7 +90,7 @@ class TaskRunnerFunc {
         input_3 = runnerInput.getOneTask(EFakeTask.INPUT_3);
         input_4_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_4_STORETIME_RUNSETTER);
 
-        prepTask(false, null, 0, FakeConfig.UNIT_4, void_4_nReps_3_storeTime_runSetter, fConfig);
+        prepTask(fConfig, false, null, 0, void_4_nReps_3_storeTime_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
