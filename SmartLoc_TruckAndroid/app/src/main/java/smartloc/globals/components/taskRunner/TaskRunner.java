@@ -32,7 +32,7 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * interval will only run every few calls to <tt>runAllTasks()</tt>.
  * <br><br>
  * Running task just once is controlled by the {@link LoopTask#nReps} = 1. In such a case the <tt>LoopTask</tt>
- * will be disabled in {@link TaskRunner#setTasksNrepsIntervalTime(ArrayList, long)}.
+ * will be disabled in {@link TaskRunner#setAllTasksNrepsIntervalTime(ArrayList, long)}.
  * <br>
  * Running task immediately is controlled by the {@link TaskEnableParams#taskRestart} = TRUE.
  * Task enabled with such params will run after {@link Config#DELAY_INSTANT_RUN_ONCE} ms.
@@ -322,7 +322,7 @@ public abstract class TaskRunner<T> {
         long timeNow = timeMillisNow();
 
         if (params.runOnStart)
-            instantRunTask(task);
+            instantRunTask(task, timeNow);
         else
             setTaskTime(task, timeNow + task.interval);
 
@@ -337,10 +337,11 @@ public abstract class TaskRunner<T> {
     }
 
 
-    private void instantRunTask(@NonNull LoopTask task) {
+    private void instantRunTask(@NonNull LoopTask task, long timeNow) {
         if (isVoidInputType) {
             runTask(task.id, null);
-            setTaskTime(task, timeMillisNow() + task.interval);
+            setTaskNrepsIntervalTime(task, timeNow);
+//            setTaskTime(task, timeMillisNow() + task.interval);
         } else {
             // DO NOT run input-dependent task DIRECTLY - instead make it late - that will restart
             // TaskRunnerEngine which must first yield input for the task before running it.
@@ -425,7 +426,7 @@ public abstract class TaskRunner<T> {
         for (LoopTask loopTask : tasksReadyToRun)
             loopTask.callback.run();
 
-        setTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
+        setAllTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
 
         adjustEngineSpeedIfShould(false, null, timeNow);
     }
@@ -457,10 +458,8 @@ public abstract class TaskRunner<T> {
             System.out.println("  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
 
             for (LoopTask task : tasks)
-                if (task.active && isDue(task, timeNow)) {
+                if (task.active && isDue(task, timeNow))
                     runList.add(task);
-//                    setTaskTime(task, timeNow + task.interval);
-                }
         }
         return runList;
     }
@@ -550,15 +549,11 @@ public abstract class TaskRunner<T> {
 
         if (isTaskSuccess && !isSuccessInterval) {
             setTaskInterval(task.id, task.successInterval);
-//            setTaskTime(task.id, timeNow + task.isSuccessInterval);
-//            setTaskTime(task.id, task.timeNextRun - config.INTERVAL_BASE + task.isSuccessInterval);
             // TODO test-cleanup: remove log after test
 //            System.out.println("\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
 
         } else if (!isTaskSuccess && isSuccessInterval) {
             setTaskInterval(task.id,config.INTERVAL_BASE);
-//            setTaskTime(task.id, 0);
-//            setTaskTime(task.id, timeNow + config.INTERVAL_BASE);
             // TODO test-cleanup: remove log after test
 //            System.out.println("\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }
@@ -594,30 +589,12 @@ public abstract class TaskRunner<T> {
         System.out.println("isDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.timeNextRun % 100000 + ", task: " + task.id);
 
         return task.timeNextRun < timeNow + loopInterval + config.INTERVAL_MARGIN;
-//        return task.timeNextRun - config.INTERVAL_MARGIN > timeNow;
     }
-
-
-//    private boolean taskRepsFinished(@NonNull LoopTask task) {
-//        return task.nReps != null && task.nReps <= 0;
-//    }
-//
-//
-//    private void setTaskNextRun(@NonNull LoopTask task, long timeNow) {
-//        // setting nReps and deactivating success-dependant tasks is done in setSuccessDependantTask()
-//        if (task.nReps != null && task.nextRunSetter == null) {
-//            task.nReps--;
-//            task.active = (task.nReps > 0);
-//            throwIfRepsLessZero(task);
-//        }
-//        if (task.active)
-//            setTaskTime(task, timeNow + task.interval);
-//    }
 
 
     // PRIVATE
     // =============================================================================================
-    protected void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
+    protected synchronized void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
 
         if (noTasksToRun()) {
             engine.stopLoop();
@@ -642,8 +619,6 @@ public abstract class TaskRunner<T> {
         long intervalBefore = loopInterval;
 
         loopInterval = minInterval;
-
-        // interval has changed, we need to adjust new next time
         loopNextTime = timeNow + loopInterval;
 
         // TODO test-cleanup: remove log after test
@@ -659,17 +634,19 @@ public abstract class TaskRunner<T> {
     }
 
     @VisibleForTesting
-    protected void setTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
-        for (LoopTask task : tasksReadyToRun) {
+    protected void setAllTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
+        for (LoopTask task : tasksReadyToRun)
+            setTaskNrepsIntervalTime(task, timeNow);
+    }
 
-            if (task.nextRunSetter != null)
-                setSuccessDependantTask(task, timeNow);
-            else if (task.nReps != null)
-                setNRepsDependantTask(task);
+    private void setTaskNrepsIntervalTime(LoopTask task, long timeNow) {
+        if (task.nextRunSetter != null)
+            setSuccessDependantTask(task, timeNow);
+        else if (task.nReps != null)
+            setNRepsDependantTask(task);
 
-            if (task.active)
-                setTaskTime(task, timeNow + task.interval);
-        }
+        if (task.active)
+            setTaskTime(task, timeNow + task.interval);
     }
 
     /**

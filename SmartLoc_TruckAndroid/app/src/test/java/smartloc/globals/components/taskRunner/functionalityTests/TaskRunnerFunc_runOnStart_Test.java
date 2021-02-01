@@ -18,47 +18,28 @@ import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
 
+    // LEGEND
+    // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+    // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+    // c - engine restarts once with interval = time to closest task
+    // i - engine restarts once with interval = shortest task interval
+    // x - engine is stopped
+    // y - TaskRunner runs last reps and stops engine
+    // _ - engine is stopped
+    //
+    // 0 - task is enabled but does not run
+    // 1 - task is enabled and runs immediately
+    // 2 - task runs sooner than its interval
+    // 3 - task runs its last rep and gets disabled
+    // x - task is disabled
 
-    // RUN INSTANTLY IF RUN-ON-START
-    // ============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
-//    @Test
-//    public void c07_runOnStart_withNoTaskRestart__doesntRunTaskInstantly() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
-
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
-//    @Test
-//    public void c08_runOnStart_withTaskRestart__runsTaskInstantly() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
-
-    /**
-     * TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6
-     */
-//    @Test
-//    public void c09_withVoid_enabledWithRunOnStart__runsImmediately() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
     @Test
     public void c10_withInput__enabledWithRunOnStart__runsAfter_DELAY_INSTANT_andWithNewValue() {
         int actual1, actual3;
 
-        // LEGEND
-        // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
-        // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
-        // c - engine restarts once with interval = time to closest task
-        // i - engine restarts once with interval = shortest task interval
-        //
-        // 0 - task is enabled but does not run
-        // 1 - task is enabled and runs immediately
-        // 2 - task runs sooner than its interval
-        // 3 - task runs its last rep and gets disabled
-        // x - task is disabled
-
         // with
         prepTask(fConfig, false, null, 0, input_1);
-        prepTaskWithInterval(fConfig, true, null, 0, interval3, input_3);
+        prepTaskWithInterval(fConfig, true, null, 0, interval3, input_2);
 
         // when
         // ...........................................................
@@ -106,10 +87,10 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         // - engine is restarted on enableTask()
         assertEquals(interval1, runnerInput.getLoopInterval());
         nInput1 += 2;
-        nInput3 += 2;
+        nInput2 += 2;
         nStartLoop += 5;
         verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(acInteger1.capture());
-        verify(taskOwner, times(nInput3)).INPUT_3_action(acInteger3.capture());
+        verify(taskOwner, times(nInput2)).INPUT_2_action(acInteger3.capture());
 
         actual1 = acInteger1.getValue();
         actual3 = acInteger3.getValue();

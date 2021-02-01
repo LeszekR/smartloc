@@ -14,6 +14,7 @@ import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThr
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
 import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
+import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
 
 
 public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
@@ -48,7 +49,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
     @Test
     public void c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun() {
 
-        System.out.println("\n\n\t== case 1 ==============================\n");
+        printCaseSeparator(1);
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - LONG PAUSE (TASKS GET OVERDUE)
         // ...........................................................
@@ -113,7 +114,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         assertFalse(engineVoid.isRunning());
 
 
-        System.out.println("\n\n\t== case 2 ==============================\n");
+        printCaseSeparator(2);
 
         // SOME TASKS DUE AT START AFTER ENGINE PAUSE - SHORT PAUSE (TASKS GET CALLED EARLY)
         // ...........................................................
@@ -178,7 +179,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         assertFalse(engineVoid.isRunning());
 
 
-        System.out.println("\n\n\t== case 3 ==============================\n");
+        printCaseSeparator(3);
 
         // NO TASK IS DUE IMMEDIATELY AT START AFTER ENGINE PAUSE - ENGINE DOES NOT RUN TASKS AT START
         // ...........................................................
@@ -315,6 +316,23 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
     /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
 //    @Test
 //    public void c31_whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
+
+
+    // RUN ONLY QUALIFIED TASKS
+    // ============================================================================================
+    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
+//    public void c35_only_nullNReps_and_NRepsGreaterThanZero_tasksRun() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
+
+
+    // STOP ALL TASKS ON STOP
+    // ============================================================================================
+    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
+//    @Test
+//    public void c36_whenTaskRunnerStop__allTasksStopRunning() {
 //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
 //    }
 }

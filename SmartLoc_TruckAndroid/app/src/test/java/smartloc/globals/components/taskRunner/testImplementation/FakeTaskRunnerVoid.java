@@ -113,8 +113,8 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     }
 
     @Override
-    public void setTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
-        super.setTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
+    public void setAllTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
+        super.setAllTasksNrepsIntervalTime(tasksReadyToRun, timeNow);
     }
 
     @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)

@@ -48,8 +48,8 @@ class TaskRunnerFunc {
 
     protected FakeTaskRunnerInput runnerInput;
     LoopTask input_1;
-    LoopTask input_2_runSetter;
-    LoopTask input_3;
+    LoopTask input_1_runSetter;
+    LoopTask input_2;
     LoopTask input_4_storeTime_runSetter;
 
     @Spy protected UtilsTime utilsTime;
@@ -69,7 +69,7 @@ class TaskRunnerFunc {
     protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
     protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
     protected int nVoid1, nVoid3, nVoid4;
-    protected int nInput1, nInput2, nInput3, nInput4;
+    protected int nInput1, nInput1_rs, nInput2, nInput4;
     protected int nStartLoop;
 
 
@@ -86,8 +86,8 @@ class TaskRunnerFunc {
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
         input_1 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-        input_2_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_2_RUNSETTER);
-        input_3 = runnerInput.getOneTask(EFakeTask.INPUT_3);
+        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
+        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
         input_4_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_4_STORETIME_RUNSETTER);
 
         prepTask(fConfig, false, null, 0, void_4_nReps_3_storeTime_runSetter);
@@ -103,7 +103,7 @@ class TaskRunnerFunc {
         waitInterval = interval1 / 10;
 
         nVoid1 = nVoid3 = nVoid4 = 0;
-        nInput1 = nInput2 = nInput3 = nInput4 = 0;
+        nInput1 = nInput1_rs = nInput2 = nInput4 = 0;
         nStartLoop = 0;
     }
 

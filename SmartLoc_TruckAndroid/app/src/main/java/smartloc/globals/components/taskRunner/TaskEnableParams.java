@@ -1,29 +1,25 @@
  package smartloc.globals.components.taskRunner;
 
-import org.jetbrains.annotations.Contract;
-
-import androidx.annotation.Nullable;
-import lombok.NoArgsConstructor;
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
-import smartloc.main.controller.main.mainLoop.EMainTask;
-import smartloc.main.controller.main.mainLoop.MainLoop;
+ import lombok.AllArgsConstructor;
+ import lombok.NoArgsConstructor;
+ import smartloc.main.controller.main.mainLoop.EMainTask;
+ import smartloc.main.controller.main.mainLoop.MainLoop;
 
  /**
  * Parameters for <tt>{@link LoopTask}</tt> enabling in <tt>{@link TaskRunner#enableTask}</tt>.
  */
+@AllArgsConstructor
 @NoArgsConstructor
-//@Builder
 public final class TaskEnableParams {
 
-    @Contract("_, !null, false -> fail")
-    public TaskEnableParams(boolean runOnStart, @Nullable Integer nReps, boolean taskRestart) {
-        if (nReps != null && !taskRestart)
-            throw MException.get(EProdException.BAD_TASK_ENABLE_PARAMS, "TaskEnableParams");
-        this.runOnStart = runOnStart;
-        this.nReps = nReps;
-        this.taskRestart = taskRestart;
-    }
+//    @Contract("_, !null, false -> fail")
+//    public TaskEnableParams(boolean runOnStart, @Nullable Integer nReps, boolean taskRestart) {
+//        if (nReps != null && !taskRestart)
+//            throw MException.get(EProdException.BAD_TASK_ENABLE_PARAMS, "TaskEnableParams");
+//        this.runOnStart = runOnStart;
+//        this.nReps = nReps;
+//        this.taskRestart = taskRestart;
+//    }
 
     /**
      * Only with <tt>taskRestart=true</tt> will guarantee that <tt>{@link LoopTask}</tt> is called
@@ -41,9 +37,10 @@ public final class TaskEnableParams {
      *     If not <tt>null</tt> will set <tt>LoopTask.nReps</tt>
      * <br><br>
      *     Will only work if either:
-     * <br>- <tt>taskRestart = true</tt></li>
-     * <br>- or <tt>LoopTask</tt> to set is not active at this moment.</li>
-     * <br><br>
+     * <ul><li><tt>taskRestart = true</tt></li>
+     * <li>or <tt>LoopTask</tt> to set is not active at this moment.</li>
+     * </ul>
+     * <br>
      */
     public Integer nReps = null;
 
@@ -58,12 +55,14 @@ public final class TaskEnableParams {
      * <br>
      * EXAMPLE use-cases:
      * <ul>
-     *    <li>example: <tt>true</tt> - for {@link EMainTask#SLOW_DOWN_CHECK_REQS} which can possibly be running
+     *    <li><tt>true</tt> - for {@link EMainTask#SLOW_DOWN_CHECK_REQS} which can possibly be running
      *    now, having been started with some nReps previously and some nReps have been used-up by now,
-     *    but we want to extend fast requirement-checking (restart it from scratch) with full nReps again,
-     *    e.g. when we receive new fast-tracking request from server, and then received it again so
-     *    we want to extend fast-tracking action,</li>
-     *    <li>example: <tt>false</tt> - for {@link EMainTask#REMINDER} which has been started already and will
+     *    but we want to extend fast requirement-checking (restart it from scratch) with full nReps again.
+     *    One possible scenario: some time ago we received new fast-tracking request from server and
+     *    tracking has been running at short intervals since, but now we receive fast-tracking request again
+     *    and we want to extend fast-tracking action for its full duration instead of letting it end
+     *    after period planned when it was started for the first time.</li>
+     *    <li><tt>false</tt> - for {@link EMainTask#REMINDER} which has been started already and will
      *    show to the user every hour, and {@link MainLoop#checkRequirements()} (called every minute) finds the same set of
      *    problems as before and tries to start <tt>Reminder</tt> - then <tt>false</tt> here will stop
      *    <tt>Reminder</tt> from being displayed every minute leaving it to run at its own interval (1 hr);

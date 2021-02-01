@@ -22,8 +22,8 @@ public class FakeTaskOwner {
         print(EFakeTask.INPUT_1_NREPS_2, input);
     }
 
-    public void INPUT_3_action(Integer input) {
-        print(EFakeTask.INPUT_3, input);
+    public void INPUT_2_action(Integer input) {
+        print(EFakeTask.INPUT_2, input);
     }
 
     public void VOID_3_NREPS_1_STORETIME_action() {

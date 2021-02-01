@@ -16,7 +16,7 @@ import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
 
-    // LEGEND
+    /** LEGEND */
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
     // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
     // c - engine restarts once with interval = time to closest task
@@ -29,7 +29,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
     // x - task is disabled
 
 
-    // INTERVAL ADJUSTS AUTOMATICALLY
+    /** INTERVAL ADJUSTS AUTOMATICALLY */
     // ============================================================================================
     @Test
     public void c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
@@ -80,6 +80,12 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
+
+    /** TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()} */
+    //    @Test
+    //    public void c18_whenNRepsReachZero__taskDeactivates_andIntervalIsAdjusted() {
+    //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    //    }
 
     @Test
     public void c27_whenSelfSetNextRunTask_turnsItselfOff__adjustEngineSpeed_isCalled() {
@@ -145,4 +151,11 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
+
+
+    /** TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()} */
+    //    @Test
+    //    public void c20_selfSetNextRunTask__deacitivatesItself_andIntervalIsAdjusted() {
+    //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    //    }
 }

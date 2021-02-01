@@ -86,7 +86,7 @@ public class TaskRunnerMeth_runTask_Test {
         Integer input = 3;
         runnerInput.runTask(INPUT_4_STORETIME_RUNSETTER, input);
 
-        verify(taskOwnerWithSuccess, times(1)).INPUT_3_STORETIME_RUNSETTER_action(captor.capture());
+        verify(taskOwnerWithSuccess, times(1)).INPUT_4_STORETIME_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
     }
 }

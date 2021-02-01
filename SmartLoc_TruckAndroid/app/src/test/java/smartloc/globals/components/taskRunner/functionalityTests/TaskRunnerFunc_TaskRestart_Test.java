@@ -1,44 +1,356 @@
 package smartloc.globals.components.taskRunner.functionalityTests;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.FixMethodOrder;
 import org.junit.Test;
-import org.junit.runners.MethodSorters;
 
 import smartloc.exceptions.MException;
+import smartloc.globals.components.taskRunner.TaskEnableParams;
+import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.unitTestTools.EUnitTestException;
 
+import static org.junit.Assert.assertFalse;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
+import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
+import static smartloc.unitTestTools.TestUtils.prepTask;
+import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
 
-// =================================================================================================
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class TaskRunnerFunc_TaskRestart_Test {
 
-    private final String TAG = getClass().getSimpleName();
+public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextRun_Test {
 
-    @Before
-    public void setUp() throws Exception {
-    }
-
-    @After
-    public void tearDown() throws Exception {
-    }
+    // LEGEND
+    // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+    // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+    // c - engine restarts once with interval = time to closest task
+    // i - engine restarts once with interval = shortest task interval
+    // x - engine is stopped
+    // y - TaskRunner runs last reps and stops engine
+    // _ - engine is stopped
+    //
+    // 0 - task is enabled but does not run
+    // 1 - task is enabled and runs immediately
+    // 2 - task runs sooner than its interval
+    // 3 - task runs its last rep and gets disabled
+    // x - task is disabled
 
 
     // FORCE RESTART
     // ============================================================================================
     @Test
     public void c04_activeTask__whenEnabledWithNReps_andNoTaskRestart__doesntChangeNReps_onlyFinishesPrevSetOfReps() {
+
+        // WITH RUN-ON-START & TASK-RESTART
+        // ...........................................................
+        // engine_____  --S--\--\--\--i--------\-  -------
+        // interval: 1  --\--\--\0-\--3----------  -------
+        // interval: 3  --\-----2-----2--------\-  -------
+        //              --1--2--3456--7--------8-  -------
+
+        // with
+        prepTask(fConfig, true, 5, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval1 + timeRunTasks
+                /* 3 */ + interval1 + timeRunTasks
+                /* 4 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 5 */ + interval1 / 4;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 6 */ + interval1 / 2 + timeRunTasks
+                /* 7 */ + interval1 + timeRunTasks
+                /* 8 */ + interval1 * 3 + timeRunTasks
+                /* test */ + interval1 / 2;
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ............
+        runnerVoid.startTaskLoop(null);
+        // ............
+        joinWaitingThread(waitingThread_SHORT);
+        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, 5, false));
+        // ............
+        joinWaitingThread(waitingThread_MID);
+        nVoid1 += 3;
+        nStartLoop += 2;
+        verify(taskOwner, times(nVoid1)).VOID_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ............
+        joinWaitingThread(waitingThread_LONG);
+        runnerVoid.stopTaskLoop();
+
+        // then
+        // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
+        // - re-enabling with taskRestart=false does not restart engine
+        assertFalse(engineVoid.isRunning());
+        nVoid1 += 2;
+        nVoid3 += 4;
+        nStartLoop += 1;
+        verify(taskOwner, times(nVoid1)).VOID_1_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+    }
+
+    @Test
+    public void c05_activeTaskVoid__whenEnabledWithNReps_andTaskRestart_andRunOnStart__changesNReps() {
+
+        // TASK VOID, NO RUN-SETTER
+        // ...........................................................
+         printCaseSeparator(1);
+
+        // engine_____  --S--\--\i--\--\--c------i--
+        // interval: 1  --\--\--\1--\--\--3---------  // void_1 does NOT run its original 10 nReps
+        // interval: 3  --\-----2------2---------\--
+        //              --1--2--34-56--7--8------9--
+
+        // with
+        prepTask(fConfig, true, 10, 0, void_1);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval1 + timeRunTasks
+                /* 3 */ + interval1 + timeRunTasks
+                /* 4 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 5 */ + timeRestartEngine + timeRunTasks + interval1 / 2;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 6 */ + interval1 / 4 + timeRunTasks
+                /* 7 */ + interval1 + timeRunTasks
+                /* 8 */ + interval1 + timeRestartEngine + timeRunTasks
+                /* 9 */ + interval3 - interval1 + timeRunTasks
+                /* test */ + interval1 / 2;
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ............
+        runnerVoid.startTaskLoop(null);
+        // ............
+        joinWaitingThread(waitingThread_SHORT);
+        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, 4, true));
+        // ............
+        joinWaitingThread(waitingThread_MID);
+        nVoid1 += 4;
+        nVoid3 += 2;
+        nStartLoop += 3;
+        verify(taskOwner, times(nVoid1)).VOID_1_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ............
+        joinWaitingThread(waitingThread_LONG);
+        runnerVoid.stopTaskLoop();
+
+        // then
+        // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
+        // - re-enabling with taskRestart=false does not restart engine
+        assertFalse(engineVoid.isRunning());
+        nVoid1 += 3;
+        nVoid3 += 2;
+        nStartLoop += 2;
+        verify(taskOwner, times(nVoid1)).VOID_1_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+
+
+
+        // TASK VOID, WITH RUN-SETTER
+        // ...........................................................
+        printCaseSeparator(2);
+
+        // engine_____  --S-------ci--------\--------\--
+        // interval: 1  --\-------1---------3-----------  // void_4 does NOT run its original 10 nReps
+        // interval: 3  --\--------\--------\--------\--
+        //              --1-------23--4-----5--------6--
+
+        // with
+        prepTask(fConfig, false, null, 0, void_1);
+
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+        prepTask(fConfig, true, 10, 0, void_4_nReps_3_storeTime_runSetter);
+        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval3 - (interval1 / 3);
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + timeRestartEngine + interval1 / 3 + timeRunTasks + timeRestartEngine
+                /* 4 */ + interval1;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 5 */ + (interval3 - interval1) + timeRunTasks
+                /* 6 */ + interval3 + timeRunTasks
+                /* test */ + interval1 / 2;
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ............
+        runnerVoid.startTaskLoop(null);
+        // ............
+        joinWaitingThread(waitingThread_SHORT);
+        runnerVoid.enableTask(void_4_nReps_3_storeTime_runSetter.id, new TaskEnableParams(true, 2, true));
+        // ............
+        joinWaitingThread(waitingThread_MID);
+        nVoid4 += 2;
+        nVoid3 += 2;
+        nStartLoop += 4;
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ............
+        joinWaitingThread(waitingThread_LONG);
+        runnerVoid.stopTaskLoop();
+
+        // then
+        // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
+        // - re-enabling with taskRestart=false does not restart engine
+        assertFalse(engineVoid.isRunning());
+        nVoid4 += 1;
+        nVoid3 += 2;
+        // nStartLoop - no increment, engine has never restarted again here
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+    }
+
+    @Test
+    public void c06_activeTaskInput__whenEnabledWithNReps_andTaskRestart_andRunOnStart__changesNReps() {
+
+        // TASK INPUT, NO RUN-SETTER
+        // ...........................................................
+        printCaseSeparator(1);
+
+        // engine_____  --S--\--\S--\--\--\--\-
+        // interval: 2  --\--2--21--2--3-------  // void_1 does NOT run its original 10 nReps
+        // interval: 1  --\--\--\2--1--1--1--1-
+        //              --1--2--34-56--7--8--9-
+
+        // with
+        prepTask(fConfig, true, 10, 0, input_2);
+        prepTask(fConfig, true, null, 0, input_1);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval1 + timeRunTasks
+                /* 3 */ + interval1 + timeRunTasks
+                /* 4 */ + interval1 / 2;  // enable input_2
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 5 */ + timeRestartEngine + timeRunTasks + timeRestartEngine + interval1 / 2;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 6 */ + interval1 / 2 + timeRunTasks
+                /* 7 */ + interval1 + timeRunTasks
+                /* 8 */ + interval1 + timeRunTasks
+                /* 9 */ + interval1 + timeRunTasks
+                /* test */ + interval1 / 2;
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ............
+        runnerInput.startTaskLoop(null);
+        // ............
+        joinWaitingThread(waitingThread_SHORT);
+        runnerInput.enableTask(input_2.id, new TaskEnableParams(true, 3, true));
+        // ............
+        joinWaitingThread(waitingThread_MID);
+        nInput2 += 4;
+        nInput1 += 4;
+        nStartLoop = 4;  // restart counter - we just switched to runnerInput
+        verify(taskOwner, times(nInput2)).INPUT_2_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
+        // ............
+        joinWaitingThread(waitingThread_LONG);
+        runnerInput.stopTaskLoop();
+
+        // then
+        // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
+        // - re-enabling with taskRestart=false does not restart engine
+        assertFalse(engineInput.isRunning());
+        nInput2 += 2;
+        nInput1 += 4;
+//        nStartLoop;
+        verify(taskOwner, times(nInput2)).INPUT_2_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
+
+
+        // TASK INPUT, WITH RUN-SETTER
+        // ...........................................................
+        printCaseSeparator(2);
+
+        // engine_____  --S--\--\S--\--\--\--\-
+        // interval: 2  --\--\--\1--\--3-------  // void_1 does NOT run its original 10 nReps
+        // interval: 1  --\--\--\2--1--1--1--1-
+        //              --1--2--34-56--7--8--9-
+
+        // with
+        taskOwnerWithSuccess.getSuccessMap().put(input_1_runSetter.id, true);
+        prepTask(fConfig, true, 10, 0, input_1_runSetter);
+        prepTask(fConfig, true, null, 0, input_1);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval1 + timeRunTasks
+                /* 3 */ + interval1 + timeRunTasks
+                /* 4 */ + interval1 / 2;  // enable input_2
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 5 */ + timeRestartEngine + timeRunTasks + timeRestartEngine + interval1 / 2;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 6 */ + interval1 / 2 + timeRunTasks
+                /* 7 */ + interval1 + timeRunTasks
+                /* 8 */ + interval1 + timeRunTasks
+                /* 9 */ + interval1 + timeRunTasks
+                /* test */ + interval1 / 2;
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ............
+        runnerInput.startTaskLoop(null);
+        // ............
+        joinWaitingThread(waitingThread_SHORT);
+        runnerInput.enableTask(input_1_runSetter.id, new TaskEnableParams(true, 3, true));
+        // ............
+        joinWaitingThread(waitingThread_MID);
+        nInput1_rs += 4;
+        nInput1 += 4;
+        nStartLoop += 4;  // restart counter - we just switched to runnerInput
+        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
+        // ............
+        joinWaitingThread(waitingThread_LONG);
+        runnerInput.stopTaskLoop();
+
+        // then
+        // - task re-enabled with nReps!= null but taskRestart=false only runs remaining reps
+        // - re-enabling with taskRestart=false does not restart engine
+        assertFalse(engineInput.isRunning());
+        nInput1_rs += 2;
+        nInput1 += 4;
+//        nStartLoop;
+        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
+    }
+
+    @Test
+    public void d07_activeTask__whenEnabledWithNReps_andTaskRestart_andNoRunOnStart__changesNReps() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-    public void c05_activeTask__whenEnabledWithNReps_andTaskRestart__changesNReps() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
-
-    @Test
-    public void c06_activeTask__whenEnabledWithTaskRestart__restartsEngine() {
+    public void e09_activeTask__whenEnabledWithTaskRestart__restartsEngine() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

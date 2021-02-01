@@ -24,6 +24,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
 
 
 public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
@@ -64,9 +65,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
         Integer input = 85;
         runnerInput.runAllTasks(input);
 
-        verify(taskOwnerWithSuccess, times(1)).INPUT_3_STORETIME_RUNSETTER_action(captor.capture());
+        verify(taskOwnerWithSuccess, times(1)).INPUT_4_STORETIME_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
-        verify(taskOwner, times(1)).INPUT_3_action(captor.capture());
+        verify(taskOwner, times(1)).INPUT_2_action(captor.capture());
         assertEquals(input, captor.getValue());
         verify(taskOwnerWithSuccess, times(1)).INPUT_1_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
@@ -314,7 +315,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
 //        verify(engineVoid, times(nAdjustStart)).startLoop(eq(null), anyLong());
 
 
-        System.out.println("\n\n\t== case 2 ==============================\n");
+        printCaseSeparator(2);
 
         // CASE 2
         // When 2 tasks - longer and shorter - run, and the shorter finished its reps then, and

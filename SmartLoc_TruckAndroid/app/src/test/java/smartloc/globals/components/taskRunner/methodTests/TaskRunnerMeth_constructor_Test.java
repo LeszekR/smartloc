@@ -27,8 +27,8 @@ import smartloc.globals.utils.UtilsTime;
 import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.spy;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS_2;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_2_RUNSETTER;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_3;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_RUNSETTER;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_2;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_3_NREPS_1_STORETIME;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER;
@@ -111,8 +111,8 @@ public class TaskRunnerMeth_constructor_Test {
 
         long actual_v1 = runnerVoid.getOneTask(VOID_1).timeNextRun;
         long actual_i1 = runnerInput.getOneTask(INPUT_1_NREPS_2).timeNextRun;
-        long actual_i2 = runnerInput.getOneTask(INPUT_2_RUNSETTER).timeNextRun;
-        long actual_i3 = runnerInput.getOneTask(INPUT_3).timeNextRun;
+        long actual_i2 = runnerInput.getOneTask(INPUT_1_RUNSETTER).timeNextRun;
+        long actual_i3 = runnerInput.getOneTask(INPUT_2).timeNextRun;
 
         long expected = -1;
 

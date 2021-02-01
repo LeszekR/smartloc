@@ -22,9 +22,25 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
+import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
 
 
 public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
+
+    // LEGEND
+    // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
+    // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
+    // c - engine restarts once with interval = time to closest task
+    // i - engine restarts once with interval = shortest task interval
+    // x - engine is stopped
+    // y - TaskRunner runs last reps and stops engine
+    // _ - engine is stopped
+    //
+    // 0 - task is enabled but does not run
+    // 1 - task is enabled and runs immediately
+    // 2 - task runs sooner than its interval
+    // 3 - task runs its last rep and gets disabled
+    // x - task is disabled
 
     /**
      * InputadjustEngineSpeedIfShould()
@@ -74,17 +90,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         int nVoid1 = 0, nVoid3 = 0, nRestart = 0;
         WaitingThread waitingThread_SMALL, waitingThread_BIG;
 
-        // LEGEND
-        // t - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
-        // s - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
-        // i - engine restarts once with interval = shortest task interval
-        //
-        // 0 - task is enabled but does not run
-        // 1 - task is enabled and runs immediately
-        // 2 - task runs sooner than its interval
 
-
-        System.out.println("\n\n\t== case 1 ==============================\n");
+        printCaseSeparator(1);
 
         // ...........................................................
         // engine_____  ---s--\--\--\-  -\--\--\--\--\--\-
@@ -122,7 +129,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
 
 
-        System.out.println("\n\n\t== case 2 ==============================\n");
+        printCaseSeparator(2);
 
         // ...........................................................
         // engine_____  ---s--\--\--\--\--\-  -\--\--\--\-

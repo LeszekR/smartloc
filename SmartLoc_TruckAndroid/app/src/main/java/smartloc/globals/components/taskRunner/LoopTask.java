@@ -106,11 +106,12 @@ public class LoopTask {
     public final Runnable callback;
 
     /**
-     * <tt>LoopTask</tt>s with <tt>nextRunSetter</tt> can fail. {@link TaskRunner} should they
+     * <tt>LoopTask</tt>s with <tt>nextRunSetter</tt> can fail.
+     * {@link TaskRunner} should then
      * try running such task frequently until the task succeeds - with interval
      * {@link smartloc.globals.configuration.Config#INTERVAL_BASE}. Once such task succeeds its
-     * <tt>interval</tt> should be restored to its originally intended one, (<tt>successInterval</tt>)
-     * - at which such task should be run successfully.
+     * <tt>interval</tt> should be restored to its originally intended one (i.e. <tt>successInterval</tt>)
+     * - at which such task should run as long as it succeeds.
      * <br><br>
      * EXAMPLES:
      * <ul>
@@ -124,6 +125,9 @@ public class LoopTask {
      * the task's <tt>interval</tt> should be restored to its original one (like 24 hrs - see {@link smartloc.globals.configuration.Config}).</li>
      * </ul>
      * <br>
+     * See: {@link ILoopTaskSuccessChecker} implementations - objects that determine whether their
+     * <tt>LoopTasks</tt> successfully performed their goals.
+     * <br><br>
      */
     public final long successInterval;
 

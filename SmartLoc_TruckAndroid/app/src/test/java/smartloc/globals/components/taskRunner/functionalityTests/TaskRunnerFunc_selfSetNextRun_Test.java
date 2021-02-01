@@ -17,7 +17,6 @@ import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
 
-
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
     // S - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => shortest task interval
@@ -37,7 +36,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
     // SELFSETNEXTRUN + NREPS TASKS KEEP RUNNING AFTER FAILURE
     // ============================================================================================
     @Test
-    public void c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
+    public void c04_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
 
         // ...........................................................
         // IMPORTANT:
@@ -123,6 +122,15 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
     /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} ()} */
 //    @Test
 //    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
+
+
+    /** SET TASK PARAMS */
+    // ============================================================================================
+    /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} */
+//    @Test
+//    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {
 //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
 //    }
 }

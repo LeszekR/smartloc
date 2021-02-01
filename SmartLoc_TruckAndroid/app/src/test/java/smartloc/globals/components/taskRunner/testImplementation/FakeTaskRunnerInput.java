@@ -66,14 +66,14 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 this::INPUT_1_NREPS_callback);
 
         addNewTask(
-                EFakeTask.INPUT_2_RUNSETTER,
+                EFakeTask.INPUT_1_RUNSETTER,
                 FakeConfig.UNIT_1,
                 false, false, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_1_RUNSETTER_callback);
 
         addNewTask(
-                EFakeTask.INPUT_3,
+                EFakeTask.INPUT_2,
                 FakeConfig.UNIT_2,
                 false, false, null,
                 null,
@@ -105,11 +105,11 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     }
 
     public void INPUT_2_callback() {
-        fakeTaskOwner.INPUT_3_action(input);
+        fakeTaskOwner.INPUT_2_action(input);
     }
 
     public void INPUT_3_STORETIME_RUNSETTER_callback() {
-        fakeTaskOwnerWithSuccess.INPUT_3_STORETIME_RUNSETTER_action(input);
+        fakeTaskOwnerWithSuccess.INPUT_4_STORETIME_RUNSETTER_action(input);
     }
 
 

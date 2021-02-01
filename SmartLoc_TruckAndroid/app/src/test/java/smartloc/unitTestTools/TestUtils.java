@@ -162,4 +162,7 @@ public final class TestUtils {
         task.interval = task.successInterval;
     }
 
+    public static void printCaseSeparator(int caseNo) {
+        System.out.println("\n\n\t== case " + caseNo + " ==============================\n");
+    }
 }
