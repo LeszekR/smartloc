@@ -36,7 +36,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
     // SELFSETNEXTRUN + NREPS TASKS KEEP RUNNING AFTER FAILURE
     // ============================================================================================
     @Test
-    public void c04_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
+    public void a03_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
 
         // ...........................................................
         // IMPORTANT:

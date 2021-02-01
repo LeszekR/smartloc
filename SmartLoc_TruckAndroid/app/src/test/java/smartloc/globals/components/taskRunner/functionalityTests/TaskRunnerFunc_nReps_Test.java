@@ -256,12 +256,6 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
     @Test
     public void c14_taskWithNReps1__runsOnlyOnce_andDisablesItself() {
-        // Used symbols are explained at the beginning of this class
-        // ...........................................................
-        // engine_____  --S--------\-c--c---i--------\--
-        // interval: 1  -------------0--3---------------
-        // interval: 3  --\--------\--------\--------\--
-        //              --1--------2-3--4---5--------6--
 
         // with
         prepTask(fConfig, false, 0, 0, void_1);
@@ -273,11 +267,18 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
                 /* 2 */ + interval3 + timeRunTasks
                 /* 3 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
-                /* 4 */ + timeRestartEngine
-                /* 5 */ + interval1 + timeRunTasks + timeRestartEngine
-                /* 6 */ + interval1 + interval1 / 2 + timeRunTasks + timeRestartEngine
-                /* 7 */ + interval3 + timeRunTasks
+                /* 3 */ + timeRestartEngine
+                /* 4 */ + interval1 + timeRunTasks + timeRestartEngine
+                /* 5 */ + (interval3 - interval1 / 2 - interval1 - timeRestartEngine * 2) + timeRunTasks + timeRestartEngine
+                /* 6 */ + interval3 + timeRunTasks
                 /* test */ + interval1;
+
+        // Used symbols are explained at the beginning of this class
+        // ...........................................................
+        // engine_____  --S--------\-c--c---i--------\--
+        // interval: 1  -------------0--3---------------
+        // interval: 3  --\--------\--------\--------\--
+        //              --1--------2-3--4---5--------6--
 
         waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
