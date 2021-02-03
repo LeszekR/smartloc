@@ -10,7 +10,7 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
+// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_runTaskWithFreshLoc_Test {
 
@@ -27,7 +27,7 @@ public class LocTrackerMeth_runTaskWithFreshLoc_Test {
 
 
     // SEND PACKETS WITH FRESH POSITION WHENEVER POSSIBLE
-    // ============================================================================================    @Test
+    // =============================================================================================    @Test
     @Test
     public void d02_with_trackingON_hasFreshLocation__sendsPacketsWithTheLocation() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -41,7 +41,7 @@ public class LocTrackerMeth_runTaskWithFreshLoc_Test {
 
 
     // WAIT FOR THE USER TO SOLVE PROBLEMS BEFORE SENDING NULL POSITION
-    // ============================================================================================    @Test
+    // =============================================================================================    @Test
     @Test
     public void f06_with_trackingOFF_hasPositionRequest__callsInfo_askTrackingUpdateStatus() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -55,7 +55,7 @@ public class LocTrackerMeth_runTaskWithFreshLoc_Test {
 
 
     // KEEP TRYING TO GET FRESH LOCATION IF - BEFORE IT CAME - TRACKING WAS STOPPED - AND RESTARTED
-    // ============================================================================================    @Test
+    // =============================================================================================    @Test
     @Test
     public void h10_with_askedUserForTracking__LocTracker_callsRunTaskWithFreshLoc_every2s() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -87,7 +87,7 @@ public class LocTrackerMeth_runTaskWithFreshLoc_Test {
 
 
     // SEND WITH NULL POSITION IF GETTING FRESH ONE QUICKLY ENOUGH IS IMPOSSIBLE
-    // ============================================================================================    @Test
+    // =============================================================================================    @Test
     @Test
     public void j20_with_trackingOFF_NOPositionRequest__sendsPacketsWithNullLocation_immediately() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -107,7 +107,7 @@ public class LocTrackerMeth_runTaskWithFreshLoc_Test {
 
 
     // DUMP SINGLE-POSITION PACKETS IF CAN'T GET FRESH LOCATION NOW
-    // ============================================================================================    @Test
+    // =============================================================================================    @Test
     public void l26_with_isSendingWithNullLocation__singlePositionRequestPackets_areDumped() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }

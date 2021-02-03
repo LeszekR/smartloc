@@ -47,14 +47,14 @@ public abstract class TaskRunnerEngine<T> {
 
 
     // ABSTRACT
-    // =============================================================================================
+    // ==============================================================================================
     public abstract void startLoop(@Nullable ProblemArr problems, long interval);
     public abstract void stopLoop();
     public abstract boolean isRunning();
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     /**
      * <tt>{@link ProblemArr}</tt> of identified <tt>{@link Problems}</tt> must be passed to both
      * <tt>startLoop()</tt> and <tt>restartLoop()</tt> for the implementation to decide wheteher to start
@@ -72,7 +72,7 @@ public abstract class TaskRunnerEngine<T> {
 
 
     // PROTECTED
-    // =============================================================================================
+    // ==============================================================================================
     protected void runListenerTasks(@Nullable T input) {
         if (listener == null)
             throw MException.get(EProdException.NULL_TASK_RUNNER_LISTENER, TAG);

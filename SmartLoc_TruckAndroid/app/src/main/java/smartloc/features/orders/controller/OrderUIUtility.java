@@ -9,7 +9,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.globals.utils.Util;
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class OrderUIUtility {
     
@@ -17,14 +17,14 @@ public class OrderUIUtility {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public OrderUIUtility(@NonNull Util util) {
         this.util = util;
     }
 
 
-    // =============================================================================================
+    // ==============================================================================================
     public String formatDate(Date date, boolean hasExactTime) {
         if (hasExactTime)
             return new SimpleDateFormat("d MMM HH:mm").format(date);

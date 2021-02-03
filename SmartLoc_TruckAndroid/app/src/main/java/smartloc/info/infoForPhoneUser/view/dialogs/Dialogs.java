@@ -17,7 +17,7 @@ import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class Dialogs {
 
@@ -27,7 +27,7 @@ public class Dialogs {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public Dialogs(
             @NonNull Main main) {
@@ -37,7 +37,7 @@ public class Dialogs {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public static void askTurnOnGps(@NonNull Activity activity) {
         DlgNotificationFragment fragment = DlgNotificationFragment.newInstance(
                 activity.getResources().getString(R.string.turn_on_gps_title),

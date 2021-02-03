@@ -64,7 +64,7 @@ public class UtilStatic {
 
 
     // ANDROID VERSION
-    // =============================================================================================
+    // ==============================================================================================
     public static boolean minVersion_ICE_CREAM_SANDWICH() {
         return minVersion(Build.VERSION_CODES.ICE_CREAM_SANDWICH);
     }
@@ -103,7 +103,7 @@ public class UtilStatic {
 
 
     // LOG, TOAST
-    // =============================================================================================
+    // ==============================================================================================
     public static final String MY_PULSE = "MY_PULSE";
 
     public static void logToastNamePid(Context context, String msg) {
@@ -185,7 +185,7 @@ public class UtilStatic {
 
 
     // MISC
-    // =============================================================================================
+    // ==============================================================================================
     public static void threadSleep(int mSecs) {
         try {
             Thread.sleep(mSecs);

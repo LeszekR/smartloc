@@ -26,7 +26,7 @@ public class TrackingAutoActivator {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public TrackingAutoActivator (
             @NonNull LocStorage locStorage,

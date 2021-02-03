@@ -10,6 +10,7 @@ import androidx.annotation.VisibleForTesting;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
@@ -68,15 +69,21 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         addNewTask(
                 EFakeTask.VOID_3_NREPS_1_STORETIME,
                 FakeConfig.UNIT_3,
-                true, true, 1,
+                true, false, 1,
                 null,
                 this::VOID_3_NREPS_STORETIME_callback);
         addNewTask(
                 EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER,
                 FakeConfig.UNIT_4,
-                true, true, 3,
+                true, false, 3,
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
+        addNewTask(
+                EFakeTask.VOID_4_PERMANENT,
+                FakeConfig.UNIT_4,
+                true, true, null,
+                null,
+                this::VOID_4_PERMANENT_callback);
     }
 
 
@@ -89,7 +96,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     /**
      * CALLBACKS
      */
-    // ============================================================================================
+    // =============================================================================================
     public void VOID_1_callback() {
         fakeTaskOwner.VOID_1_action();
     }
@@ -102,11 +109,15 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         fakeTaskOwnerWithSuccess.VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
     }
 
+    public void VOID_4_PERMANENT_callback() {
+        fakeTaskOwner.VOID_4_PERMANENT_action();
+    }
+
 
     /**
      * TEST TOOLS
      */
-    // ============================================================================================
+    // =============================================================================================
     @Override
     public void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
         super.adjustEngineSpeedIfShould(engineRestart, problems, timeNow);
@@ -185,4 +196,15 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         task.timeNextRun = timeNextRun;
     }
 
+    @Override
+    public void addNewTask(
+            @NotNull Enum<?> id,
+            long interval,
+            boolean active,
+            boolean permanent,
+            @Nullable Integer nReps,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @NotNull Runnable callback) {
+        super.addNewTask(id, interval, active,permanent, nReps, nextRunSetter, callback);
+    }
 }

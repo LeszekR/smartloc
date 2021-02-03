@@ -4,7 +4,8 @@ package smartloc.exceptions;
 public enum EProdException implements IException {
 
 
-    BAD_TASK_ENABLE_PARAMS ("TaskEnableParams does not allow nReps!=null when taskRestart=false"),
+    FORBIDDEN_DISABLE_PERMANENT_TASK ("LoopTask with permanent=true must NEVER be disabled"),
+    FORBIDDEN_NREPS_PERMANENT_TASK ("LoopTask with permanent=true must have nReps=NULL"),
     BAD_TASK_INTERVAL_TOO_SHORT("LoopTask interval must be at least = Config.DELAY_INSTANT_RUN_ONCE"),
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
 

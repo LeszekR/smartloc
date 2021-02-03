@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class CompositePacketFactory {
 
@@ -20,7 +20,7 @@ public class CompositePacketFactory {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public CompositePacketFactory(
             @NonNull PacketToServerBox packetToServerBox) {

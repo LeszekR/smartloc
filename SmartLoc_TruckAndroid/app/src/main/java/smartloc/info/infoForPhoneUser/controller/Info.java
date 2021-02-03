@@ -46,7 +46,7 @@ public class Info {
 
 
     // ORDERS
-    // =============================================================================================
+    // ==============================================================================================
     // showNewOrder () {
     //     if APP_ST.isAppVisible
     //         SOUND.playSound;
@@ -77,7 +77,7 @@ public class Info {
 
 
     // SERVER STATUS
-    // =============================================================================================
+    // ==============================================================================================
     // showServerStatus (problems[]) {
     //     if APP_ST.isAppVisible
     //         MAIN_ACTV.updateServerConnButt (problems);
@@ -111,7 +111,7 @@ public class Info {
 
 
     // SENDER
-    // =============================================================================================
+    // ==============================================================================================
     // askEnableSender (problems[], forceDialog) {
     //     if APP_ST.shouldShowDialog (Enum.dialogType.Sender_DLG, forceDialog)
     //         DIALOGS.askEnableSender (problems[]);
@@ -119,7 +119,7 @@ public class Info {
 
 
     // GOOGLE
-    // =============================================================================================
+    // ==============================================================================================
     // askGoogle (problem) {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskGetGoogle (problem);
@@ -136,7 +136,7 @@ public class Info {
 
 
     // RODO
-    // =============================================================================================
+    // ==============================================================================================
     // infAskRodo () {
     //     if APP_ST.isAppVisible
     //         bool hasPhone = APP_ST.hasPhoneNo;
@@ -206,7 +206,7 @@ public class Info {
 
 
     // NETWORK
-    // =============================================================================================
+    // ==============================================================================================
     // askEnableNetwork () {
     //     if APP_ST.isAppVisible& APP_ST.shouldShowDialog (Enum.dialogType.Network_DLG, true)
     //         DIALOGS.dlgAskEnableNetwork;
@@ -222,7 +222,7 @@ public class Info {
 
 
     // CAMERA
-    // =============================================================================================
+    // ==============================================================================================
     // askEnableCamera () {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskEnableCamera;
@@ -236,7 +236,7 @@ public class Info {
 
 
     // PERMISSIONS
-    // =============================================================================================
+    // ==============================================================================================
     // askPermissionsAll () {
     //     if APP_ST.isAppVisible
     //         … DIALOGS   PERMISSIONS … show what needed;
@@ -258,7 +258,7 @@ public class Info {
 
 
     // AUTHENTICATION
-    // =============================================================================================
+    // ==============================================================================================
     // askAuthentication (problems[], hasFirebase) {
     //     if APP_ST.isAppVisible
     //         DIALOGS.dlgAskEnableAuth (problems[], hasFirebase);
@@ -290,7 +290,7 @@ public class Info {
 
 
     // BUTTONS
-    // =============================================================================================
+    // ==============================================================================================
     // updateButtonTracking (status) {
     //     status = GREEN;
     //         MAIN_ACTV.showTrackingEnabledIcon;
@@ -325,7 +325,7 @@ public class Info {
 
 
     // REMINDERS
-    // =============================================================================================
+    // ==============================================================================================
     // checkShowReminder () {
     //     if APP_ST.shouldShowReminder
     //         ANDROID.onStart_REMINDERS;

@@ -25,7 +25,7 @@ import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 
-// =================================================================================================
+// ==================================================================================================
 public class DlgLocTrackerStartFrag extends DialogFragment {
 
     public static final String LOG_TAG = "TIME_DIALOG";
@@ -45,7 +45,7 @@ public class DlgLocTrackerStartFrag extends DialogFragment {
 
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     public void onAttach(Context context) {
         super.onAttach(context);

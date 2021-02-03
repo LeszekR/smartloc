@@ -41,7 +41,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     }
 
     // TASK_RUNNER_ENGINE
-    // ============================================================================================
+    // =============================================================================================
     @Override
     public void startLoop(ProblemArr problems, long interval) {
         if (isGPSLocatingAvailable(problems)) {
@@ -91,14 +91,14 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
 
     // FORWARD CALL FROM LOC_MANAGER -> THROUGH LOC_PROVIDER -> TO LOC_TRACKER
-    // ============================================================================================
+    // =============================================================================================
     void runLocTrackerTasks(Location location) {
         runListenerTasks(location);
     }
 
 
     // PRIVATE
-    // ============================================================================================
+    // =============================================================================================
     private boolean isLocationGood(@Nullable Location location) {
         if (location == null)
             return false;
@@ -107,7 +107,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
 
 
     // IS LOCATING POSSIBLE
-    // =============================================================================================
+    // ==============================================================================================
     public boolean isLocatingAvailable(ProblemArr problems) {
         return isGPSLocatingAvailable(problems) || isNETLocatingAvailable(problems);
     }

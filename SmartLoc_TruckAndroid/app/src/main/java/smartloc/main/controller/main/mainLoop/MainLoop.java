@@ -19,7 +19,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class MainLoop extends TaskRunner<Void> {
 
@@ -39,7 +39,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public MainLoop(
             @NonNull Config config,
@@ -78,7 +78,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     // TASK RUNNER
-    // =============================================================================================
+    // ==============================================================================================
     /**
      * <tt>{@link MainLoopEngine}</tt> is .... (timer?) - does depend on any factors to run.
      * @return <tt>null</tt>
@@ -98,7 +98,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_REQUIREMENTS,
                 config.INTERVAL_CHECK_REQUIREMENTS,
-                true, false, null,
+                true, true, null,
                 null,
                 this::checkRequirements);
 
@@ -136,7 +136,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.CHECK_TRACKING,
                 config.INTERVAL_CHECK_TRACKING,
-                true, false, null,
+                true, true, null,
                 null,
                 this::checkTracking);
 
@@ -150,14 +150,14 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
-                true, true, 0,
+                true, false, 0,
                 null,
                 this::autostartTracking);
 
         addNewTask(
                 EMainTask.SLOW_DOWN_TRACKING,
                 config.INTERVAL_SLOW_DOWN_TRACKING,
-                false, true, 0,
+                false, false, 0,
                 null,
                 this::slowDownTracking);
 
@@ -167,7 +167,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
                 config.INTERVAL_CHECK_LOCATING_RESTORED,
-                false, true, 0,
+                false, false, 0,
                 waitingRoom,
                 this::releasePacketsIfLocatingRestored);
 
@@ -177,7 +177,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.TRY_SEND_NOW,
                 config.INTERVAL_TRY_SEND_NOW,
-                true, false, null,
+                true, true, null,
                 null,
                 this::trySendNow);
 
@@ -198,7 +198,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
-                true, true, null,
+                true, false, null,
                 sender,
                 this::sendOldPacketsNow);
 
@@ -208,7 +208,7 @@ public class MainLoop extends TaskRunner<Void> {
         addNewTask(
                 EMainTask.REMINDER,
                 config.INTERVAL_REMINDER,
-                false, true, null,
+                false, false, null,
                 reminders,
                 this::reminder);
 
@@ -223,7 +223,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     // CALLBACKS
-    // =============================================================================================
+    // ==============================================================================================
 
     // REQUIREMENTS
     // ...........................................................................

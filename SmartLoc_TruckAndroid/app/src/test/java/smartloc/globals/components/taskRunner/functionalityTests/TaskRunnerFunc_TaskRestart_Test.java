@@ -35,7 +35,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
 
     // FORCE RESTART
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void c04_activeTask__enabledWithNReps_andNoTaskRestart__doesntChangeNReps_onlyFinishesPrevSetOfReps() {
 

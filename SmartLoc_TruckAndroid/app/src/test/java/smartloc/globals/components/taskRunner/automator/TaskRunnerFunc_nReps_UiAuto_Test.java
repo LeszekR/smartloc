@@ -28,7 +28,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
 
 
     // TASK WITH NREPS RUNS ONLY NREPS
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void c13_withOnlySomeNRepsLeft__whenTaskRunnerCreated__onlyRemainingRepsRun_() {
         // TODO implement : notCreatedYet:StoreReps + test with UiAutomator turning app off => on
@@ -38,7 +38,7 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
 
 
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void c28_whenTaskRunnerCreated__tasksWithNoStoreTime_runImmediately() {
         // TODO test with UiAutomator - turn app off => on
@@ -55,4 +55,25 @@ public class TaskRunnerFunc_nReps_UiAuto_Test {
     }
 
 
+    // ALL TASK PARAMS ARE RESTORED AFTER APP KILL / START
+    // =============================================================================================
+    @Test
+    public void v64_whenAppKilled_andRestarted__taskRestores_active_state() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void v66_whenAppKilled_andRestarted__taskRestores_nReps_state() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void v68_whenAppKilled_andRestarted__taskRestores_interval_state() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
+
+    @Test
+    public void v70_whenAppKilled_andRestarted__taskRestores_timeNextRun_state() {
+        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    }
 }

@@ -17,7 +17,7 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_SpecificRequest(
             @NonNull ServerCommandExecutor serverCommandExecutor) {
@@ -26,7 +26,7 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
     }
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
         String request = vars.get(0);

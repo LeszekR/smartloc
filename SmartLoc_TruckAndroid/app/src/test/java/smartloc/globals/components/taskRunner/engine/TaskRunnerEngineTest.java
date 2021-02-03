@@ -39,7 +39,7 @@ public class TaskRunnerEngineTest {
     public MockitoRule mockitoRule = MockitoJUnit.rule();
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();

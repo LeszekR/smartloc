@@ -13,12 +13,12 @@ public class PacketFromServerHandler_MissingSMSPartsRequest extends PacketFromSe
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_MissingSMSPartsRequest() {}
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     public void received(List<String> vars) {
         MyLog.i(LOG_TAG, "STUB");

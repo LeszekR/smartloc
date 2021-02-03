@@ -18,7 +18,7 @@ public class ActvProblemList extends BaseActivity implements IProblemFix {
     ProblemFixer problemFixer;
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     public void onCreate (Bundle savedInstancState) {
         ((Main)getApplicationContext()).appGraph.inject(this);
@@ -46,7 +46,7 @@ public class ActvProblemList extends BaseActivity implements IProblemFix {
         //         ANDROID.onCreate_PROBLEM_LIST_FRAG (problem);
      }
 
-     // ============================================================================================
+     // =============================================================================================
     public void runFix(Problems problem) {
         problemFixer.fix(problem);
     }

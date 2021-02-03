@@ -18,7 +18,7 @@ import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.controller.compression.PositionsCompressor;
 
 
-// =================================================================================================
+// ==================================================================================================
 // TODO Dagger scope to SchedulerPositionedWaitingRoom dependencies
 @Singleton
 public class PacketUtil {
@@ -32,7 +32,7 @@ public class PacketUtil {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketUtil(
             @NonNull SendStorage sendStorage,
@@ -46,7 +46,7 @@ public class PacketUtil {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     /**
      * For use by <tt>SchedulerPositionedWaitingRoom</tt> to fill position in <tt>PacketS</tt>
      * waiting for being sent.
@@ -172,7 +172,7 @@ public class PacketUtil {
 
 
     // PRIVATE
-    // =============================================================================================
+    // ==============================================================================================
     private boolean haveDifferentPositions(List<String> vars, List<String> otherPacketVars) {
         return !vars.get(0).equals(otherPacketVars.get(0)) // timestamp
                 || !vars.get(1).equals(otherPacketVars.get(1)) // longitude

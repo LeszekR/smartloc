@@ -138,7 +138,7 @@ public abstract class BaseActivity
 
 
     // ON ACTIVITY RESULT
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);

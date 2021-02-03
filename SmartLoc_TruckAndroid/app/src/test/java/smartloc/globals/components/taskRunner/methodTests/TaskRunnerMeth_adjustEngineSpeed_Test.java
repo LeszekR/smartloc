@@ -45,7 +45,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
     /**
      * InputadjustEngineSpeedIfShould()
      */
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void c10__setsIntervalToMinimalOf_onlyTasksWhoShouldRun_andIgnoresTheRest() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
@@ -236,7 +236,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
     /**
      * ENABLE-DISABLE TASKS DEPENDANT ON SUCCESS
      */
-    // =============================================================================================
+    // ==============================================================================================
 //    @Test
 //    public void h30_calls_setSuccessDependantTasks() {
 //        doNothing().when(engineVoid).restartLoop(any(), anyLong());

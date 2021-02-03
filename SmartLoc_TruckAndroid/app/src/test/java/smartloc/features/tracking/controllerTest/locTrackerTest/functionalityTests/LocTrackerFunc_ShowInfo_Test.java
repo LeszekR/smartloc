@@ -10,7 +10,7 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
+// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerFunc_ShowInfo_Test {
 
@@ -26,7 +26,7 @@ public class LocTrackerFunc_ShowInfo_Test {
 
 
     // SHOWING TRACKING INFO
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void d02_onTrackingBecameUnavailable__runAllTasksShowsReminders_withTitleTrackingIsImpossible_andProblemsThatWereFound() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

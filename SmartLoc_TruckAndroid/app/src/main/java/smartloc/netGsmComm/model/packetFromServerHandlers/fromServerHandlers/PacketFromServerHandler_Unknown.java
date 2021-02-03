@@ -13,7 +13,7 @@ public class PacketFromServerHandler_Unknown extends PacketFromServerHandler {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Unknown() {}
 

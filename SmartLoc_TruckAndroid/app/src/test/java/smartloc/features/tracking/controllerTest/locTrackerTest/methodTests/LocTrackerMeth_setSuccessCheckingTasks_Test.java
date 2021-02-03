@@ -9,7 +9,7 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
+// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_setSuccessCheckingTasks_Test {
 
@@ -21,7 +21,7 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
 
 
     // CHECK PACKETS WAITING FOR POSITION ON START
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void d02_with_hasPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__doesntDeactivateIt() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -47,7 +47,7 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
 
 
     // CHECK PACKETS WAITING FOR POSITION IN InputadjustEngineSpeedIfShould
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void l14_InputadjustEngineSpeedIfShould_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

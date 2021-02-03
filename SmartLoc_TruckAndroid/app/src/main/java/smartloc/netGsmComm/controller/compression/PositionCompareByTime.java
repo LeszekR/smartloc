@@ -21,7 +21,7 @@ public class PositionCompareByTime implements Comparator<Position> {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PositionCompareByTime () {}
 

@@ -19,7 +19,7 @@ import smartloc.netGsmComm.model.packet.PacketFormat;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class PacketFromServerFactory {
 
@@ -31,7 +31,7 @@ public class PacketFromServerFactory {
     private final PacketUtil packetUtil;
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerFactory(
             @NonNull SendStorage sendStorage,
@@ -45,7 +45,7 @@ public class PacketFromServerFactory {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public Packet get(@NonNull String sendableString) {
 
         if (sendableString.isEmpty())

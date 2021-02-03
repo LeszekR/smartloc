@@ -80,7 +80,7 @@ public class SchedulerPositioned {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public SchedulerPositioned(
             @NonNull LocTracker locTracker,
@@ -112,7 +112,7 @@ public class SchedulerPositioned {
 
 
     // MAILBOX - FOR PACKETS WAITING FOR FRESH POSITION
-    // =============================================================================================
+    // ==============================================================================================
     public void scheduleEventReport(@NonNull EEventReport report) {
         Packet packet = packetToServerHandler_EventReport.build(report.getSymbol());
         scheduleWithPosition(packet);
@@ -152,7 +152,7 @@ public class SchedulerPositioned {
 
 
     // PRIVATE
-    // =============================================================================================
+    // ==============================================================================================
     /**
      * Circular dependencies - necessary for:
      * <ul>

@@ -37,7 +37,7 @@ public abstract class WaitingThread extends Thread {
 
 
     // API
-    // =============================================================================================
+    // ==============================================================================================
 
     /**
      * Testing task that will tell us whether the expected condition has been satisfied.
@@ -122,7 +122,7 @@ public abstract class WaitingThread extends Thread {
 
 
     // CONSTRUCTORS
-    // =============================================================================================
+    // ==============================================================================================
     public WaitingThread() {
         super();
     }
@@ -206,7 +206,7 @@ public abstract class WaitingThread extends Thread {
 
 
     // PRIVATE
-    // =============================================================================================
+    // ==============================================================================================
     private void logJoin(String logResult) {
         UtilStatic.logNamePid(TAG, "[" + threadId + "] ==> " + logResult + " *** THREAD-JOIN ***");
     }

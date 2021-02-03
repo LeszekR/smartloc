@@ -40,7 +40,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     /**
      * ENABLE DISABLE TASKS
      */
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         // with
@@ -522,7 +522,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
 
     /**  RUN INSTANTLY IF RUN-ON-START */
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
 //    @Test
 //    public void c07_runOnStart_withNoTaskRestart__doesntRunTaskInstantly() {
@@ -543,7 +543,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
 
     /** SAVE RESOURCES - ONLY ADJUST INTERVAL WHEN NECESSARY, ONLY RESTART WHEN NECESSARY */
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
 //    @Test
 //    public void c20_whenNewIntervalSame__adjustEngineSpeed__intervalIsNotChanged() {
@@ -576,7 +576,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
 
     /** RUN CONSTANTLY AT INTERVALS */
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
 //    @Test
 //    public void c32_tasksRun_withDifferentIntervals() {
@@ -585,7 +585,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
 
     /** RUN ONLY QUALIFIED TASKS */
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
 //    @Test
 //    public void c33_onlyActiveTasks_run() {
@@ -600,7 +600,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
 
     /** SET TASK PARAMS */
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning()} */
 //    @Test
 //    public void c17_activateTask__makesTaskActive() {

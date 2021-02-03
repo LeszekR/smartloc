@@ -2,6 +2,7 @@ package smartloc.globals.components.taskRunner.testImplementation;
 
 public enum EFakeTask {
 
+    VOID_4_PERMANENT,
     VOID_1,
     INPUT_1_NREPS_2,
     INPUT_1_RUNSETTER,

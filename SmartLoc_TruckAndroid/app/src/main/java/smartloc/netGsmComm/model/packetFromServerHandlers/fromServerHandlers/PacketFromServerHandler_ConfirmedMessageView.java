@@ -20,7 +20,7 @@ public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServ
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_ConfirmedMessageView(
             @NonNull MessagesStorage messagesStorage) {

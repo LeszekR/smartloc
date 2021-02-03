@@ -82,7 +82,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addNewTask(
                 EFakeTask.INPUT_4_STORETIME_RUNSETTER,
                 FakeConfig.UNIT_3,
-                false, true, null,
+                false, false, null,
                 fakeTaskOwnerWithSuccess,
                 this::INPUT_3_STORETIME_RUNSETTER_callback);
     }
@@ -95,7 +95,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
 
     /** CALLBACKS */
-    // =============================================================================================
+    // ==============================================================================================
     public void INPUT_1_NREPS_callback() {
         fakeTaskOwner.INPUT_1_NREPS_action(input);
     }
@@ -114,7 +114,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
 
     /** TEST TOOLS */
-    // ============================================================================================
+    // =============================================================================================
     public ArrayList<LoopTask> getTasks() {
         return tasks;
     }

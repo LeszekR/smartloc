@@ -71,7 +71,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     
     // ILocTaskSuccessDependent
-    // ============================================================================================
+    // =============================================================================================
     @Override
     public boolean success(Enum<?> id) {
         // TODO return true if SEND_OLD_PACKETS was successfull - all old packets have been sent

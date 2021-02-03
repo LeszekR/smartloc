@@ -13,12 +13,12 @@ public class PacketFromServerHandler_MessagePart extends PacketFromServerHandler
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_MessagePart() {}
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     public void received(List<String> vars) {
         MyLog.i(LOG_TAG, "STUB");

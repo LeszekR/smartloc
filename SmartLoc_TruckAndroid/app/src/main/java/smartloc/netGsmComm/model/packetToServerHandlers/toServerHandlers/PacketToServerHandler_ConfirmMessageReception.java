@@ -18,7 +18,7 @@ public class PacketToServerHandler_ConfirmMessageReception extends PacketToServe
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerHandler_ConfirmMessageReception(
             @NonNull PacketToServerFactory packetToServerFactory,

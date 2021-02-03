@@ -10,7 +10,7 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
+// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerFunc_SavePositions_Test {
 
@@ -26,14 +26,14 @@ public class LocTrackerFunc_SavePositions_Test {
 
 
     // SAVIG POSITIONS
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void d02_withTrackingPossible__savesPositionAtRegularInterval() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // SPEED UP TRACKING
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void f04_speedUpTracking__makesPositionSaveFast() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

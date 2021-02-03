@@ -44,7 +44,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Order (
             @NonNull OrdersStorage ordersStorage,

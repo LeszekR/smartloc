@@ -22,7 +22,7 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerHandler_MessageWithImage(
             @NonNull PacketToServerFactory packetToServerFactory) {

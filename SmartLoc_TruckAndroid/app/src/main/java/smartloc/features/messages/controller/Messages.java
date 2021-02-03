@@ -37,7 +37,7 @@ public class Messages {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public Messages(
             @NonNull MessagesStorage messagesStorage,
@@ -53,7 +53,7 @@ public class Messages {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public boolean textMessageExistsSentToServer(int textMessageID) {
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
 
@@ -103,7 +103,7 @@ public class Messages {
 
 
     // PRIVATE
-    // =============================================================================================
+    // ==============================================================================================
     private void saveMessageInStorage(String message, @Nullable Bitmap photo, int textMessageID) {
         TextMessage newMessage = createTextMessageEntry(message, photo, textMessageID);
         Set<TextMessage> messages = messagesStorage.getMessagesSet();

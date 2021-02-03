@@ -13,7 +13,7 @@ import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.main.view.ActvMain;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class VisibilityChecker {
 
@@ -29,13 +29,13 @@ public class VisibilityChecker {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public VisibilityChecker() {
     }
 
 
-    // =============================================================================================
+    // ==============================================================================================
     public void startVisibility(Activity activity) {
         if (++activityReferences == 1 && !isActivityChangingConfiguration())
             isAppVisible = true;

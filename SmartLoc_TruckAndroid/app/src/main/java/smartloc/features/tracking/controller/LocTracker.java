@@ -136,7 +136,7 @@ public class LocTracker extends TaskRunner<Location> {
 
 
     // TASK CALLBACKS
-    // =============================================================================================
+    // ==============================================================================================
 
     // SAVE POSTION
     private void saveNewPosition() {
@@ -169,7 +169,7 @@ public class LocTracker extends TaskRunner<Location> {
 
 
     // RUN TASK IMMEDIATELY WITH FRESH LOCATION - GET THE LOCATION IF NECESSARY
-    // =============================================================================================
+    // ==============================================================================================
 
     /**
      * Runs task immediately with either fresh of <tt>null Position</tt> according to the following:
@@ -298,7 +298,7 @@ public class LocTracker extends TaskRunner<Location> {
 
 
     // SPEED-UP, SLOW-DOWN TRACKING
-    // =============================================================================================
+    // ==============================================================================================
 
     /**
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
@@ -333,7 +333,7 @@ public class LocTracker extends TaskRunner<Location> {
 
 
     // PRIVATE
-    // ============================================================================================
+    // =============================================================================================
     private boolean shouldAskForTracking() {
         return appState.hasFreshLocationRequest();
     }

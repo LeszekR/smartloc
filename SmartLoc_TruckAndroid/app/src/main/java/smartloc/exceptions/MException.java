@@ -14,7 +14,7 @@ public class MException {
 
 
     // CONSTRUCTORS
-    // =============================================================================================
+    // ==============================================================================================
     public static RuntimeException get(@NotNull Enum<?> iException, String throwerTAG) {
         String msg = makeMsg(iException, throwerTAG);
         Log.e(TAG, msg);
@@ -41,7 +41,7 @@ public class MException {
 
 
     // PRIVATE
-    // =============================================================================================
+    // ==============================================================================================
     @NonNull
     private static String makeMsg(@NotNull Enum<?> iException, String throwerTAG) {
         return makeTagMsg(throwerTAG,

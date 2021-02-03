@@ -24,7 +24,7 @@ public class LocTrackerMeth_checkProblems_Test {
 
 
     // CHECK PROBLEMS
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void n30_checkProblems_forLocTracker__whenProblemsExist__returnsTheProblems() {
         // check each problem from LocTracker checklist

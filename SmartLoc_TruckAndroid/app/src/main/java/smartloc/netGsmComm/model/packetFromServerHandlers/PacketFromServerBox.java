@@ -20,7 +20,7 @@ import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.Pac
 import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class PacketFromServerBox {
 
@@ -39,7 +39,7 @@ public class PacketFromServerBox {
     
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerBox(
             @NonNull PacketFromServerHandler_Activation packetFromServerHandler_activation,
@@ -65,7 +65,7 @@ public class PacketFromServerBox {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public PacketFromServerHandler get(Packet packet) {
         switch (packet.getEPacketFromServer()) {
             case ACTIVATION:

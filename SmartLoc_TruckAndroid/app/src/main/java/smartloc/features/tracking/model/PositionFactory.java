@@ -11,7 +11,7 @@ import androidx.annotation.Nullable;
 import smartloc.netGsmComm.controller.compression.CompressorTools;
 import smartloc.globals.utils.Util;
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class PositionFactory {
 
@@ -21,7 +21,7 @@ public class PositionFactory {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PositionFactory(
             @NonNull CompressorTools compressorTools,
@@ -33,7 +33,7 @@ public class PositionFactory {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public Position getFull(@Nullable Location location) {
         return makePosition(location, true);
     }

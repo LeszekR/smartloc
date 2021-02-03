@@ -10,7 +10,7 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
+// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_WaitingRoomTask_Test {
 
@@ -26,7 +26,7 @@ public class LocTrackerMeth_WaitingRoomTask_Test {
 
 
     // disableFinishedTasks()
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void d02_with_hasPacketsWaitingPosition_RELEASE_PACKETS_WAITING_isActive__doesntDeactivateIt() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -40,7 +40,7 @@ public class LocTrackerMeth_WaitingRoomTask_Test {
 
 
     // enableFinishedTasks()
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void f06_with_hasPacketsWaitingForPosition_andLocTrackerIsStarted__RELEASE_PACKETS_WAITING_isActivated() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

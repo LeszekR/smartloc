@@ -40,7 +40,7 @@ public class PositionsCompressor {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PositionsCompressor(
             @NonNull CompressorTools compressorTools,

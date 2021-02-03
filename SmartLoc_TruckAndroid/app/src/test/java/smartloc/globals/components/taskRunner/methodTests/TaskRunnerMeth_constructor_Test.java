@@ -69,7 +69,7 @@ public class TaskRunnerMeth_constructor_Test {
 
 
     // TaskRunner CONSTRUCTOR test
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void a03_createTasks() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);

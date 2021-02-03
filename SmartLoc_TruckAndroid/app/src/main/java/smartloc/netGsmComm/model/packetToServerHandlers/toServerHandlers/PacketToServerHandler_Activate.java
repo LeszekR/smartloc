@@ -16,7 +16,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerHandler_Activate(
             @NonNull PacketToServerFactory packetToServerFactory) {

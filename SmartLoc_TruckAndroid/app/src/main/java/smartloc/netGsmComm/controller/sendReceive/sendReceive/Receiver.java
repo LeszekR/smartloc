@@ -21,7 +21,7 @@ public class Receiver {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public Receiver(
             @NonNull PacketFromServerBox packetFromServerBox,

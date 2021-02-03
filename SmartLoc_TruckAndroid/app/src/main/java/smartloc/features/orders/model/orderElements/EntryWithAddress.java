@@ -12,7 +12,7 @@ import smartloc.features.orders.model.OrderStatus;
 import smartloc.truckPhone.R;
 
 
-// =================================================================================================
+// ==================================================================================================
 public abstract class EntryWithAddress extends Entry {
 
     //Data
@@ -69,7 +69,7 @@ public abstract class EntryWithAddress extends Entry {
     }
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Override
     public void addToInterface(@NonNull StringBuilder sb, boolean compact, @NonNull Order order) {
         super.addToInterface(sb, compact, order);

@@ -72,7 +72,7 @@ public class ReqsStorage extends StorageBase {
 
 
     // REQUIREMENTS
-    // =============================================================================================
+    // ==============================================================================================
     public boolean isFirsTimeAskingPermissions() {
         return readBool(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, true);
     }

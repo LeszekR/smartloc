@@ -32,7 +32,7 @@ public class GlobalJavascriptInterface {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public GlobalJavascriptInterface (
             @NonNull Orders orders,

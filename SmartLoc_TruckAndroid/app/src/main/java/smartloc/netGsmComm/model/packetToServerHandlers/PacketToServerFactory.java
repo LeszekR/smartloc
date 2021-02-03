@@ -15,7 +15,7 @@ import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.globals.utils.Util;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class PacketToServerFactory {
 
@@ -28,7 +28,7 @@ public class PacketToServerFactory {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerFactory(
             @NonNull SendStorage sendStorage,
@@ -42,7 +42,7 @@ public class PacketToServerFactory {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public Packet get(EPacketToServer ePacketToServer, List<String> vars) {
         Packet packet = new Packet(
                 sendStorage.takeNextInternalPacketID(),

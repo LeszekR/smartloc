@@ -21,7 +21,7 @@ import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 
 
-// =================================================================================================
+// ==================================================================================================
 /**
  * Releases <tt>{@link Packet}s</tt> waiting for fresh <tt>Location</tt>.
  * <br>
@@ -41,7 +41,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public SchedulerPositionedWaitingRoom(
             @NonNull LocStorage locStorage,
@@ -57,14 +57,14 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
 
     // ILoopTaskSuccessChecker
-    // ============================================================================================
+    // =============================================================================================
     public boolean success(Enum<?> id) {
         return !locStorage.getPacketsWaitingForPosition().isEmpty();
     }
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     void addPacket(@NonNull Packet packet) {
         locStorage.addPacketToWaitingRoom(packet);
     }

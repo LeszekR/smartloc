@@ -183,7 +183,7 @@ public abstract class TaskRunner<T> {
 
 
     // ABSTRACT
-    // =============================================================================================
+    // ==============================================================================================
 
     /**
      * Here all <tt>{@link LoopTask}s</tt> must be created.
@@ -211,7 +211,7 @@ public abstract class TaskRunner<T> {
 
 
     // CONSTRUCTOR, INIT
-    // =============================================================================================
+    // ==============================================================================================
     public TaskRunner(
             @NotNull Config config,
             @NotNull StorageBase storage,
@@ -232,7 +232,7 @@ public abstract class TaskRunner<T> {
 
 
     // RUN, STOP
-    // =============================================================================================
+    // ==============================================================================================
 
     /**
      * 1. calculates loopoInterval and <br>
@@ -254,21 +254,27 @@ public abstract class TaskRunner<T> {
 
 
     // CREATE, DELETE, ENABLE, DISABLE TASKS
-    // =============================================================================================
+    // ==============================================================================================
     protected void addNewTask(
             @NotNull Enum<?> id,
             long interval,
             boolean active,
-            boolean storeTime,
+            boolean permanent,
             @Nullable Integer nReps,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback) {
+
+        if (permanent && !active)
+            throw MException.get(EProdException.FORBIDDEN_DISABLE_PERMANENT_TASK, "(task: " + id + ")", TAG);
+
+        if (permanent && nReps != null)
+            throw MException.get(EProdException.FORBIDDEN_NREPS_PERMANENT_TASK, "(task: " + id + ")", TAG);
 
         if (interval < config.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")", TAG);
 
         tasks.add(new LoopTask(
-                id, storeTime, nextRunSetter, callback,
+                id, permanent, nextRunSetter, callback,
                 active, interval, 0, nReps));
     }
 
@@ -276,7 +282,7 @@ public abstract class TaskRunner<T> {
     /**
      * RUN TASKS
      */
-    // =============================================================================================
+    // ==============================================================================================
     public void runAllTasks(T input) {
         setInput(input);
 
@@ -427,7 +433,7 @@ public abstract class TaskRunner<T> {
     /**
      * SET NEXT RUN FOR TASKS AFTER RUN
      */
-    // =============================================================================================
+    // ==============================================================================================
     @VisibleForTesting
     protected void setAllTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
         for (LoopTask task : tasksReadyToRun)
@@ -489,7 +495,7 @@ public abstract class TaskRunner<T> {
     /**
      * ADJUST ENGINE
      */
-    // =============================================================================================
+    // ==============================================================================================
     protected synchronized void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
 
         if (noTasksToRun()) {
@@ -602,7 +608,7 @@ public abstract class TaskRunner<T> {
 
 
     /** ENABLE / DISABLE TASKS */
-    // ============================================================================================
+    // =============================================================================================
 
     /**
      * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
@@ -649,7 +655,6 @@ public abstract class TaskRunner<T> {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
 
-//        getTask(id).active = false;
         setTaskActive(getTask(id), false);
         adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
@@ -658,8 +663,14 @@ public abstract class TaskRunner<T> {
     /**
      * SET SINGLE TASK FOR NEXT RUN AND STORE ITS STATE IN STORAGE
      */
-    // ============================================================================================
+    // =============================================================================================
     private void setTaskActive(@NotNull LoopTask task, boolean active) {
+        if (task.permanent && !active)
+            throw MException.get(EProdException.FORBIDDEN_DISABLE_PERMANENT_TASK, TAG);
+
+        if (task.permanent)
+            return;
+
         storeTaskActive(task, active);
         task.active = active;
     }
@@ -667,6 +678,9 @@ public abstract class TaskRunner<T> {
     private void setTaskNReps(@NotNull LoopTask task, @Nullable Integer nReps) {
         if (task.nReps == null && nReps != null)
             throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
+
+        if (task.permanent && nReps != null)
+            throw MException.get(EProdException.FORBIDDEN_NREPS_PERMANENT_TASK, "(task: " + task.id + ")", TAG);
 
         storeTaskNreps(task, nReps);
         task.nReps = nReps;
@@ -694,8 +708,8 @@ public abstract class TaskRunner<T> {
         //  - timeNextRun for ALL tasks
         //  - interval for nextRunSetter tasks
         //  - nReps
-//        storeTaskTime(task, timeNextRun);
-        if (task.storeTime) storeTaskTime(task, timeNextRun);
+//        if (task.storeTime) storeTaskTime(task, timeNextRun);
+        storeTaskTime(task, timeNextRun);
         task.timeNextRun = timeNextRun;
     }
 
@@ -703,7 +717,7 @@ public abstract class TaskRunner<T> {
     /**
      * SAVE / READ TASK STATE IN STORAGE
      */
-    // ============================================================================================
+    // =============================================================================================
     private void storeTaskActive(@NotNull LoopTask task, boolean active) {
         storage.commitBool(makeStorageId_active(task), active);
     }
@@ -772,7 +786,7 @@ public abstract class TaskRunner<T> {
     /**
      * TASK-RUNNER'S INPUT TYPE
      */
-    // ============================================================================================
+    // =============================================================================================
     private void setInput(T input) {
         checkInputValid(input);
         this.input = input;
@@ -809,7 +823,7 @@ public abstract class TaskRunner<T> {
     /**
      * INTERNAL TOOLS
      */
-    // ============================================================================================
+    // =============================================================================================
     private void restoreTaskParamsFromStorage() {
         if (!readFirstCreation()) {
             for (LoopTask task : tasks) {

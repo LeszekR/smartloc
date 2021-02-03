@@ -30,6 +30,10 @@ public class FakeTaskOwner {
         print(EFakeTask.VOID_3_NREPS_1_STORETIME, null);
     }
 
+    public void VOID_4_PERMANENT_action() {
+        print(EFakeTask.VOID_4_PERMANENT, null);
+    }
+
 
     public static void print(@NotNull Enum<?> taskId, @Nullable Object input) {
         tasksList.add(taskId);

@@ -27,7 +27,7 @@ public class AuthenticationChecker {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public AuthenticationChecker(
             @NonNull Config config,

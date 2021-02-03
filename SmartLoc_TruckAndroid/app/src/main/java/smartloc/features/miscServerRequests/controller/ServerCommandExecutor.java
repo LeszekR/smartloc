@@ -8,7 +8,7 @@ import lombok.Setter;
 import smartloc.features.tracking.controller.LocTracker;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class ServerCommandExecutor {
 
@@ -19,7 +19,7 @@ public class ServerCommandExecutor {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public ServerCommandExecutor (
             @NonNull LocTracker locTracker){
@@ -27,7 +27,7 @@ public class ServerCommandExecutor {
     }
 
     // SERVER REQUESTS
-    // =============================================================================================
+    // ==============================================================================================
     public void singlePositionRequest() {
         schedulerPositioned.scheduleSinglePositionReport();
     }

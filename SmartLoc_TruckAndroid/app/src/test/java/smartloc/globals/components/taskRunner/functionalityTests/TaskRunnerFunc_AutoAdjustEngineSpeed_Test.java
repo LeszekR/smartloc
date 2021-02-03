@@ -30,7 +30,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
 
 
     /** INTERVAL ADJUSTS AUTOMATICALLY */
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
 

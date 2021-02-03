@@ -35,7 +35,7 @@ public class RawSenderSms {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public RawSenderSms(
             @NonNull Config config,
@@ -55,7 +55,7 @@ public class RawSenderSms {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public void trySend(@NonNull CompositePacket compositePacket) {
 //        MyLog.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet via sms: ");

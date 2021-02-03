@@ -20,7 +20,7 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Activation (
             @NonNull MessagesStorage messagesStorage,

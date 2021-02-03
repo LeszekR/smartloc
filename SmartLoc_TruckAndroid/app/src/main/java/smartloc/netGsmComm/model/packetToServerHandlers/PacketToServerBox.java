@@ -27,7 +27,7 @@ import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketT
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Unknown;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class PacketToServerBox {
 
@@ -48,7 +48,7 @@ public class PacketToServerBox {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerBox(
             @NonNull SendStorage sendStorage,
@@ -76,7 +76,7 @@ public class PacketToServerBox {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public PacketToServerHandler get(Packet packet) {
         switch (packet.getEPacketToServer()) {
             case ACTIVATE:
@@ -129,7 +129,7 @@ public class PacketToServerBox {
 
 
     // PRIVATE
-    // =============================================================================================
+    // ==============================================================================================
     @NonNull
     private EPacketToServer ofSymbol(char symbol) {
         for (EPacketToServer packetType : EPacketToServer.values()) {

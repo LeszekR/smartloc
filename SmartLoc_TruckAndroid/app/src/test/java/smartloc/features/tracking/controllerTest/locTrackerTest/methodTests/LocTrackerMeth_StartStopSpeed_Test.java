@@ -10,7 +10,7 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// =================================================================================================
+// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_StartStopSpeed_Test {
 
@@ -25,21 +25,21 @@ public class LocTrackerMeth_StartStopSpeed_Test {
     }
 
     // SPEEDUPTRACKING()
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void d02_speedUpTracking__speedsUpSavingPosition() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // SLOWDOWNTRACKING()
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void f04_slowDownTracking__slowsDownSavingPosition() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     // STARTTASKLOOP() - STOPTASKLOOP()
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void h06_stopTaskLoop__stopsBothLocProviders() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);

@@ -21,7 +21,7 @@ public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFro
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_ConfirmedMessageReception(
             @NonNull MessagesStorage messagesStorage) {

@@ -15,7 +15,7 @@ public class PacketToServerHandler_MessagePart extends PacketToServerHandler {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerHandler_MessagePart(
             @NonNull PacketToServerFactory packetToServerFactory) {

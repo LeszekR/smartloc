@@ -34,7 +34,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
 
 
     // SELFSETNEXTRUN + NREPS TASKS KEEP RUNNING AFTER FAILURE
-    // ============================================================================================
+    // =============================================================================================
     @Test
     public void a03_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure() {
 
@@ -127,7 +127,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
 
 
     /** SET TASK PARAMS */
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} */
 //    @Test
 //    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {

@@ -36,7 +36,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
 
     // TASK WITH NREPS RUNS ONLY NREPS
-    // ============================================================================================
+    // =============================================================================================
 
     /**
      * TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()}
@@ -307,7 +307,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
     }
 
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
 //    @Test
 //    public void c30_whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
@@ -322,7 +322,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
 
     // RUN ONLY QUALIFIED TASKS
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
 //    public void c35_only_nullNReps_and_NRepsGreaterThanZero_tasksRun() {
 //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
@@ -330,7 +330,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
 
 
     // STOP ALL TASKS ON STOP
-    // ============================================================================================
+    // =============================================================================================
     /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
 //    @Test
 //    public void c36_whenTaskRunnerStop__allTasksStopRunning() {

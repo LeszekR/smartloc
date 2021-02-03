@@ -28,7 +28,7 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
     private final HashMap<Enum<?>, Boolean> successMap = new HashMap<>();
 
 
-    // ============================================================================================
+    // =============================================================================================
     public void INPUT_1_RUNSETTER_action(Integer input) {print(EFakeTask.INPUT_1_RUNSETTER, input);}
     public void INPUT_4_STORETIME_RUNSETTER_action(Integer input) { print(EFakeTask.INPUT_4_STORETIME_RUNSETTER, input); }
     public void VOID_4_NREPS_3_STORETIME_RUNSETTER_action() {print(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, null);}

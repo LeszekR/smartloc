@@ -33,7 +33,7 @@ import static org.mockito.Mockito.verify;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_4_STORETIME_RUNSETTER;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1;
 
-// =================================================================================================
+// ==================================================================================================
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runTask_Test {
@@ -53,7 +53,7 @@ public class TaskRunnerMeth_runTask_Test {
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
 
-    // =============================================================================================
+    // ==============================================================================================
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
@@ -70,7 +70,7 @@ public class TaskRunnerMeth_runTask_Test {
 
 
     // RUNTASK()
-    // =============================================================================================
+    // ==============================================================================================
     @Test
     public void h02_runTask__whenVoid__runsSingleTask() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);

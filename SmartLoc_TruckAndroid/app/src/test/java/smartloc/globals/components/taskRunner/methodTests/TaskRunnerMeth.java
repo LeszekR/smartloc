@@ -71,7 +71,7 @@ class TaskRunnerMeth {
     protected int nInput1, nInput2, nInput3, nInput4;
     protected int nStartLoop;
 
-    // =============================================================================================
+    // ==============================================================================================
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();

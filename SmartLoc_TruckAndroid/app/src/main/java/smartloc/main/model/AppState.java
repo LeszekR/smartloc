@@ -37,7 +37,7 @@ import smartloc.utils.debugTools.DebugSettings;
 import static smartloc.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
 
 
-// =================================================================================================
+// ==================================================================================================
 @Singleton
 public class AppState {
 
@@ -56,7 +56,7 @@ public class AppState {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public AppState(
             @NonNull Main main,
@@ -84,7 +84,7 @@ public class AppState {
 
 
     // PUBLIC
-    // =============================================================================================
+    // ==============================================================================================
     public Packet passwordRequestPacketQueued() {
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
         for (Packet packet : packetsToSend) {
@@ -106,7 +106,7 @@ public class AppState {
 
 
     // CHECK REQUIREMENTS
-    // =============================================================================================
+    // ==============================================================================================
     // checkForServer () {
     //     return THIS.checkForFeature (serverReqs[];
     //
@@ -159,7 +159,7 @@ public class AppState {
 
 
     // REQUIREMENTS
-    // =============================================================================================
+    // ==============================================================================================
 
     /**
      * Method for checking if application has required permission
@@ -239,7 +239,7 @@ public class AppState {
 
 
     // DIALOG'S REQUIREMENTS
-    // =============================================================================================
+    // ==============================================================================================
     // shouldShowDialog (Enum.dialogType, currState, forceShow) {
     //     if currState = true
     //         dialogStates [dialogType] = true;
@@ -260,7 +260,7 @@ public class AppState {
 
 
     // SERVER STATUS
-    // =============================================================================================
+    // ==============================================================================================
     // getServerStatus () {
     //     problems[] = THIS.checkForSending;
     //     return THIS.defServerStatus (problems);
@@ -292,7 +292,7 @@ public class AppState {
 
 
     // WHAT IS VISIBLE ON TOP
-    // =============================================================================================
+    // ==============================================================================================
     public boolean isAppVisible() {
         return visibilityChecker.isAppVisible();
     }
@@ -339,7 +339,7 @@ public class AppState {
 
 
     // MESSAGES, ORDERS, GEOFENCING
-    // =============================================================================================
+    // ==============================================================================================
     // hasNewOrder () {
     // }
 
@@ -364,7 +364,7 @@ public class AppState {
 
 
     // TRACKING
-    // =============================================================================================
+    // ==============================================================================================
     public boolean isGpsOn() {
         return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
@@ -391,7 +391,7 @@ public class AppState {
 
 
     // CONNECTIVITY
-    // =============================================================================================
+    // ==============================================================================================
     public boolean isWifiOn(Context context) {
         WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         return manager.isWifiEnabled();
@@ -462,7 +462,7 @@ public class AppState {
 
 
     // PACKETS
-    // =============================================================================================
+    // ==============================================================================================
     // hasPacketsToSend () {
     //     ... return true if there is min 1 packet to send in MainStorage;
     // }

@@ -28,7 +28,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Message(
             @NonNull MessagesStorage messagesStorage) {

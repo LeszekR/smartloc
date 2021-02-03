@@ -18,7 +18,7 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
 
 
     // CONSTRUCTOR
-    // =============================================================================================
+    // ==============================================================================================
     @Inject
     public PacketToServerHandler_EventReport(
             @NonNull PacketToServerFactory packetToServerFactory,

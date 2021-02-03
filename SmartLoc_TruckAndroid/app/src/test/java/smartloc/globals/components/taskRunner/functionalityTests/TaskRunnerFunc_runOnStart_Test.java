@@ -1,13 +1,17 @@
 package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
+import org.junit.function.ThrowingRunnable;
 
 import smartloc.globals.components.taskRunner.TaskEnableParams;
+import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
@@ -99,5 +103,44 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
 
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
 
+    }
+
+
+    // PERMANENT TASKS CAN NOT BE DISABLED
+    // =============================================================================================
+    @Test
+    public void t58_permanentTask__throws_onDisableAttempt() {
+        doNothing().when(engineVoid).startLoop(any(), anyLong());
+        ThrowingRunnable runnable;
+
+        runnable = () -> runnerVoid.disableTask(EFakeTask.VOID_4_PERMANENT);
+        assertThrows(RuntimeException.class, runnable);
+
+        runnable = () -> runnerVoid.enableTask(EFakeTask.VOID_4_PERMANENT, new TaskEnableParams(true, 5, false));
+        assertThrows(RuntimeException.class, runnable);
+
+    }
+
+    @Test
+    public void t60_permanentTask__canNotBeCreated__notActive_or_withNReps() {
+        doNothing().when(engineVoid).startLoop(any(), anyLong());
+        ThrowingRunnable runnable;
+
+        // forbidden for permanent task: NOT ACTIVE
+        runnable = () -> runnerVoid.addNewTask(
+                EFakeTask.VOID_4_PERMANENT, interval4,
+                false, true,
+                null,
+                null, () -> runnerVoid.VOID_4_PERMANENT_callback());
+        assertThrows(RuntimeException.class, runnable);
+
+
+        // forbidden for permanent task: NREPS
+        runnable = () -> runnerVoid.addNewTask(
+                EFakeTask.VOID_4_PERMANENT, interval4,
+                true, true,
+                5,
+                null, () -> runnerVoid.VOID_4_PERMANENT_callback());
+        assertThrows(RuntimeException.class, runnable);
     }
 }
