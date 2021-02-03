@@ -226,21 +226,6 @@ public abstract class TaskRunner<T> {
         setIsVoidInputType();
         engine.setListener(this);
 
-//        // Special task which will trigger immediate call to runAllTasks when some other task gets
-//        // enabled and has runOnStart=true but both its interval and current TaskRunner's interval
-//        // are long so they do not guarantee immediate run.
-//        // This special task Enum is private on purpose - it is only enabled and disabled by internal
-//        // calls from within TaskRunner.
-//        // On TaskRunner creation it is initiated with active=false to prevent TaskRunner impl to
-//        // start before INSTANT_RUN_ONCE is directly called.
-//        // See comments to runAllOnStart() and activateInstantRun().
-//        addNewTask(
-//                EBaseTask.INSTANT_RUN_ONCE,
-//                config.DELAY_INSTANT_RUN_ONCE,
-//                false, false, null,
-//                null,
-//                this::runAllOnStart);
-
         createTasks();
         restoreTaskParamsFromStorage();
     }
@@ -282,16 +267,9 @@ public abstract class TaskRunner<T> {
         if (interval < config.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")", TAG);
 
-//        long timeNextRun = readTaskTime(getTask(id));
-//        long timeNextRun = storeTime ? readTaskTime(getTask(id)) : -1;
-//
-//        tasks.add(new LoopTask(
-//                id, storeTime, nextRunSetter, callback,
-//                active, interval, timeNextRun, nReps));
-
         tasks.add(new LoopTask(
                 id, storeTime, nextRunSetter, callback,
-                active, interval, -1, nReps));
+                active, interval, 0, nReps));
     }
 
 
@@ -690,8 +668,8 @@ public abstract class TaskRunner<T> {
         if (task.nReps == null && nReps != null)
             throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
 
-//        task.nReps = nReps;
         storeTaskNreps(task, nReps);
+        task.nReps = nReps;
     }
 
     protected void setTaskInterval(@NotNull Enum<?> id, long interval) {
@@ -750,16 +728,19 @@ public abstract class TaskRunner<T> {
         return storage.readLong(makeStorageId_timeNext(task));
     }
 
-    private void storeTaskNreps(@NotNull LoopTask task, int nReps) {
+    private void storeTaskNreps(@NotNull LoopTask task, @Nullable Integer nReps) {
+        if (nReps == null) nReps = -1;
         storage.commitInt(makeStorageId_nReps(task), nReps);
     }
 
-    private int readTaskNreps(@NotNull LoopTask task) {
-        return storage.readInt(makeStorageId_nReps(task));
+    @Nullable
+    private Integer readTaskNreps(@NotNull LoopTask task) {
+        int nReps = storage.readInt(makeStorageId_nReps(task));
+        return nReps == -1 ? null : nReps;
     }
 
     private boolean readFirstCreation() {
-        return storage.readBool(makeStorageId_firstAppCreation(), false);
+        return storage.readBool(makeStorageId_firstAppCreation(), true);
     }
 
     private void storeFistCreation() {

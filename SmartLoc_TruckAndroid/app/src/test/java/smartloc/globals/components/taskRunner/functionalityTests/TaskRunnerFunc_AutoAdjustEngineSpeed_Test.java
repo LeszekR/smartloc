@@ -46,8 +46,8 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks
-                /* 2 */ + timeRestartEngine + interval1 / 2;
+                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
                 /* 3 */ + interval1 / 2 + timeRunTasks
                 /* 4 */ + timeRestartEngine + (interval3 - interval1) + timeRunTasks

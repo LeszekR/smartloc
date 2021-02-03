@@ -50,9 +50,9 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
         // Here void_4 now has been created with null ILoopSuccessChecker - here we repeat
         // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
-        LoopTask instantRunTask = tasks.get(0);
+//        LoopTask instantRunTask = tasks.get(0);
         tasks.clear();
-        tasks.add(instantRunTask);
+//        tasks.add(instantRunTask);
         createTasks();
     }
 
