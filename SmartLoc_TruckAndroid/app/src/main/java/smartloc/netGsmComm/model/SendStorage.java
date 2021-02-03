@@ -51,7 +51,7 @@ public class SendStorage extends StorageBase {
 
     public int takeNextInternalPacketID() {
         int ID = peekAtNextInternalPacketID();
-        intApply(ESendStorage.NEXT_INTERNAL_PACKET_ID, ID + 1);
+        applyInt(ESendStorage.NEXT_INTERNAL_PACKET_ID, ID + 1);
 //        sharedPrefs.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1).apply();
         return ID;
     }

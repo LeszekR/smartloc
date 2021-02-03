@@ -55,7 +55,7 @@ public class LoopTask {
 
     // TASK IDENTITY - IMMUTABLE FIELDS
     // =============================================================================================
-    @NonNull
+    @NotNull
     public final Enum<?> id;
 
     /**
@@ -102,7 +102,7 @@ public class LoopTask {
      * <br><br>The <tt>callback</tt> must support <tt>input=null</tt>
      * <br><br>
      */
-    @NonNull
+    @NotNull
     public final Runnable callback;
 
     /**

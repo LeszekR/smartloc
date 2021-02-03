@@ -124,12 +124,12 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     }
 
 
-    public static String getTaskStorageId(@NonNull Enum<?> id) {
-        return TaskRunner.getTaskStorageId(id);
+    public String makeStorageId_timeNext(@NonNull Enum<?> id) {
+        return makeStorageId_timeNext(getOneTask(id));
     }
 
-    public static void setTaskTimeNext(Enum<?> id, StorageBase storage, long timeNext) {
-        storage.longCommit(getTaskStorageId(id), timeNext);
+    public void setTaskTimeNext(Enum<?> id, StorageBase storage, long timeNext) {
+        storage.commitLong(makeStorageId_timeNext(id), timeNext);
     }
 
     public LoopTask getOneTask(Enum<?> id) {

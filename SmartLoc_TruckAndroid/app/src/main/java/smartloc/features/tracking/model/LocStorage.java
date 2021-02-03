@@ -68,12 +68,12 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     public void setTrackingAutoActivatorDate(@Nullable Date date) {
         long value = date != null ? date.getTime() : Long.MIN_VALUE;
 //        sharedPrefs.edit().putLong(TRACKING_AUTO_ACTIVATOR_DATE, value).apply();
-        longApply(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, value);
+        applyLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, value);
     }
     // **********************************************************************************************
 
     public void setTrackingEnabled(boolean enable) {
-        boolApply(ELocStorage.TRACKING_ENABLED, enable);
+        applyBool(ELocStorage.TRACKING_ENABLED, enable);
     }
 
     public boolean getTrackingEnabled() {
@@ -107,7 +107,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
     // TRACKING
     public void setTimeEndFastTracking(@NonNull Long endTime) {
-        longApply(ELocStorage.TIMEOUT_FAST_TRACKING, endTime);
+        applyLong(ELocStorage.TIMEOUT_FAST_TRACKING, endTime);
     }
 
     public long getTimeEndFastTracking() {
@@ -116,7 +116,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
 
     public void setLocatingFreqFast(boolean wait) {
-        boolApply(ELocStorage.FAST_LOCATING_FREQUENCY, wait);
+        applyBool(ELocStorage.FAST_LOCATING_FREQUENCY, wait);
     }
 
     public boolean getWaitingForFreshLoc() {
@@ -125,7 +125,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
 
     public void setTimeoutWaitFreshLoc(long time) {
-        longApply(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
+        applyLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, time);
     }
 
     public long getTimeoutWaitFreshLoc() {

@@ -91,8 +91,8 @@ public class TaskRunnerMeth_constructor_Test {
         long expected_3 = 555;
         long expected_4 = 666;
 
-        FakeTaskRunnerVoid.setTaskTimeNext(VOID_3_NREPS_1_STORETIME, fStorage, expected_3);
-        FakeTaskRunnerVoid.setTaskTimeNext(VOID_4_NREPS_3_STORETIME_RUNSETTER, fStorage, expected_4);
+        runnerVoid.setTaskTimeNext(VOID_3_NREPS_1_STORETIME, fStorage, expected_3);
+        runnerVoid.setTaskTimeNext(VOID_4_NREPS_3_STORETIME_RUNSETTER, fStorage, expected_4);
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
 

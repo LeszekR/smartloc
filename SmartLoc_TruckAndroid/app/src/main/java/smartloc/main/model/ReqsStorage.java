@@ -78,7 +78,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     public void setFirstTimeAskingPermissions(boolean value) {
-        boolApply(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, value);
+        applyBool(EReqsStorage.FIRST_TIME_ASKING_PERMISSIONS, value);
     }
 
     //---------------------------------------------------------------------------------------------
@@ -87,7 +87,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     public void setEverHadPassword(boolean value) {
-        boolApply(EReqsStorage.EVER_HAD_PASSWORD, value);
+        applyBool(EReqsStorage.EVER_HAD_PASSWORD, value);
     }
 
     // getDontAskAgain (permission) {
@@ -96,7 +96,7 @@ public class ReqsStorage extends StorageBase {
 
 
     public void setFirebaseId(String id) {
-        stringApply(EReqsStorage.FIREBASE_ID, id);
+        applyString(EReqsStorage.FIREBASE_ID, id);
     }
 
     public String getFirebaseId() {
@@ -105,7 +105,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     public void setPassword(String password) {
-        stringApply(EReqsStorage.PASSWORD, password);
+        applyString(EReqsStorage.PASSWORD, password);
     }
 
     @Nullable
@@ -114,7 +114,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     public void setPhoneNo(String phoneNumber) {
-        stringApply(EReqsStorage.PHONE_NUMBER, phoneNumber);
+        applyString(EReqsStorage.PHONE_NUMBER, phoneNumber);
     }
 
     @Nullable
@@ -125,7 +125,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     public void setRodoAccepted(boolean accept) {
-        boolApply(EReqsStorage.RODO_AGREEMENT, accept);
+        applyBool(EReqsStorage.RODO_AGREEMENT, accept);
     }
 
     public boolean getRodoAccepted() {

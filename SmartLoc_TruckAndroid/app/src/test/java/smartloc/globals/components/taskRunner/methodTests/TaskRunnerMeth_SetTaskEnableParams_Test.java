@@ -24,10 +24,12 @@ public class TaskRunnerMeth_SetTaskEnableParams_Test {
 
     // SET TASK INTERVAL()
     // =============================================================================================
-    @Test
-    public void g16_setTaskInterval__changesLoopTaskInterval_andAdjustsInterval() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    }
+    //
+    /** TESTED IN: {@link smartloc.globals.components.taskRunner.functionalityTests.TaskRunnerFunc_selfSetNextRun_Test#a03_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} */
+//    @Test
+//    public void g16_setTaskInterval__changesLoopTaskInterval_andAdjustsInterval() {
+//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+//    }
 
 
     // SET TASK ACTIVE

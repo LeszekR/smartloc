@@ -81,7 +81,7 @@ public class MessagesStorage extends StorageBase {
 
         // increment only if this was a valid ID (not -1)
         if (ID >= 0)
-            intApply(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID + 1);
+            applyInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID + 1);
 //            sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1).apply();
 
         return ID;
@@ -93,7 +93,7 @@ public class MessagesStorage extends StorageBase {
     }
 
     public void setNextMessageID(int ID) {
-        intApply(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID);
+        applyInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID);
 //        sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
     }
 

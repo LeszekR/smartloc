@@ -27,14 +27,14 @@ public class MainStorage extends StorageBase {
     // WRITE, READ
     //==============================================================================================
     public void setTimeAutostartTracking(Long time) {
-        longApply(EMainTask.AUTOSTART_TRACKING, time);
+        applyLong(EMainTask.AUTOSTART_TRACKING, time);
     }
     public Long getTimeAutostartTracking () {
         return readLong(EMainTask.AUTOSTART_TRACKING);
     }
 
     public void setTimeSlowDownTracking(Long time) {
-        longApply(EMainTask.SLOW_DOWN_TRACKING, time);
+        applyLong(EMainTask.SLOW_DOWN_TRACKING, time);
     }
     public Long getTimeSlowDownTracking () {
         return readLong(EMainTask.SLOW_DOWN_TRACKING);

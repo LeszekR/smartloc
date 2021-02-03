@@ -404,7 +404,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerMeth {
 
         LoopTask task = void_3_nReps_1_storeTime;
         task.nReps = null;
-        taskStorageId = FakeTaskRunnerVoid.getTaskStorageId(task.id);
+        taskStorageId = runnerVoid.makeStorageId_timeNext(task.id);
         taskTime = fStorage.readLong(taskStorageId);
         assertEquals(-1, taskTime);  // StorageBase returns default -1 if long has not been saved yet
 

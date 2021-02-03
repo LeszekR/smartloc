@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import smartloc.exceptions.EProdException;
@@ -146,7 +145,8 @@ public abstract class TaskRunner<T> {
     }
 
     final long idTime = getTimeNs(6);
-    private static final String TAG = "TaskRunner";
+
+    private final String TAG = getClass().getSimpleName();
 
     protected Config config;
     private final UtilsTime utilsTime;
@@ -226,22 +226,23 @@ public abstract class TaskRunner<T> {
         setIsVoidInputType();
         engine.setListener(this);
 
-        // Special task which will trigger immediate call to runAllTasks when some other task gets
-        // enabled and has runOnStart=true but both its interval and current TaskRunner's interval
-        // are long so they do not guarantee immediate run.
-        // This special task Enum is private on purpose - it is only enabled and disabled by internal
-        // calls from within TaskRunner.
-        // On TaskRunner creation it is initiated with active=false to prevent TaskRunner impl to
-        // start before INSTANT_RUN_ONCE is directly called.
-        // See comments to runAllOnStart() and activateInstantRun().
-        addNewTask(
-                EBaseTask.INSTANT_RUN_ONCE,
-                config.DELAY_INSTANT_RUN_ONCE,
-                false, false, null,
-                null,
-                this::runAllOnStart);
+//        // Special task which will trigger immediate call to runAllTasks when some other task gets
+//        // enabled and has runOnStart=true but both its interval and current TaskRunner's interval
+//        // are long so they do not guarantee immediate run.
+//        // This special task Enum is private on purpose - it is only enabled and disabled by internal
+//        // calls from within TaskRunner.
+//        // On TaskRunner creation it is initiated with active=false to prevent TaskRunner impl to
+//        // start before INSTANT_RUN_ONCE is directly called.
+//        // See comments to runAllOnStart() and activateInstantRun().
+//        addNewTask(
+//                EBaseTask.INSTANT_RUN_ONCE,
+//                config.DELAY_INSTANT_RUN_ONCE,
+//                false, false, null,
+//                null,
+//                this::runAllOnStart);
 
         createTasks();
+        restoreTaskParamsFromStorage();
     }
 
 
@@ -281,132 +282,22 @@ public abstract class TaskRunner<T> {
         if (interval < config.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")", TAG);
 
-        long timeNextRun = storeTime ? readTaskTime(id) : -1;
+//        long timeNextRun = readTaskTime(getTask(id));
+//        long timeNextRun = storeTime ? readTaskTime(getTask(id)) : -1;
+//
+//        tasks.add(new LoopTask(
+//                id, storeTime, nextRunSetter, callback,
+//                active, interval, timeNextRun, nReps));
 
         tasks.add(new LoopTask(
                 id, storeTime, nextRunSetter, callback,
-                active, interval, timeNextRun, nReps));
+                active, interval, -1, nReps));
     }
 
 
     /**
-     * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
-     * <ul>
-     * <li><tt></tt>runOnStart = false</li>
-     * <li><tt>nReps = null</tt></li>
-     * <li><tt>taskRestart = false</tt></li>
-     * </ul>
-     * <br><br>
-     * See also:<ul>
-     *     <li>{@link TaskEnableParams#runOnStart}</li>
-     *     <li>{@link TaskEnableParams#nReps}</li>
-     *     <li>{@link TaskEnableParams#taskRestart}</li>
-     * </ul>
-     *
-     * @param id     <tt>{@link LoopTask}</tt> id
-     * @param params <tt>{@link TaskEnableParams}</tt> enable params
+     * RUN TASKS
      */
-    public synchronized void enableTask(@NonNull Enum<?> id, @Nullable TaskEnableParams params) {
-        // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
-
-        if (params == null)
-            params = new TaskEnableParams();
-
-        LoopTask task = getTask(id);
-        if (task.active && engine.isRunning() && !params.taskRestart)
-            return;
-
-        task.active = true;
-        setNReps(task, params);
-        long timeNow = timeMillisNow();
-
-        if (params.runOnStart)
-            instantRunTask(task, timeNow);
-        else
-            setTaskTime(task, timeNow + task.interval);
-
-        adjustEngineSpeedIfShould(false, null, timeNow);
-    }
-
-
-    private void setNReps(@NonNull LoopTask task, @NonNull TaskEnableParams params) {
-        if (task.nReps == null && params.nReps != null)
-            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
-        task.nReps = params.nReps;
-    }
-
-
-    private void instantRunTask(@NonNull LoopTask task, long timeNow) {
-        if (isVoidInputType) {
-            runTask(task.id, null);
-            setTaskNrepsIntervalTime(task, timeNow);
-//            setTaskTime(task, timeMillisNow() + task.interval);
-        } else {
-            // DO NOT run input-dependent task DIRECTLY - instead make it late - that will restart
-            // TaskRunnerEngine which must first yield input for the task before running it.
-            setTaskTime(task, -1);
-        }
-    }
-
-
-    /**
-     * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
-     *
-     * @param active <ul>
-     *               <li><tt>true</tt> will shorten <tt>TaskRunner.loopInterval</tt> to nearly zero and restart it,
-     *               <li><tt>false</tt> will deactivate <tt>EBaseTask.INSTANT_RUN_ONCE</tt> until next time
-     *               it is called to make <tt>TaskRunner</tt> run all its {@link LoopTask}s immediately.
-     *               <br>Task deactivation will make <tt>TaskRunner.loopInterval</tt> grow to equal
-     *               shortest of its {@link LoopTask#interval}s, that are active and have nReps <tt>null</tt>
-     *               or non-zero.
-     *               </ul>
-     */
-    private void activateInstantRun(boolean active) {
-        if (active)
-            enableTask(EBaseTask.INSTANT_RUN_ONCE, null);
-        else
-            disableTask(EBaseTask.INSTANT_RUN_ONCE);
-    }
-
-
-    public synchronized void disableTask(@NonNull Enum<?> id) {
-        // TODO test-cleanup: remove log after tests
-        System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
-
-        getTask(id).active = false;
-        adjustEngineSpeedIfShould(false, null, timeMillisNow());
-    }
-
-
-    protected void setTaskInterval(@NonNull Enum<?> id, long interval) {
-        getTask(id).interval = interval;
-    }
-
-
-    // RUN ONE TASK
-    // =============================================================================================
-
-    /**
-     * Runs immediately single <tt>LoopTask</tt> that is waiting for fresh <tt>input</tt>.
-     * <br><br>
-     * Examples of use (in <tt>{@link LocTracker}</tt>):
-     * <ul>
-     *     <li>last <tt>Location</tt> is fresh enough - run now the task with this <tt>Location</tt></li>
-     *     <li>it is impossible to get fresh <tt>Location</tt> - run now the task with <tt>Location = null</tt></li>
-     * </ul>
-     *
-     * @param id    <tt>LoopTask</tt> id
-     * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
-     */
-    @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
-    public void runTask(@NonNull Enum<?> id, @Nullable T input) {
-        setInput(input);
-        getTask(id).callback.run();
-    }
-
-
-    // RUN ALL TASKS
     // =============================================================================================
     public void runAllTasks(T input) {
         setInput(input);
@@ -464,72 +355,118 @@ public abstract class TaskRunner<T> {
         return runList;
     }
 
-    private boolean noTasksToRun() {
-        for (LoopTask task : tasks)
-            if (task.active)
-                return false;
-        return true;
+    /**
+     * VERSION 1:
+     * <br>We check if <tt>task.timeNextRun</tt> falls between this and next <tt>runAllTasks()</tt>
+     * call times. If it does - we will speed-up the <tt>task</tt> call to run it now and by doing so
+     * to level its period with already running <tt>tasks</tt> periods. This will spare
+     * {@link TaskRunnerEngine#restartLoop(ProblemArr, long)} calls.
+     * <br><br>
+     * VERSION 2:
+     * <br>We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
+     * <tt>{@link Config#INTERVAL_MARGIN}</tt> ms to make sure that <tt>runAllTasks()</tt> runs the
+     * task even when slightly imprecise time is returned by the OS (computer clock does not
+     * guarantee full precision).
+     *
+     * @param task    <tt>LoopTask</tt> being checked if should run now
+     * @param timeNow time of current call to <tt>runAllTasks()</tt>
+     * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
+     */
+    private boolean isDue(@NotNull LoopTask task, long timeNow) {
+        // TODO test-cleanup: remove log after tests
+        System.out.println("isDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.timeNextRun % 100000 + ", task: " + task.id);
+
+        return task.timeNextRun < timeNow + loopInterval + config.INTERVAL_MARGIN;
+    }
+
+    /**
+     * Runs immediately single <tt>LoopTask</tt> that is waiting for fresh <tt>input</tt>.
+     * <br><br>
+     * Examples of use (in <tt>{@link LocTracker}</tt>):
+     * <ul>
+     *     <li>last <tt>Location</tt> is fresh enough - run now the task with this <tt>Location</tt></li>
+     *     <li>it is impossible to get fresh <tt>Location</tt> - run now the task with <tt>Location = null</tt></li>
+     * </ul>
+     *
+     * @param id    <tt>LoopTask</tt> id
+     * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
+     */
+    @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
+    public void runTask(@NotNull Enum<?> id, @Nullable T input) {
+        setInput(input);
+        getTask(id).callback.run();
+    }
+
+    private void runTaskInstantly(@NotNull LoopTask task, long timeNow) {
+        if (isVoidInputType) {
+            runTask(task.id, null);
+            setTaskNrepsIntervalTime(task, timeNow);
+//            setTaskTime(task, timeMillisNow() + task.interval);
+        } else {
+            // DO NOT run input-dependent task DIRECTLY - instead make it late - that will restart
+            // TaskRunnerEngine which must first yield input for the task before running it.
+            setTaskTime(task, -1);
+        }
+    }
+
+    /**
+     * This callback will always only run once since its only action is to set itself inactive.
+     * <br><br>Its purpose is to force <tt>InputadjustEngineSpeedIfShould</tt> to set <tt>TaskRunner's interval</tt>
+     * to minimum in <tt>enableTask</tt>, and thus make it <tt>runAllTasks</tt> immediately.
+     * <br><br>
+     * This is necessary when some other <tt>{@link LoopTask}</tt> gets enabled and has
+     * <tt>runOnStart=true</tt> but its <tt>interval</tt> and current <tt>TaskRunner's interval</tt>
+     * are both long so they do not guarantee immediate run.
+     */
+    // TODO make sure this is necessary - any due task at app-start will trigger adjustEngineSpeed
+    //  to Config.DELAY_INSTANT_RUN_TASK without EbaseTask.INSTANT_RUN_ONCE involvement
+    private void runAllOnStart() {
+        activateInstantRun(false);
+    }
+
+    /**
+     * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
+     *
+     * @param active <ul>
+     *               <li><tt>true</tt> will shorten <tt>TaskRunner.loopInterval</tt> to nearly zero and restart it,
+     *               <li><tt>false</tt> will deactivate <tt>EBaseTask.INSTANT_RUN_ONCE</tt> until next time
+     *               it is called to make <tt>TaskRunner</tt> run all its {@link LoopTask}s immediately.
+     *               <br>Task deactivation will make <tt>TaskRunner.loopInterval</tt> grow to equal
+     *               shortest of its {@link LoopTask#interval}s, that are active and have nReps <tt>null</tt>
+     *               or non-zero.
+     *               </ul>
+     */
+    // TODO make sure this is necessary - any due task at app-start will trigger adjustEngineSpeed
+    //  to Config.DELAY_INSTANT_RUN_TASK without EbaseTask.INSTANT_RUN_ONCE involvement
+    private void activateInstantRun(boolean active) {
+        if (active)
+            enableTask(EBaseTask.INSTANT_RUN_ONCE, null);
+        else
+            disableTask(EBaseTask.INSTANT_RUN_ONCE);
     }
 
 
-//    private boolean shouldRunTask(@NonNull LoopTask task, long timeNow) {
-////        // TODO test-cleanup: remove logging after test fix - ready to remove, leaving just in case, delete at will
-////        final String taskId = "INSTANT_RUN_ONCE";
-////        if (!task.active) {
-////            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tNOT ACTIVE: %s", task.id));
-////            return false;
-////        }
-////
-////        if (isDue(task, timeNow)) {
-////            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tNOT DUE: %s", task.id));
-////            return false;
-////        }
-////
-////        if (taskRepsFinished(task)) {
-////            if (task.id.toString().equals(taskId)) System.out.println(String.format("\tREPS FINISHED: %s", task.id));
-////            return false;
-////        }
-//
-//        if (!task.active)
-//            return false;
-//
-////        if (task.nextRunSetter != null)
-////            setSuccessDependantTask(task, timeNow);
-////
-////        // We do not want to check success-dependant tasks for their success if they are not active,
-////        // since it must not be TaskRunner who activates those tasks. Hence just above here we skip
-////        // nextRunSetter-check for disabled ones. Yet setSuccessDependantTask can modify task's
-////        // nReps (if not null) what can result in disabling the task. Therefore we must check again
-////        // here in case the task just got disabled.
-////        // The reason is this: some async tasks' success (e.g. sending packets over network)
-////        // cannot be verified for success instantly AFTER run - so we must perform the check
-////        // before NEXT run - here, and if the task succeeded, and had nReps, and the nReps
-////        // just finished we must disable it here to stop it running. Meanwhile tasks without
-////        // success-checking and with nReps get the reps decremented in each call.
-////        if (!task.active)
-////            return false;
-//
-//        if (isDue(task, timeNow))
-//            return false;
-//
-////        if (task.nextRunSetter == null && task.nReps != null)
-////            setNRepsDependantTask(task);
-////
-////        if (task.active)
-////            setTaskTime(task, timeNow + task.interval);
-//
-//        // Task with nextRunSetter=null and nReps - if this is its last run, the task has been just
-//        // deactivated will be run for the last time. Its now disabled state will stop it beginning
-//        // from the next time around.
-//        // Task with nextRunSetter!=null - we cannot check if this is its last run
-//        // because some of them do async work and their success will be only checked next time around
-//        // as explained in comments above. Therefore they are checked above and excluded a few lines
-//        // earlier in their own method.
-//        return true;
-//    }
-
+    /**
+     * SET NEXT RUN FOR TASKS AFTER RUN
+     */
+    // =============================================================================================
     @VisibleForTesting
-    protected void setSuccessDependantTask(LoopTask task, long timeNow) {
+    protected void setAllTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
+        for (LoopTask task : tasksReadyToRun)
+            setTaskNrepsIntervalTime(task, timeNow);
+    }
+
+    private void setTaskNrepsIntervalTime(LoopTask task, long timeNow) {
+        if (task.nextRunSetter != null)
+            setSuccessDependantTask(task, timeNow);
+        else if (task.nReps != null)
+            setNRepsDependantTask(task);
+
+        if (task.active)
+            setTaskTime(task, timeNow + task.interval);
+    }
+
+    private void setSuccessDependantTask(LoopTask task, long timeNow) {
         final boolean isTaskSuccess = task.nextRunSetter.success(task.id);
         final boolean isSuccessInterval = task.interval == task.successInterval;
 
@@ -553,46 +490,27 @@ public abstract class TaskRunner<T> {
 //            System.out.println("\t^^ setSuccessDependantTask 3: task gets its SUCCESS_INTERVAL, task: " + task.id);
 
         } else if (!isTaskSuccess && isSuccessInterval) {
-            setTaskInterval(task.id,config.INTERVAL_BASE);
+            setTaskInterval(task.id, config.INTERVAL_BASE);
             // TODO test-cleanup: remove log after test
 //            System.out.println("\t^^ setSuccessDependantTask 4: task gets INTERVAL_BASE interval: " + config.INTERVAL_BASE + " , task: " + task.id);
         }
     }
 
     private void setNRepsDependantTask(@NotNull LoopTask task) {
-        task.nReps--;
-        task.active = (task.nReps > 0);
+//        task.nReps--;
+//        task.active = (task.nReps > 0);
+
+        setTaskNReps(task, --task.nReps);
+        setTaskActive(task, task.nReps > 0);
 
         // TODO test-cleanup: remove log after test
         System.out.println("\t @@ " + task.id + " nReps: " + task.nReps);
     }
 
+
     /**
-     * VERSION 1:
-     * <br>We check if <tt>task.timeNextRun</tt> falls between this and next <tt>runAllTasks()</tt>
-     * call times. If it does - we will speed-up the <tt>task</tt> call to run it now and by doing so
-     * to level its period with already running <tt>tasks</tt> periods. This will spare
-     * {@link TaskRunnerEngine#restartLoop(ProblemArr, long)} calls.
-     * <br><br>
-     * VERSION 2:
-     * <br>We compare <tt>task.timeNextRun</tt> shortened arbitrarily by
-     * <tt>{@link Config#INTERVAL_MARGIN}</tt> ms to make sure that <tt>runAllTasks()</tt> runs the
-     * task even when slightly imprecise time is returned by the OS (computer clock does not
-     * guarantee full precision).
-     *
-     * @param task    <tt>LoopTask</tt> being checked if should run now
-     * @param timeNow time of current call to <tt>runAllTasks()</tt>
-     * @return <tt>true</tt> if <tt>LoopTask.timeNextRun</tt> is due
+     * ADJUST ENGINE
      */
-    private boolean isDue(@NonNull LoopTask task, long timeNow) {
-        // TODO test-cleanup: remove log after tests
-        System.out.println("isDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.timeNextRun % 100000 + ", task: " + task.id);
-
-        return task.timeNextRun < timeNow + loopInterval + config.INTERVAL_MARGIN;
-    }
-
-
-    // PRIVATE
     // =============================================================================================
     protected synchronized void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
 
@@ -633,20 +551,11 @@ public abstract class TaskRunner<T> {
         engine.restartLoop(problems, minInterval);
     }
 
-    @VisibleForTesting
-    protected void setAllTasksNrepsIntervalTime(ArrayList<LoopTask> tasksReadyToRun, long timeNow) {
-        for (LoopTask task : tasksReadyToRun)
-            setTaskNrepsIntervalTime(task, timeNow);
-    }
-
-    private void setTaskNrepsIntervalTime(LoopTask task, long timeNow) {
-        if (task.nextRunSetter != null)
-            setSuccessDependantTask(task, timeNow);
-        else if (task.nReps != null)
-            setNRepsDependantTask(task);
-
-        if (task.active)
-            setTaskTime(task, timeNow + task.interval);
+    private boolean noTasksToRun() {
+        for (LoopTask task : tasks)
+            if (task.active)
+                return false;
+        return true;
     }
 
     /**
@@ -704,7 +613,7 @@ public abstract class TaskRunner<T> {
      * @param timeNow current time of this adjust interval call
      * @return interval for <tt>TaskRunnerEngine</tt>
      */
-    private long timeToNextRun(@NonNull LoopTask task, long timeNow) {
+    private long timeToNextRun(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
         System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.timeNextRun % 10000 + ", task: " + task.id);
 
@@ -713,8 +622,81 @@ public abstract class TaskRunner<T> {
                 config.DELAY_INSTANT_RUN_ONCE);
     }
 
-    private void setTaskTime(Enum<?> id, long timeNextRun) {
-        setTaskTime(getTask(id), timeNextRun);
+
+    /** ENABLE / DISABLE TASKS */
+    // ============================================================================================
+
+    /**
+     * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
+     * <ul>
+     * <li><tt></tt>runOnStart = false</li>
+     * <li><tt>nReps = null</tt></li>
+     * <li><tt>taskRestart = false</tt></li>
+     * </ul>
+     * <br><br>
+     * See also:<ul>
+     *     <li>{@link TaskEnableParams#runOnStart}</li>
+     *     <li>{@link TaskEnableParams#nReps}</li>
+     *     <li>{@link TaskEnableParams#taskRestart}</li>
+     * </ul>
+     *
+     * @param id     <tt>{@link LoopTask}</tt> id
+     * @param params <tt>{@link TaskEnableParams}</tt> enable params
+     */
+    public synchronized void enableTask(@NotNull Enum<?> id, @Nullable TaskEnableParams params) {
+        // TODO test-cleanup: remove log after tests
+        System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
+
+        if (params == null)
+            params = new TaskEnableParams();
+
+        LoopTask task = getTask(id);
+        if (task.active && engine.isRunning() && !params.taskRestart)
+            return;
+
+//        task.active = true;
+        setTaskActive(task, true);
+        setTaskNReps(task, params.nReps);
+        long timeNow = timeMillisNow();
+
+        if (params.runOnStart)
+            runTaskInstantly(task, timeNow);
+        else
+            setTaskTime(task, timeNow + task.interval);
+
+        adjustEngineSpeedIfShould(false, null, timeNow);
+    }
+
+    public synchronized void disableTask(@NotNull Enum<?> id) {
+        // TODO test-cleanup: remove log after tests
+        System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+
+//        getTask(id).active = false;
+        setTaskActive(getTask(id), false);
+        adjustEngineSpeedIfShould(false, null, timeMillisNow());
+    }
+
+
+    /**
+     * SET SINGLE TASK FOR NEXT RUN AND STORE ITS STATE IN STORAGE
+     */
+    // ============================================================================================
+    private void setTaskActive(@NotNull LoopTask task, boolean active) {
+        storeTaskActive(task, active);
+        task.active = active;
+    }
+
+    private void setTaskNReps(@NotNull LoopTask task, @Nullable Integer nReps) {
+        if (task.nReps == null && nReps != null)
+            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
+
+//        task.nReps = nReps;
+        storeTaskNreps(task, nReps);
+    }
+
+    protected void setTaskInterval(@NotNull Enum<?> id, long interval) {
+        storeTaskInterval(getTask(id), interval);
+        getTask(id).interval = interval;
     }
 
     // TODO make nextTimeRun independent of TimeZone
@@ -734,22 +716,82 @@ public abstract class TaskRunner<T> {
         //  - timeNextRun for ALL tasks
         //  - interval for nextRunSetter tasks
         //  - nReps
+//        storeTaskTime(task, timeNextRun);
         if (task.storeTime) storeTaskTime(task, timeNextRun);
         task.timeNextRun = timeNextRun;
     }
 
-    private void storeTaskTime(@NonNull LoopTask task, long timeNextRun) {
-        storage.longCommit(getTaskStorageId(task.id), timeNextRun);
+
+    /**
+     * SAVE / READ TASK STATE IN STORAGE
+     */
+    // ============================================================================================
+    private void storeTaskActive(@NotNull LoopTask task, boolean active) {
+        storage.commitBool(makeStorageId_active(task), active);
     }
 
-    private long readTaskTime(@NonNull Enum<?> id) {
-        return storage.readLong(getTaskStorageId(id));
+    private boolean readTaskActive(@NotNull LoopTask task) {
+        return storage.readBool(makeStorageId_active(task));
     }
 
-    protected static String getTaskStorageId(@NonNull Enum<?> id) {
-        return id.name() + "_timeNextRun";
+    private void storeTaskInterval(@NotNull LoopTask task, long interval) {
+        storage.commitLong(makeStorageId_interval(task), interval);
     }
 
+    private long readTaskInterval(@NotNull LoopTask task) {
+        return storage.readLong(makeStorageId_interval(task));
+    }
+
+    private void storeTaskTime(@NotNull LoopTask task, long timeNextRun) {
+        storage.commitLong(makeStorageId_timeNext(task), timeNextRun);
+    }
+
+    private long readTaskTime(@NotNull LoopTask task) {
+        return storage.readLong(makeStorageId_timeNext(task));
+    }
+
+    private void storeTaskNreps(@NotNull LoopTask task, int nReps) {
+        storage.commitInt(makeStorageId_nReps(task), nReps);
+    }
+
+    private int readTaskNreps(@NotNull LoopTask task) {
+        return storage.readInt(makeStorageId_nReps(task));
+    }
+
+    private boolean readFirstCreation() {
+        return storage.readBool(makeStorageId_firstAppCreation(), false);
+    }
+
+    private void storeFistCreation() {
+        storage.commitBool(makeStorageId_firstAppCreation(), true);
+    }
+
+    // ---------------------------------------------------------------------------------------------
+    private String makeStorageId_active(@NotNull LoopTask task) {
+        return task.id.name() + "_active";
+    }
+
+    private String makeStorageId_interval(@NotNull LoopTask task) {
+        return task.id.name() + "_interval";
+    }
+
+    protected String makeStorageId_timeNext(@NotNull LoopTask task) {
+        return task.id.name() + "_timeNextRun";
+    }
+
+    private String makeStorageId_nReps(@NotNull LoopTask task) {
+        return task.id.name() + "_nReps";
+    }
+
+    private String makeStorageId_firstAppCreation() {
+        return getClass().getSimpleName() + "_recreation";
+    }
+
+
+    /**
+     * TASK-RUNNER'S INPUT TYPE
+     */
+    // ============================================================================================
     private void setInput(T input) {
         checkInputValid(input);
         this.input = input;
@@ -767,27 +809,6 @@ public abstract class TaskRunner<T> {
                 TAG);
     }
 
-    /**
-     * This callback will always only run once since its only action is to set itself inactive.
-     * <br><br>Its purpose is to force <tt>InputadjustEngineSpeedIfShould</tt> to set <tt>TaskRunner's interval</tt>
-     * to minimum in <tt>enableTask</tt>, and thus make it <tt>runAllTasks</tt> immediately.
-     * <br><br>
-     * This is necessary when some other <tt>{@link LoopTask}</tt> gets enabled and has
-     * <tt>runOnStart=true</tt> but its <tt>interval</tt> and current <tt>TaskRunner's interval</tt>
-     * are both long so they do not guarantee immediate run.
-     */
-    private void runAllOnStart() {
-        activateInstantRun(false);
-    }
-
-    protected LoopTask getTask(@NonNull Enum<?> id) {
-        for (LoopTask task : tasks)
-            if (task.id.equals(id))
-                return task;
-
-        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
-    }
-
     private void setIsVoidInputType() {
         Class<T> type = getParameterClass();
         isVoidInputType = type.equals(Void.class);
@@ -803,16 +824,44 @@ public abstract class TaskRunner<T> {
                         .getActualTypeArguments()[0];
     }
 
-    private void throwIfRepsLessZero(@NonNull LoopTask task) {
-        assert task.nReps != null;
-        if (task.nReps < 0)
-            throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO,
-                    "task: " + task.id.name() + ", nReps: " + task.nReps.toString(), TAG);
+
+    /**
+     * INTERNAL TOOLS
+     */
+    // ============================================================================================
+    private void restoreTaskParamsFromStorage() {
+        if (!readFirstCreation()) {
+            for (LoopTask task : tasks) {
+                task.active = readTaskActive(task);
+                task.interval = readTaskInterval(task);
+                task.timeNextRun = readTaskTime(task);
+                task.nReps = readTaskNreps(task);
+            }
+            storeFistCreation();
+        }
     }
 
+    protected LoopTask getTask(@NotNull Enum<?> id) {
+        for (LoopTask task : tasks)
+            if (task.id.equals(id))
+                return task;
+
+        throw MException.get(EProdException.LOOP_TASK_NOT_FOUND, "id: " + id.name(), TAG);
+    }
+
+    /**
+     * Private clock of the task-runner - unifies time reads for all its purposes.
+     */
     protected long timeMillisNow() {
         return utilsTime.nowMillis(); // timeNowMillis();
     }
+
+//    private void throwIfRepsLessZero(@NotNull LoopTask task) {
+//        assert task.nReps != null;
+//        if (task.nReps < 0)
+//            throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO,
+//                    "task: " + task.id.name() + ", nReps: " + task.nReps.toString(), TAG);
+//    }
 
 //    // source:
 //    //https://www.javacodegeeks.com/2013/12/advanced-java-generics-retreiving-generic-type-arguments.html
