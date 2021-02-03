@@ -293,7 +293,7 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
-        //  (ILoopTaskSuccessChecker) MainLoop.success() = true, what will disable this task. Then
+        //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disable this task. Then
         //  when http response returns with failure the task may be already disabled.
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
@@ -302,7 +302,7 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
-        //  (ILoopTaskSuccessChecker) MainLoop.success() = true, what will disable this task. Then
+        //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disable this task. Then
         //  when http response returns with failure the task may be already disabled.
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
@@ -315,9 +315,9 @@ public class MainLoop extends TaskRunner<Void> {
         // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
         //  or it will NOT be repeated in spite of send failure (this nextRunSetter task should
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
-        //  (ILoopTaskSuccessChecker) MainLoop.success() = true, what will disable this task. Then
+        //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disable this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO make sure once sent Sender will return success=true regardless of any new packets added to send
+        // TODO make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 

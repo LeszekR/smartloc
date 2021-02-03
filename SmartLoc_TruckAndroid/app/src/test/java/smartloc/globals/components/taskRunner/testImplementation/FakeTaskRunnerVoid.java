@@ -78,12 +78,6 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
                 true, false, 3,
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
-        addNewTask(
-                EFakeTask.VOID_4_PERMANENT,
-                FakeConfig.UNIT_4,
-                true, true, null,
-                null,
-                this::VOID_4_PERMANENT_callback);
     }
 
 
@@ -171,7 +165,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
                 null,
                 this::VOID_1_callback);
         LoopTask task =  tasks.get(tasks.size() - 1);
-        task.timeNextRun = timeNextRun;
+        task.setTimeNextRun(timeNextRun);
     }
 
     public void addVoid_3(boolean active, @Nullable Integer nReps, long timeNextRun) {
@@ -182,7 +176,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
                 null,
                 this::VOID_3_NREPS_STORETIME_callback);
         LoopTask task =  tasks.get(tasks.size() - 1);
-        task.timeNextRun = timeNextRun;
+        task.setTimeNextRun(timeNextRun);
     }
 
     public void addVoid_4(boolean active, @Nullable Integer nReps, long timeNextRun) {
@@ -193,7 +187,18 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
                 fakeTaskOwnerWithSuccess,
                 this::VOID_4_NREPS_STORETIME_RUNSETTER_callback);
         LoopTask task =  tasks.get(tasks.size() - 1);
-        task.timeNextRun = timeNextRun;
+        task.setTimeNextRun(timeNextRun);
+    }
+
+    public void addVoid_4_permanent(long timeNextRun) {
+        addNewTask(
+                EFakeTask.VOID_4_PERMANENT,
+                FakeConfig.UNIT_4,
+                true, true, null,
+                null,
+                this::VOID_4_PERMANENT_callback);
+        LoopTask task =  tasks.get(tasks.size() - 1);
+        task.setTimeNextRun(timeNextRun);
     }
 
     @Override

@@ -3,11 +3,19 @@ package smartloc.globals.components.taskRunner;
 import org.jetbrains.annotations.NotNull;
 
 import androidx.annotation.Nullable;
+import lombok.Getter;
 import lombok.NonNull;
-import smartloc.features.tracking.model.LocStorage;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
+import smartloc.globals.components.model.StorageBase;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
+
+import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_active;
+import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
+import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_nReps;
+import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNext;
 
 
 /**
@@ -32,17 +40,19 @@ import smartloc.main.controller.main.mainLoop.MainLoop;
 public class LoopTask {
 
     public LoopTask(
+            @NotNull StorageBase storage,
             @NotNull Enum<?> id,
-            boolean storeTime,
+            boolean permanent,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback,
             boolean active,
             long interval,
             long timeNextRun,
-            @Nullable Integer nReps){
+            @Nullable Integer nReps) {
 
+        this.storage = storage;
         this.id = id;
-        this.storeTime = storeTime;
+        this.permanent = permanent;
         this.nextRunSetter = nextRunSetter;
         this.callback = callback;
         this.active = active;
@@ -53,19 +63,28 @@ public class LoopTask {
         successInterval = interval;
     }
 
-    // TASK IDENTITY - IMMUTABLE FIELDS
-    // =============================================================================================
+    /**
+     * TASK IDENTITY - IMMUTABLE FIELDS
+     */
+    // ==============================================================================================
+    @NotNull
+    private final StorageBase storage;
+
     @NotNull
     public final Enum<?> id;
 
     /**
-     * If <tt>true</tt> - then at every run of this <tt>LoopTask</tt> its <tt>timeNextRun</tt> will
-     * be saved in <tt>Storage</tt> (like <tt>{@link LocStorage}</tt>).
-     * <br><br>Then it will be read from <tt>Storage</tt> at every restart of the app, guaranteeing
-     * that the task will not be run earlier than planned but will be run immediately
-     * after restart if its planned <tt>timeNextRun</tt> expired.
+     * If <tt>true</tt> - then this <tt>LoopTask</tt> must ALWAYS run when the app runs.
+     * <br>Hence it is illegal to try and disable this task.
+     * <br><br>
+     * EXAMPLES:
+     * <ul>
+     *     <li>{@link EMainTask#CHECK_REQUIREMENTS}</li>
+     *     <li>{@link EMainTask#CHECK_OLD_PACKETS}</li>
+     *     <li>...etc</li>
+     * </ul>
      */
-    public final boolean storeTime;
+    public final boolean permanent;
 
     /**
      * Some <tt>LoopTaskS</tt> should try and run repeatedly, no matter whether conditions necessary for
@@ -132,24 +151,83 @@ public class LoopTask {
     public final long successInterval;
 
 
-    // DYNAMIC TASK CURRENT STATUS - MUTABLE
-    // =============================================================================================
-    public boolean active;
+    /**
+     * DYNAMIC CURRENT TASK STATUS - MUTABLE
+     */
+    // ==============================================================================================
+    @Getter private boolean active;
 
     /**
      * Interval between subsequent runs of this <tt>LoopTask</tt> - in seconds
      */
-    public long interval;
+    @Getter private long interval;
 
     /**
      * Time when this task should run called again - in seconds from epoch.
      * <br><br>Should only be used together with <tt>storeTime=true</tt>.
      */
-    public long timeNextRun;
+    @Getter private long timeNextRun;
 
     /**
      * Number of repetitions after which this task should be disabled by its parent  <tt>{@link TaskRunner}</tt>.
      */
     @Nullable
-    public Integer nReps;
+    @Getter private Integer nReps;
+
+
+    /**
+     * SET SINGLE TASK FOR NEXT RUN AND STORE ITS STATE IN STORAGE
+     */
+    // =============================================================================================
+    public void setActive(boolean active) {
+        if (this.permanent && !active)
+            throw MException.get(EProdException.FORBIDDEN_DISABLE_PERMANENT_TASK, id.toString());
+
+        if (this.permanent)
+            return;
+
+        storage.commitBool(makeStorageId_active(this), active);
+        this.active = active;
+    }
+
+    public void setNReps(@Nullable Integer nReps) {
+        if (this.nReps == null && nReps != null)
+            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, id.toString());
+
+        if (permanent && nReps != null)
+            throw MException.get(EProdException.FORBIDDEN_NREPS_PERMANENT_TASK, "(task: " + this.id + ")", id.toString());
+
+        storage.commitInt(makeStorageId_nReps(this), nReps == null ? -1 : nReps);
+        this.nReps = nReps;
+    }
+
+    public void setInterval(long interval) {
+        storage.commitLong(makeStorageId_interval(this), interval);
+        this.interval = interval;
+    }
+
+    // TODO make nextTimeRun independent of TimeZone
+    public void setTimeNextRun(long timeNextRun) {
+        // TODO uncomment this if long-interval tasks are to run approx at time calculated with full
+        //  interval. Otherwise, when loopInterval is shorter, they will always be called one
+        //  loopInerval earlier - since they will be called once they fall into interval-window, and
+        //  since every runAllTasks() takes a chunk of time, when their time comes close their
+        //  timeNextRun is always earlier than the TaskRunnerEngine n-th tick from their last run
+        //  calculated as number the task's interval divided by loopIntervals.
+        //  BEWARE: this will break many tests, since scenarios calculated there will change (long-interval
+        //  tasks will be called later than now).
+//        timeNextRun +=  task.interval * config.TASK_INTERVAL_MAX_EXTENSION;
+
+        storage.commitLong(makeStorageId_timeNext(this), timeNextRun);
+        this.timeNextRun = timeNextRun;
+    }
+
+    public void readParams() {
+        active = storage.readBool(makeStorageId_active(this));
+        interval = storage.readLong(makeStorageId_interval(this));
+        timeNextRun = storage.readLong(makeStorageId_timeNext(this));
+
+        int nRepsStored = storage.readInt(makeStorageId_nReps(this));
+        nReps = nRepsStored == -1 ? null : nRepsStored;
+    }
 }

@@ -142,7 +142,7 @@ public final class TestUtils {
     }
 
     public static void prepTask(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, LoopTask task) {
-        prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.interval, task);
+        prepTaskWithInterval(fConfig, active, nReps, timeNextRun, task.getInterval(), task);
     }
 
     public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, @Nullable Integer nReps, long timeNextRun, long interval, LoopTask task) {
@@ -152,14 +152,14 @@ public final class TestUtils {
         if (task.nextRunSetter != null && interval != task.successInterval)
             throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "TestUtils");
 
-        task.active = active;
-        task.nReps = nReps;
-        task.timeNextRun = timeNextRun;
-        task.interval = interval;
+        task.setActive(active);
+        task.setNReps(nReps);
+        task.setTimeNextRun(timeNextRun);
+        task.setInterval(interval);
     }
 
     public static void restoreTaskSuccessInterval(LoopTask task) {
-        task.interval = task.successInterval;
+        task.setInterval(task.successInterval);
     }
 
     public static void printCaseSeparator(int caseNo) {

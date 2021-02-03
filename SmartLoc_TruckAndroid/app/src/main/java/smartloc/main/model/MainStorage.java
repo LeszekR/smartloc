@@ -81,7 +81,7 @@ public class MainStorage extends StorageBase {
     //     return THIS.taskTimes[id];
     // }
 
-    // setTaskTime (id, tNext) {
+    // setTimeNextRun (id, tNext) {
     //     THIS.taskTimes[id] = tNext;
     // }
 }

@@ -72,7 +72,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // - finished nReps task stops running after nReps
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval3, runnerVoid.getLoopInterval());
-        assertFalse(void_1.active);
+        assertFalse(void_1.isActive());
         nVoid1 += 2;
         nVoid3 += 3;
         nStartLoop += 4;
@@ -93,7 +93,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // ...........................................................
         // IMPORTANT:
         // This engine flow model shows "x" BEFORE the call to runAllTasks() where void_4 gets disabled.
-        // This is for test purposes only. Actually disabling success-dependant task is done by TaskRunner
+        // This is for test purposes only. Actually disabling hasSuccess-dependant task is done by TaskRunner
         // IN THE NEXT CALL to runAllTasks(), BEFORE actually running them, by checking with task's
         // owner whether the task succeeded. It is done in shouldRunTask().
         // Hence this test does NOT actually disable the task on "x" but changes its should-run answer to
@@ -102,11 +102,11 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // ...........................................................
         // engine_____  --S--\--\--\--c--------i-  ------------
         // interval: 4  --\--------2-----------\-  ----------\--
-        // success?: 4  --\--\--\--\-x\----------  -------------
+        // hasSuccess?: 4  --\--\--\--\-x\----------  -------------
         //              --1--2--3--4-56--------7-  -------------
 
         // with - 1 rep
-        void_1.interval = interval4;
+        void_1.setInterval(interval4);
         prepTaskWithInterval(fConfig, true, null, 0, interval4, void_1);
         prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
         prepTask(fConfig, true, 1, 0, void_4_nReps_3_storeTime_runSetter);
@@ -140,10 +140,10 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
 
         // then
         // - loopInterval is adjusted
-        // - finished task with nextRunSetter gets disabled after success
+        // - finished task with nextRunSetter gets disabled after hasSuccess
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval4, runnerVoid.getLoopInterval());
-        assertFalse(void_4_nReps_3_storeTime_runSetter.active);
+        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
         nVoid1 += 3;
         nVoid4 += 5;
         nStartLoop += 4;

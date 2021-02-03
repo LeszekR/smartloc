@@ -73,7 +73,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     // ILocTaskSuccessDependent
     // =============================================================================================
     @Override
-    public boolean success(Enum<?> id) {
+    public boolean hasSuccess(Enum<?> id) {
         // TODO return true if SEND_OLD_PACKETS was successfull - all old packets have been sent
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!

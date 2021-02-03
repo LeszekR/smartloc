@@ -64,7 +64,7 @@ public class RawSenderHttp {
     private final DebugSettings debugSettings;
 
     // Circular dependencies necessary in send-receive feedback-loop flow (returning unsent
-    // packets to SchedulerOutbox on failure, calling Receiver on success)
+    // packets to SchedulerOutbox on failure, calling Receiver on hasSuccess)
     @Setter private SchedulerOutbox schedulerOutbox;
     @Setter private RawReceiver rawReceiver;
     //    private HttpFeedbackBox httpFeedbackBox;

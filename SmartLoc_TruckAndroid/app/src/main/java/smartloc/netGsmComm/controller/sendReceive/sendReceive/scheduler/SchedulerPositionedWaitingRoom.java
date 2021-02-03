@@ -58,7 +58,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     // ILoopTaskSuccessChecker
     // =============================================================================================
-    public boolean success(Enum<?> id) {
+    public boolean hasSuccess(Enum<?> id) {
         return !locStorage.getPacketsWaitingForPosition().isEmpty();
     }
 

@@ -44,7 +44,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     @Test
     public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         // with
-        void_1.interval = interval3;
+        void_1.setInterval(interval3);
         prepTaskWithInterval(fConfig, false, null, 0, interval3, void_1);
         prepTaskWithInterval(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
 
@@ -75,7 +75,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         joinWaitingThread(waitingThread_SHORT);
         runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, null, false));
-        assertTrue(void_1.active);
+        assertTrue(void_1.isActive());
         // ............
         // task enabled with no runOnStart - does NOT run at enableTask
         joinWaitingThread(waitingThread_MID);
@@ -106,6 +106,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--------6--------7-  ---
 
         // with
+//        runnerVoid.getTasks().remove(void_4_permanent);
         prepTask(fConfig, true, null, 0, void_1);
         prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
 

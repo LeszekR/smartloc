@@ -41,7 +41,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         // ...........................................................
         // IMPORTANT:
         // This engine flow model shows "x" BEFORE the call to runAllTasks() where void_4 gets disabled.
-        // This is for test purposes only. Actualy disabling success-dependant task is done by TaskRunner
+        // This is for test purposes only. Actualy disabling hasSuccess-dependant task is done by TaskRunner
         // immediately AFTER the task is run, by checking with task's owner whether the task succeeded.
         // It is done in adjustEngineSpeed() called immediately after running all active tasks.
         // This test does NOT actually disable the task on "x" but changes its should-run answer to
@@ -50,7 +50,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         // ...........................................................
         // engine_____  --S--\--\--\--c--------i-----------\-
         // interval: 4  --\--------2-----------2-----------\-
-        // success?: 4  --\--\--\--\-x\--------3-------------
+        // hasSuccess?: 4  --\--\--\--\-x\--------3-------------
         //              --1--2--3--4-5--6------7-8-----------
 
         // with - 1 rep
@@ -107,10 +107,10 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
 
         // then
         // - loopInterval is adjusted
-        // - finished task with nextRunSetter gets disabled after success
+        // - finished task with nextRunSetter gets disabled after hasSuccess
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval4, runnerVoid.getLoopInterval());
-        assertFalse(void_4_nReps_3_storeTime_runSetter.active);
+        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
         nVoid1 += 1;
         // nVoid4: task Void_4 stopped before, nVoid4 has not changed
         // nStartLoop: engine was not restarted since

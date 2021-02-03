@@ -109,8 +109,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         verify(taskOwner, times(nVoid1)).VOID_1_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.active);
-        assertFalse(void_3_nReps_1_storeTime.active);
+        assertFalse(void_1.isActive());
+        assertFalse(void_3_nReps_1_storeTime.isActive());
         assertFalse(engineVoid.isRunning());
 
 
@@ -174,8 +174,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         verify(taskOwner, times(nVoid1)).VOID_1_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.active);
-        assertFalse(void_3_nReps_1_storeTime.active);
+        assertFalse(void_1.isActive());
+        assertFalse(void_3_nReps_1_storeTime.isActive());
         assertFalse(engineVoid.isRunning());
 
 
@@ -249,8 +249,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         verify(taskOwner, times(nVoid1)).VOID_1_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.active);
-        assertFalse(void_3_nReps_1_storeTime.active);
+        assertFalse(void_1.isActive());
+        assertFalse(void_3_nReps_1_storeTime.isActive());
         assertFalse(engineVoid.isRunning());
     }
 
@@ -302,8 +302,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         verify(taskOwner, times(nVoid1)).VOID_1_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.active);
-        assertTrue(void_3_nReps_1_storeTime.active);
+        assertFalse(void_1.isActive());
+        assertTrue(void_3_nReps_1_storeTime.isActive());
     }
 
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS

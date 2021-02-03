@@ -45,6 +45,7 @@ class TaskRunnerFunc {
     protected LoopTask void_1;
     protected LoopTask void_3_nReps_1_storeTime;
     protected LoopTask void_4_nReps_3_storeTime_runSetter;
+    protected LoopTask void_4_permanent;
 
     protected FakeTaskRunnerInput runnerInput;
     LoopTask input_1;
@@ -83,6 +84,7 @@ class TaskRunnerFunc {
         void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
         void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
         void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
+//        void_4_permanent = runnerVoid.getOneTask(EFakeTask.VOID_4_PERMANENT);
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
         input_1 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
@@ -96,7 +98,7 @@ class TaskRunnerFunc {
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;
         timeRestartEngine = timeNewTimerTask + delayInstant;
-        timeRunTasks = 5;
+        timeRunTasks = 3;
         interval1 = (int) FakeConfig.UNIT_1;
         interval3 = interval1 * 3;
         interval4 = interval1 * 4;

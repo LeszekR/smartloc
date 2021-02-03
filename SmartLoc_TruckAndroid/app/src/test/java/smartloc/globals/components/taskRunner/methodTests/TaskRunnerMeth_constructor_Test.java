@@ -96,8 +96,8 @@ public class TaskRunnerMeth_constructor_Test {
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
 
-        long actual_3 = runnerVoid.getOneTask(VOID_3_NREPS_1_STORETIME).timeNextRun;
-        long actual_4 = runnerVoid.getOneTask(VOID_4_NREPS_3_STORETIME_RUNSETTER).timeNextRun;
+        long actual_3 = runnerVoid.getOneTask(VOID_3_NREPS_1_STORETIME).getTimeNextRun();
+        long actual_4 = runnerVoid.getOneTask(VOID_4_NREPS_3_STORETIME_RUNSETTER).getTimeNextRun();
 
         assertEquals(expected_3, actual_3);
         assertEquals(expected_4, actual_4);
@@ -109,10 +109,10 @@ public class TaskRunnerMeth_constructor_Test {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
-        long actual_v1 = runnerVoid.getOneTask(VOID_1).timeNextRun;
-        long actual_i1 = runnerInput.getOneTask(INPUT_1_NREPS_2).timeNextRun;
-        long actual_i2 = runnerInput.getOneTask(INPUT_1_RUNSETTER).timeNextRun;
-        long actual_i3 = runnerInput.getOneTask(INPUT_2).timeNextRun;
+        long actual_v1 = runnerVoid.getOneTask(VOID_1).getTimeNextRun();
+        long actual_i1 = runnerInput.getOneTask(INPUT_1_NREPS_2).getTimeNextRun();
+        long actual_i2 = runnerInput.getOneTask(INPUT_1_RUNSETTER).getTimeNextRun();
+        long actual_i3 = runnerInput.getOneTask(INPUT_2).getTimeNextRun();
 
         long expected = -1;
 

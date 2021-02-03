@@ -19,7 +19,7 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
     }
 
     @Override
-    public boolean success(Enum<?> id) {
+    public boolean hasSuccess(Enum<?> id) {
         return successMap.get(id);
     }
 

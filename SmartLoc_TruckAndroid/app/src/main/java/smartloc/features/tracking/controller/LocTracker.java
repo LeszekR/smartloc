@@ -319,13 +319,13 @@ public class LocTracker extends TaskRunner<Location> {
 
         mainLoop.enableTask(EMainTask.SLOW_DOWN_TRACKING, null);
 
-        setTaskInterval(ELocTask.SAVE_POSITION, config.INTERVAL_TRACKING_FAST);
+        getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
         enableTask(ELocTask.SAVE_POSITION, new TaskEnableParams(true, null, true));
     }
 
 
     public void slowDownTracking() {
-        setTaskInterval(ELocTask.SAVE_POSITION, config.INTERVAL_TRACKING_SLOW);
+        getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
         enableTask(ELocTask.SAVE_POSITION, new TaskEnableParams(false, null, true));
 
         mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
