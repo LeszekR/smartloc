@@ -2,6 +2,8 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
+import smartloc.unitTestTools.TaskRunnerTestBase;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.mockito.ArgumentMatchers.any;
@@ -14,7 +16,7 @@ import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
+public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBase {
 
     /** LEGEND */
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -106,8 +108,8 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1--2--3--4-56--------7-  -------------
 
         // with - 1 rep
-        void_1_ulimit.setInterval(interval4);
-        prepTaskWithInterval(fConfig, true, 0, interval4, void_1_ulimit);
+        void_1_unlimit.setInterval(interval4);
+        prepTaskWithInterval(fConfig, true, 0, interval4, void_1_unlimit);
         prepTask(fConfig, false, 0, 0, void_1_nReps_2);
         prepTask(fConfig, false, 100, 0, void_3_nReps_1);
         prepTask(fConfig, true, 1, 0, void_4_nReps_3_runSetter);

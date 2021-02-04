@@ -3,6 +3,7 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 import org.junit.Test;
 
 import smartloc.globals.components.taskRunner.TaskEnableParams;
+import smartloc.unitTestTools.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -19,7 +20,7 @@ import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
 
 
-public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
+public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -44,8 +45,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     @Test
     public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         // with
-        void_1_ulimit.setInterval(interval3);
-        prepTaskWithInterval(fConfig, false, 0, interval3, void_1_ulimit);
+        void_1_unlimit.setInterval(interval3);
+        prepTaskWithInterval(fConfig, false, 0, interval3, void_1_unlimit);
         prepTaskWithInterval(fConfig, true, 100, 0, interval3, void_3_nReps_1);
 
         // when
@@ -74,8 +75,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
-        assertTrue(void_1_ulimit.isActive());
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(false, null, false));
+        assertTrue(void_1_unlimit.isActive());
         // ............
         // task enabled with no runOnStart - does NOT run at enableTask
         joinWaitingThread(waitingThread_MID);
@@ -107,7 +108,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
         // with
 //        runnerVoid.getTasks().remove(void_4_permanent);
-        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -130,7 +131,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ...........
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
-        runnerVoid.disableTask(void_1_ulimit.id);
+        runnerVoid.disableTask(void_1_unlimit.id);
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ...........
@@ -160,7 +161,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--6--7-  --------6-  ---
 
         // with
-        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -179,7 +180,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
         runnerVoid.startTaskLoop(null);
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(false, null, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
 
@@ -205,7 +206,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45-6--7--8-  ----------
 
         // with
-        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -229,7 +230,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(true, null, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid1 += 4;
@@ -263,7 +264,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
         // with
-        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, false, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -281,7 +282,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(false, null, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -308,7 +309,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------0--1--\--\--\--\-
 
         // with
-        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, false, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -327,7 +328,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(false, null, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -354,7 +355,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
         // with
-        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 0, void_1_unlimit);
         prepTask(fConfig, false, 100, 0, void_3_nReps_1);
 
         // when
@@ -393,7 +394,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
         // with
-        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, false, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -412,7 +413,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(true, null, true));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -440,7 +441,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------1--\--\-  -\--\--\--
 
         // with
-        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, false, 0, void_1_unlimit);
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
@@ -460,7 +461,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_1_unlimit.id, new TaskEnableParams(true, null, true));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -488,7 +489,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 
         // with
-        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 0, void_1_unlimit);
         prepTask(fConfig, false, 100, 0, void_3_nReps_1);
 
         // when

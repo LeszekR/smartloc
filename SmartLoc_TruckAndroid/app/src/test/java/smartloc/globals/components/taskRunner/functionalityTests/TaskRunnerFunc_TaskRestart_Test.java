@@ -167,7 +167,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         //              --1-------23--4-----5--------6--
 
         // with
-        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, false, 0, void_1_unlimit);
 
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
         prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
@@ -423,7 +423,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         printCaseSeparator(2);
 
         // with
-        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, false, 0, void_1_unlimit);
 
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
         prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);

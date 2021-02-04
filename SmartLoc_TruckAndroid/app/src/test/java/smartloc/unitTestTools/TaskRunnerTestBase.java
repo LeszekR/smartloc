@@ -1,4 +1,4 @@
-package smartloc.globals.components.taskRunner.methodTests;
+package smartloc.unitTestTools;
 
 import org.junit.After;
 import org.junit.Before;
@@ -29,10 +29,11 @@ import smartloc.globals.utils.UtilsTime;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 
 import static org.mockito.Mockito.spy;
+import static smartloc.unitTestTools.TestUtils.prepTask;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-class TaskRunnerMeth {
+public class TaskRunnerTestBase {
 
     protected final String TAG = getClass().getSimpleName();
 
@@ -41,26 +42,29 @@ class TaskRunnerMeth {
     protected StorageBase fStorage;
 
     protected FakeTaskRunnerVoid runnerVoid;
-    protected LoopTask void_1;
-    protected LoopTask void_3_nReps_1_storeTime;
-    protected LoopTask void_4_nReps_3_storeTime_runSetter;
+    protected LoopTask void_1_unlimit;
+    protected LoopTask void_1_nReps_2;
+    protected LoopTask void_3_nReps_1;
+    protected LoopTask void_4_nReps_3_runSetter;
+    protected LoopTask void_4_permanent;
 
     protected FakeTaskRunnerInput runnerInput;
-    LoopTask input_1_nReps_2;
-    LoopTask input_1_runSetter;
-    LoopTask input_2;
-    LoopTask input_3_storeTime_runSetter;
+    protected LoopTask input_1_unlimit;
+    protected LoopTask input_1_unlimit_runSetter;
+    protected LoopTask input_1_nReps_9_runSetter;
+    protected LoopTask input_2_nReps_2;
+    protected LoopTask input_2_unlimit;
 
     @Spy protected UtilsTime utilsTime;
     @Spy protected FakeTaskRunnerEngineVoid engineVoid;
     @Spy protected FakeTaskRunnerEngineInput engineInput;
     @Spy protected FakeTaskOwner taskOwner;
     @Spy protected FakeTaskOwnerWithSuccess taskOwnerWithSuccess;
-    @Captor protected ArgumentCaptor<Integer> acInteger;
+    @Captor protected ArgumentCaptor<Integer> acInteger1;
+    @Captor protected ArgumentCaptor<Integer> acInteger3;
     @Captor protected ArgumentCaptor<ProblemArr> acProblemArr;
 
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
-
 
     protected int delayInstant;
     protected int timeNewTimerTask, timeRestartEngine, timeRunTasks;
@@ -68,34 +72,40 @@ class TaskRunnerMeth {
     protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
     protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
     protected int nVoid1, nVoid3, nVoid4;
-    protected int nInput1, nInput2, nInput3, nInput4;
+    protected int nInput1, nInput1_rs, nInput2, nInput3, nInput4;
     protected int nStartLoop;
 
-    // ==============================================================================================
+
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         fConfig = new FakeConfig();
         fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
-        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1_UNLIMIT);
-        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1);
-        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_RUNSETTER);
+        void_1_unlimit = runnerVoid.getOneTask(EFakeTask.VOID_1_UNLIMIT);
+        void_1_nReps_2 = runnerVoid.getOneTask(EFakeTask.VOID_1_NREPS_2);
+        void_3_nReps_1 = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1);
+        void_4_nReps_3_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_RUNSETTER);
+//        void_4_permanent = runnerVoid.getOneTask(EFakeTask.VOID_4_PERMANENT);
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
-        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_2_NREPS_2);
-        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_UNLIMIT_RUNSETTER);
-        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2_UNLIMIT);
-        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_9_RUNSETTER);
+        input_1_unlimit = runnerInput.getOneTask(EFakeTask.INPUT_1_UNLIMIT);
+        input_1_unlimit_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_UNLIMIT_RUNSETTER);
+        input_1_nReps_9_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_9_RUNSETTER);
+        input_2_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_2_NREPS_2);
+        input_2_unlimit = runnerInput.getOneTask(EFakeTask.INPUT_2_UNLIMIT);
 
-        // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        prepTask(fConfig, false, 0, void_1_unlimit);
+        prepTask(fConfig, false, 0, 0, void_1_nReps_2);
+        prepTask(fConfig, false, 0, 0, void_3_nReps_1);
+        prepTask(fConfig, false, 3, 0, void_4_nReps_3_runSetter);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;
         timeRestartEngine = timeNewTimerTask + delayInstant;
-        timeRunTasks = 5;
+        timeRunTasks = 3;
         interval1 = (int) FakeConfig.UNIT_1;
         interval2 = interval1 * 2;
         interval3 = interval1 * 3;
@@ -103,13 +113,13 @@ class TaskRunnerMeth {
         waitInterval = interval1 / 10;
 
         nVoid1 = nVoid3 = nVoid4 = 0;
-        nInput1 = nInput2 = nInput3 = nInput4 = 0;
+        nInput1 = nInput1_rs = nInput2 = nInput3 = nInput4 = 0;
         nStartLoop = 0;
     }
 
 
     @After
-    public void tearDown() throws Exception {
+    public void tearDown() {
         fStorage = null;
         runnerVoid = null;
         runnerInput = null;

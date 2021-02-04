@@ -33,7 +33,6 @@ import static org.mockito.Mockito.verify;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS_9_RUNSETTER;
 import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1_UNLIMIT;
 
-// ==================================================================================================
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class TaskRunnerMeth_runTask_Test {

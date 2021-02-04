@@ -5,6 +5,7 @@ import org.junit.function.ThrowingRunnable;
 
 import smartloc.globals.components.taskRunner.TaskEnableParams;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
+import smartloc.unitTestTools.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
@@ -19,7 +20,7 @@ import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiti
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
+public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task

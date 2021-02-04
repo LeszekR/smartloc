@@ -2,6 +2,8 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
+import smartloc.unitTestTools.TaskRunnerTestBase;
+
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
@@ -15,7 +17,7 @@ import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
-public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
+public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
 
     // LEGEND
     // T - engine restarts twice with interval = DELAY_INSTANT_RUN_ONCE => time to closest task
@@ -54,7 +56,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         //              --1--2--3--4-5--6------7-8-----------
 
         // with - 1 rep
-        prepTaskWithInterval(fConfig, true, 0, interval4, void_1_ulimit);
+        prepTaskWithInterval(fConfig, true, 0, interval4, void_1_unlimit);
         prepTask(fConfig, false, 100, 0, void_3_nReps_1);
         prepTask(fConfig, true, 2, 0, void_4_nReps_3_runSetter);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, false);
