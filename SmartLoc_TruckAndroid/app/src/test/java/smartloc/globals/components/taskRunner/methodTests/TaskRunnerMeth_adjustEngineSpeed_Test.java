@@ -79,7 +79,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
     @Test
     public void c11_ifNewIntervalSameAsOld__doesNothing_andEngineKeepsRunning() {
         prepTask(fConfig, false, null, 0, void_4_nReps_3_storeTime_runSetter);
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         final int delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         final int timeNewTimerTask = 10;
@@ -99,7 +99,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         // interval__1  --------01--\-  -\--\--\--\--\--\-
 
         // with
-        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, true, 0, void_1);
         prepTaskWithInterval(fConfig, false, null, 0, interval1, void_3_nReps_1_storeTime);
 
         // when
@@ -124,8 +124,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         nVoid1 += 4;
         nVoid3 += 2;
         nRestart += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
 
 
@@ -137,7 +137,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         // interval__3  --------0------2----  -\--\--\--\-
 
         // with
-        prepTask(fConfig, true, null, 0, void_1);
+        prepTask(fConfig, true, 0, void_1);
         prepTaskWithInterval(fConfig, false, null, 0, interval3, void_3_nReps_1_storeTime);
 
         // when
@@ -162,8 +162,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         nVoid1 += 6;
         nVoid3 += 1;
         nRestart += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nRestart)).startLoop(any(), anyLong());
     }
 
@@ -374,7 +374,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         prepTaskWithInterval(fConfig, true, null, timeNow - 1, otherInterval, void_1);
         prepTask(fConfig, true, null, timeNow + interval3, void_3_nReps_1_storeTime);
         prepTask(fConfig, true, null, timeNow + interval4, void_4_nReps_3_storeTime_runSetter);
-//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // when
         runnerVoid.adjustEngineSpeedIfShould(false, null, timeNow);
@@ -389,7 +389,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
         prepTaskWithInterval(fConfig, true, 2, 0, interval2, void_1);
         prepTaskWithInterval(fConfig, true, 1, 0, interval2, void_3_nReps_1_storeTime);
         prepTask(fConfig, false, null, 0, void_4_nReps_3_storeTime_runSetter);
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // when
 
@@ -413,8 +413,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerMeth {
 //        runnerVoid.stopTaskLoop();
 
         // then
-        verify(taskOwner, times(2)).VOID_1_action();
-        verify(taskOwner, times(1)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(2)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(1)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(2)).startLoop(any(), anyLong());
         verify(engineVoid, times(3)).stopLoop();
         assertFalse(engineVoid.isRunning());

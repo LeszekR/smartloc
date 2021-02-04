@@ -47,8 +47,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         //              --1--2--3456--7--------8-  -------
 
         // with
-        prepTask(fConfig, true, 5, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 5, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -71,12 +71,12 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, 5, false));
+        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(false, 5, false));
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid1 += 3;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -89,8 +89,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid1 += 2;
         nVoid3 += 4;
         nStartLoop += 1;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -107,8 +107,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         //              --1--2--34-56--7--8------9--
 
         // with
-        prepTask(fConfig, true, 10, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 10, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -132,14 +132,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, 4, true));
+        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(true, 4, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid1 += 4;
         nVoid3 += 2;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -152,8 +152,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid1 += 3;
         nVoid3 += 2;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -167,11 +167,11 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         //              --1-------23--4-----5--------6--
 
         // with
-        prepTask(fConfig, false, null, 0, void_1);
+        prepTask(fConfig, false, 0, void_1_ulimit);
 
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
-        prepTask(fConfig, true, 10, 0, void_4_nReps_3_storeTime_runSetter);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
+        prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -192,14 +192,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_4_nReps_3_storeTime_runSetter.id, new TaskEnableParams(true, 2, true));
+        runnerVoid.enableTask(void_4_nReps_3_runSetter.id, new TaskEnableParams(true, 2, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid4 += 2;
         nVoid3 += 2;
         nStartLoop += 4;
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -212,8 +212,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid4 += 1;
         nVoid3 += 2;
         // nStartLoop - no increment, engine has never restarted again here
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -230,8 +230,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         //              --1--2--34-56--7--8--9-
 
         // with
-        prepTask(fConfig, true, 10, 0, input_2);
-        prepTask(fConfig, true, null, 0, input_1);
+        prepTask(fConfig, true, 10, 0, input_2_nReps_2);
+        prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
         timeoutMs_SHORT =
@@ -255,14 +255,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_2.id, new TaskEnableParams(true, 3, true));
+        runnerInput.enableTask(input_2_nReps_2.id, new TaskEnableParams(true, 3, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         nInput2 += 4;
         nInput1 += 4;
         nStartLoop = 4;  // restart counter - we just switched to runnerInput
-        verify(taskOwner, times(nInput2)).INPUT_2_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwner, times(nInput2)).INPUT_2_NREPS_2_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -275,8 +275,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nInput2 += 2;
         nInput1 += 4;
 //        nStartLoop;
-        verify(taskOwner, times(nInput2)).INPUT_2_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwner, times(nInput2)).INPUT_2_NREPS_2_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -290,9 +290,9 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         //              --1--2--34-56--7--8--9-
 
         // with
-        taskOwnerWithSuccess.getSuccessMap().put(input_1_runSetter.id, true);
-        prepTask(fConfig, true, 10, 0, input_1_runSetter);
-        prepTask(fConfig, true, null, 0, input_1);
+        taskOwnerWithSuccess.getSuccessMap().put(input_1_unlimit_runSetter.id, true);
+        prepTask(fConfig, true, 10, 0, input_1_nReps_9_runSetter);
+        prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
         timeoutMs_SHORT =
@@ -316,14 +316,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_1_runSetter.id, new TaskEnableParams(true, 3, true));
+        runnerInput.enableTask(input_1_nReps_9_runSetter.id, new TaskEnableParams(true, 3, true));
         // ............
         joinWaitingThread(waitingThread_MID);
-        nInput1_rs += 4;
+        nInput1_rs = 4;
         nInput1 += 4;
         nStartLoop += 4;  // restart counter - we just switched to runnerInput
-        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_RUNSETTER_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_NREPS_9_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -336,8 +336,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nInput1_rs += 2;
         nInput1 += 4;
 //        nStartLoop;
-        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_RUNSETTER_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_NREPS_9_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -349,8 +349,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         printCaseSeparator(1);
 
         // with
-        prepTask(fConfig, true, 10, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 10, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -383,15 +383,15 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ............
         joinWaitingThread(waitingThread_SHORT);
         /* A */
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, 4, true));
+        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(false, 4, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         /* B */
         nVoid1 += 3;
         nVoid3 += 2;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_MID_2);
@@ -399,8 +399,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid1 += 1;
         nVoid3 += 0;
         nStartLoop += 0;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -413,8 +413,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid1 += 3;
         nVoid3 += 3;
         nStartLoop += 1;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -423,11 +423,11 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         printCaseSeparator(2);
 
         // with
-        prepTask(fConfig, false, null, 0, void_1);
+        prepTask(fConfig, false, 0, void_1_ulimit);
 
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
-        prepTask(fConfig, true, 10, 0, void_4_nReps_3_storeTime_runSetter);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
+        prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -454,14 +454,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_4_nReps_3_storeTime_runSetter.id, new TaskEnableParams(false, 2, true));
+        runnerVoid.enableTask(void_4_nReps_3_runSetter.id, new TaskEnableParams(false, 2, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid4 += 1;
         nVoid3 += 2;
         nStartLoop += 4;
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -474,8 +474,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nVoid4 += 2;
         nVoid3 += 3;
         // nStartLoop - no increment, engine has never restarted again here
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -487,8 +487,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         printCaseSeparator(1);
 
         // with
-        prepTask(fConfig, true, 10, 0, input_2);
-        prepTask(fConfig, true, null, 0, input_1);
+        prepTask(fConfig, true, 10, 0, input_2_nReps_2);
+        prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
         timeoutMs_SHORT =
@@ -518,15 +518,15 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_2.id, new TaskEnableParams(false, 3, true));
+        runnerInput.enableTask(input_2_nReps_2.id, new TaskEnableParams(false, 3, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         /* B */
         nInput2 += 3;
         nInput1 += 4;
         nStartLoop = 2;  // restart counter - we just switched to runnerInput
-        verify(taskOwner, times(nInput2)).INPUT_2_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwner, times(nInput2)).INPUT_2_NREPS_2_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -539,8 +539,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nInput2 += 3;
         nInput1 += 4;
         // nStartLoop - no increment, engine has never restarted again here
-        verify(taskOwner, times(nInput2)).INPUT_2_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwner, times(nInput2)).INPUT_2_NREPS_2_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -549,9 +549,9 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         printCaseSeparator(2);
 
         // with
-        taskOwnerWithSuccess.getSuccessMap().put(input_1_runSetter.id, true);
-        prepTask(fConfig, true, 10, 0, input_1_runSetter);
-        prepTask(fConfig, true, null, 0, input_1);
+        taskOwnerWithSuccess.getSuccessMap().put(input_1_nReps_9_runSetter.id, true);
+        prepTask(fConfig, true, 10, 0, input_1_nReps_9_runSetter);
+        prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
         timeoutMs_SHORT =
@@ -581,15 +581,15 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_1_runSetter.id, new TaskEnableParams(false, 3, true));
+        runnerInput.enableTask(input_1_nReps_9_runSetter.id, new TaskEnableParams(false, 3, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         /* B */
         nInput1_rs += 3;
         nInput1 += 3;
         nStartLoop += 2;  // restart counter - we just switched to runnerInput
-        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_RUNSETTER_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_NREPS_9_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
         joinWaitingThread(waitingThread_LONG);
@@ -602,8 +602,8 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         nInput1_rs += 3;
         nInput1 += 5;
         // nStartLoop - no increment, engine has never restarted again here
-        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_RUNSETTER_action(any());
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(any());
+        verify(taskOwnerWithSuccess, times(nInput1_rs)).INPUT_1_NREPS_9_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
     }
 

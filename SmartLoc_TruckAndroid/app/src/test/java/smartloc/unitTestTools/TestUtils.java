@@ -158,6 +158,22 @@ public final class TestUtils {
         task.setInterval(interval);
     }
 
+    public static void prepTask(@NotNull FakeConfig fConfig, boolean active, long timeNextRun, LoopTask task) {
+        prepTaskWithInterval(fConfig, active, timeNextRun, task.getInterval(), task);
+    }
+
+    public static void prepTaskWithInterval(@NotNull FakeConfig fConfig, boolean active, long timeNextRun, long interval, LoopTask task) {
+        if (interval < fConfig.DELAY_INSTANT_RUN_ONCE)
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + task.id + ", interval: " + interval + ", delayInstant: " + fConfig.DELAY_INSTANT_RUN_ONCE + ")", "TestUtils");
+
+        if (task.nextRunSetter != null && interval != task.successInterval)
+            throw MException.get(EUnitTestException.BAD_TASK_INTERVAL_FOR_SUCCESS, "(task: " + task.id + ", interval: " + interval + ", successInterval: " + task.successInterval + ")", "TestUtils");
+
+        task.setActive(active);
+        task.setTimeNextRun(timeNextRun);
+        task.setInterval(interval);
+    }
+
     public static void restoreTaskSuccessInterval(LoopTask task) {
         task.setInterval(task.successInterval);
     }

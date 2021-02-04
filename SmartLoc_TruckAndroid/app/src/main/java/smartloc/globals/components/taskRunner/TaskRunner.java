@@ -255,27 +255,44 @@ public abstract class TaskRunner<T> {
 
     // CREATE, DELETE, ENABLE, DISABLE TASKS
     // ==============================================================================================
-    protected void addNewTask(
+    protected void addPermanentTask(
             @NotNull Enum<?> id,
             long interval,
-            boolean active,
-            boolean permanent,
-            @Nullable Integer nReps,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback) {
 
-        if (permanent && !active)
-            throw MException.get(EProdException.FORBIDDEN_DISABLE_PERMANENT_TASK, "(task: " + id + ")", TAG);
+        tasks.add(new LoopTaskPermanent(storage, config, id, nextRunSetter, callback, interval));
+    }
 
-        if (permanent && nReps != null)
-            throw MException.get(EProdException.FORBIDDEN_NREPS_PERMANENT_TASK, "(task: " + id + ")", TAG);
+    protected void addRepsUnlimitedTask(
+            @NotNull Enum<?> id,
+            long interval,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @NotNull Runnable callback,
+            boolean active) {
 
-        if (interval < config.DELAY_INSTANT_RUN_ONCE)
-            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")", TAG);
+        tasks.add(new LoopTaskRepsUnlimited(storage, config, id, nextRunSetter, callback, interval, active));
+    }
 
-        tasks.add(new LoopTask(
-                storage, id, permanent, nextRunSetter, callback,
-                active, interval, 0, nReps));
+    protected void addRepsLimitedTask(
+            @NotNull Enum<?> id,
+            long interval,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @NotNull Runnable callback,
+            @NotNull Integer nReps,
+            boolean active) {
+
+        tasks.add(new LoopTaskRepsLimited(storage, config, id, nextRunSetter, callback, interval, nReps, active));
+    }
+
+    protected void addSingleRunTask(
+            @NotNull Enum<?> id,
+            long interval,
+            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @NotNull Runnable callback,
+            boolean active) {
+
+        tasks.add(new LoopTaskSingleRun(storage, config, id, nextRunSetter, callback, interval, active));
     }
 
 
@@ -385,28 +402,12 @@ public abstract class TaskRunner<T> {
         if (isVoidInputType) {
             runTask(task.id, null);
             setTaskNrepsIntervalTime(task, timeNow);
-//            setTimeNextRun(task, timeMillisNow() + task.getInterval());
         } else {
             // DO NOT run input-dependent task DIRECTLY - instead make it late - that will restart
             // TaskRunnerEngine which must first yield input for the task before running it.
             task.setTimeNextRun(-1);
         }
     }
-
-//    /**
-//     * This callback will always only run once since its only action is to set itself inactive.
-//     * <br><br>Its purpose is to force <tt>InputadjustEngineSpeedIfShould</tt> to set <tt>TaskRunner's interval</tt>
-//     * to minimum in <tt>enableTask</tt>, and thus make it <tt>runAllTasks</tt> immediately.
-//     * <br><br>
-//     * This is necessary when some other <tt>{@link LoopTask}</tt> gets enabled and has
-//     * <tt>runOnStart=true</tt> but its <tt>interval</tt> and current <tt>TaskRunner's interval</tt>
-//     * are both long so they do not guarantee immediate run.
-//     */
-//    // TODO make sure this is necessary - any due task at app-start will trigger adjustEngineSpeed
-//    //  to Config.DELAY_INSTANT_RUN_TASK without EbaseTask.INSTANT_RUN_ONCE involvement
-//    private void runAllOnStart() {
-//        activateInstantRun(false);
-//    }
 
     /**
      * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
@@ -637,7 +638,7 @@ public abstract class TaskRunner<T> {
             return;
 
         task.setActive(true);
-        task.setNReps(params.nReps);
+        if (task.hasNReps()) task.setNReps(params.nReps);
         long timeNow = timeMillisNow();
 
         if (params.runOnStart)
@@ -655,103 +656,7 @@ public abstract class TaskRunner<T> {
         getTask(id).setActive(false);
         adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
-//
-//
-//    /**
-//     * SET SINGLE TASK FOR NEXT RUN AND STORE ITS STATE IN STORAGE
-//     */
-//    // =============================================================================================
-//    private void setActive(@NotNull LoopTask task, boolean active) {
-//        if (task.permanent && !active)
-//            throw MException.get(EProdException.FORBIDDEN_DISABLE_PERMANENT_TASK, TAG);
-//
-//        if (task.permanent)
-//            return;
-//
-//        task.storeActive(active);
-////        storeActive(task, active);
-//        task.setActive(active)
-//    }
-//
-//    private void setNReps(@NotNull LoopTask task, @Nullable Integer nReps) {
-//        if (task.getNReps() == null && nReps != null)
-//            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, TAG);
-//
-//        if (task.permanent && nReps != null)
-//            throw MException.get(EProdException.FORBIDDEN_NREPS_PERMANENT_TASK, "(task: " + task.id + ")", TAG);
-//
-//        task.storeNreps(nReps);
-////        storeNreps(task, nReps);
-//        task.getNReps() = nReps;
-//    }
-//
-//    protected void setInterval(@NotNull Enum<?> id, long interval) {
-//        getTask(id).storeInterval( interval);
-//        getTask(id).interval = interval;
-//    }
-//
-//    // TODO make nextTimeRun independent of TimeZone
-//    private void setTimeNextRun(LoopTask task, long timeNextRun) {
-//        // TODO uncomment this if long-interval tasks are to run approx at time calculated with full
-//        //  interval. Otherwise, when loopInterval is shorter, they will always be called one
-//        //  loopInerval earlier - since they will be called once they fall into interval-window, and
-//        //  since every runAllTasks() takes a chunk of time, when their time comes close their
-//        //  timeNextRun is always earlier than the TaskRunnerEngine n-th tick from their last run
-//        //  calculated as number the task's interval divided by loopIntervals.
-//        //  BEWARE: this will break many tests, since scenarios calculated there will change (long-interval
-//        //  tasks will be called later than now).
-////        timeNextRun +=  task.getInterval() * config.TASK_INTERVAL_MAX_EXTENSION;
-//
-//        // TODO store also those - to guarantee rhythmical action regardless of Android killing
-//        //  the app, and the app getting badk up immediately
-//        //  - timeNextRun for ALL tasks
-//        //  - interval for nextRunSetter tasks
-//        //  - nReps
-////        if (task.storeTime) storeTime(task, timeNextRun);
-//        task.storeTime(timeNextRun);
-//        task.getTimeNextRun() = timeNextRun;
-//    }
 
-
-    /**
-     * SAVE / READ TASK STATE IN STORAGE
-     */
-    // =============================================================================================
-//    private void storeActive(@NotNull LoopTask task, boolean active) {
-//        storage.commitBool(makeStorageId_active(task), active);
-//    }
-//
-//    private boolean readTaskActive(@NotNull LoopTask task) {
-//        return storage.readBool(makeStorageId_active(task));
-//    }
-//
-//    private void storeInterval(@NotNull LoopTask task, long interval) {
-//        storage.commitLong(makeStorageId_interval(task), interval);
-//    }
-//
-//    private long readTaskInterval(@NotNull LoopTask task) {
-//        return storage.readLong(makeStorageId_interval(task));
-//    }
-//
-//    private void storeTime(@NotNull LoopTask task, long timeNextRun) {
-//        storage.commitLong(makeStorageId_timeNext(task), timeNextRun);
-//    }
-//
-//    private long readTaskTime(@NotNull LoopTask task) {
-//        return storage.readLong(makeStorageId_timeNext(task));
-//    }
-//
-//    private void storeNreps(@NotNull LoopTask task, @Nullable Integer nReps) {
-//        if (nReps == null) nReps = -1;
-//        storage.commitInt(makeStorageId_nReps(task), nReps);
-//    }
-//
-//    @Nullable
-//    private Integer readTaskNreps(@NotNull LoopTask task) {
-//        int nReps = storage.readInt(makeStorageId_nReps(task));
-//        return nReps == -1 ? null : nReps;
-//    }
-//
     private boolean readFirstCreation() {
         return storage.readBool(makeStorageId_firstAppCreation(), true);
     }
@@ -761,20 +666,20 @@ public abstract class TaskRunner<T> {
     }
 
     // ---------------------------------------------------------------------------------------------
-    public static String makeStorageId_active(@NotNull LoopTask task) {
-        return task.id.name() + "_active";
+    public static String makeStorageId_active(@NotNull Enum<?> id) {
+        return id.name() + "_active";
     }
 
-    public static String makeStorageId_interval(@NotNull LoopTask task) {
-        return task.id.name() + "_interval";
+    public static String makeStorageId_interval(@NotNull Enum<?> id) {
+        return id.name() + "_interval";
     }
 
-    public static String makeStorageId_timeNext(@NotNull LoopTask task) {
-        return task.id.name() + "_timeNextRun";
+    public static String makeStorageId_timeNext(@NotNull Enum<?> id) {
+        return id.name() + "_timeNextRun";
     }
 
-    public static String makeStorageId_nReps(@NotNull LoopTask task) {
-        return task.id.name() + "_nReps";
+    public static String makeStorageId_nReps(@NotNull Enum<?> id) {
+        return id.name() + "_nReps";
     }
 
     public String makeStorageId_firstAppCreation() {
@@ -825,17 +730,9 @@ public abstract class TaskRunner<T> {
     // =============================================================================================
     private void restoreTaskParamsFromStorage() {
         if (!readFirstCreation()) {
-            for (LoopTask task : tasks) {
+            for (LoopTask task : tasks)
                 task.readParams();
-
-//            for (LoopTask task : tasks) {
-//                task.setActive(readTaskActive(task))
-//                task.getInterval() = readTaskInterval(task);
-//                task.getTimeNextRun() = readTaskTime(task);
-//                task.getNReps() = readTaskNreps(task);
-//            }
-                storeFistCreation();
-            }
+            storeFistCreation();
         }
     }
 
@@ -853,13 +750,6 @@ public abstract class TaskRunner<T> {
     protected long timeMillisNow() {
         return utilsTime.nowMillis(); // timeNowMillis();
     }
-
-//    private void throwIfRepsLessZero(@NotNull LoopTask task) {
-//        assert task.getNReps() != null;
-//        if (task.getNReps() < 0)
-//            throw MException.get(EProdException.LOOP_TASK_NREPS_LESS_ZERO,
-//                    "task: " + task.id.name() + ", nReps: " + task.getNReps().toString(), TAG);
-//    }
 
 //    // source:
 //    //https://www.javacodegeeks.com/2013/12/advanced-java-generics-retreiving-generic-type-arguments.html

@@ -54,10 +54,10 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         //              --1--2--3--4-5--6------7-8-----------
 
         // with - 1 rep
-        prepTaskWithInterval(fConfig, true, null, 0, interval4, void_1);
-        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
-        prepTask(fConfig, true, 2, 0, void_4_nReps_3_storeTime_runSetter);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        prepTaskWithInterval(fConfig, true, 0, interval4, void_1_ulimit);
+        prepTask(fConfig, false, 100, 0, void_3_nReps_1);
+        prepTask(fConfig, true, 2, 0, void_4_nReps_3_runSetter);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, false);
 
         // when
         timeoutMs_SHORT =
@@ -82,7 +82,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ...........
         /* 5 */ joinWaitingThread(waitingThread_SHORT);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, true);
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
@@ -96,8 +96,8 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         nVoid1 += 3;
         nVoid4 += 6;
         nStartLoop += 4;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_LONG);
@@ -110,12 +110,12 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerFunc {
         // - finished task with nextRunSetter gets disabled after hasSuccess
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval4, runnerVoid.getLoopInterval());
-        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
+        assertFalse(void_4_nReps_3_runSetter.isActive());
         nVoid1 += 1;
         // nVoid4: task Void_4 stopped before, nVoid4 has not changed
         // nStartLoop: engine was not restarted since
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 

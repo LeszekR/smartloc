@@ -63,7 +63,7 @@ public class Config {
     public final long INTERVAL_SLOW_DOWN_TRACKING = ONE_MINUTE;
 
     public final long INTERVAL_TRY_SEND_NOW = ONE_MINUTE;
-    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = ONE_HOUR;
+    public final long INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK = 6 * ONE_HOUR;
     public final long INTERVAL_CHECK_OLD_PACKETS = ONE_HOUR;
     public final long INTERVAL_SEND_OLD_PACKETS_NOW = 10 * ONE_MINUTE;
 

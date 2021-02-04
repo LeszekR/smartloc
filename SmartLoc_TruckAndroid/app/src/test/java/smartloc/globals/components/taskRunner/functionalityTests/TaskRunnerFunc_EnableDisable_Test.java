@@ -44,9 +44,9 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
     @Test
     public void c01_notActiveTask__whenEnabled__taskStartsRunning() {
         // with
-        void_1.setInterval(interval3);
-        prepTaskWithInterval(fConfig, false, null, 0, interval3, void_1);
-        prepTaskWithInterval(fConfig, true, null, 0, interval3, void_3_nReps_1_storeTime);
+        void_1_ulimit.setInterval(interval3);
+        prepTaskWithInterval(fConfig, false, 0, interval3, void_1_ulimit);
+        prepTaskWithInterval(fConfig, true, 100, 0, interval3, void_3_nReps_1);
 
         // when
         // ...........................................................
@@ -74,12 +74,12 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, null, false));
-        assertTrue(void_1.isActive());
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
+        assertTrue(void_1_ulimit.isActive());
         // ............
         // task enabled with no runOnStart - does NOT run at enableTask
         joinWaitingThread(waitingThread_MID);
-        verify(taskOwner, never()).VOID_1_action();
+        verify(taskOwner, never()).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
@@ -90,8 +90,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // - engine is NOT restarted on enableTask()
         assertFalse(engineVoid.isRunning());
         assertEquals(interval3, runnerVoid.getLoopInterval());
-        verify(taskOwner, times(2)).VOID_1_action();
-        verify(taskOwner, times(4)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(2)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(4)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(2)).startLoop(any(), anyLong());
     }
 
@@ -107,8 +107,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
 
         // with
 //        runnerVoid.getTasks().remove(void_4_permanent);
-        prepTask(fConfig, true, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -130,7 +130,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ...........
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
-        runnerVoid.disableTask(void_1.id);
+        runnerVoid.disableTask(void_1_ulimit.id);
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ...........
@@ -143,8 +143,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 3;
         nVoid3 += 4;
         nStartLoop += 4;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -160,8 +160,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45--6--7-  --------6-  ---
 
         // with
-        prepTask(fConfig, true, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -179,7 +179,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
         runnerVoid.startTaskLoop(null);
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
 
@@ -188,8 +188,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 6;
         nVoid3 += 3;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -205,8 +205,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         //              --1--2--3-45-6--7--8-  ----------
 
         // with
-        prepTask(fConfig, true, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -229,11 +229,11 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(true, null, true));
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid1 += 4;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
         // ............
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
@@ -243,8 +243,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 3;
         nVoid3 += 3;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -263,8 +263,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval__2  ----------0-2--\--\--\-  -\--\--\-
 
         // with
-        prepTask(fConfig, false, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -281,7 +281,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -295,8 +295,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 4;
         nVoid3 += 3;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -308,8 +308,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------0--1--\--\--\--\-
 
         // with
-        prepTask(fConfig, false, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -327,7 +327,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(false, null, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -341,8 +341,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 5;
         nVoid3 += 4;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -354,8 +354,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
         // with
-        prepTask(fConfig, true, null, 0, void_1);
-        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, false, 100, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -370,7 +370,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
         runnerVoid.startTaskLoop(null);
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_3_nReps_1_storeTime.id, new TaskEnableParams(false, null, false));
+        runnerVoid.enableTask(void_3_nReps_1.id, new TaskEnableParams(false, 100, false));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
 
@@ -379,8 +379,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 5;
         nVoid3 += 1;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
         printCaseSeparator(4);
@@ -393,8 +393,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
         // with
-        prepTask(fConfig, false, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -412,7 +412,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(true, null, true));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -427,8 +427,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 2;
         nVoid3 += 2;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -440,8 +440,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --------------1--\--\-  -\--\--\--
 
         // with
-        prepTask(fConfig, false, null, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, 0, void_1_ulimit);
+        prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -460,7 +460,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // ............
         assertEquals(interval3, runnerVoid.getLoopInterval());
         // ............
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_1_ulimit.id, new TaskEnableParams(true, null, true));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
         // ............
@@ -475,8 +475,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 3;
         nVoid3 += 3;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
 
 
@@ -488,8 +488,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 
         // with
-        prepTask(fConfig, true, null, 0, void_1);
-        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 0, void_1_ulimit);
+        prepTask(fConfig, false, 100, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT = timeNewTimerTask + delayInstant + timeRunTasks
@@ -505,7 +505,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
         runnerVoid.startTaskLoop(null);
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_3_nReps_1_storeTime.id, new TaskEnableParams(true, null, true));
+        runnerVoid.enableTask(void_3_nReps_1.id, new TaskEnableParams(true, 100, true));
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
 
@@ -515,8 +515,8 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerFunc {
         nVoid1 += 5;
         nVoid3 += 2;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 

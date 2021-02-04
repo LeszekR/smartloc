@@ -49,42 +49,50 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
         // Here input_2 and input_4 now have been created with null ILoopSuccessChecker - here we repeat
         // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
-        LoopTask instantRunTask = tasks.get(0);
+//        LoopTask instantRunTask = tasks.get(0);
         tasks.clear();
-        tasks.add(instantRunTask);
+//        tasks.add(instantRunTask);
         createTasks();
     }
 
 
     @Override
     protected void createTasks() {
-        addNewTask(
-                EFakeTask.INPUT_1_NREPS_2,
+        addRepsUnlimitedTask(
+                EFakeTask.INPUT_1_UNLIMIT,
                 FakeConfig.UNIT_1,
-                false, false, 2,
                 null,
-                this::INPUT_1_NREPS_callback);
+                this::INPUT_1_UNLIMIT_callback,
+                false);
 
-        addNewTask(
-                EFakeTask.INPUT_1_RUNSETTER,
+        addRepsUnlimitedTask(
+                EFakeTask.INPUT_1_UNLIMIT_RUNSETTER,
                 FakeConfig.UNIT_1,
-                false, false, null,
                 fakeTaskOwnerWithSuccess,
-                this::INPUT_1_RUNSETTER_callback);
+                this::INPUT_1_UNLIMIT_RUNSETTER_callback,
+                false);
 
-        addNewTask(
-                EFakeTask.INPUT_2,
+        addRepsLimitedTask(
+                EFakeTask.INPUT_1_NREPS_9_RUNSETTER,
+                FakeConfig.UNIT_1,
+                fakeTaskOwnerWithSuccess,
+                this::INPUT_1_NREPS_9_RUNSETTER_callback,
+                9,
+                false);
+
+        addRepsLimitedTask(
+                EFakeTask.INPUT_2_NREPS_2,
                 FakeConfig.UNIT_2,
-                false, false, null,
                 null,
-                this::INPUT_2_callback);
+                this::INPUT_2_NREPS_2_callback,
+                2, false);
 
-        addNewTask(
-                EFakeTask.INPUT_4_STORETIME_RUNSETTER,
-                FakeConfig.UNIT_3,
-                false, false, null,
-                fakeTaskOwnerWithSuccess,
-                this::INPUT_3_STORETIME_RUNSETTER_callback);
+        addRepsUnlimitedTask(
+                EFakeTask.INPUT_2_UNLIMIT,
+                FakeConfig.UNIT_2,
+                null,
+                this::INPUT_2_UNLIMIT_callback,
+                false);
     }
 
 
@@ -96,20 +104,24 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     /** CALLBACKS */
     // ==============================================================================================
-    public void INPUT_1_NREPS_callback() {
-        fakeTaskOwner.INPUT_1_NREPS_action(input);
+    public void INPUT_1_UNLIMIT_callback() {
+        fakeTaskOwner.INPUT_1_UNLIMIT_action(input);
     }
 
-    public void INPUT_1_RUNSETTER_callback() {
-        fakeTaskOwnerWithSuccess.INPUT_1_RUNSETTER_action(input);
+    public void INPUT_1_UNLIMIT_RUNSETTER_callback() {
+        fakeTaskOwnerWithSuccess.INPUT_1_UNLIMIT_RUNSETTER_action(input);
     }
 
-    public void INPUT_2_callback() {
-        fakeTaskOwner.INPUT_2_action(input);
+    public void INPUT_1_NREPS_9_RUNSETTER_callback() {
+        fakeTaskOwnerWithSuccess.INPUT_1_NREPS_9_RUNSETTER_action(input);
     }
 
-    public void INPUT_3_STORETIME_RUNSETTER_callback() {
-        fakeTaskOwnerWithSuccess.INPUT_4_STORETIME_RUNSETTER_action(input);
+    public void INPUT_2_NREPS_2_callback() {
+        fakeTaskOwner.INPUT_2_NREPS_2_action(input);
+    }
+
+    public void INPUT_2_UNLIMIT_callback() {
+        fakeTaskOwner.INPUT_2_UNLIMIT_action(input);
     }
 
 

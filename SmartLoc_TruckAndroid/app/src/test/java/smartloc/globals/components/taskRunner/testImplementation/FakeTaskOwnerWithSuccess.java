@@ -13,9 +13,9 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
     public FakeTaskOwnerWithSuccess() {
 
         // Initiated with tasks successful - enable them in tests as needed
-        successMap.put(EFakeTask.INPUT_1_RUNSETTER, true);
-        successMap.put(EFakeTask.INPUT_4_STORETIME_RUNSETTER, true);
-        successMap.put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+        successMap.put(EFakeTask.INPUT_1_UNLIMIT_RUNSETTER, true);
+        successMap.put(EFakeTask.INPUT_1_NREPS_9_RUNSETTER, true);
+        successMap.put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
     }
 
     @Override
@@ -29,8 +29,8 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
 
 
     // =============================================================================================
-    public void INPUT_1_RUNSETTER_action(Integer input) {print(EFakeTask.INPUT_1_RUNSETTER, input);}
-    public void INPUT_4_STORETIME_RUNSETTER_action(Integer input) { print(EFakeTask.INPUT_4_STORETIME_RUNSETTER, input); }
-    public void VOID_4_NREPS_3_STORETIME_RUNSETTER_action() {print(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, null);}
+    public void INPUT_1_UNLIMIT_RUNSETTER_action(Integer input) {print(EFakeTask.INPUT_1_UNLIMIT_RUNSETTER, input);}
+    public void INPUT_1_NREPS_9_RUNSETTER_action(Integer input) { print(EFakeTask.INPUT_1_NREPS_9_RUNSETTER, input); }
+    public void VOID_4_NREPS_3_RUNSETTER_action() {print(EFakeTask.VOID_4_NREPS_3_RUNSETTER, null);}
 }
 

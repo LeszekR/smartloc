@@ -110,19 +110,19 @@ public class LocTracker extends TaskRunner<Location> {
     //==============================================================================================
     @Override
     protected void createTasks() {
-        addNewTask(
+        addRepsUnlimitedTask(
                 ELocTask.SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
-                true, true, null,
                 null,
-                this::saveNewPosition);
+                this::saveNewPosition,
+                false);
 
-        addNewTask(
+        addSingleRunTask(
                 ELocTask.RELEASE_PACKETS_WITH_POSITION,
                 config.INTERVAL_TRACKING_IMMEDIATE,
-                false, false, null,
                 waitingRoom,
-                this::releaseWaitingPackets);
+                this::releaseWaitingPackets,
+                false);
     }
 
 

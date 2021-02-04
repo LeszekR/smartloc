@@ -59,8 +59,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--2-3-------------4--5--6--7------------
 
         // with
-        prepTask(fConfig, true, 6, 0, void_1);
-        prepTask(fConfig, true, 3, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 6, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 3, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -89,8 +89,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 2;
         nVoid3 += 1;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_MID);
@@ -106,11 +106,11 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 4;
         nVoid3 += 2;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.isActive());
-        assertFalse(void_3_nReps_1_storeTime.isActive());
+        assertFalse(void_1_nReps_2.isActive());
+        assertFalse(void_3_nReps_1.isActive());
         assertFalse(engineVoid.isRunning());
 
 
@@ -124,8 +124,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1--234--5--6--7------------
 
         // with - 1 rep
-        prepTask(fConfig, true, 6, 0, void_1);
-        prepTask(fConfig, true, 3, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 6, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 3, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -154,8 +154,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 2;
         nVoid3 += 1;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_MID);
@@ -171,11 +171,11 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 4;
         nVoid3 += 2;
         nStartLoop += 3;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.isActive());
-        assertFalse(void_3_nReps_1_storeTime.isActive());
+        assertFalse(void_1_nReps_2.isActive());
+        assertFalse(void_3_nReps_1.isActive());
         assertFalse(engineVoid.isRunning());
 
 
@@ -189,8 +189,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         //              --1-2--34--5--------6-----------
 
         // with - 1 rep
-        prepTaskWithInterval(fConfig, true, 3, 0, interval3, void_1);
-        prepTaskWithInterval(fConfig, true, 3, 0, interval4, void_3_nReps_1_storeTime);
+        prepTaskWithInterval(fConfig, true, 3, 0, interval3, void_1_nReps_2);
+        prepTaskWithInterval(fConfig, true, 3, 0, interval4, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -220,8 +220,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 1;
         nVoid3 += 1;
         nStartLoop += 2;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_MID);
@@ -234,8 +234,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         // - tasks with storeTime do not run unless due at engine start (here: void_1)
         // - tasks with NO storeTime do not run unless due at engine start (here: void_3)
         joinWaitingThread(waitingThread_MID_2);
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         // ...........
         joinWaitingThread(waitingThread_LONG);
 
@@ -246,20 +246,21 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 2;
         nVoid3 += 2;
         nStartLoop += 1;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.isActive());
-        assertFalse(void_3_nReps_1_storeTime.isActive());
+        assertFalse(void_1_nReps_2.isActive());
+        assertFalse(void_3_nReps_1.isActive());
         assertFalse(engineVoid.isRunning());
     }
 
     @Test
     public void c14_taskWithNReps1__runsOnlyOnce_andDisablesItself() {
+        printCaseSeparator(1);
 
         // with
-        prepTask(fConfig, false, 0, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, false, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -286,7 +287,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1.id, new TaskEnableParams(false, 1, true));
+        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(false, 1, true));
         // ...........
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
@@ -299,11 +300,15 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerFunc {
         nVoid1 += 1;
         nVoid3 += 4;
         nStartLoop += 5;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
-        assertFalse(void_1.isActive());
-        assertTrue(void_3_nReps_1_storeTime.isActive());
+        assertFalse(void_1_nReps_2.isActive());
+        assertTrue(void_3_nReps_1.isActive());
+
+
+        printCaseSeparator(2);
+        throw new RuntimeException("Add test for LoopTaskSingleRun");
     }
 
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS

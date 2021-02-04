@@ -4,15 +4,17 @@ package smartloc.exceptions;
 public enum EProdException implements IException {
 
 
-    FORBIDDEN_DISABLE_PERMANENT_TASK ("LoopTask with permanent=true must NEVER be disabled"),
-    FORBIDDEN_NREPS_PERMANENT_TASK ("LoopTask with permanent=true must have nReps=NULL"),
+    FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE("LoopTaskPermanent must NEVER toggle its active field"),
+    FORBIDDEN_PERMANENT_TASK_TOGGLE_NREPS("LoopTaskPermanent must NEVER toggle its nReps field"),
     BAD_TASK_INTERVAL_TOO_SHORT("LoopTask interval must be at least = Config.DELAY_INSTANT_RUN_ONCE"),
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
 
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),
     LOOP_TASK_NOT_FOUND ("No such loop task in tasks[]"),
-    LOOP_TASK_NREPS_LESS_ZERO ("Illegal state of LoopTask.nReps"),
+    LOOP_TASK_UNLIMITED_NREPS_NOT_ALLOWED ("LoopTaskRepsUnlimited does not accept limited nReps"),
     LOOP_TASK_NREPS_NULL ("This task has nReps=null - cannot set nReps from TaskEnableParams"),
+    LOOP_TASK_NREPS_NOT_NULL ("This task has nReps!=null - cannot set nReps=null from TaskEnableParams"),
+    LOOP_TASK_NREPS_SINGLE ("LoopTaskSingeRun - can only set nReps=1 or nReps=0"),
     NOT_IMPLEMENTED_METHOD ("Method not implemented yet"),
     PACKET_TYPE_UNKNOWN("Packet type unknown"),
     PACKET_TYPE_ERROR("Packet type missing"),

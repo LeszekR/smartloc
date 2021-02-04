@@ -30,8 +30,8 @@ import static org.junit.Assert.assertEquals;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_4_STORETIME_RUNSETTER;
-import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.INPUT_1_NREPS_9_RUNSETTER;
+import static smartloc.globals.components.taskRunner.testImplementation.EFakeTask.VOID_1_UNLIMIT;
 
 // ==================================================================================================
 @RunWith(RobolectricTestRunner.class)
@@ -74,8 +74,8 @@ public class TaskRunnerMeth_runTask_Test {
     @Test
     public void h02_runTask__whenVoid__runsSingleTask() {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
-        runnerVoid.runTask(VOID_1, null);
-        verify(taskOwner, times(1)).VOID_1_action();
+        runnerVoid.runTask(VOID_1_UNLIMIT, null);
+        verify(taskOwner, times(1)).VOID_1_UNLIMIT_action();
     }
 
 
@@ -84,9 +84,9 @@ public class TaskRunnerMeth_runTask_Test {
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
 
         Integer input = 3;
-        runnerInput.runTask(INPUT_4_STORETIME_RUNSETTER, input);
+        runnerInput.runTask(INPUT_1_NREPS_9_RUNSETTER, input);
 
-        verify(taskOwnerWithSuccess, times(1)).INPUT_4_STORETIME_RUNSETTER_action(captor.capture());
+        verify(taskOwnerWithSuccess, times(1)).INPUT_1_NREPS_9_RUNSETTER_action(captor.capture());
         assertEquals(input, captor.getValue());
     }
 }

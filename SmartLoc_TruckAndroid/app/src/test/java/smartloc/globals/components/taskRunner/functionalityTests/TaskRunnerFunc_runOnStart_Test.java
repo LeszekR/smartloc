@@ -16,7 +16,6 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.justStartWaiting;
-import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 
 
@@ -42,8 +41,8 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         int actual1, actual3;
 
         // with
-        prepTask(fConfig, false, null, 0, input_1);
-        prepTaskWithInterval(fConfig, true, null, 0, interval3, input_2);
+        prepTaskWithInterval(fConfig, false, 0, 0, interval1, input_2_nReps_2);
+        prepTaskWithInterval(fConfig, true, 0, interval3, input_2_unlimit);
 
         // when
         // ...........................................................
@@ -70,13 +69,13 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_1.id, new TaskEnableParams(true, null, true));
+        runnerInput.enableTask(input_2_nReps_2.id, new TaskEnableParams(true, 100, true));
         // ............
         // then-1
         // - task enabled with runOnStart - runs immediately (after approx. DELAY_INSTANT_RUN_TASK)
         joinWaitingThread(waitingThread_MID);
         nInput1 += 1;
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(acInteger1.capture());
+        verify(taskOwner, times(nInput1)).INPUT_2_NREPS_2_action(acInteger1.capture());
         actual1 = acInteger1.getValue();
         assertEquals(2, actual1);
         System.out.println("\t|||||| input_1 SHOULD HAVE RUN HERE ||||||");
@@ -93,8 +92,8 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
         nInput1 += 2;
         nInput2 += 2;
         nStartLoop += 5;
-        verify(taskOwner, times(nInput1)).INPUT_1_NREPS_action(acInteger1.capture());
-        verify(taskOwner, times(nInput2)).INPUT_2_action(acInteger3.capture());
+        verify(taskOwner, times(nInput1)).INPUT_2_NREPS_2_action(acInteger1.capture());
+        verify(taskOwner, times(nInput2)).INPUT_2_UNLIMIT_action(acInteger3.capture());
 
         actual1 = acInteger1.getValue();
         actual3 = acInteger3.getValue();
@@ -123,26 +122,26 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerFunc {
 
     }
 
-    @Test
-    public void t60_permanentTask__canNotBeCreated__notActive_or_withNReps() {
-        doNothing().when(engineVoid).startLoop(any(), anyLong());
-        ThrowingRunnable runnable;
-
-        // forbidden for permanent task: NOT ACTIVE
-        runnable = () -> runnerVoid.addNewTask(
-                EFakeTask.VOID_4_PERMANENT, interval4,
-                false, true,
-                null,
-                null, () -> runnerVoid.VOID_4_PERMANENT_callback());
-        assertThrows(RuntimeException.class, runnable);
-
-
-        // forbidden for permanent task: NREPS
-        runnable = () -> runnerVoid.addNewTask(
-                EFakeTask.VOID_4_PERMANENT, interval4,
-                true, true,
-                5,
-                null, () -> runnerVoid.VOID_4_PERMANENT_callback());
-        assertThrows(RuntimeException.class, runnable);
-    }
+//    @Test
+//    public void t60_permanentTask__canNotBeCreated__notActive_or_withNReps() {
+//        doNothing().when(engineVoid).startLoop(any(), anyLong());
+//        ThrowingRunnable runnable;
+//
+//        // forbidden for permanent task: NOT ACTIVE
+//        runnable = () -> runnerVoid.addNewTask(
+//                EFakeTask.VOID_4_PERMANENT, interval4,
+//                false, true,
+//                null,
+//                null, () -> runnerVoid.VOID_4_PERMANENT_callback());
+//        assertThrows(RuntimeException.class, runnable);
+//
+//
+//        // forbidden for permanent task: NREPS
+//        runnable = () -> runnerVoid.addNewTask(
+//                EFakeTask.VOID_4_PERMANENT, interval4,
+//                true, true,
+//                5,
+//                null, () -> runnerVoid.VOID_4_PERMANENT_callback());
+//        assertThrows(RuntimeException.class, runnable);
+//    }
 }

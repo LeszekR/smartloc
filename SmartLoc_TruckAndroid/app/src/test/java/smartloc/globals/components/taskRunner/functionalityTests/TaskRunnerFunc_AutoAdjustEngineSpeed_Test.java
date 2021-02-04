@@ -41,8 +41,8 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         //              --1-23-----4--------5--  -----------
 
         // with - 1 rep
-        prepTask(fConfig, true, 2, 0, void_1);
-        prepTask(fConfig, true, null, 0, void_3_nReps_1_storeTime);
+        prepTask(fConfig, true, 2, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
         // when
         timeoutMs_SHORT =
@@ -72,12 +72,12 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // - finished nReps task stops running after nReps
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval3, runnerVoid.getLoopInterval());
-        assertFalse(void_1.isActive());
+        assertFalse(void_1_nReps_2.isActive());
         nVoid1 += 2;
         nVoid3 += 3;
         nStartLoop += 4;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_STORETIME_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
@@ -102,15 +102,16 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // ...........................................................
         // engine_____  --S--\--\--\--c--------i-  ------------
         // interval: 4  --\--------2-----------\-  ----------\--
-        // hasSuccess?: 4  --\--\--\--\-x\----------  -------------
+        // success?: 4  --\--\--\--\-x\----------  -------------
         //              --1--2--3--4-56--------7-  -------------
 
         // with - 1 rep
-        void_1.setInterval(interval4);
-        prepTaskWithInterval(fConfig, true, null, 0, interval4, void_1);
-        prepTask(fConfig, false, null, 0, void_3_nReps_1_storeTime);
-        prepTask(fConfig, true, 1, 0, void_4_nReps_3_storeTime_runSetter);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);
+        void_1_ulimit.setInterval(interval4);
+        prepTaskWithInterval(fConfig, true, 0, interval4, void_1_ulimit);
+        prepTask(fConfig, false, 0, 0, void_1_nReps_2);
+        prepTask(fConfig, false, 100, 0, void_3_nReps_1);
+        prepTask(fConfig, true, 1, 0, void_4_nReps_3_runSetter);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, false);
 
         // when
         timeoutMs_SHORT =
@@ -130,7 +131,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // ...........
         joinWaitingThread(waitingThread_SHORT);
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, true);
+        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, true);
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         // ...........
         joinWaitingThread(waitingThread_LONG);
@@ -143,12 +144,12 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerFunc {
         // - finished task with nextRunSetter gets disabled after hasSuccess
         // - engine restarts when nReps-task gets disabled
         assertEquals(interval4, runnerVoid.getLoopInterval());
-        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
+        assertFalse(void_4_nReps_3_runSetter.isActive());
         nVoid1 += 3;
         nVoid4 += 5;
         nStartLoop += 4;
-        verify(taskOwner, times(nVoid1)).VOID_1_action();
-        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_STORETIME_RUNSETTER_action();
+        verify(taskOwner, times(nVoid1)).VOID_1_UNLIMIT_action();
+        verify(taskOwnerWithSuccess, times(nVoid4)).VOID_4_NREPS_3_RUNSETTER_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 

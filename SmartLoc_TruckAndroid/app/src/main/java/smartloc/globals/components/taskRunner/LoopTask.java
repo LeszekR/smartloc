@@ -8,13 +8,12 @@ import lombok.NonNull;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
+import smartloc.globals.configuration.Config;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_active;
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_nReps;
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNext;
 
 
@@ -23,7 +22,9 @@ import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_ti
  * <br>It is run by {@link TaskRunner}.
  * <br><br>
  * Some <tt>LoopTasks</tt> should try without any conditions
- * <br>EXAMPLE: {@link EMainTask#TRY_SEND_NOW} .
+ * <br>EXAMPLE: {@link EMainTask#TRY_SEND_NOW} is called every minute, if failed the previous time
+ * packets will return to {@link smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox}
+ * and will be send again next time around.
  * <br><br>
  * Others, should try until successfully performed.
  * <br>EXAMPLE: {@link Reminders}. It will only succeed if the app is visible. If not
@@ -37,29 +38,30 @@ import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_ti
  * in its <tt>onStart()</tt> callback).
  */
 @NonNull
-public class LoopTask {
+public abstract class LoopTask {
 
     public LoopTask(
             @NotNull StorageBase storage,
+            @NotNull Config config,
             @NotNull Enum<?> id,
             boolean permanent,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback,
-            boolean active,
             long interval,
-            long timeNextRun,
-            @Nullable Integer nReps) {
+            @Nullable Integer nReps,
+            boolean active) {
 
         this.storage = storage;
+        this.config = config;
         this.id = id;
         this.permanent = permanent;
         this.nextRunSetter = nextRunSetter;
         this.callback = callback;
-        this.active = active;
         this.interval = interval;
-        this.timeNextRun = timeNextRun;
         this.nReps = nReps;
+        this.active = active;
 
+        this.timeNextRun = 0;
         successInterval = interval;
     }
 
@@ -68,7 +70,10 @@ public class LoopTask {
      */
     // ==============================================================================================
     @NotNull
-    private final StorageBase storage;
+    protected final StorageBase storage;
+
+    @NotNull
+    protected final Config config;
 
     @NotNull
     public final Enum<?> id;
@@ -155,54 +160,40 @@ public class LoopTask {
      * DYNAMIC CURRENT TASK STATUS - MUTABLE
      */
     // ==============================================================================================
-    @Getter private boolean active;
+    @Getter protected boolean active;
 
     /**
      * Interval between subsequent runs of this <tt>LoopTask</tt> - in seconds
      */
-    @Getter private long interval;
+    @Getter protected long interval;
 
     /**
      * Time when this task should run called again - in seconds from epoch.
      * <br><br>Should only be used together with <tt>storeTime=true</tt>.
      */
-    @Getter private long timeNextRun;
+    @Getter protected long timeNextRun;
 
     /**
      * Number of repetitions after which this task should be disabled by its parent  <tt>{@link TaskRunner}</tt>.
      */
     @Nullable
-    @Getter private Integer nReps;
+    @Getter protected Integer nReps;
 
 
     /**
      * SET SINGLE TASK FOR NEXT RUN AND STORE ITS STATE IN STORAGE
      */
     // =============================================================================================
-    public void setActive(boolean active) {
-        if (this.permanent && !active)
-            throw MException.get(EProdException.FORBIDDEN_DISABLE_PERMANENT_TASK, id.toString());
-
-        if (this.permanent)
-            return;
-
-        storage.commitBool(makeStorageId_active(this), active);
-        this.active = active;
-    }
-
-    public void setNReps(@Nullable Integer nReps) {
-        if (this.nReps == null && nReps != null)
-            throw MException.get(EProdException.LOOP_TASK_NREPS_NULL, id.toString());
-
-        if (permanent && nReps != null)
-            throw MException.get(EProdException.FORBIDDEN_NREPS_PERMANENT_TASK, "(task: " + this.id + ")", id.toString());
-
-        storage.commitInt(makeStorageId_nReps(this), nReps == null ? -1 : nReps);
-        this.nReps = nReps;
-    }
+    public abstract void readParams();
+    public abstract void setActive(boolean active);
+    public abstract boolean hasNReps();
+    public abstract void setNReps(@Nullable Integer nReps);
 
     public void setInterval(long interval) {
-        storage.commitLong(makeStorageId_interval(this), interval);
+        if (interval < config.DELAY_INSTANT_RUN_ONCE)
+            throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")");
+
+        storage.commitLong(makeStorageId_interval(id), interval);
         this.interval = interval;
     }
 
@@ -218,16 +209,7 @@ public class LoopTask {
         //  tasks will be called later than now).
 //        timeNextRun +=  task.interval * config.TASK_INTERVAL_MAX_EXTENSION;
 
-        storage.commitLong(makeStorageId_timeNext(this), timeNextRun);
+        storage.commitLong(makeStorageId_timeNext(id), timeNextRun);
         this.timeNextRun = timeNextRun;
-    }
-
-    public void readParams() {
-        active = storage.readBool(makeStorageId_active(this));
-        interval = storage.readLong(makeStorageId_interval(this));
-        timeNextRun = storage.readLong(makeStorageId_timeNext(this));
-
-        int nRepsStored = storage.readInt(makeStorageId_nReps(this));
-        nReps = nRepsStored == -1 ? null : nRepsStored;
     }
 }

@@ -95,36 +95,34 @@ public class MainLoop extends TaskRunner<Void> {
 
         // REQUIREMENTS
         // ...........................................................................
-        addNewTask(
+        addPermanentTask(
                 EMainTask.CHECK_REQUIREMENTS,
                 config.INTERVAL_CHECK_REQUIREMENTS,
-                true, true, null,
                 null,
                 this::checkRequirements);
 
-        addNewTask(
+        addSingleRunTask(
                 EMainTask.SLOW_DOWN_CHECK_REQS,
                 config.INTERVAL_SLOW_DOWN_CHECK_REQS,
-                false, false, 0,
                 null,
-                this::slowDownCheckReqs);
+                this::slowDownCheckReqs,
+                false);
 
 
         // SERVER AND AUTHENTICATION
         // ...........................................................................
-        addNewTask(
+        addPermanentTask(
                 EMainTask.CHECK_SERVER,
                 config.INTERVAL_CHECK_SERVER,
-                true, false, null,
                 null,
                 this::checkServer);
 
-        addNewTask(
+        addRepsUnlimitedTask(
                 EMainTask.AUTHENTICATION,
                 config.INTERVAL_AUTHENTICATION,
-                false, false, null,
                 null,
-                this::authentication);
+                this::authentication,
+                false);
 
         // TODO is it possible that checking authentication hangs indefinitely? should it be stopped
         //  then? Or is it sufficient that it only runs when there is network and firebase token is empty?
@@ -133,96 +131,217 @@ public class MainLoop extends TaskRunner<Void> {
 
         // TRACKING
         // ...........................................................................
-        addNewTask(
+        addPermanentTask(
                 EMainTask.CHECK_TRACKING,
                 config.INTERVAL_CHECK_TRACKING,
-                true, true, null,
                 null,
                 this::checkTracking);
 
-        addNewTask(
+        addPermanentTask(
                 EMainTask.TRY_START_TRACKING,
                 config.INTERVAL_TRY_START_TRACKING,
-                true, false, null,
                 null,
                 this::tryStartTracking);
 
-        addNewTask(
+        addSingleRunTask(
                 EMainTask.AUTOSTART_TRACKING,
                 config.INTERVAL_AUTOSTART_TRACKING,
-                true, false, 0,
                 null,
-                this::autostartTracking);
+                this::autostartTracking,
+                true);
 
-        addNewTask(
+        addSingleRunTask(
                 EMainTask.SLOW_DOWN_TRACKING,
                 config.INTERVAL_SLOW_DOWN_TRACKING,
-                false, false, 0,
                 null,
-                this::slowDownTracking);
+                this::slowDownTracking,
+                false);
 
 
         // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
         // ...........................................................................
-        addNewTask(
+        addSingleRunTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
                 config.INTERVAL_CHECK_LOCATING_RESTORED,
-                false, false, 0,
                 waitingRoom,
-                this::releasePacketsIfLocatingRestored);
+                this::releasePacketsIfLocatingRestored,
+                false);
 
 
         // SENDING
         // ...........................................................................
-        addNewTask(
+        addPermanentTask(
                 EMainTask.TRY_SEND_NOW,
                 config.INTERVAL_TRY_SEND_NOW,
-                true, true, null,
                 null,
                 this::trySendNow);
 
-        addNewTask(
+        addPermanentTask(
                 EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
                 config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
-                true, true, null,
+                // TODO add success checker, then on fail will try every minute until success
                 null,
                 this::trySendRouteViaNetwork);
 
-        addNewTask(
+        addPermanentTask(
                 EMainTask.CHECK_OLD_PACKETS,
                 config.INTERVAL_CHECK_OLD_PACKETS,
-                true, true, null,
                 null,
                 this::checkOldPackets);
 
-        addNewTask(
+        addSingleRunTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
-                true, false, null,
                 sender,
-                this::sendOldPacketsNow);
+                this::sendOldPacketsNow,
+                false);
 
 
         // REMINDERS
         // ...........................................................................
-        addNewTask(
+        addRepsUnlimitedTask(
                 EMainTask.REMINDER,
                 config.INTERVAL_REMINDER,
-                false, false, null,
                 reminders,
-                this::reminder);
+                this::reminder,
+                false);
 
-        addNewTask(
+        addPermanentTask(
                 EMainTask.DELETE_OLD_MSGS,
                 config.INTERVAL_DELETE_OLD_MSGS,
-                true, true, null,
                 null,
                 this::deleteOldMsgs);
+//
+//        // REQUIREMENTS
+//        // ...........................................................................
+//        addNewTask(
+//                EMainTask.CHECK_REQUIREMENTS,
+//                config.INTERVAL_CHECK_REQUIREMENTS,
+//                true, true, null,
+//                null,
+//                this::checkRequirements);
+//
+//        addNewTask(
+//                EMainTask.SLOW_DOWN_CHECK_REQS,
+//                config.INTERVAL_SLOW_DOWN_CHECK_REQS,
+//                false, false, 0,
+//                null,
+//                this::slowDownCheckReqs);
+//
+//
+//        // SERVER AND AUTHENTICATION
+//        // ...........................................................................
+//        addNewTask(
+//                EMainTask.CHECK_SERVER,
+//                config.INTERVAL_CHECK_SERVER,
+//                true, false, null,
+//                null,
+//                this::checkServer);
+//
+//        addNewTask(
+//                EMainTask.AUTHENTICATION,
+//                config.INTERVAL_AUTHENTICATION,
+//                false, false, null,
+//                null,
+//                this::authentication);
+//
+//        // TODO is it possible that checking authentication hangs indefinitely? should it be stopped
+//        //  then? Or is it sufficient that it only runs when there is network and firebase token is empty?
+//        //  Check, correct if should.
+//
+//
+//        // TRACKING
+//        // ...........................................................................
+//        addNewTask(
+//                EMainTask.CHECK_TRACKING,
+//                config.INTERVAL_CHECK_TRACKING,
+//                true, true, null,
+//                null,
+//                this::checkTracking);
+//
+//        addNewTask(
+//                EMainTask.TRY_START_TRACKING,
+//                config.INTERVAL_TRY_START_TRACKING,
+//                true, false, null,
+//                null,
+//                this::tryStartTracking);
+//
+//        addNewTask(
+//                EMainTask.AUTOSTART_TRACKING,
+//                config.INTERVAL_AUTOSTART_TRACKING,
+//                true, false, 0,
+//                null,
+//                this::autostartTracking);
+//
+//        addNewTask(
+//                EMainTask.SLOW_DOWN_TRACKING,
+//                config.INTERVAL_SLOW_DOWN_TRACKING,
+//                false, false, 0,
+//                null,
+//                this::slowDownTracking);
+//
+//
+//        // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
+//        // ...........................................................................
+//        addNewTask(
+//                EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
+//                config.INTERVAL_CHECK_LOCATING_RESTORED,
+//                false, false, 0,
+//                waitingRoom,
+//                this::releasePacketsIfLocatingRestored);
+//
+//
+//        // SENDING
+//        // ...........................................................................
+//        addNewTask(
+//                EMainTask.TRY_SEND_NOW,
+//                config.INTERVAL_TRY_SEND_NOW,
+//                true, true, null,
+//                null,
+//                this::trySendNow);
+//
+//        addNewTask(
+//                EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
+//                config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
+//                true, true, null,
+//                // TODO add success checker, then on fail will try every minute until success
+//                null,
+//                this::trySendRouteViaNetwork);
+//
+//        addNewTask(
+//                EMainTask.CHECK_OLD_PACKETS,
+//                config.INTERVAL_CHECK_OLD_PACKETS,
+//                true, true, null,
+//                null,
+//                this::checkOldPackets);
+//
+//        addNewTask(
+//                EMainTask.SEND_OLD_PACKETS_NOW,
+//                config.INTERVAL_SEND_OLD_PACKETS_NOW,
+//                true, false, null,
+//                sender,
+//                this::sendOldPacketsNow);
+//
+//
+//        // REMINDERS
+//        // ...........................................................................
+//        addNewTask(
+//                EMainTask.REMINDER,
+//                config.INTERVAL_REMINDER,
+//                false, false, null,
+//                reminders,
+//                this::reminder);
+//
+//        addNewTask(
+//                EMainTask.DELETE_OLD_MSGS,
+//                config.INTERVAL_DELETE_OLD_MSGS,
+//                true, true, null,
+//                null,
+//                this::deleteOldMsgs);
     }
 
 
-
-    // CALLBACKS
+        // CALLBACKS
     // ==============================================================================================
 
     // REQUIREMENTS

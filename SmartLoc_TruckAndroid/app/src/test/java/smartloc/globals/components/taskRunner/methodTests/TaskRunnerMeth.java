@@ -79,15 +79,15 @@ class TaskRunnerMeth {
         utilsTime = spy(new UtilsTime());
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
-        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1);
-        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1_STORETIME);
-        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER);
+        void_1 = runnerVoid.getOneTask(EFakeTask.VOID_1_UNLIMIT);
+        void_3_nReps_1_storeTime = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1);
+        void_4_nReps_3_storeTime_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_RUNSETTER);
 
         runnerInput = new FakeTaskRunnerInput(fConfig, fStorage, utilsTime, engineInput, taskOwner, taskOwnerWithSuccess);
-        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_2);
-        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_RUNSETTER);
-        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2);
-        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_4_STORETIME_RUNSETTER);
+        input_1_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_2_NREPS_2);
+        input_1_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_UNLIMIT_RUNSETTER);
+        input_2 = runnerInput.getOneTask(EFakeTask.INPUT_2_UNLIMIT);
+        input_3_storeTime_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_9_RUNSETTER);
 
         // Necessary for the fakeTaskOwnerWithSuccess not to throw when asked if void_4 should stop
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_storeTime_runSetter.id, false);

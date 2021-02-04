@@ -23,7 +23,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
         prepTask(fConfig, true, null, timeNow, void_1);
         prepTask(fConfig, true, null, timeNow, void_3_nReps_1_storeTime);
 
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
         // ...........................................................
@@ -56,7 +56,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
         prepTask(fConfig, true, null, timeNow, void_1);
         prepTask(fConfig, true, null, timeNow, void_3_nReps_1_storeTime);
 
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // with null nReps - TASK KEEPS RUNNING
         // ...........................................................
@@ -88,7 +88,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
         prepTask(fConfig, true, null, timeNow, void_3_nReps_1_storeTime);
 
         long baseInterval = fConfig.INTERVAL_BASE;
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
         // ...........................................................
@@ -125,7 +125,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
         prepTask(fConfig, true, null, timeNow, void_3_nReps_1_storeTime);
 
         long baseInterval = fConfig.INTERVAL_BASE;
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, false);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, false);
 
         // with null nReps
         // ...........................................................
@@ -166,7 +166,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
 
         long successInterval = void_4_nReps_3_storeTime_runSetter.getInterval();
         long baseInterval = fConfig.INTERVAL_BASE;
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // with null nReps - TASK KEEPS RUNNING WITH SUCCESS_INTERVAL
         // ...........................................................
@@ -211,7 +211,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
 //        prepTask(true, null, timeNow + otherInterval, otherInterval, void_1, fConfig);
 //        prepTask(true, null, timeNow + otherInterval, otherInterval, void_3_nReps_1_storeTime, fConfig);
 //        prepTask(true, 1, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
-//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 //        assertTrue(void_4_nReps_3_storeTime_runSetter.isActive());
 //
 //        // when
@@ -239,7 +239,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
 //        runnerVoid.setLoopInterval(oldInterval);
 //        assertEquals(oldInterval, runnerVoid.getLoopInterval());
 //
-//        taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+//        taskOwnerWithSuccess.getShouldRunMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 //
 //        // when
 //        runnerVoid.getRunList(timeNow);
@@ -263,7 +263,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerMet
 //        prepTask(true, null, timeNow + otherInterval, otherInterval, void_1, fConfig);
 //        prepTask(true, null, timeNow + otherInterval, otherInterval, void_3_nReps_1_storeTime, fConfig);
 //        prepTask(false, null, timeNow + expInterval, expInterval, void_4_nReps_3_storeTime_runSetter, fConfig);
-//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_STORETIME_RUNSETTER, true);
+//        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 //        assertFalse(void_4_nReps_3_storeTime_runSetter.isActive());
 //
 //        // when
