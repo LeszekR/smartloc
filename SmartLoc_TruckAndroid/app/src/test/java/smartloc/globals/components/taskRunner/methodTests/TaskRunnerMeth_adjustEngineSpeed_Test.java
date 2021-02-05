@@ -115,7 +115,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
-        runnerVoid.enableTask(void_3_nReps_1.id, new TaskEnableParams(false, 100, false));
+        runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
         runnerVoid.stopTaskLoop();
 
@@ -153,7 +153,7 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         waitingThread_BIG = WaitingUtils.justStartWaiting(timeoutMs_BIG, interval1 / timeNewTimerTask);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread_SMALL);
-        runnerVoid.enableTask(void_3_nReps_1.id, new TaskEnableParams(false, 100, false));
+        runnerVoid.enableTaskRepsLimited(void_3_nReps_1.id, false, 100, false);
         WaitingUtils.joinWaitingThread(waitingThread_BIG);
         runnerVoid.stopTaskLoop();
 

@@ -2,7 +2,6 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.globals.components.taskRunner.TaskEnableParams;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 
 import static org.junit.Assert.assertFalse;
@@ -71,7 +70,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(false, 5, false));
+        runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, false, 5, false);
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid1 += 3;
@@ -132,7 +131,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(true, 4, true));
+        runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, true, 4, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid1 += 4;
@@ -192,7 +191,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_4_nReps_3_runSetter.id, new TaskEnableParams(true, 2, true));
+        runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, true, 2, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid4 += 2;
@@ -255,7 +254,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_2_nReps_2.id, new TaskEnableParams(true, 3, true));
+        runnerInput.enableTaskRepsLimited(input_2_nReps_2.id, true, 3, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         nInput2 += 4;
@@ -316,7 +315,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_1_nReps_9_runSetter.id, new TaskEnableParams(true, 3, true));
+        runnerInput.enableTaskRepsLimited(input_1_nReps_9_runSetter.id, true, 3, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         nInput1_rs = 4;
@@ -383,7 +382,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // ............
         joinWaitingThread(waitingThread_SHORT);
         /* A */
-        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(false, 4, true));
+        runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, false, 4, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         /* B */
@@ -454,7 +453,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerVoid.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_4_nReps_3_runSetter.id, new TaskEnableParams(false, 2, true));
+        runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, false, 2, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         nVoid4 += 1;
@@ -518,7 +517,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_2_nReps_2.id, new TaskEnableParams(false, 3, true));
+        runnerInput.enableTaskRepsLimited(input_2_nReps_2.id, false, 3, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         /* B */
@@ -581,7 +580,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_1_nReps_9_runSetter.id, new TaskEnableParams(false, 3, true));
+        runnerInput.enableTaskRepsLimited(input_1_nReps_9_runSetter.id, false, 3, true);
         // ............
         joinWaitingThread(waitingThread_MID);
         /* B */

@@ -15,7 +15,6 @@ import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.TaskEnableParams;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -148,6 +147,7 @@ public class LocTracker extends TaskRunner<Location> {
 
 
     // RELEASE PACKETS WAITING FOR FRESH LOCATION
+
     /**
      * Called in <tt>runAllFreshLocTasks</tt>.
      * <br><br>
@@ -210,7 +210,7 @@ public class LocTracker extends TaskRunner<Location> {
             if (shouldAskForTracking()) {
                 checkProblems();
                 waitForLocation(true);
-                enableTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, null);
+                enableTaskRepsUnlimited(ELocTask.RELEASE_PACKETS_WITH_POSITION, false, false);
                 return;
             }
             // No fresh Position request is pending
@@ -231,7 +231,7 @@ public class LocTracker extends TaskRunner<Location> {
         // we guarantee attempts to run tasks will continue.
         if (locProvider.isLocatingAvailable(checkProblems())) {
             waitForLocation(true);
-            enableTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, null);
+            enableTaskRepsUnlimited(ELocTask.RELEASE_PACKETS_WITH_POSITION, false, false);
             return;
         }
 
@@ -274,14 +274,11 @@ public class LocTracker extends TaskRunner<Location> {
             long timeout = timeMillisNow() + config.TRACK_WAIT_FOR_FRESH_LOC_TIMEOUT;
 
             locStorage.setTimeoutWaitFreshLoc(timeout);
-            mainLoop.enableTask(
-                    RELEASE_PACKETS_IF_LOCATING_RESTORED,
-                    new TaskEnableParams(false, null, false));
+            mainLoop.enableTaskRepsUnlimited(RELEASE_PACKETS_IF_LOCATING_RESTORED, false, false);
 
         } else {
             locStorage.setTimeoutWaitFreshLoc(-1);
-            mainLoop.disableTask(
-                    RELEASE_PACKETS_IF_LOCATING_RESTORED);
+            mainLoop.disableTask(RELEASE_PACKETS_IF_LOCATING_RESTORED);
         }
     }
 
@@ -317,16 +314,16 @@ public class LocTracker extends TaskRunner<Location> {
         long endTime = timeMillisNow() + extension; // TODO? extension * 1000 ? ... * 3600000 ?
         locStorage.setTimeEndFastTracking(endTime);
 
-        mainLoop.enableTask(EMainTask.SLOW_DOWN_TRACKING, null);
+        mainLoop.enableTaskSingleRun(EMainTask.SLOW_DOWN_TRACKING, false, true);
 
         getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_FAST);
-        enableTask(ELocTask.SAVE_POSITION, new TaskEnableParams(true, null, true));
+        enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
     }
 
 
     public void slowDownTracking() {
         getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
-        enableTask(ELocTask.SAVE_POSITION, new TaskEnableParams(false, null, true));
+        enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, false, true);
 
         mainLoop.disableTask(EMainTask.SLOW_DOWN_TRACKING);
     }

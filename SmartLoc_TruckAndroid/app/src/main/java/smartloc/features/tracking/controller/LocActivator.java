@@ -13,18 +13,17 @@ import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
 import lombok.Setter;
 import smartloc.features.tracking.model.LocStorage;
-import smartloc.info.infoForServer.EEventReport;
-import smartloc.info.infoForServer.EventReport;
-import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.TaskEnableParams;
+import smartloc.globals.utils.Util;
+import smartloc.info.infoForServer.EEventReport;
+import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.model.AppState;
 import smartloc.main.view.ActvMain;
-import smartloc.globals.utils.Util;
+import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.MyLog;
 //import smartloc.features.tracking.trackingService.LocationReadSave_service;
 //import smartloc.features.tracking.trackingService.LocationSend_service;
@@ -96,8 +95,7 @@ public class LocActivator {
         locTracker.stopTaskLoop();
         eventReport.sendEventPosition(EEventReport.TRACKING_OFF);
 
-        TaskEnableParams params = new TaskEnableParams(false, 1, false);
-        mainLoop.enableTask(EMainTask.AUTOSTART_TRACKING, params);
+        mainLoop.enableTaskSingleRun(EMainTask.AUTOSTART_TRACKING, false, false);
 
         // TODO add INFO - askTrackingUpdateStatus()? - other - clean-up info about tracking problems?
 //        // if ActvMain is on top now then update tracking button

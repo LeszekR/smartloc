@@ -288,7 +288,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_SHORT);
-        runnerVoid.enableTask(void_1_nReps_2.id, new TaskEnableParams(false, 1, true));
+        runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, false, 1, true);
         // ...........
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();

@@ -409,26 +409,26 @@ public abstract class TaskRunner<T> {
         }
     }
 
-    /**
-     * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
-     *
-     * @param active <ul>
-     *               <li><tt>true</tt> will shorten <tt>TaskRunner.loopInterval</tt> to nearly zero and restart it,
-     *               <li><tt>false</tt> will deactivate <tt>EBaseTask.INSTANT_RUN_ONCE</tt> until next time
-     *               it is called to make <tt>TaskRunner</tt> run all its {@link LoopTask}s immediately.
-     *               <br>Task deactivation will make <tt>TaskRunner.loopInterval</tt> grow to equal
-     *               shortest of its {@link LoopTask#getInterval()}s, that are active and have nReps <tt>null</tt>
-     *               or non-zero.
-     *               </ul>
-     */
-    // TODO make sure this is necessary - any due task at app-start will trigger adjustEngineSpeed
-    //  to Config.DELAY_INSTANT_RUN_TASK without EbaseTask.INSTANT_RUN_ONCE involvement
-    private void activateInstantRun(boolean active) {
-        if (active)
-            enableTask(EBaseTask.INSTANT_RUN_ONCE, null);
-        else
-            disableTask(EBaseTask.INSTANT_RUN_ONCE);
-    }
+//    /**
+//     * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
+//     *
+//     * @param active <ul>
+//     *               <li><tt>true</tt> will shorten <tt>TaskRunner.loopInterval</tt> to nearly zero and restart it,
+//     *               <li><tt>false</tt> will deactivate <tt>EBaseTask.INSTANT_RUN_ONCE</tt> until next time
+//     *               it is called to make <tt>TaskRunner</tt> run all its {@link LoopTask}s immediately.
+//     *               <br>Task deactivation will make <tt>TaskRunner.loopInterval</tt> grow to equal
+//     *               shortest of its {@link LoopTask#getInterval()}s, that are active and have nReps <tt>null</tt>
+//     *               or non-zero.
+//     *               </ul>
+//     */
+//    // TODO make sure this is necessary - any due task at app-start will trigger adjustEngineSpeed
+//    //  to Config.DELAY_INSTANT_RUN_TASK without EbaseTask.INSTANT_RUN_ONCE involvement
+//    private void activateInstantRun(boolean active) {
+//        if (active)
+//            enableTask(EBaseTask.INSTANT_RUN_ONCE, null);
+//        else
+//            disableTask(EBaseTask.INSTANT_RUN_ONCE);
+//    }
 
 
     /**
@@ -608,6 +608,24 @@ public abstract class TaskRunner<T> {
 
     /** ENABLE / DISABLE TASKS */
     // =============================================================================================
+    public void enableTaskRepsLimited(@NotNull Enum<?> id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskRepsLimited))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED,TAG );
+        enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
+    }
+
+    public void enableTaskRepsUnlimited(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED,TAG );
+        enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
+    }
+
+    public void enableTaskSingleRun(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
+        if (!(getTask(id) instanceof LoopTaskSingleRun))
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN,TAG );
+        enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
+    }
+
 
     /**
      * Default <tt>{@link TaskEnableParams}</tt> if <tt>params = null</tt> is passed here:
@@ -626,7 +644,7 @@ public abstract class TaskRunner<T> {
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskEnableParams}</tt> enable params
      */
-    public synchronized void enableTask(@NotNull Enum<?> id, @Nullable TaskEnableParams params) {
+    private synchronized void enableTask(@NotNull Enum<?> id, @Nullable TaskEnableParams params) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
 
@@ -652,6 +670,9 @@ public abstract class TaskRunner<T> {
     public synchronized void disableTask(@NotNull Enum<?> id) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
+
+        if (!getTask(id).isActive())
+            return;
 
         getTask(id).setActive(false);
         adjustEngineSpeedIfShould(false, null, timeMillisNow());

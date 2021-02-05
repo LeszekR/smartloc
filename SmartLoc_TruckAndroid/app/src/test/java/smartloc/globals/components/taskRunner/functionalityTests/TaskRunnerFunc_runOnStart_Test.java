@@ -3,7 +3,6 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 import org.junit.Test;
 import org.junit.function.ThrowingRunnable;
 
-import smartloc.globals.components.taskRunner.TaskEnableParams;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.unitTestTools.TaskRunnerTestBase;
 
@@ -70,7 +69,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
         runnerInput.startTaskLoop(null);
         // ............
         joinWaitingThread(waitingThread_SHORT);
-        runnerInput.enableTask(input_2_nReps_2.id, new TaskEnableParams(true, 100, true));
+        runnerInput.enableTaskRepsLimited(input_2_nReps_2.id, true, 100, true);
         // ............
         // then-1
         // - task enabled with runOnStart - runs immediately (after approx. DELAY_INSTANT_RUN_TASK)
@@ -118,7 +117,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
         runnable = () -> runnerVoid.disableTask(EFakeTask.VOID_4_PERMANENT);
         assertThrows(RuntimeException.class, runnable);
 
-        runnable = () -> runnerVoid.enableTask(EFakeTask.VOID_4_PERMANENT, new TaskEnableParams(true, 5, false));
+        runnable = () -> runnerVoid.enableTaskRepsLimited(EFakeTask.VOID_4_PERMANENT, true, 5, false);
         assertThrows(RuntimeException.class, runnable);
 
     }
