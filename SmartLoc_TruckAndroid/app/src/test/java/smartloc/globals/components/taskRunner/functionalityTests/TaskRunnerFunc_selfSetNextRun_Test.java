@@ -83,18 +83,21 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, interval1 / 10);
         runnerVoid.startTaskLoop(null);
         // ...........
-        /* 5 */ joinWaitingThread(waitingThread_SHORT);
+        /* 5 */
+        joinWaitingThread(waitingThread_SHORT);
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, true);
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
         // Task with nextRunSetter should have its timeNextRun set to approx. its interval less INTERVAL_BASE.
         // This should have caused TaskRunner.loopInterval to be set to this timeNextRun for next run.
-        /* 6 */ joinWaitingThread(waitingThread_MID);
+        /* 6 */
+        joinWaitingThread(waitingThread_MID);
         assertTrue(runnerVoid.getLoopInterval() > fConfig.INTERVAL_BASE);  // small loopInterval
         assertTrue(runnerVoid.getLoopInterval() <= interval4 - fConfig.INTERVAL_BASE);  // small loopInterval
         // ...........
-        /* 8 */ joinWaitingThread(waitingThread_MID_2);
+        /* 8 */
+        joinWaitingThread(waitingThread_MID_2);
         nVoid1 += 3;
         nVoid4 += 6;
         nStartLoop += 4;
@@ -121,18 +124,20 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
-    /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} ()} */
-//    @Test
-//    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c38_taskWith_selfSetNextRun_andNReps__stopsAfterSuccess() {
+        /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} ()} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
-    /** SET TASK PARAMS */
+    /**
+     * SET TASK PARAMS
+     */
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} */
-//    @Test
-//    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c15_whenSetTaskInterval__taskIntervalIsChanged() {
+        /** TESTED IN: {@link TaskRunnerFunc_selfSetNextRun_Test#c37_taskWith_selfSetNextRun_andNReps__keepsRunningAfterFailure()} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 }

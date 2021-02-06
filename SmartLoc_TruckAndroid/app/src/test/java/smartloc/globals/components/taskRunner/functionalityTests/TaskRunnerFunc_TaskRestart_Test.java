@@ -559,7 +559,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;  // enable input_2
         timeoutMs_MID = timeoutMs_SHORT
-                /* B */  + interval1 / 4;
+                /* B */ + interval1 / 4;
         timeoutMs_LONG = timeoutMs_MID
                 /* 4 */ + interval1 / 2 + timeRunTasks
                 /* 5 */ + interval1 / 2 + timeRunTasks
@@ -606,9 +606,9 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
-    // DO NOT ASSERT: engine restart is tested in all scenarios in other tests here
-//    @Test
-//    public void e09_activeTask__enabledWithTaskRestart__restartsEngine() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void e09_activeTask__enabledWithTaskRestart__restartsEngine() {
+        // DO NOT ASSERT: engine restart is tested in all scenarios in other tests here
+        System.out.println("Tested in another TaskRunner test");
+    }
 }

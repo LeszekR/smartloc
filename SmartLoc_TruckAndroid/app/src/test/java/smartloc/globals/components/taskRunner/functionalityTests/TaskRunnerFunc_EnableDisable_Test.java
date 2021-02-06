@@ -2,8 +2,6 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.exceptions.MException;
-import smartloc.unitTestTools.EUnitTestException;
 import smartloc.unitTestTools.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertEquals;
@@ -151,7 +149,61 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
     @Test
     public void c05_disabledTask__whenDisabled__doesNothing() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        // with
+        prepTask(fConfig, false, 0, void_1_unlimit);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
+
+        // when
+        // ...........................................................
+        // engine_____  --S-----------------\--------\----
+        // interval: 1  ----------------------------------
+        // interval: 3  --\--------\--------\--------\----
+        //              --1--------2----3-4-5--------6----
+
+        timeoutMs_SHORT =
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval3
+                /* 3 */ + interval3 / 2;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + interval3 / 4;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 4 */ + interval3 / 4 + interval3
+                /* 5 */ + timeNewTimerTask
+                /* test */ + interval3 / 2;
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ............
+        assertFalse(void_1_unlimit.isActive());
+        runnerVoid.startTaskLoop(null);
+        // ............
+        /* 3 */
+        joinWaitingThread(waitingThread_SHORT);
+        runnerVoid.disableTask(void_1_unlimit.id);
+        // ............
+        /* 4 */
+        joinWaitingThread(waitingThread_MID);
+        assertFalse(void_1_unlimit.isActive());
+        nVoid3 += 2;
+        nStartLoop += 2;
+        verify(taskOwner, never()).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ............
+        joinWaitingThread(waitingThread_LONG);
+        runnerVoid.stopTaskLoop();
+
+        // then
+        // - loopInterval is unchanged
+        // - enabled task starts running
+        // - engine is NOT restarted on enableTask()
+        assertFalse(engineVoid.isRunning());
+        assertEquals(interval3, runnerVoid.getLoopInterval());
+        nVoid3 += 2;
+        verify(taskOwner, never()).VOID_1_UNLIMIT_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
     @Test
@@ -221,7 +273,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         timeoutMs_MID = timeoutMs_SHORT
                 /* 5 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID
-                /* 6 */ + interval1  / 2 + timeRunTasks
+                /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
                 /* 8 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
@@ -524,89 +576,99 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
     }
 
 
-    /**  RUN INSTANTLY IF RUN-ON-START */
+    /**
+     * RUN INSTANTLY IF RUN-ON-START
+     */
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
-//    @Test
-//    public void c07_runOnStart_withNoTaskRestart__doesntRunTaskInstantly() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c07_runOnStart_withNoTaskRestart__doesntRunTaskInstantly() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
-//    @Test
-//    public void c08_runOnStart_withTaskRestart__runsTaskInstantly() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c08_runOnStart_withTaskRestart__runsTaskInstantly() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
-//    @Test
-//    public void c09_withVoid_enabledWithRunOnStart__runsImmediately() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c09_withVoid_enabledWithRunOnStart__runsImmediately() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} cases: 4,5,6 */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
-    /** SAVE RESOURCES - ONLY ADJUST INTERVAL WHEN NECESSARY, ONLY RESTART WHEN NECESSARY */
+    /**
+     * SAVE RESOURCES - ONLY ADJUST INTERVAL WHEN NECESSARY, ONLY RESTART WHEN NECESSARY
+     */
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
-//    @Test
-//    public void c20_whenNewIntervalSame__adjustEngineSpeed__intervalIsNotChanged() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c20_whenNewIntervalSame__adjustEngineSpeed__intervalIsNotChanged() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
-//    @Test
-//    public void c22_whenEnable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c22_whenEnable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c02_activeTask__whenDisabled__taskStopsRunning} */
-//    @Test
-//    public void c23_whenDisable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c23_whenDisable_andNewIntervalDifferentFromOld__thenIntervalIsAdjusted() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c02_activeTask__whenDisabled__taskStopsRunning} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
-//    @Test
-//    public void c24_when_intervalUnchanged__then_adjustEngineSpeed_doesntCallRestart() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c24_when_intervalUnchanged__then_adjustEngineSpeed_doesntCallRestart() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
-//    @Test
-//    public void c25_intervalIsDefinedOnlyBy_activeTasks() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c25_intervalIsDefinedOnlyBy_activeTasks() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
-    /** RUN CONSTANTLY AT INTERVALS */
+    /**
+     * RUN CONSTANTLY AT INTERVALS
+     */
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
-//    @Test
-//    public void c32_tasksRun_withDifferentIntervals() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c32_tasksRun_withDifferentIntervals() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c11_enableShorter_enableLonger__withRestart_withNoRestart__runsTasks_atProperTimes} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
-    /** RUN ONLY QUALIFIED TASKS */
+    /**
+     * RUN ONLY QUALIFIED TASKS
+     */
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
-//    @Test
-//    public void c33_onlyActiveTasks_run() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c33_onlyActiveTasks_run() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
-//    @Test
-//    public void c34_onlyTimeDueTasks_run() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c34_onlyTimeDueTasks_run() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
-    /** SET TASK PARAMS */
+    /**
+     * SET TASK PARAMS
+     */
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning()} */
-//    @Test
-//    public void c17_activateTask__makesTaskActive() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c17_activateTask__makesTaskActive() {
+        /** TESTED IN: {@link TaskRunnerFunc_EnableDisable_Test#c01_notActiveTask__whenEnabled__taskStartsRunning()} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 }

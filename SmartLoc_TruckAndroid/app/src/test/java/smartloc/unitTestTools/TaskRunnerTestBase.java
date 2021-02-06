@@ -44,6 +44,7 @@ public class TaskRunnerTestBase {
     protected FakeTaskRunnerVoid runnerVoid;
     protected LoopTask void_1_unlimit;
     protected LoopTask void_1_nReps_2;
+    protected LoopTask void_2_single_runSetter;
     protected LoopTask void_3_nReps_1;
     protected LoopTask void_4_nReps_3_runSetter;
     protected LoopTask void_4_permanent;
@@ -54,6 +55,7 @@ public class TaskRunnerTestBase {
     protected LoopTask input_1_nReps_9_runSetter;
     protected LoopTask input_2_nReps_2;
     protected LoopTask input_2_unlimit;
+    protected LoopTask input_2_single_runSetter;
 
     @Spy protected UtilsTime utilsTime;
     @Spy protected FakeTaskRunnerEngineVoid engineVoid;
@@ -71,7 +73,7 @@ public class TaskRunnerTestBase {
     protected int interval1, interval2, interval3, interval4, waitInterval;
     protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
     protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
-    protected int nVoid1, nVoid3, nVoid4;
+    protected int nVoid1, nVoid2, nVoid3, nVoid4;
     protected int nInput1, nInput1_rs, nInput2, nInput3, nInput4;
     protected int nStartLoop;
 
@@ -85,6 +87,7 @@ public class TaskRunnerTestBase {
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);
         void_1_unlimit = runnerVoid.getOneTask(EFakeTask.VOID_1_UNLIMIT);
         void_1_nReps_2 = runnerVoid.getOneTask(EFakeTask.VOID_1_NREPS_2);
+        void_2_single_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_2_SINGLE_RUNSETTER);
         void_3_nReps_1 = runnerVoid.getOneTask(EFakeTask.VOID_3_NREPS_1);
         void_4_nReps_3_runSetter = runnerVoid.getOneTask(EFakeTask.VOID_4_NREPS_3_RUNSETTER);
 //        void_4_permanent = runnerVoid.getOneTask(EFakeTask.VOID_4_PERMANENT);
@@ -95,12 +98,15 @@ public class TaskRunnerTestBase {
         input_1_nReps_9_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_1_NREPS_9_RUNSETTER);
         input_2_nReps_2 = runnerInput.getOneTask(EFakeTask.INPUT_2_NREPS_2);
         input_2_unlimit = runnerInput.getOneTask(EFakeTask.INPUT_2_UNLIMIT);
+        input_2_single_runSetter = runnerInput.getOneTask(EFakeTask.INPUT_2_SINGLE_RUNSETTER);
 
         prepTask(fConfig, false, 0, void_1_unlimit);
         prepTask(fConfig, false, 0, 0, void_1_nReps_2);
+        prepTask(fConfig, false, 0, 0, void_2_single_runSetter);
         prepTask(fConfig, false, 0, 0, void_3_nReps_1);
         prepTask(fConfig, false, 3, 0, void_4_nReps_3_runSetter);
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
+
+        prepTask(fConfig, false, 0, input_2_single_runSetter);
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;
@@ -112,7 +118,7 @@ public class TaskRunnerTestBase {
         interval4 = interval1 * 4;
         waitInterval = interval1 / 10;
 
-        nVoid1 = nVoid3 = nVoid4 = 0;
+        nVoid1 = nVoid2 = nVoid3 = nVoid4 = 0;
         nInput1 = nInput1_rs = nInput2 = nInput3 = nInput4 = 0;
         nStartLoop = 0;
     }

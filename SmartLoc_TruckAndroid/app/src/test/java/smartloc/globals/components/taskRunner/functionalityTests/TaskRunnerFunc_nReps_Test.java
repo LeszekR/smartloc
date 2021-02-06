@@ -2,13 +2,13 @@ package smartloc.globals.components.taskRunner.functionalityTests;
 
 import org.junit.Test;
 
-import smartloc.globals.components.taskRunner.TaskEnableParams;
 import smartloc.unitTestTools.TaskRunnerTestBase;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
@@ -46,7 +46,6 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 //    public void c11_afterNReps__taskDeactivates() {
 //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
 //    }
-
     @Test
     public void c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun() {
 
@@ -203,7 +202,7 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
                 /* 3 */ + timeRestartEngine
                 /* 4 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID_2
-                /* 5 */ + interval1 + + timeRestartEngine + timeRunTasks
+                /* 5 */ + interval1 + +timeRestartEngine + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
                 /* test */ + interval1 * 4;
 
@@ -267,28 +266,38 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         timeoutMs_SHORT =
                 /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
                 /* 2 */ + interval3 + timeRunTasks
-                /* 3 */ + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_SHORT
+                /* 3 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + timeRestartEngine
-                /* 4 */ + interval1 + timeRunTasks + timeRestartEngine
-                /* 5 */ + (interval3 - interval1 / 2 - interval1 - timeRestartEngine * 2) + timeRunTasks + timeRestartEngine
-                /* 6 */ + interval3 + timeRunTasks
+                /* 4 */ + interval1 / 4;
+        timeoutMs_LONG = timeoutMs_MID
+                /* 5 */ + interval1 / 4 * 3 + timeRunTasks + timeRestartEngine
+                /* 6 */ + (interval3 - interval1 / 2 - interval1 - timeRestartEngine * 2) + timeRunTasks + timeRestartEngine
+                /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1;
 
         // Used symbols are explained at the beginning of this class
         // ...........................................................
-        // engine_____  --S--------\-c--c---i--------\--
-        // interval: 1  -------------0--3---------------
-        // interval: 3  --\--------\--------\--------\--
-        //              --1--------2-3--4---5--------6--
+        // engine_____  --S--------\c--c---i--------\--
+        // interval: 1  ------------0--3---------------
+        // interval: 3  --\--------\-------\--------\--
+        //              --1--------234-5---6--------7--
 
         waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
         waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
         // ...........
         runnerVoid.startTaskLoop(null);
         // ...........
         joinWaitingThread(waitingThread_SHORT);
         runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, false, 1, true);
+        // ...........
+        joinWaitingThread(waitingThread_MID);
+        nVoid3 += 2;
+        nStartLoop += 3;
+        verify(taskOwner, never()).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ...........
         joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
@@ -299,8 +308,8 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         // - finished nReps tasks get disabled
         // - engine stops after last task finished
         nVoid1 += 1;
-        nVoid3 += 4;
-        nStartLoop += 5;
+        nVoid3 += 2;
+        nStartLoop += 2;
         verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
@@ -308,38 +317,241 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
         assertTrue(void_3_nReps_1.isActive());
 
 
+        // SINGLE-RUN TASK INITIALLY FAILING, THEN SUCCESSFUL
+        // ...........................................................
         printCaseSeparator(2);
-        throw new RuntimeException("Add test for LoopTaskSingleRun");
+
+        // with
+        taskOwnerWithSuccess.getSuccessMap().put(void_2_single_runSetter.id, false);
+        prepTask(fConfig, false, 0, 0, void_2_single_runSetter);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval3 + timeRunTasks
+                /* 3 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + timeRestartEngine
+                /* 4 */ + interval1;
+        timeoutMs_MID_2 = timeoutMs_MID
+                /* 5 */ + (interval2 - interval1) + timeRunTasks + timeRestartEngine
+                /* 6 */ + interval1 / 4;
+        timeoutMs_LONG = timeoutMs_MID_2
+                /* 7 */ + interval1 / 4 * 3 + timeRunTasks + timeRestartEngine
+                /* 8 */ + interval3 - (interval1 + timeRunTasks + timeRestartEngine + interval1 / 2) + timeRunTasks + timeRestartEngine
+                /* test */ + interval1;
+
+        // Used symbols are explained at the beginning of this class
+        // ...........................................................
+        // engine_____  --S--------\i-----i--c-----i--
+        // interval: 1  ------------0-----\--3--------
+        // interval: 3  --\--------\------2--------\--
+        //              --1--------23--4--56-7-----8--
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_MID_2 = justStartWaiting(timeoutMs_MID_2, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ...........
+        runnerVoid.startTaskLoop(null);
+        // ...........
+        /* 3 */
+        joinWaitingThread(waitingThread_SHORT);
+        runnerVoid.enableTaskSingleRun(void_2_single_runSetter.id, false, true);
+        // ...........
+        /* 4 */
+        joinWaitingThread(waitingThread_MID);
+        nVoid3 += 2;
+        nStartLoop += 3;
+        verify(taskOwnerWithSuccess, never()).VOID_2_SINGLE_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ...........
+        /* 6 */
+        joinWaitingThread(waitingThread_MID_2);
+        taskOwnerWithSuccess.getSuccessMap().put(void_2_single_runSetter.id, true);
+        nVoid2 += 1;
+        nVoid3 += 1;
+        nStartLoop += 1;
+        verify(taskOwnerWithSuccess, times(nVoid2)).VOID_2_SINGLE_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ...........
+        joinWaitingThread(waitingThread_LONG);
+        runnerVoid.stopTaskLoop();
+        assertFalse(engineVoid.isRunning());
+
+        // then
+        // - after pause only remaining nReps run for each task
+        // - finished nReps tasks get disabled
+        nVoid2 += 1;
+        nVoid3 += 1;
+        nStartLoop += 2;
+        verify(taskOwnerWithSuccess, times(nVoid2)).VOID_2_SINGLE_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        assertFalse(void_2_single_runSetter.isActive());
+        assertTrue(void_3_nReps_1.isActive());
+
+
+        // SINGLE-RUN VOID-TASK COMPLETED SUCCESSFULLY AT ENABLE WITH RUN-ON-START
+        // ...........................................................
+        printCaseSeparator(3);
+
+        // with
+        taskOwnerWithSuccess.getSuccessMap().put(void_2_single_runSetter.id, true);
+        void_2_single_runSetter.setInterval(void_2_single_runSetter.successInterval);
+        prepTask(fConfig, false, 0, 0, void_2_single_runSetter);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval3 + timeRunTasks
+                /* 3 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + timeRunTasks
+                /* 4 */ + interval1 / 4;
+        timeoutMs_LONG = timeoutMs_MID_2
+                /* 7 */ + interval1 - (timeRunTasks + interval1 / 4) + timeRunTasks + timeRestartEngine
+                /* test */ + interval1;
+
+        // Used symbols are explained at the beginning of this class
+        // ...........................................................
+        // engine_____  --S--------\--------\--
+        // interval: 1  ------------3----------
+        // interval: 3  --\--------\--------\--
+        //              --1--------234------5--
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ...........
+        runnerVoid.startTaskLoop(null);
+        // ...........
+        /* 3 */
+        joinWaitingThread(waitingThread_SHORT);
+        runnerVoid.enableTaskSingleRun(void_2_single_runSetter.id, true, true);
+        // ...........
+        /* 4 */
+        joinWaitingThread(waitingThread_MID);
+        assertFalse(void_2_single_runSetter.isActive());
+        nVoid2 += 1;
+        nVoid3 += 2;
+        nStartLoop += 2;
+        verify(taskOwnerWithSuccess, times(nVoid2)).VOID_2_SINGLE_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ...........
+        joinWaitingThread(waitingThread_LONG);
+        runnerVoid.stopTaskLoop();
+        assertFalse(engineVoid.isRunning());
+
+        // then
+        // - finished singleRun tasks get disabled
+        nVoid3 += 1;
+        verify(taskOwnerWithSuccess, times(nVoid2)).VOID_2_SINGLE_RUNSETTER_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        assertFalse(void_1_nReps_2.isActive());
+        assertTrue(void_3_nReps_1.isActive());
+
+
+        // SINGLE-RUN INPUT-TASK COMPLETED SUCCESSFULLY AT ENABLE WITH RUN-ON-START
+        // ...........................................................
+        printCaseSeparator(4);
+
+        // with
+        taskOwnerWithSuccess.getSuccessMap().put(input_2_single_runSetter.id, true);
+        input_2_single_runSetter.setInterval(input_2_single_runSetter.successInterval);
+        prepTask(fConfig, false, 0, input_2_single_runSetter);
+        input_2_nReps_2.setNReps(100);
+        prepTaskWithInterval(fConfig, true, 0, interval3, input_2_nReps_2);
+
+        // when
+        timeoutMs_SHORT =
+                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 2 */ + interval3 + timeRunTasks
+                /* 3 */ + interval1 / 4;
+        timeoutMs_MID = timeoutMs_SHORT
+                /* 3 */ + timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 4 */ + interval1 / 4;
+        timeoutMs_LONG = timeoutMs_MID_2
+                /* 7 */ + interval1 - (timeRunTasks + interval1 / 4) + timeRunTasks + timeRestartEngine
+                /* test */ + interval1;
+
+        // Used symbols are explained at the beginning of this class
+        // ...........................................................
+        // engine_____  --S--------\T-------i--
+        // interval: 1  ------------3----------
+        // interval: 3  --\--------\--------\--
+        //              --1--------234------5--
+
+        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
+        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        // ...........
+        runnerInput.startTaskLoop(null);
+        // ...........
+        /* 3 */
+        joinWaitingThread(waitingThread_SHORT);
+        runnerInput.enableTaskSingleRun(input_2_single_runSetter.id, true, true);
+        // ...........
+        /* 4 */
+        joinWaitingThread(waitingThread_MID);
+        assertFalse(input_2_single_runSetter.isActive());
+        nInput2 = 1;
+        nInput3 += 2;
+        nStartLoop = 4;
+        verify(taskOwnerWithSuccess, times(nInput2)).INPUT_2_SINGLE_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput3)).INPUT_2_NREPS_2_action(any());
+        verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
+        // ...........
+        joinWaitingThread(waitingThread_LONG);
+        runnerInput.stopTaskLoop();
+        assertFalse(engineInput.isRunning());
+
+        // then
+        // - finished singleRun tasks get disabled
+        nInput3 += 1;
+        nStartLoop += 1;
+        verify(taskOwnerWithSuccess, times(nInput2)).INPUT_2_SINGLE_RUNSETTER_action(any());
+        verify(taskOwner, times(nInput3)).INPUT_2_NREPS_2_action(any());
+        verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
+        assertFalse(input_2_single_runSetter.isActive());
+        assertTrue(input_2_nReps_2.isActive());
     }
 
     // ON CREATE AND ON START RUN IMMEDIATELY EXPIRED TIME TASKS
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
-//    @Test
-//    public void c30_whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c30_whenStopAndStart__tasksWithNoStoreTime_dontRunUnlessDue() {
+        /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
-    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
-//    @Test
-//    public void c31_whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c31_whenStopAndStart__storeTimeTasks_dontRunUnlessDue() {
+        /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun} - case 3 */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
     // RUN ONLY QUALIFIED TASKS
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
-//    public void c35_only_nullNReps_and_NRepsGreaterThanZero_tasksRun() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c35_only_nullNReps_and_NRepsGreaterThanZero_tasksRun() {
+        /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 
 
     // STOP ALL TASKS ON STOP
     // =============================================================================================
-    /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
-//    @Test
-//    public void c36_whenTaskRunnerStop__allTasksStopRunning() {
-//        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-//    }
+    @Test
+    public void c36_whenTaskRunnerStop__allTasksStopRunning() {
+        /** TESTED IN: {@link TaskRunnerFunc_nReps_Test#c12_withOnlySomeNRepsLeft__whenTaskRunnerRestarts__onlyRemainingRepsRun()} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 }

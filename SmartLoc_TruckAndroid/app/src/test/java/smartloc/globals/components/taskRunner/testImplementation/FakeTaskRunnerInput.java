@@ -93,6 +93,13 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 null,
                 this::INPUT_2_UNLIMIT_callback,
                 false);
+
+        addSingleRunTask(
+                EFakeTask.INPUT_2_SINGLE_RUNSETTER,
+                FakeConfig.UNIT_2,
+                fakeTaskOwnerWithSuccess,
+                this::INPUT_2_SINGLE_RUNSETTER_callback,
+                false);
     }
 
 
@@ -122,6 +129,10 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     public void INPUT_2_UNLIMIT_callback() {
         fakeTaskOwner.INPUT_2_UNLIMIT_action(input);
+    }
+
+    public void INPUT_2_SINGLE_RUNSETTER_callback() {
+        fakeTaskOwnerWithSuccess.INPUT_2_SINGLE_RUNSETTER_action(input);
     }
 
 

@@ -409,28 +409,6 @@ public abstract class TaskRunner<T> {
         }
     }
 
-//    /**
-//     * Its sole purpose is to make <tt>TaskRunner</tt> immediately run all its {@link LoopTask}s  once.
-//     *
-//     * @param active <ul>
-//     *               <li><tt>true</tt> will shorten <tt>TaskRunner.loopInterval</tt> to nearly zero and restart it,
-//     *               <li><tt>false</tt> will deactivate <tt>EBaseTask.INSTANT_RUN_ONCE</tt> until next time
-//     *               it is called to make <tt>TaskRunner</tt> run all its {@link LoopTask}s immediately.
-//     *               <br>Task deactivation will make <tt>TaskRunner.loopInterval</tt> grow to equal
-//     *               shortest of its {@link LoopTask#getInterval()}s, that are active and have nReps <tt>null</tt>
-//     *               or non-zero.
-//     *               </ul>
-//     */
-//    // TODO make sure this is necessary - any due task at app-start will trigger adjustEngineSpeed
-//    //  to Config.DELAY_INSTANT_RUN_TASK without EbaseTask.INSTANT_RUN_ONCE involvement
-//    private void activateInstantRun(boolean active) {
-//        if (active)
-//            enableTask(EBaseTask.INSTANT_RUN_ONCE, null);
-//        else
-//            disableTask(EBaseTask.INSTANT_RUN_ONCE);
-//    }
-
-
     /**
      * SET NEXT RUN FOR TASKS AFTER RUN
      */
@@ -608,18 +586,21 @@ public abstract class TaskRunner<T> {
 
     /** ENABLE / DISABLE TASKS */
     // =============================================================================================
+    // TODO test it
     public void enableTaskRepsLimited(@NotNull Enum<?> id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED,TAG );
         enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
     }
 
+    // TODO test it
     public void enableTaskRepsUnlimited(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED,TAG );
         enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
     }
 
+    // TODO test it
     public void enableTaskSingleRun(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN,TAG );
@@ -664,7 +645,8 @@ public abstract class TaskRunner<T> {
         else
             task.setTimeNextRun(timeNow + task.getInterval());
 
-        adjustEngineSpeedIfShould(false, null, timeNow);
+        if (task.isActive())
+            adjustEngineSpeedIfShould(false, null, timeNow);
     }
 
     public synchronized void disableTask(@NotNull Enum<?> id) {
@@ -749,6 +731,7 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
+    // TODO android test tasks' params at creation and then at app-kill -> recreation
     private void restoreTaskParamsFromStorage() {
         if (!readFirstCreation()) {
             for (LoopTask task : tasks)

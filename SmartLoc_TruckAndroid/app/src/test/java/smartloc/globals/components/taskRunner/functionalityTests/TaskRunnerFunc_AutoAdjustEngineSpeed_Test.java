@@ -31,7 +31,9 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
     // x - task is disabled
 
 
-    /** INTERVAL ADJUSTS AUTOMATICALLY */
+    /**
+     * INTERVAL ADJUSTS AUTOMATICALLY
+     */
     // =============================================================================================
     @Test
     public void c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled() {
@@ -83,12 +85,13 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
-    /** TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()} */
+    /**
+     * TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()}
+     */
     //    @Test
     //    public void c18_whenNRepsReachZero__taskDeactivates_andIntervalIsAdjusted() {
     //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     //    }
-
     @Test
     public void c27_whenSelfSetNextRunTask_turnsItselfOff__adjustEngineSpeed_isCalled() {
 
@@ -156,9 +159,9 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
     }
 
 
-    /** TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()} */
-    //    @Test
-    //    public void c20_selfSetNextRunTask__deacitivatesItself_andIntervalIsAdjusted() {
-    //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
-    //    }
+    @Test
+    public void c20_selfSetNextRunTask__deacitivatesItself_andIntervalIsAdjusted() {
+        /** TESTED IN: {@link TaskRunnerFunc_AutoAdjustEngineSpeed_Test#c26_whenNRepsTask_getsDownToZero__adjustEngineSpeed_isCalled()} */
+        System.out.println("Tested in another TaskRunner test");
+    }
 }

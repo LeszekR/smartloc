@@ -60,8 +60,9 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     protected void createTasks() {
         addVoid_1_unlimit(true, null, 0);
         addVoid_1_nReps_2(true, 2, 0);
+        addVoid_2_single_runSetter(true, 0);
         addVoid_3_nReps_1(true, 1, 0);
-        addVoid_4(true, 3, 0);
+        addVoid_4_nReps_3_runSetter(true, 3, 0);
     }
 
 
@@ -81,6 +82,10 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
     public void VOID_1_NREPS_2_callback() {
         fakeTaskOwner.VOID_1_NREPS_2_action();
+    }
+
+    public void VOID_2_SINGLE_RUNSETTER() {
+        fakeTaskOwnerWithSuccess.VOID_2_SINGLE_RUNSETTER_action();
     }
 
     public void VOID_3_NREPS_3_callback() {
@@ -151,7 +156,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         task.setTimeNextRun(timeNextRun);
     }
 
-    public void addVoid_1_nReps_2(boolean active, @Nullable Integer nReps, long timeNextRun) {
+    public void addVoid_1_nReps_2(boolean active, @NotNull Integer nReps, long timeNextRun) {
         addRepsLimitedTask(
                 EFakeTask.VOID_1_NREPS_2,
                 FakeConfig.UNIT_1,
@@ -163,7 +168,18 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         task.setTimeNextRun(timeNextRun);
     }
 
-    public void addVoid_3_nReps_1(boolean active, @Nullable Integer nReps, long timeNextRun) {
+    public void addVoid_2_single_runSetter(boolean active, long timeNextRun) {
+        addSingleRunTask(
+                EFakeTask.VOID_2_SINGLE_RUNSETTER,
+                FakeConfig.UNIT_2,
+                fakeTaskOwnerWithSuccess,
+                this::VOID_2_SINGLE_RUNSETTER,
+                active);
+        LoopTask task = tasks.get(tasks.size() - 1);
+        task.setTimeNextRun(timeNextRun);
+    }
+
+    public void addVoid_3_nReps_1(boolean active, @NotNull Integer nReps, long timeNextRun) {
         addRepsLimitedTask(
                 EFakeTask.VOID_3_NREPS_1,
                 FakeConfig.UNIT_3,
@@ -176,7 +192,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         task.setTimeNextRun(timeNextRun);
     }
 
-    public void addVoid_4(boolean active, @Nullable Integer nReps, long timeNextRun) {
+    public void addVoid_4_nReps_3_runSetter(boolean active, @NotNull Integer nReps, long timeNextRun) {
         addRepsLimitedTask(
                 EFakeTask.VOID_4_NREPS_3_RUNSETTER,
                 FakeConfig.UNIT_4,
