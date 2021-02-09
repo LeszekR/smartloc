@@ -63,7 +63,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 + timeRunTasks
@@ -71,7 +71,7 @@ public class TaskRunnerFunc_selfSetNextRun_Test extends TaskRunnerTestBase {
         timeoutMs_MID = timeoutMs_SHORT
                 /* 6 */ + interval1 / 2 + interval1 / 2;
         timeoutMs_MID_2 = timeoutMs_MID
-                /* 7 */ + interval4 - (interval1 / 2 * 3) + timeRunTasks + timeRestartEngine
+                /* 7 */ + interval4 - (interval1 / 2 * 3) + timeRunTasks + timeNewTimerTask
                 /* 8 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID_2
                 /* 8 */ + interval4 - interval1 / 2 + timeRunTasks

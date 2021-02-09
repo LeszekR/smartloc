@@ -18,6 +18,7 @@ public enum EProdException implements IException {
     LOOP_TASK_NREPS_NULL ("This task has nReps=null - cannot set nReps from TaskEnableParams"),
     LOOP_TASK_NREPS_NOT_NULL ("This task has nReps!=null - cannot set nReps=null from TaskEnableParams"),
     LOOP_TASK_NREPS_SINGLE ("LoopTaskSingeRun - can only set nReps=1 or nReps=0"),
+    RUN_SETTER_NOT_FOUND ("Could not find ILoopTaskSuccessChecker for runSetter role in provide array."),
 
     NOT_IMPLEMENTED_METHOD ("Method not implemented yet"),
     PACKET_TYPE_UNKNOWN("Packet type unknown"),

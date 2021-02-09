@@ -14,7 +14,7 @@ import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNext;
+import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNextRun;
 
 
 /**
@@ -209,7 +209,7 @@ public abstract class LoopTask {
         //  tasks will be called later than now).
 //        timeNextRun +=  task.interval * config.TASK_INTERVAL_MAX_EXTENSION;
 
-        storage.commitLong(makeStorageId_timeNext(id), timeNextRun);
+        storage.commitLong(makeStorageId_timeNextRun(id), timeNextRun);
         this.timeNextRun = timeNextRun;
     }
 }

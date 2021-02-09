@@ -64,13 +64,13 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 / 2;
         timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + interval1 * 5;
         timeoutMs_LONG = timeoutMs_MID
-                /* 4 */ + timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 4 */ + timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 5 */ + interval1 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -129,13 +129,13 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + interval1 / 4; /* stop task loop */
         timeoutMs_LONG = timeoutMs_MID
-                /* 4 */ + timeRestartEngine + timeRunTasks + timeRestartEngine /* start task loop */
+                /* 4 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask /* start task loop */
                 /* 5 */ + interval1 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -194,15 +194,15 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 / 2;
         timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + interval1;
         timeoutMs_MID_2 = timeoutMs_MID
-                /* 3 */ + timeRestartEngine
+                /* 3 */ + timeNewTimerTask
                 /* 4 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID_2
-                /* 5 */ + interval1 + +timeRestartEngine + timeRunTasks
+                /* 5 */ + interval1 + +timeNewTimerTask + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
                 /* test */ + interval1 * 4;
 
@@ -264,15 +264,15 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 + timeRunTasks
                 /* 3 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
-                /* 3 */ + timeRestartEngine
+                /* 3 */ + timeNewTimerTask
                 /* 4 */ + interval1 / 4;
         timeoutMs_LONG = timeoutMs_MID
-                /* 5 */ + interval1 / 4 * 3 + timeRunTasks + timeRestartEngine
-                /* 6 */ + (interval3 - interval1 / 2 - interval1 - timeRestartEngine * 2) + timeRunTasks + timeRestartEngine
+                /* 5 */ + interval1 / 4 * 3 + timeRunTasks + timeNewTimerTask
+                /* 6 */ + (interval3 - interval1 / 2 - interval1 - timeNewTimerTask * 2) + timeRunTasks + timeNewTimerTask
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1;
 
@@ -328,18 +328,18 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 + timeRunTasks
                 /* 3 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
-                /* 3 */ + timeRestartEngine
+                /* 3 */ + timeNewTimerTask
                 /* 4 */ + interval1;
         timeoutMs_MID_2 = timeoutMs_MID
-                /* 5 */ + (interval2 - interval1) + timeRunTasks + timeRestartEngine
+                /* 5 */ + (interval2 - interval1) + timeRunTasks + timeNewTimerTask
                 /* 6 */ + interval1 / 4;
         timeoutMs_LONG = timeoutMs_MID_2
-                /* 7 */ + interval1 / 4 * 3 + timeRunTasks + timeRestartEngine
-                /* 8 */ + interval3 - (interval1 + timeRunTasks + timeRestartEngine + interval1 / 2) + timeRunTasks + timeRestartEngine
+                /* 7 */ + interval1 / 4 * 3 + timeRunTasks + timeNewTimerTask
+                /* 8 */ + interval3 - (interval1 + timeRunTasks + timeNewTimerTask + interval1 / 2) + timeRunTasks + timeNewTimerTask
                 /* test */ + interval1;
 
         // Used symbols are explained at the beginning of this class
@@ -407,14 +407,14 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 + timeRunTasks
                 /* 3 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
                 /* 3 */ + timeRunTasks
                 /* 4 */ + interval1 / 4;
         timeoutMs_LONG = timeoutMs_MID_2
-                /* 7 */ + interval1 - (timeRunTasks + interval1 / 4) + timeRunTasks + timeRestartEngine
+                /* 7 */ + interval1 - (timeRunTasks + interval1 / 4) + timeRunTasks + timeNewTimerTask
                 /* test */ + interval1;
 
         // Used symbols are explained at the beginning of this class
@@ -471,14 +471,14 @@ public class TaskRunnerFunc_nReps_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 + timeRunTasks
                 /* 3 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
-                /* 3 */ + timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
+                /* 3 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask
                 /* 4 */ + interval1 / 4;
         timeoutMs_LONG = timeoutMs_MID_2
-                /* 7 */ + interval1 - (timeRunTasks + interval1 / 4) + timeRunTasks + timeRestartEngine
+                /* 7 */ + interval1 - (timeRunTasks + interval1 / 4) + timeRunTasks + timeNewTimerTask
                 /* test */ + interval1;
 
         // Used symbols are explained at the beginning of this class

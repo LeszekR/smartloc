@@ -51,7 +51,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 4;
@@ -111,16 +111,16 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
-                /* 5 */ + timeRestartEngine + timeRunTasks + interval1 / 2;
+                /* 5 */ + timeNewTimerTask + timeRunTasks + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID
                 /* 6 */ + interval1 / 4 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
-                /* 8 */ + interval1 + timeRestartEngine + timeRunTasks
+                /* 8 */ + interval1 + timeNewTimerTask + timeRunTasks
                 /* 9 */ + interval3 - interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
@@ -174,10 +174,10 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 - (interval1 / 3);
         timeoutMs_MID = timeoutMs_SHORT
-                /* 3 */ + timeRestartEngine + interval1 / 3 + timeRunTasks + timeRestartEngine
+                /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
                 /* 4 */ + interval1;
         timeoutMs_LONG = timeoutMs_MID
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
@@ -234,12 +234,12 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;  // enable input_2
         timeoutMs_MID = timeoutMs_SHORT
-                /* 5 */ + timeRestartEngine + timeRunTasks + timeRestartEngine + interval1 / 2;
+                /* 5 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID
                 /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -295,12 +295,12 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;  // enable input_2
         timeoutMs_MID = timeoutMs_SHORT
-                /* 5 */ + timeRestartEngine + timeRunTasks + timeRestartEngine + interval1 / 2;
+                /* 5 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID
                 /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -353,18 +353,18 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;
         timeoutMs_MID = timeoutMs_SHORT
-                /* B */ + timeRestartEngine + interval1 / 4;
+                /* B */ + timeNewTimerTask + interval1 / 4;
         timeoutMs_MID_2 = timeoutMs_MID
                 /* C */ + interval1 / 2 + timeRunTasks + interval1 / 2;
         timeoutMs_LONG = timeoutMs_MID_2
                 /* 4*/ + interval1 / 2 + timeRunTasks
                 /* 5 */ + interval1 + timeRunTasks
-                /* 6 */ + interval1 + timeRunTasks + timeRestartEngine
+                /* 6 */ + interval1 + timeRunTasks + timeNewTimerTask
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
@@ -430,10 +430,10 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 - (interval1 / 3);
         timeoutMs_MID = timeoutMs_SHORT
-                /* 3 */ + timeRestartEngine + interval1 / 3 + timeRunTasks + timeRestartEngine
+                /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
                 /* 4 */ + interval1;
         timeoutMs_LONG = timeoutMs_MID
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
@@ -491,7 +491,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;  // enable input_2
@@ -554,7 +554,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;  // enable input_2

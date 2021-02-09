@@ -55,7 +55,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 * 2;
         timeoutMs_MID = timeoutMs_SHORT
-                /* 2 */ + timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask
                 /* 3 */ + interval1 / 4;
         timeoutMs_LONG = timeoutMs_MID
                 /* 4 */ + interval1 / 4 * 3 + timeRunTasks + timeNewTimerTask
@@ -110,7 +110,7 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
     @Test
     public void t58_permanentTask__throws_onDisableAttempt() {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
-        runnerVoid.addVoid_4_permanent(0);
+        runnerVoid.addVoid_4_permanent();
 
         ThrowingRunnable runnable;
 

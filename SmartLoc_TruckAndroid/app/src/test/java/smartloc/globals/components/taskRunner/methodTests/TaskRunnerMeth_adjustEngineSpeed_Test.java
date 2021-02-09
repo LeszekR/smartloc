@@ -20,6 +20,7 @@ import static org.mockito.Mockito.doNothing;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static smartloc.test_helpers.waiting_counters.WaitingUtils.joinWaitingThread;
 import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.prepTaskWithInterval;
 import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
@@ -276,8 +277,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // interval: 3  --\-----  ---\--------\--  ------\-
         //              --1--2--  ---3--------4--  --------
         timeoutMs_LONG =
-                /* 1 */ timeRestartEngine + delayInstant + timeRunTasks + timeRestartEngine
-                /* 2 */ + interval1 + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval1 + timeRunTasks + timeNewTimerTask
                 /* test */ + interval1 / 2;
 
         // run TaskRunner long enough for the few-reps task to do all its reps
@@ -294,53 +295,40 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
 
     @Test
     public void h46_with_engineSpeedAdjustedToClosestNextRun__afterRun_adjustsSpeed_toMinInterval() {
-        int timeoutMs;
-        int interval = (int) void_1_unlimit.getInterval();
+        prepTask(fConfig, true, 2, 0, void_1_nReps_2);
+        prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
-        void_4_nReps_3_runSetter.setActive(false);
-        taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, false);
+        timeoutMs_SHORT =
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval1 + timeRunTasks + timeNewTimerTask
+                /* 3 */ + (interval3 - (interval1 + timeRunTasks + timeNewTimerTask)) - interval1 / 2;
+        timeoutMs_LONG = timeoutMs_SHORT
+                /* 4 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
+                /* 5 */ + interval3 + timeRunTasks
+                /* test */ + interval1;
 
-        // TIME CALCULATION:
-        // (TaskRunner calls adjustloopInterval - this is how startLoop() works)
-        // + delay (= interval)
-        // + create TimerTask (10)
-        // (==> both tasks run)
-        // + void_1.getInterval()
-        // (==> only void_1 runs, void_3 waits for its timeNextRun)
-        // (TaskRunner adjusts loopInterval - because void_1 just used-up its last nReps)
-        // (new interval = void_3.getInterval() - void_1.getInterval())
-        // + create TimerTask on TaskRunnerEngine restart (10)
-        // + newInterval
-        // (==> only void_3 runs, void_1 doesn't since its nReps = 0 now)
-        // (TaskRunner adjusts interval - to its shortest active LoopTask - void_3)
-        // + create TimerTask on TaskRunnerEngine restart (10)
-        // + void_3.getInterval()
-        // (==> void_3 runs, TaskRunner does not adjust - no need)
-        // + margin < newInterval (...stop and verify here)
-        int void3Inteval = (int) void_3_nReps_1.getInterval();
-        int newInterval = void3Inteval - interval;
-        timeoutMs = interval + 10 + interval + 10 + newInterval + 10 + void3Inteval + (int) (newInterval * 0.5);
-
-        System.out.println("\n\t================\n\t================\n");
-
-        // prepare TaskRunner
-        // - start and stop - interval only sets in enableTask or runAllTasks
-        // - check its interval now - should be short
-        // FakeTaskRunnerVoid starts with tasks that should set the interval to vod_1.getInterval()
-        runnerVoid.startTaskLoop(null);
-        runnerVoid.stopTaskLoop();
-        assertEquals(fConfig.DELAY_INSTANT_RUN_ONCE, runnerVoid.getLoopInterval());
-        System.out.println("\n\t================\n");
-
-        // prepare tasks
-        // - short-interval + few-reps (this one will end - here TaskRunner should adjust interval)
-        // - long-interval + more reps
-        void_1_unlimit.setNReps(2);
-        void_3_nReps_1.setNReps(100);
+        // ...........................................................
+        // engine_____  --S--c-----i--------\--  ------\-
+        // interval: 1  --\--3-----------------  --------
+        // interval: 3  --\--------\--------\--  ------\-
+        //              --1--2----34--------5--  --------
 
         // run TaskRunner long enough for the few-reps task to do all its reps
-        waitingThread_LONG = WaitingUtils.justStartWaiting(timeoutMs, interval / 10);
+        waitingThread_SHORT = WaitingUtils.justStartWaiting(timeoutMs_SHORT, waitInterval);
+        waitingThread_LONG = WaitingUtils.justStartWaiting(timeoutMs_LONG, waitInterval);
         runnerVoid.startTaskLoop(null);
+        // ...........
+        joinWaitingThread(waitingThread_SHORT);
+        // here loopInterval should be adjusted to closest run of the closest task
+        assertTrue(runnerVoid.getLoopInterval() > interval1);
+        assertTrue(runnerVoid.getLoopInterval() < interval3);
+        nVoid1 += 2;
+        nVoid3 += 1;
+        nStartLoop += 3;
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
+        // ...........
         WaitingUtils.joinWaitingThread(waitingThread_LONG);
         runnerVoid.stopTaskLoop();
 
@@ -348,6 +336,11 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // - adjustInterval() should have been called 2 times
         // - TaskRunner.loopInterval = full interfal of the remaining task (no longer just part of it calculated as nextRun)
         assertEquals(void_3_nReps_1.getInterval(), runnerVoid.getLoopInterval());
+        nVoid3 += 2;
+        nStartLoop += 1;
+        verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
+        verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
+        verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
     }
 
 
@@ -379,28 +372,22 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         prepTaskWithInterval(fConfig, true, 2, 0, interval2, void_1_nReps_2);
         prepTaskWithInterval(fConfig, true, 1, 0, interval2, void_3_nReps_1);
         prepTask(fConfig, false, 100, 0, void_4_nReps_3_runSetter);
-        taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
 
         // when
+        timeoutMs_LONG =
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
+                /* 2 */ + interval2 + timeRunTasks
+                /* test */ + interval2 * 3;
 
-        // TIME CALCULATION:
-        // (TaskRunner calls adjustloopInterval - this is how startLoop() works)
-        // + create TimerTask (10)
-        // + delay (= DELAY_INSTANT_RUN_ONCE)
-        // (==> both tasks run, void_3 deactivates since nReps finished)
-        // (TaskRunner adjusts loopInterval - from instant run to void_1.getInterval())
-        // + create TimerTask on TaskRunnerEngine restart (10)
-        // + void_1.getInterval()
-        // (==> only void_1 runs, and deactivates since nReps finished)
-        // (TaskRunner stops engine - no active tasks left)
-        // + some margin (...stop and verify here)
-        final int interval = (int) void_1_unlimit.getInterval();
-        int timeoutMs = (int) (10 + fConfig.DELAY_INSTANT_RUN_ONCE + 10 + interval + interval * 3);
+        // ...........................................................
+        // engine_____  --S-----x--------  -----------------
+        // interval: 2  --\-----3--------  -----------------
+        // interval: 2  --3--------------  -----------------
+        //              --1-----2--------  -----------------
 
-        WaitingThread waitingThread = WaitingUtils.justStartWaiting(timeoutMs, interval / 4);
+        WaitingThread waitingThread = WaitingUtils.justStartWaiting(timeoutMs_LONG, waitInterval);
         runnerVoid.startTaskLoop(null);
         WaitingUtils.joinWaitingThread(waitingThread);
-        runnerVoid.stopTaskLoop();
 
         // then
         verify(taskOwner, times(2)).VOID_1_NREPS_2_action();

@@ -111,13 +111,13 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
-                /* 4 */ + timeRestartEngine
-                /* 5 */ + interval1 / 2 + timeRunTasks + timeRestartEngine
+                /* 4 */ + timeNewTimerTask
+                /* 5 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
                 /* 6 */ + interval3 + timeRunTasks
                 /* 7 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
@@ -211,7 +211,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // NO FORCE-RESTART
         // ...........................................................
-        // engine_____  --s--\--\--\--\--\-  -\--\--\--  ---
+        // engine_____  --S--\--\--\--\--\-  -\--\--\--  ---
         // interval: 1  --\--\--\-0\--\--\-  -\--\--\--  ---
         // interval: 3  --\-----2-----2----  -2-----2--  ---
         //              --1--2--3-45--6--7-  --------6-  ---
@@ -222,7 +222,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;
@@ -266,7 +266,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 4;
@@ -358,9 +358,9 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(2);
 
         // ...........................................................
-        // engine_____  ---s--------\-i--\--\--\--\--\-
-        // interval: 3  ---\--------\-------2--------\-
-        // interval: 1  --------------0--1--\--\--\--\-
+        // engine_____  -S--------\-i--\--\--\--\--\-
+        // interval: 3  -\--------\-------2--------\-
+        // interval: 1  ------------0--1--\--\--\--\-
 
         // with
         prepTask(fConfig, false, 0, void_1_unlimit);
@@ -371,7 +371,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
                 + timeNewTimerTask + interval3 + timeRunTasks
                 + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
-                + timeNewTimerTask + delayInstant + timeRunTasks
+                + timeNewTimerTask + timeRunTasks
                 + (interval1 + timeRunTasks) * 5
                 + interval1 / 2;
 
@@ -404,7 +404,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(3);
 
         // ...........................................................
-        // engine_____  --\--\--\--\--\--\--\--\--\--\--
+        // engine_____  --S--\--\--\--\--\--\--\--\--\--
         // interval: 3  -------0------2--------\--------
         // interval: 1  --\--\--\--\--\--\--\--\--\--\--
 
@@ -443,7 +443,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         // WITH RUN-ON-START & FORCE-RESTART
         // ...........................................................
         // ...........................................................
-        // engine_____  ---\--------i-  -\--\--\--\--\--\-
+        // engine_____  ---S--------i-  -\--\--\--\--\--\-
         // interval: 3  ---\--------\-  -------\--------\-
         // interval: 1  ----------1-2-  -\--\--\--\--\--\-
 
@@ -457,7 +457,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         timeoutMs_LONG = timeoutMs_SHORT
                 + timeRunTasks
                 + interval1 / 2
-                + timeNewTimerTask + delayInstant + timeRunTasks
+                + timeNewTimerTask + timeRunTasks
                 + interval1 / 4;
 
         waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
@@ -490,7 +490,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(5);
 
         // ...........................................................
-        // engine_____  ---\--------\-s--\--\-  -\--\--\--
+        // engine_____  ---S--------\-i--\--\-  -\--\--\--
         // interval: 3  ---\--------\-------2-  -------\--
         // interval: 1  --------------1--\--\-  -\--\--\--
 
@@ -504,7 +504,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
                 + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
                 + timeRunTasks
-                + timeNewTimerTask + delayInstant + interval1 + timeRunTasks
+                + timeNewTimerTask + interval1 + timeRunTasks
                 + interval1 + timeRunTasks
                 + interval1 / 4;
 
@@ -538,7 +538,7 @@ public class TaskRunnerFunc_EnableDisable_Test extends TaskRunnerTestBase {
         printCaseSeparator(6);
 
         // ...........................................................
-        // engine_____  --\--\--\--\--\-  -\--\--\--\--\--\
+        // engine_____  --S--\--\--\--\-  -\--\--\--\--\--\
         // interval: 3  -------1------2-  -------\--------\
         // interval: 1  --\--\--\--\--\-  -\--\--\--\--\--\
 

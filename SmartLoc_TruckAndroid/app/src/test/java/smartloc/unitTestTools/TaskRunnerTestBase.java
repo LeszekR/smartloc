@@ -69,7 +69,7 @@ public class TaskRunnerTestBase {
     @Rule public MockitoRule mockitoRule = MockitoJUnit.rule();
 
     protected int delayInstant;
-    protected int timeNewTimerTask, timeRestartEngine, timeRunTasks;
+    protected int timeNewTimerTask, /*timeRestartEngine,*/ timeRunTasks;
     protected int interval1, interval2, interval3, interval4, waitInterval;
     protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
     protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
@@ -110,13 +110,13 @@ public class TaskRunnerTestBase {
 
         delayInstant = (int) fConfig.DELAY_INSTANT_RUN_ONCE;
         timeNewTimerTask = 10;
-        timeRestartEngine = timeNewTimerTask + delayInstant;
+//        timeRestartEngine = timeNewTimerTask + delayInstant;
         timeRunTasks = 3;
         interval1 = (int) FakeConfig.UNIT_1;
         interval2 = interval1 * 2;
         interval3 = interval1 * 3;
         interval4 = interval1 * 4;
-        waitInterval = interval1 / 10;
+        waitInterval = interval1 / 20;
 
         nVoid1 = nVoid2 = nVoid3 = nVoid4 = 0;
         nInput1 = nInput1_rs = nInput2 = nInput3 = nInput4 = 0;

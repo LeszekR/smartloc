@@ -6,9 +6,11 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -91,7 +93,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     @Override
-    protected void createTasks() {
+    protected void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr) {
 
         // REQUIREMENTS
         // ...........................................................................

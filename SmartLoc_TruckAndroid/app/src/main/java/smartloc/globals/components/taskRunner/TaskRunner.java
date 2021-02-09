@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
+import java.util.List;
 
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
@@ -187,8 +188,12 @@ public abstract class TaskRunner<T> {
 
     /**
      * Here all <tt>{@link LoopTask}s</tt> must be created.
+     * <br><br>
+     * For <tt>LoopTasks</tt> that require {@link ILoopTaskSuccessChecker} use
+     * {@link TaskRunner#findRunSetter(Class, List)} and pass retrieved <tt>ILoopTaskSuccessChecker</tt>
+     * to methods creating the tasks.
      */
-    protected abstract void createTasks();
+    protected abstract void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr);
 
 
     /**
@@ -212,11 +217,23 @@ public abstract class TaskRunner<T> {
 
     // CONSTRUCTOR, INIT
     // ==============================================================================================
+
+    /**
+     *
+     * @param config
+     * @param storage
+     * @param utilsTime
+     * @param engine
+     * @param runSettersArr nullable if no <tt>LoopTasks</tt> in this implementation of <tt>TaskRunner</tt>
+     *                       use <tt>nextRunSetters</tt>; otherwise all <tt>ILoopTaskSuccessCheckers</tt>
+     *                       needed for this <tt>TaskRunner LoopTasks</tt> must be passed here.
+     */
     public TaskRunner(
             @NotNull Config config,
             @NotNull StorageBase storage,
             @NotNull UtilsTime utilsTime,
-            @NotNull TaskRunnerEngine<T> engine) {
+            @NotNull TaskRunnerEngine<T> engine,
+            @Nullable ILoopTaskSuccessChecker ... runSettersArr) {
 
         this.config = config;
         this.utilsTime = utilsTime;
@@ -226,7 +243,7 @@ public abstract class TaskRunner<T> {
         setIsVoidInputType();
         engine.setListener(this);
 
-        createTasks();
+        createTasks(runSettersArr);
         restoreTaskParamsFromStorage();
     }
 
@@ -576,7 +593,7 @@ public abstract class TaskRunner<T> {
      */
     private long timeToNextRun(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.getTimeNextRun(): " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
+        System.out.println("\t=> timeToNextRun: timeNow: " + timeNow % 10000 + ", task.timeNextRun: " + task.getTimeNextRun() % 10000 + ", task: " + task.id);
 
         return Math.max(
                 task.getTimeNextRun() - timeNow,
@@ -584,26 +601,28 @@ public abstract class TaskRunner<T> {
     }
 
 
-    /** ENABLE / DISABLE TASKS */
+    /**
+     * ENABLE / DISABLE TASKS
+     */
     // =============================================================================================
     // TODO test it
     public void enableTaskRepsLimited(@NotNull Enum<?> id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED,TAG );
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
     }
 
     // TODO test it
     public void enableTaskRepsUnlimited(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED,TAG );
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
     }
 
     // TODO test it
     public void enableTaskSingleRun(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
-            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN,TAG );
+            throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
     }
 
@@ -660,12 +679,12 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
 
-    private boolean readFirstCreation() {
+    private boolean readIsFirstCreation() {
         return storage.readBool(makeStorageId_firstAppCreation(), true);
     }
 
-    private void storeFistCreation() {
-        storage.commitBool(makeStorageId_firstAppCreation(), true);
+    private void storeNotFirstCreation() {
+        storage.commitBool(makeStorageId_firstAppCreation(), false);
     }
 
     // ---------------------------------------------------------------------------------------------
@@ -677,7 +696,7 @@ public abstract class TaskRunner<T> {
         return id.name() + "_interval";
     }
 
-    public static String makeStorageId_timeNext(@NotNull Enum<?> id) {
+    public static String makeStorageId_timeNextRun(@NotNull Enum<?> id) {
         return id.name() + "_timeNextRun";
     }
 
@@ -686,7 +705,7 @@ public abstract class TaskRunner<T> {
     }
 
     public String makeStorageId_firstAppCreation() {
-        return getClass().getSimpleName() + "_recreation";
+        return getClass().getSimpleName() + "_firstAppCreation";
     }
 
 
@@ -731,13 +750,30 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
+    /**
+     * Use this method in {@link TaskRunner#createTasks(ILoopTaskSuccessChecker...)} to retrieve the one
+     * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
+     * <tt>LoopTask</tt>
+     * @param runSetterClass class of the <tt>ILoopTaskSuccessChecker</tt> we want to get from the array
+     * @param runSettersList list of all <tt>ILoopTaskSuccessCheckers</tt> needed for this
+     *                       <tt>TaskRunner LoopTasks</tt>.
+     * @return one <tt>ILoopTaskSuccessChecker</tt>
+     */
+    protected ILoopTaskSuccessChecker findRunSetter(@NotNull Class<? extends ILoopTaskSuccessChecker> runSetterClass,
+                                                    @NotNull List<ILoopTaskSuccessChecker> runSettersList) {
+        for (ILoopTaskSuccessChecker runSetter : runSettersList)
+            if (runSetterClass.isAssignableFrom(runSetter.getClass()))
+                return runSetter;
+        throw MException.get(EProdException.RUN_SETTER_NOT_FOUND, " runSetterClass: " + runSetterClass.getSimpleName(), TAG);
+    }
+
     // TODO android test tasks' params at creation and then at app-kill -> recreation
-    private void restoreTaskParamsFromStorage() {
-        if (!readFirstCreation()) {
+    protected void restoreTaskParamsFromStorage() {
+        if (readIsFirstCreation())
+            storeNotFirstCreation();
+        else
             for (LoopTask task : tasks)
                 task.readParams();
-            storeFistCreation();
-        }
     }
 
     protected LoopTask getTask(@NotNull Enum<?> id) {

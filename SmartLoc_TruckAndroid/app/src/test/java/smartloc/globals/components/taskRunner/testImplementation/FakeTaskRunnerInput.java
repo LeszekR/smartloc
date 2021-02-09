@@ -5,9 +5,11 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
@@ -42,22 +44,15 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
             @NonNull FakeTaskOwner fakeTaskOwner,
             @NonNull FakeTaskOwnerWithSuccess fakeTaskOwnerWithSuccess) {
 
-        super(config, storage, utilsTime, engine);
+        super(config, storage, utilsTime, engine, fakeTaskOwnerWithSuccess);
 
         this.fakeTaskOwner = fakeTaskOwner;
         this.fakeTaskOwnerWithSuccess = fakeTaskOwnerWithSuccess;
-
-        // Here input_2 and input_4 now have been created with null ILoopSuccessChecker - here we repeat
-        // createTasks() with existing ILoopSuccessChecker (fakeTaskOwnerWithSuccess)
-//        LoopTask instantRunTask = tasks.get(0);
-        tasks.clear();
-//        tasks.add(instantRunTask);
-        createTasks();
     }
 
 
     @Override
-    protected void createTasks() {
+    protected void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr) {
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT,
                 FakeConfig.UNIT_1,

@@ -15,6 +15,7 @@ import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -108,7 +109,7 @@ public class LocTracker extends TaskRunner<Location> {
     // TASK_RUNNER
     //==============================================================================================
     @Override
-    protected void createTasks() {
+    protected void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr) {
         addRepsUnlimitedTask(
                 ELocTask.SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,

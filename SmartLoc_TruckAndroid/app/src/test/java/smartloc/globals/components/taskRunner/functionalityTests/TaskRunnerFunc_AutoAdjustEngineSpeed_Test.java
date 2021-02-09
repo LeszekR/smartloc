@@ -50,11 +50,11 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
                 /* 3 */ + interval1 / 2 + timeRunTasks
-                /* 4 */ + timeRestartEngine + (interval3 - interval1) + timeRunTasks
+                /* 4 */ + timeNewTimerTask + (interval3 - interval1) + timeRunTasks
                 /* 5 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
@@ -120,14 +120,14 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
 
         // when
         timeoutMs_SHORT =
-                /* 1 */ timeRestartEngine + timeRunTasks + timeRestartEngine
+                /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 + timeRunTasks
                 /* 5 */ + interval1 / 2;
         timeoutMs_LONG = timeoutMs_SHORT
                 /* 6 */ + interval1 / 2 + timeRunTasks
-                /* 7 */ + timeRestartEngine + (interval4 - interval1) + timeRunTasks
+                /* 7 */ + timeNewTimerTask + (interval4 - interval1) + timeRunTasks
                 /* test */ + interval1 / 2;
 
         waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, interval1 / 10);
