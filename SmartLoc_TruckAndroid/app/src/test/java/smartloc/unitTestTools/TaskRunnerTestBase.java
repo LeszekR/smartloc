@@ -104,7 +104,14 @@ public class TaskRunnerTestBase {
         prepTask(fConfig, false, 0, 0, void_1_nReps_2);
         prepTask(fConfig, false, 0, 0, void_2_single_runSetter);
         prepTask(fConfig, false, 0, 0, void_3_nReps_1);
-        prepTask(fConfig, false, 3, 0, void_4_nReps_3_runSetter);
+        prepTask(fConfig, false, 0, 0, void_4_nReps_3_runSetter);
+
+        prepTask(fConfig, false, 0, input_1_unlimit);
+        prepTask(fConfig, false, 0, input_1_unlimit_runSetter);
+        prepTask(fConfig, false, 0, 0, input_1_nReps_9_runSetter);
+        prepTask(fConfig, false, 0, 0, input_2_nReps_2);
+        prepTask(fConfig, false, 0, input_2_unlimit);
+        prepTask(fConfig, false, 0, 0, input_2_single_runSetter);
 
         prepTask(fConfig, false, 0, input_2_single_runSetter);
 

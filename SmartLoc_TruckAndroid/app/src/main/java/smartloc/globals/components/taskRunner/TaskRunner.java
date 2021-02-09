@@ -65,7 +65,7 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  *     rythm set by its <tt>interval</tt>,</li>
  *
  *     <li>To qualify <tt>LoopTask</tt> for current {@link TaskRunner#runAllTasks(Object)} <tt>TaskRunner</tt>
- *     checks if the task is due now. This is done in {@link TaskRunner#isDue(LoopTask, long)}
+ *     checks if the task is due now. This is done in {@link TaskRunner#isTaskDue(LoopTask, long)}
  *     where <tt>TaskRunner</tt> attempts to accommodate for clock imprecision by adding
  *     {@link Config#INTERVAL_MARGIN} to current {@link System#currentTimeMillis()}. Unless the
  *     time difference caused by the clock is bigger than <tt>Config.INTERVAL_MARGIN</tt> this will
@@ -346,7 +346,7 @@ public abstract class TaskRunner<T> {
      * Sets each <tt>task.getTimeNextRun()</tt> by adding <tt>task.getInterval()</tt> to <tt>timeNow</tt>
      *
      * @param timeNow time when {@link TaskRunner#runAllTasks(Object)} started. This time-point is passed
-     *                along to {@link TaskRunner#isDue(LoopTask, long)} where it is used
+     *                along to {@link TaskRunner#isTaskDue(LoopTask, long)} where it is used
      *                as reference time-point for calculating {@link LoopTask#getTimeNextRun()}.
      *                <br><br>
      *                Every time <tt>runAllTasks()</tt> finished its tasks-run-loop it calls
@@ -367,7 +367,7 @@ public abstract class TaskRunner<T> {
             System.out.println("  === TaskRuner.getRunList() ==> time: " + getTimeMs() + " =================");
 
             for (LoopTask task : tasks)
-                if (task.isActive() && isDue(task, timeNow))
+                if (task.isActive() && isTaskDue(task, timeNow))
                     runList.add(task);
         }
         return runList;
@@ -390,9 +390,9 @@ public abstract class TaskRunner<T> {
      * @param timeNow time of current call to <tt>runAllTasks()</tt>
      * @return <tt>true</tt> if <tt>Looptask.getTimeNextRun()</tt> is due
      */
-    private boolean isDue(@NotNull LoopTask task, long timeNow) {
+    private boolean isTaskDue(@NotNull LoopTask task, long timeNow) {
         // TODO test-cleanup: remove log after tests
-        System.out.println("isDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
+        System.out.println("isTaskDue(): timeNow: " + timeNow % 100000 + ", task.timeNextRun: " + task.getTimeNextRun() % 100000 + ", task: " + task.id);
 
         return task.getTimeNextRun() < timeNow + loopInterval + config.INTERVAL_MARGIN;
     }
@@ -420,8 +420,8 @@ public abstract class TaskRunner<T> {
             runTask(task.id, null);
             setTaskNrepsIntervalTime(task, timeNow);
         } else {
-            // DO NOT run input-dependent task DIRECTLY - instead make it late - that will restart
-            // TaskRunnerEngine which must first yield input for the task before running it.
+            // DO NOT run input-dependent task DIRECTLY - instead make it due now - that will restart
+            // TaskRunnerEngine which will first yield input for the task before running it.
             task.setTimeNextRun(-1);
         }
     }

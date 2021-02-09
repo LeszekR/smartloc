@@ -71,10 +71,10 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
     @Override
     protected void createTasks(ILoopTaskSuccessChecker... runSettersArr) {
         addVoid_1_unlimit(true);
-        addVoid_1_nReps_2(true);
+        addVoid_1_nReps_2(false);
         addVoid_2_single_runSetter(true, findRunSetter(FakeTaskOwnerWithSuccess.class, Arrays.asList(runSettersArr)));
         addVoid_3_nReps_1(true);
-        addVoid_4_nReps_3_runSetter(true, findRunSetter(FakeTaskOwnerWithSuccess.class, Arrays.asList(runSettersArr)));
+        addVoid_4_nReps_3_runSetter(false, findRunSetter(FakeTaskOwnerWithSuccess.class, Arrays.asList(runSettersArr)));
     }
 
 

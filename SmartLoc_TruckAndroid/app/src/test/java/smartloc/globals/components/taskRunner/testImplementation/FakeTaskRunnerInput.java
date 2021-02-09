@@ -58,7 +58,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 FakeConfig.UNIT_1,
                 null,
                 this::INPUT_1_UNLIMIT_callback,
-                false);
+                true);
 
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT_RUNSETTER,
@@ -80,7 +80,8 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
                 FakeConfig.UNIT_2,
                 null,
                 this::INPUT_2_NREPS_2_callback,
-                2, false);
+                2,
+                true);
 
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_2_UNLIMIT,
