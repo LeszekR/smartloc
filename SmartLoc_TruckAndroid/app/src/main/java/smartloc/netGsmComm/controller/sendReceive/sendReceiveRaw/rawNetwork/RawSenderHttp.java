@@ -191,6 +191,14 @@ public class RawSenderHttp {
         // Server rejected the message
         if (statusCode != HttpURLConnection.HTTP_OK) {
 
+            // TODO - patrz to samo TODO w Sender
+            //  1. Sender - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
+            //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji; jeśli
+            //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji
+            //     po którym wraca http response failure i trafia w próżnię bo aplikacja nie działa -> teraz
+            //     takie packets zostają zgubione)
+            //  2. Sender - wysyłać pilne packets co 5 s
+
             // merge packets which failed to be sent back with new ones that were added
             // to MainStorage while they waited for their http response
             for (Packet packet : sentPackets)
@@ -198,6 +206,8 @@ public class RawSenderHttp {
 
             // record error-response for the user to see it
             reqsStorage.setLastNetworkRequestStatus(new LastNetworkRequestStatus(statusCode, response, usedPassword));
+
+            // TODO activate Sender.trySendScheduledPackets() on delivery failure, so MainLoop speeds-up sending
         }
 
         // Succesful transmission to server

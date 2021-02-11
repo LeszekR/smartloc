@@ -253,24 +253,6 @@ public abstract class TaskRunner<T> {
         restoreTaskParamsFromStorage();
     }
 
-    // TODO
-    //  1. TaskRunner zrobić synchronized wszędzie gdzie potrzeba (albo Observer) - na wypadek gdyby
-    //     timery się nałożyły / oraz gdy enableTask, disableTask które lecą z innych wątków
-    //  2. TaskRunner
-    //   - po enableTask z nextRunSetter zagęścić loopInterval do 5s? zwolnić dopiero po
-    //     sukcesie
-    //   - oraz przed getRunList() ponownie odpytać ostatnio wykonane taski z nextRunSetter czy mają
-    //     sukces - po asynchronicznym wykonaniu mogły jednak się nie udać i wtedy przywrócić taki
-    //     task + test tego (np. nie obniżać nReps dla task z nextRunSetter aż do następnego click
-    //     TaskRunnera - a tam przed getRunList() sprawdzić czy sukces i tylko wtedy dopiero
-    //     zmniejszyć nReps)
-    //  4. Sender / Scheduler ? - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
-    //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji, jeśli
-    //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji
-    //     po którym wraca http response failure i trafia w próżnię bo aplikacja nie działa -> teraz
-    //     takie packets zostają zgubione)
-    //  5. Sender / Scheduler ? - wysyłać pilne packets co 5 s
-
 
     /** RUN, STOP */
     // ==============================================================================================
@@ -794,7 +776,7 @@ public abstract class TaskRunner<T> {
      * @return one <tt>ILoopTaskSuccessChecker</tt>
      */
     @Nullable
-    private ILoopTaskSuccessChecker findRunSetter(@NotNull Class<? extends ILoopTaskSuccessChecker> runSetterClass) {
+    private ILoopTaskSuccessChecker findRunSetter(@Nullable Class<? extends ILoopTaskSuccessChecker> runSetterClass) {
 
         if (runSetterClass == null)
             return null;

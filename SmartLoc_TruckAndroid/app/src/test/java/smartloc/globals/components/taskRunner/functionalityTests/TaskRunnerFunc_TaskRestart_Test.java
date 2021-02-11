@@ -422,7 +422,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         printCaseSeparator(2);
 
         // with
-        prepTask(fConfig, false, 0, void_1_unlimit);
+//        prepTask(fConfig, false, 0, void_1_unlimit);
 
         taskOwnerWithSuccess.getSuccessMap().put(EFakeTask.VOID_4_NREPS_3_RUNSETTER, true);
         prepTask(fConfig, true, 10, 0, void_4_nReps_3_runSetter);
@@ -431,20 +431,20 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // when
         timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
-                /* 2 */ + interval3 - (interval1 / 3);
+                /* A */ + interval3 - (interval1 / 3);
         timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
-                /* 4 */ + interval1;
+                /* B */ + interval1;
         timeoutMs_D = timeoutMs_B
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
                 /* 7 */ + interval3 + timeRunTasks
-                /* test */ + interval1 / 2;
+                /* test */ + interval2;
 
-        // engine_____  --S-------ci--------\--------\--------\--
-        // interval: 1  --\-------0---------2--------3-----------  // void_4 does NOT run its original 10 nReps
-        // interval: 3  --\--------\--------\--------\--------\--
-        //              --1-------23--4-----5--------6--------7--
+        // engine_____  --S-------ci--------\--------\--------\-----
+        // interval: 1  --\-------0---------2--------3--------------  // void_4 does NOT run its original 10 nReps
+        // interval: 3  --\--------\--------\--------\--------\-----
+        //              --1-------A2--B-----3--------4--------5-----
 
         waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
         waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
@@ -562,14 +562,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
                 /* B */ + interval1 / 4;
         timeoutMs_D = timeoutMs_B
                 /* 4 */ + interval1 / 2 + timeRunTasks
-                /* 5 */ + interval1 / 2 + timeRunTasks
+                /* 5 */ + interval1 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
                 /* 8 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
         // engine_____  --S--\--\--\--\--\--\--\-
-        // interval: 2  --\--2--20-2--\--3-------  // void_1 does NOT run its original 10 nReps
+        // interval: 1  --\--\--\0-\--\--3-------  // input_1 does NOT run its original 10 nReps
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3AB4--5--6--7--8-
 

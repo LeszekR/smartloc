@@ -9,6 +9,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import lombok.Getter;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.configuration.Config;
 import smartloc.main.model.AppState;
@@ -35,7 +36,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     private final Config config;
     private final AppState appState;
-    private final RawSender rawSender;
+    @Getter private final RawSender rawSender;
     private final RawSenderHttp rawSenderHttp;
     private final RawSenderSms rawSenderSms;
     private final SendStorage sendStorage;
@@ -74,7 +75,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     // =============================================================================================
     @Override
     public boolean hasSuccess(Enum<?> id) {
-        // TODO return true if SEND_OLD_PACKETS was successfull - all old packets have been sent
+        // TODO return true if SEND_OLD_PACKETS was successful - all old packets have been sent
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;
@@ -96,6 +97,14 @@ public class Sender implements ILoopTaskSuccessChecker {
      * First will try to send them via locProviderNet, if that fails - via sms.
      */
     public void trySendScheduledPackets() {
+
+        // TODO
+        //  1. Sender - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
+        //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji; jeśli
+        //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji
+        //     po którym wraca http response failure i trafia w próżnię bo aplikacja nie działa -> teraz
+        //     takie packets zostają zgubione)
+        //  2. Sender - wysyłać pilne packets co 5 s
 
         Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.isEmpty())
@@ -232,12 +241,5 @@ public class Sender implements ILoopTaskSuccessChecker {
             compositePackets.add(compositePacketFactory.get(remainingPackets));
 
         return compositePackets;
-    }
-
-    //Getters
-    //==============================================================================================
-    @NonNull
-    public RawSender getRawSender() {
-        return rawSender;
     }
 }

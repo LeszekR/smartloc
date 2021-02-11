@@ -133,6 +133,8 @@ public class TaskRunnerTestBase {
 
     @After
     public void tearDown() {
+        runnerVoid.stopTaskLoop();
+        runnerInput.stopTaskLoop();
         fStorage = null;
         runnerVoid = null;
         runnerInput = null;
