@@ -6,11 +6,9 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.LocTracker;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -55,7 +53,7 @@ public class MainLoop extends TaskRunner<Void> {
             @NonNull SchedulerPositionedWaitingRoom waitingRoom,
             @NonNull Sender sender) {
 
-        super(config, mainStorage, utilsTime, mainLoopEngine);
+        super(config, mainStorage, utilsTime, mainLoopEngine, reminders, waitingRoom, sender);
 
         this.appState = appState;
         this.locTracker = locTracker;
@@ -93,7 +91,7 @@ public class MainLoop extends TaskRunner<Void> {
 
 
     @Override
-    protected void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr) {
+    protected void createTasks() {
 
         // REQUIREMENTS
         // ...........................................................................
@@ -165,7 +163,7 @@ public class MainLoop extends TaskRunner<Void> {
         addSingleRunTask(
                 EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
                 config.INTERVAL_CHECK_LOCATING_RESTORED,
-                waitingRoom,
+                SchedulerPositionedWaitingRoom.class,
                 this::releasePacketsIfLocatingRestored,
                 false);
 
@@ -194,7 +192,7 @@ public class MainLoop extends TaskRunner<Void> {
         addSingleRunTask(
                 EMainTask.SEND_OLD_PACKETS_NOW,
                 config.INTERVAL_SEND_OLD_PACKETS_NOW,
-                sender,
+                Sender.class,
                 this::sendOldPacketsNow,
                 false);
 
@@ -204,7 +202,7 @@ public class MainLoop extends TaskRunner<Void> {
         addRepsUnlimitedTask(
                 EMainTask.REMINDER,
                 config.INTERVAL_REMINDER,
-                reminders,
+                Reminders.class,
                 this::reminder,
                 false);
 
@@ -213,133 +211,6 @@ public class MainLoop extends TaskRunner<Void> {
                 config.INTERVAL_DELETE_OLD_MSGS,
                 null,
                 this::deleteOldMsgs);
-//
-//        // REQUIREMENTS
-//        // ...........................................................................
-//        addNewTask(
-//                EMainTask.CHECK_REQUIREMENTS,
-//                config.INTERVAL_CHECK_REQUIREMENTS,
-//                true, true, null,
-//                null,
-//                this::checkRequirements);
-//
-//        addNewTask(
-//                EMainTask.SLOW_DOWN_CHECK_REQS,
-//                config.INTERVAL_SLOW_DOWN_CHECK_REQS,
-//                false, false, 0,
-//                null,
-//                this::slowDownCheckReqs);
-//
-//
-//        // SERVER AND AUTHENTICATION
-//        // ...........................................................................
-//        addNewTask(
-//                EMainTask.CHECK_SERVER,
-//                config.INTERVAL_CHECK_SERVER,
-//                true, false, null,
-//                null,
-//                this::checkServer);
-//
-//        addNewTask(
-//                EMainTask.AUTHENTICATION,
-//                config.INTERVAL_AUTHENTICATION,
-//                false, false, null,
-//                null,
-//                this::authentication);
-//
-//        // TODO is it possible that checking authentication hangs indefinitely? should it be stopped
-//        //  then? Or is it sufficient that it only runs when there is network and firebase token is empty?
-//        //  Check, correct if should.
-//
-//
-//        // TRACKING
-//        // ...........................................................................
-//        addNewTask(
-//                EMainTask.CHECK_TRACKING,
-//                config.INTERVAL_CHECK_TRACKING,
-//                true, true, null,
-//                null,
-//                this::checkTracking);
-//
-//        addNewTask(
-//                EMainTask.TRY_START_TRACKING,
-//                config.INTERVAL_TRY_START_TRACKING,
-//                true, false, null,
-//                null,
-//                this::tryStartTracking);
-//
-//        addNewTask(
-//                EMainTask.AUTOSTART_TRACKING,
-//                config.INTERVAL_AUTOSTART_TRACKING,
-//                true, false, 0,
-//                null,
-//                this::autostartTracking);
-//
-//        addNewTask(
-//                EMainTask.SLOW_DOWN_TRACKING,
-//                config.INTERVAL_SLOW_DOWN_TRACKING,
-//                false, false, 0,
-//                null,
-//                this::slowDownTracking);
-//
-//
-//        // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
-//        // ...........................................................................
-//        addNewTask(
-//                EMainTask.RELEASE_PACKETS_IF_LOCATING_RESTORED,
-//                config.INTERVAL_CHECK_LOCATING_RESTORED,
-//                false, false, 0,
-//                waitingRoom,
-//                this::releasePacketsIfLocatingRestored);
-//
-//
-//        // SENDING
-//        // ...........................................................................
-//        addNewTask(
-//                EMainTask.TRY_SEND_NOW,
-//                config.INTERVAL_TRY_SEND_NOW,
-//                true, true, null,
-//                null,
-//                this::trySendNow);
-//
-//        addNewTask(
-//                EMainTask.TRY_SEND_ROUTE_VIA_NETWORK,
-//                config.INTERVAL_TRY_SEND_ROUTE_VIA_NETWORK,
-//                true, true, null,
-//                // TODO add success checker, then on fail will try every minute until success
-//                null,
-//                this::trySendRouteViaNetwork);
-//
-//        addNewTask(
-//                EMainTask.CHECK_OLD_PACKETS,
-//                config.INTERVAL_CHECK_OLD_PACKETS,
-//                true, true, null,
-//                null,
-//                this::checkOldPackets);
-//
-//        addNewTask(
-//                EMainTask.SEND_OLD_PACKETS_NOW,
-//                config.INTERVAL_SEND_OLD_PACKETS_NOW,
-//                true, false, null,
-//                sender,
-//                this::sendOldPacketsNow);
-//
-//
-//        // REMINDERS
-//        // ...........................................................................
-//        addNewTask(
-//                EMainTask.REMINDER,
-//                config.INTERVAL_REMINDER,
-//                false, false, null,
-//                reminders,
-//                this::reminder);
-//
-//        addNewTask(
-//                EMainTask.DELETE_OLD_MSGS,
-//                config.INTERVAL_DELETE_OLD_MSGS,
-//                true, true, null,
-//                null,
-//                this::deleteOldMsgs);
     }
 
 

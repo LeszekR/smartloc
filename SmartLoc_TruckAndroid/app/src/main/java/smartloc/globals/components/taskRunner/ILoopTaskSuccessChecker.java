@@ -16,7 +16,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
  * Each such <tt>LoopTask</tt> must implement <tt>{@link ILoopTaskSuccessChecker}</tt> or
  * <tt>Exception</tt> will be thrown at runtime.
  * <br>
- * <tt>TaskRunner</tt> implementation should call <tt>{@link TaskRunner#setTaskActive}(taskId, true)</tt>
+ * <tt>TaskRunner</tt> implementation should call <tt>{@link LoopTask#setActive(boolean)}</tt>
  * on each <tt>LoopTask</tt> whose {@link ILoopTaskSuccessChecker#hasSuccess(Enum)} returns <tt>true</tt>,
  * what means that this <tt>LoopTask</tt> is not finished and should be enabled.
  * <br><br>
@@ -35,7 +35,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
  * <br>
  *     Leave unimplemented if redundant for given implementation.
  * <br><br>
- *     Example:<br><tt>{@link LocTracker}<tt> - must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt>
+ *     Example:Main<br><tt>{@link LocTracker}<tt> - must check whether <tt>{@link SchedulerPositionedWaitingRoom}</tt>
  * is not empty - and if so then must enable  </tt>RELEASE_PACKETS_WITH_POSITION</tt>  task.
  * This can happen if the app was killed while some <tt>Packets</tt> were waiting for fresh
  * <tt>Location</tt>.

@@ -373,11 +373,11 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         // ...........................................................
 
         runnerVoid.getTasks().clear();
-        runnerVoid.addVoid_4_nReps_3_runSetter(true, taskOwnerWithSuccess).setTimeNextRun(0);
+        runnerVoid.addVoid_4_nReps_3_runSetter(true, taskOwnerWithSuccess.getClass()).setTimeNextRun(0);
         runnerVoid.addVoid_3_nReps_1(true).setTimeNextRun(0);
         runnerVoid.addVoid_1_unlimit(true).setTimeNextRun(0);
         runnerVoid.addVoid_3_nReps_1(true).setTimeNextRun(0);
-        runnerVoid.addVoid_4_nReps_3_runSetter(true, taskOwnerWithSuccess).setTimeNextRun(0);
+        runnerVoid.addVoid_4_nReps_3_runSetter(true, taskOwnerWithSuccess.getClass()).setTimeNextRun(0);
 
         runnerVoid.runAllTasks(null);
         assertFalse(engineVoid.isRunning());

@@ -3,7 +3,6 @@ package smartloc.globals.components.taskRunner.testImplementation;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -69,12 +68,12 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
 
 
     @Override
-    protected void createTasks(ILoopTaskSuccessChecker... runSettersArr) {
+    protected void createTasks() {
         addVoid_1_unlimit(true);
         addVoid_1_nReps_2(false);
-        addVoid_2_single_runSetter(true, findRunSetter(FakeTaskOwnerWithSuccess.class, Arrays.asList(runSettersArr)));
+        addVoid_2_single_runSetter(true, FakeTaskOwnerWithSuccess.class);
         addVoid_3_nReps_1(true);
-        addVoid_4_nReps_3_runSetter(false, findRunSetter(FakeTaskOwnerWithSuccess.class, Arrays.asList(runSettersArr)));
+        addVoid_4_nReps_3_runSetter(false, FakeTaskOwnerWithSuccess.class);
     }
 
 
@@ -174,11 +173,11 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         return tasks.get(tasks.size() - 1);
     }
 
-    public LoopTask addVoid_2_single_runSetter(boolean active, ILoopTaskSuccessChecker ownerWithSuccess) {
+    public LoopTask addVoid_2_single_runSetter(boolean active, Class<? extends ILoopTaskSuccessChecker> ownerWithSuccessClass) {
         addSingleRunTask(
                 EFakeTask.VOID_2_SINGLE_RUNSETTER,
                 FakeConfig.UNIT_2,
-                ownerWithSuccess,
+                ownerWithSuccessClass,
                 this::VOID_2_SINGLE_RUNSETTER,
                 active);
         return tasks.get(tasks.size() - 1);
@@ -195,11 +194,12 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         return tasks.get(tasks.size() - 1);
     }
 
-    public LoopTask addVoid_4_nReps_3_runSetter(boolean active, ILoopTaskSuccessChecker ownerWithSuccess) {
+    public LoopTask addVoid_4_nReps_3_runSetter(boolean active, Class<? extends ILoopTaskSuccessChecker> ownerWithSuccessClass) {
+//    public LoopTask addVoid_4_nReps_3_runSetter(boolean active, ILoopTaskSuccessChecker ownerWithSuccess) {
         addRepsLimitedTask(
                 EFakeTask.VOID_4_NREPS_3_RUNSETTER,
                 FakeConfig.UNIT_4,
-                ownerWithSuccess,
+                ownerWithSuccessClass,
                 this::VOID_4_NREPS_RUNSETTER_callback,
                 3,
                 active);

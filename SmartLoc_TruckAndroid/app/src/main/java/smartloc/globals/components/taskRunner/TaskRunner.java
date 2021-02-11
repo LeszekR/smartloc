@@ -4,6 +4,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.lang.reflect.ParameterizedType;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import androidx.annotation.Nullable;
@@ -187,13 +188,15 @@ public abstract class TaskRunner<T> {
     // ==============================================================================================
 
     /**
-     * Here all <tt>{@link LoopTask}s</tt> must be created.
-     * <br><br>
-     * For <tt>LoopTasks</tt> that require {@link ILoopTaskSuccessChecker} use
-     * {@link TaskRunner#findRunSetter(Class, List)} and pass retrieved <tt>ILoopTaskSuccessChecker</tt>
-     * to methods creating the tasks.
+     * Here all <tt>{@link LoopTask}s</tt> must be created with the use of:
+     * <ul>
+     * <li>{@link TaskRunner#addSingleRunTask(Enum, long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsLimitedTask(Enum, long, Class, Runnable, Integer, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsUnlimitedTask(Enum, long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addPermanentTask(Enum, long, Class, Runnable)} </li>
+     * </ul>
      */
-    protected abstract void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr);
+    protected abstract void createTasks();
 
 
     /**
@@ -214,39 +217,42 @@ public abstract class TaskRunner<T> {
      */
     protected abstract ProblemArr checkProblems();
 
+    private final List<ILoopTaskSuccessChecker> runSettersList;
 
-    // CONSTRUCTOR, INIT
+
+    /** CONSTRUCTOR, INIT */
     // ==============================================================================================
 
     /**
-     *
      * @param config
      * @param storage
      * @param utilsTime
      * @param engine
      * @param runSettersArr nullable if no <tt>LoopTasks</tt> in this implementation of <tt>TaskRunner</tt>
-     *                       use <tt>nextRunSetters</tt>; otherwise all <tt>ILoopTaskSuccessCheckers</tt>
-     *                       needed for this <tt>TaskRunner LoopTasks</tt> must be passed here.
+     *                      use <tt>nextRunSetters</tt>; otherwise all <tt>ILoopTaskSuccessCheckers</tt>
+     *                      needed for this <tt>TaskRunner LoopTasks</tt> must be passed here.
      */
     public TaskRunner(
             @NotNull Config config,
             @NotNull StorageBase storage,
             @NotNull UtilsTime utilsTime,
             @NotNull TaskRunnerEngine<T> engine,
-            @Nullable ILoopTaskSuccessChecker ... runSettersArr) {
+            @Nullable ILoopTaskSuccessChecker... runSettersArr) {
 
         this.config = config;
         this.utilsTime = utilsTime;
         this.engine = engine;
         this.storage = storage;
 
+        runSettersList = Arrays.asList(runSettersArr);
+
         setIsVoidInputType();
         engine.setListener(this);
 
-        createTasks(runSettersArr);
+        createTasks();
         restoreTaskParamsFromStorage();
     }
-    
+
     // TODO
     //  1. TaskRunner zrobić synchronized wszędzie gdzie potrzeba (albo Observer) - na wypadek gdyby
     //     timery się nałożyły / oraz gdy enableTask, disableTask które lecą z innych wątków
@@ -264,10 +270,9 @@ public abstract class TaskRunner<T> {
     //     po którym wraca http response failure i trafia w próżnię bo aplikacja nie działa -> teraz
     //     takie packets zostają zgubione)
     //  5. Sender / Scheduler ? - wysyłać pilne packets co 5 s
-    
 
 
-    // RUN, STOP
+    /** RUN, STOP */
     // ==============================================================================================
 
     /**
@@ -289,46 +294,48 @@ public abstract class TaskRunner<T> {
     }
 
 
-    // CREATE, DELETE, ENABLE, DISABLE TASKS
+    /**
+     * CREATE, DELETE, ENABLE, DISABLE TASKS
+     */
     // ==============================================================================================
-    protected void addPermanentTask(
+    protected void addSingleRunTask(
             @NotNull Enum<?> id,
             long interval,
-            @Nullable ILoopTaskSuccessChecker nextRunSetter,
-            @NotNull Runnable callback) {
-
-        tasks.add(new LoopTaskPermanent(storage, config, id, nextRunSetter, callback, interval));
-    }
-
-    protected void addRepsUnlimitedTask(
-            @NotNull Enum<?> id,
-            long interval,
-            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsUnlimited(storage, config, id, nextRunSetter, callback, interval, active));
+        tasks.add(new LoopTaskSingleRun(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
     }
 
     protected void addRepsLimitedTask(
             @NotNull Enum<?> id,
             long interval,
-            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             @NotNull Integer nReps,
             boolean active) {
 
-        tasks.add(new LoopTaskRepsLimited(storage, config, id, nextRunSetter, callback, interval, nReps, active));
+        tasks.add(new LoopTaskRepsLimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, nReps, active));
     }
 
-    protected void addSingleRunTask(
+    protected void addRepsUnlimitedTask(
             @NotNull Enum<?> id,
             long interval,
-            @Nullable ILoopTaskSuccessChecker nextRunSetter,
+            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
             boolean active) {
 
-        tasks.add(new LoopTaskSingleRun(storage, config, id, nextRunSetter, callback, interval, active));
+        tasks.add(new LoopTaskRepsUnlimited(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval, active));
+    }
+
+    protected void addPermanentTask(
+            @NotNull Enum<?> id,
+            long interval,
+            @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
+            @NotNull Runnable callback) {
+
+        tasks.add(new LoopTaskPermanent(storage, config, id, findRunSetter(nextRunSetterClass), callback, interval));
     }
 
 
@@ -336,10 +343,12 @@ public abstract class TaskRunner<T> {
      * RUN TASKS
      */
     // ==============================================================================================
+
     /**
      * <tt>Synchronized</tt> in case like {@link LocTracker} who has 2 engines to toggle between.
      * If one egine runs tasks (in its <tt>Thread</tt>), and at this moment the other is started
      * then they can get race conditions in <tt>runAllTasks()</tt>.
+     *
      * @param input
      */
     public synchronized void runAllTasks(T input) {
@@ -775,20 +784,25 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
+
     /**
-     * Use this method in {@link TaskRunner#createTasks(ILoopTaskSuccessChecker...)} to retrieve the one
+     * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
      * <tt>LoopTask</tt>
+     *
      * @param runSetterClass class of the <tt>ILoopTaskSuccessChecker</tt> we want to get from the array
-     * @param runSettersList list of all <tt>ILoopTaskSuccessCheckers</tt> needed for this
-     *                       <tt>TaskRunner LoopTasks</tt>.
      * @return one <tt>ILoopTaskSuccessChecker</tt>
      */
-    protected ILoopTaskSuccessChecker findRunSetter(@NotNull Class<? extends ILoopTaskSuccessChecker> runSetterClass,
-                                                    @NotNull List<ILoopTaskSuccessChecker> runSettersList) {
+    @Nullable
+    private ILoopTaskSuccessChecker findRunSetter(@NotNull Class<? extends ILoopTaskSuccessChecker> runSetterClass) {
+
+        if (runSetterClass == null)
+            return null;
+
         for (ILoopTaskSuccessChecker runSetter : runSettersList)
             if (runSetterClass.isAssignableFrom(runSetter.getClass()))
                 return runSetter;
+
         throw MException.get(EProdException.RUN_SETTER_NOT_FOUND, " runSetterClass: " + runSetterClass.getSimpleName(), TAG);
     }
 

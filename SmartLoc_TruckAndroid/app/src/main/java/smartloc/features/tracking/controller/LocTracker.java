@@ -15,7 +15,6 @@ import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -86,7 +85,7 @@ public class LocTracker extends TaskRunner<Location> {
             @NonNull SchedulerMailbox schedulerMailbox,
             @NonNull SchedulerPositionedWaitingRoom waitingRoom) {
 
-        super(config, locStorage, utilsTime, locProvider);
+        super(config, locStorage, utilsTime, locProvider, waitingRoom);
 
         this.main = main;
         this.config = config;
@@ -109,7 +108,7 @@ public class LocTracker extends TaskRunner<Location> {
     // TASK_RUNNER
     //==============================================================================================
     @Override
-    protected void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr) {
+    protected void createTasks() {
         addRepsUnlimitedTask(
                 ELocTask.SAVE_POSITION,
                 config.INTERVAL_TRACKING_SLOW,
@@ -120,7 +119,7 @@ public class LocTracker extends TaskRunner<Location> {
         addSingleRunTask(
                 ELocTask.RELEASE_PACKETS_WITH_POSITION,
                 config.INTERVAL_TRACKING_IMMEDIATE,
-                waitingRoom,
+                SchedulerPositionedWaitingRoom.class,
                 this::releaseWaitingPackets,
                 false);
     }

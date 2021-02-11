@@ -5,11 +5,9 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import lombok.Getter;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
@@ -23,8 +21,8 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
     @Override
     public String getMyId(){
         // toggle comment when you need to control actual object id in test
-//        return "";
-        return "FakeTaskRunnerINPUT" /*+ " @" + idTime*/;
+        return "";
+//        return "FakeTaskRunnerINPUT" /*+ " @" + idTime*/;
     }
 
     final long idTime = getTimeNs(6);
@@ -52,7 +50,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
 
     @Override
-    protected void createTasks(@Nullable ILoopTaskSuccessChecker... runSettersArr) {
+    protected void createTasks() {
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT,
                 FakeConfig.UNIT_1,
@@ -63,14 +61,14 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addRepsUnlimitedTask(
                 EFakeTask.INPUT_1_UNLIMIT_RUNSETTER,
                 FakeConfig.UNIT_1,
-                fakeTaskOwnerWithSuccess,
+                FakeTaskOwnerWithSuccess.class,
                 this::INPUT_1_UNLIMIT_RUNSETTER_callback,
                 false);
 
         addRepsLimitedTask(
                 EFakeTask.INPUT_1_NREPS_9_RUNSETTER,
                 FakeConfig.UNIT_1,
-                fakeTaskOwnerWithSuccess,
+                FakeTaskOwnerWithSuccess.class,
                 this::INPUT_1_NREPS_9_RUNSETTER_callback,
                 9,
                 false);
@@ -93,7 +91,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         addSingleRunTask(
                 EFakeTask.INPUT_2_SINGLE_RUNSETTER,
                 FakeConfig.UNIT_2,
-                fakeTaskOwnerWithSuccess,
+                FakeTaskOwnerWithSuccess.class,
                 this::INPUT_2_SINGLE_RUNSETTER_callback,
                 false);
     }

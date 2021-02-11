@@ -56,9 +56,9 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
                 /* 2 */ + interval1 * 2;
         timeoutMs_B = timeoutMs_A
                 /* 2 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask
-                /* 3 */ + interval1 / 4;
+                /* 3 */ + interval1 / 2;
         timeoutMs_D = timeoutMs_B
-                /* 4 */ + interval1 / 4 * 3 + timeRunTasks + timeNewTimerTask
+                /* 4 */ + interval1 / 2 + timeRunTasks + timeNewTimerTask
                 /* 5 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 4;
 
