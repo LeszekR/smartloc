@@ -1,8 +1,5 @@
-// commented out 21-01-02
-import com.android.ddmlib.AndroidDebugBridge
 import com.android.ddmlib.IDevice
 import com.android.ddmlib.NullOutputReceiver
-
 /*
 The module-level build.gradle file, located in each project/module/ directory, allows you to
 configure build settings for the specific module it is located in.
@@ -12,13 +9,14 @@ top-level build.gradle file.
  */
 apply plugin: 'com.android.application'
 
-// =================================================================================================
+// ==================================================================================================
 int MILLIS_IN_MINUTE = 1000 * 60
 int minutesSinceEpoch = System.currentTimeMillis() / MILLIS_IN_MINUTE
 
 android {
     compileSdkVersion rootProject.ext.compileSdkVersion
     defaultConfig {
+//        applicationId "smartloc"
         applicationId "smartloc.truckPhone"
         minSdkVersion 15
         // The targetSdkVersion attribute does not prevent your app from being installed on
@@ -147,7 +145,7 @@ android {
 //        }
     }
     testOptions {
-        // Necessary for tests calling e.g. java.util.Log (like Utils.logNamePid)
+        // Necessary for tests calling e.g. java.util.Log (like UtilStatic.logNamePid)
         // This will decide whether unmocked methods from android.jar should throw exceptions or
         // return default values.
         // https://developer.android.com/training/testing/unit-testing/local-unit-tests
@@ -242,7 +240,7 @@ android {
 //    buildToolsVersion '28.0.3'
 }
 
-// =================================================================================================
+// ==================================================================================================
 //configurations.all {
 //    resolutionStrategy {
 //        // Przyczyna - build failed: ./gradlew test:
@@ -261,7 +259,7 @@ android {
 //    }
 //}
 
-// =================================================================================================
+// ==================================================================================================
 dependencies {
 //    implementation fileTree(include: ['*.jar'], dir: 'libs')
 //    implementation 'com.android.support:appcompat-v7:28.0.0'
@@ -349,15 +347,15 @@ dependencies {
 
 
     // ..LOMBOK.....................................................................................
-//    def lombok_version = '1.16.18'
     def lombok_version = '1.18.16'
-//    annotationProcessor "org.projectlombok:lombok:1.18.12"
-//    testAnnotationProcessor "org.projectlombok:lombok:1.18.12"
-//    androidTestAnnotationProcessor "org.projectlombok:lombok:1.18.12"
     //noinspection AnnotationProcessorOnCompilePath
     compileOnly "org.projectlombok:lombok:$lombok_version"
-    annotationProcessor "org.projectlombok:lombok:1.18.16"
+    annotationProcessor "org.projectlombok:lombok:$lombok_version"
+    //noinspection AnnotationProcessorOnCompilePath
+    testCompileOnly "org.projectlombok:lombok:$lombok_version"
     testAnnotationProcessor "org.projectlombok:lombok:$lombok_version"
+    //noinspection AnnotationProcessorOnCompilePath
+    androidTestCompileOnly "org.projectlombok:lombok:$lombok_version"
     androidTestAnnotationProcessor "org.projectlombok:lombok:$lombok_version"
 
 
@@ -384,6 +382,9 @@ dependencies {
     testImplementation 'org.robolectric:robolectric:4.3.1'
     testImplementation 'junit:junit:4.13'
     testImplementation 'org.mockito:mockito-core:3.2.4'
+    testImplementation 'org.powermock:powermock-module-junit4:2.0.7'
+    testImplementation group: 'org.powermock', name: 'powermock-api-mockito2', version: '2.0.7'
+//    testImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
 
 
     // INSTRUMENTED TESTS ..........................................................................
@@ -417,6 +418,8 @@ dependencies {
     androidTestImplementation 'org.mockito:mockito-android:3.2.4'
     androidTestImplementation 'org.mockito:mockito-core:3.2.4'
     androidTestImplementation 'com.azimolabs.conditionwatcher:conditionwatcher:0.2'
+    androidTestImplementation 'org.powermock:powermock-module-junit4:2.0.7'
+    androidTestImplementation group: 'org.powermock', name: 'powermock-mockito-release-full', version: '1.6.4', ext: 'pom'
 
     androidTestImplementation 'androidx.test.uiautomator:uiautomator:2.2.0'
 
@@ -448,10 +451,9 @@ dependencies {
 //    androidTestImplementation "com.android.support.test.uiautomator:uiautomator-v18:${rootProject.ext.uiAutomatorV18Version}"
 }
 
-// commented out 21-01-02
 IDevice.metaClass.setZeroScale {
     delegate.executeShellCommand("settings put global ${it}_scale 0", NullOutputReceiver.receiver, 1, TimeUnit.SECONDS)
 }
 
-// =================================================================================================
+// ==================================================================================================
 apply plugin: 'com.google.gms.google-services'

@@ -1,0 +1,94 @@
+//package smartloc.truckPhone.features.messages.model;
+//
+//import android.content.SharedPreferences;
+//import androidx.annotation.NonNull;
+//import androidx.annotation.Nullable;
+//import com.google.gson.reflect.TypeToken;
+//import smartloc.globals.components.storageComponents.JsonEntry;
+//import smartloc.globals.components.storageComponents.BaseStorage;
+//
+//import java.util.HashMap;
+//import java.util.HashSet;
+//import java.util.Map;
+//import java.util.Set;
+//
+////public class StorageMsgs extends BaseStorage {
+////
+////    private static final String NEXT_TEXT_MESSAGE_ID = "nextTextMessageID";
+////    private static final String TEXT_MESSAGES = "messages";
+////    private static final String TEXT_MESSAGES_PHOTOS = "textMessagesPhotos";
+////
+////    private JsonEntry<Set<TextMessage>> textMessagesData;
+////    private JsonEntry<Map<Integer, String>> textMessagesPhotos;
+////
+////
+////    // CONSTRUCTOR
+////    //==============================================================================================
+////    public StorageMsgs(SharedPreferences sharedPrefs) {
+////        super(sharedPrefs);
+////
+////        textMessagesData = new JsonEntry<Set<TextMessage>>(
+////                TEXT_MESSAGES, sharedPrefs, new HashSet<TextMessage>(), new TypeToken<Set<TextMessage>>() {}.getType());
+////
+////        textMessagesPhotos = new JsonEntry<Map<Integer, String>>(
+////                TEXT_MESSAGES_PHOTOS, sharedPrefs, new HashMap<Integer, String>(), new TypeToken<Map<Integer, String>>() {}.getType());
+////    }
+////
+////
+////    // PUBLIC
+////    //==============================================================================================
+////    // addMsgToConversation (id) {
+////    // }
+////
+////    // setMsgTimeRead (id) {
+////    // }
+////
+////    // setMsgTimeReceived (id) {
+////    // }
+////
+////    // getMessages (timeFrom, timeTo) {
+////    // }
+////
+////    // delMsg (id) {
+////    // }
+////
+////    // **********************************************************************************************
+////    // TODO replace or remove with new app flow ************************************************
+////    ////    public int takeNextTextMessageID() {
+////        int ID = peekNextMessageID();
+////
+////        // increment only if this was a valid ID (not -1)
+////        if (ID >= 0)
+////            sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1).apply();
+////
+////        return ID;
+////    }
+////
+////    ////    public int peekNextMessageID() {
+////        return sharedPrefs.getInt(NEXT_TEXT_MESSAGE_ID, -1);
+////    }
+////
+////    ////    public void setNextMessageID(int ID) {
+////        sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
+////    }
+////
+////    ////    public Set<TextMessage> getMessagesSet() {
+////        return textMessagesData.get();
+////    }
+////
+////    ////    public void setMessageSet(Set<TextMessage> messages) {
+////        textMessagesData.set(messages);
+////    }
+////
+////    ////    @Nullable
+////    public String getPhotoForMessage(@NonNull TextMessage message) {
+////        return textMessagesPhotos.get().get(message.getUniqueTextMessageId());
+////    }
+////
+////    ////    public void setPhotoForMessage(@NonNull TextMessage message, @NonNull String photo) {
+////        Map<Integer, String> textMessagesPhotosMap = textMessagesPhotos.get();
+////        textMessagesPhotosMap.put(message.getUniqueTextMessageId(), photo);
+////        textMessagesPhotos.set(textMessagesPhotosMap);
+////    }
+////    // **********************************************************************************************
+//}
