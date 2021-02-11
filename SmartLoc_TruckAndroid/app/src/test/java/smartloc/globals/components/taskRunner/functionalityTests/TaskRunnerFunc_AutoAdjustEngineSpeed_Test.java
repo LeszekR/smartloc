@@ -49,23 +49,23 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
         prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_SHORT
+        timeoutMs_D = timeoutMs_A
                 /* 3 */ + interval1 / 2 + timeRunTasks
                 /* 4 */ + timeNewTimerTask + (interval3 - interval1) + timeRunTasks
                 /* 5 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, interval1 / 10);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, interval1 / 10);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
         // ...........
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         // ...........
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
         // ...........
         assertFalse(engineVoid.isRunning());
@@ -119,27 +119,27 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, false);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 + timeRunTasks
                 /* 5 */ + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_SHORT
+        timeoutMs_D = timeoutMs_A
                 /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + timeNewTimerTask + (interval4 - interval1) + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, interval1 / 10);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, interval1 / 10);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
         // ...........
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         assertEquals(interval1, runnerVoid.getLoopInterval());  // small loopInterval
         taskOwnerWithSuccess.getSuccessMap().put(void_4_nReps_3_runSetter.id, true);
         System.out.println("taskOwnerWithSuccess ==> void_4_nReps_3_storeTime_runSetter SUCCESS = true");
         // ...........
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
         // ...........
         assertFalse(engineVoid.isRunning());

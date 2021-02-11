@@ -246,6 +246,25 @@ public abstract class TaskRunner<T> {
         createTasks(runSettersArr);
         restoreTaskParamsFromStorage();
     }
+    
+    // TODO
+    //  1. TaskRunner zrobić synchronized wszędzie gdzie potrzeba (albo Observer) - na wypadek gdyby
+    //     timery się nałożyły / oraz gdy enableTask, disableTask które lecą z innych wątków
+    //  2. TaskRunner
+    //   - po enableTask z nextRunSetter zagęścić loopInterval do 5s? zwolnić dopiero po
+    //     sukcesie
+    //   - oraz przed getRunList() ponownie odpytać ostatnio wykonane taski z nextRunSetter czy mają
+    //     sukces - po asynchronicznym wykonaniu mogły jednak się nie udać i wtedy przywrócić taki
+    //     task + test tego (np. nie obniżać nReps dla task z nextRunSetter aż do następnego click
+    //     TaskRunnera - a tam przed getRunList() sprawdzić czy sukces i tylko wtedy dopiero
+    //     zmniejszyć nReps)
+    //  4. Sender / Scheduler ? - nie usuwać ze Storage wysłanych packets, tylko oflagować do czasu
+    //     potwierdzenia, że poszły - dopóki sa oflagowane wyłączyć z kolejnych transmisji, jeśli
+    //     sukces - usunąć, jesli nie udało się - usunąć flagę (na wypadek np zamknięcia aplikacji
+    //     po którym wraca http response failure i trafia w próżnię bo aplikacja nie działa -> teraz
+    //     takie packets zostają zgubione)
+    //  5. Sender / Scheduler ? - wysyłać pilne packets co 5 s
+    
 
 
     // RUN, STOP
@@ -317,7 +336,13 @@ public abstract class TaskRunner<T> {
      * RUN TASKS
      */
     // ==============================================================================================
-    public void runAllTasks(T input) {
+    /**
+     * <tt>Synchronized</tt> in case like {@link LocTracker} who has 2 engines to toggle between.
+     * If one egine runs tasks (in its <tt>Thread</tt>), and at this moment the other is started
+     * then they can get race conditions in <tt>runAllTasks()</tt>.
+     * @param input
+     */
+    public synchronized void runAllTasks(T input) {
         setInput(input);
 
         // TODO test-cleanup: remove log after tests

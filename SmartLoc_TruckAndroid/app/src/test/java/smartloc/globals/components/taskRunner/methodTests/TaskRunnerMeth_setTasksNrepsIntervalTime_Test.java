@@ -18,7 +18,7 @@ import static smartloc.unitTestTools.TestUtils.restoreTaskSuccessInterval;
 public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTestBase {
 
     @Test
-    public void j44_withSuccessDependantTask__whenFailed__doesntDisableTheTask() {
+    public void j44_taskWithNextRunSetter__whenFails__doesntDisableTheTask() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTask(fConfig, true, timeNow, void_1_unlimit);
@@ -51,7 +51,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
     }
 
     @Test
-    public void j46_withSuccesDependantTask__whenSucceded__onlyIfNRepsFinished_disablesTheTask() {
+    public void j46_taskWithNextRunSetter__whenSucceeds__onlyIfNRepsFinished_disablesTheTask() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTask(fConfig, true, timeNow, void_1_unlimit);
@@ -82,7 +82,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
     }
 
     @Test
-    public void j48_withSuccessDependantTask__whenFailedOnFirstRun__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
+    public void j48_taskWithNextRunSetter__whenFailsOnFirstRun__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
@@ -119,7 +119,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
     }
 
     @Test
-    public void j50_withSuccessDependantTask_thatFailed__whenStillFails__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
+    public void j50_taskWithNextRunSetter_thatFailed__whenStillFails__taskInterval_and_timeNextRun_areBasedOn_INTERVAL_BASE() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);
@@ -159,7 +159,7 @@ public class TaskRunnerMeth_setTasksNrepsIntervalTime_Test extends TaskRunnerTes
     }
 
     @Test
-    public void j52_withSuccessDependantTask_thatFailed__whenSucceds__taskInterval_and_timeNextRun_areBasedOn_successInterval() {
+    public void j52_taskWithNextRunSetter_thatFailed__whenSucceeds__taskInterval_and_timeNextRun_areBasedOn_successInterval() {
         doNothing().when(engineVoid).restartLoop(any(), anyLong());
         final long timeNow = 90000L;
         prepTaskWithInterval(fConfig, true, timeNow, interval3, void_1_unlimit);

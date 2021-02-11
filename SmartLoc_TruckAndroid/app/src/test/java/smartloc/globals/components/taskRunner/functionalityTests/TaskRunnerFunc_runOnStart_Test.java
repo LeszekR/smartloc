@@ -51,36 +51,36 @@ public class TaskRunnerFunc_runOnStart_Test extends TaskRunnerTestBase {
         // interval: 3  --\-------2----  -2-----2-----2-----
         //              --1----23-4--5-  -------------------
 
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 * 2;
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 2 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask
                 /* 3 */ + interval1 / 4;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 4 */ + interval1 / 4 * 3 + timeRunTasks + timeNewTimerTask
                 /* 5 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 4;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerInput.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerInput.enableTaskRepsLimited(input_2_nReps_2.id, true, 100, true);
         // ............
         // then-1
         // - task enabled with runOnStart - runs immediately (after approx. DELAY_INSTANT_RUN_TASK)
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nInput1 += 1;
         verify(taskOwner, times(nInput1)).INPUT_2_NREPS_2_action(acInteger1.capture());
         actual1 = acInteger1.getValue();
         assertEquals(2, actual1);
         System.out.println("\t|||||| input_1 SHOULD HAVE RUN HERE ||||||");
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerInput.stopTaskLoop();
         assertFalse(engineInput.isRunning());
 

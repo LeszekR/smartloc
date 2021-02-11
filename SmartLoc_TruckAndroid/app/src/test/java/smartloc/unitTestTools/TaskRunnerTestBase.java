@@ -71,8 +71,8 @@ public class TaskRunnerTestBase {
     protected int delayInstant;
     protected int timeNewTimerTask, /*timeRestartEngine,*/ timeRunTasks;
     protected int interval1, interval2, interval3, interval4, waitInterval;
-    protected WaitingThread waitingThread_SHORT, waitingThread_MID, waitingThread_MID_2, waitingThread_LONG;
-    protected int timeoutMs_SHORT, timeoutMs_MID, timeoutMs_MID_2, timeoutMs_LONG;
+    protected WaitingThread waitingThread_A, waitingThread_B, waitingThread_C, waitingThread_D;
+    protected int timeoutMs_A, timeoutMs_B, timeoutMs_C, timeoutMs_D;
     protected int nVoid1, nVoid2, nVoid3, nVoid4;
     protected int nInput1, nInput1_rs, nInput2, nInput3, nInput4;
     protected int nStartLoop;

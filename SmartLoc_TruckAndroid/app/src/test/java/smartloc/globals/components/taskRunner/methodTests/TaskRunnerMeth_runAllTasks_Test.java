@@ -190,9 +190,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
                 // (test margin < void_1.getInterval() ...stop and verify here)
         );
 
-        waitingThread_LONG = WaitingUtils.justStartWaiting(timeoutMs, interval1 / 10);
+        waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs, interval1 / 10);
         runnerVoid.runAllTasks(null);
-        WaitingUtils.joinWaitingThread(waitingThread_LONG);
+        WaitingUtils.joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         verify(taskOwner, times(6)).VOID_1_UNLIMIT_action();
@@ -231,7 +231,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         prepTask(fConfig, true, 2, 0, void_1_nReps_2);
         prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
-        timeoutMs_LONG =
+        timeoutMs_D =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks + timeNewTimerTask
                 /* 3 */ + (interval3 - (interval1 + timeRunTasks + timeNewTimerTask)) - interval1 / 2;
@@ -243,9 +243,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         //              --1--2----3
 
         // run TaskRunner long enough for the few-reps task to do all its reps
-        waitingThread_LONG = WaitingUtils.justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
-        WaitingUtils.joinWaitingThread(waitingThread_LONG);
+        WaitingUtils.joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // verify
@@ -278,7 +278,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         prepTask(fConfig, true, 2, 0, void_1_nReps_2);
         prepTask(fConfig, true, 100, 0, void_3_nReps_1);
 
-        timeoutMs_LONG =
+        timeoutMs_D =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks + timeNewTimerTask
                 /* 3 */ + (interval3 - (interval1 + timeRunTasks + timeNewTimerTask)) + timeRunTasks + timeNewTimerTask
@@ -291,9 +291,9 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         //              --1--2-----3--
 
         // run TaskRunner long enough for the few-reps task to do all its reps
-        waitingThread_LONG = WaitingUtils.justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_D = WaitingUtils.justStartWaiting(timeoutMs_D, waitInterval);
         runnerVoid.startTaskLoop(null);
-        WaitingUtils.joinWaitingThread(waitingThread_LONG);
+        WaitingUtils.joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // verify

@@ -50,35 +50,35 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 4;
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 5 */ + interval1 / 4;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
                 /* 8 */ + interval1 * 3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerVoid.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, false, 5, false);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nVoid1 += 3;
         nStartLoop += 2;
         verify(taskOwner, times(nVoid1)).VOID_1_NREPS_2_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // then
@@ -110,30 +110,30 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 4;
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 5 */ + timeNewTimerTask + timeRunTasks + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 6 */ + interval1 / 4 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
                 /* 8 */ + interval1 + timeNewTimerTask + timeRunTasks
                 /* 9 */ + interval3 - interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerVoid.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, true, 4, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nVoid1 += 4;
         nVoid3 += 2;
         nStartLoop += 3;
@@ -141,7 +141,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // then
@@ -173,27 +173,27 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 - (interval1 / 3);
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
                 /* 4 */ + interval1;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerVoid.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, true, 2, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nVoid4 += 2;
         nVoid3 += 2;
         nStartLoop += 4;
@@ -201,7 +201,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // then
@@ -233,30 +233,30 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;  // enable input_2
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 5 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
                 /* 8 */ + interval1 + timeRunTasks
                 /* 9 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerInput.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerInput.enableTaskRepsLimited(input_2_nReps_2.id, true, 3, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nInput2 += 4;
         nInput1 += 4;
         nStartLoop = 4;  // restart counter - we just switched to runnerInput
@@ -264,7 +264,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerInput.stopTaskLoop();
 
         // then
@@ -294,30 +294,30 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* 4 */ + interval1 / 2;  // enable input_2
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 5 */ + timeNewTimerTask + timeRunTasks + timeNewTimerTask + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 6 */ + interval1 / 2 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
                 /* 8 */ + interval1 + timeRunTasks
                 /* 9 */ + interval1 + timeRunTasks
                 /* test */ + interval1 / 2;
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerInput.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerInput.enableTaskRepsLimited(input_1_nReps_9_runSetter.id, true, 3, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nInput1_rs = 4;
         nInput1 += 4;
         nStartLoop += 4;  // restart counter - we just switched to runnerInput
@@ -325,7 +325,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerInput.stopTaskLoop();
 
         // then
@@ -352,16 +352,16 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* B */ + timeNewTimerTask + interval1 / 4;
-        timeoutMs_MID_2 = timeoutMs_MID
+        timeoutMs_C = timeoutMs_B
                 /* C */ + interval1 / 2 + timeRunTasks + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_MID_2
+        timeoutMs_D = timeoutMs_C
                 /* 4*/ + interval1 / 2 + timeRunTasks
                 /* 5 */ + interval1 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks + timeNewTimerTask
@@ -373,18 +373,18 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // interval: 3  --\-----2------2-----2--------\-
         //              --1--2--3AB---C4--5--6--------7-
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_MID_2 = justStartWaiting(timeoutMs_MID_2, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_C = justStartWaiting(timeoutMs_C, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerVoid.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         /* A */
         runnerVoid.enableTaskRepsLimited(void_1_nReps_2.id, false, 4, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         /* B */
         nVoid1 += 3;
         nVoid3 += 2;
@@ -393,7 +393,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_MID_2);
+        joinWaitingThread(waitingThread_C);
         /* C */
         nVoid1 += 1;
         nVoid3 += 0;
@@ -402,7 +402,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // then
@@ -429,13 +429,13 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 1000, 0, void_3_nReps_1);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval3 - (interval1 / 3);
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 3 */ + timeNewTimerTask + interval1 / 3 + timeRunTasks + timeNewTimerTask
                 /* 4 */ + interval1;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 5 */ + (interval3 - interval1) + timeRunTasks
                 /* 6 */ + interval3 + timeRunTasks
                 /* 7 */ + interval3 + timeRunTasks
@@ -446,16 +446,16 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // interval: 3  --\--------\--------\--------\--------\--
         //              --1-------23--4-----5--------6--------7--
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerVoid.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerVoid.enableTaskRepsLimited(void_4_nReps_3_runSetter.id, false, 2, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         nVoid4 += 1;
         nVoid3 += 2;
         nStartLoop += 4;
@@ -463,7 +463,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nVoid3)).VOID_3_NREPS_1_action();
         verify(engineVoid, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerVoid.stopTaskLoop();
 
         // then
@@ -490,15 +490,15 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;  // enable input_2
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* 4 */ + interval1 / 4 * 3 + timeRunTasks
                 /* B */ + interval1 / 2;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 5 */ + interval1 / 2 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
                 /* 7 */ + interval1 + timeRunTasks
@@ -510,16 +510,16 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3A-4B-5--6--7--8-
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerInput.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerInput.enableTaskRepsLimited(input_2_nReps_2.id, false, 3, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         /* B */
         nInput2 += 3;
         nInput1 += 4;
@@ -528,7 +528,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerInput.stopTaskLoop();
 
         // then
@@ -553,14 +553,14 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         prepTask(fConfig, true, 0, input_1_unlimit);
 
         // when
-        timeoutMs_SHORT =
+        timeoutMs_A =
                 /* 1 */ timeNewTimerTask + delayInstant + timeRunTasks + timeNewTimerTask
                 /* 2 */ + interval1 + timeRunTasks
                 /* 3 */ + interval1 + timeRunTasks
                 /* A */ + interval1 / 4;  // enable input_2
-        timeoutMs_MID = timeoutMs_SHORT
+        timeoutMs_B = timeoutMs_A
                 /* B */ + interval1 / 4;
-        timeoutMs_LONG = timeoutMs_MID
+        timeoutMs_D = timeoutMs_B
                 /* 4 */ + interval1 / 2 + timeRunTasks
                 /* 5 */ + interval1 / 2 + timeRunTasks
                 /* 6 */ + interval1 + timeRunTasks
@@ -573,16 +573,16 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         // interval: 1  --\--\--\--\--\--\--\--\-
         //              --1--2--3AB4--5--6--7--8-
 
-        waitingThread_SHORT = justStartWaiting(timeoutMs_SHORT, waitInterval);
-        waitingThread_MID = justStartWaiting(timeoutMs_MID, waitInterval);
-        waitingThread_LONG = justStartWaiting(timeoutMs_LONG, waitInterval);
+        waitingThread_A = justStartWaiting(timeoutMs_A, waitInterval);
+        waitingThread_B = justStartWaiting(timeoutMs_B, waitInterval);
+        waitingThread_D = justStartWaiting(timeoutMs_D, waitInterval);
         // ............
         runnerInput.startTaskLoop(null);
         // ............
-        joinWaitingThread(waitingThread_SHORT);
+        joinWaitingThread(waitingThread_A);
         runnerInput.enableTaskRepsLimited(input_1_nReps_9_runSetter.id, false, 3, true);
         // ............
-        joinWaitingThread(waitingThread_MID);
+        joinWaitingThread(waitingThread_B);
         /* B */
         nInput1_rs += 3;
         nInput1 += 3;
@@ -591,7 +591,7 @@ public class TaskRunnerFunc_TaskRestart_Test extends TaskRunnerFunc_selfSetNextR
         verify(taskOwner, times(nInput1)).INPUT_1_UNLIMIT_action(any());
         verify(engineInput, times(nStartLoop)).startLoop(any(), anyLong());
         // ............
-        joinWaitingThread(waitingThread_LONG);
+        joinWaitingThread(waitingThread_D);
         runnerInput.stopTaskLoop();
         // ............
         // then
