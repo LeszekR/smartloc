@@ -9,9 +9,7 @@ import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.configuration.Config;
 
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_active;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_nReps;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNextRun;
 
 public class LoopTaskSingleRun extends LoopTask {
 
@@ -27,9 +25,9 @@ public class LoopTaskSingleRun extends LoopTask {
 
     @Override
     public void readParams() {
+        readInterval();
+        readTimeNextRun();
         active = storage.readBool(makeStorageId_active(id));
-        interval = storage.readLong(makeStorageId_interval(id));
-        timeNextRun = storage.readLong(makeStorageId_timeNextRun(id));
         nReps = storage.readInt(makeStorageId_nReps(id));
     }
 

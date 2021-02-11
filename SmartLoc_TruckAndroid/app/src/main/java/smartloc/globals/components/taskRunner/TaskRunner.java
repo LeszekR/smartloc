@@ -695,14 +695,6 @@ public abstract class TaskRunner<T> {
         adjustEngineSpeedIfShould(false, null, timeMillisNow());
     }
 
-    private boolean readIsFirstCreation() {
-        return storage.readBool(makeStorageId_firstAppCreation(), true);
-    }
-
-    private void storeNotFirstCreation() {
-        storage.commitBool(makeStorageId_firstAppCreation(), false);
-    }
-
     // ---------------------------------------------------------------------------------------------
     public static String makeStorageId_active(@NotNull Enum<?> id) {
         return id.name() + "_active";
@@ -718,10 +710,6 @@ public abstract class TaskRunner<T> {
 
     public static String makeStorageId_nReps(@NotNull Enum<?> id) {
         return id.name() + "_nReps";
-    }
-
-    public String makeStorageId_firstAppCreation() {
-        return getClass().getSimpleName() + "_firstAppCreation";
     }
 
 
@@ -790,11 +778,8 @@ public abstract class TaskRunner<T> {
 
     // TODO android test tasks' params at creation and then at app-kill -> recreation
     protected void restoreTaskParamsFromStorage() {
-        if (readIsFirstCreation())
-            storeNotFirstCreation();
-        else
-            for (LoopTask task : tasks)
-                task.readParams();
+        for (LoopTask task : tasks)
+            task.readParams();
     }
 
     protected LoopTask getTask(@NotNull Enum<?> id) {

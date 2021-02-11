@@ -1,5 +1,4 @@
-package smartloc.espresso_robolectric.rodo;
-
+package smartloc.infoForPhoneUser.dialogs.rodo;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -14,24 +13,22 @@ import smartloc.truckPhone.R;
 import smartloc.main.view.ActvMain;
 
 import static androidx.test.espresso.Espresso.onView;
-import static androidx.test.espresso.action.ViewActions.click;
-import static androidx.test.espresso.action.ViewActions.pressBack;
 import static androidx.test.espresso.assertion.ViewAssertions.matches;
 import static androidx.test.espresso.matcher.ViewMatchers.isDisplayed;
-import static androidx.test.espresso.matcher.ViewMatchers.withText;
+import static androidx.test.espresso.matcher.ViewMatchers.withId;
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;
 
 
 /**
- * This class contains methods that are used for testing behavior of dialog_window showing info
- * about refusing RODO agreement when application is running for the second time.
+ * This class contains method that is used for testing if DlgAskRodoActv is displayed on the screen
+ * when application is running for the first time.
  *
  * @author Dominik Kreński
  * @version 1.0
- * @since 2019-23-01
+ * @since 2019-01-23
  */
 @RunWith(AndroidJUnit4.class)
-public class ActvMainSecondRunWithoutRodoAccepted_EspressoTest {
+public class ActvMainRodoFirstRun_EspressoTest {
 
 
     // RULES
@@ -48,7 +45,7 @@ public class ActvMainSecondRunWithoutRodoAccepted_EspressoTest {
 
             SharedPreferences.Editor editor = preferences.edit();
 
-            editor.putBoolean("firstRun", false);
+            editor.putBoolean("firstRun", true);
             editor.putBoolean("rodoAgreement", false);
             editor.commit();
         }
@@ -58,19 +55,13 @@ public class ActvMainSecondRunWithoutRodoAccepted_EspressoTest {
     // TESTS
     //==============================================================================================
     /**
-     * This method is used for checking if dialog_window with info about refusing RODO is displayed.
+     * This method is used for checking if DlgAskRodoActv is displayed properly when application
+     * is running for the firs time.
      */
     @Test
-    public void checkIfRodoRefusedDialogIsDisplayed() {
+    public void checkIfRodoNotificationDialogIsDisplayedAtFirstApplicationRun() {
 
-        onView(withText(R.string.rodo_ok_button_text))
-                .perform(click());
-
-        onView(withText(R.string.button_quit_smartloc))
-                .check(matches(isDisplayed()));
-
-        onView(withText(R.string.buton_back_to_rodo))
-                .perform(pressBack())
+        onView(withId(R.id.rodo_text_view))
                 .check(matches(isDisplayed()));
     }
 }

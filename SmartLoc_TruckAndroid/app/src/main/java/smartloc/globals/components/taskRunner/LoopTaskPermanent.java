@@ -8,9 +8,6 @@ import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.configuration.Config;
 
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNextRun;
-
 public class LoopTaskPermanent extends LoopTask {
 
     public LoopTaskPermanent(@NotNull StorageBase storage,
@@ -25,8 +22,8 @@ public class LoopTaskPermanent extends LoopTask {
 
     @Override
     public void readParams() {
-        interval = storage.readLong(makeStorageId_interval(id));
-        timeNextRun = storage.readLong(makeStorageId_timeNextRun(id));
+        readInterval();
+        readTimeNextRun();
     }
 
     @Override

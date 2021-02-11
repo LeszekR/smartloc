@@ -1,4 +1,4 @@
-package smartloc.espresso_robolectric.phone;
+package smartloc.infoForPhoneUser.dialogs;
 
 import android.Manifest;
 import android.content.Context;
@@ -11,8 +11,8 @@ import org.junit.runner.RunWith;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.rule.ActivityTestRule;
 import androidx.test.rule.GrantPermissionRule;
-import smartloc.truckPhone.R;
 import smartloc.main.view.ActvMain;
+import smartloc.truckPhone.R;
 
 import static androidx.test.espresso.Espresso.onView;
 import static androidx.test.espresso.action.ViewActions.clearText;
@@ -76,6 +76,7 @@ public class PhoneDialog_EspressoTest {
         onView(withId(R.id.phone_number_title))
                 .check(matches(isDisplayed()));
     }
+
     @Test public void shouldExcludeWrongCharactersFromPhoneNo() {
         onView(withId(R.id.phone_number_edit_text))
                 .perform(click(), clearText())

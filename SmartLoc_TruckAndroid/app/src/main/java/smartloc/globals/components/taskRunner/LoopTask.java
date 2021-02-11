@@ -212,4 +212,12 @@ public abstract class LoopTask {
         storage.commitLong(makeStorageId_timeNextRun(id), timeNextRun);
         this.timeNextRun = timeNextRun;
     }
+
+    protected void readTimeNextRun() {
+        timeNextRun = storage.readLong(makeStorageId_timeNextRun(id), 0);
+    }
+
+    protected void readInterval() {
+        interval = storage.readLong(makeStorageId_interval(id), interval);
+    }
 }

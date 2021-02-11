@@ -90,6 +90,7 @@ public class StorageBase {
         editor.putBoolean(key.name(), data);
         editor.commit();
     }
+
     public void commitBool(@NotNull String key, boolean data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putBoolean(key, data);
@@ -143,6 +144,7 @@ public class StorageBase {
     public void commitInt(@NotNull Enum<?> key, int data) {
         commitInt(key.name(), data);
     }
+
     public void commitInt(@NotNull String key, int data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putInt(key, data);
@@ -163,6 +165,7 @@ public class StorageBase {
     public void applyInt(@NotNull Enum<?> key, int data) {
         applyInt(key.name(), data);
     }
+
     public void applyInt(@NotNull String key, int data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putInt(key, data);
@@ -172,12 +175,15 @@ public class StorageBase {
     public int readInt(@NotNull Enum<?> key) {
         return readInt(key.name());
     }
+
     public int readInt(@NotNull Enum<?> key, int devaultValue) {
         return readInt(key.name(), devaultValue);
     }
+
     public int readInt(@NotNull String key) {
         return sharedPreferences.getInt(key, defaultIntOnEmpty);
     }
+
     public int readInt(@NotNull String key, int devaultValue) {
         return sharedPreferences.getInt(key, devaultValue);
     }
@@ -194,7 +200,9 @@ public class StorageBase {
      * @param data value to be stored in {@link StorageBase} (app's public <code>SharedPreferences</code>).
      */
     public void commitLong(@NotNull Enum<?> key, long data) {
-        commitLong(key.name(), data);}
+        commitLong(key.name(), data);
+    }
+
     public void commitLong(@NotNull String key, long data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putLong(key, data);
@@ -215,6 +223,7 @@ public class StorageBase {
     public void applyLong(@NotNull Enum<?> key, long data) {
         applyLong(key.name(), data);
     }
+
     public void applyLong(@NotNull String key, long data) {
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putLong(key, data);
@@ -224,7 +233,18 @@ public class StorageBase {
     public long readLong(@NotNull Enum<?> key) {
         return readLong(key.name());
     }
-    public long readLong(@NotNull String key) {return sharedPreferences.getLong(key, defaultLongOnEmpty);}
+
+    public long readLong(@NotNull Enum<?> key, long defaultValue) {
+        return readLong(key.name(), defaultValue);
+    }
+
+    public long readLong(@NotNull String key) {
+        return sharedPreferences.getLong(key, defaultLongOnEmpty);
+    }
+
+    public long readLong(@NotNull String key, long defaultValue) {
+        return sharedPreferences.getLong(key, defaultValue);
+    }
 
 
     // float

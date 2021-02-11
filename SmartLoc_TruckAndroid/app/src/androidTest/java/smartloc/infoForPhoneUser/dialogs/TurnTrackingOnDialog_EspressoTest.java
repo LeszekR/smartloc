@@ -1,4 +1,4 @@
-package smartloc.espresso_robolectric.dialogConfirmTrackingOn;
+package smartloc.infoForPhoneUser.dialogs;
 
 import android.Manifest;
 import android.content.Context;

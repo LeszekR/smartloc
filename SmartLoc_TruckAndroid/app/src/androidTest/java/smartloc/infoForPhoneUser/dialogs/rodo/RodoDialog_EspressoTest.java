@@ -1,4 +1,4 @@
-package smartloc.espresso_robolectric.rodo;
+package smartloc.infoForPhoneUser.dialogs.rodo;
 
 import android.content.Context;
 import android.content.SharedPreferences;
