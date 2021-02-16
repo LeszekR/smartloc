@@ -79,11 +79,11 @@ public class WifiTest {
 
     @Test
     public void wifiOnButNotConnectedTest() {
-        assertFalse(appState.hasWifiSignal(context));
+        assertFalse(appState.hasWifiSignal());
     }
 
     @Test
     public void wifiOnAndConnectedToNetworkTest() {
-        assertTrue(appState.hasWifiSignal(context));
+        assertTrue(appState.hasWifiSignal());
     }
 }

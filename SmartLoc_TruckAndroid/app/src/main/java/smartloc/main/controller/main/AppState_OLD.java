@@ -83,7 +83,7 @@
 //    // ==============================================================================================
 //
 //    public boolean hasSentPasswordRequest() {
-//        return sendStorage.getPasswordRequestPacketQueued() != null;
+//        return sendStorage.getPasswordRequestPacket() != null;
 //    }
 //
 //
@@ -176,7 +176,7 @@
 //    }
 //
 //    //public boolean isDontAskAgain (String permission, Context context) {
-//    //     return StorageMain.getDontAskAgain (permission);
+//    //     return StorageMain.isDontAskAgain (permission);
 //    // }
 //
 //    // anyDontAskAgain () {

@@ -21,7 +21,6 @@ import smartloc.globals.configuration.Config;
 import static smartloc.globals.configuration.StringConstants.PERMISSIONS_REQUEST_CODE;
 
 
-// TODO remove all "static"s here
 @Singleton
 public class Permissions {
 
@@ -140,5 +139,4 @@ public class Permissions {
     private boolean arePermissionsBuildGuaranteed() {
         return Build.VERSION.SDK_INT < Build.VERSION_CODES.M;
     }
-
 }

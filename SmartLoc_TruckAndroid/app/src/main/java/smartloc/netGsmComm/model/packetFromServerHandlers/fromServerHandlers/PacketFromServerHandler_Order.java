@@ -285,7 +285,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         //Add
         {
-            Set<Order> orders = ordersStorage.getOrders();
+            Set<Order> orders = ordersStorage.getOrdersAll();
 
             Order newOrder = new Order(revision,
                     orderID,

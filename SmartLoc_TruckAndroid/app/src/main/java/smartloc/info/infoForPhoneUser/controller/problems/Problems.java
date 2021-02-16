@@ -4,22 +4,22 @@ import lombok.Getter;
 
 public enum Problems {
 
-    // MESSAGE EVENT
-
+    /** MESSAGE EVENT */
+    // ============================================================================================
     MSG_NEW(
             null,
             "SmartLoc has new message",
             "You have a new message"),
 
-    // ORDER EVENT
-
+    /** ORDER EVENT */
+    // ============================================================================================
     ORDER_NEW(
             null,
             "SmartLoc has new or updated order",
             "You have new or updated order"),
 
-    // PERMISSIONS
-
+    /** PERMISSIONS */
+    // ============================================================================================
     PERMISSIONS_OFF(
             "SmartLoc needs permissions. Tap here to grant them.",
             "SmartLoc needs permissions. Tap here to grant them.",
@@ -36,8 +36,8 @@ public enum Problems {
             "To add photo from gallery you must grant permission for storage."),
 
 
-    // APP PERSISTENT DATA STATE
-
+    /** APP PERSISTENT DATA STATE */
+    // ============================================================================================
     DATA_WIPED(
             null,
             "SmartLoc needs some info which is missing. Tap here to open it and fill the data when you are asked.",
@@ -64,8 +64,8 @@ public enum Problems {
             "Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically."),
 
 
-    // SERVER AND CONNECTIVITY
-
+    /** SERVER AND CONNECTIVITY */
+    // ============================================================================================
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
             "SmartLoc server is out, you may have pending messages. Tap here to fix it.",
@@ -112,8 +112,8 @@ public enum Problems {
             "Server rejected your phone password, you need to repeat SmartLoc account activation. Call the office and ask for opening activation window again."),
 
 
-    // TRACKING
-
+    //**TRACKING */
+    // ============================================================================================
     TRACKING_OFF(
             "During order drive you should keep tracking on. It is off at the moment. Tap here to turn it on.",
             "SmartLoc transport order is under way. Tap here to turn on tracking.",
@@ -135,8 +135,8 @@ public enum Problems {
             "Access to locProviderNet is needed but it is off. Tap here to turn it on."),
 
 
-    // GOOGLE
-
+    /** GOOGLE */
+    // ============================================================================================
     GOOGLE_MISSING(
             "SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.",
             "SmartLoc needs Google Services. Please install it.",
@@ -148,7 +148,7 @@ public enum Problems {
             "To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.");
 
 
-    // Constructor
+    /** Constructor */
     //==============================================================================================
     Problems(
             String dialogTxt,
@@ -160,9 +160,6 @@ public enum Problems {
         this.problemListTxt = problemListTxt;
     }
 
-
-    // Params
-    //==============================================================================================
     @Getter private final String dialogTxt;
     @Getter private final String notifTxt;
     @Getter private final String problemListTxt;

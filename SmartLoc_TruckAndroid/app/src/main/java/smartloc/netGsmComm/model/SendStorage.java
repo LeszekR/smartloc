@@ -9,10 +9,13 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import smartloc.globals.components.model.StorageBase;
-import smartloc.main.controller.main.Main;
 import smartloc.globals.components.storageComponents.JsonEntry;
+import smartloc.main.controller.main.Main;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.Packet;
+
+import static smartloc.netGsmComm.model.SendStorage.ESendStorage.SEND_NOW_MODE;
 
 
 @Singleton
@@ -20,15 +23,14 @@ public class SendStorage extends StorageBase {
 
     private static final String PACKETS_TO_SEND = "packetsToSend";
 
-    private enum ESendStorage {
-        NEXT_INTERNAL_PACKET_ID
+    public enum ESendStorage {
+        NEXT_INTERNAL_PACKET_ID,
+        SEND_NOW_MODE
     }
 
-    private final JsonEntry<Set<Packet>> packetsToSendData;
+    private final JsonEntry<Set<Packet>> packetsToSendData;;
 
 
-    // CONSTRUCTOR
-    //==============================================================================================
     @Inject
     public SendStorage(Main main) {
         super(main, "SEND_STORAGE");
@@ -40,20 +42,31 @@ public class SendStorage extends StorageBase {
                 new TypeToken<Set<Packet>>() {}.getType());
     }
 
+     public void setSendNowMode (ESendNowMode sendNowMode) {
+        commitString(SEND_NOW_MODE, sendNowMode.name());
+     }
 
-    // PUBLIC
-    //==============================================================================================
-    // **********************************************************************************************
-    // TODO replace or remove OLD VERSION ***********************************************************
+     public ESendNowMode getSendNowMode () {
+        return ESendNowMode.valueOf(readString(SEND_NOW_MODE));
+     }
+
+    // addPacket () {
+    //     … already implemented in multiple places - with getPacketsToSend() - .. do sth with the list .. - setPacketsToSend();
+    // }
+
+    // …_delete_delivered_packets () {
+    //     … already implemented;
+    // }
+
+
+    // TODO old version ..... leave as is, or replace, or remove
     private int peekAtNextInternalPacketID() {
         return readInt(ESendStorage.NEXT_INTERNAL_PACKET_ID, 0);
-//        return sharedPrefs.getInt(NEXT_INTERNAL_PACKET_ID, 0);
     }
 
     public int takeNextInternalPacketID() {
         int ID = peekAtNextInternalPacketID();
-        applyInt(ESendStorage.NEXT_INTERNAL_PACKET_ID, ID + 1);
-//        sharedPrefs.edit().putInt(NEXT_INTERNAL_PACKET_ID, ID + 1).apply();
+        commitInt(ESendStorage.NEXT_INTERNAL_PACKET_ID, ID + 1);
         return ID;
     }
 
@@ -65,27 +78,13 @@ public class SendStorage extends StorageBase {
         packetsToSendData.set(packets);
     }
 
-    public Packet getPasswordRequestPacketQueued() {
+    public Packet getPasswordRequestPacket() {
         Set<Packet> packetsToSend = getPacketsToSend();
         for (Packet packet : packetsToSend)
             if (packet.getEPacketToServer() == EPacketToServer.ACTIVATE)
                 return packet;
         return null;
     }
-
-    // **********************************************************************************************
-
-    // addPacket () {
-    // }
-
-    // setSendNowMode (mode) {
-    // }
-
-    // getSendNowMode () {
-    // }
-
-    // …_delete_delivered_packets () {
-    //     … already implemented;
-    // }
+    // old version ...................................
 }
 

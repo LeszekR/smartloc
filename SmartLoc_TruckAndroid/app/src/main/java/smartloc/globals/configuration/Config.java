@@ -127,4 +127,6 @@ public class Config {
      * Interwał żądania nowego hasła od serwera, wywoływanego dopóki nie otrzymamy hasła
      */
     public final int CHECK_PASSWORD_INTERVAL_MS = 1000;
+
+    public final long SERVER_LOST_LONG_MS = 2 * ONE_HOUR;
 }

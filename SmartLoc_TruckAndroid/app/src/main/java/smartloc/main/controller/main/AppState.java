@@ -20,13 +20,19 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
+import smartloc.features.geofencing.model.GeofStorage;
+import smartloc.features.messages.model.MessagesStorage;
+import smartloc.features.orders.model.OrdersStorage;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.utils.Util;
+import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.ReqsStorage;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.utils.debugTools.DebugSettings;
@@ -39,16 +45,19 @@ public class AppState {
 
     private final String TAG = getClass().getSimpleName();
 
-    private final Main main;
     private final LocationManager locationManager;
     private final TelephonyManager telephonyManager;
-    private final LocStorage locStorage;
-    private final SendStorage sendStorage;
-    private final ReqsStorage reqsStorage;
-    private final VisibilityChecker visibilityChecker;
-    private final Permissions permissions;
-    private final Util util;
+    private final Main main;
+    private final Config config;
     private final UtilsTime utilsTime;
+    private final LocStorage locStorage;
+    private final ReqsStorage reqsStorage;
+    private final SendStorage sendStorage;
+    private final MessagesStorage messagesStorage;
+    private final OrdersStorage ordersStorage;
+    private final GeofStorage geofStorage;
+    private final Permissions permissions;
+    private final VisibilityChecker visibilityChecker;
     private final DebugSettings debugSettings;
 
 
@@ -56,32 +65,43 @@ public class AppState {
     // ==============================================================================================
     @Inject
     public AppState(
-            @NonNull Main main,
-            @NonNull LocationManager locationManager,
             @NonNull TelephonyManager telephonyManager,
-            @NonNull LocStorage locStorage,
-            @NonNull SendStorage sendStorage,
+            @NonNull LocationManager locationManager,
+            @NonNull Main main,
+            @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
             @NonNull ReqsStorage reqsStorage,
-            @NonNull VisibilityChecker visibilityChecker,
+            @NonNull SendStorage sendStorage,
+            @NonNull MessagesStorage messagesStorage,
+            @NonNull OrdersStorage ordersStorage,
+            @NonNull LocStorage locStorage,
+            @NonNull GeofStorage geofStorage,
             @NonNull Permissions permissions,
-            @NonNull Util util,
-            @NonNull  UtilsTime utilsTime,
+            @NonNull VisibilityChecker visibilityChecker,
             @NonNull DebugSettings debugSettings) {
 
-        this.main = main;
         this.locationManager = locationManager;
         this.telephonyManager = telephonyManager;
-        this.locStorage = locStorage;
-        this.sendStorage = sendStorage;
-        this.reqsStorage = reqsStorage;
-        this.visibilityChecker = visibilityChecker;
-        this.permissions = permissions;
-        this.util = util;
+
+        this.main = main;
+        this.config = config;
         this.utilsTime = utilsTime;
+
+        this.reqsStorage = reqsStorage;
+        this.sendStorage = sendStorage;
+        this.messagesStorage = messagesStorage;
+        this.ordersStorage = ordersStorage;
+        this.locStorage = locStorage;
+        this.geofStorage = geofStorage;
+
+        this.permissions = permissions;
+        this.visibilityChecker = visibilityChecker;
+
         this.debugSettings = debugSettings;
     }
 
 
+    // TODO finish when all atomic app-state methods are ready so can be used here
     // // (marker for Excel filter only) {
     //     ...follow sheet "app_state" here;
     //     Enum dialogType {Sender_DLG, Server_DLG, Tracking_DLG, …};
@@ -93,12 +113,14 @@ public class AppState {
     // }
 
 
-    /** REQUIREMENTS */
-    // ----------------------------------------------------------------------------------------------
+    /**
+     * REQUIREMENTS
+     */
+    // =============================================================================================
+    // =============================================================================================
     // checkForServer () {
     //     return THIS.checkForFeature (serverReqs[];
     // }
-
     public ProblemArr checkForTracking() {
         // TODO here we must check also if tracking is enabled - implement anew
 //         return THIS.checkForFeature (trackingReqs[]);
@@ -112,21 +134,25 @@ public class AppState {
         return null;
     }
 
+    // TODO finish when all atomic app-state methods are ready so can be used here
     // checkForSending () {
     //     return THIS.checkForFeature (sendingReqs[]);
     // }
 
+    // TODO finish when all atomic app-state methods are ready so can be used here
     // checkForAuth () {
     //     return THIS.checkForFeature (authReqs[]);
     // }
 
+    // TODO finish when all atomic app-state methods are ready so can be used here
     // checkForCamera () {
     //     return THIS.checkForFeature (photoReqs[]);
     // }
 
 
     /** REQUIREMENTS - PRIVATE TOOLS */
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
+    // TODO finish when all atomic app-state methods are ready so can be used here
     // private checkForFeature (requirements[]) {
     //     var problems[] = empty;
     //     for each in requirements[];
@@ -135,6 +161,7 @@ public class AppState {
     //     return problems;
     // }
 
+    // TODO finish when all atomic app-state methods are ready so can be used here
     // private checkRequirement (name) {
     //     switch (name)
     //         return … result of the requirement checking method;
@@ -142,7 +169,7 @@ public class AppState {
 
 
     // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
     // shouldShowDialog (Enum.dialogType, currState, forceShow) {
     //     if currState = true
     //         dialogStates [dialogType] = true;
@@ -158,14 +185,14 @@ public class AppState {
 
 
     // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
     // isAuthStatusShowing () {
     //     … is dialog dlgInfoAuthStatus visible;
     // }
 
 
     // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
     // getServerStatus () {
     //     problems[] = THIS.checkForSending;
     //     return THIS.defServerStatus (problems);
@@ -173,7 +200,7 @@ public class AppState {
 
 
     // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
     // defServerStatus (problems[]) {
     //     if (… all checkpoints WWW good …)
     //         return Enum.SERV_STATUS.HTTP_OK;
@@ -184,8 +211,10 @@ public class AppState {
     // }
 
 
-    /** WHAT IS VISIBLE ON TOP */
-    // ----------------------------------------------------------------------------------------------
+    /**
+     * WHAT IS VISIBLE ON TOP
+     */
+    // =============================================================================================
     public boolean isAppVisible() {
         return visibilityChecker.isAppVisible();
     }
@@ -202,10 +231,8 @@ public class AppState {
         return visibilityChecker.isMainActivityVisible();
     }
 
-    // isOrdVisible (ord) {
-    // }
-
-    public boolean isCurrentOrderVisible() {
+    public boolean isCurrentOrderVisible(int id) {
+        // TODO add check for id of the visible order - for now only temporarily it is NOT checked
         return visibilityChecker.isCurrentOrderActivityVisible();
     }
 
@@ -213,53 +240,86 @@ public class AppState {
         return visibilityChecker.isAllOrdersActivityVisible();
     }
 
-    // isWholeOrdVisible () {
-    //     … say whether the whole order fits on the screen (no part is invisible);
-    // }
+    public boolean isWholeOrdVisible() {
+        // … say whether the whole order fits on the screen (no part is invisible);
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
 
-    // hasStatusIcon (type) {
-    //     … return ANDROID.andrHasStatusIcon (type) …;
-    // }
+    public boolean hasStatusIcon(int type) {
+        //     … return ANDROID.andrHasStatusIcon (type) …;
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
 
-    // hasNotification (type) {
-    //     … return ANDROID.andrHasNotification (type) …;
-    // }
-
-
-    /** MESSAGES, ORDERS, GEOFENCING */
-    // ----------------------------------------------------------------------------------------------
-    // hasNewOrder () {
-    // }
-
-    // hasNewMsg () {
-    // }
-
-    // isOrderUnderWay () {
-    //     return now() fits in STORAGE.getOrdersTimeSpan;
-    // }
-
-    // hasOrdBeenRead (ord) {
-    //     return STORAGE.getOrderHasBeenRead (ord);
-    // }
-
-    // hasGeofencAny () {
-    //     return STORAGE.getGeofencingAll != empty;
-    // }
-
-    // hasGeofencPoint (geof) {
-    //     return STORAGE.getGeofencingAll.contains(geof);
-    // }
+    public boolean hasNotification(int type) {
+        //     … return ANDROID.andrHasNotification (type) …;
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
 
 
-    /** SERVER STATUS */
-    // ----------------------------------------------------------------------------------------------
-    // isServerLongOut () {
-    //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
-    // }
+    /**
+     * MESSAGES
+     */
+    // =============================================================================================
+    public boolean hasNewOrder() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
+    public boolean hasNewMsg() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
 
 
-    /** TRACKING */
-    // ----------------------------------------------------------------------------------------------
+    /**
+     * ORDERS
+     */
+    // =============================================================================================
+    public boolean isOrderUnderWay() {
+        //     return now() fits in STORAGE.getOrdersTimeSpan;
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+
+        // TODO add / retrieve load-unload dates from Order - implement it there, use here
+//        Pair<Long, Long> timeSpan = ordersStorage.getOrdersTimeSpan();
+//        List<Order> orderList = ordersStorage.getCurrentOrders();
+//        for (Order order : orderList)
+//            if (order.getLoadingDate() >= timeSpan.first && order.getUnloadingDate() <= timeSpan.second)
+//                return true;
+//        return false;
+    }
+
+    public boolean hasOrdBeenRead(int ord) {
+        //     return STORAGE.getOrderHasBeenRead (ord);
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
+
+    /**
+     * GEOFENCING
+     */
+    // =============================================================================================
+    public boolean hasGeofencAny() {
+        return geofStorage.getGeofencingAll().size() > 0;
+    }
+
+    public boolean hasGeofencPoint(int geof) {
+        //     return STORAGE.getGeofencingAll.contains(geof);
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
+
+    /**
+     * SERVER STATUS
+     */
+    // =============================================================================================
+    public boolean isServerLongOut() {
+        //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
+        return utilsTime.nowMillis() - reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
+    }
+
+
+    /**
+     * TRACKING
+     */
+    // =============================================================================================
     public boolean isGpsOn() {
         return locationManager.isProviderEnabled(LocationManager.GPS_PROVIDER);
     }
@@ -270,11 +330,12 @@ public class AppState {
 
     public boolean isFastTracking() {
         return locStorage.getTimeEndFastTracking() > utilsTime.getCurrentTimestamp()
-                || locStorage.getGeofencClose()
+                || geofStorage.getGeofencClose()
                 || locStorage.getWaitingForFreshLoc();
     }
 
     // DOMINIK ...............................
+    // TODO verify if still needed and where - refactor if not
     public boolean hasFreshLocationRequest() {
         for (Packet packet : locStorage.getPacketsWaitingForPosition())
             if (packet.getEPacketToServer().equals(POSITION_REPORT))
@@ -284,14 +345,33 @@ public class AppState {
     // DOMINIK ...............................
 
 
-    /** CONNECTIVITY */
-    // ----------------------------------------------------------------------------------------------
-    public boolean isWifiOn(Context context) {
-        WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+    /**
+     * CONNECTIVITY
+     */
+    // =============================================================================================
+    public boolean isWifiOn() {
+        WifiManager manager = (WifiManager) main.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
         return manager.isWifiEnabled();
     }
 
-    public boolean isGsmDataOn(Context context) {
+    public boolean hasWifiSignal() {
+        WifiManager manager = (WifiManager) main.getApplicationContext().getSystemService((Context.WIFI_SERVICE));
+
+        // wi-fi is off so there is no connection
+        if (!isWifiOn())
+            return false;
+
+        // theoretically wifiInfo may be null
+        // WifiInfo cannot be obtained
+        WifiInfo wifiInfo = manager.getConnectionInfo();
+        if (wifiInfo == null)
+            return false;
+
+        // wi-fi is on and connection is established
+        return wifiInfo.getNetworkId() != -1;
+    }
+
+    public boolean isGsmDataOn() {
         if (Build.VERSION.SDK_INT >= 26) {
             return telephonyManager.isDataEnabled();
         } else {
@@ -300,50 +380,27 @@ public class AppState {
         }
     }
 
-    public boolean hasWifiSignal(Context context) {
-        WifiManager manager = (WifiManager) context.getApplicationContext().getSystemService((Context.WIFI_SERVICE));
-
-        if (isWifiOn(context)) {
-            WifiInfo info = manager.getConnectionInfo();
-            // theoretically info may be null
-            if (info != null) {
-                // wi-fi is on and connection is established
-                return info.getNetworkId() != -1;  // wi-fi is on, but no connection
-            }
-            return false; // in case if WifiInfo cannot be obtained
-        }
-
-        return false; // wi-fi is off so there is no connection
-    }
-
-    public boolean hasGsmSignal(Context context) {
+    public boolean hasGsmSignal() {
         return (telephonyManager.getSimState() == TelephonyManager.SIM_STATE_READY)
                 && (telephonyManager.getDataState() == TelephonyManager.DATA_CONNECTED);
     }
 
-    // isWifiAvailable () {
-    //     return THIS.isWifiOn & THIS.hasWifiSignal;
-    // }
-
-    // isGsmDataAvailable () {
-    //     return THIS.isGsmDataOn & THIS.hasGsmSignal;
-    // }
-
-    public boolean isGsmDataAvailable(Context context) {
-        return isGsmDataOn(context) && hasGsmSignal(context);
+    public boolean isWifiAvailable() {
+        return isWifiOn() && hasWifiSignal();
     }
 
-    public boolean isNetAvailable(Context context) {
-        // TODO make sure implementation does all checks required in blueprint
+    public boolean isGsmDataAvailable() {
+        return isGsmDataOn() && hasGsmSignal();
+    }
 
-        //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
+    public boolean isNetAvailable() {
         return
-                apstHasPermission(Manifest.permission.INTERNET, context)
-                        && hasWifiSignal(context)
-                        && hasGsmSignal(context);
+                apstHasPermission(Manifest.permission.INTERNET)
+                        && (isWifiAvailable() || isGsmDataAvailable());
     }
 
     // DOMINIK .................................
+    // TODO make sure checking for roaming is NOT required or USE IT wherever net is required
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
@@ -355,65 +412,59 @@ public class AppState {
     }
 
     public boolean isNetworkConnected() {
-        ConnectivityManager connMan = (ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo netInfo = connMan.getActiveNetworkInfo();
+        NetworkInfo netInfo =
+                ((ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE))
+                        .getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
     }
     // DOMINIK .................................
 
     public boolean hasSentPasswordRequest() {
-        return sendStorage.getPasswordRequestPacketQueued() != null;
+        return sendStorage.getPasswordRequestPacket() != null;
     }
 
 
-
-    /** DIALOG'S REQUIREMENTS */
-    // ----------------------------------------------------------------------------------------------
-    // shouldShowReminder () {
-    //     return STORAGE.getTimeForReminder != null& STORAGE.getTimeForReminder <= now();
-    // }
-
-
-    /** PACKETS */
-    // ----------------------------------------------------------------------------------------------
-    // hasPacketsToSend () {
-    //     … return true if there is min 1 packet to send in STORAGE;
-    // }
-
-    // shouldSendNowAll () {
-    //     return STORAGE.getSendNowMode = all;
-    // }
-
-
-    // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
     /**
-     * Method for checking if application has required permission
-     *
-     * @param permission permission name if form Manifest.permission.PERMISSION_NAME
-     * @param context    application context
-     * @return TRUE if given permission is granted, FALSE otherwise
+     * DIALOG'S REQUIREMENTS
      */
-    public boolean apstHasPermission(String permission, Context context) {
-        //     … return ANDROID.andrHasPermission (type) … (is implemented);
-        int result = -1;
-
-        if (Build.VERSION.SDK_INT < 23) {
-            result = ContextCompat.checkSelfPermission(context, permission);
-        } else {
-            result = context.checkSelfPermission(permission);
-        }
-
-        if (result == PackageManager.PERMISSION_GRANTED)
-            return true;
-
-        return false;
+    // =============================================================================================
+    public boolean shouldShowReminder() {
+        //     return STORAGE.getTimeForReminder != null& STORAGE.getTimeForReminder <= now();
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
 
-    // isDontAskAgain (permission) {
-    //     return STORAGE.getDontAskAgain (permission);
-    // }
 
+    /**
+     * PACKETS
+     */
+    // =============================================================================================
+    public boolean hasPacketsToSend() {
+        return sendStorage.getPacketsToSend().size() > 0;
+    }
+
+    public boolean shouldSendNowAll() {
+        return sendStorage.getSendNowMode().equals(ESendNowMode.ALL);
+    }
+
+
+    /** REQUIREMENTS */
+    // =============================================================================================
+    public boolean apstHasPermission(String permission) {
+        int result;
+
+        if (Build.VERSION.SDK_INT < 23)
+            result = ContextCompat.checkSelfPermission(main, permission);
+        else
+            result = main.checkSelfPermission(permission);
+
+        return result == PackageManager.PERMISSION_GRANTED;
+    }
+
+    public boolean isDontAskAgain (String permission) {
+        return reqsStorage.isDontAskAgain(permission);
+     }
+
+     // TU PRZERWAŁEM
     // anyDontAskAgain () {
     //     … return true if THIS.isDontAskAgain (p) = true for any p in permissions;
     // }
@@ -423,31 +474,18 @@ public class AppState {
     }
 
     public boolean isGoogleInstalled() {
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        return
-                googleApiAvailability.isGooglePlayServicesAvailable(main)
-                        != ConnectionResult.SERVICE_MISSING;
+        return GoogleApiAvailability
+                .getInstance()
+                .isGooglePlayServicesAvailable(main) != ConnectionResult.SERVICE_MISSING;
     }
 
     public boolean isGoogleOn() {
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        if (googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS) {
-            return true;
-        }
-
-        return false;
-    }
-
-    // DOMINIK ..........................
-    public boolean isGooglePlayServicesAvailable() {
         if (debugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
-
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-        return googleApiAvailability.isGooglePlayServicesAvailable(
-                main) == ConnectionResult.SUCCESS;
+        return isGoogleInstalled() && GoogleApiAvailability
+                .getInstance()
+                .isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
-    // DOMINIK ..........................
 
     // hasPhoneNo () {
     //     return STORAGE.getPhoneNo != null;
@@ -463,7 +501,7 @@ public class AppState {
 
 
     /** SERVER STATUS */
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
     // setLastServerProblems (problems) {
     //     // … keep var with latest list of server conn  problems - to keep MAIN_SERVICE.checkRequirements from calling INFO.showServerStatus when this list has not changed. Do NOT keep it in STORAGE - this has to be a var to be revised in every LOOP or ACTIVITY.onStart cycle (times when server was lost or moved to sms_only are independentyly kept in STORAGE);
     // }
@@ -473,7 +511,7 @@ public class AppState {
 
 
     // SUBTITLE
-    // ----------------------------------------------------------------------------------------------
+    // =============================================================================================
     // isCheckReqsFast () {
     //     return MAIN_SERVICE.getCheckReqsInterval < CONFIG.INTERV_CHECK_REQS_NORM;
     // }

@@ -80,7 +80,7 @@ public class GlobalJavascriptInterface {
 
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        Set<Order> orders = ordersStorage.getOrders();
+        Set<Order> orders = ordersStorage.getOrdersAll();
 
         for(Order order : orders) {
             if( order.getOrderID().equals(orderID) ) {

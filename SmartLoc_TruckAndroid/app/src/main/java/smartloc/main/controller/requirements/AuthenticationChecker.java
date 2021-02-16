@@ -55,7 +55,7 @@ public class AuthenticationChecker {
         }
     }
 //
-//    //    public Packet getPasswordRequestPacketQueued() {
+//    //    public Packet getPasswordRequestPacket() {
 //
 //        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 //
@@ -83,7 +83,7 @@ public class AuthenticationChecker {
             if (appState.hasSentPasswordRequest())
                 return;
 
-            if (!appState.isGooglePlayServicesAvailable()) {
+            if (!appState.isGoogleOn()) {
                 MyLog.e(LOG_TAG, "Can't send Firebase ID because google play services are not available.");
                 return;
             }

@@ -89,7 +89,7 @@ public class WifiTest {
     public void wifiOffTest() {
         try {
             wifiSwitch(State.OFF);
-            assertFalse(appState.isWifiOn(context));
+            assertFalse(appState.isWifiOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }
@@ -99,7 +99,7 @@ public class WifiTest {
     public void wifiOnTest() {
         try {
             wifiSwitch(State.ON);
-            assertTrue(appState.isWifiOn(context));
+            assertTrue(appState.isWifiOn());
         } catch (UiObjectNotFoundException ex) {
             System.out.println(ex.getMessage());
         }

@@ -12,12 +12,16 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.storageComponents.JsonEntry;
 import smartloc.main.controller.main.Main;
 
 @Singleton
 public class MessagesStorage extends StorageBase {
+
+    private final String TAG = getClass().getSimpleName();
 
     private static final String TEXT_MESSAGES = "messages";
     private static final String TEXT_MESSAGES_PHOTOS = "messagePhotoMap";
@@ -30,7 +34,7 @@ public class MessagesStorage extends StorageBase {
     }
 
 
-    // CONSTRUCTOR
+    /** CONSTRUCTOR */
     //==============================================================================================
     @Inject
     public MessagesStorage(Main main) {
@@ -50,29 +54,38 @@ public class MessagesStorage extends StorageBase {
     }
 
 
-    // PUBLIC
+    /** PUBLIC */
     //==============================================================================================
-    public boolean textMessageExistsSentFromServer(int textMessageID) {
+    public void addMsgToConversation (TextMessage message) {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+     }
+
+    public void setMsgTimeRead (int id) {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+     }
+
+     public void setMsgTimeReceived (int id) {
+         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+     }
+
+    public Set<TextMessage> getMessagesSet() {
+        return messagesSet.get();
+    }
+
+    public void setMessageSet(Set<TextMessage> messages) {
+        messagesSet.set(messages);
+    }
+
+     public void delMsg (int id) {
+         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+     }
+
+    public boolean isMessageAlreadySaved(int textMessageID) {
         for (TextMessage message : messagesSet.get())
             if (message.getTextMessageIDAssignedByServer() == textMessageID)
                 return true;
         return false;
     }
-
-    // addMsgToConversation (id) {
-    // }
-
-    // setMsgTimeRead (id) {
-    // }
-
-    // setMsgTimeReceived (id) {
-    // }
-
-    // getMessages (timeFrom, timeTo) {
-    // }
-
-    // delMsg (id) {
-    // }
 
     // **********************************************************************************************
     // TODO replace or remove with new app flow ************************************************
@@ -81,28 +94,17 @@ public class MessagesStorage extends StorageBase {
 
         // increment only if this was a valid ID (not -1)
         if (ID >= 0)
-            applyInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID + 1);
-//            sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID + 1).apply();
+            commitInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID + 1);
 
         return ID;
     }
 
     public int peekNextMessageID() {
         return readInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, -1);
-//        return sharedPrefs.getInt(NEXT_TEXT_MESSAGE_ID, -1);
     }
 
     public void setNextMessageID(int ID) {
-        applyInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID);
-//        sharedPrefs.edit().putInt(NEXT_TEXT_MESSAGE_ID, ID).apply();
-    }
-
-    public Set<TextMessage> getMessagesSet() {
-        return messagesSet.get();
-    }
-
-    public void setMessageSet(Set<TextMessage> messages) {
-        messagesSet.set(messages);
+        commitInt(EMsgsStorage.NEXT_TEXT_MESSAGE_ID, ID);
     }
 
     @Nullable

@@ -60,7 +60,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
         // send confirmation (even if we already have this text message, in case the server still thinks we didn't get it for some reason)
         schedulerPositioned.scheduleConfirmedMessageReception(textMessageID);
 
-        if (messagesStorage.textMessageExistsSentFromServer(textMessageID))
+        if (messagesStorage.isMessageAlreadySaved(textMessageID))
             return; // just don't do anything if we already have it
 
         Set<TextMessage> messages = messagesStorage.getMessagesSet();

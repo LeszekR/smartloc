@@ -88,16 +88,17 @@ public interface AppGraph {
     Main main();
     Config config();
     UtilsTime utilsTime();
-    MainStorage mainStorage();
+    Util util();
+    AppState appState();
+
     MainLoop mainLoop();
+    MainStorage mainStorage();
     MainLoopEngine mainLoopTimer();
 
     ReqsStorage reqsStorage();
     Permissions permissions();
     AuthenticationChecker authenticationChecker();
-    AppState appState();
     VisibilityChecker visibilityChecker();
-    Util util();
     HttpsTester httpsTester();
     DebugSettings debugSettings();
 

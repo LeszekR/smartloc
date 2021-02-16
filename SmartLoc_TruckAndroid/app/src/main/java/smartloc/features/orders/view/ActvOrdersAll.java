@@ -9,6 +9,7 @@ import java.util.Set;
 import javax.inject.Inject;
 
 import androidx.annotation.NonNull;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.truckPhone.R;
 import smartloc.features.messages.controller.MessageUIUtility;
 import smartloc.features.messages.view.ActvMessagesQuick;
@@ -25,12 +26,10 @@ public class ActvOrdersAll extends ActvWebView {
 
     private static final String LOG_TAG = "ActvOrdersAll";
     
-    @Inject
-    protected OrdersStorage ordersStorage;
-    @Inject
-    protected MessageUIUtility messageUIUtility;
-    @Inject
-    protected Util util;
+    @Inject protected OrdersStorage ordersStorage;
+    @Inject protected MessageUIUtility messageUIUtility;
+    @Inject protected Util util;
+    @Inject protected UtilsTime utilsTime;
 
 
     @Override
@@ -51,7 +50,8 @@ public class ActvOrdersAll extends ActvWebView {
         sb.append("<body style='margin: 0; font-size: 18pt;'>");
         sb.append("<div style='overflow-x: hidden;'>");
         {
-            Set<Order> orders = ordersStorage.getOrders();
+            // TODO pass some default? user-set? time limits for orders fetched from storage
+            Set<Order> orders = ordersStorage.getOrdersAll(0, utilsTime.nowMillis());
 
             if (!orders.isEmpty()) {
                 for (Order order : orders) {

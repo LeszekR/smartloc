@@ -165,7 +165,7 @@ public class DebugSettings {
 
     private void addExampleOrder() {
 
-        Set<Order> orders = new HashSet<>();//ordersStorage.getOrders();
+        Set<Order> orders = new HashSet<>();//ordersStorage.getOrdersAll();
 
         if (!orders.isEmpty())
             return;

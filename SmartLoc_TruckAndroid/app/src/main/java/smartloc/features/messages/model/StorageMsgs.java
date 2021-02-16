@@ -46,7 +46,7 @@
 ////    // setMsgTimeReceived (id) {
 ////    // }
 ////
-////    // getMessages (timeFrom, timeTo) {
+////    // getMessagesSet (timeFrom, timeTo) {
 ////    // }
 ////
 ////    // delMsg (id) {

@@ -27,7 +27,7 @@ public class Orders {
 
     // ==============================================================================================
     public boolean orderExists(int revision) {
-        Set<Order> orders = ordersStorage.getOrders();
+        Set<Order> orders = ordersStorage.getOrdersAll();
 
         for (Order order : orders) {
             if (order.getRevision() == revision)
@@ -38,7 +38,7 @@ public class Orders {
     }
 
     public Order findCurrentOrder() {
-        Set<Order> orders = ordersStorage.getOrders();
+        Set<Order> orders = ordersStorage.getOrdersAll();
 
         for (Order order : orders) {
             if (order.getOrderStatus() == OrderStatus.CURRENT)

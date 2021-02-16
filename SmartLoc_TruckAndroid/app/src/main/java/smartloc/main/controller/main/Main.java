@@ -14,6 +14,8 @@ import com.google.android.gms.tasks.OnCompleteListener;
 import com.google.android.gms.tasks.Task;
 import com.google.firebase.messaging.FirebaseMessaging;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.net.HttpURLConnection;
 
 import javax.inject.Inject;
@@ -57,7 +59,6 @@ import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
 
 //import androidx.annotation.NonNull;
-
 
 
 @Singleton
@@ -119,7 +120,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject VisibilityChecker visibilityChecker;
 
 
-
     // .............................................................................................
     private final boolean waitForUserPermissions = false;
     private boolean permissionsGranted;
@@ -131,11 +131,11 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private DlgNotificationFragment gpsDialog;
 
 
-
     // APP START
     //==============================================================================================
     @Inject
-    public Main() {}
+    public Main() {
+    }
 
     @Override
     public void onCreate() {
@@ -407,8 +407,8 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 //        }
 
         // FIREBASE
-        if (!appState.isGooglePlayServicesAvailable())
-            ensureGooglePlayServicesAvailable(activity);
+        if (!appState.isGoogleOn())
+            provideGooglePlayServices(activity);
 
 
         // All ok - do not wait any longer
@@ -490,14 +490,13 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         dlgAskPhoneFrag.show(activity.getSupportFragmentManager(), "PHONE_DIALOG");
     }
 
-    private void ensureGooglePlayServicesAvailable(Activity activity) {
-
-        GoogleApiAvailability googleApiAvailability = GoogleApiAvailability.getInstance();
-
-        googleApiAvailability.makeGooglePlayServicesAvailable(activity)
+    private void provideGooglePlayServices(Activity activity) {
+        GoogleApiAvailability
+                .getInstance()
+                .makeGooglePlayServicesAvailable(activity)
                 .addOnCompleteListener(new OnCompleteListener<Void>() {
                     @Override
-                    public void onComplete(Task<Void> task) {
+                    public void onComplete(@NotNull Task<Void> task) {
                         if (task.isSuccessful())
                             tryInitEverythingWhichDependsOnGooglePlayServices();
                         else
@@ -508,7 +507,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     private void tryInitEverythingWhichDependsOnGooglePlayServices() {
 
-        if (!appState.isGooglePlayServicesAvailable())
+        if (!appState.isGoogleOn())
             return;
 
         // init firebase

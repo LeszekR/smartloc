@@ -697,19 +697,19 @@ public abstract class TaskRunner<T> {
 
     // ---------------------------------------------------------------------------------------------
     public static String makeStorageId_active(@NotNull Enum<?> id) {
-        return id.name() + "_active";
+        return "task_" + id.name() + "_active";
     }
 
     public static String makeStorageId_interval(@NotNull Enum<?> id) {
-        return id.name() + "_interval";
+        return "task_" + id.name() + "_interval";
     }
 
     public static String makeStorageId_timeNextRun(@NotNull Enum<?> id) {
-        return id.name() + "_timeNextRun";
+        return "task_" + id.name() + "_timeNextRun";
     }
 
     public static String makeStorageId_nReps(@NotNull Enum<?> id) {
-        return id.name() + "_nReps";
+        return "task_" + id.name() + "_nReps";
     }
 
 

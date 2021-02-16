@@ -42,7 +42,6 @@ public class Sender implements ILoopTaskSuccessChecker {
     private final SendStorage sendStorage;
     private final ReqsStorage reqsStorage;
     private final CompositePacketFactory compositePacketFactory;
-//    private AuthenticationChecker authenticationChecker;
 
     private int msUntilTrySend;
 
@@ -58,7 +57,6 @@ public class Sender implements ILoopTaskSuccessChecker {
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
             @NonNull CompositePacketFactory compositePacketFactory) {
-//            @NonNull AuthenticationChecker authenticationChecker) {
 
         this.config = config;
         this.appState = appState;
@@ -114,7 +112,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         // If password request is pending - there is no use trying to sent anything else -
         // only send the request.
-        Packet passwordRequestPacket = sendStorage.getPasswordRequestPacketQueued();
+        Packet passwordRequestPacket = sendStorage.getPasswordRequestPacket();
         if (passwordRequestPacket != null) {
             Set<Packet> packets = new HashSet<Packet>();
             packets.add(passwordRequestPacket);
