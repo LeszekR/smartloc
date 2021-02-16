@@ -83,7 +83,6 @@ public class LocStorage extends StorageBase { //} BaseStorage {
 
     // NEW IMPLEMENTATION METHODS =>
     //==============================================================================================
-
     // GEOFENCING
     //    public void addGeofencing (int geof)
 

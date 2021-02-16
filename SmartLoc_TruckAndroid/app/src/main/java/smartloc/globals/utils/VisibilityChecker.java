@@ -13,7 +13,6 @@ import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.main.view.ActvMain;
 
 
-// ==================================================================================================
 @Singleton
 public class VisibilityChecker {
 

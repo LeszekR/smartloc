@@ -27,7 +27,7 @@ import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.main.controller.main.Main;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.model.SendStorage;

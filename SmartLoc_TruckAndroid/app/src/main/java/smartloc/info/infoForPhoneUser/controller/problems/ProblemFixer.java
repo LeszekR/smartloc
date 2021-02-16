@@ -9,7 +9,7 @@ import androidx.annotation.NonNull;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.main.controller.main.Main;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.view.ActvMain;
 
 

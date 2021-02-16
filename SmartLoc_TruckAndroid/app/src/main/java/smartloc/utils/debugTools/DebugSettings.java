@@ -80,7 +80,7 @@ public class DebugSettings {
         setConf("CHECK", true);
 
         setConf("AllErrors", true);
-        setConf("Everything", false);
+        setConf("Everything", true);
         setConf("ActvDebug", true);
 
         setConf("Main", false);

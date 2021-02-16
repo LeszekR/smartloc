@@ -5,9 +5,7 @@ import org.junit.Test;
 import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
-import static org.junit.Assert.*;
-
-public class LocTrackerTest {
+public class LocTrackerFunc_ReleasePacketsWaiting_Test {
 
 
     private final String TAG = getClass().getSimpleName();

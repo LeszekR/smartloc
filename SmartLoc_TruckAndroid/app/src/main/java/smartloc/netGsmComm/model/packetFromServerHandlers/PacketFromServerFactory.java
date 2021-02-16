@@ -19,7 +19,6 @@ import smartloc.netGsmComm.model.packet.PacketFormat;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 
 
-// ==================================================================================================
 @Singleton
 public class PacketFromServerFactory {
 

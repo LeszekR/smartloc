@@ -16,7 +16,7 @@ import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.tracking.controller.LocActivator;
 import smartloc.features.tracking.controller.TrackingAutoActivator;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;

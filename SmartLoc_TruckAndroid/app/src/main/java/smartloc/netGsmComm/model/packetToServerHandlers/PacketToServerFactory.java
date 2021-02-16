@@ -15,7 +15,6 @@ import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.globals.utils.Util;
 
 
-// ==================================================================================================
 @Singleton
 public class PacketToServerFactory {
 

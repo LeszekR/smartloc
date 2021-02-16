@@ -20,8 +20,6 @@ import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 
-
-// ==================================================================================================
 /**
  * Releases <tt>{@link Packet}s</tt> waiting for fresh <tt>Location</tt>.
  * <br>
@@ -111,8 +109,6 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         sender.trySendScheduledPackets();
     }
 
-
-
     private void schedulePacket(@NonNull Packet packet, @Nullable Location location) {
 
         if (location != null)
@@ -127,7 +123,6 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         // that is why tryToSendImmediately=false here.
         schedulerOutbox.schedule(packet, false);
     }
-
 
     /**
      * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to

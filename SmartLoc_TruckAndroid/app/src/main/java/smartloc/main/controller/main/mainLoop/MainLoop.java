@@ -13,13 +13,12 @@ import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.model.MainStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
 
 
-// ==================================================================================================
 @Singleton
 public class MainLoop extends TaskRunner<Void> {
 

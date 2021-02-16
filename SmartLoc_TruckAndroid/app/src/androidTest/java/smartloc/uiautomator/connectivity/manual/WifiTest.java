@@ -17,7 +17,7 @@ import androidx.test.uiautomator.By;
 import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.Until;
 import smartloc.main.controller.main.Main;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.utils.TestUtil;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;

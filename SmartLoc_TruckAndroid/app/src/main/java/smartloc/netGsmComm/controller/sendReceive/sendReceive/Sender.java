@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import lombok.Getter;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.configuration.Config;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.ERawSendMethod;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
@@ -112,7 +112,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         // If password request is pending - there is no use trying to sent anything else -
         // only send the request.
-        Packet passwordRequestPacket = appState.passwordRequestPacketQueued();
+        Packet passwordRequestPacket = sendStorage.getPasswordRequestPacketQueued();
         if (passwordRequestPacket != null) {
             Set<Packet> packets = new HashSet<Packet>();
             packets.add(passwordRequestPacket);

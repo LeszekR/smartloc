@@ -1,4 +1,4 @@
-package smartloc.features.tracking.controllerTest.locTrackerTest.methodTests;
+package smartloc.main.controller.main.mainLoop;
 
 import org.junit.After;
 import org.junit.Before;
@@ -9,8 +9,10 @@ import org.junit.runners.MethodSorters;
 import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
+import static org.junit.Assert.*;
+
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
-public class LocTrackerMeth_checkProblems_Test {
+public class MainLoop_checkProblems_Test {
 
     private final String TAG = getClass().getSimpleName();
 

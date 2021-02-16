@@ -1,5 +1,7 @@
 package smartloc.globals.components.taskRunner.methodTests;
 
+import android.os.SystemClock;
+
 import org.junit.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
@@ -122,7 +124,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         void_4_permanent = runnerVoid.addVoid_4_permanent();
 
         long loopInterval = interval1;
-        long timeNow = System.currentTimeMillis();
+        long timeNow = SystemClock.elapsedRealtime();
         long timeExpired = timeNow - 1;
         long timeWithinNextLoop = timeNow + loopInterval - loopInterval / 3;
         long timeDueJust = timeNow + loopInterval + fConfig.INTERVAL_MARGIN;

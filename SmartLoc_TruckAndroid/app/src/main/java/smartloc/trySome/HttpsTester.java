@@ -17,7 +17,7 @@ import javax.net.ssl.HttpsURLConnection;
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.main.controller.main.Main;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.MyLog;
 

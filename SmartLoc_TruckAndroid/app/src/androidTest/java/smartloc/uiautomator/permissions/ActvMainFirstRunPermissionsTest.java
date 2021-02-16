@@ -113,24 +113,24 @@ public class ActvMainFirstRunPermissionsTest {
                 }
 
                 // Phone calls allowed
-                if (i == 1) {
-                    positiveButton.click();
+//                if (i == 1) {
+                positiveButton.click();
 
-                    // Simulate phone call twice
-                    for (int j = 0; j < 2; j++) {
-                        device.pressHome();
-                        device.pressRecentApps();
-                        device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
-                        TestUtil.findAppInRecentApps(device, APP_NAME).click();
-                        device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
+                // Simulate phone call twice
+                for (int j = 0; j < 2; j++) {
+                    device.pressHome();
+                    device.pressRecentApps();
+                    device.wait(Until.hasObject(By.res("com.android.systemui:id/recent_item")), LAUNCH_TIMEOUT);
+                    TestUtil.findAppInRecentApps(device, APP_NAME).click();
+                    device.wait(Until.hasObject(By.res("com.android.packageinstaller:id/permission_message")), LAUNCH_TIMEOUT);
 
-                        // Check if there is no rationale dialog_window instance
-                        objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
-                        assertThat(objectList, hasSize(0));
-                        objectList.clear();
-                    }
-                    continue;
+                    // Check if there is no rationale dialog_window instance
+                    objectList = device.findObjects(By.res("smartloc.truckPhone:id/dialog_positive_button"));
+                    assertThat(objectList, hasSize(0));
+                    objectList.clear();
                 }
+//                    continue;
+//                }
             }
 
 
@@ -251,12 +251,12 @@ public class ActvMainFirstRunPermissionsTest {
             objectList = device.findObjects(By.res("smartloc.truckPhone.dialog_text_view"));
             assertThat(objectList, hasSize(0));
 
-        }
-        catch (RemoteException ex) {
-            System.out.print(ex.getStackTrace());
-        }
-        catch (UiObjectNotFoundException ex) {
-            System.out.print(ex.getStackTrace());
+        } catch (RemoteException ex) {
+//            System.out.print(Arrays.toString(ex.getStackTrace()));
+            ex.printStackTrace();
+        } catch (UiObjectNotFoundException ex) {
+//            System.out.print(Arrays.toString(ex.getStackTrace()));
+            ex.printStackTrace();
         }
     }
 }

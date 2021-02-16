@@ -17,7 +17,6 @@ import smartloc.main.controller.main.Main;
 import smartloc.truckPhone.R;
 
 
-// ==================================================================================================
 @Singleton
 public class Dialogs {
 

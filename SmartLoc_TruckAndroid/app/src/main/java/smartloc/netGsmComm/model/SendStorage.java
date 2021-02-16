@@ -11,6 +11,7 @@ import javax.inject.Singleton;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.main.controller.main.Main;
 import smartloc.globals.components.storageComponents.JsonEntry;
+import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.Packet;
 
 
@@ -62,6 +63,14 @@ public class SendStorage extends StorageBase {
 
     public void setPacketsToSend(Set<Packet> packets) {
         packetsToSendData.set(packets);
+    }
+
+    public Packet getPasswordRequestPacketQueued() {
+        Set<Packet> packetsToSend = getPacketsToSend();
+        for (Packet packet : packetsToSend)
+            if (packet.getEPacketToServer() == EPacketToServer.ACTIVATE)
+                return packet;
+        return null;
     }
 
     // **********************************************************************************************

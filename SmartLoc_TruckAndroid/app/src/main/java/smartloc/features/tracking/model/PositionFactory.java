@@ -11,16 +11,14 @@ import androidx.annotation.Nullable;
 import smartloc.netGsmComm.controller.compression.CompressorTools;
 import smartloc.globals.utils.Util;
 
-// ==================================================================================================
 @Singleton
 public class PositionFactory {
-
 
     private final CompressorTools compressorTools;
     private final Util util;
 
 
-    // CONSTRUCTOR
+    /** CONSTRUCTOR */
     // ==============================================================================================
     @Inject
     public PositionFactory(
@@ -32,17 +30,15 @@ public class PositionFactory {
     }
 
 
-    // PUBLIC
+    /** PUBLIC */
     // ==============================================================================================
     public Position getFull(@Nullable Location location) {
         return makePosition(location, true);
     }
 
-
     public Position getShort(@Nullable Location location) {
         return makePosition(location, false);
     }
-
 
     public Position makePosition(@Nullable Location location, boolean fullTimestamp) {
         String time, longitude = "", latitude = "";

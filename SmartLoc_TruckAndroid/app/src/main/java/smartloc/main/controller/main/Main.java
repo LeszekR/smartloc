@@ -40,7 +40,6 @@ import smartloc.info.infoForServer.EEventReport;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.main.controller.requirements.Permissions;
-import smartloc.main.model.AppState;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
 import smartloc.main.view.ActvMain;
@@ -136,13 +135,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     @Inject
     public Main() {}
 
-//    private static Main instance;
-//    public static Main getInstance(){
-//        return instance;
-//    }
-
-    // APP START
-    //==============================================================================================
     @Override
     public void onCreate() {
         super.onCreate();
@@ -170,14 +162,16 @@ public class Main extends Application implements Application.ActivityLifecycleCa
 
     public void onActivityResumed(Activity activity) {
 
+        // TODO do NOT remove, uncomment and refactor or remove while implementing new check-permissions-etc
         // Permissions, RODO, phone No and Google are checked regularly in Main.triggerUpdateOfEverything()
         // but in case an activity is resumed between that loop cycles here they are additionally
         // checked the moment the activity resumes.
         // Those two calls to waitPermisRodoPhoneGoogle() will not lock each other since
         // waitForPermissions and waitForInput prevent multi-calls to associated UI windows.
-        if (waitPermisRodoPhoneGoogle()) return;
+//        if (waitPermisRodoPhoneGoogle()) return;
 
-        showLastNetworkError(activity);
+        // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
+//        showLastNetworkError(activity);
     }
 
     public void onActivityPaused(Activity activity) {
@@ -213,6 +207,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         return;
     }
 
+
     // INIT
     //==============================================================================================
     private void init() {
@@ -237,9 +232,10 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // Start the loop of regular sending data, requests, turning on activityComponents, etc.
         // - everything that will be done in regular intervals set in time-interval variables
         // associated with each of corresponding activityComponents.
-        startUpdateTimerLoop();
+//        startUpdateTimerLoop();
     }
 
+    // TODO do NOT remove, uncomment and refactor or remove while implementing new server-status monitor and presentation
     private void showLastNetworkError(Activity activity) {
         LastNetworkRequestStatus lastNetworkRequestStatus = reqsStorage.getLastNetworkRequestStatus();
 

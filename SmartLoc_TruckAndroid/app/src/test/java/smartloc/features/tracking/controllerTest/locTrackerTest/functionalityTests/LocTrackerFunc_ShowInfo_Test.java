@@ -10,7 +10,6 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerFunc_ShowInfo_Test {
 
@@ -33,14 +32,12 @@ public class LocTrackerFunc_ShowInfo_Test {
     }
 
     @Test
-
     public void d04_onTrackingBecameUnavailable_andAppNotVisible__runAllTasksShowsNotification() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
     @Test
-
-    public void d06_onTrackingBecameUnavailable_andMainAcrivityOnTop__runAllTasksChangesTrackingButton() {
+    public void d06_onTrackingBecameUnavailable_andMainActivityOnTop__runAllTasksChangesTrackingButton() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 }

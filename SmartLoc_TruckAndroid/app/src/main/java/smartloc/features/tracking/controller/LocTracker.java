@@ -22,7 +22,7 @@ import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
@@ -105,7 +105,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // TASK_RUNNER
+    /** TASK_RUNNER */
     //==============================================================================================
     @Override
     protected void createTasks() {
@@ -124,7 +124,6 @@ public class LocTracker extends TaskRunner<Location> {
                 false);
     }
 
-
     @Override
     protected ProblemArr checkProblems() {
         ProblemArr problems = appState.checkForTracking();
@@ -134,10 +133,9 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // TASK CALLBACKS
+    /** TASK CALLBACKS */
     // ==============================================================================================
-
-    // SAVE POSTION
+    /**  SAVE POSTION */
     private void saveNewPosition() {
         schedulerMailbox.savePosition(positionFactory.getShort(input));
 
@@ -146,7 +144,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // RELEASE PACKETS WAITING FOR FRESH LOCATION
+    /** RELEASE PACKETS WAITING FOR FRESH LOCATION */
 
     /**
      * Called in <tt>runAllFreshLocTasks</tt>.
@@ -168,9 +166,8 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // RUN TASK IMMEDIATELY WITH FRESH LOCATION - GET THE LOCATION IF NECESSARY
+    /** RUN TASK IMMEDIATELY WITH FRESH LOCATION - GET THE LOCATION IF NECESSARY */
     // ==============================================================================================
-
     /**
      * Runs task immediately with either fresh of <tt>null Position</tt> according to the following:
      * <p><br>
@@ -254,7 +251,6 @@ public class LocTracker extends TaskRunner<Location> {
         waitForLocation(true);
     }
 
-
     /**
      * Makes app wait for the user to fix problems with getting fresh location.
      * <br><br>
@@ -282,11 +278,9 @@ public class LocTracker extends TaskRunner<Location> {
         }
     }
 
-
     private boolean waitingForLocationIsOver() {
         return timeMillisNow() > locStorage.getTimeoutWaitFreshLoc();
     }
-
 
     @Nullable
     public Location getLastLocation() {
@@ -294,9 +288,8 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // SPEED-UP, SLOW-DOWN TRACKING
+    /** SPEED-UP, SLOW-DOWN TRACKING */
     // ==============================================================================================
-
     /**
      * <p>1. Enables <tt>MainLoop's</tt> task <tt>SLOW_DOWN_TRACKING</tt> which will
      * automatically slow down tracking to <tt>{@link Config#INTERVAL_TRACKING_SLOW}</tt>
@@ -320,7 +313,6 @@ public class LocTracker extends TaskRunner<Location> {
         enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, true, true);
     }
 
-
     public void slowDownTracking() {
         getTask(ELocTask.SAVE_POSITION).setInterval(config.INTERVAL_TRACKING_SLOW);
         enableTaskRepsUnlimited(ELocTask.SAVE_POSITION, false, true);
@@ -329,7 +321,7 @@ public class LocTracker extends TaskRunner<Location> {
     }
 
 
-    // PRIVATE
+    /** PRIVATE */
     // =============================================================================================
     private boolean shouldAskForTracking() {
         return appState.hasFreshLocationRequest();

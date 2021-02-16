@@ -9,7 +9,6 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.globals.utils.Util;
 
-// ==================================================================================================
 @Singleton
 public class OrderUIUtility {
     

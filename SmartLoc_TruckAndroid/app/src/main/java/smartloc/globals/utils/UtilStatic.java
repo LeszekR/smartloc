@@ -179,7 +179,8 @@ public class UtilStatic {
             threadId = "UNKNOWN";
         }
         fullTime = String.valueOf(timeNowMillis());
-        time = fullTime.substring(fullTime.length() - 5);
+        time = fullTime.substring(Math.max(0, fullTime.length() - 5));
+//        time = fullTime;
         return MY_PULSE + " " + time + "-" + pid + "[" + threadId + "]: " + name;
     }
 
@@ -206,5 +207,6 @@ public class UtilStatic {
 
     public static long timeNowMillis() {
         return System.currentTimeMillis();
+//        return SystemClock.elapsedRealtime();
     }
 }

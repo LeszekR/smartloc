@@ -9,7 +9,6 @@ import smartloc.exceptions.MException;
 import smartloc.unitTestTools.EUnitTestException;
 
 
-// ==================================================================================================
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
 public class LocTrackerMeth_setSuccessCheckingTasks_Test {
 
@@ -20,25 +19,22 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
     }
 
 
-    // CHECK PACKETS WAITING FOR POSITION ON START
+    /** CHECK PACKETS WAITING FOR POSITION ON START */
     // =============================================================================================
     @Test
     public void d02_with_hasPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__doesntDeactivateIt() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-
     @Test
     public void d04_with_noPacketsWaitingPosition_RELEASEPACKETSWAITING_isActive__deactivatesIt() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-
     @Test
     public void f06_with_hasPacketsWaitingPosition_andLocTrackerIsStarted__RELEASEPACKETSWAITING_isActivated() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
-
 
     @Test
     public void f08_with_noPacketsWaitingPosition_andLocTrackerIsStarted__RELEASEPACKETSWAITING_isNOTActivated() {
@@ -46,25 +42,22 @@ public class LocTrackerMeth_setSuccessCheckingTasks_Test {
     }
 
 
-    // CHECK PACKETS WAITING FOR POSITION IN InputadjustEngineSpeedIfShould
+    /** CHECK PACKETS WAITING FOR POSITION IN InputadjustEngineSpeedIfShould */
     // ==============================================================================================
     @Test
     public void l14_InputadjustEngineSpeedIfShould_whenHasPacketsWaitForPosition__enables_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-
     @Test
     public void l15_InputadjustEngineSpeedIfShould_whenHasPacketsWaitForPosition__doesntDisable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
 
-
     @Test
     public void l16_InputadjustEngineSpeedIfShould_whenZeroPacketsWaitForPosition__doesntEnable_RELEASE_PACKETS_task() {
         throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     }
-
 
     @Test
     public void l21_InputadjustEngineSpeedIfShould_whenZeroPacketsWaitForPosition__disables_RELEASE_PACKETS_task() {

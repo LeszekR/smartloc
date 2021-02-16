@@ -9,10 +9,8 @@ import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
 
 
-// ==================================================================================================
 @Singleton
 public class SchedulerMailbox {
-
 
     private final String TAG = getClass().getSimpleName();
 
@@ -20,7 +18,7 @@ public class SchedulerMailbox {
     private final PacketToServerHandler_PositionReport packetToServerHandler_PositionReport;
 
 
-    // CONSTRUCTOR
+    /** CONSTRUCTOR */
     // ==============================================================================================
     @Inject
     public SchedulerMailbox(
@@ -32,8 +30,7 @@ public class SchedulerMailbox {
     }
 
 
-
-    // MAILBOX - FOR PACKETS WITH POSITION ALREADY PROVIDED
+    /** MAILBOX - FOR PACKETS WITH POSITION ALREADY PROVIDED */
     // ==============================================================================================
     public void savePosition(@NonNull Position position) {
         Packet packet = packetToServerHandler_PositionReport.build(position);

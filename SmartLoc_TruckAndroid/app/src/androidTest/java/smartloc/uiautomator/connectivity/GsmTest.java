@@ -23,7 +23,7 @@ import androidx.test.uiautomator.UiObject2;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.Until;
 import smartloc.main.controller.main.Main;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.utils.TestUtil;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;

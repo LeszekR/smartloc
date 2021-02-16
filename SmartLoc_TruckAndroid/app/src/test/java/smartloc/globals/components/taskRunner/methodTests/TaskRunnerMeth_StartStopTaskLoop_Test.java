@@ -1,5 +1,7 @@
 package smartloc.globals.components.taskRunner.methodTests;
 
+import android.os.SystemClock;
+
 import org.junit.Test;
 
 import smartloc.unitTestTools.TaskRunnerTestBase;
@@ -74,7 +76,7 @@ public class TaskRunnerMeth_StartStopTaskLoop_Test extends TaskRunnerTestBase {
         //              --1----23--  ---5-----6--
 
         // with
-        long timeNow = System.currentTimeMillis() + timeNewTimerTask;
+        long timeNow = SystemClock.elapsedRealtime() + timeNewTimerTask;
         prepTaskWithInterval(fConfig, true, 100, (timeNow + interval2), interval2, void_1_nReps_2);
         prepTaskWithInterval(fConfig, true, 100, (timeNow + interval3), interval3, void_3_nReps_1);
 

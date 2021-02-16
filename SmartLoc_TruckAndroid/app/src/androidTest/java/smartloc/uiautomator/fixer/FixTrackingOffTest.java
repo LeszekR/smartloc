@@ -22,7 +22,7 @@ import androidx.test.uiautomator.Until;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.main.Main;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.utils.TestUtil;
 
 import static androidx.test.platform.app.InstrumentationRegistry.getInstrumentation;

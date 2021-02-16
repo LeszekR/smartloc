@@ -21,7 +21,7 @@ import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.view.ActvMain;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.MyLog;

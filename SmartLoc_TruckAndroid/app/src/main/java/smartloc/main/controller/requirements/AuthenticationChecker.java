@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawReceiverPush;
 import smartloc.globals.configuration.Config;
@@ -55,7 +55,7 @@ public class AuthenticationChecker {
         }
     }
 //
-//    //    public Packet passwordRequestPacketQueued() {
+//    //    public Packet getPasswordRequestPacketQueued() {
 //
 //        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
 //
@@ -80,7 +80,7 @@ public class AuthenticationChecker {
 
         if (reqsStorage.getPassword() == null) {
 
-            if (appState.passwordRequestPacketQueued() != null)
+            if (appState.hasSentPasswordRequest())
                 return;
 
             if (!appState.isGooglePlayServicesAvailable()) {

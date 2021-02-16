@@ -18,7 +18,7 @@ import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 
 import static smartloc.test_helpers.TestUtils.getTimeMs;
 import static smartloc.test_helpers.TestUtils.getTimeMsNs;

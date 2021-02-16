@@ -40,7 +40,7 @@ import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.main.controller.requirements.Permissions;
-import smartloc.main.model.AppState;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
 import smartloc.main.view.ActvMain;
