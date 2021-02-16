@@ -10,24 +10,22 @@ import androidx.annotation.Nullable;
 import lombok.Getter;
 import lombok.Setter;
 import smartloc.features.tracking.controller.LocTracker;
-import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.utils.debugTools.DebugSettings;
 
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
-
-
 /**
  * Retrieves location from Android and passes it immediately to {@link LocTracker} via
- * <tt>{@link LocProvider}</tt> in its <tt>{@link TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
+ * <tt>{@link LocProvider}</tt> in its <tt>{@link smartloc.globals.components.taskRunner.TaskRunnerEngine#runListenerTasks(Object)}}</tt>.
  * <br><br>Must be implemented with the use of Android <tt>{@link LocationManager}</tt>.
  */
 abstract class LocProviderBase implements LocationListener {
 
     protected Main main;
     protected Config config;
+    private final UtilsTime utilsTime;
     protected Permissions permissions;
     private final LocationManager locationManager;
     private final DebugSettings debugSettings;
@@ -58,6 +56,7 @@ abstract class LocProviderBase implements LocationListener {
     LocProviderBase(
             @NonNull Main main,
             @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull String providerType,
@@ -65,6 +64,7 @@ abstract class LocProviderBase implements LocationListener {
 
         this.main = main;
         this.config = config;
+        this.utilsTime = utilsTime;
         this.permissions = permissions;
         this.locationManager = locationManager;
         this.providerType = providerType;
@@ -139,7 +139,7 @@ abstract class LocProviderBase implements LocationListener {
     // TODO: wyrzucić po testach
     private void makeFakeLocation() {
         testLoc = new Location("nikt");
-        testLoc.setTime(timeNowMillis() / 1000);
+        testLoc.setTime(utilsTime.nowMillis() / 1000);
         testLoc.setLongitude(18.589007);
         testLoc.setLatitude(54.403768);
     }

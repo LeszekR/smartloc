@@ -10,8 +10,7 @@ import androidx.annotation.Nullable;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
 import smartloc.globals.configuration.Config;
-
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
+import smartloc.globals.utils.UtilsTime;
 
 
 @Singleton
@@ -22,17 +21,20 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private final Config config;
     private final LocProviderGps locProviderGps;
     private final LocProviderNet locProviderNet;
+    private final UtilsTime utilsTime;
 
 
     @Inject
     public LocProvider(
             @NonNull Config config,
             @NonNull LocProviderGps locProviderGps,
-            @NonNull LocProviderNet locProviderNet) {
+            @NonNull LocProviderNet locProviderNet,
+            @NonNull UtilsTime utilsTime) {
 
         this.config = config;
         this.locProviderGps = locProviderGps;
         this.locProviderNet = locProviderNet;
+        this.utilsTime = utilsTime;
 
         // Circular dependencies
         // For LocProviderGps and LocProviderNet to call runLocTrackerTasks(location) callback here
@@ -102,7 +104,7 @@ public class LocProvider extends TaskRunnerEngine<Location> {
     private boolean isLocationGood(@Nullable Location location) {
         if (location == null)
             return false;
-        return (timeNowMillis() - location.getTime()) < config.MAX_AGE_LAST_LOC;
+        return (utilsTime.nowMillis() - location.getTime()) < config.MAX_AGE_LAST_LOC;
     }
 
 

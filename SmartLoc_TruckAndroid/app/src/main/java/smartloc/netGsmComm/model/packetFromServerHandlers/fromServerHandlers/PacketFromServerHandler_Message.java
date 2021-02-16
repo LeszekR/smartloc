@@ -12,9 +12,8 @@ import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.messages.model.TextMessage;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvWebView;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 
 
 /**
@@ -23,6 +22,7 @@ import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 @Singleton
 public class PacketFromServerHandler_Message extends PacketFromServerHandler {
 
+    private final UtilsTime utilsTime;
     private final MessagesStorage messagesStorage;
     @Setter private SchedulerPositioned schedulerPositioned;
 
@@ -31,8 +31,10 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Message(
+            @NonNull UtilsTime utilsTime,
             @NonNull MessagesStorage messagesStorage) {
 
+        this.utilsTime = utilsTime;
         this.messagesStorage = messagesStorage;
     }
 
@@ -67,7 +69,7 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
         newMessage.setSender(sender);
         newMessage.setTextMessageID(textMessageID);
         newMessage.setSentTimestampSeconds(timestamp);
-        newMessage.setReceivedTimestampSeconds(timeNowMillis() / 1000);
+        newMessage.setReceivedTimestampSeconds(utilsTime.nowMillis() / 1000);
 
         messages.add(newMessage);
         messagesStorage.setMessageSet(messages);

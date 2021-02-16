@@ -29,15 +29,15 @@ import javax.inject.Inject;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.FileProvider;
-import smartloc.features.orders.view.ActvWebView;
-import smartloc.truckPhone.R;
 import smartloc.features.messages.controller.Messages;
 import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.messages.model.TextMessage;
+import smartloc.features.orders.view.ActvWebView;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.main.controller.main.Main;
 import smartloc.main.view.ActvMain;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
-import smartloc.globals.utils.Util;
+import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.MyLog;
 
 // TODO - add Dagger scope annotation here and to its dependencies
@@ -52,7 +52,7 @@ public class ActvMessages extends ActvWebView {
 
 
     @Inject protected Main main;
-    @Inject protected Util util;
+    @Inject protected UtilsTime utilsTime;
     @Inject protected SchedulerPositioned schedulerPositioned;
     @Inject protected MessagesStorage messagesStorage;
     @Inject protected Messages messages;
@@ -86,7 +86,7 @@ public class ActvMessages extends ActvWebView {
             for (TextMessage message : messages) {
                 Date sent = message.getSentDate();
 
-                if (previousMessageDate == null || !util.isSameDay(sent, previousMessageDate))
+                if (previousMessageDate == null || !utilsTime.isSameDay(sent, previousMessageDate))
                     appendDate(sb, sent);
 
                 // don't show schedulerPositioned if it's us
@@ -248,9 +248,9 @@ public class ActvMessages extends ActvWebView {
     //==============================================================================================
     private void appendDate(@NonNull StringBuilder sb, Date date) {
         String text;
-        if (util.isToday(date))
+        if (utilsTime.isToday(date, util))
             text = util.translate(R.string.today);
-        else if (util.isYesterday(date))
+        else if (utilsTime.isYesterday(date, util))
             text = util.translate(R.string.yesterday);
         else
             text = new SimpleDateFormat("d MMM").format(date);

@@ -27,14 +27,10 @@ public class VisibilityChecker {
     @Getter private boolean isQuickMessagesActivityVisible = false;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public VisibilityChecker() {
     }
 
-
-    // ==============================================================================================
     public void startVisibility(Activity activity) {
         if (++activityReferences == 1 && !isActivityChangingConfiguration())
             isAppVisible = true;

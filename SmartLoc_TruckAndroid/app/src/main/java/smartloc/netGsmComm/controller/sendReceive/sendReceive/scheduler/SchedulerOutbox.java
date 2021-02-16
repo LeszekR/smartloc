@@ -7,6 +7,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.main.model.MainStorage;
 import smartloc.netGsmComm.controller.compression.PositionsCompressor;
@@ -16,8 +17,6 @@ import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 import smartloc.utils.debugTools.MyLog;
-
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 
 
 /**
@@ -32,6 +31,7 @@ public class SchedulerOutbox {
     //Constants
     private static final String LOG_TAG = "SchedulerOutbox";
 
+    private final UtilsTime utilsTime;
     private final Sender sender;
     private final RawSenderHttp rawSenderHttp;
     private final SendStorage sendStorage;
@@ -42,11 +42,13 @@ public class SchedulerOutbox {
     //==============================================================================================
     @Inject
     protected SchedulerOutbox(
+            @NonNull  UtilsTime utilsTime,
             @NonNull Sender sender,
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull SendStorage sendStorage,
             @NonNull PacketToServerBox packetToServerBox) {
 
+        this.utilsTime = utilsTime;
         this.sender = sender;
         this.rawSenderHttp = rawSenderHttp;
         this.sendStorage = sendStorage;
@@ -136,7 +138,7 @@ public class SchedulerOutbox {
             return;
         }
 
-        packet.setTimestampWhenFirstScheduled(timeNowMillis());
+        packet.setTimestampWhenFirstScheduled(utilsTime.nowMillis());
         boolean absorbed = tryMergeWithExistingPacket(packet);
 
         // if couldn't merge with any existing packet, add as a new one

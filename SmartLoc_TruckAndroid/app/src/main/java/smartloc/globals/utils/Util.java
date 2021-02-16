@@ -15,8 +15,6 @@ import android.view.View;
 
 import java.io.PrintWriter;
 import java.io.StringWriter;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.Locale;
 
 import javax.inject.Inject;
@@ -28,15 +26,14 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.main.controller.main.Main;
 
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
-
 
 @Singleton
 public class Util {
 
     private final String TAG = "Util";
+    private final String LOG_TAG = "Util";
 
-    private final Main main;
+    public final Main main;
 
 
     @Inject
@@ -44,10 +41,6 @@ public class Util {
         this.main = main;
     }
 
-
-    // CONSTANTS
-    //==============================================================================================
-    private final String LOG_TAG = "Util";
 
     public String translate(int id) {
         return main.getString(id);
@@ -101,59 +94,6 @@ public class Util {
         ClipData clip = ClipData.newPlainText(text, text);
         clipboard.setPrimaryClip(clip);
     }
-
-    public boolean isSameDay(Date date1, Date date2) {
-        Calendar cal1 = Calendar.getInstance();
-        cal1.setTime(date1);
-
-        Calendar cal2 = Calendar.getInstance();
-        cal2.setTime(date2);
-
-        return cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR)
-                && cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR);
-    }
-
-    public boolean isToday(Date date) {
-        return isSameDay(date, new Date());
-    }
-
-    public boolean isYesterday(Date date) {
-        Date yesterday = new Date();
-        yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
-
-        return isSameDay(date, yesterday);
-    }
-
-//    public long timeToLong(Date date) {
-//        return date.getTime();
-//    }
-//
-//    public Date longToTime(long lDate) {
-//        // TODO implement it
-//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
-//    }
-
-        public long longCurrTime () {
-        // TODO implement it PROPERLY
-        return Calendar.getInstance().getTimeInMillis() / 1000;
-    }
-
-    /**
-     * @return current timestamp without time zone - in seconds
-     */
-    public long getCurrentTimestamp() {
-        return timeNowMillis() / 1000;
-    }
-
-
-    //    //    public boolean isGpsOn() {
-//                try {
-//            return Settings.Secure.getInt(main.getContentResolver(), Settings.Secure.LOCATION_MODE) != 0;
-//        } catch (Settings.SettingNotFoundException e) {
-//            MyLog.e(LOG_TAG, "Could not determine if locProviderGps is on: " + exceptionToString(e));
-//            return false;
-//        }
-//    }
 
 
     public boolean stringsSame(@Nullable String a, @Nullable String b) {

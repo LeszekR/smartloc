@@ -8,14 +8,14 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.netGsmComm.controller.compression.CompressorTools;
-import smartloc.globals.utils.Util;
 
 @Singleton
 public class PositionFactory {
 
     private final CompressorTools compressorTools;
-    private final Util util;
+    private final UtilsTime utilsTime;
 
 
     /** CONSTRUCTOR */
@@ -23,10 +23,10 @@ public class PositionFactory {
     @Inject
     public PositionFactory(
             @NonNull CompressorTools compressorTools,
-            @NonNull Util util) {
+            @NonNull UtilsTime utilsTime) {
 
         this.compressorTools = compressorTools;
-        this.util = util;
+        this.utilsTime = utilsTime;
     }
 
 
@@ -51,7 +51,7 @@ public class PositionFactory {
             longitude = compressorTools.prepareCoordinate(String.valueOf(location.getLongitude()));
             latitude = compressorTools.prepareCoordinate(String.valueOf(location.getLatitude()));
         } else {
-            time = Long.toString(util.getCurrentTimestamp());
+            time = Long.toString(utilsTime.getCurrentTimestamp());
         }
 
         if (!fullTimestamp)

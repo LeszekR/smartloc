@@ -7,6 +7,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.utils.debugTools.DebugSettings;
@@ -18,6 +19,7 @@ public class LocProviderGps extends LocProviderBase {
     LocProviderGps(
             @NonNull Main main,
             @NonNull Config config,
+            @NonNull UtilsTime utilsTime,
             @NonNull Permissions permissions,
             @NonNull LocationManager locationManager,
             @NonNull DebugSettings debugSettings) {
@@ -25,6 +27,7 @@ public class LocProviderGps extends LocProviderBase {
         super(
                 main,
                 config,
+                utilsTime,
                 permissions,
                 locationManager,
                 LocationManager.GPS_PROVIDER,

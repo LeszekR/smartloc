@@ -8,11 +8,11 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketUtil;
-import smartloc.globals.utils.Util;
 
 
 @Singleton
@@ -23,7 +23,7 @@ public class PacketToServerFactory {
 
     private final SendStorage sendStorage;
     private final PacketUtil packetUtil;
-    private final Util util;
+    private final UtilsTime utilsTime;
 
 
     // CONSTRUCTOR
@@ -32,11 +32,11 @@ public class PacketToServerFactory {
     public PacketToServerFactory(
             @NonNull SendStorage sendStorage,
             @NonNull PacketUtil packetUtil,
-            @NonNull Util util) {
+            @NonNull UtilsTime utilsTime) {
 
         this.sendStorage = sendStorage;
         this.packetUtil = packetUtil;
-        this.util = util;
+        this.utilsTime = utilsTime;
     }
 
 
@@ -76,7 +76,7 @@ public class PacketToServerFactory {
      * @return fully formed <tt>Packet</tt> with empty strings in place of coordinates
      */
     public Packet getWithEmptyCoords(EPacketToServer ePacketToServer, String... vars) {
-        String[] emptyPosition = {Long.toString(util.getCurrentTimestamp()), "", ""};
+        String[] emptyPosition = {Long.toString(utilsTime.getCurrentTimestamp()), "", ""};
         ArrayList<String> varsList = new ArrayList<>();
         Collections.addAll(varsList, emptyPosition);
         Collections.addAll(varsList, vars);

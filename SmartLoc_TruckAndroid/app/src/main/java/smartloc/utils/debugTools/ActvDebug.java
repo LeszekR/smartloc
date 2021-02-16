@@ -26,8 +26,9 @@ import smartloc.features.tracking.controller.LocTracker;
 import smartloc.features.tracking.model.Position;
 import smartloc.features.tracking.model.PositionFactory;
 import smartloc.globals.components.activityComponents.BaseActivity;
-import smartloc.main.controller.main.Main;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.main.controller.main.AppState;
+import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.model.SendStorage;
@@ -35,7 +36,6 @@ import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.R;
 import smartloc.trySome.HttpsTester;
-import smartloc.globals.utils.Util;
 
 
 @Singleton
@@ -53,7 +53,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected LocTracker locTracker;
     @Inject protected PositionFactory positionFactory;
     @Inject protected ServerCommandExecutor serverCommandExecutor;
-    @Inject protected Util util;
+    @Inject protected UtilsTime utilsTime;
     // TODO create Dagger Module providing Lazy<HttpsTester>
     @Inject Lazy<HttpsTester> httpsTesterLazy;
 
@@ -96,25 +96,25 @@ public class ActvDebug extends BaseActivity {
     public void buttonSendFakeRouteOnClick(View view) {
         Location location = new Location("debug_loc");
 
-        location.setTime(util.getCurrentTimestamp());
+        location.setTime(utilsTime.getCurrentTimestamp());
         location.setLongitude(18);
         location.setLatitude(54);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(util.getCurrentTimestamp());
+        location.setTime(utilsTime.getCurrentTimestamp());
         location.setLongitude(19);
         location.setLatitude(53);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(util.getCurrentTimestamp());
+        location.setTime(utilsTime.getCurrentTimestamp());
         location.setLongitude(21);
         location.setLatitude(50);
         schedulerMailbox.savePosition(positionFactory.getShort(location));
         try { Thread.sleep(100); } catch(InterruptedException e) { }
 
-        location.setTime(util.getCurrentTimestamp());
+        location.setTime(utilsTime.getCurrentTimestamp());
         location.setLongitude(12);
         location.setLatitude(59);
         schedulerMailbox.savePosition(positionFactory.getShort(location));

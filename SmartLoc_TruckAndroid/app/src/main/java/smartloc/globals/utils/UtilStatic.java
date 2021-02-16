@@ -63,7 +63,7 @@ public class UtilStatic {
     }
 
 
-    // ANDROID VERSION
+    /** ANDROID VERSION */
     // ==============================================================================================
     public static boolean minVersion_ICE_CREAM_SANDWICH() {
         return minVersion(Build.VERSION_CODES.ICE_CREAM_SANDWICH);
@@ -102,7 +102,7 @@ public class UtilStatic {
     }
 
 
-    // LOG, TOAST
+    /** LOG, TOAST */
     // ==============================================================================================
     public static final String MY_PULSE = "MY_PULSE";
 
@@ -111,48 +111,38 @@ public class UtilStatic {
         logNamePid(context, msg);
     }
 
-
     public static void logNamePid(String TAG, String msg) {
         Log.d(makeNamePid(TAG), msg);
     }
-
 
     public static void logNamePid(Context context, String msg) {
         Log.d(makeNamePid(context), msg);
     }
 
-
     public static void logNamePid(Context context, String TAG, String method) {
         Log.d(makeNamePid(context), TAG + ": " + method);
     }
 
-
     public static void logNamePid(Context context, String TAG, String method, String msg) {
         Log.d(makeNamePid(context), TAG + ": " + method + "_" + msg);
     }
-
 
     public static void toastNamePid(Context context, String msg) {
         msg = msg + " : " + makeNamePid(context);
         showToast(context, msg);
     }
 
-
-
     public static void toastNamePid(Context context, int resourceId) {
         toastNamePid(context, context.getResources().getString(resourceId));
     }
-
 
     public static void showToast(Context context, String msg) {
         Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
     }
 
-
     public static void showToast(Context context, int resourceId) {
         showToast(context, context.getResources().getString(resourceId));
     }
-
 
     @NonNull
     private static String makeNamePid(Context context) {
@@ -163,29 +153,27 @@ public class UtilStatic {
         return getNameAndPid(TAG);
     }
 
-    private static String fullTime;
-    private static String time;
-    private static String pid;
-    private static String threadId;
     private static String getNameAndPid(String name) {
+        String pid;
         try {
             pid = String.valueOf(android.os.Process.myPid());
         } catch (Exception e) {
             pid = "UNKNOWN";
         }
+        String threadId;
         try {
             threadId = String.valueOf(Thread.currentThread().getId());
         } catch (Exception e) {
             threadId = "UNKNOWN";
         }
-        fullTime = String.valueOf(timeNowMillis());
-        time = fullTime.substring(Math.max(0, fullTime.length() - 5));
+        String fullTime = String.valueOf(System.currentTimeMillis());
+        String time = fullTime.substring(Math.max(0, fullTime.length() - 5));
 //        time = fullTime;
         return MY_PULSE + " " + time + "-" + pid + "[" + threadId + "]: " + name;
     }
 
 
-    // MISC
+    /** MISC */
     // ==============================================================================================
     public static void threadSleep(int mSecs) {
         try {
@@ -196,17 +184,11 @@ public class UtilStatic {
         }
     }
 
-
     public static double round(double value, int places) {
         if (places < 0) throw new IllegalArgumentException();
 
         BigDecimal bd = new BigDecimal(Double.toString(value));
         bd = bd.setScale(places, RoundingMode.HALF_UP);
         return bd.doubleValue();
-    }
-
-    public static long timeNowMillis() {
-        return System.currentTimeMillis();
-//        return SystemClock.elapsedRealtime();
     }
 }

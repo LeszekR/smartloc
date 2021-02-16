@@ -16,14 +16,13 @@ import smartloc.features.messages.model.MessagesStorage;
 import smartloc.features.messages.model.TextMessage;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvWebView;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.truckPhone.R;
 import smartloc.globals.components.activityComponents.BaseActivity;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositioned;
 import smartloc.globals.utils.Util;
 import smartloc.utils.debugTools.MyLog;
-
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 
 @Singleton
 public class Messages {
@@ -34,6 +33,7 @@ public class Messages {
     private final ReqsStorage reqsStorage;
     private final SchedulerPositioned schedulerPositioned;
     private final Util util;
+    private final UtilsTime utilsTime;
 
 
     // CONSTRUCTOR
@@ -43,12 +43,14 @@ public class Messages {
             @NonNull MessagesStorage messagesStorage,
             @NonNull ReqsStorage reqsStorage,
             @NonNull SchedulerPositioned schedulerPositioned,
-            @NonNull Util util) {
+            @NonNull Util util,
+            @NonNull UtilsTime utilsTime) {
 
         this.messagesStorage = messagesStorage;
         this.reqsStorage = reqsStorage;
         this.schedulerPositioned = schedulerPositioned;
         this.util = util;
+        this.utilsTime = utilsTime;
     }
 
 
@@ -115,7 +117,7 @@ public class Messages {
         TextMessage newMessage = new TextMessage(message, false);
         newMessage.setSender(reqsStorage.getPhoneNo());
         newMessage.setTextMessageID(textMessageID);
-        newMessage.setSentTimestampSeconds(timeNowMillis() / 1000);
+        newMessage.setSentTimestampSeconds(utilsTime.nowMillis() / 1000);
         if (photo != null)
             messagesStorage.setPhotoForMessage(newMessage, photoToBase64(photo));
         return newMessage;

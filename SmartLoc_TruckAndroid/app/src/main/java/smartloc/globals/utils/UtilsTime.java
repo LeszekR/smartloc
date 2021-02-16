@@ -1,13 +1,60 @@
 package smartloc.globals.utils;
 
+import java.util.Calendar;
+import java.util.Date;
+
 import javax.inject.Inject;
 
 public class UtilsTime {
 
     @Inject
-    public UtilsTime() { }
+    public UtilsTime() {
+    }
 
     public long nowMillis() {
-        return UtilStatic.timeNowMillis();
+        return System.currentTimeMillis();
     }
+
+    /**
+     * @return current timestamp without time zone - in seconds
+     */
+    public long getCurrentTimestamp() {
+        return System.currentTimeMillis() / 1000;
+    }
+
+    public boolean isSameDay(Date date1, Date date2) {
+        Calendar cal1 = Calendar.getInstance();
+        cal1.setTime(date1);
+
+        Calendar cal2 = Calendar.getInstance();
+        cal2.setTime(date2);
+
+        return cal1.get(Calendar.YEAR) == cal2.get(Calendar.YEAR)
+                && cal1.get(Calendar.DAY_OF_YEAR) == cal2.get(Calendar.DAY_OF_YEAR);
+    }
+
+    public boolean isYesterday(Date date, Util util) {
+        Date yesterday = new Date();
+        yesterday.setTime(yesterday.getTime() - 1000L * 60L * 60L * 24L);
+
+        return isSameDay(date, yesterday);
+    }
+
+    public boolean isToday(Date date, Util util) {
+        return isSameDay(date, new Date());
+    }
+
+//    public long longCurrTime() {
+//        // TODO implement it PROPERLY
+//        return Calendar.getInstance().getTimeInMillis() / 1000;
+//    }
+
+    //    public long timeToLong(Date date) {
+//        return date.getTime();
+//    }
+
+//    public Date longToTime(long lDate) {
+//        // TODO implement it
+//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+//    }
 }

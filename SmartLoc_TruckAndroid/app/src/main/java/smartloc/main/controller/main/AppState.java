@@ -23,8 +23,8 @@ import androidx.core.content.ContextCompat;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.utils.Util;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.model.SendStorage;
@@ -48,6 +48,7 @@ public class AppState {
     private final VisibilityChecker visibilityChecker;
     private final Permissions permissions;
     private final Util util;
+    private final UtilsTime utilsTime;
     private final DebugSettings debugSettings;
 
 
@@ -64,6 +65,7 @@ public class AppState {
             @NonNull VisibilityChecker visibilityChecker,
             @NonNull Permissions permissions,
             @NonNull Util util,
+            @NonNull  UtilsTime utilsTime,
             @NonNull DebugSettings debugSettings) {
 
         this.main = main;
@@ -75,6 +77,7 @@ public class AppState {
         this.visibilityChecker = visibilityChecker;
         this.permissions = permissions;
         this.util = util;
+        this.utilsTime = utilsTime;
         this.debugSettings = debugSettings;
     }
 
@@ -97,16 +100,16 @@ public class AppState {
     // }
 
     public ProblemArr checkForTracking() {
-//        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
-
-        // TODO here we must check also if tracking is enabled
-
-        ProblemArr problems = new ProblemArr();
-        if (!permissions.hasGpsPermission() && !permissions.hasNetLocationPermission())
-            problems.add(Problems.PERMISSIONS_OFF);
-
-        return problems;
+        // TODO here we must check also if tracking is enabled - implement anew
 //         return THIS.checkForFeature (trackingReqs[]);
+
+//        ProblemArr problems = new ProblemArr();
+//        if (!permissions.hasGpsPermission() && !permissions.hasNetLocationPermission())
+//            problems.add(Problems.PERMISSIONS_OFF);
+//
+//        return problems;
+        // TODO remove MOCK!
+        return null;
     }
 
     // checkForSending () {
@@ -266,7 +269,7 @@ public class AppState {
     }
 
     public boolean isFastTracking() {
-        return locStorage.getTimeEndFastTracking() > util.getCurrentTimestamp()
+        return locStorage.getTimeEndFastTracking() > utilsTime.getCurrentTimestamp()
                 || locStorage.getGeofencClose()
                 || locStorage.getWaitingForFreshLoc();
     }
@@ -331,6 +334,8 @@ public class AppState {
     }
 
     public boolean isNetAvailable(Context context) {
+        // TODO make sure implementation does all checks required in blueprint
+
         //     return THIS.apstHasPermission (network) &THIS.isWifiAvailable || THIS.isGsmDataAvailable;
         return
                 apstHasPermission(Manifest.permission.INTERNET, context)

@@ -13,7 +13,6 @@ import smartloc.test_helpers.waiting_counters.WaitingLock;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 import static smartloc.test_helpers.waiting_counters.EWaiter.MainServiceLoc_DESTROY;
 import static smartloc.test_helpers.waiting_counters.EWaiter.MainServiceLoc_START;
 import static smartloc.test_helpers.waiting_counters.EWaiter.MainServiceLoc_UNBIND;
@@ -158,7 +157,7 @@ public class TestUtils {
     }
 
     public static long getTimeMs() {
-        return timeNowMillis() % 10000;
+        return System.currentTimeMillis() % 10000;
     }
 
     public static long getTimeNs(int precision) {

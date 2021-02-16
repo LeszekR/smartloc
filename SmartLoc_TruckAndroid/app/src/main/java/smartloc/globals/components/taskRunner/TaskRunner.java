@@ -43,7 +43,7 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}. If any task is due at this moment
  * then the {@link TaskRunnerEngine} is restarted immediately with just mimimum delay of
  * {@link Config#DELAY_INSTANT_RUN_ONCE}, and then immediately adjusted again to one of the following two:
- * either {@link LoopTask#getTimeNextRun()} less <tt>System.currentTimeInMillis()</tt> or
+ * either {@link LoopTask#getTimeNextRun()} less <tt>System.currentTimeMillis()</tt> or
  * {@link LoopTask#getInterval()} depending which is shorter.
  * <br><br>
  * <tt>TaskRunner</tt> implementation may pass an argument to its {@link LoopTask#callback}s. It

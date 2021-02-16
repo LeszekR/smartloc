@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import lombok.Getter;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.main.controller.main.AppState;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.ERawSendMethod;
@@ -22,8 +23,6 @@ import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.CompositePacket;
 import smartloc.netGsmComm.model.packet.CompositePacketFactory;
 import smartloc.netGsmComm.model.packet.Packet;
-
-import static smartloc.globals.utils.UtilStatic.timeNowMillis;
 
 
 /**
@@ -36,6 +35,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     private final Config config;
     private final AppState appState;
+    private final UtilsTime utilsTime;
     @Getter private final RawSender rawSender;
     private final RawSenderHttp rawSenderHttp;
     private final RawSenderSms rawSenderSms;
@@ -51,6 +51,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     public Sender(
             @NonNull Config config,
             @NonNull AppState appState,
+            @NonNull UtilsTime utilsTime,
             @NonNull RawSender rawSender,
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull RawSenderSms rawSenderSms,
@@ -61,6 +62,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         this.config = config;
         this.appState = appState;
+        this.utilsTime = utilsTime;
         this.rawSender = rawSender;
         this.rawSenderHttp = rawSenderHttp;
         this.rawSenderSms = rawSenderSms;
@@ -70,7 +72,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 //        this.authenticationChecker = authenticationChecker;
     }
 
-    
+
     // ILocTaskSuccessDependent
     // =============================================================================================
     @Override
@@ -205,7 +207,7 @@ public class Sender implements ILoopTaskSuccessChecker {
      */
     private boolean isTimeForSms(Set<Packet> packetsToSend) {
 
-        long timeNow = timeNowMillis();
+        long timeNow = utilsTime.nowMillis();
 
         for (Packet packet : packetsToSend) {
             if (packet.getEPacketToServer().isCanBeSentViaSms())
