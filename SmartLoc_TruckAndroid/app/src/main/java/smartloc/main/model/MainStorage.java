@@ -3,7 +3,7 @@ package smartloc.main.model;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.globals.components.model.StorageBase;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.main.controller.main.Main;
 
 
@@ -12,7 +12,7 @@ import smartloc.main.controller.main.Main;
  * <tt>LoopTasks</tt>
  */
 @Singleton
-public class MainStorage extends StorageBase {
+public class MainStorage extends TaskRunnerStorage {
 
     private static final String TAG = "MainStorage";
 

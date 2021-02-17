@@ -5,7 +5,6 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.configuration.Config;
 
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_active;
@@ -13,7 +12,7 @@ import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_nR
 
 public class LoopTaskSingleRun extends LoopTask {
 
-    public LoopTaskSingleRun(@NotNull StorageBase storage,
+    public LoopTaskSingleRun(@NotNull TaskRunnerStorage storage,
                              @NotNull Config config,
                              @NotNull Enum<?> id,
                              @Nullable ILoopTaskSuccessChecker nextRunSetter,
@@ -27,8 +26,8 @@ public class LoopTaskSingleRun extends LoopTask {
     public void readParams() {
         readInterval();
         readTimeNextRun();
-        active = storage.readBool(makeStorageId_active(id));
-        nReps = storage.readInt(makeStorageId_nReps(id));
+        active = storage.readActive(makeStorageId_active(id));
+        nReps = storage.readNreps(makeStorageId_nReps(id));
     }
 
     @Override
@@ -44,13 +43,13 @@ public class LoopTaskSingleRun extends LoopTask {
         if (nReps != 0 && nReps != 1)
             throw MException.get(EProdException.LOOP_TASK_NREPS_SINGLE, id.toString());
 
-        storage.commitInt(makeStorageId_nReps(id), nReps);
+        storage.saveNreps(makeStorageId_nReps(id), nReps);
         this.nReps = nReps;
     }
 
     @Override
     public void setActive(boolean active) {
-        storage.commitBool(makeStorageId_active(id), active);
+        storage.saveActive(makeStorageId_active(id), active);
         this.active = active;
     }
 }

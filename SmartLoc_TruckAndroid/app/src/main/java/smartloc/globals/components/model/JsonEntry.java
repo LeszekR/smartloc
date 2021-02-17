@@ -1,4 +1,4 @@
-package smartloc.globals.components.storageComponents;
+package smartloc.globals.components.model;
 
 import android.content.SharedPreferences;
 

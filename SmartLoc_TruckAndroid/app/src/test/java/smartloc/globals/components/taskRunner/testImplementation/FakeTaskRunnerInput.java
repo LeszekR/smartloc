@@ -6,11 +6,11 @@ import java.util.ArrayList;
 
 import androidx.annotation.NonNull;
 import lombok.Getter;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.globals.utils.UtilsTime;
 
 import static smartloc.test_helpers.TestUtils.getTimeNs;
@@ -36,7 +36,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
 
     public FakeTaskRunnerInput(
             @NonNull FakeConfig config,
-            @NonNull StorageBase storage,
+            @NonNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
             @NonNull TaskRunnerEngine<Integer> engine,
             @NonNull FakeTaskOwner fakeTaskOwner,

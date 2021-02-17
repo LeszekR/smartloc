@@ -1,19 +1,21 @@
 package smartloc.features.geofencing.model;
 
-import android.content.SharedPreferences;
-
 import java.util.ArrayList;
+
+import javax.inject.Inject;
 
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.storageComponents.BaseStorage;
+import smartloc.globals.components.model.StorageBase;
+import smartloc.main.controller.main.Main;
 
-public class GeofStorage extends BaseStorage {
+public class GeofStorage extends StorageBase {
 
     private final String TAG = getClass().getSimpleName();
 
-    public GeofStorage(SharedPreferences sharedPrefs) {
-        super(sharedPrefs);
+    @Inject
+    public GeofStorage(Main main) {
+        super(main, "GEOFENC_STORAGE");
     }
 
 

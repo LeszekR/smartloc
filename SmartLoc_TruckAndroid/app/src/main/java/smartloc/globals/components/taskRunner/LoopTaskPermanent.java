@@ -5,12 +5,11 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.configuration.Config;
 
 public class LoopTaskPermanent extends LoopTask {
 
-    public LoopTaskPermanent(@NotNull StorageBase storage,
+    public LoopTaskPermanent(@NotNull TaskRunnerStorage storage,
                              @NotNull Config config,
                              @NotNull Enum<?> id,
                              @Nullable ILoopTaskSuccessChecker nextRunSetter,

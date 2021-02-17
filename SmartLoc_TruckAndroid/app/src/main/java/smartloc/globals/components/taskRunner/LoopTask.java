@@ -7,7 +7,6 @@ import lombok.Getter;
 import lombok.NonNull;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.configuration.Config;
 import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.mainLoop.EMainTask;
@@ -41,7 +40,7 @@ import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_ti
 public abstract class LoopTask {
 
     public LoopTask(
-            @NotNull StorageBase storage,
+            @NotNull TaskRunnerStorage storage,
             @NotNull Config config,
             @NotNull Enum<?> id,
             boolean permanent,
@@ -70,7 +69,7 @@ public abstract class LoopTask {
      */
     // ==============================================================================================
     @NotNull
-    protected final StorageBase storage;
+    protected final TaskRunnerStorage storage;
 
     @NotNull
     protected final Config config;
@@ -193,7 +192,7 @@ public abstract class LoopTask {
         if (interval < config.DELAY_INSTANT_RUN_ONCE)
             throw MException.get(EProdException.BAD_TASK_INTERVAL_TOO_SHORT, "(task: " + id + ")");
 
-        storage.commitLong(makeStorageId_interval(id), interval);
+        storage.saveInterval(makeStorageId_interval(id), interval);
         this.interval = interval;
     }
 
@@ -209,15 +208,15 @@ public abstract class LoopTask {
         //  tasks will be called later than now).
 //        timeNextRun +=  task.interval * config.TASK_INTERVAL_MAX_EXTENSION;
 
-        storage.commitLong(makeStorageId_timeNextRun(id), timeNextRun);
+        storage.saveTimeNextRun(makeStorageId_timeNextRun(id), timeNextRun);
         this.timeNextRun = timeNextRun;
     }
 
     protected void readTimeNextRun() {
-        timeNextRun = storage.readLong(makeStorageId_timeNextRun(id), 0);
+        timeNextRun = storage.readTimeNextRun(makeStorageId_timeNextRun(id));
     }
 
     protected void readInterval() {
-        interval = storage.readLong(makeStorageId_interval(id), interval);
+        interval = storage.readInterval(makeStorageId_interval(id), interval);
     }
 }

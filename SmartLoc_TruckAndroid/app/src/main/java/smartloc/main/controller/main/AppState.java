@@ -30,13 +30,16 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
+import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
+import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.utils.debugTools.DebugSettings;
 
+import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
 import static smartloc.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
 
 
@@ -50,12 +53,15 @@ public class AppState {
     private final Main main;
     private final Config config;
     private final UtilsTime utilsTime;
-    private final LocStorage locStorage;
+
+    private final MainStorage mainStorage;
     private final ReqsStorage reqsStorage;
+    private final LocStorage locStorage;
     private final SendStorage sendStorage;
     private final MessagesStorage messagesStorage;
     private final OrdersStorage ordersStorage;
     private final GeofStorage geofStorage;
+
     private final Permissions permissions;
     private final VisibilityChecker visibilityChecker;
     private final DebugSettings debugSettings;
@@ -70,12 +76,15 @@ public class AppState {
             @NonNull Main main,
             @NonNull Config config,
             @NonNull UtilsTime utilsTime,
+
+            @NonNull MainStorage mainStorage,
             @NonNull ReqsStorage reqsStorage,
+            @NonNull LocStorage locStorage,
             @NonNull SendStorage sendStorage,
             @NonNull MessagesStorage messagesStorage,
             @NonNull OrdersStorage ordersStorage,
-            @NonNull LocStorage locStorage,
             @NonNull GeofStorage geofStorage,
+
             @NonNull Permissions permissions,
             @NonNull VisibilityChecker visibilityChecker,
             @NonNull DebugSettings debugSettings) {
@@ -87,11 +96,12 @@ public class AppState {
         this.config = config;
         this.utilsTime = utilsTime;
 
+        this.mainStorage = mainStorage;
         this.reqsStorage = reqsStorage;
+        this.locStorage = locStorage;
         this.sendStorage = sendStorage;
         this.messagesStorage = messagesStorage;
         this.ordersStorage = ordersStorage;
-        this.locStorage = locStorage;
         this.geofStorage = geofStorage;
 
         this.permissions = permissions;
@@ -260,10 +270,6 @@ public class AppState {
      * MESSAGES
      */
     // =============================================================================================
-    public boolean hasNewOrder() {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-    }
-
     public boolean hasNewMsg() {
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
     }
@@ -273,6 +279,10 @@ public class AppState {
      * ORDERS
      */
     // =============================================================================================
+    public boolean hasNewOrder() {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
+
     public boolean isOrderUnderWay() {
         //     return now() fits in STORAGE.getOrdersTimeSpan;
         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
@@ -447,7 +457,9 @@ public class AppState {
     }
 
 
-    /** REQUIREMENTS */
+    /**
+     * REQUIREMENTS
+     */
     // =============================================================================================
     public boolean apstHasPermission(String permission) {
         int result;
@@ -460,14 +472,16 @@ public class AppState {
         return result == PackageManager.PERMISSION_GRANTED;
     }
 
-    public boolean isDontAskAgain (String permission) {
+    public boolean isDontAskAgain(String permission) {
         return reqsStorage.isDontAskAgain(permission);
-     }
+    }
 
-     // TU PRZERWAŁEM
-    // anyDontAskAgain () {
-    //     … return true if THIS.isDontAskAgain (p) = true for any p in permissions;
-    // }
+    public boolean anyDontAskAgain() {
+        for (String permission : permissions.APP_PERMISSIONS_ARRAY)
+            if (isDontAskAgain(permission))
+                return true;
+        return false;
+    }
 
     public boolean isRodoAccepted() {
         return reqsStorage.getRodoAccepted();
@@ -487,32 +501,24 @@ public class AppState {
                 .isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
-    // hasPhoneNo () {
-    //     return STORAGE.getPhoneNo != null;
-    // }
+     public boolean hasPhoneNo () {
+         return reqsStorage.getPhoneNo() != null;
+     }
 
-    // hasFirebase () {
-    //     return STORAGE.getFirebaseId != null;
-    // }
+    public boolean hasFirebase () {
+         return reqsStorage.getFirebaseId() != null;
+     }
 
-    // hasPassword () {
-    //     return STORAGE.getPassword != null;
-    // }
+     public boolean hasPassword () {
+         return reqsStorage.getPassword() != null;
+     }
 
 
-    /** SERVER STATUS */
+    /** MAIN-LOOP CHECK-REQUIREMENTS INTERVAL */
     // =============================================================================================
-    // setLastServerProblems (problems) {
-    //     // … keep var with latest list of server conn  problems - to keep MAIN_SERVICE.checkRequirements from calling INFO.showServerStatus when this list has not changed. Do NOT keep it in STORAGE - this has to be a var to be revised in every LOOP or ACTIVITY.onStart cycle (times when server was lost or moved to sms_only are independentyly kept in STORAGE);
-    // }
-
-    // getLastServerProblems () {
-    // }
-
-
-    // SUBTITLE
-    // =============================================================================================
-    // isCheckReqsFast () {
-    //     return MAIN_SERVICE.getCheckReqsInterval < CONFIG.INTERV_CHECK_REQS_NORM;
-    // }
+     public boolean isCheckReqsFast () {
+         long defaultVal = config.INTERVAL_CHECK_REQUIREMENTS_NORMAL;
+         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
+         return interval < defaultVal;
+     }
 }

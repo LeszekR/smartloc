@@ -3,6 +3,7 @@ package smartloc.globals.dagger;
 import javax.inject.Singleton;
 
 import dagger.Component;
+import smartloc.features.geofencing.model.GeofStorage;
 import smartloc.features.messages.controller.MessageUIUtility;
 import smartloc.features.messages.controller.Messages;
 import smartloc.features.messages.model.MessagesStorage;
@@ -35,12 +36,12 @@ import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskPhoneFrag;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgAskRodoActv;
 import smartloc.info.infoForPhoneUser.view.dialogs.DlgLocTrackerStartFrag;
 import smartloc.info.infoForServer.EventReport;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.main.controller.main.mainLoop.MainLoopEngine;
 import smartloc.main.controller.requirements.AuthenticationChecker;
 import smartloc.main.controller.requirements.Permissions;
-import smartloc.main.controller.main.AppState;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
 import smartloc.main.view.ActvMain;
@@ -163,6 +164,8 @@ public interface AppGraph {
     OrdersStorage storageOrders();
     Orders orders();
     OrderUIUtility orderUIUtility();
+
+    GeofStorage geofStorage();
 
     AsyncHttpRequest asyncHttpRequest();
 

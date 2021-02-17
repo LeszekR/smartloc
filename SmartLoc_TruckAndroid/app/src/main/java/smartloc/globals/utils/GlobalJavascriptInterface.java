@@ -25,6 +25,7 @@ public class GlobalJavascriptInterface {
 
     public static final String NAME_IN_JAVASCRIPT = "Android";
 
+    private UtilsTime utilsTime;
     private final Orders orders;
     private final Messages messages;
     private final OrdersStorage ordersStorage;
@@ -35,11 +36,13 @@ public class GlobalJavascriptInterface {
     // ==============================================================================================
     @Inject
     public GlobalJavascriptInterface (
+            @NonNull UtilsTime utilsTime,
             @NonNull Orders orders,
             @NonNull Messages messages,
             @NonNull OrdersStorage ordersStorage,
             @NonNull Util util) {
 
+        this.utilsTime = utilsTime;
         this.orders = orders;
         this.messages = messages;
         this.ordersStorage = ordersStorage;
@@ -80,7 +83,8 @@ public class GlobalJavascriptInterface {
 
     @JavascriptInterface
     public void setOrderAsRead(String orderID) {
-        Set<Order> orders = ordersStorage.getOrdersAll();
+        // TODO pass correct time-span to getOrdersAll() - now it is mocked only
+        Set<Order> orders = ordersStorage.getOrdersAll(0, utilsTime.nowMillis());
 
         for(Order order : orders) {
             if( order.getOrderID().equals(orderID) ) {

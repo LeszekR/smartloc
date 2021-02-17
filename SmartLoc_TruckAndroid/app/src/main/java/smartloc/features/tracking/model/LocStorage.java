@@ -7,17 +7,18 @@ import java.util.Date;
 import java.util.HashSet;
 import java.util.Set;
 
+import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.components.storageComponents.JsonEntry;
+import smartloc.globals.components.model.JsonEntry;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.main.controller.main.Main;
 import smartloc.netGsmComm.model.packet.Packet;
 
 @Singleton
-public class LocStorage extends StorageBase { //} BaseStorage {
+public class LocStorage extends TaskRunnerStorage {
 
     private static final String TAG = "LocStorage";
 
@@ -35,6 +36,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     private final JsonEntry<Set<Packet>> packetsWaitingSet;
 
 
+    @Inject
     public LocStorage(Main main) {
         super(main, "STORAGE_TRACKING");
 
@@ -53,7 +55,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     }
 
     public boolean getTrackingEnabled() {
-        return readBool(ELocStorage.TRACKING_ENABLED);
+        return readBool(ELocStorage.TRACKING_ENABLED, false);
     }
 
     public void setTimeEndFastTracking(@NonNull Long endTime) {
@@ -61,7 +63,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     }
 
     public long getTimeEndFastTracking() {
-        return readLong(ELocStorage.TIMEOUT_FAST_TRACKING);
+        return readLong(ELocStorage.TIMEOUT_FAST_TRACKING, 0);
     }
 
     public void setLocatingFreqFast(boolean wait) {
@@ -69,7 +71,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     }
 
     public boolean getWaitingForFreshLoc() {
-        return readBool(ELocStorage.FAST_LOCATING_FREQUENCY);
+        return readBool(ELocStorage.FAST_LOCATING_FREQUENCY, false);
     }
 
     public void setTimeoutWaitFreshLoc(long time) {
@@ -77,7 +79,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     }
 
     public long getTimeoutWaitFreshLoc() {
-        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION);
+        return readLong(ELocStorage.TIMEOUT_WAIT_FOR_FRESH_LOCATION, 0);
     }
 
 
@@ -107,7 +109,7 @@ public class LocStorage extends StorageBase { //} BaseStorage {
     // TODO replace after refactoring with new app flow ********************************************
     @Nullable
     public Date getTrackingAutoActivatorDate() {
-        long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE);
+        long value = readLong(ELocStorage.TRACKING_AUTO_ACTIVATOR_DATE, 0);
         return value != Long.MIN_VALUE ? new Date(value) : null;
     }
 

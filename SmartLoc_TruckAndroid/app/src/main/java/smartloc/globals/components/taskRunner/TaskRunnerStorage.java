@@ -1,0 +1,53 @@
+package smartloc.globals.components.taskRunner;
+
+import org.jetbrains.annotations.NotNull;
+
+import smartloc.globals.components.model.StorageBase;
+import smartloc.main.controller.main.Main;
+
+
+public class TaskRunnerStorage extends StorageBase {
+
+    public TaskRunnerStorage(@NotNull Main main, @NotNull String storageId) {
+        super(main, storageId);
+    }
+
+    /** active */
+    public void saveActive(@NotNull String id, boolean active){
+        commitBool(id, active);
+    }
+
+    public boolean readActive(@NotNull String id){
+        return readBool(id, false);
+    }
+
+
+    /** interval */
+    public void saveInterval(@NotNull String id, long interval){
+        commitLong(id, interval);
+    }
+
+    public long readInterval(@NotNull String id, long defaultVal){
+        return readLong(id, defaultVal);
+    }
+
+
+    /** nReps */
+    public void saveNreps(@NotNull String id, int nReps){
+        commitInt(id, nReps);
+    }
+
+    public int readNreps(@NotNull String id){
+        return readInt(id, 0);
+    }
+
+
+    /** timeNextRun */
+    public void saveTimeNextRun(@NotNull String id, long timeNextRun){
+        commitLong(id, timeNextRun);
+    }
+
+    public long readTimeNextRun(@NotNull String id){
+        return readLong(id, 0);
+    }
+}

@@ -16,14 +16,14 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
-import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
-import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineInput;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerEngineVoid;
+import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerInput;
+import smartloc.globals.components.taskRunner.testImplementation.FakeTaskRunnerVoid;
 import smartloc.globals.utils.UtilsTime;
 
 import static org.junit.Assert.assertEquals;
@@ -38,7 +38,7 @@ import static smartloc.globals.components.taskRunner.testImplementation.EFakeTas
 public class TaskRunnerMeth_runTask_Test {
 
     private FakeConfig fConfig;
-    private StorageBase fStorage;
+    private TaskRunnerStorage fStorage;
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
 
@@ -56,7 +56,7 @@ public class TaskRunnerMeth_runTask_Test {
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
-        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
     }
 

@@ -37,8 +37,6 @@ public class MainLoop extends TaskRunner<Void> {
     private final ProblemArr trackProblems = null;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public MainLoop(
             @NonNull Config config,
@@ -75,19 +73,21 @@ public class MainLoop extends TaskRunner<Void> {
 //        locActivator.setMainLoop(this);
 //    }
 
+    public long getCheckReqsInterval() {
+        return getTask(EMainTask.CHECK_REQUIREMENTS).getInterval();
+    }
 
-    // TASK RUNNER
+    /** TASK RUNNER */
     // ==============================================================================================
     /**
      * <tt>{@link MainLoopEngine}</tt> is .... (timer?) - does depend on any factors to run.
+     *
      * @return <tt>null</tt>
      */
     @Override
     protected ProblemArr checkProblems() {
         return null;
     }
-
-
 
     @Override
     protected void createTasks() {
@@ -96,7 +96,7 @@ public class MainLoop extends TaskRunner<Void> {
         // ...........................................................................
         addPermanentTask(
                 EMainTask.CHECK_REQUIREMENTS,
-                config.INTERVAL_CHECK_REQUIREMENTS,
+                config.INTERVAL_CHECK_REQUIREMENTS_NORMAL,
                 null,
                 this::checkRequirements);
 
@@ -213,10 +213,9 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-        // CALLBACKS
+    /** CALLBACKS */
     // ==============================================================================================
-
-    // REQUIREMENTS
+    /** REQUIREMENTS */
     // ...........................................................................
     private void checkRequirements() {
         // TODO: set ProblemArr reqsProblems = ...
@@ -232,7 +231,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    // SERVER AND AUTHENTICATION
+    /** SERVER AND AUTHENTICATION */
     // ...........................................................................
     private void checkServer() {
         // TODO: set ProblemArr serverProblems = ...
@@ -245,7 +244,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    // TRACKING
+    /** TRACKING */
     // ...........................................................................
     private void checkTracking() {
         // reqsProblems ...
@@ -271,14 +270,14 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    // RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM
+    /** RELEASE PACKETS WAITING FOR POSITION IN SCHEDULER-POSITIONED-WAITING-ROOM */
     // ...........................................................................
     private void releasePacketsIfLocatingRestored() {
         locTracker.runTaskWithFreshLoc();
     }
 
 
-    // SENDING
+    /** SENDING */
     // ...........................................................................
     private void trySendNow() {
         // TODO if async send failed and packets are returned to Storage - immediately enable this LoopTask
@@ -313,7 +312,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
 
-    // REMINDERS
+    /** REMINDERS */
     // ...........................................................................
     private void reminder() {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "reminder", TAG);

@@ -12,7 +12,6 @@ import androidx.annotation.VisibleForTesting;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.tracking.controller.LocTracker;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -153,7 +152,7 @@ public abstract class TaskRunner<T> {
     protected Config config;
     private final UtilsTime utilsTime;
     private final TaskRunnerEngine<T> engine;
-    private final StorageBase storage;
+    private final TaskRunnerStorage storage;
 
     private boolean isVoidInputType;
     protected boolean isInputNullable;
@@ -234,7 +233,7 @@ public abstract class TaskRunner<T> {
      */
     public TaskRunner(
             @NotNull Config config,
-            @NotNull StorageBase storage,
+            @NotNull TaskRunnerStorage storage,
             @NotNull UtilsTime utilsTime,
             @NotNull TaskRunnerEngine<T> engine,
             @Nullable ILoopTaskSuccessChecker... runSettersArr) {

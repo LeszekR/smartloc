@@ -7,7 +7,7 @@
 //
 //import androidx.annotation.Nullable;
 //import smartloc.globals.components.model.StorageBase;
-//import smartloc.globals.components.storageComponents.JsonEntry;
+//import smartloc.globals.components.model.JsonEntry;
 //import smartloc.main.controller.main.Main;
 //import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
 //

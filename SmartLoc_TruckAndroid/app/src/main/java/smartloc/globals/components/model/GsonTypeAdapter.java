@@ -1,6 +1,4 @@
-package smartloc.globals.components.storageComponents;
-
-import androidx.annotation.NonNull;
+package smartloc.globals.components.model;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonDeserializationContext;
@@ -12,6 +10,8 @@ import com.google.gson.JsonSerializationContext;
 import com.google.gson.JsonSerializer;
 
 import java.lang.reflect.Type;
+
+import androidx.annotation.NonNull;
 
 
 final class GsonTypeAdapter<T> implements JsonSerializer<T>, JsonDeserializer<T> {

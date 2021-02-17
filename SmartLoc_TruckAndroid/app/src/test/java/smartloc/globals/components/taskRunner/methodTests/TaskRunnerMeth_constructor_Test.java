@@ -14,7 +14,7 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
-import smartloc.globals.components.model.StorageBase;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
@@ -48,7 +48,7 @@ public class TaskRunnerMeth_constructor_Test {
     private final String TAG = getClass().getSimpleName();
 
     private FakeConfig fConfig;
-    private StorageBase fStorage;
+    private TaskRunnerStorage fStorage;
     private FakeTaskRunnerVoid runnerVoid;
     private FakeTaskRunnerInput runnerInput;
 
@@ -65,7 +65,7 @@ public class TaskRunnerMeth_constructor_Test {
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
-        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
     }
 
@@ -163,13 +163,13 @@ public class TaskRunnerMeth_constructor_Test {
         long time_input_2_nReps_2 = 55500000;
         long time_input_2_unlimit = 4;
 
-        fStorage.commitLong(makeStorageId_timeNextRun(VOID_1_UNLIMIT), time_void_1_unlimit);
-        fStorage.commitLong(makeStorageId_timeNextRun(VOID_1_NREPS_2), time_void_1_nReps_2);
-        fStorage.commitLong(makeStorageId_timeNextRun(VOID_3_NREPS_1), time_void_3_nReps_1);
+        fStorage.saveTimeNextRun(makeStorageId_timeNextRun(VOID_1_UNLIMIT), time_void_1_unlimit);
+        fStorage.saveTimeNextRun(makeStorageId_timeNextRun(VOID_1_NREPS_2), time_void_1_nReps_2);
+        fStorage.saveTimeNextRun(makeStorageId_timeNextRun(VOID_3_NREPS_1), time_void_3_nReps_1);
 
-        fStorage.commitLong(makeStorageId_timeNextRun(INPUT_1_UNLIMIT_RUNSETTER), time_input_1_unlimit_runsetter);
-        fStorage.commitLong(makeStorageId_timeNextRun(INPUT_2_NREPS_2), time_input_2_nReps_2);
-        fStorage.commitLong(makeStorageId_timeNextRun(INPUT_2_UNLIMIT), time_input_2_unlimit);
+        fStorage.saveTimeNextRun(makeStorageId_timeNextRun(INPUT_1_UNLIMIT_RUNSETTER), time_input_1_unlimit_runsetter);
+        fStorage.saveTimeNextRun(makeStorageId_timeNextRun(INPUT_2_NREPS_2), time_input_2_nReps_2);
+        fStorage.saveTimeNextRun(makeStorageId_timeNextRun(INPUT_2_UNLIMIT), time_input_2_unlimit);
 
 
         // ACTIVE
@@ -182,13 +182,13 @@ public class TaskRunnerMeth_constructor_Test {
         boolean active_input_2_nReps_2 = true;
         boolean active_input_2_unlimit = true;
 
-        fStorage.commitBool(makeStorageId_active(VOID_1_UNLIMIT), active_void_1_unlimit);
-        fStorage.commitBool(makeStorageId_active(VOID_1_NREPS_2), active_void_1_nReps_2);
-        fStorage.commitBool(makeStorageId_active(VOID_3_NREPS_1), active_void_3_nReps_1);
+        fStorage.saveActive(makeStorageId_active(VOID_1_UNLIMIT), active_void_1_unlimit);
+        fStorage.saveActive(makeStorageId_active(VOID_1_NREPS_2), active_void_1_nReps_2);
+        fStorage.saveActive(makeStorageId_active(VOID_3_NREPS_1), active_void_3_nReps_1);
 
-        fStorage.commitBool(makeStorageId_active(INPUT_1_UNLIMIT_RUNSETTER), active_input_1_unlimit_runsetter);
-        fStorage.commitBool(makeStorageId_active(INPUT_2_NREPS_2), active_input_2_nReps_2);
-        fStorage.commitBool(makeStorageId_active(INPUT_2_UNLIMIT), active_input_2_unlimit);
+        fStorage.saveActive(makeStorageId_active(INPUT_1_UNLIMIT_RUNSETTER), active_input_1_unlimit_runsetter);
+        fStorage.saveActive(makeStorageId_active(INPUT_2_NREPS_2), active_input_2_nReps_2);
+        fStorage.saveActive(makeStorageId_active(INPUT_2_UNLIMIT), active_input_2_unlimit);
 
 
         // INTERVAL
@@ -201,13 +201,13 @@ public class TaskRunnerMeth_constructor_Test {
         long interval_input_2_nReps_2 = FakeConfig.UNIT_1 / 2;
         long interval_input_2_unlimit = FakeConfig.UNIT_1 / 4;
 
-        fStorage.commitLong(makeStorageId_interval(VOID_1_UNLIMIT), interval_void_1_unlimit);
-        fStorage.commitLong(makeStorageId_interval(VOID_1_NREPS_2), interval_void_1_nReps_2);
-        fStorage.commitLong(makeStorageId_interval(VOID_3_NREPS_1), interval_void_3_nReps_1);
+        fStorage.saveInterval(makeStorageId_interval(VOID_1_UNLIMIT), interval_void_1_unlimit);
+        fStorage.saveInterval(makeStorageId_interval(VOID_1_NREPS_2), interval_void_1_nReps_2);
+        fStorage.saveInterval(makeStorageId_interval(VOID_3_NREPS_1), interval_void_3_nReps_1);
 
-        fStorage.commitLong(makeStorageId_interval(INPUT_1_UNLIMIT_RUNSETTER), interval_input_1_unlimit_runsetter);
-        fStorage.commitLong(makeStorageId_interval(INPUT_2_NREPS_2), interval_input_2_nReps_2);
-        fStorage.commitLong(makeStorageId_interval(INPUT_2_UNLIMIT), interval_input_2_unlimit);
+        fStorage.saveInterval(makeStorageId_interval(INPUT_1_UNLIMIT_RUNSETTER), interval_input_1_unlimit_runsetter);
+        fStorage.saveInterval(makeStorageId_interval(INPUT_2_NREPS_2), interval_input_2_nReps_2);
+        fStorage.saveInterval(makeStorageId_interval(INPUT_2_UNLIMIT), interval_input_2_unlimit);
 
 
         // NREPS
@@ -217,10 +217,10 @@ public class TaskRunnerMeth_constructor_Test {
 
         int nReps_input_2_nReps_2 = 55500000;
 
-        fStorage.commitInt(makeStorageId_nReps(VOID_1_NREPS_2), nReps_void_1_nReps_2);
-        fStorage.commitInt(makeStorageId_nReps(VOID_3_NREPS_1), nReps_void_3_nReps_1);
+        fStorage.saveNreps(makeStorageId_nReps(VOID_1_NREPS_2), nReps_void_1_nReps_2);
+        fStorage.saveNreps(makeStorageId_nReps(VOID_3_NREPS_1), nReps_void_3_nReps_1);
 
-        fStorage.commitInt(makeStorageId_nReps(INPUT_2_NREPS_2), nReps_input_2_nReps_2);
+        fStorage.saveNreps(makeStorageId_nReps(INPUT_2_NREPS_2), nReps_input_2_nReps_2);
 
 
         // when

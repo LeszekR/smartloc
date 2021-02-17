@@ -4,7 +4,7 @@
 //import androidx.annotation.NonNull;
 //import androidx.annotation.Nullable;
 //import com.google.gson.reflect.TypeToken;
-//import smartloc.globals.components.storageComponents.JsonEntry;
+//import smartloc.globals.components.model.JsonEntry;
 //import smartloc.globals.components.storageComponents.BaseStorage;
 //
 //import java.util.HashMap;

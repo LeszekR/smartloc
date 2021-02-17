@@ -14,9 +14,9 @@ import org.mockito.junit.MockitoRule;
 import org.robolectric.RobolectricTestRunner;
 
 import androidx.test.core.app.ApplicationProvider;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.LoopTask;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
@@ -39,7 +39,7 @@ public class TaskRunnerTestBase {
 
 
     protected FakeConfig fConfig;
-    protected StorageBase fStorage;
+    protected TaskRunnerStorage fStorage;
 
     protected FakeTaskRunnerVoid runnerVoid;
     protected LoopTask void_1_unlimit;
@@ -81,7 +81,7 @@ public class TaskRunnerTestBase {
     @Before
     public void setUp() {
         fConfig = new FakeConfig();
-        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, engineVoid, taskOwner, taskOwnerWithSuccess);

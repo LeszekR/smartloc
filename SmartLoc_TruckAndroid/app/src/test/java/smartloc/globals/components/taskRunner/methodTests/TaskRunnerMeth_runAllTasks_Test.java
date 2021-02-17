@@ -323,7 +323,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         doNothing().when(engineVoid).startLoop(any(), anyLong());
 
         String taskStorageId = makeStorageId_timeNextRun(void_3_nReps_1.id);
-        long taskTime = fStorage.readLong(taskStorageId);
+        long taskTime = fStorage.readTimeNextRun(taskStorageId);
         assertEquals(0, taskTime);  // TaskRunner on its creation sets all timeNextRuns to 0
 
         FakeTaskRunnerVoid runnerVoidSpy = spy(runnerVoid);
@@ -336,7 +336,7 @@ public class TaskRunnerMeth_runAllTasks_Test extends TaskRunnerTestBase {
         verify(taskOwner, times(1)).VOID_3_NREPS_1_action();
         verify(runnerVoidSpy, times(1)).adjustEngineSpeedIfShould(eq(false), eq(null), acLong.capture());
 
-        taskTime = fStorage.readLong(taskStorageId);
+        taskTime = fStorage.readTimeNextRun(taskStorageId);
         assertTrue(taskTime > 0);
 
         final long expected = acLong.getValue() + void_3_nReps_1.getInterval();

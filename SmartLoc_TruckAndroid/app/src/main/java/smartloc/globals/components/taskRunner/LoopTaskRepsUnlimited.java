@@ -5,14 +5,13 @@ import org.jetbrains.annotations.NotNull;
 import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.configuration.Config;
 
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_active;
 
 public class LoopTaskRepsUnlimited extends LoopTask {
 
-    public LoopTaskRepsUnlimited(@NotNull StorageBase storage,
+    public LoopTaskRepsUnlimited(@NotNull TaskRunnerStorage storage,
                                  @NotNull Config config,
                                  @NotNull Enum<?> id,
                                  @Nullable ILoopTaskSuccessChecker nextRunSetter,
@@ -26,7 +25,7 @@ public class LoopTaskRepsUnlimited extends LoopTask {
     public void readParams() {
         readInterval();
         readTimeNextRun();
-        active = storage.readBool(makeStorageId_active(id));
+        active = storage.readActive(makeStorageId_active(id));
     }
 
     @Override
@@ -41,7 +40,7 @@ public class LoopTaskRepsUnlimited extends LoopTask {
 
     @Override
     public void setActive(boolean active) {
-        storage.commitBool(makeStorageId_active(id), active);
+        storage.saveActive(makeStorageId_active(id), active);
         this.active = active;
     }
 }

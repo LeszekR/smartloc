@@ -2,6 +2,10 @@ package smartloc.main.model;
 
 import com.google.gson.reflect.TypeToken;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
@@ -9,7 +13,8 @@ import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.components.storageComponents.JsonEntry;
+import smartloc.globals.components.model.JsonEntry;
+import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.main.Main;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
 
@@ -24,6 +29,7 @@ public class ReqsStorage extends StorageBase {
     private enum EReqsStorage {
         TIME_SERVER_LOST,
         TIME_SERVER_SMS_ONLY,
+        LAST_SERVER_PROBLEM_SET,
         FIREBASE_ID,
         PASSWORD,
         PHONE_NUMBER,
@@ -59,7 +65,7 @@ public class ReqsStorage extends StorageBase {
     }
 
     public long getTimeServerLost() {
-        return readLong(EReqsStorage.TIME_SERVER_LOST);
+        return readLong(EReqsStorage.TIME_SERVER_LOST, 0);
     }
 
     public void setTimeServerSmsOnly(long timeSmsOnly) {
@@ -67,8 +73,19 @@ public class ReqsStorage extends StorageBase {
     }
 
     public long getTimeServerSmsOnly() {
-        return readLong(EReqsStorage.TIME_SERVER_SMS_ONLY);
+        return readLong(EReqsStorage.TIME_SERVER_SMS_ONLY, 0);
     }
+
+     public void setLastServerProblems (List<Problems> problemsList) {
+         Set<String> problemsSet = new HashSet<String>();
+         for(Problems problem : problemsList)
+             problemsSet.add(problem.name());
+         commitStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, problemsSet);
+     }
+
+     public HashSet<String> getLastServerProblems() {
+        return (HashSet<String>) readStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, null);
+     }
 
 
     /**
@@ -93,7 +110,7 @@ public class ReqsStorage extends StorageBase {
 
     @Nullable
     public String getPassword() {
-        return readString(EReqsStorage.PASSWORD);
+        return readString(EReqsStorage.PASSWORD, null);
     }
 
     public void setPhoneNo(String phoneNumber) {
@@ -104,7 +121,7 @@ public class ReqsStorage extends StorageBase {
     public String getPhoneNo() {
 //        if (debugSettings.USE_FAKE_PHONE_NUMBER)
 //            return debugSettings.FAKE_PHONE_NUMBER;
-        return readString(EReqsStorage.PHONE_NUMBER);
+        return readString(EReqsStorage.PHONE_NUMBER, null);
     }
 
     public void setRodoAccepted(boolean accept) {

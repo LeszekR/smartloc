@@ -9,8 +9,8 @@ import org.mockito.junit.MockitoJUnit;
 import org.mockito.junit.MockitoRule;
 
 import androidx.test.core.app.ApplicationProvider;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.taskRunner.LoopTask;
+import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner;
 import smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwnerWithSuccess;
@@ -23,7 +23,7 @@ import static org.mockito.Mockito.spy;
 public class TaskRunnerEngineTest {
 
     private FakeConfig fConfig;
-    private StorageBase fStorage;
+    private TaskRunnerStorage fStorage;
 
     private FakeTaskRunnerVoid runnerVoid;
     private LoopTask void_1;
@@ -43,7 +43,7 @@ public class TaskRunnerEngineTest {
     @Before
     public void setUp() throws Exception {
         fConfig = new FakeConfig();
-        fStorage = new StorageBase(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
+        fStorage = new TaskRunnerStorage(ApplicationProvider.getApplicationContext(), "TEST_STORAGE");
         utilsTime = spy(new UtilsTime());
 
         runnerVoid = new FakeTaskRunnerVoid(fConfig, fStorage, utilsTime, mainLoopEngineSpy, taskOwner, taskOwnerWithSuccess);

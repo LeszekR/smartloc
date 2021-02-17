@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.components.storageComponents.JsonEntry;
+import smartloc.globals.components.model.JsonEntry;
 import smartloc.main.controller.main.Main;
 
 @Singleton

@@ -42,7 +42,7 @@ public class Permissions {
 
     // NECESSARY PERMISSIONS LIST
     //==============================================================================================
-    private final String[] APP_PERMISSIONS_ARRAY = {
+    public final String[] APP_PERMISSIONS_ARRAY = {
             Manifest.permission.READ_PHONE_STATE,
             Manifest.permission.WRITE_EXTERNAL_STORAGE,
             Manifest.permission.READ_EXTERNAL_STORAGE,

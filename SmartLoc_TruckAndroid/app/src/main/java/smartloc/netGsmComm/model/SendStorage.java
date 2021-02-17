@@ -9,7 +9,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import smartloc.globals.components.model.StorageBase;
-import smartloc.globals.components.storageComponents.JsonEntry;
+import smartloc.globals.components.model.JsonEntry;
 import smartloc.main.controller.main.Main;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
@@ -47,7 +47,8 @@ public class SendStorage extends StorageBase {
      }
 
      public ESendNowMode getSendNowMode () {
-        return ESendNowMode.valueOf(readString(SEND_NOW_MODE));
+        String savedVal = readString(SEND_NOW_MODE, ESendNowMode.URGENT_ONLY.name());
+        return ESendNowMode.valueOf(ESendNowMode.class, savedVal);
      }
 
     // addPacket () {

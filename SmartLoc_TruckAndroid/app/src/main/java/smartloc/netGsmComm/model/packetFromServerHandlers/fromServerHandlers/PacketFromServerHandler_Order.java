@@ -29,6 +29,7 @@ import smartloc.features.orders.view.ActvOrderCurrent;
 import smartloc.features.orders.view.ActvOrdersAll;
 import smartloc.features.orders.view.ActvWebView;
 import smartloc.globals.utils.Util;
+import smartloc.globals.utils.UtilsTime;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -38,22 +39,25 @@ import smartloc.utils.debugTools.MyLog;
 @Singleton
 public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
+    private final Util util;
+    private final UtilsTime utilsTime;
     private final OrdersStorage ordersStorage;
     private final Orders orders;
-    private final Util util;
 
 
     // CONSTRUCTOR
     // ==============================================================================================
     @Inject
-    public PacketFromServerHandler_Order (
+    public PacketFromServerHandler_Order(
+            @NonNull Util util,
+            @NonNull UtilsTime utilsTime,
             @NonNull OrdersStorage ordersStorage,
-            @NonNull Orders orders,
-            @NonNull Util util) {
+            @NonNull Orders orders) {
 
+        this.util = util;
+        this.utilsTime = utilsTime;
         this.ordersStorage = ordersStorage;
         this.orders = orders;
-        this.util = util;
     }
 
 
@@ -285,7 +289,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         //Add
         {
-            Set<Order> orders = ordersStorage.getOrdersAll();
+            Set<Order> orders = ordersStorage.getOrdersAll(0, utilsTime.nowMillis());
 
             Order newOrder = new Order(revision,
                     orderID,
