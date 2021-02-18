@@ -50,13 +50,13 @@ public class ProblemFixer {
 
             // PERMISSIONS
 
-            case PERMISSIONS_OFF:
+            case PERMISSIONS_ANY_OFF:
                 fix_PERMISSIONS_OFF();
                 break;
-            case PERMIS_CAMERA_OFF:
+            case PERMISSION_CAMERA_OFF:
                 fix_PERMIS_CAMERA_OFF();
                 break;
-            case PERMIS_FILES_OFF:
+            case PERMISSION_FILES_OFF:
                 fix_PERMIS_FILES_OFF();
                 break;
 

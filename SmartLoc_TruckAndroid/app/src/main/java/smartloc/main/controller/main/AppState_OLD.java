@@ -110,7 +110,7 @@
 //        // TODO here we must check also if tracking is enabled
 //
 //        ProblemArr problems = new ProblemArr();
-//        if (!permissions.hasGpsPermission() && !permissions.hasNetLocationPermission())
+//        if (!permissions.hasGpsPermissions() && !permissions.hasNetLocationPermission())
 //            problems.add(Problems.PERMISSIONS_OFF);
 //
 //        return problems;

@@ -37,7 +37,9 @@ public class Permissions {
     }
 
 
-    /** NECESSARY PERMISSIONS LISTS */
+    /**
+     * NECESSARY PERMISSIONS LISTS
+     */
     //==============================================================================================
     public final String[] APP_PERMISSIONS_REQUIRED_ARR = {
             Manifest.permission.READ_PHONE_STATE,
@@ -54,12 +56,22 @@ public class Permissions {
             Manifest.permission.SEND_SMS
     };
 
-    private final String[] LOCATION_NET_PERMISSIONS_ARR = {
+    private final String[] NET_PERMISSIONS_ARR = {
+            Manifest.permission.INTERNET,
+            Manifest.permission.ACCESS_NETWORK_STATE
+    };
+
+    private final String[] SMS_PERMISSIONS_ARR = {
+            Manifest.permission.READ_SMS,
+            Manifest.permission.SEND_SMS
+    };
+
+    private final String[] LOCATION_GPS_PERMISSIONS_ARR = {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
     };
 
-    private final String[] LOCATION_GPS_PERMISSIONS_ARR = {
+    private final String[] LOCATION_NET_PERMISSIONS_ARR = {
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
     };
@@ -87,13 +99,21 @@ public class Permissions {
         return hasPermission(Manifest.permission.CAMERA);
     }
 
-    public boolean hasNetLocationPermission() {
-        return checkMultiplePermissions(LOCATION_NET_PERMISSIONS_ARR);
+    public boolean hasNetPermissions() {
+        return checkMultiplePermissions(NET_PERMISSIONS_ARR);
+    }
+
+    public boolean hasSmsPermissions() {
+        return checkMultiplePermissions(SMS_PERMISSIONS_ARR);
     }
 
     // TODO make sure GPS needs both or just one - and correct this method accordingly
-    public boolean hasGpsPermission() {
+    public boolean hasGpsPermissions() {
         return checkMultiplePermissions(LOCATION_GPS_PERMISSIONS_ARR);
+    }
+
+    public boolean hasNetLocationPermission() {
+        return checkMultiplePermissions(LOCATION_NET_PERMISSIONS_ARR);
     }
 
     public boolean hasFilesPermission() {

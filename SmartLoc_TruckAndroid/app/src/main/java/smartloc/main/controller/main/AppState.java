@@ -16,7 +16,7 @@ import com.google.android.gms.common.GoogleApiAvailability;
 
 import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -34,6 +34,7 @@ import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
@@ -45,10 +46,32 @@ import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
 import static smartloc.info.infoForPhoneUser.controller.problems.Problems.FIREBASE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.GPS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.HTTP_CONN_TIMEOUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.HTTP_SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.HTTP_SERV_NOT_FOUND;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.ORDER_ON_TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_CAMERA_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_FILES_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_LOC_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_NET_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_SMS_OFF;
 import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PHONE_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.Problems.RODO_MISSING;
 import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERVER_OUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERV_ACTIV_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERV_PASSWORD_REJECT;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERV_PHONE_UNKNOWN;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SIGNAL_LOST;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SWITCH_TO_GPS;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.TRACKING_OFF;
+import static smartloc.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
+import static smartloc.info.infoForPhoneUser.model.EServerStatus.OUT;
+import static smartloc.info.infoForPhoneUser.model.EServerStatus.SMS_OK;
 import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
 import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
 import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
@@ -123,6 +146,19 @@ public class AppState {
         this.visibilityChecker = visibilityChecker;
 
         this.debugSettings = debugSettings;
+
+        REQUIREMENTS_SERVER_ALL = makeReqsServerAll();
+    }
+
+    private Problems[] makeReqsServerAll() {
+        ProblemArr requirements = new ProblemArr();
+        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_COMMON));
+        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_HTTP));
+        requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_SMS));
+        Problems[] problemArray = new Problems[requirements.size()];
+        for (int i = 0; i < requirements.size(); i++)
+            problemArray[i] = requirements.get(i);
+        return problemArray;
     }
 
 
@@ -142,39 +178,109 @@ public class AppState {
      * REQUIREMENTS
      */
     // =============================================================================================
-    // =============================================================================================
-    // TU PRZERWAŁEM
-    // checkForServer () {
-    //     return THIS.checkForFeature (serverReqs[];
-    // }
+    /**
+     * Server access
+     */
+    // ---------------------------------------------------------------------------------------------
+    // This array is created in constructor by combining all three following server-conn arrays
+    private final Problems[] REQUIREMENTS_SERVER_ALL;
 
-    public ProblemArr checkForTracking() {
-        // TODO here we must check also if tracking is enabled - implement anew
-//         return THIS.checkForFeature (trackingReqs[]);
+    private final Problems[] REQUIREMENTS_SERVER_COMMON = {
+            RODO_MISSING,
+            PHONE_MISSING,
+            PASSWORD_MISSING,
+            SIGNAL_LOST,
+            SERV_PHONE_UNKNOWN,
+            SERV_ACTIV_WINDOW_EXPIRED,
+            SERV_PASSWORD_REJECT
+    };
+    private final Problems[] REQUIREMENTS_SERVER_HTTP = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+            HTTP_CONN_TIMEOUT,
+            HTTP_SERV_NOT_FOUND,
+            HTTP_SERV_INTERNAL_ERR,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+    };
+    private final Problems[] REQUIREMENTS_SERVER_SMS = {
+            PERMISSION_SMS_OFF,
+    };
 
-//        ProblemArr problems = new ProblemArr();
-//        if (!permissions.hasGpsPermission() && !permissions.hasNetLocationPermission())
-//            problems.add(Problems.PERMISSIONS_OFF);
-//
-//        return problems;
-        // TODO remove MOCK!
-        return null;
+
+    public ProblemArr checkForServer() {
+        return checkForFeature(REQUIREMENTS_SERVER_ALL);
     }
 
-    // TODO finish when all atomic app-state methods are ready so can be used here
-    // checkForSending () {
-    //     return THIS.checkForFeature (sendingReqs[]);
-    // }
 
-    // TODO finish when all atomic app-state methods are ready so can be used here
-    // checkForAuth () {
-    //     return THIS.checkForFeature (authReqs[]);
-    // }
+    /**
+     * Tracking
+     */
+    // ---------------------------------------------------------------------------------------------
+    private final Problems[] REQUIREMENTS_TRACKING = {
+            PERMISSION_LOC_OFF,
+            RODO_MISSING,
+            NETWORK_OFF,
+            SIGNAL_LOST,
+            ORDER_ON_TRACKING_OFF,
+            TRACKING_OFF,
+            GPS_OFF,
+            SWITCH_TO_GPS
+    };
 
-    // TODO finish when all atomic app-state methods are ready so can be used here
-    // checkForCamera () {
-    //     return THIS.checkForFeature (photoReqs[]);
-    // }
+    public ProblemArr checkForTracking() {
+        return checkForFeature(REQUIREMENTS_TRACKING);
+    }
+
+
+    /**
+     * Sending data to server
+     */
+    // ---------------------------------------------------------------------------------------------
+    private final Problems[] REQUIREMENTS_SENDING = {
+            PERMISSION_NET_OFF,
+            PERMISSION_SMS_OFF,
+            RODO_MISSING,
+            PHONE_MISSING,
+            PASSWORD_MISSING,
+            NETWORK_OFF,
+            SIGNAL_LOST
+    };
+
+    public ProblemArr checkForSending() {
+        return checkForFeature(REQUIREMENTS_SENDING);
+    }
+
+
+    /**
+     * Firebase authentication
+     */
+    // ---------------------------------------------------------------------------------------------
+    private final Problems[] REQUIREMENTS_AUTH = {
+            PERMISSION_NET_OFF,
+            NETWORK_OFF,
+            SIGNAL_LOST,
+            GOOGLE_MISSING,
+            GOOGLE_OFF
+    };
+
+    public ProblemArr checkForAuth() {
+        return checkForFeature(REQUIREMENTS_AUTH);
+    }
+
+
+    /**
+     * Camera
+     */
+    // ---------------------------------------------------------------------------------------------
+    private final Problems[] REQUIREMENTS_CAMERA = {
+            PERMISSION_FILES_OFF,
+            PERMISSION_CAMERA_OFF
+    };
+
+    public ProblemArr checkForCamera() {
+        return checkForFeature(REQUIREMENTS_CAMERA);
+    }
 
 
     /**
@@ -182,11 +288,11 @@ public class AppState {
      */
     // =============================================================================================
     @Nullable
-    private ArrayList<Problems> checkForFeature(@NotNull Problems[] problemsArr) {
-        ArrayList<Problems> problems = null;
+    private ProblemArr checkForFeature(@NotNull Problems[] problemsArr) {
+        ProblemArr problems = null;
         for (Problems problem : problemsArr)
             if (hasProblem(problem)) {
-                if (problems == null) problems = new ArrayList<>();
+                if (problems == null) problems = new ProblemArr();
                 problems.add(problem);
             }
         return problems;
@@ -196,34 +302,46 @@ public class AppState {
         switch (problem) {
 
             // MESSAGE EVENT
-            // ============================================================================================
+            // =====================================================================================
             case MSG_NEW:
                 return hasNewMsg();
 
+
             // ORDER EVENT
-            // ============================================================================================
+            // =====================================================================================
             case ORDER_NEW:
                 return hasNewOrder();
 
+
             // ORDER UNDER WAY BUT TRACKING IS OFF
-            // ============================================================================================
+            // =====================================================================================
             case ORDER_ON_TRACKING_OFF:
                 return isOrderUnderWay() && !isTrackingOn();
 
+
             // PERMISSIONS
-            // ============================================================================================
-            case PERMISSIONS_OFF:
+            // =====================================================================================
+            case PERMISSIONS_ANY_OFF:
                 return !permissions.hasAllPermissions();
 
-            case PERMIS_CAMERA_OFF:
-                return !permissions.hasCameraPermission();
+            case PERMISSION_NET_OFF:
+                return !permissions.hasNetPermissions();
 
-            case PERMIS_FILES_OFF:
+            case PERMISSION_SMS_OFF:
+                return !permissions.hasSmsPermissions();
+
+            case PERMISSION_LOC_OFF:
+                return !permissions.hasGpsPermissions();
+
+            case PERMISSION_FILES_OFF:
                 return !permissions.hasFilesPermission();
+
+            case PERMISSION_CAMERA_OFF:
+                return !permissions.hasCameraPermission();
 
 
             // APP PERSISTENT DATA STATE
-            // ============================================================================================
+            // =====================================================================================
             case DATA_WIPED:
                 return hasProblem(RODO_MISSING)
                         || hasProblem(PHONE_MISSING)
@@ -244,7 +362,7 @@ public class AppState {
 
 
             // SERVER AND CONNECTIVITY
-            // ============================================================================================
+            // =====================================================================================
             case NETWORK_OFF:
                 return isNetAvailable();
 
@@ -277,7 +395,7 @@ public class AppState {
 
 
             ///TRACKING
-            // ============================================================================================
+            // =====================================================================================
             case TRACKING_OFF:
                 return !isTrackingOn();
 
@@ -289,13 +407,16 @@ public class AppState {
 
 
             // GOOGLE
-            // ============================================================================================
+            // =====================================================================================
             case GOOGLE_MISSING:
                 return !isGoogleInstalled();
 
             case GOOGLE_OFF:
                 return !isGoogleOn();
 
+
+            // UNSUPPORTED CASE
+            // =====================================================================================
             default:
                 throw MException.get(EProdException.SWITCH_MISSING_CASE, "Problem name: " + problem.name(), TAG);
         }
@@ -327,22 +448,28 @@ public class AppState {
 
     // SUBTITLE
     // =============================================================================================
-    // getServerStatus () {
-    //     problems[] = THIS.checkForSending;
-    //     return THIS.defServerStatus (problems);
-    // }
+    public EServerStatus getServerStatus() {
+        return defServerStatus(checkForServer());
+    }
 
+    private EServerStatus defServerStatus(ProblemArr problems) {
+        if (foundInArray(problems, REQUIREMENTS_SERVER_COMMON))
+            return OUT;
+        else if (!foundInArray(problems, REQUIREMENTS_SERVER_HTTP))
+            return HTTP_OK;
+        else if (!foundInArray(problems, REQUIREMENTS_SERVER_SMS))
+            return SMS_OK;
+        else
+            return OUT;
+    }
 
-    // SUBTITLE
-    // =============================================================================================
-    // defServerStatus (problems[]) {
-    //     if (… all checkpoints WWW good …)
-    //         return Enum.SERV_STATUS.HTTP_OK;
-    //     else if (… all checkpoints SMS good …)
-    //         return Enum.SERV_STATUS.SMS_OK;
-    //     else
-    //         return Enum.SERV_STATUS.OUT;
-    // }
+    private boolean foundInArray(ProblemArr problemsFound, Problems[] problemsTemplate) {
+        for (Problems problem : problemsFound)
+            for (Problems templateProblem : problemsTemplate)
+                if (problem == templateProblem)
+                    return true;
+        return false;
+    }
 
 
     /**
@@ -528,14 +655,17 @@ public class AppState {
 //    }
 
     public boolean isNetAvailable() {
+
         final boolean isWiFiAvailable = isWifiOn() && hasWifiSignal();
         final boolean isGsmDataAvailable = isGsmDataOn() && hasGsmSignal();
+
         return apstHasPermission(Manifest.permission.INTERNET)
                 && (isWiFiAvailable || isGsmDataAvailable);
     }
 
     // DOMINIK .................................
-    // TODO make sure checking for roaming is NOT required or USE IT wherever net is required
+    // TU PRZERWAŁEM
+    // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isRoamingEnabled(final Context context) {
         try {
             if (Build.VERSION.SDK_INT < 17)
@@ -546,6 +676,7 @@ public class AppState {
         }
     }
 
+    // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isNetworkConnected() {
         NetworkInfo netInfo =
                 ((ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE))

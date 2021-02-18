@@ -4,46 +4,60 @@ import lombok.Getter;
 
 public enum Problems {
 
-    /** MESSAGE EVENT */
+    /**
+     * MESSAGE EVENT
+     */
     // ============================================================================================
     MSG_NEW(
             null,
             "SmartLoc has new message",
             "You have a new message"),
 
-    /** ORDER EVENT */
+    /**
+     * ORDER EVENT
+     */
     // ============================================================================================
     ORDER_NEW(
             null,
             "SmartLoc has new or updated order",
             "You have new or updated order"),
 
-    /** ORDER UNDER WAY BUT TRACKING IS OFF */
+    /**
+     * ORDER UNDER WAY BUT TRACKING IS OFF
+     */
     // ============================================================================================
     ORDER_ON_TRACKING_OFF(
             "You are doing a transport order - turn tracking on.",
             "You are doing a transport order - turn tracking on for SmartLoc.",
             "You are doing a transport order - turn tracking on."),
 
-    /** PERMISSIONS */
+    /**
+     * PERMISSIONS
+     */
     // ============================================================================================
-    PERMISSIONS_OFF(
+    PERMISSIONS_ANY_OFF(
             "SmartLoc needs permissions. Tap here to grant them.",
             "SmartLoc needs permissions. Tap here to grant them.",
             "SmartLoc needs permissions. Tap here to grant them."),
 
-    PERMIS_CAMERA_OFF(
+    PERMISSION_CAMERA_OFF(
             null,
             null,
             "To add new photo you must grant permission for camera."),
 
-    PERMIS_FILES_OFF(
+    PERMISSION_FILES_OFF(
             null,
             null,
             "To add photo from gallery you must grant permission for storage."),
 
+    PERMISSION_NET_OFF(null, null, null),
+    PERMISSION_SMS_OFF(null, null, null),
+    PERMISSION_LOC_OFF(null, null, null),
 
-    /** APP PERSISTENT DATA STATE */
+
+    /**
+     * APP PERSISTENT DATA STATE
+     */
     // ============================================================================================
     DATA_WIPED(
             null,
@@ -71,7 +85,9 @@ public enum Problems {
             "Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically."),
 
 
-    /** SERVER AND CONNECTIVITY */
+    /**
+     * SERVER AND CONNECTIVITY
+     */
     // ============================================================================================
     NETWORK_OFF(
             "Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.",
@@ -123,6 +139,9 @@ public enum Problems {
             null,
             "Server rejected your phone password, you need to repeat SmartLoc account activation. Call the office and ask for opening activation window again."),
 
+    SERV_PHONE_UNKNOWN(null, null, null),
+    SERV_ACTIV_WINDOW_EXPIRED(null, null, null),
+    SERV_PASSWORD_REJECT(null, null, null),
 
     //**TRACKING */
     // ============================================================================================
@@ -142,7 +161,9 @@ public enum Problems {
             "Tracking needs GPS which is off. Tap here to turn it on."),
 
 
-    /** GOOGLE */
+    /**
+     * GOOGLE
+     */
     // ============================================================================================
     GOOGLE_MISSING(
             "SmartLoc needs Google Services to receive messages from server but it is not installed. Please install it.",
@@ -155,7 +176,9 @@ public enum Problems {
             "To receive messages from server SmartLoc needs Google Servies but it is off. Tap here to turn it on.");
 
 
-    /** Constructor */
+    /**
+     * Constructor
+     */
     //==============================================================================================
     Problems(
             String dialogTxt,

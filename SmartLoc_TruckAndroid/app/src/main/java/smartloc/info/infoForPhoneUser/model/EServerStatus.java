@@ -1,6 +1,6 @@
 package smartloc.info.infoForPhoneUser.model;
 
-public enum ServerStatus {
+public enum EServerStatus {
     HTTP_OK,
     SMS_OK,
     OUT
