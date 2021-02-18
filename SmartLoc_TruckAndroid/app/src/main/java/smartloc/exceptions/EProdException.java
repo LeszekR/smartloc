@@ -5,6 +5,7 @@ public enum EProdException implements IException {
 
 
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
+    SWITCH_MISSING_CASE("Switch case missing"),
 
     NULL_TASK_RUNNER_LISTENER("TaskRunnerEngine.listener<TaskRunner> must not be NULL"),
     BAD_INPUT_FOR_TASK_RUNNER("Illegal input for this TaskRunner implementation"),

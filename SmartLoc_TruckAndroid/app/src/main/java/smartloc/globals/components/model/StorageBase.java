@@ -30,6 +30,12 @@ public class StorageBase {
     }
 
 
+    /** CHECK IF ENTRY EXISTS */
+    protected boolean hasEntry(@NotNull Enum<?> key) {
+        return sharedPreferences.contains(key.name());
+    }
+
+
     /** STRING */
     /**
      * Writes <code>String </code>to app's private <code>SharedPreferences</code> synchronously -

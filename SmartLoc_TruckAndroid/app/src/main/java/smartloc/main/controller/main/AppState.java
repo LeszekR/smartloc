@@ -2,7 +2,6 @@ package smartloc.main.controller.main;
 
 import android.Manifest;
 import android.content.Context;
-import android.content.pm.PackageManager;
 import android.location.LocationManager;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
@@ -15,11 +14,15 @@ import android.telephony.TelephonyManager;
 import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
+import org.jetbrains.annotations.NotNull;
+
+import java.util.ArrayList;
+
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
+import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
@@ -30,6 +33,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
+import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
@@ -40,6 +44,17 @@ import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.FIREBASE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PHONE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.RODO_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERVER_OUT;
+import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_ACTIV_WINDOW_EXPIRED;
+import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PASSWORD_REJECT;
+import static smartloc.main.controller.requirements.EServerErr.ERR_SERV_PHONE_UNKNOWN;
+import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_CONN_TIMEOUT;
+import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_SERV_INTERNAL_ERR;
+import static smartloc.main.controller.requirements.EServerErr.HTTP_ERR_SERV_NOT_FOUND;
 import static smartloc.netGsmComm.model.packet.EPacketToServer.POSITION_REPORT;
 
 
@@ -128,9 +143,11 @@ public class AppState {
      */
     // =============================================================================================
     // =============================================================================================
+    // TU PRZERWAŁEM
     // checkForServer () {
     //     return THIS.checkForFeature (serverReqs[];
     // }
+
     public ProblemArr checkForTracking() {
         // TODO here we must check also if tracking is enabled - implement anew
 //         return THIS.checkForFeature (trackingReqs[]);
@@ -160,22 +177,129 @@ public class AppState {
     // }
 
 
-    /** REQUIREMENTS - PRIVATE TOOLS */
+    /**
+     * REQUIREMENTS - PRIVATE TOOLS
+     */
     // =============================================================================================
-    // TODO finish when all atomic app-state methods are ready so can be used here
-    // private checkForFeature (requirements[]) {
-    //     var problems[] = empty;
-    //     for each in requirements[];
-    //     if not THIS.checkRequirement (requirement)
-    //         problems.add (requirement);
-    //     return problems;
-    // }
+    @Nullable
+    private ArrayList<Problems> checkForFeature(@NotNull Problems[] problemsArr) {
+        ArrayList<Problems> problems = null;
+        for (Problems problem : problemsArr)
+            if (hasProblem(problem)) {
+                if (problems == null) problems = new ArrayList<>();
+                problems.add(problem);
+            }
+        return problems;
+    }
 
-    // TODO finish when all atomic app-state methods are ready so can be used here
-    // private checkRequirement (name) {
-    //     switch (name)
-    //         return … result of the requirement checking method;
-    // }
+    private boolean hasProblem(Problems problem) {
+        switch (problem) {
+
+            // MESSAGE EVENT
+            // ============================================================================================
+            case MSG_NEW:
+                return hasNewMsg();
+
+            // ORDER EVENT
+            // ============================================================================================
+            case ORDER_NEW:
+                return hasNewOrder();
+
+            // ORDER UNDER WAY BUT TRACKING IS OFF
+            // ============================================================================================
+            case ORDER_ON_TRACKING_OFF:
+                return isOrderUnderWay() && !isTrackingOn();
+
+            // PERMISSIONS
+            // ============================================================================================
+            case PERMISSIONS_OFF:
+                return !permissions.hasAllPermissions();
+
+            case PERMIS_CAMERA_OFF:
+                return !permissions.hasCameraPermission();
+
+            case PERMIS_FILES_OFF:
+                return !permissions.hasFilesPermission();
+
+
+            // APP PERSISTENT DATA STATE
+            // ============================================================================================
+            case DATA_WIPED:
+                return hasProblem(RODO_MISSING)
+                        || hasProblem(PHONE_MISSING)
+                        || hasProblem(PASSWORD_MISSING)
+                        || hasProblem(FIREBASE_MISSING);
+
+            case RODO_MISSING:
+                return !reqsStorage.hasRodoInStorage();
+
+            case PHONE_MISSING:
+                return !reqsStorage.hasPhoneInStorage();
+
+            case PASSWORD_MISSING:
+                return !reqsStorage.hasPasswordInStorage();
+
+            case FIREBASE_MISSING:
+                return !reqsStorage.hasFirebaseInStorage();
+
+
+            // SERVER AND CONNECTIVITY
+            // ============================================================================================
+            case NETWORK_OFF:
+                return isNetAvailable();
+
+            case SERVER_OUT:
+                return reqsStorage.getTimeServerLost() != null;
+
+            case SERVER_SMS_ONLY:
+                return hasProblem(SERVER_OUT) && reqsStorage.isServerSmsGood();
+
+            case SIGNAL_LOST:
+                return !hasWifiSignal() && !hasGsmSignal();
+
+            case HTTP_CONN_TIMEOUT:
+                return reqsStorage.getLastServerErr() == HTTP_ERR_CONN_TIMEOUT;
+
+            case HTTP_SERV_NOT_FOUND:
+                return reqsStorage.getLastServerErr() == HTTP_ERR_SERV_NOT_FOUND;
+
+            case HTTP_SERV_INTERNAL_ERR:
+                return reqsStorage.getLastServerErr() == HTTP_ERR_SERV_INTERNAL_ERR;
+
+            case PHONE_UNKNOWN_TO_SERVER:
+                return reqsStorage.getLastServerErr() == ERR_SERV_PHONE_UNKNOWN;
+
+            case ACTIVATE_WINDOW_EXPIRED:
+                return reqsStorage.getLastServerErr() == ERR_SERV_ACTIV_WINDOW_EXPIRED;
+
+            case PASSWORD_REJECT:
+                return reqsStorage.getLastServerErr() == ERR_SERV_PASSWORD_REJECT;
+
+
+            ///TRACKING
+            // ============================================================================================
+            case TRACKING_OFF:
+                return !isTrackingOn();
+
+            case GPS_OFF:
+                return !isGpsOn();
+
+            case SWITCH_TO_GPS:
+                return !isGpsOn();
+
+
+            // GOOGLE
+            // ============================================================================================
+            case GOOGLE_MISSING:
+                return !isGoogleInstalled();
+
+            case GOOGLE_OFF:
+                return !isGoogleOn();
+
+            default:
+                throw MException.get(EProdException.SWITCH_MISSING_CASE, "Problem name: " + problem.name(), TAG);
+        }
+    }
 
 
     // SUBTITLE
@@ -395,18 +519,19 @@ public class AppState {
                 && (telephonyManager.getDataState() == TelephonyManager.DATA_CONNECTED);
     }
 
-    public boolean isWifiAvailable() {
-        return isWifiOn() && hasWifiSignal();
-    }
-
-    public boolean isGsmDataAvailable() {
-        return isGsmDataOn() && hasGsmSignal();
-    }
+//    public boolean isWiFiAvailable() {
+//        return isWifiOn() && hasWifiSignal();
+//    }
+//
+//    public boolean isGsmDataAvailable() {
+//        return isGsmDataOn() && hasGsmSignal();
+//    }
 
     public boolean isNetAvailable() {
-        return
-                apstHasPermission(Manifest.permission.INTERNET)
-                        && (isWifiAvailable() || isGsmDataAvailable());
+        final boolean isWiFiAvailable = isWifiOn() && hasWifiSignal();
+        final boolean isGsmDataAvailable = isGsmDataOn() && hasGsmSignal();
+        return apstHasPermission(Manifest.permission.INTERNET)
+                && (isWiFiAvailable || isGsmDataAvailable);
     }
 
     // DOMINIK .................................
@@ -462,14 +587,7 @@ public class AppState {
      */
     // =============================================================================================
     public boolean apstHasPermission(String permission) {
-        int result;
-
-        if (Build.VERSION.SDK_INT < 23)
-            result = ContextCompat.checkSelfPermission(main, permission);
-        else
-            result = main.checkSelfPermission(permission);
-
-        return result == PackageManager.PERMISSION_GRANTED;
+        return permissions.hasPermission(permission);
     }
 
     public boolean isDontAskAgain(String permission) {
@@ -477,7 +595,7 @@ public class AppState {
     }
 
     public boolean anyDontAskAgain() {
-        for (String permission : permissions.APP_PERMISSIONS_ARRAY)
+        for (String permission : permissions.APP_PERMISSIONS_REQUIRED_ARR)
             if (isDontAskAgain(permission))
                 return true;
         return false;
@@ -501,24 +619,26 @@ public class AppState {
                 .isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
-     public boolean hasPhoneNo () {
-         return reqsStorage.getPhoneNo() != null;
-     }
+    public boolean hasPhoneNo() {
+        return reqsStorage.getPhoneNo() != null;
+    }
 
-    public boolean hasFirebase () {
-         return reqsStorage.getFirebaseId() != null;
-     }
+    public boolean hasFirebase() {
+        return reqsStorage.getFirebaseId() != null;
+    }
 
-     public boolean hasPassword () {
-         return reqsStorage.getPassword() != null;
-     }
+    public boolean hasPassword() {
+        return reqsStorage.getPassword() != null;
+    }
 
 
-    /** MAIN-LOOP CHECK-REQUIREMENTS INTERVAL */
+    /**
+     * MAIN-LOOP CHECK-REQUIREMENTS INTERVAL
+     */
     // =============================================================================================
-     public boolean isCheckReqsFast () {
-         long defaultVal = config.INTERVAL_CHECK_REQUIREMENTS_NORMAL;
-         long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
-         return interval < defaultVal;
-     }
+    public boolean isCheckReqsFast() {
+        long defaultVal = config.INTERVAL_CHECK_REQUIREMENTS_NORMAL;
+        long interval = mainStorage.readInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), defaultVal);
+        return interval < defaultVal;
+    }
 }

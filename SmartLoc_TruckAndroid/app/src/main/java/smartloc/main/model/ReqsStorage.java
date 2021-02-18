@@ -12,11 +12,13 @@ import javax.inject.Singleton;
 import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.model.JsonEntry;
+import smartloc.globals.components.model.StorageBase;
 import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.main.Main;
+import smartloc.main.controller.requirements.EServerErr;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
+
 
 
 @Singleton
@@ -28,8 +30,9 @@ public class ReqsStorage extends StorageBase {
 
     private enum EReqsStorage {
         TIME_SERVER_LOST,
-        TIME_SERVER_SMS_ONLY,
+        SERVER_SMS_GOOD,
         LAST_SERVER_PROBLEM_SET,
+        LAST_SERVER_ERROR,
         FIREBASE_ID,
         PASSWORD,
         PHONE_NUMBER,
@@ -60,41 +63,55 @@ public class ReqsStorage extends StorageBase {
      * SERVER ACCESS
      */
     // =============================================================================================
-    public void setTimeServerLost(long timeLost) {
-        commitLong(EReqsStorage.TIME_SERVER_LOST, timeLost);
+    private final long SERVER_AVAILABLE = Long.MAX_VALUE;
+
+    public void setTimeServerLost(@Nullable Long timeLost) {
+        commitLong(EReqsStorage.TIME_SERVER_LOST, timeLost == null ? SERVER_AVAILABLE : timeLost);
     }
 
-    public long getTimeServerLost() {
-        return readLong(EReqsStorage.TIME_SERVER_LOST, 0);
+    @Nullable
+    public Long getTimeServerLost() {
+        long timeLost = readLong(EReqsStorage.TIME_SERVER_LOST, SERVER_AVAILABLE);
+        return timeLost == SERVER_AVAILABLE ? null : timeLost;
     }
 
-    public void setTimeServerSmsOnly(long timeSmsOnly) {
-        commitLong(EReqsStorage.TIME_SERVER_SMS_ONLY, timeSmsOnly);
+    public void setServerSmsGood(boolean smsGood) {
+        commitBool(EReqsStorage.SERVER_SMS_GOOD, smsGood);
     }
 
-    public long getTimeServerSmsOnly() {
-        return readLong(EReqsStorage.TIME_SERVER_SMS_ONLY, 0);
+    public boolean isServerSmsGood() {
+        return readBool(EReqsStorage.SERVER_SMS_GOOD, true);
     }
 
-     public void setLastServerProblems (List<Problems> problemsList) {
-         Set<String> problemsSet = new HashSet<String>();
-         for(Problems problem : problemsList)
-             problemsSet.add(problem.name());
-         commitStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, problemsSet);
-     }
+    public void setLastServerErr(@Nullable EServerErr serverErr) {
+        commitString(EReqsStorage.LAST_SERVER_ERROR, serverErr == null ? null : serverErr.name());
+    }
 
-     public HashSet<String> getLastServerProblems() {
+    @Nullable
+    public EServerErr getLastServerErr() {
+        String serverErr = readString(EReqsStorage.LAST_SERVER_ERROR, null);
+        return serverErr == null ? null : EServerErr.valueOf(serverErr);
+    }
+
+    public void setLastServerProblems(List<Problems> problemsList) {
+        Set<String> problemsSet = new HashSet<>();
+        for (Problems problem : problemsList)
+            problemsSet.add(problem.name());
+        commitStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, problemsSet);
+    }
+
+    public HashSet<String> getLastServerProblems() {
         return (HashSet<String>) readStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, null);
-     }
+    }
 
 
     /**
      * REQUIREMENTS' STORAGE
      */
     // =============================================================================================
-     public boolean isDontAskAgain(String permission) {
-         throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
-     }
+    public boolean isDontAskAgain(String permission) {
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
 
     public void setFirebaseId(String id) {
         commitString(EReqsStorage.FIREBASE_ID, id);
@@ -104,6 +121,10 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.FIREBASE_ID, null);
     }
 
+    public boolean hasFirebaseInStorage() {
+        return hasEntry(EReqsStorage.FIREBASE_ID);
+    }
+
     public void setPassword(String password) {
         commitString(EReqsStorage.PASSWORD, password);
     }
@@ -111,6 +132,10 @@ public class ReqsStorage extends StorageBase {
     @Nullable
     public String getPassword() {
         return readString(EReqsStorage.PASSWORD, null);
+    }
+
+    public boolean hasPasswordInStorage() {
+        return hasEntry(EReqsStorage.PASSWORD);
     }
 
     public void setPhoneNo(String phoneNumber) {
@@ -124,12 +149,20 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PHONE_NUMBER, null);
     }
 
+    public boolean hasPhoneInStorage() {
+        return hasEntry(EReqsStorage.PHONE_NUMBER);
+    }
+
     public void setRodoAccepted(boolean accept) {
         commitBool(EReqsStorage.RODO_AGREEMENT, accept);
     }
 
     public boolean getRodoAccepted() {
         return readBool(EReqsStorage.RODO_AGREEMENT, false);
+    }
+
+    public boolean hasRodoInStorage() {
+        return hasEntry(EReqsStorage.RODO_AGREEMENT);
     }
 
 

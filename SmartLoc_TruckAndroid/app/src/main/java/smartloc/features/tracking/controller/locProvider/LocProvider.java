@@ -62,6 +62,10 @@ public class LocProvider extends TaskRunnerEngine<Location> {
             else if (locProviderNet.getLastInterval() != interval)
                 locProviderNet.restartTracking(interval);
         }
+        else {
+            if (locProviderGps.isRunning()) locProviderGps.stopTracking();
+            if (locProviderNet.isRunning()) locProviderNet.stopTracking();
+        }
     }
 
     @Override

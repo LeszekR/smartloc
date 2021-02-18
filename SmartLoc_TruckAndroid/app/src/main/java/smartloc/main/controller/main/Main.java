@@ -69,15 +69,6 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private static final String DIALOG_TAG = "notification_dialog_fragment";
     private static final String SHARED_PREFERENCES_NAME = "smartloc.truckPhone";
 
-//    // Internal variables to track application and activity visibility
-//    private int activityReferences = 0;
-//    private boolean isActivityChangingConfiguration = false;
-//    private boolean isAppInForeground = false;
-//    private boolean isMainActivityForeground = false;
-//    private boolean isMessagesActivityForeground = false;
-//    private boolean isAllOrdersActivityForeground = false;
-//    private boolean isCurrentOrderActivityForeground = false;
-//    private boolean isQuickMessagesActivityForeground = false;
 
 //    // TODO make test of it!
 //    /**
@@ -418,7 +409,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
     private void checkAndAskPermissions(Activity activity) {
 
         BaseActivity baseActivity = (BaseActivity) activity;
-        permissionsGranted = permissions.checkIfAllPermissionsAreGranted();
+        permissionsGranted = permissions.hasAllPermissions();
 
 
         // PERMISSIONS accepted
@@ -439,7 +430,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
         // .............................................................
         if (reqsStorage.isFirsTimeAskingPermissions()) {
             reqsStorage.setFirstTimeAskingPermissions(false);
-            permissions.grantPermissions(activity, permissions.getUngrantedPermissions(activity));
+            permissions.grantPermissions(activity, permissions.getMissingPermissions(activity));
         }
 
         // STILL not all PERMISSIONS accepted, asking for them is still allowed
@@ -452,7 +443,7 @@ public class Main extends Application implements Application.ActivityLifecycleCa
                     getResources().getString(R.string.permissions_explanation_dialog_positive_button_text)
             );
             dialogFragment.setPositiveButtonListener(v -> {
-                permissions.grantPermissions(activity, permissions.getUngrantedPermissions(activity));
+                permissions.grantPermissions(activity, permissions.getMissingPermissions(activity));
                 dialogFragment.dismiss();
             });
             dialogFragment.setNegativeButtonListener(v -> exitWithLocationSave(dialogFragment.getDialogActivity()));

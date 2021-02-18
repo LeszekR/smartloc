@@ -27,11 +27,9 @@ public class LocProviderNet extends LocProviderBase {
         super(
                 main,
                 config,
-                utilsTime,
-                permissions,
+                utilsTime, ,
                 locationManager,
-                LocationManager.NETWORK_PROVIDER,
-                debugSettings);
+                LocationManager.NETWORK_PROVIDER, debugSettings);
     }
 
     @Override

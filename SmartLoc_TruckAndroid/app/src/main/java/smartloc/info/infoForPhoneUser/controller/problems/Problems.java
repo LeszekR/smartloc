@@ -18,6 +18,13 @@ public enum Problems {
             "SmartLoc has new or updated order",
             "You have new or updated order"),
 
+    /** ORDER UNDER WAY BUT TRACKING IS OFF */
+    // ============================================================================================
+    ORDER_ON_TRACKING_OFF(
+            "You are doing a transport order - turn tracking on.",
+            "You are doing a transport order - turn tracking on for SmartLoc.",
+            "You are doing a transport order - turn tracking on."),
+
     /** PERMISSIONS */
     // ============================================================================================
     PERMISSIONS_OFF(
@@ -66,6 +73,11 @@ public enum Problems {
 
     /** SERVER AND CONNECTIVITY */
     // ============================================================================================
+    NETWORK_OFF(
+            "Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.",
+            "SmartLoc needs network. Tap here to turn it on.",
+            "Access to network is needed but it is off. Tap here to turn it on."),
+
     SERVER_OUT(
             null, // (dialogTxt is created by DIALOGS.dlgInfoServerStatus),
             "SmartLoc server is out, you may have pending messages. Tap here to fix it.",
@@ -81,27 +93,27 @@ public enum Problems {
             "SmartLoc needs locProviderNet but there is no signal here where you are now.",
             "No gsm signal. To restore it move where your phone detects gsm locProviderNet."),
 
-    CONN_TIMEOUT(
+    HTTP_CONN_TIMEOUT(
             null,
             null,
             "Timeout in waiting for server. If it persists please call the office for support."),
 
-    SERV_NOT_FOUND(
+    HTTP_SERV_NOT_FOUND(
             null,
             null,
             "SmartLoc server could not be found, it may be off. Please call the office for support."),
 
-    SERV_INTERNAL_ERR(
+    HTTP_SERV_INTERNAL_ERR(
             null,
             null,
             "SmartLoc server returned internal error. Please call the office for support."),
 
-    PHONE_UNKNOWN(
+    PHONE_UNKNOWN_TO_SERVER(
             null,
             null,
             "The phone number you entered is not registered in SmartLoc database. Check the phone, fix it or if it's correct call the office for support. Tap here to check the phone."),
 
-    ACTIV_WINDOW_EXPIRED(
+    ACTIVATE_WINDOW_EXPIRED(
             null,
             null,
             "Time for registering your phone expired. Call the office and ask for opening activation window again."),
@@ -128,11 +140,6 @@ public enum Problems {
             "Smartloc needs location which now comes from net only. GPS is better (no transfer, better loc), but it is off. Tap here to turn it on.",
             "SmartLoc needs GPS. Tap here to turn it on.",
             "Tracking needs GPS which is off. Tap here to turn it on."),
-
-    NETWORK_OFF(
-            "Network has long been off and SmartLoc needs to connect to server. Tap here to turn it on.",
-            "SmartLoc needs locProviderNet. Tap here to turn it on.",
-            "Access to locProviderNet is needed but it is off. Tap here to turn it on."),
 
 
     /** GOOGLE */

@@ -505,7 +505,9 @@ public abstract class TaskRunner<T> {
      * ADJUST ENGINE
      */
     // ==============================================================================================
-    protected synchronized void adjustEngineSpeedIfShould(boolean engineRestart, @Nullable ProblemArr problems, @NotNull Long timeNow) {
+    protected synchronized void adjustEngineSpeedIfShould(boolean engineRestart,
+                                                          @Nullable ProblemArr problems,
+                                                          @NotNull Long timeNow) {
 
         if (noTasksToRun()) {
             engine.stopLoop();
@@ -541,6 +543,7 @@ public abstract class TaskRunner<T> {
         // TODO test-cleanup: remove log after test
         System.out.println(getMyId() + " => adjustEngineSpeedIfShould().restartLoop() time: " + getTimeMs() + ", interval: " + minInterval + ", engineRestart: " + engineRestart);
 
+        // if problems prevent engine from running it should stop here - check the TaskRunnerEngine implementation
         engine.restartLoop(problems, minInterval);
     }
 

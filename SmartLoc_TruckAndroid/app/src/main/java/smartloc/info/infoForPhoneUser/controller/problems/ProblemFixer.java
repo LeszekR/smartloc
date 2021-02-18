@@ -90,22 +90,22 @@ public class ProblemFixer {
                 // user cannot fix it from within the app
                 // fix_SIGNAL_LOST();
                 break;
-            case CONN_TIMEOUT:
+            case HTTP_CONN_TIMEOUT:
                 // user cannot fix it from within the app
                 // fix_CONN_TIMEOUT();
                 break;
-            case SERV_NOT_FOUND:
+            case HTTP_SERV_NOT_FOUND:
                 // user cannot fix it from within the app
                 // fix_SERV_NOT_FOUND();
                 break;
-            case SERV_INTERNAL_ERR:
+            case HTTP_SERV_INTERNAL_ERR:
                 // user cannot fix it from within the app
                 // fix_SERV_INTERNAL_ERR();
                 break;
-            case PHONE_UNKNOWN:
+            case PHONE_UNKNOWN_TO_SERVER:
                 fix_PHONE_UNKNOWN();
                 break;
-            case ACTIV_WINDOW_EXPIRED:
+            case ACTIVATE_WINDOW_EXPIRED:
                 // user cannot fix it from within the app
                 // fix_ACTIV_WINDOW_EXPIRED();
                 break;
