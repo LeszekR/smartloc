@@ -10,6 +10,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import lombok.Getter;
+import smartloc.globals.components.taskRunner.IELoopTaskId;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
@@ -74,7 +75,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     // ILocTaskSuccessDependent
     // =============================================================================================
     @Override
-    public boolean hasSuccess(Enum<?> id) {
+    public boolean hasSuccess(IELoopTaskId id) {
         // TODO return true if SEND_OLD_PACKETS was successful - all old packets have been sent
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!

@@ -2,7 +2,7 @@ package smartloc.info.infoForPhoneUser.controller.problems;
 
 import lombok.Getter;
 
-public enum Problems {
+public enum EProblems {
 
     /**
      * MESSAGE EVENT
@@ -180,7 +180,7 @@ public enum Problems {
      * Constructor
      */
     //==============================================================================================
-    Problems(
+    EProblems(
             String dialogTxt,
             String notifTxt,
             String problemListTxt) {

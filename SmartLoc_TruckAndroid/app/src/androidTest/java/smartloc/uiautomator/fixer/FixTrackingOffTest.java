@@ -19,8 +19,8 @@ import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiObjectNotFoundException;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.AppState;
 import smartloc.utils.TestUtil;
@@ -86,7 +86,7 @@ public class FixTrackingOffTest {
             device.pressHome();
             device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), LAUNCH_TIMEOUT);
 
-            problemFixer.fix(Problems.TRACKING_OFF);
+            problemFixer.fix(EProblems.TRACKING_OFF);
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
 
             UiObject object = device.findObject(new UiSelector().resourceId("smartloc:id/button_tracking"));
@@ -106,7 +106,7 @@ public class FixTrackingOffTest {
             button.click();
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/curr_order_title")), LAUNCH_TIMEOUT);
 
-            problemFixer.fix(Problems.TRACKING_OFF);
+            problemFixer.fix(EProblems.TRACKING_OFF);
             device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/button_current_order")), LAUNCH_TIMEOUT);
 
             UiObject object = device.findObject(new UiSelector().resourceId("smartloc:id/button_tracking"));

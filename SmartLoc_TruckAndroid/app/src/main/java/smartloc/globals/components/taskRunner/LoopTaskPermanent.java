@@ -11,7 +11,7 @@ public class LoopTaskPermanent extends LoopTask {
 
     public LoopTaskPermanent(@NotNull TaskRunnerStorage storage,
                              @NotNull Config config,
-                             @NotNull Enum<?> id,
+                             @NotNull IELoopTaskId id,
                              @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              @NotNull Runnable callback,
                              long interval) {
@@ -20,23 +20,23 @@ public class LoopTaskPermanent extends LoopTask {
     }
 
     @Override
-    public void readParams() {
+    public final void readParams() {
         readInterval();
         readTimeNextRun();
     }
 
     @Override
-    public boolean hasNReps() {
+    public final boolean hasNReps() {
         return false;
     }
 
     @Override
-    public void setNReps(@Nullable Integer nReps) {
+    public final void setNReps(@Nullable Integer nReps) {
         throw MException.get(EProdException.FORBIDDEN_PERMANENT_TASK_TOGGLE_NREPS, "(task: " + this.id + ")", id.toString());
     }
 
     @Override
-    public void setActive(boolean active) {
+    public final void setActive(boolean active) {
         throw MException.get(EProdException.FORBIDDEN_PERMANENT_TASK_TOGGLE_ACTIVE, id.toString());
     }
 }

@@ -34,7 +34,7 @@ public class ProblemFixer {
 
     // PUBLIC
     // ==============================================================================================
-    public void fix(Problems problem) {
+    public void fix(EProblems problem) {
         switch (problem) {
 
             // MESSAGE EVENT
@@ -221,7 +221,7 @@ public class ProblemFixer {
 
     private void fix_SERVER_OUT() {
         //     ... if not APP_ST.isAppVisible  => ... open app
-        //     Problems problems[] = APP_ST.checkForServer;
+        //     EProblems problems[] = APP_ST.checkForServer;
         //     INFO.showServerStatus(problems);
     }
 

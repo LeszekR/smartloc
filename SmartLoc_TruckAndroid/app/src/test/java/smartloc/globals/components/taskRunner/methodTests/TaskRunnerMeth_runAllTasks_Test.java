@@ -24,7 +24,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.spy;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNextRun;
+import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
 import static smartloc.unitTestTools.TestUtils.prepTask;
 import static smartloc.unitTestTools.TestUtils.printCaseSeparator;
 

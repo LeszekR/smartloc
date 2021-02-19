@@ -18,8 +18,8 @@ import androidx.test.uiautomator.UiDevice;
 import androidx.test.uiautomator.UiObject;
 import androidx.test.uiautomator.UiSelector;
 import androidx.test.uiautomator.Until;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.info.infoForPhoneUser.controller.problems.ProblemFixer;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.AppState;
 import smartloc.utils.TestUtil;
@@ -77,7 +77,7 @@ public class FixMsgNewTest {
 
     @Test
     public void openMessagesActivityIfAppIsVisibleTest() {
-        problemFixer.fix(Problems.MSG_NEW);
+        problemFixer.fix(EProblems.MSG_NEW);
         device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/text_msgs_title")), LAUNCH_TIMEOUT);
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc:id/text_msgs_title"));
@@ -89,7 +89,7 @@ public class FixMsgNewTest {
     public void openMessagesActivityIfAppIsNotVisibleTest() {
         device.pressHome();
         device.wait(Until.hasObject(By.pkg(device.getLauncherPackageName()).depth(0)), LAUNCH_TIMEOUT);
-        problemFixer.fix(Problems.MSG_NEW);
+        problemFixer.fix(EProblems.MSG_NEW);
         device.wait(Until.hasObject(By.res("smartloc.truckPhone:id/text_msgs_title")), LAUNCH_TIMEOUT);
 
         UiObject object = device.findObject(new UiSelector().resourceId("smartloc:id/text_msgs_title"));

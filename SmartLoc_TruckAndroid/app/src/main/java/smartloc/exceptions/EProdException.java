@@ -3,6 +3,7 @@ package smartloc.exceptions;
 
 public enum EProdException implements IException {
 
+    ILLEGAL_INTERFACE_INHERITING_CLASS("Attempt to implement this interface in forbidden class"),
 
     UNIMPLEMENTED_METHOD("This method has not been implemented"),
     SWITCH_MISSING_CASE("Switch case missing"),

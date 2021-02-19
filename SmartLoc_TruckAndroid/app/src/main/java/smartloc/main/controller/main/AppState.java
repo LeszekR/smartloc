@@ -15,14 +15,13 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GoogleApiAvailability;
 
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.features.geofencing.model.GeofStorage;
@@ -33,7 +32,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.info.infoForPhoneUser.model.EServerStatus;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
@@ -44,31 +43,31 @@ import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.utils.debugTools.DebugSettings;
 
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.FIREBASE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.GOOGLE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.GOOGLE_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.GPS_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.HTTP_CONN_TIMEOUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.HTTP_SERV_INTERNAL_ERR;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.HTTP_SERV_NOT_FOUND;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.NETWORK_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.ORDER_ON_TRACKING_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PASSWORD_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_CAMERA_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_FILES_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_LOC_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_NET_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PERMISSION_SMS_OFF;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.PHONE_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.RODO_MISSING;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERVER_OUT;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERV_ACTIV_WINDOW_EXPIRED;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERV_PASSWORD_REJECT;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SERV_PHONE_UNKNOWN;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SIGNAL_LOST;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.SWITCH_TO_GPS;
-import static smartloc.info.infoForPhoneUser.controller.problems.Problems.TRACKING_OFF;
+import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.FIREBASE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.GOOGLE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.GOOGLE_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.GPS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.HTTP_CONN_TIMEOUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.HTTP_SERV_INTERNAL_ERR;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.HTTP_SERV_NOT_FOUND;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.NETWORK_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.ORDER_ON_TRACKING_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PASSWORD_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_CAMERA_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_FILES_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_LOC_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_NET_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PERMISSION_SMS_OFF;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.PHONE_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.RODO_MISSING;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERVER_OUT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_ACTIV_WINDOW_EXPIRED;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PASSWORD_REJECT;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SERV_PHONE_UNKNOWN;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SIGNAL_LOST;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.SWITCH_TO_GPS;
+import static smartloc.info.infoForPhoneUser.controller.problems.EProblems.TRACKING_OFF;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.HTTP_OK;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.OUT;
 import static smartloc.info.infoForPhoneUser.model.EServerStatus.SMS_OK;
@@ -88,6 +87,9 @@ public class AppState {
 
     private final LocationManager locationManager;
     private final TelephonyManager telephonyManager;
+    private final WifiManager wifiManager;
+    private final ConnectivityManager connectivityManager;
+
     private final Main main;
     private final Config config;
     private final UtilsTime utilsTime;
@@ -109,26 +111,31 @@ public class AppState {
     // ==============================================================================================
     @Inject
     public AppState(
-            @NonNull TelephonyManager telephonyManager,
-            @NonNull LocationManager locationManager,
-            @NonNull Main main,
-            @NonNull Config config,
-            @NonNull UtilsTime utilsTime,
+            @NotNull TelephonyManager telephonyManager,
+            @NotNull LocationManager locationManager,
+            @NotNull WifiManager wifiManager,
+            @NotNull ConnectivityManager connectivityManager,
 
-            @NonNull MainStorage mainStorage,
-            @NonNull ReqsStorage reqsStorage,
-            @NonNull LocStorage locStorage,
-            @NonNull SendStorage sendStorage,
-            @NonNull MessagesStorage messagesStorage,
-            @NonNull OrdersStorage ordersStorage,
-            @NonNull GeofStorage geofStorage,
+            @NotNull Main main,
+            @NotNull Config config,
+            @NotNull UtilsTime utilsTime,
 
-            @NonNull Permissions permissions,
-            @NonNull VisibilityChecker visibilityChecker,
-            @NonNull DebugSettings debugSettings) {
+            @NotNull MainStorage mainStorage,
+            @NotNull ReqsStorage reqsStorage,
+            @NotNull LocStorage locStorage,
+            @NotNull SendStorage sendStorage,
+            @NotNull MessagesStorage messagesStorage,
+            @NotNull OrdersStorage ordersStorage,
+            @NotNull GeofStorage geofStorage,
+
+            @NotNull Permissions permissions,
+            @NotNull VisibilityChecker visibilityChecker,
+            @NotNull DebugSettings debugSettings) {
 
         this.locationManager = locationManager;
         this.telephonyManager = telephonyManager;
+        this.wifiManager = wifiManager;
+        this.connectivityManager = connectivityManager;
 
         this.main = main;
         this.config = config;
@@ -150,12 +157,12 @@ public class AppState {
         REQUIREMENTS_SERVER_ALL = makeReqsServerAll();
     }
 
-    private Problems[] makeReqsServerAll() {
+    private EProblems[] makeReqsServerAll() {
         ProblemArr requirements = new ProblemArr();
         requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_COMMON));
         requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_HTTP));
         requirements.addAll(Arrays.asList(REQUIREMENTS_SERVER_SMS));
-        Problems[] problemArray = new Problems[requirements.size()];
+        EProblems[] problemArray = new EProblems[requirements.size()];
         for (int i = 0; i < requirements.size(); i++)
             problemArray[i] = requirements.get(i);
         return problemArray;
@@ -183,9 +190,9 @@ public class AppState {
      */
     // ---------------------------------------------------------------------------------------------
     // This array is created in constructor by combining all three following server-conn arrays
-    private final Problems[] REQUIREMENTS_SERVER_ALL;
+    private final EProblems[] REQUIREMENTS_SERVER_ALL;
 
-    private final Problems[] REQUIREMENTS_SERVER_COMMON = {
+    private final EProblems[] REQUIREMENTS_SERVER_COMMON = {
             RODO_MISSING,
             PHONE_MISSING,
             PASSWORD_MISSING,
@@ -194,7 +201,7 @@ public class AppState {
             SERV_ACTIV_WINDOW_EXPIRED,
             SERV_PASSWORD_REJECT
     };
-    private final Problems[] REQUIREMENTS_SERVER_HTTP = {
+    private final EProblems[] REQUIREMENTS_SERVER_HTTP = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             HTTP_CONN_TIMEOUT,
@@ -203,7 +210,7 @@ public class AppState {
             GOOGLE_MISSING,
             GOOGLE_OFF
     };
-    private final Problems[] REQUIREMENTS_SERVER_SMS = {
+    private final EProblems[] REQUIREMENTS_SERVER_SMS = {
             PERMISSION_SMS_OFF,
     };
 
@@ -217,7 +224,7 @@ public class AppState {
      * Tracking
      */
     // ---------------------------------------------------------------------------------------------
-    private final Problems[] REQUIREMENTS_TRACKING = {
+    private final EProblems[] REQUIREMENTS_TRACKING = {
             PERMISSION_LOC_OFF,
             RODO_MISSING,
             NETWORK_OFF,
@@ -237,7 +244,7 @@ public class AppState {
      * Sending data to server
      */
     // ---------------------------------------------------------------------------------------------
-    private final Problems[] REQUIREMENTS_SENDING = {
+    private final EProblems[] REQUIREMENTS_SENDING = {
             PERMISSION_NET_OFF,
             PERMISSION_SMS_OFF,
             RODO_MISSING,
@@ -256,7 +263,7 @@ public class AppState {
      * Firebase authentication
      */
     // ---------------------------------------------------------------------------------------------
-    private final Problems[] REQUIREMENTS_AUTH = {
+    private final EProblems[] REQUIREMENTS_AUTH = {
             PERMISSION_NET_OFF,
             NETWORK_OFF,
             SIGNAL_LOST,
@@ -273,7 +280,7 @@ public class AppState {
      * Camera
      */
     // ---------------------------------------------------------------------------------------------
-    private final Problems[] REQUIREMENTS_CAMERA = {
+    private final EProblems[] REQUIREMENTS_CAMERA = {
             PERMISSION_FILES_OFF,
             PERMISSION_CAMERA_OFF
     };
@@ -288,9 +295,9 @@ public class AppState {
      */
     // =============================================================================================
     @Nullable
-    private ProblemArr checkForFeature(@NotNull Problems[] problemsArr) {
+    private ProblemArr checkForFeature(@NotNull EProblems[] eProblemsArr) {
         ProblemArr problems = null;
-        for (Problems problem : problemsArr)
+        for (EProblems problem : eProblemsArr)
             if (hasProblem(problem)) {
                 if (problems == null) problems = new ProblemArr();
                 problems.add(problem);
@@ -298,7 +305,7 @@ public class AppState {
         return problems;
     }
 
-    private boolean hasProblem(Problems problem) {
+    private boolean hasProblem(EProblems problem) {
         switch (problem) {
 
             // MESSAGE EVENT
@@ -423,52 +430,51 @@ public class AppState {
     }
 
 
-    // SUBTITLE
+    /** SHOULD SHOW DIALOG */
     // =============================================================================================
-    // shouldShowDialog (Enum.dialogType, currState, forceShow) {
-    //     if currState = true
-    //         dialogStates [dialogType] = true;
-    //     showDialog = false;
-    //     else if oldState = true
-    //         dialogStates [dialogType] = false;
-    //     showDialog = true;
-    //     if showDialog = true || forceShow
-    //         showDialog = false;
-    //     return true;
-    //     return false;
-    // }
+    public boolean shouldShowDialog(Enum<?> dialogType, boolean currState, boolean forceShow) {
+        //     if currState = true
+        //         dialogStates [dialogType] = true;
+        //     showDialog = false;
+        //     else if oldState = true
+        //         dialogStates [dialogType] = false;
+        //     showDialog = true;
+        //     if showDialog = true || forceShow
+        //         showDialog = false;
+        //     return true;
+        //     return false;
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+    }
 
 
-    // SUBTITLE
+    /** FIREBASE AUTHENTICATION STATUS */
     // =============================================================================================
-    // isAuthStatusShowing () {
+    public boolean isAuthStatusShowing () {
     //     … is dialog dlgInfoAuthStatus visible;
-    // }
+        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+     }
 
 
-    // SUBTITLE
+    /** SERVER STATUS */
     // =============================================================================================
+    public boolean isServerLongOut() {
+        //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
+        return utilsTime.nowMillis() - reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
+    }
+
     public EServerStatus getServerStatus() {
         return defServerStatus(checkForServer());
     }
 
-    private EServerStatus defServerStatus(ProblemArr problems) {
-        if (foundInArray(problems, REQUIREMENTS_SERVER_COMMON))
+    private EServerStatus defServerStatus(ProblemArr problemArr) {
+        if (problemArr.containsAny(REQUIREMENTS_SERVER_COMMON))
             return OUT;
-        else if (!foundInArray(problems, REQUIREMENTS_SERVER_HTTP))
+        else if (problemArr.containsNone(REQUIREMENTS_SERVER_HTTP))
             return HTTP_OK;
-        else if (!foundInArray(problems, REQUIREMENTS_SERVER_SMS))
+        else if (problemArr.containsNone(REQUIREMENTS_SERVER_SMS))
             return SMS_OK;
         else
             return OUT;
-    }
-
-    private boolean foundInArray(ProblemArr problemsFound, Problems[] problemsTemplate) {
-        for (Problems problem : problemsFound)
-            for (Problems templateProblem : problemsTemplate)
-                if (problem == templateProblem)
-                    return true;
-        return false;
     }
 
 
@@ -568,16 +574,6 @@ public class AppState {
 
 
     /**
-     * SERVER STATUS
-     */
-    // =============================================================================================
-    public boolean isServerLongOut() {
-        //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
-        return utilsTime.nowMillis() - reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
-    }
-
-
-    /**
      * TRACKING
      */
     // =============================================================================================
@@ -611,24 +607,20 @@ public class AppState {
      */
     // =============================================================================================
     public boolean isWifiOn() {
-        WifiManager manager = (WifiManager) main.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
-        return manager.isWifiEnabled();
+        return wifiManager.isWifiEnabled();
     }
 
     public boolean hasWifiSignal() {
-        WifiManager manager = (WifiManager) main.getApplicationContext().getSystemService((Context.WIFI_SERVICE));
 
-        // wi-fi is off so there is no connection
         if (!isWifiOn())
             return false;
 
-        // theoretically wifiInfo may be null
         // WifiInfo cannot be obtained
-        WifiInfo wifiInfo = manager.getConnectionInfo();
+        WifiInfo wifiInfo = wifiManager.getConnectionInfo();
         if (wifiInfo == null)
             return false;
 
-        // wi-fi is on and connection is established
+        // check if any WiFi network is connected
         return wifiInfo.getNetworkId() != -1;
     }
 
@@ -646,14 +638,6 @@ public class AppState {
                 && (telephonyManager.getDataState() == TelephonyManager.DATA_CONNECTED);
     }
 
-//    public boolean isWiFiAvailable() {
-//        return isWifiOn() && hasWifiSignal();
-//    }
-//
-//    public boolean isGsmDataAvailable() {
-//        return isGsmDataOn() && hasGsmSignal();
-//    }
-
     public boolean isNetAvailable() {
 
         final boolean isWiFiAvailable = isWifiOn() && hasWifiSignal();
@@ -664,7 +648,6 @@ public class AppState {
     }
 
     // DOMINIK .................................
-    // TU PRZERWAŁEM
     // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isRoamingEnabled(final Context context) {
         try {
@@ -678,9 +661,7 @@ public class AppState {
 
     // TODO  USE IT wherever net is required (or make sure checking for roaming is NOT required or)
     public boolean isNetworkConnected() {
-        NetworkInfo netInfo =
-                ((ConnectivityManager) main.getSystemService(Context.CONNECTIVITY_SERVICE))
-                        .getActiveNetworkInfo();
+        NetworkInfo netInfo = connectivityManager.getActiveNetworkInfo();
         return netInfo != null && netInfo.isConnected();
     }
     // DOMINIK .................................
@@ -745,9 +726,10 @@ public class AppState {
     public boolean isGoogleOn() {
         if (debugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
-        return isGoogleInstalled() && GoogleApiAvailability
-                .getInstance()
-                .isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
+        return isGoogleInstalled() &&
+                GoogleApiAvailability
+                        .getInstance()
+                        .isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
     public boolean hasPhoneNo() {

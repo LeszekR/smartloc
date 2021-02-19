@@ -12,8 +12,8 @@ import smartloc.info.infoForPhoneUser.controller.reminders.Reminders;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_interval;
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_timeNextRun;
+import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
+import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_timeNextRun;
 
 
 /**
@@ -42,7 +42,7 @@ public abstract class LoopTask {
     public LoopTask(
             @NotNull TaskRunnerStorage storage,
             @NotNull Config config,
-            @NotNull Enum<?> id,
+            @NotNull IELoopTaskId id,
             boolean permanent,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback,
@@ -75,7 +75,7 @@ public abstract class LoopTask {
     protected final Config config;
 
     @NotNull
-    public final Enum<?> id;
+    public final IELoopTaskId id;
 
     /**
      * If <tt>true</tt> - then this <tt>LoopTask</tt> must ALWAYS run when the app runs.

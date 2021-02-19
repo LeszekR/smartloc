@@ -24,7 +24,7 @@
 //import smartloc.globals.components.problemList.ProblemArr;
 //import smartloc.globals.utils.Util;
 //import smartloc.globals.utils.VisibilityChecker;
-//import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+//import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 //import smartloc.main.controller.requirements.Permissions;
 //import smartloc.main.model.ReqsStorage;
 //import smartloc.netGsmComm.model.SendStorage;
@@ -111,7 +111,7 @@
 //
 //        ProblemArr problems = new ProblemArr();
 //        if (!permissions.hasGpsPermissions() && !permissions.hasNetLocationPermission())
-//            problems.add(Problems.PERMISSIONS_OFF);
+//            problems.add(EProblems.PERMISSIONS_OFF);
 //
 //        return problems;
 ////         return THIS.checkForFeature (trackingReqs[]);

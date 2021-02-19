@@ -14,7 +14,7 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.components.model.JsonEntry;
 import smartloc.globals.components.model.StorageBase;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.requirements.EServerErr;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.LastNetworkRequestStatus;
@@ -93,9 +93,9 @@ public class ReqsStorage extends StorageBase {
         return serverErr == null ? null : EServerErr.valueOf(serverErr);
     }
 
-    public void setLastServerProblems(List<Problems> problemsList) {
+    public void setLastServerProblems(List<EProblems> EProblemsList) {
         Set<String> problemsSet = new HashSet<>();
-        for (Problems problem : problemsList)
+        for (EProblems problem : EProblemsList)
             problemsSet.add(problem.name());
         commitStringSet(EReqsStorage.LAST_SERVER_PROBLEM_SET, problemsSet);
     }

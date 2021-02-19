@@ -5,7 +5,7 @@ import org.junit.Test;
 import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.components.taskRunner.testImplementation.EFakeTask;
 import smartloc.globals.components.taskRunner.testImplementation.FakeConfig;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.test_helpers.waiting_counters.WaitingThread;
 import smartloc.test_helpers.waiting_counters.WaitingUtils;
 import smartloc.unitTestTools.TaskRunnerTestBase;
@@ -213,8 +213,8 @@ public class TaskRunnerMeth_adjustEngineSpeed_Test extends TaskRunnerTestBase {
         // when - new loopInterval different = 2, ProblemArr = null
         noEngineRestart = false;
         problems = new ProblemArr();
-        problems.add(Problems.NETWORK_OFF);
-        problems.add(Problems.PASSWORD_MISSING);
+        problems.add(EProblems.NETWORK_OFF);
+        problems.add(EProblems.PASSWORD_MISSING);
         expInterval = interval3;
         prepTask(fConfig, false, timeNow + interval1, void_1_unlimit);
         prepTask(fConfig, true, 100, timeNow + expInterval, void_3_nReps_1);

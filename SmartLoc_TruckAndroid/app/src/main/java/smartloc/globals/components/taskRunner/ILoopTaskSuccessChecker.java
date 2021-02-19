@@ -17,7 +17,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
  * <tt>Exception</tt> will be thrown at runtime.
  * <br>
  * <tt>TaskRunner</tt> implementation should call <tt>{@link LoopTask#setActive(boolean)}</tt>
- * on each <tt>LoopTask</tt> whose {@link ILoopTaskSuccessChecker#hasSuccess(Enum)} returns <tt>true</tt>,
+ * on each <tt>LoopTask</tt> whose {@link ILoopTaskSuccessChecker#hasSuccess(IELoopTaskId)} returns <tt>true</tt>,
  * what means that this <tt>LoopTask</tt> is not finished and should be enabled.
  * <br><br>
  * IMPORTANT:
@@ -42,5 +42,5 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.Schedule
  */
 public interface ILoopTaskSuccessChecker {
 
-    public boolean hasSuccess(Enum<?> id);
+    public boolean hasSuccess(IELoopTaskId id);
 }

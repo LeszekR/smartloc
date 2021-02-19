@@ -7,13 +7,13 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.globals.configuration.Config;
 
-import static smartloc.globals.components.taskRunner.TaskRunner.makeStorageId_active;
+import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_active;
 
 public class LoopTaskRepsUnlimited extends LoopTask {
 
     public LoopTaskRepsUnlimited(@NotNull TaskRunnerStorage storage,
                                  @NotNull Config config,
-                                 @NotNull Enum<?> id,
+                                 @NotNull IELoopTaskId id,
                                  @Nullable ILoopTaskSuccessChecker nextRunSetter,
                                  @NotNull Runnable callback,
                                  long interval, boolean active) {
@@ -22,24 +22,24 @@ public class LoopTaskRepsUnlimited extends LoopTask {
     }
 
     @Override
-    public void readParams() {
+    public final void readParams() {
         readInterval();
         readTimeNextRun();
         active = storage.readActive(makeStorageId_active(id));
     }
 
     @Override
-    public boolean hasNReps() {
+    public final boolean hasNReps() {
         return false;
     }
 
     @Override
-    public void setNReps(@Nullable Integer nReps) {
+    public final void setNReps(@Nullable Integer nReps) {
         throw MException.get(EProdException.LOOP_TASK_UNLIMITED_NREPS_NOT_ALLOWED, id.toString());
     }
 
     @Override
-    public void setActive(boolean active) {
+    public final void setActive(boolean active) {
         storage.saveActive(makeStorageId_active(id), active);
         this.active = active;
     }

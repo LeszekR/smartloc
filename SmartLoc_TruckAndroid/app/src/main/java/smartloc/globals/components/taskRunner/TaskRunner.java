@@ -16,7 +16,7 @@ import smartloc.globals.components.problemList.ProblemArr;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
-import smartloc.info.infoForPhoneUser.controller.problems.Problems;
+import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
 import smartloc.main.controller.main.AppState;
 
 import static smartloc.test_helpers.TestUtils.getTimeMs;
@@ -37,8 +37,8 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * Running task immediately is controlled by the {@link TaskEnableParams#taskRestart} = TRUE.
  * Task enabled with such params will run after {@link Config#DELAY_INSTANT_RUN_ONCE} ms.
  * <br><br>
- * After each run of <tt>runAllTasks()</tt> - and after each {@link TaskRunner#enableTask(Enum, TaskEnableParams)},
- * or {@link TaskRunner#disableTask(Enum)} - <tt>loopInterval</tt> is adjusted in
+ * After each run of <tt>runAllTasks()</tt> - and after each {@link TaskRunner#enableTask(IELoopTaskId, TaskEnableParams)},
+ * or {@link TaskRunner#disableTask(IELoopTaskId)} - <tt>loopInterval</tt> is adjusted in
  * {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}. If any task is due at this moment
  * then the {@link TaskRunnerEngine} is restarted immediately with just mimimum delay of
  * {@link Config#DELAY_INSTANT_RUN_ONCE}, and then immediately adjusted again to one of the following two:
@@ -163,15 +163,6 @@ public abstract class TaskRunner<T> {
 
 
     /**
-     * Special task which will trigger immediate call to <tt>runAllTasks</tt> when some other task
-     * gets enabled and has <tt>runOnStart=true</tt> but both the task's <tt>interval</tt> and
-     * TaskRunner's current <tt>loopInterval</tt> are long so they do not guarantee immediate run.
-     * <br><br>This special task <tt>Enum</tt> is <tt>private</tt> on purpose - it is only enabled
-     * and disabled by internal calls from within <tt>TaskRunner</tt>.
-     */
-    private enum EBaseTask {INSTANT_RUN_ONCE}
-
-    /**
      * For implementations whose callbacks need input data.
      * <br><br>Is set every time <tt>runAllTasks</tt> or <tt>runTask</tt> is called,
      * by <tt>{@link TaskRunnerEngine}</tt>, (here: <tt>engine</tt>) in <tt>runListenerTasks()</tt>.
@@ -189,10 +180,10 @@ public abstract class TaskRunner<T> {
     /**
      * Here all <tt>{@link LoopTask}s</tt> must be created with the use of:
      * <ul>
-     * <li>{@link TaskRunner#addSingleRunTask(Enum, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsLimitedTask(Enum, long, Class, Runnable, Integer, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsUnlimitedTask(Enum, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addPermanentTask(Enum, long, Class, Runnable)} </li>
+     * <li>{@link TaskRunner#addSingleRunTask(IELoopTaskId, long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTaskId, long, Class, Runnable, Integer, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTaskId, long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addPermanentTask(IELoopTaskId, long, Class, Runnable)} </li>
      * </ul>
      */
     protected abstract void createTasks();
@@ -203,7 +194,7 @@ public abstract class TaskRunner<T> {
      * when some conditions are satisfieed (like e.g. <tt>{@link LocTracker}</tt>) then
      * <tt>checkProblems()</tt> must:
      * <ul>
-     *     <li>call <tt>{@link AppState}</tt> to get list of current <tt>{@link Problems}</tt> associated
+     *     <li>call <tt>{@link AppState}</tt> to get list of current <tt>{@link EProblems}</tt> associated
      *     with this <tt>TaskRunner</tt> implementation preventing its engine from running,</li>
      *      <li>if problems were found - call associated method in <tt>{@link Info}</tt>
      *      asking the user to fix the problems,</li>
@@ -211,7 +202,7 @@ public abstract class TaskRunner<T> {
      *      remove any information about problems currently being shown to the user.</li>
      * </ul>
      *
-     * @return <tt>ArrayList</tt>  containg  <tt>Problems</tt> that block this <tt>TaskRunner</tt>'s
+     * @return <tt>ArrayList</tt>  containg  <tt>EProblems</tt> that block this <tt>TaskRunner</tt>'s
      * <tt>{@link TaskRunnerEngine}</tt>.
      */
     protected abstract ProblemArr checkProblems();
@@ -280,7 +271,7 @@ public abstract class TaskRunner<T> {
      */
     // ==============================================================================================
     protected void addSingleRunTask(
-            @NotNull Enum<?> id,
+            @NotNull IELoopTaskId id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
@@ -290,7 +281,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected void addRepsLimitedTask(
-            @NotNull Enum<?> id,
+            @NotNull IELoopTaskId id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
@@ -301,7 +292,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected void addRepsUnlimitedTask(
-            @NotNull Enum<?> id,
+            @NotNull IELoopTaskId id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
@@ -311,7 +302,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected void addPermanentTask(
-            @NotNull Enum<?> id,
+            @NotNull IELoopTaskId id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback) {
@@ -425,7 +416,7 @@ public abstract class TaskRunner<T> {
      * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
      */
     @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
-    public void runTask(@NotNull Enum<?> id, @Nullable T input) {
+    public void runTask(@NotNull IELoopTaskId id, @Nullable T input) {
         setInput(input);
         getTask(id).callback.run();
     }
@@ -624,21 +615,21 @@ public abstract class TaskRunner<T> {
      */
     // =============================================================================================
     // TODO test it
-    public void enableTaskRepsLimited(@NotNull Enum<?> id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
+    public void enableTaskRepsLimited(@NotNull IELoopTaskId id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
     }
 
     // TODO test it
-    public void enableTaskRepsUnlimited(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
+    public void enableTaskRepsUnlimited(@NotNull IELoopTaskId id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
     }
 
     // TODO test it
-    public void enableTaskSingleRun(@NotNull Enum<?> id, boolean runOnStart, boolean taskRestart) {
+    public void enableTaskSingleRun(@NotNull IELoopTaskId id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
@@ -662,7 +653,7 @@ public abstract class TaskRunner<T> {
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskEnableParams}</tt> enable params
      */
-    private synchronized void enableTask(@NotNull Enum<?> id, @Nullable TaskEnableParams params) {
+    private synchronized void enableTask(@NotNull IELoopTaskId id, @Nullable TaskEnableParams params) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
 
@@ -686,7 +677,7 @@ public abstract class TaskRunner<T> {
             adjustEngineSpeedIfShould(false, null, timeNow);
     }
 
-    public synchronized void disableTask(@NotNull Enum<?> id) {
+    public synchronized void disableTask(@NotNull IELoopTaskId id) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
 
@@ -695,23 +686,6 @@ public abstract class TaskRunner<T> {
 
         getTask(id).setActive(false);
         adjustEngineSpeedIfShould(false, null, timeMillisNow());
-    }
-
-    // ---------------------------------------------------------------------------------------------
-    public static String makeStorageId_active(@NotNull Enum<?> id) {
-        return "task_" + id.name() + "_active";
-    }
-
-    public static String makeStorageId_interval(@NotNull Enum<?> id) {
-        return "task_" + id.name() + "_interval";
-    }
-
-    public static String makeStorageId_timeNextRun(@NotNull Enum<?> id) {
-        return "task_" + id.name() + "_timeNextRun";
-    }
-
-    public static String makeStorageId_nReps(@NotNull Enum<?> id) {
-        return "task_" + id.name() + "_nReps";
     }
 
 
@@ -784,7 +758,7 @@ public abstract class TaskRunner<T> {
             task.readParams();
     }
 
-    protected LoopTask getTask(@NotNull Enum<?> id) {
+    protected LoopTask getTask(@NotNull IELoopTaskId id) {
         for (LoopTask task : tasks)
             if (task.id.equals(id))
                 return task;

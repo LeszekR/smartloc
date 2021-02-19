@@ -12,6 +12,25 @@ public class TaskRunnerStorage extends StorageBase {
         super(main, storageId);
     }
 
+    /** STORAGE ID FOR LOOP-TASK SAVED PARAMS */
+    // ---------------------------------------------------------------------------------------------
+    public static String makeStorageId_active(@NotNull IELoopTaskId id) {
+        return "task_" + id.name() + "_active";
+    }
+
+    public static String makeStorageId_interval(@NotNull IELoopTaskId id) {
+        return "task_" + id.name() + "_interval";
+    }
+
+    public static String makeStorageId_timeNextRun(@NotNull IELoopTaskId id) {
+        return "task_" + id.name() + "_timeNextRun";
+    }
+
+    public static String makeStorageId_nReps(@NotNull IELoopTaskId id) {
+        return "task_" + id.name() + "_nReps";
+    }
+
+
     /** active */
     public void saveActive(@NotNull String id, boolean active){
         commitBool(id, active);

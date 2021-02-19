@@ -9,6 +9,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 import lombok.Getter;
 import smartloc.globals.components.problemList.ProblemArr;
+import smartloc.globals.components.taskRunner.IELoopTaskId;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
@@ -132,7 +133,7 @@ public class FakeTaskRunnerVoid extends TaskRunner<Void> {
         return super.getRunList(timeNow);
     }
 
-    public LoopTask getOneTask(Enum<?> id) {
+    public LoopTask getOneTask(@NotNull IELoopTaskId id) {
         return getTask(id);
     }
 
