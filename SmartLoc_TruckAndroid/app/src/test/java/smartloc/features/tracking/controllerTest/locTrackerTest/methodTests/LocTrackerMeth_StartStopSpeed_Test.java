@@ -27,32 +27,32 @@ public class LocTrackerMeth_StartStopSpeed_Test {
     // =============================================================================================
     @Test
     public void d02_speedUpTracking__speedsUpSavingPosition() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     /** SLOWDOWNTRACKING() */
     // =============================================================================================
     @Test
     public void f04_slowDownTracking__slowsDownSavingPosition() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     /** STARTTASKLOOP() - STOPTASKLOOP() */
     // =============================================================================================
     @Test
     public void h06_stopTaskLoop__stopsBothLocProviders() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
     public void h08_startTaskLoop__whenGPSAvailable__startsLocProviderGPS() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
     public void h10_startLoop__whenGPSUnavailable__startsLocProviderNET() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }

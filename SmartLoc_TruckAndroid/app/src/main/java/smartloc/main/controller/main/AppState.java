@@ -462,7 +462,12 @@ public class AppState {
     // =============================================================================================
     public boolean isServerLongOut() {
         //     return STORAGE.getTimeServerLost > Config.SERVER_LOST_LONG_MS;
-        return utilsTime.nowMillis() - reqsStorage.getTimeServerLost() > config.SERVER_LOST_LONG_MS;
+        final Long timeServerLost = reqsStorage.getTimeServerLost();
+
+        if (timeServerLost == null)
+            return false;
+
+        return utilsTime.nowMillis() - timeServerLost > config.SERVER_LOST_LONG_MS;
     }
 
     public EServerStatus getServerStatus() {

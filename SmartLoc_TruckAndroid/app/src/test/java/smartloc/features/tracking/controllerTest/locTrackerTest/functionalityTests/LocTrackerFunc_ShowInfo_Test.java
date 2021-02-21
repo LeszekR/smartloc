@@ -28,16 +28,16 @@ public class LocTrackerFunc_ShowInfo_Test {
     // =============================================================================================
     @Test
     public void d02_onTrackingBecameUnavailable__runAllTasksShowsReminders_withTitleTrackingIsImpossible_andProblemsThatWereFound() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
     public void d04_onTrackingBecameUnavailable_andAppNotVisible__runAllTasksShowsNotification() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     @Test
     public void d06_onTrackingBecameUnavailable_andMainActivityOnTop__runAllTasksChangesTrackingButton() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }

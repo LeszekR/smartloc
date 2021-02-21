@@ -28,20 +28,20 @@ public class LocTrackerFunc_SavePositions_Test {
     // =============================================================================================
     @Test
     public void d02_withTrackingPossible__savesPositionAtRegularInterval() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
     // SPEED UP TRACKING
     // =============================================================================================
     @Test
     public void f04_speedUpTracking__makesPositionSaveFast() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 
     @Test
     public void f06_speedUpTracking__slowsDown_afterTimeout() {
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 
 }

@@ -43,14 +43,10 @@ public class ActvMain extends BaseActivity {
         return R.layout.activity_main;
     }
 
-    @Inject
-    AppState appState;
-    @Inject
-    LocActivator locActivator;
-    @Inject
-    TrackingAutoActivator trackingAutoActivator;
-    @Inject
-    MessageUIUtility messageUIUtility;
+    @Inject AppState appState;
+    @Inject LocActivator locActivator;
+    @Inject TrackingAutoActivator trackingAutoActivator;
+    @Inject MessageUIUtility messageUIUtility;
     @Inject Util util;
     @Inject DebugSettings debugSettings;
 

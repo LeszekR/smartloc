@@ -13,6 +13,6 @@ public class LocTrackerFunc_ReleasePacketsWaiting_Test {
     @Test
     public void c19_withTask_RELEASE_PACKETS_WAITING_finished__taskDeactivates_andIntervalIsAdjusted() {
         // TODO test with Robolectric
-        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
     }
 }
