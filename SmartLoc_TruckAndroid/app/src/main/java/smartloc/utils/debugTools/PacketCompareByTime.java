@@ -3,7 +3,7 @@ package smartloc.utils.debugTools;
 import java.util.Comparator;
 
 import androidx.annotation.NonNull;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 
 
 /**
@@ -12,13 +12,11 @@ import smartloc.netGsmComm.model.packet.Packet;
  * <br><br>
  * Created by Leszek on 2017-10-11.
  */
-public class PacketCompareByTime implements Comparator<Packet> {
+public class PacketCompareByTime implements Comparator<PacketToServer> {
 
 
-    // COMPARATOR
-    //==============================================================================================
      @Override
-    public int compare(@NonNull Packet p1, @NonNull Packet p2) {
+    public int compare(@NonNull PacketToServer p1, @NonNull PacketToServer p2) {
 
         long time1 = Long.parseLong(p1.getVars().get(0));
         long time2 = Long.parseLong(p2.getVars().get(0));

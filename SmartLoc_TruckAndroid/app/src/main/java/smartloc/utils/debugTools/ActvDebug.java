@@ -32,7 +32,7 @@ import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.truckPhone.R;
 import smartloc.trySome.HttpsTester;
@@ -140,7 +140,7 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonClearQueuedPacketsToSendOnClick(View view) {
-        sendStorage.setPacketsToSend(new HashSet<Packet>());
+        sendStorage.setPacketsToSend(new HashSet<PacketToServer>());
     }
 
     public void buttonClearPhoneNumberOnClick(View view) {
@@ -212,11 +212,11 @@ public class ActvDebug extends BaseActivity {
     }
 
     public void buttonShowQueuedPacketsToSendOnClick(View view) {
-        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+        Set<PacketToServer> packetsToSend = sendStorage.getPacketsToSend();
 
         StringBuilder sb = new StringBuilder();
         int index = 0;
-        for(Packet packet : packetsToSend) {
+        for(PacketToServer packet : packetsToSend) {
             if( sb.length() > 0 )
                 sb.append("\n\n");
 

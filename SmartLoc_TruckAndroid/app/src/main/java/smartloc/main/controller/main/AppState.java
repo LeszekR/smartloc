@@ -40,7 +40,7 @@ import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.utils.debugTools.DebugSettings;
 
 import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
@@ -602,7 +602,7 @@ public class AppState {
     // DOMINIK ...............................
     // TODO verify if still needed and where - refactor if not
     public boolean hasFreshLocationRequest() {
-        for (Packet packet : locStorage.getPacketsWaitingForPosition())
+        for (PacketToServer packet : locStorage.getPacketsWaitingForPosition())
             if (packet.getEPacketToServer().equals(POSITION_REPORT))
                 return true;
         return false;

@@ -8,12 +8,12 @@ import java.util.Set;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.globals.components.model.StorageBase;
 import smartloc.globals.components.model.JsonEntry;
+import smartloc.globals.components.model.StorageBase;
 import smartloc.main.controller.main.Main;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 
 import static smartloc.netGsmComm.model.SendStorage.ESendStorage.SEND_NOW_MODE;
 
@@ -28,24 +28,27 @@ public class SendStorage extends StorageBase {
         SEND_NOW_MODE
     }
 
-    private final JsonEntry<Set<Packet>> packetsToSendData;;
+    private final JsonEntry<Set<PacketToServer>> packetsToSendData;;
 
 
     @Inject
     public SendStorage(Main main) {
         super(main, "SEND_STORAGE");
 
-        packetsToSendData = new JsonEntry<Set<Packet>>(
+        packetsToSendData = new JsonEntry<Set<PacketToServer>>(
                 PACKETS_TO_SEND,
                 getSharedPreferences(),
-                new HashSet<Packet>(),
-                new TypeToken<Set<Packet>>() {}.getType());
+                new HashSet<PacketToServer>(),
+                new TypeToken<Set<PacketToServer>>() {}.getType());
     }
 
      public void setSendNowMode (ESendNowMode sendNowMode) {
         commitString(SEND_NOW_MODE, sendNowMode.name());
      }
 
+    /**
+     * @return currently set mode of {@link smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender}.
+     */
      public ESendNowMode getSendNowMode () {
         String savedVal = readString(SEND_NOW_MODE, ESendNowMode.URGENT_ONLY.name());
         return ESendNowMode.valueOf(ESendNowMode.class, savedVal);
@@ -71,17 +74,17 @@ public class SendStorage extends StorageBase {
         return ID;
     }
 
-    public Set<Packet> getPacketsToSend() {
+    public Set<PacketToServer> getPacketsToSend() {
         return packetsToSendData.get();
     }
 
-    public void setPacketsToSend(Set<Packet> packets) {
+    public void setPacketsToSend(Set<PacketToServer> packets) {
         packetsToSendData.set(packets);
     }
 
-    public Packet getPasswordRequestPacket() {
-        Set<Packet> packetsToSend = getPacketsToSend();
-        for (Packet packet : packetsToSend)
+    public PacketToServer getPasswordRequestPacket() {
+        Set<PacketToServer> packetsToSend = getPacketsToSend();
+        for (PacketToServer packet : packetsToSend)
             if (packet.getEPacketToServer() == EPacketToServer.ACTIVATE)
                 return packet;
         return null;

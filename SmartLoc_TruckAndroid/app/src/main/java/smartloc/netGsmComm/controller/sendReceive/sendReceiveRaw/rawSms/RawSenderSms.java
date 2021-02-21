@@ -10,11 +10,11 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.globals.configuration.Config;
-import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.CompositePacket;
-import smartloc.netGsmComm.model.packet.Packet;
-import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.globals.utils.Util;
+import smartloc.netGsmComm.model.SendStorage;
+import smartloc.netGsmComm.model.packet.CompositePacketToServer;
+import smartloc.netGsmComm.model.packet.PacketToServer;
+import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
 
@@ -56,7 +56,7 @@ public class RawSenderSms {
 
     // PUBLIC
     // ==============================================================================================
-    public void trySend(@NonNull CompositePacket compositePacket) {
+    public void trySend(@NonNull CompositePacketToServer compositePacket) {
 //        MyLog.v(LOG_TAG, "Sending composite packet via sms: " + compositePacket.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet via sms: ");
 
@@ -76,7 +76,7 @@ public class RawSenderSms {
 
             // we assume that it always succeeds if there was no exception,
             // so we can remove these packets from the packets to send
-            Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+            Set<PacketToServer> packetsToSend = sendStorage.getPacketsToSend();
             packetsToSend.removeAll(compositePacket.getPackets());
             sendStorage.setPacketsToSend(packetsToSend);
 

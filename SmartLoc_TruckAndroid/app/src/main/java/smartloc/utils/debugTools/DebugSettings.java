@@ -18,7 +18,7 @@ import smartloc.features.orders.model.orderElements.FinalCustoms;
 import smartloc.features.orders.model.orderElements.Loading;
 import smartloc.globals.configuration.Config;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 
 
 public class DebugSettings {
@@ -133,7 +133,7 @@ public class DebugSettings {
     }
 
     private void clearPacketsToSend() {
-        sendStorage.setPacketsToSend(new HashSet<Packet>());
+        sendStorage.setPacketsToSend(new HashSet<PacketToServer>());
     }
 
 //    //    public void logAllPacketsInList(@NonNull Set<Packet> packets, boolean sort) {
@@ -152,7 +152,7 @@ public class DebugSettings {
 //            symbol = packet.getEPacketTypeToServer().getSymbol();
 //            if (symbol == 'p') {
 //                vars = packet.getVars();
-//                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.get(0) + ", lng: " + vars.get(1) + ", lat: " + vars.get(2);
+//                logText = " => n pozycji = " + vars.size() / 3 + ", time: " + vars.getCompositeTo(0) + ", lng: " + vars.getCompositeTo(1) + ", lat: " + vars.getCompositeTo(2);
 //            }
 //            else
 //                logText = " other - type: " + Character.valueOf(symbol).toString();

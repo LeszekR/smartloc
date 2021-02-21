@@ -76,12 +76,12 @@ public enum EProblems {
 
     PASSWORD_MISSING(
             null,
-            "SmartLoc needs to get password from server. Tap here to fix it.",
+            "SmartLoc needs to getCompositeTo password from server. Tap here to fix it.",
             "Password for communication with SmartLoc server is missing. Please wait, it will be established automatically."),
 
     FIREBASE_MISSING(
             null,
-            "SmartLoc needs to get Firebase id from Google. Tap here to fix it.",
+            "SmartLoc needs to getCompositeTo Firebase id from Google. Tap here to fix it.",
             "Firebase Id for receiving msgs from server is missing. Tap here to make sure Google Services is on and then wait, Firebase will be established automatically."),
 
 

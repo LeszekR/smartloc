@@ -13,8 +13,8 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketFormat;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Activate;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageReception;
@@ -76,7 +76,7 @@ public class PacketToServerBox {
 
     // PUBLIC
     // ==============================================================================================
-    public PacketToServerHandler get(Packet packet) {
+    public PacketToServerHandler get(PacketToServer packet) {
         switch (packet.getEPacketToServer()) {
             case ACTIVATE:
                 return packetToServerHandler_Activate;
@@ -102,18 +102,24 @@ public class PacketToServerBox {
     }
 
 
-    public Packet get(@NonNull String sendableString) {
+    public PacketToServer get(@NonNull String sendableString) {
 
         if (sendableString.isEmpty())
             throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
+        else if (sendableString.length() < 2)
+            throw MException.get(EProdException.PACKET_STRING_NO_PAYLOAD, TAG);
 
         char firstChar = sendableString.charAt(0);
 
-        Packet packet = new Packet(
+        PacketToServer packet = new PacketToServer(
                 sendStorage.takeNextInternalPacketID(),
-                false,
-                null,
                 ofSymbol(firstChar));
+
+//        Packet packet = new Packet(
+//                sendStorage.takeNextInternalPacketID(),
+//                false,
+//                null,
+//                ofSymbol(firstChar));
 
         // payload
         List<String> vars = new ArrayList<>();

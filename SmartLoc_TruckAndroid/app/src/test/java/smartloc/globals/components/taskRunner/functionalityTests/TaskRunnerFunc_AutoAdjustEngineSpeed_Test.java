@@ -90,7 +90,7 @@ public class TaskRunnerFunc_AutoAdjustEngineSpeed_Test extends TaskRunnerTestBas
      */
     //    @Test
     //    public void c18_whenNRepsReachZero__taskDeactivates_andIntervalIsAdjusted() {
-    //        throw MException.get(EUnitTestException.UNIPLEMENTED_TEST, TAG);
+    //        throw MException.getCompositeTo(EUnitTestException.UNIPLEMENTED_TEST, TAG);
     //    }
     @Test
     public void c27_whenSelfSetNextRunTask_turnsItselfOff__adjustEngineSpeed_isCalled() {

@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.features.tracking.model.Position;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
 
 
@@ -33,7 +33,7 @@ public class SchedulerMailbox {
     /** MAILBOX - FOR PACKETS WITH POSITION ALREADY PROVIDED */
     // ==============================================================================================
     public void savePosition(@NonNull Position position) {
-        Packet packet = packetToServerHandler_PositionReport.build(position);
+        PacketToServer packet = packetToServerHandler_PositionReport.build(position);
         schedulerOutbox.schedule(packet, false);
     }
 }

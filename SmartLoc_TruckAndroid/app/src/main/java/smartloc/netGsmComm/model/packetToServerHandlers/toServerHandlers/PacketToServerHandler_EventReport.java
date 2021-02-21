@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
@@ -31,14 +31,14 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
 
     // PUBLIC
     //==============================================================================================
-    public Packet build(String eventSymbol) {
+    public PacketToServer build(String eventSymbol) {
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.EVENT_REPORT,
                 eventSymbol);
     }
     
 
-    public Packet build(String eventSymbol, String id) {
+    public PacketToServer build(String eventSymbol, String id) {
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.EVENT_REPORT,
                 eventSymbol,
@@ -49,7 +49,7 @@ public class PacketToServerHandler_EventReport extends PacketToServerHandler {
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(PacketToServer packet, PacketToServer otherPacket) {
         return packetUtil.absorbOneStringPacket(packet, otherPacket);
     }
 }

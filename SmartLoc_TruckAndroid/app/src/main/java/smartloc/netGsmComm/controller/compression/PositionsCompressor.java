@@ -9,22 +9,22 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.features.tracking.model.Position;
-import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketFormat;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.utils.debugTools.MyLog;
 
 
 /**
  * Compressor of series of positions.
  * <br><br>
- * Turns array of positions saved as List<String> in {@link Packet}
- * into single string cleaned of redundant chars.<br>
- * Initially each position is array of 3 strings.
- * Each of the strings is here being shortened by:<br>
- * - removing chars repeated at the beginning<br>
- * - removing dots<br>
- * - trimming excess chars at the tail<br>
+ * Turns array of positions saved as List<String> in {@link PacketToServer}
+ * into single string cleaned of redundant chars.
  * <br><br>
+ * Initially each position is array of 3 strings. Each of the strings is here being shortened by:<ul>
+ * <li>removing chars repeated at the beginning
+ * <li>removing dots
+ * <li>trimming excess chars at the tail
+ * </ul><br><br>
  *
  * @author Dominik Kreński
  * @version 1.0
@@ -52,7 +52,7 @@ public class PositionsCompressor {
 
     // PUBLIC
     //==============================================================================================
-    public String compressPositionPackets(Packet packet, @NonNull StringBuilder sb) {
+    public String compressPositionPackets(PacketToServer packet, @NonNull StringBuilder sb) {
 
         String time1, lng1, lat1;
         String time2, lng2, lat2;

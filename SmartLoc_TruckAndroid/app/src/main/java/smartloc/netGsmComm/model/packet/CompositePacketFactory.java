@@ -9,6 +9,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 
 
@@ -16,23 +17,21 @@ import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 public class CompositePacketFactory {
 
     private final PacketToServerBox packetToServerBox;
+    private final PacketFromServerBox packetFromServerBox;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public CompositePacketFactory(
-            @NonNull PacketToServerBox packetToServerBox) {
+            @NonNull PacketToServerBox packetToServerBox,
+            @NonNull PacketFromServerBox packetFromServerBox) {
 
         this.packetToServerBox = packetToServerBox;
+        this.packetFromServerBox = packetFromServerBox;
     }
 
 
-    // PUBLIC
-    //==============================================================================================
-    public CompositePacket get(@NonNull String sendableString, boolean fromServer) {
-
-        List<Packet> packets = new ArrayList<>();
+    public CompositePacketToServer getCompositeTo(@NonNull String sendableString) {
+        List<PacketToServer> packets = new ArrayList<>();
         String[] packetArr = sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1);
 
         for (String packetString : packetArr) {
@@ -41,16 +40,31 @@ public class CompositePacketFactory {
 
             packets.add(packetToServerBox.get(packetString));
         }
-        return new CompositePacket(packets);
+        return new CompositePacketToServer(packets);
+
     }
 
-    public CompositePacket get(List<Packet> packets) {
-        return new CompositePacket(packets);
+    public CompositePacketFromServer getCompositeFrom(@NonNull String sendableString) {
+        List<PacketFromServer> packets = new ArrayList<>();
+        String[] packetArr = sendableString.split(Pattern.quote(String.valueOf(PacketFormat.PACKET_SEPARATOR)), -1);
+
+        for (String packetString : packetArr) {
+            if (packetString.isEmpty())
+                continue;
+
+            // TODO TU PRZERWAŁEM - obsłużyć flow pakietów z serwera - czy potrzebny jest po drodze CompositePacketFromServer ??
+            packets.add(packetFromServerBox.get(packetString));
+        }
+        return new CompositePacketFromServer(packets);
     }
 
-    public CompositePacket get(Packet... packetsArgs) {
-        List<Packet> packets = new ArrayList<>();
+    public CompositePacketToServer getCompositeTo(List<PacketToServer> packets) {
+        return new CompositePacketToServer(packets);
+    }
+
+    public CompositePacketToServer getCompositeTo(PacketToServer... packetsArgs) {
+        List<PacketToServer> packets = new ArrayList<>();
         Collections.addAll(packets, packetsArgs);
-        return new CompositePacket(packets);
+        return new CompositePacketToServer(packets);
     }
 }

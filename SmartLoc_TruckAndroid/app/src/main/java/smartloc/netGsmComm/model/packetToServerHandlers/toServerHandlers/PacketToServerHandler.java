@@ -1,6 +1,6 @@
 package smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers;
 
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 
 
 public abstract class PacketToServerHandler {
@@ -10,5 +10,5 @@ public abstract class PacketToServerHandler {
 
     // ABSTRACT
     //==============================================================================================
-    public abstract boolean tryAbsorb(Packet packet, Packet otherPacket);
+    public abstract boolean tryAbsorb(PacketToServer packet, PacketToServer otherPacket);
 }

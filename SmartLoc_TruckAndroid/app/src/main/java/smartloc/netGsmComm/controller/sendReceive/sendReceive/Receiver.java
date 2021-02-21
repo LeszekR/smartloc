@@ -4,10 +4,10 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.netGsmComm.model.packet.CompositePacket;
-import smartloc.netGsmComm.model.packet.Packet;
-import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
 import smartloc.globals.utils.Util;
+import smartloc.netGsmComm.model.packet.CompositePacketFromServer;
+import smartloc.netGsmComm.model.packet.PacketFromServer;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -34,15 +34,15 @@ public class Receiver {
 
     // PUBLIC
     //==============================================================================================
-    public void received(@NonNull CompositePacket compositePacket) {
-        for (Packet packet : compositePacket.getPackets())
+    public void received(@NonNull CompositePacketFromServer compositePacket) {
+        for (PacketFromServer packet : compositePacket.getPackets())
             received(packet);
     }
 
 
     // PRIVATE
     //==============================================================================================
-    private void received(@NonNull Packet packet) {
+    private void received(@NonNull PacketFromServer packet) {
         try {
             packetFromServerBox.get(packet).received(packet.getVars());
         } catch (Exception e) {

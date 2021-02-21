@@ -220,14 +220,14 @@ public class MainLoop extends TaskRunner<Void> {
     private void checkRequirements() {
         // TODO: set ProblemArr reqsProblems = ...
         // TODO if reqsProblems prevent the rest of tasks from running - stop running remaining tasks here
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkRequirements", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "checkRequirements", TAG);
     }
 
     private void slowDownCheckReqs() {
         // reqsProblems ...
         // TODO only check problems still not checked in checkRequirements
 //        serverProblems = ...
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "slowDownCheckReqs", TAG);
     }
 
 
@@ -236,11 +236,11 @@ public class MainLoop extends TaskRunner<Void> {
     private void checkServer() {
         // TODO: set ProblemArr serverProblems = ...
         //  only check problems still not checked in checkRequirements
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "checkServer", TAG);
     }
 
     private void authentication() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "authentication", TAG);
     }
 
 
@@ -251,7 +251,7 @@ public class MainLoop extends TaskRunner<Void> {
         // serverProblems ...
         // TODO only check problems still not checked in checkRequirements, checkServer
 //        trackProblems = ...
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "checkTracking", TAG);
     }
 
     // 1. trackProblems MUST be checked just prior to running this task - it is done by task CHECK_TRACKING
@@ -261,7 +261,7 @@ public class MainLoop extends TaskRunner<Void> {
     }
 
     private void autostartTracking() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "autostartTracking", TAG);
     }
 
     private void slowDownTracking() {
@@ -285,7 +285,7 @@ public class MainLoop extends TaskRunner<Void> {
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disable this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "trySendNow", TAG);
     }
 
     private void trySendRouteViaNetwork() {
@@ -294,11 +294,11 @@ public class MainLoop extends TaskRunner<Void> {
         //  have 1 rep and while AsyncTask is waiting for http MainLoop may receive
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disable this task. Then
         //  when http response returns with failure the task may be already disabled.
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "trySendRouteViaNetwork", TAG);
     }
 
     private void checkOldPackets() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "checkOldPackets", TAG);
     }
 
     private void sendOldPacketsNow() {
@@ -308,17 +308,17 @@ public class MainLoop extends TaskRunner<Void> {
         //  (ILoopTaskSuccessChecker) MainLoop.hasSuccess() = true, what will disable this task. Then
         //  when http response returns with failure the task may be already disabled.
         // TODO make sure once sent Sender will return hasSuccess=true regardless of any new packets added to send
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "sendOldPacketsNow", TAG);
     }
 
 
     /** REMINDERS */
     // ...........................................................................
     private void reminder() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "reminder", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "reminder", TAG);
     }
 
     private void deleteOldMsgs() {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, "deleteOldMsgs", TAG);
     }
 }

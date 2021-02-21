@@ -80,9 +80,9 @@ public class WaitingLock {
         if (lockCounter == null) return;
         // We assume that uninitiated counter was not needed for the test.
         // BEWARE! The counter might have been necessary!
-        // If this causes problems then get back to throwing - but remember that then keeping count
+        // If this causes problems then getCompositeTo back to throwing - but remember that then keeping count
         // of all counters that are triggered during test becomes a chore.
-//            throw MException.get(WAITING_COUNTER_NOT_STARTED, waiter.name(), TAG);
+//            throw MException.getCompositeTo(WAITING_COUNTER_NOT_STARTED, waiter.name(), TAG);
 
         if (lockCounter.getCounter() == 0)
             throw MException.get(EWaitingException.WAITING_COUNTER_NEGATIVE, getWaiterTxt(waiter), TAG);
@@ -124,7 +124,7 @@ public class WaitingLock {
     private void clearAllCounters() {
         counterMap.clear();
 //        for (EWaiter waiter : counterMap.keySet())
-//            Objects.requireNonNull(counterMap.get(waiter)).clear();
+//            Objects.requireNonNull(counterMap.getCompositeTo(waiter)).clear();
     }
 
     private void throwIfDoubleActivate() {

@@ -30,6 +30,7 @@ public enum EProdException implements IException {
     PACKET_ID_UNRECOGNIZABLE("Packet's vars count more than 2 - impossible to check if has ID"),
     PACKET_ALREADY_HAS_POSITION("Illegal attempt to set Position on Packet that already has position"),
     PACKET_STRING_EMPTY("Empty string in packet - unrecognizable packet type"),
+    PACKET_STRING_NO_PAYLOAD("No payload in packet string"),
     UNKNOWN_PERMISSION_REQUIREMENT ("Permission is not supported by the app - should it? be"),
 
     // TODO remove all redundant values - but only after full implementation of self-restart-service

@@ -174,7 +174,7 @@ public class ActvMessages extends ActvWebView {
                     MyLog.e(TAG, "IO error: " + e.getMessage());
                     Toast.makeText(
                             this,
-                            "Something is broken. Cannot get selected image.",
+                            "Something is broken. Cannot getCompositeTo selected image.",
                             Toast.LENGTH_LONG
                     ).show();
                     bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
@@ -344,7 +344,7 @@ public class ActvMessages extends ActvWebView {
             MyLog.e(TAG, "IO error: " + e.getMessage());
             Toast.makeText(
                     this,
-                    "Something is broken. Cannot get image.",
+                    "Something is broken. Cannot getCompositeTo image.",
                     Toast.LENGTH_LONG
             ).show();
             bitmap = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);

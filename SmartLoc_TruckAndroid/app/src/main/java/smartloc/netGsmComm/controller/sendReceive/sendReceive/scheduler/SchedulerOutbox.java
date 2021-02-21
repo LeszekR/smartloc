@@ -8,13 +8,13 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.globals.utils.UtilsTime;
-import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.main.model.MainStorage;
 import smartloc.netGsmComm.controller.compression.PositionsCompressor;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 import smartloc.utils.debugTools.MyLog;
 
@@ -63,13 +63,13 @@ public class SchedulerOutbox {
 
     // PUBLIC
     //==============================================================================================
-    public boolean tryMergeWithExistingPacket(@NonNull Packet packet) {
+    public boolean tryMergeWithExistingPacket(@NonNull PacketToServer packet) {
 
-        List<Packet> packetsBeingSent = rawSenderHttp.packetsBeingSent;
-        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+        List<PacketToServer> packetsBeingSent = rawSenderHttp.packetsBeingSent;
+        Set<PacketToServer> packetsToSend = sendStorage.getPacketsToSend();
 
 
-        for (Packet packetToSend : packetsToSend) {
+        for (PacketToServer packetToSend : packetsToSend) {
 
             // no merging with myself
             if (packet == packetToSend)
@@ -122,17 +122,17 @@ public class SchedulerOutbox {
      * the one being sent immediately if the sending fails and the busy packet returns to queue.)</p>
      * {@link Sender} will try to send them immediately or later, depending on requirement.
      *
-     * @param packet               {@link Packet} to be scheduled (and maybe sent right away)
+     * @param packet               {@link PacketToServer} to be scheduled (and maybe sent right away)
      * @param tryToSendImmediately if true - Sheduler will call {@link Sender} will try to send immediately
      */
-    public void schedule(@NonNull Packet packet, boolean tryToSendImmediately) {
+    public void schedule(@NonNull PacketToServer packet, boolean tryToSendImmediately) {
 
         if (rawSenderHttp.isSendingNow(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule a packet which is already being sent.");
             return;
         }
 
-        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+        Set<PacketToServer> packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.contains(packet)) {
             MyLog.e(LOG_TAG, "Tried to schedule the same packet twice.");
             return;

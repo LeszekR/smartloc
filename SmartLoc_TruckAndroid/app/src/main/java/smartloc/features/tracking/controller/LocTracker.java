@@ -19,14 +19,13 @@ import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.info.infoForPhoneUser.controller.Info;
+import smartloc.main.controller.main.AppState;
 import smartloc.main.controller.main.Main;
 import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.main.controller.main.AppState;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerPositionedWaitingRoom;
-import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.MyLog;
 
@@ -153,7 +152,7 @@ public class LocTracker extends TaskRunner<Location> {
      * the <tt>LocTracker'S</tt> location-read interval to shortest interval of all its active
      * <tt>LocTask</tt>s.
      * <br><br>
-     * Makes <tt>{@link SchedulerPositionedWaitingRoom}</tt> release all <tt>{@link Packet}s</tt>
+     * Makes <tt>{@link SchedulerPositionedWaitingRoom}</tt> release all <tt>{@link smartloc.netGsmComm.model.packet.PacketToServer}s</tt>
      * waiting for <tt>{@link Position}</tt> with currently best obtainable <tt>Location</tt> .
      */
     private void releaseWaitingPackets() {
@@ -178,12 +177,12 @@ public class LocTracker extends TaskRunner<Location> {
      * location - <tt>Location</tt> is considered fresh when its <tt>timestamp</tt> is no older than
      * <tt>{@link Config#MAX_AGE_LAST_LOC}</tt>.
      * <p><br>
-     * Else if has no fresh <tt>Location</tt> but can get one now:
+     * Else if has no fresh <tt>Location</tt> but can getCompositeTo one now:
      * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt> task,
-     * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
+     * <br>2. speeds up <tt>LocProvider</tt> to getCompositeTo the new location as soon as possible,
      * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>{@link LocProvider}</tt> calls
      * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
-     * => which will set <tt>{@link Location}</tt> in every <tt>{@link Packet}</tt> waiting in
+     * => which will set <tt>{@link Location}</tt> in every <tt>{@link smartloc.netGsmComm.model.packet.PacketToServer}</tt> waiting in
      * <tt>{@link SchedulerPositionedWaitingRoom}</tt> for fresh location and then call <tt>{@link Sender}</tt>
      * to try and them all immediately.
      * <p><br>
@@ -222,7 +221,7 @@ public class LocTracker extends TaskRunner<Location> {
             return;
         }
 
-        // No fresh location but we can get one.
+        // No fresh location but we can getCompositeTo one.
         // We activate waitForLocation for cases when before location is provided (asynchronously)
         // it became blocked by some problem (like switch-off or whatever). This way
         // we guarantee attempts to run tasks will continue.
@@ -232,19 +231,19 @@ public class LocTracker extends TaskRunner<Location> {
             return;
         }
 
-        // No fresh location and we can't get one at the moment.
+        // No fresh location and we can't getCompositeTo one at the moment.
         // We have waited 5 min, and problems are not fixed - we run tasks with null location.
         if (waitingForLocationIsOver()) {
             runTask(ELocTask.RELEASE_PACKETS_WITH_POSITION, null);
             return;
         }
 
-        // No fresh location and we can't get one at the moment.
+        // No fresh location and we can't getCompositeTo one at the moment.
         // We are waiting for location.
         if (locStorage.getTimeoutWaitFreshLoc() > 0)
             return;
 
-        // No fresh location and we can't get one at the moment.
+        // No fresh location and we can't getCompositeTo one at the moment.
         // We start waiting 5 min (or whatever is set in Config) for the user to enable tracking.
         // Only when this timeout expires and still locating is unavailable - we will run the task
         // with null location (look above).

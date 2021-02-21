@@ -14,15 +14,15 @@ import io.reactivex.Scheduler;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.Position;
 import smartloc.globals.components.taskRunner.IELoopTask;
+import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
-import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 
 /**
- * Releases <tt>{@link Packet}s</tt> waiting for fresh <tt>Location</tt>.
+ * Releases <tt>{@link PacketToServer}s</tt> waiting for fresh <tt>Location</tt>.
  * <br>
  * The moment new <tt>Location</tt> comes from implementation of <tt>LocProvider</tt> -
  * <tt>SchedulerPositionedWaitingRoom</tt> calls <tt>{@link Scheduler}</tt> to schedule them all for
@@ -64,7 +64,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     // PUBLIC
     // ==============================================================================================
-    void addPacket(@NonNull Packet packet) {
+    void addPacket(@NonNull PacketToServer packet) {
         locStorage.addPacketToWaitingRoom(packet);
     }
 
@@ -88,7 +88,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
      */
     public void scheduleAllPackets(@Nullable Location location) {
 
-        Set<Packet> packets;
+        Set<PacketToServer> packets;
 
         // Packets may be added to waiting room while we were sending previous batch
         // hence we have to keep pulling them from LocStorage until none are left there.
@@ -102,7 +102,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
             if (packets.isEmpty())
                 break;
 
-            for (Packet packet : packets)
+            for (PacketToServer packet : packets)
                 schedulePacket(packet, location);
         }
 
@@ -110,7 +110,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
         sender.trySendScheduledPackets();
     }
 
-    private void schedulePacket(@NonNull Packet packet, @Nullable Location location) {
+    private void schedulePacket(@NonNull PacketToServer packet, @Nullable Location location) {
 
         if (location != null)
             packetUtil.setPositionInPacket(packet, location);
@@ -127,17 +127,17 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     /**
      * Checks if <code>packet</code> is of type <tt>POSITION_REPORT</tt> - which is response to
-     * server <tt>sinlgePositionRequest</tt>.
+     * server <tt>singlePositionRequest</tt>.
      * <br><br>
      * If the <tt>Packet</tt> results from server's <tt>singlePositionRequest</tt> and the
      * <tt>Location</tt> is <tt>null</tt> then it makes no sense to send the packet.
      * <br>In such situation <tt>LocTracker</tt> will have scheduled
      * <tt>{@link EventReport}.LOCATING_UNAVAILABLE</tt> informing the office that getting
      * fresh location is impossible at the moment.
-     * @param packet <tt>{@link Packet}</tt> to check for type
+     * @param packet <tt>{@link PacketToServer}</tt> to check for type
      * @return <tt>true</tt>: packet that should deliver fresh <tt>{@link Position}</tt> to server
      */
-    private boolean isPositionRequest(Packet packet) {
+    private boolean isPositionRequest(PacketToServer packet) {
         return packet.getEPacketToServer().equals(EPacketToServer.POSITION_REPORT);
     }
 }

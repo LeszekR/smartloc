@@ -7,10 +7,10 @@ import java.util.List;
 import lombok.Getter;
 
 
-public class CompositePacket {
+public class CompositePacket<T extends Packet> {
 
-    @Getter private final List<Packet> packets;
-    
+    @Getter protected final List<T> packets;
+
 //    @Inject protected SendStorage sendStorage;
 //    @Inject protected PacketFactory packetFactory;
 //
@@ -25,15 +25,16 @@ public class CompositePacket {
 //                continue;
 //
 //            int internalPacketID = sendStorage.takeNextInternalPacketID();
-//            packets.add(packetFactory.get(packetString, internalPacketID, fromServer));
+//            packets.add(packetFactory.getCompositeTo(packetString, internalPacketID, fromServer));
 //        }
 //    }
 
-    public CompositePacket(List<Packet> packets) {
+    protected CompositePacket(List<T> packets) {
         this.packets = packets;
     }
 
-    public CompositePacket(Packet... packetsArgs) {
+    @SafeVarargs
+    protected CompositePacket(T... packetsArgs) {
         packets = new ArrayList<>();
         Collections.addAll(packets, packetsArgs);
     }

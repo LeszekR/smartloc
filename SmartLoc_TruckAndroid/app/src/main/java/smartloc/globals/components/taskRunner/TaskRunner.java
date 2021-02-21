@@ -167,7 +167,7 @@ public abstract class TaskRunner<T> {
      * <br><br>Is set every time <tt>runAllTasks</tt> or <tt>runTask</tt> is called,
      * by <tt>{@link TaskRunnerEngine}</tt>, (here: <tt>engine</tt>) in <tt>runListenerTasks()</tt>.
      * <br><br>Is set immediately before running sinlge task or all tasks who will then
-     * get their input data from it.
+     * getCompositeTo their input data from it.
      * <br><br>(Before setting its type is checked - if it is not  <tt>T</tt>  then <tt>Exception</tt> is thrown.)
      * <br><br>Example:<br><tt>Location</tt> for <tt>{@link LocTracker}</tt>.
      */
@@ -194,7 +194,7 @@ public abstract class TaskRunner<T> {
      * when some conditions are satisfieed (like e.g. <tt>{@link LocTracker}</tt>) then
      * <tt>checkProblems()</tt> must:
      * <ul>
-     *     <li>call <tt>{@link AppState}</tt> to get list of current <tt>{@link EProblems}</tt> associated
+     *     <li>call <tt>{@link AppState}</tt> to getCompositeTo list of current <tt>{@link EProblems}</tt> associated
      *     with this <tt>TaskRunner</tt> implementation preventing its engine from running,</li>
      *      <li>if problems were found - call associated method in <tt>{@link Info}</tt>
      *      asking the user to fix the problems,</li>
@@ -319,7 +319,7 @@ public abstract class TaskRunner<T> {
     /**
      * <tt>Synchronized</tt> in case like {@link LocTracker} who has 2 engines to toggle between.
      * If one egine runs tasks (in its <tt>Thread</tt>), and at this moment the other is started
-     * then they can get race conditions in <tt>runAllTasks()</tt>.
+     * then they can getCompositeTo race conditions in <tt>runAllTasks()</tt>.
      *
      * @param input
      */
@@ -409,7 +409,7 @@ public abstract class TaskRunner<T> {
      * Examples of use (in <tt>{@link LocTracker}</tt>):
      * <ul>
      *     <li>last <tt>Location</tt> is fresh enough - run now the task with this <tt>Location</tt></li>
-     *     <li>it is impossible to get fresh <tt>Location</tt> - run now the task with <tt>Location = null</tt></li>
+     *     <li>it is impossible to getCompositeTo fresh <tt>Location</tt> - run now the task with <tt>Location = null</tt></li>
      * </ul>
      *
      * @param id    <tt>LoopTask</tt> id
@@ -736,7 +736,7 @@ public abstract class TaskRunner<T> {
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
      * <tt>LoopTask</tt>
      *
-     * @param runSetterClass class of the <tt>ILoopTaskSuccessChecker</tt> we want to get from the array
+     * @param runSetterClass class of the <tt>ILoopTaskSuccessChecker</tt> we want to getCompositeTo from the array
      * @return one <tt>ILoopTaskSuccessChecker</tt>
      */
     @Nullable

@@ -13,9 +13,8 @@ import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.EPacketFromServer;
-import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
 import smartloc.netGsmComm.model.packet.PacketFormat;
+import smartloc.netGsmComm.model.packet.PacketFromServer;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 
 
@@ -45,18 +44,21 @@ public class PacketFromServerFactory {
 
     // PUBLIC
     // ==============================================================================================
-    public Packet get(@NonNull String sendableString) {
+    public PacketFromServer get(@NonNull String sendableString) {
 
         if (sendableString.isEmpty())
             throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
 
         char firstChar = sendableString.charAt(0);
 
-        Packet packet = new Packet(
+        PacketFromServer packet = new PacketFromServer(
                 sendStorage.takeNextInternalPacketID(),
-                true,
-                packetFromServerBox.ofSymbol(firstChar),
-                null);
+                packetFromServerBox.ofSymbol(firstChar));
+//        Packet packet = new Packet(
+//                sendStorage.takeNextInternalPacketID(),
+//                true,
+//                packetFromServerBox.ofSymbol(firstChar),
+//                null);
 
         // payload
         List<String> vars = new ArrayList<>();
@@ -69,33 +71,29 @@ public class PacketFromServerFactory {
         return packet;
     }
 
-    public Packet get(EPacketFromServer ePacketFromServer, List<String> vars) {
-        Packet packet = new Packet(
+    public PacketFromServer get(EPacketFromServer ePacketFromServer, List<String> vars) {
+        PacketFromServer packet = new PacketFromServer(
                 sendStorage.takeNextInternalPacketID(),
-                true,
-                ePacketFromServer,
-                null);
+                ePacketFromServer);
         packet.setVars(vars);
         return packet;
     }
 
-    public Packet get(EPacketFromServer ePacketFromServer, String... vars) {
-        Packet packet = new Packet(
+    public PacketFromServer get(EPacketFromServer ePacketFromServer, String... vars) {
+        PacketFromServer packet = new PacketFromServer(
                 sendStorage.takeNextInternalPacketID(),
-                true,
-                ePacketFromServer,
-                null);
+                ePacketFromServer);
         packetUtil.addVars(packet, vars);
         return packet;
     }
 
-    public Packet get(EPacketToServer ePacketToServer, List<String> vars) {
-        Packet packet = new Packet(
-                sendStorage.takeNextInternalPacketID(),
-                false,
-                null,
-                ePacketToServer);
-        packet.setVars(vars);
-        return packet;
-    }
+//    public Packet getCompositeTo(EPacketToServer ePacketToServer, List<String> vars) {
+//        Packet packet = new Packet(
+//                sendStorage.takeNextInternalPacketID(),
+//                false,
+//                null,
+//                ePacketToServer);
+//        packet.setVars(vars);
+//        return packet;
+//    }
 }

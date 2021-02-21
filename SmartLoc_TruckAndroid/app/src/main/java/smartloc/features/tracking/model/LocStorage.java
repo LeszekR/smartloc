@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import smartloc.globals.components.model.JsonEntry;
 import smartloc.globals.components.taskRunner.TaskRunnerStorage;
 import smartloc.main.controller.main.Main;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 
 @Singleton
 public class LocStorage extends TaskRunnerStorage {
@@ -33,7 +33,7 @@ public class LocStorage extends TaskRunnerStorage {
         TRACKING_ENABLED,
     }
 
-    private final JsonEntry<Set<Packet>> packetsWaitingSet;
+    private final JsonEntry<Set<PacketToServer>> packetsWaitingSet;
 
 
     @Inject
@@ -43,8 +43,8 @@ public class LocStorage extends TaskRunnerStorage {
         packetsWaitingSet = new JsonEntry<>(
                 PACKETS_WAITING_POSITION,
                 getSharedPreferences(),
-                new HashSet<Packet>(),
-                new TypeToken<Set<Packet>>() {}.getType());
+                new HashSet<PacketToServer>(),
+                new TypeToken<Set<PacketToServer>>() {}.getType());
     }
 
 
@@ -85,14 +85,14 @@ public class LocStorage extends TaskRunnerStorage {
 
     /** PACKETS WAITING ROOM */
     // ==============================================================================================
-    public synchronized void addPacketToWaitingRoom(Packet packet) {
-        Set<Packet> packetSet = getPacketsWaitingForPosition();
+    public synchronized void addPacketToWaitingRoom(PacketToServer packet) {
+        Set<PacketToServer> packetSet = getPacketsWaitingForPosition();
         if (packetSet.contains(packet)) return;
         packetSet.add(packet);
         setPacketsWaitingForPosition(packetSet);
     }
 
-    public synchronized Set<Packet> getPacketsWaitingForPosition() {
+    public synchronized Set<PacketToServer> getPacketsWaitingForPosition() {
         return packetsWaitingSet.get();
     }
 
@@ -100,7 +100,7 @@ public class LocStorage extends TaskRunnerStorage {
         setPacketsWaitingForPosition(new HashSet<>());
     }
 
-    private void setPacketsWaitingForPosition(Set<Packet> packets) {
+    private void setPacketsWaitingForPosition(Set<PacketToServer> packets) {
         packetsWaitingSet.set(packets);
     }
 

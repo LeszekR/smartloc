@@ -34,18 +34,19 @@ import javax.net.ssl.TrustManagerFactory;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
-import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
-import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
-import smartloc.truckPhone.R;
 import smartloc.globals.configuration.Config;
+import smartloc.globals.utils.Util;
 import smartloc.main.controller.main.Main;
 import smartloc.main.model.ReqsStorage;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerOutbox;
+import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.RawReceiver;
+import smartloc.netGsmComm.model.BinaryDataWrapper;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.CompositePacket;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.CompositePacketToServer;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packet.PacketUtil;
-import smartloc.netGsmComm.model.BinaryDataWrapper;
-import smartloc.globals.utils.Util;
+import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
 
@@ -71,7 +72,7 @@ public class RawSenderHttp {
 
 
     @NonNull
-    public List<Packet> packetsBeingSent = new ArrayList<>();
+    public List<PacketToServer> packetsBeingSent = new ArrayList<>();
 
     private static final String BOUNDARY_PREFIX = "--";
     private static final String BOUNDARY_NAME = "*****";
@@ -105,7 +106,7 @@ public class RawSenderHttp {
 
     // PUBLIC
     //==============================================================================================
-    public void trySend(@NonNull CompositePacket compositePacket) {
+    public void trySend(@NonNull CompositePacketToServer compositePacket) {
 
         MyLog.d(LOG_TAG, "SENDING: " + packetUtil.toSendableString(compositePacket));
 
@@ -114,7 +115,7 @@ public class RawSenderHttp {
         try {
             AsyncHttpRequest asyncHttpRequest = main.appGraph.asyncHttpRequest();
             asyncHttpRequest.setRawSenderHttp(this);
-            asyncHttpRequest.setCompositePacket(compositePacket);
+            asyncHttpRequest.setCompositePacketToServer(compositePacket);
             asyncHttpRequest.execute();
 //            new AsyncHttpRequest(compositePacket).execute();
         } catch (Exception e) {
@@ -123,13 +124,13 @@ public class RawSenderHttp {
         }
     }
 
-    public boolean isBeingSent(Packet packet) {
+    public boolean isBeingSent(PacketToServer packet) {
         return packetsBeingSent.contains(packet);
     }
 
 
 
-    public boolean isSendingNow(Packet packet) {
+    public boolean isSendingNow(PacketToServer packet) {
         return packetsBeingSent.contains(packet);
     }
 
@@ -170,7 +171,7 @@ public class RawSenderHttp {
 
         MyLog.v(LOG_TAG, "Http request status code: " + statusCode + ", response: " + response);
 
-        List<Packet> sentPackets = sentCompositePacket.getPackets();
+        List<PacketToServer> sentPackets = sentCompositePacket.getPackets();
 
 
         // remove packets sent just now from packets still remaining to be sent
@@ -201,7 +202,7 @@ public class RawSenderHttp {
 
             // merge packets which failed to be sent back with new ones that were added
             // to MainStorage while they waited for their http response
-            for (Packet packet : sentPackets)
+            for (PacketToServer packet : sentPackets)
                 schedulerOutbox.tryMergeWithExistingPacket(packet);
 
             // record error-response for the user to see it
@@ -213,7 +214,7 @@ public class RawSenderHttp {
         // Succesful transmission to server
         else {
             // remove successfully sent packets from packets to send waiting in mainStorage
-            Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+            Set<PacketToServer> packetsToSend = sendStorage.getPacketsToSend();
             packetsToSend.removeAll(sentPackets);
             sendStorage.setPacketsToSend(packetsToSend);
 
@@ -350,11 +351,11 @@ public class RawSenderHttp {
             try {
                 inputStream = conn.getInputStream();
             } catch (Exception e) {
-                MyLog.e(LOG_TAG, "Could not get input stream from HTTP reseponse: " + util.exceptionToString(e));
+                MyLog.e(LOG_TAG, "Could not getCompositeTo input stream from HTTP reseponse: " + util.exceptionToString(e));
                 try {
                     inputStream = conn.getErrorStream();
                 } catch (Exception e2) {
-                    MyLog.e(LOG_TAG, "Could not get error stream from HTTP reseponse: " + util.exceptionToString(e));
+                    MyLog.e(LOG_TAG, "Could not getCompositeTo error stream from HTTP reseponse: " + util.exceptionToString(e));
                     inputStream = null;
                 }
             }
@@ -456,7 +457,7 @@ public class RawSenderHttp {
     //TODO - usunąć po testach - FOR TESTING ONLY
     //==============================================================================================
     @NonNull
-    public List<Packet> getPacketsBeingSent() {
+    public List<PacketToServer> getPacketsBeingSent() {
         return packetsBeingSent;
     }
     // ********************************************

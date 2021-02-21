@@ -79,7 +79,7 @@ public class PacketUtil {
     }
 
     @NonNull
-    public String toSendableString(Packet packet) {
+    public String toSendableString(PacketToServer packet) {
         StringBuilder sb = new StringBuilder();
 
         char symbol =
@@ -114,11 +114,11 @@ public class PacketUtil {
      * with <code>PACKET_SEPARATOR</code> from {@link PacketFormat}.
      */
     @NonNull
-    public String toSendableString(CompositePacket compositePacket) {
+    public String toSendableString(CompositePacketToServer compositePacket) {
 
         StringBuilder sb = new StringBuilder();
 
-        for (Packet packet : compositePacket.getPackets()) {
+        for (PacketToServer packet : compositePacket.getPackets()) {
             sb.append(PacketFormat.PACKET_SEPARATOR);
             sb.append(toSendableString(packet));
         }
@@ -198,11 +198,11 @@ public class PacketUtil {
 //    private void setPositionWhenNoId(@NonNull Packet packet, @NonNull Position position) { //}, long increment) {
 ////        List<String> oldVars = packet.getVars();
 ////        if (oldVars.size() > 1)
-////            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+////            throw MException.getCompositeTo(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 ////
 ////        List<String> newVars = new ArrayList<>();
 ////        addPositionToVars(newVars, position); //, increment);
-////        newVars.add(oldVars.get(0));
+////        newVars.add(oldVars.getCompositeTo(0));
 ////        packet.setVars(newVars);
 ////
 //        List<String> vars = packet.getVars();
@@ -219,12 +219,12 @@ public class PacketUtil {
 //    private void setPositionWhenHasId(@NonNull Packet packet, @NonNull Position position) { //, long increment) {
 //        List<String> oldVars = packet.getVars();
 //        if (oldVars.size() > 2)
-//            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+//            throw MException.getCompositeTo(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 //
 //        List<String> newVars = new ArrayList<>();
-//        newVars.add(oldVars.get(0));
+//        newVars.add(oldVars.getCompositeTo(0));
 //        addPositionToVars(newVars, position); //, increment);
-//        newVars.add(oldVars.get(1));
+//        newVars.add(oldVars.getCompositeTo(1));
 //        packet.setVars(newVars);
 //    }
 //
@@ -236,7 +236,7 @@ public class PacketUtil {
 //
 //    //    private boolean hasId(@NonNull Packet packet) {
 //        if (packet.getVars().size() > 2)
-//            throw MException.get(EProdException.PACKET_ID_UNRECOGNIZABLE, TAG);
+//            throw MException.getCompositeTo(EProdException.PACKET_ID_UNRECOGNIZABLE, TAG);
 //        return packet.getVars().size() == 2;
 //    }
 }

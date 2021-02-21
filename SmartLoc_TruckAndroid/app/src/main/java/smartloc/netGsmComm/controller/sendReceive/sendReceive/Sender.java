@@ -21,9 +21,9 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.RawSender;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.CompositePacket;
 import smartloc.netGsmComm.model.packet.CompositePacketFactory;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.CompositePacketToServer;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 
 
 /**
@@ -77,7 +77,7 @@ public class Sender implements ILoopTaskSuccessChecker {
     @Override
     public boolean hasSuccess(IELoopTask id) {
         // TODO return true if SEND_OLD_PACKETS was successful - all old packets have been sent
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;
     }
@@ -107,15 +107,15 @@ public class Sender implements ILoopTaskSuccessChecker {
         //     takie packets zostają zgubione)
         //  2. Sender - wysyłać pilne packets co 5 s
 
-        Set<Packet> packetsToSend = sendStorage.getPacketsToSend();
+        Set<PacketToServer> packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.isEmpty())
             return;
 
         // If password request is pending - there is no use trying to sent anything else -
         // only send the request.
-        Packet passwordRequestPacket = sendStorage.getPasswordRequestPacket();
+        PacketToServer passwordRequestPacket = sendStorage.getPasswordRequestPacket();
         if (passwordRequestPacket != null) {
-            Set<Packet> packets = new HashSet<Packet>();
+            Set<PacketToServer> packets = new HashSet<>();
             packets.add(passwordRequestPacket);
             sendPackets(packets, false);
         }
@@ -128,7 +128,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
     // PRIVATE
     //==============================================================================================
-    private void sendPackets(@NonNull Set<Packet> packetsToSend, boolean trySmsToo) {
+    private void sendPackets(@NonNull Set<PacketToServer> packetsToSend, boolean trySmsToo) {
 
         // ---HTTP---
         // Before sending via http check if the app has its authentication password - it is necessary
@@ -138,7 +138,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
         // ---SMS---
         // Sending via locProviderNet will have removed all successfully sent packets,
-        // hence we need to get new packetsToSend and check if there are any left.
+        // hence we need to getCompositeTo new packetsToSend and check if there are any left.
         // See : RawSenderHttp.handleAsyncHttpRequestResponse()
         packetsToSend = sendStorage.getPacketsToSend();
         if (packetsToSend.isEmpty())
@@ -151,14 +151,14 @@ public class Sender implements ILoopTaskSuccessChecker {
         trySendScheduledPackets_sms(packetsToSend);
     }
 
-    private void trySendScheduledPackets_network(@NonNull Set<Packet> packetsToSend) {
+    private void trySendScheduledPackets_network(@NonNull Set<PacketToServer> packetsToSend) {
 
         if (!appState.isNetworkConnected())
             return;
 
         // leave only those which are not being sent by the http schedulerMailbox right now
-        List<Packet> allPacketsNotBeingSent = new ArrayList<>();
-        for (Packet packet : packetsToSend)
+        List<PacketToServer> allPacketsNotBeingSent = new ArrayList<>();
+        for (PacketToServer packet : packetsToSend)
             if (!rawSenderHttp.isBeingSent(packet))
                 allPacketsNotBeingSent.add(packet);
 
@@ -171,19 +171,19 @@ public class Sender implements ILoopTaskSuccessChecker {
 //        DebugSettings.logAllPacketsInList(allPacketsNotBeingSent, true);
 //        MyLog.d(TAG, "******************************");
 
-        List<CompositePacket> compositePackets = mergeIntoCompositePackets(allPacketsNotBeingSent);
+        List<CompositePacketToServer> compositePackets = mergeIntoCompositePackets(allPacketsNotBeingSent);
 
-        for (CompositePacket compositePacket : compositePackets)
+        for (CompositePacketToServer compositePacket : compositePackets)
             rawSender.trySend(compositePacket, ERawSendMethod.NETWORK);
     }
 
-    private void trySendScheduledPackets_sms(@NonNull Set<Packet> packetsToSend) {
+    private void trySendScheduledPackets_sms(@NonNull Set<PacketToServer> packetsToSend) {
 
         if (!rawSenderSms.canSendSmsNow())
             return;
 
-        List<Packet> packetsToSendAllowedForSms = new ArrayList<>();
-        for (Packet packet : packetsToSend)
+        List<PacketToServer> packetsToSendAllowedForSms = new ArrayList<>();
+        for (PacketToServer packet : packetsToSend)
             if (packet.getEPacketToServer().isCanBeSentViaSms())
                 packetsToSendAllowedForSms.add(packet);
 
@@ -191,9 +191,9 @@ public class Sender implements ILoopTaskSuccessChecker {
             return;
 
 
-        List<CompositePacket> compositePackets = mergeIntoCompositePackets(packetsToSendAllowedForSms);
+        List<CompositePacketToServer> compositePackets = mergeIntoCompositePackets(packetsToSendAllowedForSms);
 
-        for (CompositePacket compositePacket : compositePackets)
+        for (CompositePacketToServer compositePacket : compositePackets)
             rawSender.trySend(compositePacket, ERawSendMethod.SMS);
     }
 
@@ -204,11 +204,11 @@ public class Sender implements ILoopTaskSuccessChecker {
      * @param packetsToSend
      * @return
      */
-    private boolean isTimeForSms(Set<Packet> packetsToSend) {
+    private boolean isTimeForSms(Set<PacketToServer> packetsToSend) {
 
         long timeNow = utilsTime.nowMillis();
 
-        for (Packet packet : packetsToSend) {
+        for (PacketToServer packet : packetsToSend) {
             if (packet.getEPacketToServer().isCanBeSentViaSms())
                 if (timeNow - packet.getTimestampWhenFirstScheduled() >= config.WAIT_BEFORE_TRY_SEND_VIA_SMS_MS)
                     return true;
@@ -220,17 +220,17 @@ public class Sender implements ILoopTaskSuccessChecker {
     // however some packets have to be sent individually like the authorization packet
     //
     @NonNull
-    private List<CompositePacket> mergeIntoCompositePackets(List<Packet> packets) {
+    private List<CompositePacketToServer> mergeIntoCompositePackets(List<PacketToServer> packets) {
 
-        List<CompositePacket> compositePackets = new ArrayList<>();
+        List<CompositePacketToServer> compositePackets = new ArrayList<>();
 //        List<Packet> locations = new ArrayList<>();
-        List<Packet> remainingPackets = new ArrayList<>();
+        List<PacketToServer> remainingPackets = new ArrayList<>();
 
-        for (Packet packet : packets) {
+        for (PacketToServer packet : packets) {
 
-            // ... first, get all the packets which have to be sent individually
+            // ... first, getCompositeTo all the packets which have to be sent individually
             if (packet.getEPacketToServer().isHasToBeSentIndividually())
-                compositePackets.add(compositePacketFactory.get(packet));
+                compositePackets.add(compositePacketFactory.getCompositeTo(packet));
 
                 // ... then, merge the rest into one single composite packet
             else
@@ -239,7 +239,7 @@ public class Sender implements ILoopTaskSuccessChecker {
 
 
         if (!remainingPackets.isEmpty())
-            compositePackets.add(compositePacketFactory.get(remainingPackets));
+            compositePackets.add(compositePacketFactory.getCompositeTo(remainingPackets));
 
         return compositePackets;
     }

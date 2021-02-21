@@ -8,17 +8,17 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import smartloc.features.messages.controller.Messages;
-import smartloc.features.tracking.model.LocStorage;
-import smartloc.features.tracking.model.Position;
-import smartloc.info.infoForServer.EEventReport;
-import smartloc.info.infoForServer.EventReport;
-import smartloc.netGsmComm.controller.sendReceive.sendReceive.Receiver;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
 import smartloc.features.miscServerRequests.controller.ServerCommandExecutor;
 import smartloc.features.tracking.controller.LocTracker;
+import smartloc.features.tracking.model.LocStorage;
+import smartloc.features.tracking.model.Position;
 import smartloc.globals.configuration.Config;
+import smartloc.info.infoForServer.EEventReport;
+import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.mainLoop.MainLoop;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.Receiver;
+import smartloc.netGsmComm.model.packet.PacketToServer;
+import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Activate;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageReception;
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageView;
@@ -28,10 +28,10 @@ import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketT
 import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
 
 /**
- * Schedules <tt>{@link Packet}</tt>s that need to get fresh <tt>{@link Position}</tt> before being sent.
+ * Schedules <tt>{@link PacketToServer}</tt>s that need to getCompositeTo fresh <tt>{@link Position}</tt> before being sent.
  * <br><br>
  * First puts <tt>Packets</tt> in <tt>{@link LocStorage}</tt>, then activates <tt>{@link LocTracker}</tt>
- * task which will get fresh position immediately and release the packets, now complete,
+ * task which will getCompositeTo fresh position immediately and release the packets, now complete,
  * to <tt>{@link SchedulerOutbox}</tt>.
  * <br>_________________________________________________________________________________________<br>
  * <br>
@@ -39,10 +39,10 @@ import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketT
  * <br><br>If <tt>LocTracker</tt> has fresh enough <tt>Location</tt> - then runs the
  * <tt>LoopTask.callback</tt> using this location.
  * <p><br>
- * If <tt>LocTracker</tt> has no fresh <tt>Location</tt> but can get one now:
+ * If <tt>LocTracker</tt> has no fresh <tt>Location</tt> but can getCompositeTo one now:
  * <br>1. enables <tt>RELEASE_PACKETS_WITH_POSITION</tt>
  * task
- * <br>2. speeds up <tt>LocProvider</tt> to get the new location as soon as possible,
+ * <br>2. speeds up <tt>LocProvider</tt> to getCompositeTo the new location as soon as possible,
  * <br>3. the moment fresh <tt>Location</tt> is delivered by the <tt>LocProvider</tt> it calls
  * <tt>runAllTasks</tt> => which will call <tt>RELEASE_PACKETS_WITH_POSITION.callback</tt>
  * => which will set <tt>Location</tt> in every task waiting in <tt>SchedulerPositionedWaitingRoom</tt>
@@ -114,39 +114,39 @@ public class SchedulerPositioned {
     // MAILBOX - FOR PACKETS WAITING FOR FRESH POSITION
     // ==============================================================================================
     public void scheduleEventReport(@NonNull EEventReport report) {
-        Packet packet = packetToServerHandler_EventReport.build(report.getSymbol());
+        PacketToServer packet = packetToServerHandler_EventReport.build(report.getSymbol());
         scheduleWithPosition(packet);
     }
 
     public void scheduleEventReportId(@NonNull EEventReport report, long id) {
-        Packet packet = packetToServerHandler_EventReport.build(
+        PacketToServer packet = packetToServerHandler_EventReport.build(
                 report.getSymbol(),
                 Long.toString(id));
         scheduleWithPosition(packet);
     }
 
     public void scheduleMessage(@NonNull String text, @Nullable Bitmap photo, int textMessageID) {
-        Packet packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
+        PacketToServer packet = packetToServerHandler_MessageWithImage.build(text, photo, textMessageID);
         scheduleWithPosition(packet);
     }
 
     public void schedulePasswordRequest(@NonNull String firebaseId) {
-        Packet packet = packetToServerHandler_Activate.build(firebaseId);
+        PacketToServer packet = packetToServerHandler_Activate.build(firebaseId);
         scheduleWithPosition(packet);
     }
 
     public void scheduleConfirmedMessageReception(int textMessageID) {
-        Packet packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
+        PacketToServer packet = packetToServerHandler_ConfirmMessageReception.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
     public void scheduleConfirmedMessageView(int textMessageID) {
-        Packet packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
+        PacketToServer packet = packetToServerHandler_ConfirmMessageView.build(textMessageID);
         scheduleWithPosition(packet);
     }
 
     public void scheduleSinglePositionReport() {
-        Packet packet = packetToServerHandler_PositionReport.buildEmpty();
+        PacketToServer packet = packetToServerHandler_PositionReport.buildEmpty();
         scheduleWithPosition(packet);
     }
 
@@ -175,7 +175,7 @@ public class SchedulerPositioned {
 
 
 
-    private void scheduleWithPosition(Packet packet) {
+    private void scheduleWithPosition(PacketToServer packet) {
         waitingRoom.addPacket(packet);
         locTracker.runTaskWithFreshLoc();
     }

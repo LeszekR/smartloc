@@ -168,7 +168,7 @@ public class Info {
          //  - tracking is off while does not have to be on - do NOT ask the user for tracking and solving
          //  - tracking is on but problems stop it - ask user to solve the problems
          //  (follow "track_status" sheet in SmartLoc_project_01.xls)
-         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
+         // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD,"checkForTracking", TAG);
     //     APP_ST.setLastTrackProblems (problems);
     //     APP_ST.isTrackingOn;
     //     APP_ST.isOrderUnderWay;

@@ -10,7 +10,7 @@ import androidx.annotation.NonNull;
 import smartloc.features.tracking.model.Position;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.utils.debugTools.MyLog;
 
@@ -37,7 +37,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @NonNull
-    public Packet build(@NonNull Position position) {
+    public PacketToServer build(@NonNull Position position) {
         return packetFactory.get(
                 EPacketToServer.POSITION_REPORT,
                 position.getTime(),
@@ -45,16 +45,16 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
                 position.getLatitude());
     }
 
-    public Packet buildEmpty() {
+    public PacketToServer buildEmpty() {
         return packetFactory.get(EPacketToServer.POSITION_REPORT);
     }
 
     @NonNull
-    public Packet build(List<Packet> packets) {
+    public PacketToServer build(List<PacketToServer> packets) {
 
         List<String> timeAndCoords = new ArrayList<>();
 
-        for (Packet packet : packets) {
+        for (PacketToServer packet : packets) {
             if( packet == null ) {
                 MyLog.e(LOG_TAG, "One of the packets we tried to send was null.");
                 continue;
@@ -68,7 +68,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
+    public boolean tryAbsorb(@NonNull PacketToServer packet, @NonNull PacketToServer otherPacket) {
         packet.getVars().addAll(otherPacket.getVars()); // just append all timestamp/longitude/latitude orderElements
         sendStorage.getPacketsToSend().remove(otherPacket);
         return true;

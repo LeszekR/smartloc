@@ -6,7 +6,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
-import smartloc.netGsmComm.model.packet.CompositePacket;
+import smartloc.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -39,17 +39,17 @@ public class RawSender {
     /**
      * Sends messages to SmartLoc server.
      */
-    public void trySend(@NonNull CompositePacket compositePacket, @NonNull ERawSendMethod method) {
-//        MyLog.v(LOG_TAG, "Sending composite packet to server: " + compositePacket.toSendableString());
+    public void trySend(@NonNull CompositePacketToServer compositePacketToServer, @NonNull ERawSendMethod method) {
+//        MyLog.v(LOG_TAG, "Sending composite packet to server: " + compositePacketToServer.toSendableString());
         MyLog.v(LOG_TAG, "Sending composite packet to server");
 
         switch (method) {
             case NETWORK:
-                rawSenderHttp.trySend(compositePacket);
+                rawSenderHttp.trySend(compositePacketToServer);
                 break;
 
             case SMS:
-                rawSenderSms.trySend(compositePacket);
+                rawSenderSms.trySend(compositePacketToServer);
                 break;
 
             default:

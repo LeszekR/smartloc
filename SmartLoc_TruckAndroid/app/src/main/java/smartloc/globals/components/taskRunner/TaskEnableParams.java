@@ -15,7 +15,7 @@ public final class TaskEnableParams {
 //    @Contract("_, !null, false -> fail")
 //    public TaskEnableParams(boolean runOnStart, @Nullable Integer nReps, boolean taskRestart) {
 //        if (nReps != null && !taskRestart)
-//            throw MException.get(EProdException.BAD_TASK_ENABLE_PARAMS, "TaskEnableParams");
+//            throw MException.getCompositeTo(EProdException.BAD_TASK_ENABLE_PARAMS, "TaskEnableParams");
 //        this.runOnStart = runOnStart;
 //        this.nReps = nReps;
 //        this.taskRestart = taskRestart;

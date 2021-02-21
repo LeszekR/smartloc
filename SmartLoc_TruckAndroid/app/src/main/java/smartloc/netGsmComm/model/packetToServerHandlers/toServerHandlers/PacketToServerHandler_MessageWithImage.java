@@ -9,10 +9,10 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 import smartloc.netGsmComm.model.BinaryDataWrapper;
+import smartloc.netGsmComm.model.packet.EPacketToServer;
+import smartloc.netGsmComm.model.packet.PacketToServer;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
 @Singleton
@@ -34,8 +34,8 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     // PUBLIC
     //==============================================================================================
     @NonNull
-    public Packet build(String text, @Nullable Bitmap photo, int textMessageID) {
-        Packet packet = packetToServerFactory.getWithEmptyCoords(
+    public PacketToServer build(String text, @Nullable Bitmap photo, int textMessageID) {
+        PacketToServer packet = packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.MESSAGE_WITH_IMAGE,
                 String.valueOf(textMessageID),
                 text);
@@ -58,7 +58,7 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(PacketToServer packet, PacketToServer otherPacket) {
         return false;
     }
 }

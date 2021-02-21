@@ -31,7 +31,7 @@ public abstract class EntryWithAddress extends Entry {
     @Getter private final float latitude;
     @Getter private final float longitude;
 
-    // TODO replace this mock with true, tested implementation - for now this is only a patch to get
+    // TODO replace this mock with true, tested implementation - for now this is only a patch to getCompositeTo
     //  DaggerAppGraph created
     @Inject
     protected OrderUIUtility orderUIUtility;

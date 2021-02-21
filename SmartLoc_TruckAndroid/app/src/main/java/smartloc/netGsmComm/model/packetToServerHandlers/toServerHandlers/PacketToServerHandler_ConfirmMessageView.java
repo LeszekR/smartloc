@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
@@ -31,7 +31,7 @@ public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHand
 
     // PUBLIC
     //==============================================================================================
-    public Packet build(int textMessageID) {
+    public PacketToServer build(int textMessageID) {
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.CONFIRMED_MESSAGE_VIEW,
                 String.valueOf(textMessageID));
@@ -41,7 +41,7 @@ public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHand
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(@NonNull Packet packet, @NonNull Packet otherPacket) {
+    public boolean tryAbsorb(@NonNull PacketToServer packet, @NonNull PacketToServer otherPacket) {
         return packetUtil.absorbOneStringPacket(packet, otherPacket);
     }
 }

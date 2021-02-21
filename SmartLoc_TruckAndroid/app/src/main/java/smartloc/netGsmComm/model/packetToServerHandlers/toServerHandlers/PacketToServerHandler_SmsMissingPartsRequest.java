@@ -4,7 +4,7 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
@@ -26,12 +26,12 @@ public class PacketToServerHandler_SmsMissingPartsRequest extends PacketToServer
 
     // PUBLIC
     //==============================================================================================
-    public Packet build(String text, int textMessageID) {
+    public PacketToServer build(String text, int textMessageID) {
         // TODO finsh implementation
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, this.getClass().getSimpleName());
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, this.getClass().getSimpleName());
         // TODO remove temp stub!
         return null;
-//        return packetToServerFactory.get(
+//        return packetToServerFactory.getCompositeTo(
 //                EPacketTypeToServer.SMS_MISSING_PARTS_REQUEST,
 //                String.valueOf(textMessageID),
 //                text);
@@ -41,7 +41,7 @@ public class PacketToServerHandler_SmsMissingPartsRequest extends PacketToServer
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(PacketToServer packet, PacketToServer otherPacket) {
         return false;
     }
 }

@@ -5,7 +5,7 @@ import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
 
 
@@ -26,7 +26,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
 
     // PUBLIC
     //==============================================================================================
-    public Packet build(String firebaseId) {
+    public PacketToServer build(String firebaseId) {
 
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.ACTIVATE,
@@ -37,7 +37,7 @@ public class PacketToServerHandler_Activate extends PacketToServerHandler {
     // PACKET TO SERVER HANDLER
     //==============================================================================================
     @Override
-    public boolean tryAbsorb(Packet packet, Packet otherPacket) {
+    public boolean tryAbsorb(PacketToServer packet, PacketToServer otherPacket) {
         return false;
     }
 }

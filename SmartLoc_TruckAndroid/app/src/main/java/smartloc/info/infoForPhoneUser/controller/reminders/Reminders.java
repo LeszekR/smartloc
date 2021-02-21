@@ -19,7 +19,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
     @Override
     public boolean hasSuccess(IELoopTask id) {
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;
     }

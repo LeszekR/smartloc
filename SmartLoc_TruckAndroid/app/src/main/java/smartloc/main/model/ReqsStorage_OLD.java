@@ -50,7 +50,7 @@
 //
 //    // TODO replace or remove OLD VERSION ***********************************************************
 //    public LastNetworkRequestStatus getLastNetworkRequestStatus() {
-//        return lastNetworkRequestStatusData.get();
+//        return lastNetworkRequestStatusData.getCompositeTo();
 //    }
 //
 //    public void setLastNetworkRequestStatus(LastNetworkRequestStatus lastNetworkRequestStatus) {

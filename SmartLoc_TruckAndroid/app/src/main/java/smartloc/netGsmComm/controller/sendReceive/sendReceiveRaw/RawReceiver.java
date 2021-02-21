@@ -6,8 +6,8 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawSenderHttp;
-import smartloc.netGsmComm.model.packet.CompositePacket;
 import smartloc.netGsmComm.model.packet.CompositePacketFactory;
+import smartloc.netGsmComm.model.packet.CompositePacketFromServer;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -42,7 +42,7 @@ public class RawReceiver {
     public void received(@NonNull String message) {
         MyLog.v(LOG_TAG, "Received message from server: " + message);
 
-        CompositePacket compositePacket = compositePacketFactory.get(message, true);
+        CompositePacketFromServer compositePacket = compositePacketFactory.getCompositeFrom(message);
         receiver.received(compositePacket);
     }
 }

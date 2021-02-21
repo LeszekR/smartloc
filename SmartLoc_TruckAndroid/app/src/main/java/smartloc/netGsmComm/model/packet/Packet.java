@@ -9,7 +9,7 @@ import lombok.Setter;
 import smartloc.netGsmComm.model.BinaryDataWrapper;
 
 
-public class Packet {
+class Packet {
 
     @Getter private int internalPacketID = -1;
     @Getter private final boolean fromServer;
@@ -26,7 +26,7 @@ public class Packet {
 
     // CONSTRUCTOR
     // ==============================================================================================
-    public Packet(
+    protected Packet(
             int internalPacketID,
             boolean fromServer,
             @Nullable EPacketFromServer typeFromServer,
@@ -37,6 +37,7 @@ public class Packet {
         if (typeFromServer != null) this.ePacketFromServer = typeFromServer;
         if (typeToServer != null) this.ePacketToServer = typeToServer;
     }
+
 
 
     // Object methods override
@@ -112,20 +113,20 @@ public class Packet {
 //    }
 //    public void setPositionWhenNoId(Position position) {
 //        if (vars.size() > 1)
-//            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+//            throw MException.getCompositeTo(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 //        List<String> newVars = new ArrayList<>();
 //        addPositionToVars(newVars, position);
-//        newVars.add(vars.get(0));
+//        newVars.add(vars.getCompositeTo(0));
 //        vars = newVars;
 //    }
 //
 //    //    public void setPositionWhenHasId(Position position) {
 //        if (vars.size() > 2)
-//            throw MException.get(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
+//            throw MException.getCompositeTo(EProdException.PACKET_ALREADY_HAS_POSITION, TAG);
 //        List<String> newVars = new ArrayList<>();
-//        newVars.add(vars.get(0));
+//        newVars.add(vars.getCompositeTo(0));
 //        addPositionToVars(newVars, position);
-//        newVars.add(vars.get(1));
+//        newVars.add(vars.getCompositeTo(1));
 //        vars = newVars;
 //    }
 //
@@ -144,11 +145,11 @@ public class Packet {
 //            // all non-positions packets
 //        else {
 //            if (vars.size() > 0) {
-//                sb.append(vars.get(0));
+//                sb.append(vars.getCompositeTo(0));
 //
 //                for (int i = 1; i < vars.size(); i++) {
 //                    sb.append(PacketFormat.VARIABLE_SEPARATOR);
-//                    sb.append(sanitize(vars.get(i)));
+//                    sb.append(sanitize(vars.getCompositeTo(i)));
 //                }
 //            }
 //        }

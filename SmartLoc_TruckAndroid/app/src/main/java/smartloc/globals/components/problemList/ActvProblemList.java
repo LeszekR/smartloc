@@ -29,7 +29,7 @@ public class ActvProblemList extends BaseActivity implements IProblemFix {
     @Override
     protected int getLayoutID() {
 //        return R.layout......;
-        // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
+        // TODO: restore => throw MException.getCompositeTo(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return -1;
     }

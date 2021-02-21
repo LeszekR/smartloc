@@ -12,10 +12,10 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import lombok.Setter;
 import smartloc.main.model.ReqsStorage;
-import smartloc.netGsmComm.model.packet.CompositePacket;
-import smartloc.netGsmComm.model.packet.Packet;
-import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.netGsmComm.model.BinaryDataWrapper;
+import smartloc.netGsmComm.model.packet.CompositePacketToServer;
+import smartloc.netGsmComm.model.packet.PacketToServer;
+import smartloc.netGsmComm.model.packet.PacketUtil;
 import smartloc.utils.debugTools.MyLog;
 
 import static smartloc.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
@@ -32,7 +32,7 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     private int statusCode = -1;
 
 
-    @Setter private CompositePacket compositePacket;
+    @Setter private CompositePacketToServer compositePacketToServer;
     @Setter protected RawSenderHttp rawSenderHttp;
 
     private final ReqsStorage reqsStorage;
@@ -59,8 +59,8 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
 
         Map<String, String> params = new HashMap<>();
 
-
         // phone number
+        // TODO what if getPhoneNo() returns null ?? - solve it or ignore if this check is done prior to this
         params.put(PHONE_NUMBER_KEY, reqsStorage.getPhoneNo());
 
         // password, if we have one
@@ -71,11 +71,11 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
             params.put(PASSWORD_KEY, password);
 
         // payload - packets we want to send to the server
-        params.put(COMPOSITE_PACKET_KEY, packetUtil.toSendableString(compositePacket));
+        params.put(COMPOSITE_PACKET_KEY, packetUtil.toSendableString(compositePacketToServer));
 
         // picture, if found it in a packet - but only one per one transmission
         BinaryDataWrapper data = null;
-        for (Packet packet : compositePacket.getPackets()) {
+        for (PacketToServer packet : compositePacketToServer.getPackets()) {
             if (packet.getBinaryData() != null) {
                 if (data == null)
                     data = packet.getBinaryData();
@@ -106,6 +106,6 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
                 response,
                 statusCode,
                 usedPassword,
-                compositePacket);
+                compositePacketToServer);
     }
 }

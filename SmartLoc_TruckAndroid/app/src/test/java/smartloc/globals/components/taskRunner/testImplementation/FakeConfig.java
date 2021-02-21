@@ -8,7 +8,7 @@ public class FakeConfig extends Config {
     // Do NOT go below 200 ms - timer granularity is not small enough and estimated time
     // of new TimerTask() is not precise enough, and Timer, TimerTask creation, runAllTasks() - all take
     // too big part of shorter UNIT - tests may fail not because code is bad but because with
-    // such short UNIT time margins get mixed.
+    // such short UNIT time margins getCompositeTo mixed.
     private static final long UNIT = 200;
 
     public static final long UNIT_1 = UNIT;

@@ -20,6 +20,8 @@ import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
 import org.robolectric.shadows.ShadowNetworkInfo;
 
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.Callable;
 
 import smartloc.exceptions.MException;
@@ -37,8 +39,10 @@ import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
 import smartloc.main.view.ActvMain;
+import smartloc.netGsmComm.controller.sendReceive.sendReceive.ESendNowMode;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.Packet;
+import smartloc.netGsmComm.model.packet.EPacketToServer;
+import smartloc.netGsmComm.model.packet.PacketToServer;
 import smartloc.unitTestTools.EUnitTestException;
 import smartloc.utils.debugTools.DebugSettings;
 
@@ -78,26 +82,13 @@ public class AppStateTest {
     private MessagesStorage messagesStorage;
     private OrdersStorage ordersStorage;
     private GeofStorage geofStorage;
-//    private MainStorage mainStorage = spy(new MainStorage(main));
-//    private ReqsStorage reqsStorage = spy(new ReqsStorage(main));
-//    private LocStorage locStorage = spy(new LocStorage(main));
-//    private SendStorage sendStorage = spy(new SendStorage(main));
-//    private MessagesStorage messagesStorage = spy(new MessagesStorage(main));
-//    private OrdersStorage ordersStorage = spy(new OrdersStorage(main));
-//    private GeofStorage geofStorage = spy(new GeofStorage(main));
 
     @Mock private Permissions permissions;
     private VisibilityChecker visibilityChecker;
     @Mock private DebugSettings debugSettings;
 
     private AppState appState;
-//    private AppState appState = new AppState(
-//            telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
-//            main, config, utilsTime,
-//            mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-//            permissions, visibilityChecker, debugSettings);
 
-    @Mock private Packet packetMock;
     @Before
     public void setUp() throws Exception {
         MockitoAnnotations.initMocks(this);
@@ -433,7 +424,8 @@ public class AppStateTest {
         // has such packet
         // WARNING: we use any packet here since AppState (for now) only checks if it is not null
         // if it ever starts checking the Packet type - refactor this here
-        doReturn(packetMock).when(sendStorage).getPasswordRequestPacket();
+        final PacketToServer packetActivate = new PacketToServer(1, EPacketToServer.ACTIVATE);
+        doReturn(packetActivate).when(sendStorage).getPasswordRequestPacket();
         assertTrue(appState.hasSentPasswordRequest());
     }
 
@@ -454,12 +446,31 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void n02_hasPacketsToSend() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.hasPacketsToSend());
+
+        Set<PacketToServer> packets = new HashSet<>();
+        packets.add(new PacketToServer(1, EPacketToServer.ACTIVATE));
+        sendStorage.setPacketsToSend(packets);
+        assertTrue(appState.hasPacketsToSend());
+
+        packets.add(new PacketToServer(2, EPacketToServer.ACTIVATE));
+        sendStorage.setPacketsToSend(packets);
+        assertTrue(appState.hasPacketsToSend());
+
+        packets = new HashSet<>();
+        sendStorage.setPacketsToSend(packets);
+        assertFalse(appState.hasPacketsToSend());
     }
 
     @Test
     public void n04_shouldSendNowAll() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.shouldSendNowAll());
+
+        sendStorage.setSendNowMode(ESendNowMode.ALL);
+        assertTrue(appState.shouldSendNowAll());
+
+        sendStorage.setSendNowMode(ESendNowMode.URGENT_ONLY);
+        assertFalse(appState.shouldSendNowAll());
     }
 
 
