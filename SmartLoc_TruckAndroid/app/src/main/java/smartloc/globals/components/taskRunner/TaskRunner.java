@@ -37,8 +37,8 @@ import static smartloc.test_helpers.TestUtils.getTimeNs;
  * Running task immediately is controlled by the {@link TaskEnableParams#taskRestart} = TRUE.
  * Task enabled with such params will run after {@link Config#DELAY_INSTANT_RUN_ONCE} ms.
  * <br><br>
- * After each run of <tt>runAllTasks()</tt> - and after each {@link TaskRunner#enableTask(IELoopTaskId, TaskEnableParams)},
- * or {@link TaskRunner#disableTask(IELoopTaskId)} - <tt>loopInterval</tt> is adjusted in
+ * After each run of <tt>runAllTasks()</tt> - and after each {@link TaskRunner#enableTask(IELoopTask, TaskEnableParams)},
+ * or {@link TaskRunner#disableTask(IELoopTask)} - <tt>loopInterval</tt> is adjusted in
  * {@link TaskRunner#adjustEngineSpeedIfShould(boolean, ProblemArr, Long)}. If any task is due at this moment
  * then the {@link TaskRunnerEngine} is restarted immediately with just mimimum delay of
  * {@link Config#DELAY_INSTANT_RUN_ONCE}, and then immediately adjusted again to one of the following two:
@@ -180,10 +180,10 @@ public abstract class TaskRunner<T> {
     /**
      * Here all <tt>{@link LoopTask}s</tt> must be created with the use of:
      * <ul>
-     * <li>{@link TaskRunner#addSingleRunTask(IELoopTaskId, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTaskId, long, Class, Runnable, Integer, boolean)} </li>
-     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTaskId, long, Class, Runnable, boolean)} </li>
-     * <li>{@link TaskRunner#addPermanentTask(IELoopTaskId, long, Class, Runnable)} </li>
+     * <li>{@link TaskRunner#addSingleRunTask(IELoopTask, long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsLimitedTask(IELoopTask, long, Class, Runnable, Integer, boolean)} </li>
+     * <li>{@link TaskRunner#addRepsUnlimitedTask(IELoopTask, long, Class, Runnable, boolean)} </li>
+     * <li>{@link TaskRunner#addPermanentTask(IELoopTask, long, Class, Runnable)} </li>
      * </ul>
      */
     protected abstract void createTasks();
@@ -271,7 +271,7 @@ public abstract class TaskRunner<T> {
      */
     // ==============================================================================================
     protected void addSingleRunTask(
-            @NotNull IELoopTaskId id,
+            @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
@@ -281,7 +281,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected void addRepsLimitedTask(
-            @NotNull IELoopTaskId id,
+            @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
@@ -292,7 +292,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected void addRepsUnlimitedTask(
-            @NotNull IELoopTaskId id,
+            @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback,
@@ -302,7 +302,7 @@ public abstract class TaskRunner<T> {
     }
 
     protected void addPermanentTask(
-            @NotNull IELoopTaskId id,
+            @NotNull IELoopTask id,
             long interval,
             @Nullable Class<? extends ILoopTaskSuccessChecker> nextRunSetterClass,
             @NotNull Runnable callback) {
@@ -416,7 +416,7 @@ public abstract class TaskRunner<T> {
      * @param input <tt>input</tt> to be used by the <tt>LoopTask</tt>
      */
     @VisibleForTesting(otherwise = VisibleForTesting.PROTECTED)
-    public void runTask(@NotNull IELoopTaskId id, @Nullable T input) {
+    public void runTask(@NotNull IELoopTask id, @Nullable T input) {
         setInput(input);
         getTask(id).callback.run();
     }
@@ -431,6 +431,7 @@ public abstract class TaskRunner<T> {
             task.setTimeNextRun(-1);
         }
     }
+
 
     /**
      * SET NEXT RUN FOR TASKS AFTER RUN
@@ -553,7 +554,7 @@ public abstract class TaskRunner<T> {
      *                <ul><li>time of start of last {@link #runAllTasks(Object)} - the same time for
      *                all run tasks - used for planning next run,
      *                <li>current time - used in {@link #startTaskLoop(ProblemArr)} (start after
-     *                <tt>TaskRunner</tt> was stopped) and in {@link #disableTask(Enum)}
+     *                <tt>TaskRunner</tt> was stopped) and in {@link #disableTask(IELoopTask)}
      *                </ul>
      * @return If any task exists whose timeNextRun has expired returns to minimum which is
      * {@link Config#DELAY_INSTANT_RUN_ONCE}.
@@ -615,21 +616,21 @@ public abstract class TaskRunner<T> {
      */
     // =============================================================================================
     // TODO test it
-    public void enableTaskRepsLimited(@NotNull IELoopTaskId id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
+    public void enableTaskRepsLimited(@NotNull IELoopTask id, boolean runOnStart, @NotNull Integer nReps, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsLimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_LIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, nReps, taskRestart));
     }
 
     // TODO test it
-    public void enableTaskRepsUnlimited(@NotNull IELoopTaskId id, boolean runOnStart, boolean taskRestart) {
+    public void enableTaskRepsUnlimited(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskRepsUnlimited))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_UNLIMITED, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, null, taskRestart));
     }
 
     // TODO test it
-    public void enableTaskSingleRun(@NotNull IELoopTaskId id, boolean runOnStart, boolean taskRestart) {
+    public void enableTaskSingleRun(@NotNull IELoopTask id, boolean runOnStart, boolean taskRestart) {
         if (!(getTask(id) instanceof LoopTaskSingleRun))
             throw MException.get(EProdException.FORBIDDEN_TASK_TYPE_FOR_ENABLE_SINGLERUN, TAG);
         enableTask(id, new TaskEnableParams(runOnStart, 1, taskRestart));
@@ -653,7 +654,7 @@ public abstract class TaskRunner<T> {
      * @param id     <tt>{@link LoopTask}</tt> id
      * @param params <tt>{@link TaskEnableParams}</tt> enable params
      */
-    private synchronized void enableTask(@NotNull IELoopTaskId id, @Nullable TaskEnableParams params) {
+    private synchronized void enableTask(@NotNull IELoopTask id, @Nullable TaskEnableParams params) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner enableTask()  time " + getTimeMsNs() + " , task: " + id);
 
@@ -677,7 +678,7 @@ public abstract class TaskRunner<T> {
             adjustEngineSpeedIfShould(false, null, timeNow);
     }
 
-    public synchronized void disableTask(@NotNull IELoopTaskId id) {
+    public synchronized void disableTask(@NotNull IELoopTask id) {
         // TODO test-cleanup: remove log after tests
         System.out.println(getMyId() + " => TaskRunner disableTask()  time " + getTimeMsNs() + " , task: " + id);
 
@@ -730,7 +731,6 @@ public abstract class TaskRunner<T> {
      * INTERNAL TOOLS
      */
     // =============================================================================================
-
     /**
      * Use this method in {@link TaskRunner#createTasks()} to retrieve the one
      * {@link ILoopTaskSuccessChecker} which has to be set as {@link LoopTask#nextRunSetter} in given
@@ -758,7 +758,7 @@ public abstract class TaskRunner<T> {
             task.readParams();
     }
 
-    protected LoopTask getTask(@NotNull IELoopTaskId id) {
+    protected LoopTask getTask(@NotNull IELoopTask id) {
         for (LoopTask task : tasks)
             if (task.id.equals(id))
                 return task;

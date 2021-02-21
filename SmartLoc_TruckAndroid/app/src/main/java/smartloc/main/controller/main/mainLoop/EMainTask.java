@@ -1,8 +1,8 @@
 package smartloc.main.controller.main.mainLoop;
 
-import smartloc.globals.components.taskRunner.IELoopTaskId;
+import smartloc.globals.components.taskRunner.IELoopTask;
 
-public enum EMainTask implements IELoopTaskId {
+public enum EMainTask implements IELoopTask {
     CHECK_REQUIREMENTS,
     SLOW_DOWN_CHECK_REQS,
 

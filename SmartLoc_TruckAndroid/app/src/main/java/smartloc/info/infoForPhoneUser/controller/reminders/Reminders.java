@@ -3,7 +3,7 @@ package smartloc.info.infoForPhoneUser.controller.reminders;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
-import smartloc.globals.components.taskRunner.IELoopTaskId;
+import smartloc.globals.components.taskRunner.IELoopTask;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 
 
@@ -18,7 +18,7 @@ public class Reminders implements ILoopTaskSuccessChecker {
 
 
     @Override
-    public boolean hasSuccess(IELoopTaskId id) {
+    public boolean hasSuccess(IELoopTask id) {
         // TODO: restore => throw MException.get(EProdException.NOT_IMPLEMENTED_METHOD, TAG);
         // TODO remove temp stub!
         return false;

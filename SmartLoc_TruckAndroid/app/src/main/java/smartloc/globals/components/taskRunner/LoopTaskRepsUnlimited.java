@@ -13,7 +13,7 @@ public class LoopTaskRepsUnlimited extends LoopTask {
 
     public LoopTaskRepsUnlimited(@NotNull TaskRunnerStorage storage,
                                  @NotNull Config config,
-                                 @NotNull IELoopTaskId id,
+                                 @NotNull IELoopTask id,
                                  @Nullable ILoopTaskSuccessChecker nextRunSetter,
                                  @NotNull Runnable callback,
                                  long interval, boolean active) {

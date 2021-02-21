@@ -3,7 +3,7 @@ package smartloc.globals.components.taskRunner.testImplementation;
 import java.util.HashMap;
 
 import lombok.Getter;
-import smartloc.globals.components.taskRunner.IELoopTaskId;
+import smartloc.globals.components.taskRunner.IELoopTask;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
 
 import static smartloc.globals.components.taskRunner.testImplementation.FakeTaskOwner.print;
@@ -22,12 +22,12 @@ public class FakeTaskOwnerWithSuccess implements ILoopTaskSuccessChecker {
     }
 
     @Override
-    public boolean hasSuccess(IELoopTaskId id) {
+    public boolean hasSuccess(IELoopTask id) {
         return successMap.get(id);
     }
 
     @Getter
-    private final HashMap<IELoopTaskId, Boolean> successMap = new HashMap<>();
+    private final HashMap<IELoopTask, Boolean> successMap = new HashMap<>();
 
     public void VOID_4_NREPS_3_RUNSETTER_action() {print(EFakeTask.VOID_4_NREPS_3_RUNSETTER, null);}
     public void VOID_2_SINGLE_RUNSETTER_action() {print(EFakeTask.VOID_2_SINGLE_RUNSETTER, null);}

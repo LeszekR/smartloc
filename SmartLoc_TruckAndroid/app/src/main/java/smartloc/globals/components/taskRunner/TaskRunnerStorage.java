@@ -12,25 +12,32 @@ public class TaskRunnerStorage extends StorageBase {
         super(main, storageId);
     }
 
-    /** STORAGE ID FOR LOOP-TASK SAVED PARAMS */
-    // ---------------------------------------------------------------------------------------------
-    public static String makeStorageId_active(@NotNull IELoopTaskId id) {
-        return "task_" + id.name() + "_active";
+
+    /** CREATING STORAGE ID FOR LOOP-TASK SAVED PARAMS */
+    // =============================================================================================
+    public static String makeStorageId_active(@NotNull IELoopTask id) {
+        return makeStorageId(id, "_active");
     }
 
-    public static String makeStorageId_interval(@NotNull IELoopTaskId id) {
-        return "task_" + id.name() + "_interval";
+    public static String makeStorageId_interval(@NotNull IELoopTask id) {
+        return makeStorageId(id, "_interval");
     }
 
-    public static String makeStorageId_timeNextRun(@NotNull IELoopTaskId id) {
-        return "task_" + id.name() + "_timeNextRun";
+    public static String makeStorageId_timeNextRun(@NotNull IELoopTask id) {
+        return makeStorageId(id, "_timeNextRun");
     }
 
-    public static String makeStorageId_nReps(@NotNull IELoopTaskId id) {
-        return "task_" + id.name() + "_nReps";
+    public static String makeStorageId_nReps(@NotNull IELoopTask id) {
+        return makeStorageId(id, "_nReps");
+    }
+
+    private static String makeStorageId(@NotNull IELoopTask id, @NotNull String paramName){
+        return "task_" + id.name() + "_" + paramName;
     }
 
 
+    /** TASKS' PARAMS */
+    // =============================================================================================
     /** active */
     public void saveActive(@NotNull String id, boolean active){
         commitBool(id, active);

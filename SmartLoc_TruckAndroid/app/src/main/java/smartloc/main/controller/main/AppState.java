@@ -89,6 +89,7 @@ public class AppState {
     private final TelephonyManager telephonyManager;
     private final WifiManager wifiManager;
     private final ConnectivityManager connectivityManager;
+    private final GoogleApiAvailability googleApiAvailability;
 
     private final Main main;
     private final Config config;
@@ -115,6 +116,7 @@ public class AppState {
             @NotNull LocationManager locationManager,
             @NotNull WifiManager wifiManager,
             @NotNull ConnectivityManager connectivityManager,
+            @NotNull GoogleApiAvailability googleApiAvailability,
 
             @NotNull Main main,
             @NotNull Config config,
@@ -136,6 +138,7 @@ public class AppState {
         this.telephonyManager = telephonyManager;
         this.wifiManager = wifiManager;
         this.connectivityManager = connectivityManager;
+        this.googleApiAvailability = googleApiAvailability;
 
         this.main = main;
         this.config = config;
@@ -718,18 +721,13 @@ public class AppState {
     }
 
     public boolean isGoogleInstalled() {
-        return GoogleApiAvailability
-                .getInstance()
-                .isGooglePlayServicesAvailable(main) != ConnectionResult.SERVICE_MISSING;
+        return googleApiAvailability.isGooglePlayServicesAvailable(main) != ConnectionResult.SERVICE_MISSING;
     }
 
     public boolean isGoogleOn() {
         if (debugSettings.SKIP_GOOGLE_PLAY_SERVICES_CHECK)
             return true;
-        return isGoogleInstalled() &&
-                GoogleApiAvailability
-                        .getInstance()
-                        .isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
+        return isGoogleInstalled() && googleApiAvailability.isGooglePlayServicesAvailable(main) == ConnectionResult.SUCCESS;
     }
 
     public boolean hasPhoneNo() {

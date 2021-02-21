@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import androidx.annotation.NonNull;
 import lombok.Getter;
 import smartloc.globals.components.problemList.ProblemArr;
-import smartloc.globals.components.taskRunner.IELoopTaskId;
+import smartloc.globals.components.taskRunner.IELoopTask;
 import smartloc.globals.components.taskRunner.LoopTask;
 import smartloc.globals.components.taskRunner.TaskRunner;
 import smartloc.globals.components.taskRunner.TaskRunnerEngine;
@@ -137,7 +137,7 @@ public class FakeTaskRunnerInput extends TaskRunner<Integer> {
         return tasks;
     }
 
-    public LoopTask getOneTask(IELoopTaskId id) {
+    public LoopTask getOneTask(IELoopTask id) {
         return getTask(id);
     }
 

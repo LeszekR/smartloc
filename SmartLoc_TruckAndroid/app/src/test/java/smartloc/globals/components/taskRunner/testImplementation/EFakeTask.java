@@ -1,8 +1,8 @@
 package smartloc.globals.components.taskRunner.testImplementation;
 
-import smartloc.globals.components.taskRunner.IELoopTaskId;
+import smartloc.globals.components.taskRunner.IELoopTask;
 
-public enum EFakeTask implements IELoopTaskId {
+public enum EFakeTask implements IELoopTask {
 
     VOID_1_UNLIMIT,
     VOID_1_NREPS_2,

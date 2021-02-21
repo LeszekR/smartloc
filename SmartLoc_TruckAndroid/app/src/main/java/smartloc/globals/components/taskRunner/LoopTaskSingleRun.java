@@ -14,7 +14,7 @@ public class LoopTaskSingleRun extends LoopTask {
 
     public LoopTaskSingleRun(@NotNull TaskRunnerStorage storage,
                              @NotNull Config config,
-                             @NotNull IELoopTaskId id,
+                             @NotNull IELoopTask id,
                              @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              @NotNull Runnable callback,
                              long interval, boolean active) {

@@ -13,7 +13,7 @@ import androidx.annotation.Nullable;
 import io.reactivex.Scheduler;
 import smartloc.features.tracking.model.LocStorage;
 import smartloc.features.tracking.model.Position;
-import smartloc.globals.components.taskRunner.IELoopTaskId;
+import smartloc.globals.components.taskRunner.IELoopTask;
 import smartloc.info.infoForServer.EventReport;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.globals.components.taskRunner.ILoopTaskSuccessChecker;
@@ -57,7 +57,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
 
     // ILoopTaskSuccessChecker
     // =============================================================================================
-    public boolean hasSuccess(IELoopTaskId id) {
+    public boolean hasSuccess(IELoopTask id) {
         return locStorage.getPacketsWaitingForPosition().isEmpty();
     }
 

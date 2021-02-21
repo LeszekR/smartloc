@@ -42,7 +42,7 @@ public abstract class LoopTask {
     public LoopTask(
             @NotNull TaskRunnerStorage storage,
             @NotNull Config config,
-            @NotNull IELoopTaskId id,
+            @NotNull IELoopTask id,
             boolean permanent,
             @Nullable ILoopTaskSuccessChecker nextRunSetter,
             @NotNull Runnable callback,
@@ -75,7 +75,7 @@ public abstract class LoopTask {
     protected final Config config;
 
     @NotNull
-    public final IELoopTaskId id;
+    public final IELoopTask id;
 
     /**
      * If <tt>true</tt> - then this <tt>LoopTask</tt> must ALWAYS run when the app runs.

@@ -11,7 +11,7 @@ public class LoopTaskPermanent extends LoopTask {
 
     public LoopTaskPermanent(@NotNull TaskRunnerStorage storage,
                              @NotNull Config config,
-                             @NotNull IELoopTaskId id,
+                             @NotNull IELoopTask id,
                              @Nullable ILoopTaskSuccessChecker nextRunSetter,
                              @NotNull Runnable callback,
                              long interval) {

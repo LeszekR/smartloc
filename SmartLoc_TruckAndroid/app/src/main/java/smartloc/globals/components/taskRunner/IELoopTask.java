@@ -8,22 +8,23 @@ import smartloc.exceptions.MException;
  * <br><br>Since:
  * <ul>
  *     <li><tt>enums</tt> cannot be extended,
- *     <li>and we want to separate <tt>enums</tt> used for <tt>LoopTasks</tt> from all other enums,
+ *     <li>and we want to separate <tt>enums</tt> used for <tt>LoopTasks</tt> from all other enums
+ *     by strong typing,
  *     <li>and we want to  separate <tt>enums</tt> of each {@link TaskRunner} implementation in
- *     its own dedicated file
+ *     its own dedicated file, so we must be able to extend base "enum" for this
  * </ul>
  * we created this interface, which must be implemented by an <tt>enum</tt> to be used as
- * <tt>LoopTasks</tt> ids source.
+ * <tt>LoopTask.id</tt>.
  * <br><br>
  */
-public interface IELoopTaskId {
+public interface IELoopTask {
 
     // interface for strong typing enums used as LoopTask ids - no methods necessary here
 
-    public default String name() {
+    default String name() {
 
         if (!this.getClass().equals(Enum.class))
-            throw MException.get(EProdException.ILLEGAL_INTERFACE_INHERITING_CLASS, this.getClass().getSimpleName());
+            throw MException.get(EProdException.ILLEGAL_INTERFACE_IMPLEMENTING_CLASS, this.getClass().getSimpleName());
 
         return ((Enum<?>) this).name();
     }
