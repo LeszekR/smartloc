@@ -185,7 +185,7 @@
 //
 //
 //    public boolean isRodoAccepted() {
-//        return reqsStorage.getRodoAccepted();
+//        return reqsStorage.isRodoAccepted();
 //    }
 //
 //    public boolean isGoogleInstalled() {
@@ -370,7 +370,7 @@
 //    public boolean isFastTracking() {
 //        return locStorage.getTimeEndFastTracking() > util.getCurrentTimestamp()
 //                || locStorage.getGeofencClose()
-//                || locStorage.getWaitingForFreshLoc();
+//                || locStorage.isWaitingForFreshLoc();
 //    }
 //
 //

@@ -20,8 +20,6 @@ public class RawReceiver {
     private final CompositePacketFactory compositePacketFactory;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public RawReceiver (
             @NonNull Receiver receiver,
@@ -36,9 +34,6 @@ public class RawReceiver {
         rawSenderHttp.setRawReceiver(this);
     }
 
-
-    // PUBLIC
-    //==============================================================================================
     public void received(@NonNull String message) {
         MyLog.v(LOG_TAG, "Received message from server: " + message);
 

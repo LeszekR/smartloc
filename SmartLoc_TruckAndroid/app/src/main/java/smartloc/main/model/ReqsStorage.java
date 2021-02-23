@@ -2,6 +2,8 @@ package smartloc.main.model;
 
 import com.google.gson.reflect.TypeToken;
 
+import org.jetbrains.annotations.NotNull;
+
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -138,7 +140,7 @@ public class ReqsStorage extends StorageBase {
         return hasEntry(EReqsStorage.PASSWORD);
     }
 
-    public void setPhoneNo(String phoneNumber) {
+    public void setPhoneNo(@NotNull String phoneNumber) {
         commitString(EReqsStorage.PHONE_NUMBER, phoneNumber);
     }
 
@@ -149,15 +151,15 @@ public class ReqsStorage extends StorageBase {
         return readString(EReqsStorage.PHONE_NUMBER, null);
     }
 
-    public boolean hasPhoneInStorage() {
-        return hasEntry(EReqsStorage.PHONE_NUMBER);
-    }
+//    public boolean hasPhoneNoEntry() {
+//        return hasEntry(EReqsStorage.PHONE_NUMBER);
+//    }
 
     public void setRodoAccepted(boolean accept) {
         commitBool(EReqsStorage.RODO_AGREEMENT, accept);
     }
 
-    public boolean getRodoAccepted() {
+    public boolean isRodoAccepted() {
         return readBool(EReqsStorage.RODO_AGREEMENT, false);
     }
 

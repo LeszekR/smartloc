@@ -35,6 +35,7 @@ import smartloc.features.tracking.model.LocStorage;
 import smartloc.globals.configuration.Config;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.globals.utils.VisibilityChecker;
+import smartloc.main.controller.main.mainLoop.EMainTask;
 import smartloc.main.controller.requirements.Permissions;
 import smartloc.main.model.MainStorage;
 import smartloc.main.model.ReqsStorage;
@@ -54,6 +55,7 @@ import static org.junit.Assert.fail;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.robolectric.Shadows.shadowOf;
+import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 
 @RunWith(RobolectricTestRunner.class)
 @FixMethodOrder(MethodSorters.NAME_ASCENDING)
@@ -107,7 +109,8 @@ public class AppStateTest {
                 telephonyManager, locationManager, wifiManager, connectivityManager, googleApiAvailability,
                 main, config, utilsTime,
                 mainStorage, reqsStorage, locStorage, sendStorage, messagesStorage, ordersStorage, geofStorage,
-                permissions, visibilityChecker, debugSettings);    }
+                permissions, visibilityChecker, debugSettings);
+    }
 
     @After
     public void tearDown() throws Exception {
@@ -125,27 +128,27 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void a02_checkForServer() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void a04_checkForTracking() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void a04_checkForSending() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void a06_checkForAuth() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void a08_checkForCamera() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -155,7 +158,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void c02_shouldShowDialog() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -165,7 +168,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void c06_isAuthStatusShowing() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -187,7 +190,7 @@ public class AppStateTest {
 
     @Test
     public void e04_getServerStatus() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -276,7 +279,7 @@ public class AppStateTest {
     public void g10_isCurrentOrderVisible() {
         // TODO add check for id of the visible order - for now only temporarily it is NOT checked
 //        testActivityVisibility(new ActvMain(), new ActvOrderCurrent(), appState::isCurrentOrderVisible);
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet NOT FULLY implemented (only part is ready) ==============");
     }
 
     @Test
@@ -286,17 +289,17 @@ public class AppStateTest {
 
     @Test
     public void g24_isWholeOrdVisible() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void g32_hasStatusIcon() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void g42_hasNotification() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -306,7 +309,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void h02_hasNewMsg() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -316,17 +319,17 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void i02_hasNewOrder() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void i04_isOrderUnderWay() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
     @Test
     public void i06_hasOrdBeenRead() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -336,12 +339,12 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void j02_hasGeofencAny() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method dependency (method in GeofStorage) yet unimplemented ==============");
     }
 
     @Test
     public void j04_hasGeofencPoint() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -352,22 +355,58 @@ public class AppStateTest {
     @Test
     public void k02_isGpsOn() {
         // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
     public void k04_isTrackingOn() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.isTrackingOn());
+
+        locStorage.setTrackingEnabled(true);
+        assertTrue(appState.isTrackingOn());
+
+        locStorage.setTrackingEnabled(false);
+        assertFalse(appState.isTrackingOn());
     }
 
     @Test
     public void k06_isFastTracking() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.isFastTracking());
+
+        locStorage.setTimeEndFastTracking(utilsTime.getCurrentTimestamp() + 10000);
+        assertTrue(appState.isFastTracking());
+
+        locStorage.setTimeEndFastTracking(0L);
+        geofStorage.setGeofencClose(true);
+        assertTrue(appState.isFastTracking());
+
+        geofStorage.setGeofencClose(false);
+        locStorage.setLocatingFreqFast(true);
+        assertTrue(appState.isFastTracking());
+
+        locStorage.setTimeEndFastTracking(utilsTime.getCurrentTimestamp() + 10000);
+        geofStorage.setGeofencClose(true);
+        locStorage.setLocatingFreqFast(true);
+        assertTrue(appState.isFastTracking());
+
+        locStorage.setTimeEndFastTracking(0L);
+        geofStorage.setGeofencClose(false);
+        locStorage.setLocatingFreqFast(false);
+        assertFalse(appState.isFastTracking());
     }
 
     @Test
     public void k08_hasFreshLocationRequest() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.hasFreshLocationRequest());
+
+        locStorage.addPacketToWaitingRoom(new PacketToServer(1, EPacketToServer.ACTIVATE));
+        assertFalse(appState.hasFreshLocationRequest());
+
+        locStorage.addPacketToWaitingRoom(new PacketToServer(2, EPacketToServer.POSITION_REPORT));
+        assertTrue(appState.hasFreshLocationRequest());
+
+        locStorage.clearPacketsWaitingForPosition();
+        assertFalse(appState.hasFreshLocationRequest());
     }
 
 
@@ -378,31 +417,31 @@ public class AppStateTest {
     @Test
     public void l02_isWifiOn() {
         // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
     public void l04_hasWifiSignal() {
         // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
     public void l06_isGsmDataOn() {
         // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
     public void l08_hasGsmSignal() {
         // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
     public void l10_isNetAvailable() {
         // TODO use shadow in source methods - then implement this test
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
@@ -413,7 +452,7 @@ public class AppStateTest {
     @Test
     public void l14_isNetworkConnected() {
         // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
@@ -436,7 +475,7 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void m02_shouldShowReminder() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method yet unimplemented ==============");
     }
 
 
@@ -480,47 +519,65 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void o02_apstHasPermission() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        // TODO use shadow
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
     }
 
     @Test
     public void o04_isDontAskAgain() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method dependency (method in ReqsStorage) yet unimplemented ==============");
     }
 
     @Test
     public void o06_anyDontAskAgain() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        fail("========== Tested method dependency (method in ReqsStorage) yet unimplemented ==============");
     }
 
     @Test
     public void o08_isRodoAccepted() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.isRodoAccepted());
+
+        reqsStorage.setRodoAccepted(true);
+        assertTrue(appState.isRodoAccepted());
+
+        reqsStorage.setRodoAccepted(false);
+        assertFalse(appState.isRodoAccepted());
     }
 
     @Test
     public void o10_isGoogleInstalled() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        // TODO use shadow
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW GoogleApiAvailability", TAG);
     }
 
     @Test
     public void o12_isGoogleOn() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        // TODO use shadow
+        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW GoogleApiAvailability", TAG);
     }
 
     @Test
     public void o14_hasPhoneNo() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.hasPhoneNo());
+
+        reqsStorage.setPhoneNo("111222555");
+        assertTrue(appState.hasPhoneNo());
     }
 
     @Test
     public void o16_hasFirebase() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.hasFirebase());
+
+        reqsStorage.setFirebaseId("123123123123");
+        assertTrue(appState.hasFirebase());
     }
 
     @Test
     public void o18_hasPassword() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.hasPassword());
+
+        reqsStorage.setPassword("abcd000kkk");
+        assertTrue(appState.hasPassword());
     }
 
 
@@ -530,6 +587,12 @@ public class AppStateTest {
     // =============================================================================================
     @Test
     public void po2_isCheckReqsFast() {
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, TAG);
+        assertFalse(appState.isCheckReqsFast());
+
+        mainStorage.saveInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_FAST);
+        assertTrue(appState.isCheckReqsFast());
+
+        mainStorage.saveInterval(makeStorageId_interval(EMainTask.CHECK_REQUIREMENTS), config.INTERVAL_CHECK_REQUIREMENTS_NORMAL);
+        assertFalse(appState.isCheckReqsFast());
     }
 }

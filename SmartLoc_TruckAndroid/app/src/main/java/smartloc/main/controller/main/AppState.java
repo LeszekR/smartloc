@@ -362,7 +362,7 @@ public class AppState {
                 return !reqsStorage.hasRodoInStorage();
 
             case PHONE_MISSING:
-                return !reqsStorage.hasPhoneInStorage();
+                return !hasPhoneNo();
 
             case PASSWORD_MISSING:
                 return !reqsStorage.hasPasswordInStorage();
@@ -596,7 +596,7 @@ public class AppState {
     public boolean isFastTracking() {
         return locStorage.getTimeEndFastTracking() > utilsTime.getCurrentTimestamp()
                 || geofStorage.getGeofencClose()
-                || locStorage.getWaitingForFreshLoc();
+                || locStorage.isWaitingForFreshLoc();
     }
 
     // DOMINIK ...............................
@@ -722,7 +722,7 @@ public class AppState {
     }
 
     public boolean isRodoAccepted() {
-        return reqsStorage.getRodoAccepted();
+        return reqsStorage.isRodoAccepted();
     }
 
     public boolean isGoogleInstalled() {

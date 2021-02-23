@@ -78,8 +78,6 @@ public class RawSenderHttp {
     private static final String BOUNDARY_NAME = "*****";
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public RawSenderHttp(
             @NonNull Main main,
@@ -103,9 +101,6 @@ public class RawSenderHttp {
 //        this.schedulerOutbox = httpFeedbackBox.getSchedulerOutbox();
     }
 
-
-    // PUBLIC
-    //==============================================================================================
     public void trySend(@NonNull CompositePacketToServer compositePacket) {
 
         MyLog.d(LOG_TAG, "SENDING: " + packetToServerUtil.toSendableString(compositePacket));
@@ -127,8 +122,6 @@ public class RawSenderHttp {
     public boolean isBeingSent(PacketToServer packet) {
         return packetsBeingSent.contains(packet);
     }
-
-
 
     public boolean isSendingNow(PacketToServer packet) {
         return packetsBeingSent.contains(packet);

@@ -20,8 +20,6 @@ public class Receiver {
     private final Util util;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public Receiver(
             @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
@@ -31,17 +29,11 @@ public class Receiver {
         this.util = util;
     }
 
-
-    // PUBLIC
-    //==============================================================================================
     public void received(@NonNull CompositePacketFromServer compositePacket) {
         for (PacketFromServer packet : compositePacket.getPackets())
             received(packet);
     }
 
-
-    // PRIVATE
-    //==============================================================================================
     private void received(@NonNull PacketFromServer packet) {
         try {
             packetFromServerHandlerBox.getHandlerFromServer(packet).received(packet.getVars());

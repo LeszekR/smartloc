@@ -70,7 +70,7 @@ public class LocStorage extends TaskRunnerStorage {
         commitBool(ELocStorage.FAST_LOCATING_FREQUENCY, wait);
     }
 
-    public boolean getWaitingForFreshLoc() {
+    public boolean isWaitingForFreshLoc() {
         return readBool(ELocStorage.FAST_LOCATING_FREQUENCY, false);
     }
 
@@ -89,7 +89,7 @@ public class LocStorage extends TaskRunnerStorage {
         Set<PacketToServer> packetSet = getPacketsWaitingForPosition();
         if (packetSet.contains(packet)) return;
         packetSet.add(packet);
-        setPacketsWaitingForPosition(packetSet);
+        packetsWaitingSet.set(packetSet);
     }
 
     public synchronized Set<PacketToServer> getPacketsWaitingForPosition() {
@@ -97,11 +97,7 @@ public class LocStorage extends TaskRunnerStorage {
     }
 
     public void clearPacketsWaitingForPosition() {
-        setPacketsWaitingForPosition(new HashSet<>());
-    }
-
-    private void setPacketsWaitingForPosition(Set<PacketToServer> packets) {
-        packetsWaitingSet.set(packets);
+        packetsWaitingSet.set(new HashSet<>());
     }
 
 
