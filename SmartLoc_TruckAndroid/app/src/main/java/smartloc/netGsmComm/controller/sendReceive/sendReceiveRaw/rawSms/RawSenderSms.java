@@ -14,7 +14,7 @@ import smartloc.globals.utils.Util;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
 
@@ -29,7 +29,7 @@ public class RawSenderSms {
     private final Config config;
     private final SendStorage sendStorage;
     private final TelephonyManager telephonyManager;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
     private final Util util;
     private final DebugSettings debugSettings;
 
@@ -41,14 +41,14 @@ public class RawSenderSms {
             @NonNull Config config,
             @NonNull SendStorage sendStorage,
             @NonNull TelephonyManager telephonyManager,
-            @NonNull PacketUtil packetUtil,
+            @NonNull PacketToServerUtil packetToServerUtil,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 
         this.config = config;
         this.sendStorage = sendStorage;
         this.telephonyManager = telephonyManager;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
         this.util = util;
         this.debugSettings = debugSettings;
     }
@@ -70,7 +70,7 @@ public class RawSenderSms {
             smsManager.sendTextMessage(
                     config.SERVER_PHONE,
                     null,
-                    packetUtil.toSendableString(compositePacket),
+                    packetToServerUtil.toSendableString(compositePacket),
                     null,
                     null);
 

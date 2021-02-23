@@ -45,7 +45,7 @@ import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.CompositePacket;
 import smartloc.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckPhone.R;
 import smartloc.utils.debugTools.DebugSettings;
 import smartloc.utils.debugTools.MyLog;
@@ -60,7 +60,7 @@ public class RawSenderHttp {
     private final Config config;
     private final ReqsStorage reqsStorage;
     private final SendStorage sendStorage;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
     private final Util util;
     private final DebugSettings debugSettings;
 
@@ -86,7 +86,7 @@ public class RawSenderHttp {
             @NonNull Config config,
             @NonNull SendStorage sendStorage,
             @NonNull ReqsStorage reqsStorage,
-            @NonNull PacketUtil packetUtil,
+            @NonNull PacketToServerUtil packetToServerUtil,
             @NonNull Util util,
             @NonNull DebugSettings debugSettings) {
 //            @NonNull HttpFeedbackBox httpFeedbackBox) {
@@ -95,7 +95,7 @@ public class RawSenderHttp {
         this.main = main;
         this.sendStorage = sendStorage;
         this.reqsStorage = reqsStorage;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
         this.util = util;
         this.debugSettings = debugSettings;
 
@@ -108,7 +108,7 @@ public class RawSenderHttp {
     //==============================================================================================
     public void trySend(@NonNull CompositePacketToServer compositePacket) {
 
-        MyLog.d(LOG_TAG, "SENDING: " + packetUtil.toSendableString(compositePacket));
+        MyLog.d(LOG_TAG, "SENDING: " + packetToServerUtil.toSendableString(compositePacket));
 
         packetsBeingSent.addAll(compositePacket.getPackets());
 

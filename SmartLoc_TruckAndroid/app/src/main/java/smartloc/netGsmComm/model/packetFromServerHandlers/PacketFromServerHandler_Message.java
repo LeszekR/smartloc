@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
+package smartloc.netGsmComm.model.packetFromServerHandlers;
 
 import java.util.List;
 import java.util.Set;
@@ -26,9 +26,6 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
     private final MessagesStorage messagesStorage;
     @Setter private SchedulerPositioned schedulerPositioned;
 
-
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Message(
             @NonNull UtilsTime utilsTime,
@@ -38,9 +35,6 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
         this.messagesStorage = messagesStorage;
     }
 
-
-    // PACKET FROM SERVER HANDLER
-    //==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
         received(
@@ -50,10 +44,8 @@ public class PacketFromServerHandler_Message extends PacketFromServerHandler {
                 vars.get(3));
     }
 
-
-    // PRIVATE
-    //==============================================================================================
-    /** Records new text message in SharedPreferences. Triggers presenting it on screen.
+    /**
+     * Records new text message in SharedPreferences. Triggers presenting it on screen.
      */
     private void received(int textMessageID, long timestamp, String sender, String text) {
 

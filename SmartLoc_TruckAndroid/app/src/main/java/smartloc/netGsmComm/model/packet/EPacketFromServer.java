@@ -1,5 +1,7 @@
 package smartloc.netGsmComm.model.packet;
 
+import org.jetbrains.annotations.NotNull;
+
 public enum EPacketFromServer {
 
     ACTIVATION('a'),
@@ -54,4 +56,12 @@ public enum EPacketFromServer {
 //    public PacketFromServerHandler getHandler() {
 //        return handler;
 //    }
+
+    @NotNull
+    public static EPacketFromServer ofSymbol(char symbol) {
+        for (EPacketFromServer packetType : EPacketFromServer.values())
+            if (packetType.getSymbol() == symbol)
+                return packetType;
+        return EPacketFromServer.UNKNOWN;
+    }
 }

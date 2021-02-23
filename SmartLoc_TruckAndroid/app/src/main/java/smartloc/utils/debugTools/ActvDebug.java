@@ -33,7 +33,7 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.scheduler.SchedulerMailbox;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.truckPhone.R;
 import smartloc.trySome.HttpsTester;
 
@@ -48,7 +48,7 @@ public class ActvDebug extends BaseActivity {
     @Inject protected SendStorage sendStorage;
     @Inject protected OrdersStorage ordersStorage;
     @Inject protected MessagesStorage messagesStorage;
-    @Inject protected PacketUtil packetUtil;
+    @Inject protected PacketToServerUtil packetToServerUtil;
     @Inject protected SchedulerMailbox schedulerMailbox;
     @Inject protected LocTracker locTracker;
     @Inject protected PositionFactory positionFactory;
@@ -222,7 +222,7 @@ public class ActvDebug extends BaseActivity {
 
             sb.append(String.valueOf(index + 1));
             sb.append(") ");
-            sb.append(packetUtil.toSendableString(packet));
+            sb.append(packetToServerUtil.toSendableString(packet));
 
             index++;
         }

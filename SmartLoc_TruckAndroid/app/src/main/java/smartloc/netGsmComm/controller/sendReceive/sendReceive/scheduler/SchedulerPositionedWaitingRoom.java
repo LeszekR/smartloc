@@ -19,7 +19,7 @@ import smartloc.info.infoForServer.EventReport;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Sender;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 
 /**
  * Releases <tt>{@link PacketToServer}s</tt> waiting for fresh <tt>Location</tt>.
@@ -36,7 +36,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     private final LocStorage locStorage;
     private final SchedulerOutbox schedulerOutbox;
     private final Sender sender;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
 
 
     // CONSTRUCTOR
@@ -46,12 +46,12 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
             @NonNull LocStorage locStorage,
             @NonNull SchedulerOutbox schedulerOutbox,
             @NonNull Sender sender,
-            @NonNull PacketUtil packetUtil) {
+            @NonNull PacketToServerUtil packetToServerUtil) {
 
         this.locStorage = locStorage;
         this.schedulerOutbox = schedulerOutbox;
         this.sender = sender;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
     }
 
 
@@ -113,7 +113,7 @@ public class SchedulerPositionedWaitingRoom implements ILoopTaskSuccessChecker {
     private void schedulePacket(@NonNull PacketToServer packet, @Nullable Location location) {
 
         if (location != null)
-            packetUtil.setPositionInPacket(packet, location);
+            packetToServerUtil.setPositionInPacket(packet, location);
 
         // location is null => Packets that are created to carry position to server are thrown away
         else if (isPositionRequest(packet))

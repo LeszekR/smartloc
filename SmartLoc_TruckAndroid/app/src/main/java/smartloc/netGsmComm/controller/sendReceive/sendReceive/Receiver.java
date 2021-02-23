@@ -7,7 +7,7 @@ import androidx.annotation.NonNull;
 import smartloc.globals.utils.Util;
 import smartloc.netGsmComm.model.packet.CompositePacketFromServer;
 import smartloc.netGsmComm.model.packet.PacketFromServer;
-import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -16,7 +16,7 @@ public class Receiver {
 
     private static final String LOG_TAG = "Receiver";
 
-    private final PacketFromServerBox packetFromServerBox;
+    private final PacketFromServerHandlerBox packetFromServerHandlerBox;
     private final Util util;
 
 
@@ -24,10 +24,10 @@ public class Receiver {
     // ==============================================================================================
     @Inject
     public Receiver(
-            @NonNull PacketFromServerBox packetFromServerBox,
+            @NonNull PacketFromServerHandlerBox packetFromServerHandlerBox,
             @NonNull Util util) {
 
-        this.packetFromServerBox = packetFromServerBox;
+        this.packetFromServerHandlerBox = packetFromServerHandlerBox;
         this.util = util;
     }
 
@@ -44,7 +44,7 @@ public class Receiver {
     //==============================================================================================
     private void received(@NonNull PacketFromServer packet) {
         try {
-            packetFromServerBox.get(packet).received(packet.getVars());
+            packetFromServerHandlerBox.getHandlerFromServer(packet).received(packet.getVars());
         } catch (Exception e) {
             MyLog.e(LOG_TAG, "Could not parse received packet: " + util.exceptionToString(e));
         }

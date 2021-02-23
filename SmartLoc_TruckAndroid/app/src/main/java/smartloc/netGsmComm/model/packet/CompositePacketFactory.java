@@ -9,24 +9,22 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
-import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
 
 
 @Singleton
 public class CompositePacketFactory {
 
-    private final PacketToServerBox packetToServerBox;
-    private final PacketFromServerBox packetFromServerBox;
+    private final PacketToServerFactory packetToServerFactory;
+    private final PacketFromServerFactory packetFromServerFactory;
 
 
     @Inject
     public CompositePacketFactory(
-            @NonNull PacketToServerBox packetToServerBox,
-            @NonNull PacketFromServerBox packetFromServerBox) {
+            @NonNull PacketToServerFactory packetToServerFactory,
+            @NonNull PacketFromServerFactory packetFromServerFactory) {
 
-        this.packetToServerBox = packetToServerBox;
-        this.packetFromServerBox = packetFromServerBox;
+        this.packetToServerFactory = packetToServerFactory;
+        this.packetFromServerFactory = packetFromServerFactory;
     }
 
 
@@ -38,10 +36,9 @@ public class CompositePacketFactory {
             if (packetString.isEmpty())
                 continue;
 
-            packets.add(packetToServerBox.get(packetString));
+            packets.add(packetToServerFactory.get(packetString));
         }
         return new CompositePacketToServer(packets);
-
     }
 
     public CompositePacketFromServer getCompositeFrom(@NonNull String sendableString) {
@@ -52,8 +49,7 @@ public class CompositePacketFactory {
             if (packetString.isEmpty())
                 continue;
 
-            // TODO TU PRZERWAŁEM - obsłużyć flow pakietów z serwera - czy potrzebny jest po drodze CompositePacketFromServer ??
-            packets.add(packetFromServerBox.get(packetString));
+            packets.add(packetFromServerFactory.get(packetString));
         }
         return new CompositePacketFromServer(packets);
     }

@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
+package smartloc.netGsmComm.model.packetFromServerHandlers;
 
 import java.util.List;
 
@@ -15,9 +15,6 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
 
     private final ServerCommandExecutor serverCommandExecutor;
 
-
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_SpecificRequest(
             @NonNull ServerCommandExecutor serverCommandExecutor) {
@@ -25,8 +22,6 @@ public class PacketFromServerHandler_SpecificRequest extends PacketFromServerHan
         this.serverCommandExecutor = serverCommandExecutor;
     }
 
-
-    // ==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
         String request = vars.get(0);

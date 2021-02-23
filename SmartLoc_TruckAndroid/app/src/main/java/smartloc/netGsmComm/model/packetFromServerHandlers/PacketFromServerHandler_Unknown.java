@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
+package smartloc.netGsmComm.model.packetFromServerHandlers;
 
 import java.util.List;
 
@@ -11,15 +11,9 @@ import smartloc.utils.debugTools.MyLog;
 @Singleton
 public class PacketFromServerHandler_Unknown extends PacketFromServerHandler {
 
-
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Unknown() {}
 
-
-    // PACKET FROM SERVER HANDLER
-    //==============================================================================================
     @Override
     public void received(List<String> vars) {
         MyLog.e(LOG_TAG, "Received unknown packet type.");

@@ -15,7 +15,7 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawS
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -35,7 +35,7 @@ public class SchedulerOutbox {
     private final Sender sender;
     private final RawSenderHttp rawSenderHttp;
     private final SendStorage sendStorage;
-    private final PacketToServerBox packetToServerBox;
+    private final PacketToServerHandlerBox packetToServerHandlerBox;
 
 
     // CONSTRUCTOR
@@ -46,13 +46,13 @@ public class SchedulerOutbox {
             @NonNull Sender sender,
             @NonNull RawSenderHttp rawSenderHttp,
             @NonNull SendStorage sendStorage,
-            @NonNull PacketToServerBox packetToServerBox) {
+            @NonNull PacketToServerHandlerBox packetToServerHandlerBox) {
 
         this.utilsTime = utilsTime;
         this.sender = sender;
         this.rawSenderHttp = rawSenderHttp;
         this.sendStorage = sendStorage;
-        this.packetToServerBox = packetToServerBox;
+        this.packetToServerHandlerBox = packetToServerHandlerBox;
 
         // This creates circular dependency.
         // It is necessary for RawSenderHttp on sending failure to return unsent packets to
@@ -91,7 +91,7 @@ public class SchedulerOutbox {
             }
 
             // successfully merged!
-            if (packetToServerBox.get(packetToSend).tryAbsorb(packetToSend, packet)) {
+            if (packetToServerHandlerBox.getHandlerToServer(packetToSend).tryAbsorb(packetToSend, packet)) {
 //                if (packet != null)
 //                    packet.setAbsorbedByOtherPacket(true);
                 packet.setAbsorbedByOtherPacket(true);

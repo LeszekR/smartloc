@@ -21,7 +21,7 @@ import smartloc.netGsmComm.controller.compression.PositionsCompressor;
 // ==================================================================================================
 // TODO Dagger scope to SchedulerPositionedWaitingRoom dependencies
 @Singleton
-public class PacketUtil {
+public class PacketToServerUtil {
 
 
     private final String TAG = getClass().getSimpleName();
@@ -34,7 +34,7 @@ public class PacketUtil {
     // CONSTRUCTOR
     // ==============================================================================================
     @Inject
-    public PacketUtil(
+    public PacketToServerUtil(
             @NonNull SendStorage sendStorage,
             @NonNull PositionFactory positionFactory,
             @NonNull PositionsCompressor positionsCompressor) {

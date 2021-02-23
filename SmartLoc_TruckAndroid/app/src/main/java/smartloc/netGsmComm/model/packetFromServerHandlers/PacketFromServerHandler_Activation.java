@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
+package smartloc.netGsmComm.model.packetFromServerHandlers;
 
 import java.util.List;
 import java.util.Set;
@@ -19,8 +19,6 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
     private final ReqsStorage reqsStorage;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Activation (
             @NonNull MessagesStorage messagesStorage,
@@ -30,17 +28,11 @@ public class PacketFromServerHandler_Activation extends PacketFromServerHandler 
         this.reqsStorage = reqsStorage;
     }
 
-
-    // PACKET FROM SERVER HANDLER
-    //==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
         received(vars.get(0), vars.get(1));
     }
 
-
-    // PRIVATE
-    //==============================================================================================
     private void received(String password, @NonNull String lastMessageID) {
 
         reqsStorage.setPassword(password);

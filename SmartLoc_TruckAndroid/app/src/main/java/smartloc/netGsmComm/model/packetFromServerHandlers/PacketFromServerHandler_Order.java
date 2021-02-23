@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
+package smartloc.netGsmComm.model.packetFromServerHandlers;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -44,9 +44,6 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
     private final OrdersStorage ordersStorage;
     private final Orders orders;
 
-
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketFromServerHandler_Order(
             @NonNull Util util,
@@ -60,17 +57,13 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         this.orders = orders;
     }
 
-
-
-    // PACKET FROM SERVER HANDLER
-    //==============================================================================================
     /**
      * Records new transport orders in SharedPreferences. Triggers presenting it on screen.
      */
     @Override
     public void received(@NonNull List<String> vars) {
 
-        int revision = Integer.valueOf(vars.get(0));
+        int revision = Integer.parseInt(vars.get(0));
 
         if (orders.orderExists(revision))
             return; // just don't do anything if we already have it
@@ -83,7 +76,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
 
         List<Entry> entries = new ArrayList<>();
 
-        int loadingsCount = Integer.valueOf(vars.get(6));
+        int loadingsCount = Integer.parseInt(vars.get(6));
         int curIndex = 7;
 
         for (int i = 0; i < loadingsCount; i++) {
@@ -129,7 +122,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     longitude.value));
         }
 
-        int unloadingsCount = Integer.valueOf(vars.get(curIndex));
+        int unloadingsCount = Integer.parseInt(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < unloadingsCount; i++) {
@@ -176,7 +169,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             ));
         }
 
-        int ferriesCount = Integer.valueOf(vars.get(curIndex));
+        int ferriesCount = Integer.parseInt(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < ferriesCount; i++) {
@@ -195,7 +188,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     departureDate));
         }
 
-        int borderCustomsCount = Integer.valueOf(vars.get(curIndex));
+        int borderCustomsCount = Integer.parseInt(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < borderCustomsCount; i++) {
@@ -241,7 +234,7 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
                     longitude.value));
         }
 
-        int finalCustomsCount = Integer.valueOf(vars.get(curIndex));
+        int finalCustomsCount = Integer.parseInt(vars.get(curIndex));
         curIndex++;
 
         for (int i = 0; i < finalCustomsCount; i++) {
@@ -308,9 +301,6 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         }
     }
 
-
-    // PRIVATE
-    //==============================================================================================
     @Nullable
     private Date tryParseDate(@Nullable String str, @Nullable MutableBoolean hasExactTime) {
         if( str == null || str.length() == 0 )
@@ -337,7 +327,6 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
         }
     }
 
-
     private boolean tryReadLocation(@Nullable String longitudeStr, @Nullable String latitudeStr, @NonNull MutableFloat longitude, @NonNull MutableFloat latitude) {
         if( longitudeStr == null
                 || longitudeStr.length() == 0
@@ -348,8 +337,8 @@ public class PacketFromServerHandler_Order extends PacketFromServerHandler {
             return false;
         }
 
-        longitude.value = Float.valueOf(longitudeStr);
-        latitude.value = Float.valueOf(latitudeStr);
+        longitude.value = Float.parseFloat(longitudeStr);
+        latitude.value = Float.parseFloat(latitudeStr);
 
         return true;
     }

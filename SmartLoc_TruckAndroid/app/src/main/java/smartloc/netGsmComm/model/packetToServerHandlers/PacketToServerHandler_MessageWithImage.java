@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers;
+package smartloc.netGsmComm.model.packetToServerHandlers;
 
 import android.graphics.Bitmap;
 
@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import smartloc.netGsmComm.model.BinaryDataWrapper;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
+import smartloc.netGsmComm.model.packet.PacketToServerFactory;
 
 
 @Singleton
@@ -21,8 +21,6 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
     private final PacketToServerFactory packetToServerFactory;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketToServerHandler_MessageWithImage(
             @NonNull PacketToServerFactory packetToServerFactory) {
@@ -30,9 +28,6 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
         this.packetToServerFactory = packetToServerFactory;
     }
 
-
-    // PUBLIC
-    //==============================================================================================
     @NonNull
     public PacketToServer build(String text, @Nullable Bitmap photo, int textMessageID) {
         PacketToServer packet = packetToServerFactory.getWithEmptyCoords(
@@ -54,9 +49,6 @@ public class PacketToServerHandler_MessageWithImage extends PacketToServerHandle
         return packet;
     }
 
-
-    // PACKET TO SERVER HANDLER
-    //==============================================================================================
     @Override
     public boolean tryAbsorb(PacketToServer packet, PacketToServer otherPacket) {
         return false;

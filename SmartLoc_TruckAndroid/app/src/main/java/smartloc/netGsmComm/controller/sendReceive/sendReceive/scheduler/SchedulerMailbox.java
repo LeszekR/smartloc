@@ -6,7 +6,7 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.features.tracking.model.Position;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 
 
 @Singleton

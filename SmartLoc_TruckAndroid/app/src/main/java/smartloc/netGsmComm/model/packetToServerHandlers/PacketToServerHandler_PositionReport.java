@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers;
+package smartloc.netGsmComm.model.packetToServerHandlers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -11,7 +11,7 @@ import smartloc.features.tracking.model.Position;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
+import smartloc.netGsmComm.model.packet.PacketToServerFactory;
 import smartloc.utils.debugTools.MyLog;
 
 
@@ -22,8 +22,6 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
     private final PacketToServerFactory packetFactory;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketToServerHandler_PositionReport(
             @NonNull SendStorage sendStorage,
@@ -33,9 +31,6 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
         this.packetFactory = packetFactory;
     }
 
-
-    // PACKET TO SERVER HANDLER
-    //==============================================================================================
     @NonNull
     public PacketToServer build(@NonNull Position position) {
         return packetFactory.get(
@@ -55,7 +50,7 @@ public class PacketToServerHandler_PositionReport extends PacketToServerHandler 
         List<String> timeAndCoords = new ArrayList<>();
 
         for (PacketToServer packet : packets) {
-            if( packet == null ) {
+            if (packet == null) {
                 MyLog.e(LOG_TAG, "One of the packets we tried to send was null.");
                 continue;
             }

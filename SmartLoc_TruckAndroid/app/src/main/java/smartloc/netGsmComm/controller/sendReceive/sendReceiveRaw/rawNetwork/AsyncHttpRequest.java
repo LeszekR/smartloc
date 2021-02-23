@@ -15,7 +15,7 @@ import smartloc.main.model.ReqsStorage;
 import smartloc.netGsmComm.model.BinaryDataWrapper;
 import smartloc.netGsmComm.model.packet.CompositePacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 import smartloc.utils.debugTools.MyLog;
 
 import static smartloc.globals.configuration.StringConstants.COMPOSITE_PACKET_KEY;
@@ -36,7 +36,7 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Setter protected RawSenderHttp rawSenderHttp;
 
     private final ReqsStorage reqsStorage;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
 
 
     // CONSTRUCTOR
@@ -44,10 +44,10 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
     @Inject
     AsyncHttpRequest(
             @NonNull ReqsStorage reqsStorage,
-            @NonNull PacketUtil packetUtil) {
+            @NonNull PacketToServerUtil packetToServerUtil) {
 
         this.reqsStorage = reqsStorage;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
     }
 
 
@@ -71,7 +71,7 @@ public class AsyncHttpRequest extends AsyncTask<Void, Void, String> {
             params.put(PASSWORD_KEY, password);
 
         // payload - packets we want to send to the server
-        params.put(COMPOSITE_PACKET_KEY, packetUtil.toSendableString(compositePacketToServer));
+        params.put(COMPOSITE_PACKET_KEY, packetToServerUtil.toSendableString(compositePacketToServer));
 
         // picture, if found it in a packet - but only one per one transmission
         BinaryDataWrapper data = null;

@@ -1,18 +1,18 @@
-package smartloc.netGsmComm.model.packetToServerHandlers;
+package smartloc.netGsmComm.model.packet;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Pattern;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.NonNull;
+import smartloc.exceptions.EProdException;
+import smartloc.exceptions.MException;
 import smartloc.globals.utils.UtilsTime;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.EPacketToServer;
-import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
 
 
 @Singleton
@@ -22,26 +22,21 @@ public class PacketToServerFactory {
     private final String TAG = getClass().getSimpleName();
 
     private final SendStorage sendStorage;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
     private final UtilsTime utilsTime;
 
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketToServerFactory(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketUtil packetUtil,
+            @NonNull PacketToServerUtil packetToServerUtil,
             @NonNull UtilsTime utilsTime) {
 
         this.sendStorage = sendStorage;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
         this.utilsTime = utilsTime;
     }
 
-
-    // PUBLIC
-    // ==============================================================================================
     public PacketToServer get(EPacketToServer ePacketToServer, List<String> vars) {
         PacketToServer packet = new PacketToServer(sendStorage.takeNextInternalPacketID(), ePacketToServer);
         packet.setVars(vars);
@@ -50,7 +45,31 @@ public class PacketToServerFactory {
 
     public PacketToServer get(EPacketToServer ePacketToServer, String... vars) {
         PacketToServer packet = new PacketToServer(sendStorage.takeNextInternalPacketID(), ePacketToServer);
-        packetUtil.addVars(packet, vars);
+        packetToServerUtil.addVars(packet, vars);
+        return packet;
+    }
+
+    public PacketToServer get(@NonNull String sendableString) {
+
+        if (sendableString.isEmpty())
+            throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
+        else if (sendableString.length() < 2)
+            throw MException.get(EProdException.PACKET_STRING_NO_PAYLOAD, TAG);
+
+        char firstChar = sendableString.charAt(0);
+
+        PacketToServer packet = new PacketToServer(
+                sendStorage.takeNextInternalPacketID(),
+                EPacketToServer.ofSymbol(firstChar));
+
+        // payload
+        List<String> vars = new ArrayList<>();
+        Collections.addAll(vars,
+                sendableString
+                        .substring(1)
+                        .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
+        packet.setVars(vars);
+
         return packet;
     }
 

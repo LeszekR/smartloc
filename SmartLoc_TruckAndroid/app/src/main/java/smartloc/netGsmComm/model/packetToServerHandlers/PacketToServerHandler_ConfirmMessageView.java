@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers;
+package smartloc.netGsmComm.model.packetToServerHandlers;
 
 import javax.inject.Inject;
 import javax.inject.Singleton;
@@ -6,42 +6,33 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.netGsmComm.model.packet.EPacketToServer;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerFactory;
+import smartloc.netGsmComm.model.packet.PacketToServerFactory;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
 
 
 @Singleton
 public class PacketToServerHandler_ConfirmMessageView extends PacketToServerHandler {
 
     private final PacketToServerFactory packetToServerFactory;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
 
-
-        // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
     public PacketToServerHandler_ConfirmMessageView(
             @NonNull PacketToServerFactory packetToServerFactory,
-            @NonNull PacketUtil packetUtil) {
+            @NonNull PacketToServerUtil packetToServerUtil) {
 
         this.packetToServerFactory = packetToServerFactory;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
     }
 
-
-    // PUBLIC
-    //==============================================================================================
     public PacketToServer build(int textMessageID) {
         return packetToServerFactory.getWithEmptyCoords(
                 EPacketToServer.CONFIRMED_MESSAGE_VIEW,
                 String.valueOf(textMessageID));
     }
 
-
-    // PACKET TO SERVER HANDLER
-    //==============================================================================================
     @Override
     public boolean tryAbsorb(@NonNull PacketToServer packet, @NonNull PacketToServer otherPacket) {
-        return packetUtil.absorbOneStringPacket(packet, otherPacket);
+        return packetToServerUtil.absorbOneStringPacket(packet, otherPacket);
     }
 }

@@ -61,22 +61,22 @@ import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawNetwork.RawS
 import smartloc.netGsmComm.controller.sendReceive.sendReceiveRaw.rawSms.RawSenderSms;
 import smartloc.netGsmComm.model.SendStorage;
 import smartloc.netGsmComm.model.packet.CompositePacketFactory;
-import smartloc.netGsmComm.model.packet.PacketUtil;
-import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerBox;
-import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerFactory;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Activation;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Order;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_SpecificRequest;
-import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerBox;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Activate;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageReception;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageView;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Message;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_MessageWithImage;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.netGsmComm.model.packet.PacketToServerUtil;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandlerBox;
+import smartloc.netGsmComm.model.packet.PacketFromServerFactory;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Activation;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Order;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_SpecificRequest;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandlerBox;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 import smartloc.trySome.HttpsTester;
 import smartloc.utils.debugTools.ActvDebug;
 import smartloc.utils.debugTools.DebugSettings;
@@ -121,11 +121,11 @@ public interface AppGraph {
     RawSenderHttp rawSenderHttp();
     RawSenderSms rawSenderSms();
 
-    PacketUtil packetUtil();
+    PacketToServerUtil packetUtil();
     PacketFromServerFactory packetFactory();
     CompositePacketFactory compositePacketFactory();
 
-    PacketToServerBox packetToServerHandlers();
+    PacketToServerHandlerBox packetToServerHandlers();
     PacketToServerHandler_PositionReport packetToServerHandler_PositionReport();
     PacketToServerHandler_Activate packetToServerHandler_Activate();
     PacketToServerHandler_Message packetToServerHandler_Message();
@@ -133,7 +133,7 @@ public interface AppGraph {
     PacketToServerHandler_ConfirmMessageReception packetToServerHandler_ConfirmMessageReception();
     PacketToServerHandler_ConfirmMessageView packetToServerHandler_ConfirmMessageView();
 
-    PacketFromServerBox packetFromServerHandlers();
+    PacketFromServerHandlerBox packetFromServerHandlers();
     PacketFromServerHandler_SpecificRequest packetFromServerHandler_SpecificRequest();
     PacketFromServerHandler_Activation packetFromServerHandler_Activation();
     PacketFromServerHandler_Message packetFromServerHandler_Message();

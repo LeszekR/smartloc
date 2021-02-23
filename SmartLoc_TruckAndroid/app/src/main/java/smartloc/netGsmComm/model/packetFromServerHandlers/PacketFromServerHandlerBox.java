@@ -6,22 +6,11 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
-import smartloc.netGsmComm.model.packet.EPacketFromServer;
 import smartloc.netGsmComm.model.packet.PacketFromServer;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Activation;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageReception;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_ConfirmedMessageView;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_MessagePart;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_MissingSMSPartsRequest;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Order;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_SpecificRequest;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Unknown;
 
 
 @Singleton
-public class PacketFromServerBox {
+public class PacketFromServerHandlerBox {
 
 
     private final String TAG = getClass().getSimpleName();
@@ -37,10 +26,8 @@ public class PacketFromServerBox {
     private final PacketFromServerHandler_Unknown packetFromServerHandler_Unknown;
     
 
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
-    public PacketFromServerBox(
+    public PacketFromServerHandlerBox(
             @NonNull PacketFromServerHandler_Activation packetFromServerHandler_activation,
             @NonNull PacketFromServerHandler_ConfirmedMessageReception packetFromServerHandler_ConfirmedMessageReception,
             @NonNull PacketFromServerHandler_ConfirmedMessageView packetFromServerHandler_ConfirmedMessageView,
@@ -63,9 +50,7 @@ public class PacketFromServerBox {
     }
 
 
-    // PUBLIC
-    // ==============================================================================================
-    public PacketFromServerHandler get(PacketFromServer packet) {
+    public PacketFromServerHandler getHandlerFromServer(PacketFromServer packet) {
         switch (packet.getEPacketFromServer()) {
             case ACTIVATION:
                 return packetFromServerHandler_Activation;
@@ -88,15 +73,5 @@ public class PacketFromServerBox {
             default:
                 throw MException.get(EProdException.PACKET_TYPE_ERROR, TAG);
         }
-    }
-
-
-    @NonNull
-    public EPacketFromServer ofSymbol(char symbol) {
-        for (EPacketFromServer packetType : EPacketFromServer.values()) {
-            if (packetType.getSymbol() == symbol)
-                return packetType;
-        }
-        return EPacketFromServer.UNKNOWN;
     }
 }

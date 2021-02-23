@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers;
+package smartloc.netGsmComm.model.packet;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -12,10 +12,6 @@ import androidx.annotation.NonNull;
 import smartloc.exceptions.EProdException;
 import smartloc.exceptions.MException;
 import smartloc.netGsmComm.model.SendStorage;
-import smartloc.netGsmComm.model.packet.EPacketFromServer;
-import smartloc.netGsmComm.model.packet.PacketFormat;
-import smartloc.netGsmComm.model.packet.PacketFromServer;
-import smartloc.netGsmComm.model.packet.PacketUtil;
 
 
 @Singleton
@@ -25,25 +21,18 @@ public class PacketFromServerFactory {
     private final String TAG = getClass().getSimpleName();
 
     private final SendStorage sendStorage;
-    private final PacketFromServerBox packetFromServerBox;
-    private final PacketUtil packetUtil;
+    private final PacketToServerUtil packetToServerUtil;
 
-    // CONSTRUCTOR
-    // ==============================================================================================
+
     @Inject
     public PacketFromServerFactory(
             @NonNull SendStorage sendStorage,
-            @NonNull PacketFromServerBox packetFromServerBox,
-            @NonNull PacketUtil packetUtil) {
+            @NonNull PacketToServerUtil packetToServerUtil) {
 
         this.sendStorage = sendStorage;
-        this.packetFromServerBox = packetFromServerBox;
-        this.packetUtil = packetUtil;
+        this.packetToServerUtil = packetToServerUtil;
     }
 
-
-    // PUBLIC
-    // ==============================================================================================
     public PacketFromServer get(@NonNull String sendableString) {
 
         if (sendableString.isEmpty())
@@ -53,12 +42,7 @@ public class PacketFromServerFactory {
 
         PacketFromServer packet = new PacketFromServer(
                 sendStorage.takeNextInternalPacketID(),
-                packetFromServerBox.ofSymbol(firstChar));
-//        Packet packet = new Packet(
-//                sendStorage.takeNextInternalPacketID(),
-//                true,
-//                packetFromServerBox.ofSymbol(firstChar),
-//                null);
+                EPacketFromServer.ofSymbol(firstChar));
 
         // payload
         List<String> vars = new ArrayList<>();
@@ -83,7 +67,31 @@ public class PacketFromServerFactory {
         PacketFromServer packet = new PacketFromServer(
                 sendStorage.takeNextInternalPacketID(),
                 ePacketFromServer);
-        packetUtil.addVars(packet, vars);
+        packetToServerUtil.addVars(packet, vars);
+        return packet;
+    }
+
+    public PacketFromServer makePacketFromServer(@NonNull String receivedString) {
+
+        if (receivedString.isEmpty())
+            throw MException.get(EProdException.PACKET_STRING_EMPTY, TAG);
+        else if (receivedString.length() < 2)
+            throw MException.get(EProdException.PACKET_STRING_NO_PAYLOAD, TAG);
+
+        char firstChar = receivedString.charAt(0);
+
+        PacketFromServer packet = new PacketFromServer(
+                sendStorage.takeNextInternalPacketID(),
+                EPacketFromServer.ofSymbol(firstChar));
+
+        // payload
+        List<String> vars = new ArrayList<>();
+        Collections.addAll(vars,
+                receivedString
+                        .substring(1)
+                        .split(Pattern.quote(String.valueOf(PacketFormat.VARIABLE_SEPARATOR)), -1));
+        packet.setVars(vars);
+
         return packet;
     }
 

@@ -1,5 +1,7 @@
 package smartloc.netGsmComm.model.packet;
 
+import org.jetbrains.annotations.NotNull;
+
 import lombok.Getter;
 
 public enum EPacketToServer {
@@ -21,9 +23,6 @@ public enum EPacketToServer {
     @Getter private final boolean hasToBeSentIndividually;
     @Getter private final boolean fullTimestamp;
 
-
-    // Constructor
-    //==============================================================================================
     EPacketToServer(
             char symbol,
             boolean canBeSentViaSms,
@@ -34,5 +33,13 @@ public enum EPacketToServer {
         this.canBeSentViaSms = canBeSentViaSms;
         this.hasToBeSentIndividually = hasToBeSentIndividually;
         this.fullTimestamp = fullTimestamp;
+    }
+
+    @NotNull
+    public static EPacketToServer ofSymbol(char symbol) {
+        for (EPacketToServer packetType : values())
+            if (packetType.getSymbol() == symbol)
+                return packetType;
+        return UNKNOWN;
     }
 }

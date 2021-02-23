@@ -1,4 +1,4 @@
-package smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers;
+package smartloc.netGsmComm.model.packetFromServerHandlers;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,51 +13,40 @@ import smartloc.features.messages.model.TextMessage;
 import smartloc.features.messages.view.ActvMessages;
 import smartloc.features.orders.view.ActvWebView;
 
-
 @Singleton
-public class PacketFromServerHandler_ConfirmedMessageReception extends PacketFromServerHandler {
+public class PacketFromServerHandler_ConfirmedMessageView extends PacketFromServerHandler {
 
     private final MessagesStorage messagesStorage;
 
-
-    // CONSTRUCTOR
-    // ==============================================================================================
     @Inject
-    public PacketFromServerHandler_ConfirmedMessageReception(
+    public PacketFromServerHandler_ConfirmedMessageView(
             @NonNull MessagesStorage messagesStorage) {
 
         this.messagesStorage = messagesStorage;
     }
 
-
-    // PACKET FROM SERVER HANDLER
-    //==============================================================================================
     @Override
     public void received(@NonNull List<String> vars) {
         List<Integer> textMessageIDs = new ArrayList<>();
 
-        for( int i = 1; i < vars.size(); i++ )
+        for (int i = 1; i < vars.size(); i++)
             textMessageIDs.add(Integer.valueOf(vars.get(i)));
 
         received(Long.parseLong(vars.get(0)), textMessageIDs);
     }
 
-
-    // PRIVATE
-    //==============================================================================================
     private void received(long timestamp, @NonNull List<Integer> textMessageIDs) {
-
         Set<TextMessage> messages = messagesStorage.getMessagesSet();
         boolean changedAnything = false;
 
         for (TextMessage message : messages) {
-            if (!message.isFromServer() && textMessageIDs.contains(message.getTextMessageIDAssignedByMe()) ) {
-                message.setReceivedTimestampSeconds(timestamp);
+            if (!message.isFromServer() && textMessageIDs.contains(message.getTextMessageIDAssignedByMe())) {
+                message.setViewedTimestampSeconds(timestamp);
                 changedAnything = true;
             }
         }
 
-        if( changedAnything ) {
+        if (changedAnything) {
             messagesStorage.setMessageSet(messages);
             ActvWebView.rebuildWebViewInCurrentActivity(ActvMessages.class);
         }

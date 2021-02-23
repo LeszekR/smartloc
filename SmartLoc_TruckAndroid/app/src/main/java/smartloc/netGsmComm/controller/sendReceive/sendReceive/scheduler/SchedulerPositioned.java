@@ -18,14 +18,14 @@ import smartloc.info.infoForServer.EventReport;
 import smartloc.main.controller.main.mainLoop.MainLoop;
 import smartloc.netGsmComm.controller.sendReceive.sendReceive.Receiver;
 import smartloc.netGsmComm.model.packet.PacketToServer;
-import smartloc.netGsmComm.model.packetFromServerHandlers.fromServerHandlers.PacketFromServerHandler_Message;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Activate;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageReception;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_ConfirmMessageView;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_EventReport;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_Message;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_MessageWithImage;
-import smartloc.netGsmComm.model.packetToServerHandlers.toServerHandlers.PacketToServerHandler_PositionReport;
+import smartloc.netGsmComm.model.packetFromServerHandlers.PacketFromServerHandler_Message;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Activate;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageReception;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_ConfirmMessageView;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_EventReport;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_Message;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_MessageWithImage;
+import smartloc.netGsmComm.model.packetToServerHandlers.PacketToServerHandler_PositionReport;
 
 /**
  * Schedules <tt>{@link PacketToServer}</tt>s that need to getCompositeTo fresh <tt>{@link Position}</tt> before being sent.
