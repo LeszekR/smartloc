@@ -506,13 +506,13 @@ public class AppState {
         return visibilityChecker.isMainActivityVisible();
     }
 
+    public boolean isAllOrdersVisible() {
+        return visibilityChecker.isAllOrdersActivityVisible();
+    }
+
     public boolean isCurrentOrderVisible(int id) {
         // TODO add check for id of the visible order - for now only temporarily it is NOT checked
         return visibilityChecker.isCurrentOrderActivityVisible();
-    }
-
-    public boolean isAllOrdersVisible() {
-        return visibilityChecker.isAllOrdersActivityVisible();
     }
 
     public boolean isWholeOrdVisible() {

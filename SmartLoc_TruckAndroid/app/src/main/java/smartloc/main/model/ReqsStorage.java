@@ -12,8 +12,6 @@ import javax.inject.Inject;
 import javax.inject.Singleton;
 
 import androidx.annotation.Nullable;
-import smartloc.exceptions.EProdException;
-import smartloc.exceptions.MException;
 import smartloc.globals.components.model.JsonEntry;
 import smartloc.globals.components.model.StorageBase;
 import smartloc.info.infoForPhoneUser.controller.problems.EProblems;
@@ -111,8 +109,16 @@ public class ReqsStorage extends StorageBase {
      * REQUIREMENTS' STORAGE
      */
     // =============================================================================================
+    public void setDontAskAgain(String permission, boolean isDontAsk) {
+        commitBool(makeDontAskId(permission), isDontAsk);
+    }
+
     public boolean isDontAskAgain(String permission) {
-        throw MException.get(EProdException.UNIMPLEMENTED_METHOD, TAG);
+        return readBool(makeDontAskId(permission), false);
+    }
+
+    private String makeDontAskId(String permission) {
+        return "dontAskAgain_" + permission;
     }
 
     public void setFirebaseId(String id) {

@@ -15,8 +15,8 @@ import javax.inject.Singleton;
 import androidx.annotation.NonNull;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import smartloc.main.controller.main.Main;
 import smartloc.globals.configuration.Config;
+import smartloc.main.controller.main.Main;
 
 import static smartloc.globals.configuration.StringConstants.PERMISSIONS_REQUEST_CODE;
 
@@ -35,7 +35,6 @@ public class Permissions {
         this.main = main;
         this.config = config;
     }
-
 
     /**
      * NECESSARY PERMISSIONS LISTS

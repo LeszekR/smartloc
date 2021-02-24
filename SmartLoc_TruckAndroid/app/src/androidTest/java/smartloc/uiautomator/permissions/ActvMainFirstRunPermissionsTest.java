@@ -42,6 +42,10 @@ public class ActvMainFirstRunPermissionsTest {
 
     Context context = getInstrumentation().getContext();
 
+    // TODO for testing all scenarions of permissions granted / denied / don't ask again with Espresso
+    //  and UiAutomator you may want to use this approach or make sure the one used already is as good as that:
+    //  source: https://blog.egorand.me/testing-runtime-permissions-lessons-learned/
+
 
     // SET APP STATE
     //==============================================================================================

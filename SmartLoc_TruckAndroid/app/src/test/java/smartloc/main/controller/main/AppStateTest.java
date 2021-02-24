@@ -1,5 +1,6 @@
 package smartloc.main.controller.main;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.location.LocationManager;
@@ -18,6 +19,7 @@ import org.junit.runners.MethodSorters;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import org.robolectric.RobolectricTestRunner;
+import org.robolectric.shadows.ShadowApplication;
 import org.robolectric.shadows.ShadowNetworkInfo;
 
 import java.util.HashSet;
@@ -55,6 +57,7 @@ import static org.junit.Assert.fail;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.spy;
 import static org.robolectric.Shadows.shadowOf;
+import static org.robolectric.shadow.api.Shadow.extract;
 import static smartloc.globals.components.taskRunner.TaskRunnerStorage.makeStorageId_interval;
 
 @RunWith(RobolectricTestRunner.class)
@@ -73,7 +76,7 @@ public class AppStateTest {
     private ShadowNetworkInfo shadowOfActiveNetworkInfo = shadowOf(connectivityManager.getActiveNetworkInfo());
     private GoogleApiAvailability googleApiAvailability = spy(GoogleApiAvailability.getInstance());
 
-    private Main main = (Main) getApplicationContext();
+    private Main main = getApplicationContext();
     private Config config = new Config();
     private UtilsTime utilsTime = new UtilsTime();
 
@@ -85,7 +88,7 @@ public class AppStateTest {
     private OrdersStorage ordersStorage;
     private GeofStorage geofStorage;
 
-    @Mock private Permissions permissions;
+    private Permissions permissions;
     private VisibilityChecker visibilityChecker;
     @Mock private DebugSettings debugSettings;
 
@@ -103,6 +106,7 @@ public class AppStateTest {
         ordersStorage = spy(new OrdersStorage(main));
         geofStorage = spy(new GeofStorage(main));
 
+        permissions = new Permissions(main, config);
         visibilityChecker = new VisibilityChecker();
 
         appState = new AppState(
@@ -276,15 +280,15 @@ public class AppStateTest {
     }
 
     @Test
+    public void g12_isAllOrdersVisible() {
+        testActivityVisibility(new ActvMain(), new ActvOrdersAll(), appState::isAllOrdersVisible);
+    }
+
+    @Test
     public void g10_isCurrentOrderVisible() {
         // TODO add check for id of the visible order - for now only temporarily it is NOT checked
 //        testActivityVisibility(new ActvMain(), new ActvOrderCurrent(), appState::isCurrentOrderVisible);
         fail("========== Tested method yet NOT FULLY implemented (only part is ready) ==============");
-    }
-
-    @Test
-    public void g12_isAllOrdersVisible() {
-        testActivityVisibility(new ActvMain(), new ActvOrdersAll(), appState::isAllOrdersVisible);
     }
 
     @Test
@@ -517,20 +521,54 @@ public class AppStateTest {
      * REQUIREMENTS
      */
     // =============================================================================================
+    // EXAMPLES
+    // https://www.codota.com/code/java/methods/org.robolectric.shadows.ShadowApplication/grantPermissions
+    // https://chromium.googlesource.com/external/robolectric/+/master/robolectric/src/test/java/org/robolectric/shadows/ShadowPackageManagerTest.java
     @Test
     public void o02_apstHasPermission() {
-        // TODO use shadow
-        throw MException.get(EUnitTestException.UNIMPLEMENTED_TEST, "use SHADOW", TAG);
+        assertFalse(appState.apstHasPermission(Manifest.permission.READ_SMS));
+
+        ShadowApplication shadowApp = extract(main);
+        shadowApp.grantPermissions(Manifest.permission.READ_SMS);
+        assertTrue(appState.apstHasPermission(Manifest.permission.READ_SMS));
+
+        shadowApp.grantPermissions(Manifest.permission.INTERNET, Manifest.permission.ACCESS_FINE_LOCATION);
+        shadowApp.denyPermissions(Manifest.permission.READ_SMS);
+        assertTrue(appState.apstHasPermission(Manifest.permission.INTERNET));
+        assertTrue(appState.apstHasPermission(Manifest.permission.ACCESS_FINE_LOCATION));
+        assertFalse(appState.apstHasPermission(Manifest.permission.READ_SMS));
     }
 
     @Test
     public void o04_isDontAskAgain() {
-        fail("========== Tested method dependency (method in ReqsStorage) yet unimplemented ==============");
+        assertFalse(appState.isDontAskAgain(Manifest.permission.CAMERA));
+
+        reqsStorage.setDontAskAgain(Manifest.permission.CAMERA, true);
+        assertTrue(appState.isDontAskAgain(Manifest.permission.CAMERA));
+        assertFalse(appState.isDontAskAgain(Manifest.permission.INTERNET));
+
+        reqsStorage.setDontAskAgain(Manifest.permission.CAMERA, false);
+        assertFalse(appState.isDontAskAgain(Manifest.permission.CAMERA));
+        assertFalse(appState.isDontAskAgain(Manifest.permission.INTERNET));
     }
 
     @Test
     public void o06_anyDontAskAgain() {
-        fail("========== Tested method dependency (method in ReqsStorage) yet unimplemented ==============");
+        assertFalse(appState.anyDontAskAgain());
+
+        reqsStorage.setDontAskAgain(Manifest.permission.ACCESS_NETWORK_STATE, true);
+        assertTrue(appState.anyDontAskAgain());
+
+        reqsStorage.setDontAskAgain(Manifest.permission.INTERNET, true);
+        reqsStorage.setDontAskAgain(Manifest.permission.SEND_SMS, true);
+        assertTrue(appState.anyDontAskAgain());
+
+        reqsStorage.setDontAskAgain(Manifest.permission.INTERNET, false);
+        reqsStorage.setDontAskAgain(Manifest.permission.SEND_SMS, false);
+        assertTrue(appState.anyDontAskAgain());
+
+        reqsStorage.setDontAskAgain(Manifest.permission.ACCESS_NETWORK_STATE, false);
+        assertFalse(appState.anyDontAskAgain());
     }
 
     @Test
